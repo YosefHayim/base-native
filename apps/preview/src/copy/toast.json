@@ -53,21 +53,21 @@
   "sampleImageAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
   "progressCaption": "With progress",
   "progressApi": "progressPortion={0.75}\nprogressLabel",
-  "progressTitle": "Uploading the report",
-  "progressDescription": "You can keep working.",
-  "uploadedLine": "75% uploaded",
+  "progressTitle": "Sending photos to Maya",
+  "progressDescription": "They keep going while you write.",
+  "uploadedLine": "9 of 12 sent",
   "defaultTitle": "Saved",
   "defaultDescription": "Your changes are stored.",
-  "grayTitle": "Quiet hours",
-  "grayDescription": "Notes stay muted until morning.",
-  "brandTitle": "A new look",
-  "brandDescription": "The workspace color was updated.",
+  "quietTitle": "Quiet hours",
+  "quietDescription": "Notes stay muted until morning.",
+  "accentTitle": "Your table is ready",
+  "accentDescription": "Ask for Lena at the door.",
   "errorTitle": "Could not save",
   "errorDescription": "Try again in a moment.",
   "warningTitle": "Leaving this page",
   "warningDescription": "Unsaved changes will be lost.",
-  "successTitle": "File uploaded",
-  "successDescription": "The report is ready to share.",
+  "successTitle": "Seat 14C is yours",
+  "successDescription": "The boarding pass is in your wallet.",
   "personName": "Maya Ellis",
   "personInitials": "ME",
   "sentTime": "Just now",
@@ -138,7 +138,7 @@
     },
     {
       "name": "toast variant",
-      "kind": "default | gray | brand | info | success | warning | error | destructive | loading",
+      "kind": "default | quiet | accent | info | success | warning | error | destructive | loading",
       "notes": "Default default. The look, for when the call itself doesn't choose it."
     },
     {
@@ -228,7 +228,7 @@
     },
     {
       "name": "Toast variant",
-      "kind": "default | gray | brand | info | success | warning | error | destructive | loading",
+      "kind": "default | quiet | accent | info | success | warning | error | destructive | loading",
       "notes": "Default default. The color of the title and the icon. Destructive fills the whole toast."
     },
     {

@@ -1,393 +1,589 @@
+import { type ReactNode, useEffect, useState } from 'react'
 import {
-  Children,
-  cloneElement,
-  isValidElement,
-  type ReactElement,
-  type ReactNode,
-  useState,
-} from 'react'
-import {
+  Animated,
+  type LayoutChangeEvent,
   Pressable,
+  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   View,
   type ViewStyle,
 } from 'react-native'
-import { Avatar, AvatarFallback, pickAvatarSize } from './avatar'
+import {
+  ActivityPile,
+  PILE_MILLISECONDS,
+  readHeadHeight,
+  readLineHeight,
+  readTitleHeight,
+} from './activity-feed-pile'
+import {
+  type ActivityChange,
+  type ActivityItem,
+  listNewChanges,
+} from './activity-feed-rules'
+import { pickAvatarSize } from './avatar'
+import { CrossFade } from './cross-fade'
 import type { Design } from './design'
-import { prepareLooks, useLooks } from './design-provider'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { FileIcon } from './file-icon'
-import { Separator } from './separator'
+import { ChevronDownMark } from './marks'
 import { Text } from './text'
+import { glideEase } from './use-glide'
+import { useTimeScale } from './use-reduced-motion'
+import { useRowHeight } from './use-row-height'
+import { useWords } from './use-words'
 
-export type ActivityFeedLayout = 'divided' | 'connected' | 'spaced'
+export type { ActivityChange, ActivityItem } from './activity-feed-rules'
 
-type FeedLook = Looks['stacked'] | Looks['spaced']
-
-interface ActivityMessageProps {
-  message: string | null
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    activityFeed: ActivityFeedWords
+  }
 }
 
-interface ActivityFileNameProps {
-  fileName: string | null
-  fileKind: string
+export interface ActivityFeedWords {
+  earlier: (count: number) => string
+  newChanges: (count: number) => string
+  showLess: string
+  unread: string
 }
 
-interface ActivityConnectorProps {
-  isConnectorShown: boolean
-}
-
-interface ActivityUnreadDotProps {
-  isUnread: boolean
-  unreadLabel: string
-}
-
-interface ActivityFeedItemProps {
-  personName: string
-  action: string
-  timeLabel: string
-  unreadLabel: string
-  message?: string | null
-  fileName?: string | null
-  fileKind?: string
-  unread?: boolean
-  showConnector?: boolean
-  style?: StyleProp<ViewStyle>
+const englishWords = {
+  earlier(count: number) {
+    return `${count} earlier`
+  },
+  newChanges(count: number) {
+    return `${count} new`
+  },
+  showLess: 'Show less',
+  // Only heard, with a screen reader.
+  unread: 'New',
 }
 
 interface ActivityFeedProps {
-  children: ReactNode
-  layout: ActivityFeedLayout
+  // One entry for each thing that changed, however many people changed it.
+  items: readonly ActivityItem[]
+  // Goes to the thing. Without it the whole entry opens its history.
+  onItemPress?: (itemId: string) => void
+  // The place to keep its changes as read.
+  onItemOpen?: (itemId: string) => void
+  defaultOpenItemIds?: readonly string[]
+  words?: Partial<ActivityFeedWords>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
-function ActivityMessage({ message }: ActivityMessageProps) {
-  const looks = useLooks(describeLooks)
-  const isMessageMissing = message == null
-
-  if (isMessageMissing) {
-    return null
-  }
-
-  return <Text style={looks.message}>{message}</Text>
+interface ActivityEntryProps {
+  item: ActivityItem
+  startsOpen: boolean
+  words: ActivityFeedWords
+  onItemPress: ((itemId: string) => void) | undefined
+  onItemOpen: ((itemId: string) => void) | undefined
 }
 
-function ActivityFileName({ fileName, fileKind }: ActivityFileNameProps) {
-  const looks = useLooks(describeLooks)
-  const isFileNameMissing = fileName == null
-
-  if (isFileNameMissing) {
-    return null
-  }
-
-  return (
-    <View style={looks.fileLine}>
-      <FileIcon kind={fileKind} size="sm" />
-      <Text numberOfLines={1} style={looks.fileName}>
-        {fileName}
-      </Text>
-    </View>
-  )
+interface EntryHeadProps {
+  children: ReactNode
+  isOpen: boolean | undefined
+  onPress: (() => void) | undefined
 }
 
-function ActivityConnector({ isConnectorShown }: ActivityConnectorProps) {
-  const looks = useLooks(describeLooks)
-  const isConnectorHidden = isConnectorShown == false
-
-  if (isConnectorHidden) {
-    return null
-  }
-
-  return <View style={looks.connector} />
+interface ChangeLineProps {
+  change: ActivityChange
 }
 
-function ActivityUnreadDot({ isUnread, unreadLabel }: ActivityUnreadDotProps) {
-  const looks = useLooks(describeLooks)
-  const isRead = isUnread == false
-
-  if (isRead) {
-    return null
-  }
-
-  return (
-    <View
-      accessibilityLabel={unreadLabel}
-      accessibilityRole="image"
-      style={looks.unreadDot}
-    />
-  )
+interface ChangeTimeProps {
+  timeLabel: string
+  isNew: boolean
+  unreadLabel: string
 }
 
-export function ActivityFeedItem({
-  personName,
-  action,
-  timeLabel,
-  unreadLabel,
-  message = null,
-  fileName = null,
-  fileKind = 'document',
-  unread: isUnread = false,
-  showConnector: isConnectorShown = false,
-  style,
-}: ActivityFeedItemProps) {
-  const looks = useLooks(describeLooks)
-  const [isStillUnread, setIsStillUnread] = useState(isUnread)
-  const initial = personName.slice(0, 1)
-
-  function markRead() {
-    setIsStillUnread(false)
-  }
-
-  function pickActivityLook({ pressed }: { pressed: boolean }) {
-    if (pressed) {
-      return [looks.activity, looks.activityPressed, style]
-    }
-
-    return [looks.activity, style]
-  }
-
-  return (
-    <Pressable
-      accessibilityLabel={personName}
-      accessibilityRole="button"
-      style={pickActivityLook}
-      onPress={markRead}
-    >
-      <View style={looks.rail}>
-        <Avatar size="md">
-          <AvatarFallback>{initial}</AvatarFallback>
-        </Avatar>
-        <ActivityConnector isConnectorShown={isConnectorShown} />
-      </View>
-
-      <View style={[looks.details, isConnectorShown && looks.connectedDetails]}>
-        <View style={looks.heading}>
-          <Text style={looks.sentence}>
-            <Text style={looks.personName}>{personName}</Text>{' '}
-            <Text style={looks.action}>{action}</Text>
-          </Text>
-          <ActivityUnreadDot
-            isUnread={isStillUnread}
-            unreadLabel={unreadLabel}
-          />
-          <Text style={looks.timeLabel}>{timeLabel}</Text>
-        </View>
-
-        <ActivityMessage message={message} />
-
-        <ActivityFileName fileKind={fileKind} fileName={fileName} />
-      </View>
-    </Pressable>
-  )
+interface MoreButtonProps {
+  earlierLabel: string
+  newLabel: string | null
+  openness: Animated.Value
+  isOpen: boolean
+  onPress: () => void
 }
 
 export function ActivityFeed({
-  children,
-  layout,
+  items,
+  onItemPress,
+  onItemOpen,
+  defaultOpenItemIds = [],
+  words: ownWords,
   style,
   entrance,
 }: ActivityFeedProps) {
   const looks = useLooks(describeLooks)
-  const activityCount = Children.count(children)
-  const lastIndex = activityCount - 1
-
-  function readIsConnectorShown(index: number): boolean {
-    const isNotConnected = layout != 'connected'
-
-    if (isNotConnected) {
-      return false
-    }
-
-    const isLast = index == lastIndex
-
-    if (isLast) {
-      return false
-    }
-
-    return true
-  }
-
-  function readIsSeparatorShown(index: number): boolean {
-    const isNotDivided = layout != 'divided'
-
-    if (isNotDivided) {
-      return false
-    }
-
-    const isFirst = index == 0
-
-    if (isFirst) {
-      return false
-    }
-
-    return true
-  }
-
-  function showActivityElement(
-    child: ReactElement<ActivityFeedItemProps>,
-    index: number,
-  ): ReactElement {
-    const isConnectorShown = readIsConnectorShown(index)
-    const activity = cloneElement(child, { showConnector: isConnectorShown })
-    const isSeparatorShown = readIsSeparatorShown(index)
-
-    if (isSeparatorShown) {
-      return (
-        <View key={child.key} style={looks.dividedActivity}>
-          <Separator />
-          {activity}
-        </View>
-      )
-    }
-
-    return activity
-  }
-
-  function showActivity(child: ReactNode, index: number): ReactNode {
-    if (isActivityElement(child)) {
-      return showActivityElement(child, index)
-    }
-
-    return child
-  }
-
-  const activities = Children.map(children, showActivity)
-  const feedLook = pickFeedLook(layout, looks)
+  const words = useWords('activityFeed', englishWords, ownWords)
 
   return (
-    <Entrance preset={entrance} style={feedLook}>
-      <View style={[feedLook, style]}>{activities}</View>
+    <Entrance preset={entrance} style={[looks.feed, style]}>
+      {items.map(function showEntry(item) {
+        return (
+          <ActivityEntry
+            item={item}
+            key={item.id}
+            onItemOpen={onItemOpen}
+            onItemPress={onItemPress}
+            startsOpen={defaultOpenItemIds.includes(item.id)}
+            words={words}
+          />
+        )
+      })}
     </Entrance>
   )
 }
 
-const hairline = 1
-const unreadDotSide = 8
-const unreadDotRadius = unreadDotSide / 2
-const pressedOpacity = 0.7
+function ActivityEntry({
+  item,
+  startsOpen,
+  words,
+  onItemPress,
+  onItemOpen,
+}: ActivityEntryProps) {
+  const looks = useLooks(describeLooks)
+  const design = useDesign()
+  const [isOpen, setIsOpen] = useState(startsOpen)
+  const [seenChangeIds, setSeenChangeIds] = useState<readonly string[]>([])
+  const [headHeight, setHeadHeight] = useState(readHeadHeight(design))
+  const [lineTops, setLineTops] = useState<Readonly<Record<string, number>>>({})
+  const [historyHeight, setHistoryHeight] = useState<number | null>(null)
+  const { openness, isMoving } = useOpenness(isOpen, historyHeight != null)
+
+  const [newestChange, ...earlierChanges] = item.changes
+
+  if (newestChange == null) {
+    return null
+  }
+
+  const newChanges = listNewChanges(item.changes, seenChangeIds)
+  const hasEarlierChanges = earlierChanges.length > 0
+  const hasHistory = hasEarlierChanges && (isOpen || isMoving)
+  const faceTop = (readHeadHeight(design) - pickAvatarSize('md', design)) / 2
+
+  const topsInEntry: Record<string, number> = { [newestChange.id]: faceTop }
+
+  for (const [changeId, lineTop] of Object.entries(lineTops)) {
+    topsInEntry[changeId] = headHeight + lineTop
+  }
+
+  function rememberAsSeen() {
+    const changeIds = item.changes.map(function readId({ id }) {
+      return id
+    })
+
+    setSeenChangeIds(changeIds)
+  }
+
+  function toggleHistory() {
+    if (isOpen) {
+      rememberAsSeen()
+      setIsOpen(false)
+      return
+    }
+
+    setIsOpen(true)
+    onItemOpen?.(item.id)
+  }
+
+  function pressItem() {
+    rememberAsSeen()
+    onItemPress?.(item.id)
+  }
+
+  function pickHeadPress() {
+    if (onItemPress != null) {
+      return pressItem
+    }
+
+    if (hasEarlierChanges) {
+      return toggleHistory
+    }
+
+    return undefined
+  }
+
+  function pickHeadState() {
+    if (onItemPress == null && hasEarlierChanges) {
+      return isOpen
+    }
+
+    return undefined
+  }
+
+  function pickEarlierLabel() {
+    if (isOpen) {
+      return words.showLess
+    }
+
+    return words.earlier(earlierChanges.length)
+  }
+
+  function pickNewLabel() {
+    if (isOpen || newChanges.length == 0) {
+      return null
+    }
+
+    return words.newChanges(newChanges.length)
+  }
+
+  function rememberHeadHeight(event: LayoutChangeEvent) {
+    setHeadHeight(event.nativeEvent.layout.height)
+  }
+
+  function rememberHistoryHeight(event: LayoutChangeEvent) {
+    setHistoryHeight(event.nativeEvent.layout.height)
+  }
+
+  function isNew(change: ActivityChange) {
+    return newChanges.includes(change)
+  }
+
+  const windowHeight = openness.interpolate({
+    inputRange: [CLOSED, OPENED],
+    outputRange: [0, historyHeight ?? 0],
+  })
+
+  return (
+    <View style={looks.entry}>
+      <ActivityPile
+        changes={item.changes}
+        hasHistory={hasHistory}
+        isOpen={isOpen}
+        lineTops={topsInEntry}
+      />
+
+      <View style={looks.body}>
+        <View onLayout={rememberHeadHeight}>
+          <EntryHead isOpen={pickHeadState()} onPress={pickHeadPress()}>
+            <View style={looks.titleLine}>
+              <Text style={looks.title}>{item.title}</Text>
+              <ChangeTime
+                isNew={isNew(newestChange)}
+                timeLabel={newestChange.timeLabel}
+                unreadLabel={words.unread}
+              />
+            </View>
+
+            <CrossFade name={newestChange.id}>
+              <ChangeLine change={newestChange} />
+            </CrossFade>
+          </EntryHead>
+        </View>
+
+        {hasHistory && (
+          <Animated.View
+            aria-hidden={isOpen == false}
+            style={[
+              looks.window,
+              isMoving && { height: windowHeight, opacity: openness },
+            ]}
+          >
+            <View
+              onLayout={rememberHistoryHeight}
+              style={isMoving && looks.movingHistory}
+            >
+              {earlierChanges.map(function showEarlierChange(change) {
+                function rememberLineTop(event: LayoutChangeEvent) {
+                  const { y } = event.nativeEvent.layout
+
+                  setLineTops(function addLine(tops) {
+                    return { ...tops, [change.id]: y + design.dialogGap / 2 }
+                  })
+                }
+
+                return (
+                  <View
+                    key={change.id}
+                    onLayout={rememberLineTop}
+                    style={looks.earlierChange}
+                  >
+                    <View style={looks.earlierLine}>
+                      <ChangeLine change={change} />
+                    </View>
+                    <ChangeTime
+                      isNew={isNew(change)}
+                      timeLabel={change.timeLabel}
+                      unreadLabel={words.unread}
+                    />
+                  </View>
+                )
+              })}
+            </View>
+          </Animated.View>
+        )}
+
+        {hasEarlierChanges && (
+          <MoreButton
+            earlierLabel={pickEarlierLabel()}
+            isOpen={isOpen}
+            newLabel={pickNewLabel()}
+            onPress={toggleHistory}
+            openness={openness}
+          />
+        )}
+      </View>
+    </View>
+  )
+}
+
+function EntryHead({ children, isOpen, onPress }: EntryHeadProps) {
+  const looks = useLooks(describeLooks)
+
+  function pickHeadLook({ pressed }: PressableStateCallbackType) {
+    return [looks.head, pressed && looks.pressed]
+  }
+
+  if (onPress == null) {
+    return <View style={looks.head}>{children}</View>
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      aria-expanded={isOpen}
+      onPress={onPress}
+      style={pickHeadLook}
+    >
+      {children}
+    </Pressable>
+  )
+}
+
+function ChangeLine({ change }: ChangeLineProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View style={looks.change}>
+      <Text style={looks.sentence}>
+        <Text style={looks.personName}>{change.personName}</Text>{' '}
+        {change.action}
+      </Text>
+
+      {change.note != null && <Text style={looks.note}>{change.note}</Text>}
+    </View>
+  )
+}
+
+function ChangeTime({ timeLabel, isNew, unreadLabel }: ChangeTimeProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View style={looks.time}>
+      {isNew && (
+        <View aria-label={unreadLabel} role="img" style={looks.newDot} />
+      )}
+      <Text style={looks.timeLabel}>{timeLabel}</Text>
+    </View>
+  )
+}
+
+function MoreButton({
+  earlierLabel,
+  newLabel,
+  openness,
+  isOpen,
+  onPress,
+}: MoreButtonProps) {
+  const looks = useLooks(describeLooks)
+  const design = useDesign()
+  const rowHeight = useRowHeight()
+
+  // A finger needs more room than the words. The room goes over the lines
+  // around it, so the entry doesn't grow.
+  const roomForFinger = {
+    height: rowHeight,
+    marginBottom: (readLineHeight(design) - rowHeight) / 2,
+    marginTop: (readLineHeight(design) - rowHeight) / 2 + design.captionGap,
+  }
+
+  const chevronTurn = openness.interpolate({
+    inputRange: [CLOSED, OPENED],
+    outputRange: ['0deg', '180deg'],
+  })
+
+  function pickButtonLook({ pressed }: PressableStateCallbackType) {
+    return [looks.more, roomForFinger, pressed && looks.pressed]
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      aria-expanded={isOpen}
+      onPress={onPress}
+      style={pickButtonLook}
+    >
+      <Text style={looks.moreLabel}>{earlierLabel}</Text>
+      {newLabel != null && <Text style={looks.newLabel}>{newLabel}</Text>}
+
+      <Animated.View style={{ transform: [{ rotate: chevronTurn }] }}>
+        <ChevronDownMark color={design.mutedForeground} size={CHEVRON_SIDE} />
+      </Animated.View>
+    </Pressable>
+  )
+}
+
+// Opens when the lines are measured, and lets go of the height at the end.
+function useOpenness(isOpen: boolean, isMeasured: boolean) {
+  const timeScale = useTimeScale()
+  const [followedOpen, setFollowedOpen] = useState(isOpen)
+  const [isMoving, setIsMoving] = useState(false)
+  const [openness] = useState(function createOpenness() {
+    return new Animated.Value(Number(isOpen))
+  })
+
+  if (followedOpen != isOpen) {
+    setFollowedOpen(isOpen)
+    setIsMoving(true)
+  }
+
+  useEffect(
+    function openOrClose() {
+      if (isMoving == false || isMeasured == false) {
+        return
+      }
+
+      const moving = Animated.timing(openness, {
+        toValue: Number(isOpen),
+        duration: PILE_MILLISECONDS * timeScale,
+        easing: glideEase,
+        // A height cannot move on the native driver.
+        useNativeDriver: false,
+      })
+
+      moving.start(function rest({ finished }) {
+        if (finished) {
+          setIsMoving(false)
+        }
+      })
+
+      return function stopMoving() {
+        moving.stop()
+      }
+    },
+    [isMeasured, isMoving, isOpen, openness, timeScale],
+  )
+
+  return { openness, isMoving }
+}
+
+const CLOSED = 0
+const OPENED = 1
+const CHEVRON_SIDE = 14
+const DOT_SIDE = 7
+const PRESSED_OPACITY = 0.6
 
 function describeLooks(design: Design) {
-  const avatarSide = pickAvatarSize('md', design)
+  const lineHeight = readLineHeight(design)
+  const faceSide = pickAvatarSize('md', design)
 
   const looks = StyleSheet.create({
-    stacked: {
-      alignSelf: 'stretch',
+    feed: {
       width: '100%',
+      gap: design.dialogGap + design.actionGap,
     },
-    spaced: {
-      alignSelf: 'stretch',
-      width: '100%',
-      gap: design.dialogGap,
-    },
-    dividedActivity: {
-      gap: design.dialogGap,
-    },
-    activity: {
-      position: 'relative',
+    entry: {
       flexDirection: 'row',
-      alignItems: 'stretch',
-      gap: design.dialogGap,
-      minHeight: avatarSide + design.dialogGap,
+      gap: design.dialogGap - design.captionGap / 2,
     },
-    activityPressed: {
-      opacity: pressedOpacity,
-    },
-    rail: {
-      width: avatarSide,
-      flexShrink: 0,
-      alignItems: 'center',
-      alignSelf: 'stretch',
-    },
-    connector: {
-      width: hairline,
-      flexGrow: 1,
-      marginTop: design.captionGap,
-      backgroundColor: design.border,
-    },
-    details: {
-      flex: 1,
-      gap: design.actionGap,
-    },
-    connectedDetails: {
-      paddingBottom: design.dialogGap,
-    },
-    heading: {
-      flexDirection: 'row',
-      alignItems: 'flex-start',
-      gap: design.captionGap,
-    },
-    sentence: {
+    body: {
       flex: 1,
       minWidth: 0,
+    },
+    head: {
+      minHeight: readHeadHeight(design),
+    },
+    pressed: {
+      opacity: PRESSED_OPACITY,
+    },
+    titleLine: {
+      flexDirection: 'row',
+      gap: design.dialogGap,
+    },
+    title: {
+      flex: 1,
+      minWidth: 0,
+      color: design.foreground,
+      fontSize: design.bodySize,
+      fontWeight: '600',
+      lineHeight: readTitleHeight(design),
+    },
+    change: {
+      gap: design.captionGap / 2,
+    },
+    sentence: {
+      color: design.mutedForeground,
       fontSize: design.labelSize,
+      lineHeight,
     },
     personName: {
       color: design.foreground,
-      fontSize: design.labelSize,
       fontWeight: '500',
     },
-    action: {
-      color: design.mutedForeground,
-      fontSize: design.labelSize,
-    },
-    timeLabel: {
-      fontVariant: ['tabular-nums'],
-      color: design.mutedForeground,
-      fontSize: design.labelSize,
-    },
-    message: {
+    note: {
       color: design.foreground,
-      fontSize: design.bodySize,
+      fontSize: design.labelSize,
+      lineHeight,
     },
-    fileLine: {
+    time: {
       flexDirection: 'row',
       alignItems: 'center',
       alignSelf: 'flex-start',
-      maxWidth: '100%',
-      gap: design.actionGap,
-      padding: design.actionGap,
-      borderWidth: hairline,
-      borderColor: design.border,
-      borderRadius: design.radiusMedium,
+      gap: design.captionGap,
+      height: lineHeight,
     },
-    fileName: {
-      flexShrink: 1,
-      color: design.foreground,
-      fontSize: design.labelSize,
+    timeLabel: {
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
+      fontVariant: ['tabular-nums'],
     },
-    unreadDot: {
-      marginTop: design.captionGap,
-      width: unreadDotSide,
-      height: unreadDotSide,
-      borderRadius: unreadDotRadius,
+    newDot: {
+      width: DOT_SIDE,
+      height: DOT_SIDE,
+      borderRadius: DOT_SIDE / 2,
       backgroundColor: design.primary,
+    },
+    window: {
+      overflow: 'hidden',
+    },
+    movingHistory: {
+      position: 'absolute',
+      top: 0,
+      start: 0,
+      end: 0,
+    },
+    // The first line of the words stands beside the middle of the face.
+    earlierChange: {
+      flexDirection: 'row',
+      gap: design.dialogGap,
+      minHeight: faceSide + design.dialogGap / 2,
+      paddingTop: design.dialogGap / 2 + (faceSide - lineHeight) / 2,
+    },
+    earlierLine: {
+      flex: 1,
+      minWidth: 0,
+    },
+    more: {
+      alignSelf: 'flex-start',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: design.captionGap,
+    },
+    moreLabel: {
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
+      fontWeight: '500',
+    },
+    newLabel: {
+      color: design.primaryInk,
+      fontSize: design.labelSize - 1,
+      fontWeight: '600',
     },
   })
 
   return looks
-}
-
-type Looks = ReturnType<typeof describeLooks>
-
-function pickFeedLook(layout: ActivityFeedLayout, looks: Looks): FeedLook {
-  switch (layout) {
-    case 'divided':
-      return looks.stacked
-
-    case 'connected':
-      return looks.stacked
-
-    case 'spaced':
-      return looks.spaced
-  }
-}
-
-function isActivityElement(
-  child: ReactNode,
-): child is ReactElement<ActivityFeedItemProps> {
-  return isValidElement(child)
 }
 
 prepareLooks(describeLooks)

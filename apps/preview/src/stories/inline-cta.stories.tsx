@@ -1,95 +1,87 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
 import { InlineCta } from 'touchmade/inline-cta'
 
 import copy from '@/copy/inline-cta.json'
+import { InlineCtaPreview } from '@/pages/inline-cta-preview'
 
-function ActionsStory() {
+// The app holds the answer, and counts what it is told.
+function TicketReminder() {
+  const [isReminded, setIsReminded] = useState(false)
+  const [undoCount, setUndoCount] = useState(0)
+
+  function addReminder() {
+    setIsReminded(true)
+  }
+
+  function removeReminder() {
+    setIsReminded(false)
+    setUndoCount(undoCount + 1)
+  }
+
+  return (
+    <View>
+      <InlineCta
+        actionLabel={copy.remindAction}
+        description={copy.remindDescription}
+        done={isReminded}
+        doneLabel={copy.remindDone}
+        icon="bell"
+        onAction={addReminder}
+        onUndo={removeReminder}
+        title={copy.remindTitle}
+      />
+      <Text>{`Taken back ${undoCount} times`}</Text>
+    </View>
+  )
+}
+
+function SaturdayOffer() {
+  const [isPutAway, setIsPutAway] = useState(false)
+
+  function putAway() {
+    setIsPutAway(true)
+  }
+
+  if (isPutAway) {
+    return <Text>Stays on Friday</Text>
+  }
+
   return (
     <InlineCta
-      layout="actions"
-      primaryLabel={copy.actionsPrimary}
-      secondaryLabel={copy.actionsSecondary}
-      description={copy.actionsSupporting}
-      title={copy.actionsTitle}
+      actionLabel={copy.moveAction}
+      doneLabel={copy.moveDone}
+      onClose={putAway}
+      title={copy.moveTitle}
     />
   )
 }
 
-function ImageStory() {
+function RightToLeftReminder() {
   return (
-    <InlineCta
-      imageLabel={copy.imageLabel}
-      layout="image"
-      primaryLabel={copy.imagePrimary}
-      description={copy.imageSupporting}
-      title={copy.imageTitle}
-    />
+    <DirectionProvider direction="rtl">
+      <InlineCta
+        actionLabel="תזכירו לי"
+        description="בשנה שעברה השורות הראשונות נגמרו תוך שעה"
+        doneLabel="נזכיר לך ביום שני ב-9:45"
+        icon="bell"
+        onUndo={forgetReminder}
+        title="הכרטיסים נפתחים ביום שני ב-10:00"
+        undoLabel="ביטול"
+      />
+    </DirectionProvider>
   )
 }
 
-function EmailStory() {
-  return (
-    <InlineCta
-      confirmation={copy.emailConfirmation}
-      fieldLabel={copy.emailLabel}
-      layout="email"
-      placeholder={copy.emailPlaceholder}
-      submitLabel={copy.emailSubmit}
-      description={copy.emailSupporting}
-      title={copy.emailTitle}
-    />
-  )
-}
-
-function ChangePlanStory() {
-  return (
-    <InlineCta
-      layout="changePlan"
-      planName={copy.changePlanName}
-      primaryLabel={copy.changePlanPrimary}
-      title={copy.changePlanTitle}
-    />
-  )
-}
-
-function UpgradeStory() {
-  return (
-    <InlineCta
-      layout="upgrade"
-      priceLine={copy.upgradePrice}
-      primaryLabel={copy.upgradePrimary}
-      title={copy.upgradeTitle}
-    />
-  )
-}
-
-function PaymentStory() {
-  return (
-    <InlineCta
-      cardLine={copy.paymentCard}
-      layout="payment"
-      primaryLabel={copy.paymentPrimary}
-      title={copy.paymentTitle}
-    />
-  )
-}
-
-function ReceiptStory() {
-  return (
-    <InlineCta
-      fileName={copy.receiptFile}
-      layout="receipt"
-      primaryLabel={copy.receiptPrimary}
-      title={copy.receiptTitle}
-    />
-  )
-}
+function forgetReminder() {}
 
 const meta = {
   title: 'Inline call to action',
-  component: ActionsStory,
-} satisfies Meta<typeof ActionsStory>
+  component: TicketReminder,
+} satisfies Meta<typeof TicketReminder>
 
 export default meta
 
@@ -97,46 +89,76 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-async function sendTheNote({ canvas, userEvent }: PlayStep) {
-  const field = canvas.getByRole('textbox', { name: copy.emailLabel })
-  const submit = canvas.getByRole('button', { name: copy.emailSubmit })
+async function askAndTakeBackWithKeys({ canvas, userEvent }: PlayStep) {
+  canvas.getByRole('button', { name: copy.remindAction }).focus()
+  await userEvent.keyboard('{Enter}')
 
-  await userEvent.type(field, copy.emailSample)
+  const undo = await canvas.findByRole('button', { name: 'Undo' })
 
-  await expect(field).toHaveValue(copy.emailSample)
+  await expect(undo).toHaveFocus()
 
-  await userEvent.click(submit)
+  await waitFor(async function seesOnlyTheReceipt() {
+    await expect(canvas.queryByText(copy.remindTitle)).toBeNull()
+  })
 
-  await waitFor(async function showConfirmation() {
-    const confirmation = canvas.getByText(copy.emailConfirmation)
+  await userEvent.keyboard('{Enter}')
+  await expect(canvas.getByText('Taken back 1 times')).toBeVisible()
 
-    await expect(confirmation).toBeVisible()
+  await waitFor(async function seesTheQuestionAgain() {
+    await expect(canvas.queryByRole('button', { name: 'Undo' })).toBeNull()
+    await expect(canvas.getByText(copy.remindTitle)).toBeVisible()
   })
 }
 
-export const Actions: Story = {}
+async function tryAgainAfterAFailure({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.moveAction }))
 
-export const Image: Story = {
-  render: ImageStory,
+  const tryAgain = await canvas.findByRole(
+    'button',
+    { name: 'Try again' },
+    LONG_WAIT,
+  )
+
+  await expect(canvas.getAllByText("That didn't work")[0]).toBeVisible()
+  await expect(canvas.queryByText(copy.moveDone)).toBeNull()
+
+  await userEvent.click(tryAgain)
+  await canvas.findAllByText(copy.moveDone, {}, LONG_WAIT)
 }
 
-export const Email: Story = {
-  render: EmailStory,
-  play: sendTheNote,
+async function nameTheGuestFirst({ canvas, userEvent }: PlayStep) {
+  const addGuest = canvas.getByRole('button', { name: copy.guestAction })
+
+  await expect(addGuest).toBeDisabled()
+
+  await userEvent.type(
+    canvas.getByRole('textbox', { name: copy.guestField }),
+    'Noa Levi',
+  )
+  await userEvent.click(addGuest)
+
+  await canvas.findAllByText('Noa Levi is on the guest list')
 }
 
-export const ChangePlan: Story = {
-  render: ChangePlanStory,
+async function putTheOfferAway({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Not now' }))
+  await canvas.findByText('Stays on Friday')
 }
 
-export const Upgrade: Story = {
-  render: UpgradeStory,
+const LONG_WAIT = { timeout: 4000 }
+
+export const AskAndTakeBack: Story = { play: askAndTakeBackWithKeys }
+
+export const FailsAndTriesAgain: Story = {
+  render: InlineCtaPreview,
+  play: tryAgainAfterAFailure,
 }
 
-export const Payment: Story = {
-  render: PaymentStory,
+export const NeedsANameFirst: Story = {
+  render: InlineCtaPreview,
+  play: nameTheGuestFirst,
 }
 
-export const Receipt: Story = {
-  render: ReceiptStory,
-}
+export const PutAway: Story = { render: SaturdayOffer, play: putTheOfferAway }
+
+export const RightToLeft: Story = { render: RightToLeftReminder }

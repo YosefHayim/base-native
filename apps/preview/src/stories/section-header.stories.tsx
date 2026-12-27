@@ -1,221 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
-import { design } from 'touchmade/design'
-import {
-  SectionHeader,
-  type SectionHeaderAction,
-  type SectionHeaderLayout,
-  type SectionHeaderSearch,
-  type SectionHeaderTab,
-} from 'touchmade/section-header'
 
 import copy from '@/copy/section-header.json'
-
-const pairActions: readonly SectionHeaderAction[] = [
-  {
-    id: 'export',
-    label: copy.secondary,
-    variant: 'secondary',
-  },
-  {
-    id: 'invite',
-    label: copy.primary,
-    variant: 'primary',
-  },
-]
-
-const rangeActions: readonly SectionHeaderAction[] = [
-  {
-    id: 'year',
-    label: copy.rangeYear,
-    variant: 'outline',
-  },
-  {
-    id: 'month',
-    label: copy.rangeMonth,
-    variant: 'outline',
-  },
-  {
-    id: 'week',
-    label: copy.rangeWeek,
-    variant: 'outline',
-  },
-]
-
-const noteActions: readonly SectionHeaderAction[] = [
-  {
-    id: 'note',
-    label: copy.labelAction,
-    variant: 'primary',
-  },
-]
-
-const emptyActions: readonly SectionHeaderAction[] = []
-
-const rosterTabs: readonly SectionHeaderTab[] = [
-  { id: 'everyone', label: copy.tabEveryone },
-  { id: 'cooks', label: copy.tabCooks },
-  { id: 'guests', label: copy.tabGuests },
-]
-
-const personSearch: SectionHeaderSearch = {
-  label: copy.searchLabel,
-  placeholder: copy.searchPlaceholder,
-}
-
-interface HeaderStoryFields {
-  actions: readonly SectionHeaderAction[]
-  layout: SectionHeaderLayout
-  requiredMark: string | null
-  search: SectionHeaderSearch | null
-  supporting: string
-  tabs: readonly SectionHeaderTab[] | null
-  title: string
-}
-
-function showHeader(fields: HeaderStoryFields) {
-  return (
-    <SectionHeader
-      actions={fields.actions}
-      layout={fields.layout}
-      requiredMark={fields.requiredMark}
-      search={fields.search}
-      description={fields.supporting}
-      tabs={fields.tabs}
-      title={fields.title}
-    />
-  )
-}
-
-function showConfirmation(hasOpenedInvite: boolean) {
-  const isStillClosed = hasOpenedInvite == false
-
-  if (isStillClosed) {
-    return null
-  }
-
-  return <Text style={looks.confirmation}>{copy.confirmation}</Text>
-}
-
-function SectionHeaderButtons() {
-  const [hasOpenedInvite, setHasOpenedInvite] = useState(false)
-
-  function markInviteOpened() {
-    setHasOpenedInvite(true)
-  }
-
-  const inviteActions: readonly SectionHeaderAction[] = [
-    {
-      id: 'export',
-      label: copy.secondary,
-      variant: 'secondary',
-    },
-    {
-      id: 'invite',
-      label: copy.primary,
-      onPress: markInviteOpened,
-      variant: 'primary',
-    },
-  ]
-
-  const header = showHeader({
-    actions: inviteActions,
-    layout: 'buttons',
-    requiredMark: null,
-    search: null,
-    supporting: copy.supporting,
-    tabs: null,
-    title: copy.sectionTitle,
-  })
-
-  const confirmationLine = showConfirmation(hasOpenedInvite)
-
-  return (
-    <View style={looks.buttonsStory}>
-      {header}
-      {confirmationLine}
-    </View>
-  )
-}
-
-function showSectionHeaderSearch() {
-  return showHeader({
-    actions: emptyActions,
-    layout: 'search',
-    requiredMark: null,
-    search: personSearch,
-    supporting: copy.supporting,
-    tabs: null,
-    title: copy.sectionTitle,
-  })
-}
-
-function SectionHeaderButtonGroup() {
-  return showHeader({
-    actions: rangeActions,
-    layout: 'buttonGroup',
-    requiredMark: null,
-    search: null,
-    supporting: copy.supporting,
-    tabs: null,
-    title: copy.sectionTitle,
-  })
-}
-
-function SectionHeaderButtonsTabs() {
-  return showHeader({
-    actions: pairActions,
-    layout: 'buttonsTabs',
-    requiredMark: null,
-    search: null,
-    supporting: copy.supporting,
-    tabs: rosterTabs,
-    title: copy.sectionTitle,
-  })
-}
-
-function SectionHeaderSearchTabs() {
-  return showHeader({
-    actions: emptyActions,
-    layout: 'searchTabs',
-    requiredMark: null,
-    search: personSearch,
-    supporting: copy.supporting,
-    tabs: rosterTabs,
-    title: copy.sectionTitle,
-  })
-}
-
-function SectionHeaderButtonGroupTabs() {
-  return showHeader({
-    actions: rangeActions,
-    layout: 'buttonGroupTabs',
-    requiredMark: null,
-    search: null,
-    supporting: copy.supporting,
-    tabs: rosterTabs,
-    title: copy.sectionTitle,
-  })
-}
-
-function SectionHeaderLabel() {
-  return showHeader({
-    actions: noteActions,
-    layout: 'label',
-    requiredMark: copy.requiredMark,
-    search: null,
-    supporting: copy.labelDescription,
-    tabs: null,
-    title: copy.labelTitle,
-  })
-}
+import { SectionHeaderShowcase } from '@/pages/section-header-showcase'
 
 const meta = {
   title: 'Section header',
-  component: SectionHeaderButtons,
-} satisfies Meta<typeof SectionHeaderButtons>
+  component: SectionHeaderShowcase,
+} satisfies Meta<typeof SectionHeaderShowcase>
 
 export default meta
 
@@ -223,56 +16,67 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-async function pressInvite({ canvas, userEvent }: PlayStep) {
-  const inviteButton = canvas.getByRole('button', { name: copy.primary })
+// Finding a bread, and coming back to the whole list where the search began.
+async function findBreadAndReturn({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.searchHint }))
 
-  await userEvent.click(inviteButton)
+  const field = canvas.getByRole('searchbox', { name: copy.searchHint })
+  await expect(field).toHaveFocus()
 
-  async function showConfirmationLine() {
-    const confirmationLine = canvas.getByText(copy.confirmation)
+  await userEvent.type(field, 'rye')
+  await expect(canvas.getAllByText('3 of 8').length).toBeGreaterThan(0)
+  await expect(canvas.queryByText('Milk bread')).toBeNull()
+  await expect(canvas.getByRole('heading', { name: 'Breads' })).toBeVisible()
 
-    await expect(confirmationLine).toBeVisible()
-  }
+  await userEvent.keyboard('{Escape}')
+  await expect(canvas.getByText('Milk bread')).toBeInTheDocument()
+  await expect(canvas.queryByRole('searchbox')).toBeNull()
 
-  await waitFor(showConfirmationLine)
+  await waitFor(function lensHasFocus() {
+    expect(canvas.getByRole('button', { name: copy.searchHint })).toHaveFocus()
+  })
 }
 
-export const Buttons: Story = {
-  play: pressInvite,
+async function leaveEmptySearch({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.searchHint }))
+  await waitFor(function fieldIsThere() {
+    expect(canvas.getByRole('searchbox')).toBeVisible()
+  })
+
+  await userEvent.click(canvas.getByText('Dark rye'))
+  await waitFor(function searchIsGone() {
+    expect(canvas.queryByRole('searchbox')).toBeNull()
+  })
 }
 
-export const Search: Story = {
-  render: showSectionHeaderSearch,
+async function addOne({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.add }))
+  await expect(canvas.getByText(copy.newBread.name)).toBeInTheDocument()
 }
 
-export const ButtonGroup: Story = {
-  render: SectionHeaderButtonGroup,
+function OnNarrowPhone() {
+  return (
+    <View style={looks.narrowPhone}>
+      <SectionHeaderShowcase />
+    </View>
+  )
 }
 
-export const ButtonsTabs: Story = {
-  render: SectionHeaderButtonsTabs,
+export const FindingBread: Story = {
+  play: findBreadAndReturn,
 }
 
-export const SearchTabs: Story = {
-  render: SectionHeaderSearchTabs,
+export const LeavingEmptySearch: Story = {
+  play: leaveEmptySearch,
 }
 
-export const ButtonGroupTabs: Story = {
-  render: SectionHeaderButtonGroupTabs,
-}
-
-export const Label: Story = {
-  render: SectionHeaderLabel,
+export const AddingOnNarrowPhone: Story = {
+  render: OnNarrowPhone,
+  play: addOne,
 }
 
 const looks = StyleSheet.create({
-  buttonsStory: {
-    alignSelf: 'stretch',
-    gap: design.captionGap,
-    width: '100%',
-  },
-  confirmation: {
-    color: design.foreground,
-    fontSize: design.labelSize,
+  narrowPhone: {
+    width: 288,
   },
 })

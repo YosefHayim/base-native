@@ -1,24 +1,46 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
-import { Separator } from 'touchmade/separator'
+import { JumpSeparator } from 'touchmade/separator'
+
+import copy from '@/copy/separator.json'
+
+const [thisMonth] = copy.months
 
 export function SeparatorSample() {
   return (
-    <View style={looks.plate}>
-      <Text style={looks.words}>Project notes</Text>
-      <Separator entrance="none" />
-      <Text style={looks.words}>Updated today</Text>
+    <View style={looks.list}>
+      <JumpSeparator
+        onValueChange={stay}
+        places={copy.months}
+        value={thisMonth?.id ?? ''}
+      />
+
+      {thisMonth?.rows.slice(0, 2).map(function showExpense(expense) {
+        return (
+          <View key={expense.label} style={looks.row}>
+            <Text style={looks.words}>{expense.label}</Text>
+            <Text style={looks.words}>{expense.detail}</Text>
+          </View>
+        )
+      })}
     </View>
   )
 }
 
+function stay() {}
+
 const looks = StyleSheet.create({
-  plate: {
+  list: {
     alignSelf: 'stretch',
-    gap: design.dialogGap,
+    paddingHorizontal: 8,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 8,
   },
   words: {
-    color: design.foreground,
+    color: design.mutedForeground,
     fontSize: design.labelSize,
   },
 })

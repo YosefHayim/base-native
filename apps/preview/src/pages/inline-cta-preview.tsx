@@ -1,101 +1,63 @@
-import { InlineCta, type InlineCtaProps } from 'touchmade/inline-cta'
+import { useRef, useState } from 'react'
+import { InlineCta } from 'touchmade/inline-cta'
+import { TextField } from 'touchmade/text-field'
 import copy from '@/copy/inline-cta.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-interface InlineCtaSample {
-  api: string
-  cta: InlineCtaProps
-  name: string
+// Milliseconds. As long as a phone needs to save two tickets.
+const SAVING_TIME = 1400
+
+function GuestPrompt() {
+  const [guestName, setGuestName] = useState('')
+
+  function forgetGuest() {
+    setGuestName('')
+  }
+
+  return (
+    <InlineCta
+      actionLabel={copy.guestAction}
+      description={copy.guestDescription}
+      disabled={guestName.trim() == ''}
+      doneLabel={copy.guestDone.replace('{name}', guestName.trim())}
+      entrance="none"
+      icon="person-add"
+      onUndo={forgetGuest}
+      title={copy.guestTitle}
+    >
+      <TextField
+        label={copy.guestField}
+        onChangeText={setGuestName}
+        placeholder={copy.guestPlaceholder}
+        value={guestName}
+      />
+    </InlineCta>
+  )
 }
 
-const INLINE_CTA_SAMPLES: readonly InlineCtaSample[] = [
-  {
-    api: copy.actionsApi,
-    cta: {
-      layout: 'actions',
-      primaryLabel: copy.actionsPrimary,
-      secondaryLabel: copy.actionsSecondary,
-      description: copy.actionsSupporting,
-      title: copy.actionsTitle,
-    },
-    name: copy.actionsCase,
-  },
-  {
-    api: copy.imageApi,
-    cta: {
-      imageLabel: copy.imageLabel,
-      layout: 'image',
-      primaryLabel: copy.imagePrimary,
-      description: copy.imageSupporting,
-      title: copy.imageTitle,
-    },
-    name: copy.imageCase,
-  },
-  {
-    api: copy.emailApi,
-    cta: {
-      confirmation: copy.emailConfirmation,
-      fieldLabel: copy.emailLabel,
-      layout: 'email',
-      placeholder: copy.emailPlaceholder,
-      submitLabel: copy.emailSubmit,
-      description: copy.emailSupporting,
-      title: copy.emailTitle,
-    },
-    name: copy.emailCase,
-  },
-  {
-    api: copy.changePlanApi,
-    cta: {
-      layout: 'changePlan',
-      planName: copy.changePlanName,
-      primaryLabel: copy.changePlanPrimary,
-      title: copy.changePlanTitle,
-    },
-    name: copy.changePlanCase,
-  },
-  {
-    api: copy.upgradeApi,
-    cta: {
-      layout: 'upgrade',
-      priceLine: copy.upgradePrice,
-      primaryLabel: copy.upgradePrimary,
-      title: copy.upgradeTitle,
-    },
-    name: copy.upgradeCase,
-  },
-  {
-    api: copy.paymentApi,
-    cta: {
-      cardLine: copy.paymentCard,
-      layout: 'payment',
-      primaryLabel: copy.paymentPrimary,
-      title: copy.paymentTitle,
-    },
-    name: copy.paymentCase,
-  },
-  {
-    api: copy.receiptApi,
-    cta: {
-      fileName: copy.receiptFile,
-      layout: 'receipt',
-      primaryLabel: copy.receiptPrimary,
-      title: copy.receiptTitle,
-    },
-    name: copy.receiptCase,
-  },
-]
+function MovePrompt() {
+  const tries = useRef(0)
 
-function showInlineCtaSample(sample: InlineCtaSample) {
+  async function moveEvening() {
+    await waitForSaving()
+    tries.current += 1
+
+    if (tries.current == 1) {
+      throw new Error('The first try of this example fails on purpose')
+    }
+  }
+
   return (
-    <SampleCase
-      key={sample.cta.layout}
-      api={sample.api}
-      name={sample.name}
-      span="full"
-    >
-      <InlineCta {...sample.cta} entrance="none" />
-    </SampleCase>
+    <InlineCta
+      actionLabel={copy.moveAction}
+      description={copy.moveDescription}
+      doneLabel={copy.moveDone}
+      entrance="none"
+      icon="calendar"
+      onAction={moveEvening}
+      onClose={keepFriday}
+      title={copy.moveTitle}
+    />
   )
 }
 
@@ -103,8 +65,47 @@ export function InlineCtaPreview() {
   return (
     <SampleBoard>
       <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
-        {INLINE_CTA_SAMPLES.map(showInlineCtaSample)}
+        <SampleCase api={copy.guestApi} name={copy.guestName} span="full">
+          <GuestPrompt />
+        </SampleCase>
+
+        <SampleCase api={copy.saveApi} name={copy.saveName} span="full">
+          <InlineCta
+            actionLabel={copy.saveAction}
+            description={copy.saveDescription}
+            doneLabel={copy.saveDone}
+            entrance="none"
+            onAction={waitForSaving}
+            onUndo={removeTickets}
+            title={copy.saveTitle}
+          />
+        </SampleCase>
+
+        <SampleCase api={copy.moveApi} name={copy.moveName} span="half">
+          <MovePrompt />
+        </SampleCase>
+
+        <SampleCase api={copy.answeredApi} name={copy.answeredName} span="half">
+          <InlineCta
+            actionLabel={copy.answeredAction}
+            defaultDone={true}
+            doneLabel={copy.answeredDone}
+            entrance="none"
+            title={copy.answeredTitle}
+          />
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
+
+function waitForSaving() {
+  return new Promise<void>(function finishLater(finish) {
+    setTimeout(finish, SAVING_TIME)
+  })
+}
+
+// The page has nothing to take back or to remember.
+function removeTickets() {}
+
+function keepFriday() {}

@@ -1,12 +1,23 @@
-import type { ReactElement, ReactNode } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewInstance,
+  type ViewStyle,
+} from 'react-native'
+import { CheckMark } from './check-mark'
 import type { Design } from './design'
-import { prepareLooks, useLooks } from './design-provider'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { FloatingPanel } from './floating-panel'
+import { ChevronDownMark } from './marks'
+import { describePanelLooks } from './panel-looks'
+import { PanelRow } from './panel-row'
+import { Text } from './text'
 
 export type SeparatorOrientation = 'horizontal' | 'vertical'
-
-export type ContentDividerVariant = 'singleLine' | 'dualLine' | 'backgroundFill'
 
 interface SeparatorProps {
   orientation?: SeparatorOrientation
@@ -15,21 +26,7 @@ interface SeparatorProps {
   entrance?: EntrancePreset
 }
 
-interface ContentDividerProps {
-  children: ReactNode
-  variant: ContentDividerVariant
-  style?: StyleProp<ViewStyle>
-}
-
-interface DividerRuleProps {
-  style: StyleProp<ViewStyle>
-}
-
 type SeparatorLook = Looks['horizontal'] | Looks['vertical']
-
-function DividerRule({ style }: DividerRuleProps) {
-  return <View accessibilityRole="none" accessible={false} style={style} />
-}
 
 export function Separator({
   orientation = 'horizontal',
@@ -57,38 +54,163 @@ export function Separator({
   )
 }
 
-export function ContentDivider({
-  children,
-  variant,
+export interface JumpPlace {
+  id: string
+  label: string
+  // At the end of the line, such as how much follows until the next one.
+  detail?: string
+}
+
+interface JumpSeparatorProps {
+  // Every part of the list, in order.
+  places: readonly JumpPlace[]
+  // The part that starts under this line.
+  value: string
+  onValueChange: (id: string) => void
+  style?: StyleProp<ViewStyle>
+}
+
+// The line above one part of a long list. Its name opens all the others, so the
+// line that stays at the top of the screen is also the way through the list.
+export function JumpSeparator({
+  places,
+  value,
+  onValueChange,
   style,
-}: ContentDividerProps): ReactElement {
+}: JumpSeparatorProps) {
   const looks = useLooks(describeLooks)
+  const { rows } = useLooks(describePanelLooks)
+  const design = useDesign()
+  const nameRef = useRef<ViewInstance>(null)
+  const [isOpen, setIsOpen] = useState(false)
+  const chosenId = useRef<string | null>(null)
 
-  switch (variant) {
-    case 'singleLine':
-      return (
-        <View style={[looks.singleLine, style]}>
-          <DividerRule style={looks.sideRule} />
-          {children}
-          <DividerRule style={looks.sideRule} />
-        </View>
-      )
+  const tellChoice = useEffectEvent(function tellChoice() {
+    if (chosenId.current != null) {
+      onValueChange(chosenId.current)
+      chosenId.current = null
+    }
+  })
 
-    case 'dualLine':
-      return (
-        <View style={[looks.dualLine, style]}>
-          <DividerRule style={looks.horizontal} />
-          <View style={looks.centeredChild}>{children}</View>
-          <DividerRule style={looks.horizontal} />
-        </View>
-      )
+  // The closed panel gives the focus back to this line first. A browser would
+  // otherwise stop the list on its way.
+  useEffect(
+    function jumpOnceClosed() {
+      if (isOpen == false) {
+        tellChoice()
+      }
+    },
+    [isOpen],
+  )
 
-    case 'backgroundFill':
-      return <View style={[looks.backgroundFill, style]}>{children}</View>
+  const thisPlace = places.find(function startsHere(place) {
+    return place.id == value
+  })
+
+  function open() {
+    setIsOpen(true)
   }
+
+  function close() {
+    setIsOpen(false)
+  }
+
+  if (thisPlace == null) {
+    return null
+  }
+
+  return (
+    <View style={[looks.jumpLine, style]}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: isOpen }}
+        aria-expanded={isOpen}
+        aria-haspopup="listbox"
+        onPress={open}
+        ref={nameRef}
+        style={looks.jumpName}
+      >
+        {function showName({ pressed }) {
+          return (
+            <View
+              style={[looks.name, (pressed || isOpen) && looks.namePressed]}
+            >
+              <Text numberOfLines={1} style={looks.nameWords}>
+                {thisPlace.label}
+              </Text>
+              <ChevronDownMark color={design.mutedForeground} size={14} />
+            </View>
+          )
+        }}
+      </Pressable>
+
+      <View style={looks.jumpRule} />
+
+      {thisPlace.detail != null && (
+        <Text style={looks.detail}>{thisPlace.detail}</Text>
+      )}
+
+      <FloatingPanel
+        anchorRef={nameRef}
+        canShrink
+        isOpen={isOpen}
+        keys="menu"
+        label={thisPlace.label}
+        leastWidth={LEAST_LIST_WIDTH}
+        mostWidth={MOST_LIST_WIDTH}
+        onClose={close}
+        role="listbox"
+        scrolls
+        style={rows}
+      >
+        {places.map(function showPlace(place) {
+          return (
+            <PlaceRow
+              isHere={place.id == value}
+              key={place.id}
+              onPress={function jump() {
+                close()
+                chosenId.current = place.id
+              }}
+              place={place}
+            />
+          )
+        })}
+      </FloatingPanel>
+    </View>
+  )
+}
+
+interface PlaceRowProps {
+  place: JumpPlace
+  isHere: boolean
+  onPress: () => void
+}
+
+function PlaceRow({ place, isHere, onPress }: PlaceRowProps) {
+  const looks = useLooks(describeLooks)
+  const panel = useLooks(describePanelLooks)
+
+  return (
+    <PanelRow
+      isChosen={isHere}
+      onPress={onPress}
+      role="option"
+      style={looks.place}
+    >
+      <View style={panel.markSlot}>{isHere && <CheckMark />}</View>
+      <Text style={[panel.words, isHere && panel.wordsChosen, looks.placeName]}>
+        {place.label}
+      </Text>
+      {place.detail != null && <Text style={looks.detail}>{place.detail}</Text>}
+    </PanelRow>
+  )
 }
 
 const separatorThickness = 1
+const JUMP_LINE_HEIGHT = 44
+const LEAST_LIST_WIDTH = 220
+const MOST_LIST_WIDTH = 320
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -102,33 +224,56 @@ function describeLooks(design: Design) {
       height: design.controlHeight,
       backgroundColor: design.border,
     },
-    sideRule: {
+    // Filled, because the list passes under it while it stays at the top.
+    jumpLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'stretch',
+      gap: design.actionGap,
+      backgroundColor: design.background,
+    },
+    jumpName: {
+      flexShrink: 1,
+      minHeight: JUMP_LINE_HEIGHT,
+      justifyContent: 'center',
+      // The words stand at the edge of the list, and the plate reaches out.
+      marginStart: -design.actionGap,
+      marginEnd: -design.actionGap / 2,
+    },
+    name: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 2,
+      minHeight: design.controlHeightSmall,
+      paddingHorizontal: design.actionGap,
+      borderRadius: design.radiusMedium,
+      borderCurve: 'continuous',
+    },
+    namePressed: {
+      backgroundColor: design.secondary,
+    },
+    nameWords: {
+      flexShrink: 1,
+      color: design.foreground,
+      fontSize: design.labelSize,
+      fontWeight: '600',
+    },
+    jumpRule: {
       flex: 1,
+      minWidth: 16,
       height: separatorThickness,
       backgroundColor: design.border,
     },
-    singleLine: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      width: '100%',
-      gap: design.actionGap,
+    detail: {
+      color: design.mutedForeground,
+      fontSize: 13,
+      fontVariant: ['tabular-nums'],
     },
-    dualLine: {
-      width: '100%',
-      gap: design.actionGap,
+    place: {
+      minHeight: JUMP_LINE_HEIGHT,
     },
-    centeredChild: {
-      alignItems: 'center',
-      width: '100%',
-    },
-    backgroundFill: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      width: '100%',
-      minHeight: design.controlHeight,
-      paddingHorizontal: design.buttonPaddingHorizontal,
-      borderRadius: design.radiusMedium,
-      backgroundColor: design.secondary,
+    placeName: {
+      flex: 1,
     },
   })
 

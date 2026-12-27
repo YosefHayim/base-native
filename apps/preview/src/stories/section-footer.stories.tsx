@@ -1,158 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
-import { Button } from 'touchmade/button'
-import { design } from 'touchmade/design'
-import { SectionFooter } from 'touchmade/section-footer'
 
 import copy from '@/copy/section-footer.json'
-
-interface FooterButton {
-  id: string
-  label: string
-  onPress: (() => void) | null
-  variant: 'primary' | 'secondary'
-}
-
-interface ActionsFooterProps {
-  card: boolean
-}
-
-interface GroupedFooterProps {
-  card: boolean
-}
-
-interface SavedNoteProps {
-  note: string | null
-}
-
-const leadingButtons: readonly FooterButton[] = [
-  {
-    id: 'earlier',
-    label: copy.earlier,
-    onPress: null,
-    variant: 'secondary',
-  },
-  {
-    id: 'review',
-    label: copy.review,
-    onPress: null,
-    variant: 'secondary',
-  },
-]
-
-const trailingButtons: readonly FooterButton[] = [
-  {
-    id: 'leave',
-    label: copy.leave,
-    onPress: null,
-    variant: 'secondary',
-  },
-  {
-    id: 'keep',
-    label: copy.keep,
-    onPress: null,
-    variant: 'primary',
-  },
-]
-
-function showFooterButton(button: FooterButton) {
-  const onPress = button.onPress
-  const isPressMissing = onPress == null
-
-  if (isPressMissing) {
-    return (
-      <Button key={button.id} label={button.label} variant={button.variant} />
-    )
-  }
-
-  return (
-    <Button
-      key={button.id}
-      label={button.label}
-      onPress={onPress}
-      variant={button.variant}
-    />
-  )
-}
-
-function SavedNote({ note }: SavedNoteProps) {
-  const isNoteMissing = note == null
-
-  if (isNoteMissing) {
-    return null
-  }
-
-  return <Text style={looks.note}>{note}</Text>
-}
-
-function ActionsFooter({ card }: ActionsFooterProps) {
-  const [keptNote, setKeptNote] = useState<string | null>(null)
-
-  function handleKeepPress() {
-    setKeptNote(copy.keptNote)
-  }
-
-  const actionButtons: readonly FooterButton[] = [
-    {
-      id: 'leave',
-      label: copy.leave,
-      onPress: null,
-      variant: 'secondary',
-    },
-    {
-      id: 'keep',
-      label: copy.keep,
-      onPress: handleKeepPress,
-      variant: 'primary',
-    },
-  ]
-
-  return (
-    <View style={looks.frame}>
-      <SectionFooter.Root card={card}>
-        <SavedNote note={keptNote} />
-
-        <SectionFooter.Actions>
-          {actionButtons.map(showFooterButton)}
-        </SectionFooter.Actions>
-      </SectionFooter.Root>
-    </View>
-  )
-}
-
-function GroupedFooter({ card }: GroupedFooterProps) {
-  return (
-    <View style={looks.frame}>
-      <SectionFooter.Root card={card}>
-        <View style={looks.leading}>
-          {leadingButtons.map(showFooterButton)}
-        </View>
-
-        <SectionFooter.Actions>
-          {trailingButtons.map(showFooterButton)}
-        </SectionFooter.Actions>
-      </SectionFooter.Root>
-    </View>
-  )
-}
-
-function PageGroupedFooter() {
-  return <GroupedFooter card={false} />
-}
-
-function CardGroupedFooter() {
-  return <GroupedFooter card={true} />
-}
+import { SectionFooterPreview } from '@/pages/section-footer-preview'
+import { SectionFooterShowcase } from '@/pages/section-footer-showcase'
 
 const meta = {
   title: 'Section footer',
-  component: ActionsFooter,
-  args: {
-    card: false,
-  },
-} satisfies Meta<typeof ActionsFooter>
+  component: SectionFooterShowcase,
+} satisfies Meta<typeof SectionFooterShowcase>
 
 export default meta
 
@@ -160,52 +16,78 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-async function keepTheSection({ canvas, userEvent }: PlayStep) {
-  const keepButton = canvas.getByRole('button', { name: copy.keep })
-  const missingNote = canvas.queryByText(copy.keptNote)
+async function bakeMoreOfBoth({ canvas, userEvent }: PlayStep) {
+  for (const moreButton of canvas.getAllByRole('button', {
+    name: 'Increase',
+  })) {
+    await userEvent.click(moreButton)
+  }
+}
 
-  await expect(missingNote).toBeNull()
+async function undoOneOfTwo(step: PlayStep) {
+  const { canvas, userEvent } = step
 
-  await userEvent.click(keepButton)
+  await expect(canvas.queryByRole('button', { name: 'Save' })).toBeNull()
+  await bakeMoreOfBoth(step)
 
-  async function showKeptNote() {
-    const keptLine = canvas.getByText(copy.keptNote)
+  const summary = await canvas.findByRole('button', { name: /2 changes/ })
+  await userEvent.click(summary)
+  await userEvent.click(
+    await canvas.findByRole('button', { name: `Undo ${copy.rye}` }),
+  )
 
-    await expect(keptLine).toBeVisible()
+  await waitFor(function onlyOneIsLeft() {
+    expect(canvas.queryByRole('button', { name: /2 changes/ })).toBeNull()
+  })
+  await expect(canvas.getByRole('button', { name: 'Save' })).toBeVisible()
+}
+
+async function saveTheBake(step: PlayStep) {
+  const { canvas, userEvent } = step
+
+  await bakeMoreOfBoth(step)
+  await userEvent.click(await canvas.findByRole('button', { name: 'Save' }))
+  await expect(
+    await canvas.findByText(copy.savedNow, {}, { timeout: 6000 }),
+  ).toBeVisible()
+}
+
+async function saveAgainAfterProblem({ canvas, userEvent }: PlayStep) {
+  const saveButtons = canvas.getAllByRole('button', { name: 'Save' })
+  const lastSaveButton = saveButtons[saveButtons.length - 1]
+
+  if (lastSaveButton == null) {
+    throw new Error('Every example starts with a change to save')
   }
 
-  await waitFor(showKeptNote)
+  await userEvent.click(lastSaveButton)
+
+  const againButton = await canvas.findByRole(
+    'button',
+    { name: 'Try again' },
+    { timeout: 4000 },
+  )
+
+  await expect(canvas.getAllByText(copy.failedMessage)[0]).toBeVisible()
+  await userEvent.click(againButton)
+
+  await waitFor(
+    function everythingIsSaved() {
+      expect(canvas.getByRole('button', { name: copy.bringBack })).toBeVisible()
+    },
+    { timeout: 4000 },
+  )
 }
 
-export const Actions: Story = {
-  play: keepTheSection,
+export const UndoingOneOfTwo: Story = {
+  play: undoOneOfTwo,
 }
 
-export const ButtonGroup: Story = {
-  render: PageGroupedFooter,
+export const Saving: Story = {
+  play: saveTheBake,
 }
 
-export const Card: Story = {
-  args: {
-    card: true,
-  },
+export const TryingAgain: Story = {
+  render: SectionFooterPreview,
+  play: saveAgainAfterProblem,
 }
-
-export const CardButtonGroup: Story = {
-  render: CardGroupedFooter,
-}
-
-const looks = StyleSheet.create({
-  frame: {
-    width: design.dialogMaxWidth,
-  },
-  leading: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: design.actionGap,
-  },
-  note: {
-    color: design.mutedForeground,
-    fontSize: design.labelSize,
-  },
-})

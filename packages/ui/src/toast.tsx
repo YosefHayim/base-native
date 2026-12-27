@@ -1000,10 +1000,10 @@ function pickToastTitleLook(variant: ToastVariant, looks: Looks) {
     case 'loading':
       return null
 
-    case 'gray':
+    case 'quiet':
       return looks.mutedTitle
 
-    case 'brand':
+    case 'accent':
     case 'success':
       return looks.brandTitle
 
@@ -1021,10 +1021,10 @@ function pickToastIcon(variant: ToastVariant, design: Design): ReactNode {
     case 'info':
       return <InfoMark color={design.foreground} />
 
-    case 'gray':
+    case 'quiet':
       return <InfoMark color={design.mutedForeground} />
 
-    case 'brand':
+    case 'accent':
       return <InfoMark color={design.primaryInk} />
 
     case 'success':

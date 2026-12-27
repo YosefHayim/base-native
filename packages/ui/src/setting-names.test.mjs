@@ -102,7 +102,7 @@ function listSettings() {
   })
 }
 
-// FilterBar is an object of components, such as FilterBar.Period.
+// An export can be an object of components, such as Card.Title.
 function listComponents(exported, checker, source) {
   const exportedType = checker.getTypeOfSymbolAtLocation(exported, source)
 

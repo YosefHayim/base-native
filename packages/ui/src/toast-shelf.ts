@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 
 export type ToastVariant =
   | 'default'
-  | 'gray'
-  | 'brand'
+  | 'quiet'
+  | 'accent'
   | 'info'
   | 'success'
   | 'warning'

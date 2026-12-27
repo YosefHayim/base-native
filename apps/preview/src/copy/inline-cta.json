@@ -1,154 +1,128 @@
 {
   "title": "Inline call to action",
-  "description": "A short prompt in the page, with the next step beside the words.",
-  "actionsTitle": "Notes stay with the work",
-  "actionsSupporting": "Teammates read the update where the task already lives.",
-  "actionsSecondary": "Not now",
-  "actionsPrimary": "Read the note",
-  "imageTitle": "The week on one board",
-  "imageSupporting": "See what moved and what is still waiting.",
-  "imageLabel": "Week board",
-  "imagePrimary": "Open the board",
-  "emailTitle": "A weekly note by email",
-  "emailSupporting": "One short letter when the workspace changes.",
-  "emailLabel": "Email address",
-  "emailPlaceholder": "you@studio.test",
-  "emailSubmit": "Send the note",
-  "emailSample": "ada@studio.test",
-  "emailConfirmation": "The note is on its way.",
-  "changePlanTitle": "This workspace plan",
-  "changePlanName": "Studio plan",
-  "changePlanPrimary": "Review plans",
-  "upgradeTitle": "Room for a larger team",
-  "upgradePrice": "$24 a month",
-  "upgradePrimary": "Move up",
-  "paymentTitle": "How you pay",
-  "paymentCard": "Card ending in 1881",
-  "paymentPrimary": "Replace card",
-  "receiptTitle": "March receipt",
-  "receiptFile": "March-2026-receipt.pdf",
-  "receiptPrimary": "Download",
-  "casesTitle": "Cases",
-  "casesNote": "layout is actions, image, email, changePlan, upgrade, payment, or receipt.",
-  "actionsCase": "Actions",
-  "actionsApi": "layout=\"actions\"",
-  "imageCase": "Image",
-  "imageApi": "layout=\"image\"",
-  "emailCase": "Email",
-  "emailApi": "layout=\"email\"",
-  "changePlanCase": "Change plan",
-  "changePlanApi": "layout=\"changePlan\"",
-  "upgradeCase": "Upgrade",
-  "upgradeApi": "layout=\"upgrade\"",
-  "paymentCase": "Payment",
-  "paymentApi": "layout=\"payment\"",
-  "receiptCase": "Receipt",
-  "receiptApi": "layout=\"receipt\"",
+  "description": "One question in the page, with one answer. After the press the button becomes the sign of a single line that says what happened, and the rest of the room goes back to the page.",
+  "showcaseEvening": "An evening with four cellos",
+  "showcasePlace": "Harbour Hall, Friday 14 May 2027",
+  "showcaseLine": "Bach, Popper and two new pieces, played without a break.",
+  "remindTitle": "Tickets open on Monday",
+  "remindDescription": "At 10:00. Last year the first rows were gone in an hour.",
+  "remindAction": "Remind me",
+  "remindDone": "Reminder set for 9:45",
+  "casesTitle": "Around the press",
+  "casesNote": "Every one can be pressed. The first two can be taken back.",
+  "guestName": "Asks for something first",
+  "guestApi": "children, disabled",
+  "guestTitle": "Who comes with you?",
+  "guestDescription": "The name goes on the guest list, so you can arrive one by one.",
+  "guestField": "Name of your guest",
+  "guestPlaceholder": "First and last name",
+  "guestAction": "Add guest",
+  "guestDone": "{name} is on the guest list",
+  "saveName": "Waits for the app",
+  "saveApi": "onAction returns a promise",
+  "saveTitle": "Take your tickets with you",
+  "saveDescription": "They open at the door, even without a signal.",
+  "saveAction": "Save 2 tickets",
+  "saveDone": "Both tickets are on this phone",
+  "moveName": "Says when it failed",
+  "moveApi": "the promise fails once",
+  "moveTitle": "There is room on Saturday",
+  "moveDescription": "Same seats, same price.",
+  "moveAction": "Move to Saturday",
+  "moveDone": "You're coming on Saturday 15 May",
+  "answeredName": "Answered before",
+  "answeredApi": "defaultDone",
+  "answeredTitle": "Get the programme by post",
+  "answeredAction": "Send it to me",
+  "answeredDone": "The programme comes by post",
   "installCommand": "npx touchmade add inline-cta",
   "manualImport": "import { InlineCta } from 'touchmade/inline-cta'",
-  "codeSample": "import { InlineCta } from 'touchmade/inline-cta'\n\nexport function InlineCtaSample() {\n  return (\n    <InlineCta\n      layout=\"actions\"\n      title=\"Title\"\n      description=\"Label\"\n      secondaryLabel=\"Label\"\n      primaryLabel=\"Label\"\n    />\n  )\n}",
+  "codeSample": "import { InlineCta } from 'touchmade/inline-cta'\n\ninterface TicketReminderProps {\n  addReminder: () => Promise<void>\n  removeReminder: () => void\n}\n\nexport function TicketReminder({\n  addReminder,\n  removeReminder,\n}: TicketReminderProps) {\n  return (\n    <InlineCta\n      icon=\"bell\"\n      title=\"Tickets open on Monday\"\n      description=\"At 10:00. Last year the first rows were gone in an hour.\"\n      actionLabel=\"Remind me\"\n      onAction={addReminder}\n      doneLabel=\"Reminder set for 9:45\"\n      onUndo={removeReminder}\n    />\n  )\n}",
   "api": [
-    {
-      "name": "layout",
-      "kind": "actions | image | email | changePlan | upgrade | payment | receipt",
-      "notes": "Picks which of the seven arrangements shows. Required."
-    },
     {
       "name": "title",
       "kind": "string",
-      "notes": "Heading of the box. Required."
+      "notes": "The question, or the reason to press. Required."
     },
     {
       "name": "description",
       "kind": "string",
-      "notes": "Text under the heading. Actions, image and email layouts. Required."
+      "notes": "A quiet line under the title."
     },
     {
-      "name": "secondaryLabel",
+      "name": "icon",
+      "kind": "IconName",
+      "notes": "A small sign before the words."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the prompt needs first, such as a text field. It stands under the words."
+    },
+    {
+      "name": "actionLabel",
       "kind": "string",
-      "notes": "Words on the second button. Actions layout. Required."
+      "notes": "Words on the button. Required."
     },
     {
-      "name": "primaryLabel",
+      "name": "onAction",
+      "kind": "() => void | Promise<void>",
+      "notes": "Called on the press. With a promise the button waits for it, and if it fails, the prompt says so and offers another try."
+    },
+    {
+      "name": "doneLabel",
       "kind": "string",
-      "notes": "Words on the main button. Every layout but email. Required."
+      "notes": "The one line that is left after the press. Required."
     },
     {
-      "name": "onPrimaryPress",
+      "name": "onUndo",
       "kind": "() => void",
-      "notes": "Called when the primary button is pressed. Every layout but email."
+      "notes": "With this the line has an Undo button that brings the question back."
     },
     {
-      "name": "onSecondaryPress",
+      "name": "onClose",
       "kind": "() => void",
-      "notes": "Called when the secondary button is pressed. Actions layout."
+      "notes": "With this there is a Not now button. Called when the prompt has closed its room."
     },
     {
-      "name": "onSubmit",
-      "kind": "(address: string) => void",
-      "notes": "Called when a typed address is sent. Email layout."
+      "name": "done",
+      "kind": "boolean",
+      "notes": "Set when the app holds the answer. Change it in onAction and onUndo."
+    },
+    {
+      "name": "defaultDone",
+      "kind": "boolean",
+      "notes": "Default false. Starts with the line, for somebody who answered before."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. The button waits, for example until a name is typed."
+    },
+    {
+      "name": "failedLabel",
+      "kind": "string",
+      "notes": "Stands in for the description after a failed try. Default That didn't work."
+    },
+    {
+      "name": "undoLabel",
+      "kind": "string",
+      "notes": "Default Undo."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string",
+      "notes": "Default Not now."
     },
     {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the outer card."
+      "notes": "Extra layout on the outside of the prompt."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
       "notes": "Default: the design, or else rise. Plays when it mounts."
-    },
-    {
-      "name": "imageLabel",
-      "kind": "string",
-      "notes": "Words in the picture placeholder. Image layout. Required."
-    },
-    {
-      "name": "fieldLabel",
-      "kind": "string",
-      "notes": "Name of the email field. Email layout. Required."
-    },
-    {
-      "name": "placeholder",
-      "kind": "string",
-      "notes": "Faint hint in the empty field. Email layout. Required."
-    },
-    {
-      "name": "submitLabel",
-      "kind": "string",
-      "notes": "Words on the send button. Email layout. Required."
-    },
-    {
-      "name": "confirmation",
-      "kind": "string",
-      "notes": "Message shown after sending. Email layout. Required."
-    },
-    {
-      "name": "planName",
-      "kind": "string",
-      "notes": "Name of the plan shown. Change plan layout. Required."
-    },
-    {
-      "name": "priceLine",
-      "kind": "string",
-      "notes": "Price text shown. Upgrade layout. Required."
-    },
-    {
-      "name": "cardLine",
-      "kind": "string",
-      "notes": "Payment card details shown. Payment layout. Required."
-    },
-    {
-      "name": "fileName",
-      "kind": "string",
-      "notes": "File name shown. Receipt layout. Required."
     }
-  ],
-  "showcaseTitle": "The harvest box",
-  "showcaseSupporting": "One email each Friday with what is in this week’s box.",
-  "showcaseField": "Email",
-  "showcasePlaceholder": "you@example.com",
-  "showcaseSubmit": "Subscribe",
-  "showcaseConfirmation": "You are on the list. First email on 4 June 2027.",
-  "showcaseAgain": "Start over"
+  ]
 }
