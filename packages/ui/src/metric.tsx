@@ -1,7 +1,6 @@
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
@@ -19,6 +18,7 @@ import { FeaturedIcon } from './featured-icon'
 import { ArrowDownMark, ArrowUpMark } from './marks'
 import { type MetricChartType, MetricDrawing } from './metric-drawing'
 import { MovingNumber, type NumberEffect } from './moving-number'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -164,9 +164,9 @@ export function Metric({
   chartType = 'line',
   mark,
   menu,
-  numberEffect = 'none',
+  numberEffect,
   style,
-  entrance = 'rise',
+  entrance,
 }: MetricProps) {
   const looks = useLooks(describeLooks)
   const shownMark = showMark(mark, looks)

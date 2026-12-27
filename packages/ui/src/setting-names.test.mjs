@@ -36,6 +36,8 @@ const wrappersAndIcons = [
   'ContextMenuSub',
   'Icon',
   'IllustrationIcon',
+  'Text',
+  'TextInput',
 ]
 
 const wrapperAndIconEndings = ['Mark', 'Portal', 'Provider']

@@ -1,9 +1,21 @@
+import type { EntrancePreset } from 'base-native/entrance'
+import type { NumberEffect } from 'base-native/moving-number'
 import {
   type ColorMode,
   type Corners,
   createTheme,
   type Density,
+  type MotionSpeed,
+  type Shadows,
+  type ThemeChoices,
+  type ThemeMotion,
 } from 'base-native/theme'
+
+import type { EditorLanguage } from './languages'
+
+// Two fonts that every computer has, so the page has nothing to load.
+export type EditorFont = 'phone' | 'Georgia' | 'Courier New'
+export type EditorVibration = 'off' | 'on'
 
 export interface ThemeSettings {
   // Without a brand the kit is black on light and white on dark.
@@ -11,6 +23,13 @@ export interface ThemeSettings {
   corners: Corners
   density: Density
   colorMode: ColorMode
+  font: EditorFont
+  shadows: Shadows
+  entrance: EntrancePreset
+  numbers: NumberEffect
+  speed: MotionSpeed
+  language: EditorLanguage
+  vibration: EditorVibration
 }
 
 export const defaultSettings: ThemeSettings = {
@@ -18,6 +37,13 @@ export const defaultSettings: ThemeSettings = {
   corners: 'soft',
   density: 'regular',
   colorMode: 'system',
+  font: 'phone',
+  shadows: 'soft',
+  entrance: 'rise',
+  numbers: 'none',
+  speed: 'normal',
+  language: 'english',
+  vibration: 'off',
 }
 
 export const cornersChoices: readonly Corners[] = ['square', 'soft', 'round']
@@ -31,26 +57,91 @@ export const colorModeChoices: readonly ColorMode[] = [
   'dark',
   'system',
 ]
+export const fontChoices: readonly EditorFont[] = [
+  'phone',
+  'Georgia',
+  'Courier New',
+]
+export const shadowsChoices: readonly Shadows[] = ['none', 'soft', 'deep']
+export const numbersChoices: readonly NumberEffect[] = [
+  'none',
+  'roll',
+  'slide',
+  'flip',
+  'fade',
+  'bounce',
+  'count',
+]
+export const speedChoices: readonly MotionSpeed[] = [
+  'calm',
+  'normal',
+  'quick',
+  'off',
+]
+export const languageChoices: readonly EditorLanguage[] = [
+  'english',
+  'german',
+  'french',
+]
+export const vibrationChoices: readonly EditorVibration[] = ['off', 'on']
 
-export function createThemeFromSettings({
-  brand,
-  corners,
-  density,
-}: Omit<ThemeSettings, 'colorMode'>) {
-  if (brand == null) {
-    return createTheme({ corners, density })
+// What a reader has to write in createTheme: only what isn't the default.
+export function pickThemeChoices(settings: ThemeSettings): ThemeChoices {
+  const { brand, corners, density, font, shadows } = settings
+  const motion = pickMotionChoices(settings)
+  const choices: ThemeChoices = {}
+
+  if (brand != null) {
+    choices.brand = brand
   }
 
-  return createTheme({ brand, corners, density })
+  if (corners != defaultSettings.corners) {
+    choices.corners = corners
+  }
+
+  if (density != defaultSettings.density) {
+    choices.density = density
+  }
+
+  if (font != 'phone') {
+    choices.font = font
+  }
+
+  if (shadows != defaultSettings.shadows) {
+    choices.shadows = shadows
+  }
+
+  if (Object.keys(motion).length > 0) {
+    choices.motion = motion
+  }
+
+  return choices
+}
+
+function pickMotionChoices({ entrance, numbers, speed }: ThemeSettings) {
+  const choices: Partial<ThemeMotion> = {}
+
+  if (entrance != defaultSettings.entrance) {
+    choices.entrance = entrance
+  }
+
+  if (numbers != defaultSettings.numbers) {
+    choices.numbers = numbers
+  }
+
+  if (speed != defaultSettings.speed) {
+    choices.speed = speed
+  }
+
+  return choices
+}
+
+export function createThemeFromSettings(settings: ThemeSettings) {
+  return createTheme(pickThemeChoices(settings))
 }
 
 export function isDefaultTheme(settings: ThemeSettings) {
-  return (
-    settings.brand == defaultSettings.brand &&
-    settings.corners == defaultSettings.corners &&
-    settings.density == defaultSettings.density &&
-    settings.colorMode == defaultSettings.colorMode
-  )
+  return JSON.stringify(settings) == JSON.stringify(defaultSettings)
 }
 
 interface AdjustedBrand {

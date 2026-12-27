@@ -1,6 +1,7 @@
-import type { ColorMode, Corners, Density } from 'base-native/theme'
+import { entrancePresets } from 'base-native/entrance'
 
 import copy from '@/copy/theme-editor.json'
+import { EntranceTiles } from '@/docs/entrance-tiles'
 
 import { BrandChoice } from './brand-choice'
 import { ChoiceTiles } from './choice-tiles'
@@ -9,8 +10,15 @@ import {
   colorModeChoices,
   cornersChoices,
   densityChoices,
+  fontChoices,
+  languageChoices,
+  numbersChoices,
+  shadowsChoices,
+  speedChoices,
   type ThemeSettings,
+  vibrationChoices,
 } from './settings'
+import { type NamedChoice, WordChoice } from './word-choice'
 
 export type SettingName = keyof ThemeSettings
 
@@ -30,20 +38,8 @@ export function SettingChoice({
   settings,
   onSettingsChange,
 }: SettingChoiceProps) {
-  function handleBrandChoose(brand: string | null) {
-    onSettingsChange({ ...settings, brand })
-  }
-
-  function handleCornersChoose(corners: Corners) {
-    onSettingsChange({ ...settings, corners })
-  }
-
-  function handleDensityChoose(density: Density) {
-    onSettingsChange({ ...settings, density })
-  }
-
-  function handleColorModeChoose(colorMode: ColorMode) {
-    onSettingsChange({ ...settings, colorMode })
+  function change(changedSetting: Partial<ThemeSettings>) {
+    onSettingsChange({ ...settings, ...changedSetting })
   }
 
   switch (settingName) {
@@ -52,7 +48,9 @@ export function SettingChoice({
         <BrandChoice
           brand={settings.brand}
           isShort={isShort}
-          onChoose={handleBrandChoose}
+          onChoose={function chooseBrand(brand) {
+            change({ brand })
+          }}
         />
       )
 
@@ -62,7 +60,9 @@ export function SettingChoice({
           choices={cornersTiles}
           chosenId={settings.corners}
           title={copy.cornersTitle}
-          onChoose={handleCornersChoose}
+          onChoose={function chooseCorners(corners) {
+            change({ corners })
+          }}
         />
       )
 
@@ -72,7 +72,9 @@ export function SettingChoice({
           choices={densityTiles}
           chosenId={settings.density}
           title={copy.densityTitle}
-          onChoose={handleDensityChoose}
+          onChoose={function chooseDensity(density) {
+            change({ density })
+          }}
         />
       )
 
@@ -82,7 +84,113 @@ export function SettingChoice({
           choices={colorModeTiles}
           chosenId={settings.colorMode}
           title={copy.colorModeTitle}
-          onChoose={handleColorModeChoose}
+          onChoose={function chooseColorMode(colorMode) {
+            change({ colorMode })
+          }}
+        />
+      )
+
+    case 'font':
+      return (
+        <WordChoice
+          choices={fontWords}
+          chosenId={settings.font}
+          isShort={isShort}
+          title={copy.fontTitle}
+          onChoose={function chooseFont(font) {
+            change({ font })
+          }}
+        />
+      )
+
+    case 'shadows':
+      return (
+        <WordChoice
+          choices={nameChoices(shadowsChoices, copy.shadows)}
+          chosenId={settings.shadows}
+          isShort={isShort}
+          title={copy.shadowsTitle}
+          onChoose={function chooseShadows(shadows) {
+            change({ shadows })
+          }}
+        />
+      )
+
+    case 'entrance':
+      if (isShort) {
+        return (
+          <WordChoice
+            choices={entranceWords}
+            chosenId={settings.entrance}
+            isShort={isShort}
+            title={copy.entranceTitle}
+            onChoose={function chooseEntrance(entrance) {
+              change({ entrance })
+            }}
+          />
+        )
+      }
+
+      return (
+        <EntranceTiles
+          chosenPreset={settings.entrance}
+          label={copy.entranceTitle}
+          size="sm"
+          onPress={function chooseEntrance(entrance) {
+            change({ entrance })
+          }}
+        />
+      )
+
+    case 'numbers':
+      return (
+        <WordChoice
+          choices={nameChoices(numbersChoices, copy.numbers)}
+          chosenId={settings.numbers}
+          isShort={isShort}
+          title={copy.numbersTitle}
+          onChoose={function chooseNumbers(numbers) {
+            change({ numbers })
+          }}
+        />
+      )
+
+    case 'speed':
+      return (
+        <WordChoice
+          choices={nameChoices(speedChoices, copy.speeds)}
+          chosenId={settings.speed}
+          isShort={isShort}
+          title={copy.speedTitle}
+          onChoose={function chooseSpeed(speed) {
+            change({ speed })
+          }}
+        />
+      )
+
+    case 'language':
+      return (
+        <WordChoice
+          choices={nameChoices(languageChoices, copy.languages)}
+          chosenId={settings.language}
+          isShort={isShort}
+          title={copy.languageTitle}
+          onChoose={function chooseLanguage(language) {
+            change({ language })
+          }}
+        />
+      )
+
+    case 'vibration':
+      return (
+        <WordChoice
+          choices={nameChoices(vibrationChoices, copy.vibrations)}
+          chosenId={settings.vibration}
+          isShort={isShort}
+          title={copy.vibrationTitle}
+          onChoose={function chooseVibration(vibration) {
+            change({ vibration })
+          }}
         />
       )
   }
@@ -93,6 +201,13 @@ export const settingTitles: readonly { name: SettingName; title: string }[] = [
   { name: 'corners', title: copy.cornersTitle },
   { name: 'density', title: copy.densityTitle },
   { name: 'colorMode', title: copy.colorModeTitle },
+  { name: 'font', title: copy.fontTitle },
+  { name: 'shadows', title: copy.shadowsTitle },
+  { name: 'entrance', title: copy.entranceTitle },
+  { name: 'numbers', title: copy.numbersTitle },
+  { name: 'speed', title: copy.speedTitle },
+  { name: 'language', title: copy.languageTitle },
+  { name: 'vibration', title: copy.vibrationTitle },
 ]
 
 const cornersTiles = cornersChoices.map(function createTile(corners) {
@@ -118,3 +233,25 @@ const colorModeTiles = colorModeChoices.map(function createTile(colorMode) {
     glyph: <ColorModeGlyph colorMode={colorMode} />,
   }
 })
+
+// Each name is written in its own font.
+const fontWords = fontChoices.map(function createWord(font) {
+  if (font == 'phone') {
+    return { id: font, name: copy.phoneFont }
+  }
+
+  return { id: font, name: font, look: { fontFamily: font } }
+})
+
+const entranceWords = entrancePresets.map(function createWord(entrance) {
+  return { id: entrance, name: entrance }
+})
+
+function nameChoices<Id extends string>(
+  ids: readonly Id[],
+  names: Record<Id, string>,
+): readonly NamedChoice<Id>[] {
+  return ids.map(function nameChoice(id) {
+    return { id, name: names[id] }
+  })
+}

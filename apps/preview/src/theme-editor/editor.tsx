@@ -14,8 +14,9 @@ import { SettingsPanel } from './settings-panel'
 import { StickyBox } from './sticky-box'
 import { TextTabs } from './text-tabs'
 import { ThemedBoard } from './themed-board'
+import { ThemedWall } from './themed-wall'
 
-type EditorView = 'controls' | 'code'
+type EditorView = 'controls' | 'wall' | 'code'
 
 const narrowestWindowWithSidePanel = 1180
 
@@ -64,11 +65,19 @@ export function ThemeEditor({ settings, onSettingsChange }: SettingsControl) {
           <ThemedBoard settings={settings} />
         </View>
 
+        {shownView == 'wall' && <ThemedWall settings={settings} />}
+
         {shownView == 'code' && (
           <View style={looks.code}>
             <Text style={looks.line}>{copy.codeLine}</Text>
             <CodeBox sample={writeThemeCode(settings)} />
-            <Text style={looks.line}>{copy.staticLine}</Text>
+            {listCodeNotes(settings).map(function showNote(note) {
+              return (
+                <Text key={note} style={looks.line}>
+                  {note}
+                </Text>
+              )
+            })}
           </View>
         )}
       </View>
@@ -78,8 +87,27 @@ export function ThemeEditor({ settings, onSettingsChange }: SettingsControl) {
 
 const editorViews: readonly { name: EditorView; title: string }[] = [
   { name: 'controls', title: copy.controlsTab },
+  { name: 'wall', title: copy.wallTab },
   { name: 'code', title: copy.codeTab },
 ]
+
+function listCodeNotes({ font, language, vibration }: ThemeSettings) {
+  const notes: string[] = []
+
+  if (font != 'phone') {
+    notes.push(copy.fontLine)
+  }
+
+  if (language != 'english') {
+    notes.push(copy.languageLine)
+  }
+
+  if (vibration == 'on') {
+    notes.push(copy.vibrationLine)
+  }
+
+  return [...notes, copy.staticLine]
+}
 
 function writeAdjustedLine(settings: ThemeSettings) {
   const adjustedBrand = findAdjustedBrand(settings)

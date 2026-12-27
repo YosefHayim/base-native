@@ -1,7 +1,7 @@
 import type { Theme } from 'base-native/theme'
 import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { ScrollView, StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/theme-editor.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -24,11 +24,17 @@ export function SettingsDock({ settings, onSettingsChange }: SettingsControl) {
   return (
     <View aria-label={copy.settings} role="group" style={looks.dock}>
       <View style={looks.top}>
-        <TextTabs
-          chosenName={openSetting}
-          tabs={settingTitles}
-          onChoose={setOpenSetting}
-        />
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={looks.tabs}
+        >
+          <TextTabs
+            chosenName={openSetting}
+            tabs={settingTitles}
+            onChoose={setOpenSetting}
+          />
+        </ScrollView>
         <ResetButton settings={settings} onSettingsChange={onSettingsChange} />
       </View>
 
@@ -61,6 +67,10 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
+      gap: 8,
+    },
+    tabs: {
+      flex: 1,
     },
     choice: {
       minHeight: 68,

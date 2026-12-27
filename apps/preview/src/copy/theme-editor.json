@@ -1,6 +1,6 @@
 {
   "title": "Theme",
-  "description": "Set your color, corners and spacing, and see them on real controls. The address of this page keeps your theme, so you can send it.",
+  "description": "Set how your whole app looks, moves, speaks and feels, and see it on real controls. The address of this page keeps your settings, so you can send them.",
   "settings": "Theme settings",
   "reset": "Reset",
   "colorTitle": "Color",
@@ -12,12 +12,30 @@
   "cornersTitle": "Corners",
   "densityTitle": "Density",
   "colorModeTitle": "Mode",
+  "fontTitle": "Font",
+  "phoneFont": "Phone",
+  "shadowsTitle": "Shadows",
+  "entranceTitle": "Entrance",
+  "numbersTitle": "Numbers",
+  "speedTitle": "Speed",
+  "languageTitle": "Language",
+  "vibrationTitle": "Vibration",
   "controlsTab": "Controls",
+  "wallTab": "Front page",
   "codeTab": "Code",
   "board": "Controls in your theme",
+  "wall": "The front page in your theme",
+  "tryOut": "Every setting at once",
+  "paidToday": "Paid today",
+  "takePayment": "Take $85",
+  "reminders": "Remind students",
+  "felt": "A phone would vibrate now: {feeling}, {count}×",
   "adjustedInLight": "In light, buttons use {color} so they stay visible.",
   "adjustedInDark": "In dark, buttons use {color} so they stay visible.",
-  "codeLine": "Wrap your app once. Every control inside follows.",
+  "codeLine": "Wrap your app once. Every control inside follows. A setting on one control wins over these, and less motion on the phone wins over everything.",
+  "fontLine": "Load the font first, with expo-font. If it has a file for each weight, write font: { regular, medium, semibold, bold } with the four names.",
+  "languageLine": "Your editor lists the words the controls bring themselves. A word you leave out stays English.",
+  "vibrationLine": "Install it with npx expo install expo-haptics. On an iPhone nothing is felt in Low Power Mode.",
   "staticLine": "Are your web pages built ahead of time? Also call prepareTheme(theme) from base-native/theme-provider, right after createTheme.",
   "corners": {
     "square": "Square",
@@ -33,6 +51,35 @@
     "system": "Device",
     "light": "Light",
     "dark": "Dark"
+  },
+  "shadows": {
+    "none": "None",
+    "soft": "Soft",
+    "deep": "Deep"
+  },
+  "numbers": {
+    "none": "None",
+    "roll": "Roll",
+    "slide": "Slide",
+    "flip": "Flip",
+    "fade": "Fade",
+    "bounce": "Bounce",
+    "count": "Count"
+  },
+  "speeds": {
+    "calm": "Calm",
+    "normal": "Normal",
+    "quick": "Quick",
+    "off": "Off"
+  },
+  "languages": {
+    "english": "English",
+    "german": "Deutsch",
+    "french": "Français"
+  },
+  "vibrations": {
+    "off": "Off",
+    "on": "On"
   },
   "brands": [
     { "name": "Slate", "color": "#475569" },

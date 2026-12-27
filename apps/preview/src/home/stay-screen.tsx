@@ -72,6 +72,7 @@ export function StayScreen({ stay, onStayChange }: StayScreenProps) {
         captionLayout="dropdown"
         entrance="none"
         mode="range"
+        style={looks.calendar}
         value={stay.dates}
         onValueChange={handleDatesChange}
       />
@@ -133,6 +134,10 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     backgroundColor: theme.background,
     boxShadow: docsColors.sheetShadow,
+  },
+  // In a roomy theme it is wider than the space between the paddings.
+  calendar: {
+    alignSelf: 'center',
   },
   heading: {
     flexDirection: 'row',

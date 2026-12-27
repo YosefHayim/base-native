@@ -6,14 +6,14 @@ import {
   I18nManager,
   Platform,
   type StyleProp,
-  View,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
 import { sharedDirection } from './shared-direction'
-import { useReducedMotion } from './use-reduced-motion'
+import { useTheme } from './theme-provider'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export const entrancePresets = [
   'none',
@@ -41,12 +41,8 @@ type MovingPreset = Exclude<EntrancePreset, 'none'>
 interface EntranceProps {
   children: ReactNode
   pointerEvents?: ViewProps['pointerEvents']
-  preset?: EntrancePreset
+  preset?: EntrancePreset | undefined
   style?: StyleProp<ViewStyle>
-}
-
-interface MovingEntranceProps extends EntranceProps {
-  preset: MovingPreset
 }
 
 // One amount for every stop of the movement. The last one is the rest.
@@ -77,62 +73,55 @@ interface MovementMoment {
   isRightToLeft: boolean
 }
 
+// Without a preset of its own it is the entrance of the theme.
 export function Entrance({
-  children,
-  pointerEvents,
-  preset = 'rise',
-  style,
-}: EntranceProps) {
-  if (preset == 'none') {
-    return (
-      <View pointerEvents={pointerEvents} style={style}>
-        {children}
-      </View>
-    )
-  }
-
-  return (
-    <MovingEntrance pointerEvents={pointerEvents} preset={preset} style={style}>
-      {children}
-    </MovingEntrance>
-  )
-}
-
-function MovingEntrance({
   children,
   pointerEvents,
   preset,
   style,
-}: MovingEntranceProps) {
+}: EntranceProps) {
+  const { motion } = useTheme()
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isRightToLeft = useIsRightToLeft()
-  const [hasLanded, setHasLanded] = useState(false)
+  const shownPreset = preset ?? motion.entrance
+  const [hasLanded, setHasLanded] = useState(shownPreset == 'none')
   const [progress] = useState(function createProgress() {
     return new Animated.Value(0)
   })
 
-  const movement = pickMovement(preset, isMotionReduced)
+  const movement = pickMovement(shownPreset, isMotionReduced)
+  let { milliseconds } = movement
+
+  // The fade that is left with less motion keeps its time.
+  if (isMotionReduced == false) {
+    milliseconds *= timeScale
+  }
 
   useEffect(
     function playEntrance() {
-      const motion = Animated.timing(progress, {
+      if (hasLanded) {
+        return
+      }
+
+      const entering = Animated.timing(progress, {
         toValue: 1,
-        duration: movement.milliseconds,
+        duration: milliseconds,
         easing: movement.easing,
         useNativeDriver: canUseNativeDriver(),
       })
 
-      motion.start(function rememberLanding({ finished }) {
+      entering.start(function rememberLanding({ finished }) {
         if (finished) {
           setHasLanded(true)
         }
       })
 
       return function stopEntrance() {
-        motion.stop()
+        entering.stop()
       }
     },
-    [movement, progress],
+    [hasLanded, milliseconds, movement, progress],
   )
 
   // A transform that stays behind blurs text, so the landed one has none.
@@ -258,11 +247,12 @@ const movements: Readonly<Record<MovingPreset, Movement>> = {
   },
 }
 
+// None has landed before it starts, so its movement is never seen.
 export function pickMovement(
-  preset: MovingPreset,
+  preset: EntrancePreset,
   isMotionReduced: boolean,
 ): Movement {
-  if (isMotionReduced) {
+  if (isMotionReduced || preset == 'none') {
     return movements.fade
   }
 

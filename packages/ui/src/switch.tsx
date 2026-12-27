@@ -9,8 +9,13 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
+import { useTimeScale } from './use-reduced-motion'
 
 export type SwitchSize = 'md' | 'sm'
 
@@ -29,11 +34,12 @@ export function Switch({
   disabled: isDisabled = false,
   size = 'md',
   style,
-  entrance = 'rise',
+  entrance,
 }: SwitchProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
+  const vibrate = useVibration()
   const [onProgress] = useState(function createOnProgress() {
     return new Animated.Value(readOnProgress(isOn))
   })
@@ -50,6 +56,7 @@ export function Switch({
       return
     }
 
+    vibrate('tick')
     onCheckedChange(isOn == false)
   }
 
@@ -65,13 +72,13 @@ export function Switch({
     function slideThumb() {
       const slide = Animated.timing(onProgress, {
         toValue: readOnProgress(isOn),
-        duration: pickMotionMilliseconds(isMotionReduced, SLIDE_MILLISECONDS),
+        duration: SLIDE_MILLISECONDS * timeScale,
         useNativeDriver: true,
       })
 
       slide.start()
     },
-    [isMotionReduced, isOn, onProgress],
+    [isOn, onProgress, timeScale],
   )
 
   return (

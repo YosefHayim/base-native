@@ -3,12 +3,12 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type ViewStyle,
 } from 'react-native'
 
 import { readJoinedLook, sharedButtonJoint } from './button-joint'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -39,7 +39,7 @@ export function Button({
   size = 'md',
   disabled: isDisabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: ButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

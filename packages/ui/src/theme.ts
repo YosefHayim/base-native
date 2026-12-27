@@ -1,6 +1,8 @@
 import { Platform } from 'react-native'
 
 import { pickBrandColors } from './brand-colors'
+import type { EntrancePreset } from './entrance'
+import type { NumberEffect } from './moving-number-piece'
 
 interface ThemeColors {
   background: string
@@ -239,9 +241,6 @@ const fixedSizes = {
   switchInset: 2,
   focusRingWidth: 3,
   disabledOpacity: 0.5,
-  panelShadow: '0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08)',
-  dialogShadow: '0 24px 64px rgba(0, 0, 0, 0.2)',
-  sheetShadow: '0 0 48px rgba(0, 0, 0, 0.16)',
   // A picture is viewed on black in both themes, so these do not follow the theme.
   viewerBackground: '#000000',
   viewerInk: '#fafafa',
@@ -249,24 +248,81 @@ const fixedSizes = {
   viewerControlPressed: '#3f3f46',
 }
 
-export type Theme = ThemeColors &
-  typeof squareCorners &
-  typeof compactSizes &
-  typeof fixedSizes
+// Written so that it can stand next to another shadow. The word none can't.
+const NO_SHADOW = '0 0 0 rgba(0, 0, 0, 0)'
+
+const noShadows = {
+  panelShadow: NO_SHADOW,
+  dialogShadow: NO_SHADOW,
+  sheetShadow: NO_SHADOW,
+}
+
+const softShadows: typeof noShadows = {
+  panelShadow: '0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08)',
+  dialogShadow: '0 24px 64px rgba(0, 0, 0, 0.2)',
+  sheetShadow: '0 0 48px rgba(0, 0, 0, 0.16)',
+}
+
+const deepShadows: typeof noShadows = {
+  panelShadow:
+    '0 20px 48px rgba(0, 0, 0, 0.26), 0 4px 12px rgba(0, 0, 0, 0.16)',
+  dialogShadow: '0 32px 80px rgba(0, 0, 0, 0.4)',
+  sheetShadow: '0 0 72px rgba(0, 0, 0, 0.34)',
+}
 
 export type ColorMode = 'light' | 'dark' | 'system'
 export type Corners = 'square' | 'soft' | 'round'
 export type Density = 'compact' | 'regular' | 'roomy'
+export type Shadows = 'none' | 'soft' | 'deep'
+export type MotionSpeed = 'calm' | 'normal' | 'quick' | 'off'
 
-interface ThemeChoices {
+export interface ThemeMotion {
+  entrance: EntrancePreset
+  numbers: NumberEffect
+  speed: MotionSpeed
+}
+
+// One name for every weight, or a name per weight for a font that has a file for
+// each, as on Android before variable fonts.
+export type ThemeFont = string | FontPerWeight
+
+export interface FontPerWeight {
+  regular: string
+  medium: string
+  semibold: string
+  bold: string
+}
+
+const usualMotion: ThemeMotion = {
+  entrance: 'rise',
+  numbers: 'none',
+  speed: 'normal',
+}
+
+export type Theme = ThemeColors &
+  typeof squareCorners &
+  typeof compactSizes &
+  typeof noShadows &
+  typeof fixedSizes & {
+    // Null is the font of the phone.
+    font: ThemeFont | null
+    motion: ThemeMotion
+  }
+
+export interface ThemeChoices {
   brand?: string
   corners?: Corners
   density?: Density
+  font?: ThemeFont
+  shadows?: Shadows
+  motion?: Partial<ThemeMotion>
   light?: Partial<ThemeColors>
   dark?: Partial<ThemeColors>
 }
 
 export interface AppTheme {
+  // What the app wrote. A theme inside this one takes over the rest from it.
+  choices: ThemeChoices
   light: Theme
   dark: Theme
   // What the outermost provider shows. On the web its colors are names that the
@@ -275,40 +331,102 @@ export interface AppTheme {
   page: Theme
 }
 
-export function createTheme({
-  brand,
-  corners = 'soft',
-  density = 'regular',
-  light,
-  dark,
-}: ThemeChoices = {}): AppTheme {
-  const sizes = {
+export function createTheme(choices: ThemeChoices = {}): AppTheme {
+  const {
+    brand,
+    corners = 'soft',
+    density = 'regular',
+    font = null,
+    shadows = 'soft',
+    motion = {},
+    light,
+    dark,
+  } = choices
+
+  const settings = {
     ...pickCorners(corners),
     ...pickSizes(density),
+    ...pickShadows(shadows),
     ...fixedSizes,
+    font,
+    motion: {
+      entrance: motion.entrance ?? usualMotion.entrance,
+      numbers: motion.numbers ?? usualMotion.numbers,
+      speed: motion.speed ?? usualMotion.speed,
+    },
   }
 
   const lightTheme = {
     ...lightColors,
     ...readBrandColors(brand, { ...lightColors, ...light }),
     ...light,
-    ...sizes,
+    ...settings,
   }
 
   const darkTheme = {
     ...darkColors,
     ...readBrandColors(brand, { ...darkColors, ...dark }),
     ...dark,
-    ...sizes,
+    ...settings,
   }
 
   if (Platform.OS == 'web') {
-    const page = { ...nameWebColors(), ...sizes }
+    const page = { ...nameWebColors(), ...settings }
 
-    return { light: lightTheme, dark: darkTheme, page }
+    return { choices, light: lightTheme, dark: darkTheme, page }
   }
 
-  return { light: lightTheme, dark: darkTheme, page: lightTheme }
+  return { choices, light: lightTheme, dark: darkTheme, page: lightTheme }
+}
+
+const joinedThemes = new WeakMap<AppTheme, WeakMap<AppTheme, AppTheme>>()
+
+// A theme inside another one: what it doesn't say itself, the outer one says.
+// The joined theme is kept, because the styles of the controls belong to it.
+export function joinThemes(outerTheme: AppTheme, innerTheme: AppTheme) {
+  if (Object.keys(outerTheme.choices).length == 0) {
+    return innerTheme
+  }
+
+  let themesInside = joinedThemes.get(outerTheme)
+
+  if (themesInside == null) {
+    themesInside = new WeakMap()
+    joinedThemes.set(outerTheme, themesInside)
+  }
+
+  const keptTheme = themesInside.get(innerTheme)
+
+  if (keptTheme != null) {
+    return keptTheme
+  }
+
+  const joinedChoices = joinChoices(outerTheme.choices, innerTheme.choices)
+  const joinedTheme = createTheme(joinedChoices)
+
+  themesInside.set(innerTheme, joinedTheme)
+
+  return joinedTheme
+}
+
+function joinChoices(outer: ThemeChoices, inner: ThemeChoices): ThemeChoices {
+  const motion = { ...outer.motion, ...inner.motion }
+
+  // Another brand starts with its own colors, or a button color of the outer
+  // theme would cover it.
+  if (inner.brand != null) {
+    const { light, dark, ...outerRest } = outer
+
+    return { ...outerRest, ...inner, motion }
+  }
+
+  return {
+    ...outer,
+    ...inner,
+    motion,
+    light: { ...outer.light, ...inner.light },
+    dark: { ...outer.dark, ...inner.dark },
+  }
 }
 
 function readBrandColors(brand: string | undefined, colors: ThemeColors) {
@@ -346,6 +464,19 @@ function pickSizes(density: Density) {
 
     case 'roomy':
       return roomySizes
+  }
+}
+
+function pickShadows(shadows: Shadows) {
+  switch (shadows) {
+    case 'none':
+      return noShadows
+
+    case 'soft':
+      return softShadows
+
+    case 'deep':
+      return deepShadows
   }
 }
 

@@ -1,5 +1,5 @@
 import { type ComponentRef, type Ref, useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, View } from 'react-native'
 
 import {
   type CalendarLimits,
@@ -18,8 +18,9 @@ import {
   ChevronRightMark,
   ChevronUpMark,
 } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { prepareLooks, useLanguage, useLooks, useTheme } from './theme-provider'
 
 export type CalendarCaptionLayout = 'label' | 'dropdown'
 export type CalendarButtonVariant = 'ghost' | 'default'
@@ -104,7 +105,8 @@ function CalendarTitle({
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const [isHovered, setIsHovered] = useState(false)
-  const title = writePageTitle(page)
+  const { locale } = useLanguage()
+  const title = writePageTitle(page, locale)
   const isDropdown = captionLayout == 'dropdown'
 
   function markHovered() {

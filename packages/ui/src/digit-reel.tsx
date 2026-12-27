@@ -4,13 +4,13 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
 } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
-import { useReducedMotion } from './use-reduced-motion'
+import { Text } from './text'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface DigitReelProps {
   digit: number
@@ -39,6 +39,7 @@ export function DigitReel({
   isHurried,
 }: DigitReelProps) {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [firstDigit] = useState(pickFirstDigit(digit, startsAtZero))
   const reelTarget = useRef(firstDigit)
   const isRolling = useRef(false)
@@ -67,7 +68,7 @@ export function DigitReel({
         return
       }
 
-      let rollMilliseconds = milliseconds
+      let rollMilliseconds = milliseconds * timeScale
 
       if (isHurried) {
         rollMilliseconds = CATCH_UP_MILLISECONDS
@@ -88,7 +89,15 @@ export function DigitReel({
         }
       })
     },
-    [digit, isHurried, isMotionReduced, isRising, milliseconds, reelPosition],
+    [
+      digit,
+      isHurried,
+      isMotionReduced,
+      isRising,
+      milliseconds,
+      reelPosition,
+      timeScale,
+    ],
   )
 
   // The position only counts on, and the reel shows what is left after full

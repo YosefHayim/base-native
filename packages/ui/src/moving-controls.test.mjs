@@ -46,7 +46,12 @@ test('every control that moves asks whether the person wants less motion', funct
     function neverAsks(fileName) {
       const source = readFileSync(`${folder}${fileName}`, 'utf8')
 
-      return source.includes('useReducedMotion()') == false
+      // The time scale is 0 for a person who wants less motion.
+      const asks =
+        source.includes('useReducedMotion()') ||
+        source.includes('useTimeScale()')
+
+      return asks == false
     },
   )
 
