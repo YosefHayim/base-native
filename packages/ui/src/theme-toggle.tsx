@@ -258,6 +258,7 @@ function SunAndMoon({ colorMode }: SunAndMoonProps) {
 const TURN_MILLISECONDS = 520
 const SETTLE_MILLISECONDS = 100
 const SCENE_BUTTON_SIZE = 44
+const NO_COLOR = 'transparent'
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -277,7 +278,7 @@ function describeLooks(design: Design) {
       height: SCENE_BUTTON_SIZE,
       borderWidth: 0,
       borderRadius: SCENE_BUTTON_SIZE / 2,
-      backgroundColor: 'transparent',
+      backgroundColor: NO_COLOR,
     },
     stateLabel: {
       display: 'none',

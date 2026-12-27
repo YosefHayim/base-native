@@ -248,8 +248,10 @@ export function SceneButton({
   width,
   height,
 }: SceneButtonProps) {
+  // The touch belongs to the button below. This drawing leaves when a scene
+  // starts, and a phone would lose the finger together with it.
   return (
-    <Svg height={height} width={width}>
+    <Svg height={height} pointerEvents="none" width={width}>
       {shapes.map(function showShape(shape, place) {
         const name = `scene-button-${place}`
 
