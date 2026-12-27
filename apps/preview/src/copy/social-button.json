@@ -8,7 +8,13 @@
   "showcaseWelcome": "You're in",
   "showcaseSignedIn": "Signed in with",
   "showcaseSignOut": "Sign out",
-  "description": "Buttons with a service's logo. Use them to sign in or share with Google, Apple and nineteen others.",
+  "showcaseOpeningGoogle": "Opening Google…",
+  "showcaseOpeningApple": "Opening Apple…",
+  "showcaseOpeningGithub": "Opening GitHub…",
+  "showcaseTryAgain": "Try again",
+  "waitingTitle": "While you wait",
+  "waitingNote": "status=\"loading\" plays the effect that suits the logo. loadingEffect picks another one.",
+  "description": "Buttons with a service's logo. Use them to sign in or share with Google, Apple and nineteen others. Each one has its own way to wait.",
   "google": "Google",
   "facebook": "Facebook",
   "apple": "Apple",
@@ -63,6 +69,31 @@
       "name": "size",
       "kind": "md | lg",
       "notes": "Default lg."
+    },
+    {
+      "name": "status",
+      "kind": "idle | loading | done | failed",
+      "notes": "Default idle. While loading or done, a press does nothing. A failure goes back to idle by itself."
+    },
+    {
+      "name": "loadingEffect",
+      "kind": "edge | glass | squares | bars | tiles | voice | cursor | relay | beams | quiet",
+      "notes": "What plays while loading. By default the one that suits the platform."
+    },
+    {
+      "name": "loadingLabel",
+      "kind": "string",
+      "notes": "Words shown and read out while loading. Longer words may take the whole button beside the logo, and the button keeps its size. Without them the label stays, and Loading is read out."
+    },
+    {
+      "name": "doneLabel",
+      "kind": "string",
+      "notes": "Words shown and read out beside the check. Without them only the check shows, and Done is read out."
+    },
+    {
+      "name": "failedLabel",
+      "kind": "string",
+      "notes": "Words shown and read out after a failure. Without them the label stays, and That didn’t work is read out."
     },
     {
       "name": "disabled",
