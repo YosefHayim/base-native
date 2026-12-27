@@ -10,6 +10,7 @@ const kitFolder = fileURLToPath(new URL('.', import.meta.url))
 const MENUS_WITHOUT_COVER = [
   'context-menu.tsx',
   'dropdown-menu.tsx',
+  'floating-panel.tsx',
   'hint.tsx',
   'native-select.tsx',
   'popover.tsx',
