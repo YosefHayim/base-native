@@ -3,7 +3,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -18,6 +17,7 @@ import {
 } from './button-status'
 import { ButtonUnreadCount } from './button-unread-count'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
@@ -74,7 +74,7 @@ export function Button({
   hasDot,
   describeUnread = describeUnreadInEnglish,
   style,
-  entrance = 'rise',
+  entrance,
 }: ButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

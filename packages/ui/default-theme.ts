@@ -7,8 +7,15 @@ import type { Theme } from './src/theme'
 // tested in the browser, in the preview app.
 vi.mock('./src/theme-provider', async function useDefaultTheme() {
   const { theme } = await import('./src/theme')
+  const { defaultLanguage } = await import('./src/language')
 
   return {
+    useLanguage: function readDefaultLanguage() {
+      return defaultLanguage
+    },
+    useVibration: function skipVibration() {
+      return function stayStill() {}
+    },
     useTheme: function readDefaultTheme() {
       return theme
     },

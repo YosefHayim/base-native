@@ -1,63 +1,94 @@
-import { defaultSettings, type ThemeSettings } from './settings'
+import { readLanguageChoices } from './languages'
+import {
+  defaultSettings,
+  pickThemeChoices,
+  type ThemeSettings,
+} from './settings'
 
+// The whole file a reader copies: the imports, the choices and the provider.
 export function writeThemeCode(settings: ThemeSettings) {
-  const themeLines = listThemeLines(settings)
-  const themeWords: string[] = []
+  const themeChoices = pickThemeChoices(settings)
+  const languageChoices = readLanguageChoices(settings.language)
+  const imports = [PROVIDER_IMPORT]
+  const blocks: string[] = []
+  const providerWords = ['ThemeProvider']
 
-  if (themeLines.length > 0) {
-    themeWords.push('theme={theme}')
+  if (Object.keys(themeChoices).length > 0) {
+    imports.unshift(THEME_IMPORT)
+    blocks.push(writeCall('const theme = createTheme', themeChoices))
+    providerWords.push('theme={theme}')
   }
 
   if (settings.colorMode != defaultSettings.colorMode) {
-    themeWords.push(`colorMode="${settings.colorMode}"`)
+    providerWords.push(`colorMode="${settings.colorMode}"`)
   }
 
-  const providerTag = ['ThemeProvider', ...themeWords].join(' ')
+  if (languageChoices != null) {
+    imports.unshift(LANGUAGE_IMPORT)
+    blocks.push(writeCall('const language = createLanguage', languageChoices))
+    providerWords.push('language={language}')
+  }
 
-  const appLines = [
+  if (settings.vibration == 'on') {
+    imports.push(FEELING_IMPORT, HAPTICS_IMPORT)
+    blocks.push(VIBRATE_FUNCTION)
+    providerWords.push('vibrate={vibrate}')
+  }
+
+  const app = [
     'export function App() {',
     '  return (',
-    `    <${providerTag}>`,
+    `    <${providerWords.join(' ')}>`,
     '      <Home />',
     '    </ThemeProvider>',
     '  )',
     '}',
-  ]
-
-  if (themeLines.length == 0) {
-    return [PROVIDER_IMPORT, '', ...appLines].join('\n')
-  }
-
-  return [
-    THEME_IMPORT,
-    PROVIDER_IMPORT,
-    '',
-    'const theme = createTheme({',
-    ...themeLines,
-    '})',
-    '',
-    ...appLines,
   ].join('\n')
+
+  return [imports.join('\n'), ...blocks, app].join('\n\n')
 }
 
-function listThemeLines({ brand, corners, density }: ThemeSettings) {
-  const lines: string[] = []
+function writeCall(start: string, choices: object) {
+  return [`${start}({`, ...writeLines(choices, '  '), '})'].join('\n')
+}
 
-  if (brand != null) {
-    lines.push(`  brand: '${brand}',`)
+// One line for every choice. A group, such as motion, gets its own braces.
+function writeLines(choices: object, space: string): string[] {
+  return Object.entries(choices).flatMap(function writeChoice([name, choice]) {
+    if (typeof choice == 'object') {
+      const innerLines = writeLines(choice, `${space}  `)
+
+      return [`${space}${name}: {`, ...innerLines, `${space}},`]
+    }
+
+    return [`${space}${name}: ${writeWord(choice)},`]
+  })
+}
+
+function writeWord(word: string) {
+  if (word.includes("'")) {
+    return `"${word}"`
   }
 
-  if (corners != defaultSettings.corners) {
-    lines.push(`  corners: '${corners}',`)
-  }
-
-  if (density != defaultSettings.density) {
-    lines.push(`  density: '${density}',`)
-  }
-
-  return lines
+  return `'${word}'`
 }
 
 const THEME_IMPORT = "import { createTheme } from 'base-native/theme'"
 const PROVIDER_IMPORT =
   "import { ThemeProvider } from 'base-native/theme-provider'"
+const LANGUAGE_IMPORT = "import { createLanguage } from 'base-native/language'"
+const FEELING_IMPORT = "import type { Feeling } from 'base-native/vibration'"
+const HAPTICS_IMPORT = "import * as Haptics from 'expo-haptics'"
+
+const VIBRATE_FUNCTION = `function vibrate(feeling: Feeling) {
+  switch (feeling) {
+    case 'tick':
+      return Haptics.selectionAsync()
+
+    case 'success':
+      return Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+
+    case 'warning':
+      return Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning)
+  }
+}`

@@ -1,10 +1,5 @@
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { useMemo } from 'react'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { CalendarCell, type CellKeyboard } from './calendar-cell'
 import {
@@ -22,8 +17,10 @@ import {
   isPeriodAllowed,
   writePeriodKey,
 } from './calendar-periods'
+import type { WeekStart } from './language'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLanguage, useLooks } from './theme-provider'
 
 interface CalendarDayGridProps {
   month: Date
@@ -77,7 +74,15 @@ export function CalendarDayGrid({
   onDayPress,
 }: CalendarDayGridProps) {
   const looks = useLooks(describeLooks)
-  const weeks = listMonthWeeks(month, showOutsideDays)
+  const { locale, weekStartsOn } = useLanguage()
+  const weeks = listMonthWeeks(month, showOutsideDays, weekStartsOn)
+
+  const weekdays = useMemo(
+    function nameWeekdays() {
+      return listWeekdays(locale, weekStartsOn)
+    },
+    [locale, weekStartsOn],
+  )
 
   function showCell(cell: MonthCell) {
     const { day } = cell
@@ -115,7 +120,7 @@ export function CalendarDayGrid({
   return (
     <View style={looks.grid}>
       <View style={looks.week}>
-        {WEEKDAYS.map(function showWeekday(weekday) {
+        {weekdays.map(function showWeekday(weekday) {
           return (
             <View key={weekday.id} style={looks.weekday}>
               <Text style={looks.weekdayLabel}>{weekday.label}</Text>
@@ -149,6 +154,7 @@ export function CalendarDay({
   style,
 }: CalendarDayProps) {
   const looks = useLooks(describeLooks)
+  const { locale } = useLanguage()
   const isChosen = selected || rangeStart || rangeEnd
 
   function press() {
@@ -160,7 +166,7 @@ export function CalendarDay({
       isChosen={isChosen}
       isDisabled={disabled}
       keyboard={keyboard}
-      label={writeSpokenDay(day)}
+      label={writeSpokenDay(day, locale)}
       style={[
         looks.day,
         rangeMiddle && looks.middleDay,
@@ -208,8 +214,8 @@ function pickRangeCorners(flags: CalendarDayFlags, hasSpanEnd: boolean) {
   return null
 }
 
-function writeSpokenDay(day: Date): string {
-  const formatter = new Intl.DateTimeFormat(undefined, {
+function writeSpokenDay(day: Date, locale: string | undefined): string {
+  const formatter = new Intl.DateTimeFormat(locale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -218,17 +224,19 @@ function writeSpokenDay(day: Date): string {
   return formatter.format(day)
 }
 
-function listWeekdays() {
-  const formatter = new Intl.DateTimeFormat(undefined, { weekday: 'narrow' })
-  // 7 January 2024 was a Sunday.
-  const [firstWeek = []] = listMonthWeeks(new Date(2024, 0, 7), true)
+// The letters above the days: S M T W T F S.
+export function listWeekdays(
+  locale: string | undefined,
+  weekStartsOn: WeekStart,
+) {
+  const formatter = new Intl.DateTimeFormat(locale, { weekday: 'narrow' })
+  const anyMonth = new Date(2024, 0, 1)
+  const [firstWeek = []] = listMonthWeeks(anyMonth, true, weekStartsOn)
 
   return firstWeek.map(function describeWeekday({ day }) {
     return { id: `weekday ${day.getDay()}`, label: formatter.format(day) }
   })
 }
-
-const WEEKDAYS = listWeekdays()
 
 const rangeCorners = StyleSheet.create({
   start: {

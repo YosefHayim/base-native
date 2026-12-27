@@ -4,14 +4,14 @@ import {
   Easing,
   type EasingFunction,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
 } from 'react-native'
 
 import { DigitReel } from './digit-reel'
 import { canUseNativeDriver } from './native-driver'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { Text } from './text'
+import { useTimeScale } from './use-reduced-motion'
 
 export type NumberEffect =
   'none' | 'roll' | 'slide' | 'flip' | 'fade' | 'bounce' | 'count'
@@ -97,7 +97,7 @@ function SwappingPiece({
   effect,
   letters,
 }: SwappingPieceProps) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [swap, setSwap] = useState(function createSwap() {
     if (isHurried) {
       return startHurriedSwap(effect, characters)
@@ -120,7 +120,7 @@ function SwappingPiece({
 
       const motion = Animated.timing(progress, {
         toValue: 1,
-        duration: pickMotionMilliseconds(isMotionReduced, milliseconds),
+        duration: milliseconds * timeScale,
         easing,
         useNativeDriver: canUseNativeDriver(),
       })
@@ -135,7 +135,7 @@ function SwappingPiece({
         motion.stop()
       }
     },
-    [effect, isMotionReduced, progress, swap.isHurried],
+    [effect, progress, swap.isHurried, timeScale],
   )
 
   if (swap.isRunning == false) {

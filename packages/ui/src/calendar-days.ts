@@ -1,4 +1,5 @@
 import { readDayStamp } from './calendar-periods'
+import type { WeekStart } from './language'
 
 export interface CalendarSpan {
   from: Date | null
@@ -73,16 +74,36 @@ export function shiftMonth(month: Date, step: 'previous' | 'next'): Date {
   }
 }
 
-// Whole weeks from Sunday to Saturday, so the ends show neighbouring months.
+// Sunday is day 0 in a Date.
+export function readWeekdayNumber(weekday: WeekStart): number {
+  switch (weekday) {
+    case 'sunday':
+      return 0
+
+    case 'monday':
+      return 1
+
+    case 'saturday':
+      return 6
+  }
+}
+
+// Whole weeks, so the ends show days of the neighbouring months.
 export function listMonthWeeks(
   month: Date,
   showOutsideDays: boolean,
+  weekStartsOn: WeekStart = 'sunday',
 ): readonly (readonly MonthCell[])[] {
   const year = month.getFullYear()
   const monthIndex = month.getMonth()
   const lastDay = new Date(year, monthIndex + 1, 0)
   const weeks: (readonly MonthCell[])[] = []
-  let weekStart = new Date(year, monthIndex, 1 - readMonthStart(month).getDay())
+
+  const firstWeekday = readMonthStart(month).getDay()
+  const daysPassed =
+    (firstWeekday - readWeekdayNumber(weekStartsOn) + DAYS_IN_WEEK) %
+    DAYS_IN_WEEK
+  let weekStart = new Date(year, monthIndex, 1 - daysPassed)
 
   while (weekStart <= lastDay) {
     const week: MonthCell[] = []

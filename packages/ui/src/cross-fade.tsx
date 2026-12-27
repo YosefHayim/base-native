@@ -19,7 +19,7 @@ import {
 import { keepFocusInNewSheet } from './cross-fade-focus'
 import { canUseNativeDriver } from './native-driver'
 import { glideEase } from './use-glide'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface CrossFadeProps {
   // Another name means other content, and only then something fades.
@@ -53,6 +53,7 @@ export function CrossFade({
   style,
 }: CrossFadeProps) {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const frame = useRef<ComponentRef<typeof View>>(null)
   const [hasChanged, setHasChanged] = useState(false)
   const [current, setCurrent] = useState<Sheet>({ name, children })
@@ -118,7 +119,7 @@ export function CrossFade({
 
       const growing = Animated.timing(height, {
         toValue: nextHeight,
-        duration: pickMotionMilliseconds(isMotionReduced, milliseconds),
+        duration: milliseconds * timeScale,
         easing: glideEase,
         useNativeDriver: false,
       })
@@ -129,7 +130,7 @@ export function CrossFade({
         }
       })
     },
-    [height, isHeightHeld, isMotionReduced, milliseconds],
+    [height, isHeightHeld, milliseconds, timeScale],
   )
 
   const sheets = [...leavingSheets, { name, children }]
@@ -169,6 +170,7 @@ function FadingSheet({
   onHeightChange,
 }: FadingSheetProps) {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const ownHeight = useRef<number | null>(null)
   const [strength] = useState(function createStrength() {
     return new Animated.Value(Number(startsVisible))
@@ -178,7 +180,7 @@ function FadingSheet({
     function fadeSheet() {
       const fading = Animated.timing(strength, {
         toValue: Number(isLeaving == false),
-        duration: pickMotionMilliseconds(isMotionReduced, milliseconds),
+        duration: milliseconds * timeScale,
         easing: glideEase,
         useNativeDriver: canUseNativeDriver(),
       })
@@ -189,7 +191,7 @@ function FadingSheet({
         }
       })
     },
-    [isLeaving, isMotionReduced, milliseconds, name, onGone, strength],
+    [isLeaving, milliseconds, name, onGone, strength, timeScale],
   )
 
   // Content that comes back while it was leaving is not measured again.

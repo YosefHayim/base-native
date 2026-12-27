@@ -4,7 +4,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -47,13 +46,19 @@ import {
 } from './calendar-periods'
 import {
   type CalendarLabels,
-  defaultCalendarLabels,
   readPageWords,
   writePageTitle,
 } from './calendar-words'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLanguage,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 
 export {
   isSameCalendarDay,
@@ -119,7 +124,6 @@ interface GridFocus {
 const noFocus: GridFocus = { date: null, isWanted: false }
 
 export function Calendar(props: CalendarProps) {
-  const { entrance = 'rise' } = props
   let selectedDay: Date | null = null
   let selectedSpan: CalendarSpan | null = null
 
@@ -148,7 +152,7 @@ export function Calendar(props: CalendarProps) {
   }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={props.entrance}>
       <CalendarRoom
         {...props}
         mode={props.mode ?? 'single'}
@@ -187,7 +191,9 @@ function CalendarRoom({
   const titleRef = useRef<ComponentRef<typeof View>>(null)
   const today = new Date()
   const limits = { minDate, maxDate }
-  const allLabels = { ...defaultCalendarLabels, ...labels }
+  const { locale, weekStartsOn, words } = useLanguage()
+  const vibrate = useVibration()
+  const allLabels: CalendarLabels = { ...words, ...labels }
 
   const [heldMonth, setHeldMonth] = useState(function createHeldMonth() {
     if (defaultMonth != null) {
@@ -216,8 +222,12 @@ function CalendarRoom({
   const [hasMoved, setHasMoved] = useState(false)
 
   const page: CalendarPage = browsedPage ?? { view: 'days', month: daysMonth }
-  const title = writePageTitle(page)
-  const weekCount = listMonthWeeks(daysMonth, showOutsideDays).length
+  const title = writePageTitle(page, locale)
+  const weekCount = listMonthWeeks(
+    daysMonth,
+    showOutsideDays,
+    weekStartsOn,
+  ).length
   const gridSize = readDayGridSize(weekCount, theme)
   let spokenPage = ''
 
@@ -281,23 +291,27 @@ function CalendarRoom({
   }
 
   function handleTurn(step: PageStep) {
+    vibrate('tick')
     setGridFocus(noFocus)
     openPage(turnPage(page, step))
   }
 
   function handleTodayPress() {
+    vibrate('tick')
     setGridFocus(noFocus)
     openPage({ view: 'days', month: readMonthStart(today) })
     onTodayChoose(today)
   }
 
   function handleDayPress(day: Date) {
+    vibrate('tick')
     setGridFocus({ date: day, isWanted: true })
     openPage({ view: 'days', month: readMonthStart(day) })
     onDayChoose(day)
   }
 
   function handleChoice(chosenMonth: Date) {
+    vibrate('tick')
     setGridFocus({ date: null, isWanted: true })
 
     if (page.view == 'years') {

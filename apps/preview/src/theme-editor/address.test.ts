@@ -8,6 +8,14 @@ const sharedSettings: ThemeSettings = {
   corners: 'round',
   density: 'compact',
   colorMode: 'dark',
+  font: 'Georgia',
+  shadows: 'deep',
+  entrance: 'pop',
+  numbers: 'roll',
+  selection: 'classic',
+  speed: 'calm',
+  language: 'german',
+  vibration: 'on',
 }
 
 function opensTheSameTheme() {
@@ -18,6 +26,14 @@ function opensTheSameTheme() {
     corners: 'round',
     density: 'compact',
     mode: 'dark',
+    font: 'Georgia',
+    shadows: 'deep',
+    entrance: 'pop',
+    numbers: 'roll',
+    selection: 'classic',
+    speed: 'calm',
+    language: 'german',
+    vibration: 'on',
   })
   expect(readThemeAddress(address)).toEqual(sharedSettings)
 }

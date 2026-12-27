@@ -1,13 +1,20 @@
+import { entrancePresets } from 'base-native/entrance'
+import { createLanguage } from 'base-native/language'
 import { createTheme } from 'base-native/theme'
 import { describe, expect, test } from 'vitest'
 
 import { writeThemeCode } from './code'
+import { readLanguageChoices } from './languages'
 import {
   colorModeChoices,
   cornersChoices,
   createThemeFromSettings,
   defaultSettings,
   densityChoices,
+  fontChoices,
+  numbersChoices,
+  shadowsChoices,
+  speedChoices,
   type ThemeSettings,
 } from './settings'
 
@@ -20,13 +27,59 @@ function listEverySetting() {
     for (const corners of cornersChoices) {
       for (const density of densityChoices) {
         for (const colorMode of colorModeChoices) {
-          everySetting.push({ brand, corners, density, colorMode })
+          everySetting.push({
+            ...defaultSettings,
+            brand,
+            corners,
+            density,
+            colorMode,
+          })
         }
       }
     }
   }
 
-  return everySetting
+  return [...everySetting, ...listMovingSettings(), fullSettings]
+}
+
+const fullSettings: ThemeSettings = {
+  brand: '#2563eb',
+  corners: 'round',
+  density: 'roomy',
+  colorMode: 'dark',
+  font: 'Courier New',
+  shadows: 'deep',
+  entrance: 'slide-start',
+  numbers: 'roll',
+  selection: 'classic',
+  speed: 'calm',
+  language: 'french',
+  vibration: 'on',
+}
+
+// Font, shadows and movement, each of them alone.
+function listMovingSettings(): ThemeSettings[] {
+  const changes: Partial<ThemeSettings>[] = [
+    ...fontChoices.map(function changeFont(font) {
+      return { font }
+    }),
+    ...shadowsChoices.map(function changeShadows(shadows) {
+      return { shadows }
+    }),
+    ...entrancePresets.map(function changeEntrance(entrance) {
+      return { entrance }
+    }),
+    ...numbersChoices.map(function changeNumbers(numbers) {
+      return { numbers }
+    }),
+    ...speedChoices.map(function changeSpeed(speed) {
+      return { speed }
+    }),
+  ]
+
+  return changes.map(function addToDefault(change) {
+    return { ...defaultSettings, ...change }
+  })
 }
 
 // Runs the createTheme call of the code on the page, as a reader's app would.
@@ -51,6 +104,27 @@ function buildsTheThemeOnScreen() {
   }
 }
 
+function buildsTheChosenLanguage() {
+  for (const language of ['german', 'french'] as const) {
+    const code = writeThemeCode({ ...defaultSettings, language })
+    const [, afterStart = ''] = code.split('const language = ')
+    const [languageCall] = afterStart.split('\n\n')
+    const runCall = new Function('createLanguage', `return ${languageCall}`)
+    const choices = readLanguageChoices(language) ?? {}
+
+    expect(runCall(createLanguage)).toEqual(createLanguage(choices))
+    expect(code).toContain('<ThemeProvider language={language}>')
+  }
+}
+
+function connectsTheVibration() {
+  const code = writeThemeCode({ ...defaultSettings, vibration: 'on' })
+
+  expect(code).toContain("import * as Haptics from 'expo-haptics'")
+  expect(code).toContain('Haptics.selectionAsync()')
+  expect(code).toContain('<ThemeProvider vibrate={vibrate}>')
+}
+
 function setsTheChosenMode() {
   const darkCode = writeThemeCode({ ...defaultSettings, colorMode: 'dark' })
 
@@ -72,6 +146,8 @@ describe('code of the theme', function describeThemeCode() {
     'builds exactly the theme on screen, for every setting',
     buildsTheThemeOnScreen,
   )
+  test('builds exactly the chosen language', buildsTheChosenLanguage)
+  test('connects the vibration of the phone', connectsTheVibration)
   test('sets light or dark when one is chosen', setsTheChosenMode)
   test('leaves out what is already the default', leavesOutTheDefaults)
 })

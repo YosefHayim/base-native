@@ -1,24 +1,15 @@
 import type { Theme } from 'base-native/theme'
-import {
-  prepareLooks,
-  ThemeProvider,
-  useLooks,
-} from 'base-native/theme-provider'
-import { type ReactNode, useMemo, useState, useSyncExternalStore } from 'react'
+import { prepareLooks, useLooks } from 'base-native/theme-provider'
+import type { Feeling } from 'base-native/vibration'
+import { type ReactNode, useState } from 'react'
 import {
   type LayoutChangeEvent,
-  Platform,
   StyleSheet,
   useWindowDimensions,
   View,
 } from 'react-native'
 
 import copy from '@/copy/theme-editor.json'
-import {
-  readBuiltPageTheme,
-  readThemeMode,
-  subscribeToTheme,
-} from '@/docs/theme-document'
 import { narrowestWindowWithMenu } from '@/docs/window-widths'
 import { BookClass } from '@/pottery-studio/book-class'
 import { ClassList } from '@/pottery-studio/class-list'
@@ -31,7 +22,9 @@ import { SeatsWeek } from '@/pottery-studio/seats-week'
 import { StudentReview } from '@/pottery-studio/student-review'
 import { StudioBar } from '@/pottery-studio/studio-bar'
 
-import { createThemeFromSettings, type ThemeSettings } from './settings'
+import type { ThemeSettings } from './settings'
+import { SettingsScope } from './settings-scope'
+import { type FeltMoment, TryOut } from './try-out'
 
 interface ThemedBoardProps {
   settings: ThemeSettings
@@ -41,43 +34,30 @@ const narrowestBoardWithTwoColumns = 700
 const narrowestBoardWithThreeColumns = 1080
 
 export function ThemedBoard({ settings }: ThemedBoardProps) {
-  const { brand, corners, density } = settings
-  const shownMode = useShownMode(settings.colorMode)
+  const [felt, setFelt] = useState<FeltMoment | null>(null)
 
-  const chosenTheme = useMemo(
-    function createChosenTheme() {
-      return createThemeFromSettings({ brand, corners, density })
-    },
-    [brand, corners, density],
-  )
+  function rememberFeeling(feeling: Feeling) {
+    setFelt(function countFeeling(before) {
+      if (before == null || before.feeling != feeling) {
+        return { feeling, count: 1 }
+      }
 
-  // The outermost theme colors the whole web page. This one repeats the docs'
-  // own colors, so the chosen theme stays inside the board.
-  return (
-    <ThemeProvider colorMode="system">
-      <ThemeProvider colorMode={shownMode} theme={chosenTheme}>
-        <Board />
-      </ThemeProvider>
-    </ThemeProvider>
-  )
-}
-
-// The docs have their own light and dark button, which wins over the device.
-function useShownMode(chosenMode: ThemeSettings['colorMode']) {
-  const docsMode = useSyncExternalStore(
-    subscribeToTheme,
-    readThemeMode,
-    readBuiltPageTheme,
-  )
-
-  if (chosenMode == 'system' && Platform.OS == 'web') {
-    return docsMode
+      return { feeling, count: before.count + 1 }
+    })
   }
 
-  return chosenMode
+  return (
+    <SettingsScope settings={settings} onFeel={rememberFeeling}>
+      <Board felt={felt} settings={settings} />
+    </SettingsScope>
+  )
 }
 
-function Board() {
+interface BoardProps extends ThemedBoardProps {
+  felt: FeltMoment | null
+}
+
+function Board({ felt, settings }: BoardProps) {
   const looks = useLooks(describeLooks)
   const [boardWidth, setBoardWidth] = useState(0)
 
@@ -102,6 +82,8 @@ function Board() {
     >
       {boardWidth > 0 && (
         <>
+          {/* Another entrance or speed draws it again, so it can be seen. */}
+          <TryOut felt={felt} key={`${settings.entrance} ${settings.speed}`} />
           <StudioBar />
           <View style={looks.columns}>
             <StudioScreens boardWidth={boardWidth} />

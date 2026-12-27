@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
-import { pickMotionMilliseconds } from './use-reduced-motion'
+import { pickMotionMilliseconds, readTimeScale } from './use-reduced-motion'
 
 const phone = {
   isReduced: false,
@@ -10,6 +10,7 @@ const phone = {
 
 vi.mock('react-native', function createPhone() {
   return {
+    Platform: { OS: 'ios' },
     AccessibilityInfo: {
       addEventListener(
         _eventName: string,
@@ -83,6 +84,13 @@ function movesInNoTime() {
   expect(pickMotionMilliseconds(false, 200)).toBe(200)
 }
 
+function slowsDownAndSpeedsUp() {
+  expect(readTimeScale('normal')).toBe(1)
+  expect(readTimeScale('calm')).toBeGreaterThan(1)
+  expect(readTimeScale('quick')).toBeLessThan(1)
+  expect(readTimeScale('off')).toBe(0)
+}
+
 describe('reduced motion', function describeReducedMotion() {
   beforeEach(function forgetPhone() {
     phone.sendChange = ignoreUpdate
@@ -93,4 +101,8 @@ describe('reduced motion', function describeReducedMotion() {
   test('a removed control is not told any more', stopsTellingARemovedControl)
   test('many controls ask the phone only once', asksThePhoneOnce)
   test('a move takes no time with reduced motion', movesInNoTime)
+  test(
+    'calm takes longer than usual, quick shorter, and off no time',
+    slowsDownAndSpeedsUp,
+  )
 })

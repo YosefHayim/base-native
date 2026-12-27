@@ -17,7 +17,13 @@ const places = {
     flexShrink: 0,
     position: 'sticky',
     top: 24,
-    width: 232,
+    width: 248,
+    // Longer than most windows, so it scrolls by itself.
+    maxHeight: 'calc(100vh - 48px)',
+    overflowY: 'auto',
+    scrollbarWidth: 'none',
+    paddingBottom: 24,
+    boxSizing: 'border-box',
   },
   top: {
     position: 'sticky',
