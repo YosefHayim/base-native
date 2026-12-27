@@ -1,0 +1,207 @@
+{
+  "title": "Kanban board",
+  "description": "Cards carried from column to column, with a finger, a mouse or the keyboard. On a phone the board follows. The three dots move a card without dragging.",
+  "showcaseTitle": "Opening the café",
+  "showcaseOf": "of",
+  "showcaseDone": "things done",
+  "showcaseBoard": "To do for the café",
+  "showcaseAgain": "Start again",
+  "showcaseColumns": [
+    { "id": "next", "label": "Next" },
+    { "id": "week", "label": "This week", "limit": 3 },
+    { "id": "done", "label": "Done" }
+  ],
+  "showcaseCards": [
+    {
+      "id": "menu",
+      "columnId": "next",
+      "label": "Print the menu",
+      "owner": "Mira Novak",
+      "due": "12 May"
+    },
+    {
+      "id": "sign",
+      "columnId": "next",
+      "label": "Hang the sign over the door",
+      "owner": "Leo Brandt",
+      "due": "14 May"
+    },
+    {
+      "id": "till",
+      "columnId": "next",
+      "label": "Set up the till",
+      "owner": "Mira Novak",
+      "due": "15 May"
+    },
+    {
+      "id": "oven",
+      "columnId": "week",
+      "label": "Test the oven with 40 croissants",
+      "owner": "Aziz Karim",
+      "due": "8 May"
+    },
+    {
+      "id": "lamps",
+      "columnId": "week",
+      "label": "Lamps for the long table",
+      "owner": "Leo Brandt",
+      "due": "9 May"
+    },
+    {
+      "id": "lease",
+      "columnId": "done",
+      "label": "Sign the lease",
+      "owner": "Mira Novak",
+      "due": "2 April"
+    }
+  ],
+  "limitTitle": "Limits and keyboard",
+  "limitNote": "A full column takes no more cards. Space picks a card up, the arrows carry it, Space puts it down.",
+  "limitName": "At most two at a time",
+  "limitApi": "columns={[{ …, limit: 2 }]}",
+  "limitLabel": "Release 3.2",
+  "limitColumns": [
+    { "id": "ready", "label": "Ready" },
+    { "id": "review", "label": "In review", "limit": 2 },
+    { "id": "live", "label": "Live" }
+  ],
+  "limitCards": [
+    {
+      "id": "search",
+      "columnId": "ready",
+      "label": "Search in the archive",
+      "description": "Also inside attachments"
+    },
+    {
+      "id": "export",
+      "columnId": "ready",
+      "label": "Export as PDF"
+    },
+    {
+      "id": "invite",
+      "columnId": "review",
+      "label": "Invite by link",
+      "description": "Expires after 7 days"
+    },
+    {
+      "id": "dark",
+      "columnId": "review",
+      "label": "Dark theme for reports"
+    }
+  ],
+  "sampleLabel": "Home",
+  "sampleColumns": [
+    { "id": "next", "label": "Next" },
+    { "id": "done", "label": "Done" }
+  ],
+  "sampleCards": [
+    { "id": "shelf", "columnId": "next", "label": "Shelf" },
+    { "id": "lamp", "columnId": "next", "label": "Lamp" },
+    { "id": "paint", "columnId": "done", "label": "Paint" }
+  ],
+  "playgroundCards": [
+    { "id": "search", "columnId": "ready", "label": "Search in the archive" },
+    { "id": "export", "columnId": "ready", "label": "Export as PDF" },
+    { "id": "invite", "columnId": "review", "label": "Invite by link" }
+  ],
+  "installCommand": "npx base-native add kanban-board",
+  "manualImport": "import { KanbanBoard } from 'base-native/kanban-board'",
+  "codeSample": "import { KanbanBoard } from 'base-native/kanban-board'\nimport { useState } from 'react'\n\nconst columns = [\n  { id: 'next', label: 'Next' },\n  { id: 'week', label: 'This week', limit: 3 },\n  { id: 'done', label: 'Done' },\n]\n\nconst firstCards = [\n  { id: 'menu', columnId: 'next', label: 'Print the menu' },\n  { id: 'oven', columnId: 'week', label: 'Test the oven' },\n]\n\nexport function OpeningBoard() {\n  const [cards, setCards] = useState(firstCards)\n\n  return (\n    <KanbanBoard\n      cards={cards}\n      columns={columns}\n      label=\"Opening the café\"\n      onCardsChange={setCards}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the board. Required."
+    },
+    {
+      "name": "columns",
+      "kind": "KanbanColumn[]",
+      "notes": "The columns with id, label and, if you like, limit: the most cards it takes. Required."
+    },
+    {
+      "name": "cards",
+      "kind": "KanbanCard[]",
+      "notes": "The cards with id, columnId, label and description, when your app holds them. Their order in the list is their order in the column. Your own fields stay on them."
+    },
+    {
+      "name": "defaultCards",
+      "kind": "KanbanCard[]",
+      "notes": "The cards at the start, when the board holds them."
+    },
+    {
+      "name": "onCardsChange",
+      "kind": "(cards: KanbanCard[]) => void",
+      "notes": "Runs with all cards in their new order and columns after one was put down."
+    },
+    {
+      "name": "onCardPress",
+      "kind": "(id: string) => void",
+      "notes": "Runs after a short tap or Enter, for example to open the card."
+    },
+    {
+      "name": "renderCard",
+      "kind": "(card: KanbanCard) => ReactNode",
+      "notes": "Draws the inside of a card, beside the button that moves it. Cards may have any height. Without it the label and the description show."
+    },
+    {
+      "name": "columnWidth",
+      "kind": "number",
+      "notes": "The narrowest a column gets. If all fit, they share the whole width. Otherwise the board scrolls sideways. Default 248."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Dims the board and keeps every card in place. Off by default."
+    },
+    {
+      "name": "hint",
+      "kind": "string",
+      "notes": "Tells a screen reader how to move a card."
+    },
+    {
+      "name": "fullLabel",
+      "kind": "string",
+      "notes": "Stands on a full column while a card is carried. Default Full."
+    },
+    {
+      "name": "emptyLabel",
+      "kind": "string",
+      "notes": "Stands in a column without cards. Default Nothing here."
+    },
+    {
+      "name": "moveUpLabel",
+      "kind": "string",
+      "notes": "The choice that moves a card up, in its move sheet and for a screen reader. Default Move up."
+    },
+    {
+      "name": "moveDownLabel",
+      "kind": "string",
+      "notes": "The choice that moves a card down. Default Move down."
+    },
+    {
+      "name": "moveToLabel",
+      "kind": "(columnLabel: string) => string",
+      "notes": "The choice that moves a card to another column. Default Move to Done."
+    },
+    {
+      "name": "moveCardLabel",
+      "kind": "(cardLabel: string) => string",
+      "notes": "What a screen reader calls the button with three dots, which moves a card without dragging. Default Move Print the menu."
+    },
+    {
+      "name": "cancelLabel",
+      "kind": "string",
+      "notes": "Closes the move sheet. Default Cancel."
+    },
+    {
+      "name": "describeMove",
+      "kind": "(move: KanbanMove) => string",
+      "notes": "What a screen reader says for a card that rests, was picked up, moved, put down or brought back."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

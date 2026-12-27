@@ -1,0 +1,100 @@
+{
+  "title": "Link preview",
+  "description": "What is behind a link, before anybody opens it. The site’s name is there at once, the rest unfolds when it arrives.",
+  "showcaseTitle": "Madeira in May",
+  "showcaseMembers": "Mila and you",
+  "showcaseFirst": "Which walk do we take on the first day?",
+  "showcaseAgain": "Start over",
+  "peaksUrl": "https://www.walkingmadeira.example/peaks/sunrise",
+  "peaksTitle": "From peak to peak before breakfast",
+  "peaksDescription": "Seven kilometres above the clouds, with a warm drink at the hut halfway.",
+  "removeLabel": "Remove the preview",
+  "loadingLabel": "Loading the preview",
+  "layoutTitle": "Wide or small",
+  "layoutNote": "layout is wide or small. Both work without a picture.",
+  "wideName": "Wide",
+  "wideApi": "layout=\"wide\"",
+  "wideUrl": "https://www.walkingmadeira.example/falls",
+  "wideTitle": "The green gorge and its 25 falls",
+  "wideDescription": "An easy walk under the ferns, open from April.",
+  "smallName": "Small",
+  "smallApi": "layout=\"small\"",
+  "plainName": "Without a picture",
+  "plainApi": "title=\"…\" description=\"…\"",
+  "plainUrl": "https://timetable.example/funchal",
+  "plainTitle": "Bus 103, Funchal to Boaventura",
+  "plainDescription": "Every two hours, first one at 7:30",
+  "bareName": "Nothing found",
+  "bareApi": "url=\"https://hut.example/42\"",
+  "bareUrl": "https://hut.example/42",
+  "arrivingTitle": "While it loads",
+  "arrivingNote": "The words keep their place, so the messages around it don’t jump.",
+  "arrivingName": "Loading, then there",
+  "arrivingApi": "loading={isLoading}",
+  "arrivingToggle": "Loading",
+  "installCommand": "npx base-native add link-preview",
+  "manualImport": "import { LinkPreview } from 'base-native/link-preview'",
+  "codeSample": "import { LinkPreview } from 'base-native/link-preview'\n\nexport function SharedWalk() {\n  return (\n    <LinkPreview\n      description=\"Seven kilometres above the clouds\"\n      picture=\"https://walkingmadeira.example/peaks.jpg\"\n      title=\"From peak to peak before breakfast\"\n      url=\"https://walkingmadeira.example/peaks\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "url",
+      "kind": "string",
+      "notes": "Where the link leads. The site’s name is read from it. Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "The title of the page, two lines at most. Your server reads it from the page."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "A line about the page: two when wide, one when small."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "The address of a picture, or a picture of your own, such as an Image from expo-image. One that can’t load is left out."
+    },
+    {
+      "name": "layout",
+      "kind": "wide | small",
+      "notes": "The picture above the words, or a small one beside them. Default wide."
+    },
+    {
+      "name": "loading",
+      "kind": "boolean",
+      "notes": "Whether the page is still being read. Off by default."
+    },
+    {
+      "name": "onPress",
+      "kind": "(url: string) => void",
+      "notes": "Runs instead of opening the link. By default a web page opens in the browser, and any other address does nothing."
+    },
+    {
+      "name": "onRemove",
+      "kind": "() => void",
+      "notes": "Shows a cross, for a preview that isn’t sent yet."
+    },
+    {
+      "name": "removeLabel",
+      "kind": "string",
+      "notes": "What the cross says to a screen reader. Default Remove the preview."
+    },
+    {
+      "name": "loadingLabel",
+      "kind": "string",
+      "notes": "What a screen reader says while it loads. Default Loading the preview."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it comes in. Default rise."
+    }
+  ]
+}

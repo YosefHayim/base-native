@@ -21,6 +21,7 @@ import {
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark, CloseMark } from './marks'
+import { nameWithChoice } from './spoken-name'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -69,6 +70,7 @@ interface ChoiceMarkProps {
 }
 
 interface ComboboxMarkButtonProps {
+  label: string
   isBlocked: boolean
   isShown: boolean
   mark: ReactNode
@@ -85,6 +87,10 @@ interface ComboboxProps {
 }
 
 interface ComboboxInputProps {
+  // What a screen reader says. Nothing is shown.
+  label?: string
+  openLabel?: string
+  clearLabel?: string
   children?: ReactNode
   disabled?: boolean
   showTrigger?: boolean
@@ -144,16 +150,20 @@ interface ComboboxChipsProps {
 
 interface ComboboxChipProps {
   children: ReactNode
+  removeLabel?: string
   showRemove?: boolean
   style?: StyleProp<ViewStyle>
 }
 
 interface ComboboxChipsInputProps {
+  label?: string
   placeholder?: string
   style?: StyleProp<TextStyle>
 }
 
 interface ComboboxTriggerProps {
+  // What a screen reader says before the choice. Nothing is shown.
+  label?: string
   children?: ReactNode
   style?: StyleProp<ViewStyle>
 }
@@ -185,6 +195,7 @@ function ChoiceMark({ isPicked }: ChoiceMarkProps) {
 }
 
 function ComboboxMarkButton({
+  label,
   isBlocked,
   isShown,
   mark,
@@ -199,6 +210,7 @@ function ComboboxMarkButton({
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ disabled: isBlocked }}
       disabled={isBlocked}
@@ -347,6 +359,9 @@ export function Combobox(props: ComboboxProps) {
 }
 
 export function ComboboxInput({
+  label,
+  openLabel = 'Show choices',
+  clearLabel = 'Clear',
   children,
   disabled = false,
   showTrigger = true,
@@ -390,6 +405,7 @@ export function ComboboxInput({
   return (
     <View style={[looks.field, buttonEndLook, blockedLook, style]}>
       <TextInput
+        accessibilityLabel={label}
         autoCapitalize="none"
         autoCorrect={false}
         editable={isEditable}
@@ -408,6 +424,7 @@ export function ComboboxInput({
       <ComboboxMarkButton
         isBlocked={isBlocked}
         isShown={showTrigger}
+        label={openLabel}
         mark={<ChevronDownMark color={theme.mutedForeground} />}
         onPress={handleTriggerPressEvent}
       />
@@ -415,6 +432,7 @@ export function ComboboxInput({
       <ComboboxMarkButton
         isBlocked={isBlocked}
         isShown={showClear}
+        label={clearLabel}
         mark={<CloseMark color={theme.mutedForeground} />}
         onPress={handleClearPressEvent}
       />
@@ -562,6 +580,7 @@ export function ComboboxChips({ children, style }: ComboboxChipsProps) {
 
 export function ComboboxChip({
   children,
+  removeLabel = 'Remove',
   showRemove = true,
   style,
 }: ComboboxChipProps) {
@@ -580,6 +599,7 @@ export function ComboboxChip({
       <ComboboxMarkButton
         isBlocked={shared.isParentDisabled}
         isShown={showRemove}
+        label={nameWithChoice(removeLabel, children) ?? removeLabel}
         mark={<CloseMark color={theme.mutedForeground} />}
         onPress={handleRemovePressEvent}
       />
@@ -588,6 +608,7 @@ export function ComboboxChip({
 }
 
 export function ComboboxChipsInput({
+  label,
   placeholder,
   style,
 }: ComboboxChipsInputProps) {
@@ -613,6 +634,7 @@ export function ComboboxChipsInput({
 
   return (
     <TextInput
+      accessibilityLabel={label}
       autoCapitalize="none"
       autoCorrect={false}
       editable={isEditable}
@@ -628,7 +650,11 @@ export function ComboboxChipsInput({
   )
 }
 
-export function ComboboxTrigger({ children, style }: ComboboxTriggerProps) {
+export function ComboboxTrigger({
+  children,
+  label,
+  style,
+}: ComboboxTriggerProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const shared = useComboboxShared()
@@ -642,6 +668,7 @@ export function ComboboxTrigger({ children, style }: ComboboxTriggerProps) {
 
   return (
     <Pressable
+      accessibilityLabel={nameWithChoice(label, shared.pickedLabel)}
       accessibilityRole="button"
       accessibilityState={{
         disabled: shared.isParentDisabled,

@@ -1,0 +1,121 @@
+import { Avatar } from 'base-native/avatar'
+import {
+  MentionInput,
+  type MentionMessage,
+  MentionText,
+} from 'base-native/mention-input'
+import { theme } from 'base-native/theme'
+import { useRef, useState } from 'react'
+import {
+  ScrollView,
+  type ScrollViewInstance,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
+
+import copy from '@/copy/mention-input.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+interface TaskComment {
+  id: string
+  writer: string
+  message: MentionMessage
+}
+
+const FIRST_COMMENTS: readonly TaskComment[] = [
+  { id: 'first', writer: copy.showcaseFirstName, message: copy.showcaseFirst },
+]
+
+export function MentionInputShowcase() {
+  const [comments, setComments] = useState(FIRST_COMMENTS)
+  const thread = useRef<ScrollViewInstance>(null)
+
+  function addComment(message: MentionMessage) {
+    const id = `comment-${comments.length}`
+
+    setComments([...comments, { id, writer: copy.you, message }])
+  }
+
+  function scrollToLatest() {
+    thread.current?.scrollToEnd({ animated: false })
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.heading}>
+        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <Text style={looks.line}>{copy.showcaseLine}</Text>
+      </View>
+
+      <ScrollView
+        contentContainerStyle={looks.comments}
+        onContentSizeChange={scrollToLatest}
+        ref={thread}
+        style={looks.thread}
+      >
+        {comments.map(showComment)}
+      </ScrollView>
+
+      <MentionInput
+        entrance="none"
+        label={copy.fieldLabel}
+        maxLines={4}
+        onSend={addComment}
+        people={copy.people}
+        peopleLabel={copy.peopleLabel}
+        placeholder={copy.placeholder}
+        sendLabel={copy.sendLabel}
+      />
+    </ShowcaseSheet>
+  )
+}
+
+function showComment({ id, writer, message }: TaskComment) {
+  return (
+    <View key={id} style={looks.comment}>
+      <Avatar blinks={false} entrance="none" name={writer} size="sm" />
+      <View style={looks.words}>
+        <Text style={looks.writer}>{writer}</Text>
+        <MentionText message={message} />
+      </View>
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  heading: {
+    gap: 2,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.4,
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+  },
+  thread: {
+    height: 224,
+    flexGrow: 0,
+  },
+  comments: {
+    gap: 16,
+  },
+  comment: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  words: {
+    flex: 1,
+    minWidth: 0,
+    gap: 2,
+  },
+  writer: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    lineHeight: 18,
+  },
+})

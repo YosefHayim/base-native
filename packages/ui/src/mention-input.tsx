@@ -1,0 +1,404 @@
+import { useId, useRef, useState } from 'react'
+import {
+  Platform,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  type TextInputInstance,
+  type TextInputKeyPressEvent,
+  type TextStyle,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Announcement } from './announcement'
+import { isSendKey } from './chat-input'
+import { Entrance, type EntrancePreset } from './entrance'
+import { ArrowUpMark } from './marks'
+import { MentionField, readTouchArea } from './mention-input-field'
+import { PeopleList } from './mention-input-people'
+import {
+  addMention,
+  applyTyping,
+  findPeople,
+  findSearch,
+  listPieces,
+  type Mention,
+  type MentionChange,
+  type MentionMessage,
+  type MentionPerson,
+  trimMessage,
+} from './mention-input-rules'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+export type { Mention, MentionMessage, MentionPerson }
+
+interface MentionInputProps {
+  people: readonly MentionPerson[]
+  value?: MentionMessage
+  defaultValue?: MentionMessage
+  onValueChange?: (message: MentionMessage) => void
+  onSend?: (message: MentionMessage) => void
+  side?: 'top' | 'bottom'
+  maxLines?: number
+  disabled?: boolean
+  label?: string
+  placeholder?: string
+  peopleLabel?: string
+  sendLabel?: string
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+export function MentionInput({
+  people,
+  value,
+  defaultValue = NOTHING_WRITTEN,
+  onValueChange,
+  onSend,
+  side = 'top',
+  maxLines = 6,
+  disabled = false,
+  label = 'Message',
+  placeholder = 'Write a message, @ for a person',
+  peopleLabel = 'People',
+  sendLabel = 'Send',
+  style,
+  entrance = 'rise',
+}: MentionInputProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const listId = useId()
+  const fieldRef = useRef<TextInputInstance | null>(null)
+  const [storedMessage, setStoredMessage] = useState(defaultValue)
+  const [isFocused, setIsFocused] = useState(false)
+  const [caret, setCaret] = useState(0)
+  const [wantedCaret, setWantedCaret] = useState<number | null>(null)
+  const [activePlace, setActivePlace] = useState(0)
+
+  // The @ whose list was closed with Escape stays closed.
+  const [closedSearchStart, setClosedSearchStart] = useState(-1)
+
+  const message = value ?? storedMessage
+  const search = findSearch(message, caret)
+  let foundPeople: readonly MentionPerson[] = []
+
+  if (isFocused && search != null && search.start != closedSearchStart) {
+    foundPeople = findPeople(people, search.words)
+  }
+
+  const activePerson = foundPeople[activePlace]
+  const canSend = disabled == false && message.text.trim() != ''
+
+  function changeMessage(nextMessage: MentionMessage) {
+    setStoredMessage(nextMessage)
+    onValueChange?.(nextMessage)
+  }
+
+  function takeChange(change: MentionChange) {
+    changeMessage(change.message)
+    setCaret(change.caret)
+    setActivePlace(0)
+  }
+
+  function handleType(nextText: string) {
+    const change = applyTyping(message, nextText)
+
+    takeChange(change)
+    setWantedCaret(null)
+
+    // More was taken off than the field did by itself: a whole name.
+    if (change.message.text != nextText) {
+      setWantedCaret(change.caret)
+    }
+
+    if (nextText.includes('@') == false) {
+      setClosedSearchStart(-1)
+    }
+  }
+
+  function followCaret(nextCaret: number) {
+    setCaret(nextCaret)
+    setWantedCaret(null)
+  }
+
+  function choosePerson(person: MentionPerson) {
+    if (search == null) {
+      return
+    }
+
+    const change = addMention({ message, search, person })
+
+    takeChange(change)
+    setWantedCaret(change.caret)
+  }
+
+  function sendMessage() {
+    if (canSend == false || onSend == null) {
+      return
+    }
+
+    onSend(trimMessage(message))
+    changeMessage(NOTHING_WRITTEN)
+    setCaret(0)
+    setWantedCaret(null)
+  }
+
+  function moveActive(step: number) {
+    const nextPlace = activePlace + step + foundPeople.length
+
+    setActivePlace(nextPlace % foundPeople.length)
+  }
+
+  // Tells whether the list needed the key.
+  function sendKeyToList(key: string, person: MentionPerson): boolean {
+    switch (key) {
+      case 'ArrowDown':
+        moveActive(1)
+        return true
+
+      case 'ArrowUp':
+        moveActive(-1)
+        return true
+
+      case 'Enter':
+      case 'Tab':
+        choosePerson(person)
+        return true
+
+      case 'Escape':
+        setClosedSearchStart(search?.start ?? -1)
+        return true
+
+      default:
+        return false
+    }
+  }
+
+  // Only a browser hands over the keys before the field uses them.
+  function handleKeyPress(event: TextInputKeyPressEvent) {
+    if (Platform.OS != 'web') {
+      return
+    }
+
+    const { key } = event.nativeEvent
+
+    if (activePerson != null && sendKeyToList(key, activePerson)) {
+      event.preventDefault()
+      return
+    }
+
+    if (onSend != null && hasMouse() && isSendKey(event.nativeEvent)) {
+      event.preventDefault()
+      sendMessage()
+    }
+  }
+
+  function handleFocus() {
+    setIsFocused(true)
+  }
+
+  function handleBlur() {
+    setIsFocused(false)
+  }
+
+  function readRowId(personId: string) {
+    return `${listId}-${personId}`
+  }
+
+  let activeRowId: string | undefined
+  let spokenPerson = ''
+
+  if (activePerson != null) {
+    activeRowId = readRowId(activePerson.id)
+    spokenPerson = `${peopleLabel}: ${activePerson.name}`
+  }
+
+  return (
+    <Entrance preset={entrance} style={[looks.outside, style]}>
+      {foundPeople.length > 0 && (
+        <PeopleList
+          activePlace={activePlace}
+          label={peopleLabel}
+          onChoose={choosePerson}
+          people={foundPeople}
+          readRowId={readRowId}
+          side={side}
+        />
+      )}
+
+      <View
+        style={[
+          looks.panel,
+          isFocused && looks.focused,
+          disabled && looks.disabled,
+        ]}
+      >
+        <MentionField
+          activePersonId={activeRowId}
+          caret={wantedCaret}
+          disabled={disabled}
+          fieldRef={fieldRef}
+          label={label}
+          maxLines={maxLines}
+          message={message}
+          onBlur={handleBlur}
+          onCaretChange={followCaret}
+          onChangeText={handleType}
+          onFocus={handleFocus}
+          onKeyPress={handleKeyPress}
+          placeholder={placeholder}
+        />
+
+        {onSend != null && (
+          <Pressable
+            accessibilityLabel={sendLabel}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: canSend == false }}
+            disabled={canSend == false}
+            onPress={sendMessage}
+            style={looks.touchArea}
+          >
+            <View style={[looks.send, canSend == false && looks.sendEmpty]}>
+              <ArrowUpMark color={pickSendInk(canSend, theme)} size={18} />
+            </View>
+          </Pressable>
+        )}
+      </View>
+
+      <Announcement words={spokenPerson} />
+    </Entrance>
+  )
+}
+
+interface MentionTextProps {
+  message: MentionMessage
+  onPersonPress?: (personId: string) => void
+  style?: StyleProp<TextStyle>
+}
+
+export function MentionText({
+  message,
+  onPersonPress,
+  style,
+}: MentionTextProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <Text style={[looks.sentWords, style]}>
+      {listPieces(message).map(function showPiece({ start, text, personId }) {
+        if (personId == null) {
+          return text
+        }
+
+        if (onPersonPress == null) {
+          return (
+            <Text key={start} style={looks.sentName}>
+              {text}
+            </Text>
+          )
+        }
+
+        return (
+          <Text
+            accessibilityRole="link"
+            key={start}
+            onPress={function openPerson() {
+              onPersonPress(personId)
+            }}
+            style={looks.sentName}
+          >
+            {text}
+          </Text>
+        )
+      })}
+    </Text>
+  )
+}
+
+const NOTHING_WRITTEN: MentionMessage = { text: '', mentions: [] }
+const PANEL_PADDING = 4
+
+interface MediaHost {
+  matchMedia: (query: string) => { matches: boolean }
+}
+
+function canAskMedia(host: object): host is MediaHost {
+  return 'matchMedia' in host && typeof host.matchMedia == 'function'
+}
+
+// On a phone Enter starts a new line, and the arrow sends.
+function hasMouse(): boolean {
+  const host: object = globalThis
+
+  if (canAskMedia(host) == false) {
+    return false
+  }
+
+  return host.matchMedia('(hover: hover) and (pointer: fine)').matches
+}
+
+function pickSendInk(canSend: boolean, theme: Theme): string {
+  if (canSend) {
+    return theme.primaryForeground
+  }
+
+  return theme.mutedForeground
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    outside: {
+      width: '100%',
+      zIndex: 1,
+    },
+    panel: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+      padding: PANEL_PADDING,
+      borderWidth: 1,
+      borderColor: theme.input,
+      borderRadius: theme.radiusExtraLarge,
+      borderCurve: 'continuous',
+      backgroundColor: theme.background,
+    },
+    focused: {
+      borderColor: theme.ring,
+      boxShadow: `0 0 0 ${theme.focusRingWidth}px ${theme.focusRing}`,
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    touchArea: {
+      width: readTouchArea(theme),
+      height: readTouchArea(theme),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    send: {
+      width: theme.controlHeight,
+      height: theme.controlHeight,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.controlHeight / 2,
+      backgroundColor: theme.primary,
+    },
+    sendEmpty: {
+      backgroundColor: theme.secondary,
+    },
+    sentWords: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    sentName: {
+      fontWeight: '600',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

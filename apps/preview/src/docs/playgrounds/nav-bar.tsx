@@ -15,6 +15,7 @@ export const navBarPlayground = createPlayground({
       trailingLabel={copy.edit}
     />
   ),
+  leavesOut: ['largeTitle'],
   kinds: {
     backLabel: { type: 'words' },
     trailingLabel: { type: 'words' },

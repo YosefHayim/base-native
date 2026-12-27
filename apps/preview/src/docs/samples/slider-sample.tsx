@@ -8,7 +8,11 @@ export function SliderSample() {
   return (
     <View style={looks.plate}>
       <Text style={looks.caption}>{copy.caption}</Text>
-      <Slider defaultValue={sliderThumbs} entrance="none" />
+      <Slider
+        defaultValue={sliderThumbs}
+        entrance="none"
+        label={copy.volumeName}
+      />
     </View>
   )
 }

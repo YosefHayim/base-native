@@ -1,0 +1,118 @@
+{
+  "title": "Split button",
+  "description": "The main action, with its other choices beside it in one body. The menu grows out of the arrow.",
+  "showcaseTitle": "Spring menu, 2027",
+  "showcaseLine": "12 dishes, last changed by Dana at 16:05",
+  "showcaseWays": [
+    {
+      "icon": "send",
+      "label": "Publish now",
+      "description": "Guests see it right away",
+      "result": "Published at 16:12"
+    },
+    {
+      "icon": "clock",
+      "label": "Publish on Monday",
+      "description": "Monday, 15 March, 07:00",
+      "result": "Goes out on Monday at 07:00"
+    },
+    {
+      "icon": "eye",
+      "label": "Send to Dana first",
+      "description": "She reads it, then it goes out",
+      "result": "Dana has it now"
+    }
+  ],
+  "showcaseNothing": "Not published yet",
+  "menuLabel": "Other ways to publish",
+  "sampleLabel": "Save",
+  "sampleCopy": "Save a copy",
+  "sampleTemplate": "Save as a template",
+  "sampleDelete": "Delete the draft",
+  "variantTitle": "Variant",
+  "variantNote": "variant is primary, secondary, outline or destructive, as in Button.",
+  "primaryName": "Primary",
+  "primaryApi": "variant=\"primary\"",
+  "secondaryName": "Secondary",
+  "secondaryApi": "variant=\"secondary\"",
+  "outlineName": "Outline",
+  "outlineApi": "variant=\"outline\"",
+  "destructiveName": "Destructive",
+  "destructiveApi": "variant=\"destructive\"",
+  "removeLabel": "Remove",
+  "removeAll": "Remove for everyone",
+  "removeMine": "Remove for me",
+  "sizeTitle": "Size and state",
+  "sizeNote": "size is sm, md or lg.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "installCommand": "npx base-native add split-button",
+  "manualImport": "import { SplitButton } from 'base-native/split-button'",
+  "codeSample": "import { SplitButton } from 'base-native/split-button'\n\nfunction save() {}\n\nfunction saveCopy() {}\n\nconst actions = [\n  { label: 'Save a copy', onPress: saveCopy },\n]\n\nexport function SaveButton() {\n  return <SplitButton actions={actions} label=\"Save\" onPress={save} />\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The main action. Required."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Runs the main action. Required."
+    },
+    {
+      "name": "actions",
+      "kind": "SplitButtonAction[]",
+      "notes": "The rows of the menu, each with label, and optionally onPress, description, icon, selected, destructive and disabled. Required."
+    },
+    {
+      "name": "menuLabel",
+      "kind": "string",
+      "notes": "What a screen reader calls the arrow and the menu. Default More options."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the menu is open, when your app decides."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether it starts open. Off by default."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Runs when the menu opens or closes."
+    },
+    {
+      "name": "variant",
+      "kind": "primary | secondary | outline | destructive",
+      "notes": "Its look. Default primary."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Its height, the same as Button. Default md."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Blocks both halves. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

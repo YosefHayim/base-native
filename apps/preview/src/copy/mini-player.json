@@ -1,0 +1,229 @@
+{
+  "title": "Mini player",
+  "description": "A small bar above the tabs that grows into the whole player as one shape. Pull it up or tap it, pull it down to put it away.",
+  "sampleLabel": "Small Hours, a music app",
+  "showcaseHeading": "Windows After Rain",
+  "showcaseBand": "Juniper Static",
+  "showcaseYear": "Album, 2027",
+  "showcaseSongs": [
+    {
+      "id": "windows",
+      "title": "Eleven Small Windows",
+      "length": "3:12",
+      "seconds": 192
+    },
+    {
+      "id": "ferry",
+      "title": "Ferry Without a Name",
+      "length": "2:58",
+      "seconds": 178
+    },
+    {
+      "id": "umbrella",
+      "title": "Borrowed Umbrella",
+      "length": "3:36",
+      "seconds": 216
+    }
+  ],
+  "ferryLines": [
+    {
+      "id": "colour",
+      "text": "A ferry without a name",
+      "start": 6,
+      "end": 10
+    },
+    {
+      "id": "rain",
+      "text": "painted the colour of rain",
+      "start": 10.5,
+      "end": 15
+    },
+    {
+      "id": "goes",
+      "text": "goes where the water is going",
+      "start": 16,
+      "end": 20.5
+    },
+    {
+      "id": "same",
+      "text": "and comes back the same",
+      "start": 21,
+      "end": 25.5
+    },
+    {
+      "id": "coin",
+      "text": "I gave the man a coin for the crossing",
+      "start": 34,
+      "end": 39
+    },
+    {
+      "id": "moon",
+      "text": "He gave me the moon in return",
+      "start": 40,
+      "end": 45
+    }
+  ],
+  "umbrellaLines": [
+    { "id": "left", "text": "You left your umbrella", "start": 4, "end": 8 },
+    { "id": "hook", "text": "It hangs by the door", "start": 8.5, "end": 12 },
+    {
+      "id": "weather",
+      "text": "I borrow the weather",
+      "start": 13,
+      "end": 17
+    },
+    { "id": "yours", "text": "to call it yours", "start": 17.5, "end": 22 },
+    {
+      "id": "dry",
+      "text": "Half of me dry, half of me not",
+      "start": 30,
+      "end": 35
+    }
+  ],
+  "showcaseHomeTab": "Home",
+  "showcaseSearchTab": "Search",
+  "showcaseAlbumTab": "Albums",
+  "exampleTitle": "Examples",
+  "exampleNote": "Everything in the grown player comes from your app: other controls, another panel, or none.",
+  "wordsName": "Opened on the lyrics",
+  "wordsApi": "defaultOpen\npanel={<Lyrics … />}\ndefaultPanelOpen",
+  "hebrewName": "Right to left",
+  "hebrewApi": "<DirectionProvider direction=\"rtl\">",
+  "hebrewSong": "חלון קטן",
+  "hebrewBand": "להקת הגג",
+  "hebrewPanel": "מילים",
+  "hebrewOpen": "פתיחת הנגן",
+  "talkName": "A talk, without a panel",
+  "talkApi": "defaultOpen\n<AudioPlayer chapters={chapters} />",
+  "playgroundTitle": "Pink Grapefruit",
+  "playgroundBand": "The Late Breakfast",
+  "playgroundPhotoAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
+  "installCommand": "npx base-native add mini-player",
+  "manualImport": "import { MiniPlayer } from 'base-native/mini-player'",
+  "codeSample": "import { AudioPlayer } from 'base-native/audio-player'\nimport { Lyrics } from 'base-native/lyrics'\nimport { MiniPlayer } from 'base-native/mini-player'\nimport { useState } from 'react'\nimport { Image } from 'react-native'\n\nconst song = {\n  levels: [0.2, 0.5, 0.8, 0.6, 0.9, 0.4],\n  lines: [{ id: 'one', text: 'One window is still lit', start: 4 }],\n  seconds: 192,\n}\n\n// Put it last in your root layout, over your screens and the tab bar.\nexport function PlayerOverTheApp() {\n  // With expo-audio, take both from useAudioPlayerStatus(sound).\n  const [playing, setPlaying] = useState(false)\n  const [position, setPosition] = useState(0)\n\n  return (\n    <MiniPlayer\n      cover={<Image source={{ uri: 'https://example.com/cover.jpg' }} style={{ flex: 1 }} />}\n      description=\"Juniper Static\"\n      onPlayingChange={setPlaying}\n      panel={\n        <Lyrics\n          lines={song.lines}\n          onSeek={setPosition}\n          playing={playing}\n          position={position}\n          style={{ flex: 1 }}\n        />\n      }\n      playing={playing}\n      position={position}\n      seconds={song.seconds}\n      tabBarHeight={64}\n      title=\"Eleven Small Windows\"\n    >\n      <AudioPlayer\n        levels={song.levels}\n        onPlayingChange={setPlaying}\n        onSeek={setPosition}\n        playing={playing}\n        position={position}\n        seconds={song.seconds}\n      />\n    </MiniPlayer>\n  )\n}",
+  "api": [
+    {
+      "name": "cover",
+      "kind": "ReactNode",
+      "notes": "The picture. It fills its square, from the bar to the large cover. Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "What is playing. Required."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "A second line, such as the band."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The controls of the grown player, such as an AudioPlayer. Required."
+    },
+    {
+      "name": "playing",
+      "kind": "boolean",
+      "notes": "Whether the sound plays. The cover comes forward while it does. Required."
+    },
+    {
+      "name": "onPlayingChange",
+      "kind": "(playing: boolean) => void",
+      "notes": "Runs on play and pause on the bar. Required."
+    },
+    {
+      "name": "position",
+      "kind": "number",
+      "notes": "Where the sound is, in seconds. Together with seconds it draws the thin line on the bar."
+    },
+    {
+      "name": "seconds",
+      "kind": "number",
+      "notes": "How long the sound is."
+    },
+    {
+      "name": "onNext",
+      "kind": "() => void",
+      "notes": "Adds a next button to the bar."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the player is grown, when your app decides."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Grown from the start. Off by default."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Runs when a tap, a drag, Escape or the back button opens or closes it."
+    },
+    {
+      "name": "panel",
+      "kind": "ReactNode",
+      "notes": "Something to show in place of the large cover, such as Lyrics. It gets the free height."
+    },
+    {
+      "name": "panelLabel",
+      "kind": "string",
+      "notes": "Words on the button of the panel. Default Lyrics."
+    },
+    {
+      "name": "panelOpen",
+      "kind": "boolean",
+      "notes": "Whether the panel shows, when your app decides."
+    },
+    {
+      "name": "defaultPanelOpen",
+      "kind": "boolean",
+      "notes": "Shows the panel from the start. Off by default."
+    },
+    {
+      "name": "onPanelOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Runs when the panel is opened or closed."
+    },
+    {
+      "name": "tint",
+      "kind": "string",
+      "notes": "A color of the cover, which falls softly on the grown player."
+    },
+    {
+      "name": "tabBarHeight",
+      "kind": "number",
+      "notes": "Room under the bar for your tab bar. Default 0."
+    },
+    {
+      "name": "topInset",
+      "kind": "number",
+      "notes": "The safe area above the grown player. Default 0."
+    },
+    {
+      "name": "bottomInset",
+      "kind": "number",
+      "notes": "The safe area below the grown player. Default 0."
+    },
+    {
+      "name": "openLabel",
+      "kind": "string",
+      "notes": "Said before the title on the bar. Default Open player."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string",
+      "notes": "Name of the handle. Default Close player."
+    },
+    { "name": "playLabel", "kind": "string", "notes": "Default Play." },
+    { "name": "pauseLabel", "kind": "string", "notes": "Default Pause." },
+    { "name": "nextLabel", "kind": "string", "notes": "Default Next." },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "On the whole area the player can grow into. It fills its parent."
+    }
+  ]
+}

@@ -41,7 +41,11 @@ export function KilnWatch() {
           </Text>
         </ControlRow>
         <Slider
+          describeValue={function sayDegrees(degrees) {
+            return `${degrees} ${copy.kilnUnit}`
+          }}
           entrance="none"
+          label={copy.kilnTop}
           max={1300}
           min={900}
           step={10}
@@ -53,6 +57,7 @@ export function KilnWatch() {
       <ControlRow label={copy.kilnCoolLabel}>
         <Switch
           entrance="none"
+          label={copy.kilnCoolLabel}
           checked={isToldWhenCool}
           onCheckedChange={setIsToldWhenCool}
         />
@@ -61,6 +66,7 @@ export function KilnWatch() {
       <ControlRow label={copy.kilnNightLabel}>
         <Switch
           entrance="none"
+          label={copy.kilnNightLabel}
           checked={isNightOnly}
           onCheckedChange={setIsNightOnly}
         />

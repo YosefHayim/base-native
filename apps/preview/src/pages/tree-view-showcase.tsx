@@ -29,6 +29,7 @@ export function TreeViewShowcase() {
         <Text style={looks.label}>{copy.showcaseGuides}</Text>
         <Switch
           entrance="none"
+          label={copy.showcaseGuides}
           checked={showsGuides}
           onCheckedChange={setShowsGuides}
         />

@@ -1,7 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
-  Animated,
-  Easing,
   I18nManager,
   type LayoutChangeEvent,
   type StyleProp,
@@ -12,7 +10,8 @@ import {
 } from 'react-native'
 
 import { useDirection } from './direction'
-import { canUseNativeDriver } from './native-driver'
+import { EndlessMove } from './endless-move'
+import type { MoveStop } from './endless-move-stops'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
@@ -75,47 +74,23 @@ export function ShimmerText({
 function PassingLight({ text, textWidth, size }: PassingLightProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useDirection() == 'rtl' || I18nManager.isRTL
-  const { lightStart, lightEnd } = planLightPath({ textWidth, isRightToLeft })
-  const [passed] = useState(function createPassed() {
-    return new Animated.Value(0)
-  })
-
-  useEffect(
-    function passAgainAndAgain() {
-      const pass = Animated.timing(passed, {
-        toValue: 1,
-        duration: PASS_MILLISECONDS,
-        easing: Easing.linear,
-        useNativeDriver: canUseNativeDriver(),
+  const { windowStops, wordsStops } = useMemo(
+    function planPass() {
+      const { lightStart, lightEnd } = planLightPath({
+        textWidth,
+        isRightToLeft,
       })
 
-      const passes = Animated.loop(pass)
-
-      passes.start()
-
-      return function stopPasses() {
-        passes.stop()
+      return {
+        windowStops: planStops(lightStart, lightEnd),
+        wordsStops: planStops(-lightStart, -lightEnd),
       }
     },
-    [passed],
+    [isRightToLeft, textWidth],
   )
-
-  const windowShift = passed.interpolate({
-    inputRange: [0, MOVING_SHARE, 1],
-    outputRange: [lightStart, lightEnd, lightEnd],
-  })
 
   function showLightLayer(inset: number) {
     const farEdge = LIGHT_WIDTH - inset - textWidth
-
-    const wordsShift = passed.interpolate({
-      inputRange: [0, MOVING_SHARE, 1],
-      outputRange: [
-        -lightStart - farEdge,
-        -lightEnd - farEdge,
-        -lightEnd - farEdge,
-      ],
-    })
 
     return (
       <View
@@ -128,13 +103,15 @@ function PassingLight({ text, textWidth, size }: PassingLightProps) {
             { transform: [{ translateX: farEdge - inset }] },
           ]}
         >
-          <Animated.View
-            style={[looks.layer, { transform: [{ translateX: wordsShift }] }]}
+          <View
+            style={[looks.layer, { transform: [{ translateX: -farEdge }] }]}
           >
-            <Text style={[pickLetters(size, looks), looks.lightInk]}>
-              {text}
-            </Text>
-          </Animated.View>
+            <EndlessMove stops={wordsStops} style={looks.layer}>
+              <Text style={[pickLetters(size, looks), looks.lightInk]}>
+                {text}
+              </Text>
+            </EndlessMove>
+          </View>
         </View>
       </View>
     )
@@ -142,13 +119,20 @@ function PassingLight({ text, textWidth, size }: PassingLightProps) {
 
   return (
     <View aria-hidden pointerEvents="none" style={looks.window}>
-      <Animated.View
-        style={[looks.window, { transform: [{ translateX: windowShift }] }]}
-      >
+      <EndlessMove stops={windowStops} style={looks.window}>
         {LIGHT_LAYER_INSETS.map(showLightLayer)}
-      </Animated.View>
+      </EndlessMove>
     </View>
   )
+}
+
+// The last way goes nowhere: that is the pause before the next pass.
+function planStops(start: number, end: number): MoveStop[] {
+  return [
+    { translateX: start },
+    { translateX: end, milliseconds: PASS_MILLISECONDS },
+    { translateX: end, milliseconds: PAUSE_MILLISECONDS },
+  ]
 }
 
 const LIGHT_WIDTH = 72
@@ -156,10 +140,8 @@ const LIGHT_WIDTH = 72
 // Each layer is narrower than the one below, so the light gets soft edges.
 const LIGHT_LAYER_INSETS = [0, 5, 10, 15, 20, 25, 30]
 
-const PASS_MILLISECONDS = 2200
-
-// The rest of the time is a pause before the next pass.
-const MOVING_SHARE = 0.75
+const PASS_MILLISECONDS = 1650
+const PAUSE_MILLISECONDS = 550
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({

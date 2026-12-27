@@ -1,0 +1,630 @@
+import { type ReactNode, useState } from 'react'
+import {
+  Animated,
+  type LayoutChangeEvent,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { AudioPlayerChapters } from './audio-player-chapters'
+import { usePlayingPosition } from './audio-player-clock'
+import { PlayPauseMark, SkipMark, TrackMark } from './audio-player-marks'
+import {
+  type AudioChapter,
+  BUTTON_GAP,
+  BUTTON_SIDE,
+  findChapter,
+  formatPlayTime,
+  keepBetween,
+  needsLowerRow,
+  PLAY_SIDE,
+  pickNextSpeed,
+  readTimeLeft,
+  SIDE_REACH,
+} from './audio-player-rules'
+import {
+  AudioPlayerWave,
+  describePlace,
+  PlayingDirection,
+  type Scrub,
+} from './audio-player-wave'
+import { Icon } from './icon'
+import { canUseNativeDriver } from './native-driver'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useReducedMotion } from './use-reduced-motion'
+
+export type { AudioChapter } from './audio-player-rules'
+
+interface AudioPlayerProps {
+  levels: readonly number[]
+  seconds: number
+  position?: number
+  defaultPosition?: number
+  onSeek?: (seconds: number) => void
+  playing?: boolean
+  onPlayingChange?: (playing: boolean) => void
+  speed?: number
+  onSpeedChange?: (speed: number) => void
+  speeds?: readonly number[]
+  skipSeconds?: number
+  chapters?: readonly AudioChapter[]
+  onPrevious?: () => void
+  onNext?: () => void
+  disabled?: boolean
+  style?: StyleProp<ViewStyle>
+  playLabel?: string
+  pauseLabel?: string
+  positionLabel?: string
+  skipBackLabel?: string
+  skipForwardLabel?: string
+  previousLabel?: string
+  nextLabel?: string
+  speedLabel?: string
+  chaptersLabel?: string
+  scrubHint?: string
+  finerLabel?: string
+}
+
+export function AudioPlayer({
+  levels,
+  seconds,
+  position,
+  defaultPosition = 0,
+  onSeek,
+  playing,
+  onPlayingChange,
+  speed,
+  onSpeedChange,
+  speeds = COMMON_SPEEDS,
+  skipSeconds = 15,
+  chapters = NO_CHAPTERS,
+  onPrevious,
+  onNext,
+  disabled = false,
+  style,
+  playLabel = 'Play',
+  pauseLabel = 'Pause',
+  positionLabel = 'Place in the recording',
+  skipBackLabel = 'Back',
+  skipForwardLabel = 'Forward',
+  previousLabel = 'Previous',
+  nextLabel = 'Next',
+  speedLabel = 'Speed',
+  chaptersLabel = 'Chapters',
+  scrubHint = 'Pull away to refine',
+  finerLabel = 'finer',
+}: AudioPlayerProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const [ownPlaying, setOwnPlaying] = useState(false)
+  const [ownSpeed, setOwnSpeed] = useState(1)
+  const [scrub, setScrub] = useState<Scrub | null>(null)
+  const [showsChapters, setShowsChapters] = useState(false)
+  const [width, setWidth] = useState(0)
+  const { fontScale } = useWindowDimensions()
+
+  const isPlaying = playing ?? ownPlaying
+  const currentSpeed = speed ?? ownSpeed
+
+  const { shown, moveTo } = usePlayingPosition({
+    position,
+    defaultPosition,
+    playing: isPlaying,
+    seconds,
+    speed: currentSpeed,
+    updatesPerSecond: 12,
+    onEnd: function stopAtTheEnd() {
+      changePlaying(false)
+    },
+  })
+
+  const shownPosition = keepBetween(scrub?.position ?? shown, 0, seconds)
+  const chapter = findChapter(chapters, shownPosition)
+  const timeLeft = readTimeLeft({
+    seconds,
+    position: shownPosition,
+    speed: currentSpeed,
+  })
+
+  function changePlaying(next: boolean) {
+    setOwnPlaying(next)
+
+    if (onPlayingChange != null) {
+      onPlayingChange(next)
+    }
+  }
+
+  function seek(wanted: number) {
+    const next = keepBetween(wanted, 0, seconds)
+
+    moveTo(next)
+
+    if (onSeek != null) {
+      onSeek(next)
+    }
+  }
+
+  function togglePlaying() {
+    const isAtEnd = shownPosition >= seconds
+
+    if (isPlaying == false && isAtEnd) {
+      seek(0)
+    }
+
+    changePlaying(isPlaying == false)
+  }
+
+  function changeSpeed() {
+    const next = pickNextSpeed(speeds, currentSpeed)
+
+    setOwnSpeed(next)
+
+    if (onSpeedChange != null) {
+      onSpeedChange(next)
+    }
+  }
+
+  function skipBack() {
+    seek(shownPosition - skipSeconds)
+  }
+
+  function skipForward() {
+    seek(shownPosition + skipSeconds)
+  }
+
+  function toggleChapters() {
+    setShowsChapters(showsChapters == false)
+  }
+
+  function describeScrub() {
+    if (scrub == null) {
+      return ''
+    }
+
+    if (scrub.zoom < SEEN_ZOOM) {
+      return scrubHint
+    }
+
+    return `${scrub.zoom.toFixed(1)}× ${finerLabel}`
+  }
+
+  let playWords = playLabel
+  let valueText = describePlace(shownPosition, seconds)
+
+  if (isPlaying) {
+    playWords = pauseLabel
+  }
+
+  if (chapter != null) {
+    valueText = `${valueText}, ${chapter.title}`
+  }
+
+  const canSkip = skipSeconds > 0
+  const canChangeSpeed = speeds.length > 1
+  const hasChapters = chapters.length > 0
+  const hasSides = canChangeSpeed || hasChapters
+  const hasTracks = onPrevious != null || onNext != null
+
+  const moveButtonCount =
+    Number(onPrevious != null) + Number(onNext != null) + Number(canSkip) * 2
+  const sideWidth = BUTTON_SIDE * Math.max(fontScale, 1)
+  const hasLowerRow = needsLowerRow({ width, moveButtonCount, sideWidth })
+  const hasLowerTracks = hasLowerRow && canSkip && hasTracks
+
+  const speedSide = (
+    <View style={[looks.side, { minWidth: sideWidth }]}>
+      {canChangeSpeed && (
+        <SideButton
+          disabled={disabled}
+          label={`${speedLabel}, ${currentSpeed}×`}
+          onPress={changeSpeed}
+        >
+          <Text style={looks.speed}>{currentSpeed}×</Text>
+        </SideButton>
+      )}
+    </View>
+  )
+  const chaptersSide = (
+    <View style={[looks.side, looks.lastSide, { minWidth: sideWidth }]}>
+      {hasChapters && (
+        <SideButton
+          disabled={disabled}
+          expanded={showsChapters}
+          label={chaptersLabel}
+          onPress={toggleChapters}
+        >
+          <Icon color={theme.foreground} name="list" width={20} />
+        </SideButton>
+      )}
+    </View>
+  )
+  const previousButton = onPrevious != null && (
+    <TrackButton
+      direction="back"
+      disabled={disabled}
+      label={previousLabel}
+      onPress={onPrevious}
+    />
+  )
+  const nextButton = onNext != null && (
+    <TrackButton
+      direction="forward"
+      disabled={disabled}
+      label={nextLabel}
+      onPress={onNext}
+    />
+  )
+
+  function rememberWidth(event: LayoutChangeEvent) {
+    setWidth(event.nativeEvent.layout.width)
+  }
+
+  return (
+    <View
+      onLayout={rememberWidth}
+      style={[looks.frame, disabled && looks.disabled, style]}
+    >
+      {chapter != null && (
+        <Text numberOfLines={1} style={looks.chapter}>
+          {chapter.title}
+        </Text>
+      )}
+
+      <PlayingDirection>
+        <AudioPlayerWave
+          chapters={chapters}
+          disabled={disabled}
+          label={positionLabel}
+          levels={levels}
+          onScrub={setScrub}
+          onSeek={seek}
+          position={shownPosition}
+          scrub={scrub}
+          seconds={seconds}
+          valueText={valueText}
+        />
+
+        <View aria-hidden={true} style={looks.times}>
+          <Text
+            maxFontSizeMultiplier={MOST_TIME_GROWTH}
+            style={[looks.time, scrub != null && looks.heldTime]}
+          >
+            {formatPlayTime(shownPosition)}
+          </Text>
+          <Text
+            maxFontSizeMultiplier={MOST_TIME_GROWTH}
+            numberOfLines={1}
+            style={[looks.time, looks.scrubWords]}
+          >
+            {describeScrub()}
+          </Text>
+          <Text maxFontSizeMultiplier={MOST_TIME_GROWTH} style={looks.time}>
+            -{formatPlayTime(timeLeft)}
+          </Text>
+        </View>
+      </PlayingDirection>
+
+      <PlayingDirection style={looks.controls}>
+        {hasSides && hasLowerRow == false && speedSide}
+
+        <View style={looks.middle}>
+          {hasLowerTracks == false && previousButton}
+          {canSkip && (
+            <SkipButton
+              direction="back"
+              disabled={disabled}
+              label={`${skipBackLabel}, ${skipSeconds} s`}
+              onPress={skipBack}
+              seconds={skipSeconds}
+            />
+          )}
+
+          <Pressable
+            accessibilityLabel={playWords}
+            accessibilityRole="button"
+            disabled={disabled}
+            onPress={togglePlaying}
+            style={function pickPlayLook({ pressed }) {
+              return [looks.play, pressed && looks.pressedPlay]
+            }}
+          >
+            <PlayPauseMark
+              color={theme.primaryForeground}
+              playing={isPlaying}
+              side={30}
+            />
+          </Pressable>
+
+          {canSkip && (
+            <SkipButton
+              direction="forward"
+              disabled={disabled}
+              label={`${skipForwardLabel}, ${skipSeconds} s`}
+              onPress={skipForward}
+              seconds={skipSeconds}
+            />
+          )}
+          {hasLowerTracks == false && nextButton}
+        </View>
+
+        {hasSides && hasLowerRow == false && chaptersSide}
+      </PlayingDirection>
+
+      {hasLowerRow && (
+        <PlayingDirection style={looks.lowerRow}>
+          {speedSide}
+          {hasLowerTracks && previousButton}
+          {hasLowerTracks && nextButton}
+          {chaptersSide}
+        </PlayingDirection>
+      )}
+
+      {showsChapters && (
+        <AudioPlayerChapters
+          chapters={chapters}
+          currentId={chapter?.id}
+          disabled={disabled}
+          onSeek={seek}
+        />
+      )}
+    </View>
+  )
+}
+
+interface SideButtonProps {
+  label: string
+  disabled: boolean
+  expanded?: boolean
+  onPress: () => void
+  children: ReactNode
+}
+
+function SideButton({
+  label,
+  disabled,
+  expanded,
+  onPress,
+  children,
+}: SideButtonProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      aria-expanded={expanded}
+      disabled={disabled}
+      onPress={onPress}
+      style={function pickSideLook({ pressed }) {
+        return [
+          looks.sideButton,
+          expanded == true && looks.openSideButton,
+          pressed && looks.pressed,
+        ]
+      }}
+    >
+      {children}
+    </Pressable>
+  )
+}
+
+interface MoveButtonProps {
+  direction: 'back' | 'forward'
+  label: string
+  disabled: boolean
+  onPress: () => void
+}
+
+function TrackButton({ direction, label, disabled, onPress }: MoveButtonProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      disabled={disabled}
+      onPress={onPress}
+      style={function pickTrackLook({ pressed }) {
+        return [looks.moveButton, pressed && looks.pressed]
+      }}
+    >
+      <TrackMark color={theme.foreground} direction={direction} side={26} />
+    </Pressable>
+  )
+}
+
+interface SkipButtonProps extends MoveButtonProps {
+  seconds: number
+}
+
+// The ring turns with every press, the way the time does.
+function SkipButton({
+  direction,
+  label,
+  disabled,
+  onPress,
+  seconds,
+}: SkipButtonProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+  const [turn] = useState(function createTurn() {
+    return new Animated.Value(0)
+  })
+
+  let turnedDegrees = '50deg'
+
+  if (direction == 'back') {
+    turnedDegrees = '-50deg'
+  }
+
+  const rotate = turn.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0deg', turnedDegrees],
+  })
+
+  function pressAndTurn() {
+    onPress()
+
+    if (isMotionReduced) {
+      return
+    }
+
+    turn.setValue(1)
+    Animated.spring(turn, {
+      toValue: 0,
+      speed: 14,
+      bounciness: 9,
+      useNativeDriver: canUseNativeDriver(),
+    }).start()
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      disabled={disabled}
+      onPress={pressAndTurn}
+      style={function pickSkipLook({ pressed }) {
+        return [looks.moveButton, pressed && looks.pressed]
+      }}
+    >
+      <Animated.View style={{ transform: [{ rotate }] }}>
+        <SkipMark color={theme.foreground} direction={direction} side={32} />
+      </Animated.View>
+      {/* Part of the drawing, so it keeps the size of the ring around it. */}
+      <Text allowFontScaling={false} style={looks.skipSeconds}>
+        {seconds}
+      </Text>
+    </Pressable>
+  )
+}
+
+const COMMON_SPEEDS = [1, 1.25, 1.5, 2]
+const NO_CHAPTERS: readonly AudioChapter[] = []
+const SEEN_ZOOM = 1.15
+// Both times and the words between them share one line.
+const MOST_TIME_GROWTH = 1.4
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      width: '100%',
+    },
+    disabled: {
+      opacity: theme.disabledOpacity,
+    },
+    chapter: {
+      marginBottom: 8,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    times: {
+      minHeight: 20,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      marginTop: 4,
+    },
+    scrubWords: {
+      flex: 1,
+      textAlign: 'center',
+    },
+    time: {
+      color: theme.mutedForeground,
+      fontSize: 12.5,
+      fontVariant: ['tabular-nums'],
+    },
+    heldTime: {
+      color: theme.foreground,
+      fontWeight: '600',
+    },
+    controls: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginTop: 12,
+      marginBottom: 4,
+    },
+    lowerRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginTop: 4,
+    },
+    // The buttons reach past the edge, so their drawings line up with the wave.
+    side: {
+      alignItems: 'flex-start',
+      marginHorizontal: -SIDE_REACH,
+    },
+    lastSide: {
+      alignItems: 'flex-end',
+    },
+    sideButton: {
+      minWidth: BUTTON_SIDE,
+      minHeight: BUTTON_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusLarge,
+      userSelect: 'none',
+    },
+    openSideButton: {
+      backgroundColor: theme.secondary,
+    },
+    speed: {
+      color: theme.foreground,
+      fontSize: theme.labelSize - 1,
+      fontWeight: '600',
+      fontVariant: ['tabular-nums'],
+    },
+    middle: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: BUTTON_GAP,
+    },
+    play: {
+      width: PLAY_SIDE,
+      height: PLAY_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: PLAY_SIDE / 2,
+      backgroundColor: theme.primary,
+    },
+    pressedPlay: {
+      transform: [{ scale: 0.94 }],
+    },
+    moveButton: {
+      width: BUTTON_SIDE,
+      height: BUTTON_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: BUTTON_SIDE / 2,
+    },
+    pressed: {
+      opacity: 0.55,
+    },
+    skipSeconds: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      color: theme.foreground,
+      fontSize: 10.5,
+      fontWeight: '700',
+      lineHeight: 45,
+      userSelect: 'none',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

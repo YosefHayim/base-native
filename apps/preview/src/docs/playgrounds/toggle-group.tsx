@@ -17,6 +17,7 @@ export const toggleGroupPlayground = createPlayground({
     <ToggleGroup
       type="single"
       value="left"
+      label={copy.sideLabel}
       onValueChange={changesSetting('value')}
       variant="outline"
       spacing={0}

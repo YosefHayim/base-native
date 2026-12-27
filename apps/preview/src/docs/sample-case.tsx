@@ -2,16 +2,25 @@ import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 
+import en from '../en.json'
+import { CopyCodeButton } from './copy-code-button'
 import { docsColors, pickCodeFont } from './docs-colors'
 
 const cellGap = 6
 
-export type SampleSpan = 'third' | 'quarter' | 'half' | 'full'
+// A gallery cell is a third of the row, and half of it on a phone. Every other
+// cell fills the row on a phone.
+export type SampleSpan = 'third' | 'quarter' | 'half' | 'full' | 'gallery'
 
 interface SampleCaseProps {
   name: string
-  api: string
+  // The setting behind it, as it stands in the code.
+  api?: string
+  // Plain words, where no single setting makes the difference.
+  line?: string
   span: SampleSpan
+  // Shows a button that copies this instead of the short line on the tile.
+  codeToCopy?: string
   children: ReactNode
 }
 
@@ -44,7 +53,14 @@ export function SampleGroup({ title, note, children }: SampleGroupProps) {
   )
 }
 
-export function SampleCase({ name, api, span, children }: SampleCaseProps) {
+export function SampleCase({
+  name,
+  api,
+  line,
+  span,
+  codeToCopy,
+  children,
+}: SampleCaseProps) {
   const viewport = useWindowDimensions()
 
   return (
@@ -53,8 +69,19 @@ export function SampleCase({ name, api, span, children }: SampleCaseProps) {
         <View style={looks.well}>{children}</View>
 
         <View style={looks.caption}>
-          <Text style={looks.name}>{name}</Text>
-          <Text style={looks.api}>{api}</Text>
+          <View style={looks.words}>
+            <Text style={looks.name}>{name}</Text>
+            {api != null && <Text style={looks.api}>{api}</Text>}
+            {line != null && <Text style={looks.line}>{line}</Text>}
+          </View>
+
+          {codeToCopy != null && (
+            <CopyCodeButton
+              copiedLabel={en.copiedCode}
+              label={`${en.copyCode}: ${name}`}
+              sample={codeToCopy}
+            />
+          )}
         </View>
       </View>
     </View>
@@ -122,17 +149,29 @@ const looks = StyleSheet.create({
     paddingVertical: 28,
   },
   caption: {
-    gap: 2,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 4,
     paddingHorizontal: 12,
     paddingVertical: 12,
     borderTopWidth: 1,
     borderTopColor: docsColors.hairline,
     backgroundColor: docsColors.stage,
   },
+  words: {
+    flex: 1,
+    minWidth: 0,
+    gap: 2,
+  },
   name: {
     color: theme.foreground,
     fontSize: 13,
     fontWeight: '500',
+    lineHeight: 18,
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 13,
     lineHeight: 18,
   },
   api: {
@@ -146,6 +185,10 @@ const looks = StyleSheet.create({
 function pickCellWidth(span: SampleSpan, windowWidth: number) {
   const isPhone = windowWidth < 640
 
+  if (span == 'gallery' && isPhone) {
+    return looks.halfCell
+  }
+
   if (span == 'full' || isPhone) {
     return looks.fullCell
   }
@@ -154,7 +197,7 @@ function pickCellWidth(span: SampleSpan, windowWidth: number) {
     return looks.quarterCell
   }
 
-  if (span == 'third') {
+  if (span == 'third' || span == 'gallery') {
     return looks.thirdCell
   }
 

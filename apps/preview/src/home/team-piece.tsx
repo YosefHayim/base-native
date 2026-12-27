@@ -10,7 +10,7 @@ import { rowLooks } from './row-looks'
 
 export function TeamPiece() {
   return (
-    <ShowcaseSheet>
+    <ShowcaseSheet id="front-team">
       <Text style={rowLooks.title}>{copy.teamTitle}</Text>
 
       {copy.team.map(function showPerson(person) {

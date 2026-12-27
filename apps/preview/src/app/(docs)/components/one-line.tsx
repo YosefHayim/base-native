@@ -1,0 +1,10 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
+import { OneLinePage } from '@/pages/one-line-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('One line')
+}
+
+export default function OneLineRoute() {
+  return <OneLinePage />
+}

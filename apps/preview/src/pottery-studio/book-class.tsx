@@ -55,7 +55,7 @@ export function BookClass() {
 
         <ControlRow label={copy.classLabel}>
           <Select defaultValue={firstClass} entrance="none">
-            <SelectTrigger>
+            <SelectTrigger label={copy.classLabel}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper">

@@ -7,7 +7,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const planWidth = { width: 300 }
+const planWidth = { width: 300, maxWidth: '100%' } as const
 
 export const seatMapPlayground = createPlayground({
   control: SeatMap,

@@ -1,0 +1,130 @@
+{
+  "title": "Multi select",
+  "description": "Several from a list, shown as chips that fold to one number when the row is full. With search, groups, select all and a limit.",
+  "showcaseTitle": "Pizza No. 12",
+  "showcaseLine": "Four toppings are in the price.",
+  "toppingsLabel": "Toppings",
+  "toppingsPlaceholder": "Choose toppings",
+  "toppings": [
+    { "value": "basil", "label": "Basil", "group": "Fresh" },
+    { "value": "rocket", "label": "Rocket", "group": "Fresh" },
+    { "value": "tomato", "label": "Cherry tomatoes", "group": "Fresh" },
+    { "value": "jalapeno", "label": "Jalapeño", "group": "Hot" },
+    { "value": "nduja", "label": "’Nduja", "group": "Hot" },
+    { "value": "burrata", "label": "Burrata", "group": "Cheese" },
+    { "value": "gruyere", "label": "Gruyère", "group": "Cheese" },
+    {
+      "value": "truffle",
+      "label": "Truffle pecorino",
+      "group": "Cheese",
+      "disabled": true
+    }
+  ],
+  "toppingsChosen": ["basil", "jalapeno", "burrata"],
+  "peopleLabel": "Share with",
+  "peoplePlaceholder": "Choose people",
+  "people": [
+    { "value": "ines", "label": "Inês Carvalho" },
+    { "value": "jonas", "label": "Jonas Weber" },
+    { "value": "maja", "label": "Maja Lindqvist" },
+    { "value": "omar", "label": "Omar Haddad" },
+    { "value": "priya", "label": "Priya Raman" },
+    { "value": "theo", "label": "Théo Marchand" },
+    { "value": "yuki", "label": "Yuki Tanabe" }
+  ],
+  "peopleChosen": ["ines", "jonas", "maja", "omar", "priya", "theo"],
+  "daysLabel": "Open on",
+  "days": [
+    { "value": "mon", "label": "Monday" },
+    { "value": "tue", "label": "Tuesday" },
+    { "value": "wed", "label": "Wednesday" },
+    { "value": "thu", "label": "Thursday" },
+    { "value": "fri", "label": "Friday" }
+  ],
+  "daysChosen": ["mon", "tue"],
+  "statesTitle": "In a form",
+  "statesNote": "Press a field to open its list. Press it again, or Escape, to close it.",
+  "foldName": "More than fit",
+  "foldApi": "value={sixPeople}",
+  "emptyName": "Nothing chosen yet",
+  "emptyApi": "placeholder=\"Choose people\"",
+  "shortName": "A short list",
+  "shortApi": "showSearch={false}",
+  "invalidName": "Something is missing",
+  "invalidApi": "invalid",
+  "installCommand": "npx base-native add multi-select",
+  "manualImport": "import { MultiSelect } from 'base-native/multi-select'",
+  "codeSample": "import { MultiSelect } from 'base-native/multi-select'\nimport { useState } from 'react'\n\nconst toppings = [\n  { value: 'basil', label: 'Basil', group: 'Fresh' },\n  { value: 'jalapeno', label: 'Jalapeño', group: 'Hot' },\n  { value: 'burrata', label: 'Burrata', group: 'Cheese' },\n]\n\nexport function Toppings() {\n  const [chosen, setChosen] = useState<readonly string[]>(['basil'])\n\n  return (\n    <MultiSelect\n      label=\"Toppings\"\n      limit={2}\n      onValueChange={setChosen}\n      options={toppings}\n      value={chosen}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above the field, also read aloud. Required."
+    },
+    {
+      "name": "options",
+      "kind": "MultiSelectOption[]",
+      "notes": "The list. Each has a value and a label, and can have a group and disabled. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string[]",
+      "notes": "The chosen values, when your app keeps them. They come back in the order of the list."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string[]",
+      "notes": "The values chosen at the start, when the field keeps them itself. Default none."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(values: string[]) => void",
+      "notes": "Called with all chosen values after every change."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Shown while nothing is chosen."
+    },
+    {
+      "name": "limit",
+      "kind": "number",
+      "notes": "The most that can be chosen. The other rows rest until one is taken back. No limit by default."
+    },
+    {
+      "name": "showSearch",
+      "kind": "boolean",
+      "notes": "Default true. Finds words with and without accents. Enter takes the first one."
+    },
+    {
+      "name": "showSelectAll",
+      "kind": "boolean",
+      "notes": "Default true. Chooses everything the search found. Hidden when the limit has no room for all."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. The field can't be opened."
+    },
+    {
+      "name": "invalid",
+      "kind": "boolean",
+      "notes": "Default false. Gives the field a red edge."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<MultiSelectLabels>",
+      "notes": "Other words for search, selectAll, clearAll, nothingFound, chosenCount and remove."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

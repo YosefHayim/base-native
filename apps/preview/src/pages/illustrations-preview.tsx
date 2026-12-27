@@ -1,200 +1,88 @@
-import { Icon, type IconName } from 'base-native/icon'
-import {
-  Illustration,
-  type IllustrationSize,
-  type IllustrationStatus,
-  type IllustrationSubject,
-} from 'base-native/illustration'
+import { Icon } from 'base-native/icon'
+import { Illustration } from 'base-native/illustration'
 import { theme } from 'base-native/theme'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/illustrations.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
-
-interface ExampleCase {
-  id: string
-  subject: IllustrationSubject
-  size: IllustrationSize
-  name: string
-  api: string
-}
-
-interface CenterCase {
-  id: string
-  subject: IllustrationSubject
-  size: IllustrationSize
-  state: IllustrationStatus
-  name: string
-  api: string
-  icon: IconName
-  tone: string
-}
-
-interface CenterMarkProps {
-  icon: IconName
-  tone: string
-}
-
-function CenterMark({ icon, tone }: CenterMarkProps) {
-  return <Icon color={tone} height={24} name={icon} width={24} />
-}
-
-function showExample(item: ExampleCase) {
-  return (
-    <SampleCase key={item.id} api={item.api} name={item.name} span="quarter">
-      <Illustration entrance="none" size={item.size} subject={item.subject} />
-    </SampleCase>
-  )
-}
-
-function showCenter(item: CenterCase) {
-  return (
-    <SampleCase key={item.id} api={item.api} name={item.name} span="third">
-      <Illustration
-        entrance="none"
-        size={item.size}
-        status={item.state}
-        subject={item.subject}
-      >
-        <CenterMark icon={item.icon} tone={item.tone} />
-      </Illustration>
-    </SampleCase>
-  )
-}
+import { IllustrationsGallery } from '@/pages/illustrations-gallery'
 
 export function IllustrationsPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.smallNote} title={copy.small}>
-        {SMALL_EXAMPLES.map(showExample)}
+      <IllustrationsGallery />
+
+      <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
+        <SampleCase api={copy.sizesApi} name={copy.sizesName} span="full">
+          <View style={looks.sizes}>
+            <Illustration entrance="none" size="sm" subject="box" />
+            <Illustration entrance="none" size="md" subject="box" />
+            <Illustration entrance="none" size="lg" subject="box" />
+          </View>
+        </SampleCase>
       </SampleGroup>
 
-      <SampleGroup note={copy.mediumNote} title={copy.medium}>
-        {MEDIUM_EXAMPLES.map(showExample)}
+      <SampleGroup note={copy.errorNote} title={copy.errorTitle}>
+        <SampleCase
+          api={copy.errorCardApi}
+          name={copy.errorCardName}
+          span="half"
+        >
+          <Illustration
+            entrance="none"
+            label={copy.errorCardName}
+            status="error"
+            subject="credit-card"
+          />
+        </SampleCase>
+
+        <SampleCase
+          api={copy.errorCloudApi}
+          name={copy.errorCloudName}
+          span="half"
+        >
+          <Illustration
+            entrance="none"
+            label={copy.errorCloudName}
+            status="error"
+            subject="cloud"
+          />
+        </SampleCase>
       </SampleGroup>
 
-      <SampleGroup note={copy.largeNote} title={copy.large}>
-        {LARGE_EXAMPLES.map(showExample)}
-      </SampleGroup>
+      <SampleGroup note={copy.ownNote} title={copy.ownTitle}>
+        <SampleCase api={copy.ownIconApi} name={copy.ownIconName} span="half">
+          <Illustration entrance="none" subject="box">
+            <Icon
+              color={theme.foreground}
+              height={30}
+              name="calendar"
+              width={30}
+            />
+          </Illustration>
+        </SampleCase>
 
-      <SampleGroup note={copy.centersNote} title={copy.centersTitle}>
-        {CENTER_CASES.map(showCenter)}
+        <SampleCase api={copy.ownErrorApi} name={copy.ownErrorName} span="half">
+          <Illustration entrance="none" status="error" subject="box">
+            <Icon
+              color={theme.destructive}
+              height={30}
+              name="warning"
+              width={30}
+            />
+          </Illustration>
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
 
-const SMALL_EXAMPLES: readonly ExampleCase[] = [
-  {
-    id: 'box-sm',
-    subject: 'box',
-    size: 'sm',
-    name: copy.boxSmall,
-    api: copy.boxSmallApi,
+const looks = StyleSheet.create({
+  sizes: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    gap: 24,
   },
-  {
-    id: 'cloud-sm',
-    subject: 'cloud',
-    size: 'sm',
-    name: copy.cloudSmall,
-    api: copy.cloudSmallApi,
-  },
-  {
-    id: 'card-sm',
-    subject: 'credit-card',
-    size: 'sm',
-    name: copy.cardSmall,
-    api: copy.cardSmallApi,
-  },
-  {
-    id: 'documents-sm',
-    subject: 'documents',
-    size: 'sm',
-    name: copy.documentsSmall,
-    api: copy.documentsSmallApi,
-  },
-]
-
-const MEDIUM_EXAMPLES: readonly ExampleCase[] = [
-  {
-    id: 'box-md',
-    subject: 'box',
-    size: 'md',
-    name: copy.boxMedium,
-    api: copy.boxMediumApi,
-  },
-  {
-    id: 'cloud-md',
-    subject: 'cloud',
-    size: 'md',
-    name: copy.cloudMedium,
-    api: copy.cloudMediumApi,
-  },
-  {
-    id: 'card-md',
-    subject: 'credit-card',
-    size: 'md',
-    name: copy.cardMedium,
-    api: copy.cardMediumApi,
-  },
-  {
-    id: 'documents-md',
-    subject: 'documents',
-    size: 'md',
-    name: copy.documentsMedium,
-    api: copy.documentsMediumApi,
-  },
-]
-
-const LARGE_EXAMPLES: readonly ExampleCase[] = [
-  {
-    id: 'box-lg',
-    subject: 'box',
-    size: 'lg',
-    name: copy.boxLarge,
-    api: copy.boxLargeApi,
-  },
-  {
-    id: 'cloud-lg',
-    subject: 'cloud',
-    size: 'lg',
-    name: copy.cloudLarge,
-    api: copy.cloudLargeApi,
-  },
-  {
-    id: 'card-lg',
-    subject: 'credit-card',
-    size: 'lg',
-    name: copy.cardLarge,
-    api: copy.cardLargeApi,
-  },
-  {
-    id: 'documents-lg',
-    subject: 'documents',
-    size: 'lg',
-    name: copy.documentsLarge,
-    api: copy.documentsLargeApi,
-  },
-]
-
-const CENTER_CASES: readonly CenterCase[] = [
-  {
-    id: 'empty-center',
-    subject: 'box',
-    size: 'md',
-    state: 'empty',
-    name: copy.emptyCenter,
-    api: copy.emptyCenterApi,
-    icon: 'info',
-    tone: theme.foreground,
-  },
-  {
-    id: 'error-center',
-    subject: 'cloud',
-    size: 'md',
-    state: 'error',
-    name: copy.errorCenter,
-    api: copy.errorCenterApi,
-    icon: 'warning',
-    tone: theme.destructive,
-  },
-]
+})

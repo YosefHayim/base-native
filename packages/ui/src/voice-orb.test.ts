@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { pickStateAfterPress } from './voice-orb'
+import { pickStateAfterPress } from './voice-drawing'
 import {
   limitLevel,
   pickLevelMilliseconds,

@@ -1,4 +1,3 @@
-import { Button, type ButtonVariant } from 'base-native/button'
 import { RatingStars } from 'base-native/rating-stars'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -7,38 +6,11 @@ import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/rating.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
-interface ScoreButtonProps {
-  score: number
-  isChosen: boolean
-  onChoose: (score: number) => void
-}
-
 const EARLIER_REVIEWS = 128
 const EARLIER_AVERAGE = 4.3
-const SCORES = [1, 2, 3, 4, 5]
 
 export function RatingShowcase() {
   const [chosenScore, setChosenScore] = useState(0)
-
-  function chooseScore(score: number) {
-    if (score == chosenScore) {
-      setChosenScore(0)
-      return
-    }
-
-    setChosenScore(score)
-  }
-
-  function showScore(score: number) {
-    return (
-      <ScoreButton
-        isChosen={score == chosenScore}
-        key={score}
-        onChoose={chooseScore}
-        score={score}
-      />
-    )
-  }
 
   const reviewCount = readReviewCount(chosenScore)
   const average = readAverage(chosenScore)
@@ -49,7 +21,7 @@ export function RatingShowcase() {
       <View style={looks.summary}>
         <Text style={looks.title}>{copy.showcaseTitle}</Text>
         <Text style={looks.average}>{averageText}</Text>
-        <RatingStars entrance="none" size="xl" value={average} />
+        <RatingStars entrance="none" size="lg" value={average} />
         <Text style={looks.line}>
           {reviewCount} {copy.showcaseReviews}
         </Text>
@@ -57,37 +29,26 @@ export function RatingShowcase() {
 
       <View style={looks.yours}>
         <Text style={looks.question}>{copy.showcaseQuestion}</Text>
-        <View style={looks.scores}>{SCORES.map(showScore)}</View>
+        <RatingStars
+          entrance="none"
+          label={copy.showcaseQuestion}
+          onValueChange={setChosenScore}
+          size="xl"
+          step={0.5}
+          value={chosenScore}
+        />
+        <Text style={looks.line}>{readAnswer(chosenScore)}</Text>
       </View>
     </ShowcaseSheet>
   )
 }
 
-function ScoreButton({ score, isChosen, onChoose }: ScoreButtonProps) {
-  function handlePress() {
-    onChoose(score)
+function readAnswer(chosenScore: number) {
+  if (chosenScore == 0) {
+    return copy.showcaseHint
   }
 
-  const variant = pickScoreVariant(isChosen)
-  const label = `${score} ★`
-
-  return (
-    <Button
-      entrance="none"
-      label={label}
-      onPress={handlePress}
-      size="xs"
-      variant={variant}
-    />
-  )
-}
-
-function pickScoreVariant(isChosen: boolean): ButtonVariant {
-  if (isChosen) {
-    return 'primary'
-  }
-
-  return 'outline'
+  return `${chosenScore} ${copy.showcaseOfFive}`
 }
 
 function readReviewCount(chosenScore: number) {
@@ -129,20 +90,16 @@ const looks = StyleSheet.create({
   line: {
     color: theme.mutedForeground,
     fontSize: 13,
+    textAlign: 'center',
+    fontVariant: ['tabular-nums'],
   },
   yours: {
     alignItems: 'center',
-    gap: 12,
+    gap: 4,
   },
   question: {
     color: theme.foreground,
     fontSize: 15,
     fontWeight: '500',
-  },
-  scores: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: 6,
   },
 })

@@ -55,7 +55,7 @@ const looks = StyleSheet.create({
     gap: 20,
     marginTop: 'auto',
     paddingHorizontal: 48,
-    paddingVertical: 28,
+    paddingVertical: 20,
     borderTopWidth: 1,
     borderTopColor: docsColors.hairline,
   },
@@ -65,6 +65,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   line: {
+    flexShrink: 1,
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
   },
@@ -75,8 +76,11 @@ const looks = StyleSheet.create({
     marginHorizontal: -10,
   },
   link: {
+    minWidth: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
     paddingHorizontal: 10,
-    paddingVertical: 6,
     borderRadius: theme.radiusMedium,
   },
   hoveredLink: {

@@ -1,6 +1,7 @@
 import { RatingBadge } from 'base-native/rating-badge'
 import { RatingStars } from 'base-native/rating-stars'
 import { theme } from 'base-native/theme'
+import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/rating.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -22,6 +23,12 @@ interface BadgeCase {
   api: string
   kind: BadgeKind
   name: string
+}
+
+interface GivenStarsProps {
+  start: number
+  step: 0.5 | 1
+  disabled?: boolean
 }
 
 interface BadgeSampleProps {
@@ -69,6 +76,22 @@ function BadgeSample({ kind }: BadgeSampleProps) {
   )
 }
 
+function GivenStars({ start, step, disabled = false }: GivenStarsProps) {
+  const [rating, setRating] = useState(start)
+
+  return (
+    <RatingStars
+      disabled={disabled}
+      entrance={NO_ENTRANCE}
+      label={copy.showcaseQuestion}
+      onValueChange={setRating}
+      size="xl"
+      step={step}
+      value={rating}
+    />
+  )
+}
+
 function showStarCase(starCase: StarCase) {
   return (
     <SampleCase
@@ -100,6 +123,24 @@ export function RatingPreview() {
     <SampleBoard>
       <SampleGroup note={copy.starsNote} title={copy.starsTitle}>
         {STAR_CASES.map(showStarCase)}
+      </SampleGroup>
+
+      <SampleGroup note={copy.inputNote} title={copy.inputTitle}>
+        <SampleCase api={copy.wholeApi} name={copy.wholeName} span="third">
+          <GivenStars start={3} step={1} />
+        </SampleCase>
+
+        <SampleCase api={copy.halfApi} name={copy.halfName} span="third">
+          <GivenStars start={3.5} step={0.5} />
+        </SampleCase>
+
+        <SampleCase
+          api={copy.disabledApi}
+          name={copy.disabledName}
+          span="third"
+        >
+          <GivenStars disabled={true} start={4} step={1} />
+        </SampleCase>
       </SampleGroup>
 
       <SampleGroup note={copy.badgesNote} title={copy.badgesTitle}>

@@ -1,24 +1,52 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
+  Animated,
+  type LayoutChangeEvent,
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type ViewStyle,
 } from 'react-native'
 
+import { Announcement } from './announcement'
 import { BrandIcon, type BrandIconName } from './brand-icon'
 import { readBrandIconDefinition } from './brand-icon-registry'
 import { Entrance, type EntrancePreset } from './entrance'
+import { DoneAnswer, FailureRing, FailureShake } from './social-button-answer'
+import type { LoadingPaint } from './social-button-light'
+import { readBrandLights } from './social-button-lights'
+import { LoadingLayer, pickPlatformEffect } from './social-button-loading'
+import { canPressAgain, useFade, useShownStatus } from './social-button-status'
+import {
+  pickShownWidth,
+  SocialWords,
+  useContentPlace,
+  type WordsWidths,
+} from './social-button-words'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 const SOCIAL_ICON_SIDE = 20
 
-export type SocialPlatform = Exclude<BrandIconName, 'google-play'>
+export type SocialPlatform = Exclude<
+  BrandIconName,
+  'appgallery' | 'galaxy-store' | 'google-play'
+>
 
 export type SocialButtonVariant = 'brand' | 'color' | 'gray'
 export type SocialButtonSize = 'md' | 'lg'
+export type SocialButtonStatus = 'idle' | 'loading' | 'done' | 'failed'
+export type SocialButtonLoadingEffect =
+  | 'edge'
+  | 'glass'
+  | 'squares'
+  | 'bars'
+  | 'tiles'
+  | 'voice'
+  | 'cursor'
+  | 'relay'
+  | 'beams'
+  | 'quiet'
 
 interface SocialMarkProps {
   color: string | null
@@ -29,16 +57,16 @@ interface SocialFaceProps {
   pressed: boolean
 }
 
-interface SocialLabelProps {
-  color: string
-  label: string | null
-}
-
 interface SocialButtonProps {
   platform: SocialPlatform
   label?: string
   variant?: SocialButtonVariant
   size?: SocialButtonSize
+  status?: SocialButtonStatus
+  loadingEffect?: SocialButtonLoadingEffect
+  loadingLabel?: string
+  doneLabel?: string
+  failedLabel?: string
   disabled?: boolean
   onPress?: () => void
   style?: StyleProp<ViewStyle>
@@ -58,33 +86,35 @@ function SocialMark({ color, platform }: SocialMarkProps): ReactNode {
   )
 }
 
-function SocialLabel({ color, label }: SocialLabelProps) {
-  const looks = useLooks(describeLooks)
-  const isMissing = label == null
-
-  if (isMissing) {
-    return null
-  }
-
-  return (
-    <Text numberOfLines={1} style={[looks.words, { color }]}>
-      {label}
-    </Text>
-  )
-}
-
 export function SocialButton({
   disabled: isDisabled = false,
+  doneLabel,
+  failedLabel,
   label,
+  loadingEffect,
+  loadingLabel,
   onPress,
   platform,
   size = 'lg',
+  status = 'idle',
   variant = 'brand',
   style,
   entrance = 'rise',
 }: SocialButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const shownStatus = useShownStatus(status)
+  const content = useFade(shownStatus != 'done')
+  const isPressable = canPressAgain(status)
+  const name = label ?? readBrandIconDefinition(platform).title
+
+  const statusWords = pickStatusWords({
+    doneLabel,
+    failedLabel,
+    loadingLabel,
+    shownStatus,
+  })
+
   const side = readControlSide(size, theme)
   const shownLabel = label ?? null
   const isIconOnly = shownLabel == null
@@ -101,10 +131,28 @@ export function SocialButton({
   }
   const sizedLook = isIconOnly ? { ...plateLook, width: side } : plateLook
 
-  function handlePress() {
-    const isMissing = onPress == null
+  const [plateWidth, setPlateWidth] = useState(0)
+  const [widths, setWidths] = useState(UNMEASURED_WIDTHS)
+  const words = { label: shownLabel, loadingLabel, failedLabel }
+  const shownWidth = pickShownWidth({ words, widths, shownStatus })
+  const contentPlace = useContentPlace(shownWidth, widths.label)
+  const besideWords = SOCIAL_ICON_SIDE + theme.actionGap
+  const plateEdges = 2 * (theme.fieldPaddingHorizontal + PLATE_BORDER)
+  const wordsRoom = Math.max(0, plateWidth - plateEdges - besideWords)
+  const contentWidth = measureContent(shownWidth, besideWords)
 
-    if (isMissing) {
+  function measurePlate(event: LayoutChangeEvent) {
+    setPlateWidth(event.nativeEvent.layout.width)
+  }
+
+  function rememberWidths(measured: Partial<WordsWidths>) {
+    setWidths(function addMeasured(widthsBefore) {
+      return { ...widthsBefore, ...measured }
+    })
+  }
+
+  function handlePress() {
+    if (onPress == null || isPressable == false) {
       return
     }
 
@@ -112,7 +160,7 @@ export function SocialButton({
   }
 
   function pickPressedLook({ pressed }: SocialFaceProps) {
-    if (pressed) {
+    if (pressed && isPressable) {
       return [looks.plate, sizedLook, looks.pressed]
     }
 
@@ -127,17 +175,144 @@ export function SocialButton({
   return (
     <Entrance preset={entrance} style={[entranceSize, style]}>
       <Pressable
+        accessibilityLabel={nameButton(name, statusWords)}
         accessibilityRole="button"
-        accessibilityState={{ disabled: isDisabled }}
+        aria-busy={status == 'loading'}
+        aria-disabled={isDisabled || isPressable == false}
         disabled={isDisabled}
         style={pickPressedLook}
+        onLayout={measurePlate}
         onPress={handlePress}
       >
-        <SocialMark color={markColor} platform={platform} />
-        <SocialLabel color={wordsColor} label={shownLabel} />
+        <LoadingLayer
+          contentWidth={contentWidth}
+          effect={loadingEffect ?? pickPlatformEffect(platform)}
+          isShown={shownStatus == 'loading'}
+          paint={pickLoadingPaint(platform, variant, theme)}
+          radius={theme.radiusMedium}
+        />
+
+        <FailureRing
+          isShown={shownStatus == 'failed'}
+          radius={theme.radiusMedium}
+        />
+
+        <FailureShake hasFailed={shownStatus == 'failed'}>
+          <Animated.View
+            style={[looks.content, { opacity: content.opacity }, contentPlace]}
+          >
+            {/* An iPhone paints a logo black when it loses its own colors, so
+                another color gets a new logo. */}
+            <SocialMark color={markColor} key={markColor} platform={platform} />
+            <SocialWords
+              color={wordsColor}
+              room={wordsRoom}
+              shownStatus={shownStatus}
+              words={words}
+              onMeasure={rememberWidths}
+            />
+          </Animated.View>
+        </FailureShake>
+
+        <DoneAnswer
+          ink={wordsColor}
+          isShown={shownStatus == 'done'}
+          label={pickDoneWords(shownLabel, doneLabel)}
+        />
       </Pressable>
+
+      <Announcement words={statusWords} />
     </Entrance>
   )
+}
+
+const PLATE_BORDER = 1
+const UNMEASURED_WIDTHS: WordsWidths = { label: 0, loading: 0, failed: 0 }
+
+function measureContent(wordsWidth: number, besideWords: number): number {
+  if (wordsWidth == 0) {
+    return SOCIAL_ICON_SIDE
+  }
+
+  return besideWords + wordsWidth
+}
+
+interface StatusLabels {
+  doneLabel: string | undefined
+  failedLabel: string | undefined
+  loadingLabel: string | undefined
+  shownStatus: SocialButtonStatus
+}
+
+function pickStatusWords({
+  doneLabel = 'Done',
+  failedLabel = 'That didn’t work',
+  loadingLabel = 'Loading',
+  shownStatus,
+}: StatusLabels): string {
+  switch (shownStatus) {
+    case 'idle':
+      return ''
+
+    case 'loading':
+      return loadingLabel
+
+    case 'done':
+      return doneLabel
+
+    case 'failed':
+      return failedLabel
+  }
+}
+
+function nameButton(name: string, statusWords: string): string {
+  if (statusWords == '') {
+    return name
+  }
+
+  return `${name}, ${statusWords}`
+}
+
+// A button with only a logo has no room for words.
+function pickDoneWords(
+  label: string | null,
+  doneLabel: string | undefined,
+): string | null {
+  if (label == null) {
+    return null
+  }
+
+  return doneLabel ?? null
+}
+
+function pickLoadingPaint(
+  platform: SocialPlatform,
+  variant: SocialButtonVariant,
+  theme: Theme,
+): LoadingPaint {
+  const ink = readWordsColor(platform, variant, theme)
+
+  const paint = {
+    plate: readPlateColor(platform, variant, theme),
+    border: readBorderColor(platform, variant, theme),
+    ink,
+    lights: readBrandLights(platform) ?? ([theme.foreground] as const),
+  }
+
+  if (variant != 'brand') {
+    const brandShade = readColorInk(platform, theme)
+
+    return { ...paint, shade: brandShade, accent: brandShade }
+  }
+
+  const isNeutralPlate = platform == 'google' || readIsForegroundPlate(platform)
+
+  if (isNeutralPlate) {
+    return { ...paint, shade: ink, accent: ink }
+  }
+
+  // White words on a brand color are easier to read when it gets darker.
+  return { ...paint, shade: BRAND_PLATE_SHADE, accent: ink }
 }
 
 function describeLooks(theme: Theme) {
@@ -147,13 +322,15 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: theme.actionGap,
-      borderWidth: 1,
+      borderWidth: PLATE_BORDER,
       borderRadius: theme.radiusMedium,
     },
-    words: {
-      fontSize: theme.labelSize,
+    content: {
+      flexDirection: 'row',
       flexShrink: 1,
-      fontWeight: '600',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.actionGap,
     },
     pressed: {
       opacity: 0.85,
@@ -166,6 +343,7 @@ function describeLooks(theme: Theme) {
 
 // A brand colour is the same in light and dark, so its ink must be too.
 const BRAND_PLATE_INK = '#ffffff'
+const BRAND_PLATE_SHADE = '#000000'
 
 function readBrandInk(platform: SocialPlatform, theme: Theme): string {
   if (readIsForegroundPlate(platform)) {

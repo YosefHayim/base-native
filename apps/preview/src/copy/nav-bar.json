@@ -28,7 +28,7 @@
       "due": "Due April 16"
     }
   ],
-  "description": "A screen top bar with a centered title. Back and one trailing control can be left off.",
+  "description": "A screen top bar with a centered title. Back and one trailing control can be left off. A large title can shrink into it while the page scrolls.",
   "inboxTitle": "Inbox",
   "messageTitle": "Message",
   "threadTitle": "Thread",
@@ -42,6 +42,84 @@
   "backTitleApi": "backLabel=\"Back\"",
   "bothEndsName": "Back, title, and trailing",
   "bothEndsApi": "trailingLabel=\"Edit\"",
+  "largeTitle": "Large title",
+  "largeNote": "Scroll the page. The large title shrinks into the bar, and the bar's line comes with it.",
+  "pageName": "A page",
+  "pageApi": "useLargeTitle()\nlargeTitle={largeTitle}\nonScroll={largeTitle.onScroll}",
+  "listName": "A list",
+  "listApi": "header={<NavBarLargeTitle />}\nonScroll={largeTitle.onScroll}",
+  "walksTitle": "Weekend walks",
+  "walks": [
+    { "name": "Harbor to the lighthouse", "length": "7.2 km, flat" },
+    { "name": "Pine ridge loop", "length": "11 km, 420 m up" },
+    { "name": "Old railway line", "length": "9.5 km, flat" },
+    { "name": "Two lakes", "length": "13 km, 280 m up" },
+    { "name": "Chapel on the hill", "length": "4.8 km, 190 m up" },
+    { "name": "River meadows", "length": "6.1 km, flat" },
+    { "name": "Quarry view", "length": "8.4 km, 310 m up" },
+    { "name": "Vineyard steps", "length": "5.3 km, 240 m up" }
+  ],
+  "notesTitle": "Notes",
+  "noteSections": [
+    {
+      "id": "today",
+      "title": "Today",
+      "rows": [
+        {
+          "id": "paint",
+          "title": "Paint for the hall",
+          "description": "Warm white, 5 liters"
+        },
+        {
+          "id": "gift",
+          "title": "Gift for Ada",
+          "description": "Book or plant"
+        }
+      ]
+    },
+    {
+      "id": "week",
+      "title": "This week",
+      "rows": [
+        {
+          "id": "tires",
+          "title": "Winter tires",
+          "description": "Call the garage on Tuesday"
+        },
+        {
+          "id": "soup",
+          "title": "Fennel soup",
+          "description": "Less cream next time"
+        },
+        {
+          "id": "school",
+          "title": "School concert",
+          "description": "Friday at 18:00"
+        }
+      ]
+    },
+    {
+      "id": "march",
+      "title": "March 2027",
+      "rows": [
+        {
+          "id": "tent",
+          "title": "Packing list",
+          "description": "Tent, stove, rope"
+        },
+        {
+          "id": "rent",
+          "title": "Meter readings",
+          "description": "Water 418, power 9021"
+        },
+        {
+          "id": "films",
+          "title": "Films to see",
+          "description": "Three so far"
+        }
+      ]
+    }
+  ],
   "installCommand": "npx base-native add nav-bar",
   "manualImport": "import { NavBar } from 'base-native/nav-bar'",
   "codeSample": "import { NavBar } from 'base-native/nav-bar'\n\nexport function NavBarSample() {\n  return (\n    <NavBar\n      backLabel=\"Back\"\n      title=\"Thread\"\n      trailingLabel=\"Edit\"\n    />\n  )\n}",
@@ -72,6 +150,11 @@
       "notes": "Default null. Runs when the trailing control is pressed."
     },
     {
+      "name": "largeTitle",
+      "kind": "LargeTitle",
+      "notes": "Optional, from useLargeTitle(). The bar's title and line wait until the large title has gone under the bar."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the bar."
@@ -80,6 +163,26 @@
       "name": "entrance",
       "kind": "EntrancePreset",
       "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "NavBarLargeTitle title",
+      "kind": "string",
+      "notes": "Required. Put this part first in the page or as the header of a list. Up to two lines."
+    },
+    {
+      "name": "NavBarLargeTitle largeTitle",
+      "kind": "LargeTitle",
+      "notes": "Required, the same as on the bar."
+    },
+    {
+      "name": "NavBarLargeTitle style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the large title."
+    },
+    {
+      "name": "Helper useLargeTitle",
+      "kind": "() => LargeTitle",
+      "notes": "Give its onScroll to any ScrollView or list, with scrollEventThrottle={16}, and itself to both parts."
     }
   ]
 }

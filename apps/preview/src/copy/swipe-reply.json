@@ -1,0 +1,117 @@
+{
+  "title": "Swipe reply",
+  "description": "Pull a message to the side to answer it. The words you answer stand above the field until you send.",
+  "showcaseTitle": "Noa Levi",
+  "showcaseHint": "Pull a message to the right",
+  "showcaseLines": [
+    {
+      "id": "museum",
+      "name": "Noa",
+      "text": "Museum opens at ten on Saturday"
+    },
+    { "id": "tickets", "name": "You", "text": "I can buy the tickets tonight" },
+    {
+      "id": "lunch",
+      "name": "Noa",
+      "text": "Or lunch first? The place on the corner has a table at one"
+    }
+  ],
+  "you": "You",
+  "replyTo": "Reply to",
+  "closeQuote": "Do not reply to this",
+  "fieldPlaceholder": "Write a message",
+  "sidesTitle": "Both sides of the chat",
+  "sidesNote": "Every message is pulled the same way. align puts the button for mouse and keyboard on the free side.",
+  "startName": "Somebody else’s message",
+  "startApi": "align=\"start\"",
+  "startText": "Shall I bring the tent?",
+  "endName": "Your own message",
+  "endApi": "align=\"end\"",
+  "endText": "The one with two rooms, please",
+  "answered": "Answered",
+  "notAnswered": "Not answered yet",
+  "quoteTitle": "The quote",
+  "quoteNote": "ReplyQuote stands above the field, and inside the message that was sent.",
+  "fieldQuoteName": "Above the field",
+  "fieldQuoteApi": "<ReplyQuote message={reply} onClose={forget} />",
+  "bubbleQuoteName": "In a message",
+  "bubbleQuoteApi": "<ReplyQuote message={reply} variant=\"primary\" />",
+  "quotedName": "Noa",
+  "quotedText": "Or lunch first? The place on the corner has a table at one",
+  "sentText": "Lunch first, always",
+  "installCommand": "npx base-native add swipe-reply",
+  "manualImport": "import { ReplyQuote, SwipeReply } from 'base-native/swipe-reply'",
+  "codeSample": "import { Bubble, BubbleContent } from 'base-native/bubble'\nimport { ChatInput } from 'base-native/chat-input'\nimport {\n  type QuotedMessage,\n  ReplyQuote,\n  SwipeReply,\n} from 'base-native/swipe-reply'\nimport { useState } from 'react'\nimport { View } from 'react-native'\n\nconst message = { name: 'Noa', text: 'Museum opens at ten' }\n\nexport function Chat() {\n  const [reply, setReply] = useState<QuotedMessage | null>(null)\n\n  function startReply() {\n    setReply(message)\n  }\n\n  function forgetReply() {\n    setReply(null)\n  }\n\n  return (\n    <View>\n      <SwipeReply label=\"Reply to Noa\" onReply={startReply}>\n        <Bubble variant=\"muted\">\n          <BubbleContent>{message.text}</BubbleContent>\n        </Bubble>\n      </SwipeReply>\n\n      <ReplyQuote message={reply} onClose={forgetReply} />\n      <ChatInput onSend={forgetReply} />\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The message, such as a Bubble. Required."
+    },
+    {
+      "name": "onReply",
+      "kind": "() => void",
+      "notes": "Runs when the message was pulled far enough and let go, or when the button is pressed. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the button and the screen reader say, such as Reply to Noa. Required."
+    },
+    {
+      "name": "align",
+      "kind": "start | end",
+      "notes": "The side the message stands on. The button for mouse and keyboard takes the other one. Default start."
+    },
+    {
+      "name": "onReady",
+      "kind": "() => void",
+      "notes": "Runs when letting go would answer. The place for a small tick in the hand, with selectionAsync from expo-haptics."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether the message stays where it is. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "ReplyQuote message",
+      "kind": "QuotedMessage | null",
+      "notes": "The name and the text that is answered. null folds the quote away. Required."
+    },
+    {
+      "name": "ReplyQuote variant",
+      "kind": "secondary | primary",
+      "notes": "secondary has its own ground. primary is for inside a primary Bubble. Default secondary."
+    },
+    {
+      "name": "ReplyQuote picture",
+      "kind": "ReactNode",
+      "notes": "A small picture at the end, when a photo is answered."
+    },
+    {
+      "name": "ReplyQuote onPress",
+      "kind": "() => void",
+      "notes": "Makes the quote a button, to go to the message it came from."
+    },
+    {
+      "name": "ReplyQuote onClose",
+      "kind": "() => void",
+      "notes": "Shows a cross, for somebody who doesn’t want to answer it after all."
+    },
+    {
+      "name": "ReplyQuote closeLabel",
+      "kind": "string",
+      "notes": "What the cross says to a screen reader. Default Do not reply to this."
+    },
+    {
+      "name": "ReplyQuote style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the quote, such as a margin."
+    }
+  ]
+}

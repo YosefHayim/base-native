@@ -85,6 +85,7 @@ export function StayScreen({ stay, onStayChange }: StayScreenProps) {
 
         <Switch
           entrance="none"
+          label={copy.pickup}
           checked={stay.hasPickup}
           onCheckedChange={handlePickupChange}
         />

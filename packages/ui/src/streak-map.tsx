@@ -14,6 +14,7 @@ import {
 } from 'react-native'
 
 import { useDirection } from './direction'
+import { useLocale } from './locale'
 import {
   listMapWeeks,
   listMonthStarts,
@@ -86,7 +87,7 @@ export function StreakMap({
   formatDay,
   formatSummary = formatDefaultSummary,
   weekStartsOn = 1,
-  locale,
+  locale: ownLocale,
   size = 'md',
   label = 'Activity',
   lessLabel = 'Less',
@@ -94,6 +95,7 @@ export function StreakMap({
   style,
 }: StreakMapProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const isRightToLeft = useDirection() == 'rtl'
   const [storedDay, setStoredDay] = useState(defaultValue)
   const [width, setWidth] = useState(0)

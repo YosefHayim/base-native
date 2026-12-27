@@ -39,9 +39,12 @@ const markSide = 17
 
 export function PlatformMarks() {
   return (
-    <View role="list" style={looks.marks}>
-      {platformMarks.map(showMark)}
-    </View>
+    <>
+      <View id="front-platforms" role="list" style={looks.marks}>
+        {platformMarks.map(showMark)}
+      </View>
+      <View id="front-platforms-end" />
+    </>
   )
 }
 

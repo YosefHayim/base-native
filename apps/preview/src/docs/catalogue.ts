@@ -48,6 +48,52 @@ export type CatalogueHref =
   | '/components/file-upload'
   | '/components/flag'
   | '/components/flip-card'
+  | '/components/markdown'
+  | '/components/streaming-text'
+  | '/components/prompt-suggestions'
+  | '/components/reply-actions'
+  | '/components/typing-dots'
+  | '/components/reaction-picker'
+  | '/components/swipe-reply'
+  | '/components/mention-input'
+  | '/components/dictation-button'
+  | '/components/link-preview'
+  | '/components/mini-player'
+  | '/components/audio-player'
+  | '/components/lyrics'
+  | '/components/video-feed'
+  | '/components/double-tap-like'
+  | '/components/photo-grid'
+  | '/components/code-scanner'
+  | '/components/camera-capture'
+  | '/components/map-stops'
+  | '/components/run-splits'
+  | '/components/poll'
+  | '/components/leaderboard'
+  | '/components/kanban-board'
+  | '/components/lesson-path'
+  | '/components/price-range'
+  | '/components/trend-line'
+  | '/components/funnel-chart'
+  | '/components/plan-comparison'
+  | '/components/notification-stack'
+  | '/components/glass'
+  | '/components/parallax-header'
+  | '/components/moving-background'
+  | '/components/wave-progress'
+  | '/components/shape-loader'
+  | '/components/split-button'
+  | '/components/keyboard-form'
+  | '/components/number-field'
+  | '/components/money-field'
+  | '/components/phone-field'
+  | '/components/multi-select'
+  | '/components/time-picker'
+  | '/components/editable-text'
+  | '/components/highlight-text'
+  | '/components/loading-cover'
+  | '/components/detail-list'
+  | '/components/section-list'
   | '/components/pill-pack'
   | '/components/body-map'
   | '/components/radio-tuner'
@@ -101,6 +147,14 @@ export type CatalogueHref =
   | '/components/approval-card'
   | '/components/thinking-trail'
   | '/components/voice-orb'
+  | '/components/one-line'
+  | '/components/sand-plate'
+  | '/components/compass-field'
+  | '/components/flock'
+  | '/components/mercury'
+  | '/components/eclipse'
+  | '/components/folded-paper'
+  | '/components/listener'
   | '/components/source-peek'
   | '/components/confidence-text'
   | '/components/floating-button'
@@ -197,24 +251,29 @@ export type CatalogueHref =
   | '/components/mobile-app-store-buttons'
   | '/components/text-editors'
   | '/components/utility-buttons'
-  | '/components/marketing-banners'
-  | '/components/marketing-blog-sections'
-  | '/components/marketing-careers-sections'
-  | '/components/marketing-contact-sections'
-  | '/components/marketing-content-rich-text-sections'
-  | '/components/marketing-cta-sections'
-  | '/components/marketing-faq-sections'
-  | '/components/marketing-features-sections'
-  | '/components/marketing-footers'
-  | '/components/marketing-header-navigations'
-  | '/components/marketing-hero-headers'
-  | '/components/marketing-header-sections'
-  | '/components/marketing-metrics-sections'
-  | '/components/marketing-newsletter-ctas'
-  | '/components/marketing-pricing-sections'
-  | '/components/marketing-social-proof-sections'
-  | '/components/marketing-team-sections'
-  | '/components/marketing-testimonial-sections'
+  | '/components/sign-in-screen'
+  | '/components/sign-up-screen'
+  | '/components/forgot-password-screen'
+  | '/components/email-code-screen'
+  | '/components/new-password-screen'
+  | '/components/check-email-screen'
+  | '/components/unlock-screen'
+  | '/components/delete-account-screen'
+  | '/components/welcome-screen'
+  | '/components/questions-screen'
+  | '/components/ask-permission-screen'
+  | '/components/paywall-screen'
+  | '/components/whats-new-screen'
+  | '/components/settings-screen'
+  | '/components/profile-screen'
+  | '/components/edit-profile-screen'
+  | '/components/article-screen'
+  | '/components/invite-screen'
+  | '/components/feedback-screen'
+  | '/components/help-screen'
+  | '/components/legal-screen'
+  | '/components/success-screen'
+  | '/components/problem-screen'
 
 export interface CatalogueComingEntry {
   kind: 'coming'
@@ -308,6 +367,52 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('File upload', '/components/file-upload'),
   createLiveCard('Flag', '/components/flag'),
   createLiveCard('Flip card', '/components/flip-card'),
+  createLiveCard('Markdown', '/components/markdown'),
+  createLiveCard('Streaming text', '/components/streaming-text'),
+  createLiveCard('Prompt suggestions', '/components/prompt-suggestions'),
+  createLiveCard('Reply actions', '/components/reply-actions'),
+  createLiveCard('Typing dots', '/components/typing-dots'),
+  createLiveCard('Reaction picker', '/components/reaction-picker'),
+  createLiveCard('Swipe reply', '/components/swipe-reply'),
+  createLiveCard('Mention input', '/components/mention-input'),
+  createLiveCard('Dictation button', '/components/dictation-button'),
+  createLiveCard('Link preview', '/components/link-preview'),
+  createLiveCard('Mini player', '/components/mini-player'),
+  createLiveCard('Audio player', '/components/audio-player'),
+  createLiveCard('Lyrics', '/components/lyrics'),
+  createLiveCard('Video feed', '/components/video-feed'),
+  createLiveCard('Double tap like', '/components/double-tap-like'),
+  createLiveCard('Photo grid', '/components/photo-grid'),
+  createLiveCard('Code scanner', '/components/code-scanner'),
+  createLiveCard('Camera capture', '/components/camera-capture'),
+  createLiveCard('Map stops', '/components/map-stops'),
+  createLiveCard('Run splits', '/components/run-splits'),
+  createLiveCard('Poll', '/components/poll'),
+  createLiveCard('Leaderboard', '/components/leaderboard'),
+  createLiveCard('Kanban board', '/components/kanban-board'),
+  createLiveCard('Lesson path', '/components/lesson-path'),
+  createLiveCard('Price range', '/components/price-range'),
+  createLiveCard('Trend line', '/components/trend-line'),
+  createLiveCard('Funnel chart', '/components/funnel-chart'),
+  createLiveCard('Plan comparison', '/components/plan-comparison'),
+  createLiveCard('Notification stack', '/components/notification-stack'),
+  createLiveCard('Glass', '/components/glass'),
+  createLiveCard('Parallax header', '/components/parallax-header'),
+  createLiveCard('Moving background', '/components/moving-background'),
+  createLiveCard('Wave progress', '/components/wave-progress'),
+  createLiveCard('Shape loader', '/components/shape-loader'),
+  createLiveCard('Split button', '/components/split-button'),
+  createLiveCard('Keyboard form', '/components/keyboard-form'),
+  createLiveCard('Number field', '/components/number-field'),
+  createLiveCard('Money field', '/components/money-field'),
+  createLiveCard('Phone field', '/components/phone-field'),
+  createLiveCard('Multi select', '/components/multi-select'),
+  createLiveCard('Time picker', '/components/time-picker'),
+  createLiveCard('Editable text', '/components/editable-text'),
+  createLiveCard('Highlight text', '/components/highlight-text'),
+  createLiveCard('Loading cover', '/components/loading-cover'),
+  createLiveCard('Detail list', '/components/detail-list'),
+  createLiveCard('Section list', '/components/section-list'),
   createLiveCard('Pill pack', '/components/pill-pack'),
   createLiveCard('Body map', '/components/body-map'),
   createLiveCard('Radio tuner', '/components/radio-tuner'),
@@ -361,6 +466,14 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Approval card', '/components/approval-card'),
   createLiveCard('Thinking trail', '/components/thinking-trail'),
   createLiveCard('Voice orb', '/components/voice-orb'),
+  createLiveCard('One line', '/components/one-line'),
+  createLiveCard('Sand plate', '/components/sand-plate'),
+  createLiveCard('Compass field', '/components/compass-field'),
+  createLiveCard('Flock', '/components/flock'),
+  createLiveCard('Mercury', '/components/mercury'),
+  createLiveCard('Eclipse', '/components/eclipse'),
+  createLiveCard('Folded paper', '/components/folded-paper'),
+  createLiveCard('Listener', '/components/listener'),
   createLiveCard('Source peek', '/components/source-peek'),
   createLiveCard('Confidence text', '/components/confidence-text'),
   createLiveCard('Floating button', '/components/floating-button'),
@@ -472,36 +585,29 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('App store buttons', '/components/mobile-app-store-buttons'),
   createLiveCard('Text editors', '/components/text-editors'),
   createLiveCard('Utility buttons', '/components/utility-buttons'),
-  createLiveCard('Marketing banners', '/components/marketing-banners'),
-  createLiveCard(
-    'Marketing blog sections',
-    '/components/marketing-blog-sections',
-  ),
-  createLiveCard('Careers sections', '/components/marketing-careers-sections'),
-  createLiveCard('Contact sections', '/components/marketing-contact-sections'),
-  createLiveCard(
-    'Rich-text sections',
-    '/components/marketing-content-rich-text-sections',
-  ),
-  createLiveCard('CTA sections', '/components/marketing-cta-sections'),
-  createLiveCard('FAQ sections', '/components/marketing-faq-sections'),
-  createLiveCard(
-    'Features sections',
-    '/components/marketing-features-sections',
-  ),
-  createLiveCard('Marketing footers', '/components/marketing-footers'),
-  createLiveCard(
-    'Marketing header menus',
-    '/components/marketing-header-navigations',
-  ),
-  createLiveCard('Hero headers', '/components/marketing-hero-headers'),
-  createLiveCard('Header sections', '/components/marketing-header-sections'),
-  createLiveCard('Marketing metrics', '/components/marketing-metrics-sections'),
-  createLiveCard('Newsletter CTAs', '/components/marketing-newsletter-ctas'),
-  createLiveCard('Pricing sections', '/components/marketing-pricing-sections'),
-  createLiveCard('Social proof', '/components/marketing-social-proof-sections'),
-  createLiveCard('Team sections', '/components/marketing-team-sections'),
-  createLiveCard('Testimonials', '/components/marketing-testimonial-sections'),
+  createLiveCard('Sign in', '/components/sign-in-screen'),
+  createLiveCard('Sign up', '/components/sign-up-screen'),
+  createLiveCard('Forgot password', '/components/forgot-password-screen'),
+  createLiveCard('Email code', '/components/email-code-screen'),
+  createLiveCard('New password', '/components/new-password-screen'),
+  createLiveCard('Check your email', '/components/check-email-screen'),
+  createLiveCard('Unlock', '/components/unlock-screen'),
+  createLiveCard('Delete account', '/components/delete-account-screen'),
+  createLiveCard('Welcome', '/components/welcome-screen'),
+  createLiveCard('First questions', '/components/questions-screen'),
+  createLiveCard('Ask permission', '/components/ask-permission-screen'),
+  createLiveCard('Paywall', '/components/paywall-screen'),
+  createLiveCard("What's new", '/components/whats-new-screen'),
+  createLiveCard('Settings', '/components/settings-screen'),
+  createLiveCard('Profile', '/components/profile-screen'),
+  createLiveCard('Edit profile', '/components/edit-profile-screen'),
+  createLiveCard('Invite friends', '/components/invite-screen'),
+  createLiveCard('Feedback', '/components/feedback-screen'),
+  createLiveCard('Article', '/components/article-screen'),
+  createLiveCard('Help', '/components/help-screen'),
+  createLiveCard('Terms and privacy', '/components/legal-screen'),
+  createLiveCard('When it worked', '/components/success-screen'),
+  createLiveCard('When things go wrong', '/components/problem-screen'),
 ]
 
 const componentCount = pickLiveEntries(catalogueEntries).length

@@ -1,20 +1,17 @@
 import { memo, useEffect, useId, useRef, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { Animated, Easing, StyleSheet } from 'react-native'
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg'
 
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  DRAWING_SIDES,
+  type DrawingProps,
+  VoiceDrawingFrame,
+  type VoiceDrawingProps,
+  type VoiceOrbSize,
+} from './voice-drawing'
 import {
   createOrbMotion,
   describeBody,
@@ -28,24 +25,8 @@ import {
   type VoiceOrbState,
 } from './voice-orb-motion'
 
+export type { VoiceOrbSize } from './voice-drawing'
 export type { VoiceOrbState } from './voice-orb-motion'
-export type VoiceOrbSize = 'sm' | 'md' | 'lg'
-
-interface VoiceOrbProps {
-  state?: VoiceOrbState
-  defaultState?: VoiceOrbState
-  onStateChange?: (nextState: VoiceOrbState) => void
-  level?: number
-  size?: VoiceOrbSize
-  showLabel?: boolean
-  idleLabel?: string
-  listeningLabel?: string
-  thinkingLabel?: string
-  speakingLabel?: string
-  stopLabel?: string
-  disabled?: boolean
-  style?: StyleProp<ViewStyle>
-}
 
 interface OrbDrawingProps {
   motion: OrbMotion
@@ -68,98 +49,14 @@ interface ValueMove {
   milliseconds: number
 }
 
-export function VoiceOrb({
-  state,
-  defaultState = 'idle',
-  onStateChange,
-  level = 0,
-  size = 'md',
-  showLabel = true,
-  idleLabel = 'Tap to talk',
-  listeningLabel = 'Listening',
-  thinkingLabel = 'Thinking',
-  speakingLabel = 'Speaking',
-  stopLabel = 'Stop',
-  disabled = false,
-  style,
-}: VoiceOrbProps) {
-  const looks = useLooks(describeLooks)
-  const [storedState, setStoredState] = useState(defaultState)
-  const shownState = state ?? storedState
-  const motion = useOrbMotion({ state: shownState, level })
-  const [pressSize] = useState(function createPressSize() {
-    return new Animated.Value(1)
-  })
+export function VoiceOrb(props: VoiceDrawingProps) {
+  return <VoiceDrawingFrame {...props} Drawing={MovingOrb} />
+}
 
-  function handlePress() {
-    const nextState = pickStateAfterPress(shownState)
+function MovingOrb({ state, level, size }: DrawingProps) {
+  const motion = useOrbMotion({ state, level })
 
-    setStoredState(nextState)
-
-    if (onStateChange != null) {
-      onStateChange(nextState)
-    }
-  }
-
-  function shrink() {
-    springTo(pressSize, PRESSED_SIZE)
-  }
-
-  function growBack() {
-    springTo(pressSize, 1)
-  }
-
-  function pickStateLabel() {
-    switch (shownState) {
-      case 'idle':
-        return idleLabel
-
-      case 'listening':
-        return listeningLabel
-
-      case 'thinking':
-        return thinkingLabel
-
-      case 'speaking':
-        return speakingLabel
-    }
-  }
-
-  function pickPressLabel() {
-    if (shownState == 'idle') {
-      return idleLabel
-    }
-
-    return stopLabel
-  }
-
-  return (
-    <View style={[looks.frame, disabled && looks.disabled, style]}>
-      <Pressable
-        accessibilityLabel={pickPressLabel()}
-        accessibilityRole="button"
-        accessibilityState={{ busy: shownState == 'thinking', disabled }}
-        disabled={disabled}
-        onPress={handlePress}
-        onPressIn={shrink}
-        onPressOut={growBack}
-        style={[looks.pressArea, ORB_FRAMES[size]]}
-      >
-        <Animated.View
-          style={[looks.layer, { transform: [{ scale: pressSize }] }]}
-        >
-          <OrbDrawing key={size} motion={motion} size={size} />
-        </Animated.View>
-      </Pressable>
-
-      <Text
-        accessibilityLiveRegion="polite"
-        style={[looks.label, showLabel == false && looks.labelForReader]}
-      >
-        {pickStateLabel()}
-      </Text>
-    </View>
-  )
+  return <OrbDrawing key={size} motion={motion} size={size} />
 }
 
 function useOrbMotion({ state, level }: OrbMoment) {
@@ -270,7 +167,6 @@ function useOrbMotion({ state, level }: OrbMoment) {
 
 // Drawn once for each size. A new level only moves it, so nothing is drawn again.
 const OrbDrawing = memo(function OrbDrawing({ motion, size }: OrbDrawingProps) {
-  const looks = useLooks(describeLooks)
   const ringIndexes = Array.from(
     { length: RING_COUNTS[size] },
     function toRingIndex(_, ringIndex) {
@@ -320,11 +216,10 @@ function OrbGlow() {
 }
 
 function OrbRing({ motion, ringIndex, size }: OrbRingProps) {
-  const looks = useLooks(describeLooks)
   const theme = useTheme()
   const ringCount = RING_COUNTS[size]
   const lineWidth = LINE_WIDTHS[size]
-  const side = ORB_FRAMES[size].width
+  const side = DRAWING_SIDES[size]
   const [ringMotion] = useState(function createRingMotion() {
     return describeRing({ motion, ringIndex, ringCount })
   })
@@ -347,28 +242,14 @@ function OrbRing({ motion, ringIndex, size }: OrbRingProps) {
   )
 }
 
-const ORB_FRAMES = {
-  sm: { width: 64, height: 64 },
-  md: { width: 136, height: 136 },
-  lg: { width: 224, height: 224 },
-}
 const RING_COUNTS = { sm: 11, md: 15, lg: 19 }
 const LINE_WIDTHS = { sm: 0.9, md: 1.05, lg: 1.3 }
-const PRESSED_SIZE = 0.95
 const STILL_LEVEL = 0.4
 const ARRANGE_MILLISECONDS = 700
 const TURN_MILLISECONDS = 60_000
 const BREATH_MILLISECONDS = 5600
 const INWARD_MILLISECONDS = 9000
 const OUTWARD_MILLISECONDS = 5200
-
-export function pickStateAfterPress(state: VoiceOrbState): VoiceOrbState {
-  if (state == 'idle') {
-    return 'listening'
-  }
-
-  return 'idle'
-}
 
 function describeMove(
   movingValue: Animated.Value,
@@ -399,49 +280,12 @@ function startLoop(movingValue: Animated.Value, milliseconds: number) {
   }
 }
 
-function springTo(pressSize: Animated.Value, toValue: number) {
-  const spring = Animated.spring(pressSize, {
-    toValue,
-    speed: 28,
-    bounciness: 8,
-    useNativeDriver: canUseNativeDriver(),
-  })
-
-  spring.start()
-}
-
-function describeLooks(theme: Theme) {
-  const looks = StyleSheet.create({
-    frame: {
-      alignItems: 'center',
-      gap: theme.actionGap,
-    },
-    disabled: {
-      opacity: theme.disabledOpacity,
-    },
-    pressArea: {
-      borderRadius: 999,
-    },
-    layer: {
-      position: 'absolute',
-      top: 0,
-      bottom: 0,
-      start: 0,
-      end: 0,
-    },
-    label: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
-      fontWeight: '500',
-      textAlign: 'center',
-    },
-    labelForReader: {
-      position: 'absolute',
-      opacity: 0,
-    },
-  })
-
-  return looks
-}
-
-prepareLooks(describeLooks)
+const looks = StyleSheet.create({
+  layer: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    start: 0,
+    end: 0,
+  },
+})

@@ -118,6 +118,7 @@ interface TooltipProps {
 
 interface TooltipTriggerProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -267,7 +268,11 @@ export function Tooltip({
   )
 }
 
-export function TooltipTrigger({ children, style }: TooltipTriggerProps) {
+export function TooltipTrigger({
+  children,
+  label,
+  style,
+}: TooltipTriggerProps) {
   const looks = useLooks(describeLooks)
   const delayDuration = useContext(sharedTooltipDelay)
   const triggerRef = useRef<ViewInstance>(null)
@@ -380,6 +385,7 @@ export function TooltipTrigger({ children, style }: TooltipTriggerProps) {
       style={looks.alignStart}
     >
       <Pressable
+        accessibilityLabel={label}
         accessibilityRole="button"
         onHoverIn={handleHoverIn}
         onHoverOut={handleHoverOut}

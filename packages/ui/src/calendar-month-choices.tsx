@@ -10,9 +10,10 @@ import {
   writePeriodKey,
 } from './calendar-periods'
 import { writeMonthAndYear, writeShortMonth, writeYear } from './calendar-words'
+import { useLocale } from './locale'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLanguage, useLooks } from './theme-provider'
+import { prepareLooks, useLooks } from './theme-provider'
 
 interface CalendarMonthChoicesProps {
   page: CalendarPage
@@ -45,7 +46,7 @@ export function CalendarMonthChoices({
   onChoose,
 }: CalendarMonthChoicesProps) {
   const looks = useLooks(describeLooks)
-  const { locale } = useLanguage()
+  const locale = useLocale()
   const { view } = page
   const shownKey = writePeriodKey(view, shownMonth)
   const todayKey = writePeriodKey(view, today)

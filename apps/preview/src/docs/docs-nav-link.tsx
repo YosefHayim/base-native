@@ -8,9 +8,10 @@ import { HoverLink } from './hover-link'
 
 interface DocsNavLinkProps {
   link: DocsLink
+  rowHeight: 'mouse' | 'finger'
 }
 
-export function DocsNavLink({ link }: DocsNavLinkProps) {
+export function DocsNavLink({ link, rowHeight }: DocsNavLinkProps) {
   const pathname = usePathname()
   const isCurrent = pathname == link.href
 
@@ -33,7 +34,11 @@ export function DocsNavLink({ link }: DocsNavLinkProps) {
     <HoverLink
       href={link.href}
       hoveredStyle={looks.hovered}
-      style={[looks.link, isCurrent && looks.current]}
+      style={[
+        looks.link,
+        rowHeight == 'finger' && looks.fingerLink,
+        isCurrent && looks.current,
+      ]}
     >
       <Text
         numberOfLines={1}
@@ -50,6 +55,9 @@ const looks = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 10,
     borderRadius: theme.radiusMedium,
+  },
+  fingerLink: {
+    paddingVertical: 12,
   },
   hovered: {
     backgroundColor: theme.accent,
