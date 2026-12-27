@@ -13,10 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from 'base-native/select'
-import {
-  type SelectionMotion,
-  selectionMotionOfApp,
-} from 'base-native/use-selection-motion'
+import type { SelectionMotion } from 'base-native/theme'
 import {
   type StyleProp,
   StyleSheet,
@@ -25,6 +22,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
+
+import { AppWithMotion } from './app-with-motion'
 
 const OPEN = 'Open'
 const CHOICE = 'Archive'
@@ -110,11 +109,11 @@ function TwoApps({ kind, style }: TwoAppsProps) {
     <View style={looks.apps}>
       {MOTIONS.map(function showApp(motion) {
         return (
-          <selectionMotionOfApp.Provider key={motion} value={motion}>
+          <AppWithMotion key={motion} selection={motion}>
             <View style={looks.app}>
               <Panel kind={kind} style={style} />
             </View>
-          </selectionMotionOfApp.Provider>
+          </AppWithMotion>
         )
       })}
     </View>

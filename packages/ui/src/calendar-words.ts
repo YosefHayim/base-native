@@ -4,45 +4,31 @@ import {
   readFirstYearOnPage,
   YEARS_ON_PAGE,
 } from './calendar-periods'
+import type { Words } from './language'
 
 // Words that are only read aloud, except `today`, which is also on its button.
-export interface CalendarLabels {
-  today: string
-  chooseMonth: string
-  chooseYear: string
-  backToDays: string
-  previousMonth: string
-  nextMonth: string
-  previousYear: string
-  nextYear: string
-  previousYears: string
-  nextYears: string
-  days: string
-  months: string
-  years: string
-}
+export type CalendarLabels = Pick<
+  Words,
+  | 'today'
+  | 'chooseMonth'
+  | 'chooseYear'
+  | 'backToDays'
+  | 'previousMonth'
+  | 'nextMonth'
+  | 'previousYear'
+  | 'nextYear'
+  | 'previousYears'
+  | 'nextYears'
+  | 'days'
+  | 'months'
+  | 'years'
+>
 
 interface PageWords {
   viewName: string
   titleHint: string
   previousLabel: string
   nextLabel: string
-}
-
-export const defaultCalendarLabels: CalendarLabels = {
-  today: 'Today',
-  chooseMonth: 'Choose a month',
-  chooseYear: 'Choose a year',
-  backToDays: 'Back to the days',
-  previousMonth: 'Previous month',
-  nextMonth: 'Next month',
-  previousYear: 'Previous year',
-  nextYear: 'Next year',
-  previousYears: 'Previous 12 years',
-  nextYears: 'Next 12 years',
-  days: 'Days',
-  months: 'Months',
-  years: 'Years',
 }
 
 export function readPageWords(

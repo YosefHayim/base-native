@@ -1,10 +1,19 @@
+import { entrancePresets } from 'base-native/entrance'
+
 import { readBrand } from './brand-text'
 import {
   colorModeChoices,
   cornersChoices,
   defaultSettings,
   densityChoices,
+  fontChoices,
+  languageChoices,
+  numbersChoices,
+  selectionChoices,
+  shadowsChoices,
+  speedChoices,
   type ThemeSettings,
+  vibrationChoices,
 } from './settings'
 
 // The same name twice in an address arrives as a list.
@@ -15,66 +24,129 @@ export interface ThemeAddress {
   corners?: AddressWord
   density?: AddressWord
   mode?: AddressWord
+  font?: AddressWord
+  shadows?: AddressWord
+  entrance?: AddressWord
+  numbers?: AddressWord
+  selection?: AddressWord
+  speed?: AddressWord
+  language?: AddressWord
+  vibration?: AddressWord
+}
+
+interface ChoiceInAddress<Choice> {
+  word: AddressWord
+  choices: readonly Choice[]
+  otherwise: Choice
 }
 
 export function readThemeAddress(address: ThemeAddress): ThemeSettings {
-  const settings = { ...defaultSettings }
+  const usual = defaultSettings
+  let { brand } = usual
 
   if (typeof address.brand == 'string') {
-    settings.brand = readBrand(address.brand)
+    brand = readBrand(address.brand)
   }
 
-  const corners = cornersChoices.find(function isInAddress(choice) {
-    return choice == address.corners
+  return {
+    brand,
+    corners: readChoice({
+      word: address.corners,
+      choices: cornersChoices,
+      otherwise: usual.corners,
+    }),
+    density: readChoice({
+      word: address.density,
+      choices: densityChoices,
+      otherwise: usual.density,
+    }),
+    colorMode: readChoice({
+      word: address.mode,
+      choices: colorModeChoices,
+      otherwise: usual.colorMode,
+    }),
+    font: readChoice({
+      word: address.font,
+      choices: fontChoices,
+      otherwise: usual.font,
+    }),
+    shadows: readChoice({
+      word: address.shadows,
+      choices: shadowsChoices,
+      otherwise: usual.shadows,
+    }),
+    entrance: readChoice({
+      word: address.entrance,
+      choices: entrancePresets,
+      otherwise: usual.entrance,
+    }),
+    numbers: readChoice({
+      word: address.numbers,
+      choices: numbersChoices,
+      otherwise: usual.numbers,
+    }),
+    selection: readChoice({
+      word: address.selection,
+      choices: selectionChoices,
+      otherwise: usual.selection,
+    }),
+    speed: readChoice({
+      word: address.speed,
+      choices: speedChoices,
+      otherwise: usual.speed,
+    }),
+    language: readChoice({
+      word: address.language,
+      choices: languageChoices,
+      otherwise: usual.language,
+    }),
+    vibration: readChoice({
+      word: address.vibration,
+      choices: vibrationChoices,
+      otherwise: usual.vibration,
+    }),
+  }
+}
+
+function readChoice<Choice extends string>({
+  word,
+  choices,
+  otherwise,
+}: ChoiceInAddress<Choice>): Choice {
+  const choiceInAddress = choices.find(function isInAddress(choice) {
+    return choice == word
   })
 
-  if (corners != null) {
-    settings.corners = corners
-  }
-
-  const density = densityChoices.find(function isInAddress(choice) {
-    return choice == address.density
-  })
-
-  if (density != null) {
-    settings.density = density
-  }
-
-  const colorMode = colorModeChoices.find(function isInAddress(choice) {
-    return choice == address.mode
-  })
-
-  if (colorMode != null) {
-    settings.colorMode = colorMode
-  }
-
-  return settings
+  return choiceInAddress ?? otherwise
 }
 
 // An undefined word leaves the address, so the default theme has a plain one.
 export function writeThemeAddress(settings: ThemeSettings) {
   const address: Record<keyof ThemeAddress, string | undefined> = {
-    brand: undefined,
-    corners: undefined,
-    density: undefined,
-    mode: undefined,
-  }
-
-  if (settings.brand != null) {
-    address.brand = settings.brand.slice(1)
-  }
-
-  if (settings.corners != defaultSettings.corners) {
-    address.corners = settings.corners
-  }
-
-  if (settings.density != defaultSettings.density) {
-    address.density = settings.density
-  }
-
-  if (settings.colorMode != defaultSettings.colorMode) {
-    address.mode = settings.colorMode
+    brand: settings.brand?.slice(1),
+    corners: leaveOutDefault(settings, 'corners'),
+    density: leaveOutDefault(settings, 'density'),
+    mode: leaveOutDefault(settings, 'colorMode'),
+    font: leaveOutDefault(settings, 'font'),
+    shadows: leaveOutDefault(settings, 'shadows'),
+    entrance: leaveOutDefault(settings, 'entrance'),
+    numbers: leaveOutDefault(settings, 'numbers'),
+    selection: leaveOutDefault(settings, 'selection'),
+    speed: leaveOutDefault(settings, 'speed'),
+    language: leaveOutDefault(settings, 'language'),
+    vibration: leaveOutDefault(settings, 'vibration'),
   }
 
   return address
+}
+
+function leaveOutDefault(
+  settings: ThemeSettings,
+  settingName: Exclude<keyof ThemeSettings, 'brand'>,
+): string | undefined {
+  if (settings[settingName] == defaultSettings[settingName]) {
+    return undefined
+  }
+
+  return settings[settingName]
 }

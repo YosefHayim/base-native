@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import { CalendarCell, type CellKeyboard } from './calendar-cell'
 import {
@@ -11,6 +11,7 @@ import {
 } from './calendar-periods'
 import { writeMonthAndYear, writeShortMonth, writeYear } from './calendar-words'
 import { useLocale } from './locale'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

@@ -6,12 +6,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from 'base-native/dropdown-menu'
-import {
-  type SelectionMotion,
-  selectionMotionOfApp,
-} from 'base-native/use-selection-motion'
+import type { SelectionMotion } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, screen, waitFor } from 'storybook/test'
+
+import { AppWithMotion } from './app-with-motion'
 
 const WORDS = { open: 'More', choice: 'Archive', beside: 'Save' }
 
@@ -30,7 +29,7 @@ const looks = StyleSheet.create({
 
 function MenuWithNeighbor({ selection }: MenuWithNeighborProps) {
   return (
-    <selectionMotionOfApp.Provider value={selection}>
+    <AppWithMotion selection={selection}>
       <View style={looks.row}>
         <DropdownMenu>
           <DropdownMenuTrigger>{WORDS.open}</DropdownMenuTrigger>
@@ -41,7 +40,7 @@ function MenuWithNeighbor({ selection }: MenuWithNeighborProps) {
 
         <Button label={WORDS.beside} onPress={pressBeside} />
       </View>
-    </selectionMotionOfApp.Provider>
+    </AppWithMotion>
   )
 }
 

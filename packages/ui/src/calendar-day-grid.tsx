@@ -1,11 +1,5 @@
 import { useMemo } from 'react'
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { CalendarCell, type CellKeyboard } from './calendar-cell'
 import {
@@ -23,9 +17,11 @@ import {
   isPeriodAllowed,
   writePeriodKey,
 } from './calendar-periods'
+import type { WeekStart } from './language'
 import { useLocale } from './locale'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLanguage, useLooks } from './theme-provider'
 
 interface CalendarDayGridProps {
   month: Date
@@ -79,7 +75,8 @@ export function CalendarDayGrid({
   onDayPress,
 }: CalendarDayGridProps) {
   const looks = useLooks(describeLooks)
-  const weeks = listMonthWeeks(month, showOutsideDays)
+  const { weekStartsOn } = useLanguage()
+  const weeks = listMonthWeeks(month, showOutsideDays, weekStartsOn)
 
   function showCell(cell: MonthCell) {
     const { day } = cell
@@ -131,12 +128,13 @@ export function CalendarDayGrid({
 
 export function CalendarWeekdays() {
   const looks = useLooks(describeLooks)
+  const { weekStartsOn } = useLanguage()
   const locale = useLocale()
   const weekdays = useMemo(
     function nameWeekdays() {
-      return listWeekdays(locale)
+      return listWeekdays(locale, weekStartsOn)
     },
-    [locale],
+    [locale, weekStartsOn],
   )
 
   return (
@@ -236,10 +234,14 @@ function writeSpokenDay(day: Date, locale: string | undefined): string {
   return formatter.format(day)
 }
 
-function listWeekdays(locale: string | undefined) {
+// The letters above the days: S M T W T F S.
+export function listWeekdays(
+  locale: string | undefined,
+  weekStartsOn: WeekStart,
+) {
   const formatter = new Intl.DateTimeFormat(locale, { weekday: 'narrow' })
-  // 7 January 2024 was a Sunday.
-  const [firstWeek = []] = listMonthWeeks(new Date(2024, 0, 7), true)
+  const anyMonth = new Date(2024, 0, 1)
+  const [firstWeek = []] = listMonthWeeks(anyMonth, true, weekStartsOn)
 
   return firstWeek.map(function describeWeekday({ day }) {
     return { id: `weekday ${day.getDay()}`, label: formatter.format(day) }

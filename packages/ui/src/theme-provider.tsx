@@ -1,23 +1,31 @@
 import {
   createContext,
   type ReactNode,
+  useCallback,
   useContext,
+  useMemo,
   useSyncExternalStore,
 } from 'react'
 import { Appearance, Platform } from 'react-native'
 
+import { defaultLanguage, joinLanguages, type Language } from './language'
 import {
   type AppTheme,
   type ColorMode,
   defaultTheme,
+  joinThemes,
   type Theme,
 } from './theme'
 import { ThemeColorSheet } from './theme-color-sheet'
+import { type Feeling, type Vibrate, vibrateWithPauses } from './vibration'
 
 interface ThemeProviderProps {
   children: ReactNode
   theme?: AppTheme
   colorMode?: ColorMode
+  language?: Language
+  // Called when a control should be felt. Without it nothing vibrates.
+  vibrate?: Vibrate
 }
 
 type DescribeLooks<Looks> = (theme: Theme) => Looks
@@ -25,31 +33,91 @@ type DescribeLooks<Looks> = (theme: Theme) => Looks
 const sharedAppTheme = createContext<AppTheme>(defaultTheme)
 const sharedTheme = createContext<Theme>(defaultTheme.page)
 const sharedColorMode = createContext<ColorMode | null>(null)
+const sharedLanguage = createContext<Language>(defaultLanguage)
+const sharedVibrate = createContext<Vibrate | null>(null)
 
+// How the app looks and moves, what it says and what it feels like. A provider
+// inside another one takes over everything it doesn't say itself.
 export function ThemeProvider({
   children,
-  theme = defaultTheme,
-  colorMode,
+  theme: ownTheme,
+  colorMode: ownColorMode,
+  language: ownLanguage,
+  vibrate: ownVibrate,
 }: ThemeProviderProps) {
-  const outerColorMode = useContext(sharedColorMode)
-  const isOutermost = outerColorMode == null
-  const shownColorMode = pickColorMode(colorMode, outerColorMode)
+  const outerVibrate = useContext(sharedVibrate)
+  const appTheme = useJoinedTheme(ownTheme)
+  const colorMode = useJoinedColorMode(ownColorMode)
+  const language = useJoinedLanguage(ownLanguage)
+
+  const isOutermost = useContext(sharedColorMode) == null
+  const hasOwnLook = isOutermost || ownTheme != null || ownColorMode != null
+  const outerShownTheme = useTheme()
   const isDeviceDark = useIsDeviceDark()
-  const isDark =
-    shownColorMode == 'dark' || (shownColorMode == 'system' && isDeviceDark)
-  const shownTheme = pickShownTheme({ isDark, isOutermost, theme })
+  const isDark = colorMode == 'dark' || (colorMode == 'system' && isDeviceDark)
+  let shownTheme = outerShownTheme
+
+  if (hasOwnLook) {
+    shownTheme = pickShownTheme({ isDark, isOutermost, theme: appTheme })
+  }
 
   return (
-    <sharedAppTheme.Provider value={theme}>
-      <sharedColorMode.Provider value={shownColorMode}>
+    <sharedAppTheme.Provider value={appTheme}>
+      <sharedColorMode.Provider value={colorMode}>
         <sharedTheme.Provider value={shownTheme}>
-          {isOutermost && (
-            <ThemeColorSheet colorMode={shownColorMode} theme={theme} />
-          )}
-          {children}
+          <sharedLanguage.Provider value={language}>
+            <sharedVibrate.Provider value={ownVibrate ?? outerVibrate}>
+              {isOutermost && (
+                <ThemeColorSheet colorMode={colorMode} theme={appTheme} />
+              )}
+              {children}
+            </sharedVibrate.Provider>
+          </sharedLanguage.Provider>
         </sharedTheme.Provider>
       </sharedColorMode.Provider>
     </sharedAppTheme.Provider>
+  )
+}
+
+// The words of the controls, and how dates and numbers are written.
+export function useLanguage(): Language {
+  return useContext(sharedLanguage)
+}
+
+// Lets the person feel what happened, if the app connected a vibration.
+export function useVibration(): Vibrate {
+  const vibrate = useContext(sharedVibrate)
+
+  return useCallback(
+    function vibrateOnce(feeling: Feeling) {
+      vibrateWithPauses(vibrate, feeling)
+    },
+    [vibrate],
+  )
+}
+
+function useJoinedTheme(ownTheme: AppTheme | undefined): AppTheme {
+  const outerTheme = useContext(sharedAppTheme)
+
+  if (ownTheme == null) {
+    return outerTheme
+  }
+
+  return joinThemes(outerTheme, ownTheme)
+}
+
+function useJoinedLanguage(ownLanguage: Language | undefined): Language {
+  const outerLanguage = useContext(sharedLanguage)
+
+  return useMemo(
+    function pickLanguage() {
+      if (ownLanguage == null) {
+        return outerLanguage
+      }
+
+      return joinLanguages(outerLanguage, ownLanguage)
+    },
+    [outerLanguage, ownLanguage],
   )
 }
 
@@ -58,10 +126,9 @@ export function useAppTheme(): AppTheme {
   return useContext(sharedAppTheme)
 }
 
-function pickColorMode(
-  ownColorMode: ColorMode | undefined,
-  outerColorMode: ColorMode | null,
-): ColorMode {
+function useJoinedColorMode(ownColorMode: ColorMode | undefined): ColorMode {
+  const outerColorMode = useContext(sharedColorMode)
+
   if (ownColorMode != null) {
     return ownColorMode
   }
@@ -164,7 +231,8 @@ export function prepareLooks(describeLooks: DescribeLooks<unknown>) {
   }
 }
 
-// The same for the app's own theme: call it once, right after createTheme.
+// The same for the app's own theme: call it once, right after createTheme. For a
+// theme inside another one, hand over joinThemes(outerTheme, innerTheme).
 export function prepareTheme(theme: AppTheme) {
   if (Platform.OS != 'web') {
     return

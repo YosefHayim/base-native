@@ -1,9 +1,11 @@
 import { Calendar } from 'base-native/calendar'
-import { LocaleProvider } from 'base-native/locale'
+import { createLanguage } from 'base-native/language'
+import { ThemeProvider } from 'base-native/theme-provider'
 import { WeekStrip } from 'base-native/week-strip'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
+const english = createLanguage({ locale: 'en-US' })
 const newYearsDay = new Date(2027, 0, 1)
 const RealDateFormat = Intl.DateTimeFormat
 
@@ -47,9 +49,9 @@ describe('dates on a German phone', function describeGermanPhone() {
 
   test('are English in an app that speaks only English', function keepsEnglish() {
     const calendar = renderToStaticMarkup(
-      <LocaleProvider locale="en-US">
+      <ThemeProvider language={english}>
         <Calendar value={newYearsDay} />
-      </LocaleProvider>,
+      </ThemeProvider>,
     )
 
     expect(calendar).toContain('January 2027')
@@ -58,9 +60,9 @@ describe('dates on a German phone', function describeGermanPhone() {
 
   test('follow the control that names its own language', function keepsOwn() {
     const weekStrip = renderToStaticMarkup(
-      <LocaleProvider locale="en-US">
+      <ThemeProvider language={english}>
         <WeekStrip defaultValue={newYearsDay} locale="fr-FR" />
-      </LocaleProvider>,
+      </ThemeProvider>,
     )
 
     expect(weekStrip).toContain('janvier')

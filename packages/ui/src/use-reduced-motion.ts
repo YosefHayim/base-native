@@ -1,6 +1,9 @@
 import { useSyncExternalStore } from 'react'
 import { AccessibilityInfo } from 'react-native'
 
+import type { MotionSpeed } from './theme'
+import { useTheme } from './theme-provider'
+
 // One answer for the whole app, so many controls ask the phone only once.
 const sharedMotion = {
   isListening: false,
@@ -8,12 +11,46 @@ const sharedMotion = {
   screenUpdates: new Set<() => void>(),
 }
 
+// Less motion, because the person asked for it on the phone or because the app
+// turned motion off in its theme.
 export function useReducedMotion(): boolean {
-  return useSyncExternalStore(
+  const { motion } = useTheme()
+  const isReducedOnPhone = useSyncExternalStore(
     followReducedMotion,
     readReducedMotion,
     readReducedMotionOnServer,
   )
+
+  return isReducedOnPhone || motion.speed == 'off'
+}
+
+// How long a movement takes in this theme: 1 is its usual time, 2 is twice as
+// long and 0 is at once. Multiply every duration by it.
+export function useTimeScale(): number {
+  const { motion } = useTheme()
+  const isMotionReduced = useReducedMotion()
+
+  if (isMotionReduced) {
+    return 0
+  }
+
+  return readTimeScale(motion.speed)
+}
+
+export function readTimeScale(speed: MotionSpeed): number {
+  switch (speed) {
+    case 'calm':
+      return 1.6
+
+    case 'normal':
+      return 1
+
+    case 'quick':
+      return 0.6
+
+    case 'off':
+      return 0
+  }
 }
 
 export function pickMotionMilliseconds(

@@ -22,7 +22,7 @@ import {
 } from './calendar-periods'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface CalendarPageStackProps {
   page: CalendarPage
@@ -175,7 +175,7 @@ function PageLayer({
   stacked,
   updateStack,
 }: PageLayerProps) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const { pageKey, pose } = stacked
 
   const [values] = useState(function createValues() {
@@ -196,12 +196,8 @@ function PageLayer({
         duration = LEAVE_MILLISECONDS
       }
 
-      if (isMotionReduced) {
-        duration = 0
-      }
-
       const timing = {
-        duration,
+        duration: duration * timeScale,
         easing: softLanding,
         useNativeDriver: canUseNativeDriver(),
       }
@@ -222,7 +218,7 @@ function PageLayer({
         })
       })
     },
-    [isMotionReduced, isShown, pageKey, pose, updateStack, values],
+    [isShown, pageKey, pose, timeScale, updateStack, values],
   )
 
   const moving = {

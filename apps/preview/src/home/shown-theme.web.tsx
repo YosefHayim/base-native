@@ -11,7 +11,7 @@ interface ShownThemeProps {
 // themselves. A page that is built ahead of time doesn't know which the reader
 // chose, so here both sides keep the names that the style sheet below fills in.
 export function ShownTheme({ theme, children }: ShownThemeProps) {
-  const namedTheme = { light: theme.page, dark: theme.page, page: theme.page }
+  const namedTheme = { ...theme, light: theme.page, dark: theme.page }
 
   return (
     <ThemeProvider>

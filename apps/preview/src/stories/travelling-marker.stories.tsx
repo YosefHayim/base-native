@@ -3,10 +3,11 @@ import { DirectionProvider } from 'base-native/direction'
 import { Slider } from 'base-native/slider'
 import { Switch } from 'base-native/switch'
 import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
-import { selectionMotionOfApp } from 'base-native/use-selection-motion'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+
+import { AppWithMotion } from './app-with-motion'
 
 const PERIODS = { day: 'Day', week: 'Week', month: 'Month' }
 
@@ -161,12 +162,12 @@ async function dropOnMonth({ canvas, userEvent }: PlayStep) {
 
 function ClassicControls() {
   return (
-    <selectionMotionOfApp.Provider value="classic">
+    <AppWithMotion selection="classic">
       <View style={looks.slider}>
         <Slider defaultValue={[50]} />
         <PeriodWithoutMonth />
       </View>
-    </selectionMotionOfApp.Provider>
+    </AppWithMotion>
   )
 }
 

@@ -1,17 +1,13 @@
-import { createContext, useContext } from 'react'
-
 import type { MarkerStrength } from './moving-marker-shape'
+import type { SelectionMotion } from './theme'
+import { useTheme } from './theme-provider'
 
-// How the app shows a new choice: a marker that stretches on its way and menus
-// that grow out of their button, or the quiet change from before.
-export type SelectionMotion = 'liquid' | 'classic'
-
-// The one place that answers for the whole app. The app's motion settings fill
-// it once they have `selection`.
-export const selectionMotionOfApp = createContext<SelectionMotion>('liquid')
-
+// How the marker of a choice moves to the next one in this app, and how menus
+// open. With less motion nothing travels, which useMovingPose takes care of.
 export function useSelectionMotion(): SelectionMotion {
-  return useContext(selectionMotionOfApp)
+  const { motion } = useTheme()
+
+  return motion.selection
 }
 
 export function useMarkerStrength(): MarkerStrength {

@@ -1,5 +1,5 @@
 import { type ComponentRef, type Ref, useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, View } from 'react-native'
 
 import {
   type CalendarLimits,
@@ -19,6 +19,7 @@ import {
   ChevronRightMark,
   ChevronUpMark,
 } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

@@ -11,7 +11,6 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextProps,
   useWindowDimensions,
   View,
@@ -35,8 +34,9 @@ import {
   writeTextBetween,
 } from './moving-number-text'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import { useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { NumberEffect } from './moving-number-piece'
 
@@ -49,7 +49,7 @@ declare module 'react-native' {
 
 interface MovingNumberProps extends TextProps {
   children: string
-  effect?: NumberEffect
+  effect?: NumberEffect | undefined
   // Around the text, for a place in a row or a margin. Only a moving number has
   // this frame.
   frameStyle?: StyleProp<ViewStyle>
@@ -89,14 +89,15 @@ interface PlaceChange {
 type Count = 'resting' | 'counting' | 'following'
 
 // A text with a number in it that moves to its next value. It takes everything
-// a Text takes, and without an effect it is a plain Text.
+// a Text takes, and with the effect none it is a plain Text.
 export function MovingNumber({
   children: text,
-  effect = 'none',
+  effect: ownEffect,
   frameStyle,
   ...textProps
 }: MovingNumberProps) {
   const isMotionReduced = useReducedMotion()
+  const effect = useNumberEffect(ownEffect)
 
   if (effect == 'none') {
     return <Text {...textProps}>{text}</Text>
@@ -125,6 +126,15 @@ export function MovingNumber({
   )
 }
 
+// Without an effect of its own a number moves as the theme says.
+export function useNumberEffect(
+  ownEffect: NumberEffect | undefined,
+): NumberEffect {
+  const { motion } = useTheme()
+
+  return ownEffect ?? motion.numbers
+}
+
 // The real text keeps its place and is what a screen reader hears. While the
 // number moves it is see-through, and the moving pieces are drawn on top.
 function MovingText({
@@ -135,6 +145,7 @@ function MovingText({
   ...textProps
 }: MovingTextProps) {
   const theme = useTheme()
+  const timeScale = useTimeScale()
   const letters = useLetters({ style, ...textProps })
   const overlay = useRef<ComponentRef<typeof View>>(null)
   const slots = useRef(new Map<string, ComponentRef<typeof View>>())
@@ -208,7 +219,7 @@ function MovingText({
 
       const motion = Animated.timing(progress, {
         toValue: 1,
-        duration: GLIDE_MILLISECONDS,
+        duration: GLIDE_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -220,7 +231,7 @@ function MovingText({
         progress.removeListener(listener)
       }
     },
-    [progress],
+    [progress, timeScale],
   )
 
   useEffect(
@@ -239,14 +250,14 @@ function MovingText({
       if (change.isFresh) {
         nextStep = setTimeout(getOld, FRESH_MILLISECONDS)
       } else if (change.isMoving) {
-        nextStep = setTimeout(rest, SETTLE_MILLISECONDS)
+        nextStep = setTimeout(rest, SETTLE_MILLISECONDS * timeScale)
       }
 
       return function keepMoving() {
         clearTimeout(nextStep)
       }
     },
-    [change],
+    [change, timeScale],
   )
 
   function describeShift(shift: number) {
@@ -364,6 +375,7 @@ function CountingText({
   ...textProps
 }: Omit<MovingNumberProps, 'effect'>) {
   const theme = useTheme()
+  const timeScale = useTimeScale()
   const [count, setCount] = useState<Count>('resting')
   const [change, setChange] = useState({ from: text, to: text })
   const [textBetween, setTextBetween] = useState(text)
@@ -395,7 +407,7 @@ function CountingText({
 
       const counting = Animated.timing(share, {
         toValue: 1,
-        duration: COUNT_MILLISECONDS,
+        duration: COUNT_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       })
@@ -411,7 +423,7 @@ function CountingText({
         share.removeAllListeners()
       }
     },
-    [change, count],
+    [change, count, timeScale],
   )
 
   const isCounting = count == 'counting'

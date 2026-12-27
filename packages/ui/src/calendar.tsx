@@ -4,7 +4,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -49,14 +48,20 @@ import {
 } from './calendar-periods'
 import {
   type CalendarLabels,
-  defaultCalendarLabels,
   readPageWords,
   writePageTitle,
 } from './calendar-words'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useLocale } from './locale'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLanguage,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useIsInBuiltPage } from './use-is-in-built-page'
 
 export {
@@ -133,7 +138,6 @@ const LONG_AGO = new Date(2009, 11, 1)
 const MOST_WEEKS_IN_MONTH = 6
 
 export function Calendar(props: CalendarProps) {
-  const { entrance = 'rise' } = props
   let selectedDay: Date | null = null
   let selectedSpan: CalendarSpan | null = null
 
@@ -162,7 +166,7 @@ export function Calendar(props: CalendarProps) {
   }
 
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={props.entrance}>
       <CalendarRoom
         {...props}
         mode={props.mode ?? 'single'}
@@ -223,7 +227,8 @@ function CalendarFrame({
 }: CalendarRoomProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const allLabels = { ...defaultCalendarLabels, ...labels }
+  const { words } = useLanguage()
+  const allLabels: CalendarLabels = { ...words, ...labels }
 
   function waitForVisit() {}
 
@@ -282,11 +287,13 @@ function CalendarPages({
   const theme = useTheme()
   const isRightToLeft = useIsRightToLeft()
   const titleRef = useRef<ComponentRef<typeof View>>(null)
+  const { weekStartsOn, words } = useLanguage()
   const locale = useLocale()
+  const vibrate = useVibration()
   const isInBuiltPage = useIsInBuiltPage()
   const limits = { minDate, maxDate }
   const isTodayAllowed = isPeriodAllowed('days', today, limits)
-  const allLabels = { ...defaultCalendarLabels, ...labels }
+  const allLabels: CalendarLabels = { ...words, ...labels }
 
   const [heldMonth, setHeldMonth] = useState(function createHeldMonth() {
     if (defaultMonth != null) {
@@ -316,7 +323,7 @@ function CalendarPages({
 
   const page: CalendarPage = browsedPage ?? { view: 'days', month: daysMonth }
   const title = writePageTitle(page, locale)
-  const weeks = listMonthWeeks(daysMonth, showOutsideDays)
+  const weeks = listMonthWeeks(daysMonth, showOutsideDays, weekStartsOn)
   const weekCount = Math.max(weeks.length, leastWeekCount)
   const gridSize = readDayGridSize(weekCount, theme)
   let spokenPage = ''
@@ -381,23 +388,27 @@ function CalendarPages({
   }
 
   function handleTurn(step: PageStep) {
+    vibrate('tick')
     setGridFocus(noFocus)
     openPage(turnPage(page, step))
   }
 
   function handleTodayPress() {
+    vibrate('tick')
     setGridFocus(noFocus)
     openPage({ view: 'days', month: readMonthStart(today) })
     onTodayChoose(today)
   }
 
   function handleDayPress(day: Date) {
+    vibrate('tick')
     setGridFocus({ date: day, isWanted: true })
     openPage({ view: 'days', month: readMonthStart(day) })
     onDayChoose(day)
   }
 
   function handleChoice(chosenMonth: Date) {
+    vibrate('tick')
     setGridFocus({ date: null, isWanted: true })
 
     if (page.view == 'years') {

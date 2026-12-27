@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface PoseFrame<Pose> {
   pose: Pose
@@ -22,6 +22,7 @@ export function useMovingPose<Pose>({
   isStill,
 }: MovingPose<Pose>): Pose {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const lastFrameTime = useRef<number | null>(null)
   const [pose, setPose] = useState(restingPose)
 
@@ -34,11 +35,18 @@ export function useMovingPose<Pose>({
 
       const nextFrame = requestAnimationFrame(function drawFrame(frameTime) {
         const seconds = readFrameSeconds(lastFrameTime.current, frameTime)
-        const nextPose = movePose({ pose, seconds })
 
         lastFrameTime.current = frameTime
 
-        if (isMotionReduced || isStill(nextPose)) {
+        if (isMotionReduced) {
+          setPose(restingPose)
+          return
+        }
+
+        // In a calm app the same movement takes longer.
+        const nextPose = movePose({ pose, seconds: seconds / timeScale })
+
+        if (isStill(nextPose)) {
           setPose(restingPose)
           return
         }
@@ -50,7 +58,7 @@ export function useMovingPose<Pose>({
         cancelAnimationFrame(nextFrame)
       }
     },
-    [pose, restingPose, movePose, isStill, isMotionReduced],
+    [pose, restingPose, movePose, isStill, isMotionReduced, timeScale],
   )
 
   if (isMotionReduced) {

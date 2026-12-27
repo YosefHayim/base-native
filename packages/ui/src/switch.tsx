@@ -28,7 +28,12 @@ import {
 } from './switch-places'
 import { useThumbSlide } from './switch-slide'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useMarkerDrag } from './use-marker-drag'
 import { useSelectionMotion } from './use-selection-motion'
 
@@ -64,10 +69,11 @@ export function Switch({
   disabled: isDisabled = false,
   size = 'md',
   style,
-  entrance = 'rise',
+  entrance,
 }: SwitchProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const isLiquid = useSelectionMotion() == 'liquid'
   const [isPressed, setIsPressed] = useState(false)
@@ -116,6 +122,7 @@ export function Switch({
     const isDroppedOn = readSwitchShare(places, droppedCenter) > 0.5
 
     if (isDroppedOn != isOn) {
+      vibrate('tick')
       onCheckedChange(isDroppedOn)
     }
   }
@@ -125,6 +132,7 @@ export function Switch({
       return
     }
 
+    vibrate('tick')
     onCheckedChange(isOn == false)
   }
 
