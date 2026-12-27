@@ -14,6 +14,7 @@ import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenSendAgain, type ScreenSendAgainWords } from './screen-send-again'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useIsInBuiltPage } from './use-is-in-built-page'
 import { useResendWait } from './use-resend-wait'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 
@@ -186,6 +187,7 @@ function InboxRow({
   useNewer,
 }: InboxRowProps) {
   const looks = useLooks(describeLooks)
+  const isInBuiltPage = useIsInBuiltPage()
 
   let secondLine = subject
 
@@ -206,7 +208,7 @@ function InboxRow({
             >
               {sender}
             </Text>
-            <Text style={looks.time}>{sentAt}</Text>
+            {isInBuiltPage == false && <Text style={looks.time}>{sentAt}</Text>}
           </View>
 
           <Text

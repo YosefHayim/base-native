@@ -1,0 +1,125 @@
+{
+  "title": "Code scanner",
+  "description": "A frame that finds a code in your camera and closes around its corners.",
+  "sceneEvent": "Night at the museum",
+  "sceneDate": "Sat 13 March 2027, 19:30",
+  "showcaseTitle": "Door 2",
+  "showcaseOf": "of 240 inside",
+  "showcaseLabel": "Ticket scanner",
+  "showcaseSearching": "Point at a ticket",
+  "showcaseFound": "Noa Levi, 2 seats",
+  "showcaseInvalid": "Used at 19:42",
+  "showcaseGuest": "Noa Levi",
+  "showcaseUsedGuest": "Daniel Peretz",
+  "showcaseShow": "Ticket",
+  "showcaseShowUsed": "Used",
+  "showcaseNext": "Next guest",
+  "sampleLabel": "Scanner",
+  "sampleFound": "2 seats",
+  "statusTitle": "Status",
+  "statusNote": "Told by the shape of the frame, a mark and words, never by color alone.",
+  "searchingName": "Searching",
+  "searchingApi": "status=\"searching\"",
+  "searchingLabel": "Scanner, searching",
+  "seenName": "A code in sight",
+  "seenApi": "code={code}",
+  "seenLabel": "Scanner, code in sight",
+  "foundName": "Found",
+  "foundApi": "status=\"found\"",
+  "foundLabel": "Scanner, found",
+  "invalidName": "Not valid",
+  "invalidApi": "status=\"invalid\"",
+  "invalidLabel": "Scanner, not valid",
+  "invalidWords": "This ticket is for Sunday",
+  "toolsTitle": "Light and typing",
+  "toolsNote": "Each button shows when your app handles it.",
+  "torchName": "Light",
+  "torchApi": "onTorchChange={setTorch}",
+  "torchLabel": "Scanner with a light",
+  "typeName": "Type it instead",
+  "typeApi": "onTypePress={openForm}",
+  "typeLabel": "Scanner with typing",
+  "typePressed": "Your form opens here",
+  "typeWords": "Point the camera at the code",
+  "playgroundPhoto": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=60",
+  "installCommand": "npx base-native add code-scanner",
+  "manualImport": "import { CodeScanner } from 'base-native/code-scanner'",
+  "codeSample": "import { CodeScanner, type ScannedCode } from 'base-native/code-scanner'\nimport { CameraView } from 'expo-camera'\nimport { useState } from 'react'\nimport { StyleSheet } from 'react-native'\n\nexport function TicketScanner() {\n  const [code, setCode] = useState<ScannedCode | null>(null)\n  const [torch, setTorch] = useState(false)\n\n  return (\n    <CodeScanner code={code} onTorchChange={setTorch} torch={torch}>\n      <CameraView\n        barcodeScannerSettings={{ barcodeTypes: ['qr'] }}\n        enableTorch={torch}\n        onBarcodeScanned={setCode}\n        style={StyleSheet.absoluteFill}\n      />\n    </CodeScanner>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "Your camera view. It should fill the scanner."
+    },
+    {
+      "name": "code",
+      "kind": "ScannedCode | null",
+      "notes": "The code in sight: cornerPoints and bounds, as onBarcodeScanned of expo-camera gives them. The order of the corners doesn't matter. Without news for a moment, the frame searches again."
+    },
+    {
+      "name": "status",
+      "kind": "searching | found | invalid",
+      "notes": "What your app knows about the code. Default searching."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls it. Default Code scanner."
+    },
+    {
+      "name": "searchingLabel",
+      "kind": "string",
+      "notes": "The words while it searches. Default Point the camera at a code."
+    },
+    {
+      "name": "foundLabel",
+      "kind": "string",
+      "notes": "The words when the code is right. Default Found."
+    },
+    {
+      "name": "invalidLabel",
+      "kind": "string",
+      "notes": "The words when it isn't. Default This code is not valid here."
+    },
+    {
+      "name": "torch",
+      "kind": "boolean",
+      "notes": "Whether the light is on, when your app decides."
+    },
+    {
+      "name": "defaultTorch",
+      "kind": "boolean",
+      "notes": "Whether it is on at the start. Off by default."
+    },
+    {
+      "name": "onTorchChange",
+      "kind": "(torch: boolean) => void",
+      "notes": "Runs when the light button is pressed. The button shows only with it."
+    },
+    {
+      "name": "torchLabel",
+      "kind": "string",
+      "notes": "What a screen reader calls the light button. Default Light."
+    },
+    {
+      "name": "onTypePress",
+      "kind": "() => void",
+      "notes": "Opens your way to type the code. The button shows only with it."
+    },
+    {
+      "name": "typeLabel",
+      "kind": "string",
+      "notes": "The words on that button. Default Type the code."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside. It is 3 by 4 on its own. For the whole screen: aspectRatio 'auto', flex 1 and borderRadius 0."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    }
+  ]
+}

@@ -8,6 +8,8 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
+import { EndlessMove } from './endless-move'
+import type { MoveStop } from './endless-move-stops'
 import { canUseNativeDriver } from './native-driver'
 import {
   BEAD_SIZE,
@@ -84,43 +86,19 @@ const PULSE_MILLISECONDS = 500
 function SendingDot() {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [size] = useState(function createSize() {
-    return new Animated.Value(1)
-  })
 
-  useEffect(
-    function pulseDot() {
-      if (isMotionReduced) {
-        size.setValue(1)
-        return
-      }
+  if (isMotionReduced) {
+    return <View style={looks.core} />
+  }
 
-      const shrink = Animated.timing(size, {
-        toValue: 0.5,
-        duration: PULSE_MILLISECONDS,
-        useNativeDriver: canUseNativeDriver(),
-      })
-      const grow = Animated.timing(size, {
-        toValue: 1,
-        duration: PULSE_MILLISECONDS,
-        useNativeDriver: canUseNativeDriver(),
-      })
-      const shrinkAndGrow = Animated.sequence([shrink, grow])
-      const pulsing = Animated.loop(shrinkAndGrow)
-
-      pulsing.start()
-
-      return function stopPulsing() {
-        pulsing.stop()
-      }
-    },
-    [isMotionReduced, size],
-  )
-
-  const pulsingSize = { transform: [{ scale: size }] }
-
-  return <Animated.View style={[looks.core, pulsingSize]} />
+  return <EndlessMove stops={pulse} style={looks.core} />
 }
+
+const pulse: MoveStop[] = [
+  { scale: 1 },
+  { scale: 0.5, milliseconds: PULSE_MILLISECONDS, curve: 'easeInOut' },
+  { scale: 1, milliseconds: PULSE_MILLISECONDS, curve: 'easeInOut' },
+]
 
 export function BeadFace({ state }: { state: OutboxState }) {
   const looks = useLooks(describeLooks)

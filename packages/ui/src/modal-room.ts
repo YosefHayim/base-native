@@ -4,26 +4,35 @@ import {
   Keyboard,
   type KeyboardEvent,
   Platform,
+  StatusBar,
   type StyleProp,
   useWindowDimensions,
   type ViewStyle,
 } from 'react-native'
 
-import { readStatusBarHeight } from './status-bar-height'
+import { readPhoneBars } from './status-bar-height'
 
 // How much of a modal lies under something else at its edges.
 interface ModalRoom {
+  // Whether the dark cover may reach under the bars of the phone.
+  coversBars: boolean
   top: number
   bottom: number
   keyboard: number
 }
 
-const WHOLE_SCREEN: ModalRoom = { top: 0, bottom: 0, keyboard: 0 }
+const BESIDE_THE_BARS: ModalRoom = {
+  coversBars: false,
+  top: 0,
+  bottom: 0,
+  keyboard: 0,
+}
 
 // On Android the dark cover of a modal reaches under the bars of the phone and
 // under the keyboard. What stands on the cover has to stay clear of them.
 export function useModalRoom(): ModalRoom {
-  const { height: windowHeight } = useWindowDimensions()
+  // Draws again when the phone turns or a bar comes or goes.
+  const window = useWindowDimensions()
   const [keyboardTop, setKeyboardTop] = useState<number | null>(null)
 
   useEffect(function followKeyboard() {
@@ -49,22 +58,32 @@ export function useModalRoom(): ModalRoom {
   }, [])
 
   if (Platform.OS != 'android') {
-    return WHOLE_SCREEN
+    return BESIDE_THE_BARS
   }
 
-  const screenHeight = Dimensions.get('screen').height
-  const top = readStatusBarHeight()
+  const screen = Dimensions.get('screen')
+
+  // On its side, a phone can have a bar or a camera at the left or right, and
+  // doesn't tell which. There Android itself keeps the modal beside them.
+  if (screen.width - window.width >= 1) {
+    return BESIDE_THE_BARS
+  }
+
+  const bars = readPhoneBars()
+  let top = bars.top
+
+  // An app that draws under the bars itself isn't told how high they are.
+  if (screen.height == window.height) {
+    top = StatusBar.currentHeight ?? 0
+  }
 
   if (keyboardTop != null) {
-    const keyboard = Math.max(screenHeight - keyboardTop, 0)
+    const keyboard = Math.max(screen.height - keyboardTop, 0)
 
-    return { top, bottom: 0, keyboard }
+    return { coversBars: true, top, bottom: 0, keyboard }
   }
 
-  // The window is the screen without the bar at the top and the one below.
-  const bottom = Math.max(screenHeight - windowHeight - top, 0)
-
-  return { top, bottom, keyboard: 0 }
+  return { coversBars: true, top, bottom: bars.bottom, keyboard: 0 }
 }
 
 // An empty border moves everything in a card off the bars, whatever padding the

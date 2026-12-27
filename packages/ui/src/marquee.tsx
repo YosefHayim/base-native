@@ -1,14 +1,12 @@
 import {
   type ComponentRef,
   type ReactNode,
-  useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
 } from 'react'
 import {
-  Animated,
-  Easing,
   type LayoutChangeEvent,
   Platform,
   ScrollView,
@@ -19,8 +17,9 @@ import {
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
+import { EndlessMove } from './endless-move'
+import type { MoveStop } from './endless-move-stops'
 import { MarqueeCopy } from './marquee-copy'
-import { canUseNativeDriver } from './native-driver'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -116,11 +115,6 @@ function MovingRow({
 }: MovingRowProps) {
   const looks = useLooks(describeLooks)
   const frameRef = useRef<ComponentRef<typeof View>>(null)
-  const travelled = useRef(0)
-  const [offset] = useState(function createOffset() {
-    return new Animated.Value(0)
-  })
-
   const [frameWidth, setFrameWidth] = useState(0)
   const [rowWidth, setRowWidth] = useState(0)
   const [firstRowStart, setFirstRowStart] = useState(0)
@@ -133,42 +127,26 @@ function MovingRow({
   const rowShift = secondRowStart - firstRowStart
   const lapWidth = Math.abs(rowShift)
   const isHeldByMouse = isHovered && isPausedOnHover
-  const isHeld = isHeldByMouse || isTouched || isFocused
-  const isMoving = isHeld == false && lapWidth > 0 && speed > 0
 
-  useEffect(
-    function glide() {
-      if (isMoving == false) {
-        return
+  const stops = useMemo(
+    function planLap(): MoveStop[] {
+      const [lapStart, lapEnd] = pickGlideRange(direction, rowShift)
+
+      // The keyboard only reaches the first row, so that one stays in view.
+      if (isFocused) {
+        return [{ translateX: Math.sign(rowShift) * FOCUS_RING_ROOM }]
       }
 
-      const startsAt = travelled.current % lapWidth
-
-      function planLap(pixels: number) {
-        return Animated.timing(offset, {
-          toValue: lapWidth,
-          duration: (pixels / speed) * 1000,
-          easing: Easing.linear,
-          useNativeDriver: canUseNativeDriver(),
-        })
+      if (lapWidth == 0 || speed <= 0) {
+        return [{ translateX: lapStart }]
       }
 
-      offset.setValue(startsAt)
-
-      planLap(lapWidth - startsAt).start(function glideOn({ finished }) {
-        if (finished) {
-          offset.setValue(0)
-          Animated.loop(planLap(lapWidth)).start()
-        }
-      })
-
-      return function stopHere() {
-        offset.stopAnimation(function rememberPlace(place) {
-          travelled.current = place
-        })
-      }
+      return [
+        { translateX: lapStart },
+        { translateX: lapEnd, milliseconds: (lapWidth / speed) * 1000 },
+      ]
     },
-    [isMoving, lapWidth, offset, speed],
+    [direction, isFocused, lapWidth, rowShift, speed],
   )
 
   function measureFrame(event: LayoutChangeEvent) {
@@ -196,12 +174,6 @@ function MovingRow({
       return
     }
 
-    // The keyboard only reaches the first row, so that one comes into view.
-    const firstRowPlace = findFirstRowPlace(direction, lapWidth)
-
-    travelled.current = firstRowPlace
-    offset.stopAnimation()
-    offset.setValue(firstRowPlace)
     setIsFocused(true)
 
     if (isOnWeb) {
@@ -237,11 +209,6 @@ function MovingRow({
     setIsTouched(false)
   }
 
-  const glideShift = offset.interpolate({
-    inputRange: [0, Math.max(lapWidth, 1)],
-    outputRange: pickGlideRange(direction, rowShift),
-  })
-
   const rowLook = [looks.row, { gap, paddingEnd: gap }]
   const lapLook = [looks.row, pickLapWidth(rowWidth)]
 
@@ -259,8 +226,10 @@ function MovingRow({
         ref={frameRef}
         style={[looks.frame, { overflow: pickFrameOverflow() }]}
       >
-        <Animated.View
-          style={[looks.row, { transform: [{ translateX: glideShift }] }]}
+        <EndlessMove
+          isPaused={isHeldByMouse || isTouched}
+          stops={stops}
+          style={looks.row}
         >
           <View onLayout={placeFirstRow} style={lapLook}>
             <View onLayout={measureRow} style={rowLook}>
@@ -279,7 +248,7 @@ function MovingRow({
               </View>
             )
           })}
-        </Animated.View>
+        </EndlessMove>
       </View>
 
       {isFocused == false && <SoftEdges color={edgeColor} />}
@@ -367,17 +336,6 @@ export function pickGlideRange(
   }
 
   return [-rowShift, 0]
-}
-
-function findFirstRowPlace(
-  direction: MarqueeDirection,
-  lapWidth: number,
-): number {
-  if (direction == 'start') {
-    return -FOCUS_RING_ROOM
-  }
-
-  return lapWidth + FOCUS_RING_ROOM
 }
 
 // Two rows are always there. A short row needs more, so the frame is never empty

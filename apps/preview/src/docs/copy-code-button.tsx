@@ -3,7 +3,10 @@ import { useEffect, useState } from 'react'
 import { Animated, Platform, Pressable, StyleSheet } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
 
-const COPY_BUTTON_SIDE = 32
+// Big enough for a finger. The margin gives back the room it takes, so the box
+// around it stays as small as its text.
+const COPY_BUTTON_SIDE = 44
+const COPY_BUTTON_MARGIN = -6
 const COPY_ICON_SIDE = 16
 const ICON_STROKE_WIDTH = 1.5
 
@@ -286,6 +289,7 @@ const looks = StyleSheet.create({
   copyButton: {
     width: COPY_BUTTON_SIDE,
     height: COPY_BUTTON_SIDE,
+    margin: COPY_BUTTON_MARGIN,
     alignItems: 'center',
     justifyContent: 'center',
   },

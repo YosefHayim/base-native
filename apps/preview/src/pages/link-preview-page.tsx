@@ -1,0 +1,23 @@
+import copy from '@/copy/link-preview.json'
+import { ComponentPage } from '@/docs/component-page'
+import { LinkPreviewPreview } from '@/pages/link-preview-preview'
+import { LinkPreviewShowcase } from '@/pages/link-preview-showcase'
+
+export function LinkPreviewPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      previewPath="/preview/link-preview"
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<LinkPreviewShowcase />}
+      title={copy.title}
+    >
+      <LinkPreviewPreview />
+    </ComponentPage>
+  )
+}

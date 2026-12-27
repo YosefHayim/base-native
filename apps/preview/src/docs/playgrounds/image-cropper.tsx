@@ -4,7 +4,7 @@ import copy from '@/copy/image-cropper.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const cropperWidth = { width: 300 }
+const cropperWidth = { width: 300, maxWidth: '100%' } as const
 
 export const imageCropperPlayground = createPlayground({
   control: ImageCropper,

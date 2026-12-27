@@ -24,6 +24,7 @@ import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { ToastWindow } from './toast-window'
 import { useWindowBackButton } from './use-back-button'
 import { useReducedMotion } from './use-reduced-motion'
+import { WindowTop } from './window-top'
 
 type DialogLayout = 'stacked' | 'horizontal'
 
@@ -236,8 +237,8 @@ export function Dialog({
     <Entrance preset={entrance}>
       <Modal
         animationType="none"
-        navigationBarTranslucent
-        statusBarTranslucent
+        navigationBarTranslucent={room.coversBars}
+        statusBarTranslucent={room.coversBars}
         transparent
         visible={isMounted}
         onRequestClose={goBack}
@@ -278,7 +279,7 @@ export function Dialog({
                 onFooterLayout={measureFooter}
                 onHeadingLayout={measureHeading}
               >
-                {children}
+                <WindowTop coversBars={room.coversBars}>{children}</WindowTop>
               </DialogFace>
             </Animated.View>
           </ToastWindow>

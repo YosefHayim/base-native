@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
 import { Dialog } from 'base-native/dialog'
+import { Popover, PopoverContent, PopoverTrigger } from 'base-native/popover'
 import {
   Sheet,
   SheetBody,
@@ -16,6 +17,7 @@ import {
   type KeyboardEvent,
   Platform,
   StatusBar,
+  StyleSheet,
   Text,
   TextInput,
 } from 'react-native'
@@ -26,6 +28,13 @@ import copy from '@/copy/dialog.json'
 const STATUS_BAR = 40
 const GESTURE_BAR = 48
 const KEYBOARD = 300
+
+const looks = StyleSheet.create({
+  // Without padding its words show where the panel starts.
+  note: {
+    padding: 0,
+  },
+})
 
 interface SheetOnAndroidProps {
   side: 'top' | 'right' | 'bottom' | 'left'
@@ -251,4 +260,82 @@ function DialogOnAndroid() {
 export const ToastFromADialog: Story = {
   render: DialogOnAndroid,
   play: toastStandsAboveTheGestureBar,
+}
+
+function NoteBesideButton() {
+  return (
+    <Popover entrance="none">
+      <PopoverTrigger label={copy.save}>
+        <Text>{copy.save}</Text>
+      </PopoverTrigger>
+      <PopoverContent style={looks.note}>
+        <Text testID="note">{copy.message}</Text>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+function PanelInADialog() {
+  return (
+    <Dialog
+      closeLabel={copy.close}
+      open
+      description={copy.message}
+      title={copy.cardTitle}
+      onOpenChange={saveNote}
+    >
+      <NoteBesideButton />
+    </Dialog>
+  )
+}
+
+function PanelInASheet() {
+  return (
+    <Sheet defaultOpen>
+      <SheetContent side="right">
+        <SheetTitle>{copy.cardTitle}</SheetTitle>
+        <NoteBesideButton />
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+// On a phone the window of the panel starts below the clock, and the window of
+// its button above it. A browser starts both at the top, so here the panel has
+// to stand one clock higher than right under its button.
+async function panelIsPlacedBelowTheClock({ userEvent }: PlayStep) {
+  const trigger = await screen.findByRole('button', { name: copy.save })
+
+  await waitFor(function hasArrived() {
+    expect(trigger).toBeVisible()
+  })
+  await userEvent.click(trigger)
+
+  await waitFor(function standsOneClockHigher() {
+    const noteTop = screen.getByTestId('note').getBoundingClientRect().top
+    const buttonBottom = trigger.getBoundingClientRect().bottom
+    const roomBetween = noteTop - buttonBottom + STATUS_BAR
+
+    expect(roomBetween).toBeGreaterThan(0)
+    expect(roomBetween).toBeLessThan(12)
+  })
+}
+
+function findNoKeyboard() {}
+
+// A phone tells where its keyboard is, a browser has no such function.
+function closeKeyboard() {
+  Object.assign(Keyboard, { metrics: findNoKeyboard })
+}
+
+export const PanelFromADialog: Story = {
+  beforeEach: closeKeyboard,
+  render: PanelInADialog,
+  play: panelIsPlacedBelowTheClock,
+}
+
+export const PanelFromASheet: Story = {
+  beforeEach: closeKeyboard,
+  render: PanelInASheet,
+  play: panelIsPlacedBelowTheClock,
 }

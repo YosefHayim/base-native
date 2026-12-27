@@ -1,0 +1,229 @@
+{
+  "title": "Photo grid",
+  "description": "All the photos of an app, day by day. Pinch for more or fewer columns, slide over photos to choose many.",
+  "sampleLabel": "Photos of the Dolomites",
+  "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "sceneNames": {
+    "peaks": "Peaks with the last snow",
+    "lake": "Lago di Braies",
+    "pines": "Pine wood",
+    "meadow": "Meadow in flower",
+    "road": "Road over the pass",
+    "hut": "The hut with its lights on",
+    "boat": "Rowing boat from above",
+    "stars": "Stars over the ridge",
+    "flower": "Alpine aster",
+    "coffee": "Coffee at the hut",
+    "walker": "Lena on the ridge",
+    "valley": "River through the valley"
+  },
+  "showcase": {
+    "title": "A week in the Dolomites",
+    "hint": "Pinch, or slide over the photos",
+    "add": "Add to the photo book",
+    "photo": "photo",
+    "photos": "photos",
+    "added": "In your photo book"
+  },
+  "openTitle": "What a press does",
+  "openNote": "With onPhotoPress a press opens a photo, and choosing starts with the button, a long press or a mouse drag.",
+  "openName": "Opens a photo",
+  "openApi": "onPhotoPress={openPhoto}",
+  "openPrompt": "Press a photo",
+  "pickName": "Chooses at once",
+  "pickApi": "defaultSelecting\ndefaultColumns={2}",
+  "manyTitle": "Thousands",
+  "manyNote": "4,000 photos on 160 days. Only the ones near the window are drawn.",
+  "manyName": "Eight columns",
+  "manyApi": "defaultColumns={8}\nheight={420}",
+  "bareName": "Without tools",
+  "bareApi": "tools={false}\ncolumnChoices={[3, 4, 6]}\ndefaultColumns={4}",
+  "playgroundPhotos": [
+    {
+      "id": "beach",
+      "label": "Beach from above",
+      "day": "Sat, 12 June",
+      "address": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60"
+    },
+    {
+      "id": "valley",
+      "label": "Green valley",
+      "day": "Sat, 12 June",
+      "address": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60"
+    },
+    {
+      "id": "forest",
+      "label": "Forest path",
+      "day": "Sat, 12 June",
+      "address": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=60"
+    },
+    {
+      "id": "fruit",
+      "label": "Grapefruit",
+      "day": "Sat, 12 June",
+      "address": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg"
+    },
+    {
+      "id": "wood",
+      "label": "The same path later",
+      "day": "Sun, 13 June",
+      "address": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=60"
+    },
+    {
+      "id": "shore",
+      "label": "The shore",
+      "day": "Sun, 13 June",
+      "address": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60"
+    },
+    {
+      "id": "hills",
+      "label": "The hills",
+      "day": "Sun, 13 June",
+      "address": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60"
+    }
+  ],
+  "installCommand": "npx base-native add photo-grid",
+  "manualImport": "import { PhotoGrid } from 'base-native/photo-grid'",
+  "codeSample": "import { PhotoGrid, type PhotoGridPhoto } from 'base-native/photo-grid'\nimport { useState } from 'react'\n\ninterface AlbumProps {\n  photos: PhotoGridPhoto[]\n  onOpen: (photoId: string) => void\n}\n\nexport function Album({ photos, onOpen }: AlbumProps) {\n  const [chosenIds, setChosenIds] = useState<string[]>([])\n\n  function openPhoto(photo: PhotoGridPhoto) {\n    onOpen(photo.id)\n  }\n\n  return (\n    <PhotoGrid\n      label=\"Album\"\n      photos={photos}\n      value={chosenIds}\n      onPhotoPress={openPhoto}\n      onValueChange={setChosenIds}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "photos",
+      "kind": "PhotoGridPhoto[]",
+      "notes": "Each photo has an id, a label, and if you like an address and a day. Photos that follow each other with the same day stand under one header. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the photos are, for a screen reader. Required."
+    },
+    {
+      "name": "renderPhoto",
+      "kind": "(photo: Photo) => ReactNode",
+      "notes": "Draws a photo yourself, such as with expo-image. Without it the address is shown. Declare it outside your component, so photos are drawn once."
+    },
+    {
+      "name": "onPhotoPress",
+      "kind": "(photo: Photo) => void",
+      "notes": "Runs when a photo is pressed. Without it a press chooses the photo."
+    },
+    {
+      "name": "value",
+      "kind": "string[]",
+      "notes": "The ids of the chosen photos, when your app decides."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string[]",
+      "notes": "The photos chosen at the start, when the grid decides. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(photoIds: string[]) => void",
+      "notes": "Runs on every change, also while a finger slides."
+    },
+    {
+      "name": "selecting",
+      "kind": "boolean",
+      "notes": "Whether photos can be chosen now, when your app decides."
+    },
+    {
+      "name": "defaultSelecting",
+      "kind": "boolean",
+      "notes": "Whether photos can be chosen at the start. Off by default."
+    },
+    {
+      "name": "onSelectingChange",
+      "kind": "(isSelecting: boolean) => void",
+      "notes": "Runs when choosing starts or ends."
+    },
+    {
+      "name": "columns",
+      "kind": "number",
+      "notes": "How many photos stand in a row, when your app decides."
+    },
+    {
+      "name": "defaultColumns",
+      "kind": "number",
+      "notes": "The same at the start, when the grid decides. Default 3."
+    },
+    {
+      "name": "onColumnsChange",
+      "kind": "(columns: number) => void",
+      "notes": "Runs when a pinch, a button or a key changes the columns."
+    },
+    {
+      "name": "columnChoices",
+      "kind": "number[]",
+      "notes": "The numbers of columns a pinch goes through. Default 2, 3, 5 and 8."
+    },
+    {
+      "name": "height",
+      "kind": "number",
+      "notes": "The height of the part that scrolls. Without it the grid fills its parent."
+    },
+    {
+      "name": "tools",
+      "kind": "boolean",
+      "notes": "Whether the bar with the day, the two size buttons and Choose shows. On by default."
+    },
+    {
+      "name": "chooseLabel",
+      "kind": "string",
+      "notes": "The button that starts choosing. Default Choose."
+    },
+    {
+      "name": "doneLabel",
+      "kind": "string",
+      "notes": "The same button while choosing. Default Done."
+    },
+    {
+      "name": "chooseDayLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the ring beside a day, before the day. Default Choose all of."
+    },
+    {
+      "name": "largerLabel",
+      "kind": "string",
+      "notes": "The name of the plus button. Default Larger photos."
+    },
+    {
+      "name": "smallerLabel",
+      "kind": "string",
+      "notes": "The name of the minus button. Default Smaller photos."
+    },
+    {
+      "name": "emptyLabel",
+      "kind": "string",
+      "notes": "Shown when there are no photos. Default No photos yet."
+    },
+    {
+      "name": "formatCount",
+      "kind": "(count: number) => string",
+      "notes": "The words in the bar while choosing. Default 3 chosen."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    }
+  ]
+}

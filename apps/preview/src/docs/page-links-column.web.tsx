@@ -10,6 +10,7 @@ export function PageLinksColumn({ children }: PageLinksColumnProps) {
   return createElement(
     'div',
     {
+      id: 'page-links-column',
       style: {
         alignSelf: 'flex-start',
         flexShrink: 0,

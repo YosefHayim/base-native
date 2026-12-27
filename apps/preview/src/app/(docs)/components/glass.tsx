@@ -1,0 +1,10 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
+import { GlassPage } from '@/pages/glass-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('Glass')
+}
+
+export default function GlassRoute() {
+  return <GlassPage />
+}

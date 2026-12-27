@@ -18,7 +18,7 @@ const pickerLabels = {
   confirm: copy.confirm,
 }
 
-const buttonAndPicker = { width: 316, gap: 12 }
+const buttonAndPicker = { width: 316, gap: 12, maxWidth: '100%' } as const
 
 export const wheelPickerPlayground = createPlayground({
   control: WheelPicker,

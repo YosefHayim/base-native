@@ -1,0 +1,74 @@
+{
+  "title": "Typing dots",
+  "description": "Who is writing right now. The dots move in short bursts and pauses, like somebody who types and stops to think.",
+  "showcaseTitle": "Cabin weekend",
+  "showcaseMembers": "Noa, Daan, Mila and you",
+  "showcaseLines": [
+    { "name": "Noa", "text": "Keys are in the green box by the door" }
+  ],
+  "showcaseChoices": [
+    {
+      "ask": "Who brings the coffee?",
+      "answers": [
+        { "name": "Daan", "text": "Me, a whole kilo" },
+        { "name": "Noa", "text": "And I have the grinder" }
+      ]
+    },
+    {
+      "ask": "What time do we leave?",
+      "answers": [
+        { "name": "Mila", "text": "Friday at four, before the traffic" },
+        { "name": "Daan", "text": "Pick me up last" }
+      ]
+    }
+  ],
+  "showcaseRestart": "Ask again",
+  "layoutTitle": "In the chat, or under a name",
+  "layoutNote": "layout is bubble or line.",
+  "oneName": "One person",
+  "oneApi": "people={[{ name: 'Noa' }]}",
+  "severalName": "Several people",
+  "severalApi": "people={[noa, daan, mila]}",
+  "lineName": "A line of words",
+  "lineApi": "layout=\"line\"",
+  "ownWordsName": "Your own words",
+  "ownWordsApi": "avatars={false}\ndescribe={describeCourier}",
+  "courierWords": "The courier is answering",
+  "foldTitle": "Coming and going",
+  "foldNote": "An empty list folds it away and gives the room back.",
+  "foldName": "People start and stop",
+  "foldApi": "people={writers}",
+  "foldMessage": "Is the train on time?",
+  "foldNoa": "Noa",
+  "foldDaan": "Daan",
+  "installCommand": "npx base-native add typing-dots",
+  "manualImport": "import { TypingDots } from 'base-native/typing-dots'",
+  "codeSample": "import { Bubble, BubbleContent } from 'base-native/bubble'\nimport { TypingDots } from 'base-native/typing-dots'\nimport { View } from 'react-native'\n\nconst writers = [{ name: 'Noa' }, { name: 'Daan' }]\n\nexport function GroupChat() {\n  return (\n    <View>\n      <Bubble variant=\"muted\">\n        <BubbleContent>Keys are in the green box</BubbleContent>\n      </Bubble>\n\n      <TypingDots people={writers} />\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "people",
+      "kind": "TypingPerson[]",
+      "notes": "Who is writing: a name, and a photo if there is one. An empty list folds it away. Required."
+    },
+    {
+      "name": "layout",
+      "kind": "bubble | line",
+      "notes": "A bubble among the messages, or a line of words for a header or a list. Default bubble."
+    },
+    {
+      "name": "avatars",
+      "kind": "boolean",
+      "notes": "Whether the faces show, three at most. On by default."
+    },
+    {
+      "name": "describe",
+      "kind": "(names: readonly string[]) => string",
+      "notes": "Makes the words that are shown and read aloud. By default Noa and Daan are writing."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}

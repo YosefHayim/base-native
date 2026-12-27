@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { LoadingCover } from 'base-native/loading-cover'
+import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/loading-cover.json'
@@ -65,6 +67,41 @@ async function answerFast({ canvas, userEvent }: PlayStep) {
   await userEvent.click(fastRefresh)
   await expect(await canvas.findByText(copy.sampleNewAmount)).toBeVisible()
   await expect(canvas.queryByText(copy.sampleLabel)).toBeNull()
+}
+
+const PLACE_HEIGHT = 400
+
+const looks = StyleSheet.create({
+  highPlace: {
+    height: PLACE_HEIGHT,
+  },
+})
+
+function CoversWithAndWithoutHeight() {
+  return (
+    <View>
+      <LoadingCover busy={false} label="Loading">
+        <Text>As high as these words</Text>
+      </LoadingCover>
+      <LoadingCover busy={false} label="Loading" style={looks.highPlace}>
+        <Text>In a high place</Text>
+      </LoadingCover>
+    </View>
+  )
+}
+
+// A browser never stretches it, a phone does, so the wish itself is checked.
+async function growsOnlyInAPlaceWithAHeight({ canvas }: PlayStep) {
+  const lowContent = canvas.getByText('As high as these words').parentElement
+  const highContent = canvas.getByText('In a high place').parentElement
+
+  await expect(lowContent).toHaveStyle({ flexGrow: 0 })
+  await expect(highContent?.offsetHeight).toBe(PLACE_HEIGHT)
+}
+
+export const AsHighAsItsContent: Story = {
+  render: CoversWithAndWithoutHeight,
+  play: growsOnlyInAPlaceWithAHeight,
 }
 
 export const SlowWorkIsCoveredAndGivesTheFocusBack: Story = {
