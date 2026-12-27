@@ -1,17 +1,10 @@
 import { useState } from 'react'
-import {
-  Pressable,
-  type PressableStateCallbackType,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native'
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 
 import { Calendar } from './calendar'
 import type { CalendarSpan } from './calendar-days'
 import { CheckMark } from './check-mark'
-import { PanelLine } from './data-table-panel'
+import { PanelLine, useLineLook } from './data-table-panel'
 import {
   addIds,
   countChoices,
@@ -312,10 +305,7 @@ export function ChoiceLine({
 }: ChoiceLineProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-
-  function pickLineLook({ pressed }: PressableStateCallbackType) {
-    return [looks.choice, pressed && looks.choicePressed]
-  }
+  const pickLineLook = useLineLook(false)
 
   return (
     <Pressable
@@ -376,18 +366,6 @@ function describeLooks(theme: Theme) {
     },
     choices: {
       maxHeight: 264,
-    },
-    choice: {
-      minHeight: 44,
-      alignItems: 'center',
-      flexDirection: 'row',
-      gap: 8,
-      paddingHorizontal: 10,
-      borderRadius: theme.radiusMedium,
-      outlineOffset: -2,
-    },
-    choicePressed: {
-      backgroundColor: theme.accent,
     },
     mark: {
       width: 16,

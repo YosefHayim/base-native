@@ -1,0 +1,130 @@
+import {
+  type ComponentRef,
+  type ReactNode,
+  useLayoutEffect,
+  useRef,
+} from 'react'
+import {
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  ScrollView,
+  type StyleProp,
+  StyleSheet,
+  TextInput,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { pickFieldScroll } from './sheet-rules'
+import { useSheetPanel } from './sheet-shared'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+interface SheetBodyProps {
+  children: ReactNode
+  scrollable?: boolean
+  style?: StyleProp<ViewStyle>
+}
+
+// The part between the header and the footer. It takes the room that is left.
+export function SheetBody({
+  children,
+  scrollable = true,
+  style,
+}: SheetBodyProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const { bodyInset, isKeyboardUp, tellHasBody } = useSheetPanel()
+
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null)
+  const scrolledByRef = useRef(0)
+
+  useLayoutEffect(
+    function tellPanel() {
+      tellHasBody(true)
+
+      return function forgetBody() {
+        tellHasBody(false)
+      }
+    },
+    [tellHasBody],
+  )
+
+  function rememberScroll(event: NativeSyntheticEvent<NativeScrollEvent>) {
+    scrolledByRef.current = event.nativeEvent.contentOffset.y
+  }
+
+  // The keyboard makes the body shorter, which can push the focused field out
+  // of view.
+  function keepFieldInView(event: LayoutChangeEvent) {
+    if (isKeyboardUp == false) {
+      return
+    }
+
+    const bodyHeight = event.nativeEvent.layout.height
+    const focusedField = TextInput.State.currentlyFocusedInput()
+    const scrolledContent = scrollRef.current?.getInnerViewRef()
+
+    if (focusedField == null || scrolledContent == null) {
+      return
+    }
+
+    focusedField.measureLayout(
+      scrolledContent,
+      function scrollToField(_fieldLeft, fieldTop, _fieldWidth, fieldHeight) {
+        const nextScroll = pickFieldScroll({
+          fieldTop,
+          fieldHeight,
+          bodyHeight,
+          scrolledBy: scrolledByRef.current,
+        })
+
+        scrollRef.current?.scrollTo({ y: nextScroll, animated: false })
+      },
+    )
+  }
+
+  if (scrollable == false) {
+    return (
+      <View style={[looks.body, { paddingBottom: bodyInset }, style]}>
+        {children}
+      </View>
+    )
+  }
+
+  return (
+    <ScrollView
+      ref={scrollRef}
+      contentContainerStyle={[
+        looks.scrolledContent,
+        { paddingBottom: theme.dialogGap + bodyInset },
+      ]}
+      keyboardShouldPersistTaps="handled"
+      scrollEventThrottle={16}
+      style={[looks.body, style]}
+      onLayout={keepFieldInView}
+      onScroll={rememberScroll}
+    >
+      {children}
+    </ScrollView>
+  )
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    // As wide as the sheet, so a list runs from edge to edge.
+    body: {
+      flexGrow: 1,
+      flexShrink: 1,
+      marginHorizontal: -theme.dialogPadding,
+    },
+    scrolledContent: {
+      paddingHorizontal: theme.dialogPadding,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

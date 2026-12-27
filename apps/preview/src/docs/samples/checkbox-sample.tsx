@@ -8,7 +8,7 @@ import copy from '@/copy/checkbox.json'
 export function CheckboxSample() {
   return (
     <View style={looks.line}>
-      <Checkbox entrance="none">
+      <Checkbox entrance="none" label={copy.acceptLabel}>
         <CheckMark color={theme.primaryForeground} />
       </Checkbox>
       <Text style={looks.label}>{copy.acceptLabel}</Text>

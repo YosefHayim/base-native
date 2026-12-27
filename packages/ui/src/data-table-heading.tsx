@@ -214,32 +214,31 @@ function ColumnMenu({ column, isActive }: ColumnMenuProps) {
         )}
       </Pressable>
 
-      {isOpen && (
-        <TablePanel
-          anchorRef={buttonRef}
-          onClose={closeMenu}
-          title={column.heading}
-        >
-          {column.isFilterable && (
-            <View style={looks.filterPart}>
-              <ColumnFilter column={column} />
-            </View>
-          )}
+      <TablePanel
+        anchorRef={buttonRef}
+        isOpen={isOpen}
+        onClose={closeMenu}
+        title={column.heading}
+      >
+        {column.isFilterable && (
+          <View style={looks.filterPart}>
+            <ColumnFilter column={column} />
+          </View>
+        )}
 
-          <PanelLine
-            icon="minus"
-            label={labels.narrower}
-            onPress={makeNarrower}
-          />
-          <PanelLine icon="plus" label={labels.wider} onPress={makeWider} />
-          <PanelLine
-            disabled={table.shownColumns.length < 2}
-            icon="eye-off"
-            label={labels.hideColumn}
-            onPress={hideColumn}
-          />
-        </TablePanel>
-      )}
+        <PanelLine
+          icon="minus"
+          label={labels.narrower}
+          onPress={makeNarrower}
+        />
+        <PanelLine icon="plus" label={labels.wider} onPress={makeWider} />
+        <PanelLine
+          disabled={table.shownColumns.length < 2}
+          icon="eye-off"
+          label={labels.hideColumn}
+          onPress={hideColumn}
+        />
+      </TablePanel>
     </>
   )
 }

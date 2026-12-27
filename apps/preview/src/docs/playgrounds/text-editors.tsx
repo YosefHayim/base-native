@@ -11,7 +11,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const stageWidth = { width: 316 }
+const stageWidth = { width: 316, maxWidth: '100%' } as const
 
 export const textEditorsPlayground = createPlayground({
   control: TextEditor,

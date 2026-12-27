@@ -35,7 +35,7 @@ export const selectPlayground = createPlayground({
       value="apple"
       onValueChange={changesSetting('value')}
     >
-      <SelectTrigger>
+      <SelectTrigger label={copy.fruitLabel}>
         <SelectValue placeholder={copy.placeholder} />
       </SelectTrigger>
       <SelectContent>

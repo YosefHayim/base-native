@@ -11,6 +11,8 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface TextareaProps {
+  // What a screen reader says. Nothing is shown.
+  label?: string
   value?: string
   defaultValue?: string
   onChangeText?: (typedText: string) => void
@@ -27,6 +29,7 @@ type TextareaWriting = Pick<
 >
 
 export function Textarea({
+  label,
   value,
   defaultValue,
   onChangeText,
@@ -61,6 +64,7 @@ export function Textarea({
   return (
     <Entrance preset={entrance} style={looks.fill}>
       <TextInput
+        accessibilityLabel={label}
         accessibilityState={{ disabled: isFieldDisabled }}
         editable={isEditable}
         multiline={true}

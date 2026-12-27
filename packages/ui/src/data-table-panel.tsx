@@ -5,16 +5,18 @@ import {
   type PressableStateCallbackType,
   StyleSheet,
   Text,
-  View,
 } from 'react-native'
 
 import { FloatingPanel } from './floating-panel'
 import { Icon, type IconName } from './icon'
+import { describePanelLooks } from './panel-looks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useRowHeight } from './use-row-height'
 
 interface TablePanelProps {
   anchorRef: RefObject<PressableInstance | null>
+  isOpen: boolean
   title: string
   children: ReactNode
   onClose: () => void
@@ -29,25 +31,28 @@ interface PanelLineProps {
 
 export function TablePanel({
   anchorRef,
+  isOpen,
   title,
   children,
   onClose,
 }: TablePanelProps) {
-  const looks = useLooks(describeLooks)
+  const { label, rows } = useLooks(describePanelLooks)
 
   return (
     <FloatingPanel
       anchorRef={anchorRef}
+      isOpen={isOpen}
+      keys="dialog"
+      label={title}
       leastWidth={PANEL_WIDTH}
       mostWidth={PANEL_WIDTH}
       onClose={onClose}
+      style={rows}
     >
-      <View accessibilityLabel={title} role="dialog" style={looks.card}>
-        <Text accessibilityRole="header" numberOfLines={1} style={looks.title}>
-          {title}
-        </Text>
-        {children}
-      </View>
+      <Text accessibilityRole="header" numberOfLines={1} style={label}>
+        {title}
+      </Text>
+      {children}
     </FloatingPanel>
   )
 }
@@ -58,15 +63,8 @@ export function PanelLine({
   onPress,
   disabled = false,
 }: PanelLineProps) {
-  const looks = useLooks(describeLooks)
-
-  function pickLineLook({ pressed }: PressableStateCallbackType) {
-    return [
-      looks.line,
-      pressed && looks.linePressed,
-      disabled && looks.disabled,
-    ]
-  }
+  const { words } = useLooks(describePanelLooks)
+  const pickLineLook = useLineLook(disabled)
 
   return (
     <Pressable
@@ -77,52 +75,46 @@ export function PanelLine({
       style={pickLineLook}
     >
       <Icon color="mutedForeground" height={16} name={icon} width={16} />
-      <Text numberOfLines={1} style={looks.lineLabel}>
+      <Text numberOfLines={1} style={words}>
         {label}
       </Text>
     </Pressable>
   )
 }
 
+// Only a browser knows a mouse that stands over a line.
+interface LineFace extends PressableStateCallbackType {
+  hovered?: boolean
+}
+
+// The look of a row in every panel, for lines that a person walks to with Tab.
+export function useLineLook(isDisabled: boolean) {
+  const { row, rowDisabled, rowPointed } = useLooks(describePanelLooks)
+  const looks = useLooks(describeLooks)
+  const minHeight = useRowHeight()
+
+  return function pickLineLook({ pressed, hovered = false }: LineFace) {
+    const isPointed = (pressed || hovered) && isDisabled == false
+
+    return [
+      row,
+      looks.line,
+      { minHeight },
+      isPointed && rowPointed,
+      isDisabled && rowDisabled,
+    ]
+  }
+}
+
 const PANEL_WIDTH = 256
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
-    card: {
-      padding: 6,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      borderCurve: 'continuous',
-      backgroundColor: theme.background,
-    },
-    title: {
-      paddingHorizontal: 10,
-      paddingTop: 8,
-      paddingBottom: 6,
-      color: theme.mutedForeground,
-      fontSize: 12,
-      fontWeight: '500',
-    },
+    // The shared row hides the ring, because its ground shows the focus. These
+    // lines are reached with Tab, so they keep it, a little inside.
     line: {
-      minHeight: 44,
-      alignItems: 'center',
-      flexDirection: 'row',
-      gap: 8,
-      paddingHorizontal: 10,
-      borderRadius: theme.radiusMedium,
       outlineOffset: -2,
-    },
-    linePressed: {
-      backgroundColor: theme.accent,
-    },
-    lineLabel: {
-      flex: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
-    },
-    disabled: {
-      opacity: theme.disabledOpacity,
+      outlineWidth: theme.focusRingWidth,
     },
   })
 

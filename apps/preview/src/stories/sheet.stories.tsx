@@ -1,143 +1,35 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
+import { DirectionProvider } from 'base-native/direction'
 import {
   Sheet,
+  SheetBody,
   SheetContent,
-  SheetDescription,
   SheetFooter,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
 } from 'base-native/sheet'
-import { theme } from 'base-native/theme'
+import { Toaster, toast } from 'base-native/toast'
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, screen, waitFor } from 'storybook/test'
+import { Text } from 'react-native'
+import { expect, fireEvent, screen, waitFor, within } from 'storybook/test'
 
 import copy from '@/copy/sheet.json'
 import { SheetPreview } from '@/pages/sheet-preview'
+import { SheetShowcase } from '@/pages/sheet-showcase'
+import { dragSlowly } from '@/stories/drag'
 
-const triggerBorderWidth = 1
+const LOWEST_PERCENT = '40'
+const HIGHEST_PERCENT = '90'
+const LOW_STOPS = [0.4, 0.9]
 
-const looks = StyleSheet.create({
-  trigger: {
-    alignSelf: 'flex-start',
-    justifyContent: 'center',
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: triggerBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
-  },
-  header: {
-    paddingEnd: theme.controlHeight,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: theme.actionGap,
-    justifyContent: 'flex-end',
-  },
-})
-
-function SheetStory() {
-  return (
-    <Sheet>
-      <SheetTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-      </SheetTrigger>
-
-      <SheetContent>
-        <SheetHeader style={looks.header}>
-          <SheetTitle>{copy.sheetTitle}</SheetTitle>
-          <SheetDescription>{copy.sheetDescription}</SheetDescription>
-        </SheetHeader>
-      </SheetContent>
-    </Sheet>
-  )
-}
-
-function SheetOnTheLeft() {
-  return (
-    <Sheet>
-      <SheetTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-      </SheetTrigger>
-
-      <SheetContent side="left">
-        <SheetHeader style={looks.header}>
-          <SheetTitle>{copy.leftTitle}</SheetTitle>
-          <SheetDescription>{copy.leftDescription}</SheetDescription>
-        </SheetHeader>
-      </SheetContent>
-    </Sheet>
-  )
-}
-
-function NarrowSheet() {
-  return (
-    <Sheet>
-      <SheetTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-      </SheetTrigger>
-
-      <SheetContent side="right" size="sm">
-        <SheetHeader style={looks.header}>
-          <SheetTitle>{copy.narrowTitle}</SheetTitle>
-          <SheetDescription>{copy.narrowDescription}</SheetDescription>
-        </SheetHeader>
-      </SheetContent>
-    </Sheet>
-  )
-}
-
-function FooterSheet() {
-  const [isOpen, setIsOpen] = useState(false)
-
-  function handleOpenChange(nextOpen: boolean) {
-    setIsOpen(nextOpen)
-  }
-
-  function handleDismissPress() {
-    setIsOpen(false)
-  }
-
-  return (
-    <Sheet onOpenChange={handleOpenChange} open={isOpen}>
-      <SheetTrigger style={looks.trigger}>
-        <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-      </SheetTrigger>
-
-      <SheetContent>
-        <SheetHeader style={looks.header}>
-          <SheetTitle>{copy.footerTitle}</SheetTitle>
-          <SheetDescription>{copy.footerDescription}</SheetDescription>
-        </SheetHeader>
-
-        <SheetFooter>
-          <View style={looks.actions}>
-            <Button
-              label={copy.cancel}
-              onPress={handleDismissPress}
-              variant="outline"
-            />
-            <Button label={copy.save} onPress={handleDismissPress} />
-          </View>
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
-  )
-}
+// Longer than the moment in which a release still counts as a flick.
+const PAUSE_MILLISECONDS = 160
 
 const meta = {
   title: 'Sheet',
-  component: SheetStory,
-} satisfies Meta<typeof SheetStory>
+  component: SheetShowcase,
+} satisfies Meta<typeof SheetShowcase>
 
 export default meta
 
@@ -145,80 +37,497 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-async function openAndClose({ canvas, userEvent }: PlayStep) {
-  const trigger = canvas.getByRole('button', { name: copy.trigger })
+function SheetThatStaysLow() {
+  const [isOpen, setIsOpen] = useState(true)
 
-  await userEvent.click(trigger)
+  return (
+    <Sheet open={isOpen} onOpenChange={setIsOpen}>
+      <SheetContent stop={0.4} stops={LOW_STOPS}>
+        <SheetHeader>
+          <SheetTitle>{copy.topTitle}</SheetTitle>
+        </SheetHeader>
+        <Text>{copy.topLine}</Text>
+      </SheetContent>
+    </Sheet>
+  )
+}
 
-  await waitFor(async function showTheTitle() {
-    await expect(screen.getByText(copy.sheetTitle)).toBeVisible()
-  })
+function SheetFromTheStart() {
+  return (
+    <DirectionProvider direction="rtl">
+      <Sheet defaultOpen>
+        <SheetContent side="left">
+          <SheetHeader>
+            <SheetTitle>{copy.leftTitle}</SheetTitle>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+    </DirectionProvider>
+  )
+}
 
-  const closeButton = screen.getByRole('button', { name: 'Close' })
+const SAVED_MESSAGE = 'Order updated'
 
-  await userEvent.click(closeButton)
+function SheetWithToaster() {
+  const [isOpen, setIsOpen] = useState(true)
 
-  await waitFor(async function hideTheTitle() {
-    await expect(screen.queryByText(copy.sheetTitle)).toBeNull()
+  function closeSheet() {
+    setIsOpen(false)
+  }
+
+  function showSavedToast() {
+    toast.success(SAVED_MESSAGE)
+  }
+
+  return (
+    <>
+      <Toaster />
+
+      <Sheet open={isOpen} onOpenChange={setIsOpen}>
+        <SheetContent showCloseButton={false} side="right">
+          <SheetHeader>
+            <SheetTitle>{copy.drink}</SheetTitle>
+          </SheetHeader>
+          <Button entrance="none" label="Save" onPress={showSavedToast} />
+          <Button entrance="none" label="Done" onPress={closeSheet} />
+          <Toaster />
+        </SheetContent>
+      </Sheet>
+    </>
+  )
+}
+
+function readSheetTop(): number {
+  return screen.getByRole('slider').getBoundingClientRect().top
+}
+
+async function expectRestingPercent(percent: string) {
+  await waitFor(async function restAtStop() {
+    await expect(screen.getByRole('slider')).toHaveAttribute(
+      'aria-valuenow',
+      percent,
+    )
+    await expect(readSheetTop()).toBeCloseTo(
+      window.innerHeight * (1 - Number(percent) / 100),
+      -1,
+    )
   })
 }
 
-async function applyTheFilters({ canvas, userEvent }: PlayStep) {
-  const trigger = canvas.getByRole('button', { name: copy.trigger })
-
-  await userEvent.click(trigger)
-
-  await waitFor(async function showApply() {
-    const applyButton = screen.getByRole('button', { name: copy.apply })
-
-    await expect(applyButton).toBeVisible()
-  })
-
-  const applyButton = screen.getByRole('button', { name: copy.apply })
-
-  await userEvent.click(applyButton)
-
-  await waitFor(async function hideTheSheet() {
-    await expect(screen.queryByText(copy.filtersTitle)).toBeNull()
+async function expectClosedSheet() {
+  await waitFor(async function hideSheet() {
+    await expect(screen.queryByRole('dialog')).toBeNull()
   })
 }
 
-async function saveTheSheet({ canvas, userEvent }: PlayStep) {
-  const trigger = canvas.getByRole('button', { name: copy.trigger })
+async function openCafes({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: copy.showcase.trigger }),
+  )
+  await expectRestingPercent(LOWEST_PERCENT)
+}
 
-  await userEvent.click(trigger)
+async function openByTrigger({ canvas, userEvent }: PlayStep, name: string) {
+  await userEvent.click(canvas.getByRole('button', { name }))
 
-  await waitFor(async function showTheTitle() {
-    await expect(screen.getByText(copy.footerTitle)).toBeVisible()
+  await waitFor(async function hasSlidIn() {
+    const sheet = screen.getByRole('dialog')
+
+    await expect(within(sheet).getByRole('heading')).toBeVisible()
   })
 
-  const saveButton = screen.getByRole('button', { name: copy.save })
+  // The drawing follows the finger only once the sheet has arrived.
+  await wait(PAUSE_MILLISECONDS * 3)
+}
 
-  await userEvent.click(saveButton)
-
-  await waitFor(async function hideTheTitle() {
-    await expect(screen.queryByText(copy.footerTitle)).toBeNull()
+function wait(milliseconds: number) {
+  return new Promise(function startWaiting(finishWaiting) {
+    setTimeout(finishWaiting, milliseconds)
   })
 }
 
-export const Right: Story = {
-  play: openAndClose,
+async function dragHandle(draggedDown: number) {
+  const handle = screen.getByRole('slider')
+  const startY = readSheetTop()
+  const endY = startY + draggedDown
+
+  await fireEvent.mouseDown(handle, { buttons: 1, clientY: startY })
+  await fireEvent.mouseMove(handle, { buttons: 1, clientY: endY })
+  await wait(PAUSE_MILLISECONDS)
 }
 
-export const Left: Story = {
-  render: SheetOnTheLeft,
+async function bookFromTheSheet(step: PlayStep) {
+  const { canvas, userEvent } = step
+
+  await openCafes(step)
+  await userEvent.click(screen.getByText('Mesa Comum'))
+  await userEvent.click(
+    screen.getByRole('button', { name: copy.showcase.book }),
+  )
+  await expectClosedSheet()
+
+  await expect(canvas.getByText('Mesa Comum')).toBeVisible()
+  await expect(canvas.getByText(copy.showcase.booked)).toBeVisible()
 }
 
-export const Narrow: Story = {
-  render: NarrowSheet,
+async function dragBetweenStops(step: PlayStep) {
+  await openCafes(step)
+
+  const startTop = readSheetTop()
+
+  await dragHandle(window.innerHeight * -0.35)
+  await expect(readSheetTop()).toBeLessThan(startTop - 100)
+  await fireEvent.mouseUp(screen.getByRole('slider'))
+  await expectRestingPercent(HIGHEST_PERCENT)
+
+  await expect(
+    screen.getByRole('button', { name: copy.showcase.book }),
+  ).toBeVisible()
 }
 
-export const Filters: Story = {
+async function dragDownToClose(step: PlayStep) {
+  await openCafes(step)
+  await dragHandle(window.innerHeight * 0.3)
+  await fireEvent.mouseUp(screen.getByRole('slider'))
+  await expectClosedSheet()
+}
+
+async function moveByKeyboard(step: PlayStep) {
+  const { userEvent } = step
+
+  await openCafes(step)
+  await expect(screen.getByRole('slider')).toHaveFocus()
+
+  await userEvent.keyboard('{ArrowUp}')
+  await expectRestingPercent(HIGHEST_PERCENT)
+
+  await userEvent.keyboard('{ArrowDown}')
+  await expectRestingPercent(LOWEST_PERCENT)
+
+  await userEvent.keyboard('{Escape}')
+  await expectClosedSheet()
+}
+
+async function pressTheHandle(step: PlayStep) {
+  const { userEvent } = step
+
+  await openCafes(step)
+  await userEvent.click(screen.getByRole('slider'))
+  await expectRestingPercent(HIGHEST_PERCENT)
+
+  await userEvent.click(screen.getByRole('slider'))
+  await expectRestingPercent(LOWEST_PERCENT)
+}
+
+async function goBackToTheStopOfTheApp() {
+  await expectRestingPercent(LOWEST_PERCENT)
+  await dragHandle(window.innerHeight * -0.4)
+  await fireEvent.mouseUp(screen.getByRole('slider'))
+  await expectRestingPercent(LOWEST_PERCENT)
+}
+
+async function raiseFromTheFooter({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.appTrigger }))
+  await userEvent.click(screen.getByRole('button', { name: copy.appRaise }))
+  await expectRestingPercent('80')
+
+  await expect(
+    screen.getByRole('button', { name: copy.appLower }),
+  ).toBeVisible()
+}
+
+async function closeByTheCross(step: PlayStep) {
+  await openByTrigger(step, copy.rightTrigger)
+
+  await expect(
+    screen.getByRole('dialog', { name: copy.filtersTitle }),
+  ).toBeVisible()
+
+  await step.userEvent.click(screen.getByRole('button', { name: copy.close }))
+  await expectClosedSheet()
+}
+
+async function closeByTheDimArea(step: PlayStep) {
+  await openByTrigger(step, copy.bottomTrigger)
+
+  const dimArea = document.elementFromPoint(20, 20)
+
+  if (dimArea == null) {
+    throw new Error('Expected the dim area above the sheet')
+  }
+
+  await step.userEvent.click(dimArea)
+  await expectClosedSheet()
+}
+
+async function changeAndCloseByTheFooter(step: PlayStep) {
+  await openByTrigger(step, copy.bottomTrigger)
+  await step.userEvent.click(screen.getByRole('button', { name: copy.more }))
+  await step.userEvent.click(
+    screen.getByRole('button', { name: `${copy.updateOrder} · $9.00` }),
+  )
+  await expectClosedSheet()
+}
+
+async function closeByAChoice(step: PlayStep) {
+  await openByTrigger(step, copy.leftTrigger)
+  await step.userEvent.click(screen.getByText('Cookbooks'))
+  await expectClosedSheet()
+}
+
+function readHeader(title: string) {
+  const sheet = screen.getByRole('dialog')
+  const header = within(sheet).getByText(title).parentElement
+
+  if (header == null) {
+    throw new Error('Expected a header around the title')
+  }
+
+  return header
+}
+
+async function dragToItsOwnSide(step: PlayStep) {
+  await openByTrigger(step, copy.rightTrigger)
+
+  const header = readHeader(copy.filtersTitle)
+  const restingLeft = header.getBoundingClientRect().left
+
+  await dragSlowly(header, 40)
+
+  await waitFor(async function isBackInPlace() {
+    await expect(header.getBoundingClientRect().left).toBeCloseTo(
+      restingLeft,
+      0,
+    )
+  })
+
+  await dragSlowly(header, 260)
+  await expectClosedSheet()
+}
+
+async function dragMirroredSide() {
+  await waitFor(async function hasSlidIn() {
+    const sheet = screen.getByRole('dialog', { name: copy.leftTitle })
+    const { right } = sheet.getBoundingClientRect()
+
+    await expect(right).toBeCloseTo(window.innerWidth, -1)
+  })
+
+  await wait(PAUSE_MILLISECONDS * 3)
+  await dragSlowly(readHeader(copy.leftTitle), 260)
+  await expectClosedSheet()
+}
+
+async function showsToastAboveIt({ userEvent }: PlayStep) {
+  await wait(PAUSE_MILLISECONDS * 3)
+  await userEvent.click(screen.getByRole('button', { name: 'Save' }))
+
+  const sheet = screen.getByRole('dialog')
+
+  await waitFor(async function isInsideTheSheet() {
+    await expect(within(sheet).getByText(SAVED_MESSAGE)).toBeVisible()
+  })
+  await expect(screen.getAllByText(SAVED_MESSAGE)).toHaveLength(1)
+
+  await userEvent.click(screen.getByRole('button', { name: 'Done' }))
+  await expectClosedSheet()
+  await expect(screen.getByText(SAVED_MESSAGE)).toBeVisible()
+
+  toast.dismiss()
+}
+
+const LONG_TITLE = `${copy.topTitle}. `.repeat(12)
+const LONG_CHOICE = 'Send the order to the kitchen now'
+const OTHER_LONG_CHOICE = 'Keep the order as a draft for later'
+
+function SheetWithLongWords() {
+  function sendOrder() {
+    toast.success(SAVED_MESSAGE)
+  }
+
+  return (
+    <Sheet defaultOpen>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>{LONG_TITLE}</SheetTitle>
+        </SheetHeader>
+        <SheetBody>
+          <Text>{copy.topLine}</Text>
+        </SheetBody>
+        <SheetFooter>
+          <Button entrance="none" label={LONG_CHOICE} onPress={sendOrder} />
+          <Button
+            entrance="none"
+            label={OTHER_LONG_CHOICE}
+            onPress={sendOrder}
+          />
+        </SheetFooter>
+        <Toaster />
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+async function readRestingPlaces() {
+  const sheet = within(await screen.findByRole('dialog'))
+  const sendButton = sheet.getByRole('button', { name: LONG_CHOICE })
+  const keepButton = sheet.getByRole('button', { name: OTHER_LONG_CHOICE })
+
+  await wait(PAUSE_MILLISECONDS * 3)
+
+  return {
+    sheet,
+    sendButton,
+    send: sendButton.getBoundingClientRect(),
+    keep: keepButton.getBoundingClientRect(),
+  }
+}
+
+async function keepsLongTitleShort() {
+  const { sheet, send } = await readRestingPlaces()
+  const title = sheet.getByRole('heading')
+  const lineHeight = Number.parseFloat(getComputedStyle(title).lineHeight)
+
+  await expect(title.getBoundingClientRect().height).toBeCloseTo(
+    lineHeight * 2,
+    0,
+  )
+  await expect(title).toHaveTextContent(LONG_TITLE.trim())
+  await expect(send.bottom).toBeLessThan(window.innerHeight)
+}
+
+async function keepsFooterButtonsWhole() {
+  await expect(window.innerWidth).toBe(320)
+
+  const { send, keep } = await readRestingPlaces()
+
+  await expect(keep.top).toBeGreaterThan(send.bottom)
+
+  for (const button of [send, keep]) {
+    await expect(button.left).toBeGreaterThanOrEqual(0)
+    await expect(button.right).toBeLessThanOrEqual(320)
+    await expect(button.bottom).toBeLessThanOrEqual(window.innerHeight)
+  }
+}
+
+async function keepsFooterFreeOfToasts({ userEvent }: PlayStep) {
+  const { sheet, sendButton, send } = await readRestingPlaces()
+
+  await userEvent.click(sendButton)
+
+  await waitFor(async function standsAboveTheFooter() {
+    const shownToast = sheet.getByRole('alert')
+
+    await expect(shownToast).toBeVisible()
+    await expect(shownToast.getBoundingClientRect().bottom).toBeLessThan(
+      send.top,
+    )
+  })
+
+  toast.dismiss()
+}
+
+async function dragUpFromTheTop(step: PlayStep) {
+  await openByTrigger(step, copy.topTrigger)
+
+  const header = readHeader(copy.topTitle)
+  const sheetTop = header.parentElement?.getBoundingClientRect().top
+
+  await expect(sheetTop).toBeCloseTo(0, 0)
+
+  const startY = header.getBoundingClientRect().top + 4
+  const end = { buttons: 1, clientY: startY - 120 }
+
+  await fireEvent.mouseDown(header, { buttons: 1, clientY: startY })
+  await fireEvent.mouseMove(header, { buttons: 1, clientY: startY - 60 })
+  await fireEvent.mouseMove(header, end)
+  await wait(PAUSE_MILLISECONDS)
+  await fireEvent.mouseUp(header, end)
+  await expectClosedSheet()
+}
+
+export const TopSheetIsDraggedUp: Story = {
   render: SheetPreview,
-  play: applyTheFilters,
+  play: dragUpFromTheTop,
 }
 
-export const Footer: Story = {
-  render: FooterSheet,
-  play: saveTheSheet,
+export const LongTitleTakesTwoLines: Story = {
+  render: SheetWithLongWords,
+  play: keepsLongTitleShort,
+}
+
+export const FooterButtonsStayWholeOnASmallPhone: Story = {
+  render: SheetWithLongWords,
+  globals: { viewport: { value: 'mobile1' } },
+  play: keepsFooterButtonsWhole,
+}
+
+export const ToastStandsAboveTheFooter: Story = {
+  render: SheetWithLongWords,
+  play: keepsFooterFreeOfToasts,
+}
+
+export const Book: Story = {
+  play: bookFromTheSheet,
+}
+
+export const Drag: Story = {
+  play: dragBetweenStops,
+}
+
+export const DragToClose: Story = {
+  play: dragDownToClose,
+}
+
+export const Keyboard: Story = {
+  play: moveByKeyboard,
+}
+
+export const PressHandle: Story = {
+  play: pressTheHandle,
+}
+
+export const StopKeptByTheApp: Story = {
+  render: SheetThatStaysLow,
+  play: goBackToTheStopOfTheApp,
+}
+
+export const RaisedByAButton: Story = {
+  render: SheetPreview,
+  play: raiseFromTheFooter,
+}
+
+export const RightClosesByTheCross: Story = {
+  render: SheetPreview,
+  play: closeByTheCross,
+}
+
+export const BottomClosesByTheDimArea: Story = {
+  render: SheetPreview,
+  play: closeByTheDimArea,
+}
+
+export const FooterButton: Story = {
+  render: SheetPreview,
+  play: changeAndCloseByTheFooter,
+}
+
+export const LeftClosesByAChoice: Story = {
+  render: SheetPreview,
+  play: closeByAChoice,
+}
+
+export const SideSheetIsDraggedToItsSide: Story = {
+  render: SheetPreview,
+  play: dragToItsOwnSide,
+}
+
+export const LeftIsOnTheRightInHebrew: Story = {
+  render: SheetFromTheStart,
+  play: dragMirroredSide,
+}
+
+export const ToastShowsAboveTheSheet: Story = {
+  render: SheetWithToaster,
+  play: showsToastAboveIt,
 }

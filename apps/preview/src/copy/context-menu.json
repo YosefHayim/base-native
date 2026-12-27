@@ -57,6 +57,11 @@
       "notes": "Default rise. The menu card also rises when it opens."
     },
     {
+      "name": "ContextMenuTrigger label",
+      "kind": "string",
+      "notes": "Names a trigger that shows only a picture, for screen readers."
+    },
+    {
       "name": "ContextMenuTrigger children",
       "kind": "ReactNode",
       "notes": "What people long-press to open the menu. Required."

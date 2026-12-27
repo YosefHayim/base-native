@@ -29,10 +29,12 @@ import {
 } from './cascade-picker-tree'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
+import { describePanelLooks } from './panel-looks'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from './sheet'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useRowHeight } from './use-row-height'
 
 export type { CascadeOption }
 
@@ -97,6 +99,7 @@ export function CascadePicker({
   style,
 }: CascadePickerProps) {
   const theme = useTheme()
+  const rowHeight = useRowHeight()
   const looks = useLooks(describeLooks)
 
   const [storedValue, setStoredValue] = useState(defaultValue)
@@ -387,15 +390,17 @@ export function CascadePicker({
   }
 
   function renderChoices() {
+    const fiveRows = { height: rowHeight * SHOWN_ROWS + theme.captionGap * 2 }
+
     if (isSearching) {
-      return <View style={looks.body}>{renderResults()}</View>
+      return <View style={[looks.body, fiveRows]}>{renderResults()}</View>
     }
 
     if (isSideBySide) {
       const steps = Array.from(Array(openStep + 1).keys())
 
       return (
-        <View style={[looks.body, looks.columns]}>
+        <View style={[looks.body, fiveRows, looks.columns]}>
           {steps.map(function renderStep(step) {
             // A column that appears after a choice slides in as well.
             let fromStep = step
@@ -420,7 +425,7 @@ export function CascadePicker({
     }
 
     return (
-      <View style={looks.body}>
+      <View style={[looks.body, fiveRows]}>
         <SlidingColumn step={shownStep} style={looks.column}>
           {renderColumn(shownStep)}
         </SlidingColumn>
@@ -604,6 +609,9 @@ function OptionRow({
 }: OptionRowProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const panelLooks = useLooks(describePanelLooks)
+  const rowHeight = useRowHeight()
+  const [isPointed, setIsPointed] = useState(false)
   const isRightToLeft = useDirection() == 'rtl'
   const leadsOn = opensNextStep(option)
   let onwardKey = 'ArrowRight'
@@ -642,21 +650,41 @@ function OptionRow({
     onKeep(option.id, row)
   }
 
+  function point() {
+    setIsPointed(true)
+  }
+
+  function leave() {
+    setIsPointed(false)
+  }
+
   return (
     <Pressable
       ref={keep}
       aria-checked={isChosen}
       disabled={disabled}
+      onHoverIn={point}
+      onHoverOut={leave}
       onKeyDown={handleKeyDown}
       onPress={onPress}
       role="radio"
       style={function pickRowLooks({ pressed }) {
-        return [looks.row, (pressed || isChosen) && looks.rowChosen]
+        const isMarked = pressed || isPointed || isChosen
+
+        return [
+          panelLooks.row,
+          { minHeight: rowHeight },
+          isMarked && panelLooks.rowPointed,
+        ]
       }}
     >
       <Text
         numberOfLines={1}
-        style={[looks.name, isChosen && looks.nameChosen]}
+        style={[
+          panelLooks.words,
+          looks.name,
+          isChosen && panelLooks.wordsChosen,
+        ]}
       >
         {option.label}
       </Text>
@@ -705,6 +733,8 @@ function Chevron({ ink }: ChevronProps) {
   )
 }
 
+const SHOWN_ROWS = 5
+
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
     frame: {
@@ -712,8 +742,9 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       borderWidth: 1,
       borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
-      backgroundColor: theme.card,
+      borderCurve: 'continuous',
+      borderRadius: theme.radiusPanel,
+      backgroundColor: theme.background,
     },
     disabled: { opacity: theme.disabledOpacity },
     head: {
@@ -759,24 +790,12 @@ function describeLooks(theme: Theme) {
       fontSize: 16,
     },
     headAlone: { borderBottomWidth: 0 },
-    // Five rows and the space around them.
-    body: { height: 236, overflow: 'hidden' },
+    body: { overflow: 'hidden' },
     columns: { flexDirection: 'row' },
     column: { flex: 1, height: '100%' },
     columnLine: { borderStartWidth: 1, borderColor: theme.border },
-    scroll: { flex: 1, paddingHorizontal: 8, paddingVertical: 8 },
-    row: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 8,
-      height: 44,
-      paddingStart: 12,
-      paddingEnd: 10,
-      borderRadius: theme.radiusLarge,
-    },
-    rowChosen: { backgroundColor: theme.secondary },
-    name: { flex: 1, color: theme.foreground, fontSize: theme.labelSize + 1 },
-    nameChosen: { fontWeight: '600' },
+    scroll: { flex: 1, padding: theme.captionGap },
+    name: { flex: 1 },
     detail: {
       flexShrink: 1,
       color: theme.mutedForeground,

@@ -226,40 +226,39 @@ function FilterMenu() {
         onPress={openMenu}
       />
 
-      {isOpen && (
-        <TablePanel
-          anchorRef={buttonRef}
-          onClose={closeMenu}
-          title={chosenColumn?.heading ?? labels.filter}
-        >
-          {chosenColumn != null && (
-            <>
-              <ColumnFilter column={chosenColumn} />
+      <TablePanel
+        anchorRef={buttonRef}
+        isOpen={isOpen}
+        onClose={closeMenu}
+        title={chosenColumn?.heading ?? labels.filter}
+      >
+        {chosenColumn != null && (
+          <>
+            <ColumnFilter column={chosenColumn} />
+            <PanelLine
+              icon="chevron-left"
+              label={labels.back}
+              onPress={goBack}
+            />
+          </>
+        )}
+
+        {chosenColumn == null &&
+          filterableColumns.map(function showColumn(column) {
+            function chooseColumn() {
+              setColumnId(column.id)
+            }
+
+            return (
               <PanelLine
-                icon="chevron-left"
-                label={labels.back}
-                onPress={goBack}
+                icon={pickColumnIcon(findFilter(filters, column.id))}
+                key={column.id}
+                label={column.heading}
+                onPress={chooseColumn}
               />
-            </>
-          )}
-
-          {chosenColumn == null &&
-            filterableColumns.map(function showColumn(column) {
-              function chooseColumn() {
-                setColumnId(column.id)
-              }
-
-              return (
-                <PanelLine
-                  icon={pickColumnIcon(findFilter(filters, column.id))}
-                  key={column.id}
-                  label={column.heading}
-                  onPress={chooseColumn}
-                />
-              )
-            })}
-        </TablePanel>
-      )}
+            )
+          })}
+      </TablePanel>
     </>
   )
 }
@@ -290,36 +289,35 @@ function ColumnsMenu() {
         onPress={openMenu}
       />
 
-      {isOpen && (
-        <TablePanel
-          anchorRef={buttonRef}
-          onClose={closeMenu}
-          title={labels.columns}
+      <TablePanel
+        anchorRef={buttonRef}
+        isOpen={isOpen}
+        onClose={closeMenu}
+        title={labels.columns}
+      >
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          style={looks.columnList}
         >
-          <ScrollView
-            keyboardShouldPersistTaps="handled"
-            style={looks.columnList}
-          >
-            {preparedColumns.map(function showColumn(column) {
-              const isShown = hiddenColumnIds.includes(column.id) == false
+          {preparedColumns.map(function showColumn(column) {
+            const isShown = hiddenColumnIds.includes(column.id) == false
 
-              function toggleColumn() {
-                table.showColumn(column.id, isShown == false)
-              }
+            function toggleColumn() {
+              table.showColumn(column.id, isShown == false)
+            }
 
-              return (
-                <ChoiceLine
-                  count={null}
-                  isChosen={isShown}
-                  key={column.id}
-                  label={column.heading}
-                  onPress={toggleColumn}
-                />
-              )
-            })}
-          </ScrollView>
-        </TablePanel>
-      )}
+            return (
+              <ChoiceLine
+                count={null}
+                isChosen={isShown}
+                key={column.id}
+                label={column.heading}
+                onPress={toggleColumn}
+              />
+            )
+          })}
+        </ScrollView>
+      </TablePanel>
     </>
   )
 }

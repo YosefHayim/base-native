@@ -22,6 +22,7 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark } from './marks'
+import { nameWithChoice } from './spoken-name'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -62,6 +63,8 @@ interface NativeSelectOptGroupProps {
 }
 
 interface NativeSelectProps {
+  // What a screen reader says before the choice. Nothing is shown.
+  label?: string
   value?: string
   defaultValue?: string
   onValueChange?: (selected: string) => void
@@ -143,6 +146,7 @@ export function NativeSelectOptGroup({
 }
 
 export function NativeSelect({
+  label,
   value: controlledChoice,
   defaultValue,
   onValueChange,
@@ -258,6 +262,7 @@ export function NativeSelect({
           onLayout={handleAnchorLayout}
         >
           <Pressable
+            accessibilityLabel={nameWithChoice(label, chosenLabel)}
             accessibilityRole="combobox"
             accessibilityState={{ disabled, expanded: isListOpen }}
             aria-expanded={isListOpen}

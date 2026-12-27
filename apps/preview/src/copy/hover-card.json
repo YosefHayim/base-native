@@ -60,6 +60,11 @@
       "notes": "Default rise. Plays when it mounts."
     },
     {
+      "name": "HoverCardTrigger label",
+      "kind": "string",
+      "notes": "Names a trigger that shows only an icon, for screen readers."
+    },
+    {
       "name": "HoverCardTrigger children",
       "kind": "ReactNode",
       "notes": "What the control draws."
@@ -87,7 +92,7 @@
     {
       "name": "HoverCardContent sideOffset",
       "kind": "number",
-      "notes": "Default 4."
+      "notes": "Default 6."
     },
     {
       "name": "HoverCardContent style",

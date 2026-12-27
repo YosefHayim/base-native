@@ -1,39 +1,92 @@
 {
   "title": "Sheet",
+  "description": "A panel that slides in from any side of the screen. It is as large as its content, or rests at heights you choose. Drag it by its header to see more, see less or close it.",
+  "close": "Close",
   "showcase": {
-    "task": "Order the new menu cards",
-    "due": "Due Friday, 16 April 2027",
-    "trigger": "Change owner",
-    "heading": "Who takes this?",
-    "hint": "The new owner is told right away.",
-    "people": ["Maya Cohen", "Daniel Ortiz", "Priya Shah"]
+    "day": "Thursday, 15 April 2027",
+    "plan": "Lunch in Lisbon",
+    "noPlace": "No table yet. Nine cafés are a short walk away.",
+    "booked": "Table for two at 13:00",
+    "trigger": "Choose a café",
+    "changeTrigger": "Change café",
+    "sheetTitle": "Cafés near Rua Garrett",
+    "book": "Book a table",
+    "places": [
+      { "name": "Café Saudade", "detail": "120 m · Open until 18:00" },
+      { "name": "Padaria do Bairro", "detail": "180 m · Open until 19:00" },
+      { "name": "Copenhagen Coffee", "detail": "240 m · Open until 17:00" },
+      { "name": "Jardim das Flores", "detail": "310 m · Open until 20:00" },
+      { "name": "Mesa Comum", "detail": "350 m · Open until 16:00" },
+      { "name": "Tasca da Rosa", "detail": "420 m · Open until 23:00" },
+      { "name": "O Forno Azul", "detail": "480 m · Open until 18:30" },
+      { "name": "Mercado Velho", "detail": "560 m · Open until 22:00" },
+      { "name": "Miradouro Café", "detail": "640 m · Open until 21:00" }
+    ]
   },
-  "description": "A panel that slides in from an edge of the screen. Use it for a short task or a few choices without leaving the page.",
-  "trigger": "Open sheet",
-  "sheetTitle": "Edit profile",
-  "sheetDescription": "Make changes here. Press the close mark when you are done.",
-  "leftTitle": "Notes on the left",
-  "leftDescription": "This panel sits on the left edge.",
-  "narrowTitle": "A thinner panel",
-  "narrowDescription": "The same side sheet, drawn narrower.",
-  "filtersTitle": "Filter the list",
-  "filtersDescription": "Pick the clauses that should stay, then apply them.",
-  "clauseOpen": "Still open",
-  "clauseMine": "Assigned to me",
-  "clauseDue": "Due this week",
+  "sidesTitle": "Sides",
+  "sidesNote": "Without stops a sheet is as large as its content. Left and right change places in a right-to-left app.",
+  "bottomName": "Bottom",
+  "bottomApi": "side=\"bottom\"",
+  "bottomTrigger": "Change amount",
+  "drink": "Oat flat white",
+  "price": "$4.50 a cup. Ready in about 6 minutes.",
+  "fewer": "Fewer",
+  "more": "More",
+  "updateOrder": "Update order",
+  "rightName": "Right",
+  "rightApi": "side=\"right\"",
+  "rightTrigger": "Filter tasks",
+  "filtersTitle": "Filter tasks",
+  "filtersDescription": "Choose what stays in the list.",
+  "filters": ["Still open", "Assigned to me", "Due this week"],
   "apply": "Apply",
-  "filtersApplied": "Filters applied.",
-  "footerTitle": "Save the draft",
-  "footerDescription": "Cancel drops the draft. Save keeps it.",
-  "cancel": "Cancel",
-  "save": "Save",
-  "panelTitle": "Panel",
-  "panelNote": "The trigger opens the sheet. It stays closed until it is pressed.",
-  "filtersName": "Filters",
-  "filtersApi": "SheetTrigger\nSheetContent",
+  "leftName": "Left, narrow",
+  "leftApi": "side=\"left\"\nsize=\"sm\"",
+  "leftTrigger": "Open menu",
+  "leftTitle": "Harbour Books",
+  "shelves": ["New in", "Fiction", "Children", "Cookbooks", "Gift cards"],
+  "topName": "Top",
+  "topApi": "side=\"top\"",
+  "topTrigger": "Track order",
+  "topTitle": "Order 1048 is on its way",
+  "topLine": "Your courier is Inês. She has three stops before yours and should arrive between 14:20 and 14:40.",
+  "stopsTitle": "Stops",
+  "stopsNote": "Each stop is a share of the screen height. Letting go rests the sheet at the nearest one.",
+  "threeName": "Three stops, own list",
+  "threeApi": "stops={[0.3, 0.6, 0.9]}\nscrollable={false}",
+  "threeTrigger": "See departures",
+  "threeTitle": "Trains to Porto",
+  "threeTrains": [
+    { "leaves": "09:39", "platform": "Platform 4" },
+    { "leaves": "10:09", "platform": "Platform 2" },
+    { "leaves": "11:39", "platform": "Platform 4" },
+    { "leaves": "12:09", "platform": "Platform 1" },
+    { "leaves": "13:39", "platform": "Platform 4" },
+    { "leaves": "14:09", "platform": "Platform 2" },
+    { "leaves": "15:39", "platform": "Platform 3" },
+    { "leaves": "16:09", "platform": "Platform 2" },
+    { "leaves": "17:39", "platform": "Platform 4" },
+    { "leaves": "18:09", "platform": "Platform 1" },
+    { "leaves": "19:39", "platform": "Platform 4" },
+    { "leaves": "21:09", "platform": "Platform 2" }
+  ],
+  "appName": "A button that raises it",
+  "appApi": "stop={stop}\nonStopChange={setStop}",
+  "appTrigger": "Start walking",
+  "appSheetTitle": "8 min to Miradouro Café",
+  "appRaise": "Show every step",
+  "appLower": "Show fewer steps",
+  "appSteps": [
+    "Walk up Rua Garrett for 200 m",
+    "Turn right at the bookshop",
+    "Take the stairs to Largo do Carmo",
+    "Cross the square and keep left",
+    "Follow the tram line for 180 m",
+    "The café is on the corner, on your left"
+  ],
   "installCommand": "npx base-native add sheet",
   "manualImport": "import { Sheet } from 'base-native/sheet'",
-  "codeSample": "import {\n  Sheet,\n  SheetContent,\n  SheetTitle,\n  SheetTrigger,\n} from 'base-native/sheet'\nimport { Text } from 'react-native'\n\nexport function SheetSample() {\n  return (\n    <Sheet>\n      <SheetTrigger>\n        <Text>Change owner</Text>\n      </SheetTrigger>\n      <SheetContent side=\"bottom\">\n        <SheetTitle>Who takes this?</SheetTitle>\n      </SheetContent>\n    </Sheet>\n  )\n}",
+  "codeSample": "import {\n  Sheet,\n  SheetBody,\n  SheetContent,\n  SheetHeader,\n  SheetTitle,\n  SheetTrigger,\n} from 'base-native/sheet'\nimport { Text } from 'react-native'\n\nexport function OrderSheet() {\n  return (\n    <Sheet>\n      <SheetTrigger>\n        <Text>Track order</Text>\n      </SheetTrigger>\n\n      <SheetContent stops={[0.4, 0.9]}>\n        <SheetHeader>\n          <SheetTitle>Order 1048 is on its way</SheetTitle>\n        </SheetHeader>\n\n        <SheetBody>\n          <Text>Your courier arrives between 14:20 and 14:40.</Text>\n        </SheetBody>\n      </SheetContent>\n    </Sheet>\n  )\n}",
   "api": [
     {
       "name": "Sheet open",
@@ -48,117 +101,187 @@
     {
       "name": "Sheet onOpenChange",
       "kind": "(open: boolean) => void",
-      "notes": "Runs with true or false when it should open or close."
+      "notes": "Runs with true or false when it should open or close: a press on the trigger, a close button or outside, a drag, Escape or the back button."
     },
     {
       "name": "Sheet children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The trigger, if there is one, and a SheetContent."
     },
     {
       "name": "Sheet style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra style on the panel that opens."
+      "notes": "Extra style on the panel that opens. For the trigger use SheetTrigger style."
     },
     {
       "name": "Sheet entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when it mounts."
+      "notes": "Default rise. How the trigger appears when it mounts."
     },
     {
       "name": "SheetTrigger children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "What you press to open it."
+    },
+    {
+      "name": "SheetTrigger label",
+      "kind": "string",
+      "notes": "Names a trigger that shows only an icon, for screen readers."
     },
     {
       "name": "SheetTrigger style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "SheetClose children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "SheetClose style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "SheetPortal children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "SheetOverlay style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Extra style on the trigger."
     },
     {
       "name": "SheetContent children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The parts below, or anything else."
     },
     {
       "name": "SheetContent side",
       "kind": "top | right | bottom | left",
-      "notes": "Default right."
+      "notes": "Default bottom. The edge it comes from. Left and right are as tall as the screen, and change places in a right-to-left app."
     },
     {
       "name": "SheetContent size",
       "kind": "sm | md",
-      "notes": "Default md."
+      "notes": "Default md. How wide a sheet on the left or right is."
+    },
+    {
+      "name": "SheetContent stops",
+      "kind": "readonly number[]",
+      "notes": "Only for side bottom. The heights it rests at, each a share of the screen height between 0 and 1. Without them it is as tall as its content, up to 90% of the screen."
+    },
+    {
+      "name": "SheetContent stop",
+      "kind": "number",
+      "notes": "The height it rests at now. Leave out to let the sheet keep it."
+    },
+    {
+      "name": "SheetContent defaultStop",
+      "kind": "number",
+      "notes": "Default the lowest stop. The height it opens at."
+    },
+    {
+      "name": "SheetContent onStopChange",
+      "kind": "(nextStop: number) => void",
+      "notes": "Runs with the new stop after a drag, a press on the handle or an arrow key."
+    },
+    {
+      "name": "SheetContent handleLabel",
+      "kind": "string",
+      "notes": "Default Sheet height. What a screen reader calls the handle when there are stops."
     },
     {
       "name": "SheetContent showCloseButton",
       "kind": "boolean",
-      "notes": "Default true."
+      "notes": "Default true. A cross in the corner. Pass false for a sheet that has its own button, or that used to be a Drawer."
+    },
+    {
+      "name": "SheetContent closeLabel",
+      "kind": "string",
+      "notes": "Default Close. What a screen reader calls the cross."
+    },
+    {
+      "name": "SheetContent label",
+      "kind": "string",
+      "notes": "Default the words of SheetTitle. The name a screen reader says when it opens. Write it when there is no SheetTitle, or when the title is more than plain words."
+    },
+    {
+      "name": "SheetContent topInset",
+      "kind": "number",
+      "notes": "Default 0. Room for the status bar when it comes from the top, left or right, such as insets.top from your safe-area library."
+    },
+    {
+      "name": "SheetContent bottomInset",
+      "kind": "number",
+      "notes": "Default 0. Room for the home indicator, such as insets.bottom. It goes away while the keyboard is up."
     },
     {
       "name": "SheetContent style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Extra style on the panel."
     },
     {
       "name": "SheetHeader children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "Usually a title and a description. The sheet is dragged by it."
     },
     {
       "name": "SheetHeader style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "SheetFooter children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "SheetFooter style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Extra style on the header."
     },
     {
       "name": "SheetTitle children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "The heading, at most two lines. Plain words are also the name a screen reader says. Anything else needs a label on SheetContent."
     },
     {
       "name": "SheetTitle style",
       "kind": "StyleProp<TextStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Extra style on the words."
     },
     {
       "name": "SheetDescription children",
       "kind": "ReactNode",
-      "notes": "What the control draws."
+      "notes": "A line under the title."
     },
     {
       "name": "SheetDescription style",
       "kind": "StyleProp<TextStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Extra style on the words."
+    },
+    {
+      "name": "SheetBody children",
+      "kind": "ReactNode",
+      "notes": "The content between header and footer. It scrolls when it is longer than the sheet, and keeps the focused field above the keyboard."
+    },
+    {
+      "name": "SheetBody scrollable",
+      "kind": "boolean",
+      "notes": "Default true. Pass false when the children scroll by themselves, such as a FlatList. They then get the full width, with no padding."
+    },
+    {
+      "name": "SheetBody style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra style on the body."
+    },
+    {
+      "name": "SheetFooter children",
+      "kind": "ReactNode",
+      "notes": "Stays visible at the bottom, also when the body scrolls or the keyboard is up."
+    },
+    {
+      "name": "SheetFooter style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra style on the footer."
+    },
+    {
+      "name": "SheetClose children",
+      "kind": "ReactNode",
+      "notes": "What you press to close it. Without children it is a cross."
+    },
+    {
+      "name": "SheetClose label",
+      "kind": "string",
+      "notes": "Default Close. What a screen reader calls the cross."
+    },
+    {
+      "name": "SheetClose style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra style on the button."
+    },
+    {
+      "name": "SheetOverlay style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "The dim area behind the panel. SheetContent already draws one."
+    },
+    {
+      "name": "SheetPortal children",
+      "kind": "ReactNode",
+      "notes": "Draws its children. SheetContent already opens above the page."
     }
   ]
 }
