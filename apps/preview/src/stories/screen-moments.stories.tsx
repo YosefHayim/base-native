@@ -216,7 +216,59 @@ async function cutNothingOff({ canvas }: PlayStep) {
   }
 }
 
+const TITLES_ON_TWO_LINES = [
+  'account-deleted',
+  'checkout-failed',
+  'problem-not-found',
+]
+
+function readLineWidths(words: HTMLElement) {
+  const wholeText = document.createRange()
+
+  wholeText.selectNodeContents(words)
+
+  // A browser may measure one line in several pieces.
+  const widthOfLine = new Map<number, number>()
+
+  for (const { top, width } of wholeText.getClientRects()) {
+    const widthBefore = widthOfLine.get(top) ?? 0
+
+    widthOfLine.set(top, widthBefore + width)
+  }
+
+  return [...widthOfLine.values()]
+}
+
+// One short word alone on the second line looks like a mistake.
+async function leaveNoWordAlone({ canvas }: PlayStep) {
+  for (const moment of moments) {
+    if (TITLES_ON_TWO_LINES.includes(moment.name)) {
+      const phone = canvas.getByTestId(moment.name)
+
+      await reachMoment(phone, moment)
+
+      const lineWidths = readLineWidths(await findWords(phone, moment))
+      const shareOfWidestLine =
+        Math.min(...lineWidths) / Math.max(...lineWidths)
+
+      expect(lineWidths, moment.name).toHaveLength(2)
+      expect(shareOfWidestLine, moment.name).toBeGreaterThan(0.6)
+    }
+  }
+}
+
 export const OnAPhone: Story = { play: standInTheMiddle }
+
+export const TitlesOnTwoLines: Story = {
+  args: { width: 320, height: 640 },
+  play: leaveNoWordAlone,
+}
+
+// The room that is left on this phone while its keyboard is open.
+export const OverAKeyboard: Story = {
+  args: { width: 390, height: 508 },
+  play: standInTheMiddle,
+}
 
 export const OnASmallPhone: Story = {
   args: { width: 320, height: 640 },

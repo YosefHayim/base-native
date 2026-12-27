@@ -195,6 +195,7 @@ export function UnlockScreen({
         </>
       }
       insets={insets}
+      keepsPlace={problem != null}
       picture={
         <UnlockRing
           filledCount={pin.length}

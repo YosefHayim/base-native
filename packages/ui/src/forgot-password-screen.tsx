@@ -168,6 +168,7 @@ export function ForgotPasswordScreen({
           )
         }
         insets={insets}
+        keepsPlace={isSentAgain || problem != null}
         line={sentLine}
         picture={picture}
         placement="middle"

@@ -170,6 +170,48 @@ async function archiveAndUndo({ canvas, userEvent }: PlayStep) {
   ).toBeInTheDocument()
 }
 
+function isUnreadFilter(name: string) {
+  return name.startsWith('Unread')
+}
+
+// The way back stands over the button, and never covers it or the words.
+async function catchUpAndStillUndo({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: isUnreadFilter }))
+
+  for (const name of [
+    'Studio friends',
+    'Noa Levi',
+    'Omer Katz',
+    'Daniel Roth',
+  ]) {
+    canvas.getByRole('button', { name: `More for ${name}` }).focus()
+    await userEvent.keyboard('{Enter}')
+    await userEvent.click(
+      await canvas.findByRole('button', { name: 'Archive' }),
+    )
+    await waitFor(function isArchived() {
+      return expect(
+        canvas.queryByRole('button', { name: `More for ${name}` }),
+      ).toBeNull()
+    })
+  }
+
+  const line = await canvas.findByText('Nobody is waiting for an answer.')
+  const undo = canvas.getByRole('button', { name: 'Undo' })
+  const showEverything = canvas.getByRole('button', { name: 'Show everything' })
+  const undoPlace = undo.getBoundingClientRect()
+
+  expect(undoPlace.top).toBeGreaterThan(line.getBoundingClientRect().bottom)
+  expect(undoPlace.bottom).toBeLessThan(
+    showEverything.getBoundingClientRect().top,
+  )
+
+  await userEvent.click(undo)
+  await expect(
+    await canvas.findByRole('button', { name: 'More for Daniel Roth' }),
+  ).toBeInTheDocument()
+}
+
 async function searchNothing({ canvas, userEvent }: PlayStep) {
   await userEvent.type(canvas.getByRole('searchbox'), 'parking')
   await expect(canvas.getByText('Nothing about “parking”')).toBeVisible()
@@ -215,6 +257,13 @@ export const Archiving: Story = {
     return <InboxExample />
   },
   play: archiveAndUndo,
+}
+
+export const AllCaughtUp: Story = {
+  render: function showExample() {
+    return <InboxExample />
+  },
+  play: catchUpAndStillUndo,
 }
 
 export const NothingFound: Story = {

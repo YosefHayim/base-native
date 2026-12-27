@@ -1,5 +1,12 @@
-import type { ReactNode } from 'react'
-import { StyleSheet, useWindowDimensions, View } from 'react-native'
+import { type ReactNode, useState } from 'react'
+import {
+  type LayoutChangeEvent,
+  Platform,
+  StyleSheet,
+  type TextStyle,
+  useWindowDimensions,
+  View,
+} from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Text } from './text'
@@ -15,7 +22,18 @@ interface ScreenMomentProps {
   children?: ReactNode
   // Stands at the bottom of the room: the way on.
   footer?: ReactNode
+  // For words that grow while somebody reads. False before they grow and true
+  // from then on, so the title keeps its place and the rest grows downwards.
+  keepsPlace?: boolean | undefined
 }
+
+// React Native's own types don't know textWrap.
+interface BalancedStyle extends TextStyle {
+  textWrap: 'balance'
+}
+
+const balanced: BalancedStyle = { textWrap: 'balance' }
+const balancedInBrowser: TextStyle = balanced
 
 // Empty, offline, failed or done. The words stand in the middle of the free
 // room, wherever this stands. Its parent has to give that room: flexGrow in a
@@ -27,16 +45,32 @@ export function ScreenMoment({
   picture,
   children,
   footer,
+  keepsPlace,
 }: ScreenMomentProps) {
   const looks = useLooks(describeLooks)
   const { fontScale } = useWindowDimensions()
+  const [firstRoomAbove, setFirstRoomAbove] = useState<number | null>(null)
+  const isPlaceKept = keepsPlace == true && firstRoomAbove != null
   const isSmall = size == 'small'
+  const isWeb = Platform.OS == 'web'
   // Larger letters need wider lines, or every word gets its own.
   const wordsWidth = { maxWidth: WIDEST_WORDS * fontScale }
 
+  function rememberRoomAbove({ nativeEvent }: LayoutChangeEvent) {
+    if (keepsPlace == false) {
+      setFirstRoomAbove(nativeEvent.layout.height)
+    }
+  }
+
   return (
     <View style={looks.room}>
-      <View style={looks.roomAbove} />
+      <View
+        style={[
+          looks.roomAbove,
+          isPlaceKept && { flexGrow: 0, height: firstRoomAbove },
+        ]}
+        onLayout={rememberRoomAbove}
+      />
 
       <View style={[looks.moment, isSmall && looks.smallMoment]}>
         {picture != null && <View style={looks.picture}>{picture}</View>}
@@ -45,18 +79,30 @@ export function ScreenMoment({
           <View style={[looks.words, wordsWidth]}>
             <Text
               accessibilityRole="header"
-              style={[looks.title, isSmall && looks.smallTitle]}
+              style={[
+                looks.title,
+                isSmall && looks.smallTitle,
+                isWeb && balancedInBrowser,
+              ]}
+              textBreakStrategy="balanced"
             >
               {title}
             </Text>
-            {line != null && <Text style={looks.line}>{line}</Text>}
+            {line != null && (
+              <Text
+                style={[looks.line, isWeb && balancedInBrowser]}
+                textBreakStrategy="balanced"
+              >
+                {line}
+              </Text>
+            )}
           </View>
         )}
 
         {children}
       </View>
 
-      <View style={looks.roomBelow} />
+      <View style={[looks.roomBelow, isPlaceKept && looks.wholeRoomBelow]} />
 
       {footer != null && <View style={looks.footer}>{footer}</View>}
     </View>
@@ -82,6 +128,9 @@ function describeLooks(design: Design) {
     },
     roomBelow: {
       flexGrow: SHARE_BELOW,
+    },
+    wholeRoomBelow: {
+      flexGrow: 1,
     },
     moment: {
       gap: 24,

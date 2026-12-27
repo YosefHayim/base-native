@@ -125,6 +125,7 @@ export function CheckEmailScreen({
         )
       }
       insets={insets}
+      keepsPlace={news != ''}
       line={words.line(email)}
       picture={picture}
       placement="middle"

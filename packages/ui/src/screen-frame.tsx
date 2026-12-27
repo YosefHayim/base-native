@@ -44,6 +44,8 @@ interface ScreenFrameProps {
   // The middle is for empty, offline, failed and finished moments. Forms, lists
   // and texts to read start at the top.
   placement?: 'start' | 'middle'
+  // In the middle: true once the words grew, so the title doesn't move up.
+  keepsPlace?: boolean | undefined
   // When it changes, the screen starts at its top again.
   pageId?: string
   insets?: ScreenInsets | undefined
@@ -69,6 +71,7 @@ export function ScreenFrame({
   onBack,
   action,
   placement = 'start',
+  keepsPlace,
   pageId,
   insets = NO_INSETS,
   style,
@@ -141,7 +144,12 @@ export function ScreenFrame({
         onScroll={followScroll}
       >
         {isMoment && (
-          <ScreenMoment line={line} picture={picture} title={title}>
+          <ScreenMoment
+            keepsPlace={keepsPlace}
+            line={line}
+            picture={picture}
+            title={title}
+          >
             {children}
           </ScreenMoment>
         )}
