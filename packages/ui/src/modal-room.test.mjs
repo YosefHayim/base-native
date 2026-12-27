@@ -11,7 +11,6 @@ const MENUS_WITHOUT_COVER = [
   'floating-panel.tsx',
   'hint.tsx',
   'native-select.tsx',
-  'split-button-menu.tsx',
 ]
 
 function stopsAtTheBars(source) {
