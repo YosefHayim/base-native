@@ -10,6 +10,7 @@ import { appBarPlayground } from './playgrounds/app-bar'
 import { approvalCardPlayground } from './playgrounds/approval-card'
 import { aspectRatioPlayground } from './playgrounds/aspect-ratio'
 import { attachmentPlayground } from './playgrounds/attachment'
+import { audioPlayerPlayground } from './playgrounds/audio-player'
 import { avatarPlayground } from './playgrounds/avatar'
 import { backgroundPatternPlayground } from './playgrounds/background-pattern'
 import { badgePlayground } from './playgrounds/badge'
@@ -24,6 +25,7 @@ import { bubblePlayground } from './playgrounds/bubble'
 import { buttonPlayground } from './playgrounds/button'
 import { buttonGroupPlayground } from './playgrounds/button-group'
 import { calendarPlayground } from './playgrounds/calendar'
+import { cameraCapturePlayground } from './playgrounds/camera-capture'
 import { candleTimerPlayground } from './playgrounds/candle-timer'
 import { cardPlayground } from './playgrounds/card'
 import { cardHeaderPlayground } from './playgrounds/card-header'
@@ -35,6 +37,7 @@ import { chatInputPlayground } from './playgrounds/chat-input'
 import { checkboxPlayground } from './playgrounds/checkbox'
 import { choiceCardPlayground } from './playgrounds/choice-card'
 import { codeBlockPlayground } from './playgrounds/code-block'
+import { codeScannerPlayground } from './playgrounds/code-scanner'
 import { collapsiblePlayground } from './playgrounds/collapsible'
 import { colorPickerPlayground } from './playgrounds/color-picker'
 import { comboboxPlayground } from './playgrounds/combobox'
@@ -52,8 +55,10 @@ import { departureBoardPlayground } from './playgrounds/departure-board'
 import { developingPhotoPlayground } from './playgrounds/developing-photo'
 import { dialPlayground } from './playgrounds/dial'
 import { dialogPlayground } from './playgrounds/dialog'
+import { dictationButtonPlayground } from './playgrounds/dictation-button'
 import { directionPlayground } from './playgrounds/direction'
 import { dotPlayground } from './playgrounds/dot'
+import { doubleTapLikePlayground } from './playgrounds/double-tap-like'
 import { drawerPlayground } from './playgrounds/drawer'
 import { dropdownMenuPlayground } from './playgrounds/dropdown-menu'
 import { emojiPickerPlayground } from './playgrounds/emoji-picker'
@@ -72,6 +77,8 @@ import { flipCardPlayground } from './playgrounds/flip-card'
 import { floatingButtonPlayground } from './playgrounds/floating-button'
 import { floorPlanPlayground } from './playgrounds/floor-plan'
 import { formPlayground } from './playgrounds/form'
+import { funnelChartPlayground } from './playgrounds/funnel-chart'
+import { glassPlayground } from './playgrounds/glass'
 import { gradientPickerPlayground } from './playgrounds/gradient-picker'
 import { habitGardenPlayground } from './playgrounds/habit-garden'
 import { headerNavigationPlayground } from './playgrounds/header-navigation'
@@ -89,10 +96,17 @@ import { inputGroupPlayground } from './playgrounds/input-group'
 import { inputOtpPlayground } from './playgrounds/input-otp'
 import { itemPlayground } from './playgrounds/item'
 import { journeyLinePlayground } from './playgrounds/journey-line'
+import { kanbanBoardPlayground } from './playgrounds/kanban-board'
 import { kbdPlayground } from './playgrounds/kbd'
 import { labelPlayground } from './playgrounds/label'
+import { leaderboardPlayground } from './playgrounds/leaderboard'
+import { lessonPathPlayground } from './playgrounds/lesson-path'
+import { linkPreviewPlayground } from './playgrounds/link-preview'
 import { listFooterPlayground } from './playgrounds/list-footer'
 import { livePillPlayground } from './playgrounds/live-pill'
+import { lyricsPlayground } from './playgrounds/lyrics'
+import { mapStopsPlayground } from './playgrounds/map-stops'
+import { markdownPlayground } from './playgrounds/markdown'
 import { markerPlayground } from './playgrounds/marker'
 import { marketingBannersPlayground } from './playgrounds/marketing-banners'
 import { marketingBlogSectionsPlayground } from './playgrounds/marketing-blog-sections'
@@ -116,32 +130,42 @@ import { marqueePlayground } from './playgrounds/marquee'
 import { maskedFieldPlayground } from './playgrounds/masked-field'
 import { masonryPlayground } from './playgrounds/masonry'
 import { memoryShelfPlayground } from './playgrounds/memory-shelf'
+import { mentionInputPlayground } from './playgrounds/mention-input'
 import { menubarPlayground } from './playgrounds/menubar'
 import { messagePlayground } from './playgrounds/message'
 import { messageScrollerPlayground } from './playgrounds/message-scroller'
 import { metricPlayground } from './playgrounds/metric'
+import { miniPlayerPlayground } from './playgrounds/mini-player'
 import { mobileAppStoreButtonsPlayground } from './playgrounds/mobile-app-store-buttons'
 import { moodSliderPlayground } from './playgrounds/mood-slider'
+import { movingBackgroundPlayground } from './playgrounds/moving-background'
 import { nativeSelectPlayground } from './playgrounds/native-select'
 import { navBarPlayground } from './playgrounds/nav-bar'
 import { navigationMenuPlayground } from './playgrounds/navigation-menu'
 import { noticeBarPlayground } from './playgrounds/notice-bar'
+import { notificationStackPlayground } from './playgrounds/notification-stack'
 import { numberKeypadPlayground } from './playgrounds/number-keypad'
 import { numberTickerPlayground } from './playgrounds/number-ticker'
 import { offlineOutboxPlayground } from './playgrounds/offline-outbox'
 import { pageHeaderPlayground } from './playgrounds/page-header'
 import { paginationPlayground } from './playgrounds/pagination'
+import { parallaxHeaderPlayground } from './playgrounds/parallax-header'
 import { passwordFieldPlayground } from './playgrounds/password-field'
 import { peekPlayground } from './playgrounds/peek'
 import { permissionPreviewPlayground } from './playgrounds/permission-preview'
+import { photoGridPlayground } from './playgrounds/photo-grid'
 import { photoPilePlayground } from './playgrounds/photo-pile'
 import { pieChartPlayground } from './playgrounds/pie-chart'
 import { pillPackPlayground } from './playgrounds/pill-pack'
+import { planComparisonPlayground } from './playgrounds/plan-comparison'
 import { playButtonPlayground } from './playgrounds/play-button'
+import { pollPlayground } from './playgrounds/poll'
 import { popoverPlayground } from './playgrounds/popover'
+import { priceRangePlayground } from './playgrounds/price-range'
 import { priceTugPlayground } from './playgrounds/price-tug'
 import { progressPlayground } from './playgrounds/progress'
 import { progressStepsPlayground } from './playgrounds/progress-steps'
+import { promptSuggestionsPlayground } from './playgrounds/prompt-suggestions'
 import { pullToRefreshPlayground } from './playgrounds/pull-to-refresh'
 import { qrCodePlayground } from './playgrounds/qr-code'
 import { questionnairePlayground } from './playgrounds/questionnaire'
@@ -149,9 +173,12 @@ import { radarChartPlayground } from './playgrounds/radar-chart'
 import { radioGroupPlayground } from './playgrounds/radio-group'
 import { radioTunerPlayground } from './playgrounds/radio-tuner'
 import { ratingPlayground } from './playgrounds/rating'
+import { reactionPickerPlayground } from './playgrounds/reaction-picker'
 import { receiptPrinterPlayground } from './playgrounds/receipt-printer'
 import { reorderListPlayground } from './playgrounds/reorder-list'
+import { replyActionsPlayground } from './playgrounds/reply-actions'
 import { resizablePlayground } from './playgrounds/resizable'
+import { runSplitsPlayground } from './playgrounds/run-splits'
 import { savingsJarPlayground } from './playgrounds/savings-jar'
 import { scratchCardPlayground } from './playgrounds/scratch-card'
 import { scrollAreaPlayground } from './playgrounds/scroll-area'
@@ -162,6 +189,7 @@ import { sectionHeaderPlayground } from './playgrounds/section-header'
 import { selectPlayground } from './playgrounds/select'
 import { selectionBarPlayground } from './playgrounds/selection-bar'
 import { separatorPlayground } from './playgrounds/separator'
+import { shapeLoaderPlayground } from './playgrounds/shape-loader'
 import { shareSheetPlayground } from './playgrounds/share-sheet'
 import { sheetPlayground } from './playgrounds/sheet'
 import { shimmerTextPlayground } from './playgrounds/shimmer-text'
@@ -177,12 +205,15 @@ import { sortableTablePlayground } from './playgrounds/sortable-table'
 import { sourcePeekPlayground } from './playgrounds/source-peek'
 import { speedDialPlayground } from './playgrounds/speed-dial'
 import { spinnerPlayground } from './playgrounds/spinner'
+import { splitButtonPlayground } from './playgrounds/split-button'
 import { stepperPlayground } from './playgrounds/stepper'
 import { stickerPeelPlayground } from './playgrounds/sticker-peel'
 import { storyViewerPlayground } from './playgrounds/story-viewer'
 import { streakMapPlayground } from './playgrounds/streak-map'
+import { streamingTextPlayground } from './playgrounds/streaming-text'
 import { sunPathPlayground } from './playgrounds/sun-path'
 import { swipeActionPlayground } from './playgrounds/swipe-action'
+import { swipeReplyPlayground } from './playgrounds/swipe-reply'
 import { switchPlayground } from './playgrounds/switch'
 import { tabBarPlayground } from './playgrounds/tab-bar'
 import { tablePlayground } from './playgrounds/table'
@@ -205,12 +236,16 @@ import { toggleGroupPlayground } from './playgrounds/toggle-group'
 import { tooltipPlayground } from './playgrounds/tooltip'
 import { tracePlayground } from './playgrounds/trace'
 import { treeViewPlayground } from './playgrounds/tree-view'
+import { trendLinePlayground } from './playgrounds/trend-line'
 import { typewriterPlayground } from './playgrounds/typewriter'
+import { typingDotsPlayground } from './playgrounds/typing-dots'
 import { undoButtonPlayground } from './playgrounds/undo-button'
 import { utilityButtonsPlayground } from './playgrounds/utility-buttons'
+import { videoFeedPlayground } from './playgrounds/video-feed'
 import { videoPlayerPlayground } from './playgrounds/video-player'
 import { voiceNotePlayground } from './playgrounds/voice-note'
 import { voiceOrbPlayground } from './playgrounds/voice-orb'
+import { waveProgressPlayground } from './playgrounds/wave-progress'
 import { weekStripPlayground } from './playgrounds/week-strip'
 import { wheelPickerPlayground } from './playgrounds/wheel-picker'
 
@@ -288,6 +323,41 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/filter-bar': filterBarPlayground,
   '/components/flag': flagPlayground,
   '/components/flip-card': flipCardPlayground,
+  '/components/markdown': markdownPlayground,
+  '/components/streaming-text': streamingTextPlayground,
+  '/components/prompt-suggestions': promptSuggestionsPlayground,
+  '/components/reply-actions': replyActionsPlayground,
+  '/components/typing-dots': typingDotsPlayground,
+  '/components/reaction-picker': reactionPickerPlayground,
+  '/components/swipe-reply': swipeReplyPlayground,
+  '/components/mention-input': mentionInputPlayground,
+  '/components/dictation-button': dictationButtonPlayground,
+  '/components/link-preview': linkPreviewPlayground,
+  '/components/mini-player': miniPlayerPlayground,
+  '/components/audio-player': audioPlayerPlayground,
+  '/components/lyrics': lyricsPlayground,
+  '/components/video-feed': videoFeedPlayground,
+  '/components/double-tap-like': doubleTapLikePlayground,
+  '/components/photo-grid': photoGridPlayground,
+  '/components/code-scanner': codeScannerPlayground,
+  '/components/camera-capture': cameraCapturePlayground,
+  '/components/map-stops': mapStopsPlayground,
+  '/components/run-splits': runSplitsPlayground,
+  '/components/poll': pollPlayground,
+  '/components/leaderboard': leaderboardPlayground,
+  '/components/kanban-board': kanbanBoardPlayground,
+  '/components/lesson-path': lessonPathPlayground,
+  '/components/price-range': priceRangePlayground,
+  '/components/trend-line': trendLinePlayground,
+  '/components/funnel-chart': funnelChartPlayground,
+  '/components/plan-comparison': planComparisonPlayground,
+  '/components/notification-stack': notificationStackPlayground,
+  '/components/glass': glassPlayground,
+  '/components/parallax-header': parallaxHeaderPlayground,
+  '/components/moving-background': movingBackgroundPlayground,
+  '/components/wave-progress': waveProgressPlayground,
+  '/components/shape-loader': shapeLoaderPlayground,
+  '/components/split-button': splitButtonPlayground,
   '/components/floating-button': floatingButtonPlayground,
   '/components/floor-plan': floorPlanPlayground,
   '/components/form': formPlayground,

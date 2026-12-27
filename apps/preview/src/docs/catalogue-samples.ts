@@ -11,6 +11,7 @@ import { AppBarSample } from './samples/app-bar-sample'
 import { ApprovalCardSample } from './samples/approval-card-sample'
 import { AspectRatioSample } from './samples/aspect-ratio-sample'
 import { AttachmentSample } from './samples/attachment-sample'
+import { AudioPlayerSample } from './samples/audio-player-sample'
 import { AvatarSample } from './samples/avatar-sample'
 import { BackgroundPatternSample } from './samples/background-pattern-sample'
 import { BadgeGroupSample } from './samples/badge-group-sample'
@@ -25,6 +26,7 @@ import { BubbleSample } from './samples/bubble-sample'
 import { ButtonGroupSample } from './samples/button-group-sample'
 import { ButtonSample } from './samples/button-sample'
 import { CalendarSample } from './samples/calendar-sample'
+import { CameraCaptureSample } from './samples/camera-capture-sample'
 import { CandleTimerSample } from './samples/candle-timer-sample'
 import { CardHeaderSample } from './samples/card-header-sample'
 import { CardSample } from './samples/card-sample'
@@ -36,6 +38,7 @@ import { ChatInputSample } from './samples/chat-input-sample'
 import { CheckboxSample } from './samples/checkbox-sample'
 import { ChoiceCardSample } from './samples/choice-card-sample'
 import { CodeBlockSample } from './samples/code-block-sample'
+import { CodeScannerSample } from './samples/code-scanner-sample'
 import { CollapsibleSample } from './samples/collapsible-sample'
 import { ColorPickerSample } from './samples/color-picker-sample'
 import { ComboboxSample } from './samples/combobox-sample'
@@ -54,8 +57,10 @@ import { DepartureBoardSample } from './samples/departure-board-sample'
 import { DevelopingPhotoSample } from './samples/developing-photo-sample'
 import { DialSample } from './samples/dial-sample'
 import { DialogSample } from './samples/dialog-sample'
+import { DictationButtonSample } from './samples/dictation-button-sample'
 import { DirectionSample } from './samples/direction-sample'
 import { DotSample } from './samples/dot-sample'
+import { DoubleTapLikeSample } from './samples/double-tap-like-sample'
 import { DrawerSample } from './samples/drawer-sample'
 import { DropdownMenuSample } from './samples/dropdown-menu-sample'
 import { EmojiPickerSample } from './samples/emoji-picker-sample'
@@ -74,6 +79,8 @@ import { FlipCardSample } from './samples/flip-card-sample'
 import { FloatingButtonSample } from './samples/floating-button-sample'
 import { FloorPlanSample } from './samples/floor-plan-sample'
 import { FormSample } from './samples/form-sample'
+import { FunnelChartSample } from './samples/funnel-chart-sample'
+import { GlassSample } from './samples/glass-sample'
 import { GradientPickerSample } from './samples/gradient-picker-sample'
 import { HabitGardenSample } from './samples/habit-garden-sample'
 import { HeaderNavigationSample } from './samples/header-navigation-sample'
@@ -91,10 +98,17 @@ import { InputGroupSample } from './samples/input-group-sample'
 import { InputOtpSample } from './samples/input-otp-sample'
 import { ItemSample } from './samples/item-sample'
 import { JourneyLineSample } from './samples/journey-line-sample'
+import { KanbanBoardSample } from './samples/kanban-board-sample'
 import { KbdSample } from './samples/kbd-sample'
 import { LabelSample } from './samples/label-sample'
+import { LeaderboardSample } from './samples/leaderboard-sample'
+import { LessonPathSample } from './samples/lesson-path-sample'
+import { LinkPreviewSample } from './samples/link-preview-sample'
 import { ListFooterSample } from './samples/list-footer-sample'
 import { LivePillSample } from './samples/live-pill-sample'
+import { LyricsSample } from './samples/lyrics-sample'
+import { MapStopsSample } from './samples/map-stops-sample'
+import { MarkdownSample } from './samples/markdown-sample'
 import { MarkerSample } from './samples/marker-sample'
 import { MarketingBannersSample } from './samples/marketing-banners-sample'
 import { MarketingBlogSectionsSample } from './samples/marketing-blog-sections-sample'
@@ -118,32 +132,42 @@ import { MarqueeSample } from './samples/marquee-sample'
 import { MaskedFieldSample } from './samples/masked-field-sample'
 import { MasonrySample } from './samples/masonry-sample'
 import { MemoryShelfSample } from './samples/memory-shelf-sample'
+import { MentionInputSample } from './samples/mention-input-sample'
 import { MenubarSample } from './samples/menubar-sample'
 import { MessageSample } from './samples/message-sample'
 import { MessageScrollerSample } from './samples/message-scroller-sample'
 import { MetricSample } from './samples/metric-sample'
+import { MiniPlayerSample } from './samples/mini-player-sample'
 import { MobileAppStoreButtonSample } from './samples/mobile-app-store-button-sample'
 import { MoodSliderSample } from './samples/mood-slider-sample'
+import { MovingBackgroundSample } from './samples/moving-background-sample'
 import { NativeSelectSample } from './samples/native-select-sample'
 import { NavBarSample } from './samples/nav-bar-sample'
 import { NavigationMenuSample } from './samples/navigation-menu-sample'
 import { NoticeBarSample } from './samples/notice-bar-sample'
+import { NotificationStackSample } from './samples/notification-stack-sample'
 import { NumberKeypadSample } from './samples/number-keypad-sample'
 import { NumberTickerSample } from './samples/number-ticker-sample'
 import { OfflineOutboxSample } from './samples/offline-outbox-sample'
 import { PageHeaderSample } from './samples/page-header-sample'
 import { PaginationSample } from './samples/pagination-sample'
+import { ParallaxHeaderSample } from './samples/parallax-header-sample'
 import { PasswordFieldSample } from './samples/password-field-sample'
 import { PeekSample } from './samples/peek-sample'
 import { PermissionPreviewSample } from './samples/permission-preview-sample'
+import { PhotoGridSample } from './samples/photo-grid-sample'
 import { PhotoPileSample } from './samples/photo-pile-sample'
 import { PieChartSample } from './samples/pie-chart-sample'
 import { PillPackSample } from './samples/pill-pack-sample'
+import { PlanComparisonSample } from './samples/plan-comparison-sample'
 import { PlayButtonSample } from './samples/play-button-sample'
+import { PollSample } from './samples/poll-sample'
 import { PopoverSample } from './samples/popover-sample'
+import { PriceRangeSample } from './samples/price-range-sample'
 import { PriceTugSample } from './samples/price-tug-sample'
 import { ProgressSample } from './samples/progress-sample'
 import { ProgressStepsSample } from './samples/progress-steps-sample'
+import { PromptSuggestionsSample } from './samples/prompt-suggestions-sample'
 import { PullToRefreshSample } from './samples/pull-to-refresh-sample'
 import { QrCodeSample } from './samples/qr-code-sample'
 import { QuestionnaireSample } from './samples/questionnaire-sample'
@@ -151,9 +175,12 @@ import { RadarChartSample } from './samples/radar-chart-sample'
 import { RadioGroupSample } from './samples/radio-group-sample'
 import { RadioTunerSample } from './samples/radio-tuner-sample'
 import { RatingSample } from './samples/rating-sample'
+import { ReactionPickerSample } from './samples/reaction-picker-sample'
 import { ReceiptPrinterSample } from './samples/receipt-printer-sample'
 import { ReorderListSample } from './samples/reorder-list-sample'
+import { ReplyActionsSample } from './samples/reply-actions-sample'
 import { ResizableSample } from './samples/resizable-sample'
+import { RunSplitsSample } from './samples/run-splits-sample'
 import { SavingsJarSample } from './samples/savings-jar-sample'
 import { ScratchCardSample } from './samples/scratch-card-sample'
 import { ScrollAreaSample } from './samples/scroll-area-sample'
@@ -164,6 +191,7 @@ import { SectionHeaderSample } from './samples/section-header-sample'
 import { SelectSample } from './samples/select-sample'
 import { SelectionBarSample } from './samples/selection-bar-sample'
 import { SeparatorSample } from './samples/separator-sample'
+import { ShapeLoaderSample } from './samples/shape-loader-sample'
 import { ShareSheetSample } from './samples/share-sheet-sample'
 import { SheetSample } from './samples/sheet-sample'
 import { ShimmerTextSample } from './samples/shimmer-text-sample'
@@ -179,12 +207,15 @@ import { SortableTableSample } from './samples/sortable-table-sample'
 import { SourcePeekSample } from './samples/source-peek-sample'
 import { SpeedDialSample } from './samples/speed-dial-sample'
 import { SpinnerSample } from './samples/spinner-sample'
+import { SplitButtonSample } from './samples/split-button-sample'
 import { StepperSample } from './samples/stepper-sample'
 import { StickerPeelSample } from './samples/sticker-peel-sample'
 import { StoryViewerSample } from './samples/story-viewer-sample'
 import { StreakMapSample } from './samples/streak-map-sample'
+import { StreamingTextSample } from './samples/streaming-text-sample'
 import { SunPathSample } from './samples/sun-path-sample'
 import { SwipeActionSample } from './samples/swipe-action-sample'
+import { SwipeReplySample } from './samples/swipe-reply-sample'
 import { SwitchSample } from './samples/switch-sample'
 import { TabBarSample } from './samples/tab-bar-sample'
 import { TableSample } from './samples/table-sample'
@@ -207,12 +238,16 @@ import { ToggleSample } from './samples/toggle-sample'
 import { TooltipSample } from './samples/tooltip-sample'
 import { TraceSample } from './samples/trace-sample'
 import { TreeViewSample } from './samples/tree-view-sample'
+import { TrendLineSample } from './samples/trend-line-sample'
 import { TypewriterSample } from './samples/typewriter-sample'
+import { TypingDotsSample } from './samples/typing-dots-sample'
 import { UndoButtonSample } from './samples/undo-button-sample'
 import { UtilityButtonsSample } from './samples/utility-buttons-sample'
+import { VideoFeedSample } from './samples/video-feed-sample'
 import { VideoPlayerSample } from './samples/video-player-sample'
 import { VoiceNoteSample } from './samples/voice-note-sample'
 import { VoiceOrbSample } from './samples/voice-orb-sample'
+import { WaveProgressSample } from './samples/wave-progress-sample'
 import { WeekStripSample } from './samples/week-strip-sample'
 import { WheelPickerSample } from './samples/wheel-picker-sample'
 
@@ -270,6 +305,41 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/filter-bar': FilterBarSample,
   '/components/flag': FlagSample,
   '/components/flip-card': FlipCardSample,
+  '/components/markdown': MarkdownSample,
+  '/components/streaming-text': StreamingTextSample,
+  '/components/prompt-suggestions': PromptSuggestionsSample,
+  '/components/reply-actions': ReplyActionsSample,
+  '/components/typing-dots': TypingDotsSample,
+  '/components/reaction-picker': ReactionPickerSample,
+  '/components/swipe-reply': SwipeReplySample,
+  '/components/mention-input': MentionInputSample,
+  '/components/dictation-button': DictationButtonSample,
+  '/components/link-preview': LinkPreviewSample,
+  '/components/mini-player': MiniPlayerSample,
+  '/components/audio-player': AudioPlayerSample,
+  '/components/lyrics': LyricsSample,
+  '/components/video-feed': VideoFeedSample,
+  '/components/double-tap-like': DoubleTapLikeSample,
+  '/components/photo-grid': PhotoGridSample,
+  '/components/code-scanner': CodeScannerSample,
+  '/components/camera-capture': CameraCaptureSample,
+  '/components/map-stops': MapStopsSample,
+  '/components/run-splits': RunSplitsSample,
+  '/components/poll': PollSample,
+  '/components/leaderboard': LeaderboardSample,
+  '/components/kanban-board': KanbanBoardSample,
+  '/components/lesson-path': LessonPathSample,
+  '/components/price-range': PriceRangeSample,
+  '/components/trend-line': TrendLineSample,
+  '/components/funnel-chart': FunnelChartSample,
+  '/components/plan-comparison': PlanComparisonSample,
+  '/components/notification-stack': NotificationStackSample,
+  '/components/glass': GlassSample,
+  '/components/parallax-header': ParallaxHeaderSample,
+  '/components/moving-background': MovingBackgroundSample,
+  '/components/wave-progress': WaveProgressSample,
+  '/components/shape-loader': ShapeLoaderSample,
+  '/components/split-button': SplitButtonSample,
   '/components/pill-pack': PillPackSample,
   '/components/body-map': BodyMapSample,
   '/components/radio-tuner': RadioTunerSample,

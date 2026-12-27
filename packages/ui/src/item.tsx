@@ -231,7 +231,9 @@ function describeLooks(theme: Theme) {
       color: theme.mutedForeground,
       fontSize: theme.labelSize,
     },
+    // On a phone a row wraps only when a second child may shrink as well.
     actions: {
+      flexShrink: 1,
       flexDirection: 'row',
       alignItems: 'center',
       gap: theme.actionGap,

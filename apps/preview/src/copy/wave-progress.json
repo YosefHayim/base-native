@@ -1,0 +1,70 @@
+{
+  "title": "Wave progress",
+  "description": "A line that waves while it works, lies flat when it waits and calms down as it finishes.",
+  "showcaseTitle": "Send to Noa",
+  "showcaseFile": "Wedding film, final cut",
+  "showcaseSize": 1800,
+  "showcaseUnit": "MB",
+  "showcaseOf": "of",
+  "showcasePaused": "Paused",
+  "showcaseSent": "Sent, Noa can watch it now",
+  "showcasePause": "Pause",
+  "showcaseResume": "Go on",
+  "showcaseAgain": "Send again",
+  "stateTitle": "State",
+  "stateNote": "value goes from 0 to 100. null means nobody knows how long it takes.",
+  "workingName": "Working",
+  "workingApi": "value={62}",
+  "pausedName": "Paused",
+  "pausedApi": "value={62}\npaused",
+  "unknownName": "Length not known",
+  "unknownApi": "value={null}",
+  "doneName": "Done",
+  "doneApi": "value={100}",
+  "sizeTitle": "Size",
+  "sizeNote": "size is sm, md or lg.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "installCommand": "npx base-native add wave-progress",
+  "manualImport": "import { WaveProgress } from 'base-native/wave-progress'",
+  "codeSample": "import { WaveProgress } from 'base-native/wave-progress'\n\nexport function UploadLine() {\n  return <WaveProgress label=\"Sending the film\" value={62} />\n}",
+  "api": [
+    {
+      "name": "value",
+      "kind": "number | null",
+      "notes": "How much is done, 0 to 100. null waves along the whole line, for work of unknown length. Required."
+    },
+    {
+      "name": "paused",
+      "kind": "boolean",
+      "notes": "Lays the line flat. Off by default."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How thick the line and how high the wave is. Default md."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls it. Default Progress."
+    },
+    {
+      "name": "pausedLabel",
+      "kind": "string",
+      "notes": "What a screen reader says while it is paused. Default Paused."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

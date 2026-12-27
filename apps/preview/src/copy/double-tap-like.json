@@ -1,0 +1,113 @@
+{
+  "title": "Double tap like",
+  "description": "Tap a picture twice and a heart lands under your finger, then flies into the button. One tap still opens the picture.",
+  "sampleLabel": "Peaks above the clouds, Madeira",
+  "showcase": {
+    "author": "Marta Nogueira",
+    "initials": "MN",
+    "when": "Pico do Areeiro, 10 April",
+    "hint": "Tap twice to like, once to open",
+    "likesWord": "likes",
+    "back": "Back",
+    "facts": [
+      { "name": "Height", "words": "1,818 m" },
+      { "name": "Taken", "words": "07:21, 10 April 2027" },
+      { "name": "Walk", "words": "To Pico Ruivo, 4 hours" }
+    ]
+  },
+  "likesBefore": 248,
+  "buttonTitle": "Button",
+  "buttonNote": "With the button hearts fly into it. Without it they rise and fade, and the keyboard still reaches it.",
+  "cornerName": "In the corner",
+  "cornerApi": "button=\"corner\"",
+  "cornerLabel": "Waterfall in a green gorge",
+  "noneName": "Only hearts",
+  "noneApi": "button=\"none\"",
+  "noneLabel": "Headland over the sea",
+  "lookTitle": "Look",
+  "lookNote": "size and color belong to the heart.",
+  "likedName": "Liked before, large",
+  "likedApi": "defaultLiked\nsize=\"lg\"",
+  "likedLabel": "Peaks above the clouds",
+  "colorName": "Another color, small",
+  "colorApi": "color=\"#e08a1e\"\nsize=\"sm\"",
+  "colorLabel": "Waterfall in a green gorge",
+  "color": "#e08a1e",
+  "playgroundPhotoAddress": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60",
+  "playgroundLabel": "Sunlight over a green valley",
+  "installCommand": "npx base-native add double-tap-like",
+  "manualImport": "import { DoubleTapLike } from 'base-native/double-tap-like'",
+  "codeSample": "import { DoubleTapLike } from 'base-native/double-tap-like'\nimport { useState } from 'react'\nimport { Image, StyleSheet } from 'react-native'\n\ninterface PostPictureProps {\n  address: string\n  onOpen: () => void\n}\n\nexport function PostPicture({ address, onOpen }: PostPictureProps) {\n  const [isLiked, setIsLiked] = useState(false)\n\n  return (\n    <DoubleTapLike\n      label=\"Peaks above the clouds\"\n      liked={isLiked}\n      onLikedChange={setIsLiked}\n      onPress={onOpen}\n    >\n      <Image source={{ uri: address }} style={looks.picture} />\n    </DoubleTapLike>\n  )\n}\n\nconst looks = StyleSheet.create({\n  picture: { aspectRatio: 1 },\n})",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The picture. It gives the control its height. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the picture shows, for a screen reader. Required."
+    },
+    {
+      "name": "liked",
+      "kind": "boolean",
+      "notes": "Whether it is liked, when your app decides."
+    },
+    {
+      "name": "defaultLiked",
+      "kind": "boolean",
+      "notes": "Whether it is liked at the start, when the control decides. Off by default."
+    },
+    {
+      "name": "onLikedChange",
+      "kind": "(isLiked: boolean) => void",
+      "notes": "Runs on the first double tap and on a press of the button. More taps only bring more hearts, a double tap never takes a like back."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Runs on a single tap, after the short moment in which a second one could follow."
+    },
+    {
+      "name": "button",
+      "kind": "corner | none",
+      "notes": "Where the like button is. With none it only shows while the keyboard is on it. Default corner."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the heart under the finger is. Default md."
+    },
+    {
+      "name": "color",
+      "kind": "string",
+      "notes": "The color of the hearts. Default a warm red."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Taps do nothing. Off by default."
+    },
+    {
+      "name": "likeLabel",
+      "kind": "string",
+      "notes": "The name of the button and of the screen reader's action. Default Like."
+    },
+    {
+      "name": "unlikeLabel",
+      "kind": "string",
+      "notes": "The same once it is liked. Default Unlike."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width or other corners."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    }
+  ]
+}

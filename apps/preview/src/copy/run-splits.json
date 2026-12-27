@@ -1,0 +1,101 @@
+{
+  "title": "Run splits",
+  "description": "A route drawn at the speed it was run, with a bar for every kilometre. Touch a bar and its part of the way lights up.",
+  "showcaseTitle": "Around the lake",
+  "showcaseDate": "Tuesday 9 March 2027, 07:10",
+  "wholeTitle": "Short and long runs",
+  "wholeNote": "Up to nine parts carry their pace. More only their number.",
+  "shortName": "Five kilometres, one chosen",
+  "shortApi": "defaultValue={5}",
+  "longName": "Half marathon",
+  "longApi": "points={halfMarathon}",
+  "unitTitle": "Miles",
+  "unitNote": "Any length can be one part.",
+  "milesName": "In miles",
+  "milesApi": "metersPerSplit={1609.344}\nlabels={{ unit: 'mi', split: nameMile }}",
+  "milesUnit": "mi",
+  "mile": "Mile",
+  "miles": "Miles",
+  "playgroundPoints": [
+    {
+      "latitude": 52.36,
+      "longitude": 4.86,
+      "seconds": 0
+    },
+    {
+      "latitude": 52.366,
+      "longitude": 4.866,
+      "seconds": 240
+    },
+    {
+      "latitude": 52.367,
+      "longitude": 4.878,
+      "seconds": 480
+    },
+    {
+      "latitude": 52.361,
+      "longitude": 4.884,
+      "seconds": 690
+    },
+    {
+      "latitude": 52.356,
+      "longitude": 4.874,
+      "seconds": 960
+    },
+    {
+      "latitude": 52.359,
+      "longitude": 4.861,
+      "seconds": 1230
+    }
+  ],
+  "installCommand": "npx base-native add run-splits",
+  "manualImport": "import { RunSplits } from 'base-native/run-splits'",
+  "codeSample": "import { type RunPoint, RunSplits } from 'base-native/run-splits'\nimport * as Location from 'expo-location'\n\ninterface RunProps {\n  // What Location.watchPositionAsync gave during the run.\n  positions: Location.LocationObject[]\n}\n\nexport function FinishedRun({ positions }: RunProps) {\n  const startedAt = positions[0]?.timestamp ?? 0\n\n  const points: RunPoint[] = positions.map(({ coords, timestamp }) => ({\n    latitude: coords.latitude,\n    longitude: coords.longitude,\n    seconds: (timestamp - startedAt) / 1000,\n  }))\n\n  return <RunSplits points={points} />\n}",
+  "api": [
+    {
+      "name": "points",
+      "kind": "RunPoint[]",
+      "notes": "Where the runner was: latitude, longitude and seconds since the start. Distances, parts and paces are worked out from them. Required."
+    },
+    {
+      "name": "metersPerSplit",
+      "kind": "number",
+      "notes": "How long one part is. Default 1000. A mile is 1609.344."
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "The number of the chosen part, when your app decides. The first is 1, and 0 is the whole run."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number",
+      "notes": "The part chosen at the start. Default 0."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: number) => void",
+      "notes": "Runs when a part is touched, or left again."
+    },
+    {
+      "name": "formatPace",
+      "kind": "(seconds: number) => string",
+      "notes": "Writes the time for one part. Default 5:12."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<RunSplitsLabels>",
+      "notes": "All words: unit, whole, split, faster, slower, even, bars and replay. English and kilometres by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    }
+  ]
+}

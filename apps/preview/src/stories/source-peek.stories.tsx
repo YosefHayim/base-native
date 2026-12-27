@@ -63,7 +63,10 @@ async function turnThePages({ canvas, userEvent }: PlayStep) {
   await userEvent.click(next)
   await userEvent.click(next)
 
-  await expect(screen.getByText('3 / 3')).toBeVisible()
+  await waitFor(async function hasTurned() {
+    await expect(screen.getByText('3 / 3')).toBeVisible()
+  })
+
   await expect(next).toBeDisabled()
   await expect(
     screen.getByRole('link', { name: 'Open, Advice for light sleepers' }),

@@ -1,5 +1,12 @@
 import { useEffect, useId, useState } from 'react'
-import { Animated, Easing, Platform, StyleSheet, View } from 'react-native'
+import {
+  Animated,
+  Easing,
+  type LayoutChangeEvent,
+  Platform,
+  StyleSheet,
+  View,
+} from 'react-native'
 import Svg, {
   Defs,
   LinearGradient,
@@ -97,6 +104,7 @@ export function DevelopingLayers({ development }: DevelopingLayersProps) {
 export function WaitingSurface() {
   const isMotionReduced = useReducedMotion()
   const lightId = useId()
+  const [width, setWidth] = useState(0)
   const [wander] = useState(function createWander() {
     return new Animated.Value(0)
   })
@@ -133,13 +141,23 @@ export function WaitingSurface() {
     [isMotionReduced, wander],
   )
 
+  function measureSurface({ nativeEvent }: LayoutChangeEvent) {
+    setWidth(nativeEvent.layout.width)
+  }
+
+  // In points, because a phone can't move something by a share of its width.
+  const wanderDistance = width * WANDER_SHARE
   const translateX = wander.interpolate({
     inputRange: [0, 1],
-    outputRange: ['-22%', '22%'],
+    outputRange: [-wanderDistance, wanderDistance],
   })
 
   return (
-    <View pointerEvents="none" style={[looks.layer, looks.evenVeil]}>
+    <View
+      onLayout={measureSurface}
+      pointerEvents="none"
+      style={[looks.layer, looks.evenVeil]}
+    >
       <Animated.View style={[looks.layer, { transform: [{ translateX }] }]}>
         <Svg height="100%" width="100%">
           <Defs>
@@ -186,6 +204,7 @@ const LIGHT = '#ffffff'
 const NO_COLOR = '#808080'
 const WARM_CAST = '#ffd3a1'
 const WANDER_MILLISECONDS = 2600
+const WANDER_SHARE = 0.22
 
 // Android mixes a layer with the picture under it from version 10 on. Before,
 // the grey and warm layers would only cover it, so one veil fades instead.
