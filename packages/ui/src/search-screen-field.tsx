@@ -1,0 +1,288 @@
+import { useEffect, useRef, useState } from 'react'
+import {
+  ActivityIndicator,
+  Pressable,
+  type PressableStateCallbackType,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  type TextInputInstance,
+  View,
+} from 'react-native'
+
+import { Icon } from './icon'
+import type { SearchFilter } from './search-screen-rules'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+interface SearchScreenFieldProps {
+  typed: string
+  label: string
+  clearLabel: string
+  isWaiting: boolean
+  autoFocus: boolean
+  onType: (typed: string) => void
+  // The return key.
+  onSubmit: () => void
+}
+
+// A quick answer comes before anyone sees the wheel.
+const PATIENCE_MILLISECONDS = 350
+
+export function SearchScreenField({
+  typed,
+  label,
+  clearLabel,
+  isWaiting,
+  autoFocus,
+  onType,
+  onSubmit,
+}: SearchScreenFieldProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const field = useRef<TextInputInstance>(null)
+  const [isFocused, setIsFocused] = useState(false)
+  const isWaitingLong = useIsWaitingLong(isWaiting)
+
+  return (
+    <View style={[looks.field, isFocused && looks.fieldFocused]}>
+      <TextInput
+        accessibilityLabel={label}
+        autoCapitalize="none"
+        autoCorrect={false}
+        autoFocus={autoFocus}
+        placeholder={label}
+        placeholderTextColor={theme.mutedForeground}
+        ref={field}
+        returnKeyType="search"
+        role="searchbox"
+        style={looks.input}
+        value={typed}
+        onBlur={function leave() {
+          setIsFocused(false)
+        }}
+        onChangeText={onType}
+        onFocus={function enter() {
+          setIsFocused(true)
+        }}
+        onSubmitEditing={onSubmit}
+      />
+
+      {/* Lies over the field, so a press on it still opens the keyboard. */}
+      <View style={looks.sign}>
+        {isWaitingLong && (
+          <ActivityIndicator color={theme.mutedForeground} size="small" />
+        )}
+        {isWaitingLong == false && (
+          <Icon
+            color={theme.mutedForeground}
+            height={20}
+            name="search"
+            width={20}
+          />
+        )}
+      </View>
+
+      {typed != '' && (
+        <Pressable
+          accessibilityLabel={clearLabel}
+          accessibilityRole="button"
+          style={looks.clear}
+          onPress={function clearField() {
+            onType('')
+            field.current?.focus()
+          }}
+        >
+          <Icon
+            color={theme.mutedForeground}
+            height={20}
+            name="close"
+            width={20}
+          />
+        </Pressable>
+      )}
+    </View>
+  )
+}
+
+export function useIsWaitingLong(isWaiting: boolean): boolean {
+  const [isLong, setIsLong] = useState(false)
+
+  useEffect(
+    function waitABit() {
+      if (isWaiting == false) {
+        return
+      }
+
+      const patience = setTimeout(function showWaiting() {
+        setIsLong(true)
+      }, PATIENCE_MILLISECONDS)
+
+      return function stopWaiting() {
+        clearTimeout(patience)
+        setIsLong(false)
+      }
+    },
+    [isWaiting],
+  )
+
+  return isLong
+}
+
+interface SearchScreenFiltersProps {
+  filters: readonly SearchFilter[]
+  filterIds: readonly string[]
+  label: string
+  onPress: (filterId: string) => void
+}
+
+// One line that scrolls sideways, so the results never move down for it.
+export function SearchScreenFilters({
+  filters,
+  filterIds,
+  label,
+  onPress,
+}: SearchScreenFiltersProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <ScrollView
+      accessibilityLabel={label}
+      contentContainerStyle={looks.filters}
+      horizontal={true}
+      keyboardShouldPersistTaps="handled"
+      role="group"
+      showsHorizontalScrollIndicator={false}
+      style={looks.filterLine}
+    >
+      {filters.map(function showFilter(filter) {
+        return (
+          <FilterButton
+            isOn={filterIds.includes(filter.id)}
+            key={filter.id}
+            label={filter.label}
+            onPress={function pressThisFilter() {
+              onPress(filter.id)
+            }}
+          />
+        )
+      })}
+    </ScrollView>
+  )
+}
+
+interface FilterButtonProps {
+  label: string
+  isOn: boolean
+  onPress: () => void
+}
+
+function FilterButton({ label, isOn, onPress }: FilterButtonProps) {
+  const looks = useLooks(describeLooks)
+
+  function pickTouchLook({ pressed }: PressableStateCallbackType) {
+    return [looks.filterTouch, pressed && looks.pressed]
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      aria-pressed={isOn}
+      style={pickTouchLook}
+      onPress={onPress}
+    >
+      <View style={[looks.filter, isOn && looks.filterOn]}>
+        <Text style={[looks.filterWords, isOn && looks.filterWordsOn]}>
+          {label}
+        </Text>
+      </View>
+    </Pressable>
+  )
+}
+
+const TOUCH_SIDE = 44
+const SIDE_GAP = 24
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    field: {
+      flex: 1,
+      height: 52,
+      borderWidth: 1,
+      borderColor: theme.input,
+      borderRadius: theme.radiusLarge,
+      borderCurve: 'continuous',
+    },
+    fieldFocused: {
+      borderColor: theme.foreground,
+    },
+    input: {
+      height: 50,
+      paddingStart: 46,
+      paddingEnd: 52,
+      color: theme.foreground,
+      // A smaller size makes Safari on iPhone zoom into the field.
+      fontSize: 16,
+      outlineStyle: 'solid',
+      outlineWidth: 0,
+    },
+    sign: {
+      position: 'absolute',
+      top: 15,
+      start: 16,
+      pointerEvents: 'none',
+    },
+    clear: {
+      position: 'absolute',
+      top: 0,
+      end: 0,
+      width: 50,
+      height: 50,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    filterLine: {
+      flexGrow: 0,
+      flexShrink: 0,
+    },
+    filters: {
+      gap: 8,
+      paddingHorizontal: SIDE_GAP,
+    },
+    filterTouch: {
+      height: TOUCH_SIDE,
+      minWidth: TOUCH_SIDE,
+      justifyContent: 'center',
+    },
+    pressed: {
+      opacity: 0.6,
+    },
+    filter: {
+      height: 34,
+      justifyContent: 'center',
+      paddingHorizontal: 14,
+      borderWidth: 1,
+      borderColor: theme.input,
+      borderRadius: 17,
+    },
+    filterOn: {
+      borderColor: theme.primary,
+      backgroundColor: theme.primary,
+    },
+    filterWords: {
+      color: theme.foreground,
+      fontSize: 14,
+      fontWeight: '500',
+      lineHeight: 20,
+    },
+    filterWordsOn: {
+      color: theme.primaryForeground,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

@@ -10,6 +10,8 @@ import { FULL_PHONE_WIDTH, type PhoneKind, PhoneStage } from './phone-stage'
 interface ScreenPhoneProps {
   // What to try on it, such as the password that works.
   hint?: string
+  isFull?: boolean
+  hasLightSigns?: boolean
   children: ReactNode
 }
 
@@ -18,7 +20,12 @@ const ROOM_BESIDE_PHONE = 84
 const NARROWEST_PHONE = 220
 
 // One whole screen on a phone that people can use, and change for the other one.
-export function ScreenPhone({ hint, children }: ScreenPhoneProps) {
+export function ScreenPhone({
+  hint,
+  isFull = false,
+  hasLightSigns = false,
+  children,
+}: ScreenPhoneProps) {
   const [device, setDevice] = useState<PhoneKind>('iphone')
 
   const viewport = useWindowDimensions()
@@ -46,7 +53,12 @@ export function ScreenPhone({ hint, children }: ScreenPhoneProps) {
         <ToggleGroupItem value="android">{en.screenAndroid}</ToggleGroupItem>
       </ToggleGroup>
 
-      <PhoneStage device={device} width={phoneWidth}>
+      <PhoneStage
+        device={device}
+        hasLightSigns={hasLightSigns}
+        isFull={isFull}
+        width={phoneWidth}
+      >
         {children}
       </PhoneStage>
 

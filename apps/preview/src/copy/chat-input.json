@@ -69,6 +69,11 @@
       "notes": "Runs with the message, without spaces around it. The field empties by itself. The files are yours, so clear them here. Required."
     },
     {
+      "name": "ref",
+      "kind": "Ref<ChatInputInstance>",
+      "notes": "focus() puts the cursor in the field, such as when somebody chooses to answer a message."
+    },
+    {
       "name": "value",
       "kind": "string",
       "notes": "The typed text, when your app holds it. Leave it out and the field remembers its own."

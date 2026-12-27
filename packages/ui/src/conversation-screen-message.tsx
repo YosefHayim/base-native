@@ -1,0 +1,461 @@
+import { memo } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+
+import { Avatar, AvatarImage } from './avatar'
+import { Bubble, BubbleContent } from './bubble'
+import type { ConversationMessage, MessageLine } from './conversation-lines'
+import type { ConversationWords } from './conversation-screen-words'
+import type { EntrancePreset } from './entrance'
+import { Icon, type IconName } from './icon'
+import { MessageStatus } from './message'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+export interface MessageActions {
+  onChoose: (messageId: string) => void
+  onAnswer: (message: ConversationMessage) => void
+  onGoTo: (messageId: string) => void
+  onCopy: (message: ConversationMessage) => void
+  onResend: (messageId: string) => void
+  // Whether the app does these two.
+  canCopy: boolean
+  canResend: boolean
+}
+
+interface ConversationMessageRowProps {
+  line: MessageLine
+  // The message this one answers, once it is loaded.
+  answered: ConversationMessage | undefined
+  // The other person, or nothing in a group.
+  personName: string
+  isGroup: boolean
+  // Pressed, so what can be done with it stands below.
+  isChosen: boolean
+  // Somebody was just brought here from an answer.
+  isPointedAt: boolean
+  entrance: EntrancePreset
+  words: ConversationWords
+  actions: MessageActions
+}
+
+export const ConversationMessageRow = memo(function ConversationMessageRow({
+  line,
+  answered,
+  personName,
+  isGroup,
+  isChosen,
+  isPointedAt,
+  entrance,
+  words,
+  actions,
+}: ConversationMessageRowProps) {
+  const looks = useLooks(describeLooks)
+  const { message, isFirstOfAuthor, isLastOfAuthor, isStatusShown } = line
+  const isMine = message.mine == true
+  const authorName = readAuthorName(message, personName, words)
+
+  let align: 'start' | 'end' = 'start'
+  let variant: 'primary' | 'secondary' = 'secondary'
+
+  if (isMine) {
+    align = 'end'
+    variant = 'primary'
+  }
+
+  return (
+    <View
+      style={[
+        looks.row,
+        isFirstOfAuthor && looks.rowOfNewAuthor,
+        isPointedAt && looks.rowPointedAt,
+      ]}
+    >
+      {isGroup && isMine == false && (
+        <View aria-hidden={true} style={looks.facePlace}>
+          {isLastOfAuthor && (
+            <Avatar blinks={false} entrance="none" name={authorName} size="md">
+              {message.authorPhoto != null && (
+                <AvatarImage src={message.authorPhoto} />
+              )}
+            </Avatar>
+          )}
+        </View>
+      )}
+
+      <View style={looks.column}>
+        {isGroup && isMine == false && isFirstOfAuthor && (
+          <Text style={looks.author}>{authorName}</Text>
+        )}
+
+        <Bubble
+          align={align}
+          entrance={entrance}
+          style={looks.bubble}
+          variant={variant}
+        >
+          <BubbleContent
+            style={[
+              looks.plate,
+              isMine && isLastOfAuthor && looks.plateLastMine,
+              isMine == false && isLastOfAuthor && looks.plateLastTheirs,
+              message.status == 'sending' && looks.plateSending,
+            ]}
+          >
+            {answered != null && (
+              <AnsweredQuote
+                isMine={isMine}
+                message={answered}
+                name={readAuthorName(answered, personName, words)}
+                words={words}
+                onGoTo={actions.onGoTo}
+              />
+            )}
+
+            {message.attachment != null && (
+              <View style={looks.attachment}>{message.attachment}</View>
+            )}
+
+            <Pressable
+              accessibilityLabel={`${authorName}, ${message.time}: ${message.text}`}
+              accessibilityRole="button"
+              aria-expanded={isChosen}
+              style={looks.textPlace}
+              onLongPress={function chooseMessage() {
+                actions.onChoose(message.id)
+              }}
+              onPress={function chooseMessage() {
+                actions.onChoose(message.id)
+              }}
+            >
+              <Text style={[looks.text, isMine && looks.textMine]}>
+                {message.text}
+              </Text>
+            </Pressable>
+          </BubbleContent>
+        </Bubble>
+
+        {isChosen && (
+          <View style={[looks.tools, isMine && looks.toolsMine]}>
+            <Text style={looks.time}>{message.time}</Text>
+            <ToolButton
+              icon="undo"
+              label={words.answer}
+              onPress={function answer() {
+                actions.onAnswer(message)
+              }}
+            />
+            {actions.canCopy && (
+              <ToolButton
+                icon="copy"
+                label={words.copy}
+                onPress={function copy() {
+                  actions.onCopy(message)
+                }}
+              />
+            )}
+          </View>
+        )}
+
+        {isStatusShown && isChosen == false && (
+          <StatusLine message={message} words={words} actions={actions} />
+        )}
+      </View>
+    </View>
+  )
+})
+
+interface ToolButtonProps {
+  icon: IconName
+  label: string
+  onPress: () => void
+}
+
+function ToolButton({ icon, label, onPress }: ToolButtonProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      style={looks.tool}
+      onPress={onPress}
+    >
+      <Icon color={theme.foreground} height={16} name={icon} width={16} />
+      <Text style={looks.toolLabel}>{label}</Text>
+    </Pressable>
+  )
+}
+
+interface AnsweredQuoteProps {
+  message: ConversationMessage
+  name: string
+  isMine: boolean
+  words: ConversationWords
+  onGoTo: (messageId: string) => void
+}
+
+function AnsweredQuote({
+  message,
+  name,
+  isMine,
+  words,
+  onGoTo,
+}: AnsweredQuoteProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <Pressable
+      accessibilityHint={words.goToAnswered}
+      accessibilityLabel={`${name}: ${message.text}`}
+      accessibilityRole="button"
+      style={looks.quote}
+      onPress={function goToAnswered() {
+        onGoTo(message.id)
+      }}
+    >
+      <View style={[looks.quoteLine, isMine && looks.quoteLineMine]} />
+      <View style={looks.quoteWords}>
+        <Text
+          numberOfLines={1}
+          style={[looks.quoteName, isMine && looks.textMine]}
+        >
+          {name}
+        </Text>
+        <Text
+          numberOfLines={1}
+          style={[looks.quoteText, isMine && looks.quoteTextMine]}
+        >
+          {message.text}
+        </Text>
+      </View>
+    </Pressable>
+  )
+}
+
+interface StatusLineProps {
+  message: ConversationMessage
+  words: ConversationWords
+  actions: MessageActions
+}
+
+function StatusLine({ message, words, actions }: StatusLineProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+
+  if (message.status == 'failed') {
+    return (
+      <Pressable
+        accessibilityLabel={`${words.notSent}. ${words.resend}`}
+        accessibilityRole="button"
+        disabled={actions.canResend == false}
+        style={looks.failed}
+        onPress={function resend() {
+          actions.onResend(message.id)
+        }}
+      >
+        <Icon color={theme.destructive} height={16} name="warning" width={16} />
+        <Text style={looks.failedWords}>{words.notSent}</Text>
+        {actions.canResend && (
+          <Text style={[looks.failedWords, looks.resend]}>{words.resend}</Text>
+        )}
+      </Pressable>
+    )
+  }
+
+  if (message.status == 'read') {
+    return (
+      <MessageStatus label={words.read} status="read" style={looks.status} />
+    )
+  }
+
+  if (message.status == 'sending') {
+    return (
+      <MessageStatus label={words.sending} status="sent" style={looks.status} />
+    )
+  }
+
+  return <MessageStatus label={words.sent} status="sent" style={looks.status} />
+}
+
+export function readAuthorName(
+  message: ConversationMessage,
+  personName: string,
+  words: ConversationWords,
+) {
+  if (message.mine) {
+    return words.you
+  }
+
+  return message.author ?? personName
+}
+
+const TOUCH_SIDE = 44
+const TAIL_CORNER = 6
+const BUBBLE_CORNER = 20
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+      gap: 8,
+      paddingTop: 3,
+      paddingHorizontal: 16,
+      borderRadius: theme.radiusLarge,
+    },
+    rowOfNewAuthor: {
+      paddingTop: 12,
+    },
+    rowPointedAt: {
+      backgroundColor: theme.accent,
+    },
+    facePlace: {
+      width: theme.controlHeightSmall,
+    },
+    column: {
+      flex: 1,
+      minWidth: 0,
+    },
+    author: {
+      paddingBottom: 4,
+      paddingStart: 14,
+      color: theme.mutedForeground,
+      fontSize: 13,
+      fontWeight: '500',
+      lineHeight: 18,
+    },
+    bubble: {
+      maxWidth: '82%',
+    },
+    plate: {
+      padding: 0,
+      borderRadius: BUBBLE_CORNER,
+      borderCurve: 'continuous',
+    },
+    attachment: {
+      padding: 4,
+      paddingBottom: 0,
+    },
+    textPlace: {
+      minHeight: TOUCH_SIDE,
+      justifyContent: 'center',
+      paddingVertical: 10,
+      paddingHorizontal: 14,
+    },
+    // The last one of a person points to who said it.
+    plateLastMine: {
+      borderBottomEndRadius: TAIL_CORNER,
+    },
+    plateLastTheirs: {
+      borderBottomStartRadius: TAIL_CORNER,
+    },
+    plateSending: {
+      opacity: 0.6,
+    },
+    text: {
+      color: theme.foreground,
+      fontSize: 16,
+      lineHeight: 22,
+    },
+    textMine: {
+      color: theme.primaryForeground,
+    },
+    quote: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      minHeight: TOUCH_SIDE,
+      marginTop: 10,
+      marginHorizontal: 14,
+    },
+    quoteLine: {
+      width: 3,
+      alignSelf: 'stretch',
+      borderRadius: 2,
+      backgroundColor: theme.primary,
+    },
+    quoteLineMine: {
+      backgroundColor: theme.primaryForeground,
+    },
+    quoteWords: {
+      flexShrink: 1,
+      minWidth: 0,
+    },
+    quoteName: {
+      color: theme.foreground,
+      fontSize: 13,
+      fontWeight: '600',
+      lineHeight: 18,
+    },
+    quoteText: {
+      color: theme.mutedForeground,
+      fontSize: 14,
+      lineHeight: 19,
+    },
+    quoteTextMine: {
+      color: theme.primaryForeground,
+      opacity: 0.75,
+    },
+    tools: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      paddingStart: 14,
+    },
+    toolsMine: {
+      justifyContent: 'flex-end',
+      paddingStart: 0,
+    },
+    time: {
+      marginEnd: 6,
+      color: theme.mutedForeground,
+      fontSize: 13,
+      lineHeight: 18,
+      fontVariant: ['tabular-nums'],
+    },
+    tool: {
+      minWidth: TOUCH_SIDE,
+      height: TOUCH_SIDE,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 6,
+      paddingHorizontal: 8,
+    },
+    toolLabel: {
+      color: theme.foreground,
+      fontSize: 14,
+      fontWeight: '500',
+      lineHeight: 18,
+    },
+    status: {
+      alignSelf: 'flex-end',
+      paddingTop: 5,
+      paddingEnd: 4,
+      fontSize: 13,
+      lineHeight: 18,
+    },
+    failed: {
+      minHeight: TOUCH_SIDE,
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-end',
+      gap: 6,
+      paddingEnd: 4,
+    },
+    failedWords: {
+      color: theme.destructive,
+      fontSize: 14,
+      lineHeight: 19,
+    },
+    resend: {
+      fontWeight: '600',
+      textDecorationLine: 'underline',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

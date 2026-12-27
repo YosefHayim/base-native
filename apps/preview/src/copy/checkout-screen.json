@@ -1,0 +1,376 @@
+{
+  "title": "Checkout screen",
+  "description": "Where it goes, how it gets there, how it's paid. The button says the exact amount, and nobody pays twice, even when the connection breaks in the middle.",
+  "hint": "Pay with each of the three cards. One works, one is declined, and one loses the connection halfway.",
+  "payButton": "Pay €134.90",
+  "paidCents": 13490,
+  "states": {
+    "ready": "Ready to pay",
+    "readyLine": "The button says what it costs",
+    "missing": "Something is missing",
+    "missingLine": "Says what, right at its row",
+    "paying": "Paying",
+    "payingLine": "Nothing can change meanwhile",
+    "declined": "The bank says no",
+    "declinedLine": "With its own words, and another way to pay",
+    "unsure": "The connection broke",
+    "unsureLine": "It asks what happened, and there is no pay button",
+    "paid": "Paid",
+    "paidLine": "The parcel is one press away",
+    "offline": "No connection",
+    "offlineLine": "Nothing is sent at all",
+    "loading": "Loading",
+    "loadingLine": "Before your app has the order",
+    "failed": "Didn't load",
+    "failedLine": "One press tries again"
+  },
+  "installCommand": "npx base-native add checkout-screen",
+  "manualImport": "import { CheckoutScreen } from 'base-native/checkout-screen'",
+  "codeSample": "import {\n  type CheckoutPayment,\n  CheckoutScreen,\n  type PaymentAnswer,\n  type PaymentRequest,\n} from 'base-native/checkout-screen'\nimport { useState } from 'react'\n\nconst SERVER = 'https://example.com/payments'\n\nexport function CheckoutPage() {\n  // Save it on the phone too, and an app that was closed asks before it pays.\n  const [paymentState, setPaymentState] = useState<CheckoutPayment>()\n\n  // Important: your server must charge every paymentId only once. Otherwise\n  // somebody can be charged twice. With Stripe, use it as the idempotency key.\n  async function pay(request: PaymentRequest): Promise<PaymentAnswer> {\n    const response = await fetch(SERVER, {\n      method: 'POST',\n      body: JSON.stringify(request),\n    })\n\n    // An error page is no answer. The screen then asks what happened.\n    if (response.ok == false) {\n      throw new Error(`The server answered ${response.status}`)\n    }\n\n    return response.json()\n  }\n\n  async function checkPayment(paymentId: string): Promise<PaymentAnswer> {\n    const response = await fetch(`${SERVER}/${paymentId}`)\n\n    if (response.ok == false) {\n      throw new Error(`The server answered ${response.status}`)\n    }\n\n    return response.json()\n  }\n\n  return (\n    <CheckoutScreen\n      address={{ title: 'Noa Levi', line: '12 Harbour Lane, Galway' }}\n      amounts={{\n        lines: [{ id: 'bowl', title: 'Speckled bowl', price: 3800, quantity: 2 }],\n        delivery: 490,\n      }}\n      currency=\"EUR\"\n      delivery={{ title: 'Thursday, 14 January', line: 'By post' }}\n      orderId=\"4821\"\n      payment={{ title: 'Visa •• 4821' }}\n      {...(paymentState != null && { defaultPaymentState: paymentState })}\n      onAddress={() => {}}\n      onCheckPayment={checkPayment}\n      onDelivery={() => {}}\n      onDone={() => {}}\n      onPay={pay}\n      onPayment={() => {}}\n      onPaymentChange={setPaymentState}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "orderId",
+      "kind": "string",
+      "notes": "The same for every try to pay this order. Required."
+    },
+    {
+      "name": "orderNumber",
+      "kind": "string",
+      "notes": "What people see after paying. The orderId by default."
+    },
+    {
+      "name": "amounts",
+      "kind": "OrderAmounts",
+      "notes": "{ lines, discounts?, delivery?, tax?, taxIsIncluded? } in cents. The total is always their sum. Required."
+    },
+    {
+      "name": "currency",
+      "kind": "string",
+      "notes": "Such as EUR. Required."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "How amounts are written, such as de-DE. The phone's own by default."
+    },
+    {
+      "name": "status",
+      "kind": "'ready' | 'loading' | 'offline' | 'failed'",
+      "notes": "Default 'ready'. Going from 'offline' to 'ready' asks about an open payment again."
+    },
+    {
+      "name": "address",
+      "kind": "CheckoutChoice | null",
+      "notes": "{ title, line?, sign? }. Null when there is none yet. Required."
+    },
+    {
+      "name": "delivery",
+      "kind": "CheckoutChoice | null",
+      "notes": "Its title is also shown after paying, as the day it arrives. Required."
+    },
+    {
+      "name": "payment",
+      "kind": "CheckoutChoice | null",
+      "notes": "Such as a card, with its logo as the sign. Required."
+    },
+    {
+      "name": "onAddress",
+      "kind": "() => void",
+      "notes": "Opens your own screen. Required."
+    },
+    {
+      "name": "onDelivery",
+      "kind": "() => void",
+      "notes": "Opens your own screen. Required."
+    },
+    {
+      "name": "onPayment",
+      "kind": "() => void",
+      "notes": "Opens your own screen. Also the way out after a declined card. Required."
+    },
+    {
+      "name": "onPay",
+      "kind": "(request: PaymentRequest) => Promise<PaymentAnswer>",
+      "notes": "Gets { paymentId, total }. Your server must charge every paymentId only once, otherwise somebody can be charged twice. The same order and amount keep their id. After a decline, or another amount, there is a new one, but only once it's certain that the last one wasn't charged. Answer { status: 'paid' } or { status: 'declined', message }. When it throws or answers anything else, the screen asks onCheckPayment. Required."
+    },
+    {
+      "name": "onCheckPayment",
+      "kind": "(paymentId: string) => Promise<PaymentAnswer>",
+      "notes": "What happened to that payment: 'paid', 'declined', 'not-charged' or 'unsure'. Only answer 'not-charged' when it can't arrive any more. Everything else counts as 'unsure'. Required."
+    },
+    {
+      "name": "onPaymentChange",
+      "kind": "(state: CheckoutPayment) => void",
+      "notes": "{ status, orderId, attempt, total, message? }. Keep it on the phone until the order is done, so a closed app knows that it was paying, and how much."
+    },
+    {
+      "name": "defaultPaymentState",
+      "kind": "CheckoutPayment",
+      "notes": "What you kept. A payment that was still open is asked about first. One of another order is left alone."
+    },
+    {
+      "name": "onDone",
+      "kind": "() => void",
+      "notes": "Leaves the screen after paying. Required."
+    },
+    {
+      "name": "onTrack",
+      "kind": "() => void",
+      "notes": "Makes Follow your order the main button after paying."
+    },
+    {
+      "name": "onCopy",
+      "kind": "(orderNumber: string) => void",
+      "notes": "Copies the order number on a phone, with expo-clipboard for example."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Shows Try again when status is 'failed'."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button. It is gone while paying."
+    },
+    {
+      "name": "note",
+      "kind": "string",
+      "notes": "Under the button, such as how to send things back."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<CheckoutWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    }
+  ],
+  "words": {
+    "title": "Default Checkout.",
+    "back": "The spoken name of the back button. Default Back.",
+    "loading": "Spoken while status is 'loading'.",
+    "addAddress": "Default Add an address.",
+    "addDelivery": "Default Choose a delivery.",
+    "addPayment": "Default Choose how to pay.",
+    "addressMissing": "Default Say where it goes.",
+    "deliveryMissing": "Default Say how it gets there.",
+    "paymentMissing": "Default Say how you pay.",
+    "order": "Above the things. Default Your order.",
+    "subtotal": "Default Subtotal.",
+    "delivery": "Default Delivery.",
+    "tax": "Default Tax.",
+    "taxIncluded": "Default Includes tax of.",
+    "total": "Default Total.",
+    "free": "Default Free.",
+    "deliveryUnknown": "Default Not known yet.",
+    "onePiece": "Default 1 thing.",
+    "pieces": "With {count}. Default {count} things.",
+    "pay": "The main button, with {amount}. Default Pay {amount}.",
+    "totalBefore": "With {amount}, after the total changed. Default The total was {amount} before.",
+    "paying": "With {amount}. Default Paying {amount}.",
+    "payingLine": "Default This takes a few seconds.",
+    "unsure": "Default We lost the connection while you paid.",
+    "unsureLine": "Says that nobody pays twice.",
+    "checkAgain": "Default Ask again.",
+    "notCharged": "When the payment never arrived.",
+    "declined": "When the bank said no without a message.",
+    "otherPayment": "After a declined card. Default Pay another way.",
+    "offline": "Under the title when status is 'offline'.",
+    "offlinePay": "After pressing Pay without a connection.",
+    "paid": "Default Paid. Thank you!",
+    "paidLine": "Under paid.",
+    "orderNumber": "Default Order.",
+    "arrives": "Default Arrives.",
+    "copyOrderNumber": "Spoken. Default Copy the order number.",
+    "copied": "Default Copied.",
+    "track": "Default Follow your order.",
+    "done": "Default Done.",
+    "failedTitle": "Default Your order didn't load.",
+    "failedLine": "Default Check your connection and try again.",
+    "failed": "When your app throws.",
+    "retry": "Default Try again."
+  },
+  "paymentTable": {
+    "title": "Every payment state",
+    "note": "What leads from one to the next. Everything that isn't listed changes nothing.",
+    "from": "Now",
+    "event": "What happens",
+    "to": "Then",
+    "paymentId": "Payment id"
+  },
+  "paymentEvents": {
+    "paySame": "Pay, the same amount",
+    "payOther": "Pay, another amount",
+    "ask": "The screen asks your server",
+    "paid": "Answer: paid",
+    "declined": "Answer: declined",
+    "notCharged": "Answer: not charged",
+    "unclear": "An error, or no clear answer",
+    "reopened": "The app was closed and opens again",
+    "nextOrder": "Another order opens"
+  },
+  "paymentIds": {
+    "same": "The same",
+    "new": "A new one",
+    "firstOfOrder": "The first one of that order"
+  },
+  "paymentSteps": [
+    {
+      "from": "ready",
+      "event": "paySame",
+      "to": "paying",
+      "paymentId": "same"
+    },
+    {
+      "from": "ready",
+      "event": "payOther",
+      "to": "paying",
+      "paymentId": "same"
+    },
+    { "from": "paying", "event": "paid", "to": "paid", "paymentId": "same" },
+    {
+      "from": "paying",
+      "event": "declined",
+      "to": "declined",
+      "paymentId": "same"
+    },
+    {
+      "from": "paying",
+      "event": "notCharged",
+      "to": "not-charged",
+      "paymentId": "same"
+    },
+    {
+      "from": "paying",
+      "event": "unclear",
+      "to": "unsure",
+      "paymentId": "same"
+    },
+    {
+      "from": "paying",
+      "event": "reopened",
+      "to": "unsure",
+      "paymentId": "same"
+    },
+    { "from": "unsure", "event": "ask", "to": "checking", "paymentId": "same" },
+    { "from": "checking", "event": "paid", "to": "paid", "paymentId": "same" },
+    {
+      "from": "checking",
+      "event": "declined",
+      "to": "declined",
+      "paymentId": "same"
+    },
+    {
+      "from": "checking",
+      "event": "notCharged",
+      "to": "not-charged",
+      "paymentId": "same"
+    },
+    {
+      "from": "checking",
+      "event": "unclear",
+      "to": "unsure",
+      "paymentId": "same"
+    },
+    {
+      "from": "checking",
+      "event": "reopened",
+      "to": "unsure",
+      "paymentId": "same"
+    },
+    {
+      "from": "not-charged",
+      "event": "paySame",
+      "to": "paying",
+      "paymentId": "same"
+    },
+    {
+      "from": "not-charged",
+      "event": "payOther",
+      "to": "paying",
+      "paymentId": "new"
+    },
+    {
+      "from": "declined",
+      "event": "paySame",
+      "to": "paying",
+      "paymentId": "new"
+    },
+    {
+      "from": "declined",
+      "event": "payOther",
+      "to": "paying",
+      "paymentId": "new"
+    },
+    {
+      "from": "any",
+      "event": "nextOrder",
+      "to": "ready",
+      "paymentId": "firstOfOrder"
+    }
+  ],
+  "oneThing": "Two bowls",
+  "withCoupon": "With a coupon",
+  "nothing": "Nothing yet",
+  "home": "Home",
+  "studio": "Studio",
+  "post": "Post",
+  "bike": "Bike",
+  "neverArrived": "It never arrived",
+  "stillUnsure": "Still not sure",
+  "playgroundAmounts": {
+    "lines": [
+      { "id": "bowl", "title": "Speckled bowl", "price": 3800, "quantity": 2 }
+    ],
+    "delivery": 490
+  },
+  "couponAmounts": {
+    "lines": [
+      { "id": "bowl", "title": "Speckled bowl", "price": 3800, "quantity": 2 }
+    ],
+    "discounts": [{ "id": "coupon", "label": "KILN10", "savings": 760 }],
+    "delivery": 490
+  },
+  "german": {
+    "title": "Zur Kasse",
+    "back": "Zurück",
+    "addAddress": "Lieferadresse hinzufügen",
+    "addDelivery": "Versandart auswählen",
+    "addPayment": "Zahlungsart auswählen",
+    "addressMissing": "Bitte geben Sie an, wohin die Bestellung geht",
+    "deliveryMissing": "Bitte wählen Sie eine Versandart",
+    "paymentMissing": "Bitte wählen Sie eine Zahlungsart",
+    "order": "Ihre Bestellung",
+    "subtotal": "Zwischensumme",
+    "delivery": "Versandkosten",
+    "total": "Gesamtbetrag",
+    "free": "Kostenlos",
+    "onePiece": "1 Artikel",
+    "pieces": "{count} Artikel",
+    "pay": "{amount} jetzt bezahlen",
+    "totalBefore": "Vorher waren es {amount}",
+    "paying": "{amount} werden bezahlt",
+    "payingLine": "Das dauert ein paar Sekunden.",
+    "unsure": "Die Verbindung ist beim Bezahlen abgebrochen",
+    "unsureLine": "Wir finden heraus, ob die Zahlung angekommen ist. Sie bezahlen nicht doppelt.",
+    "checkAgain": "Noch einmal nachfragen",
+    "notCharged": "Ihre Zahlung ist nicht angekommen. Es wurde nichts abgebucht.",
+    "declined": "Ihre Bank hat abgelehnt. Es wurde nichts abgebucht.",
+    "otherPayment": "Andere Zahlungsart wählen",
+    "paid": "Bezahlt. Vielen Dank!",
+    "paidLine": "Sie hören von uns, sobald alles unterwegs ist.",
+    "orderNumber": "Bestellung",
+    "arrives": "Ankunft",
+    "track": "Bestellung verfolgen",
+    "done": "Fertig"
+  }
+}

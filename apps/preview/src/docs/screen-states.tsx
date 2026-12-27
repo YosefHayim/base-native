@@ -16,6 +16,8 @@ interface ScreenStateProps {
   line: string
   // What a person does to get there. None shows the screen as it opens.
   steps?: readonly ScreenStep[]
+  isFull?: boolean
+  hasLightSigns?: boolean
   children: ReactNode
 }
 
@@ -37,11 +39,18 @@ export function ScreenState({
   name,
   line,
   steps = NO_STEPS,
+  isFull = false,
+  hasLightSigns = false,
   children,
 }: ScreenStateProps) {
   return (
     <SampleCase line={line} name={name} span="half">
-      <PhoneStage device="iphone" width={SMALL_PHONE_WIDTH}>
+      <PhoneStage
+        device="iphone"
+        hasLightSigns={hasLightSigns}
+        isFull={isFull}
+        width={SMALL_PHONE_WIDTH}
+      >
         <PlayedScreen steps={steps}>{children}</PlayedScreen>
       </PhoneStage>
     </SampleCase>

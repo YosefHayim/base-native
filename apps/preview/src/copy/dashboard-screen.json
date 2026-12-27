@@ -1,0 +1,333 @@
+{
+  "title": "Dashboard screen",
+  "description": "The first screen of any app. One thing leads and is large, the rest are quiet lines that open in place. Your app chooses the parts and their order.",
+  "hint": "Change what leads. Finish a task, take it back, or open Sales.",
+  "leads": "What leads",
+  "leadTasks": "Tasks",
+  "leadMoney": "Money",
+  "leadGuests": "People",
+  "states": {
+    "tasks": "Tasks lead",
+    "tasksLine": "What is late comes first",
+    "money": "A chart leads",
+    "moneyLine": "Press it for a day, or change the time span",
+    "guests": "A number leads",
+    "guestsLine": "Sales is a line until someone opens it",
+    "opened": "Opened in place",
+    "openedLine": "A quiet chart after a press",
+    "done": "All done",
+    "doneLine": "The screen says that the day is finished",
+    "waiting": "Loading",
+    "waitingLine": "Each part waits for itself",
+    "failed": "One part failed",
+    "failedLine": "The others are still there",
+    "offline": "No connection",
+    "offlineLine": "Old numbers say how old they are",
+    "empty": "The first day",
+    "emptyLine": "Before there is anything to show"
+  },
+  "installCommand": "npx base-native add dashboard-screen",
+  "manualImport": "import { DashboardScreen } from 'base-native/dashboard-screen'",
+  "codeSample": "import { type DashboardPart, DashboardScreen } from 'base-native/dashboard-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function HomePage() {\n  const insets = useSafeAreaInsets()\n\n  // The first part leads. Put them in another order and another one does.\n  const parts: DashboardPart[] = [\n    {\n      kind: 'tasks',\n      id: 'to-do',\n      title: 'To do',\n      tasks: [\n        { id: 'kiln', title: 'Load kiln 2', line: 'Glaze firing at 1,220 °C' },\n        { id: 'rent', title: 'Pay the rent', late: true },\n      ],\n    },\n    {\n      kind: 'numbers',\n      id: 'today',\n      numbers: [\n        {\n          id: 'guests',\n          label: 'Guests today',\n          amount: '14',\n          change: { line: '2 more than last Tuesday', trend: 'up' },\n        },\n      ],\n    },\n  ]\n\n  async function saveTask(taskId: string, isDone: boolean) {\n    await fetch(`https://example.com/tasks/${taskId}`, {\n      method: 'PATCH',\n      body: JSON.stringify({ done }),\n    })\n  }\n\n  return (\n    <DashboardScreen\n      greeting=\"Good morning, Noa\"\n      insets={insets}\n      parts={parts}\n      updatedAt=\"8:40\"\n      onTaskDone={saveTask}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "greeting",
+      "kind": "string",
+      "notes": "Such as Good morning, Noa. Your app knows the time and the name. Required."
+    },
+    {
+      "name": "parts",
+      "kind": "readonly DashboardPart[]",
+      "notes": "What the screen shows, in this order. The first one leads. A part without anything in it is left out. Required."
+    },
+    {
+      "name": "line",
+      "kind": "string",
+      "notes": "Under the greeting. Without it, the screen says how many tasks are left."
+    },
+    {
+      "name": "onTaskDone",
+      "kind": "(taskId: string, isDone: boolean) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Lets people tick tasks and take it back. Return { message } or throw, and the tick goes back too. Once it's saved, the next change of done in your parts wins."
+    },
+    {
+      "name": "onRefresh",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Pulling the page down on a phone."
+    },
+    {
+      "name": "updatedAt",
+      "kind": "string",
+      "notes": "When the numbers came in, already written, such as 8:40."
+    },
+    {
+      "name": "offline",
+      "kind": "boolean",
+      "notes": "Says at the top that the numbers are old. Default false."
+    },
+    {
+      "name": "action",
+      "kind": "ReactNode",
+      "notes": "Stands beside the greeting, such as an avatar that opens the profile."
+    },
+    {
+      "name": "onStart",
+      "kind": "() => void",
+      "notes": "Shows a button while there are no parts at all."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<DashboardWords>",
+      "notes": "Every text on the screen that isn't yours. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "DashboardPart tasks",
+      "kind": "{ kind: 'tasks', id, title, tasks }",
+      "notes": "Each task has { id, title, line?, late?, done?, onPress? }. When it leads, one task is large with its button."
+    },
+    {
+      "name": "DashboardPart numbers",
+      "kind": "{ kind: 'numbers', id, title?, numbers }",
+      "notes": "Each number has { id, label, amount, change?, history?, onPress? }. A change has { line, trend?, bad? }. Your app writes the line and it's read out without the arrow, so let it say more or less. From zero or below, write the difference instead of a percent."
+    },
+    {
+      "name": "DashboardPart chart",
+      "kind": "{ kind: 'chart', id, title, periods, type?, formatValue?, formatTick? }",
+      "notes": "Each period has { id, label, title?, amount, change?, series }. formatTick writes the axis, such as €11k. When it doesn't lead, it is one line that opens in place."
+    },
+    {
+      "name": "DashboardPart own",
+      "kind": "{ kind: 'own', id, title?, children }",
+      "notes": "Anything else, such as today's calendar."
+    },
+    {
+      "name": "DashboardPart state",
+      "kind": "'ready' | 'loading' | 'failed'",
+      "notes": "Every part waits and fails by itself. onRetry shows Try again on that part. Default 'ready'."
+    },
+    {
+      "name": "DashboardWords toDo",
+      "kind": "(count: number) => string",
+      "notes": "Under the greeting while tasks are left."
+    },
+    {
+      "name": "DashboardWords doneTasks",
+      "kind": "(count: number) => string",
+      "notes": "The line that finished tasks fold into, such as 4 done."
+    },
+    {
+      "name": "DashboardWords updated",
+      "kind": "(time: string) => string",
+      "notes": "Such as Updated at 8:40."
+    },
+    {
+      "name": "DashboardWords partFailed",
+      "kind": "(title: string | undefined) => string",
+      "notes": "When a part has the state failed."
+    }
+  ],
+  "words": {
+    "nothingToDo": "Without tasks. Default Nothing needs you today.",
+    "nothingElse": "After the last task. Default Nothing else needs you today.",
+    "allDone": "Large, after the last task of a leading list. Default That's everything for today.",
+    "done": "The button of the next task. Default Done.",
+    "open": "Its second button, for a task with onPress. Default Open.",
+    "late": "Before the line of a late task. Default Late.",
+    "periods": "The spoken name of the choice of time spans. Default Time span.",
+    "offline": "Default You're offline.",
+    "refreshFailed": "When onRefresh throws. Default This didn't refresh.",
+    "taskFailed": "When onTaskDone throws.",
+    "tryAgain": "Default Try again.",
+    "emptyTitle": "Without parts. Default Nothing here yet.",
+    "emptyLine": "Under emptyTitle.",
+    "start": "Default Start."
+  },
+  "greeting": "Good morning, Noa",
+  "person": "Noa Levi",
+  "profile": "Your profile",
+  "updatedAt": "8:40",
+  "tasksTitle": "To do",
+  "tasks": [
+    {
+      "id": "kiln",
+      "title": "Load kiln 2",
+      "line": "Glaze firing at 1,220 °C"
+    },
+    {
+      "id": "daniel",
+      "title": "Answer Daniel Roth",
+      "line": "Can he bring a friend on Saturday?"
+    },
+    {
+      "id": "rent",
+      "title": "Pay the rent",
+      "line": "€1,180, due on Sunday",
+      "late": true
+    },
+    {
+      "id": "clay",
+      "title": "Order clay",
+      "line": "6 bags left"
+    }
+  ],
+  "numbers": [
+    {
+      "id": "guests",
+      "label": "Guests today",
+      "amount": "14",
+      "trend": "up",
+      "changeLine": "2 more than last Tuesday",
+      "history": [9, 11, 8, 12, 10, 12, 14]
+    },
+    {
+      "id": "places",
+      "label": "Free places",
+      "amount": "2",
+      "trend": "down",
+      "changeLine": "5 fewer than last week",
+      "history": [9, 8, 8, 6, 7, 4, 2]
+    }
+  ],
+  "salesTitle": "Sales",
+  "sales": [
+    {
+      "id": "week",
+      "label": "7 days",
+      "title": "Sales, last 7 days",
+      "amount": "€2,870",
+      "trend": "up",
+      "changeLine": "15% more than before",
+      "series": [
+        {
+          "name": "Last 7 days",
+          "readings": [
+            { "label": "Wed", "amount": 310 },
+            { "label": "Thu", "amount": 420 },
+            { "label": "Fri", "amount": 380 },
+            { "label": "Sat", "amount": 860 },
+            { "label": "Sun", "amount": 540 },
+            { "label": "Mon", "amount": 120 },
+            { "label": "Today", "amount": 240 }
+          ]
+        },
+        {
+          "name": "The 7 before",
+          "readings": [
+            { "label": "Wed", "amount": 280 },
+            { "label": "Thu", "amount": 360 },
+            { "label": "Fri", "amount": 410 },
+            { "label": "Sat", "amount": 640 },
+            { "label": "Sun", "amount": 520 },
+            { "label": "Mon", "amount": 90 },
+            { "label": "Tue", "amount": 200 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "month",
+      "label": "4 weeks",
+      "title": "Sales, last 4 weeks",
+      "amount": "€10,160",
+      "trend": "down",
+      "changeLine": "1% less than before",
+      "series": [
+        {
+          "name": "Last 4 weeks",
+          "readings": [
+            { "label": "22 Dec", "amount": 2310 },
+            { "label": "29 Dec", "amount": 2480 },
+            { "label": "5 Jan", "amount": 2500 },
+            { "label": "12 Jan", "amount": 2870 }
+          ]
+        },
+        {
+          "name": "The 4 before",
+          "readings": [
+            { "label": "24 Nov", "amount": 2600 },
+            { "label": "1 Dec", "amount": 2700 },
+            { "label": "8 Dec", "amount": 2550 },
+            { "label": "15 Dec", "amount": 2450 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "year",
+      "label": "12 months",
+      "title": "Sales, last 12 months",
+      "amount": "€104,000",
+      "trend": "up",
+      "changeLine": "9% more than before",
+      "series": [
+        {
+          "name": "Last 12 months",
+          "readings": [
+            { "label": "Feb", "amount": 6200 },
+            { "label": "Mar", "amount": 7100 },
+            { "label": "Apr", "amount": 7900 },
+            { "label": "May", "amount": 8300 },
+            { "label": "Jun", "amount": 8800 },
+            { "label": "Jul", "amount": 8100 },
+            { "label": "Aug", "amount": 7400 },
+            { "label": "Sep", "amount": 8900 },
+            { "label": "Oct", "amount": 9600 },
+            { "label": "Nov", "amount": 10100 },
+            { "label": "Dec", "amount": 11400 },
+            { "label": "Jan", "amount": 10200 }
+          ]
+        },
+        {
+          "name": "The 12 before",
+          "readings": [
+            { "label": "Feb", "amount": 5900 },
+            { "label": "Mar", "amount": 6400 },
+            { "label": "Apr", "amount": 7000 },
+            { "label": "May", "amount": 7800 },
+            { "label": "Jun", "amount": 8200 },
+            { "label": "Jul", "amount": 7900 },
+            { "label": "Aug", "amount": 6800 },
+            { "label": "Sep", "amount": 8000 },
+            { "label": "Oct", "amount": 8800 },
+            { "label": "Nov", "amount": 9200 },
+            { "label": "Dec", "amount": 10300 },
+            { "label": "Jan", "amount": 9100 }
+          ]
+        }
+      ]
+    }
+  ],
+  "classesTitle": "Classes today",
+  "classes": [
+    {
+      "id": "first-mug",
+      "title": "Make your first mug",
+      "line": "10:00 with Daniel",
+      "value": "8 of 8"
+    },
+    {
+      "id": "glazing",
+      "title": "Glazing for beginners",
+      "line": "18:30 with you",
+      "value": "6 of 8"
+    }
+  ],
+  "german": {
+    "allDone": "Für heute ist alles erledigt",
+    "done": "Als erledigt markieren",
+    "open": "Öffnen",
+    "late": "Überfällig",
+    "tryAgain": "Erneut versuchen"
+  },
+  "taskNotSaved": "Kiln 2 is still firing. Try again at noon."
+}

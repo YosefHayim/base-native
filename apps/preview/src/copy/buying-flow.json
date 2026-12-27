@@ -1,0 +1,156 @@
+{
+  "currency": "EUR",
+  "locale": "en-IE",
+  "orderId": "4821",
+  "deliveryCents": 490,
+  "freeDeliveryFrom": 15000,
+  "coupon": "KILN10",
+  "couponShare": 0.1,
+  "couponLine": "10% off everything",
+  "couponSmallest": 5000,
+  "couponTooSmall": "KILN10 works from €50 on",
+  "items": [
+    {
+      "id": "bowl",
+      "title": "Speckled bowl",
+      "description": "Wide, 24 cm",
+      "price": 3800,
+      "quantity": 2,
+      "inStock": 3
+    },
+    {
+      "id": "apron",
+      "title": "Linen apron",
+      "description": "Sand, one size",
+      "price": 5400,
+      "priceBefore": 6200,
+      "quantity": 1
+    },
+    {
+      "id": "cup",
+      "title": "Espresso cup",
+      "description": "Sea green",
+      "price": 1800,
+      "quantity": 2,
+      "inStock": 0
+    },
+    {
+      "id": "vase",
+      "title": "Tall vase",
+      "description": "Chalk white",
+      "price": 7200,
+      "quantity": 1,
+      "savedForLater": true
+    }
+  ],
+  "addressTitle": "Where should it go?",
+  "addresses": [
+    { "id": "home", "title": "Noa Levi", "line": "12 Harbour Lane, Galway" },
+    {
+      "id": "studio",
+      "title": "The studio",
+      "line": "4 Mill Street, second floor, Galway"
+    }
+  ],
+  "deliveryTitle": "How should it get there?",
+  "deliveries": [
+    {
+      "id": "post",
+      "title": "Thursday, 14 January",
+      "line": "By post, before 13:00",
+      "price": 490
+    },
+    {
+      "id": "bike",
+      "title": "Tomorrow evening",
+      "line": "By bike, 18:00 to 20:00",
+      "price": 950
+    },
+    {
+      "id": "shop",
+      "title": "Pick it up on Saturday",
+      "line": "At the shop, from 10:00",
+      "price": 0
+    }
+  ],
+  "paymentTitle": "How do you want to pay?",
+  "payments": [
+    { "id": "works", "title": "Visa •• 4821", "line": "Goes through" },
+    {
+      "id": "declined",
+      "title": "Mastercard •• 0077",
+      "line": "The bank says no"
+    },
+    {
+      "id": "lost",
+      "title": "Visa •• 1190",
+      "line": "The connection breaks while you pay"
+    }
+  ],
+  "declined": "Your bank declined this card. Nothing was charged.",
+  "note": "You can send everything back within 30 days.",
+  "elsewhereTitle": "Your app takes over",
+  "elsewhereLine": "This opens a screen, a call or a chat of your own.",
+  "back": "Back",
+  "arrival": {
+    "title": "Thursday, 14 January",
+    "line": "Before 13:00"
+  },
+  "lateArrival": {
+    "title": "Friday, 15 January",
+    "line": "Between 9:00 and 13:00",
+    "before": "Thursday, 14 January",
+    "reason": "Snow closed the road to Galway overnight."
+  },
+  "vanArrival": {
+    "title": "Today at 10:35",
+    "line": "4 stops before yours",
+    "before": "Between 9:00 and 13:00"
+  },
+  "doorArrival": {
+    "title": "Today at 10:38",
+    "line": "Friday, 15 January"
+  },
+  "stops": [
+    {
+      "id": "packed",
+      "title": "Packed",
+      "line": "Wrapped in paper at the shop",
+      "time": "Tue 16:20"
+    },
+    {
+      "id": "depot",
+      "title": "At the depot",
+      "line": "Athlone",
+      "time": "Wed 22:05"
+    },
+    {
+      "id": "van",
+      "title": "In the van",
+      "line": "Mairead has your parcel",
+      "time": "Fri 08:12"
+    },
+    {
+      "id": "door",
+      "title": "At your door",
+      "line": "Beside the plant",
+      "time": "Fri 10:38"
+    }
+  ],
+  "times": ["Tue 16:20", "Wed 22:05", "10:12", "10:38"],
+  "courier": { "name": "Mairead Byrne", "line": "White van, 171-G-2046" },
+  "proofLine": "Mairead left it beside the plant.",
+  "things": [
+    { "id": "bowl", "title": "Speckled bowl", "line": "2, wide, 24 cm" },
+    { "id": "apron", "title": "Linen apron", "line": "Sand, one size" }
+  ],
+  "attention": {
+    "title": "When should we come again?",
+    "line": "It stays at the depot until Tuesday, 19 January.",
+    "actionLabel": "Choose a new day"
+  },
+  "attentionArrival": {
+    "title": "Nobody was home",
+    "line": "Mairead rang at 10:38 on Friday"
+  }
+}

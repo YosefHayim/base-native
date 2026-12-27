@@ -1,0 +1,10 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
+import { InboxScreenPage } from '@/pages/inbox-screen-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('Inbox screen')
+}
+
+export default function InboxScreenRoute() {
+  return <InboxScreenPage />
+}

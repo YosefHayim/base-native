@@ -1,4 +1,11 @@
-import { type ReactNode, type RefObject, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  type Ref,
+  type RefObject,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
 import {
   Platform,
   Pressable,
@@ -40,7 +47,13 @@ export interface ChatFile {
   status: ChatFileStatus
 }
 
+export interface ChatInputInstance {
+  // Puts the cursor in the field. A phone also opens the keyboard.
+  focus: () => void
+}
+
 interface ChatInputProps {
+  ref?: Ref<ChatInputInstance>
   onSend: (text: string) => void
   value?: string
   defaultValue?: string
@@ -64,6 +77,7 @@ interface ChatInputProps {
 }
 
 export function ChatInput({
+  ref,
   onSend,
   value,
   defaultValue = '',
@@ -91,6 +105,18 @@ export function ChatInput({
   const looks = useLooks(describeLooks)
   const text = value ?? storedText
   const canSend = canSendMessage({ text, files, busy, disabled })
+
+  useImperativeHandle(
+    ref,
+    function shareField() {
+      return {
+        focus: function focusField() {
+          fieldRef.current?.focus()
+        },
+      }
+    },
+    [],
+  )
 
   function changeText(nextText: string) {
     setStoredText(nextText)

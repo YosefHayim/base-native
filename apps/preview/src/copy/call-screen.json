@@ -1,0 +1,209 @@
+{
+  "title": "Call screen",
+  "description": "A voice or video call that says whose line is weak, notices when you talk while muted, and folds into a small window over your app.",
+  "hint": "Mute yourself and wait a moment. Then make the call small and drag it to another corner.",
+  "person": "Noa Levi",
+  "voice": "Voice",
+  "videoChoice": "Video",
+  "notStarted": "Not yet",
+  "startedOn": "1 March 2027, 09:12",
+  "endedOn": "1 March 2027, 09:24",
+  "states": {
+    "calling": "Calling",
+    "callingLine": "Rings until they answer",
+    "video": "Video",
+    "videoLine": "Your picture goes to any corner",
+    "muted": "Talking while muted",
+    "mutedLine": "Says so before they ask",
+    "weak": "A weak connection",
+    "weakLine": "Whose it is, and what helps",
+    "lost": "Connection lost",
+    "lostLine": "Asks you to stay",
+    "small": "Small",
+    "smallLine": "The app behind it works",
+    "ended": "Ended",
+    "endedLine": "How long you talked"
+  },
+  "installCommand": "npx base-native add call-screen",
+  "manualImport": "import { CallScreen } from 'base-native/call-screen'",
+  "codeSample": "import { VideoTrack, useLocalParticipant, useTracks } from '@livekit/react-native'\nimport { CallScreen } from 'base-native/call-screen'\nimport { useState } from 'react'\nimport { StatusBar } from 'react-native'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\n// Put it last in your root layout, outside of any SafeAreaView, so the video\n// reaches every edge. The insets keep the name and the buttons clear.\nexport function OngoingCall() {\n  const insets = useSafeAreaInsets()\n  const [isSmall, setIsSmall] = useState(false)\n  const { localParticipant, isMicrophoneEnabled } = useLocalParticipant()\n  const [theirTrack] = useTracks(['camera'], { onlySubscribed: true })\n\n  return (\n    <>\n      {/* White signs over the video. Your own come back with the small call. */}\n      {isSmall == false && <StatusBar barStyle=\"light-content\" />}\n\n      <CallScreen\n        connection={call.connection}\n        insets={insets}\n        muted={isMicrophoneEnabled == false}\n        person={{ name: 'Noa Levi' }}\n        small={isSmall}\n        startedAt={call.startedAt}\n        theirLevel={call.theirLevel}\n        theirVideo={<VideoTrack style={{ flex: 1 }} trackRef={theirTrack} />}\n        yourLevel={localParticipant.audioLevel}\n        onEnd={call.end}\n        onMutedChange={call.setMuted}\n        onSmallChange={setIsSmall}\n        onVideoChange={call.setCamera}\n      />\n    </>\n  )\n}",
+  "api": [
+    {
+      "name": "person",
+      "kind": "CallPerson",
+      "notes": "{ name, photo? }: who is on the other end. Required."
+    },
+    {
+      "name": "onEnd",
+      "kind": "() => void",
+      "notes": "Someone pressed End. Change the status to ended. Required."
+    },
+    {
+      "name": "status",
+      "kind": "'calling' | 'connected' | 'ended'",
+      "notes": "Default connected."
+    },
+    {
+      "name": "startedAt",
+      "kind": "number",
+      "notes": "Date.now() of the moment they answered. The screen counts from there, also after the phone slept."
+    },
+    {
+      "name": "endedAt",
+      "kind": "number",
+      "notes": "Date.now() of the moment the call ended. Without it the screen takes the moment it hears of the end."
+    },
+    {
+      "name": "connection",
+      "kind": "'good' | 'weak' | 'theirsWeak' | 'lost'",
+      "notes": "Default good. The screen says whose side is weak."
+    },
+    {
+      "name": "yourLevel",
+      "kind": "number",
+      "notes": "How loud your own voice is, from 0 to 1. Talking while muted brings up Unmute. Default 0."
+    },
+    {
+      "name": "theirLevel",
+      "kind": "number",
+      "notes": "How loud their voice is, from 0 to 1. The ring around their face follows it. Default 0."
+    },
+    {
+      "name": "yourVideo",
+      "kind": "ReactNode",
+      "notes": "Your camera, from your video package. Stands in a corner and can be dragged."
+    },
+    {
+      "name": "theirVideo",
+      "kind": "ReactNode",
+      "notes": "Their camera. It fills the whole screen, so set the StatusBar to light-content while the call is large. Without it their face stands there."
+    },
+    {
+      "name": "muted",
+      "kind": "boolean",
+      "notes": "Whether your microphone is really off. The screen shows only what you say here, and never what was pressed. Default false."
+    },
+    {
+      "name": "onMutedChange",
+      "kind": "(muted: boolean) => void",
+      "notes": "Shows Mute. Turn the microphone off, then change muted."
+    },
+    {
+      "name": "speaker",
+      "kind": "boolean",
+      "notes": "Whether the sound comes out of the speaker. Default false."
+    },
+    {
+      "name": "onSpeakerChange",
+      "kind": "(speaker: boolean) => void",
+      "notes": "Shows Speaker. Move the sound, then change speaker."
+    },
+    {
+      "name": "video",
+      "kind": "boolean",
+      "notes": "Whether your camera is on. Without it, it counts as on while there is yourVideo."
+    },
+    {
+      "name": "onVideoChange",
+      "kind": "(video: boolean) => void",
+      "notes": "Shows Video. Turn the camera on or off, then change video."
+    },
+    {
+      "name": "onFlipCamera",
+      "kind": "() => void",
+      "notes": "Shows Flip in place of Speaker while your camera is on."
+    },
+    {
+      "name": "small",
+      "kind": "boolean",
+      "notes": "A small window in a corner. Everything behind it can be used. Without it the screen remembers it."
+    },
+    {
+      "name": "onSmallChange",
+      "kind": "(small: boolean) => void",
+      "notes": "The call became small or large."
+    },
+    {
+      "name": "onCallAgain",
+      "kind": "() => void",
+      "notes": "Shows Call again once it ended."
+    },
+    {
+      "name": "onClose",
+      "kind": "() => void",
+      "notes": "Shows Close once it ended."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<CallWords>",
+      "notes": "Every text on the screen that isn't yours. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "CallWords makeLarge",
+      "kind": "(name: string) => string",
+      "notes": "The spoken name of the small call."
+    },
+    {
+      "name": "CallWords lasted",
+      "kind": "(time: string) => string",
+      "notes": "Once it ended. Default You talked for 12:04."
+    },
+    {
+      "name": "CallWords theirsWeak",
+      "kind": "(name: string) => string",
+      "notes": "When the other side has a bad connection."
+    },
+    {
+      "name": "CallWords talkingWhileMuted",
+      "kind": "(name: string) => string",
+      "notes": "When you talk and nobody can hear you."
+    },
+    {
+      "name": "CallWords theirVideoOff",
+      "kind": "(name: string) => string",
+      "notes": "Under their face while only your camera is on."
+    }
+  ],
+  "words": {
+    "makeSmall": "The spoken name of the arrow at the top. Default Make the call small.",
+    "calling": "Until they answer. Default Calling.",
+    "ended": "Default Call ended.",
+    "mute": "Default Mute.",
+    "muted": "While your microphone is off. Default Muted.",
+    "speaker": "Default Speaker.",
+    "video": "Default Video.",
+    "flip": "Default Flip.",
+    "end": "Default End.",
+    "yourPicture": "The spoken name of your own picture.",
+    "moveToCorner": "What a screen reader calls moving the small window.",
+    "lost": "Default Connecting again.",
+    "lostLine": "Under it.",
+    "weak": "Default Your connection is weak.",
+    "unmute": "Default Unmute.",
+    "turnOffVideo": "Beside a weak connection. Default Turn off video.",
+    "callAgain": "Default Call again.",
+    "close": "Default Close."
+  },
+  "german": {
+    "calling": "Es klingelt",
+    "ended": "Anruf beendet",
+    "mute": "Stummschalten",
+    "muted": "Stumm",
+    "speaker": "Lautsprecher",
+    "video": "Video",
+    "flip": "Umdrehen",
+    "end": "Auflegen",
+    "weak": "Deine Verbindung ist schwach",
+    "turnOffVideo": "Video ausschalten"
+  }
+}

@@ -14,7 +14,7 @@ import { ComponentNeighbors } from './component-neighbors-bar'
 import { docsColors } from './docs-colors'
 import { sourceFolderUrl } from './docs-urls'
 import { HoverLink } from './hover-link'
-import { InstallSection } from './install-section'
+import { InstallSection, type InstallStep } from './install-section'
 import { OnThisPage, type PageSection } from './on-this-page'
 import { PageLinksColumn } from './page-links-column'
 import { PageTitle } from './page-title'
@@ -32,6 +32,7 @@ export interface ComponentReference {
   codeSample: string
   installCommand: string
   manualImport: string
+  installStep?: InstallStep
 }
 
 interface ComponentPageProps {
@@ -111,6 +112,7 @@ export function ComponentPage({
 
         <PageSectionBlock section={installSection}>
           <InstallSection
+            installStep={reference.installStep}
             manualImport={reference.manualImport}
             npmCommand={reference.installCommand}
           />

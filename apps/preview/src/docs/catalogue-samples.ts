@@ -28,6 +28,7 @@ import { BubbleSample } from './samples/bubble-sample'
 import { ButtonGroupSample } from './samples/button-group-sample'
 import { ButtonSample } from './samples/button-sample'
 import { CalendarSample } from './samples/calendar-sample'
+import { CallScreenSample } from './samples/call-screen-sample'
 import { CameraCaptureSample } from './samples/camera-capture-sample'
 import { CandleTimerSample } from './samples/candle-timer-sample'
 import { CandlestickChartSample } from './samples/candlestick-chart-sample'
@@ -35,11 +36,13 @@ import { CardHeaderSample } from './samples/card-header-sample'
 import { CardSample } from './samples/card-sample'
 import { CardWalletSample } from './samples/card-wallet-sample'
 import { CarouselSample } from './samples/carousel-sample'
+import { CartScreenSample } from './samples/cart-screen-sample'
 import { CascadePickerSample } from './samples/cascade-picker-sample'
 import { ChartSample } from './samples/chart-sample'
 import { ChatInputSample } from './samples/chat-input-sample'
 import { CheckEmailScreenSample } from './samples/check-email-screen-sample'
 import { CheckboxSample } from './samples/checkbox-sample'
+import { CheckoutScreenSample } from './samples/checkout-screen-sample'
 import { ChoiceCardSample } from './samples/choice-card-sample'
 import { CodeBlockSample } from './samples/code-block-sample'
 import { CodeScannerSample } from './samples/code-scanner-sample'
@@ -53,10 +56,12 @@ import { ConfettiSample } from './samples/confetti-sample'
 import { ConfidenceTextSample } from './samples/confidence-text-sample'
 import { ConfirmSliderSample } from './samples/confirm-slider-sample'
 import { ContextMenuSample } from './samples/context-menu-sample'
+import { ConversationScreenSample } from './samples/conversation-screen-sample'
 import { CopyButtonSample } from './samples/copy-button-sample'
 import { CountdownSample } from './samples/countdown-sample'
 import { CouponFieldSample } from './samples/coupon-field-sample'
 import { CreditCardSample } from './samples/credit-card-sample'
+import { DashboardScreenSample } from './samples/dashboard-screen-sample'
 import { DataTableSample } from './samples/data-table-sample'
 import { DatePickerSample } from './samples/date-picker-sample'
 import { DayAgendaSample } from './samples/day-agenda-sample'
@@ -111,11 +116,14 @@ import { HighlightTextSample } from './samples/highlight-text-sample'
 import { HintSample } from './samples/hint-sample'
 import { HoverCardSample } from './samples/hover-card-sample'
 import { IconSample } from './samples/icon-sample'
+import { IdentityCheckScreenSample } from './samples/identity-check-screen-sample'
 import { IllustrationSample } from './samples/illustration-sample'
 import { ImageComparisonSample } from './samples/image-comparison-sample'
 import { ImageCropperSample } from './samples/image-cropper-sample'
 import { ImagePickerSample } from './samples/image-picker-sample'
 import { ImageViewerSample } from './samples/image-viewer-sample'
+import { InboxScreenSample } from './samples/inbox-screen-sample'
+import { IncomingCallScreenSample } from './samples/incoming-call-screen-sample'
 import { IndexBarSample } from './samples/index-bar-sample'
 import { InlineCtaSample } from './samples/inline-cta-sample'
 import { InputGroupSample } from './samples/input-group-sample'
@@ -167,6 +175,7 @@ import { NumberTickerSample } from './samples/number-ticker-sample'
 import { OfflineOutboxSample } from './samples/offline-outbox-sample'
 import { OneLineSample } from './samples/one-line-sample'
 import { OrderSummarySample } from './samples/order-summary-sample'
+import { OrderTrackingScreenSample } from './samples/order-tracking-screen-sample'
 import { PageHeaderSample } from './samples/page-header-sample'
 import { PaginationSample } from './samples/pagination-sample'
 import { ParallaxHeaderSample } from './samples/parallax-header-sample'
@@ -211,6 +220,7 @@ import { SavingsJarSample } from './samples/savings-jar-sample'
 import { ScratchCardSample } from './samples/scratch-card-sample'
 import { ScrollAreaSample } from './samples/scroll-area-sample'
 import { SearchBarSample } from './samples/search-bar-sample'
+import { SearchScreenSample } from './samples/search-screen-sample'
 import { SeatMapSample } from './samples/seat-map-sample'
 import { SectionFooterSample } from './samples/section-footer-sample'
 import { SectionHeaderSample } from './samples/section-header-sample'
@@ -535,6 +545,16 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/edit-profile-screen': EditProfileScreenSample,
   '/components/invite-screen': InviteScreenSample,
   '/components/feedback-screen': FeedbackScreenSample,
+  '/components/identity-check-screen': IdentityCheckScreenSample,
+  '/components/dashboard-screen': DashboardScreenSample,
+  '/components/search-screen': SearchScreenSample,
+  '/components/inbox-screen': InboxScreenSample,
+  '/components/conversation-screen': ConversationScreenSample,
+  '/components/incoming-call-screen': IncomingCallScreenSample,
+  '/components/call-screen': CallScreenSample,
+  '/components/cart-screen': CartScreenSample,
+  '/components/checkout-screen': CheckoutScreenSample,
+  '/components/order-tracking-screen': OrderTrackingScreenSample,
   '/components/success-screen': SuccessScreenSample,
   '/components/problem-screen': ProblemScreenSample,
   '/components/signature-pad': SignaturePadSample,

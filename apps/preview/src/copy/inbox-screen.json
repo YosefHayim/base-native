@@ -1,0 +1,253 @@
+{
+  "title": "Inbox screen",
+  "description": "Every conversation, the newest first, and one line that brings back whoever has waited the longest.",
+  "hint": "Pull a row to the left to pin or archive it, to the right to mark it. Press Daniel's line: he wrote on Monday.",
+  "openedTitle": "Your conversation opens here",
+  "openedLine": "The screen hands you the id.",
+  "states": {
+    "unread": "Unread only",
+    "unreadLine": "One press on the count",
+    "found": "Searching",
+    "foundLine": "Names and the last message",
+    "archived": "Archived",
+    "archivedLine": "With a way back",
+    "offline": "Offline",
+    "offlineLine": "What was loaded stays readable",
+    "loading": "Loading",
+    "loadingLine": "The shape of what comes",
+    "failed": "Didn't load",
+    "failedLine": "Says that nothing is lost",
+    "empty": "Nobody wrote yet",
+    "emptyLine": "Leads to the first message",
+    "nothing": "Nothing found",
+    "nothingLine": "And how to find it"
+  },
+  "installCommand": "npx base-native add inbox-screen",
+  "manualImport": "import { InboxScreen } from 'base-native/inbox-screen'",
+  "codeSample": "import {\n  type InboxConversation,\n  InboxScreen,\n} from 'base-native/inbox-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nconst conversations: InboxConversation[] = [\n  {\n    id: 'noa',\n    name: 'Noa Levi',\n    lastMessage: 'Shall we glaze on Thursday?',\n    time: '09:12',\n    unreadCount: 2,\n    presence: 'online',\n  },\n  {\n    id: 'studio',\n    name: 'Studio friends',\n    lastAuthor: 'Maya',\n    lastMessage: 'The kiln is still warm',\n    time: '08:40',\n    pinned: true,\n  },\n]\n\nexport function MessagesPage() {\n  const insets = useSafeAreaInsets()\n\n  function openConversation(conversationId: string) {\n    router.push(`/messages/${conversationId}`)\n  }\n\n  return (\n    <InboxScreen\n      conversations={conversations}\n      insets={insets}\n      onArchive={messages.archive}\n      onOpen={openConversation}\n      onPinnedChange={messages.setPinned}\n      onReadChange={messages.setRead}\n      onUndoArchive={messages.bringBack}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "conversations",
+      "kind": "readonly InboxConversation[]",
+      "notes": "The newest first. Each has { id, name, lastMessage, time, photo?, group?, presence?, lastAuthor?, mine?, status?, unreadCount?, pinned?, muted?, typingNames?, draft? }. The pinned ones move to the top by themselves. Required."
+    },
+    {
+      "name": "onOpen",
+      "kind": "(conversationId: string) => void",
+      "notes": "Someone pressed a conversation, or the line about who waits the longest. Required."
+    },
+    {
+      "name": "status",
+      "kind": "'ready' | 'loading' | 'offline' | 'failed'",
+      "notes": "Default ready. Offline keeps the conversations and says why nothing new comes."
+    },
+    {
+      "name": "onReadChange",
+      "kind": "(conversationId: string, read: boolean) => void",
+      "notes": "Lets people pull a row forward to mark it as read or unread."
+    },
+    {
+      "name": "onPinnedChange",
+      "kind": "(conversationId: string, pinned: boolean) => void",
+      "notes": "Shows Pin when a row is pulled back."
+    },
+    {
+      "name": "onArchive",
+      "kind": "(conversationId: string) => void",
+      "notes": "Shows Archive when a row is pulled back. Pulling all the way archives at once."
+    },
+    {
+      "name": "onUndoArchive",
+      "kind": "(conversationId: string) => void",
+      "notes": "Shows Undo for six seconds, once the conversation is gone from conversations."
+    },
+    {
+      "name": "onCompose",
+      "kind": "() => void",
+      "notes": "Shows the pencil in the bar, and the button when there is no message yet."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Shows Try again when the status is failed. Return nothing when it worked, or { message }."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "defaultSearch",
+      "kind": "string",
+      "notes": "What is already typed when it opens."
+    },
+    {
+      "name": "footer",
+      "kind": "ReactNode",
+      "notes": "Stands under the last conversation, such as a ListFooter that loads older ones."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<InboxWords>",
+      "notes": "Every text on the screen that isn't yours. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "InboxWords unread",
+      "kind": "(count: number) => string",
+      "notes": "On the button that shows only what is unread."
+    },
+    {
+      "name": "InboxWords waitedLongest",
+      "kind": "(name: string) => string",
+      "notes": "Beside it, with the name of whoever wrote the oldest unread message."
+    },
+    {
+      "name": "InboxWords typing",
+      "kind": "(names: readonly string[]) => string",
+      "notes": "In a row while someone writes."
+    },
+    {
+      "name": "InboxWords unreadMessages",
+      "kind": "(count: number) => string",
+      "notes": "What a screen reader says about the count."
+    },
+    {
+      "name": "InboxWords more",
+      "kind": "(name: string) => string",
+      "notes": "The spoken name of the three dots that open the buttons of a row with a mouse or keys."
+    },
+    {
+      "name": "InboxWords archived",
+      "kind": "(name: string) => string",
+      "notes": "Beside Undo."
+    },
+    {
+      "name": "InboxWords nothingFound",
+      "kind": "(search: string) => string",
+      "notes": "When nothing is found, with the typed words in it."
+    }
+  ],
+  "words": {
+    "back": "The spoken name of the arrow. Default Back.",
+    "title": "Default Messages.",
+    "compose": "Default New message.",
+    "search": "Default Search.",
+    "clearSearch": "The spoken name of the cross. Default Clear search.",
+    "cancelSearch": "Default Cancel.",
+    "allRead": "When nobody waits. Default You're all caught up.",
+    "you": "Before a last message of your own. Default You:",
+    "draft": "Before what you never sent. Default Draft.",
+    "notSent": "Before a message that failed. Default Not sent.",
+    "markRead": "Default Read.",
+    "markUnread": "Default Unread.",
+    "pin": "Default Pin.",
+    "unpin": "Default Unpin.",
+    "archive": "Default Archive.",
+    "undo": "Default Undo.",
+    "loading": "What a screen reader says while it loads.",
+    "offline": "Over the conversations without a connection.",
+    "emptyTitle": "Default No messages yet.",
+    "emptyLine": "What to do when nobody wrote yet.",
+    "nothingFoundLine": "What to do when nothing is found.",
+    "allReadTitle": "With the unread filter on and nothing left. Default You're all caught up.",
+    "allReadLine": "Under it.",
+    "showAll": "Leaves the search or the filter. Default Show everything.",
+    "failedTitle": "Default Your messages didn't load.",
+    "failedLine": "Says that nothing is lost.",
+    "retry": "Default Try again.",
+    "stillFailed": "When trying again failed. Default Still not working."
+  },
+  "stillClosed": "The messages are being repaired. Try again at 10:00.",
+  "search": "glaze",
+  "searchNothing": "parking",
+  "conversations": [
+    {
+      "id": "studio",
+      "name": "Studio friends",
+      "group": true,
+      "lastAuthor": "Maya",
+      "lastMessage": "The kiln is still warm, don't open it before noon",
+      "time": "09:26",
+      "pinned": true,
+      "unreadCount": 5,
+      "muted": true
+    },
+    {
+      "id": "noa",
+      "name": "Noa Levi",
+      "lastMessage": "Shall we glaze on Thursday?",
+      "time": "09:12",
+      "unreadCount": 2,
+      "typingNames": ["Noa"]
+    },
+    {
+      "id": "omer",
+      "name": "Omer Katz",
+      "lastMessage": "Ten bowls, all the same blue",
+      "time": "08:47",
+      "unreadCount": 1
+    },
+    {
+      "id": "lena",
+      "name": "Lena Brandt",
+      "lastMessage": "How much is the small vase?",
+      "time": "Tue",
+      "draft": "It's 48, and I could keep it"
+    },
+    {
+      "id": "clay",
+      "name": "Clay & Co",
+      "lastMessage": "Your 40 kg of stoneware leave today",
+      "time": "Tue"
+    },
+    {
+      "id": "daniel",
+      "name": "Daniel Roth",
+      "lastMessage": "Could you send me the invoice again?",
+      "time": "Mon",
+      "unreadCount": 1
+    },
+    {
+      "id": "ines",
+      "name": "Inês Duarte",
+      "mine": true,
+      "lastMessage": "See you at the market, stand 14",
+      "time": "Sun"
+    },
+    {
+      "id": "jonas",
+      "name": "Jonas Weber",
+      "mine": true,
+      "lastMessage": "The glaze is ready, come by whenever you like",
+      "time": "Sat"
+    },
+    {
+      "id": "maya",
+      "name": "Maya Cohen",
+      "lastMessage": "I'll bring the good coffee",
+      "time": "2 Jan"
+    }
+  ],
+  "german": {
+    "title": "Nachrichten",
+    "compose": "Neue Nachricht schreiben",
+    "search": "Unterhaltungen durchsuchen",
+    "allRead": "Alles gelesen",
+    "you": "Du:",
+    "draft": "Entwurf",
+    "notSent": "Nicht gesendet",
+    "pin": "Anheften",
+    "archive": "Archivieren",
+    "undo": "Rückgängig"
+  }
+}

@@ -10,9 +10,18 @@ import {
   writeInstallCommand,
 } from './install-command'
 
+// Something a control can't do alone, so the app has to add it.
+export interface InstallStep {
+  title: string
+  note: string
+  npmCommand: string
+  sample: string
+}
+
 interface InstallSectionProps {
   npmCommand: string
   manualImport: string
+  installStep?: InstallStep | undefined
 }
 
 interface PackageManagerTabProps {
@@ -24,6 +33,7 @@ interface PackageManagerTabProps {
 export function InstallSection({
   npmCommand,
   manualImport,
+  installStep,
 }: InstallSectionProps) {
   const [chosenManager, setChosenManager] = useState<PackageManager>('npm')
   const command = writeInstallCommand(npmCommand, chosenManager)
@@ -50,6 +60,20 @@ export function InstallSection({
       <Text style={looks.note}>{en.referenceManual}</Text>
 
       <CodeBox sample={manualImport} />
+
+      {installStep != null && (
+        <View style={looks.step}>
+          <Text aria-level={3} role="heading" style={looks.stepTitle}>
+            {installStep.title}
+          </Text>
+          <Text style={looks.stepNote}>{installStep.note}</Text>
+
+          <CodeBox
+            sample={writeInstallCommand(installStep.npmCommand, chosenManager)}
+          />
+          <CodeBox sample={installStep.sample} />
+        </View>
+      )}
     </View>
   )
 }
@@ -114,5 +138,19 @@ const looks = StyleSheet.create({
     marginTop: 8,
     color: theme.mutedForeground,
     fontSize: theme.labelSize,
+  },
+  step: {
+    gap: 12,
+    marginTop: 20,
+  },
+  stepTitle: {
+    color: theme.foreground,
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  stepNote: {
+    color: theme.foreground,
+    fontSize: theme.labelSize,
+    lineHeight: 21,
   },
 })

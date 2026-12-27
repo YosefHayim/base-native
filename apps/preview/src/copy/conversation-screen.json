@@ -1,0 +1,320 @@
+{
+  "title": "Conversation screen",
+  "description": "One conversation: days, answers, what failed and what is new. Reading further up, the way down tells you what the newest message says.",
+  "hint": "Write to Noa, then scroll up before she answers. Press a message to answer it, and press the quote to go back to it.",
+  "states": {
+    "unread": "New since last time",
+    "unreadLine": "Opens where you stopped reading",
+    "answer": "Answering",
+    "answerLine": "The message stands over the field",
+    "failed": "Not sent",
+    "failedLine": "Stays until it goes out",
+    "group": "A group",
+    "groupLine": "A name and a face for each",
+    "offline": "Offline",
+    "offlineLine": "Says what happens to your words",
+    "loading": "Loading",
+    "loadingLine": "The shape of what comes",
+    "broken": "Didn't load",
+    "brokenLine": "Your draft is still there",
+    "empty": "Nobody wrote yet",
+    "emptyLine": "The first word is yours"
+  },
+  "installCommand": "npx base-native add conversation-screen",
+  "manualImport": "import { ConversationScreen } from 'base-native/conversation-screen'",
+  "codeSample": "import {\n  type ConversationMessage,\n  ConversationScreen,\n  type WrittenMessage,\n} from 'base-native/conversation-screen'\nimport { useState } from 'react'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function NoaPage() {\n  const insets = useSafeAreaInsets()\n  const [messages, setMessages] = useState<ConversationMessage[]>([\n    {\n      id: 'question',\n      text: 'Shall we glaze on Thursday?',\n      day: 'Today',\n      time: '09:12',\n    },\n  ])\n\n  function send({ text, answerTo }: WrittenMessage) {\n    const message: ConversationMessage = {\n      id: createId(),\n      text,\n      answerTo,\n      day: 'Today',\n      time: writeTime(new Date()),\n      mine: true,\n      status: 'sending',\n    }\n\n    setMessages([...messages, message])\n    chat.send(message)\n  }\n\n  return (\n    <ConversationScreen\n      conversationId=\"noa\"\n      insets={insets}\n      messages={messages}\n      person={{ name: 'Noa Levi', line: 'Online', presence: 'online' }}\n      onBack={router.back}\n      onResend={chat.resend}\n      onSend={send}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "conversationId",
+      "kind": "string",
+      "notes": "Another id starts the screen over, so a draft for one person never reaches the next. Required."
+    },
+    {
+      "name": "person",
+      "kind": "ConversationPerson",
+      "notes": "{ name, line?, photo?, presence? }: a person, or the name of a group. Required."
+    },
+    {
+      "name": "messages",
+      "kind": "readonly ConversationMessage[]",
+      "notes": "The oldest first. Each has { id, text, day, time, mine?, author?, authorPhoto?, status?, answerTo?, attachment? }. status is 'sending', 'sent', 'read' or 'failed'. Required."
+    },
+    {
+      "name": "onSend",
+      "kind": "(written: WrittenMessage) => void",
+      "notes": "{ text, answerTo }. Add the message with the status sending, then change the status. Required."
+    },
+    {
+      "name": "status",
+      "kind": "'ready' | 'loading' | 'offline' | 'failed'",
+      "notes": "Default ready. What someone started to write stays in every one of them."
+    },
+    {
+      "name": "firstUnreadId",
+      "kind": "string",
+      "notes": "The conversation opens here, under a line that counts what is new. Without it, it opens at the newest message."
+    },
+    {
+      "name": "typingNames",
+      "kind": "readonly string[]",
+      "notes": "Who is typing right now. Stands under the name and is read out."
+    },
+    {
+      "name": "group",
+      "kind": "boolean",
+      "notes": "Shows who wrote each message, with a face. Default false."
+    },
+    {
+      "name": "onResend",
+      "kind": "(messageId: string) => void",
+      "notes": "Shows Try again under a message that failed."
+    },
+    {
+      "name": "onCopy",
+      "kind": "(message: ConversationMessage) => void",
+      "notes": "Shows Copy under a pressed message. A phone has no clipboard without a package, so the app copies."
+    },
+    {
+      "name": "onLoadEarlier",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Shows the button over the oldest message. What is being read doesn't move when older messages come in. When it fails, the screen says so and offers to try again."
+    },
+    {
+      "name": "defaultDraft",
+      "kind": "string",
+      "notes": "What was started and never sent."
+    },
+    {
+      "name": "onDraftChange",
+      "kind": "(draft: string) => void",
+      "notes": "After every change in the field, so the app can keep it."
+    },
+    {
+      "name": "files",
+      "kind": "readonly ChatFile[]",
+      "notes": "The files that go out with the next message, as in ChatInput."
+    },
+    {
+      "name": "onAttach",
+      "kind": "() => void",
+      "notes": "Shows the plus in the field."
+    },
+    {
+      "name": "onRemoveFile",
+      "kind": "(fileId: string) => void",
+      "notes": "Shows a cross on each file."
+    },
+    {
+      "name": "onOpenPerson",
+      "kind": "() => void",
+      "notes": "Someone pressed the name in the bar."
+    },
+    {
+      "name": "onCall",
+      "kind": "() => void",
+      "notes": "Shows the phone in the bar."
+    },
+    {
+      "name": "onVideoCall",
+      "kind": "() => void",
+      "notes": "Shows the camera in the bar."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Shows Try again when the status is failed. Return nothing when it worked, or { message }."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<ConversationWords>",
+      "notes": "Every text on the screen that isn't yours. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "ConversationWords answerTo",
+      "kind": "(name: string) => string",
+      "notes": "Over the field while an answer is written."
+    },
+    {
+      "name": "ConversationWords newMessages",
+      "kind": "(count: number) => string",
+      "notes": "On the line where the new ones start."
+    },
+    {
+      "name": "ConversationWords newestSays",
+      "kind": "(name: string, text: string) => string",
+      "notes": "On the button that goes down. Default Noa: See you there."
+    },
+    {
+      "name": "ConversationWords typing",
+      "kind": "(names: readonly string[]) => string",
+      "notes": "Under the name while someone writes."
+    },
+    {
+      "name": "ConversationWords emptyTitle",
+      "kind": "(name: string) => string",
+      "notes": "Before the first message. Default Say hello to Noa."
+    }
+  ],
+  "words": {
+    "back": "The spoken name of the arrow. Default Back.",
+    "call": "The spoken name of the phone. Default Call.",
+    "videoCall": "The spoken name of the camera. Default Video call.",
+    "message": "In the empty field. Default Message.",
+    "send": "The spoken name of the arrow up. Default Send.",
+    "attach": "The spoken name of the plus. Default Attach a file.",
+    "removeFile": "The spoken name of the cross on a file. Default Remove.",
+    "you": "Your own name over a quote. Default You.",
+    "answer": "Under a pressed message. Default Answer.",
+    "answerToSelf": "Over the field when you answer your own message.",
+    "stopAnswer": "The spoken name of the cross beside the answer.",
+    "copy": "Under a pressed message. Default Copy.",
+    "goToAnswered": "What a screen reader says about a quote.",
+    "sending": "Default Sending.",
+    "sent": "Default Sent.",
+    "read": "Default Read.",
+    "notSent": "Default Not sent.",
+    "resend": "Default Try again.",
+    "toNewest": "The spoken name of the arrow down.",
+    "earlier": "Over the oldest message. Default Earlier messages.",
+    "offline": "Over the field without a connection.",
+    "loading": "What a screen reader says while it loads.",
+    "emptyLine": "Under Say hello.",
+    "failedTitle": "Default This conversation didn't load.",
+    "failedLine": "Says that nothing is lost.",
+    "retry": "Default Try again.",
+    "stillFailed": "When trying again failed. Default Still not working."
+  },
+  "person": "Noa Levi",
+  "firstName": "Noa",
+  "online": "Online",
+  "newTime": "09:31",
+  "today": "Today",
+  "draft": "I could bring the test tiles",
+  "stillClosed": "The messages are being repaired. Try again at 10:00.",
+  "group": "Studio friends",
+  "groupLine": "Maya, Omer, Noa and you",
+  "messages": [
+    {
+      "id": "warm",
+      "text": "Is the kiln still warm?",
+      "day": "Monday",
+      "time": "17:20"
+    },
+    {
+      "id": "until-noon",
+      "text": "Until noon tomorrow. I'd leave it closed.",
+      "day": "Monday",
+      "time": "17:24",
+      "mine": true,
+      "status": "read"
+    },
+    {
+      "id": "patience",
+      "text": "Good, I can be patient. Sometimes.",
+      "day": "Monday",
+      "time": "17:25"
+    },
+    {
+      "id": "blue",
+      "text": "Your blue bowls came out beautifully",
+      "day": "Today",
+      "time": "08:58",
+      "mine": true,
+      "status": "read"
+    },
+    {
+      "id": "all-ten",
+      "text": "All ten? None of them cracked?",
+      "day": "Today",
+      "time": "09:04"
+    },
+    {
+      "id": "nine",
+      "text": "Nine. The tenth is now a very good pen holder.",
+      "day": "Today",
+      "time": "09:06",
+      "mine": true,
+      "status": "read"
+    },
+    {
+      "id": "thursday",
+      "text": "Shall we glaze the others on Thursday?",
+      "day": "Today",
+      "time": "09:12"
+    },
+    {
+      "id": "coffee",
+      "text": "I'll bring the good coffee",
+      "day": "Today",
+      "time": "09:12"
+    }
+  ],
+  "groupMessages": [
+    {
+      "id": "stand",
+      "text": "We got stand 14, right beside the bakery",
+      "day": "Today",
+      "time": "08:31",
+      "author": "Maya"
+    },
+    {
+      "id": "smell",
+      "text": "Nobody will look at our bowls. They'll smell the bread.",
+      "day": "Today",
+      "time": "08:33",
+      "author": "Omer"
+    },
+    {
+      "id": "full",
+      "text": "Then we sell bowls to people with bread",
+      "day": "Today",
+      "time": "08:34",
+      "mine": true,
+      "answerTo": "smell",
+      "status": "read"
+    },
+    {
+      "id": "table",
+      "text": "I have a table and a cloth",
+      "day": "Today",
+      "time": "08:40",
+      "author": "Maya"
+    },
+    {
+      "id": "van",
+      "text": "And I have the van until six",
+      "day": "Today",
+      "time": "08:41",
+      "author": "Maya"
+    }
+  ],
+  "answers": [
+    "Perfect. Ten o'clock?",
+    "Then I'm there. Don't start without me!",
+    "Haha, deal"
+  ],
+  "german": {
+    "message": "Nachricht schreiben",
+    "answer": "Antworten",
+    "copy": "Kopieren",
+    "read": "Gelesen",
+    "sent": "Gesendet",
+    "notSent": "Nicht gesendet",
+    "resend": "Noch einmal versuchen"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "title": "Order tracking screen",
+  "description": "When it comes, where it is, and who brings it. When the day changes, the old one stays visible, with the reason beside it.",
+  "hint": "Press the round arrow at the top. The parcel moves one stop further each time.",
+  "states": {
+    "late": "A day later",
+    "lateLine": "The old day, the new one, and why",
+    "van": "Nearly there",
+    "vanLine": "The map and the courier come with the van",
+    "missed": "Nobody was home",
+    "missedLine": "One thing to do, right at the top",
+    "arrived": "At the door",
+    "arrivedLine": "With a picture of where it stands",
+    "offline": "No connection",
+    "offlineLine": "Says how old this is",
+    "loading": "Loading",
+    "loadingLine": "Before your app has the parcel",
+    "failed": "Didn't load",
+    "failedLine": "Says nothing about the parcel",
+    "unknown": "An unknown place",
+    "unknownLine": "Your app doesn't list this stop, so nothing is claimed"
+  },
+  "installCommand": "npx base-native add order-tracking-screen",
+  "manualImport": "import { OrderTrackingScreen } from 'base-native/order-tracking-screen'",
+  "codeSample": "import { OrderTrackingScreen } from 'base-native/order-tracking-screen'\nimport { Linking } from 'react-native'\nimport MapView, { Marker } from 'react-native-maps'\n\nconst van = { latitude: 53.2707, longitude: -9.0568 }\n\nexport function OrderPage() {\n  return (\n    <OrderTrackingScreen\n      arrival={{\n        title: 'Friday, 15 January',\n        line: 'Between 9:00 and 13:00',\n        before: 'Thursday, 14 January',\n        reason: 'Snow closed the road overnight.',\n      }}\n      courier={{ name: 'Mairead Byrne', line: 'White van' }}\n      currentStopId=\"van\"\n      map={\n        <MapView\n          initialRegion={{ ...van, latitudeDelta: 0.05, longitudeDelta: 0.05 }}\n          style={{ flex: 1 }}\n        >\n          <Marker coordinate={van} />\n        </MapView>\n      }\n      orderNumber=\"4821\"\n      stops={[\n        { id: 'packed', title: 'Packed', time: 'Tue 16:20' },\n        { id: 'depot', title: 'At the depot', time: 'Wed 22:05' },\n        { id: 'van', title: 'In the van', time: 'Fri 08:12' },\n        { id: 'door', title: 'At your door' },\n      ]}\n      updatedAt=\"10:12\"\n      onCall={() => Linking.openURL('tel:+353915550142')}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "orderNumber",
+      "kind": "string",
+      "notes": "Above the things, with a copy button. Required."
+    },
+    {
+      "name": "arrival",
+      "kind": "OrderArrival",
+      "notes": "{ title, line?, before?, reason? }, already written. before is crossed out, reason says why it changed. Required."
+    },
+    {
+      "name": "stops",
+      "kind": "readonly TrackingStop[]",
+      "notes": "{ id, title, line?, time?, sign? } from the first to the door. sign is the icon on the road. Required."
+    },
+    {
+      "name": "currentStopId",
+      "kind": "string",
+      "notes": "Where it is now. The last stop means delivered. For an id that isn't in stops, the screen says that nobody knows. Required."
+    },
+    {
+      "name": "status",
+      "kind": "'ready' | 'loading' | 'offline' | 'failed'",
+      "notes": "Default 'ready'."
+    },
+    {
+      "name": "attention",
+      "kind": "OrderAttention",
+      "notes": "{ title, line?, actionLabel, onPress }: something only this person can solve."
+    },
+    {
+      "name": "courier",
+      "kind": "OrderCourier",
+      "notes": "{ name, line?, picture? }. Show it once somebody is on the way."
+    },
+    {
+      "name": "onCall",
+      "kind": "() => void",
+      "notes": "Shows the call button beside the courier."
+    },
+    {
+      "name": "onMessage",
+      "kind": "() => void",
+      "notes": "Shows the message button beside the courier."
+    },
+    {
+      "name": "map",
+      "kind": "ReactNode",
+      "notes": "Your own map, 200 high. The kit brings none."
+    },
+    {
+      "name": "proof",
+      "kind": "DeliveryProof",
+      "notes": "{ picture, line }: where it stands now."
+    },
+    {
+      "name": "things",
+      "kind": "readonly TrackedThing[]",
+      "notes": "{ id, title, line?, picture? }: what is in the parcel."
+    },
+    {
+      "name": "updatedAt",
+      "kind": "string",
+      "notes": "Already written, such as 10:12."
+    },
+    {
+      "name": "onRefresh",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Shows the round arrow. When it throws, the last known place stays."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Shows Try again when status is 'failed'."
+    },
+    {
+      "name": "onHelp",
+      "kind": "() => void",
+      "notes": "Shows Something is wrong at the bottom."
+    },
+    {
+      "name": "onCopy",
+      "kind": "(orderNumber: string) => void",
+      "notes": "Copies the order number on a phone, with expo-clipboard for example."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<OrderTrackingWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    }
+  ],
+  "words": {
+    "back": "The spoken name of the back button. Default Back.",
+    "loading": "Spoken while status is 'loading'.",
+    "refresh": "The spoken name of the round arrow. Default Look again.",
+    "refreshFailed": "When onRefresh throws.",
+    "arrives": "Above the day. Default Arrives.",
+    "arrived": "Above the day once it is there. Default Arrived.",
+    "waits": "Above the title while there is attention. Default Waits for you.",
+    "before": "Spoken for the crossed out day, with {date}.",
+    "place": "Spoken for the road, with {stop}, {number} and {count}.",
+    "updated": "With {time}. Default Updated {time}.",
+    "offline": "Without updatedAt. Default You're offline.",
+    "offlineSince": "With {time}. Default You're offline. This is from {time}.",
+    "call": "Spoken, with {name}. Default Call {name}.",
+    "message": "Spoken, with {name}. Default Write to {name}.",
+    "history": "Default The whole way.",
+    "stopCount": "Under the road, with {number} and {count}. Default {number} of {count}.",
+    "order": "With {number}. Default Order {number}.",
+    "copyOrderNumber": "Spoken. Default Copy the order number.",
+    "copied": "Default Copied.",
+    "help": "The button at the bottom. Default Something is wrong.",
+    "placeUnknown": "When currentStopId isn't one of the stops. Default We don't know where it is right now.",
+    "failedTitle": "Default We can't show your parcel right now.",
+    "failedLine": "Default Check your connection and try again.",
+    "failed": "When onRetry throws.",
+    "retry": "Default Try again."
+  },
+  "onTime": "On time",
+  "known": "Known",
+  "unknown": "Not known",
+  "german": {
+    "back": "Zurück",
+    "arrives": "Voraussichtliche Ankunft",
+    "arrived": "Angekommen",
+    "waits": "Wartet auf Sie",
+    "updated": "Aktualisiert um {time}",
+    "offline": "Keine Verbindung",
+    "offlineSince": "Keine Verbindung. Stand von {time}.",
+    "history": "Der ganze Weg",
+    "stopCount": "{number} von {count}",
+    "placeUnknown": "Wir wissen gerade nicht, wo es ist",
+    "order": "Bestellung {number}",
+    "help": "Etwas stimmt nicht"
+  }
+}
