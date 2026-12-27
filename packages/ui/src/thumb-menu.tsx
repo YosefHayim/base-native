@@ -15,6 +15,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { readStatusBarHeight } from './status-bar-height'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
@@ -172,7 +173,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
 
   function measureThen(show: (place: Place) => void) {
     frame.current?.measureInWindow(function showAt(x, y, width, height) {
-      show({ x, y, width, height })
+      show({ x, y: y + readStatusBarHeight(), width, height })
     })
   }
 
