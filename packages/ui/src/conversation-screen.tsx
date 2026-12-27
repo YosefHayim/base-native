@@ -41,7 +41,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useConversationNews } from './use-conversation-news'
-import { useConversationPlace } from './use-conversation-place'
+import { KEPT_PLACE, useConversationPlace } from './use-conversation-place'
 import { useConversationResend } from './use-conversation-resend'
 import { useRightToLeft } from './use-right-to-left'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
@@ -106,8 +106,6 @@ const NO_FILES: readonly ChatFile[] = []
 const POINT_MILLISECONDS = 1400
 const FIRST_DRAWN_LINES = 20
 const UNHEARD_SIGN = '\u200b'
-// A phone holds what is being read in place when a message comes in below.
-const KEPT_PLACE = { minIndexForVisible: 0 }
 // Some browsers hold the place too, and then it would move twice.
 const LIST_ROOM = { flex: 1, overflowAnchor: 'none' }
 
