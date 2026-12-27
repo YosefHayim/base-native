@@ -1,0 +1,162 @@
+{
+  "title": "Notification stack",
+  "description": "Notifications lie in a pile. A press fans them out, a swipe takes one away, or the whole pile.",
+  "showcaseTitle": "Tuesday, 4 May",
+  "showcaseEmpty": "Nothing new",
+  "showcaseNew": "One more",
+  "showcaseUndo": "Bring back",
+  "messagesLabel": "Chats",
+  "deliveriesLabel": "Deliveries",
+  "messages": [
+    {
+      "name": "noa-tickets",
+      "title": "Noa Peretz",
+      "description": "I got us two tickets for Friday! Doors open at 19:30.",
+      "time": "9:41"
+    },
+    {
+      "name": "mateus-key",
+      "title": "Mateus Rocha",
+      "description": "The key is with the neighbour on the second floor.",
+      "time": "9:12"
+    },
+    {
+      "name": "ines-photos",
+      "title": "Inês Duarte",
+      "description": "Sent you 14 photos from Sunday.",
+      "time": "8:56"
+    },
+    {
+      "name": "noa-friday",
+      "title": "Noa Peretz",
+      "description": "Are you free on Friday evening?",
+      "time": "8:30"
+    }
+  ],
+  "deliveries": [
+    {
+      "name": "lamp",
+      "title": "Lamp on its way",
+      "description": "Arrives today between 14:00 and 16:00.",
+      "time": "8:15"
+    },
+    {
+      "name": "books",
+      "title": "Two books are ready",
+      "description": "Pick them up at Rua Augusta 24 until Saturday.",
+      "time": "7:50"
+    }
+  ],
+  "laterMessage": {
+    "title": "Mateus Rocha",
+    "description": "Are you home already?",
+    "time": "now"
+  },
+  "sampleLabel": "Reminders",
+  "sampleNotifications": [
+    {
+      "name": "plants",
+      "title": "Water the plants",
+      "description": "The ones on the balcony too.",
+      "time": "18:00"
+    },
+    {
+      "name": "bins",
+      "title": "Bins out",
+      "description": "Paper and glass tonight.",
+      "time": "17:30"
+    },
+    {
+      "name": "call",
+      "title": "Call the dentist",
+      "description": "Before they close at 17:00.",
+      "time": "15:00"
+    }
+  ],
+  "stateTitle": "Piled or fanned out",
+  "stateNote": "One stack for each group: give messages one and deliveries another.",
+  "openName": "Fanned out",
+  "openApi": "defaultOpen",
+  "firmName": "Can't be swiped away",
+  "firmApi": "without onRemove",
+  "firmLabel": "Alerts",
+  "firmNotifications": [
+    {
+      "name": "gate",
+      "title": "Gate changed to B14",
+      "description": "TP 1023 to Porto boards at 10:35.",
+      "time": "9:58"
+    },
+    {
+      "name": "delay",
+      "title": "15 minutes late",
+      "description": "TP 1023 now leaves at 11:05.",
+      "time": "9:20"
+    }
+  ],
+  "installCommand": "npx base-native add notification-stack",
+  "manualImport": "import { NotificationStack } from 'base-native/notification-stack'",
+  "codeSample": "import {\n  NotificationStack,\n  type StackedNotification,\n} from 'base-native/notification-stack'\nimport { useState } from 'react'\n\nconst morningMessages: StackedNotification[] = [\n  { name: '1', title: 'Noa', description: 'Two tickets for Friday!' },\n  { name: '2', title: 'Mateus', description: 'The key is upstairs.' },\n]\n\nexport function Messages() {\n  const [messages, setMessages] = useState(morningMessages)\n\n  function remove(names: readonly string[]) {\n    const keptMessages = messages.filter(function isKept(message) {\n      return names.includes(message.name) == false\n    })\n\n    setMessages(keptMessages)\n  }\n\n  return (\n    <NotificationStack\n      label=\"Messages\"\n      notifications={messages}\n      onRemove={remove}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Name of the group. It stands above the open stack. Required."
+    },
+    {
+      "name": "notifications",
+      "kind": "readonly StackedNotification[]",
+      "notes": "Newest first: name, title and description, and if you like a time and media such as an avatar. Required."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether it is fanned out, when your app decides."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether it starts fanned out. Off by default."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(isOpen: boolean) => void",
+      "notes": "Runs when somebody fans it out or piles it up."
+    },
+    {
+      "name": "onPress",
+      "kind": "(notificationName: string) => void",
+      "notes": "Runs when somebody presses one notification. A press on the pile fans it out."
+    },
+    {
+      "name": "onRemove",
+      "kind": "(notificationNames: readonly string[]) => void",
+      "notes": "Runs with the names that were swiped away. Take them out of the list. Without it nothing can be swiped."
+    },
+    {
+      "name": "countLabel",
+      "kind": "string",
+      "notes": "What a screen reader says after the number in the pile. Default notifications."
+    },
+    {
+      "name": "showLessLabel",
+      "kind": "string",
+      "notes": "Words on the button that piles them up again. Default Show less."
+    },
+    {
+      "name": "clearLabel",
+      "kind": "string",
+      "notes": "Words on the button that takes them all away. Default Clear all."
+    },
+    {
+      "name": "removeLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for taking one away. Default Remove."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

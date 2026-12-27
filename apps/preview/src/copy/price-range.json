@@ -1,0 +1,124 @@
+{
+  "title": "Price range",
+  "description": "Two handles under a picture of all the prices, so nobody picks an empty range. Drag an end, drag the middle, or type the price.",
+  "currency": "€",
+  "lowestLabel": "From",
+  "highestLabel": "To",
+  "showcaseTitle": "Stays in Lisbon",
+  "showcaseLine": "14 to 17 May 2027, two guests",
+  "showcaseLabel": "Price per night",
+  "showcaseCounts": [
+    1, 2, 4, 7, 9, 14, 18, 23, 26, 24, 27, 22, 19, 17, 14, 15, 11, 9, 8, 6, 7,
+    5, 4, 4, 3, 2, 3, 2, 1, 2, 1, 1, 0, 1, 1, 0, 0, 1, 0, 3
+  ],
+  "showcaseShow": "Show",
+  "showcaseStays": "stays",
+  "showcaseReset": "Any",
+  "sampleLabel": "Price",
+  "sampleCounts": [1, 3, 5, 8, 12, 9, 7, 8, 5, 3, 2, 2, 1, 1],
+  "countTitle": "What it tells",
+  "countNote": "The number follows the finger. An open end also stands for everything above it.",
+  "countName": "Counts along",
+  "countApi": "countLabel=\"laptops\"",
+  "countLabel": "Laptops",
+  "countWords": "laptops",
+  "laptopCounts": [
+    2, 5, 9, 14, 17, 21, 16, 12, 13, 9, 8, 6, 5, 6, 4, 3, 2, 2, 1, 1
+  ],
+  "openName": "Open end",
+  "openApi": "openEnded",
+  "openLabel": "Rent per month",
+  "rentCounts": [
+    1, 4, 9, 15, 19, 24, 22, 18, 16, 11, 9, 7, 6, 4, 5, 3, 2, 2, 1, 6
+  ],
+  "roomTitle": "Few prices and none to change",
+  "roomNote": "Any number of bars. Big steps keep the price round.",
+  "fewName": "Big steps",
+  "fewApi": "step={25}",
+  "fewLabel": "Tickets",
+  "fewCounts": [6, 12, 9, 4, 2, 1],
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "disabledLabel": "Delivery",
+  "disabledCounts": [2, 4, 7, 6, 8, 5, 3, 3, 2, 1],
+  "installCommand": "npx base-native add price-range",
+  "manualImport": "import { PriceRange } from 'base-native/price-range'",
+  "codeSample": "import { PriceRange, type PriceRangeValue } from 'base-native/price-range'\nimport { useState } from 'react'\n\nconst staysPerPrice = [2, 6, 14, 23, 19, 12, 8, 5, 3, 1]\n\nfunction writePrice(price: number) {\n  return `€${price}`\n}\n\nexport function StayPrices() {\n  const [prices, setPrices] = useState<PriceRangeValue>([80, 200])\n\n  return (\n    <PriceRange\n      countLabel=\"stays\"\n      counts={staysPerPrice}\n      formatValue={writePrice}\n      label=\"Price per night\"\n      max={240}\n      min={40}\n      onValueChange={setPrices}\n      openEnded\n      step={10}\n      value={prices}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the prices are for, above the bars. Required."
+    },
+    {
+      "name": "counts",
+      "kind": "readonly number[]",
+      "notes": "How many there are at each price, one number for each bar from min to max. Required."
+    },
+    {
+      "name": "min",
+      "kind": "number",
+      "notes": "The price at the start. Required."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "The price at the end. Required."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "What a handle settles on. A typed price stays as it is. Default 1."
+    },
+    {
+      "name": "value",
+      "kind": "readonly [number, number]",
+      "notes": "The lowest and the highest price, when your app decides."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "readonly [number, number]",
+      "notes": "The prices at the start, when the control decides. Default is everything."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(nextRange: PriceRangeValue) => void",
+      "notes": "Runs with both prices at every step of a drag, a key or a typed price."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(price: number) => string",
+      "notes": "Writes a price, such as with a currency. Default is the plain number."
+    },
+    {
+      "name": "openEnded",
+      "kind": "boolean",
+      "notes": "Adds a plus to the highest price while it stands at max. Off by default."
+    },
+    {
+      "name": "countLabel",
+      "kind": "string",
+      "notes": "Shows how many are in the range, with this word after the number."
+    },
+    {
+      "name": "lowestLabel",
+      "kind": "string",
+      "notes": "Name of the first handle and field. Default Lowest price."
+    },
+    {
+      "name": "highestLabel",
+      "kind": "string",
+      "notes": "Name of the second handle and field. Default Highest price."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Nothing can be moved or typed. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

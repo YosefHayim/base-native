@@ -1,0 +1,88 @@
+import { Button } from 'base-native/button'
+import { MovingBackground } from 'base-native/moving-background'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/moving-background.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+const DUSK = '#5b5bd6'
+
+export function MovingBackgroundShowcase() {
+  const [isRunning, setIsRunning] = useState(true)
+
+  function changeRunning() {
+    setIsRunning(isRunning == false)
+  }
+
+  return (
+    <ShowcaseSheet>
+      <MovingBackground
+        color={DUSK}
+        paused={isRunning == false}
+        style={looks.screen}
+      >
+        <Text style={looks.time}>{copy.showcaseTime}</Text>
+
+        <View style={looks.words}>
+          <Text style={looks.title}>{copy.showcaseTitle}</Text>
+          <Text style={looks.line}>{pickLine(isRunning)}</Text>
+        </View>
+
+        <Button
+          entrance="none"
+          label={pickButtonLabel(isRunning)}
+          onPress={changeRunning}
+          size="lg"
+        />
+      </MovingBackground>
+    </ShowcaseSheet>
+  )
+}
+
+function pickLine(isRunning: boolean): string {
+  if (isRunning) {
+    return copy.showcaseRunning
+  }
+
+  return copy.showcaseLine
+}
+
+function pickButtonLabel(isRunning: boolean): string {
+  if (isRunning) {
+    return copy.showcasePause
+  }
+
+  return copy.showcaseBegin
+}
+
+const looks = StyleSheet.create({
+  screen: {
+    height: 420,
+    justifyContent: 'space-between',
+    margin: -24,
+    padding: 24,
+    borderRadius: 23,
+    borderCurve: 'continuous',
+  },
+  time: {
+    color: theme.foreground,
+    fontSize: 14,
+    fontVariant: ['tabular-nums'],
+  },
+  words: {
+    gap: 6,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 32,
+    fontWeight: '600',
+    letterSpacing: -1,
+    lineHeight: 36,
+  },
+  line: {
+    color: theme.foreground,
+    fontSize: 16,
+  },
+})

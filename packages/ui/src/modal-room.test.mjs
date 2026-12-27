@@ -15,6 +15,7 @@ const MENUS_WITHOUT_COVER = [
   'native-select.tsx',
   'popover.tsx',
   'select.tsx',
+  'split-button-menu.tsx',
 ]
 
 function stopsAtTheBars(source) {

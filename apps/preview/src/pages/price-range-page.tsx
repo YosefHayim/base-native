@@ -1,0 +1,23 @@
+import copy from '@/copy/price-range.json'
+import { ComponentPage } from '@/docs/component-page'
+import { PriceRangePreview } from '@/pages/price-range-preview'
+import { PriceRangeShowcase } from '@/pages/price-range-showcase'
+
+export function PriceRangePage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      previewPath="/preview/price-range"
+      reference={{
+        apiRows: copy.api,
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={<PriceRangeShowcase />}
+      title={copy.title}
+    >
+      <PriceRangePreview />
+    </ComponentPage>
+  )
+}

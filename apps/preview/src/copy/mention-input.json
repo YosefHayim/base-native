@@ -1,0 +1,130 @@
+{
+  "title": "Mention input",
+  "description": "Type @ and pick a person. The name becomes one piece: it moves as one and is deleted as one.",
+  "people": [
+    { "id": "noa", "name": "Noa Levi", "note": "Design" },
+    { "id": "daan", "name": "Daan de Wit", "note": "Site manager" },
+    { "id": "nadia", "name": "Nadia Osei", "note": "Finance" },
+    { "id": "jose", "name": "José Prat", "note": "Electrics" },
+    { "id": "mila", "name": "Mila Novak", "note": "Planning" },
+    { "id": "sem", "name": "Sem Bakker", "note": "Paint" }
+  ],
+  "showcaseTitle": "Kitchen, second floor",
+  "showcaseLine": "Due Thursday 14 January 2027",
+  "showcaseFirstName": "Daan de Wit",
+  "showcaseFirst": {
+    "text": "Tiles are in. @José Prat can you close the wall before Tuesday?",
+    "mentions": [{ "personId": "jose", "start": 14, "end": 24 }]
+  },
+  "you": "You",
+  "fieldLabel": "Comment",
+  "placeholder": "Add a comment",
+  "peopleLabel": "People",
+  "sendLabel": "Send",
+  "looksTitle": "In the field and in the message",
+  "looksNote": "MentionText shows the sent message, with the names a little stronger.",
+  "filledName": "With a name in it",
+  "filledApi": "defaultValue={message}",
+  "filled": {
+    "text": "@Mila Novak is Friday still free?",
+    "mentions": [{ "personId": "mila", "start": 0, "end": 11 }]
+  },
+  "sentName": "The sent message",
+  "sentApi": "<MentionText message={message} />",
+  "formTitle": "In a form",
+  "formNote": "Without onSend it is a plain field. side opens the list below it.",
+  "formName": "List below",
+  "formApi": "side=\"bottom\"",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "installCommand": "npx base-native add mention-input",
+  "manualImport": "import { MentionInput, MentionText } from 'base-native/mention-input'",
+  "codeSample": "import {\n  MentionInput,\n  type MentionMessage,\n  MentionText,\n} from 'base-native/mention-input'\nimport { useState } from 'react'\nimport { View } from 'react-native'\n\nconst people = [\n  { id: 'noa', name: 'Noa Levi', note: 'Design' },\n  { id: 'daan', name: 'Daan de Wit', note: 'Site manager' },\n]\n\nexport function Comments() {\n  const [sent, setSent] = useState<MentionMessage | null>(null)\n\n  return (\n    <View>\n      {sent != null && <MentionText message={sent} />}\n      <MentionInput people={people} onSend={setSent} />\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "people",
+      "kind": "MentionPerson[]",
+      "notes": "Who can be named: id and name, and if you like a short note and a photo. Required."
+    },
+    {
+      "name": "value",
+      "kind": "MentionMessage",
+      "notes": "The text and where the names stand in it, when your app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "MentionMessage",
+      "notes": "What is in it at the start, when the field holds it. Empty by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(message: MentionMessage) => void",
+      "notes": "Runs with every change. Each mention has the id of the person."
+    },
+    {
+      "name": "onSend",
+      "kind": "(message: MentionMessage) => void",
+      "notes": "Shows the send button and empties the field after it. Enter sends too, on a computer."
+    },
+    {
+      "name": "side",
+      "kind": "top | bottom",
+      "notes": "Where the list of people opens. Default top, for a field at the bottom of a chat."
+    },
+    {
+      "name": "maxLines",
+      "kind": "number",
+      "notes": "How many lines it grows before it scrolls. Default 6."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether nothing can be typed. Off by default."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the field. Default Message."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Shown while it is empty. Default Write a message, @ for a person."
+    },
+    {
+      "name": "peopleLabel",
+      "kind": "string",
+      "notes": "What a screen reader calls the list. Default People."
+    },
+    {
+      "name": "sendLabel",
+      "kind": "string",
+      "notes": "What a screen reader calls the button. Default Send."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it comes in. Default rise."
+    },
+    {
+      "name": "MentionText message",
+      "kind": "MentionMessage",
+      "notes": "The sent message to show. Required."
+    },
+    {
+      "name": "MentionText onPersonPress",
+      "kind": "(personId: string) => void",
+      "notes": "Makes each name a link, for example to the person’s page."
+    },
+    {
+      "name": "MentionText style",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Size and color, such as the ink of the bubble around it."
+    }
+  ]
+}
