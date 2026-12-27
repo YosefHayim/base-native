@@ -4,6 +4,7 @@ import {
   Animated,
   type GestureResponderEvent,
   type KeyDownEvent,
+  Platform,
   StyleSheet,
   View,
 } from 'react-native'
@@ -61,6 +62,10 @@ const GRIP_WIDTH = 14
 const WIDEST_STRIP_BAR = 10
 const FRAME_LINE = 1.5
 const QUIET_STRENGTH = 0.4
+
+// A phone tells where a finger is inside the part it touches. Touches have to
+// reach the strip itself, or a grip would count from its own edge.
+const FRAME_TOUCHES = Platform.select({ web: 'auto', default: 'none' } as const)
 
 // All places in one small row. Its frame is what the chart above shows.
 export function GroupedBarsStrip({
@@ -252,6 +257,7 @@ export function GroupedBarsStrip({
       </View>
 
       <Animated.View
+        pointerEvents={FRAME_TOUCHES}
         style={[looks.frame, { start: startPlace, width: frameWidth }]}
       >
         <View aria-hidden={true} style={looks.lens}>
