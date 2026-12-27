@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 import {
   type ConversationMessage,
   countMessagesAfter,
+  countScrolledByHand,
   listConversationLines,
   listNewsIds,
   type MessageLine,
@@ -220,5 +221,59 @@ describe('where the conversation moves', function describeMoves() {
     expect(countMessagesAfter(messages, 'answer')).toBe(2)
     expect(countMessagesAfter(messages, 'thanks')).toBe(0)
     expect(countMessagesAfter(messages, undefined)).toBe(0)
+  })
+})
+
+describe('who scrolled', function describeScrolling() {
+  const atOldest = { scrolled: 900, farthest: 900 }
+
+  test('a hand that scrolls either way is followed', function followsHand() {
+    const inTheMiddle = { scrolled: 400, farthest: 900 }
+
+    const wayUp = countScrolledByHand({
+      earlier: inTheMiddle,
+      current: { scrolled: 460, farthest: 900 },
+    })
+
+    const wayDown = countScrolledByHand({
+      earlier: atOldest,
+      current: { scrolled: 800, farthest: 900 },
+    })
+
+    expect(wayUp).toBe(60)
+    expect(wayDown).toBe(-100)
+  })
+
+  test('a list that gets shorter at its oldest end is nobody scrolling', function ignoresPull() {
+    const wayAfterPull = countScrolledByHand({
+      earlier: atOldest,
+      current: { scrolled: 850, farthest: 850 },
+    })
+
+    const wayAfterPullAndGrowth = countScrolledByHand({
+      earlier: atOldest,
+      current: { scrolled: 850, farthest: 1400 },
+    })
+
+    expect(wayAfterPull).toBe(0)
+    expect(wayAfterPullAndGrowth).toBe(0)
+  })
+
+  test('near the oldest end only the pulled part is left out', function splitsWay() {
+    const wayScrolled = countScrolledByHand({
+      earlier: { scrolled: 880, farthest: 900 },
+      current: { scrolled: 800, farthest: 850 },
+    })
+
+    expect(wayScrolled).toBe(-50)
+  })
+
+  test('the rest of a rounded pixel is nobody scrolling', function ignoresRest() {
+    const wayScrolled = countScrolledByHand({
+      earlier: { scrolled: 400.6, farthest: 900 },
+      current: { scrolled: 401, farthest: 1400 },
+    })
+
+    expect(wayScrolled).toBe(0)
   })
 })
