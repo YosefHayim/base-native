@@ -3,12 +3,7 @@ import { createServer } from 'node:http'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 
-import { siteUrl } from '../src/docs/docs-urls.ts'
-
 export const builtFolder = fileURLToPath(new URL('../dist', import.meta.url))
-
-// On GitHub Pages the site stands in a folder, such as /touchmade.
-const siteFolder = new URL(siteUrl).pathname
 
 const contentTypes = {
   html: 'text/html',
@@ -17,8 +12,11 @@ const contentTypes = {
 }
 
 // GitHub Pages also finds /components/sheet in components/sheet.html.
-function nameBuiltFile(address) {
-  const path = address.replace(siteFolder, '')
+function nameBuiltFile(path) {
+  if (path == '/') {
+    return '/index.html'
+  }
+
   const lastPart = path.split('/').at(-1)
 
   if (lastPart.includes('.')) {
@@ -29,8 +27,8 @@ function nameBuiltFile(address) {
 }
 
 async function sendBuiltFile(request, response) {
-  const address = new URL(request.url, 'http://localhost').pathname
-  const fileName = nameBuiltFile(address)
+  const path = new URL(request.url, 'http://localhost').pathname
+  const fileName = nameBuiltFile(path)
   const fileEnding = fileName.split('.').at(-1)
 
   try {
@@ -60,7 +58,7 @@ export async function openBuiltSite() {
   }
 
   return {
-    address: `http://127.0.0.1:${server.address().port}${siteFolder}`,
+    address: `http://127.0.0.1:${server.address().port}`,
     browser,
     close,
   }
