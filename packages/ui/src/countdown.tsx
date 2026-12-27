@@ -53,7 +53,7 @@ export function Countdown({
   describeTimeLeft = describeInEnglish,
   numberEffect = 'none',
   style,
-  entrance = 'rise',
+  entrance,
 }: CountdownProps) {
   const looks = useLooks(describeLooks)
   const millisecondsLeft = useMillisecondsLeft(Number(endsAt), onEnd)

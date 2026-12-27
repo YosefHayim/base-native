@@ -45,7 +45,7 @@ export function Collapsible({
   disabled = false,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: CollapsibleProps) {
   const looks = useLooks(describeLooks)
   const [storedOpen, setStoredOpen] = useState(defaultOpen)

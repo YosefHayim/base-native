@@ -82,7 +82,7 @@ export function FunnelChart({
   lostLabel = 'left before this',
   biggestDropLabel = 'Biggest drop',
   style,
-  entrance = 'rise',
+  entrance,
 }: FunnelChartProps) {
   const looks = useLooks(describeLooks)
   const [storedName, setStoredName] = useState(defaultValue)

@@ -155,7 +155,7 @@ function PlacedToaster({
   bottomInset = 0,
   toasterId,
   style,
-  entrance = 'rise',
+  entrance,
 }: ToasterProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

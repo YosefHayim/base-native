@@ -64,7 +64,7 @@ export function BadgeGroup({
   label,
   onPress,
   style,
-  entrance = 'rise',
+  entrance,
 }: BadgeGroupProps) {
   const looks = useLooks(describeLooks)
   const press = onPress ?? null

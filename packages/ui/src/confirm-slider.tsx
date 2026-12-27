@@ -77,7 +77,7 @@ export function ConfirmSlider({
   disabled = false,
   hint = readDefaultHint(),
   style,
-  entrance = 'rise',
+  entrance,
 }: ConfirmSliderProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)

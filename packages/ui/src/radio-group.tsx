@@ -81,7 +81,7 @@ export function RadioGroup({
   orientation = 'vertical',
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: RadioGroupProps) {
   const looks = useLooks(describeLooks)
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)

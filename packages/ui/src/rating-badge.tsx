@@ -62,7 +62,7 @@ export function RatingBadge({
   variant = 'dark',
   value,
   style,
-  entrance = 'rise',
+  entrance,
 }: RatingBadgeProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

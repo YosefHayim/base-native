@@ -75,7 +75,7 @@ export function AddressSearch({
   attribution,
   labels: ownLabels,
   style,
-  entrance = 'rise',
+  entrance,
 }: AddressSearchProps) {
   const looks = useLooks(describeLooks)
   const labels = { ...ENGLISH_LABELS, ...ownLabels }

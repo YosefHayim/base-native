@@ -124,7 +124,7 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
   emptyLabel = 'No photos yet',
   formatCount = writeCount,
   style,
-  entrance = 'rise',
+  entrance,
 }: PhotoGridProps<Photo>) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()

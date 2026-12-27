@@ -53,7 +53,7 @@ export function Sheet({
   onOpenChange,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: SheetProps) {
   const { isOpen, changeOpen } = useControlledOpen(
     open,

@@ -304,11 +304,7 @@ function PaginationControl({
   )
 }
 
-export function Pagination({
-  children,
-  style,
-  entrance = 'rise',
-}: PaginationProps) {
+export function Pagination({ children, style, entrance }: PaginationProps) {
   const looks = useLooks(describeLooks)
 
   return (

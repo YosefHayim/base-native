@@ -24,7 +24,7 @@ export function DirectionProvider({
   children,
   direction = 'ltr',
   style,
-  entrance = 'rise',
+  entrance,
 }: DirectionProviderProps) {
   return (
     <sharedDirection.Provider value={direction}>

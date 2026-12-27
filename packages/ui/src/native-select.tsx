@@ -155,7 +155,7 @@ export function NativeSelect({
   invalid = false,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: NativeSelectProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

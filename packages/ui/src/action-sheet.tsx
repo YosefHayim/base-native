@@ -85,7 +85,7 @@ export function ActionSheet({
   onOpenChange,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: ActionSheetProps) {
   const { isOpen, changeOpen } = useControlledOpen(
     open,

@@ -79,7 +79,7 @@ export function CouponField({
   locale,
   labels: ownLabels,
   style,
-  entrance = 'rise',
+  entrance,
 }: CouponFieldProps) {
   const looks = useLooks(describeLooks)
   const labels = { ...ENGLISH_LABELS, ...ownLabels }

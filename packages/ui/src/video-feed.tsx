@@ -98,7 +98,7 @@ export function VideoFeed<Clip extends FeedClip>({
   earlierLabel = 'Clip before',
   laterLabel = 'Next clip',
   style,
-  entrance = 'rise',
+  entrance,
 }: VideoFeedProps<Clip>) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

@@ -65,7 +65,7 @@ export function PhoneField({
   error,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: PhoneFieldProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

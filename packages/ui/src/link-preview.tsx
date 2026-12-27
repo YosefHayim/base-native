@@ -50,7 +50,7 @@ export function LinkPreview({
   removeLabel = 'Remove the preview',
   loadingLabel = 'Loading the preview',
   style,
-  entrance = 'rise',
+  entrance,
 }: LinkPreviewProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

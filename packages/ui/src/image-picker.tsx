@@ -138,11 +138,7 @@ function ImageAdjustment({
   )
 }
 
-export function ImagePicker({
-  labels,
-  style,
-  entrance = 'rise',
-}: ImagePickerProps) {
+export function ImagePicker({ labels, style, entrance }: ImagePickerProps) {
   const looks = useLooks(describeLooks)
   const neutralAdjustments = createNeutralAdjustments()
   const [pictureUri, setPictureUri] = useState(labels.sampleUrl)

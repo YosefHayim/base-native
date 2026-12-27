@@ -139,7 +139,7 @@ export function ActivityGauge({
   description,
   title,
   numberEffect = 'none',
-  entrance = 'rise',
+  entrance,
 }: ActivityGaugeProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

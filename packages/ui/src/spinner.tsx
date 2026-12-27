@@ -36,7 +36,7 @@ export function Spinner({
   size = 'md',
   label = null,
   style,
-  entrance = 'rise',
+  entrance,
 }: SpinnerProps) {
   const looks = useLooks(describeLooks)
   const isLabelMissing = label == null

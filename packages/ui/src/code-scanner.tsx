@@ -79,7 +79,7 @@ export function CodeScanner({
   onTypePress,
   typeLabel = 'Type the code',
   style,
-  entrance = 'rise',
+  entrance,
 }: CodeScannerProps) {
   const looks = useLooks(describeLooks)
   const [size, setSize] = useState<ViewSize | null>(null)

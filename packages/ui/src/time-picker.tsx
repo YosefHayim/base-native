@@ -53,7 +53,7 @@ export function TimePicker({
   invalid = false,
   labels,
   style,
-  entrance = 'rise',
+  entrance,
 }: TimePickerProps) {
   const looks = useLooks(describeLooks)
   const format = useTimeFormat(clock)

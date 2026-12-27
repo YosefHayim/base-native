@@ -68,7 +68,7 @@ export function KeyboardForm({
   doneLabel = 'Done',
   contentStyle,
   style,
-  entrance = 'rise',
+  entrance,
 }: KeyboardFormProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

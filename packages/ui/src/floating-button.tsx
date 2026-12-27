@@ -184,7 +184,7 @@ export function FloatingButton({
   onSecondaryPress,
   disabled: isDisabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: FloatingButtonProps) {
   const looks = useLooks(describeLooks)
   const companionLabel = secondaryLabel ?? null

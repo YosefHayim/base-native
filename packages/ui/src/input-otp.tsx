@@ -93,7 +93,7 @@ export function InputOTP({
   required = false,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: InputOTPProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

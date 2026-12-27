@@ -71,7 +71,7 @@ export function ImageComparison({
   step = 5,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: ImageComparisonProps) {
   const looks = useLooks(describeLooks)
   const direction = useDirection()

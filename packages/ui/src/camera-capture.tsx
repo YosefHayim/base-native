@@ -108,7 +108,7 @@ export function CameraCapture({
   labels,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: CameraCaptureProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)

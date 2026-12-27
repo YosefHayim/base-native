@@ -88,7 +88,7 @@ export function TagsInput({
   limitMessage = 'The list is full. Remove one to add another.',
   removeLabel = describeRemoval,
   style,
-  entrance = 'rise',
+  entrance,
 }: TagsInputProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

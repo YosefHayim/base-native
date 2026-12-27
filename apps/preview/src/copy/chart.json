@@ -321,7 +321,7 @@
     {
       "name": "Chart entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Moves the frame when it mounts. The chart draws itself in either way."
+      "notes": "Default: the theme. Moves the frame when it mounts. The chart draws itself in either way."
     },
     {
       "name": "ChartContainer config",
@@ -341,7 +341,7 @@
     {
       "name": "ChartContainer entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when it mounts."
+      "notes": "Default: the theme. Plays when it mounts."
     },
     {
       "name": "ChartTooltip children",
@@ -411,7 +411,7 @@
     {
       "name": "ChartLine entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when it mounts."
+      "notes": "Default: the theme. Plays when it mounts."
     },
     {
       "name": "ChartBars series",
@@ -436,7 +436,7 @@
     {
       "name": "ChartBars entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when it mounts."
+      "notes": "Default: the theme. Plays when it mounts."
     }
   ]
 }

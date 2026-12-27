@@ -67,7 +67,7 @@ export function PromptSuggestions({
   label = 'Suggestions',
   disabled: isDisabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: PromptSuggestionsProps) {
   const looks = useLooks(describeLooks)
   const [pickedId, setPickedId] = useState<string | null>(null)

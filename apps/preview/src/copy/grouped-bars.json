@@ -171,7 +171,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Moves the frame when it mounts. The bars grow in either way."
+      "notes": "Default: the theme. Moves the frame when it mounts. The bars grow in either way."
     }
   ]
 }

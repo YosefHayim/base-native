@@ -117,7 +117,7 @@ export function Field({
   invalid = false,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: FieldProps) {
   const looks = useLooks(describeLooks)
   const chosenDirection = pickFieldDirection(orientation, looks)

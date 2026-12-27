@@ -188,7 +188,7 @@ export function ActivityFeed({
   children,
   layout,
   style,
-  entrance = 'rise',
+  entrance,
 }: ActivityFeedProps) {
   const looks = useLooks(describeLooks)
   const activityCount = Children.count(children)

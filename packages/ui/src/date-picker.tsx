@@ -377,7 +377,7 @@ export function DatePicker({
   minuteStep = 5,
   clock,
   style,
-  entrance = 'rise',
+  entrance,
   ...limits
 }: DatePickerProps): ReactElement {
   const locale = useLocale()

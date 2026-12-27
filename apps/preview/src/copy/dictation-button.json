@@ -108,7 +108,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it comes in. Default rise."
+      "notes": "How it comes in. Default: the theme."
     }
   ]
 }

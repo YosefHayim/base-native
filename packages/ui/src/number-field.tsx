@@ -83,7 +83,7 @@ export function NumberField({
   minLabel = 'Lowest:',
   maxLabel = 'Highest:',
   style,
-  entrance = 'rise',
+  entrance,
 }: NumberFieldProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

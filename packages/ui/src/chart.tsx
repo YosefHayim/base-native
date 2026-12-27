@@ -81,7 +81,7 @@ interface ChartProps {
   // How the axis writes its numbers, such as €11k. Keep it short.
   formatTick?: FormatValue | undefined
   style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
+  entrance?: EntrancePreset | undefined
 }
 
 interface ChartBoxProps
@@ -153,7 +153,7 @@ export function ChartContainer({
   config,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: ChartContainerProps) {
   const looks = useLooks(describeLooks)
   const seriesLabels = joinSeriesLabels(config)
@@ -211,7 +211,7 @@ export function Chart({
   formatValue = String,
   formatTick,
   style,
-  entrance = 'rise',
+  entrance,
 }: ChartProps) {
   return (
     <ChartBox
@@ -229,7 +229,7 @@ export function ChartLine({
   series,
   formatValue = String,
   style,
-  entrance = 'rise',
+  entrance,
 }: ChartLineProps) {
   return (
     <ChartBox
@@ -248,7 +248,7 @@ export function ChartBars({
   axis = 'vertical',
   formatValue = String,
   style,
-  entrance = 'rise',
+  entrance,
 }: ChartBarsProps) {
   return (
     <ChartBox

@@ -209,7 +209,7 @@ export function PieChart({
   slices,
   layout = 'pie',
   style,
-  entrance = 'rise',
+  entrance,
 }: PieChartProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

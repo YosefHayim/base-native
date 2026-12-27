@@ -37,7 +37,7 @@ export function Flag({
   width,
   height,
   style,
-  entrance = 'rise',
+  entrance,
 }: FlagProps) {
   const artwork = readFlagArtwork(code, shape)
   const isMissing = artwork == null

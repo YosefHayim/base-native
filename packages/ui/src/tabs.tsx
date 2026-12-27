@@ -191,7 +191,7 @@ export function Tabs({
   onValueChange,
   orientation = 'horizontal',
   swipeable = false,
-  entrance = 'rise',
+  entrance,
 }: TabsProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()

@@ -88,7 +88,7 @@ export function PlayButton({
   size = 'md',
   onPress,
   style,
-  entrance = 'rise',
+  entrance,
 }: PlayButtonProps) {
   const theme = useTheme()
   const side = readPlayButtonSide(size)

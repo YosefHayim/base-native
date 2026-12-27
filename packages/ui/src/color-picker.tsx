@@ -102,7 +102,7 @@ export function ColorPicker({
   defaultValue,
   swatches,
   style,
-  entrance = 'rise',
+  entrance,
 }: ColorPickerProps) {
   const looks = useLooks(describeLooks)
 

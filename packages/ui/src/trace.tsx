@@ -101,7 +101,7 @@ function showTraceLineChild(children: ReactNode, ink: TraceInk, looks: Looks) {
   return children
 }
 
-export function Trace({ children, style, entrance = 'rise' }: TraceProps) {
+export function Trace({ children, style, entrance }: TraceProps) {
   const looks = useLooks(describeLooks)
 
   return (

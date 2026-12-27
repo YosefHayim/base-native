@@ -74,7 +74,7 @@ export function TrendLine({
   downLabel = 'down',
   flatLabel = 'unchanged',
   style,
-  entrance = 'rise',
+  entrance,
 }: TrendLineProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

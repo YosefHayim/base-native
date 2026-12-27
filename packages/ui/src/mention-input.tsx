@@ -67,7 +67,7 @@ export function MentionInput({
   peopleLabel = 'People',
   sendLabel = 'Send',
   style,
-  entrance = 'rise',
+  entrance,
 }: MentionInputProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

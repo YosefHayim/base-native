@@ -57,7 +57,7 @@ export function DictationButton({
   hidesWhileTyping = false,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: DictationButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

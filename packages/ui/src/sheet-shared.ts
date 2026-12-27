@@ -7,7 +7,7 @@ import type { useSheetMovement } from './sheet-movement'
 interface SharedSheet {
   isOpen: boolean
   changeOpen: (nextOpen: boolean) => void
-  triggerEntrance: EntrancePreset
+  triggerEntrance: EntrancePreset | undefined
   panelStyle: StyleProp<ViewStyle>
 }
 

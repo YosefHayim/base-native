@@ -94,7 +94,7 @@ export function SearchBar({
   busyLabel = 'Searching',
   disabled = false,
   size = 'md',
-  entrance = 'rise',
+  entrance,
   style,
 }: SearchBarProps) {
   const theme = useTheme()

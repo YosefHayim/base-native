@@ -155,7 +155,7 @@ export function InputGroup({
   disabled = false,
   invalid = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: InputGroupProps) {
   const looks = useLooks(describeLooks)
   const [isFocused, setIsFocused] = useState(false)

@@ -106,7 +106,7 @@ export function Carousel({
   orientation = 'horizontal',
   style,
   visibleCount = 1,
-  entrance = 'rise',
+  entrance,
 }: CarouselProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

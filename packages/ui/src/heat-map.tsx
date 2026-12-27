@@ -95,7 +95,7 @@ export function HeatMap({
   missingLabel = 'No data',
   legend = true,
   style,
-  entrance = 'rise',
+  entrance,
 }: HeatMapProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()

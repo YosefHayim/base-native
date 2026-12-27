@@ -65,7 +65,7 @@ export function ButtonGroup({
   children,
   orientation = 'horizontal',
   style,
-  entrance = 'rise',
+  entrance,
 }: ButtonGroupProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

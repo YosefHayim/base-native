@@ -55,7 +55,7 @@ export function Marker({
   children,
   variant = 'default',
   style,
-  entrance = 'rise',
+  entrance,
 }: MarkerProps): ReactElement {
   const looks = useLooks(describeLooks)
 

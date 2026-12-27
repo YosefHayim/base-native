@@ -99,7 +99,7 @@ export function SocialButton({
   status = 'idle',
   variant = 'brand',
   style,
-  entrance = 'rise',
+  entrance,
 }: SocialButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

@@ -36,7 +36,7 @@ export function Separator({
   orientation = 'horizontal',
   decorative = true,
   style,
-  entrance = 'rise',
+  entrance,
 }: SeparatorProps) {
   const looks = useLooks(describeLooks)
   const chosenLook = pickSeparatorLook(orientation, looks)

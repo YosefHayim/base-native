@@ -85,7 +85,7 @@ export function Popover({
   onOpenChange,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: PopoverProps) {
   const looks = useLooks(describeLooks)
   const anchorRef = useRef<ViewInstance | null>(null)

@@ -303,7 +303,7 @@ function showReceipt(receipt: InlineCtaReceipt, looks: Looks): ReactElement {
 
 export function InlineCta(cta: InlineCtaProps) {
   const looks = useLooks(describeLooks)
-  const entrance = cta.entrance ?? 'rise'
+  const entrance = cta.entrance
   const [typedAddress, setTypedAddress] = useState('')
   const [isAddressSent, setIsAddressSent] = useState(false)
   const [fieldLineHeight, setFieldLineHeight] = useState(0)

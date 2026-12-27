@@ -121,7 +121,7 @@ export function GroupedBars({
   formatValue = String,
   words,
   style,
-  entrance = 'rise',
+  entrance,
 }: GroupedBarsProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

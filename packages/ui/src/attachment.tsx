@@ -100,7 +100,7 @@ export function Attachment({
   size = 'md',
   orientation = 'horizontal',
   style,
-  entrance = 'rise',
+  entrance,
 }: AttachmentProps) {
   const looks = useLooks(describeLooks)
   const chosenBorder = pickAttachmentBorder(status, looks)

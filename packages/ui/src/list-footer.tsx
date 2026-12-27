@@ -64,7 +64,7 @@ export function ListFooter({
   retryLabel = 'Try again',
   endMessage = 'You have seen everything',
   style,
-  entrance = 'rise',
+  entrance,
 }: ListFooterProps) {
   const looks = useLooks(describeLooks)
   const spokenWords = pickSpokenWords({

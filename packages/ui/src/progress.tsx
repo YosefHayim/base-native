@@ -20,7 +20,7 @@ interface ProgressProps {
   entrance?: EntrancePreset
 }
 
-export function Progress({ value, style, entrance = 'rise' }: ProgressProps) {
+export function Progress({ value, style, entrance }: ProgressProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const clampedProgress = clampProgress(value)

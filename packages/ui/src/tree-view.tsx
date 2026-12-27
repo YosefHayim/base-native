@@ -264,7 +264,7 @@ export function TreeView({
   showMarks: showsMarks,
   defaultOpen = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: TreeViewProps): ReactElement {
   const looks = useLooks(describeLooks)
 

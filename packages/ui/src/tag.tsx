@@ -69,7 +69,7 @@ function TagFrame({ children }: { children: ReactNode }) {
   return <View style={looks.tag}>{children}</View>
 }
 
-export function Tag({ label, onClose, style, entrance = 'rise' }: TagProps) {
+export function Tag({ label, onClose, style, entrance }: TagProps) {
   const looks = useLooks(describeLooks)
   const closePress = onClose ?? null
   const hasClose = closePress != null

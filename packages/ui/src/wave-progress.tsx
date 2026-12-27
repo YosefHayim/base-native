@@ -68,7 +68,7 @@ export function WaveProgress({
   label = 'Progress',
   pausedLabel = 'Paused',
   style,
-  entrance = 'rise',
+  entrance,
 }: WaveProgressProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()

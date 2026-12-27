@@ -166,7 +166,7 @@ export function GradientPicker({
   copy,
   defaultKind,
   style,
-  entrance = 'rise',
+  entrance,
 }: GradientPickerProps) {
   const looks = useLooks(describeLooks)
 

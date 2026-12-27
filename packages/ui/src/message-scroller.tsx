@@ -259,7 +259,7 @@ export function MessageScrollerProvider({
 export function MessageScroller({
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: MessageScrollerProps) {
   const looks = useLooks(describeLooks)
 

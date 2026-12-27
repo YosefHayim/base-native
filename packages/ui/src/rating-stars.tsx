@@ -48,7 +48,7 @@ export function RatingStars({
   color,
   size = 'md',
   style,
-  entrance = 'rise',
+  entrance,
 }: RatingStarsProps) {
   const theme = useTheme()
   const isRightToLeft = useIsRightToLeft()

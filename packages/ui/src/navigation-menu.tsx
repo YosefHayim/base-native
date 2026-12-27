@@ -123,7 +123,7 @@ export function NavigationMenu({
   children,
   viewport = true,
   style,
-  entrance = 'rise',
+  entrance,
 }: NavigationMenuProps) {
   const looks = useLooks(describeLooks)
   const listRef = useRef<ViewInstance | null>(null)

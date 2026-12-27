@@ -156,7 +156,7 @@ export function Accordion(accordionProps: AccordionProps) {
     type: accordionProps.type,
   }
 
-  const entrance = accordionProps.entrance ?? 'rise'
+  const entrance = accordionProps.entrance
 
   return (
     <sharedAccordionOpen.Provider value={accordionOpen}>

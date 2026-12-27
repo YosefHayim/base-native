@@ -89,7 +89,7 @@ export function Tooltip({
   onOpenChange,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: TooltipProps) {
   const looks = useLooks(describeLooks)
   const triggerRef = useRef<ViewInstance | null>(null)

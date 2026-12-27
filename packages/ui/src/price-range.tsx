@@ -92,7 +92,7 @@ export function PriceRange({
   highestLabel = 'Highest price',
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: PriceRangeProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()

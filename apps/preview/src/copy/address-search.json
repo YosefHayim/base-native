@@ -199,7 +199,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default rise."
+      "notes": "How it appears. Default: the theme."
     },
     {
       "name": "listMissingParts",

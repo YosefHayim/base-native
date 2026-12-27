@@ -56,7 +56,7 @@ export function MoneyField({
   error,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: MoneyFieldProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

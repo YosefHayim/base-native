@@ -68,7 +68,7 @@ export function RunSplits({
   labels,
   formatPace = formatClock,
   style,
-  entrance = 'rise',
+  entrance,
 }: RunSplitsProps) {
   const looks = useLooks(describeLooks)
   const [storedValue, setStoredValue] = useState(defaultValue)

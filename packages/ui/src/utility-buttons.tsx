@@ -51,7 +51,7 @@ interface UtilityPressableProps {
   style: StyleProp<ViewStyle>
   look: StyleProp<ViewStyle>
   isDisabled: boolean
-  entrance: EntrancePreset
+  entrance: EntrancePreset | undefined
   children: ReactNode
   onPress?: () => void
 }
@@ -87,7 +87,7 @@ export function UtilityButton({
   disabled: isDisabled = false,
   onPress,
   style,
-  entrance = 'rise',
+  entrance,
 }: UtilityButtonProps) {
   const theme = useTheme()
   const side = readUtilitySide(size, theme)
@@ -126,7 +126,7 @@ export function UtilityCloseButton({
   disabled: isDisabled = false,
   onPress,
   style,
-  entrance = 'rise',
+  entrance,
 }: UtilityCloseButtonProps) {
   const theme = useTheme()
   const side = readUtilitySide(size, theme)

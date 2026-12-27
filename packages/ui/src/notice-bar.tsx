@@ -82,7 +82,7 @@ export function NoticeBar({
   closeLabel = null,
   onClose = null,
   style,
-  entrance = 'rise',
+  entrance,
 }: NoticeBarProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

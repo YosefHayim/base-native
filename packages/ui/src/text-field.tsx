@@ -28,7 +28,7 @@ interface TextFieldProps {
   disabled?: boolean
   invalid?: boolean
   style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
+  entrance?: EntrancePreset | undefined
 }
 
 export function TextField({
@@ -40,7 +40,7 @@ export function TextField({
   disabled: isDisabled = false,
   invalid: isInvalid = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: TextFieldProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

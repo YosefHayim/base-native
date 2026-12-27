@@ -92,7 +92,7 @@ export function MapStops({
   labels,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: MapStopsProps) {
   const looks = useLooks(describeLooks)
   const [storedStops, setStoredStops] = useState(defaultStops)

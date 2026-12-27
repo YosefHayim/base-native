@@ -160,7 +160,7 @@ export function Select({
   disabled = false,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: SelectProps) {
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
   const { isOpen, changeOpen } = useControlledOpen(

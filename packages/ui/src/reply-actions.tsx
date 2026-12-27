@@ -79,7 +79,7 @@ export function ReplyActions({
   thanksLabel = 'Thank you. That helps.',
   closeLabel = 'Close',
   style,
-  entrance = 'rise',
+  entrance,
 }: ReplyActionsProps) {
   const [ownVote, setOwnVote] = useState(defaultVote)
   const [reasonStep, setReasonStep] = useState<ReasonStep>('closed')

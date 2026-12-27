@@ -143,7 +143,7 @@ export function Message({
   children,
   align = 'start',
   style,
-  entrance = 'rise',
+  entrance,
 }: MessageProps) {
   const looks = useLooks(describeLooks)
   const chosenPlacement = pickMessagePlacement(align, looks)

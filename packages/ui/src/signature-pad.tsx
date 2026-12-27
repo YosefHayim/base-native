@@ -72,7 +72,7 @@ export function SignaturePad({
   signedLabel = 'signed',
   unsignedLabel = 'not signed',
   style,
-  entrance = 'rise',
+  entrance,
 }: SignaturePadProps) {
   const looks = useLooks(describeLooks)
   const [heldStrokes, setHeldStrokes] = useState(defaultValue)

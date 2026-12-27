@@ -26,7 +26,7 @@ export function Dot({
   presence,
   presenceLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: DotProps) {
   const theme = useTheme()
   const side = readDotSide(size)

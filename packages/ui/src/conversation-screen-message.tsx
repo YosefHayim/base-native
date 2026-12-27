@@ -33,7 +33,7 @@ interface ConversationMessageRowProps {
   isChosen: boolean
   // Somebody was just brought here from an answer.
   isPointedAt: boolean
-  entrance: EntrancePreset
+  entrance: EntrancePreset | undefined
   words: ConversationWords
   actions: MessageActions
 }

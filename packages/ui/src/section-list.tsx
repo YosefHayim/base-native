@@ -114,7 +114,7 @@ export function SectionList<Row extends ListRow = ListRow>({
   onContentSizeChange,
   ref,
   style,
-  entrance = 'rise',
+  entrance,
 }: SectionListProps<Row>) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

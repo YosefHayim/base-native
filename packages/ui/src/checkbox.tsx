@@ -35,7 +35,7 @@ export function Checkbox({
   disabled = false,
   style,
   children,
-  entrance = 'rise',
+  entrance,
 }: CheckboxProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

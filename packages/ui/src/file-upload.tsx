@@ -200,7 +200,7 @@ export function FileUpload({
   onRetry,
   disabled: isDisabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: FileUploadProps) {
   const looks = useLooks(describeLooks)
 

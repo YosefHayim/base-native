@@ -79,7 +79,7 @@ export function ContextMenu({
   defaultOpen = false,
   onOpenChange,
   children,
-  entrance = 'rise',
+  entrance,
 }: ContextMenuProps) {
   const triggerRef = useRef<ViewInstance | null>(null)
   const [pressPoint, setPressPoint] = useState<WindowPoint | null>(null)

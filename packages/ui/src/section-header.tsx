@@ -162,7 +162,7 @@ export function SectionHeader({
   description,
   tabs,
   title,
-  entrance = 'rise',
+  entrance,
 }: SectionHeaderProps) {
   const looks = useLooks(describeLooks)
   const [typedSearch, setTypedSearch] = useState('')

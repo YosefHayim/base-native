@@ -71,7 +71,7 @@ export function DetailList({
   copiedLabel = 'Copied',
   onCopy,
   style,
-  entrance = 'rise',
+  entrance,
 }: DetailListProps) {
   const looks = useLooks(describeLooks)
 

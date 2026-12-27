@@ -97,7 +97,7 @@ export function ChatInput({
   sendLabel = 'Send',
   stopLabel = 'Stop',
   style,
-  entrance = 'rise',
+  entrance,
 }: ChatInputProps) {
   const [storedText, setStoredText] = useState(defaultValue)
   const [isFocused, setIsFocused] = useState(false)

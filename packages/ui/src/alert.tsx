@@ -202,7 +202,7 @@ export function Alert({
   onClose = null,
   style,
   variant = 'default',
-  entrance = 'rise',
+  entrance,
 }: AlertProps) {
   const looks = useLooks(describeLooks)
   const chosenLook = pickAlertLook(variant, looks)

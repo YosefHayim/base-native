@@ -87,7 +87,7 @@ export function IndexBar({
   defaultValue,
   onValueChange,
   style,
-  entrance = 'rise',
+  entrance,
 }: IndexBarProps) {
   const looks = useLooks(describeLooks)
   const session = useRef<IndexBarSession | null>(null)

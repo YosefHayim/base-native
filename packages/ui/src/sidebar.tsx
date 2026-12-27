@@ -511,7 +511,7 @@ export function Sidebar({
   selectedRailName = null,
   onRailPress,
   style,
-  entrance = 'rise',
+  entrance,
 }: SidebarProps): ReactElement {
   const looks = useLooks(describeLooks)
   const columnChildren = children ?? null

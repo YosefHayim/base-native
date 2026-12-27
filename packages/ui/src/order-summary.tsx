@@ -119,7 +119,7 @@ export function OrderSummary({
   numberEffect,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: OrderSummaryProps) {
   const looks = useLooks(describeLooks)
   const screen = useWindowDimensions()

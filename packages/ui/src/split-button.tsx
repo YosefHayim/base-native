@@ -62,7 +62,7 @@ export function SplitButton({
   size = 'md',
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: SplitButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

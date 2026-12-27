@@ -113,7 +113,7 @@ export function ReorderList<Item extends ReorderListItem>({
   moveDownLabel = 'Move down',
   describeMove = describeMoveInEnglish,
   style,
-  entrance = 'rise',
+  entrance,
 }: ReorderListProps<Item>) {
   const looks = useLooks(describeLooks)
   const [storedItems, setStoredItems] = useState(defaultItems)

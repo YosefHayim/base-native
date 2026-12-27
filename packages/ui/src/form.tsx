@@ -60,7 +60,7 @@ interface FormMessageProps {
   style?: StyleProp<TextStyle>
 }
 
-export function Form({ children, style, entrance = 'rise' }: FormProps) {
+export function Form({ children, style, entrance }: FormProps) {
   const looks = useLooks(describeLooks)
 
   return (

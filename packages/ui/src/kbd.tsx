@@ -33,7 +33,7 @@ function KbdLabel({ children }: KbdProps) {
   return <>{children}</>
 }
 
-export function Kbd({ children, style, entrance = 'rise' }: KbdProps) {
+export function Kbd({ children, style, entrance }: KbdProps) {
   const looks = useLooks(describeLooks)
 
   return (

@@ -123,7 +123,7 @@ function showCommand(command: AppBarCommand) {
 
 export function AppBar({
   commands,
-  entrance = 'rise',
+  entrance,
   side = 'top',
   style,
   title,

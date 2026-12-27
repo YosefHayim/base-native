@@ -125,7 +125,7 @@ export function Command({
   children,
   defaultQuery = '',
   style,
-  entrance = 'rise',
+  entrance,
 }: CommandProps) {
   const looks = useLooks(describeLooks)
   const [query, setQuery] = useState(defaultQuery)

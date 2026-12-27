@@ -97,7 +97,7 @@ export function NotificationStack({
   clearLabel = 'Clear all',
   removeLabel = 'Remove',
   style,
-  entrance = 'rise',
+  entrance,
 }: NotificationStackProps) {
   const looks = useLooks(describeLooks)
   const { fontScale } = useWindowDimensions()

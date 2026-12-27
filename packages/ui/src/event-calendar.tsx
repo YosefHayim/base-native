@@ -110,7 +110,7 @@ export function EventCalendar({
   labels,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: EventCalendarProps) {
   const looks = useLooks(describeLooks)
   const language = useLanguage()

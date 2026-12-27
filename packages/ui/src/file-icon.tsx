@@ -26,7 +26,7 @@ export function FileIcon({
   width,
   height,
   style,
-  entrance = 'rise',
+  entrance,
 }: FileIconProps) {
   const artwork = readFileArtwork(kind, variant)
   const isMissing = artwork == null

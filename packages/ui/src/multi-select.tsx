@@ -56,7 +56,7 @@ export function MultiSelect({
   invalid = false,
   labels,
   style,
-  entrance = 'rise',
+  entrance,
 }: MultiSelectProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

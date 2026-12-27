@@ -119,7 +119,7 @@
     {
       "name": "Toaster entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when the Toaster itself mounts."
+      "notes": "Default: the theme. Plays when the Toaster itself mounts."
     },
     {
       "name": "toast title",

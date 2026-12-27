@@ -19,12 +19,7 @@ interface QrCell {
   y: number
 }
 
-export function QrCode({
-  size = 'md',
-  text,
-  style,
-  entrance = 'rise',
-}: QrCodeProps) {
+export function QrCode({ size = 'md', text, style, entrance }: QrCodeProps) {
   const theme = useTheme()
   const side = readQrCodeSide(size)
   const modules = readQrModules(text)

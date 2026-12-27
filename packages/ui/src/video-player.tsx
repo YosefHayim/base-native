@@ -448,7 +448,7 @@ export function VideoPlayer({
   thumbnailUrl,
   videoUrl,
   style,
-  entrance = 'rise',
+  entrance,
 }: VideoPlayerProps) {
   const looks = useLooks(describeLooks)
   const [isPlaying, setIsPlaying] = useState(false)

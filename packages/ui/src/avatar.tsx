@@ -146,7 +146,7 @@ export function Avatar({
   size = 'md',
   presence,
   presenceLabel,
-  entrance = 'rise',
+  entrance,
 }: AvatarProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

@@ -28,7 +28,7 @@ export function CreditCard({
   expiry,
   width,
   style,
-  entrance = 'rise',
+  entrance,
 }: CreditCardProps) {
   const looks = useLooks(describeLooks)
   const defaultCardWidth = 280

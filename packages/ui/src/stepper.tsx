@@ -63,7 +63,7 @@ export function Stepper({
   onValueChange,
   numberEffect = 'none',
   style,
-  entrance = 'rise',
+  entrance,
 }: StepperProps) {
   const looks = useLooks(describeLooks)
 

@@ -131,7 +131,7 @@ export function CandlestickChart({
   fallingColor,
   words,
   style,
-  entrance = 'rise',
+  entrance,
 }: CandlestickChartProps) {
   const looks = useLooks(describeLooks)
   const shownWords = { ...ENGLISH_WORDS, ...words }

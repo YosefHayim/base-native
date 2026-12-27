@@ -63,7 +63,7 @@ interface DataTableFooterProps {
 export function DataTable<Row extends DataTableRow>({
   children,
   style,
-  entrance = 'rise',
+  entrance,
   ...settings
 }: DataTableProps<Row>) {
   const looks = useLooks(describeLooks)

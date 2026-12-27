@@ -344,7 +344,7 @@ export function ImageViewer({
   onIndexChange,
   stage = 'screen',
   style,
-  entrance = 'rise',
+  entrance,
 }: ImageViewerProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

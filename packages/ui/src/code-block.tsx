@@ -284,7 +284,7 @@ export function CodeBlock({
   variant = 'default',
   size = 'md',
   style,
-  entrance = 'rise',
+  entrance,
 }: CodeBlockProps) {
   const looks = useLooks(describeLooks)
   const reading = useContext(sharedCodeBlockReading)

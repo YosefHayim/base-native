@@ -110,7 +110,7 @@ export function PlanComparison({
   includedLabel = 'Included',
   missingLabel = 'Not included',
   style,
-  entrance = 'rise',
+  entrance,
 }: PlanComparisonProps) {
   const looks = useLooks(describeLooks)
   const { fontScale } = useWindowDimensions()

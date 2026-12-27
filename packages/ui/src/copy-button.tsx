@@ -59,7 +59,7 @@ export function CopyButton({
   onCopy,
   onCopyFailed,
   style,
-  entrance = 'rise',
+  entrance,
 }: CopyButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

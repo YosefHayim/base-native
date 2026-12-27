@@ -73,11 +73,7 @@ interface RadarDrawingProps {
   side: number
 }
 
-export function RadarChart({
-  scores,
-  style,
-  entrance = 'rise',
-}: RadarChartProps) {
+export function RadarChart({ scores, style, entrance }: RadarChartProps) {
   const looks = useLooks(describeLooks)
   const [side, setSide] = useState(0)
 

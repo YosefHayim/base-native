@@ -51,7 +51,7 @@ export function Badge({
   children,
   style,
   variant = 'primary',
-  entrance = 'rise',
+  entrance,
 }: BadgeProps) {
   const looks = useLooks(describeLooks)
   const chosenLook = pickBadgeLook(variant, looks)

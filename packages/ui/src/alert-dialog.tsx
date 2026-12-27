@@ -141,7 +141,7 @@ export function AlertDialog({
   defaultOpen = false,
   onOpenChange,
   children,
-  entrance = 'rise',
+  entrance,
 }: AlertDialogProps) {
   const { isOpen, changeOpen } = useControlledOpen(
     open,

@@ -70,7 +70,7 @@ export function HoverCard({
   closeDelay = 300,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: HoverCardProps) {
   const looks = useLooks(describeLooks)
   const triggerRef = useRef<ViewInstance | null>(null)

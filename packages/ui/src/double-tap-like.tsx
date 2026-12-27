@@ -70,7 +70,7 @@ export function DoubleTapLike({
   likeLabel = 'Like',
   unlikeLabel = 'Unlike',
   style,
-  entrance = 'rise',
+  entrance,
 }: DoubleTapLikeProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()

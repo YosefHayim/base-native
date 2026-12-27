@@ -152,7 +152,7 @@ export function BackgroundPattern({
   width,
   height,
   style,
-  entrance = 'rise',
+  entrance,
 }: BackgroundPatternProps) {
   const defaultPatternWidth = 240
   const defaultPatternHeight = 120

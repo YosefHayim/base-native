@@ -75,7 +75,7 @@ export function SavedCards({
   label = 'Pay with',
   labels: ownLabels,
   style,
-  entrance = 'rise',
+  entrance,
 }: SavedCardsProps) {
   const looks = useLooks(describeLooks)
   const labels = { ...ENGLISH_LABELS, ...ownLabels }

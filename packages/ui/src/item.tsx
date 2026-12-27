@@ -95,7 +95,7 @@ export function Item({
   variant = 'default',
   size = 'md',
   style,
-  entrance = 'rise',
+  entrance,
 }: ItemProps) {
   const looks = useLooks(describeLooks)
   const chosenLook = pickRowLook(variant, looks)

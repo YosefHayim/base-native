@@ -132,7 +132,7 @@ export function Dialog({
   layout = 'stacked',
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: DialogProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

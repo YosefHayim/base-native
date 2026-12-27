@@ -40,7 +40,7 @@ export function Textarea({
   disabled = false,
   invalid = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: TextareaProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

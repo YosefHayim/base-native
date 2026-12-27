@@ -48,7 +48,7 @@ interface CardFooterProps {
   style?: StyleProp<ViewStyle>
 }
 
-export function Card({ children, style, entrance = 'rise' }: CardProps) {
+export function Card({ children, style, entrance }: CardProps) {
   const looks = useLooks(describeLooks)
 
   return (

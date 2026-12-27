@@ -84,7 +84,7 @@ export function NavBar({
   onTrailingPress = null,
   largeTitle,
   style,
-  entrance = 'rise',
+  entrance,
 }: NavBarProps) {
   const looks = useLooks(describeLooks)
   const layout = pickNavBarLayout(backLabel, trailingLabel)

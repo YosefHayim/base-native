@@ -83,7 +83,7 @@ export function NumberKeypad({
   deleteLabel = 'Delete',
   clearLabel = 'Delete everything',
   style,
-  entrance = 'rise',
+  entrance,
 }: NumberKeypadProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()

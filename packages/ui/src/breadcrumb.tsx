@@ -78,7 +78,7 @@ export function Breadcrumb({
   style,
   divider = 'chevron',
   variant = 'text',
-  entrance = 'rise',
+  entrance,
 }: BreadcrumbProps) {
   const looks = useLooks(describeLooks)
   const share: BreadcrumbShare = { divider, look: variant }

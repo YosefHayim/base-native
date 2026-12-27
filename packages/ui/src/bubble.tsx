@@ -66,7 +66,7 @@ interface BubbleProps {
   variant?: BubbleVariant
   align?: BubbleAlign
   style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
+  entrance?: EntrancePreset | undefined
 }
 
 interface BubbleContentProps {
@@ -102,7 +102,7 @@ export function Bubble({
   variant = 'primary',
   align = 'start',
   style,
-  entrance = 'rise',
+  entrance,
 }: BubbleProps) {
   const looks = useLooks(describeLooks)
   const chosenLook = pickBubbleLook(variant, looks)

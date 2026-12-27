@@ -61,11 +61,7 @@ interface FilterBarPeriodProps {
   style?: StyleProp<ViewStyle>
 }
 
-function FilterBarRoot({
-  children,
-  style,
-  entrance = 'rise',
-}: FilterBarRootProps) {
+function FilterBarRoot({ children, style, entrance }: FilterBarRootProps) {
   const looks = useLooks(describeLooks)
 
   return (

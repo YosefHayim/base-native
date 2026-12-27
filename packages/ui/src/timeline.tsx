@@ -273,7 +273,7 @@ function TimelineMomentFace({
   )
 }
 
-export function Timeline({ moments, style, entrance = 'rise' }: TimelineProps) {
+export function Timeline({ moments, style, entrance }: TimelineProps) {
   const looks = useLooks(describeLooks)
   const momentCount = moments.length
 

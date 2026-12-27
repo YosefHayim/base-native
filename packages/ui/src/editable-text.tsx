@@ -67,7 +67,7 @@ export function EditableText({
   labels,
   textStyle,
   style,
-  entrance = 'rise',
+  entrance,
 }: EditableTextProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

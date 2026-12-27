@@ -34,7 +34,7 @@ interface TypedFieldFrameProps {
   isFocused: boolean
   isDisabled: boolean
   style: StyleProp<ViewStyle>
-  entrance: EntrancePreset
+  entrance: EntrancePreset | undefined
   noteId: string
   frameRef?: Ref<ViewInstance>
   children: ReactNode

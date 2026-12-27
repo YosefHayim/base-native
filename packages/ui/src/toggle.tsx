@@ -84,7 +84,7 @@ export function Toggle({
   children,
   label,
   style,
-  entrance = 'rise',
+  entrance,
 }: ToggleProps) {
   const looks = useLooks(describeLooks)
   const sharedFill = useContext(sharedToggleFill)

@@ -332,7 +332,7 @@ export function ProgressSteps({
   defaultValue,
   steps,
   style,
-  entrance = 'rise',
+  entrance,
 }: ProgressStepsProps) {
   const looks = useLooks(describeLooks)
   const [currentId, setCurrentId] = useState(defaultValue)

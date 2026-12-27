@@ -338,7 +338,7 @@ export function HeaderNavigation({
   onSecondaryPress,
   layout,
   style,
-  entrance = 'rise',
+  entrance,
 }: HeaderNavigationProps) {
   const looks = useLooks(describeLooks)
   const firstLinkName = readFirstLinkName(links)

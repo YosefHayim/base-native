@@ -88,7 +88,7 @@ export function TabBar({
   onValueChange,
   describeUnread = describeUnreadInEnglish,
   style,
-  entrance = 'rise',
+  entrance,
 }: TabBarProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

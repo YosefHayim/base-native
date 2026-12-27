@@ -92,7 +92,7 @@ export function CardHeader({
   style,
   description,
   title,
-  entrance = 'rise',
+  entrance,
   onPrimaryPress = ignorePress,
   onSecondaryPress = ignorePress,
   onMenuActionPress = ignorePress,

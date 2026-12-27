@@ -142,7 +142,7 @@ export function ProjectTimeline({
   labels,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: ProjectTimelineProps) {
   const looks = useLooks(describeLooks)
   const language = useLanguage()

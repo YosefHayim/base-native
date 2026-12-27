@@ -47,7 +47,7 @@ export function ShapeLoader({
   doneLabel = 'Done',
   color,
   style,
-  entrance = 'rise',
+  entrance,
 }: ShapeLoaderProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

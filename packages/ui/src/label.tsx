@@ -13,7 +13,7 @@ interface LabelProps {
   entrance?: EntrancePreset
 }
 
-export function Label({ children, style, entrance = 'rise' }: LabelProps) {
+export function Label({ children, style, entrance }: LabelProps) {
   const looks = useLooks(describeLooks)
 
   return (

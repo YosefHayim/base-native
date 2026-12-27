@@ -83,7 +83,7 @@ export function PullToRefresh({
   status,
   onRefresh,
   style,
-  entrance = 'rise',
+  entrance,
 }: PullToRefreshProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()

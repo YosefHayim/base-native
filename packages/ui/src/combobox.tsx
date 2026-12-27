@@ -235,7 +235,7 @@ export function Combobox(props: ComboboxProps) {
   const anchorRef = useRef<ViewInstance | null>(null)
   const inputRef = useRef<TextInputInstance | null>(null)
   const listTouchedAt = useRef(0)
-  const entrance = props.entrance ?? 'rise'
+  const entrance = props.entrance
   const isControlled = Object.hasOwn(props, 'value')
   const isParentDisabled = props.disabled ?? false
   const [storedChoice, setStoredChoice] = useState<string | null>(null)

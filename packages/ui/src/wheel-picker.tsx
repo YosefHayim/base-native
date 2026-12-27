@@ -116,7 +116,7 @@ export function WheelPicker({
   onConfirm,
   onCancel,
   onOpenChange,
-  entrance = 'rise',
+  entrance,
   style,
 }: WheelPickerProps) {
   const looks = useLooks(describeLooks)

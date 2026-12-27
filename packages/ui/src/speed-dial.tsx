@@ -133,7 +133,7 @@ export function SpeedDial({
   openLabel,
   closeLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: SpeedDialProps) {
   const looks = useLooks(describeLooks)
   const { isOpen, changeOpen } = useControlledOpen(

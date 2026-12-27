@@ -117,7 +117,7 @@ function StoreMark({ ink, side, store }: StoreMarkProps) {
 const APPLE_EMPTY_SIDE_SHARE = 0.08
 
 export function MobileAppStoreButton({
-  entrance = 'rise',
+  entrance,
   eyebrow,
   onPress,
   size = 'md',

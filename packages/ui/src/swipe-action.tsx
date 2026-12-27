@@ -106,7 +106,7 @@ export function SwipeAction({
   defaultRest,
   onRestChange,
   onButtonPress,
-  entrance = 'rise',
+  entrance,
   style,
 }: SwipeActionProps) {
   const looks = useLooks(describeLooks)

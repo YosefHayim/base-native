@@ -121,7 +121,7 @@ export function Table({
   style,
   size = 'md',
   variant = 'default',
-  entrance = 'rise',
+  entrance,
 }: TableProps) {
   const looks = useLooks(describeLooks)
   const share = { look: variant, size }

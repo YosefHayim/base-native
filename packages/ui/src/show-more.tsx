@@ -73,7 +73,7 @@ export function ShowMore({
   lessLabel = 'Show less',
   fadeColor,
   style,
-  entrance = 'rise',
+  entrance,
 }: ShowMoreProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

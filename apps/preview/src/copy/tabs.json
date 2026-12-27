@@ -138,7 +138,7 @@
     {
       "name": "Tabs entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when it mounts."
+      "notes": "Default: the theme. Plays when it mounts."
     },
     {
       "name": "TabsList children",

@@ -21,7 +21,7 @@ function SectionFooterRoot({
   children,
   card = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: SectionFooterRootProps) {
   const looks = useLooks(describeLooks)
   const rootLook = pickRootLook(card, style, looks)

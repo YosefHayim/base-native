@@ -46,7 +46,7 @@ interface EmptyContentProps {
   style?: StyleProp<ViewStyle>
 }
 
-export function Empty({ children, style, entrance = 'rise' }: EmptyProps) {
+export function Empty({ children, style, entrance }: EmptyProps) {
   const looks = useLooks(describeLooks)
 
   return (

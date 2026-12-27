@@ -104,7 +104,7 @@ export function TextEditor({
   canShowPicture,
   placeholder,
   style,
-  entrance = 'rise',
+  entrance,
 }: TextEditorProps) {
   const looks = useLooks(describeLooks)
   const editing = useEditorWriting({ value, defaultValue, onChangeText })

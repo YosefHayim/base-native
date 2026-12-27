@@ -23,7 +23,7 @@ export function MaskedField({
   value,
   onChangeText,
   style,
-  entrance = 'rise',
+  entrance,
 }: MaskedFieldProps) {
   const masked = fillMask(kind, value)
   const [draft, setDraft] = useState<string | null>(null)
