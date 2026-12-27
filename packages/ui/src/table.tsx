@@ -8,6 +8,7 @@ import {
   useContext,
 } from 'react'
 import {
+  Platform,
   ScrollView,
   type StyleProp,
   StyleSheet,
@@ -264,7 +265,11 @@ function pickColumnShare(style: StyleProp<ViewStyle>, looks: Looks) {
     return null
   }
 
-  return looks.sharedColumn
+  if (Platform.OS == 'web') {
+    return looks.browserColumn
+  }
+
+  return looks.phoneColumn
 }
 
 export function describeLooks(theme: Theme) {
@@ -282,9 +287,16 @@ export function describeLooks(theme: Theme) {
     },
     // Every column starts equally wide and grows equally. With flexBasis 0 a
     // phone starts from the width of the words, and the columns run crooked.
-    sharedColumn: {
+    phoneColumn: {
       flexGrow: 1,
       width: narrowestColumn,
+    },
+    // In a browser words keep one line, and a wide table scrolls sideways.
+    browserColumn: {
+      flexBasis: 0,
+      flexGrow: 1,
+      flexShrink: 1,
+      minWidth: narrowestColumn,
     },
     footer: {
       borderTopWidth: tableBorderWidth,
