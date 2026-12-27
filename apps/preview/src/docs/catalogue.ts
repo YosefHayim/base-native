@@ -48,6 +48,17 @@ export type CatalogueHref =
   | '/components/file-upload'
   | '/components/flag'
   | '/components/flip-card'
+  | '/components/keyboard-form'
+  | '/components/number-field'
+  | '/components/money-field'
+  | '/components/phone-field'
+  | '/components/multi-select'
+  | '/components/time-picker'
+  | '/components/editable-text'
+  | '/components/highlight-text'
+  | '/components/loading-cover'
+  | '/components/detail-list'
+  | '/components/section-list'
   | '/components/pill-pack'
   | '/components/body-map'
   | '/components/radio-tuner'
@@ -321,6 +332,17 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('File upload', '/components/file-upload'),
   createLiveCard('Flag', '/components/flag'),
   createLiveCard('Flip card', '/components/flip-card'),
+  createLiveCard('Keyboard form', '/components/keyboard-form'),
+  createLiveCard('Number field', '/components/number-field'),
+  createLiveCard('Money field', '/components/money-field'),
+  createLiveCard('Phone field', '/components/phone-field'),
+  createLiveCard('Multi select', '/components/multi-select'),
+  createLiveCard('Time picker', '/components/time-picker'),
+  createLiveCard('Editable text', '/components/editable-text'),
+  createLiveCard('Highlight text', '/components/highlight-text'),
+  createLiveCard('Loading cover', '/components/loading-cover'),
+  createLiveCard('Detail list', '/components/detail-list'),
+  createLiveCard('Section list', '/components/section-list'),
   createLiveCard('Pill pack', '/components/pill-pack'),
   createLiveCard('Body map', '/components/body-map'),
   createLiveCard('Radio tuner', '/components/radio-tuner'),

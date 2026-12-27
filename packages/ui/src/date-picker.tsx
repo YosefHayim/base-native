@@ -1,4 +1,4 @@
-import { type ReactElement, useState } from 'react'
+import { type ReactElement, useRef, useState } from 'react'
 import {
   Pressable,
   type StyleProp,
@@ -6,16 +6,20 @@ import {
   Text,
   type TextStyle,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 
 import { Calendar, type CalendarLabels } from './calendar'
 import { isPeriodAllowed } from './calendar-periods'
+import { FloatingCalendar } from './date-picker-floating-calendar'
+import { MomentFields } from './date-picker-moment'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useLocale } from './locale'
 import { ChevronDownMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import type { Clock, TimePickerLabels } from './time-picker-words'
 import { useIsInBuiltPage } from './use-is-in-built-page'
 
 interface DateSpan {
@@ -35,6 +39,7 @@ interface DatePickerLabels {
   lastThirtyDays: string
   presetCaption: string
   noPreset: string
+  time?: Partial<TimePickerLabels>
   calendar?: Partial<CalendarLabels>
 }
 
@@ -43,8 +48,10 @@ interface DateLimits {
   maxDate?: Date
 }
 
+export type DatePickerMode = 'date' | 'time' | 'date-time'
+
 type DatePickerLayout =
-  'single' | 'dateTime' | 'rangePresets' | 'calendar' | 'calendarCard' | 'range'
+  'single' | 'rangePresets' | 'calendar' | 'calendarCard' | 'range'
 
 interface DatePreset {
   dayCount: number
@@ -64,11 +71,6 @@ interface SpanEdgeView {
   dayLabel: string
 }
 
-interface TimeLineProps {
-  showsTime: boolean
-  timeLabel: string
-}
-
 interface DateFieldColumnProps {
   isCalendarOpen: boolean
   labels: DatePickerLabels
@@ -76,7 +78,6 @@ interface DateFieldColumnProps {
   onDaySelect: (day: Date) => void
   onFieldPress: () => void
   pickedDay: Date | null
-  showsTime: boolean
 }
 
 interface PresetButtonProps {
@@ -118,20 +119,16 @@ interface MonthFrameProps {
 
 interface DatePickerProps extends DateLimits {
   labels: DatePickerLabels
-  layout: DatePickerLayout
+  mode?: DatePickerMode
+  layout?: DatePickerLayout
+  value?: Date | null
+  defaultValue?: Date | null
+  onValueChange?: (moment: Date | null) => void
+  onRangeChange?: (range: DateSpan) => void
+  minuteStep?: number
+  clock?: Clock
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
-}
-
-function TimeLine({ showsTime, timeLabel }: TimeLineProps) {
-  const looks = useLooks(describeLooks)
-  const isTimeHidden = showsTime == false
-
-  if (isTimeHidden) {
-    return null
-  }
-
-  return <Text style={looks.timeLabel}>{timeLabel}</Text>
 }
 
 function DateFieldColumn({
@@ -141,10 +138,10 @@ function DateFieldColumn({
   onDaySelect,
   onFieldPress,
   pickedDay,
-  showsTime,
 }: DateFieldColumnProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const field = useRef<ViewInstance>(null)
   const locale = useLocale()
   const isDayMissing = pickedDay == null
   const fieldText = readDayOrEmpty(pickedDay, labels.placeholder, locale)
@@ -152,10 +149,11 @@ function DateFieldColumn({
 
   return (
     <View style={looks.column}>
-      <View style={looks.fieldRow}>
+      <View ref={field} collapsable={false} style={looks.fieldRow}>
         <Pressable
           accessibilityLabel={labels.openCalendar}
           accessibilityRole="button"
+          accessibilityState={{ expanded: isCalendarOpen }}
           onPress={onFieldPress}
           style={looks.field}
         >
@@ -164,12 +162,10 @@ function DateFieldColumn({
           </Text>
           <ChevronDownMark color={theme.mutedForeground} />
         </Pressable>
-
-        <TimeLine showsTime={showsTime} timeLabel={labels.timeLabel} />
       </View>
 
       {isCalendarOpen && (
-        <View style={looks.openMonth}>
+        <FloatingCalendar anchorRef={field} onClose={onFieldPress}>
           <Calendar
             {...limits}
             labels={labels.calendar ?? {}}
@@ -177,7 +173,7 @@ function DateFieldColumn({
             onValueChange={onDaySelect}
             value={pickedDay}
           />
-        </View>
+        </FloatingCalendar>
       )}
     </View>
   )
@@ -370,33 +366,72 @@ function MonthFrame({
 
 export function DatePicker({
   labels,
-  layout,
+  mode = 'date',
+  layout = 'single',
+  value,
+  defaultValue = null,
+  onValueChange,
+  onRangeChange,
+  minuteStep = 5,
+  clock,
   style,
   entrance = 'rise',
   ...limits
 }: DatePickerProps): ReactElement {
-  const [pickedDay, setPickedDay] = useState<Date | null>(null)
+  const locale = useLocale()
+  const [storedMoment, setStoredMoment] = useState(defaultValue)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
   const [pickedSpan, setPickedSpan] = useState<DateSpan | null>(null)
   const [chosenPreset, setChosenPreset] = useState<string | null>(null)
+  const pickedDay = pickMoment(value, storedMoment)
+
+  function writeDay(day: Date) {
+    return readLongDayLabel(day, locale)
+  }
+
+  function changeMoment(moment: Date | null) {
+    setStoredMoment(moment)
+    onValueChange?.(moment)
+  }
 
   function handleFieldPress() {
-    setIsCalendarOpen(true)
+    setIsCalendarOpen(isCalendarOpen == false)
   }
 
   function handleDaySelect(day: Date) {
-    setPickedDay(day)
+    changeMoment(day)
     setIsCalendarOpen(false)
   }
 
   function handleSpanSelect(span: DateSpan) {
     setPickedSpan(span)
     setChosenPreset(null)
+    onRangeChange?.(span)
   }
 
   function applyPreset(presetLabel: string, dayCount: number) {
-    setPickedSpan(readPresetSpan(dayCount))
+    const presetSpan = readPresetSpan(dayCount)
+
+    setPickedSpan(presetSpan)
     setChosenPreset(presetLabel)
+    onRangeChange?.(presetSpan)
+  }
+
+  if (mode != 'date') {
+    return (
+      <Entrance preset={entrance} style={style}>
+        <MomentFields
+          clock={clock}
+          dayLimits={limits}
+          labels={labels}
+          minuteStep={minuteStep}
+          mode={mode}
+          moment={pickedDay}
+          writeDay={writeDay}
+          onMomentChange={changeMoment}
+        />
+      </Entrance>
+    )
   }
 
   switch (layout) {
@@ -410,22 +445,6 @@ export function DatePicker({
             onDaySelect={handleDaySelect}
             onFieldPress={handleFieldPress}
             pickedDay={pickedDay}
-            showsTime={false}
-          />
-        </Entrance>
-      )
-
-    case 'dateTime':
-      return (
-        <Entrance preset={entrance} style={style}>
-          <DateFieldColumn
-            isCalendarOpen={isCalendarOpen}
-            labels={labels}
-            limits={limits}
-            onDaySelect={handleDaySelect}
-            onFieldPress={handleFieldPress}
-            pickedDay={pickedDay}
-            showsTime={true}
           />
         </Entrance>
       )
@@ -498,9 +517,6 @@ function describeLooks(theme: Theme) {
       maxWidth: theme.dialogMaxWidth,
       width: '100%',
     },
-    openMonth: {
-      alignItems: 'center',
-    },
     fieldRow: {
       alignItems: 'center',
       flexDirection: 'row',
@@ -527,10 +543,6 @@ function describeLooks(theme: Theme) {
     },
     placeholderLabel: {
       color: theme.mutedForeground,
-      fontSize: theme.labelSize,
-    },
-    timeLabel: {
-      color: theme.foreground,
       fontSize: theme.labelSize,
     },
     spanRow: {
@@ -605,6 +617,17 @@ function describeLooks(theme: Theme) {
 }
 
 type Looks = ReturnType<typeof describeLooks>
+
+function pickMoment(
+  value: Date | null | undefined,
+  storedMoment: Date | null,
+): Date | null {
+  if (value === undefined) {
+    return storedMoment
+  }
+
+  return value
+}
 
 // The last days up to and with today.
 function readPresetSpan(dayCount: number) {

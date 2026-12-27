@@ -36,5 +36,5 @@ export const tabsPlayground = createPlayground({
     </Tabs>
   ),
   leavesOut: ['value', 'defaultValue'],
-  alsoTries: ['TabsList variant'],
+  alsoTries: ['TabsList variant', 'TabsTrigger count', 'TabsTrigger hasDot'],
 })

@@ -75,6 +75,17 @@
     "./file-icon": "./src/file-icon.tsx",
     "./flag": "./src/flag.tsx",
     "./flip-card": "./src/flip-card.tsx",
+    "./keyboard-form": "./src/keyboard-form.tsx",
+    "./number-field": "./src/number-field.tsx",
+    "./money-field": "./src/money-field.tsx",
+    "./phone-field": "./src/phone-field.tsx",
+    "./multi-select": "./src/multi-select.tsx",
+    "./time-picker": "./src/time-picker.tsx",
+    "./editable-text": "./src/editable-text.tsx",
+    "./highlight-text": "./src/highlight-text.tsx",
+    "./loading-cover": "./src/loading-cover.tsx",
+    "./detail-list": "./src/detail-list.tsx",
+    "./section-list": "./src/section-list.tsx",
     "./pill-pack": "./src/pill-pack.tsx",
     "./body-map": "./src/body-map.tsx",
     "./radio-tuner": "./src/radio-tuner.tsx",
@@ -296,7 +307,8 @@
     "base-native": "src/add-component.mjs"
   },
   "files": [
-    "src"
+    "src",
+    "LICENSE-libphonenumber.txt"
   ],
   "scripts": {
     "test": "vitest run",

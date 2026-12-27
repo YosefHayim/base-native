@@ -45,6 +45,57 @@
   "looksNote": "variant paints the list. These two sit in a horizontal row.",
   "brandApi": "variant=\"brand\"",
   "underlineApi": "variant=\"underline\"",
+  "swipeTitle": "Swipe",
+  "swipeNote": "Swipe the page or press a tab. The marker stays with your finger, and a list in a page still scrolls.",
+  "listsName": "Lists that scroll",
+  "listsApi": "swipeable\nstyle={{ height: 260 }}\ncount={3}\nhasDot",
+  "heightName": "Height follows the page",
+  "heightApi": "swipeable\nvariant=\"underline\"",
+  "mailboxes": [
+    {
+      "name": "inbox",
+      "label": "Inbox",
+      "count": 3,
+      "hasDot": false,
+      "lines": [
+        "Nora Lind: Keys for Saturday",
+        "Dentist: Thursday at 9:20",
+        "Theo: Photos from the lake",
+        "Library: Two books are due",
+        "Ines: Can you bring the tent?",
+        "Bike shop: Your wheel is ready",
+        "Choir: New rehearsal room",
+        "Grandpa: Call me when you land"
+      ]
+    },
+    {
+      "name": "news",
+      "label": "News",
+      "count": null,
+      "hasDot": true,
+      "lines": [
+        "City paper: Market moves to the square",
+        "Garden club: What to plant in March",
+        "Cinema: Films for the weekend",
+        "Museum: Free on the first Sunday",
+        "Trail group: The north path is open",
+        "Radio: Your week in music",
+        "Bakery: Rye bread is back"
+      ]
+    },
+    {
+      "name": "archive",
+      "label": "Archive",
+      "count": null,
+      "hasDot": false,
+      "lines": [
+        "Lease for the flat",
+        "Tickets to Porto",
+        "Warranty for the oven",
+        "Tax letter 2026"
+      ]
+    }
+  ],
   "installCommand": "npx base-native add tabs",
   "manualImport": "import { Tabs } from 'base-native/tabs'",
   "codeSample": "import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'\nimport { Text } from 'react-native'\n\nexport function TabsSample() {\n  return (\n    <Tabs defaultValue=\"method\">\n      <TabsList>\n        <TabsTrigger value=\"method\">Method</TabsTrigger>\n        <TabsTrigger value=\"notes\">Notes</TabsTrigger>\n      </TabsList>\n\n      <TabsContent value=\"method\">\n        <Text>Whisk eggs and sugar.</Text>\n      </TabsContent>\n      <TabsContent value=\"notes\">\n        <Text>Keeps for three days.</Text>\n      </TabsContent>\n    </Tabs>\n  )\n}",
@@ -72,12 +123,17 @@
     {
       "name": "Tabs onValueChange",
       "kind": "(selected: string) => void",
-      "notes": "Runs with the tab's value when someone presses it."
+      "notes": "Runs with the tab's value when someone presses it or swipes to its page."
     },
     {
       "name": "Tabs orientation",
       "kind": "horizontal | vertical",
       "notes": "Default horizontal."
+    },
+    {
+      "name": "Tabs swipeable",
+      "kind": "boolean",
+      "notes": "Default false. The pages follow the finger and the marker follows the pages. Put each TabsContent directly in Tabs. With a height or flex on Tabs every page fills it, so a list in it scrolls. Without one the height follows the page."
     },
     {
       "name": "Tabs entrance",
@@ -117,7 +173,22 @@
     {
       "name": "TabsTrigger disabled",
       "kind": "boolean",
-      "notes": "Stops the tab from being pressed. Off by default."
+      "notes": "Stops the tab from being pressed, and swiping passes over its page. Off by default."
+    },
+    {
+      "name": "TabsTrigger count",
+      "kind": "number | null",
+      "notes": "Default null. Unread things behind the tab. Above 99 it shows 99+, and 0 shows nothing."
+    },
+    {
+      "name": "TabsTrigger hasDot",
+      "kind": "boolean",
+      "notes": "Default false. A plain dot for something new, when there is no count."
+    },
+    {
+      "name": "TabsTrigger describeUnread",
+      "kind": "(count: number | null) => string",
+      "notes": "Words a screen reader says after the label. Default 3 unread, or new for the dot."
     },
     {
       "name": "TabsContent value",

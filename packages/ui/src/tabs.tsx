@@ -1,5 +1,8 @@
 import {
+  Children,
   createContext,
+  isValidElement,
+  type ReactElement,
   type ReactNode,
   useContext,
   useEffect,
@@ -8,6 +11,7 @@ import {
 } from 'react'
 import {
   Animated,
+  I18nManager,
   type LayoutChangeEvent,
   Platform,
   Pressable,
@@ -20,8 +24,16 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { sharedDirection } from './shared-direction'
+import { type TabPage, TabsPages } from './tabs-pages'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { UnreadCount } from './unread-count'
+import {
+  type DescribeUnread,
+  describeUnreadInEnglish,
+  readUnreadLabel,
+} from './unread-count-words'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type TabsOrientation = 'horizontal' | 'vertical'
@@ -37,10 +49,18 @@ interface TriggerFrame {
 
 type TriggerFrames = Readonly<Record<string, TriggerFrame>>
 
+interface SwipedPages {
+  tabs: readonly string[]
+  // Pages from the first one, 0.5 while a finger is halfway to the second.
+  position: Animated.Value
+}
+
 interface TabsShared {
   selectedTab: string | null
   selectTab: (nextTab: string) => void
   orientation: TabsOrientation
+  swipedPages: SwipedPages | null
+  rememberDisabledTab: (tab: string, isDisabled: boolean) => void
 }
 
 interface TabsListFields {
@@ -48,11 +68,13 @@ interface TabsListFields {
   rememberTriggerFrame: (triggerTab: string, frame: TriggerFrame) => void
 }
 
+type MovingAmount = Animated.Value | Animated.AnimatedInterpolation<number>
+
 interface SlidingLook {
-  height?: Animated.Value
-  left?: Animated.Value
-  top?: Animated.Value
-  width?: Animated.Value
+  height?: MovingAmount
+  left?: MovingAmount
+  top?: MovingAmount
+  width?: MovingAmount
 }
 
 interface IndicatorMotion {
@@ -75,6 +97,7 @@ interface TabsProps {
   defaultValue?: string
   onValueChange?: (selected: string) => void
   orientation?: TabsOrientation
+  swipeable?: boolean
   entrance?: EntrancePreset
 }
 
@@ -84,8 +107,18 @@ interface SlidingIndicatorProps {
   variant: TabsListVariant
 }
 
+interface FollowingIndicatorProps {
+  frames: readonly TriggerFrame[]
+  position: Animated.Value
+  orientation: TabsOrientation
+  variant: TabsListVariant
+}
+
 interface TabsIndicatorProps {
   frame: TriggerFrame | null
+  // The frame of every page, once all are measured and a finger can swipe them.
+  pageFrames: readonly TriggerFrame[]
+  swipedPages: SwipedPages | null
   orientation: TabsOrientation
   variant: TabsListVariant
 }
@@ -101,6 +134,16 @@ interface TabsTriggerProps {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   disabled?: boolean
+  count?: number | null
+  hasDot?: boolean
+  describeUnread?: DescribeUnread
+}
+
+interface SpokenTrigger {
+  children: ReactNode
+  count: number | null
+  hasDot: boolean
+  describeUnread: DescribeUnread
 }
 
 interface TabsContentProps {
@@ -137,11 +180,14 @@ export function Tabs({
   defaultValue,
   onValueChange,
   orientation = 'horizontal',
+  swipeable = false,
   entrance = 'rise',
 }: TabsProps) {
   const looks = useLooks(describeLooks)
+  const isRightToLeft = useIsRightToLeft()
   const startingTab = readStartingTab(defaultValue)
   const [keptTab, setKeptTab] = useState(startingTab)
+  const [disabledTabs, setDisabledTabs] = useState<readonly string[]>([])
 
   function selectTab(nextTab: string) {
     const isKeptHere = passedTab == null
@@ -164,19 +210,135 @@ export function Tabs({
   const extraLook = style ?? null
   const tabsLook = [direction, extraLook]
 
-  const shared: TabsShared = {
-    orientation,
-    selectTab,
-    selectedTab,
+  function rememberDisabledTab(tab: string, isDisabled: boolean) {
+    setDisabledTabs(function keepDisabledTab(currentTabs) {
+      if (currentTabs.includes(tab) == isDisabled) {
+        return currentTabs
+      }
+
+      if (isDisabled) {
+        return [...currentTabs, tab]
+      }
+
+      return currentTabs.filter(function isAnotherTab(currentTab) {
+        return currentTab != tab
+      })
+    })
   }
 
+  // A finger can't reach what a press can't reach.
+  const pages = listPages(children).filter(function canBeShown(page) {
+    return page.tab == selectedTab || disabledTabs.includes(page.tab) == false
+  })
+  const pageTabs = pages.map(function readTab(page) {
+    return page.tab
+  })
+  const selectedPage = Math.max(pageTabs.indexOf(selectedTab ?? ''), 0)
+
+  const [position] = useState(function createPosition() {
+    return new Animated.Value(selectedPage)
+  })
+
+  if (swipeable == false) {
+    const shared: TabsShared = {
+      orientation,
+      rememberDisabledTab,
+      selectTab,
+      selectedTab,
+      swipedPages: null,
+    }
+
+    return (
+      <Entrance preset={entrance}>
+        <TabsSelection.Provider value={shared}>
+          <View style={tabsLook}>{children}</View>
+        </TabsSelection.Provider>
+      </Entrance>
+    )
+  }
+
+  const shared: TabsShared = {
+    orientation,
+    rememberDisabledTab,
+    selectTab,
+    selectedTab: selectedTab ?? pageTabs[0] ?? null,
+    swipedPages: { tabs: pageTabs, position },
+  }
+  const isFilling = isFillingItsParent(style)
+  const pagesFillHeight = isFilling || hasOwnHeight(style)
+
   return (
-    <Entrance preset={entrance}>
+    <Entrance preset={entrance} style={[looks.wide, isFilling && looks.fill]}>
       <TabsSelection.Provider value={shared}>
-        <View style={tabsLook}>{children}</View>
+        <View style={tabsLook}>
+          {listPartsBesidePages(children)}
+
+          <View style={pickPagesFrame(orientation, pagesFillHeight, looks)}>
+            <TabsPages
+              fillsHeight={pagesFillHeight}
+              isRightToLeft={isRightToLeft}
+              pages={pages}
+              position={position}
+              selectedPage={selectedPage}
+              onSelectTab={selectTab}
+            />
+          </View>
+        </View>
       </TabsSelection.Provider>
     </Entrance>
   )
+}
+
+function listPages(children: ReactNode): readonly TabPage[] {
+  const pages: TabPage[] = []
+
+  for (const child of Children.toArray(children)) {
+    if (isTabsContent(child)) {
+      pages.push({
+        tab: child.props.value,
+        children: child.props.children,
+        style: child.props.style,
+      })
+    }
+  }
+
+  return pages
+}
+
+function listPartsBesidePages(children: ReactNode): ReactNode {
+  return Children.toArray(children).filter(function isBesidePages(child) {
+    return isTabsContent(child) == false
+  })
+}
+
+function isTabsContent(
+  child: ReactNode,
+): child is ReactElement<TabsContentProps> {
+  return isValidElement<TabsContentProps>(child) && child.type == TabsContent
+}
+
+// With a height of its own every page is as high as the tabs, so a list in it
+// scrolls. Without one the height follows the page.
+function isFillingItsParent(style: StyleProp<ViewStyle>): boolean {
+  const ownLook = StyleSheet.flatten(style)
+
+  return ownLook?.flex != null || ownLook?.flexGrow != null
+}
+
+function hasOwnHeight(style: StyleProp<ViewStyle>): boolean {
+  const ownLook = StyleSheet.flatten(style)
+
+  return ownLook?.height != null
+}
+
+function useIsRightToLeft(): boolean {
+  const direction = useContext(sharedDirection)
+
+  if (Platform.OS == 'web') {
+    return direction == 'rtl'
+  }
+
+  return I18nManager.getConstants().isRTL
 }
 
 function SlidingIndicator({
@@ -228,7 +390,55 @@ function SlidingIndicator({
   )
 }
 
-function TabsIndicator({ frame, orientation, variant }: TabsIndicatorProps) {
+// Never moves by itself: it stands wherever the pages stand.
+function FollowingIndicator({
+  frames,
+  position,
+  orientation,
+  variant,
+}: FollowingIndicatorProps) {
+  const looks = useLooks(describeLooks)
+  const places = Array.from(frames.keys())
+  const [firstFrame] = frames
+
+  if (firstFrame == null) {
+    return null
+  }
+
+  const shift = position.interpolate({
+    inputRange: places,
+    outputRange: frames.map(function readShift(frame) {
+      return readIndicatorShift(frame, orientation)
+    }),
+    extrapolate: 'clamp',
+  })
+  const span = position.interpolate({
+    inputRange: places,
+    outputRange: frames.map(function readSpan(frame) {
+      return readIndicatorSpan(frame, orientation)
+    }),
+    extrapolate: 'clamp',
+  })
+
+  const chrome = pickIndicatorChrome(variant, looks)
+  const crossPlace = readCrossPlace(firstFrame, orientation, variant)
+  const followingLook = readSlidingLook(orientation, shift, span)
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[chrome, crossPlace, followingLook]}
+    />
+  )
+}
+
+function TabsIndicator({
+  frame,
+  pageFrames,
+  swipedPages,
+  orientation,
+  variant,
+}: TabsIndicatorProps) {
   const isFrameMissing = frame == null
 
   if (isFrameMissing) {
@@ -239,6 +449,17 @@ function TabsIndicator({ frame, orientation, variant }: TabsIndicatorProps) {
 
   if (isMinimal) {
     return null
+  }
+
+  if (swipedPages != null && pageFrames.length > 1) {
+    return (
+      <FollowingIndicator
+        frames={pageFrames}
+        orientation={orientation}
+        position={swipedPages.position}
+        variant={variant}
+      />
+    )
   }
 
   return (
@@ -283,6 +504,8 @@ export function TabsList({
         <TabsIndicator
           frame={selectedFrame}
           orientation={shared.orientation}
+          pageFrames={listPageFrames(frames, shared.swipedPages)}
+          swipedPages={shared.swipedPages}
           variant={variant}
         />
 
@@ -297,6 +520,9 @@ export function TabsTrigger({
   children,
   style,
   disabled,
+  count = null,
+  hasDot = false,
+  describeUnread = describeUnreadInEnglish,
 }: TabsTriggerProps) {
   const looks = useLooks(describeLooks)
   const shared = useTabsShared()
@@ -306,6 +532,17 @@ export function TabsTrigger({
   const isSelected = readIsTriggerSelected(shared.selectedTab, triggerTab)
   const axis = pickTriggerAxis(shared.orientation, looks)
   const extraLook = style ?? null
+  const isSwipeable = shared.swipedPages != null
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the function is new in every drawing and always does the same
+  useEffect(
+    function tellPagesWhatIsDisabled() {
+      if (isSwipeable) {
+        shared.rememberDisabledTab(triggerTab, isDisabled)
+      }
+    },
+    [isDisabled, isSwipeable, triggerTab],
+  )
 
   function handleTriggerPress() {
     const isPressBlocked = isDisabled
@@ -350,8 +587,35 @@ export function TabsTrigger({
     return [looks.trigger, looks.triggerClear, axis, extraLook]
   }
 
+  function showFace() {
+    const label = (
+      <TriggerLabel isSelected={isSelected} variant={listFields.variant}>
+        {children}
+      </TriggerLabel>
+    )
+
+    if (count == null && hasDot == false) {
+      return label
+    }
+
+    return (
+      <View style={looks.labelWithCount}>
+        {label}
+        <UnreadCount count={count} hasDot={hasDot} variant="quiet" />
+      </View>
+    )
+  }
+
+  const spokenWords = readSpokenWords({
+    children,
+    count,
+    hasDot,
+    describeUnread,
+  })
+
   return (
     <Pressable
+      aria-label={spokenWords}
       accessibilityRole="tab"
       accessibilityState={{ disabled: isDisabled, selected: isSelected }}
       disabled={isDisabled}
@@ -359,11 +623,22 @@ export function TabsTrigger({
       style={pickPressableLook}
       onPress={handleTriggerPress}
     >
-      <TriggerLabel isSelected={isSelected} variant={listFields.variant}>
-        {children}
-      </TriggerLabel>
+      {showFace()}
     </Pressable>
   )
+}
+
+function readSpokenWords({
+  children,
+  count,
+  hasDot,
+  describeUnread,
+}: SpokenTrigger): string | undefined {
+  if (typeof children != 'string') {
+    return undefined
+  }
+
+  return readUnreadLabel({ label: children, count, hasDot, describeUnread })
 }
 
 export function TabsContent({
@@ -501,6 +776,11 @@ function describeLooks(theme: Theme) {
       fontSize: theme.labelSize,
       fontWeight: '500',
     },
+    labelWithCount: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
+    },
     labelSelected: {
       color: theme.foreground,
     },
@@ -512,6 +792,17 @@ function describeLooks(theme: Theme) {
     },
     panel: {
       flexGrow: 1,
+    },
+    fill: {
+      flex: 1,
+    },
+    wide: {
+      alignSelf: 'stretch',
+    },
+    pagesBesideList: {
+      flexGrow: 1,
+      flexBasis: 0,
+      minWidth: 0,
     },
   })
 
@@ -576,6 +867,22 @@ function pickTabsDirection(
     case 'vertical':
       return looks.tabsRow
   }
+}
+
+function pickPagesFrame(
+  orientation: TabsOrientation,
+  isFilling: boolean,
+  looks: Looks,
+) {
+  if (orientation == 'vertical') {
+    return looks.pagesBesideList
+  }
+
+  if (isFilling) {
+    return looks.fill
+  }
+
+  return null
 }
 
 function pickListDirection(
@@ -750,6 +1057,30 @@ function readSelectedFrame(
   return frame
 }
 
+// Empty until every page has its frame, because the marker needs a stop for each.
+function listPageFrames(
+  frames: TriggerFrames,
+  swipedPages: SwipedPages | null,
+): readonly TriggerFrame[] {
+  if (swipedPages == null) {
+    return []
+  }
+
+  const pageFrames: TriggerFrame[] = []
+
+  for (const tab of swipedPages.tabs) {
+    const frame = frames[tab]
+
+    if (frame == null) {
+      return []
+    }
+
+    pageFrames.push(frame)
+  }
+
+  return pageFrames
+}
+
 function readIndicatorShift(
   frame: TriggerFrame,
   orientation: TabsOrientation,
@@ -888,8 +1219,8 @@ function pickIndicatorChrome(
 
 function readSlidingLook(
   orientation: TabsOrientation,
-  shift: Animated.Value,
-  span: Animated.Value,
+  shift: MovingAmount,
+  span: MovingAmount,
 ): SlidingLook {
   switch (orientation) {
     case 'horizontal':

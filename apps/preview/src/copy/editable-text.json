@@ -1,0 +1,93 @@
+{
+  "title": "Editable text",
+  "description": "Press a text and change it right there. Nothing moves, the cursor stands where you pressed, and it saves when you leave.",
+  "titleLabel": "Project name",
+  "titleText": "Kitchen renovation",
+  "noteLabel": "Note",
+  "noteText": "Tiles arrive on March 9. Ask Ivo to measure the window sill once more before the counter is cut.",
+  "clientLabel": "Client",
+  "clientText": "Family Okonkwo",
+  "budgetTitle": "Offer 2027-014",
+  "statesTitle": "Saving",
+  "statesNote": "onSave can give back a promise. The sign beside the text says how it goes.",
+  "slowName": "Takes a moment",
+  "slowApi": "onSave={() => saveName()}",
+  "refusedName": "Refused",
+  "refusedApi": "onSave={() => Promise.reject(error)}",
+  "refusedReason": "This name is taken. Choose another one.",
+  "placeholderName": "Nothing there yet",
+  "placeholderApi": "placeholder=\"Add a note\"",
+  "placeholder": "Add a note",
+  "multilineName": "Several lines",
+  "multilineApi": "multiline",
+  "installCommand": "npx base-native add editable-text",
+  "manualImport": "import { EditableText } from 'base-native/editable-text'",
+  "codeSample": "import { EditableText } from 'base-native/editable-text'\n\nasync function saveName(name: string) {\n  await fetch('https://example.com/projects/14', {\n    method: 'PATCH',\n    body: JSON.stringify({ name }),\n  })\n}\n\nexport function ProjectName() {\n  return (\n    <EditableText\n      defaultValue=\"Kitchen renovation\"\n      label=\"Project name\"\n      onSave={saveName}\n      required\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the text is, read aloud. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "notes": "The saved text, when your app keeps it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string",
+      "notes": "The text at the start, when it keeps itself. Default empty."
+    },
+    {
+      "name": "onSave",
+      "kind": "(text: string) => void | Promise<unknown>",
+      "notes": "Called with the new text on Enter or on leaving, only when it changed. A promise shows that it saves; if it fails, its message is shown and the words stay."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Shown while the text is empty."
+    },
+    {
+      "name": "multiline",
+      "kind": "boolean",
+      "notes": "Default false. Enter starts a new line and leaving saves."
+    },
+    {
+      "name": "required",
+      "kind": "boolean",
+      "notes": "Default false. An emptied text gets its old words back."
+    },
+    {
+      "name": "maxLength",
+      "kind": "number",
+      "notes": "The most letters. No limit by default."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. The text can only be read."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<EditableTextLabels>",
+      "notes": "Other words for saving, saved and refused."
+    },
+    {
+      "name": "textStyle",
+      "kind": "StyleProp<TextStyle>",
+      "notes": "Size, weight and color of the letters."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}
