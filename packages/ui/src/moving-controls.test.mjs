@@ -9,7 +9,11 @@ const folder = fileURLToPath(new URL('.', import.meta.url))
 const CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED = ['stepper.tsx', 'toggle.tsx']
 
 // A new page starts at its top at once. Nobody sees it scroll.
-const CONTROLS_THAT_ONLY_JUMP = ['screen-frame.tsx']
+const CONTROLS_THAT_ONLY_JUMP = [
+  'screen-frame.tsx',
+  'data-table-scroller.tsx',
+  'data-table-scroller.web.tsx',
+]
 
 function isMoving(source) {
   const isAnimated =

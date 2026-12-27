@@ -1,23 +1,23 @@
-import copy from '@/copy/sortable-table.json'
+import copy from '@/copy/data-table.json'
 import { ComponentPage } from '@/docs/component-page'
-import { SortableTablePreview } from '@/pages/sortable-table-preview'
-import { SortableTableShowcase } from '@/pages/sortable-table-showcase'
+import { DataTablePreview } from '@/pages/data-table-preview'
+import { DataTableShowcase } from '@/pages/data-table-showcase'
 
-export function SortableTablePage() {
+export function DataTablePage() {
   return (
     <ComponentPage
       description={copy.description}
-      previewPath="/preview/sortable-table"
+      previewPath="/preview/data-table"
       reference={{
         apiRows: copy.api,
         codeSample: copy.codeSample,
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={<SortableTableShowcase />}
+      showcase={<DataTableShowcase />}
       title={copy.title}
     >
-      <SortableTablePreview />
+      <DataTablePreview />
     </ComponentPage>
   )
 }

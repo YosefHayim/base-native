@@ -171,7 +171,7 @@ export type CatalogueHref =
   | '/components/slider'
   | '/components/social-button'
   | '/components/sonner'
-  | '/components/sortable-table'
+  | '/components/data-table'
   | '/components/speed-dial'
   | '/components/stepper'
   | '/components/spinner'
@@ -460,7 +460,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Slider', '/components/slider'),
   createLiveCard('Social button', '/components/social-button'),
   createLiveCard('Sonner', '/components/sonner'),
-  createLiveCard('Sortable table', '/components/sortable-table'),
+  createLiveCard('Data table', '/components/data-table'),
   createLiveCard('Speed dial', '/components/speed-dial'),
   createLiveCard('Stepper', '/components/stepper'),
   createLiveCard('Spinner', '/components/spinner'),

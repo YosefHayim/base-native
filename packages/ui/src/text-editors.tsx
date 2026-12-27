@@ -1,89 +1,66 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
+  Platform,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   Text,
-  TextInput,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-import Svg, { Path } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import {
+  putLink,
+  putPicture,
+  readActiveFormats,
+  removeLink,
+  toggleLineFormat,
+  toggleMark,
+} from './text-editors-changes'
+import { EditorField } from './text-editors-field'
+import { type EditorButtonName, EditorIcon } from './text-editors-icon'
+import type { EditorPicture } from './text-editors-letters'
+import { EditorLinkForm } from './text-editors-link-form'
+import { TextEditorReading } from './text-editors-reading'
+import {
+  type EditorLabels,
+  type EditorLevel,
+  type EditorSize,
+  type EditorToolbarMode,
+  ENGLISH_LABELS,
+  editorShare,
+  useEditorShare,
+} from './text-editors-share'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useEditorWriting } from './use-editor-writing'
 
-export type EditorSize = 'sm' | 'md'
-
-export type EditorLevel = 'basic' | 'advanced'
-
-export type EditorToolbarMode = 'static' | 'floating' | 'contextual'
-
-export type EditorFormat =
-  | 'bold'
-  | 'italic'
-  | 'underline'
-  | 'color'
-  | 'alignLeft'
-  | 'alignCenter'
-  | 'alignRight'
-  | 'bulletList'
-  | 'orderedList'
-  | 'font'
-  | 'link'
-  | 'image'
-
-export interface EditorLabels {
-  bold: string
-  italic: string
-  underline: string
-  color: string
-  alignLeft: string
-  alignCenter: string
-  alignRight: string
-  bulletList: string
-  orderedList: string
-  font: string
-  link: string
-  image: string
-}
-
-interface EditorShare {
-  active: readonly EditorFormat[]
-  labels: EditorLabels
-  size: EditorSize
-  level: EditorLevel
-  toolbar: EditorToolbarMode
-  value: string | undefined
-  defaultValue: string | undefined
-  onChangeText: ((typedText: string) => void) | undefined
-  placeholder: string | undefined
-  toggleFormat: (format: EditorFormat) => void
-}
+export type { EditorPicture } from './text-editors-letters'
+export { TextEditorReading } from './text-editors-reading'
+export type {
+  EditorLabels,
+  EditorLevel,
+  EditorSize,
+  EditorToolbarMode,
+} from './text-editors-share'
 
 interface TextEditorProps {
   children: ReactNode
-  labels: EditorLabels
+  labels?: Partial<EditorLabels>
   size?: EditorSize
   level?: EditorLevel
   toolbar?: EditorToolbarMode
   value?: string
   defaultValue?: string
-  onChangeText?: (typedText: string) => void
+  onChangeText?: (text: string) => void
+  // Opens the app's own picker. Null when nothing was chosen.
+  onPickImage?: () => Promise<EditorPicture | null>
   placeholder?: string
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
-}
-
-interface TextEditorWriting {
-  accessibilityLabel?: string
-  defaultValue?: string
-  onChangeText?: (typedText: string) => void
-  placeholder?: string
-  value?: string
 }
 
 interface TextEditorSurfaceProps {
@@ -100,16 +77,13 @@ interface TextEditorTooltipProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface TextEditorButtonProps {
-  format: EditorFormat
+interface EditorButtonProps {
+  name: EditorButtonName
 }
 
-interface EditorIconProps {
-  format: EditorFormat
-  isActive: boolean
+interface MousePress {
+  preventDefault: () => void
 }
-
-const editorShare = createContext<EditorShare | null>(null)
 
 export function TextEditor({
   children,
@@ -118,48 +92,125 @@ export function TextEditor({
   level = 'basic',
   toolbar = 'static',
   value,
-  defaultValue,
+  defaultValue = '',
   onChangeText,
+  onPickImage,
   placeholder,
   style,
   entrance = 'rise',
 }: TextEditorProps) {
   const looks = useLooks(describeLooks)
-  const [active, setActive] = useState<readonly EditorFormat[]>(
-    function createInitialFormats() {
-      return []
-    },
-  )
+  const editing = useEditorWriting({ value, defaultValue, onChangeText })
+  const [isReading, setIsReading] = useState(false)
+  const [isLinking, setIsLinking] = useState(false)
+  const [isPickingImage, setIsPickingImage] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
 
-  function toggleFormat(format: EditorFormat) {
-    setActive(function replaceFormats(current) {
-      return nextEditorFormats(current, format)
+  async function pickImage() {
+    if (onPickImage == null) {
+      return
+    }
+
+    setIsPickingImage(true)
+
+    try {
+      const picture = await onPickImage()
+
+      if (picture != null) {
+        editing.change(function addPicture(writing) {
+          return putPicture(writing, picture)
+        })
+      }
+    } finally {
+      setIsPickingImage(false)
+    }
+  }
+
+  function pressButton(name: EditorButtonName) {
+    switch (name) {
+      case 'read':
+        setIsLinking(false)
+        setIsReading(true)
+        return
+      case 'write':
+        setIsReading(false)
+        return
+      case 'undo':
+        editing.stepBack()
+        return
+      case 'redo':
+        editing.stepForward()
+        return
+      case 'link':
+        setIsLinking(isLinking == false)
+        return
+      case 'image':
+        pickImage()
+        return
+      case 'bold':
+      case 'italic':
+      case 'strike':
+      case 'code':
+        editing.change(function changeMark(writing) {
+          return toggleMark(writing, name)
+        })
+        return
+      default:
+        editing.change(function changeLines(writing) {
+          return toggleLineFormat(writing, name)
+        })
+    }
+  }
+
+  function addLink(address: string) {
+    setIsLinking(false)
+    editing.change(function linkWords(writing) {
+      return putLink(writing, address)
     })
   }
 
-  const share: EditorShare = {
-    active,
-    labels,
-    size,
-    level,
-    toolbar,
-    value,
-    defaultValue,
-    onChangeText,
-    placeholder,
-    toggleFormat,
+  function takeLinkOff() {
+    setIsLinking(false)
+    editing.change(removeLink)
+  }
+
+  function closeLink() {
+    setIsLinking(false)
+    editing.change(function keepWriting(writing) {
+      return writing
+    })
   }
 
   return (
-    <editorShare.Provider value={share}>
+    <editorShare.Provider
+      value={{
+        labels: { ...ENGLISH_LABELS, ...labels },
+        size,
+        level,
+        toolbar,
+        placeholder,
+        fieldRef: editing.fieldRef,
+        writing: editing.writing,
+        placedChoice: editing.placedChoice,
+        activeFormats: readActiveFormats(editing.writing),
+        canUndo: editing.canUndo,
+        canRedo: editing.canRedo,
+        canPickImage: onPickImage != null,
+        isPickingImage,
+        isReading,
+        isLinking,
+        onChange: editing.handleChange,
+        onSelectionChange: editing.handleSelectionChange,
+        onPressButton: pressButton,
+        onAddLink: addLink,
+        onRemoveLink: takeLinkOff,
+        onCloseLink: closeLink,
+        onFocusChange: setIsFocused,
+      }}
+    >
       <Entrance
         preset={entrance}
-        style={[
-          looks.root,
-          pickEditorSizeLook(size, looks),
-          pickRootToolbarLook(toolbar, looks),
-          style,
-        ]}
+        style={[looks.root, isFocused && looks.rootFocused, style]}
       >
         {children}
       </Entrance>
@@ -169,50 +220,44 @@ export function TextEditor({
 
 export function TextEditorSurface({ style }: TextEditorSurfaceProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
   const share = useEditorShare()
-  const textLook = readEditorTextStyle(share.active, theme)
 
-  const withValue = includeEditorValue({}, share.value)
-  const withDefault = includeEditorDefault(withValue, share.defaultValue)
-  const withChange = includeEditorChange(withDefault, share.onChangeText)
-  const withPlaceholder = includeEditorPlaceholder(
-    withChange,
-    share.placeholder,
-  )
-  const writing = includeEditorLabel(withPlaceholder, share.placeholder)
+  if (share.isReading) {
+    return (
+      <View style={[looks.surface, pickSurfaceLook(share.size, looks)]}>
+        <TextEditorReading text={share.writing.text} />
+      </View>
+    )
+  }
 
   return (
     <View style={looks.surface}>
-      <TextInput
-        accessibilityState={{ disabled: false }}
-        multiline={true}
-        placeholderTextColor={theme.mutedForeground}
-        style={[
-          looks.input,
-          pickInputSizeLook(share.size, looks),
-          pickInputToolbarLook(share.toolbar, looks),
-          textLook,
-          style,
-        ]}
-        textAlignVertical="top"
-        {...writing}
-      />
+      {share.isLinking && <EditorLinkForm />}
+      <EditorField style={style} />
     </View>
   )
 }
 
 export function TextEditorToolbar({ style }: TextEditorToolbarProps) {
   const looks = useLooks(describeLooks)
-  const share = useEditorShare()
-  const actions = readEditorActions(share.level)
-  const placementLook = pickToolbarPlacementLook(share.toolbar, looks)
+  const { level, canPickImage, isReading, toolbar } = useEditorShare()
+  const buttonNames = listButtons(level, canPickImage)
 
   return (
-    <View style={[looks.toolbar, placementLook, style]}>
-      {actions.map(function showFormat(format) {
-        return <TextEditorButton format={format} key={format} />
+    <View
+      accessibilityRole="toolbar"
+      style={[looks.toolbar, pickToolbarLook(toolbar, looks), style]}
+    >
+      {buttonNames.map(function showButton(name) {
+        return <EditorButton key={name} name={name} />
       })}
+
+      <View style={looks.lastButtons}>
+        <EditorButton name="undo" />
+        <EditorButton name="redo" />
+        {isReading && <EditorButton name="write" />}
+        {isReading == false && <EditorButton name="read" />}
+      </View>
     </View>
   )
 }
@@ -223,506 +268,304 @@ export function TextEditorTooltip({
   style,
 }: TextEditorTooltipProps) {
   const looks = useLooks(describeLooks)
-  const share = useEditorShare()
-  const activeName = readActiveFormatName(share.active, share.labels)
+  const { activeFormats, labels } = useEditorShare()
+  const activeNames = activeFormats.map(function readName(format) {
+    return labels[format]
+  })
 
   return (
     <View style={[looks.tooltip, style]}>
       <View style={looks.tooltipHeading}>
         <Text style={looks.tooltipTitle}>{title}</Text>
-        {activeName == null ? null : (
-          <Text style={looks.tooltipActive}>{activeName}</Text>
-        )}
+        <Text numberOfLines={1} style={looks.tooltipHint}>
+          {activeNames.join(', ') || hint}
+        </Text>
       </View>
 
-      <Text style={looks.tooltipHint}>{hint}</Text>
-      <TextEditorToolbar style={looks.tooltipToolbar} />
+      <TextEditorToolbar />
     </View>
   )
 }
 
-function TextEditorButton({ format }: TextEditorButtonProps) {
+function EditorButton({ name }: EditorButtonProps) {
   const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const share = useEditorShare()
-  const isActive = share.active.includes(format)
+  const isActive = isButtonOn(name, share)
+  const isDisabled = isButtonDisabled(name, share)
+  const webEvents = { onMouseDown: keepFocusInField }
 
   function handlePress() {
-    share.toggleFormat(format)
+    share.onPressButton(name)
   }
 
-  function pickPressedButtonLook({ pressed }: PressableStateCallbackType) {
-    const activeLook = pickButtonLook(isActive, looks)
-
-    if (pressed) {
-      return [looks.button, activeLook, looks.buttonPressed]
-    }
-
-    return [looks.button, activeLook]
+  function pickFaceLook({ pressed, hovered }: ButtonState) {
+    return [
+      looks.buttonFace,
+      hovered && looks.buttonHovered,
+      isActive && looks.buttonActive,
+      pressed && looks.buttonPressed,
+      isDisabled && looks.buttonDisabled,
+    ]
   }
 
   return (
     <Pressable
-      accessibilityLabel={share.labels[format]}
+      accessibilityLabel={share.labels[name]}
       accessibilityRole="button"
-      accessibilityState={{ selected: isActive }}
+      accessibilityState={{ disabled: isDisabled, selected: isActive }}
+      aria-pressed={isActive}
+      disabled={isDisabled}
+      style={looks.button}
       onPress={handlePress}
-      style={pickPressedButtonLook}
+      {...(Platform.OS == 'web' && webEvents)}
     >
-      <EditorIcon format={format} isActive={isActive} />
+      {function showFace(state) {
+        return (
+          <View style={pickFaceLook(state)}>
+            <EditorIcon color={theme.foreground} name={name} />
+          </View>
+        )
+      }}
     </Pressable>
   )
 }
 
-function EditorIcon({ format, isActive }: EditorIconProps) {
-  const theme = useTheme()
-  const paths = ICON_PATHS[format]
-  const stroke = pickIconColor(isActive, theme)
-
-  return (
-    <Svg
-      fill={FILL_NONE}
-      height={ICON_SIZE}
-      viewBox={VIEW_BOX}
-      width={ICON_SIZE}
-    >
-      {paths.map(function showPath(d) {
-        return (
-          <Path
-            d={d}
-            key={d}
-            stroke={stroke}
-            strokeLinecap={ROUND_CAP}
-            strokeLinejoin={ROUND_CAP}
-            strokeWidth={ICON_STROKE}
-          />
-        )
-      })}
-    </Svg>
-  )
+interface ButtonState extends PressableStateCallbackType {
+  hovered?: boolean
 }
 
-const rootMinHeightSmall = 148
-const rootMinHeightMedium = 224
-const inputLineHeight = 22
-const floatingBarSpace = 48
+type ButtonShare = Pick<
+  ReturnType<typeof useEditorShare>,
+  | 'activeFormats'
+  | 'canUndo'
+  | 'canRedo'
+  | 'isLinking'
+  | 'isPickingImage'
+  | 'isReading'
+>
 
-function describeLooks(theme: Theme) {
-  const looks = StyleSheet.create({
-    root: {
-      width: '100%',
-      gap: theme.actionGap,
-      padding: theme.actionGap,
-      borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.card,
-    },
-    rootSmall: {
-      minHeight: rootMinHeightSmall,
-    },
-    rootMedium: {
-      minHeight: rootMinHeightMedium,
-    },
-    rootFloating: {
-      paddingBottom: floatingBarSpace,
-    },
-    surface: {
-      flexGrow: 1,
-    },
-    input: {
-      width: '100%',
-      flexGrow: 1,
-      color: theme.foreground,
-      fontSize: theme.bodySize,
-      lineHeight: inputLineHeight,
-      paddingVertical: 0,
-      // Lines the words up with the icons, which sit this far inside their buttons.
-      paddingHorizontal: 5,
-    },
-    inputSmall: {
-      minHeight: 80,
-    },
-    inputMedium: {
-      minHeight: 144,
-    },
-    inputFloating: {
-      paddingBottom: 4,
-    },
-    toolbar: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      alignItems: 'center',
-      paddingVertical: 4,
-      borderBottomWidth: 1,
-      borderColor: theme.border,
-    },
-    toolbarStatic: {
-      borderBottomWidth: 1,
-      // Cancels the root padding, so the line runs from border to border.
-      marginHorizontal: -theme.actionGap,
-      paddingHorizontal: theme.actionGap,
-    },
-    toolbarFloating: {
-      position: 'absolute',
-      bottom: theme.actionGap,
-      alignSelf: 'center',
-      borderWidth: 1,
-      borderBottomWidth: 1,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
-      paddingHorizontal: 6,
-      elevation: 3,
-      shadowColor: theme.foreground,
-      shadowOpacity: 0.12,
-      shadowRadius: 8,
-    },
-    toolbarContextual: {
-      borderBottomWidth: 0,
-      paddingVertical: 0,
-    },
-    button: {
-      width: 26,
-      height: 28,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 6,
-    },
-    buttonActive: {
-      backgroundColor: theme.primary,
-    },
-    buttonPressed: {
-      opacity: 0.6,
-    },
-    tooltip: {
-      alignSelf: 'flex-start',
-      maxWidth: '100%',
-      gap: 4,
-      paddingHorizontal: theme.actionGap,
-      paddingVertical: 6,
-      borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
-    },
-    tooltipHeading: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 6,
-    },
-    tooltipTitle: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
-      fontWeight: '600',
-    },
-    tooltipActive: {
-      color: theme.primaryInk,
-      fontSize: theme.labelSize,
-    },
-    tooltipHint: {
-      color: theme.mutedForeground,
-      fontSize: 12,
-    },
-    tooltipToolbar: {
-      borderBottomWidth: 0,
-      paddingVertical: 0,
-    },
+function isButtonOn(name: EditorButtonName, share: ButtonShare): boolean {
+  if (share.isReading) {
+    return name == 'write'
+  }
+
+  if (name == 'link' && share.isLinking) {
+    return true
+  }
+
+  return share.activeFormats.some(function isActive(format) {
+    return format == name
   })
-
-  return looks
 }
 
-type Looks = ReturnType<typeof describeLooks>
-
-export function pickEditorMinHeight(size: EditorSize): number {
-  const isSmall = size == 'sm'
-
-  if (isSmall) {
-    return rootMinHeightSmall
+function isButtonDisabled(name: EditorButtonName, share: ButtonShare): boolean {
+  if (share.isReading) {
+    return name != 'write'
   }
 
-  return rootMinHeightMedium
-}
-
-export function readEditorActions(level: EditorLevel): readonly EditorFormat[] {
-  const isAdvanced = level == 'advanced'
-
-  if (isAdvanced) {
-    return ADVANCED_ACTIONS
-  }
-
-  return BASIC_ACTIONS
-}
-
-export function nextEditorFormats(
-  active: readonly EditorFormat[],
-  format: EditorFormat,
-): readonly EditorFormat[] {
-  const isActive = active.includes(format)
-
-  if (isActive) {
-    return active.filter(function dropFormat(item) {
-      return item != format
-    })
-  }
-
-  const kept = isEditorAlignment(format)
-    ? active.filter(function dropOtherAlignments(item) {
-        return isEditorAlignment(item) == false
-      })
-    : active
-
-  return [...kept, format]
-}
-
-export function readEditorAlignment(
-  active: readonly EditorFormat[],
-): 'left' | 'center' | 'right' {
-  const hasCenter = active.includes('alignCenter')
-  const hasRight = active.includes('alignRight')
-
-  if (hasCenter) {
-    return 'center'
-  }
-
-  if (hasRight) {
-    return 'right'
-  }
-
-  return 'left'
-}
-
-export function readEditorTextStyle(
-  active: readonly EditorFormat[],
-  theme: Theme,
-): TextStyle {
-  const isBold = active.includes('bold')
-  const isItalic = active.includes('italic')
-  const isUnderlined = active.includes('underline')
-  const isColored = active.includes('color')
-  const fontLook: TextStyle = active.includes('font')
-    ? { fontFamily: MONO_FONT }
-    : {}
-
-  return {
-    color: isColored ? theme.primaryInk : theme.foreground,
-    fontStyle: isItalic ? 'italic' : 'normal',
-    fontWeight: isBold ? '600' : '400',
-    textAlign: readEditorAlignment(active),
-    textDecorationLine: isUnderlined ? 'underline' : 'none',
-    ...fontLook,
+  switch (name) {
+    case 'undo':
+      return share.canUndo == false
+    case 'redo':
+      return share.canRedo == false
+    case 'image':
+      return share.isPickingImage
+    default:
+      return false
   }
 }
 
-// Leaving optional props off keeps React Native's TextInput uncontrolled.
-function includeEditorValue(
-  writing: TextEditorWriting,
-  value: string | undefined,
-): TextEditorWriting {
-  if (value == null) {
-    return writing
-  }
-
-  return { ...writing, value }
+// A press with the mouse would take the caret out of the field.
+function keepFocusInField(press: MousePress) {
+  press.preventDefault()
 }
 
-function includeEditorDefault(
-  writing: TextEditorWriting,
-  defaultValue: string | undefined,
-): TextEditorWriting {
-  if (defaultValue == null) {
-    return writing
+const BASIC_BUTTONS: readonly EditorButtonName[] = [
+  'heading',
+  'bold',
+  'italic',
+  'bulletList',
+  'orderedList',
+  'link',
+]
+
+const ADVANCED_BUTTONS: readonly EditorButtonName[] = [
+  'heading',
+  'bold',
+  'italic',
+  'strike',
+  'code',
+  'bulletList',
+  'orderedList',
+  'quote',
+  'link',
+]
+
+// Without a picker in the app there is no picture button.
+function listButtons(
+  level: EditorLevel,
+  canPickImage: boolean,
+): readonly EditorButtonName[] {
+  const buttonNames: EditorButtonName[] = []
+
+  if (level == 'advanced') {
+    buttonNames.push(...ADVANCED_BUTTONS)
+  } else {
+    buttonNames.push(...BASIC_BUTTONS)
   }
 
-  return { ...writing, defaultValue }
-}
-
-function includeEditorChange(
-  writing: TextEditorWriting,
-  onChangeText: ((typedText: string) => void) | undefined,
-): TextEditorWriting {
-  if (onChangeText == null) {
-    return writing
+  if (canPickImage) {
+    buttonNames.push('image')
   }
 
-  return { ...writing, onChangeText }
+  return buttonNames
 }
 
-function includeEditorPlaceholder(
-  writing: TextEditorWriting,
-  placeholder: string | undefined,
-): TextEditorWriting {
-  if (placeholder == null) {
-    return writing
+function pickSurfaceLook(size: EditorSize, looks: Looks) {
+  if (size == 'sm') {
+    return looks.surfaceSmall
   }
 
-  return { ...writing, placeholder }
+  return looks.surfaceMedium
 }
 
-function includeEditorLabel(
-  writing: TextEditorWriting,
-  label: string | undefined,
-): TextEditorWriting {
-  if (label == null) {
-    return writing
-  }
-
-  return { ...writing, accessibilityLabel: label }
-}
-
-function pickEditorSizeLook(size: EditorSize, looks: Looks) {
-  const isSmall = size == 'sm'
-
-  if (isSmall) {
-    return looks.rootSmall
-  }
-
-  return looks.rootMedium
-}
-
-function pickInputSizeLook(size: EditorSize, looks: Looks) {
-  const isSmall = size == 'sm'
-
-  if (isSmall) {
-    return looks.inputSmall
-  }
-
-  return looks.inputMedium
-}
-
-function pickRootToolbarLook(toolbar: EditorToolbarMode, looks: Looks) {
-  const isFloating = toolbar == 'floating'
-
-  if (isFloating) {
-    return looks.rootFloating
-  }
-
-  return null
-}
-
-function pickInputToolbarLook(toolbar: EditorToolbarMode, looks: Looks) {
-  const isFloating = toolbar == 'floating'
-
-  if (isFloating) {
-    return looks.inputFloating
-  }
-
-  return null
-}
-
-function pickToolbarPlacementLook(toolbar: EditorToolbarMode, looks: Looks) {
+function pickToolbarLook(toolbar: EditorToolbarMode, looks: Looks) {
   switch (toolbar) {
     case 'static':
       return looks.toolbarStatic
     case 'floating':
       return looks.toolbarFloating
     case 'contextual':
-      return looks.toolbarContextual
+      return null
   }
 }
 
-function pickButtonLook(isActive: boolean, looks: Looks) {
-  if (isActive) {
-    return looks.buttonActive
-  }
+type Looks = ReturnType<typeof describeLooks>
 
-  return null
-}
+const TOUCH_SIZE = 44
 
-function pickIconColor(isActive: boolean, theme: Theme) {
-  if (isActive) {
-    return theme.primaryForeground
-  }
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    // Without overflow hidden: with it an iPhone rebuilds the view when the ring
+    // appears, and the field loses the keyboard at once.
+    root: {
+      width: '100%',
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      borderCurve: 'continuous',
+      backgroundColor: theme.card,
+    },
+    rootFocused: {
+      borderColor: theme.ring,
+      boxShadow: [
+        {
+          offsetX: 0,
+          offsetY: 0,
+          blurRadius: 0,
+          spreadDistance: theme.focusRingWidth,
+          color: theme.focusRing,
+        },
+      ],
+    },
+    surface: {
+      flexGrow: 1,
+      gap: 12,
+      paddingHorizontal: 16,
+      paddingVertical: 14,
+    },
+    surfaceSmall: {
+      minHeight: 108,
+    },
+    surfaceMedium: {
+      minHeight: 172,
+    },
+    toolbar: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+    },
+    toolbarStatic: {
+      paddingHorizontal: 4,
+      borderBottomWidth: 1,
+      borderColor: theme.border,
+    },
+    toolbarFloating: {
+      maxWidth: '100%',
+      alignSelf: 'center',
+      marginHorizontal: 8,
+      marginBottom: 12,
+      paddingHorizontal: 4,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusPanel,
+      borderCurve: 'continuous',
+      backgroundColor: theme.card,
+      boxShadow: theme.panelShadow,
+    },
+    lastButtons: {
+      flexDirection: 'row',
+      marginStart: 'auto',
+    },
+    button: {
+      width: TOUCH_SIZE,
+      height: TOUCH_SIZE,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    buttonFace: {
+      width: 34,
+      height: 34,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusMedium,
+      borderCurve: 'continuous',
+    },
+    buttonHovered: {
+      backgroundColor: theme.accent,
+    },
+    buttonActive: {
+      backgroundColor: theme.secondary,
+    },
+    buttonPressed: {
+      backgroundColor: theme.secondaryPressed,
+    },
+    buttonDisabled: {
+      backgroundColor: theme.transparent,
+      opacity: 0.35,
+    },
+    tooltip: {
+      marginHorizontal: 8,
+      marginTop: 8,
+      paddingHorizontal: 4,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusMedium,
+      borderCurve: 'continuous',
+      backgroundColor: theme.card,
+      boxShadow: theme.panelShadow,
+    },
+    tooltipHeading: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      gap: 8,
+      paddingHorizontal: 10,
+      paddingTop: 10,
+    },
+    tooltipTitle: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+    },
+    tooltipHint: {
+      flex: 1,
+      color: theme.mutedForeground,
+      fontSize: 12,
+    },
+  })
 
-  return theme.foreground
-}
-
-function useEditorShare(): EditorShare {
-  const share = useContext(editorShare)
-
-  if (share == null) {
-    throw new Error('Text editor parts must sit inside TextEditor')
-  }
-
-  return share
-}
-
-function isEditorAlignment(format: EditorFormat) {
-  return ALIGNMENT_FORMATS.includes(format)
-}
-
-function readActiveFormatName(
-  active: readonly EditorFormat[],
-  labels: EditorLabels,
-): string | null {
-  const last = active.at(-1)
-
-  if (last == null) {
-    return null
-  }
-
-  return labels[last]
-}
-
-const FILL_NONE = 'none'
-const ICON_SIZE = 16
-const ICON_STROKE = 1.6
-const MONO_FONT = 'monospace'
-const ROUND_CAP = 'round'
-const VIEW_BOX = '0 0 24 24'
-
-const ALIGNMENT_FORMATS: readonly EditorFormat[] = [
-  'alignLeft',
-  'alignCenter',
-  'alignRight',
-]
-
-const BASIC_ACTIONS: readonly EditorFormat[] = [
-  'bold',
-  'italic',
-  'underline',
-  'color',
-  'alignLeft',
-  'alignCenter',
-  'alignRight',
-  'bulletList',
-  'orderedList',
-]
-
-const ADVANCED_ACTIONS: readonly EditorFormat[] = [
-  ...BASIC_ACTIONS,
-  'font',
-  'link',
-  'image',
-]
-
-const ICON_PATHS: Record<EditorFormat, readonly string[]> = {
-  bold: ['M6 4h5a3 3 0 0 1 0 6H6V4Z', 'M6 10h6a3.5 3.5 0 0 1 0 7H6v-7Z'],
-  italic: ['M10 4h7', 'M7 20h7', 'M14 4 10 20'],
-  underline: ['M6 4v7a4 4 0 0 0 8 0V4', 'M4 20h12'],
-  color: ['M4 19 10 4l6 15', 'M6 14h8', 'M4 21h16'],
-  alignLeft: ['M4 5h16', 'M4 10h10', 'M4 15h16', 'M4 20h10'],
-  alignCenter: ['M4 5h16', 'M7 10h10', 'M4 15h16', 'M7 20h10'],
-  alignRight: ['M4 5h16', 'M10 10h10', 'M4 15h16', 'M10 20h10'],
-  bulletList: [
-    'M4 5h.01',
-    'M4 12h.01',
-    'M4 19h.01',
-    'M9 5h11',
-    'M9 12h11',
-    'M9 19h11',
-  ],
-  orderedList: [
-    'M4 4h2v4',
-    'M4 8h4',
-    'M9 5h11',
-    'M4 11h2v5H4v2h3',
-    'M9 13h11',
-    'M4 18h2l-2 3h2',
-    'M9 20h11',
-  ],
-  font: ['M4 20 10 4l6 16', 'M6 14h8'],
-  link: ['M9 15l6-6', 'M7 17a4 4 0 0 1 0-6l2-2', 'M17 7a4 4 0 0 1 0 6l-2 2'],
-  image: ['M3 5h18v14H3z', 'M3 16l5-5 4 4 3-3 6 6', 'M16 9h.01'],
+  return looks
 }
 
 prepareLooks(describeLooks)

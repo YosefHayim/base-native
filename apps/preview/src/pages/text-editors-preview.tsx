@@ -1,28 +1,23 @@
 import {
-  type EditorLabels,
+  type EditorPicture,
   TextEditor,
+  TextEditorReading,
   TextEditorSurface,
   TextEditorToolbar,
   TextEditorTooltip,
 } from 'base-native/text-editors'
+
 import copy from '@/copy/text-editors.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
-
-const labels: EditorLabels = copy.labels
 
 export function TextEditorsPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.standardNote} title={copy.standardTitle}>
-        <SampleCase
-          api={copy.standardSmallApi}
-          name={copy.smallName}
-          span="half"
-        >
+      <SampleGroup note={copy.sizeNote} title={copy.sizeTitle}>
+        <SampleCase api={copy.smallApi} name={copy.smallName} span="half">
           <TextEditor
             defaultValue={copy.smallText}
             entrance="none"
-            labels={labels}
             placeholder={copy.smallPlaceholder}
             size="sm"
           >
@@ -31,91 +26,37 @@ export function TextEditorsPreview() {
           </TextEditor>
         </SampleCase>
 
-        <SampleCase
-          api={copy.standardMediumApi}
-          name={copy.mediumName}
-          span="half"
-        >
+        <SampleCase api={copy.advancedApi} name={copy.advancedName} span="half">
           <TextEditor
-            defaultValue={copy.mediumText}
+            defaultValue={copy.advancedText}
             entrance="none"
-            labels={labels}
-            placeholder={copy.mediumPlaceholder}
-          >
-            <TextEditorToolbar />
-            <TextEditorSurface />
-          </TextEditor>
-        </SampleCase>
-      </SampleGroup>
-
-      <SampleGroup note={copy.floatingNote} title={copy.floatingTitle}>
-        <SampleCase
-          api={copy.floatingSmallApi}
-          name={copy.floatingSmallName}
-          span="half"
-        >
-          <TextEditor
-            defaultValue={copy.floatingSmallText}
-            entrance="none"
-            labels={labels}
-            placeholder={copy.smallPlaceholder}
-            size="sm"
-            toolbar="floating"
-          >
-            <TextEditorSurface />
-            <TextEditorToolbar />
-          </TextEditor>
-        </SampleCase>
-
-        <SampleCase
-          api={copy.floatingMediumApi}
-          name={copy.floatingMediumName}
-          span="half"
-        >
-          <TextEditor
-            defaultValue={copy.floatingMediumText}
-            entrance="none"
-            labels={labels}
-            placeholder={copy.mediumPlaceholder}
-            toolbar="floating"
-          >
-            <TextEditorSurface />
-            <TextEditorToolbar />
-          </TextEditor>
-        </SampleCase>
-      </SampleGroup>
-
-      <SampleGroup note={copy.contextualNote} title={copy.contextualTitle}>
-        <SampleCase
-          api={copy.contextBasicApi}
-          name={copy.contextBasicName}
-          span="half"
-        >
-          <TextEditor
-            defaultValue={copy.contextText}
-            entrance="none"
-            labels={labels}
-            placeholder={copy.smallPlaceholder}
-            toolbar="contextual"
-          >
-            <TextEditorTooltip
-              hint={copy.tooltipHint}
-              title={copy.tooltipTitle}
-            />
-            <TextEditorSurface />
-          </TextEditor>
-        </SampleCase>
-
-        <SampleCase
-          api={copy.contextAdvancedApi}
-          name={copy.contextAdvancedName}
-          span="half"
-        >
-          <TextEditor
-            defaultValue={copy.contextText}
-            entrance="none"
-            labels={labels}
             level="advanced"
+            placeholder={copy.advancedPlaceholder}
+            onPickImage={pickSamplePicture}
+          >
+            <TextEditorToolbar />
+            <TextEditorSurface />
+          </TextEditor>
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.placeNote} title={copy.placeTitle}>
+        <SampleCase api={copy.floatingApi} name={copy.floatingName} span="half">
+          <TextEditor
+            defaultValue={copy.floatingText}
+            entrance="none"
+            placeholder={copy.smallPlaceholder}
+            toolbar="floating"
+          >
+            <TextEditorSurface />
+            <TextEditorToolbar />
+          </TextEditor>
+        </SampleCase>
+
+        <SampleCase api={copy.contextApi} name={copy.contextName} span="half">
+          <TextEditor
+            defaultValue={copy.contextText}
+            entrance="none"
             placeholder={copy.smallPlaceholder}
             toolbar="contextual"
           >
@@ -125,8 +66,22 @@ export function TextEditorsPreview() {
             />
             <TextEditorSurface />
           </TextEditor>
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.readNote} title={copy.readTitle}>
+        <SampleCase api={copy.readApi} name={copy.readName} span="full">
+          <TextEditorReading text={copy.readText} />
         </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
+}
+
+// Stands for the photo picker of the app.
+export async function pickSamplePicture(): Promise<EditorPicture> {
+  return {
+    address: copy.pictureAddress,
+    description: copy.pictureDescription,
+  }
 }

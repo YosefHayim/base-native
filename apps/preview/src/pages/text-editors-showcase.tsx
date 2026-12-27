@@ -1,6 +1,7 @@
 import { Button } from 'base-native/button'
 import {
   TextEditor,
+  TextEditorReading,
   TextEditorSurface,
   TextEditorToolbar,
 } from 'base-native/text-editors'
@@ -11,52 +12,75 @@ import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/text-editors.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
+import { pickSamplePicture } from './text-editors-preview'
+
+interface HeadingProps {
+  title: string
+  line: string
+}
+
 export function TextEditorsShowcase() {
   const [note, setNote] = useState(copy.showcaseNote)
-  const [postedNote, setPostedNote] = useState('')
+  const [isPosted, setIsPosted] = useState(false)
 
-  function handlePostPress() {
-    setPostedNote(note)
+  function postNote() {
+    setIsPosted(true)
   }
 
-  const trimmedNote = note.trim()
-  const isPosted = note == postedNote
-  const postLabel = pickPostLabel(isPosted)
+  function editNote() {
+    setIsPosted(false)
+  }
+
+  if (isPosted) {
+    return (
+      <ShowcaseSheet view="posted">
+        <Heading
+          line={copy.showcasePostedLine}
+          title={copy.showcasePostedTitle}
+        />
+        <TextEditorReading text={note} />
+        <Button
+          entrance="none"
+          label={copy.showcaseEdit}
+          variant="outline"
+          onPress={editNote}
+        />
+      </ShowcaseSheet>
+    )
+  }
 
   return (
-    <ShowcaseSheet>
-      <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
-      </View>
+    <ShowcaseSheet view="writing">
+      <Heading line={copy.showcaseLine} title={copy.showcaseTitle} />
 
       <TextEditor
         entrance="none"
-        labels={copy.labels}
-        onChangeText={setNote}
         placeholder={copy.showcasePlaceholder}
         value={note}
+        onChangeText={setNote}
+        onPickImage={pickSamplePicture}
       >
         <TextEditorToolbar />
         <TextEditorSurface />
       </TextEditor>
 
       <Button
+        disabled={note.trim() == ''}
         entrance="none"
-        disabled={trimmedNote == '' || isPosted}
-        label={postLabel}
-        onPress={handlePostPress}
+        label={copy.showcasePost}
+        onPress={postNote}
       />
     </ShowcaseSheet>
   )
 }
 
-function pickPostLabel(isPosted: boolean) {
-  if (isPosted) {
-    return copy.showcasePosted
-  }
-
-  return copy.showcasePost
+function Heading({ title, line }: HeadingProps) {
+  return (
+    <View style={looks.heading}>
+      <Text style={looks.title}>{title}</Text>
+      <Text style={looks.line}>{line}</Text>
+    </View>
+  )
 }
 
 const looks = StyleSheet.create({

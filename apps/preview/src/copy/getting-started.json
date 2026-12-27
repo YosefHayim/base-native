@@ -17,5 +17,8 @@
   "ownTitle": "Make it yours",
   "ownLine": "Wrap your app once with your brand color, corners and density. Every control follows, in light and dark, on the web, iPhone and Android. To change one control only, edit its file.",
   "ownCode": "import { createTheme } from './components/ui/theme'\nimport { ThemeProvider } from './components/ui/theme-provider'\n\nconst theme = createTheme({\n  brand: '#2563eb',\n  corners: 'round',\n  density: 'roomy',\n})\n\nexport function App() {\n  return (\n    <ThemeProvider theme={theme} colorMode=\"system\">\n      <Home />\n    </ThemeProvider>\n  )\n}",
+  "fieldsTitle": "Pages with fields",
+  "fieldsLine": "While the keyboard is open on a phone, the first press in a ScrollView only closes it, and the button under the finger does nothing. Set keyboardShouldPersistTaps on every scrolling page with fields, and the button works at once.",
+  "fieldsCode": "<ScrollView keyboardShouldPersistTaps=\"handled\">\n  <TextField label=\"Name\" value={name} onChangeText={setName} />\n  <Button label=\"Save\" onPress={saveName} />\n</ScrollView>",
   "browse": "Browse the controls"
 }

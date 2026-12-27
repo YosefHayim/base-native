@@ -1,0 +1,277 @@
+{
+  "title": "Data table",
+  "description": "A table for work: search, filter, sort, choose many rows, and scroll through thousands of them while the headings and the first column stay.",
+  "showcaseTitle": "Invoices 2027",
+  "showcaseHint": "Press a row to open it",
+  "markAsPaid": "Mark as paid",
+  "deleteInvoices": "Delete",
+  "customer": "Customer",
+  "invoice": "Invoice",
+  "status": "Status",
+  "amount": "Amount",
+  "due": "Due",
+  "owner": "Owner",
+  "country": "Country",
+  "runner": "Runner",
+  "time": "Time",
+  "group": "Group",
+  "waysTitle": "Pages, a server, endless rows",
+  "waysNote": "The table can hold everything itself, or ask your server for each page",
+  "pagesName": "Pages",
+  "pagesLabel": "Spring 10K, 11 April 2027",
+  "serverName": "Sorted by your server",
+  "endlessName": "Loads more near the end",
+  "rightToLeftName": "Right to left",
+  "rightToLeftLabel": "תשלומים, מרץ 2027",
+  "hebrewClient": "לקוח",
+  "hebrewAmount": "סכום",
+  "hebrewStatus": "מצב",
+  "hebrewDue": "לתשלום עד",
+  "hebrewCity": "עיר",
+  "hebrewFilter": "סינון",
+  "hebrewColumns": "עמודות",
+  "hebrewSearch": "חיפוש",
+  "statesTitle": "When there are no rows",
+  "statesNote": "The headings stay in place, so nothing jumps when the rows arrive",
+  "loadingName": "Loading",
+  "errorName": "Error",
+  "emptyName": "Empty",
+  "emptyTitle": "No invoices yet",
+  "emptyDescription": "The first one you send appears here.",
+  "noMatchName": "No match",
+  "installCommand": "npx base-native add data-table",
+  "manualImport": "import { DataTable } from 'base-native/data-table'",
+  "codeSample": "import { DataTable, type DataTableColumn } from 'base-native/data-table'\n\ninterface Invoice {\n  id: string\n  customer: string\n  status: string\n  amount: number\n}\n\nconst invoices: Invoice[] = [\n  { id: 'INV-4001', customer: 'Alder & Finch', status: 'Paid', amount: 1240 },\n  { id: 'INV-4002', customer: 'Casa Moreno', status: 'Open', amount: 86.5 },\n]\n\nfunction writeEuros(amount: string | number) {\n  return `€${Number(amount).toFixed(2)}`\n}\n\nconst columns: DataTableColumn<Invoice>[] = [\n  { id: 'customer', heading: 'Customer', pinned: true },\n  { id: 'status', heading: 'Status', kind: 'choice' },\n  {\n    id: 'amount',\n    heading: 'Amount',\n    kind: 'number',\n    formatValue: writeEuros,\n  },\n]\n\nexport function InvoiceTable() {\n  return (\n    <DataTable\n      columns={columns}\n      label=\"Invoices\"\n      pageSize={20}\n      rows={invoices}\n      selectable\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "DataTable label",
+      "kind": "string",
+      "notes": "Required. The name of the table for a screen reader."
+    },
+    {
+      "name": "DataTable columns",
+      "kind": "DataTableColumn<Row>[]",
+      "notes": "Required. Each has an id, the name of the field in your row, and a heading. kind is text, number or choice and decides the alignment and the filter. Optional: width, pinned, sortable, filterable, choices, formatValue, renderCell. Keep the list outside the component or in useMemo."
+    },
+    {
+      "name": "DataTable rows",
+      "kind": "Row[]",
+      "notes": "Required. Your own objects, each with an id. A missing value shows a dash and is sorted last."
+    },
+    {
+      "name": "DataTable sort",
+      "kind": "DataTableSort | null",
+      "notes": "The sorted column and its direction, when your app holds it."
+    },
+    {
+      "name": "DataTable defaultSort",
+      "kind": "DataTableSort | null",
+      "notes": "Default null, the order of your rows."
+    },
+    {
+      "name": "DataTable onSortChange",
+      "kind": "(sort) => void",
+      "notes": "Runs after a heading is pressed. A new column sorts ascending. The same column flips."
+    },
+    {
+      "name": "DataTable showSearch",
+      "kind": "boolean",
+      "notes": "Default true. One search over all columns. Every typed word has to be somewhere in the row."
+    },
+    {
+      "name": "DataTable search",
+      "kind": "string",
+      "notes": "The typed words, when your app holds them."
+    },
+    {
+      "name": "DataTable defaultSearch",
+      "kind": "string",
+      "notes": "Default an empty search."
+    },
+    {
+      "name": "DataTable onSearchChange",
+      "kind": "(search) => void",
+      "notes": "Runs at every typed letter."
+    },
+    {
+      "name": "DataTable filters",
+      "kind": "DataTableFilter[]",
+      "notes": "One filter per column at most: text, range or choices. When your app holds them."
+    },
+    {
+      "name": "DataTable defaultFilters",
+      "kind": "DataTableFilter[]",
+      "notes": "Default none."
+    },
+    {
+      "name": "DataTable onFiltersChange",
+      "kind": "(filters) => void",
+      "notes": "Runs when a filter is set, changed or removed."
+    },
+    {
+      "name": "DataTable selectable",
+      "kind": "boolean",
+      "notes": "Default false. Adds a checkbox to every row. Shift and a press choose a span, and on a phone holding a row does."
+    },
+    {
+      "name": "DataTable selectedIds",
+      "kind": "string[]",
+      "notes": "The chosen rows, when your app holds them."
+    },
+    {
+      "name": "DataTable defaultSelectedIds",
+      "kind": "string[]",
+      "notes": "Default none."
+    },
+    {
+      "name": "DataTable onSelectedIdsChange",
+      "kind": "(selectedIds) => void",
+      "notes": "Runs when the choice changes."
+    },
+    {
+      "name": "DataTable actions",
+      "kind": "DataTableAction[]",
+      "notes": "What can be done with the chosen rows. onPress receives their ids. They take the place of the search while rows are chosen."
+    },
+    {
+      "name": "DataTable hiddenColumnIds",
+      "kind": "string[]",
+      "notes": "The hidden columns, when your app holds them. The last column can't be hidden."
+    },
+    {
+      "name": "DataTable defaultHiddenColumnIds",
+      "kind": "string[]",
+      "notes": "Default none."
+    },
+    {
+      "name": "DataTable onHiddenColumnIdsChange",
+      "kind": "(hiddenColumnIds) => void",
+      "notes": "Runs when a column is hidden or shown."
+    },
+    {
+      "name": "DataTable columnWidths",
+      "kind": "Record<string, number>",
+      "notes": "Changed widths in points by column id, when your app holds them."
+    },
+    {
+      "name": "DataTable defaultColumnWidths",
+      "kind": "Record<string, number>",
+      "notes": "Default none. The columns then share the room."
+    },
+    {
+      "name": "DataTable onColumnWidthsChange",
+      "kind": "(columnWidths) => void",
+      "notes": "Runs while a column edge is dragged. Save it to keep the widths for next time."
+    },
+    {
+      "name": "DataTable pageSize",
+      "kind": "number",
+      "notes": "Shows pages of this many rows. Without it all rows scroll, and only the ones in sight are drawn."
+    },
+    {
+      "name": "DataTable page",
+      "kind": "number",
+      "notes": "The page, counted from 1, when your app holds it."
+    },
+    {
+      "name": "DataTable defaultPage",
+      "kind": "number",
+      "notes": "Default 1."
+    },
+    {
+      "name": "DataTable onPageChange",
+      "kind": "(page) => void",
+      "notes": "Runs when a page is turned, and with 1 when a sort, search or filter changes."
+    },
+    {
+      "name": "DataTable server",
+      "kind": "boolean",
+      "notes": "Default false. The rows arrive sorted, filtered and cut into pages, so the table changes nothing about them. Use the on… settings to ask your server."
+    },
+    {
+      "name": "DataTable rowCount",
+      "kind": "number",
+      "notes": "How many rows your server has. Default the rows the table knows."
+    },
+    {
+      "name": "DataTable status",
+      "kind": "ready | loading | error",
+      "notes": "Default ready. While loading, rows that are already there stay and turn pale."
+    },
+    {
+      "name": "DataTable onRetry",
+      "kind": "() => void",
+      "notes": "Adds a button to the error."
+    },
+    {
+      "name": "DataTable moreStatus",
+      "kind": "idle | loading | error | end",
+      "notes": "For endless rows, together with onLoadMore. The same words as List footer."
+    },
+    {
+      "name": "DataTable onLoadMore",
+      "kind": "() => void",
+      "notes": "Runs once shortly before the last row is reached."
+    },
+    {
+      "name": "DataTable onRowPress",
+      "kind": "(row) => void",
+      "notes": "Opens a row. Enter does the same."
+    },
+    {
+      "name": "DataTable size",
+      "kind": "sm | md | lg",
+      "notes": "Default md. Rows of 36, 44 or 56 points."
+    },
+    {
+      "name": "DataTable height",
+      "kind": "number",
+      "notes": "The tallest the table gets before its rows scroll. Default 462, and with pages as tall as the page."
+    },
+    {
+      "name": "DataTable empty",
+      "kind": "ReactNode",
+      "notes": "Shown in place of the words when there are no rows at all."
+    },
+    {
+      "name": "DataTable labels",
+      "kind": "Partial<DataTableLabels>",
+      "notes": "Every word the table brings itself. Default English."
+    },
+    {
+      "name": "DataTable children",
+      "kind": "ReactNode",
+      "notes": "Your own arrangement of DataTableToolbar, DataTableFilterChips, DataTableGrid and DataTableFooter. Default all four."
+    },
+    {
+      "name": "DataTable style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the table."
+    },
+    {
+      "name": "DataTable entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "DataTableToolbar style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the search, the filters and the columns menu."
+    },
+    {
+      "name": "DataTableFilterChips style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the filters in use."
+    },
+    {
+      "name": "DataTableGrid style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the headings and rows."
+    },
+    {
+      "name": "DataTableFooter style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout around the row count and the page buttons."
+    }
+  ]
+}
