@@ -276,8 +276,8 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
   return (
     <Modal
       animationType="none"
-      navigationBarTranslucent
-      statusBarTranslucent
+      navigationBarTranslucent={room.coversBars}
+      statusBarTranslucent={room.coversBars}
       transparent
       visible={isMounted}
       onRequestClose={handleRequestClose}

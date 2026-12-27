@@ -220,8 +220,8 @@ export function Dialog({
     <Entrance preset={entrance}>
       <Modal
         animationType="none"
-        navigationBarTranslucent
-        statusBarTranslucent
+        navigationBarTranslucent={room.coversBars}
+        statusBarTranslucent={room.coversBars}
         transparent
         visible={isMounted}
         onRequestClose={handleRequestClose}

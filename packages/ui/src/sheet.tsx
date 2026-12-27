@@ -301,8 +301,8 @@ export function SheetContent({
     <SheetPortal>
       <Modal
         animationType="none"
-        navigationBarTranslucent
-        statusBarTranslucent
+        navigationBarTranslucent={room.coversBars}
+        statusBarTranslucent={room.coversBars}
         transparent
         visible={isMounted}
         onRequestClose={handleRequestClose}

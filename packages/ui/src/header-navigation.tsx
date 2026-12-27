@@ -14,6 +14,7 @@ import {
 
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import { useModalRoom } from './modal-room'
 import { readStatusBarHeight } from './status-bar-height'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -154,7 +155,7 @@ function HeaderNavigationActions({
 
     // measureInWindow gives the physical left edge, as in DropdownMenu.
     onOpenMenu({
-      top: top + readStatusBarHeight() + height + theme.captionGap,
+      top: top + height + theme.captionGap,
       left: Math.max(keptLeft, theme.actionGap),
     })
   }
@@ -246,10 +247,17 @@ function HeaderNavigationMenu({
   place,
 }: HeaderNavigationMenuProps) {
   const looks = useLooks(describeLooks)
+  const room = useModalRoom()
   const isClosed = place == null
 
   if (isClosed) {
     return null
+  }
+
+  const menuPlace = { ...place }
+
+  if (room.coversBars) {
+    menuPlace.top = place.top + readStatusBarHeight()
   }
 
   function showMenuLink(link: HeaderNavigationLink) {
@@ -289,9 +297,9 @@ function HeaderNavigationMenu({
   return (
     <Modal
       animationType="fade"
-      navigationBarTranslucent
+      navigationBarTranslucent={room.coversBars}
       onRequestClose={onDismiss}
-      statusBarTranslucent
+      statusBarTranslucent={room.coversBars}
       transparent
       visible
     >
@@ -308,7 +316,7 @@ function HeaderNavigationMenu({
         <View
           accessibilityRole="menu"
           accessibilityViewIsModal
-          style={[looks.menuCard, place]}
+          style={[looks.menuCard, menuPlace]}
         >
           {links.map(showMenuLink)}
           {actions.map(showMenuAction)}

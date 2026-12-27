@@ -367,9 +367,9 @@ function SidebarPhone({ children, side, variant, style }: SidebarPhoneProps) {
   return (
     <Modal
       animationType="fade"
-      navigationBarTranslucent
+      navigationBarTranslucent={room.coversBars}
       onRequestClose={handleClosePress}
-      statusBarTranslucent
+      statusBarTranslucent={room.coversBars}
       transparent
       visible={sidebar.openMobile}
     >

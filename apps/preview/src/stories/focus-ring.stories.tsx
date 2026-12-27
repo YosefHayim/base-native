@@ -4,12 +4,65 @@ import { SearchBar } from 'base-native/search-bar'
 import { TextField } from 'base-native/text-field'
 import { Textarea } from 'base-native/textarea'
 import { useState } from 'react'
-import { View } from 'react-native'
-import { expect } from 'storybook/test'
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
+
+const looks = StyleSheet.create({
+  page: {
+    height: 700,
+    width: 360,
+  },
+  margins: {
+    marginTop: 10,
+    marginBottom: 14,
+    marginHorizontal: 30,
+  },
+  atTheEnd: {
+    alignSelf: 'flex-end',
+    width: 180,
+  },
+  ownBorder: {
+    borderColor: 'teal',
+    borderRadius: 28,
+    borderWidth: 3,
+  },
+  seeThrough: {
+    backgroundColor: 'transparent',
+  },
+  highWords: {
+    fontSize: 22,
+    padding: 24,
+  },
+  growing: {
+    flex: 1,
+    minHeight: 120,
+  },
+  fixedHeight: {
+    height: 90,
+    opacity: 0.6,
+  },
+})
+
+const APP_STYLES = [
+  { name: 'margins', appStyle: looks.margins },
+  { name: 'at the end', appStyle: looks.atTheEnd },
+  { name: 'own border', appStyle: looks.ownBorder },
+  { name: 'see-through', appStyle: looks.seeThrough },
+  { name: 'high words', appStyle: looks.highWords },
+  { name: 'growing', appStyle: looks.growing },
+  { name: 'fixed height', appStyle: looks.fixedHeight },
+]
 
 const meta = {
   title: 'Focus ring of a field',
   component: Fields,
+  beforeEach() {
+    const browser = Platform.OS
+
+    return function putBrowserBack() {
+      Platform.OS = browser
+    }
+  },
 } satisfies Meta<typeof Fields>
 
 export default meta
@@ -30,40 +83,126 @@ function Fields() {
         onChangeText={setWords}
       />
       <Textarea placeholder="Notes" />
-      <PasswordField label="Password" />
       <SearchBar label="Search" value={words} onChangeText={setWords} />
+      <PasswordField label="Password" />
     </View>
   )
 }
 
-function hasRing(element: Element) {
-  return getComputedStyle(element).boxShadow != 'none'
+function hasRing(element: Element | null | undefined) {
+  return element != null && getComputedStyle(element).boxShadow != 'none'
 }
 
 // On Android a field with a shadow of its own loses its padding, so the ring
 // belongs to a frame around the field.
 async function keepRingOffTheField({ canvas, userEvent }: PlayStep) {
   const fields = [
-    ...canvas.getAllByRole('textbox'),
-    ...canvas.getAllByRole('searchbox'),
+    canvas.getByLabelText('Name'),
+    canvas.getByPlaceholderText('Notes'),
+    canvas.getByLabelText('Search'),
     canvas.getByLabelText('Password'),
   ]
-
-  expect(fields).toHaveLength(4)
 
   for (const field of fields) {
     await userEvent.click(field)
 
     const frame = field.parentElement
-    const shell = frame?.parentElement
-    const isRingAround = [frame, shell].some(function carriesRing(around) {
-      return around != null && hasRing(around)
-    })
 
     expect(document.activeElement).toBe(field)
     expect(hasRing(field)).toBe(false)
-    expect(isRingAround).toBe(true)
+    expect(hasRing(frame) || hasRing(frame?.parentElement)).toBe(true)
   }
 }
 
-export const StandsAroundTheField: Story = { play: keepRingOffTheField }
+export const StandsAroundTheFieldOnAndroid: Story = {
+  play: keepRingOffTheField,
+  beforeEach() {
+    Platform.OS = 'android'
+  },
+}
+
+function StyledByTheApp() {
+  const [drawing, setDrawing] = useState(1)
+
+  function drawAgain() {
+    setDrawing(drawing + 1)
+  }
+
+  return (
+    <View style={looks.page}>
+      <Pressable accessibilityRole="button" onPress={drawAgain}>
+        <Text>Draw again</Text>
+      </Pressable>
+
+      {APP_STYLES.map(function showArea({ name, appStyle }) {
+        return (
+          <Textarea
+            entrance="none"
+            key={`${name}, drawing ${drawing}`}
+            style={appStyle}
+          />
+        )
+      })}
+    </View>
+  )
+}
+
+function readBox(element: Element | null) {
+  if (element == null) {
+    throw new Error('The field has no frame')
+  }
+
+  const { left, top, width, height } = element.getBoundingClientRect()
+  const { backgroundColor, borderColor, borderRadius, borderWidth, opacity } =
+    getComputedStyle(element)
+
+  return {
+    place: { left, top, width, height },
+    backgroundColor,
+    borderColor,
+    borderRadius,
+    borderWidth,
+    opacity,
+  }
+}
+
+function readWords(element: Element) {
+  const { left, top } = element.getBoundingClientRect()
+  const { borderTopWidth, fontSize, paddingLeft, paddingTop } =
+    getComputedStyle(element)
+  const edge = Number.parseFloat(borderTopWidth)
+
+  return {
+    left: left + edge + Number.parseFloat(paddingLeft),
+    top: top + edge + Number.parseFloat(paddingTop),
+    fontSize,
+  }
+}
+
+async function looksTheSameWithAFrame({ canvas, userEvent }: PlayStep) {
+  const fields = canvas.getAllByRole('textbox')
+  const boxes = fields.map(readBox)
+  const words = fields.map(readWords)
+
+  expect(fields).toHaveLength(APP_STYLES.length)
+
+  Platform.OS = 'android'
+  await userEvent.click(canvas.getByRole('button', { name: 'Draw again' }))
+
+  await waitFor(function isDrawnAgain() {
+    expect(fields[0]).not.toBeInTheDocument()
+  })
+
+  const framedFields = canvas.getAllByRole('textbox')
+  const frames = framedFields.map(function readFrame(field) {
+    return readBox(field.parentElement)
+  })
+
+  expect(frames).toEqual(boxes)
+  expect(framedFields.map(readWords)).toEqual(words)
+}
+
+export const KeepsTheStylesOfTheApp: Story = {
+  render: StyledByTheApp,
+  play: looksTheSameWithAFrame,
+}

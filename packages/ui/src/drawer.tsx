@@ -193,9 +193,9 @@ export function DrawerContent({ children, style }: DrawerContentProps) {
   return (
     <Modal
       animationType="fade"
-      navigationBarTranslucent
+      navigationBarTranslucent={room.coversBars}
       onRequestClose={handleRequestClose}
-      statusBarTranslucent
+      statusBarTranslucent={room.coversBars}
       transparent
       visible={drawerShared.isOpen}
     >

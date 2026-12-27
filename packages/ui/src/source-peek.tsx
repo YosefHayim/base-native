@@ -10,7 +10,6 @@ import {
   StyleSheet,
   Text,
   type TextStyle,
-  useWindowDimensions,
   View,
 } from 'react-native'
 
@@ -21,7 +20,7 @@ import {
   type PeekPlace,
   type ScreenSize,
 } from './source-peek-rules'
-import { readStatusBarHeight } from './status-bar-height'
+import { readStatusBarHeight, useModalSize } from './status-bar-height'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -58,7 +57,7 @@ export function SourcePeek({
   style,
 }: SourcePeekProps) {
   const looks = useLooks(describeLooks)
-  const screen = useWindowDimensions()
+  const screen = useModalSize()
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -123,10 +122,15 @@ export function SourcePeek({
         measureChip()
       }
 
+      function followTurn() {
+        pressedPlace.current = null
+        measureChip()
+      }
+
       measureChip()
 
       const stopFollowingPage = followPageMoves(followPage)
-      const phoneTurns = Dimensions.addEventListener('change', measureChip)
+      const phoneTurns = Dimensions.addEventListener('change', followTurn)
 
       return function stopFollowing() {
         stopFollowingPage()
@@ -148,18 +152,22 @@ export function SourcePeek({
     changeOpen(false)
   }
 
+  // The page can scroll before the app opens the card again.
   function forgetCard() {
+    pressedPlace.current = null
     setChipPlace(null)
   }
 
   // A press on a card that the mouse only visits keeps it open. The next press
   // closes it.
   function handlePress({ nativeEvent }: GestureResponderEvent) {
+    // A press doesn't tell whether the page starts above or below the status
+    // bar. So the place is high enough for both, and the card never covers it.
     pressedPlace.current = {
-      left: nativeEvent.pageX - nativeEvent.locationX,
-      top: nativeEvent.pageY - nativeEvent.locationY,
+      left: nativeEvent.pageX - CHIP_HEIGHT / 2,
+      top: nativeEvent.pageY - CHIP_HEIGHT / 2,
       width: CHIP_HEIGHT,
-      height: CHIP_HEIGHT,
+      height: CHIP_HEIGHT + readStatusBarHeight(),
     }
 
     if (isPinned) {

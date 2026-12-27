@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  Platform,
   type StyleProp,
   StyleSheet,
   TextInput,
@@ -7,12 +8,12 @@ import {
   View,
 } from 'react-native'
 
+import { splitFieldLook } from './android-field-look'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface TextareaProps {
-  // What a screen reader says. Nothing is shown.
   value?: string
   defaultValue?: string
   onChangeText?: (typedText: string) => void
@@ -60,20 +61,36 @@ export function Textarea({
     setIsFocused(false)
   }
 
+  function showField(fieldLook: StyleProp<TextStyle>) {
+    return (
+      <TextInput
+        accessibilityState={{ disabled: isFieldDisabled }}
+        editable={isEditable}
+        multiline={true}
+        placeholderTextColor={theme.mutedForeground}
+        style={fieldLook}
+        onBlur={handleBlur}
+        onFocus={handleFocus}
+        {...writing}
+      />
+    )
+  }
+
+  const wholeLook = [looks.field, focusLook, invalidLook, disabledLook, style]
+
+  if (Platform.OS == 'android') {
+    const { frameLook, wordsLook } = splitFieldLook(wholeLook)
+
+    return (
+      <Entrance preset={entrance} style={looks.fill}>
+        <View style={frameLook}>{showField(wordsLook)}</View>
+      </Entrance>
+    )
+  }
+
   return (
     <Entrance preset={entrance} style={looks.fill}>
-      <View style={[looks.frame, isFocused && looks.ring]}>
-        <TextInput
-          accessibilityState={{ disabled: isFieldDisabled }}
-          editable={isEditable}
-          multiline={true}
-          placeholderTextColor={theme.mutedForeground}
-          style={[looks.field, focusLook, invalidLook, disabledLook, style]}
-          onBlur={handleBlur}
-          onFocus={handleFocus}
-          {...writing}
-        />
-      </View>
+      {showField(wholeLook)}
     </Entrance>
   )
 }
@@ -107,13 +124,6 @@ function describeLooks(theme: Theme) {
     },
     focused: {
       borderColor: theme.ring,
-    },
-    // Android drops a field's padding when the field itself gets a shadow.
-    frame: {
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
-    },
-    ring: {
       boxShadow: [
         {
           offsetX: 0,

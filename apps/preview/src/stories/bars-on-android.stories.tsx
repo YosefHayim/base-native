@@ -1,10 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { ButtonGroup, ButtonGroupText } from 'base-native/button-group'
 import { Drawer, DrawerContent } from 'base-native/drawer'
+import { ExpandingCard } from 'base-native/expanding-card'
 import { FeatureTour } from 'base-native/feature-tour'
 import { Sheet, SheetContent } from 'base-native/sheet'
+import { SourcePeek } from 'base-native/source-peek'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from 'base-native/table'
 import { ThumbMenu } from 'base-native/thumb-menu'
 import { useRef } from 'react'
 import {
+  Animated,
   Dimensions,
   Keyboard,
   type KeyboardEvent,
@@ -25,6 +37,16 @@ const looks = StyleSheet.create({
   // Without padding the first and last words show where the bars push them.
   card: {
     padding: 0,
+  },
+  lowSentence: {
+    paddingTop: 60,
+  },
+  atTheEnd: {
+    position: 'absolute',
+    bottom: 0,
+  },
+  narrowTable: {
+    width: 240,
   },
 })
 
@@ -232,4 +254,217 @@ async function liftsTheMessageInPlace() {
 export const ThumbMenuStartsAtItsButton: Story = {
   render: MenuAtWords,
   play: liftsTheMessageInPlace,
+}
+
+const CARD_TITLE = 'Lake house'
+
+function CardWithPage() {
+  return (
+    <ExpandingCard picture={<View />} title={CARD_TITLE}>
+      <Words />
+    </ExpandingCard>
+  )
+}
+
+async function growsOutOfTheCard() {
+  fireEvent.click(screen.getByRole('button', { name: CARD_TITLE }))
+  await screen.findByTestId('words')
+
+  const [titleOnCard, titleOnPage] = screen.getAllByText(CARD_TITLE)
+
+  await waitFor(function startsOnTheCard() {
+    if (titleOnCard == null || titleOnPage == null) {
+      throw new Error('The page did not open')
+    }
+
+    const cardTop = titleOnCard.getBoundingClientRect().top
+    const pageTop = titleOnPage.getBoundingClientRect().top
+
+    expect(pageTop - cardTop).toBeCloseTo(STATUS_BAR, 0)
+  })
+}
+
+export const ExpandingCardGrowsOutOfItsPlace: Story = {
+  render: CardWithPage,
+  play: growsOutOfTheCard,
+  beforeEach() {
+    // Every movement waits at its start, so the first picture can be measured.
+    spyOn(Animated, 'timing').mockReturnValue({
+      start() {},
+      stop() {},
+      reset() {},
+    })
+  },
+}
+
+const SOURCES = [
+  {
+    id: 'cup',
+    site: 'Nightdesk',
+    title: 'The six-hour cup',
+    quote: 'They slept 41 minutes less.',
+    date: '14 March 2027',
+  },
+]
+
+function SourceInSentence() {
+  return (
+    <View style={looks.lowSentence}>
+      <Text>
+        Coffee costs sleep. <SourcePeek label="1" sources={SOURCES} />
+      </Text>
+    </View>
+  )
+}
+
+async function opensBesideThePress() {
+  const chip = screen.getByRole('button', { name: 'Source 1' })
+  const chipPlace = chip.getBoundingClientRect()
+
+  // Android gives nothing back for a number inside a sentence.
+  Object.assign(chip, {
+    measureInWindow(answer: (...place: number[]) => void) {
+      answer(0, 0, 0, 0)
+    },
+  })
+
+  fireEvent.click(chip, {
+    clientX: chipPlace.left + chipPlace.width / 2,
+    clientY: chipPlace.top + chipPlace.height / 2,
+  })
+
+  const title = await screen.findByText('The six-hour cup')
+
+  await waitFor(function standsBelowTheNumber() {
+    const card = title.closest('[role="dialog"]') ?? title
+    const cardTop = card.getBoundingClientRect().top
+
+    // Free of the number, whether the page starts above or below the clock.
+    expect(cardTop).toBeGreaterThan(chipPlace.bottom + STATUS_BAR)
+    expect(cardTop).toBeLessThan(chipPlace.bottom + STATUS_BAR + 80)
+  })
+}
+
+export const SourceCardOpensBesideItsNumber: Story = {
+  render: SourceInSentence,
+  play: opensBesideThePress,
+}
+
+function SourceAtTheVeryEnd() {
+  return (
+    <View style={looks.atTheEnd}>
+      <SourcePeek label="1" sources={SOURCES} />
+    </View>
+  )
+}
+
+async function staysOpen() {
+  fireEvent.click(screen.getByRole('button', { name: 'Source 1' }))
+
+  expect(await screen.findByText('The six-hour cup')).toBeInTheDocument()
+
+  await waitFor(function isStillOpen() {
+    expect(
+      screen.getAllByRole('button', { name: 'Source 1', expanded: true }),
+    ).not.toHaveLength(0)
+  })
+}
+
+export const LowSourceStaysOpen: Story = {
+  render: SourceAtTheVeryEnd,
+  play: staysOpen,
+}
+
+const TABLE_WORDS = {
+  name: 'Name',
+  role: 'Role',
+  longName: 'Leah Okonkwo from the north loft',
+  editor: 'Editor',
+}
+
+function TableWithALongName() {
+  return (
+    <View style={looks.narrowTable}>
+      <Table entrance="none">
+        <TableHeader>
+          <TableRow>
+            <TableHead>{TABLE_WORDS.name}</TableHead>
+            <TableHead>{TABLE_WORDS.role}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>{TABLE_WORDS.longName}</TableCell>
+            <TableCell>{TABLE_WORDS.editor}</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </View>
+  )
+}
+
+async function columnsStartTogether() {
+  const heading = screen.getByText(TABLE_WORDS.role).getBoundingClientRect()
+  const cell = screen.getByText(TABLE_WORDS.editor).getBoundingClientRect()
+
+  expect(cell.left).toBeCloseTo(heading.left, 0)
+}
+
+export const TableColumnsStandUnderEachOther: Story = {
+  render: TableWithALongName,
+  play: columnsStartTogether,
+}
+
+function ButtonsInAColumn() {
+  return (
+    <ButtonGroup orientation="vertical">
+      <ButtonGroupText>{TABLE_WORDS.name}</ButtonGroupText>
+      <ButtonGroupText>{TABLE_WORDS.role}</ButtonGroupText>
+    </ButtonGroup>
+  )
+}
+
+// A browser never stretches a part, Android does, so the wish itself is checked.
+async function partsDontWantToGrow() {
+  const part = screen.getByText(TABLE_WORDS.name).parentElement
+
+  expect(part).toHaveStyle({ flexGrow: 0 })
+}
+
+export const ButtonsInAColumnStayLow: Story = {
+  render: ButtonsInAColumn,
+  play: partsDontWantToGrow,
+}
+
+async function leavesTheSidesToAndroid() {
+  const words = await screen.findByTestId('words')
+
+  await waitFor(function isAtTheEnd() {
+    const roomBelow = innerHeight - words.getBoundingClientRect().bottom
+
+    expect(roomBelow).toBe(0)
+  })
+}
+
+// On its side, Android keeps the whole modal beside the bars. Room for them
+// would come twice.
+export const PhoneOnItsSideKeepsNoSecondRoom: Story = {
+  render: DrawerAtBottom,
+  play: leavesTheSidesToAndroid,
+  beforeEach() {
+    const windowSize = Dimensions.get('window')
+    const screenSize = {
+      ...windowSize,
+      width: windowSize.width + BUTTON_BAR,
+      height: windowSize.height + STATUS_BAR,
+    }
+
+    spyOn(Dimensions, 'get').mockImplementation(function readSize(place) {
+      if (place == 'screen') {
+        return screenSize
+      }
+
+      return windowSize
+    })
+  },
 }

@@ -206,8 +206,8 @@ export function AlertDialogContent({
     <AlertDialogPortal>
       <Modal
         animationType="fade"
-        navigationBarTranslucent
-        statusBarTranslucent
+        navigationBarTranslucent={room.coversBars}
+        statusBarTranslucent={room.coversBars}
         transparent
         visible={openFlags.isOpen}
         onRequestClose={handleRequestClose}

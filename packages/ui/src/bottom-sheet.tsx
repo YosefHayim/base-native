@@ -358,8 +358,8 @@ export function BottomSheet({
     <Modal
       accessibilityLabel={title}
       animationType="none"
-      navigationBarTranslucent
-      statusBarTranslucent
+      navigationBarTranslucent={room.coversBars}
+      statusBarTranslucent={room.coversBars}
       transparent
       visible
       onRequestClose={closeSheet}

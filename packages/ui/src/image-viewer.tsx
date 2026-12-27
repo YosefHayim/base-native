@@ -305,9 +305,9 @@ function PictureShell({
       return (
         <Modal
           animationType="none"
-          navigationBarTranslucent
+          navigationBarTranslucent={room.coversBars}
           onRequestClose={onRequestClose}
-          statusBarTranslucent
+          statusBarTranslucent={room.coversBars}
           transparent
           visible
         >

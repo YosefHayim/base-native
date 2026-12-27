@@ -1,14 +1,17 @@
 import { useId, useState } from 'react'
 import {
   type KeyboardTypeOptions,
+  Platform,
   type StyleProp,
   StyleSheet,
   Text,
   TextInput,
+  type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
 
+import { splitFieldLook } from './android-field-look'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -60,7 +63,7 @@ export function TextField({
     onChangeText(nextTypedText)
   }
 
-  function pickBorderLook() {
+  function pickRingLook() {
     if (isFocused) {
       return looks.fieldFocused
     }
@@ -86,9 +89,45 @@ export function TextField({
     return null
   }
 
-  const borderLook = pickBorderLook()
+  const ringLook = pickRingLook()
   const invalidLook = pickInvalidLook()
   const shellLook = pickShellLook()
+
+  function showField(fieldLook: StyleProp<TextStyle>) {
+    return (
+      <TextInput
+        accessibilityLabel={label}
+        accessibilityLabelledBy={labelId}
+        accessibilityState={{ disabled: isDisabled }}
+        aria-invalid={isInvalid}
+        autoCapitalize={autoCapitalize}
+        editable={isFieldEditable}
+        keyboardType={keyboardType}
+        placeholder={placeholder}
+        placeholderTextColor={theme.mutedForeground}
+        secureTextEntry={isPassword}
+        style={fieldLook}
+        value={value}
+        onBlur={handleBlur}
+        onChangeText={handleType}
+        onFocus={handleFocus}
+      />
+    )
+  }
+
+  const wholeLook = [looks.field, ringLook, invalidLook]
+  let field = showField(wholeLook)
+
+  if (Platform.OS == 'android') {
+    const { frameLook, wordsLook } = splitFieldLook(wholeLook)
+
+    // Android's own padding would push the words up.
+    field = (
+      <View style={frameLook}>
+        {showField([wordsLook, { paddingVertical: 0 }])}
+      </View>
+    )
+  }
 
   return (
     <Entrance preset={entrance} style={style}>
@@ -96,25 +135,7 @@ export function TextField({
         <Text nativeID={labelId} style={looks.caption}>
           {label}
         </Text>
-        <View style={[looks.frame, isFocused && looks.ring]}>
-          <TextInput
-            accessibilityLabel={label}
-            accessibilityLabelledBy={labelId}
-            accessibilityState={{ disabled: isDisabled }}
-            aria-invalid={isInvalid}
-            autoCapitalize={autoCapitalize}
-            editable={isFieldEditable}
-            keyboardType={keyboardType}
-            placeholder={placeholder}
-            placeholderTextColor={theme.mutedForeground}
-            secureTextEntry={isPassword}
-            style={[looks.field, borderLook, invalidLook]}
-            value={value}
-            onBlur={handleBlur}
-            onChangeText={handleType}
-            onFocus={handleFocus}
-          />
-        </View>
+        {field}
       </View>
     </Entrance>
   )
@@ -131,8 +152,6 @@ function describeLooks(theme: Theme) {
     field: {
       height: theme.controlHeight,
       paddingHorizontal: theme.fieldPaddingHorizontal,
-      // Android's own padding would push the words up.
-      paddingVertical: 0,
       borderRadius: theme.radiusMedium,
       borderWidth: 1,
       borderColor: theme.input,
@@ -145,13 +164,6 @@ function describeLooks(theme: Theme) {
     },
     fieldFocused: {
       borderColor: theme.ring,
-    },
-    // Android drops a field's padding when the field itself gets a shadow.
-    frame: {
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
-    },
-    ring: {
       boxShadow: [
         {
           offsetX: 0,

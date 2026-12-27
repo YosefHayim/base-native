@@ -265,11 +265,11 @@ function pickColumnShare(style: StyleProp<ViewStyle>, looks: Looks) {
     return null
   }
 
-  if (Platform.OS == 'web') {
-    return looks.browserColumn
+  if (Platform.OS == 'android') {
+    return looks.androidColumn
   }
 
-  return looks.phoneColumn
+  return looks.sharedColumn
 }
 
 export function describeLooks(theme: Theme) {
@@ -285,18 +285,17 @@ export function describeLooks(theme: Theme) {
       width: '100%',
       flexDirection: 'column',
     },
-    // Every column starts equally wide and grows equally. With flexBasis 0 a
-    // phone starts from the width of the words, and the columns run crooked.
-    phoneColumn: {
-      flexGrow: 1,
-      width: narrowestColumn,
-    },
-    // In a browser words keep one line, and a wide table scrolls sideways.
-    browserColumn: {
+    sharedColumn: {
       flexBasis: 0,
       flexGrow: 1,
       flexShrink: 1,
       minWidth: narrowestColumn,
+    },
+    // With flexBasis 0, Android starts from the width of the words, and the
+    // columns run crooked. So here every column starts equally wide.
+    androidColumn: {
+      flexGrow: 1,
+      width: narrowestColumn,
     },
     footer: {
       borderTopWidth: tableBorderWidth,

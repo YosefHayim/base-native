@@ -200,8 +200,8 @@ export function CommandDialog({
   return (
     <Modal
       animationType="fade"
-      navigationBarTranslucent
-      statusBarTranslucent
+      navigationBarTranslucent={room.coversBars}
+      statusBarTranslucent={room.coversBars}
       transparent
       visible={open}
       onRequestClose={handleClosePress}
