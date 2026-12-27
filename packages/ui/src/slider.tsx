@@ -42,6 +42,11 @@ interface ThumbKeyPress extends ThumbScale {
   isRightToLeft: boolean
 }
 
+interface ThumbAction extends ThumbScale {
+  action: string
+  thumb: number
+}
+
 interface ThumbMove extends ThumbScale {
   thumb: number
   by: 1 | -1
@@ -371,16 +376,15 @@ export function Slider({
     }
 
     function handleAccessibilityAction(event: AccessibilityActionEvent) {
-      const move = { thumb: spot.thumb, min, max, step }
+      const nextThumb = readThumbAfterAction({
+        action: event.nativeEvent.actionName,
+        thumb: spot.thumb,
+        min,
+        max,
+        step,
+      })
 
-      switch (event.nativeEvent.actionName) {
-        case 'increment':
-          changeThumb(moveThumb({ ...move, by: 1 }))
-          return
-
-        case 'decrement':
-          changeThumb(moveThumb({ ...move, by: -1 }))
-      }
+      changeThumb(nextThumb)
     }
 
     const thumb = {
@@ -707,6 +711,23 @@ export function readThumbAfterKey({
 
     default:
       return null
+  }
+}
+
+// What a screen reader on a phone asks for with a swipe up or down.
+export function readThumbAfterAction({
+  action,
+  ...thumbMove
+}: ThumbAction): number {
+  switch (action) {
+    case 'increment':
+      return moveThumb({ ...thumbMove, by: 1 })
+
+    case 'decrement':
+      return moveThumb({ ...thumbMove, by: -1 })
+
+    default:
+      return thumbMove.thumb
   }
 }
 

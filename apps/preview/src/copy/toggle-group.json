@@ -1,5 +1,6 @@
 {
   "title": "Toggle group",
+  "sideLabel": "Text side",
   "showcaseTitle": "Water the fig tree",
   "showcaseNever": "No watering planned.",
   "showcaseOnce": "Once a week.",
@@ -44,8 +45,13 @@
   "singleApi": "type=\"single\"\nonValueChange",
   "installCommand": "npx base-native add toggle-group",
   "manualImport": "import { ToggleGroup } from 'base-native/toggle-group'",
-  "codeSample": "import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'\n\nexport function ToggleGroupSample() {\n  return (\n    <ToggleGroup type=\"single\" defaultValue=\"left\">\n      <ToggleGroupItem value=\"left\">Left</ToggleGroupItem>\n      <ToggleGroupItem value=\"right\">Right</ToggleGroupItem>\n    </ToggleGroup>\n  )\n}",
+  "codeSample": "import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'\n\nexport function ToggleGroupSample() {\n  return (\n    <ToggleGroup label=\"Text side\" type=\"single\" defaultValue=\"left\">\n      <ToggleGroupItem value=\"left\">Left</ToggleGroupItem>\n      <ToggleGroupItem value=\"right\">Right</ToggleGroupItem>\n    </ToggleGroup>\n  )\n}",
   "api": [
+    {
+      "name": "ToggleGroup label",
+      "kind": "string",
+      "notes": "What a screen reader says for the whole group. Nothing is shown."
+    },
     {
       "name": "ToggleGroup children",
       "kind": "ReactNode",
@@ -105,6 +111,11 @@
       "name": "ToggleGroup value",
       "kind": "string | string[]",
       "notes": "Buttons that are on. Leave out to self-manage."
+    },
+    {
+      "name": "ToggleGroupItem label",
+      "kind": "string",
+      "notes": "What a screen reader says. Required when the choice shows an icon instead of words."
     },
     {
       "name": "ToggleGroupItem children",

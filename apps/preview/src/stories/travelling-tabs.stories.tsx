@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { DirectionProvider } from 'base-native/direction'
 import { TabBar } from 'base-native/tab-bar'
-import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'
 import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 
 const PLACES = ['Home', 'Search', 'Profile'] as const
@@ -48,13 +48,19 @@ function BothTabs() {
         <Tabs defaultValue="Home">
           <TabsList variant="brand">
             {PLACES.map(function showTrigger(place) {
+              const words = `${place} tab`
+
               return (
                 <TabsTrigger key={place} value={place}>
-                  <Text>{`${place} tab`}</Text>
+                  {words}
                 </TabsTrigger>
               )
             })}
           </TabsList>
+
+          <TabsContent value="Search">
+            <TextInput accessibilityLabel="Search words" />
+          </TabsContent>
         </Tabs>
 
         <TabBar defaultValue="Home" onValueChange={chooseTab} tabs={barTabs} />
@@ -188,7 +194,59 @@ async function carryToTheLastTab({ canvas, userEvent }: PlayStep) {
   await expect(chooseTab.mock.calls).toEqual([['Profile']])
 }
 
+async function turnAroundWhileTyping({ canvas, userEvent }: PlayStep) {
+  await waitUntilMeasured()
+  await userEvent.click(canvas.getByRole('tab', { name: 'Search tab' }))
+  await userEvent.click(canvas.getByText('Search'))
+  await userEvent.type(canvas.getByRole('textbox'), 'blue bowl')
+
+  canvas.getByRole('button', { name: TURN }).click()
+
+  await waitFor(function expectOtherSide() {
+    const home = canvas.getByText('Home')
+    const profile = canvas.getByText('Profile')
+
+    expect(readMiddle(home)).toBeGreaterThan(readMiddle(profile))
+    expectMarkersUnder(canvas, 'Search')
+  })
+  await expect(canvas.getByRole('textbox')).toHaveValue('blue bowl')
+  await expect(canvas.getByRole('tab', { name: 'Search tab' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
+}
+
+// The words turn light while the marker is under them, not only on arrival.
+async function lightUpOnTheWay({ canvas }: PlayStep) {
+  await waitUntilMeasured()
+
+  const lightWords = getComputedStyle(canvas.getByText('Home tab')).color
+  const middleWords = canvas.getByText('Search tab')
+  const darkWords = getComputedStyle(middleWords).color
+  const seenColors: string[] = []
+
+  await expect(lightWords).not.toBe(darkWords)
+  canvas.getByRole('tab', { name: 'Profile tab' }).click()
+
+  while (seenColors.length < 40) {
+    await new Promise(requestAnimationFrame)
+    seenColors.push(getComputedStyle(middleWords).color)
+  }
+
+  await expect(seenColors).toContain(lightWords)
+  await waitFor(function expectArrival() {
+    const lastWords = canvas.getByText('Profile tab')
+
+    expect(getComputedStyle(middleWords).color).toBe(darkWords)
+    expect(getComputedStyle(lastWords).color).toBe(lightWords)
+  })
+}
+
 export const StaysUnderItsTabWhenTurned: Story = { play: turnAroundWhileOpen }
+
+export const KeepsTypedWordsWhenTurned: Story = { play: turnAroundWhileTyping }
+
+export const WordsLightUpOnTheWay: Story = { play: lightUpOnTheWay }
 
 export const StretchesOnTheWay: Story = { play: stretchOnTheWay }
 

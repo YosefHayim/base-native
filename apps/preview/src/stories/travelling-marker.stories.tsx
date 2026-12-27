@@ -4,7 +4,8 @@ import { Slider } from 'base-native/slider'
 import { Switch } from 'base-native/switch'
 import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { selectionMotionOfApp } from 'base-native/use-selection-motion'
-import { StyleSheet, View } from 'react-native'
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 
 const PERIODS = { day: 'Day', week: 'Week', month: 'Month' }
@@ -62,6 +63,7 @@ const meta = {
   beforeEach() {
     chooseAmount.mockClear()
     choosePeriod.mockClear()
+    turnSwitch.mockClear()
   },
 } satisfies Meta<typeof PeriodWithoutMonth>
 
@@ -191,6 +193,131 @@ async function changeAsBefore({ canvas, canvasElement, userEvent }: PlayStep) {
   await expect(choosePeriod).toHaveBeenLastCalledWith(PERIODS.week)
   await waitUntilMeasured()
   await expect(canvasElement.querySelector('[aria-hidden=true]')).toBeNull()
+}
+
+function dragAcross(node: Element, from: number, to: number) {
+  return [
+    { keys: '[MouseLeft>]', target: node, coords: readSpot(node, from) },
+    { target: node, coords: readSpot(node, from + (to - from) / 2) },
+    { target: node, coords: readSpot(node, to) },
+    { keys: '[/MouseLeft]', target: node, coords: readSpot(node, to) },
+  ]
+}
+
+function VolumeAndSwitch() {
+  const [isOn, setIsOn] = useState(false)
+
+  function rememberSwitch(nextIsOn: boolean) {
+    turnSwitch(nextIsOn)
+    setIsOn(nextIsOn)
+  }
+
+  return (
+    <View style={looks.slider}>
+      <Switch checked={isOn} onCheckedChange={rememberSwitch} />
+      <Slider defaultValue={[20]} onValueChange={chooseAmount} />
+    </View>
+  )
+}
+
+async function dragSwitch({ canvas, userEvent }: PlayStep) {
+  await waitUntilMeasured()
+
+  const track = canvas.getByRole('switch')
+  const { left, right } = track.getBoundingClientRect()
+
+  await userEvent.pointer(dragAcross(track, left + 10, right - 8))
+  await expect(turnSwitch.mock.calls).toEqual([[true]])
+  await expect(track).toBeChecked()
+
+  // Let go before the middle, it stays on.
+  await userEvent.pointer(dragAcross(track, right - 8, right - 13))
+  await expect(turnSwitch).toHaveBeenCalledOnce()
+
+  await userEvent.pointer(dragAcross(track, right - 8, left + 10))
+  await expect(turnSwitch).toHaveBeenLastCalledWith(false)
+}
+
+async function dragSlider({ canvas, userEvent }: PlayStep) {
+  await waitUntilMeasured()
+
+  const track = findParent(canvas.getByRole('slider'))
+  const { left, width } = track.getBoundingClientRect()
+  const start = left + width * 0.2
+  const end = left + width * 0.8
+
+  await userEvent.pointer(dragAcross(track, start, end))
+
+  await expect(chooseAmount.mock.calls).toEqual([[[20]], [[50]], [[80]]])
+  await waitFor(function expectThumbUnderFinger() {
+    const missed = readMiddle(canvas.getByRole('slider')) - end
+
+    expect(Math.abs(missed)).toBeLessThan(1)
+  })
+}
+
+function PeriodThatTurns() {
+  const [direction, setDirection] = useState<'ltr' | 'rtl'>('ltr')
+
+  function turnAround() {
+    setDirection('rtl')
+  }
+
+  return (
+    <View>
+      <Pressable accessibilityRole="button" onPress={turnAround}>
+        <Text>Turn around</Text>
+      </Pressable>
+
+      <DirectionProvider direction={direction} entrance="none">
+        <PeriodWithoutMonth />
+      </DirectionProvider>
+    </View>
+  )
+}
+
+async function turnAroundWithChoice(step: PlayStep) {
+  const { canvas, canvasElement, userEvent } = step
+
+  await waitUntilMeasured()
+  await userEvent.click(canvas.getByText(PERIODS.week))
+  await userEvent.click(canvas.getByText('Turn around'))
+  await waitUntilMeasured()
+
+  const day = canvas.getByText(PERIODS.day)
+  const week = canvas.getByRole('button', { name: PERIODS.week })
+
+  await expect(readMiddle(day)).toBeGreaterThan(readMiddle(week))
+  await expect(week).toHaveAttribute('aria-pressed', 'true')
+
+  // Held down, the travelling fill shows, and it is under the kept choice.
+  await userEvent.pointer({ keys: '[MouseLeft>]', target: week })
+  await waitFor(function expectFillUnderWeek() {
+    const lane = canvasElement.querySelector('[aria-hidden=true]')
+    const fill = lane?.firstElementChild
+
+    if (fill == null) {
+      throw new Error('No fill is shown.')
+    }
+
+    expect(Math.abs(readMiddle(fill) - readMiddle(week))).toBeLessThan(1)
+  })
+  await userEvent.pointer({ keys: '[/MouseLeft]', target: week })
+}
+
+export const SwitchFollowsTheFinger: Story = {
+  render: VolumeAndSwitch,
+  play: dragSwitch,
+}
+
+export const SliderFollowsTheFinger: Story = {
+  render: VolumeAndSwitch,
+  play: dragSlider,
+}
+
+export const ChoiceStaysWhenTurned: Story = {
+  render: PeriodThatTurns,
+  play: turnAroundWithChoice,
 }
 
 export const ClassicStaysAsItWas: Story = {

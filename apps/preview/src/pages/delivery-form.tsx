@@ -76,6 +76,7 @@ export function DeliveryForm() {
         <Checkbox
           checked={isInvoiceSent}
           entrance="none"
+          label={copy.invoiceLabel}
           onCheckedChange={setIsInvoiceSent}
         >
           <CheckMark color={theme.primaryForeground} />

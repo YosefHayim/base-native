@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'vitest'
 
-import { clampThumb, readSliderThumbs, readThumbAfterKey } from './slider'
+import {
+  clampThumb,
+  readSliderThumbs,
+  readThumbAfterAction,
+  readThumbAfterKey,
+} from './slider'
 
 function returnsThePassedThumbs() {
   const thumbs = readSliderThumbs([25], [0, 100], 0, 100)
@@ -79,6 +84,14 @@ function describeClampThumb() {
 }
 
 describe('clampThumb', describeClampThumb)
+
+test('a screen reader on a phone moves the slider one step', function adjustsOneStep() {
+  const volume = { thumb: 60, min: 0, max: 100, step: 5 }
+
+  expect(readThumbAfterAction({ ...volume, action: 'increment' })).toBe(65)
+  expect(readThumbAfterAction({ ...volume, action: 'decrement' })).toBe(55)
+  expect(readThumbAfterAction({ ...volume, action: 'activate' })).toBe(60)
+})
 
 describe('the slider with a keyboard', function describeKeys() {
   const volume = { thumb: 60, min: 0, max: 100, step: 5, isRightToLeft: false }

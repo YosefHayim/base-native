@@ -62,6 +62,11 @@
       "notes": "Default rise. Plays when it mounts."
     },
     {
+      "name": "DrawerTrigger label",
+      "kind": "string",
+      "notes": "Names a trigger that shows only an icon, for screen readers."
+    },
+    {
       "name": "DrawerTrigger children",
       "kind": "ReactNode",
       "notes": "What the control draws."
@@ -75,6 +80,11 @@
       "name": "DrawerPortal children",
       "kind": "ReactNode",
       "notes": "What the control draws."
+    },
+    {
+      "name": "DrawerClose label",
+      "kind": "string",
+      "notes": "Names a button that shows only an icon, for screen readers."
     },
     {
       "name": "DrawerClose children",

@@ -16,7 +16,7 @@ import { MarkerPlate, useIsRightToLeft, useMarkerPose } from './moving-marker'
 import { isMarkerStill, type MarkerGoal } from './moving-marker-shape'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { sharedToggleFill, Toggle } from './toggle'
+import { sharedToggleFill, Toggle, type ToggleFace } from './toggle'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
 import { useSelectionMotion } from './use-selection-motion'
 
@@ -65,6 +65,8 @@ interface ToggleGroupShare {
 
 interface ToggleGroupSharedProps {
   children: ReactNode
+  // What a screen reader says for the whole group. Nothing is shown.
+  label?: string
   disabled?: boolean
   orientation?: ToggleGroupOrientation
   size?: ToggleSize
@@ -90,14 +92,15 @@ interface ToggleGroupMultipleProps extends ToggleGroupSharedProps {
 
 type ToggleGroupProps = ToggleGroupSingleProps | ToggleGroupMultipleProps
 
-interface ToggleGroupItemProps {
-  children: ReactNode
+interface ToggleGroupItemSettings {
   disabled?: boolean
   size?: ToggleSize
   style?: StyleProp<ViewStyle>
   value: string
   variant?: ToggleVariant
 }
+
+type ToggleGroupItemProps = ToggleGroupItemSettings & ToggleFace
 
 function placeChoices(children: ReactNode, isJoined: boolean): ReactNode {
   const childList = Children.toArray(children)
@@ -187,7 +190,9 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
     <Entrance preset={entrance}>
       <sharedToggleGroup.Provider value={share}>
         <View
+          accessibilityLabel={groupProps.label}
           key={String(isRightToLeft)}
+          role="group"
           style={[
             direction,
             gapLook,
@@ -253,12 +258,12 @@ function TravellingFill({
 }
 
 export function ToggleGroupItem({
-  children,
   disabled = false,
   size,
   style,
   value: choice,
   variant,
+  ...face
 }: ToggleGroupItemProps) {
   const looks = useLooks(describeLooks)
   const share = useToggleGroupShare()
@@ -291,15 +296,14 @@ export function ToggleGroupItem({
 
   const toggle = (
     <Toggle
+      {...face}
       disabled={isChoiceDisabled}
       pressed={isPressed}
       size={chosenSize}
       style={choiceLook}
       variant={chosenVariant}
       onPressedChange={handlePressedChange}
-    >
-      {children}
-    </Toggle>
+    />
   )
 
   if (share.marker == null) {

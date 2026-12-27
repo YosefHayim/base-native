@@ -186,7 +186,7 @@ function ChoiceField({
   return (
     <StackedField name={name} onLayout={handleLayout}>
       <Select entrance="none" value={chosen} onValueChange={onChange}>
-        <SelectTrigger style={{ width: fieldWidth }}>
+        <SelectTrigger label={name} style={{ width: fieldWidth }}>
           <SelectValue placeholder={en.playgroundEmpty} />
         </SelectTrigger>
         <SelectContent position="popper">

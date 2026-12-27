@@ -26,6 +26,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { usePanelWindow } from './use-panel-window'
+import { useSelectionMotion } from './use-selection-motion'
 
 type MenuChecked = boolean | 'indeterminate'
 type MenuRowVariant = 'default' | 'destructive'
@@ -108,6 +109,7 @@ interface DropdownMenuPortalProps {
 
 interface DropdownMenuTriggerProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -251,6 +253,7 @@ function MenuAnchoredCard({
   style,
 }: MenuAnchoredCardProps) {
   const looks = useLooks(describeLooks)
+  const selectionMotion = useSelectionMotion()
 
   const triggerFrame = {
     left: anchor.pageX,
@@ -270,16 +273,28 @@ function MenuAnchoredCard({
       <View pointerEvents="box-none" style={looks.dismissFrame}>
         <Pressable onPress={onDismiss} style={looks.dismissFill} />
 
-        <GrowingPanel
-          accessibilityRole="menu"
-          from={triggerFrame}
-          isClosing={isClosing}
-          onStartShouldSetResponder={claimMenuCard}
-          place={cardPlace}
-          style={[looks.card, style]}
-        >
-          {children}
-        </GrowingPanel>
+        {selectionMotion == 'classic' && (
+          <View
+            accessibilityRole="menu"
+            onStartShouldSetResponder={claimMenuCard}
+            style={[looks.card, looks.placedCard, cardPlace, style]}
+          >
+            {children}
+          </View>
+        )}
+
+        {selectionMotion == 'liquid' && (
+          <GrowingPanel
+            accessibilityRole="menu"
+            from={triggerFrame}
+            isClosing={isClosing}
+            onStartShouldSetResponder={claimMenuCard}
+            place={cardPlace}
+            style={[looks.card, style]}
+          >
+            {children}
+          </GrowingPanel>
+        )}
       </View>
     </Modal>
   )
@@ -329,6 +344,7 @@ export function DropdownMenu({
 
 export function DropdownMenuTrigger({
   children,
+  label,
   style,
 }: DropdownMenuTriggerProps) {
   const looks = useLooks(describeLooks)
@@ -370,6 +386,7 @@ export function DropdownMenuTrigger({
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ expanded: menuOpen.isOpen }}
       aria-expanded={menuOpen.isOpen}
@@ -778,6 +795,11 @@ function describeLooks(theme: Theme) {
     dismissFill: {
       ...StyleSheet.absoluteFill,
       backgroundColor: theme.transparent,
+    },
+    placedCard: {
+      position: 'absolute',
+      alignSelf: 'flex-start',
+      zIndex: 1,
     },
     card: {
       flexDirection: 'column',

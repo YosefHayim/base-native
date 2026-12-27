@@ -28,6 +28,7 @@ export function ToggleGroupShowcase() {
       <View onLayout={handleWeekLayout}>
         <ToggleGroup
           entrance="none"
+          label={copy.showcaseTitle}
           size="sm"
           type="multiple"
           value={wateringDays}

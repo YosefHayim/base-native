@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  Animated,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -8,18 +9,42 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { MarkerPlate, useIsRightToLeft, useMarkerPose } from './moving-marker'
 import {
+  MarkerLane,
+  MarkerPlate,
+  useIsRightToLeft,
+  useMarkerPose,
+} from './moving-marker'
+import {
+  type MarkerGoal,
   readFrameCenter,
   readHeldGoal,
   readRestingGoal,
 } from './moving-marker-shape'
-import { readSwitchPlaces, readSwitchShare } from './switch-places'
+import {
+  readSwitchPlaces,
+  readSwitchShare,
+  type SwitchPlaces,
+} from './switch-places'
+import { useThumbSlide } from './switch-slide'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useMarkerDrag } from './use-marker-drag'
+import { useSelectionMotion } from './use-selection-motion'
 
 export type SwitchSize = 'md' | 'sm'
+
+interface LiquidThumbProps {
+  goal: MarkerGoal
+  places: SwitchPlaces
+  thumbSide: number
+}
+
+interface ClassicThumbProps {
+  isOn: boolean
+  places: SwitchPlaces
+  thumbSide: number
+}
 
 interface SwitchProps {
   // What a screen reader says. Nothing is shown.
@@ -44,6 +69,7 @@ export function Switch({
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const isRightToLeft = useIsRightToLeft()
+  const isLiquid = useSelectionMotion() == 'liquid'
   const [isPressed, setIsPressed] = useState(false)
 
   const { track, trackWidth, thumbSide } = pickSwitchSize(size, looks, theme)
@@ -58,9 +84,6 @@ export function Switch({
     readStartCenter: readThumbCenter,
     onDrop: dropThumb,
   })
-  const pose = useMarkerPose(pickGoal())
-  const center = (pose.left.at + pose.right.at) / 2
-  const onShare = readSwitchShare(places, center)
 
   function pickPlace() {
     if (isOn) {
@@ -115,7 +138,7 @@ export function Switch({
 
   return (
     <Entrance preset={entrance} style={[track, style]}>
-      <View {...touches}>
+      <View {...(isLiquid && touches)}>
         <Pressable
           accessibilityLabel={label}
           accessibilityRole="switch"
@@ -126,20 +149,75 @@ export function Switch({
           onPress={handlePress}
           onPressIn={liftThumb}
           onPressOut={lowerThumb}
-          style={[looks.track, track, isDisabled && looks.disabled]}
+          style={[
+            looks.track,
+            track,
+            isLiquid && looks.draggable,
+            isDisabled && looks.disabled,
+          ]}
         >
-          <View style={[looks.trackOn, { opacity: onShare }]} />
+          {isLiquid && (
+            <LiquidThumb
+              goal={pickGoal()}
+              places={places}
+              thumbSide={thumbSide}
+            />
+          )}
 
-          <MarkerPlate
-            pose={pose}
-            radius={thumbSide}
-            raised={false}
-            style={looks.thumb}
-            thickness={thumbSide}
-          />
+          {isLiquid == false && (
+            <ClassicThumb isOn={isOn} places={places} thumbSide={thumbSide} />
+          )}
         </Pressable>
       </View>
     </Entrance>
+  )
+}
+
+function LiquidThumb({ goal, places, thumbSide }: LiquidThumbProps) {
+  const looks = useLooks(describeLooks)
+  const pose = useMarkerPose(goal)
+  const center = (pose.left.at + pose.right.at) / 2
+
+  return (
+    <>
+      <View
+        style={[looks.trackOn, { opacity: readSwitchShare(places, center) }]}
+      />
+
+      <MarkerPlate
+        pose={pose}
+        radius={thumbSide}
+        raised={false}
+        style={looks.thumb}
+        thickness={thumbSide}
+      />
+    </>
+  )
+}
+
+function ClassicThumb({ isOn, places, thumbSide }: ClassicThumbProps) {
+  const looks = useLooks(describeLooks)
+  const { onShare, left } = useThumbSlide(isOn, places)
+  const thumbShape = {
+    width: thumbSide,
+    height: thumbSide,
+    borderRadius: thumbSide,
+  }
+
+  return (
+    <>
+      <Animated.View style={[looks.trackOn, { opacity: onShare }]} />
+
+      <MarkerLane>
+        <Animated.View
+          style={[
+            looks.thumb,
+            thumbShape,
+            { transform: [{ translateX: left }] },
+          ]}
+        />
+      </MarkerLane>
+    </>
   )
 }
 
@@ -154,6 +232,8 @@ function describeLooks(theme: Theme) {
     track: {
       overflow: 'hidden',
       backgroundColor: theme.switchTrack,
+    },
+    draggable: {
       touchAction: 'pan-y',
     },
     trackMedium: {

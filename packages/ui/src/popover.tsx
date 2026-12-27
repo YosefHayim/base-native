@@ -28,6 +28,7 @@ import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { usePanelWindow } from './use-panel-window'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useSelectionMotion } from './use-selection-motion'
 
 type PopoverSide = 'top' | 'right' | 'bottom' | 'left'
 
@@ -78,6 +79,7 @@ interface PopoverProps {
 
 interface PopoverTriggerProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -173,7 +175,11 @@ export function Popover({
   )
 }
 
-export function PopoverTrigger({ children, style }: PopoverTriggerProps) {
+export function PopoverTrigger({
+  children,
+  label,
+  style,
+}: PopoverTriggerProps) {
   const looks = useLooks(describeLooks)
   const shared = usePopoverShared()
   const triggerHost = useRef<ViewInstance | null>(null)
@@ -202,6 +208,7 @@ export function PopoverTrigger({ children, style }: PopoverTriggerProps) {
   return (
     <Pressable
       ref={triggerHost}
+      accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ expanded: shared.isOpen }}
       aria-expanded={shared.isOpen}
@@ -306,6 +313,7 @@ export function PopoverContent({
 }: PopoverContentProps) {
   const looks = useLooks(describeLooks)
   const shared = usePopoverShared()
+  const selectionMotion = useSelectionMotion()
   const { isShown, isClosing, shrinkWhenClosed } = usePanelWindow(shared.isOpen)
   const [cardHeight, setCardHeight] = useState<number | null>(null)
 
@@ -354,6 +362,19 @@ export function PopoverContent({
     POPOVER_CARD_WIDTH,
     placedHeight,
   )
+
+  if (selectionMotion == 'classic') {
+    return (
+      <PopoverShell isCentered={false} onDismiss={closePopover}>
+        <FadingCard
+          onLayout={storeCardHeight}
+          style={[looks.card, looks.placedCard, origin, style]}
+        >
+          {children}
+        </FadingCard>
+      </PopoverShell>
+    )
+  }
 
   const triggerFrame = {
     left: anchorRect.x,
@@ -424,6 +445,9 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       flex: 1,
       justifyContent: 'center',
+    },
+    placedCard: {
+      position: 'absolute',
     },
     card: {
       backgroundColor: theme.background,

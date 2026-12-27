@@ -57,6 +57,7 @@ export function CheckboxShowcase() {
           <Checkbox
             checked={allState}
             entrance="none"
+            label={copy.showcaseAll}
             onCheckedChange={handleAllToggle}
           >
             {readAllMark(isAllDone)}
@@ -94,7 +95,12 @@ function Chore({ chore, isDone, onToggle }: ChoreProps) {
 
   return (
     <View style={looks.chore}>
-      <Checkbox checked={isDone} entrance="none" onCheckedChange={handleToggle}>
+      <Checkbox
+        checked={isDone}
+        entrance="none"
+        label={chore}
+        onCheckedChange={handleToggle}
+      >
         {copy.checkedMark}
       </Checkbox>
       <Text style={looks.label}>{chore}</Text>

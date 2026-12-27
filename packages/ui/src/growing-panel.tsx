@@ -20,7 +20,6 @@ import {
   type GrowingPose,
   isGrowthStill,
   moveGrowth,
-  readFade,
   readPanelPicture,
   type ShapeFrame,
 } from './growing-shape'
@@ -38,18 +37,13 @@ interface GrowingPanelProps extends ViewProps {
   place: PanelPlace
   // On a phone the panel stays in its window for a moment and shrinks there.
   isClosing: boolean
-  // The panel's own look, without its place.
+  // The panel's own look. It comes after the place, so an app can move it.
   style: StyleProp<ViewStyle>
 }
 
 interface PanelPlace {
   left: number
   top: number
-}
-
-interface PanelSize {
-  width: number
-  height: number
 }
 
 // Grows out of what opened it, and is then an ordinary panel. Closed, it is gone
@@ -65,9 +59,10 @@ export function GrowingPanel({
 }: GrowingPanelProps) {
   const looks = useLooks(describeLooks)
   const strength = useMarkerStrength()
+  const roomNode = useRef<ViewInstance>(null)
   const panelNode = useRef<ViewInstance>(null)
-  const [size, setSize] = useState<PanelSize | null>(null)
-  const goal = pickGrowthGoal(size, isClosing)
+  const [box, setBox] = useState<ShapeFrame | null>(null)
+  const goal = pickGrowthGoal(box, isClosing)
 
   const isMotionReduced = useReducedMotion()
 
@@ -81,21 +76,43 @@ export function GrowingPanel({
     },
   })
 
+  const isGrown = isGrowthStill(pose, 1)
+
+  function measureBox() {
+    const room = roomNode.current?.getBoundingClientRect()
+    const panelBox = panelNode.current?.getBoundingClientRect()
+
+    if (room == null || panelBox == null) {
+      return
+    }
+
+    // The place can still change once the app knows how large the panel is.
+    // Rounded up, or a missing part of a pixel would break the longest line.
+    setBox({
+      left: panelBox.left - room.left - place.left,
+      top: panelBox.top - room.top - place.top,
+      width: Math.ceil(panelBox.width),
+      height: Math.ceil(panelBox.height),
+    })
+  }
+
   // Measured before the first picture, so the panel starts to grow at once.
+  const measureFirst = useEffectEvent(measureBox)
+
   useLayoutEffect(function measureBeforeFirstPicture() {
-    measurePanel(panelNode.current, setSize)
+    measureFirst()
   }, [])
 
   const leavePicture = useEffectEvent(function leavePicture() {
-    if (size == null || isMotionReduced || strength == 'classic') {
+    if (box == null || isMotionReduced) {
       return
     }
 
     shrinkPicture({
       panel: panelNode.current,
-      isGrown: isGrowthStill(pose, 1),
+      isGrown,
       from,
-      to: { ...place, ...size },
+      to: placeBox(box, place),
       pose,
     })
   })
@@ -108,45 +125,42 @@ export function GrowingPanel({
     }
   }, [])
 
-  function rememberSize(event: LayoutChangeEvent) {
-    measurePanel(panelNode.current, setSize)
+  function rememberBox(event: LayoutChangeEvent) {
+    if (box == null || isGrown) {
+      measureBox()
+    }
+
     onLayout?.(event)
   }
 
+  // Before and after growing, the panel stands in a room as large as the window,
+  // with its own look and place. So the app's style does what it always did.
   function pickLooks() {
-    if (size == null) {
-      return { place: [looks.place, looks.unmeasured, place], panel: style }
+    const standingPanel = [looks.standing, place, style]
+
+    if (box == null) {
+      return { room: [looks.room, looks.unmeasured], panel: standingPanel }
     }
 
-    if (isGrowthStill(pose, 1)) {
-      return { place: [looks.place, place], panel: style }
+    if (isGrown) {
+      return { room: looks.room, panel: standingPanel }
     }
 
-    if (strength == 'classic') {
-      const opacity = readFade({
-        share: pose.across.at,
-        startsAt: 0,
-        endsAt: 1,
-      })
-
-      return { place: [looks.place, place, { opacity }], panel: style }
-    }
-
-    return pickGrowingLooks(size)
+    return pickGrowingLooks(placeBox(box, place))
   }
 
-  function pickGrowingLooks({ width, height }: PanelSize) {
+  function pickGrowingLooks(to: ShapeFrame) {
     const plate = pickPlateLook(style)
     const picture = readPanelPicture({
       from,
-      to: { ...place, width, height },
+      to,
       pose,
       borderWidth: plate.borderWidth,
     })
 
     return {
-      place: [
-        looks.place,
+      room: [
+        looks.standing,
         looks.cutting,
         plate,
         picture.plateFrame,
@@ -156,7 +170,8 @@ export function GrowingPanel({
         style,
         looks.carried,
         picture.wordsPlace,
-        { width, height, opacity: picture.wordsShare },
+        keepSize(to),
+        { opacity: picture.wordsShare },
       ],
     }
   }
@@ -168,11 +183,12 @@ export function GrowingPanel({
       accessibilityElementsHidden={isClosing}
       importantForAccessibility={pickReading(isClosing)}
       pointerEvents={pickTouches(isClosing)}
-      style={shownLooks.place}
+      ref={roomNode}
+      style={shownLooks.room}
     >
       <View
         {...panel}
-        onLayout={rememberSize}
+        onLayout={rememberBox}
         ref={panelNode}
         style={shownLooks.panel}
       >
@@ -195,39 +211,38 @@ function pickTouches(isClosing: boolean) {
     return 'none'
   }
 
-  return 'auto'
+  return 'box-none'
+}
+
+function placeBox(box: ShapeFrame, place: PanelPlace): ShapeFrame {
+  return { ...box, left: place.left + box.left, top: place.top + box.top }
+}
+
+// A width in percent would now be a part of the plate instead of the window.
+function keepSize({ width, height }: ShapeFrame): ViewStyle {
+  return {
+    width,
+    minWidth: width,
+    maxWidth: width,
+    height,
+    minHeight: height,
+    maxHeight: height,
+  }
 }
 
 // It starts a little open, so the very first picture already answers the press.
 const FIRST_PICTURE = 0.05
 
-function pickGrowthGoal(size: PanelSize | null, isClosing: boolean): number {
+function pickGrowthGoal(box: ShapeFrame | null, isClosing: boolean): number {
   if (isClosing) {
     return 0
   }
 
-  if (size == null) {
+  if (box == null) {
     return FIRST_PICTURE
   }
 
   return 1
-}
-
-// Rounded up, or a missing part of a pixel would break the longest line in two.
-function measurePanel(
-  panel: ViewInstance | null,
-  setSize: (size: PanelSize) => void,
-) {
-  const panelBox = panel?.getBoundingClientRect()
-
-  if (panelBox == null) {
-    return
-  }
-
-  setSize({
-    width: Math.ceil(panelBox.width),
-    height: Math.ceil(panelBox.height),
-  })
 }
 
 function pickPlateLook(style: StyleProp<ViewStyle>) {
@@ -245,7 +260,11 @@ function pickPlateLook(style: StyleProp<ViewStyle>) {
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
-    place: {
+    room: {
+      ...StyleSheet.absoluteFill,
+      zIndex: 1,
+    },
+    standing: {
       position: 'absolute',
       zIndex: 1,
     },
@@ -255,9 +274,20 @@ function describeLooks(theme: Theme) {
     cutting: {
       overflow: 'hidden',
     },
+    // The measured place already holds the app's margins and moves.
     carried: {
       position: 'absolute',
-      margin: 0,
+      marginTop: 0,
+      marginBottom: 0,
+      marginLeft: 0,
+      marginRight: 0,
+      marginStart: 0,
+      marginEnd: 0,
+      right: 'auto',
+      bottom: 'auto',
+      start: 'auto',
+      end: 'auto',
+      transform: [],
       borderColor: theme.transparent,
       backgroundColor: theme.transparent,
       boxShadow: 'none',

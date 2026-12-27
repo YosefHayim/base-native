@@ -32,11 +32,13 @@ import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { GrowingPanel } from './growing-panel'
 import { ChevronDownMark, ChevronUpMark } from './marks'
+import { nameWithChoice } from './spoken-name'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { usePanelWindow } from './use-panel-window'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useSelectionMotion } from './use-selection-motion'
 
 type SelectAlign = 'center' | 'start' | 'end'
 export type SelectPosition = 'item-aligned' | 'popper'
@@ -113,6 +115,8 @@ interface SelectValueProps {
 
 interface SelectTriggerProps {
   children: ReactNode
+  // What a screen reader says before the choice. Nothing is shown.
+  label?: string
   size?: SelectTriggerSize
   disabled?: boolean
   style?: StyleProp<ViewStyle>
@@ -408,6 +412,7 @@ export function SelectValue({ placeholder, style }: SelectValueProps) {
 
 export function SelectTrigger({
   children,
+  label,
   size = 'md',
   disabled = false,
   style,
@@ -472,6 +477,7 @@ export function SelectTrigger({
       onLayout={handleAnchorLayout}
     >
       <Pressable
+        accessibilityLabel={nameWithChoice(label, shared.selectedLabel)}
         accessibilityRole="button"
         accessibilityState={{
           disabled: isTriggerBlocked,
@@ -533,34 +539,42 @@ function SelectListCard({
   triggerFrame,
   onLayout,
 }: SelectListCardProps) {
+  const looks = useLooks(describeLooks)
+  const selectionMotion = useSelectionMotion()
   const isPlaced = placedList != null && triggerFrame != null
 
-  if (isPlaced) {
+  if (isPlaced && selectionMotion == 'liquid') {
     return (
       <GrowingPanel
         from={triggerFrame}
         isClosing={isClosing}
         onLayout={onLayout}
         place={placedList.place}
-        style={[style, placedList.size]}
+        style={[looks.list, placedList.size, style]}
       >
         {children}
       </GrowingPanel>
     )
   }
 
+  const placeLook = isPlaced && [
+    looks.placedList,
+    placedList.place,
+    placedList.size,
+  ]
+  const cardLook = [looks.list, placeLook, style]
   const isPopper = position == 'popper'
 
   if (isPopper) {
     return (
-      <FadingSelectCard onLayout={onLayout} style={style}>
+      <FadingSelectCard onLayout={onLayout} style={cardLook}>
         {children}
       </FadingSelectCard>
     )
   }
 
   return (
-    <View onLayout={onLayout} style={style}>
+    <View onLayout={onLayout} style={cardLook}>
       {children}
     </View>
   )
@@ -708,7 +722,6 @@ export function SelectContent({
   const listOverflows = readListOverflows(contentHeight, viewportHeight)
   const showUp = readShowScrollButton(shared.isUpClaimed, listOverflows)
   const showDown = readShowScrollButton(shared.isDownClaimed, listOverflows)
-  const cardLook = [looks.list, style]
 
   return (
     <Modal
@@ -724,7 +737,7 @@ export function SelectContent({
           isClosing={isClosing}
           placedList={placedList}
           position={position}
-          style={cardLook}
+          style={style}
           triggerFrame={shared.triggerFrame}
           onLayout={handleCardLayout}
         >
@@ -909,6 +922,9 @@ function describeLooks(theme: Theme) {
     overlay: {
       ...StyleSheet.absoluteFill,
       backgroundColor: theme.transparent,
+    },
+    placedList: {
+      position: 'absolute',
     },
     list: {
       zIndex: listCardLayer,

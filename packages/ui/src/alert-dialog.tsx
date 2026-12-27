@@ -41,6 +41,7 @@ interface AlertDialogProps {
 
 interface AlertDialogTriggerProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -162,6 +163,7 @@ export function AlertDialog({
 
 export function AlertDialogTrigger({
   children,
+  label,
   style,
 }: AlertDialogTriggerProps) {
   const looks = useLooks(describeLooks)
@@ -173,6 +175,7 @@ export function AlertDialogTrigger({
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ expanded: openFlags.isOpen }}
       onPress={handleTriggerPress}
