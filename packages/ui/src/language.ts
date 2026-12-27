@@ -1,4 +1,4 @@
-// Every word the controls bring themselves. Most are only read aloud.
+// The words of the calendar, which an app can change. Most are only read aloud.
 export interface Words {
   today: string
   chooseMonth: string
