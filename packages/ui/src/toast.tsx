@@ -3,11 +3,16 @@ import {
   type ReactNode,
   useContext,
   useEffect,
+  useId,
   useRef,
   useState,
+  useSyncExternalStore,
 } from 'react'
 import {
+  AccessibilityInfo,
   Animated,
+  type LayoutChangeEvent,
+  Platform,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
@@ -23,86 +28,81 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { type LeaveTimer, startLeaveTimer } from './leave-timer'
 import { CloseMark, InfoMark, WarningMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
+import { Spinner } from './spinner'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
-import { swipePlateLook, swipeWordsLook, useSwipeAway } from './use-swipe-away'
+import {
+  pickStayMilliseconds,
+  type ShownToast,
+  type ToastVariant,
+  toast,
+  toastShelf,
+} from './toast-shelf'
+import { useTimeScale } from './use-reduced-motion'
+import {
+  swipePlateLook,
+  swipeWordsLook,
+  type ToastEdge,
+  useSwipeAway,
+} from './use-swipe-away'
 
-export type ToastVariant =
-  'default' | 'gray' | 'brand' | 'destructive' | 'warning' | 'success'
+export { type ToastVariant, toast } from './toast-shelf'
 
-interface ToastCall {
-  title: string
-  description?: string
-  variant?: ToastVariant
-}
+export type ToastPosition =
+  | 'top-left'
+  | 'top-center'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-center'
+  | 'bottom-right'
 
-interface ToastNotice {
-  id: string
-  title: string
-  description: string | null
-  variant: ToastVariant
-}
-
-interface ToastShelf {
-  toasts: readonly ToastNotice[]
-  toast: (call: ToastCall) => string
-  dismiss: (toastId?: string) => void
-}
-
-interface ToastTimes {
-  pause: (toastId: string) => void
-  resume: (toastId: string) => void
-}
-
-interface ToastShare {
-  toastId: string | null
-  variant: ToastVariant
-}
-
-interface ToastWordsProps {
-  children: ReactNode
-  style: StyleProp<TextStyle>
-}
-
-interface ToastProviderProps {
-  children: ReactNode
+interface ToastPlaceProps {
+  position?: ToastPosition
+  topInset?: number
+  bottomInset?: number
   style?: StyleProp<ViewStyle>
 }
 
-interface ToastViewportProps {
+interface ToastViewportProps extends ToastPlaceProps {
   children: ReactNode
-  style?: StyleProp<ViewStyle>
 }
 
-interface ToastProgressLabelProps {
-  label: string | null
-}
-
-interface ToastProgressTrackProps {
-  label: string | null
-  portion: number | null
+interface ToasterProps extends ToastPlaceProps {
+  duration?: number
+  showCloseButton?: boolean
+  closeLabel?: string
+  toasterId?: string
+  entrance?: EntrancePreset
 }
 
 interface ToastProps {
   children: ReactNode
-  style?: StyleProp<ViewStyle>
-  toastId?: string
   variant?: ToastVariant
-  progressPortion?: number | null
-  progressLabel?: string | null
-  onSwipeAway?: () => void
+  duration?: number | null | undefined
+  progressPortion?: number | null | undefined
+  progressLabel?: string | null | undefined
+  onClose?: () => void
+  style?: StyleProp<ViewStyle>
 }
 
-interface ToastTextProps {
+interface ToastPlateProps extends ToastProps {
+  round: number
+  isLeaving: boolean
+}
+
+interface ToastProgressProps {
+  label: string | null
+  portion: number
+}
+
+interface ToastWordsProps {
   children?: ReactNode
   style?: StyleProp<TextStyle>
 }
 
 interface ToastCloseProps {
-  style?: StyleProp<ViewStyle>
-  onPress?: () => void
   label?: string
+  style?: StyleProp<ViewStyle>
 }
 
 interface ToastActionProps {
@@ -112,207 +112,471 @@ interface ToastActionProps {
 }
 
 interface ToastCardProps {
-  notice: ToastNotice
+  shownToast: ShownToast
+  usualDuration: number
+  showCloseButton: boolean
+  closeLabel: string
 }
 
-interface ToasterProps {
-  style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
+interface SharedToast {
+  variant: ToastVariant
+  // Null when the toast has nobody to tell that it was closed.
+  dismiss: (() => void) | null
 }
 
-function ToastWords({ children, style }: ToastWordsProps) {
-  const isWords = typeof children == 'string'
-
-  if (isWords) {
-    return <Text style={style}>{children}</Text>
-  }
-
-  return children
-}
-
-export function ToastProvider({ children, style }: ToastProviderProps) {
+// One in the app is enough. It shows what toast() is called with, from anywhere.
+export function Toaster({
+  position = 'bottom-center',
+  duration = USUAL_STAY_MILLISECONDS,
+  showCloseButton = true,
+  closeLabel = 'Close',
+  topInset = 0,
+  bottomInset = 0,
+  toasterId,
+  style,
+  entrance = 'rise',
+}: ToasterProps) {
   const looks = useLooks(describeLooks)
-  const [toasts, setToasts] = useState<readonly ToastNotice[]>([])
-  const leaveTimers = useRef(new Map<string, LeaveTimer>())
-  const publishRef = useRef<(call: ToastCall) => string>(publishUnreadyToast)
+  const theme = useTheme()
+  const key = useId()
+  const shownToasts = useShownToasts()
 
-  useEffect(function stopLeaveTimersOnUnmount() {
-    function stopLeaveTimers() {
-      clearLeaveTimers(leaveTimers.current)
-    }
+  const isNewest = useSyncExternalStore(
+    toastShelf.subscribe,
+    function readIsNewest() {
+      return toastShelf.isNewestToaster({ key, toasterId })
+    },
+    showNothingYet,
+  )
 
-    return stopLeaveTimers
-  }, [])
+  useEffect(
+    function joinShelf() {
+      return toastShelf.addToaster({ key, toasterId })
+    },
+    [key, toasterId],
+  )
 
-  useEffect(function connectToastPublisher() {
-    function publishFromShelf(call: ToastCall) {
-      return publishRef.current(call)
-    }
-
-    boundToast = publishFromShelf
-
-    function disconnectToastPublisher() {
-      const isThisPublisher = boundToast == publishFromShelf
-
-      if (isThisPublisher) {
-        boundToast = null
-      }
-    }
-
-    return disconnectToastPublisher
-  }, [])
-
-  function forgetTimer(toastId: string) {
-    const pendingLeave = leaveTimers.current.get(toastId)
-
-    const isTimerMissing = pendingLeave == null
-
-    if (isTimerMissing) {
-      return
-    }
-
-    pendingLeave.stop()
-    leaveTimers.current.delete(toastId)
+  if (isNewest == false) {
+    return null
   }
 
-  function dismiss(toastId?: string) {
-    const isClearingEveryToast = toastId == null
-
-    if (isClearingEveryToast) {
-      clearLeaveTimers(leaveTimers.current)
-
-      const emptyShelf: readonly ToastNotice[] = []
-
-      setToasts(emptyShelf)
-      return
-    }
-
-    forgetTimer(toastId)
-
-    function isOtherNotice(notice: ToastNotice) {
-      return notice.id != toastId
-    }
-
-    function dropNamedToast(current: readonly ToastNotice[]) {
-      return current.filter(isOtherNotice)
-    }
-
-    setToasts(dropNamedToast)
-  }
-
-  function scheduleLeave(toastId: string) {
-    const toastStayMilliseconds = 4000
-
-    function leaveToast() {
-      dismiss(toastId)
-    }
-
-    const pendingLeave = startLeaveTimer(toastStayMilliseconds, leaveToast)
-
-    leaveTimers.current.set(toastId, pendingLeave)
-  }
-
-  function pauseLeave(toastId: string) {
-    leaveTimers.current.get(toastId)?.pause()
-  }
-
-  function resumeLeave(toastId: string) {
-    leaveTimers.current.get(toastId)?.resume()
-  }
-
-  function publish(call: ToastCall) {
-    const id = createToastId()
-    const description = readDescription(call)
-    const variant = readVariant(call)
-
-    const notice: ToastNotice = {
-      id,
-      title: call.title,
-      description,
-      variant,
-    }
-
-    function placeNotice(current: readonly ToastNotice[]) {
-      return current.concat(notice)
-    }
-
-    setToasts(placeNotice)
-    scheduleLeave(id)
-
-    return id
-  }
-
-  useEffect(function publishLatestToast() {
-    publishRef.current = publish
+  const ownToasts = shownToasts.filter(function isOwn(shownToast) {
+    return shownToast.toasterId == toasterId
   })
 
-  const shelf: ToastShelf = {
-    toasts,
-    toast: publish,
-    dismiss,
+  const insetLook = {
+    paddingTop: theme.dialogGap + topInset,
+    paddingBottom: theme.dialogGap + bottomInset,
   }
 
-  const times: ToastTimes = { pause: pauseLeave, resume: resumeLeave }
-
   return (
-    <sharedToastShelf.Provider value={shelf}>
-      <sharedToastTimes.Provider value={times}>
-        <View
-          // The host is the anchor for the bottom stack, so layout must keep it.
-          collapsable={false}
-          pointerEvents="box-none"
-          style={[looks.host, style]}
-        >
-          {children}
-        </View>
-      </sharedToastTimes.Provider>
-    </sharedToastShelf.Provider>
+    <Entrance
+      pointerEvents="box-none"
+      preset={entrance}
+      style={[looks.viewport, pickPlaceLook(position, looks), insetLook, style]}
+    >
+      <sharedEdge.Provider value={readEdge(position)}>
+        {ownToasts.map(function showToastCard(shownToast) {
+          return (
+            <ToastCard
+              closeLabel={closeLabel}
+              key={shownToast.id}
+              shownToast={shownToast}
+              showCloseButton={showCloseButton}
+              usualDuration={duration}
+            />
+          )
+        })}
+      </sharedEdge.Provider>
+    </Entrance>
   )
 }
 
-export function ToastViewport({ children, style }: ToastViewportProps) {
+// What toast() has called for, for an app that draws its toasts itself.
+export function useToast() {
+  const shownToasts = useShownToasts()
+
+  const toasts = shownToasts.filter(function isStaying(shownToast) {
+    return shownToast.isLeaving == false
+  })
+
+  return { toasts, toast, dismiss: toast.dismiss }
+}
+
+function useShownToasts() {
+  return useSyncExternalStore(
+    toastShelf.subscribe,
+    toastShelf.readToasts,
+    readNoToasts,
+  )
+}
+
+function ToastCard({
+  shownToast,
+  usualDuration,
+  showCloseButton,
+  closeLabel,
+}: ToastCardProps) {
   const looks = useLooks(describeLooks)
-  const viewportLook = [looks.viewport, style]
+  const { id, title, variant, description, picture, actionLabel } = shownToast
+
+  const duration = pickStayMilliseconds({
+    variant,
+    duration: shownToast.duration,
+    usualDuration,
+  })
+
+  // An iPhone says nothing by itself when an alert appears.
+  useEffect(
+    function sayToastOnIphone() {
+      if (Platform.OS == 'ios') {
+        AccessibilityInfo.announceForAccessibility(
+          `${title}. ${description ?? ''}`,
+        )
+      }
+    },
+    [description, title],
+  )
+
+  function removeToast() {
+    toastShelf.removeToast(id)
+  }
+
+  function dismissToast() {
+    toast.dismiss(id)
+  }
+
+  // Dismissed first, so an action can show the same toast again.
+  function runAction() {
+    toast.dismiss(id)
+    shownToast.onActionPress?.()
+  }
+
+  const words = (
+    <>
+      <ToastTitle>{title}</ToastTitle>
+      <ToastDescription>{description}</ToastDescription>
+    </>
+  )
 
   return (
-    <View pointerEvents="box-none" style={viewportLook}>
-      {children}
+    <ToastPlate
+      duration={duration}
+      isLeaving={shownToast.isLeaving}
+      progressLabel={shownToast.progressLabel}
+      progressPortion={shownToast.progressPortion}
+      round={shownToast.round}
+      variant={variant}
+      onClose={removeToast}
+    >
+      <View style={looks.row}>
+        {picture != null && <View style={looks.beside}>{picture}</View>}
+
+        {picture == null && variant != 'default' && (
+          <View style={looks.beside}>
+            <ToastIcon />
+          </View>
+        )}
+
+        <View style={looks.wordsAndAction}>
+          {showCloseButton && <View style={looks.words}>{words}</View>}
+
+          {showCloseButton == false && (
+            <Pressable
+              accessibilityRole="button"
+              style={looks.words}
+              onPress={dismissToast}
+            >
+              {words}
+            </Pressable>
+          )}
+
+          {actionLabel != null && (
+            <ToastAction onPress={runAction}>{actionLabel}</ToastAction>
+          )}
+        </View>
+
+        {showCloseButton && (
+          <ToastClose label={closeLabel} style={looks.closeInRow} />
+        )}
+      </View>
+    </ToastPlate>
+  )
+}
+
+// A place on the screen for toasts that an app draws itself.
+export function ToastViewport({
+  children,
+  position = 'bottom-center',
+  topInset = 0,
+  bottomInset = 0,
+  style,
+}: ToastViewportProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+
+  const insetLook = {
+    paddingTop: theme.dialogGap + topInset,
+    paddingBottom: theme.dialogGap + bottomInset,
+  }
+
+  return (
+    <View
+      pointerEvents="box-none"
+      style={[looks.viewport, pickPlaceLook(position, looks), insetLook, style]}
+    >
+      <sharedEdge.Provider value={readEdge(position)}>
+        {children}
+      </sharedEdge.Provider>
     </View>
   )
 }
 
-function ToastProgressLabel({ label }: ToastProgressLabelProps) {
+export function Toast({ onClose, style, ...plate }: ToastProps) {
   const looks = useLooks(describeLooks)
-  const isLabelMissing = label == null
 
-  if (isLabelMissing) {
-    return null
+  if (onClose == null) {
+    return <ToastPlate {...plate} isLeaving={false} round={0} style={style} />
   }
-
-  return <Text style={looks.description}>{label}</Text>
-}
-
-function ToastProgressTrack({ label, portion }: ToastProgressTrackProps) {
-  const looks = useLooks(describeLooks)
-  const isPortionMissing = portion == null
-
-  if (isPortionMissing) {
-    return null
-  }
-
-  const fullPortion = 1
-  const emptyPortion = fullPortion - portion
-  const fillLook = [looks.progressFill, { flexGrow: portion }]
-  const restLook = [looks.progressRest, { flexGrow: emptyPortion }]
 
   return (
-    <View style={looks.progressBlock}>
-      <View accessibilityRole="progressbar" style={looks.progressTrack}>
-        <View style={fillLook} />
-        <View style={restLook} />
+    <ToastPlate
+      {...plate}
+      isLeaving={false}
+      round={0}
+      style={[looks.roomForClose, style]}
+      onClose={onClose}
+    />
+  )
+}
+
+function ToastPlate({
+  children,
+  variant = 'default',
+  duration = null,
+  progressPortion = null,
+  progressLabel = null,
+  onClose,
+  round,
+  isLeaving,
+  style,
+}: ToastPlateProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const timeScale = useTimeScale()
+  const edge = useContext(sharedEdge)
+
+  const [opacity] = useState(createHiddenAmount)
+  const [presence] = useState(createHiddenAmount)
+  const [room] = useState(createFullAmount)
+  const [plateHeight, setPlateHeight] = useState(0)
+  // A toast that changes starts a new round, so it takes its room again.
+  const [foldingRound, setFoldingRound] = useState<number | null>(null)
+  const isFolding = foldingRound == round
+  const leaveTimerRef = useRef<LeaveTimer | null>(null)
+  const onCloseRef = useRef(onClose)
+
+  const canBeDismissed = onClose != null
+  const moveMilliseconds = MOVE_MILLISECONDS * timeScale
+
+  function pickSwipeAnswer() {
+    if (canBeDismissed) {
+      return foldRoom
+    }
+
+    return null
+  }
+
+  const { isHeld, moves, plateHandlers, pointerEvents } = useSwipeAway({
+    edge,
+    opacity,
+    onSwipeAway: pickSwipeAnswer(),
+  })
+
+  useEffect(function rememberLatestDismiss() {
+    onCloseRef.current = onClose
+  })
+
+  function moveTo(amount: number) {
+    return Animated.parallel([
+      Animated.timing(opacity, {
+        toValue: amount,
+        duration: moveMilliseconds,
+        useNativeDriver: canUseNativeDriver(),
+      }),
+      Animated.timing(presence, {
+        toValue: amount,
+        duration: moveMilliseconds,
+        useNativeDriver: canUseNativeDriver(),
+      }),
+    ])
+  }
+
+  function foldRoom() {
+    setFoldingRound(round)
+  }
+
+  function leave() {
+    moveTo(0).start(function foldAfterMove({ finished }) {
+      if (finished) {
+        foldRoom()
+      }
+    })
+  }
+
+  function enter() {
+    room.stopAnimation()
+    room.setValue(1)
+    moveTo(1).start()
+  }
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a changed toast that was leaving comes back
+  useEffect(
+    function moveInOrOut() {
+      if (isLeaving) {
+        leave()
+        return
+      }
+
+      enter()
+    },
+    [isLeaving, round],
+  )
+
+  // The toasts beside it close the gap softly instead of jumping.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the room folds once each time the toast leaves
+  useEffect(
+    function closeTheGap() {
+      if (isFolding == false) {
+        return
+      }
+
+      Animated.timing(room, {
+        toValue: 0,
+        duration: moveMilliseconds,
+        useNativeDriver: false,
+      }).start(function tellIsGone({ finished }) {
+        if (finished) {
+          onCloseRef.current?.()
+        }
+      })
+    },
+    [isFolding],
+  )
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a changed toast gets its whole time again
+  useEffect(
+    function leaveAfterDuration() {
+      if (duration == null || canBeDismissed == false || isLeaving) {
+        return
+      }
+
+      const leaveTimer = startLeaveTimer(duration, leave)
+
+      leaveTimerRef.current = leaveTimer
+
+      if (isHeld) {
+        leaveTimer.pause()
+      }
+
+      return leaveTimer.stop
+    },
+    [canBeDismissed, duration, isLeaving, round],
+  )
+
+  useEffect(
+    function waitWhileHeld() {
+      if (isHeld) {
+        leaveTimerRef.current?.pause()
+        return
+      }
+
+      leaveTimerRef.current?.resume()
+    },
+    [isHeld],
+  )
+
+  function measurePlate(event: LayoutChangeEvent) {
+    setPlateHeight(event.nativeEvent.layout.height)
+  }
+
+  function pickDismiss() {
+    if (canBeDismissed) {
+      return leave
+    }
+
+    return null
+  }
+
+  const slide = presence.interpolate({
+    inputRange: [0, 1],
+    outputRange: [pickSlideStart(edge), 0],
+  })
+
+  const foldingLook = {
+    height: room.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, plateHeight],
+    }),
+    marginTop: room.interpolate({
+      inputRange: [0, 1],
+      outputRange: [-theme.actionGap, 0],
+    }),
+  }
+
+  const movingLook = {
+    opacity,
+    transform: [...moves, { translateY: slide }],
+  }
+
+  return (
+    <sharedToast.Provider value={{ variant, dismiss: pickDismiss() }}>
+      <Animated.View
+        pointerEvents="box-none"
+        style={[looks.room, isFolding && foldingLook]}
+      >
+        <Animated.View
+          {...plateHandlers}
+          accessibilityLiveRegion="polite"
+          accessibilityRole="alert"
+          pointerEvents={pointerEvents}
+          style={[
+            looks.plate,
+            variant == 'destructive' && looks.destructivePlate,
+            canBeDismissed && swipePlateLook,
+            style,
+            movingLook,
+          ]}
+          onLayout={measurePlate}
+        >
+          {children}
+
+          {progressPortion != null && (
+            <ToastProgress label={progressLabel} portion={progressPortion} />
+          )}
+        </Animated.View>
+      </Animated.View>
+    </sharedToast.Provider>
+  )
+}
+
+function ToastProgress({ label, portion }: ToastProgressProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View style={looks.progress}>
+      <View
+        accessibilityRole="progressbar"
+        aria-valuemax={100}
+        aria-valuemin={0}
+        aria-valuenow={Math.round(portion * 100)}
+        style={looks.progressTrack}
+      >
+        <View style={[looks.progressFill, { flexGrow: portion }]} />
+        <View style={[looks.progressRest, { flexGrow: 1 - portion }]} />
       </View>
 
-      <ToastProgressLabel label={label} />
+      <ToastDescription>{label}</ToastDescription>
     </View>
   )
 }
@@ -320,294 +584,195 @@ function ToastProgressTrack({ label, portion }: ToastProgressTrackProps) {
 export function ToastIcon() {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const share = useToastPart()
-  const icon = pickToastIcon(share.variant, theme)
-
-  return <View style={looks.iconSlot}>{icon}</View>
-}
-
-export function Toast({
-  children,
-  style,
-  toastId,
-  variant = 'default',
-  progressPortion = null,
-  progressLabel = null,
-  onSwipeAway,
-}: ToastProps) {
-  const looks = useLooks(describeLooks)
-  const shelf = useContext(sharedToastShelf)
-  const times = useContext(sharedToastTimes)
-  const isMotionReduced = useReducedMotion()
-  const [opacity] = useState(createHiddenOpacity)
-  const [slide] = useState(createEntranceSlide)
-  const isOnShelf = toastId != null && shelf != null
-  const canBeSwiped = isOnShelf || onSwipeAway != null
-
-  function handleSwipeAway() {
-    if (isOnShelf) {
-      shelf.dismiss(toastId)
-    }
-
-    onSwipeAway?.()
-  }
-
-  function pickSwipeAnswer() {
-    if (canBeSwiped) {
-      return handleSwipeAway
-    }
-
-    return null
-  }
-
-  const { isHeld, moves, plateHandlers, pointerEvents } = useSwipeAway({
-    edge: 'bottom',
-    opacity,
-    onSwipeAway: pickSwipeAnswer(),
-  })
-
-  useEffect(
-    function fadeCardIn() {
-      playEntrance(opacity, slide, isMotionReduced)
-    },
-    [isMotionReduced, opacity, slide],
-  )
-
-  useEffect(
-    function waitWhileHeld() {
-      if (toastId == null || times == null) {
-        return
-      }
-
-      if (isHeld) {
-        times.pause(toastId)
-        return
-      }
-
-      times.resume(toastId)
-    },
-    [isHeld, times, toastId],
-  )
-
-  const plateLook = [looks.plate, canBeSwiped && swipePlateLook, style]
-  const entranceLook = {
-    opacity,
-    transform: [...moves, { translateY: slide }],
-  }
-
-  const share: ToastShare = {
-    toastId: toastId ?? null,
-    variant,
-  }
+  const { variant } = useToastPart()
 
   return (
-    <sharedToast.Provider value={share}>
-      <Animated.View
-        {...plateHandlers}
-        accessibilityRole="alert"
-        pointerEvents={pointerEvents}
-        style={[plateLook, entranceLook]}
-      >
-        {children}
-        <ToastProgressTrack label={progressLabel} portion={progressPortion} />
-      </Animated.View>
-    </sharedToast.Provider>
+    <View aria-hidden style={looks.iconSlot}>
+      {pickToastIcon(variant, theme)}
+    </View>
   )
 }
 
-export function ToastTitle({ children, style }: ToastTextProps) {
+export function ToastTitle({ children, style }: ToastWordsProps) {
   const looks = useLooks(describeLooks)
-  const share = useToastPart()
-  const variantTitleLook = pickToastTitleLook(share.variant, looks)
-  const titleLook = [looks.title, variantTitleLook, swipeWordsLook, style]
-
-  return <ToastWords style={titleLook}>{children}</ToastWords>
-}
-
-export function ToastDescription({ children, style }: ToastTextProps) {
-  const looks = useLooks(describeLooks)
-  const isDescriptionMissing = children == null
-
-  if (isDescriptionMissing) {
-    return null
-  }
+  const { variant } = useToastPart()
 
   return (
-    <ToastWords style={[looks.description, swipeWordsLook, style]}>
+    <ToastWords
+      style={[
+        looks.title,
+        pickToastTitleLook(variant, looks),
+        swipeWordsLook,
+        style,
+      ]}
+    >
       {children}
     </ToastWords>
   )
 }
 
-export function ToastClose({ style, onPress, label }: ToastCloseProps) {
+export function ToastDescription({ children, style }: ToastWordsProps) {
+  const looks = useLooks(describeLooks)
+  const { variant } = useToastPart()
+
+  if (children == null) {
+    return null
+  }
+
+  return (
+    <ToastWords
+      style={[
+        looks.description,
+        variant == 'destructive' && looks.wordsOnRed,
+        swipeWordsLook,
+        style,
+      ]}
+    >
+      {children}
+    </ToastWords>
+  )
+}
+
+function ToastWords({ children, style }: ToastWordsProps) {
+  if (typeof children == 'string') {
+    return <Text style={style}>{children}</Text>
+  }
+
+  return children
+}
+
+export function ToastClose({ label = 'Close', style }: ToastCloseProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const share = useToastPart()
-  const shelf = useToast()
-  const closeLook = [looks.closeButton, style]
+  const { dismiss, variant } = useToastPart()
 
-  function handleClosePress() {
-    const toastId = share.toastId
-    const hasToastId = toastId != null
+  if (dismiss == null) {
+    throw new Error('ToastClose needs a Toast with onClose')
+  }
 
-    if (hasToastId) {
-      shelf.dismiss(toastId)
-      return
-    }
+  let crossColor = theme.mutedForeground
 
-    const isPressMissing = onPress == null
-
-    if (isPressMissing) {
-      throw new Error('ToastClose must sit inside a Toast that has an id')
-    }
-
-    onPress()
+  if (variant == 'destructive') {
+    crossColor = theme.destructiveForeground
   }
 
   return (
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      onPress={handleClosePress}
-      style={closeLook}
+      hitSlop={(TOUCH_SIDE - theme.controlHeightSmall) / 2}
+      style={[looks.closeButton, style]}
+      onPress={dismiss}
     >
-      <CloseMark color={theme.mutedForeground} />
+      <CloseMark color={crossColor} />
     </Pressable>
   )
 }
 
 export function ToastAction({ children, onPress, style }: ToastActionProps) {
   const looks = useLooks(describeLooks)
+  const theme = useTheme()
 
-  function readActionLook({ pressed }: PressableStateCallbackType) {
-    if (pressed) {
-      return [looks.action, looks.actionPressed, style]
-    }
-
-    return [looks.action, style]
+  function pickActionLook({ pressed }: PressableStateCallbackType) {
+    return [looks.action, pressed && looks.actionPressed, style]
   }
 
   return (
     <Pressable
       accessibilityRole="button"
+      hitSlop={(TOUCH_SIDE - theme.controlHeightSmall) / 2}
+      style={pickActionLook}
       onPress={onPress}
-      style={readActionLook}
     >
       <ToastWords style={looks.actionLabel}>{children}</ToastWords>
     </Pressable>
   )
 }
 
-function ToastCard({ notice }: ToastCardProps) {
-  const looks = useLooks(describeLooks)
-
-  return (
-    <Toast toastId={notice.id} variant={notice.variant}>
-      <View style={looks.withIcon}>
-        <ToastIcon />
-
-        <View style={looks.lines}>
-          <ToastTitle>{notice.title}</ToastTitle>
-          <ToastDescription>{notice.description}</ToastDescription>
-        </View>
-      </View>
-
-      <ToastClose />
-    </Toast>
-  )
-}
-
-function showNotice(notice: ToastNotice) {
-  return <ToastCard key={notice.id} notice={notice} />
-}
-
-export function Toaster({ style, entrance = 'rise' }: ToasterProps) {
-  const looks = useLooks(describeLooks)
-  const shelf = useToast()
-  const isShelfEmpty = shelf.toasts.length == 0
-
-  if (isShelfEmpty) {
-    return null
-  }
-
-  const viewportLook = [looks.viewport, style]
-
-  return (
-    <Entrance pointerEvents="box-none" preset={entrance} style={viewportLook}>
-      {shelf.toasts.map(showNotice)}
-    </Entrance>
-  )
-}
-const TOAST_BORDER_WIDTH = 1
-const progressTrackHeight = 8
+const USUAL_STAY_MILLISECONDS = 4000
+const MOVE_MILLISECONDS = 160
+const SLIDE_DISTANCE = 12
+const TOUCH_SIDE = 44
+const TOAST_MAX_WIDTH = 420
 const TOAST_LINE_HEIGHT = 20
+const SMALLEST_WORDS_WIDTH = 120
+const PROGRESS_HEIGHT = 6
 
 function describeLooks(theme: Theme) {
-  const closeSlotWidth =
-    theme.controlHeightSmall + theme.captionGap + theme.actionGap
-
   const looks = StyleSheet.create({
-    host: {
-      flex: 1,
-      alignSelf: 'stretch',
-      width: '100%',
-      position: 'relative',
-    },
     viewport: {
       position: 'absolute',
+      zIndex: 1,
       start: 0,
       end: 0,
-      bottom: 0,
       gap: theme.actionGap,
       paddingHorizontal: theme.dialogGap,
-      paddingBottom: theme.dialogGap,
+    },
+    atTop: {
+      top: 0,
+    },
+    atBottom: {
+      bottom: 0,
+    },
+    atStart: {
+      alignItems: 'flex-start',
+    },
+    atCenter: {
+      alignItems: 'center',
+    },
+    atEnd: {
+      alignItems: 'flex-end',
+    },
+    room: {
+      width: '100%',
+      maxWidth: TOAST_MAX_WIDTH,
     },
     plate: {
       alignSelf: 'center',
       width: '100%',
-      maxWidth: theme.dialogMaxWidth,
-      position: 'relative',
-      gap: theme.captionGap,
-      paddingStart: theme.buttonPaddingHorizontal,
-      paddingEnd: closeSlotWidth,
+      gap: theme.actionGap,
+      paddingHorizontal: theme.buttonPaddingHorizontal,
       paddingVertical: theme.buttonPaddingSmall,
-      borderWidth: TOAST_BORDER_WIDTH,
+      borderWidth: 1,
       borderRadius: theme.radiusNotice,
-      backgroundColor: theme.card,
+      borderCurve: 'continuous',
       borderColor: theme.border,
+      backgroundColor: theme.card,
+      boxShadow: theme.panelShadow,
     },
-    title: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
-      fontWeight: '600',
-      lineHeight: TOAST_LINE_HEIGHT,
+    destructivePlate: {
+      borderColor: theme.destructive,
+      backgroundColor: theme.destructive,
     },
-    defaultTitle: {
-      color: theme.foreground,
+    roomForClose: {
+      paddingEnd: theme.controlHeightSmall + theme.captionGap + theme.actionGap,
     },
-    grayTitle: {
-      color: theme.mutedForeground,
-    },
-    brandTitle: {
-      color: theme.primaryInk,
-    },
-    destructiveTitle: {
-      color: theme.destructive,
-    },
-    warningTitle: {
-      color: theme.foreground,
-    },
-    successTitle: {
-      color: theme.primaryInk,
-    },
-    withIcon: {
+    // The buttons are taller than one line of words, but they must not make the
+    // toast taller.
+    row: {
       flexDirection: 'row',
       alignItems: 'flex-start',
       gap: theme.actionGap,
+      marginVertical: (TOAST_LINE_HEIGHT - theme.controlHeightSmall) / 2,
     },
-    lines: {
+    // On a narrow screen the action goes below the words instead of squeezing
+    // them.
+    wordsAndAction: {
+      flex: 1,
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'flex-start',
+      columnGap: theme.dialogGap,
+    },
+    words: {
+      flexGrow: 1,
       flexShrink: 1,
+      flexBasis: SMALLEST_WORDS_WIDTH,
       gap: 2,
+      paddingVertical: (theme.controlHeightSmall - TOAST_LINE_HEIGHT) / 2,
+    },
+    beside: {
+      paddingVertical: (theme.controlHeightSmall - TOAST_LINE_HEIGHT) / 2,
     },
     iconSlot: {
       width: TOAST_LINE_HEIGHT,
@@ -615,47 +780,67 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
     },
-    progressBlock: {
-      alignSelf: 'stretch',
-      gap: theme.captionGap,
+    title: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '600',
+      lineHeight: TOAST_LINE_HEIGHT,
     },
-    progressTrack: {
-      alignSelf: 'stretch',
-      flexDirection: 'row',
-      width: '100%',
-      height: progressTrackHeight,
-      overflow: 'hidden',
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+    mutedTitle: {
+      color: theme.mutedForeground,
     },
-    progressFill: {
-      flexBasis: 0,
-      height: progressTrackHeight,
-      backgroundColor: theme.primary,
+    brandTitle: {
+      color: theme.primaryInk,
     },
-    progressRest: {
-      flexBasis: 0,
+    errorTitle: {
+      color: theme.destructive,
+    },
+    wordsOnRed: {
+      color: theme.destructiveForeground,
     },
     description: {
       color: theme.mutedForeground,
       fontSize: theme.labelSize,
       lineHeight: TOAST_LINE_HEIGHT,
     },
+    progress: {
+      gap: theme.captionGap,
+    },
+    progressTrack: {
+      flexDirection: 'row',
+      height: PROGRESS_HEIGHT,
+      overflow: 'hidden',
+      borderRadius: PROGRESS_HEIGHT / 2,
+      backgroundColor: theme.secondary,
+    },
+    progressFill: {
+      flexBasis: 0,
+      backgroundColor: theme.primary,
+    },
+    progressRest: {
+      flexBasis: 0,
+    },
     closeButton: {
       position: 'absolute',
       top: theme.captionGap,
       end: theme.captionGap,
-      minWidth: theme.controlHeightSmall,
-      minHeight: theme.controlHeightSmall,
+      width: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    closeInRow: {
+      position: 'relative',
+      top: 0,
+      end: 0,
+      marginEnd: -theme.actionGap,
     },
     action: {
       alignSelf: 'flex-start',
       justifyContent: 'center',
       minHeight: theme.controlHeightSmall,
       paddingHorizontal: theme.buttonPaddingSmall,
-      borderWidth: TOAST_BORDER_WIDTH,
+      borderWidth: 1,
       borderColor: theme.border,
       borderRadius: theme.radiusMedium,
       backgroundColor: theme.card,
@@ -675,97 +860,90 @@ function describeLooks(theme: Theme) {
 
 type Looks = ReturnType<typeof describeLooks>
 
-function createHiddenOpacity() {
+function createHiddenAmount() {
   return new Animated.Value(0)
 }
 
-function createEntranceSlide() {
-  const entranceSlideDistance = 8
-
-  return new Animated.Value(entranceSlideDistance)
+function createFullAmount() {
+  return new Animated.Value(1)
 }
 
-function playEntrance(
-  opacity: Animated.Value,
-  slide: Animated.Value,
-  isMotionReduced: boolean,
-) {
-  const fade = Animated.timing(opacity, {
-    toValue: 1,
-    duration: ENTRANCE_MILLISECONDS,
-    useNativeDriver: canUseNativeDriver(),
-  })
+// Built pages are drawn before anyone called for a toast.
+const noToasts: readonly ShownToast[] = []
 
-  const rise = Animated.timing(slide, {
-    toValue: 0,
-    duration: pickMotionMilliseconds(isMotionReduced, ENTRANCE_MILLISECONDS),
-    useNativeDriver: canUseNativeDriver(),
-  })
-
-  Animated.parallel([fade, rise]).start()
+function readNoToasts() {
+  return noToasts
 }
 
-function createToastId() {
-  nextToastNumber = nextToastNumber + 1
-
-  return String(nextToastNumber)
+function showNothingYet() {
+  return false
 }
 
-function clearLeaveTimers(pendingLeaves: Map<string, LeaveTimer>) {
-  for (const pendingLeave of pendingLeaves.values()) {
-    pendingLeave.stop()
+function readEdge(position: ToastPosition): ToastEdge {
+  if (position.startsWith('top')) {
+    return 'top'
   }
 
-  pendingLeaves.clear()
+  return 'bottom'
 }
 
-function readDescription(call: ToastCall): string | null {
-  const description = call.description
-  const isDescriptionMissing = description == null
-
-  if (isDescriptionMissing) {
-    return null
+function pickSlideStart(edge: ToastEdge): number {
+  if (edge == 'top') {
+    return -SLIDE_DISTANCE
   }
 
-  return description
+  return SLIDE_DISTANCE
 }
 
-function readVariant(call: ToastCall): ToastVariant {
-  const variant = call.variant
-  const isVariantMissing = variant == null
+function pickPlaceLook(position: ToastPosition, looks: Looks) {
+  switch (position) {
+    case 'top-left':
+      return [looks.atTop, looks.atStart]
 
-  if (isVariantMissing) {
-    return 'default'
+    case 'top-center':
+      return [looks.atTop, looks.atCenter]
+
+    case 'top-right':
+      return [looks.atTop, looks.atEnd]
+
+    case 'bottom-left':
+      return [looks.atBottom, looks.atStart]
+
+    case 'bottom-center':
+      return [looks.atBottom, looks.atCenter]
+
+    case 'bottom-right':
+      return [looks.atBottom, looks.atEnd]
   }
-
-  return variant
 }
 
 function pickToastTitleLook(variant: ToastVariant, looks: Looks) {
   switch (variant) {
     case 'default':
-      return looks.defaultTitle
+    case 'info':
+    case 'warning':
+    case 'loading':
+      return null
 
     case 'gray':
-      return looks.grayTitle
+      return looks.mutedTitle
 
     case 'brand':
+    case 'success':
       return looks.brandTitle
 
+    case 'error':
+      return looks.errorTitle
+
     case 'destructive':
-      return looks.destructiveTitle
-
-    case 'warning':
-      return looks.warningTitle
-
-    case 'success':
-      return looks.successTitle
+      return looks.wordsOnRed
   }
 }
 
 function pickToastIcon(variant: ToastVariant, theme: Theme): ReactNode {
   switch (variant) {
     case 'default':
+    case 'info':
       return <InfoMark color={theme.foreground} />
 
     case 'gray':
@@ -774,65 +952,34 @@ function pickToastIcon(variant: ToastVariant, theme: Theme): ReactNode {
     case 'brand':
       return <InfoMark color={theme.primaryInk} />
 
-    case 'destructive':
-      return <WarningMark color={theme.destructive} />
+    case 'success':
+      return <CheckMark color={theme.primaryInk} />
 
     case 'warning':
       return <WarningMark color={theme.foreground} />
 
-    case 'success':
-      return <CheckMark />
+    case 'error':
+      return <WarningMark color={theme.destructive} />
+
+    case 'destructive':
+      return <WarningMark color={theme.destructiveForeground} />
+
+    case 'loading':
+      return <Spinner entrance="none" />
   }
 }
 
-function publishUnreadyToast(): string {
-  throw new Error('toast must be called inside ToastProvider')
-}
+function useToastPart(): SharedToast {
+  const sharedPart = useContext(sharedToast)
 
-export function useToast(): ToastShelf {
-  const shelf = useContext(sharedToastShelf)
-
-  const isShelfMissing = shelf == null
-
-  if (isShelfMissing) {
-    throw new Error('useToast must sit inside ToastProvider')
-  }
-
-  return shelf
-}
-
-function useToastPart(): ToastShare {
-  const share = useContext(sharedToast)
-
-  const isShareMissing = share == null
-
-  if (isShareMissing) {
+  if (sharedPart == null) {
     throw new Error('Toast parts must sit inside Toast')
   }
 
-  return share
+  return sharedPart
 }
 
-export function toast(call: ToastCall): string {
-  const publishToast = boundToast
-  const isProviderMissing = publishToast == null
-
-  if (isProviderMissing) {
-    throw new Error('toast must be called inside ToastProvider')
-  }
-
-  return publishToast(call)
-}
-
-const ENTRANCE_MILLISECONDS = 200
-
-// toast() runs after mount, so the latest publisher is kept here.
-let boundToast: ((call: ToastCall) => string) | null = null
-
-let nextToastNumber = 0
-
-const sharedToastShelf = createContext<ToastShelf | null>(null)
-const sharedToastTimes = createContext<ToastTimes | null>(null)
-const sharedToast = createContext<ToastShare | null>(null)
+const sharedToast = createContext<SharedToast | null>(null)
+const sharedEdge = createContext<ToastEdge>('bottom')
 
 prepareLooks(describeLooks)

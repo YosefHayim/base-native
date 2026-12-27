@@ -5,7 +5,7 @@ const globals = require('globals')
 
 module.exports = defineConfig([
   globalIgnores([
-    'dist/*',
+    '**/dist/*',
     '.expo/*',
     'ios/*',
     'android/*',

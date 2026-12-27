@@ -1,10 +1,11 @@
+import { Redirect } from 'expo-router'
+
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { SonnerPage } from '@/pages/sonner-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Sonner')
+  return writeControlMetadata('Toast')
 }
 
 export default function SonnerRoute() {
-  return <SonnerPage />
+  return <Redirect href="/components/toast" />
 }
