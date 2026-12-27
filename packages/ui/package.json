@@ -374,7 +374,7 @@
   ],
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "devDependencies": {
     "@types/react": "19.3.4",

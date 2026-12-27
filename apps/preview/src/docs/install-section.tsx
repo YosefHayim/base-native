@@ -66,7 +66,9 @@ export function InstallSection({
           <Text aria-level={3} role="heading" style={looks.stepTitle}>
             {installStep.title}
           </Text>
-          <Text style={looks.stepNote}>{installStep.note}</Text>
+          <Text style={looks.stepNote} testID="install-note">
+            {installStep.note}
+          </Text>
 
           <CodeBox
             sample={writeInstallCommand(installStep.npmCommand, chosenManager)}

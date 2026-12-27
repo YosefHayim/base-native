@@ -2,7 +2,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { SuccessScreenPage } from '@/pages/success-screen-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Success screen')
+  return writeControlMetadata('Success screen', '/components/success-screen')
 }
 
 export default function SuccessScreenRoute() {

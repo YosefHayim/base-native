@@ -2,7 +2,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { InputOTPPage } from '@/pages/input-otp-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Input OTP')
+  return writeControlMetadata('Input OTP', '/components/input-otp')
 }
 
 export default function InputOTPRoute() {

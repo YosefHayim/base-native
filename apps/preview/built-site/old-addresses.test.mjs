@@ -1,17 +1,6 @@
-import { readFile } from 'node:fs/promises'
-import { createServer } from 'node:http'
-import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-const SITE_FOLDER = '/touchmade'
-const builtSite = fileURLToPath(new URL('../dist', import.meta.url))
-
-const contentTypes = {
-  html: 'text/html',
-  js: 'text/javascript',
-  css: 'text/css',
-}
+import { openBuiltSite } from './open-built-site.mjs'
 
 const movedPages = [
   { oldName: 'sonner', newName: 'toast', title: 'Toast' },
@@ -19,61 +8,25 @@ const movedPages = [
   { oldName: 'drawer', newName: 'sheet', title: 'Sheet' },
 ]
 
-let server
-let browser
+let site
 
-// GitHub Pages also finds /components/sheet in components/sheet.html.
-function nameBuiltFile(address) {
-  const path = address.replace(SITE_FOLDER, '')
-  const lastPart = path.split('/').at(-1)
-
-  if (lastPart.includes('.')) {
-    return path
-  }
-
-  return `${path}.html`
+async function openSite() {
+  site = await openBuiltSite()
 }
 
-async function sendBuiltFile(request, response) {
-  const address = new URL(request.url, 'http://localhost').pathname
-  const fileName = nameBuiltFile(address)
-  const fileEnding = fileName.split('.').at(-1)
-
-  try {
-    const file = await readFile(`${builtSite}${fileName}`)
-
-    response.setHeader('Content-Type', contentTypes[fileEnding] ?? '')
-    response.end(file)
-  } catch {
-    response.writeHead(404)
-    response.end()
-  }
-}
-
-async function openBuiltSite() {
-  server = createServer(sendBuiltFile)
-
-  await new Promise(function waitUntilOpen(resolve) {
-    server.listen(0, '127.0.0.1', resolve)
-  })
-
-  browser = await chromium.launch()
-}
-
-async function closeBuiltSite() {
-  await browser.close()
-  server.close()
+async function closeSite() {
+  await site.close()
 }
 
 function describeOldAddresses() {
-  beforeAll(openBuiltSite)
-  afterAll(closeBuiltSite)
+  beforeAll(openSite)
+  afterAll(closeSite)
 
   test.each(movedPages)(
     '$oldName opens the page of $newName',
     async function opensTheNewPage({ oldName, newName, title }) {
-      const page = await browser.newPage()
-      const pages = `http://127.0.0.1:${server.address().port}${SITE_FOLDER}/components`
+      const page = await site.browser.newPage()
+      const pages = `${site.address}/components`
 
       await page.goto(`${pages}/${oldName}`)
       await page.waitForURL(`${pages}/${newName}`)
@@ -87,12 +40,11 @@ function describeOldAddresses() {
   )
 
   test('a sent link to the Theme page opens Design with its settings', async function keepsSettings() {
-    const page = await browser.newPage()
-    const site = `http://127.0.0.1:${server.address().port}${SITE_FOLDER}`
+    const page = await site.browser.newPage()
     const settings = '?brand=b4532a&corners=round'
 
-    await page.goto(`${site}/theme${settings}`)
-    await page.waitForURL(`${site}/design${settings}`)
+    await page.goto(`${site.address}/theme${settings}`)
+    await page.waitForURL(`${site.address}/design${settings}`)
 
     const chosenCorners = page.getByRole('button', {
       name: 'Round',

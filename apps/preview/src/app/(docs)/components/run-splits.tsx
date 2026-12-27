@@ -2,7 +2,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { RunSplitsPage } from '@/pages/run-splits-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Run splits')
+  return writeControlMetadata('Run splits', '/components/run-splits')
 }
 
 export default function RunSplitsRoute() {
