@@ -12,6 +12,7 @@ import {
   readPageWords,
   writePageTitle,
 } from './calendar-words'
+import { useLocale } from './locale'
 import {
   ChevronDownMark,
   ChevronLeftMark,
@@ -30,6 +31,7 @@ interface CalendarCaptionProps {
   labels: CalendarLabels
   captionLayout: CalendarCaptionLayout
   buttonVariant: CalendarButtonVariant
+  isMonthKnown: boolean
   titleRef: Ref<ComponentRef<typeof View>>
   onTitlePress: () => void
   onTurn: (step: PageStep) => void
@@ -58,6 +60,7 @@ export function CalendarCaption({
   labels,
   captionLayout,
   buttonVariant,
+  isMonthKnown,
   titleRef,
   onTitlePress,
   onTurn,
@@ -76,13 +79,15 @@ export function CalendarCaption({
         variant={buttonVariant}
         onTurn={onTurn}
       />
-      <CalendarTitle
-        captionLayout={captionLayout}
-        hint={words.titleHint}
-        page={page}
-        titleRef={titleRef}
-        onPress={onTitlePress}
-      />
+      {isMonthKnown && (
+        <CalendarTitle
+          captionLayout={captionLayout}
+          hint={words.titleHint}
+          page={page}
+          titleRef={titleRef}
+          onPress={onTitlePress}
+        />
+      )}
       <TurnButton
         isDisabled={canGoOn == false}
         label={words.nextLabel}
@@ -104,7 +109,8 @@ function CalendarTitle({
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const [isHovered, setIsHovered] = useState(false)
-  const title = writePageTitle(page)
+  const locale = useLocale()
+  const title = writePageTitle(page, locale)
   const isDropdown = captionLayout == 'dropdown'
 
   function markHovered() {

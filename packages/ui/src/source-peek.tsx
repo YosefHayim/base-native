@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   Dimensions,
+  type GestureResponderEvent,
   Linking,
   Platform,
   Pressable,
@@ -9,13 +10,17 @@ import {
   StyleSheet,
   Text,
   type TextStyle,
-  useWindowDimensions,
   View,
 } from 'react-native'
 
 import { followPageMoves } from './feature-tour-page'
 import { type PeekSource, SourcePeekCard } from './source-peek-card'
-import { isOnScreen, type PeekPlace } from './source-peek-rules'
+import {
+  isOnScreen,
+  type PeekPlace,
+  type ScreenSize,
+} from './source-peek-rules'
+import { readStatusBarHeight, useModalSize } from './status-bar-height'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -52,7 +57,7 @@ export function SourcePeek({
   style,
 }: SourcePeekProps) {
   const looks = useLooks(describeLooks)
-  const screen = useWindowDimensions()
+  const screen = useModalSize()
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -61,6 +66,7 @@ export function SourcePeek({
 
   const [chipPlace, setChipPlace] = useState<PeekPlace | null>(null)
   const chip = useRef<PressableInstance | null>(null)
+  const pressedPlace = useRef<PeekPlace | null>(null)
   const hoverTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const [isOnlyHovered, setIsOnlyHovered] = useState(false)
 
@@ -85,6 +91,10 @@ export function SourcePeek({
     changeOpen(false)
   })
 
+  const keepPressedPlace = useEffectEvent(function keepPressedPlace() {
+    setChipPlace(pressedPlace.current ?? pickMiddle(screen))
+  })
+
   useEffect(
     function followChip() {
       if (isOpen == false) {
@@ -93,7 +103,15 @@ export function SourcePeek({
 
       function measureChip() {
         chip.current?.measureInWindow(
-          function keepPlace(left, top, width, height) {
+          function keepPlace(left, measuredTop, width, height) {
+            // Android can't measure a chip that stands inside a sentence.
+            if (width == 0) {
+              keepPressedPlace()
+              return
+            }
+
+            const top = measuredTop + readStatusBarHeight()
+
             keepChipPlace({ left, top, width, height })
           },
         )
@@ -104,10 +122,15 @@ export function SourcePeek({
         measureChip()
       }
 
+      function followTurn() {
+        pressedPlace.current = null
+        measureChip()
+      }
+
       measureChip()
 
       const stopFollowingPage = followPageMoves(followPage)
-      const phoneTurns = Dimensions.addEventListener('change', measureChip)
+      const phoneTurns = Dimensions.addEventListener('change', followTurn)
 
       return function stopFollowing() {
         stopFollowingPage()
@@ -129,13 +152,24 @@ export function SourcePeek({
     changeOpen(false)
   }
 
+  // The page can scroll before the app opens the card again.
   function forgetCard() {
+    pressedPlace.current = null
     setChipPlace(null)
   }
 
   // A press on a card that the mouse only visits keeps it open. The next press
   // closes it.
-  function handlePress() {
+  function handlePress({ nativeEvent }: GestureResponderEvent) {
+    // A press doesn't tell whether the page starts above or below the status
+    // bar. So the place is high enough for both, and the card never covers it.
+    pressedPlace.current = {
+      left: nativeEvent.pageX - CHIP_HEIGHT / 2,
+      top: nativeEvent.pageY - CHIP_HEIGHT / 2,
+      width: CHIP_HEIGHT,
+      height: CHIP_HEIGHT + readStatusBarHeight(),
+    }
+
     if (isPinned) {
       close()
       return
@@ -283,6 +317,10 @@ function describeLooks(theme: Theme) {
   })
 
   return looks
+}
+
+function pickMiddle(screen: ScreenSize): PeekPlace {
+  return { left: screen.width / 2, top: screen.height / 2, width: 0, height: 0 }
 }
 
 function pickIphoneRole() {

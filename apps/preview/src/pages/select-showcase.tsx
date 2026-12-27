@@ -41,7 +41,7 @@ export function SelectShowcase() {
           value={category}
           onValueChange={handleCategoryChange}
         >
-          <SelectTrigger style={looks.trigger}>
+          <SelectTrigger label={copy.showcaseCategory} style={looks.trigger}>
             <SelectValue placeholder={copy.showcasePlaceholder} />
           </SelectTrigger>
 

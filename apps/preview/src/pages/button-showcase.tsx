@@ -1,16 +1,41 @@
-import { Button } from 'base-native/button'
+import { Button, type ButtonStatus } from 'base-native/button'
 import { theme } from 'base-native/theme'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
+import buttonCopy from '@/copy/button.json'
 import copy from '@/copy/showcases.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
 export function ButtonShowcase() {
   const [isDeleted, setIsDeleted] = useState(false)
+  const [status, setStatus] = useState<ButtonStatus>('idle')
+
+  useEffect(
+    function deleteStepByStep() {
+      if (status == 'idle') {
+        return
+      }
+
+      const nextStepTimer = setTimeout(function goOn() {
+        if (status == 'loading') {
+          setStatus('done')
+          return
+        }
+
+        setIsDeleted(true)
+        setStatus('idle')
+      }, STEP_MILLISECONDS)
+
+      return function stopWaiting() {
+        clearTimeout(nextStepTimer)
+      }
+    },
+    [status],
+  )
 
   function handleDelete() {
-    setIsDeleted(true)
+    setStatus('loading')
   }
 
   function handleRestore() {
@@ -45,13 +70,17 @@ export function ButtonShowcase() {
       <View style={looks.buttons}>
         <Button
           entrance="none"
+          doneLabel={buttonCopy.showcaseDeleted}
           label={copy.albumDelete}
+          loadingLabel={buttonCopy.showcaseDeleting}
           size="lg"
+          status={status}
           variant="destructive"
           onPress={handleDelete}
         />
         <Button
           entrance="none"
+          disabled={status != 'idle'}
           label={copy.albumKeep}
           size="lg"
           variant="secondary"
@@ -60,6 +89,8 @@ export function ButtonShowcase() {
     </ShowcaseSheet>
   )
 }
+
+const STEP_MILLISECONDS = 1400
 
 const looks = StyleSheet.create({
   words: {

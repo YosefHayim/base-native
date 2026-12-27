@@ -1,5 +1,12 @@
-import { type ReactNode, useEffect, useState } from 'react'
 import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from 'react'
+import {
+  type AccessibilityRole,
   Animated,
   Platform,
   Pressable,
@@ -30,17 +37,31 @@ interface ToggleLabelProps {
   children: ReactNode
 }
 
-interface ToggleProps {
+// Words name a toggle. An icon can't, so it needs a name for screen readers.
+export type ToggleFace =
+  { children: string; label?: string } | { children: ReactNode; label: string }
+
+interface ToggleSettings {
   pressed?: boolean
   defaultPressed?: boolean
   onPressedChange?: (pressed: boolean) => void
   variant?: ToggleVariant
   size?: ToggleSize
   disabled?: boolean
-  children: ReactNode
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
+
+type ToggleProps = ToggleSettings & ToggleFace
+
+interface SharedToggleFill {
+  isTravelling: boolean
+  onPressIn: () => void
+  onPressOut: () => void
+}
+
+// A group lends its toggles one fill. While it travels, theirs are hidden.
+export const sharedToggleFill = createContext<SharedToggleFill | null>(null)
 
 function ToggleLabel({ children }: ToggleLabelProps) {
   const looks = useLooks(describeLooks)
@@ -61,10 +82,13 @@ export function Toggle({
   size = 'md',
   disabled = false,
   children,
+  label,
   style,
   entrance = 'rise',
 }: ToggleProps) {
   const looks = useLooks(describeLooks)
+  const sharedFill = useContext(sharedToggleFill)
+  const isFillShown = sharedFill == null || sharedFill.isTravelling == false
   const [storedPressed, setStoredPressed] = useState(defaultPressed)
   const pressedOrNull = pressed ?? null
   const shownPressed = pickTogglePressed(pressedOrNull, storedPressed)
@@ -135,16 +159,22 @@ export function Toggle({
   return (
     <Entrance preset={entrance} style={entranceSize}>
       <Pressable
-        accessibilityRole="togglebutton"
+        accessibilityLabel={label}
+        accessibilityRole={pickToggleRole()}
         accessibilityState={{ disabled, selected: shownPressed }}
+        aria-pressed={shownPressed}
         disabled={disabled}
         onPress={handlePress}
+        onPressIn={sharedFill?.onPressIn}
+        onPressOut={sharedFill?.onPressOut}
         style={pickChosenStyle}
       >
-        <Animated.View
-          pointerEvents="none"
-          style={[looks.fill, { opacity: fill }]}
-        />
+        {isFillShown && (
+          <Animated.View
+            pointerEvents="none"
+            style={[looks.fill, { opacity: fill }]}
+          />
+        )}
         <ToggleLabel>{children}</ToggleLabel>
       </Pressable>
     </Entrance>
@@ -152,6 +182,15 @@ export function Toggle({
 }
 
 const OUTLINE_BORDER_WIDTH = 1
+
+// Browsers don't know a toggle button. There it is a button that is pressed.
+function pickToggleRole(): AccessibilityRole {
+  if (Platform.OS == 'web') {
+    return 'button'
+  }
+
+  return 'togglebutton'
+}
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({

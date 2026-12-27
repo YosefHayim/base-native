@@ -1,0 +1,197 @@
+import type { ReactNode } from 'react'
+import {
+  Animated,
+  Pressable,
+  ScrollView,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Icon, type IconName } from './icon'
+import type { ScreenInsets } from './screen-frame'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import type { ReadingPlace } from './use-reading-place'
+import { useRightToLeft } from './use-right-to-left'
+
+interface ScreenReadingFrameProps {
+  place: ReadingPlace
+  children: ReactNode
+  // Stands in the middle of the bar and says where someone is.
+  whereAmI?: ReactNode
+  // Stands at the end of the bar.
+  action?: ReactNode
+  // Lies over the text, right under the bar.
+  panel?: ReactNode
+  footer?: ReactNode
+  backLabel: string
+  onBack?: (() => void) | undefined
+  insets: ScreenInsets
+  style?: StyleProp<ViewStyle>
+}
+
+// The screen around a long text. The line under the bar fills while someone reads.
+export function ScreenReadingFrame({
+  place,
+  children,
+  whereAmI,
+  action,
+  panel,
+  footer,
+  backLabel,
+  onBack,
+  insets,
+  style,
+}: ScreenReadingFrameProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isRightToLeft = useRightToLeft()
+  let backArrow: IconName = 'chevron-left'
+
+  if (isRightToLeft) {
+    backArrow = 'chevron-right'
+  }
+
+  const { scroller, page, readShare, measureParts, followScroll } = place
+
+  const readWidth = readShare.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0%', '100%'],
+  })
+
+  let bottomRoom = insets.bottom
+
+  if (footer != null) {
+    bottomRoom = 0
+  }
+
+  return (
+    <View style={[looks.screen, { paddingTop: insets.top }, style]}>
+      <View style={looks.bar}>
+        <View style={looks.barSide}>
+          {onBack != null && (
+            <Pressable
+              accessibilityLabel={backLabel}
+              accessibilityRole="button"
+              style={looks.back}
+              onPress={onBack}
+            >
+              <Icon
+                color={theme.foreground}
+                height={24}
+                name={backArrow}
+                width={24}
+              />
+            </Pressable>
+          )}
+        </View>
+
+        <View style={looks.barMiddle}>{whereAmI}</View>
+        <View style={[looks.barSide, looks.barEnd]}>{action}</View>
+      </View>
+
+      <View style={looks.track}>
+        <Animated.View style={[looks.read, { width: readWidth }]} />
+      </View>
+
+      <View style={looks.room}>
+        <ScrollView
+          contentContainerStyle={{ paddingBottom: bottomRoom }}
+          ref={scroller}
+          scrollEventThrottle={16}
+          onContentSizeChange={measureParts}
+          onScroll={followScroll}
+        >
+          <View ref={page} style={looks.page}>
+            {children}
+          </View>
+        </ScrollView>
+
+        {panel}
+      </View>
+
+      {footer != null && (
+        <View
+          style={[looks.footer, { paddingBottom: insets.bottom + FOOTER_GAP }]}
+        >
+          <View style={looks.footerInside}>{footer}</View>
+        </View>
+      )}
+    </View>
+  )
+}
+
+const TOUCH_SIDE = 44
+const FOOTER_GAP = 16
+const WIDEST_TEXT = 560
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    screen: {
+      flex: 1,
+      backgroundColor: theme.background,
+    },
+    bar: {
+      height: 52,
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 12,
+    },
+    barSide: {
+      minWidth: TOUCH_SIDE,
+      flexDirection: 'row',
+    },
+    barEnd: {
+      justifyContent: 'flex-end',
+    },
+    barMiddle: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 8,
+    },
+    back: {
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    track: {
+      height: 2,
+      backgroundColor: theme.accent,
+    },
+    read: {
+      height: 2,
+      backgroundColor: theme.primaryInk,
+    },
+    room: {
+      flex: 1,
+    },
+    page: {
+      width: '100%',
+      maxWidth: WIDEST_TEXT,
+      alignSelf: 'center',
+      paddingTop: 24,
+      paddingBottom: 32,
+      paddingHorizontal: 24,
+    },
+    footer: {
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderColor: theme.border,
+      paddingTop: 12,
+      paddingHorizontal: 24,
+    },
+    footerInside: {
+      width: '100%',
+      maxWidth: 440,
+      alignSelf: 'center',
+      gap: 10,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

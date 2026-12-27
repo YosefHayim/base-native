@@ -1,0 +1,105 @@
+{
+  "title": "Feedback screen",
+  "description": "How is it going? One face to move and a few words, straight to the people who make the app. For a star rating, use the store's own prompt instead.",
+  "hint": "Move the face: the question under it follows, and everything else stays the same.",
+  "message": "The shopping list forgets what I bought",
+  "problem": "That’s too long for one message",
+  "german": {
+    "title": "Wie läuft es bei Ihnen?",
+    "line": "Ihre Antwort geht direkt an die Menschen, die diese App entwickeln.",
+    "moods": ["Furchtbar", "Nicht gut", "In Ordnung", "Gut", "Großartig"],
+    "askUnhappy": "Was ist schiefgelaufen?",
+    "askSoSo": "Was würde es besser machen?",
+    "askHappy": "Was gefällt Ihnen am besten?",
+    "messageExample": "Ein paar Worte genügen",
+    "send": "An das Entwicklungsteam senden",
+    "reviewInStore": "Eine Bewertung im Store schreiben"
+  },
+  "states": {
+    "opens": "Opens",
+    "opensLine": "Nothing is answered yet",
+    "empty": "Nothing to send",
+    "emptyLine": "A face or a few words, one is enough",
+    "refused": "Refused",
+    "refusedLine": "onSend answered with a problem, the words stay",
+    "sent": "Sent",
+    "sentLine": "onSend answered with nothing"
+  },
+  "installCommand": "npx base-native add feedback-screen",
+  "manualImport": "import { FeedbackScreen } from 'base-native/feedback-screen'",
+  "codeSample": "import { FeedbackScreen } from 'base-native/feedback-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\ninterface Feedback {\n  mood: number | null\n  message: string\n}\n\nexport function FeedbackPage() {\n  const insets = useSafeAreaInsets()\n\n  async function sendToTeam({ mood, message }: Feedback) {\n    await support.sendFeedback({ mood, message })\n  }\n\n  return (\n    <FeedbackScreen\n      insets={insets}\n      onClose={router.back}\n      onDone={router.back}\n      onSend={sendToTeam}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "onSend",
+      "kind": "(feedback: { mood: number | null; message: string }) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "The mood goes from 0 to 100, and is null when nobody moved the face. Return nothing when it arrived, or { message, field }. The field is message. Required."
+    },
+    {
+      "name": "onReviewInStore",
+      "kind": "() => void",
+      "notes": "Shows a quiet link to your page in the store, the same for every mood. To ask for a rating, use expo-store-review: Apple allows no other prompt."
+    },
+    {
+      "name": "defaultMessage",
+      "kind": "string",
+      "notes": "What is known already, such as words from the search in help."
+    },
+    {
+      "name": "maxLength",
+      "kind": "number",
+      "notes": "Default 1000. The most letters a message can have."
+    },
+    {
+      "name": "onDone",
+      "kind": "() => void",
+      "notes": "Shows the button after sending."
+    },
+    {
+      "name": "onClose",
+      "kind": "() => void",
+      "notes": "Shows the cross."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<FeedbackWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "FeedbackWords moods",
+      "kind": "readonly string[]",
+      "notes": "The words over the face, from the worst to the best."
+    },
+    {
+      "name": "FeedbackWords messageTooLong",
+      "kind": "(maxLength: number) => string",
+      "notes": "Gets how many letters fit in."
+    }
+  ],
+  "words": {
+    "title": "Default How is it going?",
+    "line": "Default Your answer goes straight to the people who make this app.",
+    "mood": "The spoken name of the face. Default How it is going.",
+    "askUnhappy": "The question for a sad face. Default What went wrong?",
+    "askSoSo": "The question in the middle. Default What would make it better?",
+    "askHappy": "The question for a happy face. Default What do you like most?",
+    "messageExample": "Default A few words are enough.",
+    "send": "The main button. Default Send to the team.",
+    "reviewInStore": "Default Write a review in the store.",
+    "answerMissing": "Default Move the face or write a few words.",
+    "failed": "When onSend throws. Default It wasn’t sent. Check your connection and try again.",
+    "sentTitle": "Default Thank you, we got it.",
+    "sentLine": "Default Someone on our team reads every message.",
+    "done": "The button after sending. Default Done.",
+    "close": "The spoken name of the cross. Default Close."
+  }
+}

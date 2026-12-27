@@ -30,6 +30,11 @@
   ],
   "api": [
     {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says. Nothing is shown."
+    },
+    {
       "name": "checked",
       "kind": "CheckboxChecked",
       "notes": "Default false."

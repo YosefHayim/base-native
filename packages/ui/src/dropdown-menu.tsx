@@ -20,10 +20,13 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { GrowingPanel } from './growing-panel'
 import { ChevronRightMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { usePanelWindow } from './use-panel-window'
+import { useSelectionMotion } from './use-selection-motion'
 
 type MenuChecked = boolean | 'indeterminate'
 type MenuRowVariant = 'default' | 'destructive'
@@ -85,6 +88,7 @@ interface MenuFlowCardProps {
 interface MenuAnchoredCardProps {
   anchor: MenuAnchor
   children: ReactNode
+  isClosing: boolean
   onDismiss: () => void
   sideOffset: number
   style: StyleProp<ViewStyle> | undefined
@@ -105,6 +109,7 @@ interface DropdownMenuPortalProps {
 
 interface DropdownMenuTriggerProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -242,25 +247,54 @@ function MenuFlowCard({ children, sideOffset, style }: MenuFlowCardProps) {
 function MenuAnchoredCard({
   anchor,
   children,
+  isClosing,
   onDismiss,
   sideOffset,
   style,
 }: MenuAnchoredCardProps) {
   const looks = useLooks(describeLooks)
-  const anchorLook = createAnchorLook(anchor, sideOffset)
+  const selectionMotion = useSelectionMotion()
+
+  const triggerFrame = {
+    left: anchor.pageX,
+    top: anchor.pageY,
+    width: anchor.width,
+    height: anchor.height,
+  }
+
+  // pageX from measureInWindow is the physical left edge.
+  const cardPlace = {
+    left: anchor.pageX,
+    top: anchor.pageY + anchor.height + sideOffset,
+  }
 
   return (
     <Modal animationType="none" onRequestClose={onDismiss} transparent visible>
       <View pointerEvents="box-none" style={looks.dismissFrame}>
         <Pressable onPress={onDismiss} style={looks.dismissFill} />
 
-        <View
-          accessibilityRole="menu"
-          onStartShouldSetResponder={claimMenuCard}
-          style={[looks.card, anchorLook, style]}
-        >
-          {children}
-        </View>
+        {selectionMotion == 'classic' && (
+          <View
+            accessibilityRole="menu"
+            onStartShouldSetResponder={claimMenuCard}
+            style={[looks.card, looks.placedCard, cardPlace, style]}
+          >
+            {children}
+          </View>
+        )}
+
+        {selectionMotion == 'liquid' && (
+          <GrowingPanel
+            accessibilityRole="menu"
+            from={triggerFrame}
+            isClosing={isClosing}
+            onStartShouldSetResponder={claimMenuCard}
+            place={cardPlace}
+            style={[looks.card, style]}
+          >
+            {children}
+          </GrowingPanel>
+        )}
       </View>
     </Modal>
   )
@@ -310,6 +344,7 @@ export function DropdownMenu({
 
 export function DropdownMenuTrigger({
   children,
+  label,
   style,
 }: DropdownMenuTriggerProps) {
   const looks = useLooks(describeLooks)
@@ -351,6 +386,7 @@ export function DropdownMenuTrigger({
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ expanded: menuOpen.isOpen }}
       aria-expanded={menuOpen.isOpen}
@@ -372,13 +408,16 @@ export function DropdownMenuContent({
   const menuOpen = useMenuOpen()
   const anchor = menuOpen.anchor
 
+  const { isShown, isClosing, shrinkWhenClosed } = usePanelWindow(
+    menuOpen.isOpen,
+  )
+
   function handleOutsidePress() {
+    shrinkWhenClosed()
     menuOpen.changeOpen(false)
   }
 
-  const isClosed = menuOpen.isOpen == false
-
-  if (isClosed) {
+  if (isShown == false) {
     return null
   }
 
@@ -395,6 +434,7 @@ export function DropdownMenuContent({
   return (
     <MenuAnchoredCard
       anchor={anchor}
+      isClosing={isClosing}
       onDismiss={handleOutsidePress}
       sideOffset={sideOffset}
       style={style}
@@ -756,6 +796,11 @@ function describeLooks(theme: Theme) {
       ...StyleSheet.absoluteFill,
       backgroundColor: theme.transparent,
     },
+    placedCard: {
+      position: 'absolute',
+      alignSelf: 'flex-start',
+      zIndex: 1,
+    },
     card: {
       flexDirection: 'column',
       minWidth: menuMinWidth,
@@ -1036,19 +1081,6 @@ function createFlowGap(sideOffset: number, looks: Looks): StyleProp<ViewStyle> {
   }
 }
 
-function createAnchorLook(anchor: MenuAnchor, sideOffset: number): ViewStyle {
-  const cardTop = anchor.pageY + anchor.height + sideOffset
-
-  // pageX from measureInWindow is the physical left edge.
-  return {
-    position: 'absolute',
-    top: cardTop,
-    left: anchor.pageX,
-    zIndex: menuCardLayer,
-    alignSelf: 'flex-start',
-  }
-}
-
 function claimMenuCard() {
   return true
 }
@@ -1056,7 +1088,6 @@ function claimMenuCard() {
 export function DropdownMenuPortal({ children }: DropdownMenuPortalProps) {
   return children
 }
-const menuCardLayer = 1
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedMenuOpen = createContext<MenuOpen | null>(null)

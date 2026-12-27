@@ -1,0 +1,129 @@
+{
+  "title": "Flock",
+  "description": "A flock of birds on two wires. It rests, gathers around a voice, turns in the air to think and flies in waves to speak.",
+  "showcaseTitle": "The way home",
+  "showcaseTime": "18:42",
+  "showcaseHint": "Ask about the ferry tonight.",
+  "showcaseStart": "Ask a question",
+  "showcaseAgain": "Ask again",
+  "showcaseListening": "Listening",
+  "showcaseThinking": "Checking the timetable",
+  "showcaseSpeaking": "Answering",
+  "showcaseStop": "Stop",
+  "showcaseQuestion": [
+    { "word": "When", "levels": [0.4, 0.8, 0.6] },
+    { "word": "does", "levels": [0.42, 0.3] },
+    { "word": "the", "levels": [0.3, 0.22] },
+    { "word": "last", "levels": [0.7, 0.92, 0.5] },
+    { "word": "ferry", "levels": [0.78, 0.96, 0.6, 0.3] },
+    { "word": "leave", "levels": [0.6, 0.72, 0.38] },
+    { "word": "the", "levels": [0.28, 0.2] },
+    { "word": "island", "levels": [0.74, 0.9, 0.56, 0.3] },
+    { "word": "tonight?", "levels": [0.5, 0.88, 0.62, 0.24, 0.06, 0.03] }
+  ],
+  "showcaseAnswer": [
+    { "word": "The", "levels": [0.36, 0.28] },
+    { "word": "last", "levels": [0.66, 0.84, 0.44] },
+    { "word": "one", "levels": [0.52, 0.4] },
+    { "word": "leaves", "levels": [0.62, 0.78, 0.4] },
+    { "word": "at", "levels": [0.34, 0.26] },
+    { "word": "half", "levels": [0.7, 0.86, 0.46] },
+    { "word": "past", "levels": [0.64, 0.74, 0.36] },
+    { "word": "nine.", "levels": [0.8, 0.94, 0.52, 0.12, 0.04, 0.03] },
+    { "word": "From", "levels": [0.48, 0.62, 0.34] },
+    { "word": "the", "levels": [0.3, 0.24] },
+    { "word": "beach", "levels": [0.72, 0.88, 0.48] },
+    { "word": "it", "levels": [0.32, 0.26] },
+    { "word": "is", "levels": [0.4, 0.3] },
+    { "word": "a", "levels": [0.28] },
+    { "word": "ten", "levels": [0.68, 0.82, 0.42] },
+    { "word": "minute", "levels": [0.56, 0.66, 0.36] },
+    { "word": "walk.", "levels": [0.76, 0.6, 0.26, 0.06, 0.03] }
+  ],
+  "statesTitle": "Four states",
+  "statesNote": "The birds closest to the voice hear it first, and the others follow. Press one to send them home, and again to call them.",
+  "idleName": "Idle",
+  "idleApi": "state=\"idle\"",
+  "listeningName": "Listening",
+  "listeningApi": "state=\"listening\"",
+  "thinkingName": "Thinking",
+  "thinkingApi": "state=\"thinking\"",
+  "speakingName": "Speaking",
+  "speakingApi": "state=\"speaking\"",
+  "voiceTitle": "The voice",
+  "voiceNote": "level goes from 0 to 1. While it listens a loud voice pulls the birds closer, and while it speaks it makes the wave higher.",
+  "loudnessName": "Move the voice yourself",
+  "loudnessApi": "level={loudness}",
+  "sizesName": "Three sizes",
+  "sizesApi": "size=\"sm\" | \"md\" | \"lg\"",
+  "installCommand": "npx base-native add flock",
+  "manualImport": "import { Flock, type VoiceOrbState } from 'base-native/flock'",
+  "codeSample": "import { Flock, type VoiceOrbState } from 'base-native/flock'\nimport { useState } from 'react'\n\ninterface AssistantProps {\n  microphoneLevel: number\n}\n\nexport function Assistant({ microphoneLevel }: AssistantProps) {\n  const [state, setState] = useState<VoiceOrbState>('idle')\n\n  return (\n    <Flock\n      level={microphoneLevel}\n      onStateChange={setState}\n      size=\"lg\"\n      state={state}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "state",
+      "kind": "idle | listening | thinking | speaking",
+      "notes": "What the birds are doing, when your app decides."
+    },
+    {
+      "name": "defaultState",
+      "kind": "idle | listening | thinking | speaking",
+      "notes": "What they do at the start, when the flock decides. Default idle."
+    },
+    {
+      "name": "onStateChange",
+      "kind": "(nextState: VoiceOrbState) => void",
+      "notes": "Runs on a press: listening when it was idle, otherwise idle."
+    },
+    {
+      "name": "level",
+      "kind": "number",
+      "notes": "How loud the voice is, from 0 to 1. It moves the birds while they listen or speak. Default 0."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the drawing is: 64, 136 or 224. The smallest shows a third of the birds. Default md."
+    },
+    {
+      "name": "showLabel",
+      "kind": "boolean",
+      "notes": "Whether the state is written under the birds. On by default. A screen reader hears it either way."
+    },
+    {
+      "name": "idleLabel",
+      "kind": "string",
+      "notes": "The words while it rests, and the name of the button then. Default Tap to talk."
+    },
+    {
+      "name": "listeningLabel",
+      "kind": "string",
+      "notes": "The words while it listens. Default Listening."
+    },
+    {
+      "name": "thinkingLabel",
+      "kind": "string",
+      "notes": "The words while it thinks. Default Thinking."
+    },
+    {
+      "name": "speakingLabel",
+      "kind": "string",
+      "notes": "The words while it speaks. Default Speaking."
+    },
+    {
+      "name": "stopLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the press while the flock is busy. Default Stop."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether it can't be pressed. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}

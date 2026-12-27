@@ -86,7 +86,12 @@ function PrintWithSlider() {
         <LighthousePicture />
       </DevelopingPhoto>
       <View style={looks.slider}>
-        <Slider entrance="none" onValueChange={setThumbs} value={thumbs} />
+        <Slider
+          entrance="none"
+          label={copy.progressSlider}
+          onValueChange={setThumbs}
+          value={thumbs}
+        />
       </View>
     </View>
   )

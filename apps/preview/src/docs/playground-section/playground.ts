@@ -17,6 +17,8 @@ export interface Playground {
   // Choices that an app imports instead of writing them as a word.
   importedChoices?: Readonly<Record<string, Readonly<Record<string, unknown>>>>
   isWide?: boolean
+  // A whole app screen, shown on a phone.
+  isScreen?: boolean
 }
 
 interface PlaygroundOf<Props> extends Playground {

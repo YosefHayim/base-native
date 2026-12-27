@@ -1,0 +1,103 @@
+{
+  "title": "Detail list",
+  "description": "Rows with a label and a value, for an order or a contact. A press copies the value, a long one gets a line of its own, and a wide place shows two columns.",
+  "showcaseTitle": "Order 20418",
+  "showcaseStatus": "On its way",
+  "orderDetails": [
+    { "label": "Ordered", "value": "March 9, 2027" },
+    { "label": "Arrives", "value": "Friday, March 12" },
+    { "label": "Tracking number", "value": "1Z 999 AA1 01", "copyable": true },
+    {
+      "label": "Address",
+      "value": "Praterstraße 38, staircase 2, door 14, 1020 Vienna"
+    },
+    { "label": "Total", "value": "€64.90" }
+  ],
+  "wideTitle": "Wide and narrow",
+  "wideNote": "Two columns stand side by side as soon as there is room, and the order you read them in stays the same.",
+  "wideName": "A contact",
+  "wideApi": "details",
+  "contactDetails": [
+    { "label": "Name", "value": "Elena Rossi" },
+    { "label": "Company", "value": "Rossi Ceramics" },
+    { "label": "Email", "value": "elena@rossi.example", "copyable": true },
+    {
+      "label": "Phone",
+      "value": "+39 02 5550 1428",
+      "copyValue": "+390255501428",
+      "copyable": true
+    },
+    { "label": "Birthday", "value": null },
+    { "label": "Language", "value": "Italian" }
+  ],
+  "valuesTitle": "Values",
+  "valuesNote": "A missing value says so. Anything can stand in place of the text, such as a badge.",
+  "longName": "Long values",
+  "longApi": "copyable\ncolumns=\"one\"",
+  "bankDetails": [
+    {
+      "label": "IBAN",
+      "value": "AT61 1904 3002 3457 3201 0000",
+      "copyValue": "AT611904300234573201",
+      "copyable": true
+    },
+    {
+      "label": "Reference",
+      "value": "Invoice 2027-0318, Rossi Ceramics, second part",
+      "copyable": true
+    },
+    { "label": "Due", "value": "March 31, 2027" }
+  ],
+  "contentName": "Badge and missing value",
+  "contentApi": "content={…}\nvalue={null}",
+  "statusLabel": "Status",
+  "statusValue": "Paid",
+  "noteLabel": "Note",
+  "dateLabel": "Paid on",
+  "dateValue": "March 9, 2027",
+  "installCommand": "npx base-native add detail-list",
+  "manualImport": "import { DetailList } from 'base-native/detail-list'",
+  "codeSample": "import { DetailList } from 'base-native/detail-list'\n\nexport function OrderDetails() {\n  return (\n    <DetailList\n      details={[\n        { label: 'Ordered', value: 'March 9, 2027' },\n        { label: 'Tracking number', value: '1Z 999 AA1 01', copyable: true },\n        { label: 'Gift note', value: null },\n      ]}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "details",
+      "kind": "Detail[]",
+      "notes": "The rows. Each has a label and a value, where null shows emptyLabel. copyable makes a press copy the value, copyValue is copied in its place, and content is drawn in its place. Every label is there once. Required."
+    },
+    {
+      "name": "columns",
+      "kind": "auto | one",
+      "notes": "Default auto. Two columns as soon as each has 260 pixels."
+    },
+    {
+      "name": "emptyLabel",
+      "kind": "string",
+      "notes": "Default Not set. Shown for a missing value."
+    },
+    {
+      "name": "copyLabel",
+      "kind": "string",
+      "notes": "Default Copy. A screen reader says it for a row that copies."
+    },
+    {
+      "name": "copiedLabel",
+      "kind": "string",
+      "notes": "Default Copied. Stands in place of the label for a moment, and is said."
+    },
+    {
+      "name": "onCopy",
+      "kind": "(text: string) => void | Promise<void>",
+      "notes": "Copies on iPhone and Android, for example with expo-clipboard. The web copies by itself."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

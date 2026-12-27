@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect } from 'storybook/test'
+import { DirectionProvider } from 'base-native/direction'
+import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/tabs.json'
-import { TabsSample } from '@/pages/tabs-preview'
+import { SwipedMailboxes, TabsSample } from '@/pages/tabs-preview'
 
 const meta = {
   title: 'Tabs',
@@ -26,6 +27,94 @@ async function showThePasswordPanel({ canvas, userEvent }: PlayStep) {
   await userEvent.click(passwordTab)
 
   await expect(canvas.getByText(copy.passwordPanel)).toBeVisible()
+}
+
+function showMailboxes() {
+  return <SwipedMailboxes />
+}
+
+function scrollSideways(words: HTMLElement, pages: number) {
+  let scrollingPages = words.parentElement
+
+  while (scrollingPages != null) {
+    if (getComputedStyle(scrollingPages).overflowX == 'auto') {
+      const isWiderInside =
+        scrollingPages.scrollWidth > scrollingPages.clientWidth
+
+      if (isWiderInside) {
+        scrollingPages.scrollLeft = scrollingPages.clientWidth * pages
+        return
+      }
+    }
+
+    scrollingPages = scrollingPages.parentElement
+  }
+
+  throw new Error('The pages do not scroll sideways')
+}
+
+async function swipeToTheNews({ canvas, userEvent }: PlayStep) {
+  await canvas.findByText('Radio: Your week in music')
+
+  await waitTwoFrames()
+  scrollSideways(canvas.getByText('Dentist: Thursday at 9:20'), 1)
+
+  await waitFor(async function selectsTheNews() {
+    await expect(
+      canvas.getByRole('tab', { name: 'News, new' }),
+    ).toHaveAttribute('aria-selected', 'true')
+  })
+
+  await userEvent.click(canvas.getByRole('tab', { name: 'Archive' }))
+
+  await expect(canvas.getByRole('tab', { name: 'Archive' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
+}
+
+// The pages are placed right after their first measuring.
+async function waitTwoFrames() {
+  await new Promise(requestAnimationFrame)
+  await new Promise(requestAnimationFrame)
+}
+
+function showRightToLeft() {
+  return (
+    <DirectionProvider direction="rtl" entrance="none">
+      <SwipedMailboxes />
+    </DirectionProvider>
+  )
+}
+
+async function swipeToTheLeftPage({ canvas }: PlayStep) {
+  await canvas.findByText('Radio: Your week in music')
+
+  const inbox = canvas.getByText('Dentist: Thursday at 9:20')
+  const news = canvas.getByText('Radio: Your week in music')
+
+  await expect(inbox.getBoundingClientRect().left).toBeGreaterThan(
+    news.getBoundingClientRect().left,
+  )
+
+  await waitTwoFrames()
+  scrollSideways(inbox, 1)
+
+  await waitFor(async function selectsTheNews() {
+    await expect(
+      canvas.getByRole('tab', { name: 'News, new' }),
+    ).toHaveAttribute('aria-selected', 'true')
+  })
+}
+
+export const SwipeableRightToLeft: Story = {
+  render: showRightToLeft,
+  play: swipeToTheLeftPage,
+}
+
+export const Swipeable: Story = {
+  render: showMailboxes,
+  play: swipeToTheNews,
 }
 
 export const Default: Story = {

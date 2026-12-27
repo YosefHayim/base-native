@@ -1,0 +1,243 @@
+import { type ReactNode, useEffect, useState } from 'react'
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Announcement } from './announcement'
+import { CopyButton } from './copy-button'
+import { Illustration } from './illustration'
+import { ScreenButton } from './screen-button'
+import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
+
+export interface SuccessFact {
+  label: string
+  value: string
+  // For a number that people need later. Shows a button that copies it.
+  copyable?: boolean
+}
+
+export interface SuccessWords {
+  done: string
+  more: string
+  copy: (label: string) => string
+  copied: string
+}
+
+interface SuccessScreenProps {
+  // What worked, such as "Your table is booked".
+  title: string
+  line?: string | undefined
+  // What people want to check or keep: the amount, the date, a number.
+  facts?: readonly SuccessFact[]
+  onDone: () => void
+  // A second, quiet way on, such as opening the booking.
+  onMore?: (() => void) | undefined
+  // A phone has no clipboard without a package, so the app copies.
+  onCopy?: ((value: string) => void | Promise<void>) | undefined
+  words?: Partial<SuccessWords> | undefined
+  picture?: ReactNode
+  insets?: ScreenInsets | undefined
+  style?: StyleProp<ViewStyle>
+}
+
+const englishWords: SuccessWords = {
+  done: 'Done',
+  more: 'See the details',
+  copy: function writeCopy(label: string) {
+    return `Copy: ${label}`
+  },
+  copied: 'Copied',
+}
+
+const NO_FACTS: readonly SuccessFact[] = []
+
+export function SuccessScreen({
+  title,
+  line,
+  facts = NO_FACTS,
+  onDone,
+  onMore,
+  onCopy,
+  words: ownWords,
+  picture,
+  insets,
+  style,
+}: SuccessScreenProps) {
+  const words = { ...englishWords, ...ownWords }
+  const looks = useLooks(describeLooks)
+  const spokenWords = useWordsAfterArriving(joinSentences(title, line))
+
+  return (
+    <ScreenFrame
+      footer={
+        <View style={looks.ways}>
+          <ScreenButton label={words.done} onPress={onDone} />
+
+          {onMore != null && (
+            <ScreenButton label={words.more} variant="quiet" onPress={onMore} />
+          )}
+        </View>
+      }
+      insets={insets}
+      line={line}
+      picture={
+        picture ?? (
+          <Illustration entrance="none" style={looks.drawing} subject="done" />
+        )
+      }
+      style={style}
+      title={title}
+    >
+      {facts.length > 0 && (
+        <View style={looks.facts}>
+          {facts.map(function showFact(fact) {
+            return (
+              <Fact
+                key={fact.label}
+                fact={fact}
+                words={words}
+                onCopy={onCopy}
+              />
+            )
+          })}
+        </View>
+      )}
+
+      <Announcement words={spokenWords} />
+    </ScreenFrame>
+  )
+}
+
+interface FactProps {
+  fact: SuccessFact
+  words: SuccessWords
+  onCopy: ((value: string) => void | Promise<void>) | undefined
+}
+
+function Fact({ fact, words, onCopy }: FactProps) {
+  const looks = useLooks(describeLooks)
+
+  function giveToApp(copiedText: string) {
+    return onCopy?.(copiedText)
+  }
+
+  return (
+    <View style={looks.fact}>
+      <View style={looks.factWords}>
+        <Text style={looks.label}>{fact.label}</Text>
+        <Text selectable={fact.copyable} style={looks.value}>
+          {fact.value}
+        </Text>
+      </View>
+
+      {fact.copyable && (
+        <CopyButton
+          copiedLabel={words.copied}
+          entrance="none"
+          label={words.copy(fact.label)}
+          size="sm"
+          style={looks.copyButton}
+          text={fact.value}
+          variant="icon"
+          onCopy={giveToApp}
+        />
+      )}
+    </View>
+  )
+}
+
+// A phone still reads the new screen when it opens and drops words that come
+// at the same moment.
+const ARRIVING_MILLISECONDS = 600
+
+function useWordsAfterArriving(words: string) {
+  const [hasArrived, setHasArrived] = useState(false)
+
+  useEffect(function waitUntilArrived() {
+    const timer = setTimeout(function arrive() {
+      setHasArrived(true)
+    }, ARRIVING_MILLISECONDS)
+
+    return function leaveEarly() {
+      clearTimeout(timer)
+    }
+  }, [])
+
+  if (hasArrived == false) {
+    return ''
+  }
+
+  return words
+}
+
+function joinSentences(title: string, line: string | undefined) {
+  if (line == null) {
+    return title
+  }
+
+  return `${title}. ${line}`
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    // The drawing has empty room around it. Without that room it starts where
+    // the title starts.
+    drawing: {
+      alignSelf: 'flex-start',
+      marginStart: -32,
+    },
+    ways: {
+      gap: 4,
+    },
+    facts: {
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderColor: theme.border,
+    },
+    fact: {
+      minHeight: 52,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      paddingVertical: 12,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderColor: theme.border,
+    },
+    // The button has empty room at its side. Without it, the sign ends where
+    // the line ends.
+    copyButton: {
+      marginEnd: -8,
+    },
+    // A long value goes below its label instead of being cut off.
+    factWords: {
+      flex: 1,
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'space-between',
+      columnGap: 16,
+      rowGap: 2,
+    },
+    label: {
+      color: theme.mutedForeground,
+      fontSize: 16,
+      lineHeight: 23,
+    },
+    value: {
+      maxWidth: '100%',
+      color: theme.foreground,
+      fontSize: 16,
+      fontVariant: ['tabular-nums'],
+      fontWeight: '600',
+      lineHeight: 23,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

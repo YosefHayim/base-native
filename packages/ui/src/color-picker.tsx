@@ -213,7 +213,12 @@ export function ColorPickerHueSlider({
   return (
     <View style={[looks.sliderBlock, style]}>
       <Text style={looks.sliderLabel}>{label}</Text>
-      <Slider max={hueTop} onValueChange={handleHueChange} value={hueThumbs} />
+      <Slider
+        label={label}
+        max={hueTop}
+        onValueChange={handleHueChange}
+        value={hueThumbs}
+      />
     </View>
   )
 }
@@ -246,6 +251,7 @@ export function ColorPickerAlphaSlider({
     <View style={[looks.sliderBlock, style]}>
       <Text style={looks.sliderLabel}>{label}</Text>
       <Slider
+        label={label}
         max={alphaTop}
         onValueChange={handleAlphaChange}
         value={alphaThumbs}

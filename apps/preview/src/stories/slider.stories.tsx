@@ -3,6 +3,9 @@ import { Slider } from 'base-native/slider'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { expect } from 'storybook/test'
+
+import copy from '@/copy/slider.json'
 
 const storyWidth = 240
 const storyThumb = 40
@@ -45,7 +48,11 @@ function SliderStory() {
   return (
     <View style={looks.sample}>
       <Text style={looks.caption}>{caption}</Text>
-      <Slider onValueChange={handleSliderChange} value={thumbs} />
+      <Slider
+        label={copy.volumeName}
+        onValueChange={handleSliderChange}
+        value={thumbs}
+      />
     </View>
   )
 }
@@ -59,4 +66,59 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
 export const Forty: Story = {}
+
+function PriceRange() {
+  return (
+    <View style={looks.sample}>
+      <Slider
+        defaultValue={[20, 70]}
+        describeValue={function sayEuros(euros) {
+          return `€ ${euros}`
+        }}
+        label={copy.rangeLabels}
+      />
+      <Slider defaultValue={[60]} disabled label={copy.volumeName} />
+    </View>
+  )
+}
+
+// The thumb is drawn anew once the track is measured.
+async function waitUntilMeasured() {
+  await new Promise(function waitForLayout(resolve) {
+    setTimeout(resolve, 100)
+  })
+}
+
+async function moveTheLowestPrice({ canvas, userEvent }: PlayStep) {
+  await waitUntilMeasured()
+
+  const lowest = canvas.getByRole('slider', { name: 'Lowest price' })
+  const highest = canvas.getByRole('slider', { name: 'Highest price' })
+  const volume = canvas.getByRole('slider', { name: 'Volume' })
+
+  await userEvent.tab()
+  await expect(lowest).toHaveFocus()
+  await userEvent.keyboard('{ArrowRight}{ArrowRight}')
+
+  await expect(lowest).toHaveFocus()
+  await expect(lowest).toHaveAttribute('aria-valuenow', '22')
+  await expect(lowest).toHaveAttribute('aria-valuetext', '€ 22')
+  await expect(highest).toHaveAttribute('aria-valuenow', '70')
+
+  await userEvent.tab()
+  await expect(highest).toHaveFocus()
+  await userEvent.keyboard('{End}')
+  await expect(highest).toHaveAttribute('aria-valuenow', '100')
+
+  await userEvent.tab()
+  await expect(volume).not.toHaveFocus()
+  await expect(volume).toHaveAttribute('aria-valuenow', '60')
+}
+
+export const NamedAndMovedByKeys: Story = {
+  render: PriceRange,
+  play: moveTheLowestPrice,
+}

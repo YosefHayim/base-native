@@ -1,8 +1,8 @@
 import { Button } from 'base-native/button'
 import {
-  createEndReached,
   ListFooter,
   type ListFooterStatus,
+  useNextPage,
 } from 'base-native/list-footer'
 import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
@@ -23,6 +23,9 @@ interface OrderRow {
 
 const ORDERS_PER_PAGE = 5
 const LOADING_MILLISECONDS = 1100
+
+// Short, so a visitor of this small list still sees it load.
+const DISTANCE_BEFORE_THE_END = 40
 
 export function ListFooterShowcase() {
   const [runNumber, setRunNumber] = useState(1)
@@ -90,12 +93,20 @@ function OrderList() {
     setStatus('loading')
   }
 
+  const nextPage = useNextPage({
+    status,
+    onLoadMore: loadMore,
+    distance: DISTANCE_BEFORE_THE_END,
+  })
+
   return (
     <FlatList
+      {...nextPage}
       data={copy.orders.slice(0, shownCount)}
       keyExtractor={readOrderKey}
       ListFooterComponent={
         <ListFooter
+          automatic={true}
           endMessage={copy.showcaseEnd}
           entrance="none"
           errorMessage={copy.showcaseError}
@@ -107,8 +118,6 @@ function OrderList() {
       }
       renderItem={showOrder}
       style={looks.orders}
-      onEndReached={createEndReached({ status, onLoadMore: loadMore })}
-      onEndReachedThreshold={0.1}
     />
   )
 }

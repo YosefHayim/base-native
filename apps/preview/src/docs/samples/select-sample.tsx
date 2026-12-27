@@ -5,7 +5,7 @@ import copy from '@/copy/select.json'
 export function SelectSample() {
   return (
     <Select entrance="none">
-      <SelectTrigger>
+      <SelectTrigger label={copy.fruitLabel}>
         <SelectValue placeholder={copy.placeholder} />
       </SelectTrigger>
     </Select>

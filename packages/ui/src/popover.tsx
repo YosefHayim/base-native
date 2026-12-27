@@ -22,10 +22,13 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { GrowingPanel } from './growing-panel'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { usePanelWindow } from './use-panel-window'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useSelectionMotion } from './use-selection-motion'
 
 type PopoverSide = 'top' | 'right' | 'bottom' | 'left'
 
@@ -76,6 +79,7 @@ interface PopoverProps {
 
 interface PopoverTriggerProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -87,9 +91,13 @@ interface PopoverAnchorProps {
 interface PopoverShellProps {
   children: ReactNode
   onDismiss: () => void
-  cardStyle: StyleProp<ViewStyle>
-  onCardLayout: (layoutEvent: LayoutChangeEvent) => void
   isCentered: boolean
+}
+
+interface FadingCardProps {
+  children: ReactNode
+  onLayout: (layoutEvent: LayoutChangeEvent) => void
+  style: StyleProp<ViewStyle>
 }
 
 interface PopoverContentProps {
@@ -167,7 +175,11 @@ export function Popover({
   )
 }
 
-export function PopoverTrigger({ children, style }: PopoverTriggerProps) {
+export function PopoverTrigger({
+  children,
+  label,
+  style,
+}: PopoverTriggerProps) {
   const looks = useLooks(describeLooks)
   const shared = usePopoverShared()
   const triggerHost = useRef<ViewInstance | null>(null)
@@ -196,6 +208,7 @@ export function PopoverTrigger({ children, style }: PopoverTriggerProps) {
   return (
     <Pressable
       ref={triggerHost}
+      accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ expanded: shared.isOpen }}
       aria-expanded={shared.isOpen}
@@ -250,14 +263,22 @@ export function PopoverAnchor({ children, style }: PopoverAnchorProps) {
   )
 }
 
-function PopoverShell({
-  children,
-  onDismiss,
-  cardStyle,
-  onCardLayout,
-  isCentered,
-}: PopoverShellProps) {
+function PopoverShell({ children, onDismiss, isCentered }: PopoverShellProps) {
   const looks = useLooks(describeLooks)
+  const frameLook = pickFrameLook(isCentered, looks)
+
+  return (
+    <Modal animationType="none" onRequestClose={onDismiss} transparent visible>
+      <View style={frameLook}>
+        <Pressable onPress={onDismiss} style={looks.backdrop} />
+
+        {children}
+      </View>
+    </Modal>
+  )
+}
+
+function FadingCard({ children, onLayout, style }: FadingCardProps) {
   const isMotionReduced = useReducedMotion()
   const [opacity] = useState(createHiddenOpacity)
   const [slide] = useState(createEntranceSlide)
@@ -269,24 +290,17 @@ function PopoverShell({
     [isMotionReduced, opacity, slide],
   )
 
-  const frameLook = pickFrameLook(isCentered, looks)
   const entranceLook = { opacity, transform: [{ translateY: slide }] }
 
   return (
-    <Modal animationType="none" onRequestClose={onDismiss} transparent visible>
-      <View style={frameLook}>
-        <Pressable onPress={onDismiss} style={looks.backdrop} />
-
-        <Animated.View
-          accessibilityViewIsModal
-          onLayout={onCardLayout}
-          onStartShouldSetResponder={claimCardPress}
-          style={[cardStyle, entranceLook]}
-        >
-          {children}
-        </Animated.View>
-      </View>
-    </Modal>
+    <Animated.View
+      accessibilityViewIsModal
+      onLayout={onLayout}
+      onStartShouldSetResponder={claimCardPress}
+      style={[style, entranceLook]}
+    >
+      {children}
+    </Animated.View>
   )
 }
 
@@ -299,6 +313,8 @@ export function PopoverContent({
 }: PopoverContentProps) {
   const looks = useLooks(describeLooks)
   const shared = usePopoverShared()
+  const selectionMotion = useSelectionMotion()
+  const { isShown, isClosing, shrinkWhenClosed } = usePanelWindow(shared.isOpen)
   const [cardHeight, setCardHeight] = useState<number | null>(null)
 
   function storeCardHeight(layoutEvent: LayoutChangeEvent) {
@@ -314,12 +330,11 @@ export function PopoverContent({
   }
 
   function closePopover() {
+    shrinkWhenClosed()
     shared.changeOpen(false)
   }
 
-  const isClosed = shared.isOpen == false
-
-  if (isClosed) {
+  if (isShown == false) {
     return null
   }
 
@@ -329,13 +344,10 @@ export function PopoverContent({
 
   if (isAnchorMissing) {
     return (
-      <PopoverShell
-        cardStyle={[looks.card, style]}
-        isCentered
-        onCardLayout={storeCardHeight}
-        onDismiss={closePopover}
-      >
-        {children}
+      <PopoverShell isCentered onDismiss={closePopover}>
+        <FadingCard onLayout={storeCardHeight} style={[looks.card, style]}>
+          {children}
+        </FadingCard>
       </PopoverShell>
     )
   }
@@ -351,16 +363,39 @@ export function PopoverContent({
     placedHeight,
   )
 
-  const placeLook = createPlaceLook(origin)
+  if (selectionMotion == 'classic') {
+    return (
+      <PopoverShell isCentered={false} onDismiss={closePopover}>
+        <FadingCard
+          onLayout={storeCardHeight}
+          style={[looks.card, looks.placedCard, origin, style]}
+        >
+          {children}
+        </FadingCard>
+      </PopoverShell>
+    )
+  }
+
+  const triggerFrame = {
+    left: anchorRect.x,
+    top: anchorRect.y,
+    width: anchorRect.width,
+    height: anchorRect.height,
+  }
 
   return (
-    <PopoverShell
-      cardStyle={[looks.card, placeLook, style]}
-      isCentered={false}
-      onCardLayout={storeCardHeight}
-      onDismiss={closePopover}
-    >
-      {children}
+    <PopoverShell isCentered={false} onDismiss={closePopover}>
+      <GrowingPanel
+        accessibilityViewIsModal
+        from={triggerFrame}
+        isClosing={isClosing}
+        onLayout={storeCardHeight}
+        onStartShouldSetResponder={claimCardPress}
+        place={origin}
+        style={[looks.card, style]}
+      >
+        {children}
+      </GrowingPanel>
     </PopoverShell>
   )
 }
@@ -410,6 +445,9 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       flex: 1,
       justifyContent: 'center',
+    },
+    placedCard: {
+      position: 'absolute',
     },
     card: {
       backgroundColor: theme.background,
@@ -616,18 +654,6 @@ function pickFrameLook(isCentered: boolean, looks: Looks) {
   }
 
   return looks.fill
-}
-
-function createPlaceLook(origin: PopoverOrigin) {
-  const placeLook = StyleSheet.create({
-    place: {
-      left: origin.left,
-      position: 'absolute',
-      top: origin.top,
-    },
-  })
-
-  return placeLook.place
 }
 
 const ENTRANCE_MILLISECONDS = 200

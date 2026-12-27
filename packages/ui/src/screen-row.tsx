@@ -1,0 +1,335 @@
+import type { ReactNode } from 'react'
+import {
+  Pressable,
+  type PressableStateCallbackType,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Icon, type IconName } from './icon'
+import { ScreenSwitchSign } from './screen-switch-sign'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useRightToLeft } from './use-right-to-left'
+
+interface ScreenRowGroupProps {
+  title?: string | undefined
+  // Stands under the rows and explains them.
+  note?: string | undefined
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
+export function ScreenRowGroup({
+  title,
+  note,
+  children,
+  style,
+}: ScreenRowGroupProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View style={[looks.group, style]}>
+      {title != null && (
+        <Text accessibilityRole="header" style={looks.groupTitle}>
+          {title}
+        </Text>
+      )}
+      <View style={looks.rows}>{children}</View>
+      {note != null && <Text style={looks.note}>{note}</Text>}
+    </View>
+  )
+}
+
+interface ScreenRowProps {
+  title: string
+  line?: string | undefined
+  // What is chosen now, at the end of the row.
+  value?: string | undefined
+  // Stands before the words, such as an icon or a face.
+  sign?: ReactNode
+  // Stands at the end instead of the arrow.
+  end?: ReactNode
+  variant?: 'default' | 'destructive'
+  // Makes the whole row a switch.
+  checked?: boolean | undefined
+  // Makes the row one choice out of a few.
+  selected?: boolean | undefined
+  // Makes the row open and close what stands right below it.
+  open?: boolean | undefined
+  // False for a row that does something right here, such as Sign out.
+  hasArrow?: boolean
+  disabled?: boolean
+  onPress?: (() => void) | undefined
+  style?: StyleProp<ViewStyle>
+}
+
+export function ScreenRow({
+  title,
+  line,
+  value,
+  sign,
+  end,
+  variant = 'default',
+  checked,
+  selected,
+  open,
+  hasArrow = variant == 'default',
+  disabled = false,
+  onPress,
+  style,
+}: ScreenRowProps) {
+  const looks = useLooks(describeLooks)
+
+  const inside = (
+    <>
+      {sign != null && <View style={looks.sign}>{sign}</View>}
+
+      <View style={looks.middle}>
+        <View style={looks.words}>
+          <Text
+            style={[looks.title, variant == 'destructive' && looks.titleDanger]}
+          >
+            {title}
+          </Text>
+          {line != null && <Text style={looks.line}>{line}</Text>}
+        </View>
+
+        {value != null && (
+          <Text numberOfLines={1} style={looks.value}>
+            {value}
+          </Text>
+        )}
+
+        <RowEnd
+          end={end}
+          selected={selected}
+          checked={checked}
+          open={open}
+          hasArrow={onPress != null && hasArrow}
+        />
+      </View>
+    </>
+  )
+
+  if (onPress == null) {
+    return <View style={[looks.row, style]}>{inside}</View>
+  }
+
+  function pickRowLook({ pressed }: PressableStateCallbackType) {
+    return [
+      looks.row,
+      style,
+      pressed && looks.pressed,
+      disabled && looks.closed,
+    ]
+  }
+
+  let label = title
+
+  if (line != null) {
+    label = `${label}, ${line}`
+  }
+
+  if (value != null) {
+    label = `${label}, ${value}`
+  }
+
+  let role: 'button' | 'switch' | 'radio' = 'button'
+  let isChecked: boolean | undefined
+
+  if (checked != null) {
+    role = 'switch'
+    isChecked = checked
+  } else if (selected != null) {
+    role = 'radio'
+    isChecked = selected
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole={role}
+      aria-checked={isChecked}
+      aria-disabled={disabled}
+      aria-expanded={open}
+      disabled={disabled}
+      style={pickRowLook}
+      onPress={onPress}
+    >
+      {inside}
+    </Pressable>
+  )
+}
+
+interface RowEndProps {
+  end: ReactNode
+  checked: boolean | undefined
+  selected: boolean | undefined
+  open: boolean | undefined
+  hasArrow: boolean
+}
+
+function RowEnd({ end, checked, selected, open, hasArrow }: RowEndProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+
+  if (end != null) {
+    return end
+  }
+
+  if (checked != null) {
+    return <ScreenSwitchSign isOn={checked} />
+  }
+
+  if (selected != null) {
+    // The empty place stays, so the words never move when the choice does.
+    return (
+      <View style={looks.chosen}>
+        {selected && (
+          <Icon
+            color={theme.foreground}
+            height={22}
+            name="check"
+            strokeWidth={2}
+            width={22}
+          />
+        )}
+      </View>
+    )
+  }
+
+  if (hasArrow) {
+    return <ScreenRowArrow open={open} />
+  }
+
+  return null
+}
+
+interface ScreenRowArrowProps {
+  open?: boolean | undefined
+  style?: StyleProp<ViewStyle>
+}
+
+// Points to where the next screen comes from, or up and down when the row opens in place.
+export function ScreenRowArrow({ open, style }: ScreenRowArrowProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const isRightToLeft = useRightToLeft()
+
+  let arrowName: IconName = 'chevron-right'
+
+  if (isRightToLeft) {
+    arrowName = 'chevron-left'
+  }
+
+  if (open == false) {
+    arrowName = 'chevron-down'
+  }
+
+  if (open == true) {
+    arrowName = 'chevron-up'
+  }
+
+  return (
+    <View style={[looks.arrow, style]}>
+      <Icon
+        color={theme.mutedForeground}
+        height={18}
+        name={arrowName}
+        width={18}
+      />
+    </View>
+  )
+}
+
+const ROW_HEIGHT = 56
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    group: {
+      gap: 6,
+    },
+    groupTitle: {
+      color: theme.mutedForeground,
+      fontSize: 14,
+      fontWeight: '500',
+      lineHeight: 20,
+    },
+    // Every row draws a line at its top. The rows stand one point too high, so
+    // the first line is cut off.
+    rows: {
+      overflow: 'hidden',
+    },
+    note: {
+      color: theme.mutedForeground,
+      fontSize: 14,
+      lineHeight: 20,
+    },
+    row: {
+      minHeight: ROW_HEIGHT,
+      flexDirection: 'row',
+      alignItems: 'stretch',
+      gap: 14,
+      top: -1,
+    },
+    pressed: {
+      opacity: 0.55,
+    },
+    closed: {
+      opacity: theme.disabledOpacity,
+    },
+    sign: {
+      minWidth: 24,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    middle: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      paddingVertical: 10,
+      borderTopWidth: 1,
+      borderColor: theme.border,
+    },
+    words: {
+      flex: 1,
+      gap: 2,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: 16,
+      lineHeight: 22,
+    },
+    titleDanger: {
+      color: theme.destructive,
+    },
+    line: {
+      color: theme.mutedForeground,
+      fontSize: 14,
+      lineHeight: 19,
+    },
+    value: {
+      maxWidth: '55%',
+      color: theme.mutedForeground,
+      fontSize: 16,
+      lineHeight: 22,
+    },
+    // The drawing has empty room at its side. Without it, the arrow ends where the line ends.
+    arrow: {
+      marginEnd: -4,
+    },
+    chosen: {
+      width: 22,
+      height: 22,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

@@ -1,0 +1,108 @@
+{
+  "title": "Email code screen",
+  "description": "The code from the email. It fills itself from the message, takes a pasted code and sends by itself when it is complete.",
+  "hint": "Try it: the right code is 204060. Any other one shows what a mistake looks like.",
+  "states": {
+    "typing": "Typing",
+    "typingLine": "Sends by itself after the last digit",
+    "wrong": "Wrong code",
+    "wrongLine": "The code clears, ready for the next try",
+    "waiting": "Waiting",
+    "waitingLine": "onCheck hasn't answered yet",
+    "done": "Right",
+    "doneLine": "onCheck answered with nothing"
+  },
+  "halfCode": "482",
+  "installCommand": "npx base-native add email-code-screen",
+  "manualImport": "import { EmailCodeScreen } from 'base-native/email-code-screen'",
+  "codeSample": "import { EmailCodeScreen } from 'base-native/email-code-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function EmailCodePage({ email }: { email: string }) {\n  const insets = useSafeAreaInsets()\n\n  async function checkCode(code: string) {\n    const isRight = await account.checkCode(email, code)\n\n    if (isRight == false) {\n      return { message: \"That code isn't right\" }\n    }\n\n    router.replace('/home')\n  }\n\n  async function sendNewCode() {\n    await account.sendCode(email)\n  }\n\n  return (\n    <EmailCodeScreen\n      email={email}\n      insets={insets}\n      onBack={router.back}\n      onCheck={checkCode}\n      onResend={sendNewCode}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "email",
+      "kind": "string",
+      "notes": "Where the code was sent. Required."
+    },
+    {
+      "name": "codeLength",
+      "kind": "number",
+      "notes": "Default 6."
+    },
+    {
+      "name": "onCheck",
+      "kind": "(code: string) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Return nothing when the code is right, or { message }. Required."
+    },
+    {
+      "name": "onResend",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Sends a new code. Required."
+    },
+    {
+      "name": "resendSeconds",
+      "kind": "number",
+      "notes": "Default 30. How long to wait before a new code can be sent."
+    },
+    {
+      "name": "onChangeEmail",
+      "kind": "() => void",
+      "notes": "Shows the way to use another email."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "autoFocus",
+      "kind": "boolean",
+      "notes": "Default true. Off when the screen stands inside another page."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<EmailCodeWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Stands above the title, such as your logo."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "EmailCodeWords line",
+      "kind": "(email: string) => string",
+      "notes": "Says where the code was sent. We sent it to, and the email."
+    },
+    {
+      "name": "EmailCodeWords sendAgainIn",
+      "kind": "(timeLeft: string) => string",
+      "notes": "Gets the time that is left, such as 0:24."
+    }
+  ],
+  "words": {
+    "title": "Default Enter the code.",
+    "back": "The spoken name of the back button. Default Back.",
+    "code": "The spoken name of the code. Default Code from the email.",
+    "check": "The main button. Default Continue.",
+    "right": "Default That’s right.",
+    "sendAgain": "Default Send a new code.",
+    "sentAgain": "Default A new code is on its way.",
+    "otherEmail": "Default Use another email.",
+    "codeIncomplete": "Default The code isn’t complete yet.",
+    "failed": "When onCheck or onResend throws. Default That didn’t go through. Check your connection and try again."
+  },
+  "email": "anna@lindholm.example",
+  "rightCode": "482913",
+  "otherCode": "111111",
+  "pastedCode": "Your code is 482 913",
+  "wrongCode": "That code isn’t right. Try once more."
+}

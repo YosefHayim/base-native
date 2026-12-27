@@ -1,0 +1,10 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
+import { SuccessScreenPage } from '@/pages/success-screen-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('Success screen')
+}
+
+export default function SuccessScreenRoute() {
+  return <SuccessScreenPage />
+}

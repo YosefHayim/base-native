@@ -18,6 +18,8 @@ type CheckboxChecked = boolean | 'indeterminate'
 type CheckboxMark = 'empty' | 'checked' | 'mixed'
 
 interface CheckboxProps {
+  // What a screen reader says. Nothing is shown.
+  label?: string
   checked?: CheckboxChecked
   onCheckedChange?: (checked: boolean) => void
   disabled?: boolean
@@ -27,6 +29,7 @@ interface CheckboxProps {
 }
 
 export function Checkbox({
+  label,
   checked = false,
   onCheckedChange,
   disabled = false,
@@ -113,6 +116,7 @@ export function Checkbox({
   return (
     <Entrance preset={entrance} style={[looks.root, style]}>
       <Pressable
+        accessibilityLabel={label}
         accessibilityRole="checkbox"
         accessibilityState={{ checked: accessibilityChecked, disabled }}
         aria-checked={accessibilityChecked}

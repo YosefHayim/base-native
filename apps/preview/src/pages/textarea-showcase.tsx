@@ -45,6 +45,7 @@ export function TextareaShowcase() {
       <Textarea
         entrance="none"
         invalid={isTooLong}
+        label={copy.showcaseTitle}
         placeholder={copy.showcasePlaceholder}
         style={looks.reply}
         value={reply}

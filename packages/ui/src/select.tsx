@@ -30,11 +30,15 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { GrowingPanel } from './growing-panel'
 import { ChevronDownMark, ChevronUpMark } from './marks'
+import { nameWithChoice } from './spoken-name'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { usePanelWindow } from './use-panel-window'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useSelectionMotion } from './use-selection-motion'
 
 type SelectAlign = 'center' | 'start' | 'end'
 export type SelectPosition = 'item-aligned' | 'popper'
@@ -111,6 +115,8 @@ interface SelectValueProps {
 
 interface SelectTriggerProps {
   children: ReactNode
+  // What a screen reader says before the choice. Nothing is shown.
+  label?: string
   size?: SelectTriggerSize
   disabled?: boolean
   style?: StyleProp<ViewStyle>
@@ -123,11 +129,22 @@ interface SelectContentProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface SelectListCardProps {
+interface FadingSelectCardProps {
   children: ReactNode
-  position: SelectPosition
   style: StyleProp<ViewStyle>
   onLayout: (layoutEvent: LayoutChangeEvent) => void
+}
+
+interface SelectListCardProps extends FadingSelectCardProps {
+  isClosing: boolean
+  placedList: PlacedList | null
+  position: SelectPosition
+  triggerFrame: TriggerFrame | null
+}
+
+interface PlacedList {
+  place: { left: number; top: number }
+  size: ViewStyle | null
 }
 
 interface ScrollEdgeButtonProps {
@@ -395,6 +412,7 @@ export function SelectValue({ placeholder, style }: SelectValueProps) {
 
 export function SelectTrigger({
   children,
+  label,
   size = 'md',
   disabled = false,
   style,
@@ -459,6 +477,7 @@ export function SelectTrigger({
       onLayout={handleAnchorLayout}
     >
       <Pressable
+        accessibilityLabel={nameWithChoice(label, shared.selectedLabel)}
         accessibilityRole="button"
         accessibilityState={{
           disabled: isTriggerBlocked,
@@ -479,7 +498,7 @@ function FadingSelectCard({
   children,
   style,
   onLayout,
-}: Omit<SelectListCardProps, 'position'>) {
+}: FadingSelectCardProps) {
   function rememberOpacity() {
     return createHiddenOpacity()
   }
@@ -513,22 +532,49 @@ function FadingSelectCard({
 
 function SelectListCard({
   children,
+  isClosing,
+  placedList,
   position,
   style,
+  triggerFrame,
   onLayout,
 }: SelectListCardProps) {
+  const looks = useLooks(describeLooks)
+  const selectionMotion = useSelectionMotion()
+  const isPlaced = placedList != null && triggerFrame != null
+
+  if (isPlaced && selectionMotion == 'liquid') {
+    return (
+      <GrowingPanel
+        from={triggerFrame}
+        isClosing={isClosing}
+        onLayout={onLayout}
+        place={placedList.place}
+        style={[looks.list, placedList.size, style]}
+      >
+        {children}
+      </GrowingPanel>
+    )
+  }
+
+  const placeLook = isPlaced && [
+    looks.placedList,
+    placedList.place,
+    placedList.size,
+  ]
+  const cardLook = [looks.list, placeLook, style]
   const isPopper = position == 'popper'
 
   if (isPopper) {
     return (
-      <FadingSelectCard onLayout={onLayout} style={style}>
+      <FadingSelectCard onLayout={onLayout} style={cardLook}>
         {children}
       </FadingSelectCard>
     )
   }
 
   return (
-    <View onLayout={onLayout} style={style}>
+    <View onLayout={onLayout} style={cardLook}>
       {children}
     </View>
   )
@@ -573,6 +619,7 @@ export function SelectContent({
   const looks = useLooks(describeLooks)
   const shared = useSelectShared()
   const isMotionReduced = useReducedMotion()
+  const { isShown, isClosing, shrinkWhenClosed } = usePanelWindow(shared.isOpen)
   const listNode = useSelectListNode()
   const listTop = useRef<number>(0)
   const [measuredCardWidth, setMeasuredCardWidth] = useState<number | null>(
@@ -645,10 +692,12 @@ export function SelectContent({
   }
 
   function handleRequestClose() {
+    shrinkWhenClosed()
     shared.changeOpen(false)
   }
 
   function handleOutsidePress() {
+    shrinkWhenClosed()
     shared.changeOpen(false)
   }
 
@@ -658,9 +707,7 @@ export function SelectContent({
 
   useEffect(attachListScroller)
 
-  const isClosed = shared.isOpen == false
-
-  if (isClosed) {
+  if (isShown == false) {
     return null
   }
 
@@ -675,7 +722,6 @@ export function SelectContent({
   const listOverflows = readListOverflows(contentHeight, viewportHeight)
   const showUp = readShowScrollButton(shared.isUpClaimed, listOverflows)
   const showDown = readShowScrollButton(shared.isDownClaimed, listOverflows)
-  const cardLook = [looks.list, placedList, style]
 
   return (
     <Modal
@@ -688,8 +734,11 @@ export function SelectContent({
         <Pressable style={looks.overlay} onPress={handleOutsidePress} />
 
         <SelectListCard
+          isClosing={isClosing}
+          placedList={placedList}
           position={position}
-          style={cardLook}
+          style={style}
+          triggerFrame={shared.triggerFrame}
           onLayout={handleCardLayout}
         >
           <ScrollEdgeButton
@@ -873,6 +922,9 @@ function describeLooks(theme: Theme) {
     overlay: {
       ...StyleSheet.absoluteFill,
       backgroundColor: theme.transparent,
+    },
+    placedList: {
+      position: 'absolute',
     },
     list: {
       zIndex: listCardLayer,
@@ -1185,30 +1237,17 @@ function readShowScrollButton(
   return listOverflows
 }
 
-function placeList(
-  alignedLeft: number,
-  alignedTop: number,
-  popperWidth: number | null,
-): ViewStyle {
+function readListSize(popperWidth: number | null): ViewStyle | null {
   const isPopper = popperWidth != null
 
   if (isPopper) {
-    return {
-      position: 'absolute',
-      top: alignedTop,
-      left: alignedLeft,
-      width: popperWidth,
-    }
+    return { width: popperWidth }
   }
 
-  return {
-    position: 'absolute',
-    top: alignedTop,
-    left: alignedLeft,
-  }
+  return null
 }
 
-function readPlacedList(placement: ListPlacement): ViewStyle | null {
+function readPlacedList(placement: ListPlacement): PlacedList | null {
   const frame = placement.frame
   const isFrameMissing = frame == null
 
@@ -1225,7 +1264,10 @@ function readPlacedList(placement: ListPlacement): ViewStyle | null {
     placement.selectedOffset,
   )
 
-  return placeList(alignedLeft, alignedTop, popperWidth)
+  return {
+    place: { left: alignedLeft, top: alignedTop },
+    size: readListSize(popperWidth),
+  }
 }
 
 function useSelectShared(): SelectShared {
