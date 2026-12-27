@@ -1,5 +1,11 @@
 import { Button } from 'base-native/button'
-import { Item, ItemContent, ItemDescription, ItemTitle } from 'base-native/item'
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemSeparator,
+  ItemTitle,
+} from 'base-native/item'
 import {
   Sheet,
   SheetBody,
@@ -8,7 +14,6 @@ import {
   SheetHeader,
   SheetTitle,
 } from 'base-native/sheet'
-import { View } from 'react-native'
 
 import copy from '@/copy/sheet.json'
 
@@ -18,7 +23,8 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const placeList = { gap: 12 }
+// The names start where the title of the sheet starts.
+const placeRow = { paddingHorizontal: 0 }
 
 const openSheet = changesSettingTo('open', true, 'handleOpenPress')
 const closeSheet = changesSettingTo('open', false, 'handleBookPress')
@@ -28,7 +34,13 @@ export const sheetPlayground = createPlayground({
   apiRows: copy.api,
   importsByPath: {
     'base-native/button': { Button },
-    'base-native/item': { Item, ItemContent, ItemDescription, ItemTitle },
+    'base-native/item': {
+      Item,
+      ItemContent,
+      ItemDescription,
+      ItemSeparator,
+      ItemTitle,
+    },
     'base-native/sheet': {
       Sheet,
       SheetBody,
@@ -37,7 +49,6 @@ export const sheetPlayground = createPlayground({
       SheetHeader,
       SheetTitle,
     },
-    'react-native': { View },
   },
   start: (
     <>
@@ -48,24 +59,23 @@ export const sheetPlayground = createPlayground({
             <SheetTitle>{copy.showcase.sheetTitle}</SheetTitle>
           </SheetHeader>
           <SheetBody>
-            <View style={placeList}>
-              <Item size="sm" variant="outline">
-                <ItemContent>
-                  <ItemTitle>{copy.showcase.places[0]?.name}</ItemTitle>
-                  <ItemDescription>
-                    {copy.showcase.places[0]?.detail}
-                  </ItemDescription>
-                </ItemContent>
-              </Item>
-              <Item size="sm" variant="outline">
-                <ItemContent>
-                  <ItemTitle>{copy.showcase.places[1]?.name}</ItemTitle>
-                  <ItemDescription>
-                    {copy.showcase.places[1]?.detail}
-                  </ItemDescription>
-                </ItemContent>
-              </Item>
-            </View>
+            <Item size="sm" style={placeRow}>
+              <ItemContent>
+                <ItemTitle>{copy.showcase.places[0]?.name}</ItemTitle>
+                <ItemDescription>
+                  {copy.showcase.places[0]?.detail}
+                </ItemDescription>
+              </ItemContent>
+            </Item>
+            <ItemSeparator />
+            <Item size="sm" style={placeRow}>
+              <ItemContent>
+                <ItemTitle>{copy.showcase.places[1]?.name}</ItemTitle>
+                <ItemDescription>
+                  {copy.showcase.places[1]?.detail}
+                </ItemDescription>
+              </ItemContent>
+            </Item>
           </SheetBody>
           <SheetFooter>
             <Button label={copy.showcase.book} onPress={closeSheet} />
