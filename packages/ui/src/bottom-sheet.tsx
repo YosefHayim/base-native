@@ -354,6 +354,27 @@ export function BottomSheet({
     outputRange: ['0%', '100%'],
   })
 
+  const backdrop = (
+    <Animated.View style={[looks.backdrop, { opacity: backdropOpacity }]}>
+      <Pressable
+        accessible={false}
+        aria-hidden
+        focusable={false}
+        style={looks.backdropPress}
+        tabIndex={-1}
+        onPress={closeSheet}
+      />
+    </Animated.View>
+  )
+
+  // The screen of the sheet starts below the status bar and clips. A backdrop
+  // that covers the bar stands behind it and gets the presses beside the sheet.
+  let screenTouches: 'auto' | 'box-none' = 'auto'
+
+  if (room.coversBars) {
+    screenTouches = 'box-none'
+  }
+
   return (
     <Modal
       accessibilityLabel={title}
@@ -364,22 +385,15 @@ export function BottomSheet({
       visible
       onRequestClose={closeSheet}
     >
-      <Animated.View style={[looks.backdrop, { opacity: backdropOpacity }]}>
-        <Pressable
-          accessible={false}
-          aria-hidden
-          focusable={false}
-          style={looks.backdropPress}
-          tabIndex={-1}
-          onPress={closeSheet}
-        />
-      </Animated.View>
+      {room.coversBars && backdrop}
 
       <View
-        pointerEvents="box-none"
+        pointerEvents={screenTouches}
         style={[looks.screen, { marginTop: room.top }]}
         onLayout={measureScreen}
       >
+        {room.coversBars == false && backdrop}
+
         <Animated.View
           accessibilityViewIsModal
           style={[
