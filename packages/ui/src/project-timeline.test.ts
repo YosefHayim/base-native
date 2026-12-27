@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest'
 
 import {
   createScale,
+  GRIP_WIDTH,
   listLinePoints,
   listMonthCells,
   listWeekCells,
   readDayStart,
+  readGripOverhang,
 } from './project-timeline-scale'
 import {
   countTaskDays,
@@ -254,6 +256,15 @@ describe('the line between two tasks', function describeLine() {
       { x: 50, y: 64 },
       { x: 60, y: 64 },
     ])
+  })
+})
+
+describe('a finger on a short bar', function describeShortBar() {
+  it('moves the bar from its middle, and does not make it longer', function check() {
+    const barWidth = 23
+    const gripInsideBar = GRIP_WIDTH - readGripOverhang(barWidth)
+
+    expect(gripInsideBar).toBeLessThan(barWidth / 2)
   })
 })
 

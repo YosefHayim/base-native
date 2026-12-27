@@ -12,6 +12,7 @@ import {
 } from 'react-native'
 
 import type { CarryHandle, CarryTouches } from './event-carry'
+import { GRIP_WIDTH, readGripOverhang } from './project-timeline-scale'
 import type { TaskMove, TimelineTask } from './project-timeline-tasks'
 import {
   type ProjectTimelineLabels,
@@ -248,7 +249,11 @@ export function TimelineBar({
       {hasGrip && (
         <View
           aria-hidden
-          style={[looks.grip, pickGripSide(tools.isRightToLeft), RESIZE_CURSOR]}
+          style={[
+            looks.grip,
+            pickGripSide(tools.isRightToLeft, place.width),
+            RESIZE_CURSOR,
+          ]}
           {...describeTouches({ id: task.id, grip: 'end' })}
         >
           {(isPointedAt || isHeld) && (
@@ -310,12 +315,14 @@ function pickDoneSide(isRightToLeft: boolean) {
   return { left: 0 }
 }
 
-function pickGripSide(isRightToLeft: boolean) {
+function pickGripSide(isRightToLeft: boolean, barWidth: number) {
+  const overhang = readGripOverhang(barWidth)
+
   if (isRightToLeft) {
-    return { left: -6 }
+    return { left: -overhang }
   }
 
-  return { right: -6 }
+  return { right: -overhang }
 }
 
 function describeLooks(theme: Theme) {
@@ -381,7 +388,7 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       top: -10,
       bottom: -10,
-      width: 20,
+      width: GRIP_WIDTH,
       alignItems: 'center',
       justifyContent: 'center',
       userSelect: 'none',

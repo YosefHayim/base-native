@@ -137,6 +137,17 @@ export function listLinePoints(from: Point, to: Point): Point[] {
   ]
 }
 
+export const GRIP_WIDTH = 20
+const GRIP_INSIDE_BAR = 14
+
+// How far the grip sticks out behind the bar. A short bar keeps two thirds of
+// itself, so a finger can still move it instead of making it longer.
+export function readGripOverhang(barWidth: number): number {
+  const insideBar = Math.min(GRIP_INSIDE_BAR, barWidth / 3)
+
+  return GRIP_WIDTH - insideBar
+}
+
 export function writeRoundPath(points: readonly Point[]): string {
   const parts: string[] = []
 
