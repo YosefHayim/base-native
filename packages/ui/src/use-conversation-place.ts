@@ -91,7 +91,6 @@ interface ConversationPlace {
 }
 
 const IS_WEB = Platform.OS == 'web'
-export const KEPT_PLACE = pickKeptPlace(Platform.OS)
 const FARTHEST_VISIBLE_WAY = 3000
 const NEXT_TRY_MILLISECONDS = 40
 const STANDSTILL_MILLISECONDS = 150
@@ -623,6 +622,11 @@ export function useConversationPlace({
     room,
     isPlaced,
     isAtNewest,
+    keptPlace: pickKeptPlace({
+      phoneSystem: Platform.OS,
+      isAtNewest,
+      isMotionReduced,
+    }),
     missedCount: countMessagesAfter(messages, lastSeenId),
     goToNewest,
     goToMessage,

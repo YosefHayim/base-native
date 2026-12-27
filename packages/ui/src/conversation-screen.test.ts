@@ -227,14 +227,46 @@ describe('where the conversation moves', function describeMoves() {
 
 describe('what a phone holds in place', function describeKeptPlace() {
   test('Android goes to a new message by itself, or it would stay out of sight', function followsOnAndroid() {
-    expect(pickKeptPlace('android')).toEqual({
+    const keptPlace = pickKeptPlace({
+      phoneSystem: 'android',
+      isAtNewest: true,
+      isMotionReduced: false,
+    })
+
+    expect(keptPlace).toEqual({
       minIndexForVisible: 0,
       autoscrollToTopThreshold: 40,
     })
   })
 
+  test('without movement nothing glides to a new message on Android', function staysStillOnAndroid() {
+    const keptPlace = pickKeptPlace({
+      phoneSystem: 'android',
+      isAtNewest: true,
+      isMotionReduced: true,
+    })
+
+    expect(keptPlace).toBeUndefined()
+  })
+
+  test('without movement Android still holds an older message in place', function holdsOlderOnAndroid() {
+    const keptPlace = pickKeptPlace({
+      phoneSystem: 'android',
+      isAtNewest: false,
+      isMotionReduced: true,
+    })
+
+    expect(keptPlace?.minIndexForVisible).toBe(0)
+  })
+
   test('an iPhone only holds what is being read', function holdsOnIphone() {
-    expect(pickKeptPlace('ios')).toEqual({ minIndexForVisible: 0 })
+    const keptPlace = pickKeptPlace({
+      phoneSystem: 'ios',
+      isAtNewest: true,
+      isMotionReduced: true,
+    })
+
+    expect(keptPlace).toEqual({ minIndexForVisible: 0 })
   })
 })
 

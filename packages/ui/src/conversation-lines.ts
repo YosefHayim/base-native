@@ -176,15 +176,30 @@ export function pickKeyScroll(key: string, roomHeight: number) {
 // Less than a line over the newest message still counts as being there.
 export const CLOSE_TO_NEWEST = 40
 
+interface PhoneReading {
+  phoneSystem: string
+  isAtNewest: boolean
+  isMotionReduced: boolean
+}
+
 // How a phone holds what is being read in place when a message comes in below.
 // Android does that after the list went to the newest one, and would push it
 // back. So there it is told to go to the newest one itself.
-export function pickKeptPlace(phoneSystem: string) {
-  if (phoneSystem == 'android') {
-    return { minIndexForVisible: 0, autoscrollToTopThreshold: CLOSE_TO_NEWEST }
+export function pickKeptPlace({
+  phoneSystem,
+  isAtNewest,
+  isMotionReduced,
+}: PhoneReading) {
+  if (phoneSystem != 'android') {
+    return { minIndexForVisible: 0 }
   }
 
-  return { minIndexForVisible: 0 }
+  // It would glide there. With nothing held, the newest stays in sight anyway.
+  if (isMotionReduced && isAtNewest) {
+    return undefined
+  }
+
+  return { minIndexForVisible: 0, autoscrollToTopThreshold: CLOSE_TO_NEWEST }
 }
 
 export interface ScrollStand {
