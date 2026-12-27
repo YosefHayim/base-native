@@ -4,6 +4,7 @@ export {
   IllustrationIcon,
   type IllustrationIconProps,
   type IllustrationProps,
+  type IllustrationScene,
   type IllustrationSize,
   type IllustrationStatus,
   type IllustrationSubject,
