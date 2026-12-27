@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import { Entrance } from './entrance'
 import { Icon } from './icon'
 import { ScreenRow } from './screen-row'
@@ -9,6 +8,7 @@ import type {
   SettingsRow,
   SettingsSwitchRow,
 } from './settings-rows'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useScreenSend } from './use-screen-send'

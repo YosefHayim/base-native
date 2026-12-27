@@ -52,6 +52,7 @@ import {
 import { useWheel } from './image-cropper-wheel'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves the photo does not scroll the page.
@@ -111,6 +112,27 @@ interface PhotoDrag {
   stageY: number
 }
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    imageCropper: ImageCropperLabels
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  photo: 'Photo in the frame',
+  hint: 'Arrow keys move the photo, plus and minus bring it closer',
+  zoom: 'Closer',
+  turn: 'Straighten',
+  quarterTurn: 'Turn a quarter',
+  reset: 'Start over',
+  moveLeft: 'Move left',
+  moveRight: 'Move right',
+  moveUp: 'Move up',
+  moveDown: 'Move down',
+}
+
 // Closer is to the right in every language, as on a volume bar.
 const LEFT_TO_RIGHT: ViewStyle = { direction: 'ltr' }
 
@@ -131,7 +153,7 @@ export function ImageCropper({
 }: ImageCropperProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const words = { ...DEFAULT_LABELS, ...labels }
+  const words = useWords('imageCropper', englishWords, labels)
 
   const { knownRatio, readLoadedRatio } = usePhotoRatio(source, photoRatio)
   const shapes = {
@@ -667,19 +689,6 @@ function useRecentMoves() {
   }
 
   return { areRecent, note }
-}
-
-const DEFAULT_LABELS: ImageCropperLabels = {
-  photo: 'Photo in the frame',
-  hint: 'Arrow keys move the photo, plus and minus bring it closer',
-  zoom: 'Closer',
-  turn: 'Straighten',
-  quarterTurn: 'Turn a quarter',
-  reset: 'Start over',
-  moveLeft: 'Move left',
-  moveRight: 'Move right',
-  moveUp: 'Move up',
-  moveDown: 'Move down',
 }
 
 const WHOLE_PHOTO: ImageCrop = { x: 0, y: 0, width: 1, height: 1, turn: 0 }

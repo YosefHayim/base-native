@@ -105,7 +105,7 @@ function buildsTheThemeOnScreen() {
 }
 
 function buildsTheChosenLanguage() {
-  for (const language of ['german', 'french'] as const) {
+  for (const language of ['german', 'french', 'hebrew'] as const) {
     const code = writeThemeCode({ ...defaultSettings, language })
     const [, afterStart = ''] = code.split('const language = ')
     const [languageCall] = afterStart.split('\n\n')
@@ -115,6 +115,14 @@ function buildsTheChosenLanguage() {
     expect(runCall(createLanguage)).toEqual(createLanguage(choices))
     expect(code).toContain('<ThemeProvider language={language}>')
   }
+}
+
+function turnsTheAppAround() {
+  const hebrewCode = writeThemeCode({ ...defaultSettings, language: 'hebrew' })
+  const germanCode = writeThemeCode({ ...defaultSettings, language: 'german' })
+
+  expect(hebrewCode).toContain('<DirectionProvider direction="rtl">')
+  expect(germanCode).not.toContain('DirectionProvider')
 }
 
 function connectsTheVibration() {
@@ -147,6 +155,7 @@ describe('code of the theme', function describeThemeCode() {
     buildsTheThemeOnScreen,
   )
   test('builds exactly the chosen language', buildsTheChosenLanguage)
+  test('a language read from the right turns the app around', turnsTheAppAround)
   test('connects the vibration of the phone', connectsTheVibration)
   test('sets light or dark when one is chosen', setsTheChosenMode)
   test('leaves out what is already the default', leavesOutTheDefaults)

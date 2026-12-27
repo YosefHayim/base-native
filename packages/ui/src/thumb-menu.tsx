@@ -7,14 +7,13 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-
 import { readStatusBarHeight, useModalSize } from './status-bar-height'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
@@ -41,8 +40,25 @@ import {
   readStyleLeft,
   watchHeldClicks,
 } from './thumb-menu-page'
+import { useWords } from './use-words'
 
 export type { ThumbMenuAction }
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    thumbMenu: ThumbMenuWords
+  }
+}
+
+interface ThumbMenuWords {
+  actions: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  actions: 'Actions',
+}
 
 const HOLD_MILLISECONDS = 350
 const SCROLL_DISTANCE = 8
@@ -94,7 +110,8 @@ interface RightClick {
 
 export function ThumbMenu(props: ThumbMenuProps) {
   const { children, actions, onAction, label, style } = props
-  const { menuLabel = 'Actions', disabled = false } = props
+  const { menuLabel, disabled = false } = props
+  const words = useWords('thumbMenu', englishWords, { actions: menuLabel })
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const screen = useModalSize()
@@ -529,7 +546,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
       </View>
 
       <Pressable
-        accessibilityLabel={`${menuLabel}, ${label}`}
+        accessibilityLabel={`${words.actions}, ${label}`}
         accessibilityRole="button"
         accessibilityState={{ expanded: shownMenu != null, disabled }}
         disabled={disabled}

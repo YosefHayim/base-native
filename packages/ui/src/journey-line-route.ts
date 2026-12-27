@@ -184,22 +184,3 @@ export function formatClockTime(minutes: number) {
 
   return `${String(hours).padStart(2, '0')}:${String(restMinutes).padStart(2, '0')}`
 }
-
-export function describeDelay(delayMinutes: number) {
-  if (delayMinutes == 0) {
-    return 'on time'
-  }
-
-  const minutes = Math.abs(delayMinutes)
-  let unit = 'minutes'
-
-  if (minutes == 1) {
-    unit = 'minute'
-  }
-
-  if (delayMinutes < 0) {
-    return `${minutes} ${unit} early`
-  }
-
-  return `${minutes} ${unit} late`
-}

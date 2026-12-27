@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
-
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { Calendar } from './calendar'
 import type { CalendarSpan } from './calendar-days'
 import { CheckMark } from './check-mark'
@@ -17,6 +16,7 @@ import {
   writeDay,
 } from './data-table-rules'
 import { type PreparedColumn, useDataTable } from './data-table-state'
+import { Text } from './text'
 import { TextField } from './text-field'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'

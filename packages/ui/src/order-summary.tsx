@@ -15,6 +15,7 @@ import {
 import { Announcement } from './announcement'
 import { CrossFade } from './cross-fade'
 import { Entrance, type EntrancePreset } from './entrance'
+import { useLocale } from './locale'
 import { ChevronDownMark } from './marks'
 import { writeMoney } from './money-text'
 import { MovingNumber, type NumberEffect } from './moving-number'
@@ -36,7 +37,8 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export { writeMoney } from './money-text'
 export type {
@@ -59,6 +61,35 @@ export interface OrderSummaryLabels {
   notKnownYet: string
   taxIncluded: string
   countPieces: (pieces: number) => string
+}
+
+interface OrderSummaryWords extends OrderSummaryLabels {
+  title: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    orderSummary: OrderSummaryWords
+  }
+}
+
+const englishWords = {
+  title: 'Your order',
+  subtotal: 'Subtotal',
+  delivery: 'Delivery',
+  tax: 'Tax',
+  total: 'Total',
+  free: 'Free',
+  notKnownYet: 'Next step',
+  taxIncluded: 'Includes tax of',
+  countPieces: function countInEnglish(pieces: number) {
+    if (pieces == 1) {
+      return '1 item'
+    }
+
+    return `${pieces} items`
+  },
 }
 
 interface OrderSummaryProps extends OrderAmounts {
@@ -108,8 +139,8 @@ export function OrderSummary({
   tax,
   taxIncluded = false,
   currency,
-  locale,
-  title = 'Your order',
+  locale: ownLocale,
+  title: ownTitle,
   folding = 'phone',
   open,
   defaultOpen = false,
@@ -119,13 +150,17 @@ export function OrderSummary({
   numberEffect,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: OrderSummaryProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const screen = useWindowDimensions()
   const folded = useControlledOpen(open, defaultOpen, onOpenChange)
 
-  const labels = { ...ENGLISH_LABELS, ...ownLabels }
+  const labels = useWords('orderSummary', englishWords, {
+    ...ownLabels,
+    title: ownTitle,
+  })
   const parts = listOrderParts({
     lines,
     discounts,
@@ -183,7 +218,7 @@ export function OrderSummary({
           isFoldable={isFoldable}
           isOpen={isOpen}
           pieces={labels.countPieces(countPieces(lines))}
-          title={title}
+          title={labels.title}
           onPress={toggleFold}
         />
 
@@ -253,25 +288,6 @@ export function OrderSummary({
 const CHANGE_MILLISECONDS = 6000
 const TURN_MILLISECONDS = 200
 const PHONE_WIDTH = 640
-
-const ENGLISH_LABELS: OrderSummaryLabels = {
-  subtotal: 'Subtotal',
-  delivery: 'Delivery',
-  tax: 'Tax',
-  total: 'Total',
-  free: 'Free',
-  notKnownYet: 'Next step',
-  taxIncluded: 'Includes tax of',
-  countPieces: countInEnglish,
-}
-
-function countInEnglish(pieces: number): string {
-  if (pieces == 1) {
-    return '1 item'
-  }
-
-  return `${pieces} items`
-}
 
 function canFold(folding: OrderSummaryFolding, screenWidth: number): boolean {
   switch (folding) {
@@ -381,7 +397,7 @@ function Heading({ title, pieces, isOpen, isFoldable, onPress }: HeadingProps) {
 }
 
 function useTurn(isOpen: boolean): Animated.Value {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [turn] = useState(function createTurn() {
     return new Animated.Value(Number(isOpen))
   })
@@ -390,7 +406,7 @@ function useTurn(isOpen: boolean): Animated.Value {
     function turnChevron() {
       const turning = Animated.timing(turn, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, TURN_MILLISECONDS),
+        duration: TURN_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -401,7 +417,7 @@ function useTurn(isOpen: boolean): Animated.Value {
         turning.stop()
       }
     },
-    [isMotionReduced, isOpen, turn],
+    [isOpen, turn, timeScale],
   )
 
   return turn

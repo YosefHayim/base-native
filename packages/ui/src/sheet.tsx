@@ -4,15 +4,14 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { WEB_DRAG_LOOK } from './sheet-content'
 import { sharedSheet, useSheet, useSheetPanel } from './sheet-shared'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -53,7 +52,7 @@ export function Sheet({
   onOpenChange,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: SheetProps) {
   const { isOpen, changeOpen } = useControlledOpen(
     open,

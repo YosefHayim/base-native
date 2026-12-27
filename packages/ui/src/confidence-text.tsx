@@ -6,12 +6,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextLayoutEvent,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { Phrase } from './confidence-text-phrase'
@@ -24,9 +22,35 @@ import {
   useMovingNumber,
 } from './confidence-text-threads'
 import type { Direction } from './direction'
+import { sharedDirection } from './shared-direction'
+import { AnimatedText, Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    confidenceText: ConfidenceTextWords
+  }
+}
+
+interface ConfidenceTextWords {
+  fairlySure: string
+  lessSure: string
+  aGuess: string
+  check: string
+  dimWhatIsSure: string
+}
+
+const englishWords = {
+  fairlySure: 'Fairly sure',
+  lessSure: 'Less sure',
+  aGuess: 'A guess',
+  check: 'Check',
+  dimWhatIsSure: 'Dim what is sure',
+}
 
 export type Confidence = 'sure' | 'likely' | 'unsure' | 'guess'
 export type ConfidenceTextSize = 'sm' | 'md' | 'lg'
@@ -89,14 +113,21 @@ export function ConfidenceText({
   onDimmedChange,
   filter: hasFilter = true,
   size = 'md',
-  likelyLabel = 'Fairly sure',
-  unsureLabel = 'Less sure',
-  guessLabel = 'A guess',
-  checkLabel = 'Check',
-  filterLabel = 'Dim what is sure',
+  likelyLabel,
+  unsureLabel,
+  guessLabel,
+  checkLabel,
+  filterLabel,
   style,
 }: ConfidenceTextProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('confidenceText', englishWords, {
+    fairlySure: likelyLabel,
+    lessSure: unsureLabel,
+    aGuess: guessLabel,
+    check: checkLabel,
+    dimWhatIsSure: filterLabel,
+  })
   const [lines, setLines] = useState<readonly TextLine[]>([])
   const [storedOpenPart, setStoredOpenPart] = useState(defaultOpenPart)
   const { isOpen: isDimmed, changeOpen: changeDimmed } = useControlledOpen(
@@ -140,13 +171,13 @@ export function ConfidenceText({
         return ''
 
       case 'likely':
-        return likelyLabel
+        return words.fairlySure
 
       case 'unsure':
-        return unsureLabel
+        return words.lessSure
 
       case 'guess':
-        return guessLabel
+        return words.aGuess
     }
   }
 
@@ -168,9 +199,9 @@ export function ConfidenceText({
 
     if (confidence == 'sure') {
       return (
-        <Animated.Text key={partIndex} style={{ opacity: sureOpacity }}>
+        <AnimatedText key={partIndex} style={{ opacity: sureOpacity }}>
           {part.text}
-        </Animated.Text>
+        </AnimatedText>
       )
     }
 
@@ -197,40 +228,42 @@ export function ConfidenceText({
   }
 
   return (
-    <View
-      dir={direction}
-      style={[looks.frame, pickPhoneDirection(direction), style]}
-    >
-      <View>
-        <ThreadLayer
-          lines={lines}
-          openPartIndex={openPartIndex}
-          parts={parts}
-          textLook={textLook}
+    <sharedDirection.Provider value={direction}>
+      <View
+        dir={direction}
+        style={[looks.frame, pickPhoneDirection(direction), style]}
+      >
+        <View>
+          <ThreadLayer
+            lines={lines}
+            openPartIndex={openPartIndex}
+            parts={parts}
+            textLook={textLook}
+          />
+
+          <Text onTextLayout={rememberLines} style={textLook}>
+            {parts.map(renderPart)}
+          </Text>
+        </View>
+
+        <Announcement words={writeNoteWords(shownPart, shownLevelLabel)} />
+
+        <Note
+          checkLabel={words.check}
+          levelLabel={shownLevelLabel}
+          onCheck={pickCheckPress()}
+          part={shownPart}
         />
 
-        <Text onTextLayout={rememberLines} style={textLook}>
-          {parts.map(renderPart)}
-        </Text>
+        {hasFilter && hasMarkedPart && (
+          <FilterSwitch
+            isOn={isDimmed}
+            label={words.dimWhatIsSure}
+            onPress={toggleDimmed}
+          />
+        )}
       </View>
-
-      <Announcement words={writeNoteWords(shownPart, shownLevelLabel)} />
-
-      <Note
-        checkLabel={checkLabel}
-        levelLabel={shownLevelLabel}
-        onCheck={pickCheckPress()}
-        part={shownPart}
-      />
-
-      {hasFilter && hasMarkedPart && (
-        <FilterSwitch
-          isOn={isDimmed}
-          label={filterLabel}
-          onPress={toggleDimmed}
-        />
-      )}
-    </View>
+    </sharedDirection.Provider>
   )
 }
 

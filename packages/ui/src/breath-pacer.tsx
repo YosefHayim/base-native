@@ -8,7 +8,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { SETTLE_MILLISECONDS, useBreath } from './breath-pacer-clock'
 import { BreathFlower, BreathRing } from './breath-pacer-flower'
@@ -22,12 +21,40 @@ import {
   listBreathParts,
 } from './breath-pacer-rhythm'
 import { canUseNativeDriver } from './native-driver'
+import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { BreathPattern, BreathPhase } from './breath-pacer-rhythm'
 export type BreathPacerSize = 'sm' | 'md' | 'lg'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    breathPacer: BreathPacerWords
+  }
+}
+
+interface BreathPacerWords {
+  in: string
+  holdFull: string
+  out: string
+  holdEmpty: string
+  start: string
+  pause: string
+}
+
+const englishWords = {
+  in: 'In',
+  holdFull: 'Hold',
+  out: 'Out',
+  holdEmpty: 'Hold',
+  start: 'Start',
+  // Only heard, with a screen reader.
+  pause: 'Pause',
+}
 
 interface BreathPacerProps {
   pattern?: BreathPattern
@@ -64,8 +91,8 @@ export function BreathPacer({
   quiet: isQuiet = false,
   size = 'md',
   phaseLabels,
-  startLabel = 'Start',
-  pauseLabel = 'Pause',
+  startLabel,
+  pauseLabel,
   style,
 }: BreathPacerProps) {
   const looks = useLooks(describeLooks)
@@ -74,9 +101,19 @@ export function BreathPacer({
   const [isPressed, setIsPressed] = useState(false)
 
   const isRunning = running ?? isStartedByPress
-  const labels = { ...PHASE_LABELS, ...phaseLabels }
+  const words = useWords('breathPacer', englishWords, {
+    ...phaseLabels,
+    start: startLabel,
+    pause: pauseLabel,
+  })
+  const labels: Record<BreathPhase, string> = {
+    in: words.in,
+    holdFull: words.holdFull,
+    out: words.out,
+    holdEmpty: words.holdEmpty,
+  }
   const parts = useBreathParts(pattern)
-  const allWords = [...Object.values(labels), startLabel]
+  const allWords = [...Object.values(labels), words.start]
   const wordSize = fitWordSize(allWords, WORDS[size].fontSize)
 
   const { place, phase, hasBegun } = useBreath({
@@ -132,7 +169,7 @@ export function BreathPacer({
 
   function pickWord() {
     if (isPressable && isRunning == false) {
-      return startLabel
+      return words.start
     }
 
     return labels[phase]
@@ -140,10 +177,10 @@ export function BreathPacer({
 
   function pickPressLabel() {
     if (isRunning) {
-      return pauseLabel
+      return words.pause
     }
 
-    return startLabel
+    return words.start
   }
 
   return (
@@ -167,7 +204,7 @@ export function BreathPacer({
         <View
           style={[looks.pearl, PEARLS[size], isPressed && looks.pressedPearl]}
         >
-          <Animated.Text
+          <AnimatedText
             adjustsFontSizeToFit
             numberOfLines={2}
             style={[
@@ -178,7 +215,7 @@ export function BreathPacer({
             ]}
           >
             {pickWord()}
-          </Animated.Text>
+          </AnimatedText>
         </View>
       </View>
 
@@ -262,13 +299,6 @@ function useOpenness({ parts, place, isResting }: FlowerOptions) {
 
 // In for 4 seconds, hold for 7, out for 8: a well-known one for falling asleep.
 const CALM_PATTERN: BreathPattern = { in: 4, holdFull: 7, out: 8 }
-
-const PHASE_LABELS: Record<BreathPhase, string> = {
-  in: 'In',
-  holdFull: 'Hold',
-  out: 'Out',
-  holdEmpty: 'Hold',
-}
 
 const RESTING_OPENNESS = 0.86
 

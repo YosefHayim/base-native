@@ -1,11 +1,5 @@
 import { type ReactElement, useId, useState } from 'react'
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, {
   Defs,
   LinearGradient,
@@ -13,9 +7,9 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -166,7 +160,7 @@ export function GradientPicker({
   copy,
   defaultKind,
   style,
-  entrance = 'rise',
+  entrance,
 }: GradientPickerProps) {
   const looks = useLooks(describeLooks)
 

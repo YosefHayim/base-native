@@ -10,13 +10,11 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
 import {
@@ -24,6 +22,7 @@ import {
   type PanelAlign,
   type PanelSide,
 } from './floating-panel-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -85,7 +84,7 @@ export function Popover({
   onOpenChange,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: PopoverProps) {
   const looks = useLooks(describeLooks)
   const anchorRef = useRef<ViewInstance | null>(null)

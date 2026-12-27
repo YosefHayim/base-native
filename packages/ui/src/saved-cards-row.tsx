@@ -22,7 +22,7 @@ import {
 } from './saved-cards-rules'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
 
 export type CardRowElement = ComponentRef<typeof Pressable>
@@ -69,6 +69,7 @@ export function SavedCardsRow({
   onRenewPress,
 }: SavedCardsRowProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const lastDigits = keepLastDigits(card.lastDigits)
   const isExpired = expiry == 'expired'
@@ -78,6 +79,10 @@ export function SavedCardsRow({
   const cardName = `${card.brand}, ${labels.endingIn(lastDigits)}`
 
   function choose() {
+    if (isChosen == false) {
+      vibrate('tick')
+    }
+
     onChoose(card.id)
   }
 

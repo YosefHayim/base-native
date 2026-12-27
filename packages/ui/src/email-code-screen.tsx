@@ -2,30 +2,39 @@ import { type ReactNode, useRef, useState } from 'react'
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   type TextInputInstance,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { keepCodeDigits } from './email-code-digits'
 import { EmailCodeField } from './email-code-field'
+import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenSendAgain, type ScreenSendAgainWords } from './screen-send-again'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useResendWait } from './use-resend-wait'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
-export interface EmailCodeWords extends ScreenSendAgainWords {
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    emailCodeScreen: EmailCodeWords
+  }
+}
+
+export interface EmailCodeWords
+  extends ScreenSendAgainWords,
+    Pick<SharedWords, 'back'> {
   title: string
   line: (email: string) => string
   code: string
   check: string
   right: string
   sentAgain: string
-  back: string
   codeIncomplete: string
   failed: string
 }
@@ -46,21 +55,20 @@ interface EmailCodeScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const englishWords: EmailCodeWords = {
+const englishWords = {
   title: 'Enter the code',
-  line: function writeLine(email) {
+  line: function writeLine(email: string) {
     return `We sent it to ${email}`
   },
   code: 'Code from the email',
   check: 'Continue',
   right: 'That’s right',
   sendAgain: 'Send a new code',
-  sendAgainIn: function writeSendAgainIn(timeLeft) {
+  sendAgainIn: function writeSendAgainIn(timeLeft: string) {
     return `New code in ${timeLeft}`
   },
   sentAgain: 'A new code is on its way',
   otherEmail: 'Use another email',
-  back: 'Back',
   codeIncomplete: 'The code isn’t complete yet',
   failed: 'That didn’t go through. Check your connection and try again.',
 }
@@ -82,7 +90,8 @@ export function EmailCodeScreen({
   style,
 }: EmailCodeScreenProps) {
   const looks = useLooks(describeLooks)
-  const shownWords = { ...englishWords, ...words }
+  const vibrate = useVibration()
+  const shownWords = useWords('emailCodeScreen', englishWords, words)
   const [code, setCode] = useState('')
   const [wrongCount, setWrongCount] = useState(0)
   const [isRight, setIsRight] = useState(false)
@@ -115,8 +124,10 @@ export function EmailCodeScreen({
       const foundProblem = await onCheck(completeCode)
 
       if (foundProblem == null) {
+        vibrate('success')
         setIsRight(true)
       } else {
+        vibrate('warning')
         setCode('')
         setWrongCount(function addOne(countBefore) {
           return countBefore + 1

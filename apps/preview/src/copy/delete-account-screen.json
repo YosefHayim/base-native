@@ -28,7 +28,7 @@
     "pressAgain": "Zum Löschen noch einmal drücken",
     "deletedTitle": "Ihr Konto ist gelöscht",
     "deletedLine": "Alles ist weg, und Sie bekommen keine E-Mails mehr von uns.",
-    "done": "Schließen"
+    "close": "Schließen"
   },
   "states": {
     "reason": "A reason",
@@ -82,7 +82,7 @@
     {
       "name": "locale",
       "kind": "string",
-      "notes": "Writes numbers and dates the way people do there, such as de-DE. The phone's own by default."
+      "notes": "Writes numbers and dates the way people do there, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "words",
@@ -123,7 +123,7 @@
     "failed": "When onDelete throws. Default Nothing was deleted. Check your connection and try again.",
     "deletedTitle": "Default Your account is deleted.",
     "deletedLine": "Without goneOn. Default Everything is gone, and we won’t email you again.",
-    "done": "The button after deleting. Default Close.",
+    "close": "The button after deleting. Default Close.",
     "back": "The spoken name of the back button. Default Back."
   }
 }

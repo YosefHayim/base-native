@@ -16,12 +16,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useIsRightToLeft } from './chart-axis'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark } from './marks'
@@ -37,10 +35,37 @@ import {
   flyAway,
   useCardSwipe,
 } from './notification-stack-swipe'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    notificationStack: NotificationStackWords
+  }
+}
+
+interface NotificationStackWords {
+  showLess: string
+  clearAll: string
+  remove: string
+  countNotifications: (count: number) => string
+}
+
+const englishWords = {
+  showLess: 'Show less',
+  clearAll: 'Clear all',
+  // Only heard, with a screen reader.
+  remove: 'Remove',
+  // How many are in the closed pile, which holds two or more.
+  countNotifications(count: number) {
+    return `${count} notifications`
+  },
+}
 
 export interface StackedNotification {
   // Its own name in the list, such as the id from your server.
@@ -92,17 +117,23 @@ export function NotificationStack({
   onOpenChange,
   onPress,
   onRemove,
-  countLabel = 'notifications',
-  showLessLabel = 'Show less',
-  clearLabel = 'Clear all',
-  removeLabel = 'Remove',
+  countLabel,
+  showLessLabel,
+  clearLabel,
+  removeLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: NotificationStackProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('notificationStack', englishWords, {
+    showLess: showLessLabel,
+    clearAll: clearLabel,
+    remove: removeLabel,
+  })
   const { fontScale } = useWindowDimensions()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const firstCard = useRef<ComponentRef<typeof Pressable>>(null)
   const [pressCount, setPressCount] = useState(0)
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
@@ -119,6 +150,11 @@ export function NotificationStack({
   const listedNames = notifications.map(readName)
   const listKey = listedNames.join(' ')
   const [knownList, setKnownList] = useState(listKey)
+  let spokenCount = words.countNotifications(count)
+
+  if (countLabel != null) {
+    spokenCount = `${count} ${countLabel}`
+  }
 
   const [shownHeight] = useState(function createShownHeight() {
     return new Animated.Value(height)
@@ -133,14 +169,14 @@ export function NotificationStack({
     function makeRoom() {
       const growing = Animated.timing(shownHeight, {
         toValue: height,
-        duration: pickMotionMilliseconds(isMotionReduced, FAN_MILLISECONDS),
+        duration: FAN_MILLISECONDS * timeScale,
         easing: glideEase,
         useNativeDriver: false,
       })
 
       growing.start()
     },
-    [height, isMotionReduced, shownHeight],
+    [height, shownHeight, timeScale],
   )
 
   // Cards that come back must not start where the last ones flew to.
@@ -189,7 +225,13 @@ export function NotificationStack({
       side = -1
     }
 
-    flyAway({ shift: pileShift, side, isMotionReduced, onGone: removeAll })
+    flyAway({
+      shift: pileShift,
+      side,
+      isMotionReduced,
+      timeScale,
+      onGone: removeAll,
+    })
   }
 
   function handleKeyDown(event: KeyDownEvent) {
@@ -213,17 +255,17 @@ export function NotificationStack({
               {label}
             </Text>
 
-            <HeaderButton label={showLessLabel} onPress={pileUp} />
+            <HeaderButton label={words.showLess} onPress={pileUp} />
 
             {onRemove != null && (
-              <HeaderButton label={clearLabel} onPress={clearAll} />
+              <HeaderButton label={words.clearAll} onPress={clearAll} />
             )}
           </Entrance>
         )}
 
         {notifications.map(function showCard(notification, index) {
-          const words = `${notification.title}, ${notification.description}`
-          let spokenName = words
+          const notificationWords = `${notification.title}, ${notification.description}`
+          let spokenName = notificationWords
           let ref: Ref<ComponentRef<typeof Pressable>> = null
 
           if (index == 0) {
@@ -231,7 +273,7 @@ export function NotificationStack({
           }
 
           if (isPile && isOpen == false) {
-            spokenName = `${label}, ${count} ${countLabel}. ${words}`
+            spokenName = `${label}, ${spokenCount}. ${notificationWords}`
           }
 
           function removeOne() {
@@ -270,7 +312,7 @@ export function NotificationStack({
             <StackCard
               arrives={hasChanged}
               cardHeight={cardHeight}
-              removeLabel={removeLabel}
+              removeLabel={words.remove}
               index={index}
               isOpen={isOpen}
               isPile={isPile}
@@ -305,6 +347,7 @@ function StackCard({
 }: StackCardProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const place = placeCard({ index, isOpen, cardHeight })
   const { top, scale, opacity } = place
   const isBehind = isPile && isOpen == false && index > 0
@@ -350,7 +393,7 @@ function StackCard({
           Animated.spring(moves.scale, { ...spring, toValue: scale }),
           Animated.timing(moves.opacity, {
             toValue: opacity,
-            duration: FADE_MILLISECONDS,
+            duration: FADE_MILLISECONDS * timeScale,
             useNativeDriver,
           }),
         ]),
@@ -362,7 +405,7 @@ function StackCard({
         moving.stop()
       }
     },
-    [index, isMotionReduced, moves, opacity, scale, top],
+    [index, isMotionReduced, moves, opacity, scale, timeScale, top],
   )
 
   // A closed pile is pulled away as a whole, an open one card by card.
@@ -383,7 +426,7 @@ function StackCard({
   })
 
   function removeByButton() {
-    flyAway({ shift, side: 1, isMotionReduced, onGone: remove })
+    flyAway({ shift, side: 1, isMotionReduced, timeScale, onGone: remove })
   }
 
   function handlePress() {

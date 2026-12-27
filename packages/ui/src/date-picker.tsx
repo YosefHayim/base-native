@@ -3,13 +3,11 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Calendar, type CalendarLabels } from './calendar'
 import { isPeriodAllowed } from './calendar-periods'
 import { FloatingCalendar } from './date-picker-floating-calendar'
@@ -17,6 +15,7 @@ import { MomentFields } from './date-picker-moment'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useLocale } from './locale'
 import { ChevronDownMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import type { Clock, TimePickerLabels } from './time-picker-words'
@@ -377,7 +376,7 @@ export function DatePicker({
   minuteStep = 5,
   clock,
   style,
-  entrance = 'rise',
+  entrance,
   ...limits
 }: DatePickerProps): ReactElement {
   const locale = useLocale()

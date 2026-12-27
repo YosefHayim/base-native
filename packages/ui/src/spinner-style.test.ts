@@ -24,6 +24,18 @@ vi.mock('react', async function replaceHooks(importOriginal) {
   }
 })
 
+// The spinner is called here as a plain function, so nothing can hand it the
+// app's words. It gets the English ones.
+vi.mock('./use-words', async function readEnglishWords() {
+  const { englishSharedWords } = await import('./language')
+
+  return {
+    useSharedWords: function readSharedWords() {
+      return englishSharedWords
+    },
+  }
+})
+
 interface StyledProps {
   children?: ReactNode
   style?: unknown

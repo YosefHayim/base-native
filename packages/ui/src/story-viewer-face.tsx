@@ -1,9 +1,9 @@
 import { useId } from 'react'
-import { Animated, Image, StyleSheet, Text, View } from 'react-native'
+import { Animated, Image, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-
 import { AvatarDrawing } from './avatar-drawing'
 import type { Story, StorySlide } from './story-viewer-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

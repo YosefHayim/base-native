@@ -7,11 +7,9 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Avatar, AvatarImage, pickAvatarSize } from './avatar'
 import { CallButton } from './call-button'
@@ -20,36 +18,21 @@ import { CallShade } from './call-shade'
 import { ChatInput } from './chat-input'
 import { Entrance } from './entrance'
 import { Icon } from './icon'
+import {
+  englishIncomingCallScreenWords,
+  type IncomingCallWords,
+} from './incoming-call-screen-words'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
 export type CallKind = 'voice' | 'video'
 
-export interface IncomingCallWords {
-  voiceCall: string
-  videoCall: string
-  accept: string
-  decline: string
-  withoutVideo: string
-  answerWithMessage: string
-  silence: string
-  // Under the name once the phone is quiet.
-  silenced: (name: string) => string
-  replyTitle: (name: string) => string
-  replies: readonly string[]
-  ownReply: string
-  send: string
-  backToCall: string
-  replySent: (name: string) => string
-  connecting: string
-  missed: string
-  callBack: string
-  close: string
-  failed: string
-}
+export type { IncomingCallWords } from './incoming-call-screen-words'
 
 export interface CallPerson {
   name: string
@@ -82,38 +65,6 @@ interface IncomingCallScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const englishWords: IncomingCallWords = {
-  voiceCall: 'Incoming call',
-  videoCall: 'Incoming video call',
-  accept: 'Accept',
-  decline: 'Decline',
-  withoutVideo: 'Without video',
-  answerWithMessage: 'Message',
-  silence: 'Silence',
-  silenced: function writeSilenced(name) {
-    return `Quiet now. For ${name} it still rings.`
-  },
-  replyTitle: function writeReplyTitle(name) {
-    return `Decline and write to ${name}`
-  },
-  replies: [
-    "Can't talk right now",
-    "I'll call you in 10 minutes",
-    'Is it urgent?',
-  ],
-  ownReply: 'Your own words',
-  send: 'Send',
-  backToCall: 'Back to the call',
-  replySent: function writeReplySent(name) {
-    return `Sent to ${name}`
-  },
-  connecting: 'Connecting',
-  missed: 'Missed call',
-  callBack: 'Call back',
-  close: 'Close',
-  failed: "The call didn't connect. Try once more.",
-}
-
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function IncomingCallScreen({
@@ -140,7 +91,11 @@ function OneIncomingCall({
   style,
 }: Omit<IncomingCallScreenProps, 'callId'>) {
   const looks = useLooks(describeLooks)
-  const words = { ...englishWords, ...ownWords }
+  const words = useWords(
+    'incomingCallScreen',
+    englishIncomingCallScreenWords,
+    ownWords,
+  )
   const { send, isSending, problem } = useScreenSend(words.failed)
 
   const [isSilenced, setIsSilenced] = useState(false)

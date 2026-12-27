@@ -15,12 +15,10 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useIsRightToLeft } from './chart-axis'
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -32,11 +30,13 @@ import {
   type PlanValue,
   scrollToColumn,
 } from './plan-comparison-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { Toggle } from './toggle'
 import { glideEase } from './use-glide'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { PlanFeature, PlanValue } from './plan-comparison-rules'
 
@@ -47,6 +47,26 @@ declare module 'react-native' {
     scrollSnapType?: 'x mandatory'
     scrollSnapAlign?: 'start'
   }
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    planComparison: PlanComparisonWords
+  }
+}
+
+interface PlanComparisonWords {
+  onlyDifferences: string
+  included: string
+  notIncluded: string
+}
+
+const englishWords = {
+  onlyDifferences: 'Only differences',
+  // Only heard, with a screen reader.
+  included: 'Included',
+  notIncluded: 'Not included',
 }
 
 export interface ComparedPlan {
@@ -106,13 +126,18 @@ export function PlanComparison({
   defaultValue,
   onValueChange,
   defaultDifferencesOnly = false,
-  differencesLabel = 'Only differences',
-  includedLabel = 'Included',
-  missingLabel = 'Not included',
+  differencesLabel,
+  includedLabel,
+  missingLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: PlanComparisonProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('planComparison', englishWords, {
+    onlyDifferences: differencesLabel,
+    included: includedLabel,
+    notIncluded: missingLabel,
+  })
   const { fontScale } = useWindowDimensions()
   const isMotionReduced = useReducedMotion()
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null)
@@ -214,10 +239,10 @@ export function PlanComparison({
     }
 
     if (planValue) {
-      return includedLabel
+      return words.included
     }
 
-    return missingLabel
+    return words.notIncluded
   }
 
   return (
@@ -231,7 +256,7 @@ export function PlanComparison({
             size="sm"
             variant="outline"
           >
-            {differencesLabel}
+            {words.onlyDifferences}
           </Toggle>
         </View>
       )}
@@ -319,13 +344,13 @@ export function PlanComparison({
                   >
                     {plans.map(function showValue(plan, planIndex) {
                       const planValue = feature.values[planIndex] ?? false
-                      const words = writeValue(planValue)
+                      const writtenValue = writeValue(planValue)
 
                       return (
                         <PlanCell
                           key={plan.name}
                           planValue={planValue}
-                          spokenValue={`${feature.name}, ${plan.name}: ${words}`}
+                          spokenValue={`${feature.name}, ${plan.name}: ${writtenValue}`}
                           width={planWidth}
                         />
                       )
@@ -349,7 +374,7 @@ export function PlanComparison({
 // Both halves of a row fold in the same moment, so they look like one.
 function FoldingRow({ children, open, height }: FoldingRowProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [openShare] = useState(function createOpenShare() {
     return new Animated.Value(Number(open))
   })
@@ -358,14 +383,14 @@ function FoldingRow({ children, open, height }: FoldingRowProps) {
     function foldOrUnfold() {
       const folding = Animated.timing(openShare, {
         toValue: Number(open),
-        duration: pickMotionMilliseconds(isMotionReduced, FOLD_MILLISECONDS),
+        duration: FOLD_MILLISECONDS * timeScale,
         easing: glideEase,
         useNativeDriver: false,
       })
 
       folding.start()
     },
-    [isMotionReduced, open, openShare],
+    [open, openShare, timeScale],
   )
 
   return (
@@ -384,7 +409,7 @@ function FoldingRow({ children, open, height }: FoldingRowProps) {
 function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   let shift = planIndex * planWidth
 
   if (isRightToLeft) {
@@ -399,14 +424,14 @@ function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
     function glideToPlan() {
       const gliding = Animated.timing(place, {
         toValue: shift,
-        duration: pickMotionMilliseconds(isMotionReduced, PLATE_MILLISECONDS),
+        duration: PLATE_MILLISECONDS * timeScale,
         easing: glideEase,
         useNativeDriver: canUseNativeDriver(),
       })
 
       gliding.start()
     },
-    [isMotionReduced, place, shift],
+    [place, shift, timeScale],
   )
 
   return (

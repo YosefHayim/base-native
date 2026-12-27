@@ -33,7 +33,7 @@ import {
 } from './floor-plan-geometry'
 import { canUseNativeDriver } from './native-driver'
 import { useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface PlanProps {
   plan: Area
@@ -108,7 +108,7 @@ export function RoomLight({
   level,
 }: RoomLightProps) {
   const drawingId = useId().replaceAll(':', '')
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const strength = readStrength(level)
   const [glow] = useState(function createGlow() {
     return new Animated.Value(strength)
@@ -118,7 +118,7 @@ export function RoomLight({
     function fadeLight() {
       const fading = Animated.timing(glow, {
         toValue: strength,
-        duration: pickMotionMilliseconds(isMotionReduced, FADE_MILLISECONDS),
+        duration: FADE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -129,7 +129,7 @@ export function RoomLight({
         fading.stop()
       }
     },
-    [glow, isMotionReduced, strength],
+    [glow, strength, timeScale],
   )
 
   const { room, nameArea, lamp } = placed

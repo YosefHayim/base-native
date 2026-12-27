@@ -1,13 +1,7 @@
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -28,7 +22,7 @@ export function CreditCard({
   expiry,
   width,
   style,
-  entrance = 'rise',
+  entrance,
 }: CreditCardProps) {
   const looks = useLooks(describeLooks)
   const defaultCardWidth = 280

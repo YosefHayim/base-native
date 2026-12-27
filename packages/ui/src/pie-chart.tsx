@@ -3,13 +3,12 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { G, Line, Path, Text as SliceLabel } from 'react-native-svg'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type GlideChange, mixAmounts, mixNumbers, useGlide } from './use-glide'
@@ -209,7 +208,7 @@ export function PieChart({
   slices,
   layout = 'pie',
   style,
-  entrance = 'rise',
+  entrance,
 }: PieChartProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

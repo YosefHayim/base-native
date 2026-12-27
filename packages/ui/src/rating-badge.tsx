@@ -1,14 +1,8 @@
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { type RatingSize, RatingStars } from './rating-stars'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -62,7 +56,7 @@ export function RatingBadge({
   variant = 'dark',
   value,
   style,
-  entrance = 'rise',
+  entrance,
 }: RatingBadgeProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

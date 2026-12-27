@@ -1,10 +1,7 @@
 import { canUseNativeDriver } from 'base-native/native-driver'
 import type { Theme } from 'base-native/theme'
 import { prepareLooks, useLooks } from 'base-native/theme-provider'
-import {
-  pickMotionMilliseconds,
-  useReducedMotion,
-} from 'base-native/use-reduced-motion'
+import { useTimeScale } from 'base-native/use-reduced-motion'
 import { useEffect, useState } from 'react'
 import { Animated, Pressable, StyleSheet } from 'react-native'
 
@@ -29,7 +26,7 @@ export function OwnSwitch({
   onCheckedChange,
 }: OwnSwitchProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [onProgress] = useState(function createOnProgress() {
     return new Animated.Value(Number(isOn))
   })
@@ -40,11 +37,11 @@ export function OwnSwitch({
     function slideThumb() {
       Animated.timing(onProgress, {
         toValue: Number(isOn),
-        duration: pickMotionMilliseconds(isMotionReduced, SLIDE_MILLISECONDS),
+        duration: SLIDE_MILLISECONDS * timeScale,
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [isMotionReduced, isOn, onProgress],
+    [isOn, onProgress, timeScale],
   )
 
   const thumbSlide = onProgress.interpolate({

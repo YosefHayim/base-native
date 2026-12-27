@@ -6,23 +6,38 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { AspectRatio } from './aspect-ratio'
 import { Entrance, type EntrancePreset } from './entrance'
 import { PlayButton, type PlayMarkKind } from './play-button'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 import {
   type SeekDirection,
   type VideoClock,
   VideoSurface,
   type VolumeDirection,
 } from './video-surface'
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  mute: 'Mute',
+  unmute: 'Unmute',
+  seek: 'Seek',
+  volume: 'Volume',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    videoPlayer: typeof englishWords
+  }
+}
 
 type PlaybackRate = 1 | 1.5 | 2
 type VideoPlayerSize = 'sm' | 'md' | 'lg'
@@ -118,14 +133,6 @@ function pickVolumeBarOpacity(isLit: boolean): number {
   }
 
   return 0.35
-}
-
-function readMuteLabel(isMuted: boolean): string {
-  if (isMuted) {
-    return 'Unmute'
-  }
-
-  return 'Mute'
 }
 
 function FullscreenMark() {
@@ -232,6 +239,7 @@ function ProgressTrack({
   onTrackWidth: (width: number) => void
 }) {
   const looks = useLooks(describeLooks)
+  const words = useWords('videoPlayer', englishWords)
 
   if (isVisible == false) {
     return null
@@ -263,7 +271,7 @@ function ProgressTrack({
 
   return (
     <Pressable
-      accessibilityLabel="Seek"
+      accessibilityLabel={words.seek}
       accessibilityRole="button"
       style={looks.trackHit}
       onLayout={handleTrackLayout}
@@ -286,6 +294,7 @@ function VolumeButton({
   volume: number
 }) {
   const looks = useLooks(describeLooks)
+  const words = useWords('videoPlayer', englishWords)
 
   if (isVisible == false) {
     return null
@@ -293,7 +302,7 @@ function VolumeButton({
 
   return (
     <Pressable
-      accessibilityLabel="Volume"
+      accessibilityLabel={words.volume}
       accessibilityRole="button"
       style={looks.barButton}
       onPress={onPress}
@@ -363,7 +372,14 @@ function ControlBar({
   trackWidth: number
 }) {
   const looks = useLooks(describeLooks)
+  const words = useWords('videoPlayer', englishWords)
   const showsTime = readShowsTime(size)
+  let muteLabel = words.mute
+
+  if (isMuted) {
+    muteLabel = words.unmute
+  }
+
   const showsVolume = readShowsVolume(size)
   const mark = readPlayMark(isPlaying)
   const ratio = readProgressRatio(currentSeconds, durationSeconds)
@@ -390,7 +406,7 @@ function ControlBar({
   const endButtons = (
     <>
       <Pressable
-        accessibilityLabel={readMuteLabel(isMuted)}
+        accessibilityLabel={muteLabel}
         accessibilityRole="button"
         style={looks.barButton}
         onPress={onMute}
@@ -448,7 +464,7 @@ export function VideoPlayer({
   thumbnailUrl,
   videoUrl,
   style,
-  entrance = 'rise',
+  entrance,
 }: VideoPlayerProps) {
   const looks = useLooks(describeLooks)
   const [isPlaying, setIsPlaying] = useState(false)

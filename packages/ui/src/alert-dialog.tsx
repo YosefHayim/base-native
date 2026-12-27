@@ -4,14 +4,13 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { useModalRoom } from './modal-room'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useWindowBackButton } from './use-back-button'
@@ -142,7 +141,7 @@ export function AlertDialog({
   defaultOpen = false,
   onOpenChange,
   children,
-  entrance = 'rise',
+  entrance,
 }: AlertDialogProps) {
   const { isOpen, changeOpen } = useControlledOpen(
     open,

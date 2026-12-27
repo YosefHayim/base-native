@@ -14,7 +14,7 @@ export function AspectRatio({
   ratio = 1,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: AspectRatioProps) {
   const ratioLook = StyleSheet.create({
     plate: {

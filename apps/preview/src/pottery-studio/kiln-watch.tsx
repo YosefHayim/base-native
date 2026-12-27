@@ -3,10 +3,11 @@ import { Card, CardDescription, CardHeader, CardTitle } from 'base-native/card'
 import { Progress } from 'base-native/progress'
 import { Slider } from 'base-native/slider'
 import { Switch } from 'base-native/switch'
+import { Text } from 'base-native/text'
 import type { Theme } from 'base-native/theme'
 import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/pottery-studio.json'
 

@@ -2,12 +2,10 @@ import type { ReactNode } from 'react'
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Avatar, AvatarFallback, AvatarImage } from './avatar'
 import {
   Breadcrumb,
@@ -19,6 +17,7 @@ import {
 } from './breadcrumb'
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -232,7 +231,7 @@ export function PageHeader({
   style,
   description,
   title,
-  entrance = 'rise',
+  entrance,
   onPrimaryPress = ignorePress,
   onSecondaryPress = ignorePress,
 }: PageHeaderProps) {

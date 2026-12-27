@@ -1,11 +1,4 @@
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
-
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Avatar, AvatarFallback, AvatarImage } from './avatar'
 import { Badge } from './badge'
 import { Button } from './button'
@@ -16,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from './dropdown-menu'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -92,7 +86,7 @@ export function CardHeader({
   style,
   description,
   title,
-  entrance = 'rise',
+  entrance,
   onPrimaryPress = ignorePress,
   onSecondaryPress = ignorePress,
   onMenuActionPress = ignorePress,

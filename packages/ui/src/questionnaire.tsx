@@ -16,17 +16,15 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
 interface QuestionnaireShare {
   stepIndex: number
@@ -54,6 +52,13 @@ interface ChoicePress {
   isChosen: boolean
   isPressed: boolean
   style: StyleProp<ViewStyle> | undefined
+}
+
+interface StepEntrance {
+  opacity: Animated.Value
+  slide: Animated.Value
+  timeScale: number
+  fadeScale: number
 }
 
 type ActionTone = 'outline' | 'primary'
@@ -320,7 +325,8 @@ export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
   const looks = useLooks(describeLooks)
   const shared = useQuestionnaireShare()
   const stepIndex = useStepIndex()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
+  const fadeScale = useFadeScale()
   const [opacity] = useState(createHiddenOpacity)
   const [slide] = useState(createStepSlide)
   const isCurrentStep = stepIndex == shared.stepIndex
@@ -335,9 +341,9 @@ export function QuestionnaireItem({ children, style }: QuestionnaireItemProps) {
         return
       }
 
-      playStepEntrance(opacity, slide, isMotionReduced)
+      playStepEntrance({ opacity, slide, timeScale, fadeScale })
     },
-    [isCurrentStep, isMotionReduced, opacity, slide],
+    [fadeScale, isCurrentStep, opacity, slide, timeScale],
   )
 
   if (isCurrentStep == false) {
@@ -394,15 +400,16 @@ export function QuestionnaireChoice({
   const stepIndex = useStepIndex()
   const stored = shared.readAnswer(stepIndex)
   const isChosen = stored == choice
+  const fadeScale = useFadeScale()
   const [fill] = useState(function createStoredFill() {
     return createChosenFill(isChosen)
   })
 
   useEffect(
     function fadeChosenPlate() {
-      fadeChosenFill(fill, isChosen)
+      fadeChosenFill(fill, isChosen, fadeScale)
     },
-    [fill, isChosen],
+    [fadeScale, fill, isChosen],
   )
 
   function handleChoicePress() {
@@ -929,22 +936,23 @@ function canUseNativeDriver(): boolean {
   return true
 }
 
-function playStepEntrance(
-  opacity: Animated.Value,
-  slide: Animated.Value,
-  isMotionReduced: boolean,
-) {
+function playStepEntrance({
+  opacity,
+  slide,
+  timeScale,
+  fadeScale,
+}: StepEntrance) {
   const isNativeDriver = canUseNativeDriver()
 
   const fade = Animated.timing(opacity, {
     toValue: 1,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: ENTRANCE_MILLISECONDS * fadeScale,
     useNativeDriver: isNativeDriver,
   })
 
   const rise = Animated.timing(slide, {
     toValue: 0,
-    duration: pickMotionMilliseconds(isMotionReduced, ENTRANCE_MILLISECONDS),
+    duration: ENTRANCE_MILLISECONDS * timeScale,
     useNativeDriver: isNativeDriver,
   })
 
@@ -969,12 +977,16 @@ function createChosenFill(startChosen: boolean) {
   return new Animated.Value(startFill)
 }
 
-function fadeChosenFill(fill: Animated.Value, isChosen: boolean) {
+function fadeChosenFill(
+  fill: Animated.Value,
+  isChosen: boolean,
+  fadeScale: number,
+) {
   const fillTarget = readChosenFill(isChosen)
 
   const fade = Animated.timing(fill, {
     toValue: fillTarget,
-    duration: ENTRANCE_MILLISECONDS,
+    duration: ENTRANCE_MILLISECONDS * fadeScale,
     useNativeDriver: canUseNativeDriver(),
   })
 

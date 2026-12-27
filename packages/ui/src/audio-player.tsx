@@ -5,12 +5,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { AudioPlayerChapters } from './audio-player-chapters'
 import { usePlayingPosition } from './audio-player-clock'
 import { PlayPauseMark, SkipMark, TrackMark } from './audio-player-marks'
@@ -33,11 +31,14 @@ import {
   PlayingDirection,
   type Scrub,
 } from './audio-player-wave'
+import { englishAudioPlayerWords } from './audio-player-words'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { AudioChapter } from './audio-player-rules'
 
@@ -88,18 +89,54 @@ export function AudioPlayer({
   onNext,
   disabled = false,
   style,
-  playLabel = 'Play',
-  pauseLabel = 'Pause',
-  positionLabel = 'Place in the recording',
-  skipBackLabel = 'Back',
-  skipForwardLabel = 'Forward',
-  previousLabel = 'Previous',
-  nextLabel = 'Next',
-  speedLabel = 'Speed',
-  chaptersLabel = 'Chapters',
-  scrubHint = 'Pull away to refine',
-  finerLabel = 'finer',
+  playLabel,
+  pauseLabel,
+  positionLabel,
+  skipBackLabel,
+  skipForwardLabel,
+  previousLabel,
+  nextLabel,
+  speedLabel,
+  chaptersLabel,
+  scrubHint,
+  finerLabel,
 }: AudioPlayerProps) {
+  const words = useWords('audioPlayer', englishAudioPlayerWords, {
+    play: playLabel,
+    pause: pauseLabel,
+    positionInRecording: positionLabel,
+    previous: previousLabel,
+    next: nextLabel,
+    chapters: chaptersLabel,
+    scrubHint,
+    finer: finerLabel,
+  })
+
+  // The app's own word is only the first part of the sentence.
+  function writeSpeedLabel() {
+    if (speedLabel != null) {
+      return `${speedLabel}, ${currentSpeed}×`
+    }
+
+    return words.speedNow(currentSpeed)
+  }
+
+  function writeSkipBackLabel() {
+    if (skipBackLabel != null) {
+      return `${skipBackLabel}, ${skipSeconds} s`
+    }
+
+    return words.skipBackBy(skipSeconds)
+  }
+
+  function writeSkipForwardLabel() {
+    if (skipForwardLabel != null) {
+      return `${skipForwardLabel}, ${skipSeconds} s`
+    }
+
+    return words.skipForwardBy(skipSeconds)
+  }
+
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const [ownPlaying, setOwnPlaying] = useState(false)
@@ -188,17 +225,17 @@ export function AudioPlayer({
     }
 
     if (scrub.zoom < SEEN_ZOOM) {
-      return scrubHint
+      return words.scrubHint
     }
 
-    return `${scrub.zoom.toFixed(1)}× ${finerLabel}`
+    return `${scrub.zoom.toFixed(1)}× ${words.finer}`
   }
 
-  let playWords = playLabel
+  let playWords = words.play
   let valueText = describePlace(shownPosition, seconds)
 
   if (isPlaying) {
-    playWords = pauseLabel
+    playWords = words.pause
   }
 
   if (chapter != null) {
@@ -222,7 +259,7 @@ export function AudioPlayer({
       {canChangeSpeed && (
         <SideButton
           disabled={disabled}
-          label={`${speedLabel}, ${currentSpeed}×`}
+          label={writeSpeedLabel()}
           onPress={changeSpeed}
         >
           <Text style={looks.speed}>{currentSpeed}×</Text>
@@ -236,7 +273,7 @@ export function AudioPlayer({
         <SideButton
           disabled={disabled}
           expanded={showsChapters}
-          label={chaptersLabel}
+          label={words.chapters}
           onPress={toggleChapters}
         >
           <Icon color={theme.foreground} name="list" width={20} />
@@ -248,7 +285,7 @@ export function AudioPlayer({
     <TrackButton
       direction="back"
       disabled={disabled}
-      label={previousLabel}
+      label={words.previous}
       onPress={onPrevious}
     />
   )
@@ -256,7 +293,7 @@ export function AudioPlayer({
     <TrackButton
       direction="forward"
       disabled={disabled}
-      label={nextLabel}
+      label={words.next}
       onPress={onNext}
     />
   )
@@ -280,7 +317,7 @@ export function AudioPlayer({
         <AudioPlayerWave
           chapters={chapters}
           disabled={disabled}
-          label={positionLabel}
+          label={words.positionInRecording}
           levels={levels}
           onScrub={setScrub}
           onSeek={seek}
@@ -319,7 +356,7 @@ export function AudioPlayer({
             <SkipButton
               direction="back"
               disabled={disabled}
-              label={`${skipBackLabel}, ${skipSeconds} s`}
+              label={writeSkipBackLabel()}
               onPress={skipBack}
               seconds={skipSeconds}
             />
@@ -345,7 +382,7 @@ export function AudioPlayer({
             <SkipButton
               direction="forward"
               disabled={disabled}
-              label={`${skipForwardLabel}, ${skipSeconds} s`}
+              label={writeSkipForwardLabel()}
               onPress={skipForward}
               seconds={skipSeconds}
             />

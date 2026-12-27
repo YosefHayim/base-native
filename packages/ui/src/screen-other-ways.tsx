@@ -1,10 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import { BrandIcon } from './brand-icon'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export interface OtherWaysWords {
   or: string
@@ -13,8 +14,23 @@ export interface OtherWaysWords {
   passkey: string
 }
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    screenOtherWays: OtherWaysWords
+  }
+}
+
+const englishWords = {
+  or: 'or',
+  apple: 'Continue with Apple',
+  google: 'Continue with Google',
+  passkey: 'Use a passkey',
+}
+
 interface OtherWaysProps {
-  words: OtherWaysWords
+  // The words the screen was given. They win over the app's.
+  words?: Partial<OtherWaysWords> | undefined
   disabled?: boolean
   onApple?: (() => void) | undefined
   onGoogle?: (() => void) | undefined
@@ -24,12 +40,13 @@ interface OtherWaysProps {
 // Apple asks to stand no lower and no quieter than the others, and both
 // companies allow only their own words, such as "Continue with Apple".
 export function OtherWays({
-  words,
+  words: ownWords,
   disabled = false,
   onApple,
   onGoogle,
   onPasskey,
 }: OtherWaysProps) {
+  const words = useWords('screenOtherWays', englishWords, ownWords)
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const hasNoWay = onApple == null && onGoogle == null && onPasskey == null

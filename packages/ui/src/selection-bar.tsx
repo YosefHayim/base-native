@@ -8,18 +8,18 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
-import { countSelected, listShownActions } from './selection-bar-actions'
+import { listShownActions } from './selection-bar-actions'
+import { AnimatedText, Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -27,6 +27,26 @@ declare module 'react-native' {
   interface ViewProps {
     inert?: boolean
   }
+}
+
+interface SelectionBarWords {
+  selected: (count: number) => string
+  clearSelection: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    selectionBar: SelectionBarWords
+  }
+}
+
+export const englishWords = {
+  selected(count: number) {
+    return `${count} selected`
+  },
+  // Only heard, with a screen reader.
+  clearSelection: 'Clear selection',
 }
 
 export interface SelectionBarAction {
@@ -80,13 +100,18 @@ export function SelectionBar({
   count,
   actions,
   onClear,
-  formatCount = countSelected,
-  clearLabel = 'Clear selection',
+  formatCount,
+  clearLabel,
   style,
 }: SelectionBarProps) {
+  const words = useWords('selectionBar', englishWords, {
+    selected: formatCount,
+    clearSelection: clearLabel,
+  })
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isOpen = count > 0
 
   const [isMounted, setIsMounted] = useState(isOpen)
@@ -115,7 +140,7 @@ export function SelectionBar({
     function riseOrLeave() {
       const moving = Animated.timing(rise, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, RISE_MILLISECONDS),
+        duration: RISE_MILLISECONDS * timeScale,
         easing: Easing.bezier(0.2, 0.9, 0.2, 1),
         // A height cannot move on the native side.
         useNativeDriver: false,
@@ -133,7 +158,7 @@ export function SelectionBar({
         moving.stop()
       }
     },
-    [isOpen, isMotionReduced, rise],
+    [isOpen, rise, timeScale],
   )
 
   useLayoutEffect(
@@ -154,14 +179,14 @@ export function SelectionBar({
 
       const settling = Animated.timing(settle, {
         toValue: 1,
-        duration: SETTLE_MILLISECONDS,
+        duration: SETTLE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       settling.start()
     },
-    [shown.count, isMotionReduced, settle],
+    [shown.count, isMotionReduced, settle, timeScale],
   )
 
   useEffect(
@@ -196,7 +221,7 @@ export function SelectionBar({
   let spokenCount = ''
 
   if (isOpen) {
-    spokenCount = formatCount(count)
+    spokenCount = words.selected(count)
   }
 
   function rememberHeight(event: LayoutChangeEvent) {
@@ -266,15 +291,15 @@ export function SelectionBar({
           <View onLayout={rememberHeight} style={looks.gutter}>
             <View style={looks.bar}>
               <View style={looks.heading}>
-                <Animated.Text
+                <AnimatedText
                   numberOfLines={1}
                   style={[looks.count, countMotion]}
                 >
-                  {formatCount(shown.count)}
-                </Animated.Text>
+                  {words.selected(shown.count)}
+                </AnimatedText>
 
                 <Pressable
-                  accessibilityLabel={clearLabel}
+                  accessibilityLabel={words.clearSelection}
                   accessibilityRole="button"
                   hitSlop={8}
                   onPress={onClear}

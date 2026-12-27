@@ -15,12 +15,10 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
-
 import {
   BORDER_WIDTH,
   type PlacedFlag,
@@ -48,9 +46,33 @@ import {
 import { Button } from './button'
 import { useDirection } from './direction'
 import { MovingNumber, type NumberEffect } from './moving-number'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    billSplitter: BillSplitterWords
+  }
+}
+
+interface BillSplitterWords {
+  total: string
+  even: string
+  moveMoneyBetween: (personBefore: string, personAfter: string) => string
+}
+
+const englishWords = {
+  total: 'Total',
+  even: 'Even',
+  // Only heard, with a screen reader.
+  moveMoneyBetween(personBefore: string, personAfter: string) {
+    return `Move money between: ${personBefore}, ${personAfter}`
+  },
+}
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -99,7 +121,7 @@ interface SegmentProps {
   weight: number
   personIndex: number
   peopleCount: number
-  numberEffect: NumberEffect
+  numberEffect: NumberEffect | undefined
   opacity: Animated.AnimatedInterpolation<number> | 1
 }
 
@@ -120,17 +142,30 @@ export function BillSplitter({
   defaultValue,
   onValueChange,
   step = 50,
-  label = 'Total',
-  evenLabel = 'Even',
-  borderLabel = 'Move money between',
+  label,
+  evenLabel,
+  borderLabel,
   formatAmount = writePlainAmount,
-  numberEffect = 'none',
+  numberEffect,
   disabled = false,
   style,
 }: BillSplitterProps) {
+  const billWords = useWords('billSplitter', englishWords, {
+    total: label,
+    even: evenLabel,
+  })
+
+  function writeBorderLabel(personBefore: string, personAfter: string) {
+    if (borderLabel != null) {
+      return `${borderLabel}: ${personBefore}, ${personAfter}`
+    }
+
+    return billWords.moveMoneyBetween(personBefore, personAfter)
+  }
+
   const looks = useLooks(describeLooks)
   const direction = useDirection()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [storedShares, setStoredShares] = useState(defaultValue)
   const [barWidth, setBarWidth] = useState(USUAL_BAR_WIDTH)
@@ -175,7 +210,7 @@ export function BillSplitter({
   const { drawnShares, drawShares } = useDrawnShares({
     shares,
     isHolding,
-    isMotionReduced,
+    timeScale,
   })
 
   const places = placeSegments(drawnShares, barWidth)
@@ -234,7 +269,7 @@ export function BillSplitter({
   function moveHold(toValue: 0 | 1) {
     const holding = Animated.timing(hold, {
       toValue,
-      duration: pickMotionMilliseconds(isMotionReduced, HOLD_MILLISECONDS),
+      duration: HOLD_MILLISECONDS * timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     })
@@ -357,7 +392,7 @@ export function BillSplitter({
     return (
       <View
         accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={`${borderLabel}: ${personBefore}, ${personAfter}`}
+        accessibilityLabel={writeBorderLabel(personBefore, personAfter)}
         accessibilityRole="adjustable"
         accessibilityState={{ disabled }}
         accessibilityValue={{
@@ -402,7 +437,7 @@ export function BillSplitter({
     <View style={[looks.frame, style]}>
       <View style={looks.heading}>
         <View style={looks.total}>
-          <Text style={looks.label}>{label}</Text>
+          <Text style={looks.label}>{billWords.total}</Text>
           <MovingNumber effect={numberEffect} style={looks.totalAmount}>
             {formatAmount(total)}
           </MovingNumber>
@@ -411,7 +446,7 @@ export function BillSplitter({
         <Button
           disabled={disabled || isSplitEvenly(shares)}
           entrance="none"
-          label={evenLabel}
+          label={billWords.even}
           onPress={splitTheSame}
           size="sm"
           variant="secondary"
@@ -564,12 +599,12 @@ function Flags({ flags, barWidth }: FlagsProps) {
 interface DrawnShares {
   shares: readonly number[]
   isHolding: boolean
-  isMotionReduced: boolean
+  timeScale: number
 }
 
 // While a border is held the finger draws the bar. After that it glides to the
 // real shares, also when the app or the "Even" button changed them.
-function useDrawnShares({ shares, isHolding, isMotionReduced }: DrawnShares) {
+function useDrawnShares({ shares, isHolding, timeScale }: DrawnShares) {
   const [drawnShares, setDrawnShares] = useState(shares)
   const lastDrawnShares = useRef(shares)
 
@@ -605,7 +640,7 @@ function useDrawnShares({ shares, isHolding, isMotionReduced }: DrawnShares) {
 
       const gliding = Animated.timing(glide, {
         toValue: 1,
-        duration: pickMotionMilliseconds(isMotionReduced, GLIDE_MILLISECONDS),
+        duration: GLIDE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.exp),
         useNativeDriver: false,
       })
@@ -617,7 +652,7 @@ function useDrawnShares({ shares, isHolding, isMotionReduced }: DrawnShares) {
         glide.removeAllListeners()
       }
     },
-    [shares, isHolding, isMotionReduced, drawShares],
+    [shares, isHolding, drawShares, timeScale],
   )
 
   if (drawnShares.length != shares.length) {

@@ -4,18 +4,17 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Line, Path } from 'react-native-svg'
-
 import { useIsRightToLeft } from './chart-axis'
 import { type PlotSize, readAmountY } from './chart-scale'
 import { ChartShape } from './chart-shape'
 import { Entrance, type EntrancePreset } from './entrance'
 import { readShares } from './metric-drawing'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
@@ -27,7 +26,7 @@ import {
   writeTrendShare,
 } from './trend-line-rules'
 import { type GlideChange, mixNumbers, useGlide } from './use-glide'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type TrendLineSize = 'sm' | 'md' | 'lg'
 
@@ -74,7 +73,7 @@ export function TrendLine({
   downLabel = 'down',
   flatLabel = 'unchanged',
   style,
-  entrance = 'rise',
+  entrance,
 }: TrendLineProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
@@ -180,6 +179,7 @@ function StartLevel({ height, size }: LastPointProps) {
 function LastPoint({ height, size }: LastPointProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [knownHeight, setKnownHeight] = useState(height)
   const [changeCount, setChangeCount] = useState(0)
   const [ring] = useState(function createRing() {
@@ -207,7 +207,7 @@ function LastPoint({ height, size }: LastPointProps) {
 
       const spreading = Animated.timing(ring, {
         toValue: 1,
-        duration: RING_MILLISECONDS,
+        duration: RING_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -218,7 +218,7 @@ function LastPoint({ height, size }: LastPointProps) {
         spreading.stop()
       }
     },
-    [changeCount, isMotionReduced, ring],
+    [changeCount, isMotionReduced, ring, timeScale],
   )
 
   const scale = ring.interpolate({ inputRange: [0, 1], outputRange: [1, 3] })

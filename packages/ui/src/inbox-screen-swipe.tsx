@@ -7,10 +7,8 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { Icon, type IconName } from './icon'
 import {
   isPulledToTheEnd,
@@ -20,9 +18,15 @@ import {
   START_ACTION_DISTANCE,
 } from './inbox-swipe'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
+import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -63,8 +67,9 @@ export function InboxSwipe({
   onPulledChange,
 }: InboxSwipeProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [rowWidth, setRowWidth] = useState(0)
   const [isUncovered, setIsUncovered] = useState(false)
@@ -105,13 +110,13 @@ export function InboxSwipe({
       glide({
         pull,
         goal,
-        isMotionReduced,
+        timeScale,
         onArrive: function coverButtons() {
           setIsUncovered(open)
         },
       })
     },
-    [open, buttonsWidth, isMotionReduced, pull],
+    [open, buttonsWidth, pull, timeScale],
   )
 
   useEffect(function stayAwayAtTheEnd() {
@@ -140,7 +145,7 @@ export function InboxSwipe({
     glide({
       pull,
       goal,
-      isMotionReduced,
+      timeScale,
       onArrive: function finish() {
         setIsUncovered(goal != 0)
         afterwards?.()
@@ -198,8 +203,19 @@ export function InboxSwipe({
     touch.current.pulled = pulled
     touch.current.time = nativeEvent.timestamp
     pull.setValue(pulled)
-    setIsReadyToStart(pulled >= START_ACTION_DISTANCE)
-    setIsReadyToEnd(isPulledToTheEnd(pulled, rowWidth))
+
+    const isNowReadyToStart = pulled >= START_ACTION_DISTANCE
+    const isNowReadyToEnd = isPulledToTheEnd(pulled, rowWidth)
+
+    if (
+      (isNowReadyToStart && isReadyToStart == false) ||
+      (isNowReadyToEnd && isReadyToEnd == false)
+    ) {
+      vibrate('tick')
+    }
+
+    setIsReadyToStart(isNowReadyToStart)
+    setIsReadyToEnd(isNowReadyToEnd)
   }
 
   function letGo() {
@@ -415,14 +431,14 @@ function keepTouch() {
 interface Glide {
   pull: Animated.Value
   goal: number
-  isMotionReduced: boolean
+  timeScale: number
   onArrive: () => void
 }
 
-function glide({ pull, goal, isMotionReduced, onArrive }: Glide) {
+function glide({ pull, goal, timeScale, onArrive }: Glide) {
   const gliding = Animated.timing(pull, {
     toValue: goal,
-    duration: pickMotionMilliseconds(isMotionReduced, SETTLE_MILLISECONDS),
+    duration: SETTLE_MILLISECONDS * timeScale,
     easing: Easing.out(Easing.cubic),
     useNativeDriver: canUseNativeDriver(),
   })

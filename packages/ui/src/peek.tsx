@@ -18,7 +18,6 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import { canUseNativeDriver } from './native-driver'
 import { PeekLens, pickLensDiameter, usePeekLens } from './peek-lens'
@@ -31,10 +30,32 @@ import {
   splitIntoLines,
   writeWordWithSpace,
 } from './peek-words'
+import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+interface PeekControlWords {
+  hidden: string
+  reveal: string
+  hide: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    peek: PeekControlWords
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  hidden: 'Hidden',
+  reveal: 'Reveal',
+  hide: 'Hide',
+}
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, where it decides which drags scroll the page.
@@ -83,14 +104,19 @@ export function Peek({
   defaultOpen = false,
   onOpenChange,
   textStyle,
-  hiddenLabel = 'Hidden',
-  revealLabel = 'Reveal',
-  hideLabel = 'Hide',
+  hiddenLabel,
+  revealLabel,
+  hideLabel,
   style,
 }: PeekProps) {
+  const words = useWords('peek', englishWords, {
+    hidden: hiddenLabel,
+    reveal: revealLabel,
+    hide: hideLabel,
+  })
   const theme = useTheme()
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -126,20 +152,24 @@ export function Peek({
 
   useEffect(
     function sharpenOrBlurWords() {
-      const isInstant = isMotionReduced || shouldHideAtOnce.current
+      let milliseconds = REVEAL_MILLISECONDS * timeScale
+
+      if (shouldHideAtOnce.current) {
+        milliseconds = 0
+      }
 
       shouldHideAtOnce.current = false
 
       const sharpening = Animated.timing(sharpness, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isInstant, REVEAL_MILLISECONDS),
+        duration: milliseconds,
         easing: Easing.inOut(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
 
       sharpening.start()
     },
-    [isOpen, isMotionReduced, sharpness],
+    [isOpen, sharpness, timeScale],
   )
 
   useEffect(function stopHoldWhenGone() {
@@ -335,10 +365,10 @@ export function Peek({
 
   function writeButtonWords() {
     if (isOpen) {
-      return `${label}, ${secret}. ${hideLabel}`
+      return `${label}, ${secret}. ${words.hide}`
     }
 
-    return `${hiddenLabel}, ${label}. ${revealLabel}`
+    return `${words.hidden}, ${label}. ${words.reveal}`
   }
 
   function pickSpokenWords() {
@@ -435,9 +465,9 @@ function SecretWord({
 
   return (
     <View>
-      <Animated.Text style={[textLook, { opacity: wordSharpness }]}>
+      <AnimatedText style={[textLook, { opacity: wordSharpness }]}>
         {writeWordWithSpace(word)}
-      </Animated.Text>
+      </AnimatedText>
 
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: softness }]}>
         <SoftWord color={color} word={word} />

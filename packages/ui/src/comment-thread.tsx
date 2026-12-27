@@ -25,7 +25,7 @@ import {
 } from './comment-thread-rules'
 import {
   type CommentThreadLabels,
-  englishCommentLabels,
+  englishCommentWords,
 } from './comment-thread-words'
 import { CrossFade } from './cross-fade'
 import { Icon } from './icon'
@@ -33,6 +33,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useStillRows } from './use-still-rows'
+import { useWords } from './use-words'
 
 export { CommentMark } from './comment-thread-mark'
 export type {
@@ -84,7 +85,7 @@ export function CommentThread({
   style,
 }: CommentThreadProps) {
   const looks = useLooks(describeLooks)
-  const labels = { ...englishCommentLabels, ...givenLabels }
+  const labels = useWords('commentThread', englishCommentWords, givenLabels)
 
   const [ownComments, setOwnComments] = useState(defaultComments)
   const [isOwnResolved, setIsOwnResolved] = useState(defaultResolved)

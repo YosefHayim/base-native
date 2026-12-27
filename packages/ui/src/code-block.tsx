@@ -12,15 +12,14 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
 import { copyText } from './copy-text'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -284,7 +283,7 @@ export function CodeBlock({
   variant = 'default',
   size = 'md',
   style,
-  entrance = 'rise',
+  entrance,
 }: CodeBlockProps) {
   const looks = useLooks(describeLooks)
   const reading = useContext(sharedCodeBlockReading)

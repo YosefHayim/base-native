@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native'
-
+import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import { Icon } from './icon'
 import { PhotoCell } from './photo-grid-cell'
 import { isWholeDayChosen } from './photo-grid-choice'
@@ -13,6 +12,7 @@ import {
   type PlacedDay,
 } from './photo-grid-layout'
 import type { GridZoom, LayerMove } from './photo-grid-zoom'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -21,7 +21,7 @@ export interface LayerPart<Photo extends PhotoGridPhoto> {
   isSelecting: boolean
   focusedIndex: number
   isMovedByKeys: boolean
-  chooseDayLabel: string
+  chooseDay: (day: string) => string
   renderPhoto: ((photo: Photo) => ReactNode) | undefined
   onPhotoPress: (index: number) => void
   onPhotoLongPress: (index: number) => void
@@ -44,7 +44,7 @@ interface DayHeadingProps {
   day: PlacedDay
   isSelecting: boolean
   isWholeDay: boolean
-  chooseDayLabel: string
+  chooseDay: (day: string) => string
   onPress: (day: PlacedDay) => void
 }
 
@@ -62,7 +62,7 @@ export function PhotoLayer<Photo extends PhotoGridPhoto>({
   isSelecting,
   focusedIndex,
   isMovedByKeys,
-  chooseDayLabel,
+  chooseDay,
   renderPhoto,
   onPhotoPress,
   onPhotoLongPress,
@@ -99,7 +99,7 @@ export function PhotoLayer<Photo extends PhotoGridPhoto>({
       {days.map(function showDay(day) {
         return (
           <DayHeading
-            chooseDayLabel={chooseDayLabel}
+            chooseDay={chooseDay}
             day={day}
             isSelecting={isSelecting}
             isWholeDay={isWholeDayChosen(chosenList, day.photoIds)}
@@ -137,7 +137,7 @@ function DayHeading({
   day,
   isSelecting,
   isWholeDay,
-  chooseDayLabel,
+  chooseDay,
   onPress,
 }: DayHeadingProps) {
   const theme = useTheme()
@@ -155,7 +155,7 @@ function DayHeading({
 
       {isSelecting && (
         <Pressable
-          accessibilityLabel={`${chooseDayLabel} ${day.words}`}
+          accessibilityLabel={chooseDay(day.words)}
           accessibilityRole="checkbox"
           aria-checked={isWholeDay}
           hitSlop={8}

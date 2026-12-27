@@ -9,12 +9,10 @@ import {
   Animated,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   Collapsible,
   CollapsibleContent,
@@ -22,9 +20,10 @@ import {
 } from './collapsible'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 type TraceLineStatus = 'running' | 'error' | 'pending'
 
@@ -101,7 +100,7 @@ function showTraceLineChild(children: ReactNode, ink: TraceInk, looks: Looks) {
   return children
 }
 
-export function Trace({ children, style, entrance = 'rise' }: TraceProps) {
+export function Trace({ children, style, entrance }: TraceProps) {
   const looks = useLooks(describeLooks)
 
   return (
@@ -217,7 +216,7 @@ export function TraceCollapsible({
 function TraceMark() {
   const theme = useTheme()
   const openFlags = useTraceOpen()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   function createTurn() {
     const isRowOpen = openFlags.isOpen
@@ -239,11 +238,11 @@ function TraceMark() {
 
       Animated.timing(turn, {
         toValue: nextTurn,
-        duration: pickMotionMilliseconds(isMotionReduced, markTurnMilliseconds),
+        duration: markTurnMilliseconds * timeScale,
         useNativeDriver: true,
       }).start()
     },
-    [isMotionReduced, openFlags.isOpen, turn],
+    [openFlags.isOpen, turn, timeScale],
   )
 
   const rotation = turn.interpolate({

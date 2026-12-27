@@ -23,5 +23,8 @@
   "datesTitle": "Dates in the right language",
   "datesLine": "On a phone, and in a web app drawn only in the browser, dates follow the device. A page that is built ahead or drawn on a server doesn't know its visitor, so its dates start in English and then change. To avoid that, give the visitor's language once, in the same ThemeProvider as your colors.",
   "datesCode": "import { createLanguage } from './components/ui/language'\nimport { ThemeProvider } from './components/ui/theme-provider'\n\nexport function App({ visitorLanguage }) {\n  const language = createLanguage({ locale: visitorLanguage })\n\n  return (\n    <ThemeProvider language={language}>\n      <Home />\n    </ThemeProvider>\n  )\n}",
+  "wordsTitle": "Words in your language",
+  "wordsLine": "The controls say a few words of their own, such as Close. Translate them once, in the same place as the dates. Each control you add brings its words into this list, so your editor offers exactly the words you need. The Theme page has a button that copies all of them.",
+  "wordsCode": "const german = createLanguage({\n  locale: 'de-DE',\n  words: {\n    shared: { close: 'Schließen', search: 'Suchen' },\n    multiSelect: {\n      nothingFound: 'Nichts gefunden',\n      chosenCount(count) {\n        return `${count} gewählt`\n      },\n    },\n  },\n})",
   "browse": "Browse the controls"
 }

@@ -2,12 +2,10 @@ import { createContext, type ReactNode, useContext } from 'react'
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { ChartFrame, WIDEST_CHART } from './chart-frame'
 import type { FormatValue } from './chart-reading'
 import {
@@ -18,6 +16,7 @@ import {
 } from './chart-scale'
 import { ChartSwatch } from './chart-swatch'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -81,12 +80,13 @@ interface ChartProps {
   // How the axis writes its numbers, such as €11k. Keep it short.
   formatTick?: FormatValue | undefined
   style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
+  entrance?: EntrancePreset | undefined
 }
 
 interface ChartBoxProps
-  extends Required<Omit<ChartProps, 'style' | 'formatTick'>> {
+  extends Required<Omit<ChartProps, 'style' | 'formatTick' | 'entrance'>> {
   formatTick?: FormatValue | undefined
+  entrance?: EntrancePreset | undefined
   axis?: ChartAxis
   widest?: number
   style: StyleProp<ViewStyle>
@@ -153,7 +153,7 @@ export function ChartContainer({
   config,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: ChartContainerProps) {
   const looks = useLooks(describeLooks)
   const seriesLabels = joinSeriesLabels(config)
@@ -211,7 +211,7 @@ export function Chart({
   formatValue = String,
   formatTick,
   style,
-  entrance = 'rise',
+  entrance,
 }: ChartProps) {
   return (
     <ChartBox
@@ -229,7 +229,7 @@ export function ChartLine({
   series,
   formatValue = String,
   style,
-  entrance = 'rise',
+  entrance,
 }: ChartLineProps) {
   return (
     <ChartBox
@@ -248,7 +248,7 @@ export function ChartBars({
   axis = 'vertical',
   formatValue = String,
   style,
-  entrance = 'rise',
+  entrance,
 }: ChartBarsProps) {
   return (
     <ChartBox

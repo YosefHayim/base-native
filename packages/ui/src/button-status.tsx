@@ -3,7 +3,7 @@ import { Animated, Easing, StyleSheet, View } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 
 import { canUseNativeDriver } from './native-driver'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type ButtonStatus = 'idle' | 'loading' | 'done' | 'failed'
 
@@ -108,7 +108,7 @@ export function ButtonStatusFace({
   color,
   markSide,
 }: ButtonStatusFaceProps) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isIdle = status == 'idle'
   const [swap] = useState(function createSwap() {
     return new Animated.Value(readSwapEnd(isIdle))
@@ -125,7 +125,7 @@ export function ButtonStatusFace({
     function swapLabelAndMark() {
       const swapping = Animated.timing(swap, {
         toValue: readSwapEnd(isIdle),
-        duration: pickMotionMilliseconds(isMotionReduced, SWAP_MILLISECONDS),
+        duration: SWAP_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -136,7 +136,7 @@ export function ButtonStatusFace({
         swapping.stop()
       }
     },
-    [isIdle, isMotionReduced, swap],
+    [isIdle, swap, timeScale],
   )
 
   const labelMotion = {
@@ -186,6 +186,7 @@ export function ButtonStatusFace({
 // ring when the answer is there, and the answer is drawn inside.
 function StatusMark({ status, color, markSide }: StatusMarkProps) {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isLoading = status == 'loading'
   const [turn] = useState(function createTurn() {
     return new Animated.Value(0)
@@ -240,7 +241,7 @@ function StatusMark({ status, color, markSide }: StatusMarkProps) {
       // The length of a line can't move on the native driver.
       const drawing = Animated.timing(answer, {
         toValue: readAnswerEnd(isLoading),
-        duration: pickMotionMilliseconds(isMotionReduced, ANSWER_MILLISECONDS),
+        duration: ANSWER_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.quad),
         useNativeDriver: false,
       })
@@ -252,7 +253,7 @@ function StatusMark({ status, color, markSide }: StatusMarkProps) {
         answer.removeListener(listener)
       }
     },
-    [answer, isLoading, isMotionReduced],
+    [answer, isLoading, timeScale],
   )
 
   const closedShare = Math.min(answerShare / RING_PART, 1)

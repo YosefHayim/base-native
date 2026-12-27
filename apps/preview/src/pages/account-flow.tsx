@@ -119,7 +119,7 @@ export function AccountFlow({ startsAt }: AccountFlowProps) {
         <ForgotPasswordScreen
           autoFocus={hasMoved}
           defaultEmail={email}
-          words={{ line: copy.codeLine, send: copy.sendCode }}
+          words={{ line: copy.codeLine, sendLink: copy.sendCode }}
           onBack={openSignIn}
           onSend={sendCode}
         />

@@ -11,11 +11,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { canUseNativeDriver } from './native-driver'
 import {
   findFanPlace,
@@ -26,13 +24,33 @@ import {
   readSpread,
 } from './photo-pile-places'
 import { type PhotoPileItem, PhotoPrint } from './photo-pile-print'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { PhotoPileItem } from './photo-pile-print'
 
 export type PhotoPileSize = 'sm' | 'md' | 'lg'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    photoPile: PhotoPileWords
+  }
+}
+
+interface PhotoPileWords {
+  opensPhoto: string
+  putsPhotoBack: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  opensPhoto: 'Opens the photo',
+  putsPhotoBack: 'Puts the photo back',
+}
 
 interface PhotoPileProps {
   items: PhotoPileItem[]
@@ -57,12 +75,16 @@ export function PhotoPile({
   description,
   defaultSpread = false,
   size = 'md',
-  openLabel = 'Opens the photo',
-  closeLabel = 'Puts the photo back',
+  openLabel,
+  closeLabel,
   style,
 }: PhotoPileProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const words = useWords('photoPile', englishWords, {
+    opensPhoto: openLabel,
+    putsPhotoBack: closeLabel,
+  })
+  const timeScale = useTimeScale()
   const [storedValue, setStoredValue] = useState(defaultValue)
   const [stageWidth, setStageWidth] = useState(FIRST_WIDTH)
   const [isLeftOpen, setIsLeftOpen] = useState(defaultSpread)
@@ -104,9 +126,9 @@ export function PhotoPile({
 
   useEffect(
     function followFan() {
-      glide({ moving: spread, toValue: Number(isFanned), isMotionReduced })
+      glide({ moving: spread, toValue: Number(isFanned), timeScale })
     },
-    [isFanned, isMotionReduced, spread],
+    [isFanned, spread, timeScale],
   )
 
   useEffect(
@@ -127,7 +149,7 @@ export function PhotoPile({
   }
 
   function putBack() {
-    glide({ moving: pull, toValue: 0, isMotionReduced })
+    glide({ moving: pull, toValue: 0, timeScale })
     choose(null)
   }
 
@@ -209,7 +231,7 @@ export function PhotoPile({
         return
       }
 
-      glide({ moving: pull, toValue: 0, isMotionReduced })
+      glide({ moving: pull, toValue: 0, timeScale })
       return
     }
 
@@ -219,7 +241,7 @@ export function PhotoPile({
     setIsLeftOpen(staysOpen)
     setIsUnderPointer(false)
     setFocusedId(null)
-    glide({ moving: spread, toValue: Number(staysOpen), isMotionReduced })
+    glide({ moving: spread, toValue: Number(staysOpen), timeScale })
   }
 
   const [dragging] = useState(createDragging)
@@ -332,10 +354,10 @@ export function PhotoPile({
 
         {items.map(function drawPrint(item, position) {
           const isOpen = item.id == openItem?.id
-          let hint = openLabel
+          let hint = words.opensPhoto
 
           if (isOpen) {
-            hint = closeLabel
+            hint = words.putsPhotoBack
           }
 
           function keepPressable(pressable: ComponentRef<typeof View> | null) {
@@ -486,13 +508,13 @@ function createDragging() {
 interface Glide {
   moving: Animated.Value
   toValue: number
-  isMotionReduced: boolean
+  timeScale: number
 }
 
-function glide({ moving, toValue, isMotionReduced }: Glide) {
+function glide({ moving, toValue, timeScale }: Glide) {
   const gliding = Animated.timing(moving, {
     toValue,
-    duration: pickMotionMilliseconds(isMotionReduced, FAN_MILLISECONDS),
+    duration: FAN_MILLISECONDS * timeScale,
     easing: Easing.out(Easing.cubic),
     useNativeDriver: canUseNativeDriver(),
   })

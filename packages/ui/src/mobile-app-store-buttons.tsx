@@ -2,11 +2,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { BrandIcon } from './brand-icon'
 import { Entrance, type EntrancePreset } from './entrance'
 import {
@@ -15,6 +13,7 @@ import {
   readStoreBrand,
   readStoreButtonMetrics,
 } from './mobile-app-store-registry'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -117,7 +116,7 @@ function StoreMark({ ink, side, store }: StoreMarkProps) {
 const APPLE_EMPTY_SIDE_SHARE = 0.08
 
 export function MobileAppStoreButton({
-  entrance = 'rise',
+  entrance,
   eyebrow,
   onPress,
   size = 'md',

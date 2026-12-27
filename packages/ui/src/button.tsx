@@ -17,16 +17,36 @@ import {
 } from './button-status'
 import { ButtonUnreadCount } from './button-unread-count'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SharedWords } from './language'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
   type DescribeUnread,
-  describeUnreadInEnglish,
+  englishUnreadCountWords,
   readUnreadLabel,
 } from './unread-count-words'
+import { useWords } from './use-words'
 
 export type { ButtonStatus } from './button-status'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    button: ButtonWords
+  }
+}
+
+interface ButtonWords extends Pick<SharedWords, 'loading'> {
+  finished: string
+  failed: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  finished: 'Done',
+  failed: 'Failed',
+}
 
 export type ButtonVariant =
   'primary' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
@@ -67,12 +87,12 @@ export function Button({
   icon,
   status,
   onStatusChange,
-  loadingLabel = 'Loading',
-  doneLabel = 'Done',
-  failedLabel = 'Failed',
+  loadingLabel,
+  doneLabel,
+  failedLabel,
   count,
   hasDot,
-  describeUnread = describeUnreadInEnglish,
+  describeUnread,
   style,
   entrance,
 }: ButtonProps) {
@@ -82,7 +102,19 @@ export function Button({
   const chosenLook = pickButtonLook(variant, looks)
   const joint = useContext(sharedButtonJoint)
   const shownStatus = useShownStatus(status ?? 'idle', onStatusChange)
-  const statusWords = { loadingLabel, doneLabel, failedLabel }
+  const words = useWords('button', englishWords, {
+    loading: loadingLabel,
+    finished: doneLabel,
+    failed: failedLabel,
+  })
+  const unreadWords = useWords('unreadCount', englishUnreadCountWords, {
+    unread: describeUnread,
+  })
+  const statusWords = {
+    loadingLabel: words.loading,
+    doneLabel: words.finished,
+    failedLabel: words.failed,
+  }
 
   // A failed button can be pressed again at once. A working or finished one
   // stays quiet, but keeps the keyboard's focus.
@@ -114,7 +146,7 @@ export function Button({
       label,
       count: count ?? null,
       hasDot: hasDot == true,
-      describeUnread,
+      describeUnread: unreadWords.unread,
     })
 
     if (unreadLabel == null && isIconOnly) {

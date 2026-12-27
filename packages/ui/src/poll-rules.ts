@@ -1,3 +1,5 @@
+import type { PollWords } from './poll-words'
+
 export interface PollOption {
   id: string
   label: string
@@ -129,18 +131,32 @@ function sharePercents(
   return percents
 }
 
-export function formatTimeLeft(secondsLeft: number): string {
+type TimeLeftWords = Pick<
+  PollWords,
+  'daysLeft' | 'hoursLeft' | 'minutesLeft' | 'secondsLeft'
+>
+
+export function formatTimeLeft(
+  secondsLeft: number,
+  words: TimeLeftWords,
+): string {
   if (secondsLeft >= 2 * DAY) {
-    return `${Math.floor(secondsLeft / DAY)} days left`
+    const daysLeft = Math.floor(secondsLeft / DAY)
+
+    return words.daysLeft(daysLeft)
   }
 
   if (secondsLeft >= HOUR) {
-    return `${Math.floor(secondsLeft / HOUR)} h left`
+    const hoursLeft = Math.floor(secondsLeft / HOUR)
+
+    return words.hoursLeft(hoursLeft)
   }
 
   if (secondsLeft >= MINUTE) {
-    return `${Math.floor(secondsLeft / MINUTE)} min left`
+    const minutesLeft = Math.floor(secondsLeft / MINUTE)
+
+    return words.minutesLeft(minutesLeft)
   }
 
-  return `${Math.ceil(secondsLeft)} s left`
+  return words.secondsLeft(Math.ceil(secondsLeft))
 }

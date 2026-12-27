@@ -20,7 +20,7 @@ import { pickPhoneDirection } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -64,6 +64,7 @@ export function CallFloatingTile({
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const goal = placeInCorner(corner, place)
   const { x: goalX, y: goalY } = goal
 
@@ -94,12 +95,12 @@ export function CallFloatingTile({
     function arrive() {
       Animated.timing(opacity, {
         toValue: 1,
-        delay: pickMotionMilliseconds(isMotionReduced, arrivesAfter),
-        duration: pickMotionMilliseconds(isMotionReduced, ARRIVE_MILLISECONDS),
+        delay: arrivesAfter * timeScale,
+        duration: ARRIVE_MILLISECONDS * timeScale,
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [arrivesAfter, isMotionReduced, opacity],
+    [arrivesAfter, opacity, timeScale],
   )
 
   // A browser also sends a click once a drag ends.

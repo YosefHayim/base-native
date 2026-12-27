@@ -6,7 +6,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -22,11 +21,37 @@ import {
   readDoseLook,
   walkPack,
 } from './pill-pack-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { PillDose, PillDoseState, PillShape } from './pill-pack-rules'
 export type PillPackSize = 'sm' | 'md' | 'lg'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    pillPack: PillPackWords
+  }
+}
+
+interface PillPackWords {
+  dueNow: string
+  missed: string
+  notYetDue: string
+  taken: string
+  putBack: string
+}
+
+const englishWords = {
+  taken: 'taken',
+  putBack: 'Put back',
+  // Only heard, with a screen reader.
+  dueNow: 'due now, not taken',
+  missed: 'missed, not taken',
+  notYetDue: 'not yet due',
+}
 
 interface PillPackProps {
   doses: readonly PillDose[]
@@ -62,14 +87,21 @@ export function PillPack({
   lockWaiting = true,
   undoSeconds = 8,
   disabled = false,
-  dueLabel = 'due now, not taken',
-  missedLabel = 'missed, not taken',
-  waitingLabel = 'not yet due',
-  takenLabel = 'taken',
-  putBackLabel = 'Put back',
+  dueLabel,
+  missedLabel,
+  waitingLabel,
+  takenLabel,
+  putBackLabel,
   style,
 }: PillPackProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('pillPack', englishWords, {
+    dueNow: dueLabel,
+    missed: missedLabel,
+    notYetDue: waitingLabel,
+    taken: takenLabel,
+    putBack: putBackLabel,
+  })
   const isRightToLeft = useIsRightToLeft()
   const [storedIds, setStoredIds] = useState(defaultValue)
   const [walkedId, setWalkedId] = useState<string>()
@@ -178,10 +210,10 @@ export function PillPack({
 
   function nameDose(dose: PillDose) {
     const stateWords = {
-      due: dueLabel,
-      missed: missedLabel,
-      waiting: waitingLabel,
-      taken: takenLabel,
+      due: words.dueNow,
+      missed: words.missed,
+      waiting: words.notYetDue,
+      taken: words.taken,
     }
     const look = readDoseLook(dose, takenIds)
 
@@ -261,7 +293,7 @@ export function PillPack({
             onPress={putBack}
             style={looks.undo}
           >
-            <Text style={looks.undoWords}>{putBackLabel}</Text>
+            <Text style={looks.undoWords}>{words.putBack}</Text>
           </Pressable>
         )}
       </View>

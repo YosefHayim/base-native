@@ -14,18 +14,22 @@ import {
   type PanResponderGestureState,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark, ChevronUpMark } from './marks'
 import { Spinner } from './spinner'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
+import { useTimeScale } from './use-reduced-motion'
 
 type RefreshCall = () => void | Promise<void>
 
@@ -59,7 +63,7 @@ interface PullSession {
   isFrozen: boolean
   isRefreshing: boolean
   isFinished: boolean
-  isMotionReduced: boolean
+  timeScale: number
   latestDistance: number
   onRefresh: RefreshCall | null
 }
@@ -83,10 +87,11 @@ export function PullToRefresh({
   status,
   onRefresh,
   style,
-  entrance = 'rise',
+  entrance,
 }: PullToRefreshProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const vibrate = useVibration()
+  const timeScale = useTimeScale()
   const frozenPhase = readFrozenPhase(status)
   const refreshCall = readRefreshCall(onRefresh)
   const session = useRef(createPullSession(frozenPhase != null, refreshCall))
@@ -104,10 +109,10 @@ export function PullToRefresh({
   useLayoutEffect(
     function rememberPullSession() {
       session.current.isFrozen = frozenPhase != null
-      session.current.isMotionReduced = isMotionReduced
+      session.current.timeScale = timeScale
       session.current.onRefresh = refreshCall
     },
-    [frozenPhase, isMotionReduced, refreshCall],
+    [frozenPhase, refreshCall, timeScale],
   )
 
   useLayoutEffect(
@@ -159,10 +164,7 @@ export function PullToRefresh({
     // JavaScript writes this distance, so the native driver cannot run it.
     const motion = Animated.timing(travel, {
       toValue: nextDistance,
-      duration: pickMotionMilliseconds(
-        session.current.isMotionReduced,
-        PULL_MOVE_MILLISECONDS,
-      ),
+      duration: PULL_MOVE_MILLISECONDS * session.current.timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     })
@@ -336,6 +338,11 @@ export function PullToRefresh({
 
     const downward = readDownward(gesture.dy)
     const distance = resistPull(downward, PULL_READY_DISTANCE)
+    const wasReady = pullSession.latestDistance >= PULL_READY_DISTANCE
+
+    if (distance >= PULL_READY_DISTANCE && wasReady == false) {
+      vibrate('tick')
+    }
 
     pullSession.latestDistance = distance
     travel.setValue(distance)
@@ -752,7 +759,7 @@ function createPullSession(
     isFrozen,
     isRefreshing: false,
     isFinished: false,
-    isMotionReduced: false,
+    timeScale: 1,
     latestDistance: 0,
     onRefresh,
   }

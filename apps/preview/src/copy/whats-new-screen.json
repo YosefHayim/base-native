@@ -63,7 +63,7 @@
     "version": "Stands under the title. Default Version {version}.",
     "open": "Opens the place of a change. Default Show me.",
     "opened": "The same after someone was there. Default Seen.",
-    "done": "The main button. Default Continue."
+    "goOn": "The main button. Default Continue."
   },
   "german": {
     "close": "Schließen",
@@ -71,7 +71,7 @@
     "version": "Version {version}",
     "open": "Direkt ausprobieren",
     "opened": "Schon angesehen",
-    "done": "Weiter zur App"
+    "goOn": "Weiter zur App"
   },
   "placeLine": "Here your own app opens the place where this change lives.",
   "backToNews": "Back to what's new",

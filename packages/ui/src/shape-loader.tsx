@@ -4,15 +4,14 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { useIsOnScreen } from './illustration-on-screen'
+import type { SharedWords } from './language'
 import {
   drawOutline,
   type LoaderShape,
@@ -20,13 +19,30 @@ import {
   readLoaderMoment,
   readOutline,
 } from './shape-loader-outlines'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { mixNumbers, useGlide } from './use-glide'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { LoaderShape } from './shape-loader-outlines'
 export type ShapeLoaderSize = 'sm' | 'md' | 'lg'
+
+interface ShapeLoaderWords extends Pick<SharedWords, 'loading'> {
+  finished: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    shapeLoader: ShapeLoaderWords
+  }
+}
+
+const englishWords = {
+  finished: 'Done',
+}
 
 interface ShapeLoaderProps {
   done?: boolean
@@ -44,11 +60,12 @@ export function ShapeLoader({
   shapes = USUAL_SHAPES,
   size = 'md',
   label = null,
-  doneLabel = 'Done',
+  doneLabel,
   color,
   style,
-  entrance = 'rise',
+  entrance,
 }: ShapeLoaderProps) {
+  const words = useWords('shapeLoader', englishWords, { finished: doneLabel })
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const frame = useRef<ViewInstance>(null)
@@ -124,10 +141,10 @@ export function ShapeLoader({
 
   function pickSpokenLabel() {
     if (done) {
-      return doneLabel
+      return words.finished
     }
 
-    return label ?? 'Loading'
+    return label ?? words.loading
   }
 }
 

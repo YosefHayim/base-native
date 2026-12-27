@@ -4,7 +4,7 @@ import { Animated, StyleSheet } from 'react-native'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
 interface ScreenSwitchSignProps {
@@ -15,7 +15,7 @@ interface ScreenSwitchSignProps {
 // what a person presses and what a screen reader names.
 export function ScreenSwitchSign({ isOn }: ScreenSwitchSignProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isRightToLeft = useRightToLeft()
   const [onProgress] = useState(function createOnProgress() {
     return new Animated.Value(Number(isOn))
@@ -25,13 +25,13 @@ export function ScreenSwitchSign({ isOn }: ScreenSwitchSignProps) {
     function slideThumb() {
       const slide = Animated.timing(onProgress, {
         toValue: Number(isOn),
-        duration: pickMotionMilliseconds(isMotionReduced, SLIDE_MILLISECONDS),
+        duration: SLIDE_MILLISECONDS * timeScale,
         useNativeDriver: canUseNativeDriver(),
       })
 
       slide.start()
     },
-    [isMotionReduced, isOn, onProgress],
+    [isOn, onProgress, timeScale],
   )
 
   let travel = TRACK_WIDTH - THUMB_SIDE - TRACK_INSET * 2

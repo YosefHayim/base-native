@@ -1,6 +1,6 @@
-import { Platform, StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import type { ReorderListItem } from './reorder-list-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -28,38 +28,38 @@ export function ItemWords({ item }: ItemWordsProps) {
   )
 }
 
-export function describeMoveInEnglish({
-  step,
-  label,
-  position,
-  count,
-}: ReorderMove) {
-  const place = `${position} of ${count}`
+export const englishReorderListWords = {
+  // Only heard, with a screen reader.
+  moveUp: 'Move up',
+  moveDown: 'Move down',
+  keyboardHint:
+    'Space picks it up, the arrows move it, Space puts it down, Escape brings it back',
+  touchHint: 'Hold and drag, or use the actions to move it',
+  describeMove({ step, label, position, count }: ReorderMove) {
+    switch (step) {
+      case 'resting':
+        return `${label}, ${position} of ${count}`
 
-  switch (step) {
-    case 'resting':
-      return `${label}, ${place}`
+      case 'lifted':
+        return `Picked up ${label}, ${position} of ${count}`
 
-    case 'lifted':
-      return `Picked up ${label}, ${place}`
+      case 'moved':
+        return `Moved to ${position} of ${count}`
 
-    case 'moved':
-      return `Moved to ${place}`
+      case 'placed':
+        return `Put down ${label}, ${position} of ${count}`
 
-    case 'placed':
-      return `Put down ${label}, ${place}`
-
-    case 'returned':
-      return `${label} is back at ${place}`
-  }
+      case 'returned':
+        return `${label} is back at ${position} of ${count}`
+    }
+  },
 }
 
-export function readDefaultHint(): string {
-  if (Platform.OS == 'web') {
-    return 'Space picks it up, the arrows move it, Space puts it down, Escape brings it back'
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    reorderList: typeof englishReorderListWords
   }
-
-  return 'Hold and drag, or use the actions to move it'
 }
 
 function describeLooks(theme: Theme) {

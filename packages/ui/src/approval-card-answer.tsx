@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
-
+import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { type ApprovalValue, RAIL_GAP, RAIL_WIDTH } from './approval-card-rules'
 import { CheckMark } from './check-mark'
 import { CloseMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface AnswerWordsProps {
   value: ApprovalValue
@@ -91,6 +91,7 @@ function ColoredWords({
 // carries its own light words and never fades, so every moment can be read.
 function InkSweep({ colors, rowWidth, ...answer }: InkSweepProps) {
   const looks = useLooks(describeLooks)
+  const timeScale = useTimeScale()
   const rowSize = { width: rowWidth }
 
   const [sweep] = useState(function createSweep() {
@@ -101,14 +102,14 @@ function InkSweep({ colors, rowWidth, ...answer }: InkSweepProps) {
     function sweepOnce() {
       const move = Animated.timing(sweep, {
         toValue: 1,
-        duration: SWEEP_MILLISECONDS,
+        duration: SWEEP_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.quad),
         useNativeDriver: false,
       })
 
       move.start()
     },
-    [sweep],
+    [sweep, timeScale],
   )
 
   const arrivingWidth = sweep.interpolate({

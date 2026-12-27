@@ -22,13 +22,11 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
@@ -38,6 +36,7 @@ import { opensPanel } from './panel-keys'
 import { describePanelLooks } from './panel-looks'
 import { PanelRow, PanelWords } from './panel-row'
 import { nameWithChoice } from './spoken-name'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -160,7 +159,7 @@ export function Select({
   disabled = false,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: SelectProps) {
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
   const { isOpen, changeOpen } = useControlledOpen(

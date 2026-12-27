@@ -3,13 +3,11 @@ import {
   type AccessibilityState,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -93,7 +91,7 @@ export function InputOTP({
   required = false,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: InputOTPProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

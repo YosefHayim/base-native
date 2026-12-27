@@ -3,13 +3,12 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -61,11 +60,7 @@ interface FilterBarPeriodProps {
   style?: StyleProp<ViewStyle>
 }
 
-function FilterBarRoot({
-  children,
-  style,
-  entrance = 'rise',
-}: FilterBarRootProps) {
+function FilterBarRoot({ children, style, entrance }: FilterBarRootProps) {
   const looks = useLooks(describeLooks)
 
   return (

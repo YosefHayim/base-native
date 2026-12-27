@@ -13,14 +13,13 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { placeCells, TableColumns, useTableColumn } from './table-columns'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -121,7 +120,7 @@ export function Table({
   style,
   size = 'md',
   variant = 'default',
-  entrance = 'rise',
+  entrance,
 }: TableProps) {
   const looks = useLooks(describeLooks)
   const share = { look: variant, size }

@@ -192,7 +192,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Moves the frame when it mounts. The candles open in either way."
+      "notes": "Default: the theme, or else rise. Moves the frame when it mounts. The candles open in either way."
     }
   ]
 }

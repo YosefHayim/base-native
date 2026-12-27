@@ -1,8 +1,9 @@
 import { Card } from 'base-native/card'
 import { RatingStars } from 'base-native/rating-stars'
+import { Text } from 'base-native/text'
 import type { Theme } from 'base-native/theme'
 import { prepareLooks, useLooks, useTheme } from 'base-native/theme-provider'
-import { StyleSheet, Text } from 'react-native'
+import { StyleSheet } from 'react-native'
 
 import copy from '@/copy/pottery-studio.json'
 

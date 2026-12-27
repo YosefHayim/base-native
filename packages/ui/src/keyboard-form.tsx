@@ -8,12 +8,10 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import {
   type FormElement,
@@ -22,10 +20,13 @@ import {
   pickScrollChange,
 } from './keyboard-form-fields'
 import { readFocusedField, useKeyboardTop } from './keyboard-form-top'
+import type { SharedWords } from './language'
 import { ChevronDownMark, ChevronUpMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type KeyboardFormBar = 'with-keyboard' | 'while-typing' | 'none'
 
@@ -60,17 +61,40 @@ interface MoveButtonProps {
   children: ReactNode
 }
 
+interface KeyboardFormWords extends Pick<SharedWords, 'done'> {
+  previousField: string
+  nextField: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    keyboardForm: KeyboardFormWords
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  previousField: 'Previous field',
+  nextField: 'Next field',
+}
+
 export function KeyboardForm({
   children,
   bar = 'with-keyboard',
-  previousLabel = 'Previous field',
-  nextLabel = 'Next field',
-  doneLabel = 'Done',
+  previousLabel,
+  nextLabel,
+  doneLabel,
   contentStyle,
   style,
-  entrance = 'rise',
+  entrance,
 }: KeyboardFormProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('keyboardForm', englishWords, {
+    previousField: previousLabel,
+    nextField: nextLabel,
+    done: doneLabel,
+  })
   const theme = useTheme()
   const isMotionReduced = useReducedMotion()
   const keyboardTop = useKeyboardTop()
@@ -201,10 +225,10 @@ export function KeyboardForm({
 
         {isBarShown && (
           <FormBar
-            doneLabel={doneLabel}
-            nextLabel={nextLabel}
+            doneLabel={words.done}
+            nextLabel={words.nextField}
             place={place}
-            previousLabel={previousLabel}
+            previousLabel={words.previousField}
             onMove={moveFocus}
           />
         )}

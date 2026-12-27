@@ -2,13 +2,12 @@ import type { ReactElement, ReactNode } from 'react'
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -46,7 +45,7 @@ interface EmptyContentProps {
   style?: StyleProp<ViewStyle>
 }
 
-export function Empty({ children, style, entrance = 'rise' }: EmptyProps) {
+export function Empty({ children, style, entrance }: EmptyProps) {
   const looks = useLooks(describeLooks)
 
   return (

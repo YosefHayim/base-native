@@ -8,7 +8,7 @@ function keepsTheLookOfToday() {
   expect(light.font).toBeNull()
   expect(light.motion).toEqual({
     entrance: 'rise',
-    numbers: 'none',
+    numbers: null,
     selection: 'liquid',
     speed: 'normal',
   })

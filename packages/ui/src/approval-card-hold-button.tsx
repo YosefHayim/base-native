@@ -8,10 +8,8 @@ import {
   type LayoutChangeEvent,
   Platform,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import {
   type ApprovalLabels,
   type ApprovalRisk,
@@ -21,9 +19,15 @@ import {
 import { isScreenReaderClick } from './confirm-slider'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
+import { useTimeScale } from './use-reduced-motion'
 
 interface HoldButtonProps {
   // Everything the card asks, in one text that changes when the words do.
@@ -43,8 +47,9 @@ export function HoldButton({
 }: HoldButtonProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [width, setWidth] = useState(0)
   const [pressedQuestion, setPressedQuestion] = useState<string | null>(null)
@@ -79,10 +84,10 @@ export function HoldButton({
       return function endHold() {
         clearTimeout(holdTimer.current)
         holdTimer.current = undefined
-        emptyHold(progress, isMotionReduced)
+        emptyHold(progress, timeScale)
       }
     },
-    [question, progress, isMotionReduced],
+    [question, progress, timeScale],
   )
 
   function pickLabel() {
@@ -96,11 +101,12 @@ export function HoldButton({
   function letGo() {
     clearTimeout(holdTimer.current)
     holdTimer.current = undefined
-    emptyHold(progress, isMotionReduced)
+    emptyHold(progress, timeScale)
   }
 
   function approve() {
     letGo()
+    vibrate('success')
     onApprove()
   }
 
@@ -247,10 +253,10 @@ export function HoldButton({
 
 const EMPTY_MILLISECONDS = 320
 
-function emptyHold(progress: Animated.Value, isMotionReduced: boolean) {
+function emptyHold(progress: Animated.Value, timeScale: number) {
   const emptying = Animated.timing(progress, {
     toValue: 0,
-    duration: pickMotionMilliseconds(isMotionReduced, EMPTY_MILLISECONDS),
+    duration: EMPTY_MILLISECONDS * timeScale,
     easing: Easing.out(Easing.cubic),
     useNativeDriver: canUseNativeDriver(),
   })

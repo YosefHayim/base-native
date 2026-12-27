@@ -188,7 +188,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How the list appears. Default rise."
+      "notes": "How the list appears. Default: the theme, or else rise."
     }
   ]
 }

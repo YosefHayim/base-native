@@ -3,17 +3,18 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Icon } from './icon'
 import type { IconName } from './icon-registry'
+import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export interface WhatsNewChange {
   title: string
@@ -25,13 +26,12 @@ export interface WhatsNewChange {
   onTry?: () => void
 }
 
-export interface WhatsNewWords {
-  close: string
+export interface WhatsNewWords extends Pick<SharedWords, 'close'> {
   title: string
   version: string
   open: string
   opened: string
-  done: string
+  goOn: string
 }
 
 interface WhatsNewScreenProps {
@@ -51,13 +51,19 @@ interface ChangeProps {
   words: WhatsNewWords
 }
 
-const DEFAULT_WORDS: WhatsNewWords = {
-  close: 'Close',
+const englishWords = {
   title: "What's new",
   version: 'Version {version}',
   open: 'Show me',
   opened: 'Seen',
-  done: 'Continue',
+  goOn: 'Continue',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    whatsNewScreen: WhatsNewWords
+  }
 }
 
 export function WhatsNewScreen({
@@ -70,14 +76,14 @@ export function WhatsNewScreen({
   style,
   onBack,
 }: WhatsNewScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('whatsNewScreen', englishWords, ownWords)
   const looks = useLooks(describeLooks)
 
   return (
     <ScreenFrame
       backLabel={words.close}
       backSign="close"
-      footer={<ScreenButton label={words.done} onPress={onDone} />}
+      footer={<ScreenButton label={words.goOn} onPress={onDone} />}
       insets={insets}
       line={words.version.replace('{version}', version)}
       picture={picture}

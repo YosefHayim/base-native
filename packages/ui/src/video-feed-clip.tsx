@@ -8,18 +8,17 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
-
 import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'
 import { useTappedHearts } from './double-tap-like-touches'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useFadeScale, useReducedMotion } from './use-reduced-motion'
 import { FilmLine } from './video-feed-line'
 import { writeShortCount } from './video-feed-rules'
 
@@ -102,6 +101,7 @@ export function ClipPage({
 }: ClipPageProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const fadeScale = useFadeScale()
   const [isScrubbing, setIsScrubbing] = useState(false)
   const columnPlace = useRef({ x: 0, y: 0 })
   const heartPlace = useRef<{ x: number; y: number } | null>(null)
@@ -123,11 +123,11 @@ export function ClipPage({
     function clearFilm() {
       Animated.timing(calm, {
         toValue: Number(isScrubbing == false),
-        duration: 160,
+        duration: 160 * fadeScale,
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [calm, isScrubbing],
+    [calm, fadeScale, isScrubbing],
   )
 
   // Hearts fly into the action with the heart, wherever it stands.

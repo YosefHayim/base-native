@@ -5,13 +5,12 @@ import {
   type LayoutChangeEvent,
   Platform,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { ShimmerText } from './shimmer-text'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {

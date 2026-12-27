@@ -3,17 +3,15 @@ import {
   Animated,
   Platform,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { canUseNativeDriver } from './native-driver'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface EmailCodeFieldProps {
   autoFocus: boolean
@@ -49,6 +47,7 @@ export function EmailCodeField({
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [isFocused, setIsFocused] = useState(false)
   const [closing] = useState(makeRestingValue)
   const [shake] = useState(makeRestingValue)
@@ -57,11 +56,11 @@ export function EmailCodeField({
     function closeStrokes() {
       Animated.timing(closing, {
         toValue: Number(isClosed),
-        duration: pickMotionMilliseconds(isMotionReduced, 260),
+        duration: 260 * timeScale,
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [closing, isClosed, isMotionReduced],
+    [closing, isClosed, timeScale],
   )
 
   useEffect(
@@ -73,11 +72,11 @@ export function EmailCodeField({
       shake.setValue(0)
       Animated.timing(shake, {
         toValue: 1,
-        duration: 380,
+        duration: 380 * timeScale,
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [isMotionReduced, shake, wrongCount],
+    [isMotionReduced, shake, timeScale, wrongCount],
   )
 
   const shakeMove = shake.interpolate({

@@ -116,7 +116,7 @@
     {
       "name": "Sheet entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. How the trigger appears when it mounts."
+      "notes": "Default: the theme, or else rise. How the trigger appears when it mounts."
     },
     {
       "name": "SheetTrigger children",

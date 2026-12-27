@@ -1,6 +1,5 @@
-import { Animated, StyleSheet, Text, View } from 'react-native'
+import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import {
   type ApprovalChange,
   type ApprovalLabels,
@@ -12,6 +11,7 @@ import {
   readLinePart,
   readTickPart,
 } from './approval-card-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

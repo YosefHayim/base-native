@@ -175,7 +175,7 @@ export function Slider({
   orientation = 'horizontal',
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: SliderProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

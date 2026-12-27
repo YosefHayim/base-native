@@ -4,40 +4,30 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextInputInstance,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Icon } from './icon'
+import {
+  englishNewPasswordScreenWords,
+  type NewPasswordWords,
+} from './new-password-screen-words'
 import type { PasswordRule } from './password-field-strength'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import {
   describeLengthRule,
   isEveryRuleMet,
-  type NewPasswordFieldWords,
-  newPasswordFieldWords,
   ScreenNewPasswordField,
 } from './screen-new-password-field'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
-export interface NewPasswordWords extends NewPasswordFieldWords {
-  back: string
-  title: string
-  line: string
-  lengthRule: string
-  save: string
-  passwordMissing: string
-  passwordWeak: string
-  failed: string
-  savedTitle: string
-  savedLine: string
-  done: string
-}
+export type { NewPasswordWords } from './new-password-screen-words'
 
 interface NewPasswordScreenProps {
   // Return nothing when it is saved, or the problem to show. With the field
@@ -55,22 +45,6 @@ interface NewPasswordScreenProps {
   onDone?: (() => void) | undefined
 }
 
-const DEFAULT_WORDS: NewPasswordWords = {
-  ...newPasswordFieldWords,
-  back: 'Back',
-  title: 'Choose a new password',
-  line: 'Three or four words make a strong one.',
-  password: 'New password',
-  lengthRule: 'At least 8 characters',
-  save: 'Save password',
-  passwordMissing: 'Type a new password',
-  passwordWeak: 'This password needs a little more',
-  failed: "We couldn't save it. Check your connection and try again.",
-  savedTitle: 'Password changed',
-  savedLine: 'Use the new one the next time you sign in.',
-  done: 'Continue',
-}
-
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function NewPasswordScreen({
@@ -84,7 +58,11 @@ export function NewPasswordScreen({
   onBack,
   onDone,
 }: NewPasswordScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords(
+    'newPasswordScreen',
+    englishNewPasswordScreenWords,
+    ownWords,
+  )
   const looks = useLooks(describeLooks)
   const passwordField = useRef<TextInputInstance>(null)
 
@@ -158,7 +136,7 @@ export function NewPasswordScreen({
     return (
       <ScreenFrame
         footer={
-          onDone != null && <ScreenButton label={words.done} onPress={onDone} />
+          onDone != null && <ScreenButton label={words.goOn} onPress={onDone} />
         }
         insets={insets}
         picture={<SavedSign />}
@@ -199,11 +177,12 @@ export function NewPasswordScreen({
     >
       <ScreenNewPasswordField
         autoFocus={autoFocus}
+        label={words.password}
         password={password}
         problem={passwordProblem}
         ref={passwordField}
         rules={passwordRules}
-        words={words}
+        words={ownWords}
         onChangePassword={typePassword}
         onSubmit={savePassword}
       />

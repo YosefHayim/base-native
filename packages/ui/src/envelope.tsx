@@ -6,11 +6,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   ClosedFlapDrawing,
   EnvelopeInside,
@@ -31,9 +29,11 @@ import {
   VISIBLE_POCKET_SHARE,
 } from './envelope-timeline'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -70,18 +70,42 @@ interface StageSize {
   height: number
 }
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    envelope: EnvelopeWords
+  }
+}
+
+interface EnvelopeWords {
+  open: string
+  putBack: string
+}
+
+const englishWords = {
+  putBack: 'Put it back',
+  // Only heard, with a screen reader.
+  open: 'Open the letter',
+}
+
 export function Envelope({
   children,
   open,
   defaultOpen = false,
   onOpenChange,
   sealLetter = '',
-  label = 'Open the letter',
-  closeLabel = 'Put it back',
+  label: ownLabel,
+  closeLabel: ownCloseLabel,
   style,
 }: EnvelopeProps) {
+  const words = useWords('envelope', englishWords, {
+    open: ownLabel,
+    putBack: ownCloseLabel,
+  })
+  const label = words.open
+  const closeLabel = words.putBack
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [isOpenByPress, setIsOpenByPress] = useState(defaultOpen)
   const [stage, setStage] = useState<StageSize>({ width: 0, height: 0 })
   const isOpen = open ?? isOpenByPress
@@ -98,17 +122,14 @@ export function Envelope({
     function openOrClose() {
       const moving = Animated.timing(openingTime, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(
-          isMotionReduced,
-          pickMilliseconds(isOpen),
-        ),
+        duration: pickMilliseconds(isOpen) * timeScale,
         easing: Easing.linear,
         useNativeDriver: canUseNativeDriver(),
       })
 
       moving.start()
     },
-    [isOpen, isMotionReduced, openingTime],
+    [isOpen, openingTime, timeScale],
   )
 
   function measureStage(event: LayoutChangeEvent) {

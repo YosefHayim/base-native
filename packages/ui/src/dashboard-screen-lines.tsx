@@ -3,10 +3,8 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { Chart } from './chart'
 import {
   type DashboardChange,
@@ -20,6 +18,7 @@ import { Icon, type IconName } from './icon'
 import { MetricDrawing } from './metric-drawing'
 import { MovingNumber } from './moving-number'
 import { ScreenRowArrow } from './screen-row'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

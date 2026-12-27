@@ -4,14 +4,12 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance } from './entrance'
+import { englishHelpScreenWords, type HelpWords } from './help-screen-words'
 import {
   findQuestions,
   findSentence,
@@ -22,72 +20,13 @@ import {
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
+export type { HelpWords } from './help-screen-words'
 export type { HelpQuestion } from './help-search'
-
-export interface HelpWords {
-  back: string
-  title: string
-  search: string
-  clearSearch: string
-  answers: (count: number) => string
-  noAnswers: (search: string) => string
-  noAnswersLine: string
-  didItHelp: string
-  yes: string
-  no: string
-  helped: string
-  // Leads to the button at the bottom of the screen.
-  didNotHelp: string
-  contact: string
-  // What goes along with the message, so nobody starts over.
-  passOnSearch: (search: string) => string
-  passOnAnswers: (count: number) => string
-  passOnBoth: (search: string, count: number) => string
-}
-
-const DEFAULT_WORDS: HelpWords = {
-  back: 'Back',
-  title: 'How can we help?',
-  search: 'Search',
-  clearSearch: 'Clear search',
-  answers: function writeAnswers(count) {
-    if (count == 1) {
-      return '1 answer'
-    }
-
-    return `${count} answers`
-  },
-  noAnswers: function writeNoAnswers(search) {
-    return `Nothing about “${search}” yet`
-  },
-  noAnswersLine: 'Try another word, or ask us. A person reads every message.',
-  didItHelp: 'Did this help?',
-  yes: 'Yes',
-  no: 'No',
-  helped: 'Good to hear',
-  didNotHelp: "Then write to us, and we'll look at it together",
-  contact: 'Write to us',
-  passOnSearch: function writeSearch(search) {
-    return `We'll see that you looked for “${search}”`
-  },
-  passOnAnswers: function writeAnswersRead(count) {
-    if (count == 1) {
-      return "We'll see which answer you read"
-    }
-
-    return `We'll see which ${count} answers you read`
-  },
-  passOnBoth: function writeBoth(search, count) {
-    if (count == 1) {
-      return `We'll see “${search}” and the answer you read`
-    }
-
-    return `We'll see “${search}” and the ${count} answers you read`
-  },
-}
 
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
@@ -122,7 +61,7 @@ export function HelpScreen({
   onRate,
   onBack,
 }: HelpScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('helpScreen', englishHelpScreenWords, ownWords)
   const looks = useLooks(describeLooks)
   const [typed, setTyped] = useState(defaultSearch)
   // The last search that led to an answer. It stays when the field is cleared.

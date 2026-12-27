@@ -2,14 +2,11 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   Pressable,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputChangeEvent,
   type TextInputInstance,
   View,
   type ViewInstance,
 } from 'react-native'
-
 import { ChevronDownMark } from './marks'
 import {
   describeField,
@@ -29,8 +26,32 @@ import {
   typePhone,
   writePhoneValue,
 } from './phone-field-rules'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
+
+interface PhoneFieldWords {
+  searchCountries: string
+  noCountryFound: string
+  country: string
+  closeList: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    phoneField: PhoneFieldWords
+  }
+}
+
+const englishWords = {
+  searchCountries: 'Search countries',
+  noCountryFound: 'No country found',
+  // Only heard, with a screen reader.
+  country: 'Country',
+  closeList: 'Close the list',
+}
 
 interface PhoneFieldProps extends TypedFieldProps {
   value?: string
@@ -56,17 +77,23 @@ export function PhoneField({
   defaultCountry = 'US',
   countries,
   countryNames,
-  countryLabel = 'Country',
-  searchLabel = 'Search countries',
-  emptyLabel = 'No country found',
-  closeLabel = 'Close the list',
+  countryLabel,
+  searchLabel,
+  emptyLabel,
+  closeLabel,
   placeholder,
   description,
   error,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: PhoneFieldProps) {
+  const words = useWords('phoneField', englishWords, {
+    country: countryLabel,
+    searchCountries: searchLabel,
+    noCountryFound: emptyLabel,
+    closeList: closeLabel,
+  })
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const noteId = useId()
@@ -188,7 +215,7 @@ export function PhoneField({
       style={style}
     >
       <Pressable
-        accessibilityLabel={`${countryLabel}: ${namedCountry.name}, +${namedCountry.dial}`}
+        accessibilityLabel={`${words.country}: ${namedCountry.name}, +${namedCountry.dial}`}
         accessibilityRole="button"
         accessibilityState={{ disabled, expanded: isListOpen }}
         disabled={disabled}
@@ -228,12 +255,12 @@ export function PhoneField({
       <PhoneCountryList
         buttonRef={buttonRef}
         chosenCountry={namedCountry}
-        closeLabel={closeLabel}
+        closeLabel={words.closeList}
         countries={shownCountries}
-        emptyLabel={emptyLabel}
+        emptyLabel={words.noCountryFound}
         frameRef={frameRef}
         isOpen={isListOpen}
-        searchLabel={searchLabel}
+        searchLabel={words.searchCountries}
         onChoose={chooseCountry}
         onClose={closeList}
       />

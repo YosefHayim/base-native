@@ -5,24 +5,26 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Icon } from './icon'
+import { useLocale } from './locale'
 import type { PaywallPeriod } from './paywall-dates'
-import {
-  PaywallPaymentLine,
-  type PaywallPaymentWords,
-} from './paywall-payment-line'
+import { PaywallPaymentLine } from './paywall-payment-line'
 import { PaywallPlanChoice } from './paywall-plan-choice'
+import {
+  englishPaywallScreenWords,
+  type PaywallWords,
+} from './paywall-screen-words'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
 export interface PaywallPlan {
   id: string
@@ -36,22 +38,7 @@ export interface PaywallPlan {
   reminderDaysBefore?: number
 }
 
-export interface PaywallWords extends PaywallPaymentWords {
-  close: string
-  perWeek: string
-  perMonth: string
-  perYear: string
-  startTrial: string
-  subscribe: string
-  // Apple asks for the price and the renewal beside the button.
-  afterTrial: string
-  renews: string
-  restore: string
-  restoring: string
-  terms: string
-  privacy: string
-  failed: string
-}
+export type { PaywallWords } from './paywall-screen-words'
 
 interface PaywallScreenProps {
   title: string
@@ -69,7 +56,7 @@ interface PaywallScreenProps {
   onPrivacy: () => void
   onClose?: (() => void) | undefined
   words?: Partial<PaywallWords>
-  // The language of the dates. The phone's own without it.
+  // The language of the dates. The app's own without it.
   locale?: string
   today?: Date
   picture?: ReactNode
@@ -81,25 +68,6 @@ interface SmallLinkProps {
   label: string
   disabled: boolean
   onPress: () => void
-}
-
-const DEFAULT_WORDS: PaywallWords = {
-  close: 'Close',
-  perWeek: 'a week',
-  perMonth: 'a month',
-  perYear: 'a year',
-  today: 'Today',
-  free: 'Free',
-  reminder: "{date}: we'll remind you",
-  startTrial: 'Try {days} days for free',
-  subscribe: 'Subscribe',
-  afterTrial: 'Then {price} {period}, until you cancel',
-  renews: '{price} {period}, until you cancel',
-  restore: 'Restore purchase',
-  restoring: 'Looking for it…',
-  terms: 'Terms',
-  privacy: 'Privacy',
-  failed: "That didn't go through, and nothing was charged. Try again.",
 }
 
 export function PaywallScreen({
@@ -114,15 +82,16 @@ export function PaywallScreen({
   onPrivacy,
   onClose,
   words: ownWords,
-  locale,
+  locale: ownLocale,
   today: chosenToday,
   picture,
   insets,
   style,
 }: PaywallScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('paywallScreen', englishPaywallScreenWords, ownWords)
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const { height } = useWindowDimensions()
   // Everything moves closer there, so the payment days show without scrolling.
   const isShortPhone = height < TALL_PHONE_FROM

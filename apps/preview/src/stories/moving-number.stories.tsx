@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
+import { DirectionProvider } from 'base-native/direction'
 import { MovingNumber, type NumberEffect } from 'base-native/moving-number'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -9,10 +10,16 @@ import { expect, waitFor } from 'storybook/test'
 interface ChangingNumberProps {
   effect: NumberEffect
   texts: string[]
+  // As wide as the page, with room next to the number.
+  isWide?: boolean
 }
 
 // One press shows the next text, as an app does when its number changes.
-function ChangingNumber({ effect, texts }: ChangingNumberProps) {
+function ChangingNumber({
+  effect,
+  texts,
+  isWide = false,
+}: ChangingNumberProps) {
   const [position, setPosition] = useState(0)
 
   function showNext() {
@@ -20,7 +27,7 @@ function ChangingNumber({ effect, texts }: ChangingNumberProps) {
   }
 
   return (
-    <View style={looks.sample}>
+    <View style={[looks.sample, isWide && looks.wide]}>
       <MovingNumber effect={effect} style={looks.number}>
         {texts[position] ?? ''}
       </MovingNumber>
@@ -33,6 +40,10 @@ const looks = StyleSheet.create({
   sample: {
     alignItems: 'center',
     gap: 16,
+  },
+  wide: {
+    alignItems: 'stretch',
+    width: 320,
   },
   number: {
     color: theme.foreground,
@@ -142,6 +153,35 @@ export const DigitsStandLeftToRightBesideHebrew: Story = {
 
     await expect(firstDigit).toBeLessThan(secondDigit ?? 0)
     await expect(word).toBeLessThan(firstDigit ?? 0)
+  },
+}
+
+function WideNumberFromTheRight({ effect, texts }: ChangingNumberProps) {
+  return (
+    <DirectionProvider direction="rtl" entrance="none">
+      <ChangingNumber isWide effect={effect} texts={texts} />
+    </DirectionProvider>
+  )
+}
+
+export const MovesWhereTheTextStandsFromTheRight: Story = {
+  args: { effect: 'slide', texts: ['$1,240', '$1,325'] },
+  render: WideNumberFromTheRight,
+  async play({ canvas }) {
+    canvas.getByRole('button', { name: 'Next' }).click()
+    await waitForNextFrame()
+
+    const amount = canvas.getByText('$1,325')
+    const [movingRow] = readPieces(amount).children
+    const words = document.createRange()
+
+    words.selectNodeContents(amount)
+
+    const wordsEnd = words.getBoundingClientRect().right
+    const movingEnd = movingRow?.getBoundingClientRect().right ?? 0
+
+    await expect(wordsEnd).toBe(amount.getBoundingClientRect().right)
+    await expect(Math.abs(movingEnd - wordsEnd)).toBeLessThanOrEqual(1)
   },
 }
 

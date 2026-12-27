@@ -35,8 +35,26 @@ import {
   type ScratchPoint,
 } from './scratch-card-grid'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+const englishWords = {
+  scratchHere: 'Scratch here',
+  reveal: 'Reveal',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    scratchCard: typeof englishWords
+  }
+}
 
 export type { ScratchCardVariant } from './scratch-card-foil'
 export type { ScratchPoint } from './scratch-card-grid'
@@ -86,11 +104,16 @@ export function ScratchCard({
   revealAt = 0.55,
   defaultScratch = NO_SCRATCH,
   variant = 'secondary',
-  label = 'Scratch here',
-  revealLabel = 'Reveal',
+  label,
+  revealLabel,
   style,
 }: ScratchCardProps) {
+  const words = useWords('scratchCard', englishWords, {
+    scratchHere: label,
+    reveal: revealLabel,
+  })
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const [storedRevealed, setStoredRevealed] = useState(defaultRevealed)
   const contentPlace = useRef<ComponentRef<typeof View>>(null)
   const hasPressedButton = useRef(false)
@@ -110,6 +133,7 @@ export function ScratchCard({
   )
 
   function reveal() {
+    vibrate('success')
     setStoredRevealed(true)
     onReveal?.()
   }
@@ -136,11 +160,11 @@ export function ScratchCard({
       <ScratchCover
         defaultScratch={defaultScratch}
         isRevealed={isRevealed}
-        label={label}
+        label={words.scratchHere}
         onRevealPress={revealByButton}
         onScratchedEnough={reveal}
         revealAt={revealAt}
-        revealLabel={revealLabel}
+        revealLabel={words.reveal}
         variant={variant}
       />
     </View>
@@ -159,7 +183,7 @@ function ScratchCover({
 }: ScratchCoverProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const { flakes, dropFlake } = useFlakes()
 
   const [cardSize, setCardSize] = useState<ScratchCardSize>(NOT_MEASURED)
@@ -179,7 +203,7 @@ function ScratchCover({
     function followState() {
       const fading = Animated.timing(cover, {
         toValue: Number(isRevealed == false),
-        duration: pickMotionMilliseconds(isMotionReduced, FADE_MILLISECONDS),
+        duration: FADE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -191,7 +215,7 @@ function ScratchCover({
         }
       })
     },
-    [cover, isMotionReduced, isRevealed],
+    [cover, isRevealed, timeScale],
   )
 
   function rememberSize(event: LayoutChangeEvent) {

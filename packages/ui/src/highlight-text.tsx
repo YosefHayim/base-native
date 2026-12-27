@@ -1,6 +1,6 @@
-import { type StyleProp, StyleSheet, Text, type TextStyle } from 'react-native'
-
+import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
 import { splitSearchedText } from './highlight-text-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

@@ -211,7 +211,7 @@ export function ResizablePanelGroup({
   children,
   orientation = 'horizontal',
   style,
-  entrance = 'rise',
+  entrance,
 }: ResizablePanelGroupProps) {
   const looks = useLooks(describeLooks)
   const placements = listChildPlacements(children)

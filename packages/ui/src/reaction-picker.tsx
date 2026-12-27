@@ -47,6 +47,7 @@ import {
   watchHeldClicks,
 } from './thumb-menu-page'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { ReactionChoice, ReactionCount }
 
@@ -95,14 +96,19 @@ export function ReactionPicker({
   value,
   defaultValue = NO_COUNTS,
   onValueChange,
-  reactions = USUAL_REACTIONS,
+  reactions,
   onHighlight,
-  reactLabel = 'React',
-  moreLabel = 'More reactions',
-  mineLabel = 'yours',
+  reactLabel,
+  moreLabel,
+  mineLabel,
   disabled = false,
   style,
 }: ReactionPickerProps) {
+  const words = useWords('reactionPicker', englishWords, {
+    react: reactLabel,
+    moreReactions: moreLabel,
+    yours: mineLabel,
+  })
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const screen = useModalSize()
@@ -128,7 +134,16 @@ export function ReactionPicker({
 
   const counts = value ?? storedCounts
   const mostChoices = Math.floor((screen.width - 28) / SLOT_SIZE) - 1
-  const choices = reactions.slice(0, mostChoices)
+  const usualReactions = [
+    { emoji: '👍', label: words.yes },
+    { emoji: '❤️', label: words.loveIt },
+    { emoji: '😂', label: words.funny },
+    { emoji: '😮', label: words.wow },
+    { emoji: '😢', label: words.sad },
+    { emoji: '🙏', label: words.thankYou },
+  ]
+  const offeredReactions = reactions ?? usualReactions
+  const choices = offeredReactions.slice(0, mostChoices)
   const mineReaction = counts.find(function isMine(reaction) {
     return reaction.mine == true
   })
@@ -269,7 +284,7 @@ export function ReactionPicker({
     setHighlightedSlot(slot)
 
     if (slot != null) {
-      onHighlight?.(choices[slot]?.emoji ?? moreLabel)
+      onHighlight?.(choices[slot]?.emoji ?? words.moreReactions)
     }
   }
 
@@ -428,7 +443,7 @@ export function ReactionPicker({
   }
 
   const spokenActions = choices.map(function describeAction(choice) {
-    return { name: choice.emoji, label: `${reactLabel}: ${choice.label}` }
+    return { name: choice.emoji, label: `${words.react}: ${choice.label}` }
   })
 
   function readLeft(left: number, width: number) {
@@ -481,7 +496,7 @@ export function ReactionPicker({
             label={label}
             left={readLeft(row.left, row.width)}
             mineEmoji={mineReaction?.emoji}
-            moreLabel={moreLabel}
+            moreLabel={words.moreReactions}
             onHighlight={highlight}
             onPick={pick}
             place={row}
@@ -551,7 +566,7 @@ export function ReactionPicker({
       </View>
 
       <Pressable
-        accessibilityLabel={`${reactLabel}, ${label}`}
+        accessibilityLabel={`${words.react}, ${label}`}
         accessibilityRole="button"
         accessibilityState={{ expanded: picker != null, disabled }}
         disabled={disabled}
@@ -575,7 +590,7 @@ export function ReactionPicker({
         flyingEmoji={flight?.emoji ?? null}
         landedEmoji={landedEmoji}
         landingPlace={landingPlace}
-        mineLabel={mineLabel}
+        mineLabel={words.yours}
         onPress={give}
       />
 
@@ -591,14 +606,25 @@ const PANEL_HEIGHT = 384
 const BUTTON_SIZE = 36
 const NO_COUNTS: readonly ReactionCount[] = []
 
-const USUAL_REACTIONS: readonly ReactionChoice[] = [
-  { emoji: '👍', label: 'Yes' },
-  { emoji: '❤️', label: 'Love it' },
-  { emoji: '😂', label: 'Funny' },
-  { emoji: '😮', label: 'Wow' },
-  { emoji: '😢', label: 'Sad' },
-  { emoji: '🙏', label: 'Thank you' },
-]
+const englishWords = {
+  // Only heard, with a screen reader.
+  react: 'React',
+  moreReactions: 'More reactions',
+  yours: 'yours',
+  yes: 'Yes',
+  loveIt: 'Love it',
+  funny: 'Funny',
+  wow: 'Wow',
+  sad: 'Sad',
+  thankYou: 'Thank you',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    reactionPicker: typeof englishWords
+  }
+}
 
 // A phone follows its own language, the web follows the DirectionProvider.
 function useIsRightToLeft(): boolean {

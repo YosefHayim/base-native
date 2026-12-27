@@ -6,33 +6,40 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Icon, type IconName } from './icon'
+import type { SharedWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import type { ScreenInsets } from './screen-frame'
 import { ScreenPicture } from './screen-picture'
+import { AnimatedText, Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
+import { useWords } from './use-words'
 
-export interface ProfileWords {
-  back: string
+export interface ProfileWords extends Pick<SharedWords, 'back'> {
   edit: string
   share: string
   // Stands where the line about the person will be, until there is one.
   addLine: string
 }
 
-const DEFAULT_WORDS: ProfileWords = {
-  back: 'Back',
+const englishWords = {
   edit: 'Edit',
-  share: 'Share profile',
   addLine: 'Add a few words about you',
+  // Only heard, with a screen reader.
+  share: 'Share profile',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    profileScreen: ProfileWords
+  }
 }
 
 export interface ProfilePerson {
@@ -77,7 +84,7 @@ export function ProfileScreen({
   person,
   picture,
   numbers = [],
-  numberEffect = 'none',
+  numberEffect,
   sections = [],
   words: ownWords,
   insets = NO_INSETS,
@@ -86,7 +93,7 @@ export function ProfileScreen({
   onShare,
   onBack,
 }: ProfileScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('profileScreen', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const [screenWidth, setScreenWidth] = useState(0)
@@ -187,7 +194,7 @@ export function ProfileScreen({
         )}
 
         <View aria-hidden style={looks.barMiddle}>
-          <Animated.Text
+          <AnimatedText
             numberOfLines={1}
             style={[
               looks.smallName,
@@ -199,7 +206,7 @@ export function ProfileScreen({
             ]}
           >
             {person.name}
-          </Animated.Text>
+          </AnimatedText>
         </View>
 
         {onShare != null && (
@@ -323,7 +330,7 @@ function PersonLine({ line, words, onEdit }: PersonLineProps) {
 
 interface NumberPlaceProps {
   number: ProfileNumber
-  effect: NumberEffect
+  effect: NumberEffect | undefined
 }
 
 function NumberPlace({ number, effect }: NumberPlaceProps) {

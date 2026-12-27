@@ -17,13 +17,12 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
@@ -106,7 +105,7 @@ export function Carousel({
   orientation = 'horizontal',
   style,
   visibleCount = 1,
-  entrance = 'rise',
+  entrance,
 }: CarouselProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

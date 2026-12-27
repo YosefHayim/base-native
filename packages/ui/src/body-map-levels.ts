@@ -1,4 +1,5 @@
 import type { BodyAreaId } from './body-map-areas'
+import type { BodyMapWords } from './body-map-words'
 
 export type BodyMapLevels = 1 | 2 | 3
 
@@ -37,23 +38,18 @@ export function raiseLevel({
   return nextValue
 }
 
-export function listLevelNames(levels: BodyMapLevels): readonly string[] {
+export function listLevelNames(
+  levels: BodyMapLevels,
+  words: BodyMapWords,
+): readonly string[] {
   switch (levels) {
     case 1:
-      return ['Not marked', 'Marked']
+      return [words.notMarked, words.marked]
 
     case 2:
-      return ['Not marked', 'Light', 'Strong']
+      return [words.notMarked, words.light, words.strong]
 
     case 3:
-      return ['Not marked', 'Light', 'Medium', 'Strong']
+      return [words.notMarked, words.light, words.medium, words.strong]
   }
-}
-
-// left-upper-arm reads Left upper arm.
-export function writeAreaName(areaId: BodyAreaId): string {
-  const words = areaId.split('-').join(' ')
-  const firstLetter = words.slice(0, 1).toUpperCase()
-
-  return `${firstLetter}${words.slice(1)}`
 }

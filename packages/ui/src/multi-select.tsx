@@ -4,20 +4,27 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
 import { ChevronDownMark } from './marks'
 import { ChosenChips } from './multi-select-chips'
 import { type MultiSelectLabels, OptionList } from './multi-select-list'
 import type { MultiSelectOption } from './multi-select-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    multiSelect: MultiSelectLabels
+  }
+}
 
 interface MultiSelectProps {
   label: string
@@ -56,7 +63,7 @@ export function MultiSelect({
   invalid = false,
   labels,
   style,
-  entrance = 'rise',
+  entrance,
 }: MultiSelectProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
@@ -65,7 +72,7 @@ export function MultiSelect({
   const [storedValues, setStoredValues] = useState(defaultValue)
   const [isOpen, setIsOpen] = useState(false)
 
-  const words = { ...defaultLabels, ...labels }
+  const words = useWords('multiSelect', englishWords, labels)
   const chosenValues = value ?? storedValues
   const chosenOptions = listChosenOptions(chosenValues, options)
   const hasRoomForAll = limit == null || limit >= options.length
@@ -194,19 +201,18 @@ export function MultiSelect({
 
 const NOTHING_CHOSEN: readonly string[] = []
 
-const defaultLabels: MultiSelectLabels = {
-  search: 'Search',
+const englishWords = {
   selectAll: 'Select all',
   clearAll: 'Clear all',
   nothingFound: 'Nothing found',
-  chosenCount(count, limit) {
+  chosenCount(count: number, limit: number | null) {
     if (limit == null) {
       return `${count} chosen`
     }
 
     return `${count} of ${limit} chosen`
   },
-  remove(label) {
+  remove(label: string) {
     return `Remove ${label}`
   },
 }

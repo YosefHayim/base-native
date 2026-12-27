@@ -1,12 +1,6 @@
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
-
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -273,7 +267,7 @@ function TimelineMomentFace({
   )
 }
 
-export function Timeline({ moments, style, entrance = 'rise' }: TimelineProps) {
+export function Timeline({ moments, style, entrance }: TimelineProps) {
   const looks = useLooks(describeLooks)
   const momentCount = moments.length
 

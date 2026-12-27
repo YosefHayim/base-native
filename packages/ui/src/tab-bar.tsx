@@ -6,25 +6,25 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { MarkerLane, MovingMarker, useIsRightToLeft } from './moving-marker'
+import { Text } from './text'
 import type { ColorToken, Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { UnreadCount } from './unread-count'
 import {
   type DescribeUnread,
-  describeUnreadInEnglish,
+  englishUnreadCountWords,
   readUnreadLabel,
 } from './unread-count-words'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 import { useSelectionMotion } from './use-selection-motion'
+import { useWords } from './use-words'
 
 const INDICATOR_WIDTH = 56
 
@@ -86,11 +86,14 @@ export function TabBar({
   value: passedName,
   defaultValue,
   onValueChange,
-  describeUnread = describeUnreadInEnglish,
+  describeUnread,
   style,
-  entrance = 'rise',
+  entrance,
 }: TabBarProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('unreadCount', englishUnreadCountWords, {
+    unread: describeUnread,
+  })
   const theme = useTheme()
   const isRightToLeft = useIsRightToLeft()
   const selectionMotion = useSelectionMotion()
@@ -141,7 +144,7 @@ export function TabBar({
   function showTab(tab: TabBarTab) {
     return (
       <TabBarTabButton
-        describeUnread={describeUnread}
+        describeUnread={words.unread}
         isActive={tab.name == activeName}
         isLast={tab == tabs.at(-1)}
         isShownActive={tab.name == shownName}
@@ -301,7 +304,7 @@ function TabBarIndicatorSlot({ frame }: TabBarIndicatorSlotProps) {
 
 function TabBarIndicator({ frame }: TabBarIndicatorProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [shift] = useState(function createShift() {
     return new Animated.Value(readIndicatorShift(frame))
   })
@@ -317,9 +320,9 @@ function TabBarIndicator({ frame }: TabBarIndicatorProps) {
         return
       }
 
-      playIndicatorSlide(shift, nextShift, isMotionReduced)
+      playIndicatorSlide(shift, nextShift, timeScale)
     },
-    [frame, isMotionReduced, shift],
+    [frame, shift, timeScale],
   )
 
   const motionLook = readIndicatorMotion(shift)
@@ -473,11 +476,11 @@ function readIndicatorMotion(shift: Animated.Value): IndicatorShift {
 function playIndicatorSlide(
   shift: Animated.Value,
   nextShift: number,
-  isMotionReduced: boolean,
+  timeScale: number,
 ) {
   const slide = Animated.timing(shift, {
     toValue: nextShift,
-    duration: pickMotionMilliseconds(isMotionReduced, SLIDE_MILLISECONDS),
+    duration: SLIDE_MILLISECONDS * timeScale,
     useNativeDriver: canUseNativeDriver(),
   })
 

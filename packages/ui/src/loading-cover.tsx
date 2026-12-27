@@ -10,19 +10,18 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { rememberFocus } from './loading-cover-focus'
 import { planCoverStep } from './loading-cover-time'
 import { canUseNativeDriver } from './native-driver'
 import { Spinner } from './spinner'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -55,7 +54,7 @@ export function LoadingCover({
   style,
 }: LoadingCoverProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isVisible = useCoverVisible(busy, delay)
   const [contentOpacity] = useState(function createContentOpacity() {
     return new Animated.Value(1)
@@ -81,7 +80,7 @@ export function LoadingCover({
     function fadeContent() {
       const fade = Animated.timing(contentOpacity, {
         toValue: readContentOpacity(isVisible),
-        duration: pickMotionMilliseconds(isMotionReduced, FADE_MILLISECONDS),
+        duration: FADE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -92,7 +91,7 @@ export function LoadingCover({
         fade.stop()
       }
     },
-    [contentOpacity, isMotionReduced, isVisible],
+    [contentOpacity, isVisible, timeScale],
   )
 
   let spokenWords = ''
@@ -129,7 +128,7 @@ export function LoadingCover({
 
 function CoverPlate({ label }: CoverPlateProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [arrival] = useState(function createArrival() {
     return new Animated.Value(0)
   })
@@ -138,7 +137,7 @@ function CoverPlate({ label }: CoverPlateProps) {
     function arrive() {
       const arriving = Animated.timing(arrival, {
         toValue: 1,
-        duration: pickMotionMilliseconds(isMotionReduced, FADE_MILLISECONDS),
+        duration: FADE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -149,7 +148,7 @@ function CoverPlate({ label }: CoverPlateProps) {
         arriving.stop()
       }
     },
-    [arrival, isMotionReduced],
+    [arrival, timeScale],
   )
 
   const scale = arrival.interpolate({

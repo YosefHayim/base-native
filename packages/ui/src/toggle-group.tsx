@@ -130,7 +130,7 @@ function placeChoices(children: ReactNode, isJoined: boolean): ReactNode {
 
 export function ToggleGroup(groupProps: ToggleGroupProps) {
   const looks = useLooks(describeLooks)
-  const entrance = groupProps.entrance ?? 'rise'
+  const entrance = groupProps.entrance
 
   function createStoredKeys() {
     return readInitialKeys(groupProps)

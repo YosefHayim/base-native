@@ -20,7 +20,7 @@ import {
 } from './rating-stars-rules'
 import { RatingStar } from './rating-stars-star'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -73,6 +73,7 @@ export function RatingInput({
   isRightToLeft,
 }: RatingInputProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const slide = useRef<RatingSlide | null>(null)
   const [slidRating, setSlidRating] = useState<number | null>(null)
   const [hoveredRating, setHoveredRating] = useState<number | null>(null)
@@ -82,6 +83,7 @@ export function RatingInput({
 
   function changeRating(nextRating: number) {
     if (disabled == false && nextRating != rating) {
+      vibrate('tick')
       onRate(nextRating)
     }
   }

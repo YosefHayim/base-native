@@ -9,14 +9,13 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import { TextField } from './text-field'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
@@ -143,7 +142,7 @@ export function Message({
   children,
   align = 'start',
   style,
-  entrance = 'rise',
+  entrance,
 }: MessageProps) {
   const looks = useLooks(describeLooks)
   const chosenPlacement = pickMessagePlacement(align, looks)

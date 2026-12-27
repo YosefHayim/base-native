@@ -6,19 +6,19 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { canOpenAddress, readSiteName } from './link-preview-address'
 import { CloseMark } from './marks'
 import { Skeleton } from './skeleton'
 import { Fold } from './swipe-reply-fold'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export type LinkPreviewLayout = 'wide' | 'small'
 
@@ -38,6 +38,24 @@ interface LinkPreviewProps {
   entrance?: EntrancePreset
 }
 
+interface LinkPreviewWords {
+  removePreview: string
+  loadingPreview: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    linkPreview: LinkPreviewWords
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  removePreview: 'Remove the preview',
+  loadingPreview: 'Loading the preview',
+}
+
 export function LinkPreview({
   url,
   title,
@@ -47,12 +65,16 @@ export function LinkPreview({
   loading = false,
   onPress,
   onRemove,
-  removeLabel = 'Remove the preview',
-  loadingLabel = 'Loading the preview',
+  removeLabel,
+  loadingLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: LinkPreviewProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('linkPreview', englishWords, {
+    removePreview: removeLabel,
+    loadingPreview: loadingLabel,
+  })
   const theme = useTheme()
   const [failedPicture, setFailedPicture] = useState<ReactNode>(null)
 
@@ -82,7 +104,7 @@ export function LinkPreview({
   }
 
   if (loading) {
-    spokenLabel = `${loadingLabel}, ${siteName}`
+    spokenLabel = `${words.loadingPreview}, ${siteName}`
   }
 
   const isCrossOnPicture = isWide && hasPicture
@@ -150,7 +172,7 @@ export function LinkPreview({
 
       {onRemove != null && (
         <Pressable
-          accessibilityLabel={removeLabel}
+          accessibilityLabel={words.removePreview}
           accessibilityRole="button"
           onPress={onRemove}
           style={looks.remove}

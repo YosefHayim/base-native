@@ -3,13 +3,12 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import { TextField } from './text-field'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
@@ -303,7 +302,7 @@ function showReceipt(receipt: InlineCtaReceipt, looks: Looks): ReactElement {
 
 export function InlineCta(cta: InlineCtaProps) {
   const looks = useLooks(describeLooks)
-  const entrance = cta.entrance ?? 'rise'
+  const entrance = cta.entrance
   const [typedAddress, setTypedAddress] = useState('')
   const [isAddressSent, setIsAddressSent] = useState(false)
   const [fieldLineHeight, setFieldLineHeight] = useState(0)

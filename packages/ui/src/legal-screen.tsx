@@ -7,22 +7,23 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance } from './entrance'
 import { Icon } from './icon'
+import type { SharedWords } from './language'
 import { countMinutesLeft, countWords } from './reading-time'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { ScreenReadingFrame } from './screen-reading-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReadingPlace } from './use-reading-place'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
 export interface LegalSection {
   id: string
@@ -34,8 +35,7 @@ export interface LegalSection {
   changed?: boolean
 }
 
-export interface LegalWords {
-  back: string
+export interface LegalWords extends Pick<SharedWords, 'back'> {
   contents: string
   closeContents: string
   updated: (updatedOn: string) => string
@@ -51,16 +51,21 @@ export interface LegalWords {
   failed: string
 }
 
-const DEFAULT_WORDS: LegalWords = {
-  back: 'Back',
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    legalScreen: LegalWords
+  }
+}
+
+const englishWords = {
   contents: 'Contents',
-  closeContents: 'Close contents',
-  updated: function writeUpdated(updatedOn) {
+  updated(updatedOn: string) {
     return `Updated ${updatedOn}`
   },
   shortVersion: 'In short',
   fullText: 'Full text',
-  minutes: function writeMinutes(minutes) {
+  minutes(minutes: number) {
     return `${minutes} min`
   },
   whatCounts:
@@ -71,6 +76,8 @@ const DEFAULT_WORDS: LegalWords = {
   ask: 'Ask us about this',
   accept: 'I agree',
   failed: "We couldn't save that. Check your connection and try again.",
+  // Only heard, with a screen reader.
+  closeContents: 'Close contents',
 }
 
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
@@ -109,7 +116,7 @@ export function LegalScreen({
   onAsk,
   onBack,
 }: LegalScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('legalScreen', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const [version, setVersion] = useState<LegalVersion>(defaultVersion)
   const [isContentsOpen, setIsContentsOpen] = useState(false)

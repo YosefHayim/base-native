@@ -4,11 +4,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { formatClockTime } from './journey-line-route'
 import { MapStopPin } from './map-stops-pin'
@@ -22,10 +20,13 @@ import {
   planStops,
   type ReadTravelMinutes,
 } from './map-stops-times'
+import { englishMapStopsWords, type MapStopsWords } from './map-stops-words'
 import { ReorderList } from './reorder-list'
 import type { ReorderMove } from './reorder-list-words'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { MapStop, PlannedStop } from './map-stops-times'
 export { MapStopPin }
@@ -39,17 +40,7 @@ export interface MapStopsView {
   coveredBottom: number
 }
 
-export interface MapStopsLabels {
-  count: (count: number) => string
-  ends: (time: string) => string
-  tooLate: (count: number) => string
-  closes: (time: string) => string
-  away: (duration: string) => string
-  list: string
-  showList: string
-  hideList: string
-  moveUp: string
-  moveDown: string
+export interface MapStopsLabels extends MapStopsWords {
   describeMove?: (move: ReorderMove) => string
 }
 
@@ -92,7 +83,7 @@ export function MapStops({
   labels,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: MapStopsProps) {
   const looks = useLooks(describeLooks)
   const [storedStops, setStoredStops] = useState(defaultStops)
@@ -101,7 +92,8 @@ export function MapStops({
   const [carriedOrder, setCarriedOrder] = useState(NO_ORDER)
   const [height, setHeight] = useState(DEFAULT_HEIGHT)
 
-  const words = { ...DEFAULT_LABELS, ...labels }
+  const words = useWords('mapStops', englishMapStopsWords, labels)
+  const describeMove = labels?.describeMove
   const givenStops = stops ?? storedStops
   const isOpen = open ?? storedOpen
   const plannedStops = planStops({
@@ -219,9 +211,7 @@ export function MapStops({
             />
           )
         }}
-        {...(words.describeMove != null && {
-          describeMove: words.describeMove,
-        })}
+        {...(describeMove != null && { describeMove })}
       />
     )
   }
@@ -238,7 +228,7 @@ interface SheetWordsProps {
   chosenStop: PlannedStop | undefined
   isOpen: boolean
   formatTime: (minutes: number) => string
-  words: MapStopsLabels
+  words: MapStopsWords
 }
 
 // Closed, the sheet tells about the chosen stop. Open, about the whole way.
@@ -274,7 +264,8 @@ function SheetWords({
     return planned.isTooLate
   })
   const lastStop = plannedStops.at(-1)
-  const duration = formatDuration(measureTotalMinutes(plannedStops))
+  const totalMinutes = measureTotalMinutes(plannedStops)
+  const duration = formatDuration(totalMinutes, words)
 
   return (
     <View style={looks.words}>
@@ -309,7 +300,7 @@ interface StopRowProps {
   onCarry: (order: readonly string[]) => void
   onPress: (id: string) => void
   formatTime: (minutes: number) => string
-  words: MapStopsLabels
+  words: MapStopsWords
 }
 
 function StopRow({
@@ -374,21 +365,23 @@ function StopRow({
 interface StopLineProps {
   planned: PlannedStop
   formatTime: (minutes: number) => string
-  words: MapStopsLabels
+  words: MapStopsWords
 }
 
 // A row has room for one thing beside its time: the most pressing one.
 function describeDetail(
   { stop, travelMinutes, isTooLate }: PlannedStop,
   formatTime: (minutes: number) => string,
-  words: MapStopsLabels,
+  words: MapStopsWords,
 ): string | undefined {
   if (isTooLate && stop.closes != null) {
     return words.closes(formatTime(stop.closes))
   }
 
   if (travelMinutes > 0) {
-    return words.away(formatDuration(travelMinutes))
+    const travelDuration = formatDuration(travelMinutes, words)
+
+    return words.away(travelDuration)
   }
 
   return stop.description
@@ -415,37 +408,6 @@ function StopLine({ planned, formatTime, words }: StopLineProps) {
 const DEFAULT_HEIGHT = 480
 const NO_STOPS: readonly MapStop[] = []
 const NO_ORDER: readonly string[] = []
-
-const DEFAULT_LABELS: MapStopsLabels = {
-  count: function describeCount(count) {
-    if (count == 1) {
-      return '1 stop'
-    }
-
-    return `${count} stops`
-  },
-  ends: function describeEnd(time) {
-    return `Done at ${time}`
-  },
-  tooLate: function describeLate(count) {
-    if (count == 1) {
-      return '1 stop too late'
-    }
-
-    return `${count} stops too late`
-  },
-  closes: function describeClosing(time) {
-    return `Closes ${time}`
-  },
-  away: function describeWay(duration) {
-    return `${duration} away`
-  },
-  list: 'Stops',
-  showList: 'Show all stops',
-  hideList: 'Show the map',
-  moveUp: 'Move up',
-  moveDown: 'Move down',
-}
 
 function readNoTravel() {
   return 0

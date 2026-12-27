@@ -14,11 +14,9 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   type ConfettiFlight,
   type ConfettiOrigin,
@@ -28,6 +26,7 @@ import {
   planConfettiFlights,
   readConfettiMilliseconds,
 } from './confetti-flight'
+import { Text } from './text'
 import { useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 

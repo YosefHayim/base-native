@@ -15,18 +15,22 @@ import {
   PanResponder,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
+import { useTimeScale } from './use-reduced-motion'
 import {
   keepRecentMoves,
   readFlickSpeed,
@@ -84,6 +88,8 @@ interface WheelDrag {
   grantDown: number
   grantTravel: number
   isDragging: boolean
+  // Also while it rolls on after a hand let go.
+  isTurnedByHand: boolean
   moves: readonly WheelMove[]
   snap: ReturnType<typeof Animated.timing> | null
   travel: number
@@ -94,7 +100,7 @@ interface WheelLaneSession {
   choiceCount: number
   choiceHeight: number
   drag: WheelDrag
-  isMotionReduced: boolean
+  timeScale: number
   onRestChoice: (nextIndex: number) => void
   setShownIndex: Dispatch<SetStateAction<number>>
   shift: Animated.Value
@@ -116,7 +122,7 @@ export function WheelPicker({
   onConfirm,
   onCancel,
   onOpenChange,
-  entrance = 'rise',
+  entrance,
   style,
 }: WheelPickerProps) {
   const looks = useLooks(describeLooks)
@@ -256,13 +262,15 @@ function WheelColumnLane({
   restingIndex,
 }: WheelColumnLaneProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const choiceHeight = theme.controlHeight
   const [shift] = useState(function createShift() {
     return new Animated.Value(-restingIndex * choiceHeight)
   })
   const [shownIndex, setShownIndex] = useState(restingIndex)
+  const feltIndex = useRef(restingIndex)
   const laneHost = useRef<ViewInstance>(null)
   const laneRef = useRef<WheelLaneSession>({
     choiceCount: choices.length,
@@ -271,12 +279,13 @@ function WheelColumnLane({
       grantDown: 0,
       grantTravel: restingIndex * choiceHeight,
       isDragging: false,
+      isTurnedByHand: false,
       moves: [],
       snap: null,
       travel: restingIndex * choiceHeight,
       turnEnd: null,
     },
-    isMotionReduced,
+    timeScale,
     onRestChoice,
     setShownIndex,
     shift,
@@ -288,7 +297,7 @@ function WheelColumnLane({
   useLayoutEffect(function rememberLane() {
     laneRef.current.choiceCount = choices.length
     laneRef.current.choiceHeight = choiceHeight
-    laneRef.current.isMotionReduced = isMotionReduced
+    laneRef.current.timeScale = timeScale
     laneRef.current.onRestChoice = onRestChoice
     laneRef.current.setShownIndex = setShownIndex
     laneRef.current.shift = shift
@@ -304,6 +313,7 @@ function WheelColumnLane({
 
       stopWaitingForTurns(laneLive)
       laneLive.drag.isDragging = true
+      laneLive.drag.isTurnedByHand = true
       laneLive.drag.moves = []
       laneLive.drag.grantDown = event.nativeEvent.pageY
       laneLive.shift.stopAnimation(function rememberShift(
@@ -379,6 +389,7 @@ function WheelColumnLane({
       }
 
       stopWaitingForTurns(laneLive)
+      laneLive.drag.isTurnedByHand = false
       laneLive.drag.travel = nextTravel
       rollLane(laneLive, SNAP_MILLISECONDS)
     },
@@ -390,17 +401,28 @@ function WheelColumnLane({
     function showPassingChoice() {
       const listening = shift.addListener(function readPassing({ value }) {
         const laneLive = laneRef.current
-
-        laneLive.setShownIndex(
-          pickWheelRest(-value, laneLive.choiceCount, laneLive.choiceHeight),
+        const passingIndex = pickWheelRest(
+          -value,
+          laneLive.choiceCount,
+          laneLive.choiceHeight,
         )
+
+        if (passingIndex != feltIndex.current) {
+          feltIndex.current = passingIndex
+
+          if (laneLive.drag.isTurnedByHand) {
+            vibrate('tick')
+          }
+        }
+
+        laneLive.setShownIndex(passingIndex)
       })
 
       return function stopShowing() {
         shift.removeListener(listening)
       }
     },
-    [shift],
+    [shift, vibrate],
   )
 
   function turnLane(distance: number) {
@@ -410,6 +432,7 @@ function WheelColumnLane({
       return
     }
 
+    laneLive.drag.isTurnedByHand = true
     laneLive.drag.travel = clampWheelTravel(
       laneLive.drag.travel + distance,
       laneLive.choiceCount,
@@ -750,7 +773,7 @@ function rollLane(laneLive: WheelLaneSession, milliseconds: number) {
   // JS driver: stopAnimation reports the shift now, so the next drag
   // continues from the pixels on screen. The native driver reports later.
   const snap = Animated.timing(laneLive.shift, {
-    duration: pickMotionMilliseconds(laneLive.isMotionReduced, milliseconds),
+    duration: milliseconds * laneLive.timeScale,
     easing: Easing.out(Easing.cubic),
     toValue: -laneLive.drag.travel,
     useNativeDriver: false,

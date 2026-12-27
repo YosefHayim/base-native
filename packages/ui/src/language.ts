@@ -1,18 +1,33 @@
-// The words of the calendar, which an app can change. Most are only read aloud.
-export interface Words {
+// Words that mean the same in every control, so an app translates them once.
+export interface SharedWords {
+  back: string
+  cancel: string
+  clearSearch: string
+  close: string
+  copied: string
+  copy: string
+  done: string
+  loading: string
+  search: string
+  send: string
   today: string
-  chooseMonth: string
-  chooseYear: string
-  backToDays: string
-  previousMonth: string
-  nextMonth: string
-  previousYear: string
-  nextYear: string
-  previousYears: string
-  nextYears: string
-  days: string
-  months: string
-  years: string
+  tryAgain: string
+  undo: string
+}
+
+// Every control adds its own words to this list, in its own file. So the list
+// knows the words of the controls you use, and no others.
+export interface WordsOfControls {
+  shared: SharedWords
+}
+
+// A word that is undefined counts as left out.
+export type SomeWords<Words> = {
+  [Word in keyof Words]?: Words[Word] | undefined
+}
+
+export type WordChoices = {
+  [Control in keyof WordsOfControls]?: SomeWords<WordsOfControls[Control]>
 }
 
 export type WeekStart = 'sunday' | 'monday' | 'saturday'
@@ -21,7 +36,8 @@ export interface LanguageChoices {
   // Such as de-DE. Without one, dates and numbers follow the phone.
   locale?: string
   weekStartsOn?: WeekStart
-  words?: Partial<Words>
+  // A word that is left out stays English.
+  words?: WordChoices
 }
 
 export interface Language {
@@ -29,42 +45,39 @@ export interface Language {
   choices: LanguageChoices
   locale: string | undefined
   weekStartsOn: WeekStart
-  words: Words
+  // From the outermost language to the innermost one, which wins.
+  wordLists: readonly WordChoices[]
 }
 
-const englishWords: Words = {
+export const englishSharedWords = {
+  // To the screen before this one.
+  back: 'Back',
+  cancel: 'Cancel',
+  clearSearch: 'Clear search',
+  close: 'Close',
+  // Shown for a moment after "Copy".
+  copied: 'Copied',
+  copy: 'Copy',
+  // The button that ends something, not a job that is finished.
+  done: 'Done',
+  loading: 'Loading',
+  search: 'Search',
+  send: 'Send',
   today: 'Today',
-  chooseMonth: 'Choose a month',
-  chooseYear: 'Choose a year',
-  backToDays: 'Back to the days',
-  previousMonth: 'Previous month',
-  nextMonth: 'Next month',
-  previousYear: 'Previous year',
-  nextYear: 'Next year',
-  previousYears: 'Previous 12 years',
-  nextYears: 'Next 12 years',
-  days: 'Days',
-  months: 'Months',
-  years: 'Years',
+  tryAgain: 'Try again',
+  undo: 'Undo',
 }
 
 export function createLanguage(choices: LanguageChoices): Language {
-  const { locale, weekStartsOn = 'sunday', words } = choices
+  const { locale, weekStartsOn = 'sunday', words = {} } = choices
 
-  return {
-    choices,
-    locale,
-    weekStartsOn,
-    words: { ...englishWords, ...words },
-  }
+  return { choices, locale, weekStartsOn, wordLists: [words] }
 }
 
 export const defaultLanguage = createLanguage({})
 
 export function joinLanguages(outer: Language, inner: Language): Language {
-  return createLanguage({
-    ...outer.choices,
-    ...inner.choices,
-    words: { ...outer.choices.words, ...inner.choices.words },
-  })
+  const joined = createLanguage({ ...outer.choices, ...inner.choices })
+
+  return { ...joined, wordLists: [...outer.wordLists, ...inner.wordLists] }
 }

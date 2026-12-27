@@ -23,7 +23,7 @@ import {
 } from './photo-pile-places'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface PhotoPileItem {
   id: string
@@ -197,7 +197,7 @@ export function PhotoPrint({
 
 // Runs from 0 to 1 and back as something becomes true or false.
 function useGlide(isOn: boolean): Animated.Value {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [glide] = useState(function createGlide() {
     return new Animated.Value(Number(isOn))
   })
@@ -206,14 +206,14 @@ function useGlide(isOn: boolean): Animated.Value {
     function glideToState() {
       const gliding = Animated.timing(glide, {
         toValue: Number(isOn),
-        duration: pickMotionMilliseconds(isMotionReduced, GLIDE_MILLISECONDS),
+        duration: GLIDE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       gliding.start()
     },
-    [isOn, isMotionReduced, glide],
+    [isOn, glide, timeScale],
   )
 
   return glide

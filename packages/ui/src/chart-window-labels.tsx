@@ -1,5 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import { LABEL_LINE_HEIGHT } from './chart-axis'
 import {
   fadeBesideWindow,
@@ -7,6 +6,7 @@ import {
   readCenterInWindow,
   type WindowView,
 } from './chart-window'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

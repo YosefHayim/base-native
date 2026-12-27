@@ -13,15 +13,13 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -155,7 +153,7 @@ export function InputGroup({
   disabled = false,
   invalid = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: InputGroupProps) {
   const looks = useLooks(describeLooks)
   const [isFocused, setIsFocused] = useState(false)

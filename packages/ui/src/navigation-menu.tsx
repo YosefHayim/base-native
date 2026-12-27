@@ -13,13 +13,11 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from './floating-panel'
 import { followTriggerKeys, type WindowPoint } from './floating-panel-page'
@@ -27,6 +25,7 @@ import { findPressedButton } from './floating-panel-rules'
 import { ChevronDownMark } from './marks'
 import { useIsRightToLeft } from './moving-marker'
 import { describePanelLooks } from './panel-looks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useRowHeight } from './use-row-height'
@@ -123,7 +122,7 @@ export function NavigationMenu({
   children,
   viewport = true,
   style,
-  entrance = 'rise',
+  entrance,
 }: NavigationMenuProps) {
   const looks = useLooks(describeLooks)
   const listRef = useRef<ViewInstance | null>(null)

@@ -9,13 +9,12 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -100,7 +99,7 @@ export function Attachment({
   size = 'md',
   orientation = 'horizontal',
   style,
-  entrance = 'rise',
+  entrance,
 }: AttachmentProps) {
   const looks = useLooks(describeLooks)
   const chosenBorder = pickAttachmentBorder(status, looks)

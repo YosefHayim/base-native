@@ -13,7 +13,7 @@ import { useReducedTransparency } from './glass-transparency'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type { GlassVariant } from './glass-tint'
 export type GlassLayout = 'card' | 'pill' | 'top-bar' | 'bottom-bar'
@@ -42,7 +42,7 @@ export function Glass({
   style,
 }: GlassProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isTransparencyReduced = useReducedTransparency()
   const isWeb = Platform.OS == 'web'
   const tintOpacity = pickTintOpacity({
@@ -59,13 +59,13 @@ export function Glass({
     function changeTint() {
       const change = Animated.timing(tint, {
         toValue: tintOpacity,
-        duration: pickMotionMilliseconds(isMotionReduced, CHANGE_MILLISECONDS),
+        duration: CHANGE_MILLISECONDS * timeScale,
         useNativeDriver: canUseNativeDriver(),
       })
 
       change.start()
     },
-    [isMotionReduced, tint, tintOpacity],
+    [tint, tintOpacity, timeScale],
   )
 
   const isSolid = tintOpacity == 1

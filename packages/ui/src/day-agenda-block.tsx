@@ -7,17 +7,16 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  Text,
   useAnimatedValue,
   View,
   type ViewProps,
 } from 'react-native'
-
 import type { EventHandle } from './day-agenda-drag'
 import type { AgendaEvent, AgendaGrip } from './day-agenda-places'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export interface AgendaLabels {
   add: string
@@ -301,7 +300,7 @@ export function AgendaBlock({
 // A held event is where the finger is. One that was let go, or was moved by the
 // app, goes to its place.
 function useBlockPlace(frame: BlockFrame, isHeld: boolean) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const top = useAnimatedValue(frame.top)
   const height = useAnimatedValue(frame.height)
   const start = useAnimatedValue(frame.start)
@@ -319,10 +318,7 @@ function useBlockPlace(frame: BlockFrame, isHeld: boolean) {
       function settle(place: Animated.Value, toValue: number) {
         return Animated.timing(place, {
           toValue,
-          duration: pickMotionMilliseconds(
-            isMotionReduced,
-            SETTLE_MILLISECONDS,
-          ),
+          duration: SETTLE_MILLISECONDS * timeScale,
           easing: Easing.out(Easing.cubic),
           useNativeDriver: false,
         })
@@ -343,11 +339,11 @@ function useBlockPlace(frame: BlockFrame, isHeld: boolean) {
       frame.start,
       frame.share,
       isHeld,
-      isMotionReduced,
       top,
       height,
       start,
       share,
+      timeScale,
     ],
   )
 
@@ -355,14 +351,14 @@ function useBlockPlace(frame: BlockFrame, isHeld: boolean) {
     function liftBlock() {
       const lifting = Animated.timing(scale, {
         toValue: pickScale(isHeld),
-        duration: pickMotionMilliseconds(isMotionReduced, 140),
+        duration: 140 * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       })
 
       lifting.start()
     },
-    [isHeld, isMotionReduced, scale],
+    [isHeld, scale, timeScale],
   )
 
   return {

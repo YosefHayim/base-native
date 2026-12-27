@@ -9,17 +9,21 @@ import {
   View,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
-
 import { keepProgressInRange } from './live-pill-size'
-import { MovingNumber, type NumberEffect } from './moving-number'
+import {
+  MovingNumber,
+  type NumberEffect,
+  useNumberEffect,
+} from './moving-number'
+import { AnimatedText } from './text'
 import { type ColorToken, readThemeColor, type Theme } from './theme'
 import { useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface ChangingWordsProps {
   words: string
   textStyle: StyleProp<TextStyle>
-  numberEffect: NumberEffect
+  numberEffect: NumberEffect | undefined
   onWidthChange: (width: number) => void
 }
 
@@ -33,10 +37,11 @@ interface ProgressRingProps {
 export function ChangingWords({
   words,
   textStyle,
-  numberEffect,
+  numberEffect: ownNumberEffect,
   onWidthChange,
 }: ChangingWordsProps) {
-  const isMotionReduced = useReducedMotion()
+  const numberEffect = useNumberEffect(ownNumberEffect)
+  const timeScale = useTimeScale()
   const [shownWords, setShownWords] = useState(words)
   const [presence] = useState(function createPresence() {
     return new Animated.Value(1)
@@ -48,7 +53,7 @@ export function ChangingWords({
 
       const fading = Animated.timing(presence, {
         toValue: Number(isUpToDate),
-        duration: pickMotionMilliseconds(isMotionReduced, WORDS_MILLISECONDS),
+        duration: WORDS_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       })
@@ -63,7 +68,7 @@ export function ChangingWords({
         fading.stop()
       }
     },
-    [shownWords, words, isMotionReduced, presence],
+    [shownWords, words, presence, timeScale],
   )
 
   function rememberWidth(event: LayoutChangeEvent) {
@@ -90,7 +95,7 @@ export function ChangingWords({
   })
 
   return (
-    <Animated.Text
+    <AnimatedText
       numberOfLines={1}
       onLayout={rememberWidth}
       style={[
@@ -100,13 +105,13 @@ export function ChangingWords({
       ]}
     >
       {shownWords}
-    </Animated.Text>
+    </AnimatedText>
   )
 }
 
 export function ProgressRing({ progress, color, label }: ProgressRingProps) {
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const shownProgress = keepProgressInRange(progress)
   const [filledShare, setFilledShare] = useState(shownProgress)
   const [filling] = useState(function createFilling() {
@@ -121,7 +126,7 @@ export function ProgressRing({ progress, color, label }: ProgressRingProps) {
 
       const fill = Animated.timing(filling, {
         toValue: shownProgress,
-        duration: pickMotionMilliseconds(isMotionReduced, RING_MILLISECONDS),
+        duration: RING_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: false,
       })
@@ -133,7 +138,7 @@ export function ProgressRing({ progress, color, label }: ProgressRingProps) {
         filling.removeListener(listener)
       }
     },
-    [shownProgress, isMotionReduced, filling],
+    [shownProgress, filling, timeScale],
   )
 
   return (

@@ -6,17 +6,40 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { drawSunAndMoon } from './sun-and-moon'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import type { ThemeSpread } from './theme-spreads'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { type ThemeMode, useThemeSpread } from './use-theme-spread'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    themeToggle: ThemeToggleWords
+  }
+}
+
+interface ThemeToggleWords {
+  lightThemeIsOn: string
+  darkThemeIsOn: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  lightThemeIsOn: 'Light theme is on',
+  darkThemeIsOn: 'Dark theme is on',
+}
 
 export { THEME_SPREADS, type ThemeSpread } from './theme-spreads'
 export type { ThemeMode } from './use-theme-spread'
@@ -42,13 +65,21 @@ export function ThemeToggle({
   onColorModeChange,
   spread,
   duration,
-  lightLabel = 'Light theme is on',
-  darkLabel = 'Dark theme is on',
+  lightLabel,
+  darkLabel,
   style,
 }: ThemeToggleProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const stateLabelId = useId()
-  const stateLabels = { light: lightLabel, dark: darkLabel }
+  const words = useWords('themeToggle', englishWords, {
+    lightThemeIsOn: lightLabel,
+    darkThemeIsOn: darkLabel,
+  })
+  const stateLabels = {
+    light: words.lightThemeIsOn,
+    dark: words.darkThemeIsOn,
+  }
 
   const { buttonRef, changeTheme, layer } = useThemeSpread({
     colorMode,
@@ -57,13 +88,18 @@ export function ThemeToggle({
     duration,
   })
 
+  function handlePress() {
+    vibrate('tick')
+    changeTheme()
+  }
+
   return (
     <>
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
         aria-describedby={stateLabelId}
-        onPress={changeTheme}
+        onPress={handlePress}
         ref={buttonRef}
         style={[looks.hit, style]}
         {...describeStateOnPhone(stateLabels[colorMode])}
@@ -91,6 +127,7 @@ function describeStateOnPhone(stateLabel: string) {
 function SunAndMoon({ colorMode }: SunAndMoonProps) {
   const theme = useTheme()
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isSettled = useRef(false)
   const [turned, setTurned] = useState(Number(colorMode == 'dark'))
   const [turn] = useState(function createTurn() {
@@ -122,14 +159,14 @@ function SunAndMoon({ colorMode }: SunAndMoonProps) {
 
       const turning = Animated.timing(turn, {
         toValue: isDark,
-        duration: TURN_MILLISECONDS,
+        duration: TURN_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: false,
       })
 
       turning.start()
     },
-    [colorMode, isMotionReduced, turn],
+    [colorMode, isMotionReduced, timeScale, turn],
   )
 
   // A page that was built ahead of time learns the saved theme right after it

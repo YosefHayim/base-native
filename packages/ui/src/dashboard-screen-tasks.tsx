@@ -3,10 +3,8 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import {
   type DashboardTask,
   type DoneTasks,
@@ -17,11 +15,12 @@ import {
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import { ScreenRowArrow } from './screen-row'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface TaskWords {
-  done: string
+  finishTask: string
   open: string
   late: string
   allDone: string
@@ -117,7 +116,7 @@ export function NextTask({ tasks, doneTasks, words, onFinish }: TasksProps) {
             {onFinish != null && (
               <View style={looks.button}>
                 <ScreenButton
-                  label={words.done}
+                  label={words.finishTask}
                   onPress={function finishNext() {
                     onFinish(nextTask.id, true)
                   }}

@@ -7,23 +7,50 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
 import { readTickDelay, readTimeLeft } from './countdown'
 import { useDirection } from './direction'
 import { Entrance } from './entrance'
-import { MovingNumber, type NumberEffect } from './moving-number'
+import type { SharedWords } from './language'
+import {
+  MovingNumber,
+  type NumberEffect,
+  useNumberEffect,
+} from './moving-number'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { UndoButtonLine } from './undo-button-line'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    undoButton: UndoButtonWords
+  }
+}
+
+interface UndoButtonWords extends Pick<SharedWords, 'undo'> {
+  jobDone: string
+  secondsToUndo: (seconds: number) => string
+  undone: string
+}
+
+const englishWords = {
+  jobDone: 'Done',
+  // Only heard, with a screen reader.
+  secondsToUndo(seconds: number) {
+    return `${seconds} seconds to undo`
+  },
+  undone: 'Undone',
+}
 
 export type UndoButtonVariant =
   'primary' | 'destructive' | 'outline' | 'secondary'
@@ -74,18 +101,25 @@ export function UndoButton({
   onCountingChange,
   seconds = 5,
   paused = false,
-  undoLabel = 'Undo',
-  doneLabel = 'Done',
-  startedLabel = `${seconds} seconds to undo`,
-  undoneLabel = 'Undone',
+  undoLabel,
+  doneLabel,
+  startedLabel,
+  undoneLabel,
   variant = 'primary',
   size = 'md',
-  numberEffect = 'none',
+  numberEffect: ownNumberEffect,
   disabled = false,
   style,
 }: UndoButtonProps) {
   const looks = useLooks(describeLooks)
+  const numberEffect = useNumberEffect(ownNumberEffect)
   const theme = useTheme()
+  const words = useWords('undoButton', englishWords, {
+    undo: undoLabel,
+    jobDone: doneLabel,
+    undone: undoneLabel,
+  })
+  const startedWords = startedLabel ?? words.secondsToUndo(seconds)
   const [storedCounting, setStoredCounting] = useState(false)
   const [isDone, setIsDone] = useState(false)
   const [spokenWords, setSpokenWords] = useState('')
@@ -139,7 +173,7 @@ export function UndoButton({
 
   function finish() {
     setIsDone(true)
-    setSpokenWords(doneLabel)
+    setSpokenWords(words.jobDone)
     changeCounting(false)
     onCommit()
   }
@@ -152,7 +186,7 @@ export function UndoButton({
 
     if (phase == 'ready') {
       pressedAt.current = Date.now()
-      setSpokenWords(startedLabel)
+      setSpokenWords(startedWords)
       changeCounting(true)
       return
     }
@@ -164,7 +198,7 @@ export function UndoButton({
       return
     }
 
-    setSpokenWords(undoneLabel)
+    setSpokenWords(words.undone)
     changeCounting(false)
   }
 
@@ -191,16 +225,16 @@ export function UndoButton({
         return label
 
       case 'counting':
-        return undoLabel
+        return words.undo
 
       case 'done':
-        return doneLabel
+        return words.jobDone
     }
   }
 
   // When the app took it back the words are cleared, so the next start is heard.
   function pickAnnouncement() {
-    if (phase == 'ready' && spokenWords == startedLabel) {
+    if (phase == 'ready' && spokenWords == startedWords) {
       return ''
     }
 
@@ -252,7 +286,7 @@ export function UndoButton({
             <UndoMark color={theme.foreground} />
 
             <Text numberOfLines={1} style={looks.label}>
-              {undoLabel}
+              {words.undo}
             </Text>
 
             {numberEffect == 'none' && (
@@ -280,7 +314,7 @@ export function UndoButton({
               numberOfLines={1}
               style={[looks.label, { color: colors.ink }]}
             >
-              {doneLabel}
+              {words.jobDone}
             </Text>
           </ButtonFace>
         </View>
@@ -309,7 +343,7 @@ export function UndoButton({
 
 function ButtonFace({ children, isShown, height }: ButtonFaceProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [presence] = useState(function createPresence() {
     return new Animated.Value(Number(isShown))
   })
@@ -318,8 +352,8 @@ function ButtonFace({ children, isShown, height }: ButtonFaceProps) {
     function swapFace() {
       const swap = Animated.timing(presence, {
         toValue: Number(isShown),
-        delay: pickMotionMilliseconds(isMotionReduced, pickFaceDelay(isShown)),
-        duration: pickMotionMilliseconds(isMotionReduced, FACE_MILLISECONDS),
+        delay: pickFaceDelay(isShown) * timeScale,
+        duration: FACE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -330,7 +364,7 @@ function ButtonFace({ children, isShown, height }: ButtonFaceProps) {
         swap.stop()
       }
     },
-    [isMotionReduced, isShown, presence],
+    [isShown, presence, timeScale],
   )
 
   const lift = presence.interpolate({
@@ -427,7 +461,7 @@ function useSecondsLeft({ isCounting, seconds, onEnd }: UndoCountdown): number {
 // 0 is a solid button, 1 is one that has opened up to nothing but its edge.
 function useOpenness(phase: UndoButtonPhase) {
   const isOpen = phase == 'counting'
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [openness] = useState(function createOpenness() {
     return new Animated.Value(Number(isOpen))
   })
@@ -437,7 +471,7 @@ function useOpenness(phase: UndoButtonPhase) {
       // The size of the hole can't move on the native driver.
       const opening = Animated.timing(openness, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, OPEN_MILLISECONDS),
+        duration: OPEN_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       })
@@ -448,7 +482,7 @@ function useOpenness(phase: UndoButtonPhase) {
         opening.stop()
       }
     },
-    [isMotionReduced, isOpen, openness],
+    [isOpen, openness, timeScale],
   )
 
   return openness

@@ -31,8 +31,10 @@ import {
   type StickerArrival,
   type StickerDrop,
 } from './sticker-peel-sticker'
+import { englishStickerPeelWords, listPlaceWords } from './sticker-peel-words'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { PlacedSticker, StickerPlace } from './sticker-peel-rules'
 export type StickerPeelSize = 'sm' | 'md' | 'lg'
@@ -89,19 +91,36 @@ export function StickerPeel({
   freePlaces,
   size = 'md',
   disabled = false,
-  sheetLabel = 'Sticker sheet',
-  hint = 'Press to put it on the page, then move it with the arrow keys',
+  sheetLabel,
+  hint,
   placeLabels,
-  placedLabel = writePlacedLabel,
-  returnedLabel = writeReturnedLabel,
-  putLabel = writePutLabel,
-  takeOffLabel = 'Put back on the sheet',
+  placedLabel,
+  returnedLabel,
+  putLabel,
+  takeOffLabel,
   style,
 }: StickerPeelProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const side = STICKER_SIDES[size]
-  const placeWords = { ...PLACE_WORDS, ...placeLabels }
+  const words = useWords('stickerPeel', englishStickerPeelWords, {
+    stickerSheet: sheetLabel,
+    howToPlace: hint,
+    placeTopLeft: placeLabels?.topLeft,
+    placeTop: placeLabels?.top,
+    placeTopRight: placeLabels?.topRight,
+    placeLeft: placeLabels?.left,
+    placeMiddle: placeLabels?.middle,
+    placeRight: placeLabels?.right,
+    placeBottomLeft: placeLabels?.bottomLeft,
+    placeBottom: placeLabels?.bottom,
+    placeBottomRight: placeLabels?.bottomRight,
+    stickerOnPage: placedLabel,
+    stickerBackOnSheet: returnedLabel,
+    putOnPage: putLabel,
+    putBackOnSheet: takeOffLabel,
+  })
+  const placeWords = listPlaceWords(words)
 
   const [storedPlaced, setStoredPlaced] = useState(defaultPlaced)
   const [raised, setRaised] = useState<RaisedSticker>()
@@ -122,7 +141,7 @@ export function StickerPeel({
   const firstWaiting = waitingStickers[0]
 
   const putActions = PLACE_SPOTS.map(function toAction({ place }) {
-    return { name: place, label: putLabel(placeWords[place]) }
+    return { name: place, label: words.putOnPage(placeWords[place]) }
   })
 
   function findPlaced(id: string) {
@@ -147,7 +166,7 @@ export function StickerPeel({
   function describePlaced(sticker: PlacedSticker) {
     const { place } = findNearestPlace(sticker)
 
-    return placedLabel(findLabel(sticker.id), placeWords[place])
+    return words.stickerOnPage(findLabel(sticker.id), placeWords[place])
   }
 
   function readSlotCenter(id: string): Point {
@@ -203,7 +222,7 @@ export function StickerPeel({
 
     setRaised({ id, isPlaced: false })
     setArrival({ id, from: subtract(from, readSlotCenter(id)), takesFocus })
-    setSpokenNews(returnedLabel(findLabel(id)))
+    setSpokenNews(words.stickerBackOnSheet(findLabel(id)))
     changePlaced(others)
   }
 
@@ -304,7 +323,7 @@ export function StickerPeel({
         arrival={findArrival(id, false)}
         carriedAngle={pickAngle(id)}
         cornerUp={firstWaiting?.id == id && isLocked == false}
-        hint={hint}
+        hint={words.howToPlace}
         locked={isLocked}
         onAction={handleAction}
         onCarry={carry}
@@ -444,7 +463,10 @@ export function StickerPeel({
     return (
       <View key={id} pointerEvents="box-none" style={[looks.placed, place]}>
         <LooseSticker
-          actions={[...putActions, { name: TAKE_OFF, label: takeOffLabel }]}
+          actions={[
+            ...putActions,
+            { name: TAKE_OFF, label: words.putBackOnSheet },
+          ]}
           angle={sticker.angle}
           arrival={findArrival(id, true)}
           carriedAngle={sticker.angle}
@@ -530,7 +552,7 @@ export function StickerPeel({
       </View>
 
       <View
-        accessibilityLabel={sheetLabel}
+        accessibilityLabel={words.stickerSheet}
         onLayout={rememberSheet}
         role="group"
         style={[
@@ -560,18 +582,6 @@ const ARROW_STEPS = [
   { key: 'ArrowDown', x: 0, y: 0.04, degrees: -4 },
 ]
 
-const PLACE_WORDS: Record<StickerPlace, string> = {
-  topLeft: 'top left',
-  top: 'top',
-  topRight: 'top right',
-  left: 'left',
-  middle: 'middle',
-  right: 'right',
-  bottomLeft: 'bottom left',
-  bottom: 'bottom',
-  bottomRight: 'bottom right',
-}
-
 function findSpot(actionName: string) {
   return PLACE_SPOTS.find(function hasName({ place }) {
     return place == actionName
@@ -587,18 +597,6 @@ function subtract(from: Point, removed: Point): Point {
 }
 
 function doNothing() {}
-
-function writePlacedLabel(label: string, place: string) {
-  return `${label}, on the page, ${place}`
-}
-
-function writeReturnedLabel(label: string) {
-  return `${label}, back on the sheet`
-}
-
-function writePutLabel(place: string) {
-  return `Put on the page, ${place}`
-}
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({

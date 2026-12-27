@@ -12,7 +12,8 @@ import {
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type FlipDirection = 'horizontal' | 'vertical'
 
@@ -53,6 +54,24 @@ interface PressLabels {
   turnBackLabel: string
 }
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    flipCard: FlipCardWords
+  }
+}
+
+interface FlipCardWords {
+  showBack: string
+  showFront: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  showBack: 'Show the back',
+  showFront: 'Show the front',
+}
+
 export function FlipCard({
   front,
   back,
@@ -61,12 +80,16 @@ export function FlipCard({
   onFlippedChange,
   direction = 'horizontal',
   pressable: isPressable = true,
-  turnLabel = 'Show the back',
-  turnBackLabel = 'Show the front',
+  turnLabel,
+  turnBackLabel,
   style,
 }: FlipCardProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
+  const words = useWords('flipCard', englishWords, {
+    showBack: turnLabel,
+    showFront: turnBackLabel,
+  })
   const [isTurnedByPress, setIsTurnedByPress] = useState(defaultFlipped)
   const isFlipped = flipped ?? isTurnedByPress
   const [turn] = useState(function createTurn() {
@@ -77,14 +100,14 @@ export function FlipCard({
     function turnCard() {
       const turning = Animated.timing(turn, {
         toValue: Number(isFlipped),
-        duration: pickMotionMilliseconds(isMotionReduced, TURN_MILLISECONDS),
+        duration: TURN_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       turning.start()
     },
-    [isFlipped, isMotionReduced, turn],
+    [isFlipped, turn, timeScale],
   )
 
   function handlePress() {
@@ -119,8 +142,8 @@ export function FlipCard({
         <Pressable
           accessibilityLabel={pickPressLabel({
             isFlipped,
-            turnLabel,
-            turnBackLabel,
+            turnLabel: words.showBack,
+            turnBackLabel: words.showFront,
           })}
           accessibilityRole="button"
           onPress={handlePress}

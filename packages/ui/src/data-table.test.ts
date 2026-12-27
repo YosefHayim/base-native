@@ -20,7 +20,7 @@ import {
   writeDay,
   writeDayInWords,
 } from './data-table-rules'
-import { englishLabels, sayFilter } from './data-table-words'
+import { englishDataTableWords, sayFilter } from './data-table-words'
 
 const englishDays = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
 
@@ -362,7 +362,11 @@ describe('finding rows', function describeFinding() {
       },
     ],
   ])('says a filter like a person: %s', function saysFilter(sentence, filter) {
-    const { link, picked } = sayFilter(filter, englishLabels, writeEuros)
+    const { link, picked } = sayFilter(
+      filter,
+      englishDataTableWords,
+      writeEuros,
+    )
 
     expect(`${link} ${picked}`).toBe(sentence)
   })
@@ -377,11 +381,11 @@ describe('finding rows', function describeFinding() {
 
     const oneDay: DataTableFilter = { ...byMay, earliest: '2027-05-01' }
 
-    expect(sayFilter(byMay, englishLabels, String)).toEqual({
+    expect(sayFilter(byMay, englishDataTableWords, String)).toEqual({
       link: 'by',
       picked: '2027-05-01',
     })
-    expect(sayFilter(oneDay, englishLabels, String)).toEqual({
+    expect(sayFilter(oneDay, englishDataTableWords, String)).toEqual({
       link: 'is',
       picked: '2027-05-01',
     })

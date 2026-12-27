@@ -2,12 +2,10 @@ import { type ReactNode, useEffect, useEffectEvent, useState } from 'react'
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   countReadyWords,
   moveFlow,
@@ -17,6 +15,7 @@ import {
   splitWords,
   type WordFlow,
 } from './streaming-text-pace'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

@@ -1,16 +1,24 @@
 import { describe, expect, it } from 'vitest'
 
-import { describeWriters, listDotMoments } from './typing-dots-words'
+import {
+  describeWriters,
+  englishTypingDotsWords,
+  listDotMoments,
+} from './typing-dots-words'
 
 describe('typing dots', function typingDotsRules() {
   it('names up to two people and counts the others', function names() {
-    expect(describeWriters([])).toBe('')
-    expect(describeWriters(['Noa'])).toBe('Noa is writing')
-    expect(describeWriters(['Noa', 'Daan'])).toBe('Noa and Daan are writing')
-    expect(describeWriters(['Noa', 'Daan', 'Mila'])).toBe(
+    function writeSentence(...names: string[]) {
+      return describeWriters(names, englishTypingDotsWords)
+    }
+
+    expect(writeSentence()).toBe('')
+    expect(writeSentence('Noa')).toBe('Noa is writing')
+    expect(writeSentence('Noa', 'Daan')).toBe('Noa and Daan are writing')
+    expect(writeSentence('Noa', 'Daan', 'Mila')).toBe(
       'Noa, Daan and 1 other are writing',
     )
-    expect(describeWriters(['Noa', 'Daan', 'Mila', 'Sem'])).toBe(
+    expect(writeSentence('Noa', 'Daan', 'Mila', 'Sem')).toBe(
       'Noa, Daan and 2 others are writing',
     )
   })

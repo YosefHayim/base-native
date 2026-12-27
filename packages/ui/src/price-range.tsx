@@ -8,11 +8,9 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useIsRightToLeft } from './chart-axis'
 import type { FormatValue } from './chart-reading'
 import type { PlotSize } from './chart-scale'
@@ -32,12 +30,26 @@ import {
   readPriceShare,
   settleRange,
 } from './price-range-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export { countInRange, type PriceRangeValue } from './price-range-rules'
+
+const englishWords = {
+  lowestPrice: 'Lowest price',
+  highestPrice: 'Highest price',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    priceRange: typeof englishWords
+  }
+}
 
 interface PriceRangeProps {
   label: string
@@ -88,15 +100,19 @@ export function PriceRange({
   formatValue = String,
   openEnded = false,
   countLabel,
-  lowestLabel = 'Lowest price',
-  highestLabel = 'Highest price',
+  lowestLabel,
+  highestLabel,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: PriceRangeProps) {
+  const words = useWords('priceRange', englishWords, {
+    lowestPrice: lowestLabel,
+    highestPrice: highestLabel,
+  })
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [storedRange, setStoredRange] = useState(defaultValue)
   const [railWidth, setRailWidth] = useState(0)
   const [heldPart, setHeldPart] = useState<GrabbedPart | null>(null)
@@ -122,7 +138,7 @@ export function PriceRange({
       }
 
       const timing = {
-        duration: pickMotionMilliseconds(isMotionReduced, SETTLE_MILLISECONDS),
+        duration: SETTLE_MILLISECONDS * timeScale,
         easing: glideEase,
         // The width of the colored part moves too, which the phone's own driver
         // can't do.
@@ -140,9 +156,9 @@ export function PriceRange({
       heldPart,
       highestShare,
       highestTarget,
-      isMotionReduced,
       lowestShare,
       lowestTarget,
+      timeScale,
     ],
   )
 
@@ -354,7 +370,7 @@ export function PriceRange({
               disabled={disabled}
               handle="lowest"
               held={heldPart == 'lowest' || heldPart == 'both'}
-              label={lowestLabel}
+              label={words.lowestPrice}
               limits={[min, highest]}
               onStep={stepHandle}
               place={chosenStart}
@@ -366,7 +382,7 @@ export function PriceRange({
               disabled={disabled}
               handle="highest"
               held={heldPart == 'highest' || heldPart == 'both'}
-              label={highestLabel}
+              label={words.highestPrice}
               limits={[lowest, max]}
               onStep={stepHandle}
               place={placeOnRail(highestShare)}
@@ -381,7 +397,7 @@ export function PriceRange({
         <PriceField
           disabled={disabled}
           handle="lowest"
-          label={lowestLabel}
+          label={words.lowestPrice}
           onPriceTyped={changeTypedPrice}
           price={lowest}
           shownPrice={formatValue(lowest)}
@@ -392,7 +408,7 @@ export function PriceRange({
         <PriceField
           disabled={disabled}
           handle="highest"
-          label={highestLabel}
+          label={words.highestPrice}
           onPriceTyped={changeTypedPrice}
           price={highest}
           shownPrice={writeHighest()}

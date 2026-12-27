@@ -9,15 +9,12 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputKeyPressEvent,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import {
   type CascadeOption,
   findOpenStep,
@@ -28,13 +25,38 @@ import {
   searchTree,
 } from './cascade-picker-tree'
 import { useDirection } from './direction'
+import type { SharedWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { describePanelLooks } from './panel-looks'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from './sheet'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRowHeight } from './use-row-height'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    cascadePicker: CascadePickerWords
+  }
+}
+
+interface CascadePickerWords
+  extends Pick<SharedWords, 'search' | 'loading' | 'tryAgain'> {
+  choose: string
+  nothingChosen: string
+  nothingFound: string
+  listFailed: string
+}
+
+const englishWords = {
+  choose: 'Choose',
+  nothingChosen: 'Nothing chosen yet',
+  nothingFound: 'Nothing found',
+  listFailed: 'This list did not load',
+}
 
 export type { CascadeOption }
 
@@ -88,16 +110,32 @@ export function CascadePicker({
   onLoadChildren,
   layout = 'inline',
   search = false,
-  label = 'Choose',
-  placeholder = 'Nothing chosen yet',
-  searchLabel = 'Search',
-  emptyLabel = 'Nothing found',
-  loadingLabel = 'Loading',
-  failedLabel = 'This list did not load',
-  retryLabel = 'Try again',
+  label: ownLabel,
+  placeholder: ownPlaceholder,
+  searchLabel: ownSearchLabel,
+  emptyLabel: ownEmptyLabel,
+  loadingLabel: ownLoadingLabel,
+  failedLabel: ownFailedLabel,
+  retryLabel: ownRetryLabel,
   disabled = false,
   style,
 }: CascadePickerProps) {
+  const words = useWords('cascadePicker', englishWords, {
+    choose: ownLabel,
+    nothingChosen: ownPlaceholder,
+    search: ownSearchLabel,
+    nothingFound: ownEmptyLabel,
+    loading: ownLoadingLabel,
+    listFailed: ownFailedLabel,
+    tryAgain: ownRetryLabel,
+  })
+  const label = words.choose
+  const placeholder = words.nothingChosen
+  const searchLabel = words.search
+  const emptyLabel = words.nothingFound
+  const loadingLabel = words.loading
+  const failedLabel = words.listFailed
+  const retryLabel = words.tryAgain
   const theme = useTheme()
   const rowHeight = useRowHeight()
   const looks = useLooks(describeLooks)
@@ -542,6 +580,7 @@ function SlidingColumn({
   children,
 }: SlidingColumnProps) {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isRightToLeft = useDirection() == 'rtl'
   const [shift] = useState(function createShift() {
     return new Animated.Value(0)
@@ -578,7 +617,7 @@ function SlidingColumn({
 
       const timing = {
         toValue: 0,
-        duration: SLIDE_MILLISECONDS,
+        duration: SLIDE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       }
@@ -588,7 +627,7 @@ function SlidingColumn({
         Animated.timing(opacity, { ...timing, toValue: 1 }),
       ]).start()
     },
-    [step, isMotionReduced, isRightToLeft, shift, opacity],
+    [step, isMotionReduced, isRightToLeft, shift, opacity, timeScale],
   )
 
   const movement = { opacity, transform: [{ translateX: shift }] }

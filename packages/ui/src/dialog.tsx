@@ -12,18 +12,17 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { useModalRoom } from './modal-room'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { ToastWindow } from './toast-window'
 import { useWindowBackButton } from './use-back-button'
-import { useReducedMotion } from './use-reduced-motion'
+import { useFadeScale, useReducedMotion } from './use-reduced-motion'
 import { WindowTop } from './window-top'
 
 type DialogLayout = 'stacked' | 'horizontal'
@@ -132,10 +131,11 @@ export function Dialog({
   layout = 'stacked',
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: DialogProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const fadeScale = useFadeScale()
 
   function createFade() {
     return new Animated.Value(0)
@@ -178,7 +178,7 @@ export function Dialog({
       if (isOpening) {
         Animated.timing(fade, {
           toValue: 1,
-          duration: DIALOG_FADE_MILLISECONDS,
+          duration: DIALOG_FADE_MILLISECONDS * fadeScale,
           useNativeDriver: true,
         }).start()
         return
@@ -192,11 +192,11 @@ export function Dialog({
 
       Animated.timing(fade, {
         toValue: 0,
-        duration: DIALOG_FADE_MILLISECONDS,
+        duration: DIALOG_FADE_MILLISECONDS * fadeScale,
         useNativeDriver: true,
       }).start(finishClose)
     },
-    [isOpen, isMounted, fade],
+    [isOpen, isMounted, fade, fadeScale],
   )
 
   function handleRequestClose() {

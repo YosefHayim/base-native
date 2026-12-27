@@ -5,8 +5,6 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   type TextInputKeyPressEvent,
   type TextStyle,
@@ -14,11 +12,36 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    tagsInput: TagsInputWords
+  }
+}
+
+interface TagsInputWords {
+  alreadyOnList: (tag: string) => string
+  listIsFull: string
+  removeTag: (tag: string) => string
+}
+
+const englishWords = {
+  alreadyOnList(tag: string) {
+    return `“${tag}” is already on the list.`
+  },
+  listIsFull: 'The list is full. Remove one to add another.',
+  // Only heard, with a screen reader.
+  removeTag(tag: string) {
+    return `Remove ${tag}`
+  },
+}
 
 interface TagsInputProps {
   label: string
@@ -84,14 +107,19 @@ export function TagsInput({
   maxTags = Number.POSITIVE_INFINITY,
   disabled = false,
   invalid = false,
-  doubleMessage = describeDouble,
-  limitMessage = 'The list is full. Remove one to add another.',
-  removeLabel = describeRemoval,
+  doubleMessage,
+  limitMessage,
+  removeLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: TagsInputProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const words = useWords('tagsInput', englishWords, {
+    alreadyOnList: doubleMessage,
+    listIsFull: limitMessage,
+    removeTag: removeLabel,
+  })
   const labelId = useId()
   const field = useRef<TextInputInstance>(null)
   const lastBackspaceAt = useRef(0)
@@ -129,11 +157,11 @@ export function TagsInput({
 
     if (added.doubledTag != null) {
       setDoubledTag(added.doubledTag)
-      setMessage(doubleMessage(added.doubledTag))
+      setMessage(words.alreadyOnList(added.doubledTag))
     }
 
     if (added.isOverLimit) {
-      setMessage(limitMessage)
+      setMessage(words.listIsFull)
     }
   }
 
@@ -235,7 +263,7 @@ export function TagsInput({
               isDisabled={disabled}
               isMarked={tag == selectedTag || tag == doubledTag}
               key={tag}
-              removeLabel={removeLabel(tag)}
+              removeLabel={words.removeTag(tag)}
               tag={tag}
               onRemove={handleRemovePress}
             />
@@ -271,7 +299,11 @@ export function TagsInput({
       )}
 
       <Announcement
-        words={pickSpokenWords({ message, selectedTag, removeLabel })}
+        words={pickSpokenWords({
+          message,
+          selectedTag,
+          removeLabel: words.removeTag,
+        })}
       />
     </Entrance>
   )
@@ -438,14 +470,6 @@ function pickSpokenWords({
   }
 
   return message
-}
-
-function describeDouble(tag: string): string {
-  return `“${tag}” is already on the list.`
-}
-
-function describeRemoval(tag: string): string {
-  return `Remove ${tag}`
 }
 
 const NO_TAGS: readonly string[] = []

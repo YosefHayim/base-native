@@ -1,8 +1,8 @@
 import { useId } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
-
 import { POCKET_HEIGHT } from './card-wallet-layout'
+import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -80,21 +80,21 @@ export function CardWalletPocket({
         </Svg>
 
         <Animated.View style={[looks.words, { opacity: closedOpacity }]}>
-          <Animated.Text
+          <AnimatedText
             numberOfLines={1}
             style={[looks.label, { color: colors.ink }]}
           >
             {label}
-          </Animated.Text>
+          </AnimatedText>
         </Animated.View>
 
         <Animated.View style={[looks.words, { opacity: openOpacity }]}>
-          <Animated.Text
+          <AnimatedText
             numberOfLines={1}
             style={[looks.label, { color: colors.ink }]}
           >
             {putBackLabel}
-          </Animated.Text>
+          </AnimatedText>
         </Animated.View>
       </View>
     </View>

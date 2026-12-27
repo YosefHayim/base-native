@@ -10,15 +10,14 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Avatar, AvatarFallback, pickAvatarSize } from './avatar'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
 import { Separator } from './separator'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -188,7 +187,7 @@ export function ActivityFeed({
   children,
   layout,
   style,
-  entrance = 'rise',
+  entrance,
 }: ActivityFeedProps) {
   const looks = useLooks(describeLooks)
   const activityCount = Children.count(children)

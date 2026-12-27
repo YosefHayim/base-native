@@ -252,7 +252,7 @@
     {
       "name": "DataTable entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when it mounts."
+      "notes": "Default: the theme, or else rise. Plays when it mounts."
     },
     {
       "name": "DataTableToolbar style",

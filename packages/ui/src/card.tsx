@@ -2,13 +2,12 @@ import { Children, isValidElement, type ReactNode } from 'react'
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -48,7 +47,7 @@ interface CardFooterProps {
   style?: StyleProp<ViewStyle>
 }
 
-export function Card({ children, style, entrance = 'rise' }: CardProps) {
+export function Card({ children, style, entrance }: CardProps) {
   const looks = useLooks(describeLooks)
 
   return (

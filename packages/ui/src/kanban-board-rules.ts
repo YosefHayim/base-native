@@ -1,3 +1,5 @@
+import type { KanbanBoardWords } from './kanban-board-words'
+
 export interface KanbanCard {
   id: string
   columnId: string
@@ -348,29 +350,24 @@ export interface KanbanMove {
   count: number
 }
 
-export function describeCardMove({
-  step,
-  label,
-  columnLabel,
-  position,
-  count,
-}: KanbanMove): string {
-  const place = `${columnLabel}, ${position} of ${count}`
-
-  switch (step) {
+export function describeCardMove(
+  move: KanbanMove,
+  words: KanbanBoardWords,
+): string {
+  switch (move.step) {
     case 'resting':
-      return `${label}, ${place}`
+      return words.cardPlace(move)
 
     case 'lifted':
-      return `Picked up ${label}, ${place}`
+      return words.cardPickedUp(move)
 
     case 'moved':
-      return `Moved to ${place}`
+      return words.cardMoved(move)
 
     case 'placed':
-      return `Put down ${label}, ${place}`
+      return words.cardPutDown(move)
 
     case 'returned':
-      return `${label} is back in ${place}`
+      return words.cardReturned(move)
   }
 }

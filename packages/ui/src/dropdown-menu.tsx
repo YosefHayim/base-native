@@ -78,7 +78,7 @@ export function DropdownMenu({
   onOpenChange,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: DropdownMenuProps) {
   const looks = useLooks(describeLooks)
   const triggerRef = useRef<ViewInstance | null>(null)

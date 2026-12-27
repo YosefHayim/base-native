@@ -242,7 +242,7 @@ function UploadButtons({ entry, labels, isGrid, answers }: UploadButtonsProps) {
       {entry.status == 'failed' && answers.onRetry != null && (
         <View style={isGrid && looks.tileRetry}>
           <Pressable
-            accessibilityLabel={`${labels.retry}: ${entry.name}`}
+            accessibilityLabel={`${labels.tryAgain}: ${entry.name}`}
             accessibilityRole="button"
             onPress={retry}
             style={pickLook}
@@ -262,7 +262,7 @@ function UploadButtons({ entry, labels, isGrid, answers }: UploadButtonsProps) {
       {answers.onCancel != null && (
         <View style={isGrid && looks.tileCancel}>
           <Pressable
-            accessibilityLabel={`${labels.cancelUpload}: ${entry.name}`}
+            accessibilityLabel={`${labels.cancel}: ${entry.name}`}
             accessibilityRole="button"
             onPress={cancel}
             style={pickLook}

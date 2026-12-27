@@ -53,7 +53,7 @@ import {
 import { SmallPages } from './document-viewer-small-pages'
 import {
   type DocumentViewerLabels,
-  englishViewerLabels,
+  englishDocumentViewerWords,
 } from './document-viewer-words'
 import { useWheel, type WheelTurn } from './image-cropper-wheel'
 import { canUseNativeDriver } from './native-driver'
@@ -62,7 +62,8 @@ import { Spinner } from './spinner'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useFadeScale, useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { DrawnPage, RenderPage } from './document-viewer-page'
 export type { DocumentHit, DocumentPage } from './document-viewer-rules'
@@ -141,7 +142,13 @@ export function DocumentViewer({
 }: DocumentViewerProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const labels = { ...englishViewerLabels, ...givenLabels }
+  // Pages stretched too far also glide back with less motion, so never 0.
+  const settleScale = useFadeScale()
+  const labels = useWords(
+    'documentViewer',
+    englishDocumentViewerWords,
+    givenLabels,
+  )
 
   const deskRef = useRef<ComponentRef<typeof View>>(null)
   const downRef = useRef<ScrollViewInstance | null>(null)
@@ -308,7 +315,7 @@ export function DocumentViewer({
     }
 
     scale.setValue(nextStand.startScale)
-    settle(scale)
+    settle(scale, settleScale)
   })
 
   useLayoutEffect(
@@ -368,7 +375,7 @@ export function DocumentViewer({
 
     if (allowedZoom == zoom) {
       stretchedBy.current = 1
-      settle(scale)
+      settle(scale, settleScale)
       return
     }
 
@@ -802,7 +809,11 @@ export function DocumentViewer({
 
           {status == 'loading' && (
             <View style={looks.note}>
-              <Spinner entrance="none" label={labels.loading} size="md" />
+              <Spinner
+                entrance="none"
+                label={labels.openingDocument}
+                size="md"
+              />
             </View>
           )}
 
@@ -812,7 +823,7 @@ export function DocumentViewer({
               {onRetry != null && (
                 <Button
                   entrance="none"
-                  label={labels.retry}
+                  label={labels.tryAgain}
                   onPress={onRetry}
                   size="sm"
                   variant="outline"
@@ -854,10 +865,10 @@ function createWholeScale() {
   return new Animated.Value(1)
 }
 
-function settle(scale: Animated.Value) {
+function settle(scale: Animated.Value, settleScale: number) {
   Animated.timing(scale, {
     toValue: 1,
-    duration: SETTLE_MILLISECONDS,
+    duration: SETTLE_MILLISECONDS * settleScale,
     easing: Easing.out(Easing.cubic),
     useNativeDriver: canUseNativeDriver(),
   }).start()

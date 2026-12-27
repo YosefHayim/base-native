@@ -2,13 +2,12 @@ import { useRef, useState } from 'react'
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { TimeField } from './time-picker-field'
@@ -16,10 +15,11 @@ import { readClockTime, writeClockTime } from './time-picker-rules'
 import { TimeWheels } from './time-picker-wheels'
 import {
   type Clock,
-  defaultTimeLabels,
+  englishTimePickerWords,
   type TimePickerLabels,
   useTimeFormat,
 } from './time-picker-words'
+import { useWords } from './use-words'
 
 interface TimePickerProps {
   label: string
@@ -53,7 +53,7 @@ export function TimePicker({
   invalid = false,
   labels,
   style,
-  entrance = 'rise',
+  entrance,
 }: TimePickerProps) {
   const looks = useLooks(describeLooks)
   const format = useTimeFormat(clock)
@@ -61,7 +61,10 @@ export function TimePicker({
   const [storedValue, setStoredValue] = useState(defaultValue)
   const [isOpen, setIsOpen] = useState(false)
 
-  const words = { ...defaultTimeLabels, title: label, ...labels }
+  const words = useWords('timePicker', englishTimePickerWords, {
+    title: label,
+    ...labels,
+  })
   const time = readChosenTime(pickValue(value, storedValue))
 
   const limits = {

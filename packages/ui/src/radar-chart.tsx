@@ -3,14 +3,13 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Line, Polygon } from 'react-native-svg'
-
 import { CrossFade } from './cross-fade'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
@@ -73,11 +72,7 @@ interface RadarDrawingProps {
   side: number
 }
 
-export function RadarChart({
-  scores,
-  style,
-  entrance = 'rise',
-}: RadarChartProps) {
+export function RadarChart({ scores, style, entrance }: RadarChartProps) {
   const looks = useLooks(describeLooks)
   const [side, setSide] = useState(0)
 

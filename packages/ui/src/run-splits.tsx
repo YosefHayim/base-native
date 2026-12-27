@@ -9,12 +9,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg'
-
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
@@ -29,9 +27,11 @@ import {
   type RunSplit,
   readSplitUnderFinger,
 } from './run-splits-route'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { RunPoint } from './run-splits-route'
 
@@ -59,6 +59,13 @@ interface RunSplitsProps {
   entrance?: EntrancePreset
 }
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    runSplits: RunSplitsLabels
+  }
+}
+
 export function RunSplits({
   points,
   metersPerSplit = 1000,
@@ -68,12 +75,12 @@ export function RunSplits({
   labels,
   formatPace = formatClock,
   style,
-  entrance = 'rise',
+  entrance,
 }: RunSplitsProps) {
   const looks = useLooks(describeLooks)
   const [storedValue, setStoredValue] = useState(defaultValue)
 
-  const words = { ...DEFAULT_LABELS, ...labels }
+  const words = useWords('runSplits', englishWords, labels)
   const run = measureRun({
     points,
     metersPerSplit,
@@ -630,19 +637,20 @@ function readNumberForKey(
   }
 }
 
-const DEFAULT_LABELS: RunSplitsLabels = {
+const englishWords = {
   unit: 'km',
   whole: 'Whole run',
-  split: function nameKilometre(number) {
+  split(number: number) {
     return `Kilometre ${number}`
   },
-  faster: function describeFaster(seconds) {
+  faster(seconds: number) {
     return `${seconds} s faster than average`
   },
-  slower: function describeSlower(seconds) {
+  slower(seconds: number) {
     return `${seconds} s slower than average`
   },
   even: 'Right at the average',
+  // Only heard, with a screen reader.
   bars: 'Kilometres',
   replay: 'Run it again',
 }

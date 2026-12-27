@@ -6,8 +6,8 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
-
 import { canUseNativeDriver } from './native-driver'
+import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
@@ -15,7 +15,7 @@ import {
   type UnreadMark,
   writeUnreadCount,
 } from './unread-count-words'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type UnreadCountVariant = 'alert' | 'quiet'
 
@@ -55,7 +55,7 @@ export function UnreadCount({
   dotStyle,
 }: UnreadCountProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const mark = pickUnreadMark(count, hasDot)
   const isVisible = mark != 'plain'
   const countNow = count ?? 0
@@ -79,7 +79,7 @@ export function UnreadCount({
     function growOrShrink() {
       const resize = Animated.timing(scale, {
         toValue: readScale(isVisible),
-        duration: pickMotionMilliseconds(isMotionReduced, RESIZE_MILLISECONDS),
+        duration: RESIZE_MILLISECONDS * timeScale,
         easing: Easing.bezier(0.3, 1.4, 0.5, 1),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -94,7 +94,7 @@ export function UnreadCount({
         resize.stop()
       }
     },
-    [isMotionReduced, isVisible, scale],
+    [isVisible, scale, timeScale],
   )
 
   if (shownMark.mark == 'plain') {
@@ -140,7 +140,7 @@ export function UnreadCount({
 function MovingCount({ count, variant }: MovingCountProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [change, setChange] = useState<CountChange>({
     count,
     countBefore: null,
@@ -166,7 +166,7 @@ function MovingCount({ count, variant }: MovingCountProps) {
 
       const move = Animated.timing(progress, {
         toValue: 1,
-        duration: pickMotionMilliseconds(isMotionReduced, MOVE_MILLISECONDS),
+        duration: MOVE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -177,7 +177,7 @@ function MovingCount({ count, variant }: MovingCountProps) {
         move.stop()
       }
     },
-    [countBefore, isMotionReduced, progress],
+    [countBefore, progress, timeScale],
   )
 
   const labelLook = [looks.label, pickLabelColor(variant, looks)]
@@ -185,9 +185,9 @@ function MovingCount({ count, variant }: MovingCountProps) {
   // 120 and 121 are both written 99+, so nothing has to move.
   if (countBefore == null || writeUnreadCount(countBefore) == text) {
     return (
-      <Animated.Text allowFontScaling={false} style={labelLook}>
+      <AnimatedText allowFontScaling={false} style={labelLook}>
         {text}
-      </Animated.Text>
+      </AnimatedText>
     )
   }
 
@@ -208,13 +208,13 @@ function MovingCount({ count, variant }: MovingCountProps) {
 
   return (
     <>
-      <Animated.Text
+      <AnimatedText
         allowFontScaling={false}
         style={[labelLook, { transform: [{ translateY: arriving }] }]}
       >
         {text}
-      </Animated.Text>
-      <Animated.Text
+      </AnimatedText>
+      <AnimatedText
         allowFontScaling={false}
         numberOfLines={1}
         style={[
@@ -224,7 +224,7 @@ function MovingCount({ count, variant }: MovingCountProps) {
         ]}
       >
         {writeUnreadCount(countBefore)}
-      </Animated.Text>
+      </AnimatedText>
     </>
   )
 }

@@ -6,11 +6,9 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { CrossFade } from './cross-fade'
 import {
   ChangeLine,
@@ -45,14 +43,17 @@ import {
   type TaskWords,
 } from './dashboard-screen-tasks'
 import { Icon } from './icon'
+import type { SharedWords } from './language'
 import { MovingNumber } from './moving-number'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { ScreenRowArrow } from './screen-row'
 import { Skeleton } from './skeleton'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
 export type {
   DashboardChange,
@@ -62,7 +63,16 @@ export type {
   DashboardTask,
 } from './dashboard-screen-parts'
 
-export interface DashboardWords extends TaskWords {
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    dashboardScreen: DashboardWords
+  }
+}
+
+export interface DashboardWords
+  extends TaskWords,
+    Pick<SharedWords, 'tryAgain'> {
   toDo: (count: number) => string
   nothingToDo: string
   // After the last task.
@@ -74,14 +84,13 @@ export interface DashboardWords extends TaskWords {
   refreshFailed: string
   partFailed: (title: string | undefined) => string
   taskFailed: string
-  tryAgain: string
   emptyTitle: string
   emptyLine: string
   start: string
 }
 
-const DEFAULT_WORDS: DashboardWords = {
-  toDo: function writeToDo(count) {
+const englishWords = {
+  toDo(count: number) {
     if (count == 1) {
       return '1 thing needs you today'
     }
@@ -91,19 +100,20 @@ const DEFAULT_WORDS: DashboardWords = {
   nothingToDo: 'Nothing needs you today',
   nothingElse: 'Nothing else needs you today',
   allDone: "That's everything for today",
-  doneTasks: function writeDoneTasks(count) {
+  doneTasks(count: number) {
     return `${count} done`
   },
-  done: 'Done',
+  // The button that ticks a task off.
+  finishTask: 'Done',
+  // The button that opens a task.
   open: 'Open',
   late: 'Late',
-  periods: 'Time span',
-  updated: function writeUpdated(time) {
+  updated(time: string) {
     return `Updated at ${time}`
   },
   offline: "You're offline",
   refreshFailed: "This didn't refresh",
-  partFailed: function writePartFailed(title) {
+  partFailed(title: string | undefined) {
     if (title == null) {
       return "This part didn't load"
     }
@@ -111,10 +121,11 @@ const DEFAULT_WORDS: DashboardWords = {
     return `${title} didn't load`
   },
   taskFailed: "That wasn't saved. Try it once more.",
-  tryAgain: 'Try again',
   emptyTitle: 'Nothing here yet',
   emptyLine: 'Your numbers and tasks appear as soon as there are any.',
   start: 'Start',
+  // Only heard, with a screen reader.
+  periods: 'Time span',
 }
 
 interface DashboardScreenProps {
@@ -161,7 +172,7 @@ export function DashboardScreen({
   onRefresh,
   onStart,
 }: DashboardScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('dashboardScreen', englishWords, ownWords)
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const { doneTasks, taskProblem, finishTask } = useDoneTasks(

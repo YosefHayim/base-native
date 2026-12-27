@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { Animated, type GestureResponderEvent } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { isSwipedAway } from './use-swipe-away'
 
 interface Swipe {
@@ -24,6 +24,7 @@ interface FlightSettings {
   // 1 flies to the right, -1 to the left.
   side: number
   isMotionReduced: boolean
+  timeScale: number
   onGone: () => void
 }
 
@@ -36,6 +37,7 @@ export const FLIGHT_DISTANCE = 460
 // Moves a card sideways with the finger. Up and down stays with the page.
 export function useCardSwipe({ shift, disabled, onSwipedAway }: SwipeSettings) {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const swipe = useRef<Swipe | null>(null)
   const hasSwiped = useRef(false)
 
@@ -105,6 +107,7 @@ export function useCardSwipe({ shift, disabled, onSwipedAway }: SwipeSettings) {
         shift,
         side: Math.sign(distance),
         isMotionReduced,
+        timeScale,
         onGone: onSwipedAway,
       })
       return
@@ -156,6 +159,7 @@ export function flyAway({
   shift,
   side,
   isMotionReduced,
+  timeScale,
   onGone,
 }: FlightSettings) {
   if (isMotionReduced) {
@@ -165,7 +169,7 @@ export function flyAway({
 
   const flight = Animated.timing(shift, {
     toValue: side * FLIGHT_DISTANCE,
-    duration: FLIGHT_MILLISECONDS,
+    duration: FLIGHT_MILLISECONDS * timeScale,
     useNativeDriver: canUseNativeDriver(),
   })
 

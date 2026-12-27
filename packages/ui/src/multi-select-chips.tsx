@@ -3,12 +3,11 @@ import {
   type LayoutChangeEvent,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { countFittingChips, type MultiSelectOption } from './multi-select-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

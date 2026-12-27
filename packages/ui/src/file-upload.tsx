@@ -3,16 +3,16 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export type UploadStatus = 'uploading' | 'complete' | 'failed'
 
@@ -54,7 +54,7 @@ interface FileUploadProgressProps {
 interface FileUploadRowProps {
   file: UploadFile
   retryLabel: string
-  removeLabel: string
+  removeName: string
   onRemove: (fileId: string) => void
   onRetry: (fileId: string) => void
 }
@@ -106,7 +106,7 @@ function FileUploadClose() {
 function FileUploadRow({
   file,
   retryLabel,
-  removeLabel,
+  removeName,
   onRemove,
   onRetry,
 }: FileUploadRowProps) {
@@ -157,7 +157,7 @@ function FileUploadRow({
       </View>
 
       <Pressable
-        accessibilityLabel={`${removeLabel} ${file.name}`}
+        accessibilityLabel={removeName}
         accessibilityRole="button"
         hitSlop={8}
         onPress={handleRemovePress}
@@ -189,23 +189,48 @@ function showUploadRow(upload: FileUploadRowProps) {
   return <FileUploadRow key={upload.file.id} {...upload} />
 }
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    fileUpload: FileUploadWords
+  }
+}
+
+interface FileUploadWords {
+  removeFile: (fileName: string) => string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  removeFile: function writeRemoveFile(fileName: string) {
+    return `Remove ${fileName}`
+  },
+}
+
 export function FileUpload({
   prompt,
   hint,
   retryLabel,
-  removeLabel = 'Remove',
+  removeLabel,
   files,
   onPress,
   onRemove,
   onRetry,
   disabled: isDisabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: FileUploadProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('fileUpload', englishWords)
 
   function showFile(file: UploadFile) {
-    return { file, retryLabel, removeLabel, onRemove, onRetry }
+    let removeName = words.removeFile(file.name)
+
+    if (removeLabel != null) {
+      removeName = `${removeLabel} ${file.name}`
+    }
+
+    return { file, retryLabel, removeName, onRemove, onRetry }
   }
 
   function handleZonePress() {

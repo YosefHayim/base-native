@@ -1,6 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import Svg from 'react-native-svg'
-
 import type { FormatValue } from './chart-reading'
 import { HeatMark } from './heat-map-marks'
 import {
@@ -10,6 +9,7 @@ import {
   readHeat,
   readLegendPlace,
 } from './heat-map-scale'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

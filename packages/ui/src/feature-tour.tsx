@@ -15,12 +15,10 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Button } from './button'
 import { useDirection } from './direction'
 import {
@@ -29,11 +27,14 @@ import {
   keepReaderOnCard,
   moveReaderToCard,
 } from './feature-tour-page'
+import type { SharedWords } from './language'
 import { readStatusBarHeight } from './status-bar-height'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export interface FeatureTourStep {
   target: RefObject<ViewInstance | null>
@@ -100,13 +101,20 @@ export function FeatureTour({
   step,
   defaultStep = 0,
   onStepChange,
-  nextLabel = 'Next',
-  backLabel = 'Back',
-  skipLabel = 'Skip',
-  doneLabel = 'Done',
-  describeProgress = describeInEnglish,
+  nextLabel,
+  backLabel,
+  skipLabel,
+  doneLabel,
+  describeProgress,
   style,
 }: FeatureTourProps) {
+  const words = useWords('featureTour', englishWords, {
+    next: nextLabel,
+    back: backLabel,
+    skip: skipLabel,
+    done: doneLabel,
+    progress: describeProgress,
+  })
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -146,10 +154,10 @@ export function FeatureTour({
 
   function pickForwardLabel() {
     if (isLastStep) {
-      return doneLabel
+      return words.done
     }
 
-    return nextLabel
+    return words.next
   }
 
   if (isOpen == false || isOnScreen == false || shownStep == null) {
@@ -166,16 +174,16 @@ export function FeatureTour({
       visible
     >
       <TourStage
-        backLabel={backLabel}
+        backLabel={words.back}
         forwardLabel={pickForwardLabel()}
         isLastStep={isLastStep}
         onBack={goBack}
         onForward={goForward}
         onSkip={closeTour}
         place={place}
-        progress={describeProgress(place + 1, steps.length)}
+        progress={words.progress(place + 1, steps.length)}
         shownStep={shownStep}
-        skipLabel={skipLabel}
+        skipLabel={words.skip}
         style={style}
       />
     </Modal>
@@ -363,6 +371,7 @@ function TourSpotlight({ target, place, stageWidth }: TourSpotlightProps) {
 // is there at once.
 function useGlide(goal: number, place: number): Animated.Value {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const shownPlace = useRef(place)
   const isGliding = useRef(false)
   const [position] = useState(function createPosition() {
@@ -386,7 +395,7 @@ function useGlide(goal: number, place: number): Animated.Value {
       // The size and the corner of a view cannot move on the native driver.
       Animated.timing(position, {
         toValue: goal,
-        duration: GLIDE_MILLISECONDS,
+        duration: GLIDE_MILLISECONDS * timeScale,
         useNativeDriver: false,
       }).start(function rememberArrival({ finished }) {
         if (finished) {
@@ -394,7 +403,7 @@ function useGlide(goal: number, place: number): Animated.Value {
         }
       })
     },
-    [goal, isMotionReduced, place, position],
+    [goal, isMotionReduced, place, position, timeScale],
   )
 
   return position
@@ -494,8 +503,25 @@ function pickModalMotion(isMotionReduced: boolean) {
   return 'fade'
 }
 
-function describeInEnglish(stepNumber: number, stepCount: number): string {
-  return `${stepNumber} of ${stepCount}`
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    featureTour: FeatureTourWords
+  }
+}
+
+interface FeatureTourWords extends Pick<SharedWords, 'back' | 'done'> {
+  next: string
+  skip: string
+  progress: (stepNumber: number, stepCount: number) => string
+}
+
+const englishWords = {
+  next: 'Next',
+  skip: 'Skip',
+  progress: function writeProgress(stepNumber: number, stepCount: number) {
+    return `${stepNumber} of ${stepCount}`
+  },
 }
 
 function readCardWidth(stageWidth: number): number {

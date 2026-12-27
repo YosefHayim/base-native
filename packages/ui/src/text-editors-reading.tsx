@@ -4,13 +4,12 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Icon } from './icon'
+import { Text } from './text'
 import { listLines, readAddress } from './text-editors-changes'
 import {
   type EditorLetter,

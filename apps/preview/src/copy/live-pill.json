@@ -153,7 +153,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How a number in the words moves when it changes. Default none, which fades new words in."
+      "notes": "How a number in the words moves when it changes. Default: the theme, or else none. None fades new words in."
     },
     {
       "name": "style",

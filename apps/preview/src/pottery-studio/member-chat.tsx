@@ -2,9 +2,10 @@ import { Avatar, AvatarBadge, AvatarFallback } from 'base-native/avatar'
 import { Bubble, BubbleContent } from 'base-native/bubble'
 import { Card } from 'base-native/card'
 import { MessageComposer } from 'base-native/message'
+import { Text } from 'base-native/text'
 import type { Theme } from 'base-native/theme'
 import { prepareLooks, useLooks } from 'base-native/theme-provider'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/pottery-studio.json'
 

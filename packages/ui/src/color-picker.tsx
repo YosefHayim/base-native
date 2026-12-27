@@ -3,14 +3,13 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { Slider } from './slider'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -102,7 +101,7 @@ export function ColorPicker({
   defaultValue,
   swatches,
   style,
-  entrance = 'rise',
+  entrance,
 }: ColorPickerProps) {
   const looks = useLooks(describeLooks)
 

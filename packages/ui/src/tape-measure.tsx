@@ -10,11 +10,9 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import {
@@ -26,11 +24,34 @@ import {
   type TapeMeasureLayout,
 } from './tape-measure-drawing'
 import { readKeyTarget, resistAtEnds, settleOnStep } from './tape-measure-scale'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { TapeMeasureLayout }
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    tapeMeasure: TapeMeasureWords
+  }
+}
+
+interface TapeMeasureWords {
+  length: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  length: 'Length',
+}
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -64,7 +85,7 @@ type TapeMotion = 'still' | 'pulled' | 'settled'
 interface Glide {
   tape: Animated.Value
   target: number
-  isMotionReduced: boolean
+  timeScale: number
   whenThere?: () => void
 }
 
@@ -83,19 +104,22 @@ export function TapeMeasure({
   max = 300,
   step = 1,
   majorEvery = 10,
-  label = 'Length',
+  label,
   unitLabel = '',
   formatValue = String,
   formatTick = String,
-  numberEffect = 'none',
+  numberEffect,
   layout = 'horizontal',
   disabled = false,
   style,
 }: TapeMeasureProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
+  const labels = useWords('tapeMeasure', englishWords, { length: label })
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const scale = { min, max, step }
   const isVertical = layout == 'vertical'
 
@@ -148,10 +172,11 @@ export function TapeMeasure({
       }
 
       reported.current = shownValue
+      vibrate('tick')
       setStoredValue(shownValue)
       onValueChange?.(shownValue)
     },
-    [motion, shownValue, onValueChange],
+    [motion, shownValue, onValueChange, vibrate],
   )
 
   // One frame later, so the app has taken the last step before it is read back.
@@ -187,10 +212,10 @@ export function TapeMeasure({
 
       if (motion == 'still') {
         reported.current = held
-        glide({ tape, target: held, isMotionReduced })
+        glide({ tape, target: held, timeScale })
       }
     },
-    [held, step, motion, tape, isMotionReduced],
+    [held, step, motion, tape, timeScale],
   )
 
   const asked = value ?? storedValue
@@ -204,7 +229,7 @@ export function TapeMeasure({
         return
       }
 
-      const move = `${asked} to ${held}`
+      const move = `${asked}>${held}`
 
       if (motion != 'still' || toldMove.current == move) {
         return
@@ -297,7 +322,7 @@ export function TapeMeasure({
     glide({
       tape,
       target: settleOnStep(carried, scale),
-      isMotionReduced,
+      timeScale,
       whenThere: arrive,
     })
   }
@@ -307,7 +332,7 @@ export function TapeMeasure({
     glide({
       tape,
       target: settleOnStep(drag.current.startPosition, scale),
-      isMotionReduced,
+      timeScale,
       whenThere: arrive,
     })
   }
@@ -421,7 +446,7 @@ export function TapeMeasure({
         accessibilityValue={describeForScreenReader()}
         accessible={true}
         aria-disabled={disabled}
-        aria-label={label}
+        aria-label={labels.length}
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
         onLayout={rememberWidth}
@@ -454,10 +479,10 @@ export function TapeMeasure({
 
 const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
-function glide({ tape, target, isMotionReduced, whenThere }: Glide) {
+function glide({ tape, target, timeScale, whenThere }: Glide) {
   const movement = Animated.timing(tape, {
     toValue: target,
-    duration: pickMotionMilliseconds(isMotionReduced, SETTLE_MILLISECONDS),
+    duration: SETTLE_MILLISECONDS * timeScale,
     easing: Easing.out(Easing.cubic),
     useNativeDriver: false,
   })

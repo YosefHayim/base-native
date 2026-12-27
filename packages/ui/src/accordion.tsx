@@ -11,16 +11,15 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
 type AccordionSelection = 'single' | 'multiple'
 
@@ -84,7 +83,7 @@ interface AccordionContentProps {
 
 function AccordionChevron({ isOpen }: AccordionChevronProps) {
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [turn] = useState(function createTurn() {
     return createChevronTurn(isOpen)
   })
@@ -96,16 +95,13 @@ function AccordionChevron({ isOpen }: AccordionChevronProps) {
 
       const spin = Animated.timing(turn, {
         toValue: nextTurn,
-        duration: pickMotionMilliseconds(
-          isMotionReduced,
-          CHEVRON_TURN_MILLISECONDS,
-        ),
+        duration: CHEVRON_TURN_MILLISECONDS * timeScale,
         useNativeDriver: isNativeDriver,
       })
 
       spin.start()
     },
-    [isMotionReduced, isOpen, turn],
+    [isOpen, turn, timeScale],
   )
 
   const spinStyle = {
@@ -156,7 +152,7 @@ export function Accordion(accordionProps: AccordionProps) {
     type: accordionProps.type,
   }
 
-  const entrance = accordionProps.entrance ?? 'rise'
+  const entrance = accordionProps.entrance
 
   return (
     <sharedAccordionOpen.Provider value={accordionOpen}>
@@ -254,6 +250,7 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
   const accordionOpen = useAccordionOpen()
   const section = useAccordionSection()
   const isOpen = accordionOpen.openKeys.includes(section.sectionKey)
+  const fadeScale = useFadeScale()
   const [opacity] = useState(function createOpacity() {
     return createPanelOpacity(isOpen)
   })
@@ -272,7 +269,7 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
 
         const opening = Animated.timing(opacity, {
           toValue: 1,
-          duration: CHEVRON_TURN_MILLISECONDS,
+          duration: CHEVRON_TURN_MILLISECONDS * fadeScale,
           useNativeDriver: isNativeDriver,
         })
 
@@ -291,7 +288,7 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
 
       const closing = Animated.timing(opacity, {
         toValue: 0,
-        duration: CHEVRON_TURN_MILLISECONDS,
+        duration: CHEVRON_TURN_MILLISECONDS * fadeScale,
         useNativeDriver: isNativeDriver,
       })
 
@@ -303,7 +300,7 @@ export function AccordionContent({ children, style }: AccordionContentProps) {
         }
       })
     },
-    [isOpen, opacity],
+    [fadeScale, isOpen, opacity],
   )
 
   const panelChrome = pickPanelChrome(isOpen, isCollapsed, looks)

@@ -29,10 +29,13 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useStillRows } from './use-still-rows'
 import { useUndoSeconds } from './use-undo-hold'
+import { useWords } from './use-words'
 
 export type { SavedCard } from './saved-cards-rules'
 
 export interface SavedCardsLabels extends SavedCardsRowLabels {
+  // Over the cards, unless they have their own label.
+  payWith: string
   add: string
   edit: string
   done: string
@@ -40,6 +43,13 @@ export interface SavedCardsLabels extends SavedCardsRowLabels {
   notRemoved: string
   empty: string
   removed: (card: string) => string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    savedCards: SavedCardsLabels
+  }
 }
 
 interface SavedCardsProps {
@@ -72,13 +82,14 @@ export function SavedCards({
   onRenewPress,
   undoSeconds = 8,
   today,
-  label = 'Pay with',
+  label,
   labels: ownLabels,
   style,
-  entrance = 'rise',
+  entrance,
 }: SavedCardsProps) {
   const looks = useLooks(describeLooks)
-  const labels = { ...ENGLISH_LABELS, ...ownLabels }
+  const labels = useWords('savedCards', englishWords, ownLabels)
+  const title = label ?? labels.payWith
   const shownDay = useToday(today)
   const rows = useRef(new Map<string, CardRowElement>())
 
@@ -325,7 +336,7 @@ export function SavedCards({
   return (
     <Entrance preset={entrance} style={[looks.whole, style]}>
       <View style={looks.heading}>
-        <Text style={looks.title}>{label}</Text>
+        <Text style={looks.title}>{title}</Text>
 
         {canEdit && (
           <Button
@@ -340,7 +351,7 @@ export function SavedCards({
       </View>
 
       <View {...pressParts} style={looks.list}>
-        <View accessibilityLabel={label} role="radiogroup">
+        <View accessibilityLabel={title} role="radiogroup">
           {shownCards.map(function showCard(card, cardIndex) {
             const rowName = removals[card.id] ?? 'card'
 
@@ -383,29 +394,29 @@ export function SavedCards({
   )
 }
 
-const ENGLISH_LABELS: SavedCardsLabels = {
+const englishWords = {
+  payWith: 'Pay with',
   add: 'Add a card',
   edit: 'Edit',
-  done: 'Done',
   remove: 'Remove',
-  undo: 'Undo',
   renew: 'Update',
   notRemoved: 'This card could not be removed. Try again.',
   empty: 'No saved cards yet',
-  endingIn: function writeEndingIn(lastDigits) {
-    return `ending in ${lastDigits}`
-  },
-  removed: function writeRemoved(card) {
+  removed(card: string) {
     return `${card} removed`
   },
-  expires: function writeExpires(expiry) {
+  expires(expiry: string) {
     return `Expires ${expiry}`
   },
-  expiresSoon: function writeExpiresSoon(expiry) {
+  expiresSoon(expiry: string) {
     return `Expires soon, ${expiry}`
   },
-  expired: function writeExpired(expiry) {
+  expired(expiry: string) {
     return `Expired ${expiry}`
+  },
+  // Only heard, with a screen reader.
+  endingIn(lastDigits: string) {
+    return `ending in ${lastDigits}`
   },
 }
 

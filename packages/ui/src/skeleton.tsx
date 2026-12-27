@@ -14,11 +14,7 @@ interface SkeletonProps {
   entrance?: EntrancePreset
 }
 
-export function Skeleton({
-  children,
-  style,
-  entrance = 'rise',
-}: SkeletonProps) {
+export function Skeleton({ children, style, entrance }: SkeletonProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
 

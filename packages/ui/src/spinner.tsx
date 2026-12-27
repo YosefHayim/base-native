@@ -1,18 +1,13 @@
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useSharedWords } from './use-words'
 
 export type SpinnerSize = 'sm' | 'md' | 'lg' | 'xl'
 
@@ -36,15 +31,20 @@ export function Spinner({
   size = 'md',
   label = null,
   style,
-  entrance = 'rise',
+  entrance,
 }: SpinnerProps) {
   const looks = useLooks(describeLooks)
+  const words = useSharedWords()
   const isLabelMissing = label == null
 
   if (isLabelMissing) {
     return (
       <Entrance preset={entrance} style={[pickSpinnerBox(size), style]}>
-        <View accessibilityLabel="Loading" accessible={true} role="status">
+        <View
+          accessibilityLabel={words.loading}
+          accessible={true}
+          role="status"
+        >
           <TurningArc size={size} />
         </View>
       </Entrance>

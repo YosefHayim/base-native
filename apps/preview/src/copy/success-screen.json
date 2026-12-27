@@ -114,7 +114,7 @@
       "notes": "Extra layout on the outside of the screen."
     },
     {
-      "name": "SuccessWords copy",
+      "name": "SuccessWords copyValue",
       "kind": "(label: string) => string",
       "notes": "The spoken name of a copy button. Default Copy: Booking number."
     }

@@ -4,14 +4,13 @@ import {
   type ImageResizeMode,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Slider } from './slider'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -138,11 +137,7 @@ function ImageAdjustment({
   )
 }
 
-export function ImagePicker({
-  labels,
-  style,
-  entrance = 'rise',
-}: ImagePickerProps) {
+export function ImagePicker({ labels, style, entrance }: ImagePickerProps) {
   const looks = useLooks(describeLooks)
   const neutralAdjustments = createNeutralAdjustments()
   const [pictureUri, setPictureUri] = useState(labels.sampleUrl)

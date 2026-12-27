@@ -15,6 +15,7 @@ import {
   resistGrowth,
   type ZoomStep,
 } from './photo-grid-zoom'
+import { useTimeScale } from './use-reduced-motion'
 
 interface WindowPlace {
   x: number
@@ -54,6 +55,7 @@ export function useGridPinch<Photo extends PhotoGridPhoto>({
   scrollTo,
   onColumnsChange,
 }: GridPinch<Photo>) {
+  const timeScale = useTimeScale()
   const [zoom, setZoom] = useState<GridZoom | null>(null)
   const [stretchFocus, setStretchFocus] = useState<WindowPlace | null>(null)
   const [share] = useState(function createShare() {
@@ -149,7 +151,7 @@ export function useGridPinch<Photo extends PhotoGridPhoto>({
 
     const movement = Animated.timing(share, {
       toValue: Number(hasArrived),
-      duration: SETTLE_MILLISECONDS,
+      duration: SETTLE_MILLISECONDS * timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: canUseNativeDriver(),
     })

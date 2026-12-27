@@ -24,6 +24,7 @@ import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type DoubleTapLikeSize = 'sm' | 'md' | 'lg'
 export type LikeButtonPlace = 'corner' | 'none'
@@ -56,6 +57,24 @@ interface LikeButtonProps {
   onPress: () => void
 }
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    doubleTapLike: DoubleTapLikeWords
+  }
+}
+
+interface DoubleTapLikeWords {
+  like: string
+  unlike: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  like: 'Like',
+  unlike: 'Unlike',
+}
+
 export function DoubleTapLike({
   children,
   label,
@@ -67,11 +86,15 @@ export function DoubleTapLike({
   size = 'md',
   color = HEART_RED,
   disabled = false,
-  likeLabel = 'Like',
-  unlikeLabel = 'Unlike',
+  likeLabel,
+  unlikeLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: DoubleTapLikeProps) {
+  const words = useWords('doubleTapLike', englishWords, {
+    like: likeLabel,
+    unlike: unlikeLabel,
+  })
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
   const [storedLiked, setStoredLiked] = useState(defaultLiked)
@@ -175,10 +198,10 @@ export function DoubleTapLike({
 
   function pickLikeWords() {
     if (isLiked) {
-      return unlikeLabel
+      return words.unlike
     }
 
-    return likeLabel
+    return words.like
   }
 
   function pickRole() {

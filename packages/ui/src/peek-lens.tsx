@@ -4,7 +4,6 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
 } from 'react-native'
@@ -15,7 +14,6 @@ import Svg, {
   RadialGradient,
   Stop,
 } from 'react-native-svg'
-
 import { canUseNativeDriver } from './native-driver'
 import {
   type PeekBlockSize,
@@ -24,9 +22,10 @@ import {
   readLensFocus,
   writeWordWithSpace,
 } from './peek-words'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface LensRoom {
   blockSize: PeekBlockSize
@@ -48,7 +47,7 @@ interface PeekLensProps {
 }
 
 export function usePeekLens({ blockSize, lineHeight }: LensRoom) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [isDrawn, setIsDrawn] = useState(false)
   const isOut = useRef(false)
   const [position] = useState(createRestingPosition)
@@ -70,7 +69,7 @@ export function usePeekLens({ blockSize, lineHeight }: LensRoom) {
 
     const growing = Animated.timing(position.appearing, {
       toValue: 1,
-      duration: pickMotionMilliseconds(isMotionReduced, APPEAR_MILLISECONDS),
+      duration: APPEAR_MILLISECONDS * timeScale,
       easing: Easing.out(Easing.back(1.4)),
       useNativeDriver: canUseNativeDriver(),
     })
@@ -87,7 +86,7 @@ export function usePeekLens({ blockSize, lineHeight }: LensRoom) {
 
     const shrinking = Animated.timing(position.appearing, {
       toValue: 0,
-      duration: pickMotionMilliseconds(isMotionReduced, LEAVE_MILLISECONDS),
+      duration: LEAVE_MILLISECONDS * timeScale,
       easing: Easing.in(Easing.quad),
       useNativeDriver: canUseNativeDriver(),
     })

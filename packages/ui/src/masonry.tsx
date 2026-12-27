@@ -13,11 +13,9 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   isNearWindow,
   type MasonryColumns,
@@ -25,9 +23,10 @@ import {
   placeBlocks,
   readColumnCount,
 } from './masonry-layout'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { MasonryColumns }
 
@@ -249,6 +248,7 @@ function Cell({
   onMeasure,
 }: CellProps) {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const drawnWidth = useRef(columnWidth)
   const wasSeen = useRef(false)
   const [corner] = useState(function startCorner() {
@@ -274,7 +274,7 @@ function Cell({
 
       const gliding = Animated.timing(corner, {
         toValue: { x: place.x, y: place.y },
-        duration: MOVE_MILLISECONDS,
+        duration: MOVE_MILLISECONDS * timeScale,
         useNativeDriver: false,
       })
 
@@ -284,7 +284,7 @@ function Cell({
         gliding.stop()
       }
     },
-    [place.x, place.y, columnWidth, isSeen, isMotionReduced, corner],
+    [place.x, place.y, columnWidth, isSeen, isMotionReduced, corner, timeScale],
   )
 
   useEffect(
@@ -295,7 +295,7 @@ function Cell({
 
       const fading = Animated.timing(presence, {
         toValue: 1,
-        duration: pickMotionMilliseconds(isMotionReduced, MOVE_MILLISECONDS),
+        duration: MOVE_MILLISECONDS * timeScale,
         useNativeDriver: false,
       })
 
@@ -305,7 +305,7 @@ function Cell({
         fading.stop()
       }
     },
-    [isWaiting, isMotionReduced, presence],
+    [isWaiting, presence, timeScale],
   )
 
   function handleLayout(event: LayoutChangeEvent) {

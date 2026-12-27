@@ -1,5 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import { Button } from './button'
 import { DataTableSlot } from './data-table-scroller'
 import {
@@ -10,6 +9,7 @@ import {
 import type { DataTableLabels } from './data-table-words'
 import { Icon, type IconName } from './icon'
 import { Skeleton } from './skeleton'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -53,7 +53,7 @@ export function TableMessage({ view }: TableMessageProps) {
       {view == 'error' && onRetry != null && (
         <Button
           entrance="none"
-          label={labels.retry}
+          label={labels.tryAgain}
           onPress={onRetry}
           style={looks.action}
           variant="outline"
@@ -86,7 +86,7 @@ export function OldRowsNotice() {
       {onRetry != null && (
         <Button
           entrance="none"
-          label={labels.retry}
+          label={labels.tryAgain}
           onPress={onRetry}
           size="sm"
           variant="outline"

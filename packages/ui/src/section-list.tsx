@@ -18,12 +18,10 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { IndexBarRail, RAIL_WIDTH } from './index-bar-rail'
 import {
@@ -38,11 +36,31 @@ import {
   readSectionLetter,
 } from './section-list-places'
 import { Spinner } from './spinner'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { ListRow, ListSection } from './section-list-places'
+
+interface SectionListWords {
+  letters: string
+  refreshing: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    sectionList: SectionListWords
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  letters: 'Letters',
+  refreshing: 'Refreshing',
+}
 
 export interface SectionListControls {
   scrollToSection: (id: string) => void
@@ -101,11 +119,11 @@ export function SectionList<Row extends ListRow = ListRow>({
   onRowPress,
   rowHeight = ROW_HEIGHT,
   indexLetters,
-  indexLabel = 'Letters',
+  indexLabel,
   onSectionChange,
   onRefresh,
   refreshing = false,
-  refreshingLabel = 'Refreshing',
+  refreshingLabel,
   header,
   footer,
   empty,
@@ -114,9 +132,13 @@ export function SectionList<Row extends ListRow = ListRow>({
   onContentSizeChange,
   ref,
   style,
-  entrance = 'rise',
+  entrance,
 }: SectionListProps<Row>) {
   const looks = useLooks(describeLooks)
+  const words = useWords('sectionList', englishWords, {
+    letters: indexLabel,
+    refreshing: refreshingLabel,
+  })
   const isMotionReduced = useReducedMotion()
   const { fontScale } = useWindowDimensions()
   const list = useRef<FlatListInstance>(null)
@@ -288,7 +310,7 @@ export function SectionList<Row extends ListRow = ListRow>({
 
         {isWeb && refreshing && (
           <View style={looks.refreshing}>
-            <Spinner entrance="none" label={refreshingLabel} />
+            <Spinner entrance="none" label={words.refreshing} />
           </View>
         )}
       </View>
@@ -336,7 +358,7 @@ export function SectionList<Row extends ListRow = ListRow>({
 
       {indexLetters != null && (
         <IndexBarRail
-          label={indexLabel}
+          label={words.letters}
           letter={jumpedLetter ?? readLetterOfSection(currentSection)}
           letters={indexLetters}
           style={looks.rail}

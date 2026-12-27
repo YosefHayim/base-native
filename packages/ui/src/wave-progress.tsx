@@ -21,6 +21,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { mixAmounts, useGlide } from './use-glide'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 import {
   drawWave,
   limitDone,
@@ -30,6 +31,19 @@ import {
 } from './wave-progress-line'
 
 export type WaveProgressSize = 'sm' | 'md' | 'lg'
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  progress: 'Progress',
+  paused: 'Paused',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    waveProgress: typeof englishWords
+  }
+}
 
 interface WaveProgressProps {
   value: number | null
@@ -65,11 +79,15 @@ export function WaveProgress({
   value,
   paused = false,
   size = 'md',
-  label = 'Progress',
-  pausedLabel = 'Paused',
+  label,
+  pausedLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: WaveProgressProps) {
+  const words = useWords('waveProgress', englishWords, {
+    progress: label,
+    paused: pausedLabel,
+  })
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -106,7 +124,7 @@ export function WaveProgress({
   return (
     <Entrance preset={entrance} style={[looks.outside, style]}>
       <View
-        accessibilityLabel={label}
+        accessibilityLabel={words.progress}
         accessibilityRole="progressbar"
         accessibilityState={{ busy: done < 100 && paused == false }}
         accessibilityValue={describeValue()}
@@ -132,7 +150,7 @@ export function WaveProgress({
 
   function describeValue() {
     if (paused) {
-      return { min: 0, max: 100, now: readKnownValue(), text: pausedLabel }
+      return { min: 0, max: 100, now: readKnownValue(), text: words.paused }
     }
 
     return { min: 0, max: 100, now: readKnownValue() }

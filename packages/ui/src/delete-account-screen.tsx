@@ -4,21 +4,22 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { DeleteHoldButton, type DeleteHoldWords } from './delete-account-hold'
 import { Icon } from './icon'
+import type { SharedWords } from './language'
 import { useLocale } from './locale'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
 export interface AccountLoss {
   id: string
@@ -34,8 +35,16 @@ export interface LeavingReason {
   instead?: { label: string; onPress: () => void }
 }
 
-export interface DeleteAccountWords extends DeleteHoldWords {
-  back: string
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    deleteAccountScreen: DeleteAccountWords
+  }
+}
+
+export interface DeleteAccountWords
+  extends DeleteHoldWords,
+    Pick<SharedWords, 'back' | 'close'> {
   title: string
   line: string
   export: string
@@ -47,7 +56,6 @@ export interface DeleteAccountWords extends DeleteHoldWords {
   // Without a date, everything is gone at once.
   deletedLine: string
   deletedUntilLine: (date: string) => string
-  done: string
 }
 
 interface DeleteAccountScreenProps {
@@ -69,8 +77,7 @@ interface DeleteAccountScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const englishWords: DeleteAccountWords = {
-  back: 'Back',
+const englishWords = {
   title: 'Delete your account',
   line: 'This goes with it, for you and for everyone you shared it with.',
   export: 'Take a copy with you',
@@ -83,10 +90,9 @@ const englishWords: DeleteAccountWords = {
   failed: 'Nothing was deleted. Check your connection and try again.',
   deletedTitle: 'Your account is deleted',
   deletedLine: 'Everything is gone, and we won’t email you again.',
-  deletedUntilLine: function writeUntil(date) {
+  deletedUntilLine: function writeUntil(date: string) {
     return `Changed your mind? Sign in before ${date} and all of it comes back. After that it’s gone for good.`
   },
-  done: 'Close',
 }
 
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
@@ -105,7 +111,7 @@ export function DeleteAccountScreen({
   words: ownWords,
   style,
 }: DeleteAccountScreenProps) {
-  const words = { ...englishWords, ...ownWords }
+  const words = useWords('deleteAccountScreen', englishWords, ownWords)
   const locale = useLocale(ownLocale)
   const theme = useTheme()
   const looks = useLooks(describeLooks)
@@ -153,7 +159,9 @@ export function DeleteAccountScreen({
     return (
       <ScreenFrame
         footer={
-          onDone != null && <ScreenButton label={words.done} onPress={onDone} />
+          onDone != null && (
+            <ScreenButton label={words.close} onPress={onDone} />
+          )
         }
         insets={insets}
         line={deletedLine}

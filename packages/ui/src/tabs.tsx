@@ -17,11 +17,9 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { MarkerLane, useIsRightToLeft } from './moving-marker'
 import {
@@ -31,16 +29,18 @@ import {
 } from './moving-marker-shape'
 import { SwipedTabsMarker, TabsMarker } from './tabs-marker'
 import { type TabPage, TabsPages } from './tabs-pages'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { UnreadCount } from './unread-count'
 import {
   type DescribeUnread,
-  describeUnreadInEnglish,
+  englishUnreadCountWords,
   readUnreadLabel,
 } from './unread-count-words'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useFadeScale, useTimeScale } from './use-reduced-motion'
 import { useSelectionMotion } from './use-selection-motion'
+import { useWords } from './use-words'
 
 type TabsOrientation = 'horizontal' | 'vertical'
 type TabsListVariant =
@@ -191,7 +191,7 @@ export function Tabs({
   onValueChange,
   orientation = 'horizontal',
   swipeable = false,
-  entrance = 'rise',
+  entrance,
 }: TabsProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
@@ -347,7 +347,7 @@ function SlidingIndicator({
   variant,
 }: SlidingIndicatorProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [shift] = useState(function createStoredShift() {
     return createIndicatorAmount(readIndicatorShift(frame, orientation))
   })
@@ -373,9 +373,9 @@ function SlidingIndicator({
         return
       }
 
-      playIndicatorSlide(motion, isMotionReduced)
+      playIndicatorSlide(motion, timeScale)
     },
-    [frame, isMotionReduced, orientation, shift, span],
+    [frame, orientation, shift, span, timeScale],
   )
 
   const chrome = pickIndicatorChrome(variant, looks)
@@ -592,9 +592,12 @@ export function TabsTrigger({
   disabled,
   count = null,
   hasDot = false,
-  describeUnread = describeUnreadInEnglish,
+  describeUnread,
 }: TabsTriggerProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('unreadCount', englishUnreadCountWords, {
+    unread: describeUnread,
+  })
   const shared = useTabsShared()
   const listFields = useTabsListFields()
   const isDisabled = disabled == true
@@ -683,7 +686,7 @@ export function TabsTrigger({
     children,
     count,
     hasDot,
-    describeUnread,
+    describeUnread: words.unread,
   })
 
   return (
@@ -721,6 +724,7 @@ export function TabsContent({
 }: TabsContentProps) {
   const looks = useLooks(describeLooks)
   const shared = useTabsShared()
+  const fadeScale = useFadeScale()
   const [opacity] = useState(createHiddenOpacity)
   const isPanelSelected = readIsTriggerSelected(shared.selectedTab, panelTab)
 
@@ -733,9 +737,9 @@ export function TabsContent({
         return
       }
 
-      playPanelEntrance(opacity)
+      playPanelEntrance(opacity, fadeScale)
     },
-    [isPanelSelected, opacity],
+    [fadeScale, isPanelSelected, opacity],
   )
 
   if (isPanelSelected == false) {
@@ -1344,14 +1348,11 @@ function createIndicatorAmount(start: number) {
   return new Animated.Value(start)
 }
 
-function playIndicatorSlide(motion: IndicatorMotion, isMotionReduced: boolean) {
+function playIndicatorSlide(motion: IndicatorMotion, timeScale: number) {
   const nextShift = readIndicatorShift(motion.frame, motion.orientation)
   const nextSpan = readIndicatorSpan(motion.frame, motion.orientation)
 
-  const slideMilliseconds = pickMotionMilliseconds(
-    isMotionReduced,
-    SLIDE_MILLISECONDS,
-  )
+  const slideMilliseconds = SLIDE_MILLISECONDS * timeScale
 
   // Width is not a transform, so the native driver cannot run it.
   const slide = Animated.timing(motion.shift, {
@@ -1417,10 +1418,10 @@ function canUseNativeDriver(): boolean {
   return true
 }
 
-function playPanelEntrance(opacity: Animated.Value) {
+function playPanelEntrance(opacity: Animated.Value, fadeScale: number) {
   const fade = Animated.timing(opacity, {
     toValue: 1,
-    duration: SLIDE_MILLISECONDS,
+    duration: SLIDE_MILLISECONDS * fadeScale,
     useNativeDriver: canUseNativeDriver(),
   })
 

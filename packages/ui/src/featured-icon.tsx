@@ -22,7 +22,7 @@ export function FeaturedIcon({
   size = 'md',
   variant = 'light',
   style,
-  entrance = 'rise',
+  entrance,
 }: FeaturedIconProps) {
   const looks = useLooks(describeLooks)
   const side = readFeaturedIconSide(size)

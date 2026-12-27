@@ -4,13 +4,10 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
-  describeDelay,
   formatClockTime,
   type JourneyRoute,
   type JourneyRow,
@@ -19,9 +16,15 @@ import {
   readDelay,
   readRoute,
 } from './journey-line-route'
+import {
+  englishJourneyLineWords,
+  type JourneyLineWords,
+} from './journey-line-words'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { JourneyStop } from './journey-line-route'
 
@@ -50,40 +53,45 @@ interface JourneyLineProps extends Partial<JourneyWords> {
   style?: StyleProp<ViewStyle>
 }
 
-function describePassed(passed: number, total: number) {
-  return `${passed} of ${total}`
-}
-
 export function JourneyLine({
   stops,
   now,
   layout = 'vertical',
-  label = 'Journey',
-  passedLabel = describePassed,
+  label,
+  passedLabel,
   formatTime = formatClockTime,
-  delayLabel = describeDelay,
-  nextLabel = 'Next',
-  arrivedLabel = 'Arrived',
-  skippedLabel = 'Skipped',
+  delayLabel,
+  nextLabel,
+  arrivedLabel,
+  skippedLabel,
   style,
 }: JourneyLineProps) {
   const looks = useLooks(describeLooks)
   const route = readRoute(stops, now)
+  const shownWords = useWords('journeyLine', englishJourneyLineWords, {
+    journey: label,
+    passed: passedLabel,
+    delay: delayLabel,
+    next: nextLabel,
+    arrived: arrivedLabel,
+    skipped: skippedLabel,
+  })
   const words = {
     formatTime,
-    delayLabel,
-    nextLabel,
-    arrivedLabel,
-    skippedLabel,
+    delayLabel: shownWords.delay,
+    nextLabel: shownWords.next,
+    arrivedLabel: shownWords.arrived,
+    skippedLabel: shownWords.skipped,
   }
-  const passedText = passedLabel(route.passedCount, route.servedCount)
+  const passedText = shownWords.passed(route.passedCount, route.servedCount)
 
   return (
     <View style={[looks.frame, style]}>
       <Status
-        label={label}
+        label={shownWords.journey}
         passedText={passedText}
         route={route}
+        spokenStatus={shownWords.spokenStatus}
         words={words}
       />
 
@@ -99,9 +107,16 @@ interface StatusProps {
   passedText: string
   route: JourneyRoute
   words: JourneyWords
+  spokenStatus: JourneyLineWords['spokenStatus']
 }
 
-function Status({ label, passedText, route, words }: StatusProps) {
+function Status({
+  label,
+  passedText,
+  route,
+  words,
+  spokenStatus,
+}: StatusProps) {
   const looks = useLooks(describeLooks)
   const { upcoming } = route
 
@@ -118,7 +133,13 @@ function Status({ label, passedText, route, words }: StatusProps) {
     heading = words.arrivedLabel
   }
 
-  const sentence = `${passedText}, ${heading.toLowerCase()} ${upcoming.title}, ${time}, ${delay}`
+  const sentence = spokenStatus({
+    passed: passedText,
+    heading,
+    stop: upcoming.title,
+    time,
+    delay,
+  })
   const spokenValue = {
     min: 0,
     max: route.servedCount,
@@ -162,7 +183,7 @@ function Status({ label, passedText, route, words }: StatusProps) {
 
 // Starts at its first value, so a page built on a server matches the screen.
 function useGlide(target: number, stopsKey: string) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [glide] = useState(function createGlide() {
     return new Animated.Value(target)
   })
@@ -179,7 +200,7 @@ function useGlide(target: number, stopsKey: string) {
 
       const movement = Animated.timing(glide, {
         toValue: target,
-        duration: pickMotionMilliseconds(isMotionReduced, GLIDE_MILLISECONDS),
+        duration: GLIDE_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: false,
       })
@@ -190,7 +211,7 @@ function useGlide(target: number, stopsKey: string) {
         movement.stop()
       }
     },
-    [glide, target, stopsKey, isMotionReduced],
+    [glide, target, stopsKey, timeScale],
   )
 
   return glide

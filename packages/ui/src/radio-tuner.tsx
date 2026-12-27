@@ -10,11 +10,9 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import {
   findNearestStation,
@@ -33,11 +31,25 @@ import {
   TunerLamp,
   TunerStrip,
 } from './radio-tuner-window'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type RadioTunerOption = TunerStation
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  betweenStations: 'Between stations',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    radioTuner: typeof englishWords
+  }
+}
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -99,7 +111,7 @@ interface StripRun {
   strip: Animated.Value
   target: number
   step: number
-  isMotionReduced: boolean
+  timeScale: number
   whenThere?: () => void
 }
 
@@ -122,6 +134,7 @@ function StationTuner({
   onValueChange,
   ...tunerProps
 }: StationTunerProps) {
+  const vibrate = useVibration()
   const [storedId, setStoredId] = useState(defaultValue)
   const heldId = value ?? storedId
 
@@ -142,6 +155,7 @@ function StationTuner({
       return
     }
 
+    vibrate('tick')
     setStoredId(station.id)
     onValueChange?.(station.id)
   }
@@ -165,6 +179,7 @@ function NumberTuner({
   ...tunerProps
 }: NumberTunerProps) {
   const { min = 0, max = 100, step = 1 } = tunerProps
+  const vibrate = useVibration()
   const [storedValue, setStoredValue] = useState(defaultValue ?? min)
   const askedValue = value ?? storedValue
   const heldValue = settleOnStep(askedValue, { min, max, step })
@@ -190,6 +205,7 @@ function NumberTuner({
       return
     }
 
+    vibrate('tick')
     setStoredValue(position)
     onValueChange?.(position)
   }
@@ -217,13 +233,17 @@ function Tuner({
   majorEvery = 10,
   unitLabel = '',
   formatMark = String,
-  betweenLabel = 'Between stations',
+  betweenLabel,
   disabled = false,
   style,
 }: TunerProps) {
+  const words = useWords('radioTuner', englishWords, {
+    betweenStations: betweenLabel,
+  })
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const scale = { min, max, step }
 
   const [position, setPosition] = useState(heldPosition ?? (min + max) / 2)
@@ -306,9 +326,9 @@ function Tuner({
 
       lastTold.current = heldPosition
 
-      runStrip({ strip, target: heldPosition, step, isMotionReduced })
+      runStrip({ strip, target: heldPosition, step, timeScale })
     },
-    [strip, heldPosition, step, motion, isMotionReduced],
+    [strip, heldPosition, step, motion, timeScale],
   )
 
   function readTunedPosition(): number | null {
@@ -349,7 +369,7 @@ function Tuner({
 
   function runTo(target: number) {
     setMotion('running')
-    runStrip({ strip, target, step, isMotionReduced, whenThere: arrive })
+    runStrip({ strip, target, step, timeScale, whenThere: arrive })
   }
 
   // How far a move of the finger or a press beside the needle goes up the scale.
@@ -545,7 +565,7 @@ function Tuner({
 
   function describeTuned() {
     if (tunedPosition == null) {
-      return betweenLabel
+      return words.betweenStations
     }
 
     const mark = `${formatMark(tunedPosition)} ${unitLabel}`.trim()
@@ -698,20 +718,14 @@ const RESTED_MILLISECONDS = 80
 const LONGEST_RUN = 1100
 
 // The farther it runs, the longer it takes.
-function runStrip({
-  strip,
-  target,
-  step,
-  isMotionReduced,
-  whenThere,
-}: StripRun) {
+function runStrip({ strip, target, step, timeScale, whenThere }: StripRun) {
   strip.stopAnimation(function runFrom(stoppedAt) {
     const farPixels = (Math.abs(target - stoppedAt) / step) * LINE_GAP
     const milliseconds = Math.min(360 + farPixels, LONGEST_RUN)
 
     const running = Animated.timing(strip, {
       toValue: target,
-      duration: pickMotionMilliseconds(isMotionReduced, milliseconds),
+      duration: milliseconds * timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     })

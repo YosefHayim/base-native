@@ -2,11 +2,9 @@ import { type Ref, useState } from 'react'
 import {
   Pressable,
   StyleSheet,
-  TextInput,
   type TextInputInstance,
   View,
 } from 'react-native'
-
 import { Icon } from './icon'
 import {
   keepInRange,
@@ -14,6 +12,7 @@ import {
   readTypedNumber,
   type TextQuestion,
 } from './questions-screen-rules'
+import { TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

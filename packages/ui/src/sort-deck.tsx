@@ -5,12 +5,11 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import type { Direction } from './direction'
+import type { SharedWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { isFlippedByPhone, SortDeckCard } from './sort-deck-card'
 import {
@@ -20,10 +19,32 @@ import {
   type SortDeckSide,
   type SortDeckSides,
 } from './sort-deck-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { SortDeckDecision, SortDeckSide, SortDeckSides }
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    sortDeck: SortDeckWords
+  }
+}
+
+interface SortDeckWords extends Pick<SharedWords, 'undo'> {
+  cardsLeft: (count: number) => string
+  cardsToSort: string
+}
+
+const englishWords = {
+  cardsLeft(count: number) {
+    return `${count} left`
+  },
+  // Only heard, with a screen reader.
+  cardsToSort: 'Cards to sort',
+}
 
 export interface SortDeckItem {
   id: string
@@ -60,14 +81,20 @@ export function SortDeck({
   onUndo,
   empty,
   cardHeight = 220,
-  label = 'Cards to sort',
-  undoLabel = 'Undo',
-  countLabel = writeCount,
-  numberEffect = 'none',
+  label,
+  undoLabel,
+  countLabel,
+  numberEffect,
   disabled = false,
   style,
 }: SortDeckProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
+  const words = useWords('sortDeck', englishWords, {
+    cardsToSort: label,
+    undo: undoLabel,
+    cardsLeft: countLabel,
+  })
 
   const [storedDecisions, setStoredDecisions] = useState(defaultValue)
   const [flights, setFlights] = useState<SortDeckDecision[]>([])
@@ -80,7 +107,7 @@ export function SortDeck({
   const lastDecision = findLastUndoable(items, decisions)
   const canUndo = lastDecision != null && disabled == false
   const canDecide = topItem != null && disabled == false
-  const count = countLabel(waitingItems.length)
+  const count = words.cardsLeft(waitingItems.length)
 
   // A busy phone can hand over two throws before the first one is drawn. The
   // second would decide the same card again, so it waits for the new picture.
@@ -101,6 +128,7 @@ export function SortDeck({
     }
 
     hasActed.current = true
+    vibrate('tick')
 
     const decision = { id: topItem.id, side }
 
@@ -187,10 +215,10 @@ export function SortDeck({
     return isNearTop || isLeaving
   })
 
-  let stageLabel = `${label}, ${count}`
+  let stageLabel = `${words.cardsToSort}, ${count}`
 
   if (topItem != null) {
-    stageLabel = `${label}. ${topItem.label}`
+    stageLabel = `${words.cardsToSort}. ${topItem.label}`
   }
 
   const stageSize = { height: cardHeight }
@@ -205,7 +233,7 @@ export function SortDeck({
   return (
     <View onKeyDown={handleKeyDown} style={[looks.outside, style]}>
       <View
-        accessibilityActions={listActions(sides, undoLabel)}
+        accessibilityActions={listActions(sides, words.undo)}
         accessibilityLabel={stageLabel}
         accessible={true}
         aria-live="polite"
@@ -282,7 +310,7 @@ export function SortDeck({
           onPress={undo}
           style={[looks.undo, canUndo == false && looks.faded]}
         >
-          <Text style={looks.undoText}>{`↺ ${undoLabel}`}</Text>
+          <Text style={looks.undoText}>{`↺ ${words.undo}`}</Text>
         </Pressable>
       </View>
 
@@ -331,10 +359,6 @@ export function SortDeck({
       </View>
     </View>
   )
-}
-
-function writeCount(count: number) {
-  return `${count} left`
 }
 
 function writeButtonText(side: SortDeckSide, word: string) {

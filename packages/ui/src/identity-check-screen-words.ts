@@ -1,8 +1,15 @@
 import type { PieceShape } from './identity-check-rules'
+import type { SharedWords } from './language'
 
-export interface IdentityCheckWords {
-  back: string
-  close: string
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    identityCheckScreen: IdentityCheckWords
+  }
+}
+
+export interface IdentityCheckWords
+  extends Pick<SharedWords, 'back' | 'close'> {
   // Why it is asked, and what happens to the pictures. The answers to these
   // three questions come from the app.
   title: string
@@ -41,13 +48,13 @@ export interface IdentityCheckWords {
   face: string
   ready: string
   readyLine: string
-  send: (pictureCount: number) => string
+  sendPictures: (pictureCount: number) => string
   sending: string
   sendingLine: string
   sendingFailed: string
   waiting: string
   accepted: string
-  done: string
+  goOn: string
   rejected: (pictureCount: number) => string
   takeAllAgain: string
   otherDocument: string
@@ -56,9 +63,7 @@ export interface IdentityCheckWords {
   help: string
 }
 
-export const DEFAULT_WORDS: IdentityCheckWords = {
-  back: 'Back',
-  close: 'Close',
+export const englishIdentityCheckWords = {
   title: 'Check that it’s you',
   purpose: 'What your pictures are for',
   seenBy: 'Who sees them',
@@ -92,7 +97,7 @@ export const DEFAULT_WORDS: IdentityCheckWords = {
   face: 'Your face',
   ready: 'Ready to send',
   readyLine: 'Look once more. Press a picture to take it again.',
-  send: function writeSend(pictureCount) {
+  sendPictures: function writeSend(pictureCount: number) {
     if (pictureCount == 1) {
       return 'Send 1 picture'
     }
@@ -105,8 +110,8 @@ export const DEFAULT_WORDS: IdentityCheckWords = {
     'That didn’t go through. Check your connection and try again, your pictures are still here.',
   waiting: 'Your pictures are being checked',
   accepted: 'It’s you',
-  done: 'Continue',
-  rejected: function writeRejected(pictureCount) {
+  goOn: 'Continue',
+  rejected: function writeRejected(pictureCount: number) {
     if (pictureCount == 1) {
       return 'One picture is needed again'
     }

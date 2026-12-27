@@ -51,7 +51,7 @@
     {
       "name": "locale",
       "kind": "string",
-      "notes": "How amounts are written, such as de-DE. The phone's own by default."
+      "notes": "How amounts are written, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "status",
@@ -197,7 +197,7 @@
     "failedTitle": "Default Your order didn't load.",
     "failedLine": "Default Check your connection and try again.",
     "failed": "When your app throws.",
-    "retry": "Default Try again."
+    "tryAgain": "Default Try again."
   },
   "paymentTable": {
     "title": "Every payment state",

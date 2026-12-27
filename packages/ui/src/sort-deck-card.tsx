@@ -6,11 +6,9 @@ import {
   I18nManager,
   Platform,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import type { Direction } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -18,9 +16,10 @@ import {
   type SortDeckSide,
   type SortDeckSides,
 } from './sort-deck-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface SortDeckCardProps {
   content: ReactNode
@@ -51,7 +50,7 @@ export function SortDeckCard({
   onGone,
 }: SortDeckCardProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isTop = depth == 0 && leavingSide == null
   const restingGrab = { x: 0, y: -height / 3 }
 
@@ -83,7 +82,7 @@ export function SortDeckCard({
     function moveToItsPlace() {
       const movement = Animated.timing(position, {
         toValue: readPlace(leavingSide, { width, height }),
-        duration: pickMotionMilliseconds(isMotionReduced, FLIGHT_MILLISECONDS),
+        duration: FLIGHT_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -95,30 +94,21 @@ export function SortDeckCard({
       })
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [
-      leavingSide,
-      releases,
-      seenAs,
-      depth,
-      width,
-      height,
-      isMotionReduced,
-      position,
-    ],
+    [leavingSide, releases, seenAs, depth, width, height, position, timeScale],
   )
 
   useEffect(
     function riseToDepth() {
       const rising = Animated.timing(sunk, {
         toValue: depth,
-        duration: pickMotionMilliseconds(isMotionReduced, RISE_MILLISECONDS),
+        duration: RISE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       rising.start()
     },
-    [depth, isMotionReduced, sunk],
+    [depth, sunk, timeScale],
   )
 
   function takeHold(event: GestureResponderEvent) {

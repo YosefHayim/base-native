@@ -4,16 +4,42 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark, ChevronRightMark, EllipsisMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
+
+interface PaginationWords {
+  previous: string
+  next: string
+  pagination: string
+  goToPreviousPage: string
+  goToNextPage: string
+  morePages: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    pagination: PaginationWords
+  }
+}
+
+const englishWords = {
+  previous: 'Previous',
+  next: 'Next',
+  // Only heard, with a screen reader.
+  pagination: 'pagination',
+  goToPreviousPage: 'Go to previous page',
+  goToNextPage: 'Go to next page',
+  morePages: 'More pages',
+}
 
 type PaginationLinkSize = 'icon' | 'md'
 type PaginationAlign = 'start' | 'center' | 'end'
@@ -304,17 +330,14 @@ function PaginationControl({
   )
 }
 
-export function Pagination({
-  children,
-  style,
-  entrance = 'rise',
-}: PaginationProps) {
+export function Pagination({ children, style, entrance }: PaginationProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('pagination', englishWords)
 
   return (
     <Entrance preset={entrance} style={[looks.pagination, style]}>
       <View
-        accessibilityLabel="pagination"
+        accessibilityLabel={words.pagination}
         role="navigation"
         style={[looks.pagination, style]}
       >
@@ -370,17 +393,20 @@ export function PaginationPrevious({
 }: PaginationLinkProps) {
   const isSelected = isActive == true
   const stepSize = useStepSize(children, size)
+  const words = useWords('pagination', englishWords)
 
   return (
     <PaginationControl
-      accessibilityLabel="Go to previous page"
+      accessibilityLabel={words.goToPreviousPage}
       isSelected={isSelected}
       onPress={onPress}
       size={stepSize}
       style={style}
     >
       <ChevronLeftMark />
-      <PaginationStepFace fallback="Previous">{children}</PaginationStepFace>
+      <PaginationStepFace fallback={words.previous}>
+        {children}
+      </PaginationStepFace>
     </PaginationControl>
   )
 }
@@ -394,16 +420,17 @@ export function PaginationNext({
 }: PaginationLinkProps) {
   const isSelected = isActive == true
   const stepSize = useStepSize(children, size)
+  const words = useWords('pagination', englishWords)
 
   return (
     <PaginationControl
-      accessibilityLabel="Go to next page"
+      accessibilityLabel={words.goToNextPage}
       isSelected={isSelected}
       onPress={onPress}
       size={stepSize}
       style={style}
     >
-      <PaginationStepFace fallback="Next">{children}</PaginationStepFace>
+      <PaginationStepFace fallback={words.next}>{children}</PaginationStepFace>
       <ChevronRightMark />
     </PaginationControl>
   )
@@ -411,10 +438,11 @@ export function PaginationNext({
 
 export function PaginationEllipsis({ style }: PaginationEllipsisProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('pagination', englishWords)
 
   return (
     <View
-      accessibilityLabel="More pages"
+      accessibilityLabel={words.morePages}
       accessible={true}
       style={[looks.ellipsis, style]}
     >

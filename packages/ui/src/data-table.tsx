@@ -1,12 +1,5 @@
 import type { ReactNode } from 'react'
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
-
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { DataTableGrid } from './data-table-grid'
 import {
   type DataTableRow,
@@ -22,6 +15,7 @@ import {
   writeCount,
 } from './data-table-toolbar'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -63,7 +57,7 @@ interface DataTableFooterProps {
 export function DataTable<Row extends DataTableRow>({
   children,
   style,
-  entrance = 'rise',
+  entrance,
   ...settings
 }: DataTableProps<Row>) {
   const looks = useLooks(describeLooks)

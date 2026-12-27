@@ -3,7 +3,30 @@ export type UnreadMark = 'count' | 'dot' | 'plain'
 // Gets the exact number, or null when there is only a dot.
 export type DescribeUnread = (count: number | null) => string
 
-interface UnreadWords {
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    unreadCount: UnreadCountWords
+  }
+}
+
+// After the name of the button or the tab, such as "Alerts, 3 unread".
+interface UnreadCountWords {
+  unread: DescribeUnread
+}
+
+export const englishUnreadCountWords = {
+  // Only heard, with a screen reader.
+  unread(count: number | null) {
+    if (count == null) {
+      return 'new'
+    }
+
+    return `${count} unread`
+  },
+}
+
+interface UnreadLabel {
   label: string
   count: number | null
   hasDot: boolean
@@ -35,14 +58,6 @@ export function writeUnreadCount(count: number): string {
   return String(count)
 }
 
-export function describeUnreadInEnglish(count: number | null): string {
-  if (count == null) {
-    return 'new'
-  }
-
-  return `${count} unread`
-}
-
 // What a screen reader says for the control that carries the mark. Without a
 // mark it is undefined, and the control keeps its own words.
 export function readUnreadLabel({
@@ -50,7 +65,7 @@ export function readUnreadLabel({
   count,
   hasDot,
   describeUnread,
-}: UnreadWords): string | undefined {
+}: UnreadLabel): string | undefined {
   const mark = pickUnreadMark(count, hasDot)
 
   if (mark == 'plain') {

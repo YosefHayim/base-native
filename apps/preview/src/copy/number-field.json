@@ -93,7 +93,7 @@
     {
       "name": "locale",
       "kind": "string",
-      "notes": "Whose signs to use, such as de-DE. The device decides by default."
+      "notes": "Whose signs to use, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "placeholder",
@@ -143,7 +143,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default rise."
+      "notes": "How it appears. Default: the theme, or else rise."
     }
   ]
 }

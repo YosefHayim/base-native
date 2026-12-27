@@ -38,7 +38,7 @@
     {
       "name": "preset",
       "kind": "rise | drop | float | bounce",
-      "notes": "Default rise. Up or down into place. float takes its time, bounce lands like a ball."
+      "notes": "Default: the theme, or else rise. Up or down into place. float takes its time, bounce lands like a ball."
     },
     {
       "name": "preset",

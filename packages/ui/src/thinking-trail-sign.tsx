@@ -7,7 +7,7 @@ import type { MoveStop } from './endless-move-stops'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type ThinkingStepKind = 'think' | 'search' | 'read' | 'write' | 'run'
 export type ThinkingStepState = 'waiting' | 'running' | 'done' | 'failed'
@@ -120,7 +120,7 @@ export function useMovingNumber({
   delay = 0,
   useNativeDriver,
 }: MovingNumber) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [movingNumber] = useState(function createMovingNumber() {
     return new Animated.Value(start)
   })
@@ -129,8 +129,8 @@ export function useMovingNumber({
     function moveToTarget() {
       const move = Animated.timing(movingNumber, {
         toValue: target,
-        duration: pickMotionMilliseconds(isMotionReduced, milliseconds),
-        delay: pickMotionMilliseconds(isMotionReduced, delay),
+        duration: milliseconds * timeScale,
+        delay: delay * timeScale,
         easing: Easing.bezier(0.22, 1, 0.36, 1),
         useNativeDriver,
       })
@@ -141,14 +141,7 @@ export function useMovingNumber({
         move.stop()
       }
     },
-    [
-      delay,
-      isMotionReduced,
-      milliseconds,
-      movingNumber,
-      target,
-      useNativeDriver,
-    ],
+    [delay, milliseconds, movingNumber, target, useNativeDriver, timeScale],
   )
 
   return movingNumber

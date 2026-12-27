@@ -5,19 +5,18 @@ import {
   type LayoutChangeEvent,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { Avatar } from './avatar'
 import { useIsRightToLeft } from './chart-axis'
 import { CheckMark } from './check-mark'
 import { MovingNumber } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import type { PollCount, PollOption } from './poll-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface PollAnswerProps {
   option: PollOption
@@ -233,7 +232,7 @@ function AnswerWords({
         )}
 
         <MovingNumber
-          effect="count"
+          usualEffect="count"
           frameStyle={looks.percentPlace}
           style={[looks.percent, { color: ink }]}
         >
@@ -269,7 +268,7 @@ const COLOR_MILLISECONDS = 90
 const MOST_FACES = 3
 
 function useMovingAmount(amount: number, milliseconds: number): Animated.Value {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [moving] = useState(function createMoving() {
     return new Animated.Value(amount)
   })
@@ -278,7 +277,7 @@ function useMovingAmount(amount: number, milliseconds: number): Animated.Value {
     function moveToAmount() {
       const move = Animated.timing(moving, {
         toValue: amount,
-        duration: pickMotionMilliseconds(isMotionReduced, milliseconds),
+        duration: milliseconds * timeScale,
         easing: Easing.bezier(0.22, 1, 0.36, 1),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -289,7 +288,7 @@ function useMovingAmount(amount: number, milliseconds: number): Animated.Value {
         move.stop()
       }
     },
-    [amount, isMotionReduced, milliseconds, moving],
+    [amount, milliseconds, moving, timeScale],
   )
 
   return moving

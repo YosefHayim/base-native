@@ -10,7 +10,7 @@ import {
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 // A second try goes round once. A thumb rocks like a hand that means it.
 export type ActionMove = 'none' | 'turn' | 'rock'
@@ -37,6 +37,7 @@ export function ActionButton({
 }: ActionButtonProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [pressCount, setPressCount] = useState(0)
   const [progress] = useState(function createProgress() {
     return new Animated.Value(0)
@@ -52,7 +53,7 @@ export function ActionButton({
 
       const answer = Animated.timing(progress, {
         toValue: 1,
-        duration: MOVE_MILLISECONDS,
+        duration: MOVE_MILLISECONDS * timeScale,
         easing: Easing.bezier(0.3, 0, 0.1, 1),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -64,7 +65,7 @@ export function ActionButton({
         progress.setValue(0)
       }
     },
-    [pressCount, isMotionReduced, move, progress],
+    [pressCount, isMotionReduced, move, progress, timeScale],
   )
 
   function handlePress() {

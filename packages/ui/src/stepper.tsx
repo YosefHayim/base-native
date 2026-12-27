@@ -6,24 +6,45 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
-import { MovingNumber, type NumberEffect } from './moving-number'
+import {
+  MovingNumber,
+  type NumberEffect,
+  useNumberEffect,
+} from './moving-number'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useFadeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    stepper: StepperWords
+  }
+}
+
+interface StepperWords {
+  decrease: string
+  increase: string
+  amount: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  decrease: 'Decrease',
+  increase: 'Increase',
+  amount: 'Amount',
+}
 
 const LEAST_AMOUNT = 0
 const MOST_AMOUNT = 10
 const AMOUNT_STEP = 1
 const DEFAULT_AMOUNT = 1
-const DECREASE_LABEL = 'Decrease'
-const INCREASE_LABEL = 'Increase'
-const AMOUNT_LABEL = 'Amount'
 const MINUS_MARK = '−'
 const PLUS_MARK = '+'
 const AMOUNT_FIELD_MIN_WIDTH = 48
@@ -61,11 +82,13 @@ export function Stepper({
   step = AMOUNT_STEP,
   disabled: isDisabled = false,
   onValueChange,
-  numberEffect = 'none',
+  numberEffect: ownNumberEffect,
   style,
-  entrance = 'rise',
+  entrance,
 }: StepperProps) {
   const looks = useLooks(describeLooks)
+  const numberEffect = useNumberEffect(ownNumberEffect)
+  const words = useWords('stepper', englishWords)
 
   function createHeldAmount() {
     const isDefaultMissing = defaultValue == null
@@ -85,6 +108,7 @@ export function Stepper({
   const [typedAmount, setTypedAmount] = useState<string | null>(null)
   const [isAmountFocused, setIsAmountFocused] = useState(false)
   const [amountOpacity] = useState(createAmountOpacity)
+  const fadeScale = useFadeScale()
 
   function readDraftAmount(): number | null {
     const isEditing = typedAmount != null
@@ -197,12 +221,12 @@ export function Stepper({
     const isNativeDriver = canUseNativeDriver()
     const dip = Animated.timing(amountOpacity, {
       toValue: AMOUNT_DIP_OPACITY,
-      duration: AMOUNT_DIP_MILLISECONDS,
+      duration: AMOUNT_DIP_MILLISECONDS * fadeScale,
       useNativeDriver: isNativeDriver,
     })
     const rise = Animated.timing(amountOpacity, {
       toValue: 1,
-      duration: AMOUNT_RISE_MILLISECONDS,
+      duration: AMOUNT_RISE_MILLISECONDS * fadeScale,
       useNativeDriver: isNativeDriver,
     })
     const motion = Animated.sequence([dip, rise])
@@ -390,7 +414,7 @@ export function Stepper({
     <Entrance preset={entrance} style={style}>
       <View style={frameLook}>
         <Pressable
-          accessibilityLabel={DECREASE_LABEL}
+          accessibilityLabel={words.decrease}
           accessibilityRole="button"
           accessibilityState={{ disabled: isDecreaseBlocked }}
           disabled={isDecreaseBlocked}
@@ -402,7 +426,7 @@ export function Stepper({
 
         <Animated.View style={amountMotion}>
           <TextInput
-            accessibilityLabel={AMOUNT_LABEL}
+            accessibilityLabel={words.amount}
             accessibilityState={{ disabled: isDisabled }}
             editable={isAmountEditable}
             keyboardType={amountKeyboard}
@@ -425,7 +449,7 @@ export function Stepper({
         </Animated.View>
 
         <Pressable
-          accessibilityLabel={INCREASE_LABEL}
+          accessibilityLabel={words.increase}
           accessibilityRole="button"
           accessibilityState={{ disabled: isIncreaseBlocked }}
           disabled={isIncreaseBlocked}

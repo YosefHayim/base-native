@@ -2,12 +2,11 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputKeyPressEvent,
   type TextStyle,
   View,
 } from 'react-native'
+import { Text, TextInput } from './text'
 
 import type { EditorWriting } from './text-editors-changes'
 import type { EditorButtonName } from './text-editors-icon'

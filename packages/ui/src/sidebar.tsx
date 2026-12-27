@@ -11,22 +11,38 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextStyle,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SharedWords } from './language'
 import { MenuMark } from './marks'
 import { pickBarsLook, useModalRoom } from './modal-room'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
+import { useWords } from './use-words'
 import { WindowTop } from './window-top'
+
+interface SidebarWords extends Pick<SharedWords, 'close'> {
+  toggleSidebar: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    sidebar: SidebarWords
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  toggleSidebar: 'Toggle sidebar',
+}
 
 type SidebarOpenness = 'expanded' | 'collapsed'
 
@@ -356,6 +372,7 @@ export function SidebarProvider({
 
 function SidebarPhone({ children, side, variant, style }: SidebarPhoneProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('sidebar', englishWords)
   const sidebar = useSidebar()
   const sideLook = pickPhoneSideLook(side, looks)
   const variantLook = pickSidebarVariantLook(variant, looks)
@@ -379,7 +396,7 @@ function SidebarPhone({ children, side, variant, style }: SidebarPhoneProps) {
     >
       <View style={[looks.phoneFrame, { bottom: room.keyboard }]}>
         <Pressable
-          accessibilityLabel="Close"
+          accessibilityLabel={words.close}
           accessibilityRole="button"
           onPress={handleClosePress}
           style={looks.scrim}
@@ -514,7 +531,7 @@ export function Sidebar({
   selectedRailName = null,
   onRailPress,
   style,
-  entrance = 'rise',
+  entrance,
 }: SidebarProps): ReactElement {
   const looks = useLooks(describeLooks)
   const columnChildren = children ?? null
@@ -572,6 +589,7 @@ export function Sidebar({
 }
 
 export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
+  const words = useWords('sidebar', englishWords)
   const looks = useLooks(describeLooks)
   const sidebar = useSidebar()
 
@@ -581,7 +599,7 @@ export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
 
   return (
     <Pressable
-      accessibilityLabel={TOGGLE_SIDEBAR_LABEL}
+      accessibilityLabel={words.toggleSidebar}
       accessibilityRole="button"
       onPress={handleTriggerPress}
       style={[looks.trigger, style]}
@@ -593,6 +611,7 @@ export function SidebarTrigger({ children, style }: SidebarTriggerProps) {
 }
 
 export function SidebarRail({ style }: SidebarRailProps) {
+  const words = useWords('sidebar', englishWords)
   const looks = useLooks(describeLooks)
   const sidebar = useSidebar()
 
@@ -602,7 +621,7 @@ export function SidebarRail({ style }: SidebarRailProps) {
 
   return (
     <Pressable
-      accessibilityLabel={TOGGLE_SIDEBAR_LABEL}
+      accessibilityLabel={words.toggleSidebar}
       accessibilityRole="button"
       onPress={handleRailPress}
       style={[looks.rail, style]}
@@ -1416,7 +1435,6 @@ export function useSidebar(): SidebarShared {
 
   return sidebar
 }
-const TOGGLE_SIDEBAR_LABEL = 'Toggle sidebar'
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedSidebar = createContext<SidebarShared | null>(null)

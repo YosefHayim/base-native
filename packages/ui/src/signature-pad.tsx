@@ -4,16 +4,17 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SharedWords } from './language'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, where it stops the page from scrolling under the finger.
@@ -29,6 +30,28 @@ export interface SignaturePoint {
 }
 
 export type SignatureStroke = readonly SignaturePoint[]
+
+interface SignaturePadWords extends Pick<SharedWords, 'undo'> {
+  signHere: string
+  clear: string
+  signed: string
+  notSigned: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    signaturePad: SignaturePadWords
+  }
+}
+
+const englishWords = {
+  signHere: 'Sign here',
+  clear: 'Clear',
+  // Only heard, with a screen reader.
+  signed: 'signed',
+  notSigned: 'not signed',
+}
 
 interface SignaturePadProps {
   label: string
@@ -66,15 +89,22 @@ export function SignaturePad({
   onStrokeEnd,
   disabled = false,
   invalid = false,
-  placeholder = 'Sign here',
-  undoLabel = 'Undo',
-  clearLabel = 'Clear',
-  signedLabel = 'signed',
-  unsignedLabel = 'not signed',
+  placeholder,
+  undoLabel,
+  clearLabel,
+  signedLabel,
+  unsignedLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: SignaturePadProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('signaturePad', englishWords, {
+    signHere: placeholder,
+    undo: undoLabel,
+    clear: clearLabel,
+    signed: signedLabel,
+    notSigned: unsignedLabel,
+  })
   const [heldStrokes, setHeldStrokes] = useState(defaultValue)
   const [strokeInHand, setStrokeInHand] = useState<SignatureStroke>([])
   // The finger moves faster than the screen is drawn again, so every point goes
@@ -155,10 +185,10 @@ export function SignaturePad({
 
   function pickStateWord() {
     if (isEmpty) {
-      return unsignedLabel
+      return words.notSigned
     }
 
-    return signedLabel
+    return words.signed
   }
 
   // Everything on the pad ignores touches, so a point is always measured from
@@ -187,7 +217,7 @@ export function SignaturePad({
           <SigningMark />
 
           <View style={looks.line}>
-            {isEmpty && <Text style={looks.placeholder}>{placeholder}</Text>}
+            {isEmpty && <Text style={looks.placeholder}>{words.signHere}</Text>}
           </View>
         </View>
 
@@ -201,7 +231,7 @@ export function SignaturePad({
         <Button
           entrance="none"
           disabled={isErasingBlocked}
-          label={undoLabel}
+          label={words.undo}
           onPress={undoStroke}
           size="sm"
           variant="ghost"
@@ -209,7 +239,7 @@ export function SignaturePad({
         <Button
           entrance="none"
           disabled={isErasingBlocked}
-          label={clearLabel}
+          label={words.clear}
           onPress={clearStrokes}
           size="sm"
           variant="ghost"

@@ -4,11 +4,9 @@ import {
   type LayoutChangeEvent,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Avatar } from './avatar'
 import { useIsRightToLeft } from './chart-axis'
 import { createGlide } from './leaderboard-row'
@@ -19,9 +17,10 @@ import {
 } from './leaderboard-rules'
 import { MovingNumber } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface LeaderboardPodiumProps {
   players: readonly RankedPlayer[]
@@ -141,7 +140,7 @@ function PodiumPerson({
         <Text numberOfLines={1} style={looks.name}>
           {nameText}
         </Text>
-        <MovingNumber effect="roll" style={looks.points}>
+        <MovingNumber usualEffect="roll" style={looks.points}>
           {pointsText}
         </MovingNumber>
       </Animated.View>
@@ -190,6 +189,7 @@ function PodiumPerson({
 // person stood before and shrinks that distance to nothing.
 function usePodiumStand({ index, placeWidth, arrives }: PodiumPlace) {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isRightToLeft = useIsRightToLeft()
   const lastIndex = useRef(index)
   const [stand] = useState(function createStand() {
@@ -213,12 +213,12 @@ function usePodiumStand({ index, placeWidth, arrives }: PodiumPlace) {
       const climb = Animated.parallel([
         createGlide({ place: stand.up, to: 0, isMotionReduced }),
         createGlide({ place: stand.shown, to: 1, isMotionReduced }),
-        createWordsReturn(stand.words, isMotionReduced),
+        createWordsReturn(stand.words, timeScale),
       ])
 
       climb.start()
     },
-    [arrives, isMotionReduced, stand],
+    [arrives, isMotionReduced, stand, timeScale],
   )
 
   useLayoutEffect(
@@ -248,24 +248,24 @@ function usePodiumStand({ index, placeWidth, arrives }: PodiumPlace) {
           to: readFaceSize(index),
           isMotionReduced,
         }),
-        createWordsReturn(stand.words, isMotionReduced),
+        createWordsReturn(stand.words, timeScale),
       ])
 
       stand.words.setValue(0)
       move.start()
     },
-    [index, isMotionReduced, isRightToLeft, placeWidth, stand],
+    [index, isMotionReduced, isRightToLeft, placeWidth, stand, timeScale],
   )
 
   return stand
 }
 
 // Two names that pass each other can't be read, so only the faces travel.
-function createWordsReturn(words: Animated.Value, isMotionReduced: boolean) {
+function createWordsReturn(words: Animated.Value, timeScale: number) {
   return Animated.timing(words, {
     toValue: 1,
-    delay: pickMotionMilliseconds(isMotionReduced, 260),
-    duration: pickMotionMilliseconds(isMotionReduced, 240),
+    delay: 260 * timeScale,
+    duration: 240 * timeScale,
     useNativeDriver: canUseNativeDriver(),
   })
 }

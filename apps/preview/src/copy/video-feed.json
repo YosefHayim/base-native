@@ -113,7 +113,7 @@
     {
       "name": "locale",
       "kind": "string",
-      "notes": "Language of the counts, such as 1,284 or 12.4K. The device's by default."
+      "notes": "Language of the counts, such as 1,284 or 12.4K. The app's language by default, or else the device's."
     },
     {
       "name": "playLabel",
@@ -148,7 +148,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default rise."
+      "notes": "How it appears. Default: the theme, or else rise."
     }
   ]
 }

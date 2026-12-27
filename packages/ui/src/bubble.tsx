@@ -2,13 +2,12 @@ import { createContext, type ReactNode, useContext } from 'react'
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -66,7 +65,7 @@ interface BubbleProps {
   variant?: BubbleVariant
   align?: BubbleAlign
   style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
+  entrance?: EntrancePreset | undefined
 }
 
 interface BubbleContentProps {
@@ -102,7 +101,7 @@ export function Bubble({
   variant = 'primary',
   align = 'start',
   style,
-  entrance = 'rise',
+  entrance,
 }: BubbleProps) {
   const looks = useLooks(describeLooks)
   const chosenLook = pickBubbleLook(variant, looks)

@@ -4,7 +4,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextInputInstance,
   type TextInputKeyPressEvent,
   type TextStyle,
@@ -12,10 +11,10 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { isSendKey } from './chat-input'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SharedWords } from './language'
 import { ArrowUpMark } from './marks'
 import { MentionField, readTouchArea } from './mention-input-field'
 import { PeopleList } from './mention-input-people'
@@ -31,10 +30,32 @@ import {
   type MentionPerson,
   trimMessage,
 } from './mention-input-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { Mention, MentionMessage, MentionPerson }
+
+interface MentionInputWords extends Pick<SharedWords, 'send'> {
+  writeMessage: string
+  messageField: string
+  people: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    mentionInput: MentionInputWords
+  }
+}
+
+const englishWords = {
+  writeMessage: 'Write a message, @ for a person',
+  // Only heard, with a screen reader.
+  messageField: 'Message',
+  people: 'People',
+}
 
 interface MentionInputProps {
   people: readonly MentionPerson[]
@@ -62,13 +83,19 @@ export function MentionInput({
   side = 'top',
   maxLines = 6,
   disabled = false,
-  label = 'Message',
-  placeholder = 'Write a message, @ for a person',
-  peopleLabel = 'People',
-  sendLabel = 'Send',
+  label,
+  placeholder,
+  peopleLabel,
+  sendLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: MentionInputProps) {
+  const words = useWords('mentionInput', englishWords, {
+    messageField: label,
+    writeMessage: placeholder,
+    people: peopleLabel,
+    send: sendLabel,
+  })
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const listId = useId()
@@ -219,7 +246,7 @@ export function MentionInput({
 
   if (activePerson != null) {
     activeRowId = readRowId(activePerson.id)
-    spokenPerson = `${peopleLabel}: ${activePerson.name}`
+    spokenPerson = `${words.people}: ${activePerson.name}`
   }
 
   return (
@@ -237,7 +264,7 @@ export function MentionInput({
           caret={wantedCaret}
           disabled={disabled}
           fieldRef={fieldRef}
-          label={label}
+          label={words.messageField}
           maxLines={maxLines}
           message={message}
           onBlur={handleBlur}
@@ -245,12 +272,12 @@ export function MentionInput({
           onChangeText={handleType}
           onFocus={handleFocus}
           onKeyPress={handleKeyPress}
-          placeholder={placeholder}
+          placeholder={words.writeMessage}
         />
 
         {onSend != null && (
           <Pressable
-            accessibilityLabel={sendLabel}
+            accessibilityLabel={words.send}
             accessibilityRole="button"
             accessibilityState={{ disabled: canSend == false }}
             disabled={canSend == false}
@@ -269,7 +296,7 @@ export function MentionInput({
           activePlace={activePlace}
           fieldRef={fieldRef}
           frameRef={frameRef}
-          label={peopleLabel}
+          label={words.people}
           onChoose={choosePerson}
           onClose={closeList}
           people={foundPeople}

@@ -3,18 +3,17 @@ import {
   Animated,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
-
 import { canUseNativeDriver } from './native-driver'
 import {
   AREA_RADIUS,
   PERSON_DOT_RADIUS,
   placeArea,
 } from './permission-preview-area'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
@@ -267,13 +266,13 @@ export function CameraPicture({
 
 interface ContactsPictureProps {
   contacts: PreviewContact[]
-  hiddenLabel: string
+  writeHiddenContacts: (count: number) => string
   style?: StyleProp<ViewStyle>
 }
 
 export function ContactsPicture({
   contacts,
-  hiddenLabel,
+  writeHiddenContacts,
   style,
 }: ContactsPictureProps) {
   const looks = useLooks(describeLooks)
@@ -311,7 +310,7 @@ export function ContactsPicture({
       })}
 
       <Text style={looks.quietCaption}>
-        {`${hiddenContacts.length} ${hiddenLabel}`}
+        {writeHiddenContacts(hiddenContacts.length)}
       </Text>
     </View>
   )

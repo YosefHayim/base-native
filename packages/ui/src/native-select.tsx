@@ -13,16 +13,15 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark } from './marks'
 import { nameWithChoice } from './spoken-name'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -155,7 +154,7 @@ export function NativeSelect({
   invalid = false,
   children,
   style,
-  entrance = 'rise',
+  entrance,
 }: NativeSelectProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

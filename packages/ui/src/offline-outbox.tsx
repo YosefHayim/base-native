@@ -8,12 +8,11 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
+import type { SharedWords } from './language'
 import { BeadFace, OutboxLine } from './offline-outbox-line'
 import {
   type OutboxItem,
@@ -21,53 +20,72 @@ import {
   readOverview,
   readShownState,
 } from './offline-outbox-state'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { OutboxItem, OutboxState } from './offline-outbox-state'
 
-interface OutboxWords {
-  offlineLabel: string
-  sendingLabel: string
-  waitingLabel: string
-  sentLabel: string
-  failedLabel: string
-  retryLabel: string
-  removeLabel: string
-  emptyLabel: string
-  waitingCountLabel: (count: number) => string
-  failedCountLabel: (count: number) => string
-  allSentLabel: (count: number) => string
+interface OutboxWords extends Pick<SharedWords, 'tryAgain'> {
+  offline: string
+  sending: string
+  waiting: string
+  sent: string
+  notSent: string
+  nothingToSend: string
+  waitingCount: (count: number) => string
+  notSentCount: (count: number) => string
+  allSent: (count: number) => string
+  remove: string
 }
 
-interface OfflineOutboxProps extends Partial<OutboxWords> {
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    offlineOutbox: OutboxWords
+  }
+}
+
+const englishWords = {
+  offline: 'Offline',
+  sending: 'Sending',
+  waiting: 'Waiting',
+  sent: 'Sent',
+  notSent: 'Not sent',
+  nothingToSend: 'Nothing to send',
+  waitingCount: function countWaiting(count: number) {
+    return `${count} waiting`
+  },
+  notSentCount: function countFailed(count: number) {
+    return `${count} not sent`
+  },
+  allSent: function countSent(count: number) {
+    return `All ${count} sent`
+  },
+  // Only heard, with a screen reader.
+  remove: 'Remove',
+}
+
+interface OfflineOutboxProps {
+  offlineLabel?: string
+  sendingLabel?: string
+  waitingLabel?: string
+  sentLabel?: string
+  failedLabel?: string
+  retryLabel?: string
+  removeLabel?: string
+  emptyLabel?: string
+  waitingCountLabel?: (count: number) => string
+  failedCountLabel?: (count: number) => string
+  allSentLabel?: (count: number) => string
   items: OutboxItem[]
   online: boolean
   layout?: 'list' | 'bar'
   onRetry?: (id: string) => void
   onRemove?: (id: string) => void
   style?: StyleProp<ViewStyle>
-}
-
-const DEFAULT_WORDS: OutboxWords = {
-  offlineLabel: 'Offline',
-  sendingLabel: 'Sending',
-  waitingLabel: 'Waiting',
-  sentLabel: 'Sent',
-  failedLabel: 'Not sent',
-  retryLabel: 'Try again',
-  removeLabel: 'Remove',
-  emptyLabel: 'Nothing to send',
-  waitingCountLabel: function countWaiting(count) {
-    return `${count} waiting`
-  },
-  failedCountLabel: function countFailed(count) {
-    return `${count} not sent`
-  },
-  allSentLabel: function countSent(count) {
-    return `All ${count} sent`
-  },
 }
 
 export function OfflineOutbox({
@@ -77,10 +95,32 @@ export function OfflineOutbox({
   onRetry,
   onRemove,
   style,
-  ...ownWords
+  offlineLabel,
+  sendingLabel,
+  waitingLabel,
+  sentLabel,
+  failedLabel,
+  retryLabel,
+  removeLabel,
+  emptyLabel,
+  waitingCountLabel,
+  failedCountLabel,
+  allSentLabel,
 }: OfflineOutboxProps) {
   const looks = useLooks(describeLooks)
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('offlineOutbox', englishWords, {
+    offline: offlineLabel,
+    sending: sendingLabel,
+    waiting: waitingLabel,
+    sent: sentLabel,
+    notSent: failedLabel,
+    tryAgain: retryLabel,
+    remove: removeLabel,
+    nothingToSend: emptyLabel,
+    waitingCount: waitingCountLabel,
+    notSentCount: failedCountLabel,
+    allSent: allSentLabel,
+  })
   const overview = readOverview(items, online)
   const headline = pickHeadline(overview, words)
   const detail = pickDetail(overview, words)
@@ -133,7 +173,7 @@ export function OfflineOutbox({
         {headlineText}
         {onRetry != null && retryableItems.length > 0 && (
           <Action
-            label={words.retryLabel}
+            label={words.tryAgain}
             onPress={function retryAllFailed() {
               retry(retryableItems)
             }}
@@ -153,10 +193,10 @@ export function OfflineOutbox({
           {items.map(function drawRow(item) {
             const state = readShownState(item, online)
             const stateWords = {
-              waiting: words.waitingLabel,
-              sending: words.sendingLabel,
-              sent: words.sentLabel,
-              failed: words.failedLabel,
+              waiting: words.waiting,
+              sending: words.sending,
+              sent: words.sent,
+              failed: words.notSent,
             }
             const canRemove = state == 'waiting' || state == 'failed'
 
@@ -182,8 +222,8 @@ export function OfflineOutbox({
 
                     {onRetry != null && retryableItems.includes(item) && (
                       <Action
-                        label={words.retryLabel}
-                        spokenLabel={`${words.retryLabel}, ${item.title}`}
+                        label={words.tryAgain}
+                        spokenLabel={`${words.tryAgain}, ${item.title}`}
                         onPress={function retryOne() {
                           retry([item])
                         }}
@@ -204,7 +244,7 @@ export function OfflineOutbox({
                   <View style={looks.removeSlot}>
                     {canRemove && (
                       <RemoveCross
-                        spokenLabel={`${words.removeLabel}, ${item.title}`}
+                        spokenLabel={`${words.remove}, ${item.title}`}
                         onPress={function removeOne() {
                           onRemove(item.id)
                         }}
@@ -285,7 +325,7 @@ const LANDING_MILLISECONDS = 800
 // for the keyboard or a screen reader.
 function Fold({ folded, children }: FoldProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [isGone, setIsGone] = useState(folded)
   const [height, setHeight] = useState(0)
   const [openness] = useState(function createOpenness() {
@@ -298,13 +338,16 @@ function Fold({ folded, children }: FoldProps) {
 
   useEffect(
     function foldRows() {
+      let landingMilliseconds = 0
+
+      if (folded) {
+        landingMilliseconds = LANDING_MILLISECONDS * timeScale
+      }
+
       const folding = Animated.timing(openness, {
         toValue: Number(folded == false),
-        delay: pickMotionMilliseconds(
-          isMotionReduced || folded == false,
-          LANDING_MILLISECONDS,
-        ),
-        duration: pickMotionMilliseconds(isMotionReduced, FOLD_MILLISECONDS),
+        delay: landingMilliseconds,
+        duration: FOLD_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: false,
       })
@@ -319,7 +362,7 @@ function Fold({ folded, children }: FoldProps) {
         folding.stop()
       }
     },
-    [folded, isMotionReduced, openness],
+    [folded, openness, timeScale],
   )
 
   if (isGone) {
@@ -368,19 +411,19 @@ function useSpokenOnIos(headline: string) {
 function pickHeadline(overview: OutboxOverview, words: OutboxWords) {
   switch (overview.status) {
     case 'empty':
-      return words.emptyLabel
+      return words.nothingToSend
 
     case 'offline':
-      return words.offlineLabel
+      return words.offline
 
     case 'sending':
-      return words.sendingLabel
+      return words.sending
 
     case 'failed':
-      return words.failedCountLabel(overview.failedCount)
+      return words.notSentCount(overview.failedCount)
 
     case 'sent':
-      return words.allSentLabel(overview.totalCount)
+      return words.allSent(overview.totalCount)
   }
 }
 
@@ -389,11 +432,11 @@ function pickDetail(overview: OutboxOverview, words: OutboxWords) {
     overview.status == 'offline' || overview.status == 'sending'
 
   if (isStillGoing && overview.pendingCount > 0) {
-    return words.waitingCountLabel(overview.pendingCount)
+    return words.waitingCount(overview.pendingCount)
   }
 
   if (isStillGoing) {
-    return words.failedCountLabel(overview.failedCount)
+    return words.notSentCount(overview.failedCount)
   }
 
   return ''

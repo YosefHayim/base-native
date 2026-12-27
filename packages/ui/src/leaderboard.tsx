@@ -10,16 +10,17 @@ import {
 import { LeaderboardPodium } from './leaderboard-podium'
 import { LeaderboardRow, PlayerLine, useGlidingPlace } from './leaderboard-row'
 import {
-  describeMoved,
   type LeaderboardPlayer,
   PODIUM_PLACES,
   type RankedPlayer,
   ROW_HEIGHT,
   rankPlayers,
 } from './leaderboard-rules'
+import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { LeaderboardPlayer, RankedPlayer } from './leaderboard-rules'
 
@@ -56,12 +57,14 @@ export function Leaderboard({
   layout = 'podium',
   maxHeight,
   onPlayerPress,
-  ownLabel = 'You',
-  formatPoints = formatPointsInEnglish,
-  describePlayer = describePlayerInEnglish,
+  ownLabel,
+  formatPoints: ownFormatPoints,
+  describePlayer: ownDescribePlayer,
   style,
 }: LeaderboardProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('leaderboard', englishWords, { you: ownLabel })
+  const locale = useLocale()
   const [scrolled] = useState(function createScrolled() {
     return new Animated.Value(0)
   })
@@ -82,6 +85,24 @@ export function Leaderboard({
   })
 
   const ownPlayer = listPlayers[ownIndex]
+
+  function formatPoints(points: number): string {
+    if (ownFormatPoints != null) {
+      return ownFormatPoints(points)
+    }
+
+    return points.toLocaleString(locale)
+  }
+
+  function describePlayer(player: RankedPlayer): string {
+    if (ownDescribePlayer != null) {
+      return ownDescribePlayer(player)
+    }
+
+    const pointsText = player.points.toLocaleString(locale)
+
+    return describePlayerWithWords(player, pointsText, words)
+  }
 
   function pickPress(player: RankedPlayer): (() => void) | undefined {
     if (onPlayerPress == null) {
@@ -104,7 +125,7 @@ export function Leaderboard({
         key={player.id}
         onPress={pickPress(player)}
         own={false}
-        ownLabel={ownLabel}
+        ownLabel={words.you}
         player={player}
         pointsText={formatPoints(player.points)}
         spokenText={describePlayer(player)}
@@ -121,7 +142,7 @@ export function Leaderboard({
           formatPoints={formatPoints}
           onPlayerPress={onPlayerPress}
           ownId={ownId}
-          ownLabel={ownLabel}
+          ownLabel={words.you}
           players={rankedPlayers.slice(0, PODIUM_PLACES)}
         />
       )}
@@ -147,7 +168,7 @@ export function Leaderboard({
               <OwnRow
                 key={ownPlayer.id}
                 onPress={pickPress(ownPlayer)}
-                ownLabel={ownLabel}
+                ownLabel={words.you}
                 player={ownPlayer}
                 pointsText={formatPoints(ownPlayer.points)}
                 scrolled={scrolled}
@@ -223,19 +244,63 @@ function OwnRow({
 
 const LIFT_WAY = 10
 
-function formatPointsInEnglish(points: number): string {
-  return points.toLocaleString('en-US')
-}
+function describePlayerWithWords(
+  player: RankedPlayer,
+  pointsText: string,
+  words: LeaderboardWords,
+): string {
+  const { rank, name, moved = 0 } = player
+  const spokenPlayer = { rank, name, points: pointsText }
 
-function describePlayerInEnglish({ rank, name, points, moved }: RankedPlayer) {
-  const place = `${rank}, ${name}, ${formatPointsInEnglish(points)} points`
-  const movedWords = describeMoved(moved ?? 0)
-
-  if (movedWords == '') {
-    return place
+  if (moved > 0) {
+    return words.playerWhoWentUp({ ...spokenPlayer, places: moved })
   }
 
-  return `${place}, ${movedWords}`
+  if (moved < 0) {
+    const places = Math.abs(moved)
+
+    return words.playerWhoWentDown({ ...spokenPlayer, places })
+  }
+
+  return words.player(spokenPlayer)
+}
+
+interface SpokenPlayer {
+  rank: number
+  name: string
+  points: string
+}
+
+interface MovedPlayer extends SpokenPlayer {
+  places: number
+}
+
+interface LeaderboardWords {
+  you: string
+  player: (player: SpokenPlayer) => string
+  playerWhoWentUp: (player: MovedPlayer) => string
+  playerWhoWentDown: (player: MovedPlayer) => string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    leaderboard: LeaderboardWords
+  }
+}
+
+const englishWords = {
+  you: 'You',
+  // Only heard, with a screen reader.
+  player({ rank, name, points }: SpokenPlayer) {
+    return `${rank}, ${name}, ${points} points`
+  },
+  playerWhoWentUp({ rank, name, points, places }: MovedPlayer) {
+    return `${rank}, ${name}, ${points} points, up ${places}`
+  },
+  playerWhoWentDown({ rank, name, points, places }: MovedPlayer) {
+    return `${rank}, ${name}, ${points} points, down ${places}`
+  },
 }
 
 function describeLooks(theme: Theme) {

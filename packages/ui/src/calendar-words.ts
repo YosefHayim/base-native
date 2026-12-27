@@ -4,25 +4,46 @@ import {
   readFirstYearOnPage,
   YEARS_ON_PAGE,
 } from './calendar-periods'
-import type { Words } from './language'
+import type { SharedWords } from './language'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    calendar: CalendarLabels
+  }
+}
 
 // Words that are only read aloud, except `today`, which is also on its button.
-export type CalendarLabels = Pick<
-  Words,
-  | 'today'
-  | 'chooseMonth'
-  | 'chooseYear'
-  | 'backToDays'
-  | 'previousMonth'
-  | 'nextMonth'
-  | 'previousYear'
-  | 'nextYear'
-  | 'previousYears'
-  | 'nextYears'
-  | 'days'
-  | 'months'
-  | 'years'
->
+export interface CalendarLabels extends Pick<SharedWords, 'today'> {
+  chooseMonth: string
+  chooseYear: string
+  backToDays: string
+  previousMonth: string
+  nextMonth: string
+  previousYear: string
+  nextYear: string
+  previousYears: string
+  nextYears: string
+  days: string
+  months: string
+  years: string
+}
+
+export const englishCalendarWords = {
+  // Only heard, with a screen reader.
+  chooseMonth: 'Choose a month',
+  chooseYear: 'Choose a year',
+  backToDays: 'Back to the days',
+  previousMonth: 'Previous month',
+  nextMonth: 'Next month',
+  previousYear: 'Previous year',
+  nextYear: 'Next year',
+  previousYears: 'Previous 12 years',
+  nextYears: 'Next 12 years',
+  days: 'Days',
+  months: 'Months',
+  years: 'Years',
+}
 
 interface PageWords {
   viewName: string

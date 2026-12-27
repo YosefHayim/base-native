@@ -1,13 +1,5 @@
 import { useEffect, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native'
-
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
 import { Icon, type IconName } from './icon'
 import {
   isOnStartSide,
@@ -17,6 +9,7 @@ import {
   STEP_HEIGHT,
 } from './lesson-path-trail'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

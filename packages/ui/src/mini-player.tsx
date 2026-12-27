@@ -9,12 +9,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { PlayPauseMark, TrackMark } from './audio-player-marks'
 import { PlayingDirection, useIsRightToLeft } from './audio-player-wave'
 import {
@@ -33,10 +31,38 @@ import {
   type StageSize,
   shouldBeOpen,
 } from './mini-player-shape'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+interface MiniPlayerWords {
+  lyrics: string
+  openPlayer: string
+  closePlayer: string
+  play: string
+  pause: string
+  next: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    miniPlayer: MiniPlayerWords
+  }
+}
+
+const englishWords = {
+  lyrics: 'Lyrics',
+  // Only heard, with a screen reader.
+  openPlayer: 'Open player',
+  closePlayer: 'Close player',
+  play: 'Play',
+  pause: 'Pause',
+  next: 'Next',
+}
 
 interface MiniPlayerProps {
   cover: ReactNode
@@ -106,7 +132,7 @@ export function MiniPlayer({
   defaultOpen = false,
   onOpenChange,
   panel,
-  panelLabel = 'Lyrics',
+  panelLabel,
   panelOpen,
   defaultPanelOpen = false,
   onPanelOpenChange,
@@ -114,13 +140,21 @@ export function MiniPlayer({
   tabBarHeight = 0,
   topInset = 0,
   bottomInset = 0,
-  openLabel = 'Open player',
-  closeLabel = 'Close player',
-  playLabel = 'Play',
-  pauseLabel = 'Pause',
-  nextLabel = 'Next',
+  openLabel,
+  closeLabel,
+  playLabel,
+  pauseLabel,
+  nextLabel,
   style,
 }: MiniPlayerProps) {
+  const words = useWords('miniPlayer', englishWords, {
+    lyrics: panelLabel,
+    openPlayer: openLabel,
+    closePlayer: closeLabel,
+    play: playLabel,
+    pause: pauseLabel,
+    next: nextLabel,
+  })
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
@@ -584,14 +618,14 @@ export function MiniPlayer({
 
   const corners = { borderRadius: describeCorners() }
   let grownRole: 'dialog' | 'group' = 'group'
-  let playWords = playLabel
+  let playWords = words.play
 
   if (isOpen) {
     grownRole = 'dialog'
   }
 
   if (playing) {
-    playWords = pauseLabel
+    playWords = words.pause
   }
 
   return (
@@ -637,7 +671,11 @@ export function MiniPlayer({
           {isOpen && <FocusEdge onReach={closeButton} />}
 
           <Pressable
-            accessibilityLabel={joinWords([openLabel, title, description])}
+            accessibilityLabel={joinWords([
+              words.openPlayer,
+              title,
+              description,
+            ])}
             accessibilityRole="button"
             aria-expanded={isOpen}
             aria-hidden={isOpen}
@@ -667,7 +705,7 @@ export function MiniPlayer({
                 style={[looks.handlePlace, { top: topInset }]}
               >
                 <Pressable
-                  accessibilityLabel={closeLabel}
+                  accessibilityLabel={words.closePlayer}
                   accessibilityRole="button"
                   onPress={closeByHandle}
                   ref={closeButton}
@@ -702,7 +740,7 @@ export function MiniPlayer({
                 {hasPanel && (
                   <PanelButton
                     isOpen={isPanelOpen}
-                    label={panelLabel}
+                    label={words.lyrics}
                     onPress={togglePanel}
                   />
                 )}
@@ -781,7 +819,7 @@ export function MiniPlayer({
 
               {onNext != null && (
                 <Pressable
-                  accessibilityLabel={nextLabel}
+                  accessibilityLabel={words.next}
                   accessibilityRole="button"
                   disabled={isOpen}
                   onPress={onNext}

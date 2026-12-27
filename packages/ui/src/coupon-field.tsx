@@ -19,20 +19,31 @@ import { CouponTicket } from './coupon-field-ticket'
 import { CrossFade } from './cross-fade'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import { useLocale } from './locale'
 import { writeMoney } from './money-text'
 import { ScreenField } from './screen-field'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { Coupon, CouponAnswer } from './coupon-field-rules'
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    couponField: CouponFieldLabels
+  }
+}
+
 export interface CouponFieldLabels {
+  // Over the field, unless it has its own label.
+  couponCode: string
   add: string
   apply: string
   checking: string
-  remove: string
-  removed: string
+  removeCode: (code: string) => string
+  codeRemoved: (code: string) => string
   wrong: string
   expired: string
   // The check itself did not work, such as without a connection.
@@ -75,14 +86,15 @@ export function CouponField({
   onValueChange,
   defaultOpen = false,
   error,
-  label = 'Coupon code',
-  locale,
+  label,
+  locale: ownLocale,
   labels: ownLabels,
   style,
-  entrance = 'rise',
+  entrance,
 }: CouponFieldProps) {
   const looks = useLooks(describeLooks)
-  const labels = { ...ENGLISH_LABELS, ...ownLabels }
+  const locale = useLocale(ownLocale)
+  const labels = useWords('couponField', englishWords, ownLabels)
 
   const [storedCoupon, setStoredCoupon] = useState(defaultValue)
   const [isOpen, setIsOpen] = useState(defaultOpen)
@@ -178,7 +190,7 @@ export function CouponField({
     setProblem(null)
     setIsOpen(true)
     setWantsKeyboard(false)
-    setSpokenWords(`${coupon.code} ${labels.removed}`)
+    setSpokenWords(labels.codeRemoved(coupon.code))
     changeCoupon(null)
   }
 
@@ -205,7 +217,7 @@ export function CouponField({
                 onPress={checkCode}
               />
             }
-            label={label}
+            label={label ?? labels.couponCode}
             problem={problem ?? error}
             returnKeyType="done"
             spellCheck={false}
@@ -231,7 +243,7 @@ export function CouponField({
         code={coupon.code}
         description={coupon.description}
         problem={error}
-        removeLabel={`${labels.remove} ${coupon.code}`}
+        removeLabel={labels.removeCode(coupon.code)}
         savings={writeSavings(coupon.savings)}
         onRemove={removeCoupon}
       />
@@ -247,20 +259,24 @@ export function CouponField({
   )
 }
 
-const ENGLISH_LABELS: CouponFieldLabels = {
+const englishWords = {
+  couponCode: 'Coupon code',
   add: 'Add a coupon',
   apply: 'Apply',
-  checking: 'Checking the code',
-  remove: 'Remove',
-  removed: 'removed',
   wrong: 'We don’t know this code. Check the letters and try again.',
   expired: 'This code has ended.',
   failed: 'The code could not be checked. Try again.',
-  savings: describeSavingsInEnglish,
-}
-
-function describeSavingsInEnglish(amount: string): string {
-  return `You save ${amount}`
+  savings(amount: string) {
+    return `You save ${amount}`
+  },
+  // Only heard, with a screen reader.
+  checking: 'Checking the code',
+  removeCode(code: string) {
+    return `Remove ${code}`
+  },
+  codeRemoved(code: string) {
+    return `${code} removed`
+  },
 }
 
 function pickCoupon(

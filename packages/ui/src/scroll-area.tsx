@@ -26,11 +26,7 @@ interface ScrollBarProps {
   style?: StyleProp<ViewStyle>
 }
 
-export function ScrollArea({
-  children,
-  style,
-  entrance = 'rise',
-}: ScrollAreaProps) {
+export function ScrollArea({ children, style, entrance }: ScrollAreaProps) {
   const looks = useLooks(describeLooks)
 
   return (

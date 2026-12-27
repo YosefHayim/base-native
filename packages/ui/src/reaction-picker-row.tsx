@@ -4,11 +4,9 @@ import {
   Easing,
   Pressable,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { PlusMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
@@ -18,9 +16,10 @@ import {
   type RowPlace,
   SLOT_SIZE,
 } from './reaction-picker-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface ReactionChoice {
   emoji: string
@@ -226,6 +225,7 @@ export function FlyingReaction({
   onLand,
 }: FlyingReactionProps) {
   const looks = useLooks(describeLooks)
+  const timeScale = useTimeScale()
   const [progress] = useState(function createProgress() {
     return new Animated.Value(0)
   })
@@ -234,7 +234,7 @@ export function FlyingReaction({
     function fly() {
       const flight = Animated.timing(progress, {
         toValue: 1,
-        duration: FLIGHT_MILLISECONDS,
+        duration: FLIGHT_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -249,7 +249,7 @@ export function FlyingReaction({
         flight.stop()
       }
     },
-    [onLand, progress],
+    [onLand, progress, timeScale],
   )
 
   const translateX = progress.interpolate({

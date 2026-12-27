@@ -5,13 +5,12 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import {
   putLink,
   putPicture,
@@ -27,26 +26,29 @@ import { EditorLinkForm } from './text-editors-link-form'
 import type { CanShowPicture } from './text-editors-pictures'
 import { TextEditorReading } from './text-editors-reading'
 import {
-  type EditorLabels,
   type EditorLevel,
   type EditorSize,
   type EditorToolbarMode,
-  ENGLISH_LABELS,
   editorShare,
   useEditorShare,
 } from './text-editors-share'
+import {
+  type EditorLabels,
+  englishTextEditorsWords,
+} from './text-editors-words'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useEditorWriting } from './use-editor-writing'
+import { useWords } from './use-words'
 
 export type { EditorPicture } from './text-editors-letters'
 export { TextEditorReading } from './text-editors-reading'
 export type {
-  EditorLabels,
   EditorLevel,
   EditorSize,
   EditorToolbarMode,
 } from './text-editors-share'
+export type { EditorLabels } from './text-editors-words'
 
 interface TextEditorProps {
   children: ReactNode
@@ -104,9 +106,10 @@ export function TextEditor({
   canShowPicture,
   placeholder,
   style,
-  entrance = 'rise',
+  entrance,
 }: TextEditorProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('textEditors', englishTextEditorsWords, labels)
   const editing = useEditorWriting({ value, defaultValue, onChangeText })
   const [isReading, setIsReading] = useState(false)
   const [isLinking, setIsLinking] = useState(false)
@@ -191,7 +194,7 @@ export function TextEditor({
   return (
     <editorShare.Provider
       value={{
-        labels: { ...ENGLISH_LABELS, ...labels },
+        labels: words,
         size,
         level,
         toolbar,

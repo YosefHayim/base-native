@@ -3,13 +3,12 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -264,7 +263,7 @@ export function TreeView({
   showMarks: showsMarks,
   defaultOpen = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: TreeViewProps): ReactElement {
   const looks = useLooks(describeLooks)
 

@@ -1,5 +1,6 @@
 import { Button } from 'base-native/button'
 import { Calendar } from 'base-native/calendar'
+import { CopyButton } from 'base-native/copy-button'
 import { Metric } from 'base-native/metric'
 import { Switch } from 'base-native/switch'
 import { Text } from 'base-native/text'
@@ -23,8 +24,8 @@ interface TryOutProps {
 const FIRST_AMOUNT = 1240
 const CLASS_PRICE = 85
 
-// Four controls that show every setting in one look: one to press, one to
-// switch, a number that changes and a calendar that speaks a language.
+// Five controls that show every setting in one look: one to press, one to
+// switch, a number that changes, and two that speak a language.
 export function TryOut({ felt }: TryOutProps) {
   const looks = useLooks(describeLooks)
   const [paidToday, setPaidToday] = useState(FIRST_AMOUNT)
@@ -52,6 +53,11 @@ export function TryOut({ felt }: TryOutProps) {
         <View style={looks.row}>
           <Text style={looks.label}>{copy.reminders}</Text>
           <Switch checked={isReminding} onCheckedChange={setIsReminding} />
+        </View>
+
+        <View style={looks.row}>
+          <Text style={looks.label}>{copy.bookingLine}</Text>
+          <CopyButton size="sm" text={copy.bookingNumber} />
         </View>
 
         {felt != null && (

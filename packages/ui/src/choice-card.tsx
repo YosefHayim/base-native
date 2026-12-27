@@ -11,18 +11,22 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { readNeighborId, toggleChoice } from './choice-card-order'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface Choice {
   id: string
@@ -66,6 +70,7 @@ type CardElement = ComponentRef<typeof Pressable>
 export function ChoiceCardGroup(props: ChoiceCardGroupProps) {
   const { choices, label, layout = 'rows', disabled = false, style } = props
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const cards = useRef(new Map<string, CardElement>())
   const [ownIds, setOwnIds] = useState(function readStartIds() {
     return listIds(props.defaultValue)
@@ -94,6 +99,7 @@ export function ChoiceCardGroup(props: ChoiceCardGroupProps) {
     if (props.type == 'multiple') {
       const nextIds = toggleChoice({ choices, chosenIds, pressedId: chosenId })
 
+      vibrate('tick')
       setOwnIds(nextIds)
       props.onValueChange?.(nextIds)
       return
@@ -103,6 +109,7 @@ export function ChoiceCardGroup(props: ChoiceCardGroupProps) {
       return
     }
 
+    vibrate('tick')
     setOwnIds([chosenId])
     props.onValueChange?.(chosenId)
   }
@@ -199,6 +206,7 @@ function ChoiceCard({
   const theme = useTheme()
   const isRightToLeft = useDirection() == 'rtl'
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [progress] = useState(function startProgress() {
     return new Animated.Value(Number(isChosen))
   })
@@ -211,7 +219,7 @@ function ChoiceCard({
     function drawOrEraseTheMark() {
       const drawing = Animated.timing(progress, {
         toValue: Number(isChosen),
-        duration: pickMotionMilliseconds(isMotionReduced, 220),
+        duration: 220 * timeScale,
         useNativeDriver: false,
       })
 
@@ -221,7 +229,7 @@ function ChoiceCard({
         drawing.stop()
       }
     },
-    [isChosen, isMotionReduced, progress],
+    [isChosen, progress, timeScale],
   )
 
   function pressTo(scale: number) {

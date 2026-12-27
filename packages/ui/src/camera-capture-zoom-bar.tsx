@@ -8,16 +8,15 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import type { CameraZoomStep } from './camera-capture-zoom'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, which then leaves a drag that starts here to the control.
@@ -55,8 +54,7 @@ export function CameraZoomBar({
   const isRightToLeft = useIsRightToLeft()
   const drag = useRef<ZoomDrag | null>(null)
   const [isHeld, setIsHeld] = useState(false)
-
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [thumbShift] = useState(function createShift() {
     return new Animated.Value(readThumbShift(place, isRightToLeft))
   })
@@ -66,10 +64,7 @@ export function CameraZoomBar({
 
   useEffect(
     function moveThumb() {
-      let milliseconds = pickMotionMilliseconds(
-        isMotionReduced,
-        THUMB_MILLISECONDS,
-      )
+      let milliseconds = THUMB_MILLISECONDS * timeScale
 
       // Under a finger it has to be there at once.
       if (isHeld) {
@@ -85,7 +80,7 @@ export function CameraZoomBar({
 
       glide.start()
     },
-    [isHeld, isMotionReduced, isRightToLeft, place, thumbShift],
+    [isHeld, isRightToLeft, place, thumbShift, timeScale],
   )
 
   function changePlace(nextPlace: number) {

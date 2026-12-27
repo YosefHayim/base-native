@@ -12,11 +12,9 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark } from './marks'
@@ -27,9 +25,11 @@ import {
   SuggestionButton,
 } from './prompt-suggestions-button'
 import { hasMoreToShow, pickNextOffset } from './prompt-suggestions-scroll'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type {
   PromptSuggestion,
@@ -37,6 +37,18 @@ export type {
 } from './prompt-suggestions-button'
 
 export type PromptSuggestionsLayout = 'row' | 'wrap'
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  suggestionList: 'Suggestions',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    promptSuggestions: typeof englishWords
+  }
+}
 
 interface PromptSuggestionsProps {
   suggestions: readonly PromptSuggestion[]
@@ -64,11 +76,14 @@ export function PromptSuggestions({
   layout = 'row',
   inset = 0,
   title,
-  label = 'Suggestions',
+  label,
   disabled: isDisabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: PromptSuggestionsProps) {
+  const words = useWords('promptSuggestions', englishWords, {
+    suggestionList: label,
+  })
   const looks = useLooks(describeLooks)
   const [pickedId, setPickedId] = useState<string | null>(null)
 
@@ -118,7 +133,7 @@ export function PromptSuggestions({
     <Entrance preset={entrance} style={[looks.frame, style]}>
       {title != null && <Text style={looks.title}>{title}</Text>}
 
-      <View aria-label={label} role="list">
+      <View aria-label={words.suggestionList} role="list">
         {layout == 'wrap' && <View style={looks.wrap}>{buttons}</View>}
 
         {layout == 'row' && (
@@ -247,7 +262,7 @@ interface MoreButtonProps {
 function MoreButton({ isRightToLeft, isShown, onPress }: MoreButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [ink] = useState(function createInk() {
     return new Animated.Value(0)
   })
@@ -256,7 +271,7 @@ function MoreButton({ isRightToLeft, isShown, onPress }: MoreButtonProps) {
     function changeInk() {
       const change = Animated.timing(ink, {
         toValue: Number(isShown),
-        duration: pickMotionMilliseconds(isMotionReduced, INK_MILLISECONDS),
+        duration: INK_MILLISECONDS * timeScale,
         useNativeDriver: canUseNativeDriver(),
       })
 
@@ -266,7 +281,7 @@ function MoreButton({ isRightToLeft, isShown, onPress }: MoreButtonProps) {
         change.stop()
       }
     },
-    [ink, isShown, isMotionReduced],
+    [ink, isShown, timeScale],
   )
 
   if (Platform.OS != 'web') {

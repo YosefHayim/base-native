@@ -8,10 +8,11 @@ import { CheckoutPay } from './checkout-screen-pay'
 import { CheckoutProblem } from './checkout-screen-problem'
 import {
   type CheckoutWords,
-  englishCheckoutWords,
+  englishCheckoutScreenWords,
 } from './checkout-screen-words'
 import { Icon, type IconName } from './icon'
 import { creditCardScene } from './illustration-credit-card'
+import { useLocale } from './locale'
 import { writeMoney } from './money-text'
 import { LoadFailed, type OrderScreenStatus } from './order-screen-parts'
 import { OrderSummary } from './order-summary'
@@ -25,6 +26,7 @@ import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useBackButton } from './use-back-button'
 import { type PaymentRequest, useCheckoutPayment } from './use-checkout-payment'
 import type { ScreenAnswer } from './use-screen-send'
+import { useWords } from './use-words'
 
 export type { CheckoutPayment, PaymentAnswer } from './checkout-payment'
 export type { CheckoutWords } from './checkout-screen-words'
@@ -89,7 +91,7 @@ function CheckoutOfOrder({
   orderNumber = orderId,
   amounts,
   currency,
-  locale,
+  locale: ownLocale,
   status = 'ready',
   address,
   delivery,
@@ -111,8 +113,9 @@ function CheckoutOfOrder({
   insets,
   style,
 }: CheckoutScreenProps) {
-  const words = { ...englishCheckoutWords, ...ownWords }
+  const words = useWords('checkoutScreen', englishCheckoutScreenWords, ownWords)
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const isOffline = status == 'offline'
   const { payment, pay, check } = useCheckoutPayment({
     orderId,
@@ -232,7 +235,7 @@ function CheckoutOfOrder({
   if (status == 'loading') {
     return (
       <ScreenFrame {...frame} title={words.title} onBack={onBack}>
-        <LoadingCheckout label={words.loading} />
+        <LoadingCheckout label={words.orderLoading} />
       </ScreenFrame>
     )
   }

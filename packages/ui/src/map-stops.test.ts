@@ -8,6 +8,7 @@ import {
   pickSheetEnd,
   planStops,
 } from './map-stops-times'
+import { englishMapStopsWords } from './map-stops-words'
 
 const bakery: MapStop = { id: 'bakery', label: 'Bakery', stay: 20 }
 const museum: MapStop = {
@@ -61,9 +62,9 @@ describe('the times of the stops', function describeTimes() {
   })
 
   test('durations are written the short way', function writesDurations() {
-    expect(formatDuration(45)).toBe('45 min')
-    expect(formatDuration(120)).toBe('2 h')
-    expect(formatDuration(135)).toBe('2 h 15 min')
+    expect(formatDuration(45, englishMapStopsWords)).toBe('45 min')
+    expect(formatDuration(120, englishMapStopsWords)).toBe('2 h')
+    expect(formatDuration(135, englishMapStopsWords)).toBe('2 h 15 min')
   })
 })
 

@@ -20,11 +20,9 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
@@ -50,11 +48,18 @@ import {
   type StoryDrag,
   type StoryStep,
 } from './story-viewer-rules'
+import { englishStoryViewerWords } from './story-viewer-words'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  useFadeScale,
+  useReducedMotion,
+  useTimeScale,
+} from './use-reduced-motion'
+import { useWords } from './use-words'
 import { WindowTop } from './window-top'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -140,14 +145,22 @@ export function StoryViewer({
   seen = NOTHING_SEEN,
   onSeen,
   stage = 'screen',
-  closeLabel = 'Close',
-  pauseLabel = 'Pause',
-  playLabel = 'Play',
-  earlierLabel = 'Back',
-  laterLabel = 'Next',
-  formatPlace = writePlace,
+  closeLabel,
+  pauseLabel,
+  playLabel,
+  earlierLabel,
+  laterLabel,
+  formatPlace,
   style,
 }: StoryViewerProps) {
+  const words = useWords('storyViewer', englishStoryViewerWords, {
+    close: closeLabel,
+    pause: pauseLabel,
+    play: playLabel,
+    previousSlide: earlierLabel,
+    nextSlide: laterLabel,
+    slidePlace: formatPlace,
+  })
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -189,18 +202,18 @@ export function StoryViewer({
   return (
     <Shell label={shownStory.name} onClose={close} stage={stage}>
       <StoryStage
-        closeLabel={closeLabel}
-        earlierLabel={earlierLabel}
-        formatPlace={formatPlace}
+        closeLabel={words.close}
+        earlierLabel={words.previousSlide}
+        formatPlace={words.slidePlace}
         isOpen={isOpen}
         isThereAtOnce={wasClosed == false}
-        laterLabel={laterLabel}
+        laterLabel={words.nextSlide}
         onClose={close}
         onGone={rememberGone}
         onSeen={onSeen}
         onStoryChange={changeStory}
-        pauseLabel={pauseLabel}
-        playLabel={playLabel}
+        pauseLabel={words.pause}
+        playLabel={words.play}
         seen={seen}
         shownStory={shownStory}
         stage={stage}
@@ -254,6 +267,8 @@ function StoryStage({
 }: StoryStageProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
+  const fadeScale = useFadeScale()
   const isRightToLeft = useIsRightToLeft()
   const isWatched = useIsWatched()
 
@@ -339,7 +354,7 @@ function StoryStage({
     function comeOrGo() {
       Animated.timing(presence, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, COME_MILLISECONDS),
+        duration: COME_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       }).start(function finishGoing({ finished }) {
@@ -348,7 +363,7 @@ function StoryStage({
         }
       })
     },
-    [isOpen, isMotionReduced, presence],
+    [isOpen, presence, timeScale],
   )
 
   useLayoutEffect(
@@ -364,7 +379,7 @@ function StoryStage({
 
       const turn = Animated.timing(position, {
         toValue: place,
-        duration: pickMotionMilliseconds(isMotionReduced, TURN_MILLISECONDS),
+        duration: TURN_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -379,7 +394,7 @@ function StoryStage({
         turn.stop()
       }
     },
-    [place, touch, isSettling, isMotionReduced, position],
+    [place, touch, isSettling, position, timeScale],
   )
 
   useEffect(
@@ -404,7 +419,7 @@ function StoryStage({
         Animated.timing(wordsOpacity, {
           toValue: 0,
           delay: HOLD_MILLISECONDS,
-          duration: 160,
+          duration: 160 * fadeScale,
           useNativeDriver: canUseNativeDriver(),
         }).start()
 
@@ -413,11 +428,11 @@ function StoryStage({
 
       Animated.timing(wordsOpacity, {
         toValue: 1,
-        duration: 120,
+        duration: 120 * fadeScale,
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [touch, wordsOpacity],
+    [fadeScale, touch, wordsOpacity],
   )
 
   function showSlide(nextSlideId: string) {
@@ -873,10 +888,6 @@ function StepButton({
       )}
     </Pressable>
   )
-}
-
-function writePlace(slideNumber: number, slideCount: number) {
-  return `${slideNumber} of ${slideCount}`
 }
 
 function takeTouch() {

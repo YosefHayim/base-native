@@ -6,17 +6,16 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
 } from 'react-native'
-
 import { Avatar, type AvatarDrawingFamily, AvatarImage } from './avatar'
 import { HighlightText } from './highlight-text'
 import { Icon } from './icon'
 import { type InboxConversation, isUnread } from './inbox-conversations'
 import { type InboxAction, InboxSwipe } from './inbox-screen-swipe'
 import type { InboxWords } from './inbox-screen-words'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

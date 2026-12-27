@@ -1,23 +1,22 @@
 import type { ReactNode } from 'react'
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
-
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { Avatar } from './avatar'
 import { CopyButton } from './copy-button'
 import { Icon } from './icon'
 import { InviteTable } from './invite-screen-table'
+import {
+  englishInviteScreenWords,
+  type InviteWords,
+} from './invite-screen-words'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
 export interface InvitedFriend {
   id: string
@@ -29,23 +28,7 @@ export interface InvitedFriend {
   picture?: ReactNode
 }
 
-export interface InviteWords {
-  back: string
-  title: string
-  line: string
-  // Takes the place of the line once somebody came.
-  joinedLine: (names: readonly string[]) => string
-  link: string
-  code: string
-  copyLink: string
-  copyCode: string
-  copied: string
-  share: string
-  friends: string
-  waiting: string
-  joined: string
-  failed: string
-}
+export type { InviteWords } from './invite-screen-words'
 
 interface InviteScreenProps {
   // Who invites. They stand first at the table.
@@ -63,23 +46,6 @@ interface InviteScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const englishWords: InviteWords = {
-  back: 'Back',
-  title: 'Invite your friends',
-  line: 'Send them your link. They’ll land right next to you.',
-  joinedLine: writeWhoCame,
-  link: 'Your link',
-  code: 'Or say the code',
-  copyLink: 'Copy the link',
-  copyCode: 'Copy the code',
-  copied: 'Copied',
-  share: 'Share my link',
-  friends: 'Friends you invited',
-  waiting: 'Not here yet',
-  joined: 'Joined',
-  failed: 'We couldn’t share it. Copy the link instead.',
-}
-
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function InviteScreen({
@@ -94,7 +60,7 @@ export function InviteScreen({
   words: ownWords,
   style,
 }: InviteScreenProps) {
-  const words = { ...englishWords, ...ownWords }
+  const words = useWords('inviteScreen', englishInviteScreenWords, ownWords)
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const { isSending, problem, send } = useScreenSend(words.failed)
@@ -250,25 +216,6 @@ function CopyLine({
       />
     </View>
   )
-}
-
-function writeWhoCame(names: readonly string[]) {
-  const [firstName, secondName, thirdName] = names
-  const otherCount = names.length - 2
-
-  if (secondName == null) {
-    return `${firstName} is here because of you.`
-  }
-
-  if (thirdName == null) {
-    return `${firstName} and ${secondName} are here because of you.`
-  }
-
-  if (otherCount == 1) {
-    return `${firstName}, ${secondName} and ${thirdName} are here because of you.`
-  }
-
-  return `${firstName}, ${secondName} and ${otherCount} more are here because of you.`
 }
 
 function describeLooks(theme: Theme) {

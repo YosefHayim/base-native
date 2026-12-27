@@ -2,13 +2,11 @@ import { useId, useMemo, useRef, useState } from 'react'
 import {
   Platform,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputChangeEvent,
   type TextInputInstance,
   View,
 } from 'react-native'
-
+import { useLocale } from './locale'
 import {
   type CurrencyLook,
   formatCents,
@@ -24,6 +22,7 @@ import {
   useTypedCaret,
 } from './number-field-frame'
 import { readNumberSigns, typeNumber } from './number-field-rules'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -50,15 +49,16 @@ export function MoneyField({
   defaultValue = null,
   onValueChange,
   allowNegative = false,
-  locale,
+  locale: ownLocale,
   placeholder,
   description,
   error,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: MoneyFieldProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const theme = useTheme()
   const noteId = useId()
   const numberAlign = useNumberAlign()

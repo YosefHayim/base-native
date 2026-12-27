@@ -5,18 +5,18 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { ExpandingCardPage } from './expanding-card-page'
 import type { CardParts, Frame } from './expanding-card-travel'
 import { readStatusBarHeight } from './status-bar-height'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { useSharedWords } from './use-words'
 
 export type ExpandingCardLayout = 'column' | 'row'
 
@@ -50,11 +50,12 @@ export function ExpandingCard({
   onOpenChange,
   layout = 'column',
   ratio = 1.5,
-  closeLabel = 'Close',
+  closeLabel: ownCloseLabel,
   topInset = 0,
   bottomInset = 0,
   style,
 }: ExpandingCardProps) {
+  const closeLabel = useSharedWords({ close: ownCloseLabel }).close
   const looks = useLooks(describeLooks)
   const isOnScreen = useIsOnScreen()
   const { isOpen, changeOpen } = useControlledOpen(

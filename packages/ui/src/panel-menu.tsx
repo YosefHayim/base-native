@@ -1,16 +1,15 @@
 import { createContext, type ReactNode, useContext, useState } from 'react'
 import {
   type StyleProp,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
 import { ChevronRightMark, DotMark } from './marks'
 import { describePanelLooks } from './panel-looks'
 import { PanelRow, PanelWords } from './panel-row'
+import { Text } from './text'
 import { useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 

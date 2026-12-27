@@ -8,11 +8,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { useLocale } from './locale'
 import {
@@ -24,9 +22,48 @@ import {
   readDayUnderFinger,
   spreadLevels,
 } from './streak-map-weeks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWeekStart } from './use-week-start'
+import { useWords } from './use-words'
 import { addDays, DAYS_IN_WEEK, readDayKey } from './week-strip-days'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    streakMap: StreakMapWords
+  }
+}
+
+interface StreakMapWords {
+  noRecordOnDay: (date: string) => string
+  amountOnDay: (amount: number, date: string) => string
+  activeDays: (count: number) => string
+  lessActivity: string
+  moreActivity: string
+  activity: string
+}
+
+const englishWords = {
+  noRecordOnDay(date: string) {
+    return `No record on ${date}`
+  },
+  amountOnDay(amount: number, date: string) {
+    return `${amount} on ${date}`
+  },
+  activeDays(count: number) {
+    if (count == 1) {
+      return '1 active day'
+    }
+
+    return `${count} active days`
+  },
+  lessActivity: 'Less',
+  moreActivity: 'More',
+  // Only heard, with a screen reader.
+  activity: 'Activity',
+}
 
 type StreakMapSize = 'sm' | 'md' | 'lg'
 
@@ -85,17 +122,24 @@ export function StreakMap({
   onValueChange,
   levels,
   formatDay,
-  formatSummary = formatDefaultSummary,
-  weekStartsOn = 1,
+  formatSummary,
+  weekStartsOn: ownWeekStart,
   locale: ownLocale,
   size = 'md',
-  label = 'Activity',
-  lessLabel = 'Less',
-  moreLabel = 'More',
+  label,
+  lessLabel,
+  moreLabel,
   style,
 }: StreakMapProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('streakMap', englishWords, {
+    activeDays: formatSummary,
+    activity: label,
+    lessActivity: lessLabel,
+    moreActivity: moreLabel,
+  })
   const locale = useLocale(ownLocale)
+  const weekStartsOn = useWeekStart(ownWeekStart)
   const isRightToLeft = useDirection() == 'rtl'
   const [storedDay, setStoredDay] = useState(defaultValue)
   const [width, setWidth] = useState(0)
@@ -164,7 +208,7 @@ export function StreakMap({
     return amount > 0
   })
   const stepLevels = levels || spreadLevels(activeAmounts)
-  const summary = formatSummary(activeAmounts.length)
+  const summary = words.activeDays(activeAmounts.length)
 
   const longDate = new Intl.DateTimeFormat(locale, {
     day: 'numeric',
@@ -178,11 +222,13 @@ export function StreakMap({
       return formatDay(day, amount)
     }
 
+    const date = longDate.format(day)
+
     if (amount == null) {
-      return `No record on ${longDate.format(day)}`
+      return words.noRecordOnDay(date)
     }
 
-    return `${amount} on ${longDate.format(day)}`
+    return words.amountOnDay(amount, date)
   }
 
   let chosenKey = ''
@@ -380,7 +426,7 @@ export function StreakMap({
     <View onLayout={rememberWidth} style={[looks.frame, style]}>
       <View
         accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-        accessibilityLabel={`${label}, ${summary}`}
+        accessibilityLabel={`${words.activity}, ${summary}`}
         accessibilityRole="adjustable"
         accessibilityValue={{ text: line }}
         accessible={true}
@@ -417,7 +463,7 @@ export function StreakMap({
         <Text style={looks.line}>{line}</Text>
 
         <View style={looks.legend}>
-          <Text style={looks.axisName}>{lessLabel}</Text>
+          <Text style={looks.axisName}>{words.lessActivity}</Text>
           {LEGEND_AMOUNTS.map(function drawStep(amount) {
             return (
               <Square
@@ -428,7 +474,7 @@ export function StreakMap({
               />
             )
           })}
-          <Text style={looks.axisName}>{moreLabel}</Text>
+          <Text style={looks.axisName}>{words.moreActivity}</Text>
         </View>
       </View>
     </View>
@@ -486,14 +532,6 @@ function readDayFromKeys(dayKeys: readonly string[], place: number) {
   }
 
   return readDayFromKey(dayKey)
-}
-
-function formatDefaultSummary(activeDays: number) {
-  if (activeDays == 1) {
-    return '1 active day'
-  }
-
-  return `${activeDays} active days`
 }
 
 function describeLooks(theme: Theme) {

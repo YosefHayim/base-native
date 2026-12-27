@@ -8,11 +8,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { Icon } from './icon'
 import { CloseMark } from './marks'
@@ -23,9 +21,32 @@ import {
   readPull,
   willReply,
 } from './swipe-reply-pull'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    swipeReply: SwipeReplyWords
+  }
+}
+
+interface SwipeReplyWords {
+  stopReplying: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  stopReplying: 'Do not reply to this',
+}
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -56,6 +77,7 @@ export function SwipeReply({
   style,
 }: SwipeReplyProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const theme = useTheme()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -119,6 +141,7 @@ export function SwipeReply({
     settle(tick, Number(isNowReady), isMotionReduced)
 
     if (isNowReady) {
+      vibrate('tick')
       onReady?.()
     }
   }
@@ -242,11 +265,14 @@ export function ReplyQuote({
   picture,
   onPress,
   onClose,
-  closeLabel = 'Do not reply to this',
+  closeLabel,
   style,
 }: ReplyQuoteProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const words = useWords('swipeReply', englishWords, {
+    stopReplying: closeLabel,
+  })
 
   // The last one stays drawn while it folds away.
   const [drawnMessage, setDrawnMessage] = useState(message)
@@ -292,7 +318,7 @@ export function ReplyQuote({
 
           {onClose != null && (
             <Pressable
-              accessibilityLabel={closeLabel}
+              accessibilityLabel={words.stopReplying}
               accessibilityRole="button"
               onPress={onClose}
               style={looks.close}

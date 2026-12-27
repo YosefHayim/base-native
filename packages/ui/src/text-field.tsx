@@ -4,15 +4,13 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { splitFieldLook } from './android-field-look'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -28,7 +26,7 @@ interface TextFieldProps {
   disabled?: boolean
   invalid?: boolean
   style?: StyleProp<ViewStyle>
-  entrance?: EntrancePreset
+  entrance?: EntrancePreset | undefined
 }
 
 export function TextField({
@@ -40,7 +38,7 @@ export function TextField({
   disabled: isDisabled = false,
   invalid: isInvalid = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: TextFieldProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

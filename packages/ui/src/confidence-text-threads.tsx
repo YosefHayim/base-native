@@ -5,17 +5,16 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
 } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
-
 import type { Confidence, ConfidencePart } from './confidence-text'
 import type { Direction } from './direction'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export interface TextLine {
   text: string
@@ -257,7 +256,7 @@ export function useMovingNumber(
   milliseconds: number,
   start = goal,
 ) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [movingNumber] = useState(function createMovingNumber() {
     return new Animated.Value(start)
   })
@@ -266,7 +265,7 @@ export function useMovingNumber(
     function moveToGoal() {
       const move = Animated.timing(movingNumber, {
         toValue: goal,
-        duration: pickMotionMilliseconds(isMotionReduced, milliseconds),
+        duration: milliseconds * timeScale,
         easing: Easing.out(Easing.cubic),
         // A width, a height and words inside a text cannot move on it.
         useNativeDriver: false,
@@ -278,7 +277,7 @@ export function useMovingNumber(
         move.stop()
       }
     },
-    [goal, isMotionReduced, milliseconds, movingNumber],
+    [goal, milliseconds, movingNumber, timeScale],
   )
 
   return movingNumber

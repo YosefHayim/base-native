@@ -4,27 +4,61 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputKeyPressEvent,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-
 import {
   type PasswordRule,
   readStrength,
   STRENGTH_PARTS,
 } from './password-field-strength'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { PasswordRule }
 
+interface PasswordFieldWords {
+  password: string
+  weak: string
+  fair: string
+  good: string
+  strong: string
+  capsLockOn: string
+  strength: string
+  showPassword: string
+  hidePassword: string
+  ruleMet: string
+  ruleNotMet: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    passwordField: PasswordFieldWords
+  }
+}
+
+const englishWords = {
+  password: 'Password',
+  weak: 'Weak',
+  fair: 'Fair',
+  good: 'Good',
+  strong: 'Strong',
+  capsLockOn: 'Caps Lock is on',
+  // Only heard, with a screen reader.
+  strength: 'Strength',
+  showPassword: 'Show password',
+  hidePassword: 'Hide password',
+  ruleMet: 'done',
+  ruleNotMet: 'not yet',
+}
+
 const NO_RULES: readonly PasswordRule[] = []
-const DEFAULT_STRENGTH_LABELS = ['Weak', 'Fair', 'Good', 'Strong'] as const
 const PART_NUMBERS = [1, 2, 3, 4] as const
 
 interface PasswordFieldProps {
@@ -49,7 +83,7 @@ interface PasswordFieldProps {
 }
 
 export function PasswordField({
-  label = 'Password',
+  label,
   value,
   defaultValue = '',
   onValueChange,
@@ -57,16 +91,31 @@ export function PasswordField({
   purpose = 'current',
   rules = NO_RULES,
   strength,
-  strengthLabel = 'Strength',
-  strengthLabels = DEFAULT_STRENGTH_LABELS,
-  showLabel = 'Show password',
-  hideLabel = 'Hide password',
-  capsLockLabel = 'Caps Lock is on',
-  metLabel = 'done',
-  notMetLabel = 'not yet',
+  strengthLabel,
+  strengthLabels,
+  showLabel,
+  hideLabel,
+  capsLockLabel,
+  metLabel,
+  notMetLabel,
   disabled = false,
   style,
 }: PasswordFieldProps) {
+  const words = useWords('passwordField', englishWords, {
+    password: label,
+    strength: strengthLabel,
+    showPassword: showLabel,
+    hidePassword: hideLabel,
+    capsLockOn: capsLockLabel,
+    ruleMet: metLabel,
+    ruleNotMet: notMetLabel,
+  })
+  const strengthWords = strengthLabels ?? [
+    words.weak,
+    words.fair,
+    words.good,
+    words.strong,
+  ]
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const labelId = useId()
@@ -89,10 +138,10 @@ export function PasswordField({
     autoComplete = 'new-password'
   }
 
-  let toggleLabel = showLabel
+  let toggleLabel = words.showPassword
 
   if (isShown) {
-    toggleLabel = hideLabel
+    toggleLabel = words.hidePassword
   }
 
   let filledParts = readStrength({ typedPassword, rules })
@@ -101,7 +150,7 @@ export function PasswordField({
     filledParts = Math.min(STRENGTH_PARTS, Math.max(0, Math.round(strength)))
   }
 
-  const strengthWord = strengthLabels[filledParts - 1]
+  const strengthWord = strengthWords[filledParts - 1]
 
   // Someone at the eye button is still busy with the password.
   const isLeft = wasVisited && !isFocused && !isEyeFocused
@@ -156,12 +205,12 @@ export function PasswordField({
   return (
     <View style={[disabled && looks.disabled, style]}>
       <Text nativeID={labelId} style={looks.caption}>
-        {label}
+        {words.password}
       </Text>
 
       <View style={[looks.shell, isFocused && looks.shellFocused]}>
         <TextInput
-          accessibilityLabel={label}
+          accessibilityLabel={words.password}
           accessibilityLabelledBy={labelId}
           accessibilityState={{ disabled }}
           autoCapitalize="none"
@@ -195,12 +244,12 @@ export function PasswordField({
       </View>
 
       <View aria-live="polite">
-        {isCapsLockOn && <Text style={looks.note}>{capsLockLabel}</Text>}
+        {isCapsLockOn && <Text style={looks.note}>{words.capsLockOn}</Text>}
       </View>
 
       {purpose == 'new' && (
         <View
-          accessibilityLabel={strengthLabel}
+          accessibilityLabel={words.strength}
           accessibilityRole="progressbar"
           accessibilityValue={{ text: strengthWord }}
           accessible
@@ -225,10 +274,10 @@ export function PasswordField({
         <View style={looks.rules}>
           {rules.map(function drawRule(rule) {
             const isMet = rule.check(typedPassword)
-            let spokenState = notMetLabel
+            let spokenState = words.ruleNotMet
 
             if (isMet) {
-              spokenState = metLabel
+              spokenState = words.ruleMet
             }
 
             return (
@@ -249,7 +298,7 @@ export function PasswordField({
 
 // Moves from 0 to 1 when something becomes true, and back.
 function useProgress(isOn: boolean) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [progress] = useState(function startProgress() {
     return new Animated.Value(Number(isOn))
   })
@@ -258,7 +307,7 @@ function useProgress(isOn: boolean) {
     function moveProgress() {
       const movement = Animated.timing(progress, {
         toValue: Number(isOn),
-        duration: pickMotionMilliseconds(isMotionReduced, 240),
+        duration: 240 * timeScale,
         useNativeDriver: false,
       })
 
@@ -268,7 +317,7 @@ function useProgress(isOn: boolean) {
         movement.stop()
       }
     },
-    [isOn, isMotionReduced, progress],
+    [isOn, progress, timeScale],
   )
 
   return progress

@@ -23,7 +23,28 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    dictationButton: DictationWords
+  }
+}
+
+interface DictationWords {
+  dictate: string
+  stopDictating: string
+  listening: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  dictate: 'Dictate',
+  stopDictating: 'Stop dictating',
+  listening: 'Listening',
+}
 
 interface DictationButtonProps {
   // The text of the field, and how to change it.
@@ -51,17 +72,22 @@ export function DictationButton({
   level,
   listening,
   onListeningChange,
-  label = 'Dictate',
-  stopLabel = 'Stop dictating',
-  listeningLabel = 'Listening',
+  label,
+  stopLabel,
+  listeningLabel,
   hidesWhileTyping = false,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: DictationButtonProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('dictationButton', englishWords, {
+    dictate: label,
+    stopDictating: stopLabel,
+    listening: listeningLabel,
+  })
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [ownListening, setOwnListening] = useState(false)
   const isListening = (listening ?? ownListening) && disabled == false
 
@@ -140,35 +166,35 @@ export function DictationButton({
     function followVoice() {
       const change = Animated.timing(voice, {
         toValue: Number(isListening) * limitLevel(level),
-        duration: pickMotionMilliseconds(isMotionReduced, VOICE_MILLISECONDS),
+        duration: VOICE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
 
       change.start()
     },
-    [isListening, isMotionReduced, level, voice],
+    [isListening, level, voice, timeScale],
   )
 
   useEffect(
     function lightUp() {
       const change = Animated.timing(glow, {
         toValue: Number(isListening),
-        duration: pickMotionMilliseconds(isMotionReduced, GLOW_MILLISECONDS),
+        duration: GLOW_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       change.start()
     },
-    [glow, isListening, isMotionReduced],
+    [glow, isListening, timeScale],
   )
 
   useEffect(
     function makeRoom() {
       const change = Animated.timing(presence, {
         toValue: Number(isAway == false),
-        duration: pickMotionMilliseconds(isMotionReduced, GLOW_MILLISECONDS),
+        duration: GLOW_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         // The width moves along, and that cannot run outside JavaScript.
         useNativeDriver: false,
@@ -176,7 +202,7 @@ export function DictationButton({
 
       change.start()
     },
-    [isAway, isMotionReduced, presence],
+    [isAway, presence, timeScale],
   )
 
   // The times come from the finger itself, so a busy app can't make a tap long.
@@ -234,13 +260,13 @@ export function DictationButton({
     onChangeText(textBefore.current)
   }
 
-  let shownLabel = label
+  let shownLabel = words.dictate
   let spokenState = ''
   let ink = theme.mutedForeground
 
   if (isListening) {
-    shownLabel = stopLabel
-    spokenState = listeningLabel
+    shownLabel = words.stopDictating
+    spokenState = words.listening
     ink = theme.primaryForeground
   }
 

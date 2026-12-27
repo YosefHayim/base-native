@@ -5,32 +5,20 @@ import {
   type KeyDownEvent,
   Pressable,
   StyleSheet,
-  Text,
-  TextInput,
   View,
 } from 'react-native'
-
 import type { Memory } from './memory-shelf-list'
 import { PaperLight } from './memory-shelf-note'
+import type { MemoryShelfWords } from './memory-shelf-words'
 import { canUseNativeDriver } from './native-driver'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
-
-export interface EditorWords {
-  wordsLabel: string
-  saveLabel: string
-  closeLabel: string
-  pauseLabel: string
-  resumeLabel: string
-  removeLabel: string
-  pausedLabel: string
-  changedLabel: string
-}
+import { useTimeScale } from './use-reduced-motion'
 
 interface MemoryEditorProps {
   memory: Memory
-  words: EditorWords
+  words: MemoryShelfWords
   draft: string
   changedText: string | null
   onDraftChange: (draft: string) => void
@@ -62,7 +50,7 @@ export function MemoryEditor({
   onRemove,
 }: MemoryEditorProps) {
   const looks = useLooks(describeEditorLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const sheetRef = useRef<ComponentRef<typeof View>>(null)
   const [lift] = useState(function createLift() {
     return new Animated.Value(0)
@@ -72,14 +60,14 @@ export function MemoryEditor({
     function liftOffShelf() {
       const lifting = Animated.timing(lift, {
         toValue: 1,
-        duration: pickMotionMilliseconds(isMotionReduced, LIFT_MILLISECONDS),
+        duration: LIFT_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       lifting.start()
     },
-    [isMotionReduced, lift],
+    [lift, timeScale],
   )
 
   // The sheet takes the focus, not the field, so a phone's keyboard stays down.
@@ -109,16 +97,16 @@ export function MemoryEditor({
     onRemove(memory.id)
   }
 
-  let pauseWord = words.pauseLabel
+  let pauseWord = words.pause
 
   if (memory.state == 'paused') {
-    pauseWord = words.resumeLabel
+    pauseWord = words.resume
   }
 
   let sourceLine = memory.source
 
   if (memory.state == 'paused') {
-    sourceLine = `${words.pausedLabel} · ${memory.source}`
+    sourceLine = `${words.paused} · ${memory.source}`
   }
 
   const rise = lift.interpolate({ inputRange: [0, 1], outputRange: [-14, 0] })
@@ -135,7 +123,7 @@ export function MemoryEditor({
         <PaperLight />
 
         <TextInput
-          accessibilityLabel={words.wordsLabel}
+          accessibilityLabel={words.rememberedField}
           multiline
           onChangeText={onDraftChange}
           onSubmitEditing={saveDraft}
@@ -146,14 +134,14 @@ export function MemoryEditor({
 
         {changedText != null && (
           <Text style={looks.changed}>
-            {`${words.changedLabel}: ${changedText}`}
+            {`${words.changedTo}: ${changedText}`}
           </Text>
         )}
 
         <View style={looks.sourceRow}>
           <Text style={looks.source}>{sourceLine}</Text>
           <Pressable
-            accessibilityLabel={words.closeLabel}
+            accessibilityLabel={words.close}
             accessibilityRole="button"
             onPress={onClose}
             style={looks.close}
@@ -165,12 +153,12 @@ export function MemoryEditor({
         <View style={looks.actions}>
           <ShelfButton
             disabled={draft.trim() == ''}
-            label={words.saveLabel}
+            label={words.save}
             onPress={saveDraft}
             variant="solid"
           />
           <ShelfButton label={pauseWord} onPress={togglePause} />
-          <ShelfButton label={words.removeLabel} onPress={throwAway} />
+          <ShelfButton label={words.remove} onPress={throwAway} />
         </View>
       </View>
     </Animated.View>

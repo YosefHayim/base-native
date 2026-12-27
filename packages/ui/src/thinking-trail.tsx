@@ -5,13 +5,12 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { ChevronDownMark } from './marks'
 import { ShimmerText } from './shimmer-text'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useMovingNumber } from './thinking-trail-sign'
@@ -23,6 +22,35 @@ import {
   ThinkingTrailStep,
 } from './thinking-trail-step'
 import { useControlledOpen } from './use-controlled-open'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    thinkingTrail: ThinkingTrailWords
+  }
+}
+
+interface ThinkingTrailWords {
+  stepCount: (count: number) => string
+  working: string
+  failed: string
+  waiting: string
+}
+
+const englishWords = {
+  stepCount(count: number) {
+    if (count == 1) {
+      return '1 step'
+    }
+
+    return `${count} steps`
+  },
+  working: 'Working',
+  failed: 'Failed',
+  // Only heard, with a screen reader.
+  waiting: 'Waiting',
+}
 
 export type { ThinkingStepKind, ThinkingStepState } from './thinking-trail-sign'
 export type { ThinkingStep } from './thinking-trail-step'
@@ -56,14 +84,20 @@ export function ThinkingTrail({
   open,
   defaultOpen,
   onOpenChange,
-  doneLabel = writeStepCount(steps.length),
-  workingLabel = 'Working',
-  waitingLabel = 'Waiting',
-  failedLabel = 'Failed',
+  doneLabel,
+  workingLabel,
+  waitingLabel,
+  failedLabel,
   style,
 }: ThinkingTrailProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const words = useWords('thinkingTrail', englishWords, {
+    working: workingLabel,
+    waiting: waitingLabel,
+    failed: failedLabel,
+  })
+  const doneHeading = doneLabel ?? words.stepCount(steps.length)
   const progress = readTrailProgress(steps, isBusy)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -133,7 +167,7 @@ export function ThinkingTrail({
   function showStep(step: ThinkingStep, stepPosition: number) {
     return (
       <ThinkingTrailStep
-        failedLabel={failedLabel}
+        failedLabel={words.failed}
         isLast={stepPosition == steps.length - 1}
         isNew={hasBeenShown}
         isOpen={isOpen}
@@ -141,7 +175,7 @@ export function ThinkingTrail({
         openness={openness}
         stackPlace={pickStackPlace(stepPosition)}
         step={step}
-        waitingLabel={waitingLabel}
+        waitingLabel={words.waiting}
       />
     )
   }
@@ -181,11 +215,11 @@ export function ThinkingTrail({
           <Animated.View style={signRoomLook} />
 
           <TrailHeading
-            doneLabel={doneLabel}
+            doneLabel={doneHeading}
             isOpen={isOpen}
             progress={progress}
             steps={steps}
-            workingLabel={workingLabel}
+            workingLabel={words.working}
           />
 
           <Animated.View style={chevronLook}>
@@ -265,14 +299,6 @@ export function readTrailProgress(
   }
 
   return 'finished'
-}
-
-function writeStepCount(stepCount: number) {
-  if (stepCount == 1) {
-    return '1 step'
-  }
-
-  return `${stepCount} steps`
 }
 
 const FOLD_MILLISECONDS = 560

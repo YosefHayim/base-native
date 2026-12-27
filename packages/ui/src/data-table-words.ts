@@ -1,9 +1,19 @@
 import type { DataTableFilter } from './data-table-rules'
+import type { SharedWords } from './language'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    dataTable: DataTableLabels
+  }
+}
 
 // Every word the table brings itself. Counts arrive written, such as 1,000.
-export interface DataTableLabels {
-  search: string
-  clearSearch: string
+export interface DataTableLabels
+  extends Pick<
+    SharedWords,
+    'back' | 'clearSearch' | 'loading' | 'search' | 'tryAgain'
+  > {
   filter: string
   clearFilters: string
   removeFilter: (heading: string) => string
@@ -23,12 +33,9 @@ export interface DataTableLabels {
   to: string
   columns: string
   hideColumn: string
-  width: string
   narrower: string
   wider: string
   columnOptions: (heading: string) => string
-  back: string
-  close: string
   selectShown: string
   selectRow: string
   selectMatching: (count: string) => string
@@ -42,68 +49,95 @@ export interface DataTableLabels {
   range: (from: string, to: string, count: string) => string
   previousPage: string
   nextPage: string
-  loading: string
   loadingMore: string
   errorTitle: string
   errorDescription: string
   // Above rows from before, when newer ones did not arrive.
   oldRows: string
-  retry: string
   emptyTitle: string
   emptyDescription: string
   noMatchTitle: string
   noMatchDescription: string
 }
 
-export const englishLabels: DataTableLabels = {
-  search: 'Search',
-  clearSearch: 'Clear search',
+export const englishDataTableWords = {
   filter: 'Filter',
   clearFilters: 'Clear filters',
-  removeFilter: writeRemoveFilter,
+  // Between a heading and what it is filtered by, such as Amount from 500.
   contains: 'contains',
   is: 'is',
   atLeast: 'from',
   atMost: 'up to',
   fromDay: 'from',
   byDay: 'by',
-  span: writeSpan,
-  oneOf: writeOneOf,
+  span(from: string, to: string) {
+    return `${from} to ${to}`
+  },
+  oneOf(choices: readonly string[]) {
+    const lastChoice = choices.at(-1) ?? ''
+
+    if (choices.length < 2) {
+      return lastChoice
+    }
+
+    const firstChoices = choices.slice(0, -1).join(', ')
+
+    return `${firstChoices} or ${lastChoice}`
+  },
+  // Buttons that turn a chosen day into the first or the last one.
   fromDayInstead: 'From this day on',
   byDayInstead: 'By this day',
+  // Over the two fields for the least and the most.
   from: 'From',
   to: 'To',
   columns: 'Columns',
   hideColumn: 'Hide column',
-  width: 'Width',
   narrower: 'Narrower',
   wider: 'Wider',
-  columnOptions: writeColumnOptions,
-  back: 'Back',
-  close: 'Close',
-  selectShown: 'Select all rows on this page',
-  selectRow: 'Select',
-  selectMatching: writeSelectMatching,
-  clearSelection: 'Clear selection',
-  selected: writeSelected,
-  notShown: writeNotShown,
-  notOnThisPage: writeNotOnThisPage,
-  ascending: 'Ascending',
-  descending: 'Descending',
-  rows: writeRows,
-  range: writeRange,
-  previousPage: 'Previous page',
-  nextPage: 'Next page',
-  loading: 'Loading',
+  selectMatching(count: string) {
+    return `Select all ${count}`
+  },
+  selected(count: string) {
+    return `${count} selected`
+  },
+  notShown(count: string) {
+    return `${count} hidden by filters`
+  },
+  notOnThisPage(count: string) {
+    return `${count} not on this page`
+  },
+  rows(count: string) {
+    if (count == '1') {
+      return '1 row'
+    }
+
+    return `${count} rows`
+  },
+  range(from: string, to: string, count: string) {
+    return `${from}–${to} of ${count}`
+  },
   loadingMore: 'Loading more',
   errorTitle: 'The rows did not arrive',
   errorDescription: 'Check your connection and try again.',
   oldRows: 'The new rows did not arrive',
-  retry: 'Try again',
   emptyTitle: 'Nothing here yet',
   emptyDescription: 'New rows appear here.',
   noMatchTitle: 'No match',
   noMatchDescription: 'No row fits the search and filters.',
+  // Only heard, with a screen reader.
+  removeFilter(heading: string) {
+    return `Remove the filter on ${heading}`
+  },
+  columnOptions(heading: string) {
+    return `Options for ${heading}`
+  },
+  selectShown: 'Select all rows on this page',
+  selectRow: 'Select',
+  clearSelection: 'Clear selection',
+  ascending: 'Ascending',
+  descending: 'Descending',
+  previousPage: 'Previous page',
+  nextPage: 'Next page',
 }
 
 interface FilterWords {
@@ -111,10 +145,22 @@ interface FilterWords {
   picked: string
 }
 
+type SayingWords = Pick<
+  DataTableLabels,
+  | 'atLeast'
+  | 'atMost'
+  | 'byDay'
+  | 'contains'
+  | 'fromDay'
+  | 'is'
+  | 'oneOf'
+  | 'span'
+>
+
 // Says a filter the way a person would: Amount from 500, Due by May 1.
 export function sayFilter(
   filter: DataTableFilter,
-  labels: DataTableLabels,
+  labels: SayingWords,
   writeValue: (value: string | number) => string,
 ): FilterWords {
   switch (filter.kind) {
@@ -151,7 +197,7 @@ interface SpanWords {
   to: string | number | null
   fromWord: string
   toWord: string
-  labels: DataTableLabels
+  labels: SayingWords
   writeValue: (value: string | number) => string
 }
 
@@ -179,56 +225,4 @@ function saySpan({
   }
 
   return { link: toWord, picked: writeValue(to ?? '') }
-}
-
-function writeSpan(from: string, to: string): string {
-  return `${from} to ${to}`
-}
-
-function writeOneOf(choices: readonly string[]): string {
-  const lastChoice = choices.at(-1) ?? ''
-
-  if (choices.length < 2) {
-    return lastChoice
-  }
-
-  const firstChoices = choices.slice(0, -1).join(', ')
-
-  return `${firstChoices} or ${lastChoice}`
-}
-
-function writeRemoveFilter(heading: string): string {
-  return `Remove the filter on ${heading}`
-}
-
-function writeColumnOptions(heading: string): string {
-  return `Options for ${heading}`
-}
-
-function writeSelectMatching(count: string): string {
-  return `Select all ${count}`
-}
-
-function writeSelected(count: string): string {
-  return `${count} selected`
-}
-
-function writeNotShown(count: string): string {
-  return `${count} hidden by filters`
-}
-
-function writeNotOnThisPage(count: string): string {
-  return `${count} not on this page`
-}
-
-function writeRows(count: string): string {
-  if (count == '1') {
-    return '1 row'
-  }
-
-  return `${count} rows`
-}
-
-function writeRange(from: string, to: string, count: string): string {
-  return `${from}–${to} of ${count}`
 }

@@ -12,12 +12,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import {
   drawBrackets,
   drawOutline,
@@ -32,13 +30,41 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { ScannedCode } from './code-scanner-corners'
 
 export type CodeScannerStatus = 'searching' | 'found' | 'invalid'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    codeScanner: CodeScannerWords
+  }
+}
+
+interface CodeScannerWords {
+  scannerName: string
+  searching: string
+  found: string
+  invalid: string
+  light: string
+  typeCode: string
+}
+
+const englishWords = {
+  searching: 'Point the camera at a code',
+  found: 'Found',
+  invalid: 'This code is not valid here',
+  typeCode: 'Type the code',
+  // Only heard, with a screen reader.
+  scannerName: 'Code scanner',
+  light: 'Light',
+}
 
 interface CodeScannerProps {
   // The camera of the app. It fills the scanner.
@@ -68,18 +94,18 @@ export function CodeScanner({
   children,
   code = null,
   status = 'searching',
-  label = 'Code scanner',
-  searchingLabel = 'Point the camera at a code',
-  foundLabel = 'Found',
-  invalidLabel = 'This code is not valid here',
+  label,
+  searchingLabel,
+  foundLabel,
+  invalidLabel,
   torch,
   defaultTorch = false,
   onTorchChange,
-  torchLabel = 'Light',
+  torchLabel,
   onTypePress,
-  typeLabel = 'Type the code',
+  typeLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: CodeScannerProps) {
   const looks = useLooks(describeLooks)
   const [size, setSize] = useState<ViewSize | null>(null)
@@ -87,10 +113,18 @@ export function CodeScanner({
   const codeInSight = useCodeInSight(code, status)
 
   const isTorchOn = torch ?? storedTorch
-  const messages = {
+  const words = useWords('codeScanner', englishWords, {
+    scannerName: label,
     searching: searchingLabel,
     found: foundLabel,
     invalid: invalidLabel,
+    light: torchLabel,
+    typeCode: typeLabel,
+  })
+  const messages = {
+    searching: words.searching,
+    found: words.found,
+    invalid: words.invalid,
   }
 
   function rememberSize(event: LayoutChangeEvent) {
@@ -107,7 +141,7 @@ export function CodeScanner({
   return (
     <Entrance preset={entrance} style={[looks.outside, style]}>
       <View
-        aria-label={label}
+        aria-label={words.scannerName}
         onLayout={rememberSize}
         role="group"
         style={looks.view}
@@ -126,7 +160,7 @@ export function CodeScanner({
               {onTorchChange != null && (
                 <TorchButton
                   isOn={isTorchOn}
-                  label={torchLabel}
+                  label={words.light}
                   onPress={switchTorch}
                 />
               )}
@@ -138,7 +172,7 @@ export function CodeScanner({
                   style={pickTypeLook}
                 >
                   <Text numberOfLines={1} style={looks.toolWords}>
-                    {typeLabel}
+                    {words.typeCode}
                   </Text>
                 </Pressable>
               )}
@@ -470,6 +504,7 @@ const FIRST_STEP = 16
 
 function useBreath(isBreathing: boolean): Animated.Value {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [glow] = useState(function createGlow() {
     return new Animated.Value(1)
   })
@@ -479,7 +514,7 @@ function useBreath(isBreathing: boolean): Animated.Value {
       if (isBreathing == false || isMotionReduced) {
         const wake = Animated.timing(glow, {
           toValue: 1,
-          duration: pickMotionMilliseconds(isMotionReduced, 120),
+          duration: 120 * timeScale,
           useNativeDriver: canUseNativeDriver(),
         })
 
@@ -506,7 +541,7 @@ function useBreath(isBreathing: boolean): Animated.Value {
         breathing.stop()
       }
     },
-    [glow, isBreathing, isMotionReduced],
+    [glow, isBreathing, isMotionReduced, timeScale],
   )
 
   return glow

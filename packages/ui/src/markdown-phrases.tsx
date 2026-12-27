@@ -5,10 +5,8 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
 } from 'react-native'
-
 import {
   CODE_FONT,
   LINE_HEIGHT_SHARE,
@@ -21,6 +19,7 @@ import {
   type SoftPhrase,
   softenLastWords,
 } from './markdown-words'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

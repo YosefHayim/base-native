@@ -5,12 +5,11 @@ import {
   type PressableInstance,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
 } from 'react-native'
-
 import { FloatingPanel } from './floating-panel'
 import { Icon, type IconName } from './icon'
 import { describePanelLooks } from './panel-looks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useRowHeight } from './use-row-height'

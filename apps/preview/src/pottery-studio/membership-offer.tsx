@@ -1,11 +1,12 @@
 import { Button } from 'base-native/button'
 import { Card } from 'base-native/card'
 import { Icon } from 'base-native/icon'
+import { Text } from 'base-native/text'
 import type { Theme } from 'base-native/theme'
 import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/pottery-studio.json'
 

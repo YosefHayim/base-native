@@ -8,11 +8,9 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { markFoundWords } from './help-search'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
@@ -32,7 +30,12 @@ import {
   rememberSearch,
   type SearchFilter,
 } from './search-screen-rules'
+import {
+  englishSearchScreenWords,
+  type SearchWords,
+} from './search-screen-words'
 import { Skeleton } from './skeleton'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
@@ -40,6 +43,7 @@ import {
   useSearchAnswers,
   useWaysOn,
 } from './use-search-answers'
+import { useWords } from './use-words'
 
 export type {
   SearchAnswer,
@@ -47,85 +51,8 @@ export type {
   SearchGroup,
   SearchResult,
 } from './search-screen-rules'
+export type { SearchWords } from './search-screen-words'
 export type { SearchRequest } from './use-search-answers'
-
-export interface SearchWords {
-  cancel: string
-  search: string
-  clearSearch: string
-  filters: string
-  recent: string
-  clearRecent: string
-  forget: (text: string) => string
-  forgotten: string
-  undo: string
-  ideas: string
-  // On an empty start, until there is something recent.
-  startTitle: string
-  startLine: string
-  results: (count: number) => string
-  showAll: (count: number) => string
-  noResults: (text: string) => string
-  // Over the ways that find something.
-  waysOn: string
-  onlyWords: (text: string) => string
-  withoutFilter: (label: string) => string
-  withoutFilters: string
-  noWays: string
-  ask: string
-  failed: string
-  failedLine: string
-  tryAgain: string
-  offline: string
-  offlineLine: (text: string) => string
-}
-
-const DEFAULT_WORDS: SearchWords = {
-  cancel: 'Cancel',
-  search: 'Search',
-  clearSearch: 'Clear search',
-  filters: 'Filters',
-  recent: 'Recent',
-  clearRecent: 'Clear',
-  forget: function writeForget(text) {
-    return `Forget “${text}”`
-  },
-  forgotten: 'Removed',
-  undo: 'Undo',
-  ideas: 'Good to start with',
-  startTitle: 'What are you looking for?',
-  startLine: 'One word is enough.',
-  results: function writeResults(count) {
-    if (count == 1) {
-      return '1 result'
-    }
-
-    return `${count} results`
-  },
-  showAll: function writeShowAll(count) {
-    return `Show all ${count}`
-  },
-  noResults: function writeNoResults(text) {
-    return `Nothing for “${text}”`
-  },
-  waysOn: 'Closest matches',
-  onlyWords: function writeOnlyWords(text) {
-    return `Only “${text}”`
-  },
-  withoutFilter: function writeWithoutFilter(label) {
-    return `Without “${label}”`
-  },
-  withoutFilters: 'Without filters',
-  noWays: 'Try another word, or a shorter one.',
-  ask: 'Ask us',
-  failed: "The search didn't work",
-  failedLine: 'What you typed is still here.',
-  tryAgain: 'Try again',
-  offline: "You're offline",
-  offlineLine: function writeOfflineLine(text) {
-    return `We'll look for “${text}” as soon as you're back.`
-  },
-}
 
 interface SearchScreenProps {
   // Every search, also while someone still types. Pass signal to fetch.
@@ -176,7 +103,7 @@ export function SearchScreen({
   onAsk,
   onBack,
 }: SearchScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('searchScreen', englishSearchScreenWords, ownWords)
   const looks = useLooks(describeLooks)
   const [typed, setTyped] = useState(defaultSearch)
   const [ownRecent, setOwnRecent] = useState(defaultRecent)

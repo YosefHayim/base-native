@@ -11,12 +11,11 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -37,7 +36,7 @@ interface HintProps {
 
 interface HintCalloutProps {
   controlWidth: number | null
-  entrance: EntrancePreset
+  entrance: EntrancePreset | undefined
   isHidden: boolean
   message: string
   onCalloutTap: () => void
@@ -73,7 +72,7 @@ export function Hint({
   defaultOpen = false,
   onOpenChange,
   style,
-  entrance = 'rise',
+  entrance,
 }: HintProps) {
   const looks = useLooks(describeLooks)
   const { isOpen, changeOpen } = useControlledOpen(

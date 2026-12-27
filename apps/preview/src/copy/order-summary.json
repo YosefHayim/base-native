@@ -110,7 +110,7 @@
     {
       "name": "locale",
       "kind": "string",
-      "notes": "How amounts are written, such as de-DE. The device decides by default."
+      "notes": "How amounts are written, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "title",
@@ -165,7 +165,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default rise."
+      "notes": "How it appears. Default: the theme, or else rise."
     },
     {
       "name": "readOrderTotal",

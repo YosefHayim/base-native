@@ -7,7 +7,7 @@ import {
 } from 'react-native'
 
 import { glideEase } from './use-glide'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface OrderSummaryFoldProps {
   isOpen: boolean
@@ -17,7 +17,7 @@ interface OrderSummaryFoldProps {
 // Folded content stays alive, so a coupon field in it keeps its coupon. It is
 // not displayed, so no finger, key or screen reader gets to it.
 export function OrderSummaryFold({ isOpen, children }: OrderSummaryFoldProps) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   // How it was when it last stood still, or null after a movement was cut off.
   const [restingOpen, setRestingOpen] = useState<boolean | null>(isOpen)
   const [contentHeight, setContentHeight] = useState(0)
@@ -31,7 +31,7 @@ export function OrderSummaryFold({ isOpen, children }: OrderSummaryFoldProps) {
     function moveFold() {
       const moving = Animated.timing(openness, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, FOLD_MILLISECONDS),
+        duration: FOLD_MILLISECONDS * timeScale,
         easing: glideEase,
         useNativeDriver: false,
       })
@@ -45,7 +45,7 @@ export function OrderSummaryFold({ isOpen, children }: OrderSummaryFoldProps) {
         setRestingOpen(null)
       })
     },
-    [isMotionReduced, isOpen, openness],
+    [isOpen, openness, timeScale],
   )
 
   function measureContent(event: LayoutChangeEvent) {

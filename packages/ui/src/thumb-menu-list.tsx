@@ -3,10 +3,10 @@ import {
   type KeyDownEvent,
   Pressable,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
 } from 'react-native'
+import { Text } from './text'
 
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'

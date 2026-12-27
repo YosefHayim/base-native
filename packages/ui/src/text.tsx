@@ -1,34 +1,44 @@
-import { createContext, useContext } from 'react'
+import { type ComponentProps, createContext, useContext } from 'react'
 import {
+  Animated,
   Text as PhoneText,
   TextInput as PhoneTextInput,
+  Platform,
   type StyleProp,
   StyleSheet,
-  type TextInputProps,
-  type TextProps,
   type TextStyle,
 } from 'react-native'
 
+import { sharedDirection } from './shared-direction'
 import type { FontPerWeight, ThemeFont } from './theme'
 import { useTheme } from './theme-provider'
 
 const sharedIsInsideText = createContext(false)
 
 // React Native's Text in the font of the theme. Every text of the kit is one.
-export function Text({ style, children, ...textProps }: TextProps) {
+export function Text({
+  style,
+  children,
+  ...textProps
+}: ComponentProps<typeof PhoneText>) {
   const { font } = useTheme()
+  const direction = useContext(sharedDirection)
   const isInsideText = useContext(sharedIsInsideText)
+  const look = addSide(direction, style)
 
   if (font == null) {
     return (
-      <PhoneText style={style} {...textProps}>
+      <PhoneText style={look} {...textProps}>
         {children}
       </PhoneText>
     )
   }
 
   return (
-    <PhoneText style={addFont({ font, style, isInsideText })} {...textProps}>
+    <PhoneText
+      style={addFont({ font, style: look, isInsideText })}
+      {...textProps}
+    >
       <sharedIsInsideText.Provider value={true}>
         {children}
       </sharedIsInsideText.Provider>
@@ -36,8 +46,14 @@ export function Text({ style, children, ...textProps }: TextProps) {
   )
 }
 
+// For words that move or fade.
+export const AnimatedText = Animated.createAnimatedComponent(Text)
+
 // The same for a field to type in.
-export function TextInput({ style, ...fieldProps }: TextInputProps) {
+export function TextInput({
+  style,
+  ...fieldProps
+}: ComponentProps<typeof PhoneTextInput>) {
   const { font } = useTheme()
 
   if (font == null) {
@@ -51,6 +67,26 @@ export function TextInput({ style, ...fieldProps }: TextInputProps) {
     />
   )
 }
+
+// In a browser each text takes its side from its own first letter, so an English
+// name would stand on the left of a Hebrew app. On a phone it already stands
+// where the app starts.
+function addSide(
+  direction: 'ltr' | 'rtl',
+  style: StyleProp<TextStyle>,
+): StyleProp<TextStyle> {
+  if (Platform.OS == 'web' && direction == 'rtl') {
+    return [looks.fromTheRight, style]
+  }
+
+  return style
+}
+
+const looks = StyleSheet.create({
+  fromTheRight: {
+    textAlign: 'right',
+  },
+})
 
 interface FontPlace {
   font: ThemeFont

@@ -4,20 +4,37 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
 import { copyText } from './copy-text'
 import { splitIntoColumns } from './detail-list-columns'
 import { Entrance, type EntrancePreset } from './entrance'
 import { readTextDirection } from './moving-number-text'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    detailList: DetailListWords
+  }
+}
+
+interface DetailListWords {
+  notSet: string
+  copy: string
+  copied: string
+}
+
+const englishWords = {
+  notSet: 'Not set',
+}
 
 export interface Detail {
   label: string
@@ -66,23 +83,28 @@ interface CopyGlyphProps {
 export function DetailList({
   details,
   columns = 'auto',
-  emptyLabel = 'Not set',
-  copyLabel = 'Copy',
-  copiedLabel = 'Copied',
+  emptyLabel,
+  copyLabel,
+  copiedLabel,
   onCopy,
   style,
-  entrance = 'rise',
+  entrance,
 }: DetailListProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('detailList', englishWords, {
+    notSet: emptyLabel,
+    copy: copyLabel,
+    copied: copiedLabel,
+  })
 
   function showDetail(detail: Detail) {
     return (
       <View key={detail.label} role="listitem" style={looks.line}>
         <DetailRow
-          copiedLabel={copiedLabel}
-          copyLabel={copyLabel}
+          copiedLabel={words.copied}
+          copyLabel={words.copy}
           detail={detail}
-          emptyLabel={emptyLabel}
+          emptyLabel={words.notSet}
           onCopy={onCopy}
         />
       </View>

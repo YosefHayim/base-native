@@ -17,6 +17,8 @@ import type { EditorLanguage } from './languages'
 // Two fonts that every computer has, so the page has nothing to load.
 export type EditorFont = 'phone' | 'Georgia' | 'Courier New'
 export type EditorVibration = 'off' | 'on'
+// Usual leaves it to each control: a poll counts and a stepper stands still.
+export type EditorNumbers = 'usual' | NumberEffect
 
 export interface ThemeSettings {
   // Without a brand the kit is black on light and white on dark.
@@ -27,7 +29,7 @@ export interface ThemeSettings {
   font: EditorFont
   shadows: Shadows
   entrance: EntrancePreset
-  numbers: NumberEffect
+  numbers: EditorNumbers
   selection: SelectionMotion
   speed: MotionSpeed
   language: EditorLanguage
@@ -42,7 +44,7 @@ export const defaultSettings: ThemeSettings = {
   font: 'phone',
   shadows: 'soft',
   entrance: 'rise',
-  numbers: 'none',
+  numbers: 'usual',
   selection: 'liquid',
   speed: 'normal',
   language: 'english',
@@ -66,7 +68,8 @@ export const fontChoices: readonly EditorFont[] = [
   'Courier New',
 ]
 export const shadowsChoices: readonly Shadows[] = ['none', 'soft', 'deep']
-export const numbersChoices: readonly NumberEffect[] = [
+export const numbersChoices: readonly EditorNumbers[] = [
+  'usual',
   'none',
   'roll',
   'slide',
@@ -89,6 +92,7 @@ export const languageChoices: readonly EditorLanguage[] = [
   'english',
   'german',
   'french',
+  'hebrew',
 ]
 export const vibrationChoices: readonly EditorVibration[] = ['off', 'on']
 
@@ -133,7 +137,7 @@ function pickMotionChoices(settings: ThemeSettings) {
     choices.entrance = entrance
   }
 
-  if (numbers != defaultSettings.numbers) {
+  if (numbers != 'usual') {
     choices.numbers = numbers
   }
 

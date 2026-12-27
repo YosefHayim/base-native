@@ -1,13 +1,5 @@
 import { type ReactNode, useEffect, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native'
-
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
 import { Avatar, AvatarImage, pickAvatarSize } from './avatar'
 import { CallRings } from './call-rings'
 import {
@@ -20,9 +12,10 @@ import type { CallWords } from './call-screen-words'
 import { Entrance } from './entrance'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export interface CallPerson {
   name: string
@@ -46,7 +39,7 @@ export function ShrinkingRoom({
   corner,
 }: ShrinkingRoomProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [isGone, setIsGone] = useState(isSmall)
   const [smallness] = useState(function createSmallness() {
     return new Animated.Value(Number(isSmall))
@@ -60,7 +53,7 @@ export function ShrinkingRoom({
     function changeSize() {
       const changing = Animated.timing(smallness, {
         toValue: Number(isSmall),
-        duration: pickMotionMilliseconds(isMotionReduced, SHRINK_MILLISECONDS),
+        duration: SHRINK_MILLISECONDS * timeScale,
         easing: Easing.bezier(0.3, 0, 0.1, 1),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -71,7 +64,7 @@ export function ShrinkingRoom({
         }
       })
     },
-    [isSmall, isMotionReduced, smallness],
+    [isSmall, smallness, timeScale],
   )
 
   if (isGone && isSmall) {
@@ -132,7 +125,7 @@ interface SpeakingFaceProps {
 export function SpeakingFace({ person, isCalling, level }: SpeakingFaceProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [loudness] = useState(function createLoudness() {
     return new Animated.Value(level)
   })
@@ -141,12 +134,12 @@ export function SpeakingFace({ person, isCalling, level }: SpeakingFaceProps) {
     function followVoice() {
       Animated.timing(loudness, {
         toValue: level,
-        duration: pickMotionMilliseconds(isMotionReduced, VOICE_MILLISECONDS),
+        duration: VOICE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [level, isMotionReduced, loudness],
+    [level, loudness, timeScale],
   )
 
   const scale = loudness.interpolate({

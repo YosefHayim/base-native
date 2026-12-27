@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   Animated,
   type GestureResponderEvent,
@@ -15,20 +9,37 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { IndexBarRail } from './index-bar-rail'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
+import { useFadeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export interface IndexBarGroup {
   letter: string
   names: readonly string[]
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    indexBar: IndexBarWords
+  }
+}
+
+interface IndexBarWords {
+  letters: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  letters: 'Letters',
 }
 
 type IndexBarLayout = 'list' | 'rail'
@@ -82,14 +93,16 @@ export function IndexBar({
   groups,
   layout = 'list',
   letters: railLetters,
-  label = 'Letters',
+  label,
   value,
   defaultValue,
   onValueChange,
   style,
-  entrance = 'rise',
+  entrance,
 }: IndexBarProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('indexBar', englishWords, { letters: label })
+  const vibrate = useVibration()
   const session = useRef<IndexBarSession | null>(null)
   const railHeightRef = useRef(0)
   const seenLetter = useRef<string | null>(null)
@@ -108,6 +121,7 @@ export function IndexBar({
     return new Animated.Value(1)
   }
 
+  const fadeScale = useFadeScale()
   const [heldLetter, setHeldLetter] = useState(createHeldLetter)
   const [listOpacity] = useState(createListOpacity)
   const [railPan, setRailPan] = useState<ReturnType<
@@ -170,35 +184,33 @@ export function IndexBar({
   const shownLetter = readShownLetter(value, heldLetter, groups)
   const orderedGroups = readOrderedGroups(groups, shownLetter)
 
-  const markLetter = useCallback(
-    function markLetter(letter: string) {
-      const isUncontrolled = value == null
+  function markLetter(letter: string) {
+    if (letter != shownLetter) {
+      vibrate('tick')
+    }
 
-      if (isUncontrolled) {
-        setHeldLetter(letter)
-      }
+    const isUncontrolled = value == null
 
-      const isMissingListener = onValueChange == null
+    if (isUncontrolled) {
+      setHeldLetter(letter)
+    }
 
-      if (isMissingListener) {
-        return
-      }
+    const isMissingListener = onValueChange == null
 
-      onValueChange(letter)
-    },
-    [value, onValueChange],
-  )
+    if (isMissingListener) {
+      return
+    }
 
-  useLayoutEffect(
-    function rememberRailSession() {
-      session.current = {
-        letters,
-        railHeight: railHeightRef.current,
-        markLetter,
-      }
-    },
-    [letters, markLetter],
-  )
+    onValueChange(letter)
+  }
+
+  useLayoutEffect(function rememberRailSession() {
+    session.current = {
+      letters,
+      railHeight: railHeightRef.current,
+      markLetter,
+    }
+  })
 
   useEffect(
     function fadeOrderedGroups() {
@@ -224,7 +236,7 @@ export function IndexBar({
 
       const fade = Animated.timing(listOpacity, {
         toValue: 1,
-        duration: LIST_SHIFT_MILLISECONDS,
+        duration: LIST_SHIFT_MILLISECONDS * fadeScale,
         useNativeDriver: isNativeDriver,
       })
 
@@ -234,7 +246,7 @@ export function IndexBar({
         fade.stop()
       }
     },
-    [listOpacity, shownLetter],
+    [fadeScale, listOpacity, shownLetter],
   )
 
   function handleRailLayout(event: LayoutChangeEvent) {
@@ -270,7 +282,7 @@ export function IndexBar({
     return (
       <Entrance preset={entrance} style={[looks.railAlone, style]}>
         <IndexBarRail
-          label={label}
+          label={words.letters}
           letter={shownLetter}
           letters={railLetters ?? letters}
           usedLetters={letters}

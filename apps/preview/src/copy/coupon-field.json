@@ -84,12 +84,12 @@
     {
       "name": "locale",
       "kind": "string",
-      "notes": "How the amount is written, such as de-DE. The device decides by default."
+      "notes": "How the amount is written, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "labels",
       "kind": "Partial<CouponFieldLabels>",
-      "notes": "Other words for add, apply, checking, remove, removed, wrong, expired, failed and savings."
+      "notes": "Other words for couponCode, add, apply, checking, removeCode, codeRemoved, wrong, expired, failed and savings."
     },
     {
       "name": "style",
@@ -99,7 +99,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default rise."
+      "notes": "How it appears. Default: the theme, or else rise."
     }
   ]
 }

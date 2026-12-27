@@ -8,19 +8,36 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+interface ShowMoreWords {
+  showMore: string
+  showLess: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    showMore: ShowMoreWords
+  }
+}
+
+const englishWords = {
+  showMore: 'Show more',
+  showLess: 'Show less',
+}
 
 interface ShowMoreProps {
   children: ReactNode
@@ -69,12 +86,16 @@ export function ShowMore({
   open,
   defaultOpen = false,
   onOpenChange,
-  moreLabel = 'Show more',
-  lessLabel = 'Show less',
+  moreLabel,
+  lessLabel,
   fadeColor,
   style,
-  entrance = 'rise',
+  entrance,
 }: ShowMoreProps) {
+  const words = useWords('showMore', englishWords, {
+    showMore: moreLabel,
+    showLess: lessLabel,
+  })
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const phoneText = useWindowDimensions()
@@ -143,7 +164,7 @@ export function ShowMore({
       {isCut && (
         <ShowMoreButton
           isOpen={isOpen}
-          label={pickButtonLabel(isOpen, moreLabel, lessLabel)}
+          label={pickButtonLabel(isOpen, words.showMore, words.showLess)}
           openProgress={openProgress}
           onPress={handlePress}
         />
@@ -153,7 +174,7 @@ export function ShowMore({
 }
 
 function useOpenProgress(isOpen: boolean): Animated.Value {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [openProgress] = useState(function createOpenProgress() {
     return new Animated.Value(readOpenProgress(isOpen))
   })
@@ -162,7 +183,7 @@ function useOpenProgress(isOpen: boolean): Animated.Value {
     function slideOpenOrClosed() {
       const slide = Animated.timing(openProgress, {
         toValue: readOpenProgress(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, SLIDE_MILLISECONDS),
+        duration: SLIDE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         // A height cannot move on the native driver.
         useNativeDriver: false,
@@ -174,7 +195,7 @@ function useOpenProgress(isOpen: boolean): Animated.Value {
         slide.stop()
       }
     },
-    [isMotionReduced, isOpen, openProgress],
+    [isOpen, openProgress, timeScale],
   )
 
   return openProgress

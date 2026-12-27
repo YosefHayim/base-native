@@ -95,7 +95,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when the button mounts."
+      "notes": "Default: the theme, or else rise. Plays when the button mounts."
     }
   ],
   "componentsTitle": "Components",
@@ -232,7 +232,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when it mounts."
+      "notes": "Default: the theme, or else rise. Plays when it mounts."
     }
   ],
   "switchInstallCommand": "npx base-native add switch",
@@ -272,7 +272,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when it mounts."
+      "notes": "Default: the theme, or else rise. Plays when it mounts."
     }
   ],
   "textFieldInstallCommand": "npx base-native add text-field",
@@ -322,7 +322,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when it mounts."
+      "notes": "Default: the theme, or else rise. Plays when it mounts."
     }
   ]
 }

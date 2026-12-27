@@ -3,11 +3,9 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   boardColors,
   type DepartureBoardSize,
@@ -20,6 +18,7 @@ import {
   readsRightToLeft,
 } from './departure-board-drum'
 import { useDirection } from './direction'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

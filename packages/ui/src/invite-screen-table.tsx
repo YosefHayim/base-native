@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
-
+import { Pressable, StyleSheet, View } from 'react-native'
 import { Avatar, pickAvatarSize } from './avatar'
 import { Entrance } from './entrance'
 import { Icon } from './icon'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

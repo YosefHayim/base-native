@@ -10,6 +10,7 @@ import {
   writeLength,
   writeTime,
 } from './day-ring-time'
+import { englishDayRingWords } from './day-ring-words'
 
 const limits = { step: 15, shortest: 60, longest: 720 }
 const night = { start: 1395, end: 420 }
@@ -86,8 +87,8 @@ describe('a day ring', function describeDayRing() {
 
   it('writes times and lengths', function writesWords() {
     expect(writeTime(1455)).toBe('00:15')
-    expect(writeLength(465)).toBe('7 h 45')
-    expect(writeLength(480)).toBe('8 h')
-    expect(writeLength(45)).toBe('45 min')
+    expect(writeLength(465, englishDayRingWords)).toBe('7 h 45')
+    expect(writeLength(480, englishDayRingWords)).toBe('8 h')
+    expect(writeLength(45, englishDayRingWords)).toBe('45 min')
   })
 })

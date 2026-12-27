@@ -11,11 +11,9 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { usePlayingPosition } from './audio-player-clock'
 import { Entrance } from './entrance'
 import { Icon, type IconName } from './icon'
@@ -27,9 +25,11 @@ import {
   pickRowLight,
 } from './lyrics-lines'
 import { LyricsRowView, type LyricsSize } from './lyrics-row'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { LyricsLine } from './lyrics-lines'
 export type { LyricsSize } from './lyrics-row'
@@ -49,6 +49,26 @@ interface LyricsProps {
 
 type ScrollMove = NativeSyntheticEvent<NativeScrollEvent>
 
+interface LyricsWords {
+  backToSong: string
+  lyrics: string
+  musicWithoutWords: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    lyrics: LyricsWords
+  }
+}
+
+const englishWords = {
+  backToSong: 'Back to the song',
+  // Only heard, with a screen reader.
+  lyrics: 'Lyrics',
+  musicWithoutWords: 'Music without words',
+}
+
 export function Lyrics({
   lines,
   position,
@@ -56,14 +76,20 @@ export function Lyrics({
   speed = 1,
   onSeek,
   size = 'md',
-  label = 'Lyrics',
-  followLabel = 'Back to the song',
-  breakLabel = 'Music without words',
+  label,
+  followLabel,
+  breakLabel,
   style,
 }: LyricsProps) {
+  const words = useWords('lyrics', englishWords, {
+    lyrics: label,
+    backToSong: followLabel,
+    musicWithoutWords: breakLabel,
+  })
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const rows = useMemo(
     function readRows() {
@@ -125,7 +151,7 @@ export function Lyrics({
 
     Animated.timing(glide, {
       toValue: middle,
-      duration: GLIDE_MILLISECONDS,
+      duration: GLIDE_MILLISECONDS * timeScale,
       easing: Easing.bezier(0.3, 0, 0.1, 1),
       useNativeDriver: false,
     }).start(function rest({ finished }) {
@@ -273,7 +299,7 @@ export function Lyrics({
   return (
     <View style={[looks.frame, style]}>
       <ScrollView
-        accessibilityLabel={label}
+        accessibilityLabel={words.lyrics}
         contentContainerStyle={{ paddingVertical: height / 2 }}
         onContentSizeChange={placeAfterLayout}
         onLayout={rememberHeight}
@@ -296,7 +322,7 @@ export function Lyrics({
 
           return (
             <LyricsRowView
-              breakLabel={breakLabel}
+              breakLabel={words.musicWithoutWords}
               isActive={isActive}
               key={row.id}
               light={pickRowLight({ rowNumber, activeNumber, isFollowing })}
@@ -326,7 +352,7 @@ export function Lyrics({
                 strokeWidth={2}
                 width={16}
               />
-              <Text style={looks.followWords}>{followLabel}</Text>
+              <Text style={looks.followWords}>{words.backToSong}</Text>
             </Pressable>
           </Entrance>
         </View>

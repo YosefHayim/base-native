@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 const english = createLanguage({ locale: 'en-US' })
+const sundayFirst = createLanguage({ locale: 'en-US', weekStartsOn: 'sunday' })
 const newYearsDay = new Date(2027, 0, 1)
 const RealDateFormat = Intl.DateTimeFormat
 
@@ -66,6 +67,22 @@ describe('dates on a German phone', function describeGermanPhone() {
     )
 
     expect(weekStrip).toContain('janvier')
+  })
+
+  test('start the week on Monday until the app names a day', function startsWeek() {
+    const usual = renderToStaticMarkup(
+      <ThemeProvider language={english}>
+        <WeekStrip defaultValue={newYearsDay} />
+      </ThemeProvider>,
+    )
+    const chosen = renderToStaticMarkup(
+      <ThemeProvider language={sundayFirst}>
+        <WeekStrip defaultValue={newYearsDay} />
+      </ThemeProvider>,
+    )
+
+    expect(usual.indexOf('Monday')).toBeLessThan(usual.indexOf('Sunday'))
+    expect(chosen.indexOf('Sunday')).toBeLessThan(chosen.indexOf('Monday'))
   })
 
   test('open on this month at once', function opensOnThisMonth() {

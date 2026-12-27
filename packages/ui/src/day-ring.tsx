@@ -12,12 +12,10 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-
 import {
   BAND_WIDTH,
   DayRingDrawing,
@@ -39,9 +37,17 @@ import {
   writeLength,
   writeTime,
 } from './day-ring-time'
+import { englishDayRingWords } from './day-ring-words'
 import { MovingNumber, type NumberEffect } from './moving-number'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
+import { useWords } from './use-words'
 
 export type { DayRange } from './day-ring-time'
 
@@ -130,16 +136,17 @@ export function DayRing({
   longest = DAY_MINUTES - 30,
   startSign,
   endSign,
-  startLabel = 'From',
-  endLabel = 'To',
+  startLabel,
+  endLabel,
   formatTime = writeTime,
-  formatLength = writeLength,
-  numberEffect = 'none',
+  formatLength,
+  numberEffect,
   size = 'md',
   disabled = false,
   style,
 }: DayRingProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const theme = useTheme()
   const [ownValue, setOwnValue] = useState(defaultValue)
   const [heldGrip, setHeldGrip] = useState<DayRingGrip | null>(null)
@@ -150,7 +157,17 @@ export function DayRing({
   const ringRef = useRef<ComponentRef<typeof View>>(null)
   const appRange = value ?? ownValue
   const range = fitRange(appRange, limits)
-  const lengthWords = formatLength(readLength(range))
+  const words = useWords('dayRing', englishDayRingWords, {
+    from: startLabel,
+    to: endLabel,
+  })
+  const length = readLength(range)
+  let lengthWords = writeLength(length, words)
+
+  if (formatLength != null) {
+    lengthWords = formatLength(length)
+  }
+
   const startWords = formatTime(range.start)
   const endWords = formatTime(range.end)
   const apartMinutes =
@@ -207,6 +224,7 @@ export function DayRing({
       return
     }
 
+    vibrate('tick')
     setOwnValue(nextRange)
     onValueChange?.(nextRange)
   }
@@ -365,7 +383,7 @@ export function DayRing({
         <Handle
           disabled={disabled}
           isHeld={heldGrip == 'start' || heldGrip == 'both'}
-          label={startLabel}
+          label={words.from}
           minute={range.start}
           shownAt={shownEnds.start}
           onMove={moveStart}
@@ -377,7 +395,7 @@ export function DayRing({
         <Handle
           disabled={disabled}
           isHeld={heldGrip == 'end' || heldGrip == 'both'}
-          label={endLabel}
+          label={words.to}
           minute={range.end}
           shownAt={shownEnds.end}
           onMove={moveEnd}

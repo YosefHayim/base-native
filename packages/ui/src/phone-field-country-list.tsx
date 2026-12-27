@@ -4,13 +4,10 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputKeyPressEvent,
   View,
   type ViewInstance,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
 import { Flag, listFlagCodes } from './flag'
 import { FloatingPanel } from './floating-panel'
@@ -18,6 +15,7 @@ import { CloseMark, SearchMark } from './marks'
 import { describePanelLooks } from './panel-looks'
 import type { PhoneCountry } from './phone-field-countries'
 import { searchPhoneCountries } from './phone-field-rules'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRowHeight } from './use-row-height'

@@ -12,19 +12,18 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark, SearchMark } from './marks'
 import { useModalRoom } from './modal-room'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWindowBackButton } from './use-back-button'
+import { useSharedWords } from './use-words'
 import { WindowTop } from './window-top'
 
 interface NotedCommand {
@@ -127,7 +126,7 @@ export function Command({
   children,
   defaultQuery = '',
   style,
-  entrance = 'rise',
+  entrance,
 }: CommandProps) {
   const looks = useLooks(describeLooks)
   const [query, setQuery] = useState(defaultQuery)
@@ -164,6 +163,7 @@ export function Command({
 function CommandDialogClose({ isShown, onPress }: CommandDialogCloseProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const words = useSharedWords()
   const isCloseHidden = isShown == false
 
   if (isCloseHidden) {
@@ -172,7 +172,7 @@ function CommandDialogClose({ isShown, onPress }: CommandDialogCloseProps) {
 
   return (
     <Pressable
-      accessibilityLabel="Close"
+      accessibilityLabel={words.close}
       accessibilityRole="button"
       style={looks.closeButton}
       onPress={onPress}

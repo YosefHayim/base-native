@@ -1,14 +1,8 @@
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { MovingNumber, type NumberEffect } from './moving-number'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { listZeros, mixAmounts, useGlide } from './use-glide'
@@ -138,8 +132,8 @@ export function ActivityGauge({
   style,
   description,
   title,
-  numberEffect = 'none',
-  entrance = 'rise',
+  numberEffect,
+  entrance,
 }: ActivityGaugeProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

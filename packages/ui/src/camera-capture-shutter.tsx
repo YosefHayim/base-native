@@ -15,7 +15,7 @@ import { slideWhileFilming } from './camera-capture-zoom'
 import { isScreenReaderClick } from './confirm-slider'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface CameraShutterProps {
   label: string
@@ -293,7 +293,7 @@ function pickRingOpacity(timeShare: number): number {
 }
 
 function useMovingShare(isOn: boolean): Animated.Value {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [share] = useState(function createShare() {
     return new Animated.Value(Number(isOn))
   })
@@ -302,7 +302,7 @@ function useMovingShare(isOn: boolean): Animated.Value {
     function moveShare() {
       const move = Animated.timing(share, {
         toValue: Number(isOn),
-        duration: pickMotionMilliseconds(isMotionReduced, MORPH_MILLISECONDS),
+        duration: MORPH_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         // The disc changes its size and corners, which only JavaScript can move.
         useNativeDriver: false,
@@ -310,7 +310,7 @@ function useMovingShare(isOn: boolean): Animated.Value {
 
       move.start()
     },
-    [isMotionReduced, isOn, share],
+    [isOn, share, timeScale],
   )
 
   return share

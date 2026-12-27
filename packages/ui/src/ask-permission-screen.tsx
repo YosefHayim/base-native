@@ -4,19 +4,26 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
-export interface AskPermissionWords {
-  back: string
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    askPermissionScreen: AskPermissionWords
+  }
+}
+
+export interface AskPermissionWords extends Pick<SharedWords, 'back'> {
   // Apple wants "Continue" or "Next" here and never "Allow".
   goOn: string
   next: string
@@ -78,8 +85,7 @@ interface SettingsStepsProps {
   steps: readonly string[]
 }
 
-const DEFAULT_WORDS: AskPermissionWords = {
-  back: 'Back',
+const englishWords = {
   goOn: 'Continue',
   next: 'Your phone asks next. You can change it later.',
   later: 'Not now',
@@ -107,7 +113,7 @@ export function AskPermissionScreen({
   onBack,
   backSign = 'back',
 }: AskPermissionScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('askPermissionScreen', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const { isSending, problem, send } = useScreenSend(words.failed)
   const canBeLeft = permission == 'notifications'

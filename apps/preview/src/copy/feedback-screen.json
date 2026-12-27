@@ -12,7 +12,7 @@
     "askSoSo": "Was würde es besser machen?",
     "askHappy": "Was gefällt Ihnen am besten?",
     "messageExample": "Ein paar Worte genügen",
-    "send": "An das Entwicklungsteam senden",
+    "sendToTeam": "An das Entwicklungsteam senden",
     "reviewInStore": "Eine Bewertung im Store schreiben"
   },
   "states": {
@@ -93,7 +93,7 @@
     "askSoSo": "The question in the middle. Default What would make it better?",
     "askHappy": "The question for a happy face. Default What do you like most?",
     "messageExample": "Default A few words are enough.",
-    "send": "The main button. Default Send to the team.",
+    "sendToTeam": "The main button. Default Send to the team.",
     "reviewInStore": "Default Write a review in the store.",
     "answerMissing": "Default Move the face or write a few words.",
     "failed": "When onSend throws. Default It wasn’t sent. Check your connection and try again.",

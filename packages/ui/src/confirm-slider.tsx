@@ -9,19 +9,42 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { useDirection } from './direction'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    confirmSlider: ConfirmSliderWords
+  }
+}
+
+interface ConfirmSliderWords {
+  holdEnter: string
+  doubleTap: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  holdEnter: 'Press and hold Enter to confirm',
+  doubleTap: 'Double tap to confirm',
+}
 
 export type ConfirmSliderGesture = 'slide' | 'hold'
 export type ConfirmSliderVariant = 'primary' | 'destructive'
@@ -51,7 +74,7 @@ interface SlideMove {
 interface PlateRest {
   progress: Animated.Value
   isAtEnd: boolean
-  isMotionReduced: boolean
+  timeScale: number
 }
 
 interface PlateMarkProps {
@@ -75,14 +98,16 @@ export function ConfirmSlider({
   gesture = 'slide',
   variant = 'primary',
   disabled = false,
-  hint = readDefaultHint(),
+  hint,
   style,
-  entrance = 'rise',
+  entrance,
 }: ConfirmSliderProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const words = useWords('confirmSlider', englishWords)
+  const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [storedConfirmed, setStoredConfirmed] = useState(false)
   const [plateWidth, setPlateWidth] = useState(0)
@@ -127,9 +152,9 @@ export function ConfirmSlider({
         clearTimeout(holdTimer.current)
       }
 
-      movePlateToRest({ progress, isAtEnd, isMotionReduced })
+      movePlateToRest({ progress, isAtEnd, timeScale })
     },
-    [isLocked, isAtEnd, isMotionReduced, progress],
+    [isLocked, isAtEnd, progress, timeScale],
   )
 
   useEffect(function stopHoldWhenGone() {
@@ -152,7 +177,7 @@ export function ConfirmSlider({
 
   function letGo() {
     clearTimeout(holdTimer.current)
-    movePlateToRest({ progress, isAtEnd, isMotionReduced })
+    movePlateToRest({ progress, isAtEnd, timeScale })
   }
 
   function confirm() {
@@ -160,6 +185,7 @@ export function ConfirmSlider({
       return
     }
 
+    vibrate('success')
     setStoredConfirmed(true)
     letGo()
     onConfirm()
@@ -293,7 +319,7 @@ export function ConfirmSlider({
     <Entrance preset={entrance} style={[looks.outside, style]}>
       <View
         accessibilityActions={[{ name: 'activate', label }]}
-        accessibilityHint={hint}
+        accessibilityHint={hint ?? pickHint(words)}
         accessibilityLabel={shownLabel}
         accessibilityRole="button"
         accessibilityState={{ busy, disabled: isLocked }}
@@ -487,10 +513,10 @@ export function isFarEnough(progress: number): boolean {
   return progress >= FAR_ENOUGH
 }
 
-function movePlateToRest({ progress, isAtEnd, isMotionReduced }: PlateRest) {
+function movePlateToRest({ progress, isAtEnd, timeScale }: PlateRest) {
   const move = Animated.timing(progress, {
     toValue: readRestingProgress(isAtEnd),
-    duration: pickMotionMilliseconds(isMotionReduced, RETURN_MILLISECONDS),
+    duration: RETURN_MILLISECONDS * timeScale,
     easing: Easing.out(Easing.cubic),
     useNativeDriver: Platform.OS != 'web',
   })
@@ -546,12 +572,12 @@ function pickColors(variant: ConfirmSliderVariant, theme: Theme) {
   }
 }
 
-function readDefaultHint(): string {
+function pickHint(words: ConfirmSliderWords): string {
   if (Platform.OS == 'web') {
-    return 'Press and hold Enter to confirm'
+    return words.holdEnter
   }
 
-  return 'Double tap to confirm'
+  return words.doubleTap
 }
 
 function keepTouch() {

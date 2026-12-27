@@ -17,6 +17,7 @@ import {
   type SpreadPicture,
   type SpreadScreen,
 } from './theme-spreads'
+import { useFadeScale } from './use-reduced-motion'
 
 interface ThemeSpreadLayerProps {
   color: string
@@ -52,6 +53,7 @@ export function ThemeSpreadLayer({
   onCovered,
   onGone,
 }: ThemeSpreadLayerProps) {
+  const fadeScale = useFadeScale()
   const isMoving = useRef(false)
   const drawingPause = useRef<ReturnType<typeof setTimeout>>(undefined)
   const [progress, setProgress] = useState(0)
@@ -112,7 +114,7 @@ export function ThemeSpreadLayer({
   function fadeAway() {
     const fading = Animated.timing(opacity, {
       toValue: 0,
-      duration: FADE_MILLISECONDS,
+      duration: FADE_MILLISECONDS * fadeScale,
       useNativeDriver: canUseNativeDriver(),
     })
 

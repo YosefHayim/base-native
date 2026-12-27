@@ -5,12 +5,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import {
@@ -30,13 +28,50 @@ import {
   pickPlantKind,
 } from './habit-garden-plants'
 import { MovingNumber, type NumberEffect } from './moving-number'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { HabitGardenVariant } from './habit-garden-drawing'
 export type { HabitStage } from './habit-garden-growth'
 export type { HabitPlantKind } from './habit-garden-plants'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    habitGarden: HabitGardenWords
+  }
+}
+
+interface HabitGardenWords extends Record<HabitStage, string> {
+  days: (count: number) => string
+  missedDays: (count: number) => string
+}
+
+const englishWords = {
+  days: function writeDays(count: number) {
+    if (count == 1) {
+      return '1 day'
+    }
+
+    return `${count} days`
+  },
+  // Only heard, with a screen reader.
+  missedDays: function writeMissedDays(count: number) {
+    if (count == 1) {
+      return '1 day missed'
+    }
+
+    return `${count} days missed`
+  },
+  seed: 'a seed',
+  sprout: 'sprouting',
+  leaf: 'in leaf',
+  bud: 'in bud',
+  flower: 'in flower',
+}
 
 export type HabitGardenSize = 'sm' | 'md' | 'lg'
 
@@ -73,7 +108,7 @@ interface PlotProps {
   plotIndex: number
   growth: number
   daysLabel: string
-  numberEffect: NumberEffect
+  numberEffect: NumberEffect | undefined
   variant: HabitGardenVariant
   size: HabitGardenSize
 }
@@ -84,24 +119,29 @@ export function HabitGarden({
   onHabitPress,
   variant = 'natural',
   size = 'md',
-  formatDays = writeDays,
-  formatMissedDays = writeMissedDays,
-  numberEffect = 'none',
-  stageLabels = STAGE_LABELS,
+  formatDays,
+  formatMissedDays,
+  numberEffect,
+  stageLabels,
   style,
 }: HabitGardenProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('habitGarden', englishWords, {
+    days: formatDays,
+    missedDays: formatMissedDays,
+    ...stageLabels,
+  })
   const scale = pickScale(size)
   const soilPlace = { top: PLANT_HEIGHT * scale }
 
   function describeHabit(habit: GardenHabit) {
     const growth = measureGrowth(habit.days, daysToFlower)
     const stage = pickStage(growth)
-    const facts = [habit.label, formatDays(habit.days), stageLabels[stage]]
+    const facts = [habit.label, words.days(habit.days), words[stage]]
     const missedDays = habit.missedDays ?? 0
 
     if (missedDays > 0) {
-      facts.push(formatMissedDays(missedDays))
+      facts.push(words.missedDays(missedDays))
     }
 
     return facts.join(', ')
@@ -110,7 +150,7 @@ export function HabitGarden({
   function showPlot(habit: GardenHabit, plotIndex: number) {
     const plot = (
       <Plot
-        daysLabel={formatDays(habit.days)}
+        daysLabel={words.days(habit.days)}
         growth={measureGrowth(habit.days, daysToFlower)}
         habit={habit}
         numberEffect={numberEffect}
@@ -251,6 +291,7 @@ function Plot({
 // Follows a number that jumps, so a plant grows instead of being swapped.
 function useSmoothNumber(target: number): number {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [shownNumber, setShownNumber] = useState(target)
   const [moving] = useState(function createMoving() {
     return new Animated.Value(target)
@@ -279,7 +320,7 @@ function useSmoothNumber(target: number): number {
 
       const move = Animated.timing(moving, {
         toValue: target,
-        duration: GROW_MILLISECONDS,
+        duration: GROW_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.back(1.6)),
         useNativeDriver: false,
       })
@@ -290,7 +331,7 @@ function useSmoothNumber(target: number): number {
         move.stop()
       }
     },
-    [isMotionReduced, moving, target],
+    [isMotionReduced, moving, target, timeScale],
   )
 
   if (isMotionReduced) {
@@ -347,14 +388,6 @@ const PEBBLES: readonly Pebble[] = [
   { start: '68%', top: 33, width: 4, height: 3 },
   { start: '94%', top: 23, width: 6, height: 4 },
 ]
-
-const STAGE_LABELS = {
-  seed: 'a seed',
-  sprout: 'sprouting',
-  leaf: 'in leaf',
-  bud: 'in bud',
-  flower: 'in flower',
-}
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
@@ -426,18 +459,6 @@ function pickScale(size: HabitGardenSize): number {
     case 'lg':
       return 1.25
   }
-}
-
-function writeDays(days: number): string {
-  if (days == 1) {
-    return '1 day'
-  }
-
-  return `${days} days`
-}
-
-function writeMissedDays(missedDays: number): string {
-  return `${writeDays(missedDays)} missed`
 }
 
 prepareLooks(describeLooks)

@@ -5,12 +5,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { G, Path, Rect } from 'react-native-svg'
-
 import { Badge } from './badge'
 import type { FormatValue } from './chart-reading'
 import { CrossFade } from './cross-fade'
@@ -24,10 +22,12 @@ import {
   writeShare,
 } from './funnel-chart-steps'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { glideEase, listZeros, mixAmounts, useGlide } from './use-glide'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { FunnelStep } from './funnel-chart-steps'
 
@@ -70,6 +70,27 @@ interface FigureProps {
   label: string
 }
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    funnelChart: FunnelChartWords
+  }
+}
+
+interface FunnelChartWords {
+  ofEveryone: string
+  ofStepBefore: string
+  leftBeforeThis: string
+  biggestDrop: string
+}
+
+const englishWords = {
+  ofEveryone: 'of everyone',
+  ofStepBefore: 'of the step before',
+  leftBeforeThis: 'left before this',
+  biggestDrop: 'Biggest drop',
+}
+
 export function FunnelChart({
   label,
   steps,
@@ -77,18 +98,24 @@ export function FunnelChart({
   defaultValue,
   onValueChange,
   formatValue = String,
-  ofFirstLabel = 'of everyone',
-  ofBeforeLabel = 'of the step before',
-  lostLabel = 'left before this',
-  biggestDropLabel = 'Biggest drop',
+  ofFirstLabel,
+  ofBeforeLabel,
+  lostLabel,
+  biggestDropLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: FunnelChartProps) {
   const looks = useLooks(describeLooks)
   const [storedName, setStoredName] = useState(defaultValue)
   const measuredSteps = measureSteps(steps)
   const biggestDrop = findBiggestDrop(measuredSteps)
   const shownStep = pickShownStep()
+  const words = useWords('funnelChart', englishWords, {
+    ofEveryone: ofFirstLabel,
+    ofStepBefore: ofBeforeLabel,
+    leftBeforeThis: lostLabel,
+    biggestDrop: biggestDropLabel,
+  })
 
   // Nobody has to look for the weak spot: it is open from the start.
   function pickShownStep() {
@@ -124,7 +151,7 @@ export function FunnelChart({
           if (step.shareOfBefore != null) {
             const share = writeShare(step.shareOfBefore)
 
-            spokenStep = `${spokenStep}, ${share} ${ofBeforeLabel}`
+            spokenStep = `${spokenStep}, ${share} ${words.ofStepBefore}`
           }
 
           function chooseStep() {
@@ -179,10 +206,10 @@ export function FunnelChart({
             formatValue={formatValue}
             isBiggestDrop={shownStep == biggestDrop}
             labels={{
-              ofFirst: ofFirstLabel,
-              ofBefore: ofBeforeLabel,
-              lost: lostLabel,
-              biggestDrop: biggestDropLabel,
+              ofFirst: words.ofEveryone,
+              ofBefore: words.ofStepBefore,
+              lost: words.leftBeforeThis,
+              biggestDrop: words.biggestDrop,
             }}
             step={shownStep}
           />
@@ -198,7 +225,7 @@ interface ChosenPlateProps {
 
 function ChosenPlate({ index }: ChosenPlateProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const top = index * (STEP_HEIGHT + GAP_HEIGHT)
   const [shift] = useState(function createShift() {
     return new Animated.Value(top)
@@ -208,14 +235,14 @@ function ChosenPlate({ index }: ChosenPlateProps) {
     function glideToStep() {
       const gliding = Animated.timing(shift, {
         toValue: top,
-        duration: pickMotionMilliseconds(isMotionReduced, PLATE_MILLISECONDS),
+        duration: PLATE_MILLISECONDS * timeScale,
         easing: glideEase,
         useNativeDriver: canUseNativeDriver(),
       })
 
       gliding.start()
     },
-    [isMotionReduced, shift, top],
+    [shift, top, timeScale],
   )
 
   return (

@@ -9,12 +9,10 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
-
 import { isScreenReaderClick } from './confirm-slider'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
@@ -36,11 +34,36 @@ import {
   writeHoles,
   writePath,
 } from './tear-ticket-paper'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
+import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type TearTicketLayout = 'horizontal' | 'vertical'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    tearTicket: TearTicketWords
+  }
+}
+
+interface TearTicketWords {
+  used: string
+  tearOffStub: string
+}
+
+const englishWords = {
+  used: 'Used',
+  // Only heard, with a screen reader.
+  tearOffStub: 'Tear off the stub',
+}
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // element, where it keeps the page from scrolling away with the stub.
@@ -96,14 +119,19 @@ export function TearTicket({
   defaultTorn = false,
   onTornChange,
   layout = 'horizontal',
-  stampLabel = 'Used',
-  tearLabel = 'Tear off the stub',
+  stampLabel,
+  tearLabel,
   disabled = false,
   style,
 }: TearTicketProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('tearTicket', englishWords, {
+    used: stampLabel,
+    tearOffStub: tearLabel,
+  })
+  const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [storedTorn, setStoredTorn] = useState(defaultTorn)
   const isTorn = torn ?? storedTorn
@@ -140,19 +168,19 @@ export function TearTicket({
   useEffect(
     function followTorn() {
       if (isTorn == false) {
-        bringStubBack(motion, isMotionReduced)
+        bringStubBack(motion, timeScale)
         return
       }
 
       // In the hand it falls when it is let go.
       if (cameLooseAt.current != null) {
-        pressStamp(motion, isMotionReduced).start()
+        pressStamp(motion, timeScale).start()
         return
       }
 
-      tearAndDrop(motion, isMotionReduced)
+      tearAndDrop(motion, timeScale)
     },
-    [isTorn, isMotionReduced, motion],
+    [isTorn, motion, timeScale],
   )
 
   function tearOff() {
@@ -160,6 +188,7 @@ export function TearTicket({
       return
     }
 
+    vibrate('success')
     setStoredTorn(true)
 
     if (onTornChange != null) {
@@ -221,17 +250,17 @@ export function TearTicket({
     setIsHeld(false)
 
     if (isLoose && isTorn) {
-      dropStub(motion, isMotionReduced).start()
+      dropStub(motion, timeScale).start()
       return
     }
 
     if (grab.current.progress == 0 && tearProgress < TAP_LIMIT) {
-      hintAtTear(motion, isMotionReduced)
+      hintAtTear(motion, timeScale)
       return
     }
 
     // When the app agrees that it is torn, that movement takes over from here.
-    bringStubBack(motion, isMotionReduced)
+    bringStubBack(motion, timeScale)
 
     if (isLoose == false && tearProgress >= FAR_ENOUGH) {
       tearOff()
@@ -312,7 +341,7 @@ export function TearTicket({
         >
           {isTorn && isMeasured && (
             <TicketStamp
-              label={stampLabel}
+              label={words.used}
               room={readStampRoom(stubPlace)}
               stamp={motion.stamp}
             />
@@ -340,8 +369,10 @@ export function TearTicket({
 
         {isStubReachable && (
           <View
-            accessibilityActions={[{ name: 'activate', label: tearLabel }]}
-            accessibilityLabel={tearLabel}
+            accessibilityActions={[
+              { name: 'activate', label: words.tearOffStub },
+            ]}
+            accessibilityLabel={words.tearOffStub}
             accessibilityRole="button"
             accessibilityState={{ disabled }}
             accessible={true}
@@ -522,9 +553,9 @@ function createMotion(isTorn: boolean): TicketMotion {
   }
 }
 
-function bringStubBack(motion: TicketMotion, isMotionReduced: boolean) {
+function bringStubBack(motion: TicketMotion, timeScale: number) {
   const timing = {
-    duration: pickMotionMilliseconds(isMotionReduced, RETURN_MILLISECONDS),
+    duration: RETURN_MILLISECONDS * timeScale,
     easing: Easing.out(Easing.cubic),
   }
   const useNativeDriver = canUseNativeDriver()
@@ -548,10 +579,10 @@ function bringStubBack(motion: TicketMotion, isMotionReduced: boolean) {
   comingBack.start()
 }
 
-function tearAndDrop(motion: TicketMotion, isMotionReduced: boolean) {
+function tearAndDrop(motion: TicketMotion, timeScale: number) {
   const tearing = Animated.timing(motion.tear, {
     toValue: 1,
-    duration: pickMotionMilliseconds(isMotionReduced, TEAR_MILLISECONDS),
+    duration: TEAR_MILLISECONDS * timeScale,
     easing: Easing.inOut(Easing.quad),
     useNativeDriver: false,
   })
@@ -559,47 +590,47 @@ function tearAndDrop(motion: TicketMotion, isMotionReduced: boolean) {
   const leaving = Animated.sequence([
     tearing,
     Animated.parallel([
-      dropStub(motion, isMotionReduced),
-      pressStamp(motion, isMotionReduced),
+      dropStub(motion, timeScale),
+      pressStamp(motion, timeScale),
     ]),
   ])
 
   leaving.start()
 }
 
-function dropStub(motion: TicketMotion, isMotionReduced: boolean) {
+function dropStub(motion: TicketMotion, timeScale: number) {
   const useNativeDriver = canUseNativeDriver()
 
   return Animated.parallel([
     Animated.timing(motion.fall, {
       toValue: 1,
-      duration: pickMotionMilliseconds(isMotionReduced, FALL_MILLISECONDS),
+      duration: FALL_MILLISECONDS * timeScale,
       easing: Easing.in(Easing.quad),
       useNativeDriver,
     }),
     Animated.timing(motion.settle, {
       toValue: 1,
-      delay: pickMotionMilliseconds(isMotionReduced, STAMP_MILLISECONDS),
-      duration: pickMotionMilliseconds(isMotionReduced, SETTLE_MILLISECONDS),
+      delay: STAMP_MILLISECONDS * timeScale,
+      duration: SETTLE_MILLISECONDS * timeScale,
       easing: Easing.inOut(Easing.cubic),
       useNativeDriver,
     }),
   ])
 }
 
-function pressStamp(motion: TicketMotion, isMotionReduced: boolean) {
+function pressStamp(motion: TicketMotion, timeScale: number) {
   return Animated.timing(motion.stamp, {
     toValue: 1,
-    delay: pickMotionMilliseconds(isMotionReduced, STAMP_MILLISECONDS),
-    duration: pickMotionMilliseconds(isMotionReduced, STAMP_MILLISECONDS),
+    delay: STAMP_MILLISECONDS * timeScale,
+    duration: STAMP_MILLISECONDS * timeScale,
     easing: Easing.in(Easing.cubic),
     useNativeDriver: canUseNativeDriver(),
   })
 }
 
 // A tap lifts the stub a little, which shows that it can be pulled.
-function hintAtTear(motion: TicketMotion, isMotionReduced: boolean) {
-  const duration = pickMotionMilliseconds(isMotionReduced, HINT_MILLISECONDS)
+function hintAtTear(motion: TicketMotion, timeScale: number) {
+  const duration = HINT_MILLISECONDS * timeScale
 
   const lifting = Animated.sequence([
     Animated.timing(motion.tear, {

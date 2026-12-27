@@ -4,7 +4,7 @@ import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 
 import { FLIGHT_STOPS, type Place, planFlight } from './double-tap-like-taps'
 import { canUseNativeDriver } from './native-driver'
-import { useReducedMotion } from './use-reduced-motion'
+import { useFadeScale, useReducedMotion } from './use-reduced-motion'
 
 export interface TappedHeart {
   id: number
@@ -35,6 +35,7 @@ export function FlyingHeart({
   onGone,
 }: FlyingHeartProps) {
   const isMotionReduced = useReducedMotion()
+  const fadeScale = useFadeScale()
   const [pop] = useState(function createPop() {
     return new Animated.Value(0)
   })
@@ -58,8 +59,8 @@ export function FlyingHeart({
 
       const flying = Animated.timing(flight, {
         toValue: 1,
-        delay: REST_MILLISECONDS,
-        duration: FLIGHT_MILLISECONDS,
+        delay: REST_MILLISECONDS * fadeScale,
+        duration: FLIGHT_MILLISECONDS * fadeScale,
         easing: Easing.in(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -77,7 +78,7 @@ export function FlyingHeart({
         flying.stop()
       }
     },
-    [pop, flight, id],
+    [fadeScale, pop, flight, id],
   )
 
   const place = { left: from.x - side / 2, top: from.y - side / 2 }

@@ -13,15 +13,15 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 import type { VoiceOrbState } from './voice-orb-motion'
 
 export type VoiceOrbSize = 'sm' | 'md' | 'lg'
@@ -63,6 +63,22 @@ export const DRAWING_SIDES = { sm: 64, md: 136, lg: 224 }
 
 const PRESSED_SIZE = 0.95
 
+const englishWords = {
+  tapToTalk: 'Tap to talk',
+  listening: 'Listening',
+  thinking: 'Thinking',
+  speaking: 'Speaking',
+  // Only heard, with a screen reader.
+  stopTalking: 'Stop',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    voiceDrawing: typeof englishWords
+  }
+}
+
 // The press, the words and the state that the orb and every drawing share.
 export function VoiceDrawingFrame({
   Drawing,
@@ -73,14 +89,21 @@ export function VoiceDrawingFrame({
   level = 0,
   size = 'md',
   showLabel = true,
-  idleLabel = 'Tap to talk',
-  listeningLabel = 'Listening',
-  thinkingLabel = 'Thinking',
-  speakingLabel = 'Speaking',
-  stopLabel = 'Stop',
+  idleLabel,
+  listeningLabel,
+  thinkingLabel,
+  speakingLabel,
+  stopLabel,
   disabled = false,
   style,
 }: VoiceDrawingFrameProps) {
+  const words = useWords('voiceDrawing', englishWords, {
+    tapToTalk: idleLabel,
+    listening: listeningLabel,
+    thinking: thinkingLabel,
+    speaking: speakingLabel,
+    stopTalking: stopLabel,
+  })
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const area = useRef<ComponentRef<typeof View>>(null)
@@ -116,25 +139,25 @@ export function VoiceDrawingFrame({
   function pickStateLabel() {
     switch (shownState) {
       case 'idle':
-        return idleLabel
+        return words.tapToTalk
 
       case 'listening':
-        return listeningLabel
+        return words.listening
 
       case 'thinking':
-        return thinkingLabel
+        return words.thinking
 
       case 'speaking':
-        return speakingLabel
+        return words.speaking
     }
   }
 
   function pickPressLabel() {
     if (shownState == 'idle') {
-      return idleLabel
+      return words.tapToTalk
     }
 
-    return stopLabel
+    return words.stopTalking
   }
 
   useSpokenStateOnIphone(pickStateLabel())

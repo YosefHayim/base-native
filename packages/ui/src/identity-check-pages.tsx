@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import { Announcement } from './announcement'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
@@ -12,10 +11,14 @@ import {
   listShots,
   pickShape,
 } from './identity-check-rules'
-import { type IdentityCheckWords, nameShape } from './identity-check-words'
+import {
+  type IdentityCheckWords,
+  nameShape,
+} from './identity-check-screen-words'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import type { IdentityPictures } from './use-identity-pictures'
@@ -208,7 +211,7 @@ export function ReadyPage({
 
           <ScreenButton
             isWaiting={isSending}
-            label={words.send(shots.length)}
+            label={words.sendPictures(shots.length)}
             onPress={onSend}
           />
         </View>
@@ -283,7 +286,7 @@ export function AnswerPage(props: AnswerPageProps) {
           {...props}
           button={
             onDone != null && (
-              <ScreenButton label={words.done} onPress={onDone} />
+              <ScreenButton label={words.goOn} onPress={onDone} />
             )
           }
           line={review.line}

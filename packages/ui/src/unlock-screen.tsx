@@ -3,22 +3,32 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import { Avatar } from './avatar'
 import { Icon } from './icon'
 import { NumberKeypad } from './number-keypad'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { type UnlockMoment, UnlockRing } from './unlock-screen-ring'
+import {
+  englishUnlockScreenWords,
+  type UnlockWords,
+} from './unlock-screen-words'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
+import type { Feeling } from './vibration'
 
 export type UnlockKind = 'face' | 'fingerprint' | 'passkey' | 'pin'
 
@@ -28,28 +38,7 @@ interface UnlockPerson {
   picture?: ReactNode
 }
 
-export interface UnlockWords {
-  title: (name: string) => string
-  // What to do, for each kind.
-  face: string
-  fingerprint: string
-  passkey: string
-  pin: string
-  // What the button says. A PIN has a keypad instead.
-  useFace: string
-  useFingerprint: string
-  usePasskey: string
-  tryAgain: string
-  usePassword: string
-  notMe: (name: string) => string
-  // Said to a screen reader after each digit.
-  typed: (typedCount: number, pinLength: number) => string
-  open: string
-  keypad: string
-  deleteDigit: string
-  deletePin: string
-  failed: string
-}
+export type { UnlockWords } from './unlock-screen-words'
 
 interface UnlockScreenProps {
   person: UnlockPerson
@@ -66,32 +55,6 @@ interface UnlockScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const englishWords: UnlockWords = {
-  title: function writeTitle(name) {
-    return `Welcome back, ${name}`
-  },
-  face: 'Look at your phone to unlock',
-  fingerprint: 'Touch the sensor to unlock',
-  passkey: 'Unlock with your passkey',
-  pin: 'Enter your PIN',
-  useFace: 'Use Face ID',
-  useFingerprint: 'Use my fingerprint',
-  usePasskey: 'Use my passkey',
-  tryAgain: 'Try again',
-  usePassword: 'Use my password',
-  notMe: function writeNotMe(name) {
-    return `Not ${name}?`
-  },
-  typed: function writeTyped(typedCount, pinLength) {
-    return `${typedCount} of ${pinLength}`
-  },
-  open: 'Unlocked',
-  keypad: 'PIN',
-  deleteDigit: 'Delete',
-  deletePin: 'Delete everything',
-  failed: 'That didn’t go through. Check your connection and try again.',
-}
-
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function UnlockScreen({
@@ -106,8 +69,9 @@ export function UnlockScreen({
   words: ownWords,
   style,
 }: UnlockScreenProps) {
-  const words = { ...englishWords, ...ownWords }
+  const words = useWords('unlockScreen', englishUnlockScreenWords, ownWords)
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
 
   const [pin, setPin] = useState('')
   const [isOpen, setIsOpen] = useState(false)
@@ -153,15 +117,24 @@ export function UnlockScreen({
     askPhone()
   })
 
+  // After a face or a finger the phone already vibrates by itself.
+  function letFeel(feeling: Feeling) {
+    if (isPin) {
+      vibrate(feeling)
+    }
+  }
+
   function unlock(typedPin: string) {
     send(async function askApp() {
       const foundProblem = await onUnlock(typedPin)
 
       if (foundProblem == null) {
+        letFeel('success')
         setIsOpen(true)
         return undefined
       }
 
+      letFeel('warning')
       setPin('')
       setWrongCount(function addOne(countBefore) {
         return countBefore + 1

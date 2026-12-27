@@ -28,7 +28,7 @@ import {
 import { useDirection } from './direction'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -85,6 +85,7 @@ export function AudioPlayerWave({
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [width, setWidth] = useState(0)
   const [isFocused, setIsFocused] = useState(false)
   const hold = useRef<FingerHold | null>(null)
@@ -227,7 +228,7 @@ export function AudioPlayerWave({
 
     Animated.timing(closing, {
       toValue: 0,
-      duration: CLOSE_MILLISECONDS,
+      duration: CLOSE_MILLISECONDS * timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     }).start()

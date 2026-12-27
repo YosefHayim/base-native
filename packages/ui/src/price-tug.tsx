@@ -7,13 +7,12 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-
 import { type Direction, useDirection } from './direction'
+import { useLocale } from './locale'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { RopeDrawing } from './price-tug-drawing'
 import { useKnotGrip } from './price-tug-grip'
@@ -31,14 +30,31 @@ import {
   shapeRope,
   useRopePose,
 } from './price-tug-rope'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
 declare module 'react-native' {
   interface ViewStyle {
     touchAction?: 'none' | 'pan-y'
+  }
+}
+
+const englishWords = {
+  yourOffer: 'You offer',
+  theirAsk: 'They ask',
+  likely: 'Likely',
+  // Only heard, with a screen reader.
+  price: 'Price',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    priceTug: typeof englishWords
   }
 }
 
@@ -77,7 +93,7 @@ interface GapLabelProps {
 
 interface PriceTagProps {
   price: string
-  numberEffect: NumberEffect
+  numberEffect: NumberEffect | undefined
   isFilled: boolean
 }
 
@@ -93,16 +109,23 @@ export function PriceTug({
   likelyFrom,
   likelyTo,
   currency = '',
-  formatPrice = writeWithCurrency(currency),
-  numberEffect = 'none',
-  label = 'Price',
-  yourLabel = 'You offer',
-  theirLabel = 'They ask',
-  likelyLabel = 'Likely',
+  formatPrice: ownFormatPrice,
+  numberEffect,
+  label,
+  yourLabel,
+  theirLabel,
+  likelyLabel,
   disabled = false,
   style,
 }: PriceTugProps) {
+  const words = useWords('priceTug', englishWords, {
+    yourOffer: yourLabel,
+    theirAsk: theirLabel,
+    likely: likelyLabel,
+    price: label,
+  })
   const looks = useLooks(describeLooks)
+  const locale = useLocale()
   const direction = useRopeDirection()
   const isRightToLeft = direction == 'rtl'
   const [width, setWidth] = useState(WIDTH_BEFORE_MEASURING)
@@ -120,6 +143,14 @@ export function PriceTug({
 
   if (value == null && heldPrice != price) {
     setHeldPrice(price)
+  }
+
+  function formatPrice(amount: number): string {
+    if (ownFormatPrice != null) {
+      return ownFormatPrice(amount)
+    }
+
+    return `${currency}${amount.toLocaleString(locale)}`
   }
 
   const place = readPlace({ price, yourPrice, theirPrice })
@@ -231,7 +262,7 @@ export function PriceTug({
     const spokenParts = [formatPrice(price), yourGap, theirGap]
 
     if (isLikely) {
-      spokenParts.push(likelyLabel)
+      spokenParts.push(words.likely)
     }
 
     return spokenParts.filter(Boolean).join(', ')
@@ -271,21 +302,21 @@ export function PriceTug({
     <View style={[looks.root, disabled && looks.disabled, style]}>
       <View style={looks.captions}>
         <Caption
-          label={yourLabel}
+          label={words.yourOffer}
           price={formatPrice(yourPrice)}
           side="start"
         />
 
         {hasLikelyPart && (
           <Caption
-            label={likelyLabel}
+            label={words.likely}
             price={`${formatPrice(likelyFrom)}–${formatPrice(likelyTo)}`}
             side="middle"
           />
         )}
 
         <Caption
-          label={theirLabel}
+          label={words.theirAsk}
           price={formatPrice(theirPrice)}
           side="end"
         />
@@ -293,7 +324,7 @@ export function PriceTug({
 
       <View
         accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={label}
+        accessibilityLabel={words.price}
         accessibilityRole="adjustable"
         accessibilityState={{ disabled }}
         accessibilityValue={{
@@ -572,12 +603,6 @@ function pickTabIndex(isDisabled: boolean): 0 | -1 {
   }
 
   return 0
-}
-
-function writeWithCurrency(currency: string) {
-  return function writePrice(price: number) {
-    return `${currency}${price.toLocaleString('en-US')}`
-  }
 }
 
 // A phone follows its own language, the web follows the DirectionProvider.

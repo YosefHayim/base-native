@@ -4,11 +4,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { CallButton } from './call-button'
 import { CallFloatingTile } from './call-floating-tile'
@@ -30,16 +28,18 @@ import {
   SpeakingFace,
   WarningBar,
 } from './call-screen-parts'
-import { type CallWords, englishCallWords } from './call-screen-words'
+import { type CallWords, englishCallScreenWords } from './call-screen-words'
 import { CallShade } from './call-shade'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useBackButton } from './use-back-button'
 import { useCallSeconds } from './use-call-seconds'
 import { useRightToLeft } from './use-right-to-left'
+import { useWords } from './use-words'
 
 export type { CallConnection } from './call-rules'
 export type { CallWords } from './call-screen-words'
@@ -111,7 +111,7 @@ export function CallScreen({
   style,
 }: CallScreenProps) {
   const looks = useLooks(describeLooks)
-  const words = { ...englishCallWords, ...ownWords }
+  const words = useWords('callScreen', englishCallScreenWords, ownWords)
 
   const [ownSmall, setOwnSmall] = useState(false)
   const isSmall = heldSmall ?? ownSmall

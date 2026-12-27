@@ -38,6 +38,7 @@ import type { ColorToken, Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -65,6 +66,24 @@ interface LivePillProps {
   style?: StyleProp<ViewStyle>
 }
 
+interface LivePillWords {
+  details: string
+  progress: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    livePill: LivePillWords
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  details: 'Details',
+  progress: 'Progress',
+}
+
 export function LivePill({
   title,
   description,
@@ -77,11 +96,15 @@ export function LivePill({
   open,
   defaultOpen = false,
   onOpenChange,
-  detailsLabel = 'Details',
-  progressLabel = 'Progress',
-  numberEffect = 'none',
+  detailsLabel,
+  progressLabel,
+  numberEffect,
   style,
 }: LivePillProps) {
+  const words = useWords('livePill', englishWords, {
+    details: detailsLabel,
+    progress: progressLabel,
+  })
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
@@ -267,7 +290,7 @@ export function LivePill({
       >
         {hasDetails && (
           <Pressable
-            accessibilityLabel={detailsLabel}
+            accessibilityLabel={words.details}
             accessibilityRole="button"
             aria-expanded={isOpen}
             onPress={toggleOpen}
@@ -353,7 +376,7 @@ export function LivePill({
                 {trailing == null && progress != null && (
                   <ProgressRing
                     color={color}
-                    label={progressLabel}
+                    label={words.progress}
                     progress={progress}
                   />
                 )}

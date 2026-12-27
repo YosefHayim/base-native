@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest'
 
 import {
-  describeDelay,
   formatClockTime,
   type JourneyStop,
   readRoute,
 } from './journey-line-route'
+import { englishJourneyLineWords } from './journey-line-words'
 
 const porto = { id: 'porto', title: 'Porto', planned: 860 }
 const aveiro = { id: 'aveiro', title: 'Aveiro', planned: 900 }
@@ -102,8 +102,8 @@ describe('a journey', function describeJourney() {
 
   test('words for times and delays', function writesWords() {
     expect(formatClockTime(1445)).toBe('00:05')
-    expect(describeDelay(0)).toBe('on time')
-    expect(describeDelay(1)).toBe('1 minute late')
-    expect(describeDelay(-4)).toBe('4 minutes early')
+    expect(englishJourneyLineWords.delay(0)).toBe('on time')
+    expect(englishJourneyLineWords.delay(1)).toBe('1 minute late')
+    expect(englishJourneyLineWords.delay(-4)).toBe('4 minutes early')
   })
 })

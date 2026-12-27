@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import { StyleSheet, Text, View, type ViewStyle } from 'react-native'
-
+import { StyleSheet, View, type ViewStyle } from 'react-native'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -51,7 +51,7 @@ export function Badge({
   children,
   style,
   variant = 'primary',
-  entrance = 'rise',
+  entrance,
 }: BadgeProps) {
   const looks = useLooks(describeLooks)
   const chosenLook = pickBadgeLook(variant, looks)

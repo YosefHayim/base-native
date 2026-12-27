@@ -20,7 +20,7 @@ import {
 } from './offline-outbox-state'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface OutboxLineProps {
   items: OutboxItem[]
@@ -145,7 +145,7 @@ export function BeadFace({ state }: { state: OutboxState }) {
 const TRAVEL_MILLISECONDS = 620
 
 function useMovingValue(target: number, useNativeDriver: boolean) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [movingValue] = useState(function createMovingValue() {
     return new Animated.Value(target)
   })
@@ -154,14 +154,14 @@ function useMovingValue(target: number, useNativeDriver: boolean) {
     function moveToTarget() {
       const moving = Animated.timing(movingValue, {
         toValue: target,
-        duration: pickMotionMilliseconds(isMotionReduced, TRAVEL_MILLISECONDS),
+        duration: TRAVEL_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver,
       })
 
       moving.start()
     },
-    [target, isMotionReduced, movingValue, useNativeDriver],
+    [target, movingValue, useNativeDriver, timeScale],
   )
 
   return movingValue

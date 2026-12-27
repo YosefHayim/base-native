@@ -96,7 +96,7 @@ interface MenubarContentProps {
   style?: StyleProp<ViewStyle>
 }
 
-export function Menubar({ children, style, entrance = 'rise' }: MenubarProps) {
+export function Menubar({ children, style, entrance }: MenubarProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
   const barRef = useRef<ViewInstance | null>(null)

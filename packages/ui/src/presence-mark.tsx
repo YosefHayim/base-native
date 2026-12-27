@@ -2,8 +2,16 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 
 import { useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export type Presence = 'online' | 'busy' | 'away' | 'offline'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    presenceMark: Record<Presence, string>
+  }
+}
 
 interface PresenceMarkProps {
   presence: Presence
@@ -106,20 +114,17 @@ function PresenceShape({ presence }: PresenceShapeProps) {
   }
 }
 
-export function describePresenceInEnglish(presence: Presence): string {
-  switch (presence) {
-    case 'online':
-      return 'Online'
+const englishWords = {
+  // Only heard, with a screen reader.
+  online: 'Online',
+  busy: 'Busy',
+  away: 'Away',
+  offline: 'Offline',
+}
 
-    case 'busy':
-      return 'Busy'
-
-    case 'away':
-      return 'Away'
-
-    case 'offline':
-      return 'Offline'
-  }
+// What a screen reader says for each state, for the controls that show the mark.
+export function usePresenceWords() {
+  return useWords('presenceMark', englishWords)
 }
 
 // Green and amber mean the same in every brand, light or dark.

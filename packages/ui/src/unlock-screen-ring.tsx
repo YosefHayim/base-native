@@ -5,7 +5,7 @@ import Svg, { Circle } from 'react-native-svg'
 import { pickAvatarSize } from './avatar'
 import { canUseNativeDriver } from './native-driver'
 import { useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type UnlockMoment = 'resting' | 'checking' | 'wrong' | 'open'
 
@@ -31,6 +31,7 @@ export function UnlockRing({
 }: UnlockRingProps) {
   const theme = useTheme()
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [turning] = useState(makeRestingValue)
   const [shaking] = useState(makeRestingValue)
 
@@ -90,14 +91,14 @@ export function UnlockRing({
 
       const shake = Animated.timing(shaking, {
         toValue: 1,
-        duration: pickMotionMilliseconds(isMotionReduced, 360),
+        duration: 360 * timeScale,
         easing: Easing.out(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
 
       shake.start()
     },
-    [wrongCount, isMotionReduced, shaking],
+    [wrongCount, shaking, timeScale],
   )
 
   const turn = turning.interpolate({

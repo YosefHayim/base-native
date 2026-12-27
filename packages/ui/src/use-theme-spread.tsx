@@ -14,7 +14,7 @@ import { canSpreadOverPage, spreadOverPage } from './theme-page-spread'
 import { useAppTheme } from './theme-provider'
 import { ThemeSpreadLayer } from './theme-spread-layer'
 import type { SpreadScreen, ThemeSpread } from './theme-spreads'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type ThemeMode = 'light' | 'dark'
 
@@ -51,6 +51,8 @@ export function useThemeSpread({
 }: ThemeSpreadSettings): ThemeSpreadParts {
   const appTheme = useAppTheme()
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
+  const spreadMilliseconds = duration * timeScale
   const isRightToLeft = useIsRightToLeft()
   const buttonRef = useRef<ViewInstance>(null)
   const waitingPress = useRef<ThemePress | null>(null)
@@ -110,7 +112,7 @@ export function useThemeSpread({
       if (canSpreadOverPage()) {
         setCovering(null)
         spreadOverPage({
-          milliseconds: duration,
+          milliseconds: spreadMilliseconds,
           spread,
           start,
           onEnd: forgetPress,
@@ -182,7 +184,7 @@ export function useThemeSpread({
     <ThemeSpreadLayer
       key={press.newMode}
       color={coveringTheme.background}
-      milliseconds={duration}
+      milliseconds={spreadMilliseconds}
       spread={spread}
       start={start}
       onCovered={press.tellApp}

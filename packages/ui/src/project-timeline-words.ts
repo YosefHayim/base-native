@@ -1,25 +1,31 @@
 import { countDaysBetween } from './event-calendar-times'
+import type { SharedWords } from './language'
 import {
   countTaskDays,
   readTaskEnd,
   type TimelineTask,
 } from './project-timeline-tasks'
 
-export interface ProjectTimelineLabels {
-  zoom: string
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    projectTimeline: ProjectTimelineLabels
+  }
+}
+
+export interface ProjectTimelineLabels
+  extends Pick<SharedWords, 'today' | 'undo'> {
   days: string
   weeks: string
   months: string
-  today: string
   dayCount: (count: number) => string
   tooEarly: (count: number) => string
   followersTooEarly: (count: number) => string
   moveFollowers: string
-  done: (percent: number) => string
+  percentDone: (percent: number) => string
   waitsFor: (titles: string) => string
   milestone: string
   showTask: (title: string) => string
-  undo: string
   moveEarlier: string
   moveLater: string
   shorten: string
@@ -27,59 +33,49 @@ export interface ProjectTimelineLabels {
   keyboardHint: string
 }
 
-export const englishTimelineLabels: ProjectTimelineLabels = {
-  zoom: 'Show',
+export const englishProjectTimelineWords = {
   days: 'Days',
   weeks: 'Weeks',
   months: 'Months',
-  today: 'Today',
-  dayCount: writeDays,
-  tooEarly: writeTooEarly,
-  followersTooEarly: writeFollowersTooEarly,
+  dayCount: function writeDays(count: number) {
+    if (count == 1) {
+      return '1 day'
+    }
+
+    return `${count} days`
+  },
+  tooEarly: function writeTooEarly(count: number) {
+    if (count == 1) {
+      return '1 day too early'
+    }
+
+    return `${count} days too early`
+  },
+  followersTooEarly: function writeFollowersTooEarly(count: number) {
+    if (count == 1) {
+      return '1 task now begins too early'
+    }
+
+    return `${count} tasks now begin too early`
+  },
   moveFollowers: 'Move too',
-  done: writeDone,
-  waitsFor: writeWaitsFor,
+  // Only heard, with a screen reader.
+  percentDone: function writePercentDone(percent: number) {
+    return `${percent}% done`
+  },
+  waitsFor: function writeWaitsFor(titles: string) {
+    return `Waits for ${titles}`
+  },
   milestone: 'Milestone',
-  showTask: writeShowTask,
-  undo: 'Undo',
+  showTask: function writeShowTask(title: string) {
+    return `Scroll to ${title}`
+  },
   moveEarlier: 'Move a day earlier',
   moveLater: 'Move a day later',
   shorten: 'Make a day shorter',
   lengthen: 'Make a day longer',
   keyboardHint:
     'The arrow keys move it by a day. With Shift they change its length.',
-}
-
-function writeDays(count: number) {
-  if (count == 1) {
-    return '1 day'
-  }
-
-  return `${count} days`
-}
-
-function writeTooEarly(count: number) {
-  return `${writeDays(count)} too early`
-}
-
-function writeFollowersTooEarly(count: number) {
-  if (count == 1) {
-    return '1 task now begins too early'
-  }
-
-  return `${count} tasks now begin too early`
-}
-
-function writeDone(percent: number) {
-  return `${percent}% done`
-}
-
-function writeWaitsFor(titles: string) {
-  return `Waits for ${titles}`
-}
-
-function writeShowTask(title: string) {
-  return `Scroll to ${title}`
 }
 
 export type TimelineWriter = ReturnType<typeof createTimelineWriter>

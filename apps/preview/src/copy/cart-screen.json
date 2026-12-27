@@ -47,7 +47,7 @@
     {
       "name": "locale",
       "kind": "string",
-      "notes": "How amounts are written, such as de-DE. The phone's own by default."
+      "notes": "How amounts are written, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "status",
@@ -152,7 +152,7 @@
     "addCoupon": "Default Add a coupon.",
     "coupon": "Default Coupon code.",
     "applyCoupon": "Default Apply.",
-    "removeCoupon": "Default Remove.",
+    "removeCoupon": "Spoken, with {code}. Default Remove {code}.",
     "couponRefused": "When a change of the cart lost the coupon, and the answer had no message.",
     "couponUnchecked": "On a coupon that couldn't be checked. Default Not checked yet.",
     "totalUnchecked": "Under the total, while the coupon isn't checked.",
@@ -167,7 +167,7 @@
     "shop": "Default Look around.",
     "failedTitle": "Default Your cart didn't load.",
     "failedLine": "Default Nothing in it is lost.",
-    "retry": "Default Try again."
+    "tryAgain": "Default Try again."
   },
   "exampleCoupon": {
     "code": "KILN10",
@@ -201,7 +201,7 @@
     "addCoupon": "Gutscheincode hinzufügen",
     "coupon": "Gutscheincode",
     "applyCoupon": "Einlösen",
-    "removeCoupon": "Entfernen",
+    "removeCoupon": "{code} entfernen",
     "couponRefused": "Ihr Gutschein passt nicht mehr zu diesem Warenkorb.",
     "couponUnchecked": "Noch nicht geprüft",
     "totalUnchecked": "Wir konnten Ihren Gutschein nicht prüfen. Der Gesamtbetrag steht noch nicht fest.",

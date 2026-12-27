@@ -7,16 +7,38 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
+
+interface NumberKeypadWords {
+  keypad: string
+  decimalSign: string
+  delete: string
+  deleteEverything: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    numberKeypad: NumberKeypadWords
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  keypad: 'Number keypad',
+  decimalSign: 'Decimal sign',
+  delete: 'Delete',
+  deleteEverything: 'Delete everything',
+}
 
 export type KeypadKind = 'amount' | 'code'
 export type KeypadSize = 'sm' | 'md' | 'lg'
@@ -78,13 +100,19 @@ export function NumberKeypad({
   extraKey,
   size = 'md',
   disabled = false,
-  label = 'Number keypad',
-  decimalLabel = 'Decimal sign',
-  deleteLabel = 'Delete',
-  clearLabel = 'Delete everything',
+  label,
+  decimalLabel,
+  deleteLabel,
+  clearLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: NumberKeypadProps) {
+  const words = useWords('numberKeypad', englishWords, {
+    keypad: label,
+    decimalSign: decimalLabel,
+    delete: deleteLabel,
+    deleteEverything: clearLabel,
+  })
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
   const keypadRef = useRef<ComponentRef<typeof View>>(null)
@@ -193,7 +221,7 @@ export function NumberKeypad({
     return (
       <KeypadKey
         disabled={disabled}
-        label={decimalLabel}
+        label={words.decimalSign}
         onPress={pressDecimalSign}
         size={size}
       >
@@ -205,7 +233,7 @@ export function NumberKeypad({
   return (
     <Entrance preset={entrance} style={[looks.outside, style]}>
       <View
-        accessibilityLabel={label}
+        accessibilityLabel={words.keypad}
         onKeyDown={typeOnRealKeyboard}
         ref={keypadRef}
         role="group"
@@ -222,8 +250,8 @@ export function NumberKeypad({
 
           <KeypadKey
             disabled={disabled}
-            holdLabel={clearLabel}
-            label={deleteLabel}
+            holdLabel={words.deleteEverything}
+            label={words.delete}
             onHold={clearValue}
             onPress={pressDelete}
             size={size}

@@ -6,11 +6,9 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import {
   ChoiceLine,
@@ -33,6 +31,7 @@ import { sayFilter } from './data-table-words'
 import { FilterBar } from './filter-bar'
 import { Icon, type IconName } from './icon'
 import { SearchBar } from './search-bar'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

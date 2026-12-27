@@ -7,14 +7,13 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { type Direction, useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -71,7 +70,7 @@ export function ImageComparison({
   step = 5,
   disabled = false,
   style,
-  entrance = 'rise',
+  entrance,
 }: ImageComparisonProps) {
   const looks = useLooks(describeLooks)
   const direction = useDirection()

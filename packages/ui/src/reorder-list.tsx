@@ -15,12 +15,10 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-
 import { isScreenReaderClick } from './confirm-slider'
 import { Entrance, type EntrancePreset } from './entrance'
 import {
@@ -47,13 +45,14 @@ import {
 } from './reorder-list-rules'
 import { useListScroll } from './reorder-list-scroll'
 import {
-  describeMoveInEnglish,
+  englishReorderListWords,
   ItemWords,
   type ReorderMove,
-  readDefaultHint,
 } from './reorder-list-words'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { ReorderListItem, ReorderListLayout, ReorderMove }
 
@@ -108,14 +107,26 @@ export function ReorderList<Item extends ReorderListItem>({
   layout = 'handle',
   maxHeight,
   disabled = false,
-  hint = readDefaultHint(),
-  moveUpLabel = 'Move up',
-  moveDownLabel = 'Move down',
-  describeMove = describeMoveInEnglish,
+  hint,
+  moveUpLabel,
+  moveDownLabel,
+  describeMove,
   style,
-  entrance = 'rise',
+  entrance,
 }: ReorderListProps<Item>) {
+  const words = useWords('reorderList', englishReorderListWords, {
+    moveUp: moveUpLabel,
+    moveDown: moveDownLabel,
+    describeMove,
+  })
+  let spokenHint = hint ?? words.touchHint
+
+  if (hint == null && Platform.OS == 'web') {
+    spokenHint = words.keyboardHint
+  }
+
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const [storedItems, setStoredItems] = useState(defaultItems)
   const [heights, setHeights] = useState<RowHeights>(new Map())
   const [hasPlaces, setHasPlaces] = useState(false)
@@ -221,17 +232,17 @@ export function ReorderList<Item extends ReorderListItem>({
       return
     }
 
-    const words = describeMove({
+    const moveWords = words.describeMove({
       step,
       label: spokenItem.label,
       position: index + 1,
       count: givenItems.length,
     })
 
-    setSpokenWords(words)
+    setSpokenWords(moveWords)
 
     if (Platform.OS == 'ios') {
-      AccessibilityInfo.announceForAccessibility(words)
+      AccessibilityInfo.announceForAccessibility(moveWords)
     }
   }
 
@@ -248,6 +259,7 @@ export function ReorderList<Item extends ReorderListItem>({
       return
     }
 
+    vibrate('tick')
     setPressedId(null)
     setStoredLift({ id, index, way })
     speak('lifted', id, index)
@@ -280,6 +292,7 @@ export function ReorderList<Item extends ReorderListItem>({
     }
 
     letGo()
+    vibrate('tick')
     placeItem(lift.id, landingIndex)
   }
 
@@ -603,11 +616,11 @@ export function ReorderList<Item extends ReorderListItem>({
 
     return {
       accessibilityActions: [
-        { name: 'moveUp', label: moveUpLabel },
-        { name: 'moveDown', label: moveDownLabel },
+        { name: 'moveUp', label: words.moveUp },
+        { name: 'moveDown', label: words.moveDown },
       ],
-      accessibilityHint: hint,
-      accessibilityLabel: describeMove({
+      accessibilityHint: spokenHint,
+      accessibilityLabel: words.describeMove({
         step: 'resting',
         label: item.label,
         position: index + 1,

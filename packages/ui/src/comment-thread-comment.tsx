@@ -183,7 +183,7 @@ export function CommentRow({
           <View style={looks.actions}>
             <Failure words={labels.failed} />
             {onRetry != null && (
-              <QuietButton label={labels.retry} onPress={sendAgain} />
+              <QuietButton label={labels.tryAgain} onPress={sendAgain} />
             )}
           </View>
         )}

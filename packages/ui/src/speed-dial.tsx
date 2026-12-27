@@ -5,18 +5,17 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { CloseMark, PlusMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
 export type SpeedDialTap = 'round' | 'labeled' | 'scrim'
 
@@ -133,7 +132,7 @@ export function SpeedDial({
   openLabel,
   closeLabel,
   style,
-  entrance = 'rise',
+  entrance,
 }: SpeedDialProps) {
   const looks = useLooks(describeLooks)
   const { isOpen, changeOpen } = useControlledOpen(
@@ -141,7 +140,8 @@ export function SpeedDial({
     defaultOpen,
     onOpenChange,
   )
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
+  const fadeScale = useFadeScale()
   const [reveal] = useState(function createReveal() {
     return new Animated.Value(pickReveal(isOpen))
   })
@@ -157,13 +157,13 @@ export function SpeedDial({
 
       const fade = Animated.timing(reveal, {
         toValue: nextReveal,
-        duration: REVEAL_MILLISECONDS,
+        duration: REVEAL_MILLISECONDS * fadeScale,
         useNativeDriver: isNativeDriver,
       })
 
       const lift = Animated.timing(rise, {
         toValue: nextRise,
-        duration: pickMotionMilliseconds(isMotionReduced, REVEAL_MILLISECONDS),
+        duration: REVEAL_MILLISECONDS * timeScale,
         useNativeDriver: isNativeDriver,
       })
 
@@ -175,7 +175,7 @@ export function SpeedDial({
         revealMotion.stop()
       }
     },
-    [isMotionReduced, isOpen, reveal, rise],
+    [fadeScale, isOpen, reveal, rise, timeScale],
   )
 
   function handleRoundPress() {

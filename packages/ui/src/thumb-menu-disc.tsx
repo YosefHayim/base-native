@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Animated, Pressable, StyleSheet, Text } from 'react-native'
+import { Animated, Pressable, StyleSheet } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { DISC_SIZE, type Point } from './thumb-menu-arc'

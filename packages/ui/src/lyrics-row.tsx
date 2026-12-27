@@ -5,10 +5,8 @@ import {
   type LayoutChangeEvent,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { useIsRightToLeft } from './audio-player-wave'
 import {
   type BreakRow,
@@ -20,9 +18,10 @@ import {
   UNSUNG_LIGHT,
 } from './lyrics-lines'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type LyricsSize = 'sm' | 'md' | 'lg'
 
@@ -53,7 +52,7 @@ export const LyricsRowView = memo(function LyricsRowView({
   onPress,
 }: LyricsRowViewProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isRightToLeft = useIsRightToLeft()
   const [glow] = useState(function createGlow() {
     return new Animated.Value(light)
@@ -71,24 +70,24 @@ export const LyricsRowView = memo(function LyricsRowView({
 
       Animated.timing(glow, {
         toValue: light,
-        duration: pickMotionMilliseconds(isMotionReduced, FADE_MILLISECONDS),
+        duration: FADE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [isActive, light, isMotionReduced, glow],
+    [isActive, light, glow, timeScale],
   )
 
   useEffect(
     function growWhileSung() {
       Animated.timing(growth, {
         toValue: Number(isActive),
-        duration: pickMotionMilliseconds(isMotionReduced, GROW_MILLISECONDS),
+        duration: GROW_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [isActive, isMotionReduced, growth],
+    [isActive, growth, timeScale],
   )
 
   function measureRow(event: LayoutChangeEvent) {

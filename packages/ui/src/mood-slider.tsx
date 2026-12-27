@@ -13,13 +13,37 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { MoodSliderFace } from './mood-slider-face'
 import { canUseNativeDriver } from './native-driver'
+import { AnimatedText } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+interface MoodSliderWords {
+  awful: string
+  bad: string
+  okay: string
+  good: string
+  great: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    moodSlider: MoodSliderWords
+  }
+}
+
+const englishWords = {
+  awful: 'Awful',
+  bad: 'Bad',
+  okay: 'Okay',
+  good: 'Good',
+  great: 'Great',
+}
 
 export type MoodSliderSize = 'sm' | 'md' | 'lg'
 export type MoodSliderVariant = 'mood' | 'primary'
@@ -71,7 +95,7 @@ export function MoodSlider({
   value,
   defaultValue = 50,
   onValueChange,
-  words = USUAL_WORDS,
+  words: ownWords,
   step = 1,
   variant = 'mood',
   size = 'md',
@@ -79,7 +103,16 @@ export function MoodSlider({
   style,
 }: MoodSliderProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
+  const usual = useWords('moodSlider', englishWords)
+  const words = ownWords ?? [
+    usual.awful,
+    usual.bad,
+    usual.okay,
+    usual.good,
+    usual.great,
+  ]
 
   const [heldMood, setHeldMood] = useState(defaultValue)
   const [isDragging, setIsDragging] = useState(false)
@@ -110,6 +143,7 @@ export function MoodSlider({
       return
     }
 
+    vibrate('tick')
     setHeldMood(settledMood)
     onValueChange?.(settledMood)
   }
@@ -292,7 +326,7 @@ export function MoodSlider({
 // The words lie side by side like a ribbon, and the shown one is in the middle.
 function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [movingPlace] = useState(function createPlace() {
     return new Animated.Value(place)
   })
@@ -301,14 +335,14 @@ function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
     function moveRibbon() {
       const moving = Animated.timing(movingPlace, {
         toValue: place,
-        duration: pickMotionMilliseconds(isMotionReduced, WORD_MILLISECONDS),
+        duration: WORD_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       moving.start()
     },
-    [isMotionReduced, movingPlace, place],
+    [movingPlace, place, timeScale],
   )
 
   const opacity = movingPlace.interpolate({
@@ -322,7 +356,7 @@ function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
   })
 
   return (
-    <Animated.Text
+    <AnimatedText
       numberOfLines={1}
       style={[
         looks.word,
@@ -331,7 +365,7 @@ function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
       ]}
     >
       {word}
-    </Animated.Text>
+    </AnimatedText>
   )
 }
 
@@ -458,7 +492,6 @@ function useFaceMotion(chosenMood: number, isDragging: boolean) {
   return { shownMood, turn: readTurn(), follow }
 }
 
-const USUAL_WORDS = ['Awful', 'Bad', 'Okay', 'Good', 'Great']
 const BALL_SIDES = { sm: 52, md: 72, lg: 92 }
 const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const WORD_MILLISECONDS = 260

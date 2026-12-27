@@ -1,8 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import { Entrance } from './entrance'
 import { Icon } from './icon'
 import { type PaywallPeriod, planPayments } from './paywall-dates'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useIsInBuiltPage } from './use-is-in-built-page'

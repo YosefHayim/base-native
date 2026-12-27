@@ -6,7 +6,7 @@ import { writePercent } from './image-cropper-photo'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface FrameSize {
   isCircle: boolean
@@ -86,7 +86,7 @@ export function CropFrame({ isMoving, ...frameSize }: CropFrameProps) {
 }
 
 function useFade(isShown: boolean) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [fade] = useState(function createFade() {
     return new Animated.Value(0)
   })
@@ -95,13 +95,13 @@ function useFade(isShown: boolean) {
     function fadeInOrOut() {
       const fading = Animated.timing(fade, {
         toValue: Number(isShown),
-        duration: pickMotionMilliseconds(isMotionReduced, FADE_MILLISECONDS),
+        duration: FADE_MILLISECONDS * timeScale,
         useNativeDriver: canUseNativeDriver(),
       })
 
       fading.start()
     },
-    [fade, isShown, isMotionReduced],
+    [fade, isShown, timeScale],
   )
 
   return fade

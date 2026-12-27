@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { CandleTimerWords } from './candle-timer-words'
 
 export interface CandleMark {
   secondsLeft: number
@@ -218,16 +219,15 @@ export function formatClockTime(secondsLeft: number): string {
   return `${hours}:${shownMinutes}:${shownSeconds}`
 }
 
-export function describeMinutesLeft(secondsLeft: number): string {
+export function describeMinutesLeft(
+  secondsLeft: number,
+  words: CandleTimerWords,
+): string {
   if (secondsLeft < MINUTE_SECONDS) {
-    return 'Less than a minute left'
+    return words.lessThanAMinuteLeft
   }
 
   const minutes = Math.round(secondsLeft / MINUTE_SECONDS)
 
-  if (minutes == 1) {
-    return '1 minute left'
-  }
-
-  return `${minutes} minutes left`
+  return words.minutesLeft(minutes)
 }

@@ -3,11 +3,9 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Button, type ButtonSize, readButtonHeight } from './button'
 import {
   type ButtonJoint,
@@ -15,6 +13,7 @@ import {
   sharedButtonJoint,
 } from './button-joint'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -65,7 +64,7 @@ export function ButtonGroup({
   children,
   orientation = 'horizontal',
   style,
-  entrance = 'rise',
+  entrance,
 }: ButtonGroupProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

@@ -3,16 +3,15 @@ import {
   I18nManager,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextInputChangeEvent,
   type TextInputSelectionChangeEvent,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -34,7 +33,7 @@ interface TypedFieldFrameProps {
   isFocused: boolean
   isDisabled: boolean
   style: StyleProp<ViewStyle>
-  entrance: EntrancePreset
+  entrance: EntrancePreset | undefined
   noteId: string
   frameRef?: Ref<ViewInstance>
   children: ReactNode

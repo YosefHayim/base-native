@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
-import { pickMotionMilliseconds, readTimeScale } from './use-reduced-motion'
+import { readTimeScale } from './use-reduced-motion'
 
 const phone = {
   isReduced: false,
@@ -79,11 +79,6 @@ async function asksThePhoneOnce() {
   expect(phone.questionCount).toBe(1)
 }
 
-function movesInNoTime() {
-  expect(pickMotionMilliseconds(true, 200)).toBe(0)
-  expect(pickMotionMilliseconds(false, 200)).toBe(200)
-}
-
 function slowsDownAndSpeedsUp() {
   expect(readTimeScale('normal')).toBe(1)
   expect(readTimeScale('calm')).toBeGreaterThan(1)
@@ -100,7 +95,6 @@ describe('reduced motion', function describeReducedMotion() {
   test('follows a change while the app is open', followsAChangeWhileOpen)
   test('a removed control is not told any more', stopsTellingARemovedControl)
   test('many controls ask the phone only once', asksThePhoneOnce)
-  test('a move takes no time with reduced motion', movesInNoTime)
   test(
     'calm takes longer than usual, quick shorter, and off no time',
     slowsDownAndSpeedsUp,

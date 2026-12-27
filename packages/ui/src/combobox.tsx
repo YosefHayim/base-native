@@ -15,8 +15,6 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   type TextInputKeyPressEvent,
   type TextInputProps,
@@ -26,7 +24,6 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
@@ -40,9 +37,31 @@ import { opensPanel } from './panel-keys'
 import { describePanelLooks } from './panel-looks'
 import { PanelRow, PanelWords } from './panel-row'
 import { nameWithChoice } from './spoken-name'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useBackButton } from './use-back-button'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    combobox: ComboboxWords
+  }
+}
+
+interface ComboboxWords {
+  showChoices: string
+  clearChoice: string
+  removeChoice: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  showChoices: 'Show choices',
+  clearChoice: 'Clear',
+  removeChoice: 'Remove',
+}
 
 interface KnownChoice {
   choice: string
@@ -235,7 +254,7 @@ export function Combobox(props: ComboboxProps) {
   const anchorRef = useRef<ViewInstance | null>(null)
   const inputRef = useRef<TextInputInstance | null>(null)
   const listTouchedAt = useRef(0)
-  const entrance = props.entrance ?? 'rise'
+  const entrance = props.entrance
   const isControlled = Object.hasOwn(props, 'value')
   const isParentDisabled = props.disabled ?? false
   const [storedChoice, setStoredChoice] = useState<string | null>(null)
@@ -420,8 +439,8 @@ export function Combobox(props: ComboboxProps) {
 
 export function ComboboxInput({
   label,
-  openLabel = 'Show choices',
-  clearLabel = 'Clear',
+  openLabel,
+  clearLabel,
   children,
   disabled = false,
   showTrigger = true,
@@ -437,6 +456,10 @@ export function ComboboxInput({
   const blockedLook = pickBlockedLook(isBlocked, looks)
   const hint = readHint(placeholder)
   const buttonEndLook = pickButtonEndLook(showTrigger || showClear, looks)
+  const words = useWords('combobox', englishWords, {
+    showChoices: openLabel,
+    clearChoice: clearLabel,
+  })
 
   function handleTypedChangeEvent(typed: string) {
     shared.tellTyped(typed)
@@ -503,7 +526,7 @@ export function ComboboxInput({
       <ComboboxMarkButton
         isBlocked={isBlocked}
         isShown={showTrigger}
-        label={openLabel}
+        label={words.showChoices}
         mark={<ChevronDownMark color={theme.mutedForeground} />}
         onPress={handleTriggerPressEvent}
       />
@@ -511,7 +534,7 @@ export function ComboboxInput({
       <ComboboxMarkButton
         isBlocked={isBlocked}
         isShown={showClear}
-        label={clearLabel}
+        label={words.clearChoice}
         mark={<CloseMark color={theme.mutedForeground} />}
         onPress={handleClearPressEvent}
       />
@@ -739,10 +762,13 @@ export function ComboboxChips({ children, style }: ComboboxChipsProps) {
 
 export function ComboboxChip({
   children,
-  removeLabel = 'Remove',
+  removeLabel,
   showRemove = true,
   style,
 }: ComboboxChipProps) {
+  const words = useWords('combobox', englishWords, {
+    removeChoice: removeLabel,
+  })
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const shared = useComboboxShared()
@@ -758,7 +784,9 @@ export function ComboboxChip({
       <ComboboxMarkButton
         isBlocked={shared.isParentDisabled}
         isShown={showRemove}
-        label={nameWithChoice(removeLabel, children) ?? removeLabel}
+        label={
+          nameWithChoice(words.removeChoice, children) ?? words.removeChoice
+        }
         mark={<CloseMark color={theme.mutedForeground} />}
         onPress={handleRemovePressEvent}
       />

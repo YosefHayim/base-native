@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { AccessibilityInfo, Platform, StyleSheet, Text } from 'react-native'
+import { AccessibilityInfo, Platform, StyleSheet } from 'react-native'
+import { Text } from './text'
 
 interface AnnouncementProps {
   words: string

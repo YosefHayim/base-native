@@ -4,16 +4,34 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark, EllipsisMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    breadcrumb: BreadcrumbWords
+  }
+}
+
+interface BreadcrumbWords {
+  breadcrumb: string
+  more: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  breadcrumb: 'breadcrumb',
+  more: 'More',
+}
 
 type BreadcrumbDivider = 'chevron' | 'slash'
 type BreadcrumbVariant = 'text' | 'line' | 'button'
@@ -78,11 +96,12 @@ export function Breadcrumb({
   style,
   divider = 'chevron',
   variant = 'text',
-  entrance = 'rise',
+  entrance,
 }: BreadcrumbProps) {
   const looks = useLooks(describeLooks)
   const share: BreadcrumbShare = { divider, look: variant }
   const trailLook = pickTrailLook(variant, style, looks)
+  const words = useWords('breadcrumb', englishWords)
 
   const isTrailLookMissing = trailLook == null
 
@@ -90,7 +109,7 @@ export function Breadcrumb({
     return (
       <Entrance preset={entrance}>
         <sharedBreadcrumb.Provider value={share}>
-          <View accessibilityLabel="breadcrumb">{children}</View>
+          <View accessibilityLabel={words.breadcrumb}>{children}</View>
         </sharedBreadcrumb.Provider>
       </Entrance>
     )
@@ -99,7 +118,7 @@ export function Breadcrumb({
   return (
     <Entrance preset={entrance}>
       <sharedBreadcrumb.Provider value={share}>
-        <View accessibilityLabel="breadcrumb" style={trailLook}>
+        <View accessibilityLabel={words.breadcrumb} style={trailLook}>
           {children}
         </View>
       </sharedBreadcrumb.Provider>
@@ -233,10 +252,11 @@ export function BreadcrumbSeparator({
 export function BreadcrumbEllipsis({ style }: BreadcrumbEllipsisProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const words = useWords('breadcrumb', englishWords)
 
   return (
     <View
-      accessibilityLabel="More"
+      accessibilityLabel={words.more}
       accessible={true}
       style={[looks.markRow, style]}
     >

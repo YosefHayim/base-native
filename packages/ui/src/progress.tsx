@@ -12,7 +12,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface ProgressProps {
   value: number | null
@@ -20,9 +20,9 @@ interface ProgressProps {
   entrance?: EntrancePreset
 }
 
-export function Progress({ value, style, entrance = 'rise' }: ProgressProps) {
+export function Progress({ value, style, entrance }: ProgressProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const clampedProgress = clampProgress(value)
 
   function createShift() {
@@ -68,11 +68,11 @@ export function Progress({ value, style, entrance = 'rise' }: ProgressProps) {
 
       Animated.timing(shift, {
         toValue: nextShift,
-        duration: pickMotionMilliseconds(isMotionReduced, splashMilliseconds),
+        duration: splashMilliseconds * timeScale,
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [clampedProgress, isMotionReduced, shift, trackWidth],
+    [clampedProgress, shift, trackWidth, timeScale],
   )
 
   const shiftLook = { transform: [{ translateX: shift }] }

@@ -100,7 +100,7 @@ export function Illustration({
   label = null,
   animated = true,
   style,
-  entrance = 'rise',
+  entrance,
 }: IllustrationProps) {
   const theme = useTheme()
   const isMotionReduced = useReducedMotion()

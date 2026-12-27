@@ -51,7 +51,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when the accordion mounts."
+      "notes": "Default: the theme, or else rise. Plays when the accordion mounts."
     }
   ],
   "showcaseTitle": "Monstera care",

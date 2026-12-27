@@ -15,7 +15,7 @@ import {
   readLevel,
 } from './body-map-levels'
 import { useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface BodyMapFigureProps {
   side: BodySide
@@ -147,7 +147,7 @@ export function BodyMapFigure({
 
 function AreaColor({ path, strength }: AreaColorProps) {
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [opacity] = useState(function createOpacity() {
     return new Animated.Value(strength)
   })
@@ -156,13 +156,13 @@ function AreaColor({ path, strength }: AreaColorProps) {
     function fillArea() {
       const filling = Animated.timing(opacity, {
         toValue: strength,
-        duration: pickMotionMilliseconds(isMotionReduced, FILL_MILLISECONDS),
+        duration: FILL_MILLISECONDS * timeScale,
         useNativeDriver: false,
       })
 
       filling.start()
     },
-    [isMotionReduced, opacity, strength],
+    [opacity, strength, timeScale],
   )
 
   return <AnimatedFill color={theme.primary} opacity={opacity} path={path} />

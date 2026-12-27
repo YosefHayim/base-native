@@ -19,8 +19,21 @@ import {
 } from './rating-stars-rules'
 import { RatingStar } from './rating-stars-star'
 import { useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export type RatingSize = 'sm' | 'md' | 'lg' | 'xl'
+
+interface RatingStarsWords {
+  rating: string
+  starsGiven: (rating: number) => string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    ratingStars: RatingStarsWords
+  }
+}
 
 interface RatingStarsProps {
   value?: number
@@ -42,14 +55,18 @@ export function RatingStars({
   defaultValue = 0,
   onValueChange,
   step = 1,
-  label = 'Rating',
-  describeValue = describeRating,
+  label,
+  describeValue,
   disabled = false,
   color,
   size = 'md',
   style,
-  entrance = 'rise',
+  entrance,
 }: RatingStarsProps) {
+  const words = useWords('ratingStars', englishWords, {
+    rating: label,
+    starsGiven: describeValue,
+  })
   const theme = useTheme()
   const isRightToLeft = useIsRightToLeft()
   const [storedRating, setStoredRating] = useState(defaultValue)
@@ -68,10 +85,10 @@ export function RatingStars({
       <Entrance preset={entrance} style={style}>
         <RatingInput
           color={ink}
-          describeValue={describeValue}
+          describeValue={words.starsGiven}
           disabled={disabled}
           isRightToLeft={isRightToLeft}
-          label={label}
+          label={words.rating}
           rating={keepRatingInRange(rating)}
           starGap={side * INPUT_GAP_SHARE}
           starSide={side}
@@ -121,8 +138,12 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeRating(rating: number): string {
-  return `${rating} of 5 stars`
+const englishWords = {
+  // Only heard, with a screen reader.
+  rating: 'Rating',
+  starsGiven(rating: number) {
+    return `${rating} of 5 stars`
+  },
 }
 
 function readRatingSide(size: RatingSize): number {

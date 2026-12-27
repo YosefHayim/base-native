@@ -6,14 +6,18 @@ import {
   type LayoutChangeEvent,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { Announcement } from './announcement'
+import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
+import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
 export interface DeleteHoldWords {
@@ -42,8 +46,9 @@ export function DeleteHoldButton({
 }: DeleteHoldButtonProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [width, setWidth] = useState(0)
   const [moment, setMoment] = useState<HoldMoment>('resting')
@@ -91,6 +96,7 @@ export function DeleteHoldButton({
 
   function finishHolding() {
     hasHeldEnough.current = true
+    vibrate('warning')
     progress.setValue(1)
     // When the app refuses, the next try starts from the beginning.
     setMoment('resting')
@@ -104,7 +110,7 @@ export function DeleteHoldButton({
 
     const emptying = Animated.timing(progress, {
       toValue: 0,
-      duration: pickMotionMilliseconds(isMotionReduced, 420),
+      duration: 420 * timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     })

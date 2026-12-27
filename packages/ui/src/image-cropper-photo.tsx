@@ -17,7 +17,7 @@ import {
   placePhoto,
   readCoverShare,
 } from './image-cropper-crop'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface CropPicture {
   source?: ImageSourcePropType | undefined
@@ -95,6 +95,7 @@ export function CropPhoto({
 // A held photo is where the finger puts it. Everything else glides there.
 export function useGlidingView({ target, shapes, isHeld }: ViewTarget) {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [progress] = useState(function createProgress() {
     return new Animated.Value(1)
   })
@@ -138,7 +139,7 @@ export function useGlidingView({ target, shapes, isHeld }: ViewTarget) {
 
       const gliding = Animated.timing(progress, {
         toValue: 1,
-        duration: GLIDE_MILLISECONDS,
+        duration: GLIDE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       })
@@ -151,7 +152,7 @@ export function useGlidingView({ target, shapes, isHeld }: ViewTarget) {
         progress.removeListener(listener)
       }
     },
-    [to, isHeld, isMotionReduced, progress],
+    [to, isHeld, isMotionReduced, progress, timeScale],
   )
 
   return shownView

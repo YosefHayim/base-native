@@ -11,11 +11,9 @@ import {
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
-  Text,
   View,
   type ViewProps,
 } from 'react-native'
-
 import {
   CARD_GAP,
   type CardHeights,
@@ -25,9 +23,10 @@ import {
   type KanbanCard,
 } from './kanban-board-rules'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface KanbanCardActions {
   followFinger: (place: CardPlace, lean: number) => void
@@ -88,6 +87,7 @@ export function KanbanCardFrame({
 }: KanbanCardFrameProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [isOnTop, setIsOnTop] = useState(lifted)
   const [placedHeights, setPlacedHeights] = useState(heights)
   const [wasMeasured, setWasMeasured] = useState(measured)
@@ -151,7 +151,7 @@ export function KanbanCardFrame({
 
   useEffect(
     function riseOrSink() {
-      const milliseconds = pickMotionMilliseconds(isMotionReduced, 180)
+      const milliseconds = 180 * timeScale
 
       const rise = Animated.parallel([
         Animated.timing(move.lift, {
@@ -169,7 +169,7 @@ export function KanbanCardFrame({
 
       rise.start()
     },
-    [isMotionReduced, lifted, move],
+    [lifted, move, timeScale],
   )
 
   function measureCard(event: LayoutChangeEvent) {

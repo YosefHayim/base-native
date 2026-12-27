@@ -11,8 +11,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { sharedDirection } from './shared-direction'
+import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
@@ -96,7 +96,7 @@ export function NavBarLargeTitle({
 
   return (
     <View style={[looks.place, style]} onLayout={handleLayout}>
-      <Animated.Text
+      <AnimatedText
         accessibilityElementsHidden={hasShrunk}
         accessibilityRole="header"
         aria-hidden={hasShrunk}
@@ -110,7 +110,7 @@ export function NavBarLargeTitle({
         ]}
       >
         {title}
-      </Animated.Text>
+      </AnimatedText>
     </View>
   )
 }
