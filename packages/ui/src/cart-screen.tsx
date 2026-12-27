@@ -148,7 +148,7 @@ export function CartScreen({
   })
   const parts = listOrderParts({
     lines,
-    discounts: listDiscounts(countedCoupon),
+    discounts: listDiscounts(coupon, isUnchecked),
     delivery: readDeliveryCents(cartDelivery),
   })
   const total = readPartsTotal(parts)
@@ -409,12 +409,18 @@ export function CartScreen({
   )
 }
 
-function listDiscounts(coupon: Coupon | null): readonly OrderDiscount[] {
+// A coupon that nobody could check stays in the cart and takes nothing off.
+function listDiscounts(
+  coupon: Coupon | null,
+  isUnchecked: boolean,
+): readonly OrderDiscount[] {
   if (coupon == null) {
     return []
   }
 
-  return [{ id: 'coupon', label: coupon.code, savings: coupon.savings }]
+  const { code, savings } = coupon
+
+  return [{ id: 'coupon', label: code, savings, invalid: isUnchecked }]
 }
 
 function readDeliveryCents(delivery: CartDelivery): number | null {
