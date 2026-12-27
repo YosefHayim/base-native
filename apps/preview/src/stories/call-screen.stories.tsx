@@ -8,6 +8,8 @@ import { expect, fn, waitFor } from 'storybook/test'
 import copy from '@/copy/call-screen.json'
 import { NoaInHerStudio, YouAtHome } from '@/docs/call-pictures-example'
 
+import { leavesAfterBackPress, pretendToBeAndroid } from './android-back-button'
+
 const meta = {
   title: 'Call screen',
   component: CallScreen,
@@ -196,6 +198,20 @@ async function makeSmallAndLarge({ canvas, userEvent, args }: PlayStep) {
   await expect(canvas.getByRole('button', { name: 'End' })).toBeInTheDocument()
 }
 
+async function goOnTalkingInSmall({ args }: PlayStep) {
+  await expect(leavesAfterBackPress()).toBe(false)
+
+  await waitFor(function becameSmall() {
+    return expect(args.onSmallChange).toHaveBeenCalledExactlyOnceWith(true)
+  })
+  await expect(args.onEnd).not.toHaveBeenCalled()
+
+  // The button then belongs to the app below the small call.
+  await waitFor(function leavesTheButton() {
+    expect(leavesAfterBackPress()).toBe(true)
+  })
+}
+
 async function endCall({ canvas, userEvent, args }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: 'End' }))
   await expect(args.onEnd).toHaveBeenCalledOnce()
@@ -270,6 +286,12 @@ export const EndedAtUnknownTime: Story = {
 export const MakingItSmall: Story = {
   args: videos,
   play: makeSmallAndLarge,
+}
+
+export const BackButton: Story = {
+  args: videos,
+  beforeEach: pretendToBeAndroid,
+  play: goOnTalkingInSmall,
 }
 
 export const Ending: Story = {

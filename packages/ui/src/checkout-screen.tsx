@@ -22,6 +22,7 @@ import { Skeleton } from './skeleton'
 import { type SuccessFact, SuccessScreen } from './success-screen'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useBackButton } from './use-back-button'
 import { type PaymentRequest, useCheckoutPayment } from './use-checkout-payment'
 import type { ScreenAnswer } from './use-screen-send'
 
@@ -121,6 +122,9 @@ function CheckoutOfOrder({
     onCheckPayment,
     onPaymentChange,
   })
+  // Nobody leaves while the money is on its way.
+  useBackButton(payment.status == 'paying', stayHere)
+
   const total = readOrderTotal(amounts)
   const { totalBefore, isSeen } = useTotalChange(total)
   const [missing, setMissing] = useState<MissingChoice | null>(null)
@@ -405,6 +409,10 @@ function findMissing(choices: Choices): MissingChoice | null {
   }
 
   return null
+}
+
+function stayHere() {
+  return
 }
 
 // The words about a missing choice go as soon as it is made.

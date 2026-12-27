@@ -37,6 +37,7 @@ import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useBackButton } from './use-back-button'
 import { useCallSeconds } from './use-call-seconds'
 import { useRightToLeft } from './use-right-to-left'
 
@@ -156,6 +157,11 @@ export function CallScreen({
     setOwnSmall(nextSmall)
     onSmallChange?.(nextSmall)
   }
+
+  // Going back never hangs up. A small call leaves the button to the app below.
+  useBackButton(isOver == false && isSmall == false, function makeSmall() {
+    changeSmall(true)
+  })
 
   let secondButton: ReactNode = onSpeakerChange != null && (
     <CallButton

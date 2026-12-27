@@ -12,6 +12,8 @@ import { expect, fn, mocked, spyOn, waitFor } from 'storybook/test'
 
 import shop from '@/copy/buying-flow.json'
 
+import { leavesAfterBackPress, pretendToBeAndroid } from './android-back-button'
+
 const bowls = { id: 'bowl', title: 'Speckled bowl', price: 3800, quantity: 2 }
 
 const meta = {
@@ -91,6 +93,20 @@ async function pressTwiceAndPayOnce({ canvas, userEvent, args }: PlayStep) {
   await expect(await canvas.findByText('Paying €80.90')).toBeVisible()
   await expect(args.onPay).toHaveBeenCalledTimes(1)
   await expect(canvas.queryByRole('button', { name: 'Back' })).toBeNull()
+}
+
+async function stayUntilPaid({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Pay €80.90' }))
+  await expect(await canvas.findByText('Paying €80.90')).toBeVisible()
+
+  await expect(leavesAfterBackPress()).toBe(false)
+  await expect(canvas.getByText('Paying €80.90')).toBeVisible()
+
+  await expect(await canvas.findByText('Paid. Thank you!')).toBeVisible()
+  await waitFor(function leavesTheButton() {
+    expect(leavesAfterBackPress()).toBe(true)
+  })
+  await expect(args.onPay).toHaveBeenCalledTimes(1)
 }
 
 async function askInsteadOfPayingAgain({ canvas, userEvent, args }: PlayStep) {
@@ -366,6 +382,12 @@ export const SaidOnAPhone: Story = {
 export const PressedTwice: Story = {
   args: { onPay: fn(neverAnswer) },
   play: pressTwiceAndPayOnce,
+}
+
+export const BackButtonWhilePaying: Story = {
+  args: { onPay: fn(takePaymentSlowly) },
+  beforeEach: pretendToBeAndroid,
+  play: stayUntilPaid,
 }
 
 export const ConnectionLost: Story = {
