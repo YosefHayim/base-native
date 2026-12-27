@@ -1,104 +1,208 @@
 import type { Href } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
-import { BrandMark } from 'touchmade/brand-mark'
+import { BrandWord } from 'touchmade/brand-mark'
 import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { docsColors } from './docs-colors'
-import { githubUrl, npmUrl } from './docs-urls'
+import { githubUrl, npmUrl, siteUrl } from './docs-urls'
+import { kitVersion } from './facts'
 import { HoverLink } from './hover-link'
+import { WebsiteSigns } from './website-signs'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
-import { narrowestWindowWithMenu } from './window-widths'
+import {
+  narrowestWindowWithRow,
+  narrowestWindowWithTopLinks,
+  pageSide,
+  pageSideLooks,
+  pageStart,
+} from './window-widths'
 
-interface FooterLinkProps {
-  href: Href
+interface FooterLink {
   label: string
+  href: Href
 }
 
-export function DocsFooter() {
+interface FooterGroup {
+  title: string
+  links: readonly FooterLink[]
+}
+
+const licenseUrl = `${githubUrl}/blob/main/LICENSE` as const
+
+const footerGroups: readonly FooterGroup[] = [
+  {
+    title: en.footerLibrary,
+    links: [
+      { label: en.topComponentsLink, href: '/components' },
+      { label: en.topIconsLink, href: '/components/icon' },
+      { label: en.footerIllustrations, href: '/components/illustrations' },
+      { label: en.footerDesignEditor, href: '/design' },
+    ],
+  },
+  {
+    title: en.footerStart,
+    links: [
+      { label: en.gettingStartedLink, href: '/getting-started' },
+      { label: en.footerScreens, href: '/components#screens' },
+      { label: en.footerEntrances, href: '/components/entrance' },
+      { label: en.footerAgentText, href: `${siteUrl}/llms.txt` },
+    ],
+  },
+  {
+    title: en.footerProject,
+    links: [
+      { label: en.footerReleases, href: `${githubUrl}/releases` },
+      { label: en.footerIssues, href: `${githubUrl}/issues` },
+      { label: en.footerLicense, href: licenseUrl },
+      {
+        label: en.footerVersion.replace('{version}', kitVersion),
+        href: npmUrl,
+      },
+    ],
+  },
+]
+
+interface DocsFooterProps {
+  // The front page has no list beside it.
+  isBesideList: boolean
+}
+
+// The one footer of the whole website.
+export function DocsFooter({ isBesideList }: DocsFooterProps) {
   return (
     <WindowBox
       id="docs-footer"
       role="contentinfo"
-      style={looks.footer}
-      windowLooks={footerLooks}
+      style={[looks.footer, isBesideList == false && looks.footerAlone]}
+      windowLooks={pageSideLooks}
     >
-      <View style={looks.brand}>
-        <BrandMark />
-        <Text style={looks.line}>{en.footerLine}</Text>
-      </View>
+      <WindowBox
+        id="docs-footer-columns"
+        style={[looks.columns, isBesideList == false && looks.columnsAlone]}
+        windowLooks={columnsLooks}
+      >
+        <WindowBox
+          id="docs-footer-brand"
+          style={looks.brand}
+          windowLooks={brandLooks}
+        >
+          <BrandWord label={en.productName} />
+          <Text style={looks.line}>{en.footerLine}</Text>
+          <View style={looks.signs}>
+            <WebsiteSigns />
+          </View>
+        </WindowBox>
 
-      <View style={looks.links}>
-        <FooterLink href="/getting-started" label={en.gettingStartedLink} />
-        <FooterLink href="/components" label={en.topComponentsLink} />
-        <FooterLink href={githubUrl} label={en.topGithubLink} />
-        <FooterLink href={npmUrl} label={en.npmLink} />
-      </View>
+        {footerGroups.map(showGroup)}
+      </WindowBox>
     </WindowBox>
   )
 }
 
-function FooterLink({ href, label }: FooterLinkProps) {
+function showGroup(group: FooterGroup) {
   return (
-    <HoverLink href={href} hoveredStyle={looks.hoveredLink} style={looks.link}>
-      <Text style={looks.linkLabel}>{label}</Text>
+    <View
+      key={group.title}
+      accessibilityLabel={group.title}
+      role="navigation"
+      style={looks.group}
+    >
+      <Text style={looks.groupTitle}>{group.title}</Text>
+      {group.links.map(showLink)}
+    </View>
+  )
+}
+
+function showLink(link: FooterLink) {
+  return (
+    <HoverLink
+      key={link.label}
+      href={link.href}
+      hoveredStyle={looks.hoveredLink}
+      style={looks.link}
+    >
+      <Text style={looks.linkLabel}>{link.label}</Text>
     </HoverLink>
   )
 }
 
 const looks = StyleSheet.create({
   footer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 20,
     marginTop: 'auto',
-    paddingHorizontal: 48,
-    paddingVertical: 20,
+    paddingStart: pageStart,
+    paddingEnd: pageSide,
+    paddingTop: 40,
+    paddingBottom: 28,
     borderTopWidth: 1,
     borderTopColor: docsColors.hairline,
+    backgroundColor: docsColors.stage,
+  },
+  footerAlone: {
+    paddingStart: pageSide,
+  },
+  columns: {
+    width: '100%',
+    maxWidth: 1120,
+    flexDirection: 'row',
+    gap: 24,
+  },
+  columnsAlone: {
+    maxWidth: 1240,
+    alignSelf: 'center',
   },
   brand: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
+    flex: 1,
+    alignItems: 'flex-start',
   },
   line: {
-    flexShrink: 1,
+    marginTop: 10,
     color: design.mutedForeground,
-    fontSize: design.labelSize,
+    fontSize: 14,
+    lineHeight: 21,
   },
-  links: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 4,
-    marginHorizontal: -10,
+  signs: {
+    marginTop: 8,
+    marginStart: -13,
   },
+  group: {
+    width: 148,
+  },
+  groupTitle: {
+    marginBottom: 2,
+    color: design.foreground,
+    fontSize: 13,
+    fontWeight: '600',
+    lineHeight: 20,
+  },
+  // Big enough for a finger, while the lines stay close to each other.
   link: {
     minWidth: 44,
     height: 44,
-    alignItems: 'center',
+    alignSelf: 'flex-start',
     justifyContent: 'center',
-    paddingHorizontal: 10,
-    borderRadius: design.radiusMedium,
+    marginBottom: -8,
+    borderRadius: 4,
   },
   hoveredLink: {
-    backgroundColor: design.accent,
+    opacity: 0.6,
   },
   linkLabel: {
     color: design.mutedForeground,
-    fontSize: design.labelSize,
+    fontSize: 13,
+    lineHeight: 20,
   },
 })
 
-const footerLooks: WindowLook[] = [
+const columnsLooks: WindowLook[] = [
   {
-    below: narrowestWindowWithMenu,
-    look: {
-      flexDirection: 'column',
-      alignItems: 'flex-start',
-      paddingInline: 20,
-    },
+    below: narrowestWindowWithTopLinks,
+    look: { flexWrap: 'wrap', rowGap: 28 },
   },
+  { below: narrowestWindowWithRow, look: { columnGap: 12 } },
+]
+
+const brandLooks: WindowLook[] = [
+  { below: narrowestWindowWithTopLinks, look: { flexBasis: '100%' } },
 ]

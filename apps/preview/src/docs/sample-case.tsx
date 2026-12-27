@@ -66,7 +66,9 @@ export function SampleCase({
   return (
     <View style={[looks.cell, pickCellWidth(span, viewport.width)]}>
       <View style={looks.tile}>
-        <View style={looks.well}>{children}</View>
+        <View style={looks.well} testID="sample-well">
+          {children}
+        </View>
 
         <View style={looks.caption}>
           <View style={looks.words}>

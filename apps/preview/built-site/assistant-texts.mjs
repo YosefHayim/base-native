@@ -57,7 +57,7 @@ function readComponent() {
     description: readAll('[data-testid="description"]').join(''),
     installCommand,
     manualImport,
-    stepTitle: readAll('#installation h3').join(''),
+    stepTitle: readAll('#installation [data-testid="install-title"]').join(''),
     stepNote: readAll('#installation [data-testid="install-note"]').join(''),
     stepCodes,
     sample: readAll('#usage [data-testid="code"]').join(''),
@@ -66,12 +66,24 @@ function readComponent() {
         return { partName: element.textContent }
       }
 
-      const [name, kind, notes] = [...element.children]
+      function readPart(partName) {
+        const part = element.querySelector(
+          `[data-testid="setting-${partName}"]`,
+        )
+
+        return part?.textContent ?? ''
+      }
+
+      const kinds = element.querySelector('[data-testid="setting-kinds"]')
 
       return {
-        name: name.textContent,
-        kind: kind.textContent,
-        notes: notes.textContent,
+        name: readPart('name'),
+        kinds: [...kinds.children].map(function readKind(kind) {
+          return kind.textContent
+        }),
+        isRequired: readPart('required') != '',
+        defaultValue: readPart('default'),
+        meaning: readPart('meaning'),
       }
     }),
   }
@@ -86,7 +98,22 @@ function writeSetting(setting) {
     return `\n### ${setting.partName}\n`
   }
 
-  return `- \`${setting.name}\` (\`${setting.kind}\`): ${setting.notes}`
+  const kind = setting.kinds.join(' | ')
+  const notes = []
+
+  if (setting.isRequired) {
+    notes.push(`${en.apiRequired}.`)
+  }
+
+  if (setting.defaultValue != '') {
+    notes.push(`${en.apiDefault} ${setting.defaultValue}.`)
+  }
+
+  if (setting.meaning != '') {
+    notes.push(setting.meaning)
+  }
+
+  return `- \`${setting.name}\` (\`${kind}\`): ${notes.join(' ')}`
 }
 
 function writeInstallStep(component) {

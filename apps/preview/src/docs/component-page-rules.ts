@@ -1,0 +1,102 @@
+// What React Native styles can't say: sticky, blur, gradients, grids, movement
+// and rules for parts that a page shows many times.
+
+const MOVE = 'cubic-bezier(0.22,0.8,0.24,1)'
+
+const TIP_LOOK = [
+  'content:attr(aria-label)',
+  'position:absolute',
+  'z-index:40',
+  'left:50%',
+  'padding:5px 9px',
+  'border-radius:8px',
+  'background:var(--tm-foreground)',
+  'color:var(--tm-background)',
+  'font:500 12px/16px system-ui,sans-serif',
+  'white-space:nowrap',
+  'opacity:0',
+  'pointer-events:none',
+  'transform:translate(-50%,4px)',
+  'transition:opacity .16s,transform .16s',
+].join(';')
+
+const signs = '[data-testid=website-signs] a'
+const dockSigns = '#stage-dock [aria-label]:is(button,[role=button])'
+
+const tipRules = [
+  `${signs}::after,${dockSigns}::after{${TIP_LOOK}}`,
+  `${dockSigns}::after{bottom:calc(100% + 10px)}`,
+  `#docs-top-bar ${signs}::after{top:calc(100% + 2px)}`,
+  `#docs-footer ${signs}::after{bottom:calc(100% + 2px)}`,
+  `@media (hover:hover){:is(${signs},${dockSigns}):hover::after{opacity:1;transform:translate(-50%,0)}}`,
+  `:is(${signs},${dockSigns}):focus-visible::after{opacity:1;transform:translate(-50%,0)}`,
+]
+
+const listRules = [
+  `#docs-list{transition:opacity .24s,transform .3s ${MOVE},visibility .3s}`,
+  '#docs-list-groups{scrollbar-width:none;mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}',
+  `#docs-list [role=group]{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s ${MOVE},visibility .28s}`,
+  '#docs-list [aria-expanded=true]+[role=group]{grid-template-rows:1fr;visibility:visible}',
+  `#docs-list [data-testid=group-arrow]{transition:transform .24s ${MOVE}}`,
+  '#docs-list [aria-expanded=true]>[data-testid=group-arrow]{transform:rotate(90deg)}',
+  '[dir=rtl] #docs-list [aria-expanded=false]>[data-testid=group-arrow]{transform:scaleX(-1)}',
+]
+
+const stageRules = [
+  '#preview{overflow:clip;isolation:isolate;min-height:clamp(640px,calc(100dvh - 112px),940px)}',
+  '#stage-light{background:radial-gradient(62% 74% at 58% 34%,var(--docs-wallLight) 0%,transparent 72%),linear-gradient(100deg,var(--docs-wallEdge) 0%,transparent 34%,transparent 78%,var(--docs-wallEdge) 100%)}',
+  // One wide beam from the upper left.
+  '#stage-beam{background:linear-gradient(180deg,var(--docs-beam),transparent 88%);filter:blur(34px);transform:skewX(-24deg)}',
+  '#stage-floor{background:radial-gradient(58% 120% at 60% 0%,var(--docs-floorNear),transparent 80%),linear-gradient(180deg,var(--docs-floorFar),transparent 82%);mask-image:linear-gradient(180deg,transparent,#000 26%)}',
+  '#stage-end{background:linear-gradient(180deg,transparent,var(--tm-background))}',
+  '#stage-shade{background:radial-gradient(50% 50% at 50% 50%,var(--docs-stageShade),transparent);filter:blur(9px)}',
+  '#stage-description{text-wrap:pretty}',
+  `#stage-object{animation:stageEnter .6s ${MOVE}}`,
+  '@keyframes stageEnter{from{opacity:0;transform:translateY(26px) scale(.985)}}',
+  `#stage-code{animation:stageEnter .42s ${MOVE}}`,
+  '#stage-code [data-testid=code]{white-space:pre}',
+  '#stage-code [data-testid=changed-line]{animation:codeChange 1.8s ease-out forwards}',
+  '@keyframes codeChange{0%,45%{opacity:1}100%{opacity:0}}',
+  `#stage-settings{backdrop-filter:blur(24px);scrollbar-width:thin;animation:stageSettings .42s ${MOVE}}`,
+  '@keyframes stageSettings{from{opacity:0;transform:translateX(40px)}}',
+  '#stage-dock{position:sticky;bottom:16px;backdrop-filter:blur(24px) saturate(1.4)}',
+  `[data-testid=segment-thumb]{transition:transform .34s ${MOVE},width .34s ${MOVE}}`,
+  '#device-window{transition:opacity .3s}',
+  // A phone stands beside the words, so it can be as tall as the stage.
+  '@media (width >= 1380px) or (1060px <= width < 1180px){#stage-heading-beside{position:absolute;top:28px;inset-inline:304px 32px}#stage-heading-beside #stage-words{max-width:350px}}',
+  '@media (1060px <= width < 1180px){#stage-heading-beside{inset-inline:32px}}',
+]
+
+const barRules = [
+  '#section-bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--tm-background) 88%,transparent);backdrop-filter:blur(18px) saturate(1.4)}',
+  '#section-links{scrollbar-width:none}',
+  `#section-marker{transition:transform .46s ${MOVE},width .46s ${MOVE}}`,
+  `#section-title{transition:max-width .4s ${MOVE},margin .4s ${MOVE},opacity .3s}`,
+  // The key that leads to a section shows while the mouse is over its name.
+  '#section-links a::after{content:attr(aria-keyshortcuts);position:absolute;top:5px;inset-inline-end:-12px;color:var(--tm-mutedForeground);font:500 10px/12px system-ui,sans-serif;opacity:0;transition:opacity .16s}',
+  '@media (hover:hover){#section-links a:hover::after{opacity:1}}',
+  '#installation,#usage,#examples,#api-reference,#similar{scroll-margin-top:52px}',
+  '#docs-scroller{scrollbar-gutter:stable;overscroll-behavior:none}',
+]
+
+const pageEndRules = [
+  '@media (width >= 960px){#installation{flex:5 1 0}#usage{flex:6 1 0}}',
+  // Every example stands on a small stage of its own.
+  '#examples [data-testid=sample-well]{background:radial-gradient(70% 90% at 50% 20%,var(--docs-exampleLight),transparent 78%),var(--docs-exampleWall)}',
+  '#api-reference [data-testid=setting],#api-reference [data-testid=setting-names]{display:grid;grid-template-columns:minmax(0,26fr) minmax(0,55fr) minmax(0,19fr);column-gap:20px}',
+  '@media (hover:hover){#api-reference [data-testid=setting]:hover{background:var(--docs-stage)}}',
+  '@media (width < 640px){#api-reference [data-testid=setting]{grid-template-columns:minmax(0,1fr);row-gap:4px}#api-reference [data-testid=setting-names]{display:none}}',
+  '#similar-components{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}',
+  '@media (width < 1320px){#similar-components{grid-template-columns:repeat(2,minmax(0,1fr))}}',
+  '@media (width < 560px){#similar-components{grid-template-columns:minmax(0,1fr)}}',
+  `#similar-components>a{transition:box-shadow .2s,transform .3s ${MOVE}}`,
+  '@media (hover:hover){#similar-components>a:hover{box-shadow:var(--docs-sheetShadow);transform:translateY(-3px)}}',
+]
+
+export const componentPageRules = [
+  ...tipRules,
+  ...listRules,
+  ...stageRules,
+  ...barRules,
+  ...pageEndRules,
+]

@@ -23,9 +23,10 @@
   "author": "YosefHayim",
   "main": "expo-router/entry",
   "scripts": {
-    "build:site": "expo export -p web && node built-site/add-pictures-and-texts.mjs",
+    "build:site": "pnpm facts && expo export -p web && node built-site/add-pictures-and-texts.mjs",
     "dev": "expo start --host localhost --port 8090",
     "dev:web": "expo start --web --host localhost --port 8090",
+    "facts": "node built-site/save-component-facts.mjs",
     "lint": "pnpm -w exec eslint .",
     "storybook": "storybook dev --port 6006 --host 127.0.0.1",
     "storybook:native": "STORYBOOK_ENABLED=true expo start --host localhost --port 8091",

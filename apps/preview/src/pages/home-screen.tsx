@@ -7,7 +7,6 @@ import { DesignBar, firstDesignChoices } from '@/home/design-bar'
 import { Devices } from '@/home/devices'
 import { Ending } from '@/home/ending'
 import { Facts } from '@/home/facts'
-import { FrontFooter } from '@/home/front-footer'
 import { GroupBrowser } from '@/home/group-browser'
 import { Opening } from '@/home/opening'
 import { OwnTheFile } from '@/home/own-the-file'
@@ -40,7 +39,6 @@ export function HomeScreen() {
       <Devices shownDesign={chosenDesign} />
       <Facts choices={choices} shownDesign={chosenDesign} />
       <Ending />
-      <FrontFooter />
     </View>
   )
 }

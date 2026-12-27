@@ -2,18 +2,18 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, screen, waitFor, within } from 'storybook/test'
 
 import copy from '@/copy/dialog.json'
-import { PlaygroundSection } from '@/docs/playground-section/playground-section'
 import { buttonPlayground } from '@/docs/playgrounds/button'
 import { dialogPlayground } from '@/docs/playgrounds/dialog'
 import { switchPlayground } from '@/docs/playgrounds/switch'
 import { tagsInputPlayground } from '@/docs/playgrounds/tags-input'
 
 import en from '../en.json'
+import { StageWithSettings } from './stage-with-settings'
 
 const meta = {
   title: 'Playground',
-  component: PlaygroundSection,
-} satisfies Meta<typeof PlaygroundSection>
+  component: StageWithSettings,
+} satisfies Meta<typeof StageWithSettings>
 
 export default meta
 
@@ -43,6 +43,23 @@ export const ChangeThenReset: Story = {
   play: changeThenReset,
 }
 
+async function seeTheChangeInTheCode({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: en.stageCode }))
+  await expect(canvas.queryByTestId('changed-line')).toBeNull()
+
+  await userEvent.type(canvas.getByRole('textbox', { name: 'label' }), '!')
+
+  await expect(document.getElementById('stage-code')).toHaveTextContent(
+    `${en.dialogSave}!`,
+  )
+  await expect(canvas.getAllByTestId('changed-line')).toHaveLength(1)
+}
+
+export const ChangeShowsInTheCode: Story = {
+  args: { playground: buttonPlayground },
+  play: seeTheChangeInTheCode,
+}
+
 async function addATagThenReset({ canvas, userEvent }: PlayStep) {
   const [tagField] = canvas.getAllByRole('textbox')
 
@@ -51,7 +68,9 @@ async function addATagThenReset({ canvas, userEvent }: PlayStep) {
   }
 
   await userEvent.type(tagField, 'zebra{Enter}')
-  await expect(canvas.getByText('zebra')).toBeVisible()
+  await waitFor(function showTheNewTag() {
+    expect(canvas.getByText('zebra')).toBeVisible()
+  })
 
   await userEvent.click(canvas.getByText(en.playgroundReset))
   await expect(canvas.queryByText('zebra')).toBeNull()

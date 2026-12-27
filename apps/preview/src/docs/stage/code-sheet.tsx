@@ -1,0 +1,158 @@
+import { useState } from 'react'
+import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+
+import en from '@/en.json'
+
+import { CodeText, codeLineHeight } from '../code-box'
+import { CommandLine, PackageManagers } from '../command-line'
+import { CopyCodeButton } from '../copy-code-button'
+import { docsColors, readStageColor } from '../docs-colors'
+import { type PackageManager, writeInstallCommand } from '../install-command'
+import { WindowBox } from '../window-box'
+import type { WindowLook } from '../window-look'
+import {
+  narrowestWindowWithRow,
+  narrowestWindowWithTopLinks,
+} from '../window-widths'
+import { findChangedLines } from './changed-lines'
+
+interface CodeSheetProps {
+  installCommand: string
+  fileName: string
+  sample: string
+}
+
+// The code stands where the component stood. A line that a setting changes is
+// marked for a moment.
+export function CodeSheet({
+  installCommand,
+  fileName,
+  sample,
+}: CodeSheetProps) {
+  const [chosenManager, setChosenManager] = useState<PackageManager>('npm')
+  const [shown, setShown] = useState({ sample, changedLines: [] as number[] })
+
+  if (sample != shown.sample) {
+    const changedLines = findChangedLines(shown.sample, sample)
+
+    setShown({ sample, changedLines })
+  }
+
+  return (
+    <WindowBox id="stage-code" style={looks.sheet} windowLooks={sheetLooks}>
+      <WindowBox
+        id="stage-code-install"
+        style={looks.install}
+        windowLooks={installLooks}
+      >
+        <PackageManagers chosen={chosenManager} onChoose={setChosenManager} />
+        <View style={looks.command}>
+          <CommandLine
+            command={writeInstallCommand(installCommand, chosenManager)}
+            isPlain={true}
+          />
+        </View>
+      </WindowBox>
+
+      <View style={looks.file}>
+        <Text style={looks.fileName}>{fileName}</Text>
+        <CopyCodeButton
+          copiedLabel={en.copiedCode}
+          label={en.copyCode}
+          sample={sample}
+        />
+      </View>
+
+      <ScrollView style={looks.code} tabIndex={0}>
+        <ScrollView
+          contentContainerStyle={looks.codeWords}
+          horizontal
+          tabIndex={0}
+        >
+          {shown.changedLines.map(function markLine(line) {
+            return (
+              <View
+                key={`${sample}:${line}`}
+                style={[looks.changedLine, { top: line * codeLineHeight }]}
+                testID="changed-line"
+              />
+            )
+          })}
+          <CodeText sample={sample} />
+        </ScrollView>
+      </ScrollView>
+    </WindowBox>
+  )
+}
+
+const looks = StyleSheet.create({
+  sheet: {
+    width: '100%',
+    maxWidth: 920,
+    height: 480,
+    maxHeight: 640,
+    flexGrow: 1,
+    alignSelf: 'center',
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 20,
+    borderCurve: 'continuous',
+    backgroundColor: docsColors.surface,
+    boxShadow: `0px 40px 80px -44px ${readStageColor('stageShade')}`,
+  },
+  install: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderBottomWidth: 1,
+    borderBottomColor: docsColors.hairline,
+  },
+  command: {
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
+  },
+  file: {
+    height: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingStart: 20,
+    paddingEnd: 16,
+  },
+  fileName: {
+    color: design.mutedForeground,
+    fontSize: 13,
+  },
+  code: {
+    flex: 1,
+  },
+  codeWords: {
+    minWidth: '100%',
+    paddingHorizontal: 20,
+    paddingBottom: 20,
+  },
+  changedLine: {
+    position: 'absolute',
+    start: 12,
+    end: 12,
+    height: codeLineHeight,
+    borderRadius: 6,
+    backgroundColor: readStageColor('codeChange'),
+  },
+})
+
+const sheetLooks: WindowLook[] = [
+  { below: narrowestWindowWithTopLinks, look: { height: 560 } },
+]
+
+const installLooks: WindowLook[] = [
+  {
+    below: narrowestWindowWithRow,
+    look: { flexDirection: 'column', alignItems: 'stretch', gap: 6 },
+  },
+]

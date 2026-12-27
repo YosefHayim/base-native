@@ -4,10 +4,11 @@ import { expect, waitFor } from 'storybook/test'
 import { Entrance, entrancePresets } from 'touchmade/entrance'
 
 import copy from '@/copy/entrance.json'
-import { PlaygroundSection } from '@/docs/playground-section/playground-section'
 import { entrancePlayground } from '@/docs/playgrounds/entrance'
 import { EntrancePreview } from '@/pages/entrance-preview'
 import { EntranceShowcase } from '@/pages/entrance-showcase'
+
+import { StageWithSettings } from './stage-with-settings'
 
 const LONGEST_WAIT = { timeout: 4000 }
 
@@ -108,7 +109,7 @@ async function playTilesInThePlayground({ canvas, userEvent }: PlayStep) {
 }
 
 function showPlayground() {
-  return <PlaygroundSection playground={entrancePlayground} />
+  return <StageWithSettings playground={entrancePlayground} />
 }
 
 export const TilePlaysAgain: Story = {

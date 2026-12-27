@@ -74,6 +74,9 @@ export function ScreenFrame({
   const heights = useRef({ room: 0, content: 0, scrolled: 0 })
   const [hasMoreBelow, setHasMoreBelow] = useState(false)
 
+  // Screens with steps keep it, so a title never jumps when "back" appears.
+  const needsBar = onBack != null || action != null || pageId != null
+
   const lookBelow = useCallback(function lookBelow() {
     const { room, content, scrolled } = heights.current
 
@@ -113,12 +116,14 @@ export function ScreenFrame({
       behavior="padding"
       style={[looks.screen, { paddingTop: insets.top }, style]}
     >
-      <View style={looks.bar}>
-        {onBack != null && (
-          <BackButton label={words.back} sign={backSign} onPress={onBack} />
-        )}
-        {action != null && <View style={looks.action}>{action}</View>}
-      </View>
+      {needsBar && (
+        <View style={looks.bar}>
+          {onBack != null && (
+            <BackButton label={words.back} sign={backSign} onPress={onBack} />
+          )}
+          {action != null && <View style={looks.action}>{action}</View>}
+        </View>
+      )}
 
       <ScrollView
         contentContainerStyle={looks.content}
