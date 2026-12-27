@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import {
   TextEditor,
   TextEditorReading,
@@ -6,17 +7,22 @@ import {
   TextEditorToolbar,
 } from 'base-native/text-editors'
 import { theme } from 'base-native/theme'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/text-editors.json'
-import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { docsColors } from '@/docs/docs-colors'
 
 import { pickSamplePicture } from './text-editors-preview'
 
 interface HeadingProps {
   title: string
   line: string
+}
+
+interface NoteSheetProps {
+  children: ReactNode
+  view: 'writing' | 'posted'
 }
 
 export function TextEditorsShowcase() {
@@ -33,7 +39,7 @@ export function TextEditorsShowcase() {
 
   if (isPosted) {
     return (
-      <ShowcaseSheet view="posted">
+      <NoteSheet view="posted">
         <Heading
           line={copy.showcasePostedLine}
           title={copy.showcasePostedTitle}
@@ -45,12 +51,12 @@ export function TextEditorsShowcase() {
           variant="outline"
           onPress={editNote}
         />
-      </ShowcaseSheet>
+      </NoteSheet>
     )
   }
 
   return (
-    <ShowcaseSheet view="writing">
+    <NoteSheet view="writing">
       <Heading line={copy.showcaseLine} title={copy.showcaseTitle} />
 
       <TextEditor
@@ -70,7 +76,17 @@ export function TextEditorsShowcase() {
         label={copy.showcasePost}
         onPress={postNote}
       />
-    </ShowcaseSheet>
+    </NoteSheet>
+  )
+}
+
+function NoteSheet({ children, view }: NoteSheetProps) {
+  return (
+    <View style={looks.sheet}>
+      <CrossFade name={view}>
+        <View style={looks.sheetContent}>{children}</View>
+      </CrossFade>
+    </View>
   )
 }
 
@@ -84,6 +100,21 @@ function Heading({ title, line }: HeadingProps) {
 }
 
 const looks = StyleSheet.create({
+  // Wide enough for all ten buttons to stay on one line.
+  sheet: {
+    width: '100%',
+    maxWidth: 500,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 24,
+    borderCurve: 'continuous',
+    backgroundColor: theme.background,
+    boxShadow: docsColors.sheetShadow,
+  },
+  sheetContent: {
+    gap: 20,
+  },
   heading: {
     gap: 2,
   },

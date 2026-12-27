@@ -1,8 +1,7 @@
+import { isSpace, isWordLetter } from './text-editors-letter-kinds'
 import {
   type EditorLetter,
   type EditorMark,
-  isSpace,
-  isWordLetter,
   readLetters,
 } from './text-editors-letters'
 
@@ -87,11 +86,12 @@ function joinLetters(
   italicSign: ItalicSign,
 ): WrittenLetters {
   const places: LetterPlace[] = []
+  const signsByLetter = listWantedSigns(letters, italicSign)
   let openSigns: readonly OpenSign[] = []
   let words = ''
 
   for (const [index, letter] of letters.entries()) {
-    const wantedSigns = listWantedSigns(letters.slice(index), italicSign)
+    const wantedSigns = signsByLetter[index] ?? []
     const keptSigns = keepWantedSigns(openSigns, wantedSigns)
     let newSigns: readonly OpenSign[] = []
 
@@ -115,48 +115,59 @@ function joinLetters(
   return { words: words + writeClosingSigns(openSigns), places }
 }
 
-// What the next letter with ink needs. The sign that goes on longest stands on
-// the outside, so the others can end before it.
+// The signs each letter needs. A space needs those of the next letter with ink.
+// Goes from the last letter to the first, so how long a sign still goes on is
+// one more than at the letter after it.
 function listWantedSigns(
-  lettersLeft: readonly EditorLetter[],
+  letters: readonly EditorLetter[],
+  italicSign: ItalicSign,
+): readonly (readonly WantedSign[])[] {
+  const signsFromTheEnd: (readonly WantedSign[])[] = []
+  let nextSigns: readonly WantedSign[] = []
+
+  for (const letter of letters.toReversed()) {
+    if (isInk(letter)) {
+      nextSigns = listSignsAround(letter, nextSigns, italicSign)
+    }
+
+    signsFromTheEnd.push(nextSigns)
+  }
+
+  return signsFromTheEnd.toReversed()
+}
+
+// The sign that goes on longest stands on the outside, so the others can end
+// before it.
+function listSignsAround(
+  letter: EditorLetter,
+  nextSigns: readonly WantedSign[],
   italicSign: ItalicSign,
 ): readonly WantedSign[] {
-  const inkLetters = lettersLeft.filter(isInk)
-  const letter = inkLetters.at(0)
   const signs: WantedSign[] = []
 
-  if (letter == null) {
-    return signs
+  function addSign(sign: OpenSign) {
+    const sameSign = nextSigns.find(function isSame({ name, address }) {
+      return name == sign.name && address == sign.address
+    })
+    const lengthAfter = sameSign?.length ?? 0
+
+    signs.push({ ...sign, length: lengthAfter + 1 })
   }
 
   if (letter.link != null) {
-    const length = countUntil(inkLetters, function isOutside(nextLetter) {
-      return nextLetter.link != letter.link
-    })
-
-    signs.push({
+    addSign({
       name: 'link',
       opening: '[',
       closing: `](${letter.link})`,
       address: letter.link,
-      length,
     })
   }
 
   for (const mark of MARK_ORDER) {
     if (letter.marks.includes(mark)) {
       const sign = pickSign(mark, italicSign)
-      const length = countUntil(inkLetters, function isOutside(nextLetter) {
-        return nextLetter.marks.includes(mark) == false
-      })
 
-      signs.push({
-        name: mark,
-        opening: sign,
-        closing: sign,
-        address: null,
-        length,
-      })
+      addSign({ name: mark, opening: sign, closing: sign, address: null })
     }
   }
 
@@ -171,19 +182,6 @@ function listWantedSigns(
 
     return second.length - first.length
   })
-}
-
-function countUntil(
-  letters: readonly EditorLetter[],
-  isOutside: (letter: EditorLetter) => boolean,
-): number {
-  const firstOutside = letters.findIndex(isOutside)
-
-  if (firstOutside == -1) {
-    return letters.length
-  }
-
-  return firstOutside
 }
 
 function isInk(letter: EditorLetter): boolean {

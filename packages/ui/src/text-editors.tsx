@@ -24,6 +24,7 @@ import { EditorField } from './text-editors-field'
 import { type EditorButtonName, EditorIcon } from './text-editors-icon'
 import type { EditorPicture } from './text-editors-letters'
 import { EditorLinkForm } from './text-editors-link-form'
+import type { CanShowPicture } from './text-editors-pictures'
 import { TextEditorReading } from './text-editors-reading'
 import {
   type EditorLabels,
@@ -58,6 +59,7 @@ interface TextEditorProps {
   onChangeText?: (text: string) => void
   // Opens the app's own picker. Null when nothing was chosen.
   onPickImage?: () => Promise<EditorPicture | null>
+  canShowPicture?: CanShowPicture
   placeholder?: string
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -81,6 +83,10 @@ interface EditorButtonProps {
   name: EditorButtonName
 }
 
+interface ButtonGroupProps {
+  names: readonly EditorButtonName[]
+}
+
 interface MousePress {
   preventDefault: () => void
 }
@@ -95,6 +101,7 @@ export function TextEditor({
   defaultValue = '',
   onChangeText,
   onPickImage,
+  canShowPicture,
   placeholder,
   style,
   entrance = 'rise',
@@ -196,6 +203,7 @@ export function TextEditor({
         canUndo: editing.canUndo,
         canRedo: editing.canRedo,
         canPickImage: onPickImage != null,
+        canShowPicture,
         isPickingImage,
         isReading,
         isLinking,
@@ -210,7 +218,11 @@ export function TextEditor({
     >
       <Entrance
         preset={entrance}
-        style={[looks.root, isFocused && looks.rootFocused, style]}
+        style={[
+          looks.root,
+          isFocused && isReading == false && looks.rootFocused,
+          style,
+        ]}
       >
         {children}
       </Entrance>
@@ -225,7 +237,10 @@ export function TextEditorSurface({ style }: TextEditorSurfaceProps) {
   if (share.isReading) {
     return (
       <View style={[looks.surface, pickSurfaceLook(share.size, looks)]}>
-        <TextEditorReading text={share.writing.text} />
+        <TextEditorReading
+          canShowPicture={share.canShowPicture}
+          text={share.writing.text}
+        />
       </View>
     )
   }
@@ -241,23 +256,34 @@ export function TextEditorSurface({ style }: TextEditorSurfaceProps) {
 export function TextEditorToolbar({ style }: TextEditorToolbarProps) {
   const looks = useLooks(describeLooks)
   const { level, canPickImage, isReading, toolbar } = useEditorShare()
-  const buttonNames = listButtons(level, canPickImage)
 
   return (
     <View
       accessibilityRole="toolbar"
       style={[looks.toolbar, pickToolbarLook(toolbar, looks), style]}
     >
-      {buttonNames.map(function showButton(name) {
+      <ButtonGroup names={MARK_BUTTONS[level]} />
+      <ButtonGroup names={LIST_BUTTONS[level]} />
+
+      {/* Without a picker in the app there is no picture button. */}
+      {canPickImage && <ButtonGroup names={['link', 'image']} />}
+      {canPickImage == false && <ButtonGroup names={['link']} />}
+
+      {isReading && <ButtonGroup names={['undo', 'redo', 'write']} />}
+      {isReading == false && <ButtonGroup names={['undo', 'redo', 'read']} />}
+    </View>
+  )
+}
+
+// On a narrow screen a whole group moves to the next line.
+function ButtonGroup({ names }: ButtonGroupProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View style={looks.buttonGroup}>
+      {names.map(function showButton(name) {
         return <EditorButton key={name} name={name} />
       })}
-
-      <View style={looks.lastButtons}>
-        <EditorButton name="undo" />
-        <EditorButton name="redo" />
-        {isReading && <EditorButton name="write" />}
-        {isReading == false && <EditorButton name="read" />}
-      </View>
     </View>
   )
 }
@@ -381,45 +407,14 @@ function keepFocusInField(press: MousePress) {
   press.preventDefault()
 }
 
-const BASIC_BUTTONS: readonly EditorButtonName[] = [
-  'heading',
-  'bold',
-  'italic',
-  'bulletList',
-  'orderedList',
-  'link',
-]
+const MARK_BUTTONS: Record<EditorLevel, readonly EditorButtonName[]> = {
+  basic: ['heading', 'bold', 'italic'],
+  advanced: ['heading', 'bold', 'italic', 'strike', 'code'],
+}
 
-const ADVANCED_BUTTONS: readonly EditorButtonName[] = [
-  'heading',
-  'bold',
-  'italic',
-  'strike',
-  'code',
-  'bulletList',
-  'orderedList',
-  'quote',
-  'link',
-]
-
-// Without a picker in the app there is no picture button.
-function listButtons(
-  level: EditorLevel,
-  canPickImage: boolean,
-): readonly EditorButtonName[] {
-  const buttonNames: EditorButtonName[] = []
-
-  if (level == 'advanced') {
-    buttonNames.push(...ADVANCED_BUTTONS)
-  } else {
-    buttonNames.push(...BASIC_BUTTONS)
-  }
-
-  if (canPickImage) {
-    buttonNames.push('image')
-  }
-
-  return buttonNames
+const LIST_BUTTONS: Record<EditorLevel, readonly EditorButtonName[]> = {
+  basic: ['bulletList', 'orderedList'],
+  advanced: ['bulletList', 'orderedList', 'quote'],
 }
 
 function pickSurfaceLook(size: EditorSize, looks: Looks) {
@@ -485,6 +480,7 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
+      columnGap: 4,
     },
     toolbarStatic: {
       paddingHorizontal: 4,
@@ -504,9 +500,8 @@ function describeLooks(theme: Theme) {
       backgroundColor: theme.card,
       boxShadow: theme.panelShadow,
     },
-    lastButtons: {
+    buttonGroup: {
       flexDirection: 'row',
-      marginStart: 'auto',
     },
     button: {
       width: TOUCH_SIZE,

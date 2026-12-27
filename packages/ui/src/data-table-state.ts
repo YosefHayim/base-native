@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { Dimensions, Platform } from 'react-native'
 
 import {
   addIds,
@@ -227,7 +228,7 @@ export function useDataTableState<Row extends DataTableRow>(
     settings.onPageChange,
   )
 
-  const [tableWidth, setTableWidth] = useState(0)
+  const [tableWidth, setTableWidth] = useState(guessTableWidth)
 
   // Where a span with shift begins.
   const lastPressedId = useRef<string | null>(null)
@@ -520,6 +521,16 @@ export function useDataTableState<Row extends DataTableRow>(
     resizeColumn,
     openRow,
   }
+}
+
+// A phone would show the wide table for a moment before it is measured. In a
+// browser the first picture comes from the server, which knows no width.
+function guessTableWidth(): number {
+  if (Platform.OS == 'web') {
+    return 0
+  }
+
+  return Dimensions.get('window').width
 }
 
 // The app holds the value when it passes one. Otherwise the table does.

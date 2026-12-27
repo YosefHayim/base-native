@@ -7,6 +7,7 @@ import type {
 
 import type { EditorFormat, EditorWriting } from './text-editors-changes'
 import type { EditorButtonName } from './text-editors-icon'
+import type { CanShowPicture } from './text-editors-pictures'
 
 export type EditorSize = 'sm' | 'md'
 export type EditorLevel = 'basic' | 'advanced'
@@ -69,6 +70,7 @@ interface EditorShare {
   canUndo: boolean
   canRedo: boolean
   canPickImage: boolean
+  canShowPicture: CanShowPicture | undefined
   isPickingImage: boolean
   isReading: boolean
   isLinking: boolean

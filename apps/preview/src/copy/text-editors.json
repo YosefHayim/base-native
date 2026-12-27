@@ -1,6 +1,6 @@
 {
   "title": "Text editors",
-  "description": "Headings, bold and slanted words, lists, links and pictures, written the same way on iPhone, Android and the web. What is saved is Markdown, a plain text with small signs, and Markdown has no sign for color, font or alignment, so there are no buttons for them.",
+  "description": "Write headings, bold and slanted words, lists, links and pictures. It is saved as Markdown, a plain text with small signs.",
   "sizeTitle": "Small and complete",
   "sizeNote": "Every button works on the chosen words, on several lines at once, or on the word at the caret. Undo takes each step back. Bold looks bold while you write, and the signs around it stay faint. In a browser, slanted words and larger headings only show in the finished text, because the caret would stand beside its letter.",
   "smallName": "Small, basic",
@@ -22,7 +22,7 @@
   "tooltipTitle": "Formatting",
   "tooltipHint": "Plain text",
   "readTitle": "Outside the editor",
-  "readNote": "Shows a saved text finished, for example in a feed. The eye in the editor shows the same.",
+  "readNote": "Shows a saved text finished, for example in a feed. The eye in the editor shows the same. Markdown has no signs for color, font or alignment, so there are no buttons for them. Pictures are only loaded from web addresses, others show their description. A loaded picture tells its server who reads the text, so with text from strangers let canShowPicture allow only your own server.",
   "readName": "Finished text",
   "readApi": "TextEditorReading text={note}",
   "readText": "### Harvest, week 12\n\n- [x] Tomatoes, 14 kg\n- [x] Beans, 6 kg\n- [ ] Squash\n\n> The beans were gone in an hour. ~~Plant fewer~~ Plant **twice** as many.\n\nPhotos from [Saturday](https://example.com/saturday)",
@@ -65,6 +65,11 @@
       "name": "TextEditor onPickImage",
       "kind": "() => Promise<EditorPicture | null>",
       "notes": "Optional. Opens the app's own picker and gives address and description. Without it there is no picture button."
+    },
+    {
+      "name": "TextEditor canShowPicture",
+      "kind": "(address: string) => boolean",
+      "notes": "Optional. Decides which pictures the eye loads. Default: https and http addresses."
     },
     {
       "name": "TextEditor level",
@@ -130,6 +135,11 @@
       "name": "TextEditorReading text",
       "kind": "string",
       "notes": "Required. Shows the saved Markdown finished, without an editor. It reads what the buttons write, not tables or code blocks."
+    },
+    {
+      "name": "TextEditorReading canShowPicture",
+      "kind": "(address: string) => boolean",
+      "notes": "Optional. Decides which pictures are loaded. Others show their description. Default: https and http addresses."
     },
     {
       "name": "TextEditorReading style",

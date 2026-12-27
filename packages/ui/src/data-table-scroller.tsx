@@ -164,6 +164,8 @@ export function DataTableScroller({
           {header}
 
           <ScrollView
+            // A swipe over a short table scrolls the page around it.
+            alwaysBounceVertical={false}
             nestedScrollEnabled
             onScroll={followDown}
             ref={rowsRef}

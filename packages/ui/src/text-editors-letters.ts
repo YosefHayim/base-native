@@ -1,3 +1,17 @@
+import {
+  isPunctuation,
+  isSpace,
+  isWordLetter,
+} from './text-editors-letter-kinds'
+import {
+  type ClosingSigns,
+  findClosingSign,
+  type LineMap,
+  mapClosingSigns,
+  mapLine,
+  readPlace,
+} from './text-editors-line-map'
+
 export type EditorMark = 'bold' | 'italic' | 'strike' | 'code'
 
 export interface LetterLook {
@@ -20,16 +34,15 @@ export interface EditorPicture {
   description: string
 }
 
+// The stretch of a line that is read, all in the same look.
 interface Reading {
-  words: string
-  place: number
+  map: LineMap
+  start: number
   stop: number
   look: LetterLook
-}
-
-interface Found {
-  letters: readonly EditorLetter[]
-  nextPlace: number
+  // Every stretch adds its letters to the same list.
+  letters: EditorLetter[]
+  closingSigns: Map<string, ClosingSigns>
 }
 
 interface WrappedMark {
@@ -45,7 +58,6 @@ interface FoundLink {
 }
 
 const PLAIN_LOOK: LetterLook = { marks: [], link: null }
-const PUNCTUATION = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
 
 // The longest sign comes first, or three stars would be read as two and one.
 const WRAPPED_MARKS: readonly WrappedMark[] = [
@@ -57,244 +69,226 @@ const WRAPPED_MARKS: readonly WrappedMark[] = [
   { sign: '_', marks: ['italic'] },
 ]
 
+// Each one adds the letters it knows and tells where to go on, or gives null.
+const SIGN_READERS = [
+  readEscapedLetter,
+  readCode,
+  readPicture,
+  readLink,
+  readMarkedWords,
+]
+
 // Reads the words of one line. Signs that mean nothing stay as plain letters.
 export function readLetters(words: string): readonly EditorLetter[] {
-  return readLettersBetween({
-    words,
-    place: 0,
+  const letters: EditorLetter[] = []
+
+  readStretch({
+    map: mapLine(words),
+    start: 0,
     stop: words.length,
     look: PLAIN_LOOK,
+    letters,
+    closingSigns: new Map(),
   })
-}
-
-export function isSpace(letter: string): boolean {
-  return letter.trim() == ''
-}
-
-export function isWordLetter(letter: string): boolean {
-  return isSpace(letter) == false && PUNCTUATION.includes(letter) == false
-}
-
-function readLettersBetween(reading: Reading): readonly EditorLetter[] {
-  const letters: EditorLetter[] = []
-  let place = reading.place
-
-  while (place < reading.stop) {
-    const found = readLetterOrSign({ ...reading, place })
-
-    letters.push(...found.letters)
-    place = found.nextPlace
-  }
 
   return letters
 }
 
-function readLetterOrSign(reading: Reading): Found {
-  const readers = [
-    readEscapedLetter,
-    readCode,
-    readPicture,
-    readLink,
-    readMarkedWords,
-  ]
+function readStretch(reading: Reading) {
+  let place = reading.start
 
-  for (const readSign of readers) {
-    const found = readSign(reading)
+  while (place < reading.stop) {
+    place = readSign(reading, place) ?? readPlainLetter(reading, place)
+  }
+}
 
-    if (found != null) {
-      return found
+function readSign(reading: Reading, place: number): number | null {
+  for (const readSignHere of SIGN_READERS) {
+    const nextPlace = readSignHere(reading, place)
+
+    if (nextPlace != null) {
+      return nextPlace
     }
-  }
-
-  // An emoji is two or more places long, and must never be cut in half.
-  const codePoint = reading.words.codePointAt(reading.place) ?? 0
-  const letter = String.fromCodePoint(codePoint)
-
-  return readOneLetter(reading, letter, letter)
-}
-
-function readOneLetter(
-  { place, look }: Reading,
-  shown: string,
-  written: string,
-): Found {
-  const end = place + written.length
-
-  return {
-    letters: [{ ...look, shown, written, start: place, end, picture: null }],
-    nextPlace: end,
-  }
-}
-
-function readEscapedLetter(reading: Reading): Found | null {
-  const { words, place, stop } = reading
-
-  if (words.charAt(place) != '\\' || place + 1 >= stop) {
-    return null
-  }
-
-  const letter = words.charAt(place + 1)
-
-  if (PUNCTUATION.includes(letter) == false) {
-    return null
-  }
-
-  return readOneLetter(reading, letter, `\\${letter}`)
-}
-
-function readCode({ words, place, stop, look }: Reading): Found | null {
-  if (words.charAt(place) != '`') {
-    return null
-  }
-
-  const codeEnd = words.indexOf('`', place + 1)
-
-  if (codeEnd == -1 || codeEnd >= stop || codeEnd == place + 1) {
-    return null
-  }
-
-  const codeLook: LetterLook = { ...look, marks: [...look.marks, 'code'] }
-  const letters: EditorLetter[] = []
-  let letterPlace = place + 1
-
-  for (const letter of words.slice(place + 1, codeEnd)) {
-    const end = letterPlace + letter.length
-
-    letters.push({
-      ...codeLook,
-      shown: letter,
-      written: letter,
-      start: letterPlace,
-      end,
-      picture: null,
-    })
-    letterPlace = end
-  }
-
-  return { letters, nextPlace: codeEnd + 1 }
-}
-
-function readPicture({ words, place, stop, look }: Reading): Found | null {
-  if (words.startsWith('![', place) == false) {
-    return null
-  }
-
-  const link = findLink(words, place + 1, stop)
-
-  if (link == null) {
-    return null
-  }
-
-  const written = words.slice(place, link.nextPlace)
-  const description = words.slice(link.nameStart, link.nameEnd)
-  const picture = { address: link.address, description }
-
-  return {
-    letters: [
-      {
-        ...look,
-        shown: description,
-        written,
-        start: place,
-        end: link.nextPlace,
-        picture,
-      },
-    ],
-    nextPlace: link.nextPlace,
-  }
-}
-
-function readLink({ words, place, stop, look }: Reading): Found | null {
-  if (words.charAt(place) != '[' || look.link != null) {
-    return null
-  }
-
-  const link = findLink(words, place, stop)
-
-  if (link == null || link.nameStart == link.nameEnd) {
-    return null
-  }
-
-  const letters = readLettersBetween({
-    words,
-    place: link.nameStart,
-    stop: link.nameEnd,
-    look: { ...look, link: link.address },
-  })
-
-  return { letters, nextPlace: link.nextPlace }
-}
-
-function findLink(
-  words: string,
-  place: number,
-  stop: number,
-): FoundLink | null {
-  const nameEnd = findNameEnd(words, place + 1, stop)
-
-  if (nameEnd == null || words.charAt(nameEnd + 1) != '(') {
-    return null
-  }
-
-  const addressEnd = words.indexOf(')', nameEnd + 2)
-
-  if (addressEnd == -1 || addressEnd >= stop) {
-    return null
-  }
-
-  const address = words.slice(nameEnd + 2, addressEnd)
-
-  if (address == '' || address.includes(' ')) {
-    return null
-  }
-
-  return { nameStart: place + 1, nameEnd, address, nextPlace: addressEnd + 1 }
-}
-
-function findNameEnd(
-  words: string,
-  start: number,
-  stop: number,
-): number | null {
-  let place = start
-
-  while (place < stop) {
-    const letter = words.charAt(place)
-
-    if (letter == ']') {
-      return place
-    }
-
-    if (letter == '\\') {
-      place += 1
-    }
-
-    place += 1
   }
 
   return null
 }
 
-function readMarkedWords(reading: Reading): Found | null {
-  const { words, place, look } = reading
+function readPlainLetter(reading: Reading, place: number): number {
+  // An emoji is two or more places long, and must never be cut in half.
+  const codePoint = reading.map.words.codePointAt(place) ?? 0
+  const letter = String.fromCodePoint(codePoint)
+
+  return addLetter(reading, place, { shown: letter, written: letter })
+}
+
+function addLetter(
+  { letters, look }: Reading,
+  place: number,
+  { shown, written }: Pick<EditorLetter, 'shown' | 'written'>,
+): number {
+  const { marks, link } = look
+  const end = place + written.length
+
+  letters.push({
+    marks,
+    link,
+    shown,
+    written,
+    start: place,
+    end,
+    picture: null,
+  })
+
+  return end
+}
+
+function readEscapedLetter(reading: Reading, place: number): number | null {
+  const { words } = reading.map
+
+  if (words.charAt(place) != '\\' || place + 1 >= reading.stop) {
+    return null
+  }
+
+  const letter = words.charAt(place + 1)
+
+  if (isPunctuation(letter) == false) {
+    return null
+  }
+
+  return addLetter(reading, place, { shown: letter, written: `\\${letter}` })
+}
+
+function readCode(reading: Reading, place: number): number | null {
+  const { map, stop, look } = reading
+
+  if (map.words.charAt(place) != '`') {
+    return null
+  }
+
+  const codeStart = place + 1
+  const codeEnd = readPlace(map.backticks, codeStart)
+
+  if (codeEnd >= stop || codeEnd == codeStart) {
+    return null
+  }
+
+  const codeLook: LetterLook = { ...look, marks: [...look.marks, 'code'] }
+  const codeReading: Reading = { ...reading, look: codeLook }
+  let letterPlace = codeStart
+
+  while (letterPlace < codeEnd) {
+    letterPlace = readPlainLetter(codeReading, letterPlace)
+  }
+
+  return codeEnd + 1
+}
+
+function readPicture(reading: Reading, place: number): number | null {
+  const { map, stop, look, letters } = reading
+
+  if (map.words.startsWith('![', place) == false) {
+    return null
+  }
+
+  const link = findLink(map, place + 1, stop)
+
+  if (link == null) {
+    return null
+  }
+
+  const description = map.words.slice(link.nameStart, link.nameEnd)
+
+  letters.push({
+    ...look,
+    shown: description,
+    written: map.words.slice(place, link.nextPlace),
+    start: place,
+    end: link.nextPlace,
+    picture: { address: link.address, description },
+  })
+
+  return link.nextPlace
+}
+
+function readLink(reading: Reading, place: number): number | null {
+  const { map, stop, look } = reading
+
+  if (map.words.charAt(place) != '[' || look.link != null) {
+    return null
+  }
+
+  const link = findLink(map, place, stop)
+
+  if (link == null || link.nameStart == link.nameEnd) {
+    return null
+  }
+
+  readStretch({
+    ...reading,
+    start: link.nameStart,
+    stop: link.nameEnd,
+    look: { ...look, link: link.address },
+    closingSigns: new Map(),
+  })
+
+  return link.nextPlace
+}
+
+function findLink(
+  { words, nameEnds, addressEnds, spaces }: LineMap,
+  place: number,
+  stop: number,
+): FoundLink | null {
+  const nameStart = place + 1
+  const nameEnd = readPlace(nameEnds, nameStart)
+
+  if (nameEnd >= stop || words.charAt(nameEnd + 1) != '(') {
+    return null
+  }
+
+  const addressStart = nameEnd + 2
+  const addressEnd = readPlace(addressEnds, addressStart)
+
+  if (addressEnd >= stop || addressEnd == addressStart) {
+    return null
+  }
+
+  if (readPlace(spaces, addressStart) < addressEnd) {
+    return null
+  }
+
+  return {
+    nameStart,
+    nameEnd,
+    address: words.slice(addressStart, addressEnd),
+    nextPlace: addressEnd + 1,
+  }
+}
+
+function readMarkedWords(reading: Reading, place: number): number | null {
+  const { map, look } = reading
 
   for (const { sign, marks } of WRAPPED_MARKS) {
     const isNew = marks.every(function isNotOnYet(mark) {
       return look.marks.includes(mark) == false
     })
 
-    if (isNew && words.startsWith(sign, place)) {
-      const signEnd = findClosingSign(reading, sign)
+    if (isNew && canOpen(reading, place, sign)) {
+      const wordsStart = place + sign.length
+      const closingSigns = readClosingSigns(reading, sign)
+      const wordsEnd = findClosingSign(map, closingSigns, wordsStart)
 
-      if (signEnd != null) {
-        const letters = readLettersBetween({
-          words,
-          place: place + sign.length,
-          stop: signEnd,
+      if (wordsEnd != null) {
+        readStretch({
+          ...reading,
+          start: wordsStart,
+          stop: wordsEnd,
           look: { ...look, marks: [...look.marks, ...marks] },
+          closingSigns: new Map(),
         })
 
-        return { letters, nextPlace: signEnd + sign.length }
+        return wordsEnd + sign.length
       }
     }
   }
@@ -302,51 +296,32 @@ function readMarkedWords(reading: Reading): Found | null {
   return null
 }
 
-function findClosingSign(reading: Reading, sign: string): number | null {
-  const { words, stop } = reading
-  const wordsStart = reading.place + sign.length
+// They are worked out for the whole stretch, the first time one opens there.
+function readClosingSigns(reading: Reading, sign: string): ClosingSigns {
+  const knownSigns = reading.closingSigns.get(sign)
 
-  if (canOpen(reading, sign) == false) {
-    return null
+  if (knownSigns != null) {
+    return knownSigns
   }
 
-  let place = wordsStart
-  let hasOtherSignOpen = false
+  const closingSigns = mapClosingSigns(reading.map, reading, sign)
 
-  while (place < stop) {
-    const skipEnd = findSkipEnd(words, place, stop)
+  reading.closingSigns.set(sign, closingSigns)
 
-    if (skipEnd != null) {
-      place = skipEnd
-    } else if (words.charAt(place) == sign.charAt(0)) {
-      const runLength = countSameLetters(words, place, stop)
-
-      if (canClose({ words, place, stop, sign, runLength })) {
-        // Of three stars, the first ones end the sign that was opened last.
-        if (hasOtherSignOpen) {
-          return place + runLength - sign.length
-        }
-
-        return place
-      }
-
-      if (runLength + sign.length == 3) {
-        hasOtherSignOpen = hasOtherSignOpen == false
-      }
-
-      place += runLength
-    } else {
-      place += 1
-    }
-  }
-
-  return null
+  return closingSigns
 }
 
-function canOpen({ words, place, stop }: Reading, sign: string): boolean {
-  const next = words.charAt(place + sign.length)
+function canOpen({ map, stop }: Reading, place: number, sign: string): boolean {
+  const { words } = map
+  const wordsStart = place + sign.length
 
-  if (place + sign.length >= stop || isSpace(next) || next == sign.charAt(0)) {
+  if (words.startsWith(sign, place) == false || wordsStart >= stop) {
+    return false
+  }
+
+  const next = words.charAt(wordsStart)
+
+  if (isSpace(next) || next == sign.charAt(0)) {
     return false
   }
 
@@ -356,67 +331,4 @@ function canOpen({ words, place, stop }: Reading, sign: string): boolean {
   }
 
   return true
-}
-
-interface ClosingSign {
-  words: string
-  place: number
-  stop: number
-  sign: string
-  runLength: number
-}
-
-function canClose({ words, place, stop, sign, runLength }: ClosingSign) {
-  if (runLength < sign.length || isSpace(words.charAt(place - 1))) {
-    return false
-  }
-
-  // Two stars inside slanted words belong to bold words, not to the slant.
-  if (sign.length == 1 && runLength == 2) {
-    return false
-  }
-
-  const next = words.charAt(place + runLength)
-
-  if (sign.startsWith('_') && place + runLength < stop && next != '') {
-    return isWordLetter(next) == false
-  }
-
-  return true
-}
-
-// Signs inside code and escaped signs never close anything.
-function findSkipEnd(
-  words: string,
-  place: number,
-  stop: number,
-): number | null {
-  const letter = words.charAt(place)
-
-  if (letter == '\\') {
-    return place + 2
-  }
-
-  if (letter != '`') {
-    return null
-  }
-
-  const codeEnd = words.indexOf('`', place + 1)
-
-  if (codeEnd == -1 || codeEnd >= stop) {
-    return null
-  }
-
-  return codeEnd + 1
-}
-
-function countSameLetters(words: string, place: number, stop: number): number {
-  const letter = words.charAt(place)
-  let end = place
-
-  while (end < stop && words.charAt(end) == letter) {
-    end += 1
-  }
-
-  return end - place
 }

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import {
   type EditorPicture,
   TextEditor,
+  TextEditorReading,
   TextEditorSurface,
   TextEditorToolbar,
 } from 'base-native/text-editors'
@@ -15,6 +16,12 @@ const TULIPS: EditorPicture = {
   address: 'https://example.com/tulips.jpg',
   description: 'Tulips',
 }
+
+const STRANGERS_PICTURES = [
+  '![Tulips](https://example.com/tulips.jpg)',
+  '![Hidden counter](https://who-reads.example/1.gif)',
+  '![Inside the text](data:image/gif;base64,R0lGODlhAQABAAAAACw=)',
+]
 
 interface NoteProps {
   firstNote: string
@@ -190,6 +197,18 @@ async function lookForPictureButton({ canvas }: PlayStep) {
   ).toBeNull()
 }
 
+async function readStrangersPictures({ canvas }: PlayStep) {
+  await expect(canvas.getByText('Hidden counter')).toBeVisible()
+  await expect(canvas.getByText('Inside the text')).toBeVisible()
+  await expect(canvas.getByLabelText('Tulips')).toBeVisible()
+  await expect(canvas.queryByLabelText('Hidden counter')).toBeNull()
+  await expect(canvas.queryByLabelText('Inside the text')).toBeNull()
+}
+
+function isOurPicture(address: string) {
+  return address.startsWith('https://example.com/')
+}
+
 async function writeListByHand(step: PlayStep) {
   const field = findField(step)
 
@@ -234,6 +253,18 @@ export const AddsAPicture: Story = { play: addPictureAndRead }
 export const HidesThePictureButtonWithoutAPicker: Story = {
   args: { hasPicker: false },
   play: lookForPictureButton,
+}
+
+export const DescribesPicturesOfStrangers: Story = {
+  render: function renderStrangersNote() {
+    return (
+      <TextEditorReading
+        canShowPicture={isOurPicture}
+        text={STRANGERS_PICTURES.join('\n')}
+      />
+    )
+  },
+  play: readStrangersPictures,
 }
 
 export const ShowsBulletsAndSavesDashes: Story = {

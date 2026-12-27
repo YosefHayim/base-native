@@ -19,15 +19,26 @@ import {
   readLetters,
 } from './text-editors-letters'
 import { type EditorLine, readLine } from './text-editors-line-signs'
+import {
+  type CanShowPicture,
+  readPictureAddress,
+} from './text-editors-pictures'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
 interface TextEditorReadingProps {
   text: string
+  // Which addresses pictures are loaded from. Others show their description.
+  canShowPicture?: CanShowPicture | undefined
   style?: StyleProp<ViewStyle>
 }
 
 interface ReadingLineProps {
+  line: EditorLine
+  canShowPicture: CanShowPicture | undefined
+}
+
+interface ListSignProps {
   line: EditorLine
 }
 
@@ -37,6 +48,7 @@ interface PhraseProps {
 
 interface PictureProps {
   picture: EditorPicture
+  canShowPicture: CanShowPicture | undefined
 }
 
 interface Phrase extends LetterLook {
@@ -52,21 +64,32 @@ interface LinePart {
 }
 
 // What was written in a TextEditor, with its signs turned into looks.
-export function TextEditorReading({ text, style }: TextEditorReadingProps) {
+export function TextEditorReading({
+  text,
+  canShowPicture,
+  style,
+}: TextEditorReadingProps) {
   const looks = useLooks(describeLooks)
   const lines = listLines(text.replaceAll('\r\n', '\n'))
 
   return (
     <View style={[looks.page, style]}>
       {lines.map(function showLine(line) {
-        return <ReadingLine key={line.place} line={readLine(line.text)} />
+        return (
+          <ReadingLine
+            key={line.place}
+            canShowPicture={canShowPicture}
+            line={readLine(line.text)}
+          />
+        )
       })}
     </View>
   )
 }
 
-function ReadingLine({ line }: ReadingLineProps) {
+function ReadingLine({ line, canShowPicture }: ReadingLineProps) {
   const looks = useLooks(describeLooks)
+  const lineWords = <LineWords canShowPicture={canShowPicture} line={line} />
 
   if (line.words.trim() == '' && line.format == null) {
     return <View style={looks.emptyLine} />
@@ -75,31 +98,27 @@ function ReadingLine({ line }: ReadingLineProps) {
   switch (line.format) {
     case 'bulletList':
     case 'orderedList': {
-      const paddingStart = line.indent.length * INDENT_PER_SPACE
+      // A very deep list would leave no room for its words.
+      const indentLength = Math.min(line.indent.length, MOST_INDENT_SPACES)
+      const paddingStart = indentLength * INDENT_PER_SPACE
 
       return (
         <View style={[looks.listLine, { paddingStart }]}>
           <ListSign line={line} />
-          <View style={looks.listWords}>
-            <LineWords line={line} />
-          </View>
+          <View style={looks.listWords}>{lineWords}</View>
         </View>
       )
     }
 
     case 'quote':
-      return (
-        <View style={looks.quote}>
-          <LineWords line={line} />
-        </View>
-      )
+      return <View style={looks.quote}>{lineWords}</View>
 
     default:
-      return <LineWords line={line} />
+      return lineWords
   }
 }
 
-function ListSign({ line }: ReadingLineProps) {
+function ListSign({ line }: ListSignProps) {
   const looks = useLooks(describeLooks)
 
   if (line.format == 'orderedList') {
@@ -137,7 +156,7 @@ function ListSign({ line }: ReadingLineProps) {
   )
 }
 
-function LineWords({ line }: ReadingLineProps) {
+function LineWords({ line, canShowPicture }: ReadingLineProps) {
   const looks = useLooks(describeLooks)
   const isHeading = line.format == 'heading'
 
@@ -145,7 +164,13 @@ function LineWords({ line }: ReadingLineProps) {
     <>
       {listLineParts(readLetters(line.words)).map(function showPart(part) {
         if (part.picture != null) {
-          return <Picture key={part.start} picture={part.picture} />
+          return (
+            <Picture
+              key={part.start}
+              canShowPicture={canShowPicture}
+              picture={part.picture}
+            />
+          )
         }
 
         return (
@@ -198,15 +223,20 @@ function PhraseWords({ phrase }: PhraseProps) {
   )
 }
 
-function Picture({ picture }: PictureProps) {
+function Picture({ picture, canShowPicture }: PictureProps) {
   const looks = useLooks(describeLooks)
+  const address = readPictureAddress(picture, canShowPicture)
+
+  if (address == null) {
+    return <Text style={looks.words}>{picture.description}</Text>
+  }
 
   return (
     <Image
       accessibilityLabel={picture.description}
       accessibilityRole="image"
       resizeMode="cover"
-      source={{ uri: picture.address }}
+      source={{ uri: address }}
       style={looks.picture}
     />
   )
@@ -265,6 +295,7 @@ function addToPhrases(phrases: Phrase[], letter: EditorLetter) {
 
 const HEADING_ROLE = { accessibilityRole: 'header' } as const
 const INDENT_PER_SPACE = 10
+const MOST_INDENT_SPACES = 12
 const BULLET_SIZE = 5
 const LIST_SIGN_WIDTH = 24
 const CODE_FONT = Platform.select({

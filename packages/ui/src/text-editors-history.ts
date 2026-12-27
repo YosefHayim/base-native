@@ -1,5 +1,5 @@
 import type { EditorWriting } from './text-editors-changes'
-import { isSpace } from './text-editors-letters'
+import { isSpace } from './text-editors-letter-kinds'
 
 export interface EditorHistory {
   past: readonly EditorWriting[]

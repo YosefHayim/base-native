@@ -1,9 +1,8 @@
+import { isSpace, isWordLetter } from './text-editors-letter-kinds'
 import {
   type EditorLetter,
   type EditorMark,
   type EditorPicture,
-  isSpace,
-  isWordLetter,
   readLetters,
 } from './text-editors-letters'
 import { writeLetters } from './text-editors-letters-writer'
@@ -510,9 +509,11 @@ function changeLines(
   writing: EditorWriting,
   changeLine: (line: string) => string,
 ): EditorWriting {
-  const chosenPlaces = listChosenLines(writing).map(function readPlace(line) {
-    return line.place
-  })
+  const chosenPlaces = new Set(
+    listChosenLines(writing).map(function readPlace(line) {
+      return line.place
+    }),
+  )
   const newLines: string[] = []
   let { start, end } = writing
   let place = 0
@@ -520,7 +521,7 @@ function changeLines(
   for (const line of listLines(writing.text)) {
     let newLine = line.text
 
-    if (chosenPlaces.includes(line.place)) {
+    if (chosenPlaces.has(line.place)) {
       newLine = changeLine(line.text)
     }
 

@@ -26,7 +26,7 @@ export function TextEditorsSample() {
 }
 
 // Wide enough for all nine buttons to stay on one line.
-const editorSampleWidth = 408
+const editorSampleWidth = 420
 const editorSampleHeight = 156
 
 const looks = StyleSheet.create({
