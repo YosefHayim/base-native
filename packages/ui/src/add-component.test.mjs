@@ -226,6 +226,69 @@ function replacesAChangedCopyWhenAsked() {
   }
 }
 
+const FILES_WITH_WORK_OF_OTHERS = [
+  {
+    control: 'flag',
+    file: 'flag.tsx',
+    authors: ['@catamphetamine', 'Ben Darlow', 'HatScripts'],
+  },
+  {
+    control: 'brand-icon',
+    file: 'brand-icon-svgs.ts',
+    authors: ['Untitled UI', 'Bootstrap Authors', 'VK LLC'],
+  },
+  {
+    control: 'rating-badge',
+    file: 'rating-badge.tsx',
+    authors: ['Untitled UI'],
+  },
+  {
+    control: 'phone-field',
+    file: 'phone-field-shapes.ts',
+    authors: ['The Libphonenumber Authors'],
+  },
+]
+
+function keepsTheLicenseNoteInACopy() {
+  const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
+
+  try {
+    for (const { control, file, authors } of FILES_WITH_WORK_OF_OTHERS) {
+      copyComponentFiles({
+        sourceDirectory,
+        name: control,
+        destinationDirectory,
+      })
+
+      const copy = readFileSync(join(destinationDirectory, file), 'utf8')
+
+      for (const author of authors) {
+        expect(copy).toContain(author)
+      }
+
+      // The full texts aren't copied, so the note needs their whole address.
+      expect(copy).toContain('https://github.com/YosefHayim/touchmade/')
+    }
+  } finally {
+    rmSync(destinationDirectory, { recursive: true })
+  }
+}
+
+function publishesTheLicenseNotes() {
+  expect(packageDetails.files).toContain('licenses')
+}
+
+describe('license notes', function describeLicenseNotes() {
+  test(
+    'a copied file names whose work is in it and links to the license',
+    keepsTheLicenseNoteInACopy,
+  )
+  test(
+    'the npm package brings the full license notes',
+    publishesTheLicenseNotes,
+  )
+})
+
 describe('copyComponentFiles', function describeCopyComponentFiles() {
   test(
     'copies the button into the destination',

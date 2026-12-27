@@ -35,8 +35,8 @@ const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
   'google-play': [
     'googlePlayRedPath',
     'googlePlayYellowPath',
-    'googlePlayGreenPath',
     'googlePlayBluePath',
+    'googlePlayGreenPath',
   ],
   line: ['linePath'],
   linkedin: ['linkedinPath'],
@@ -53,7 +53,7 @@ const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
   tiktok: ['tiktokPath', 'tiktokPath', 'tiktokPath'],
   twitch: ['twitchPath'],
   twitter: ['twitterPath'],
-  zoom: ['zoomPath'],
+  zoom: ['zoomPlatePath', 'zoomLetterPath'],
 }
 
 // These logos have a shape of their own for one color.
@@ -63,6 +63,7 @@ const ONE_COLOR_PATHS: Partial<Record<BrandIconName, string>> = {
   figma: BRAND_ICON_PATHS.figmaOutlinePath,
   'galaxy-store': `${BRAND_ICON_PATHS.galaxyStorePlatePath}${BRAND_ICON_PATHS.galaxyStoreBagPath}`,
   'google-play': BRAND_ICON_PATHS.googlePlayOneColorPath,
+  zoom: `${BRAND_ICON_PATHS.zoomPlatePath}${BRAND_ICON_PATHS.zoomLetterPath}`,
 }
 
 const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
@@ -78,7 +79,7 @@ const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
   github: '0 0 24 24',
   gitlab: '0 0 24 24',
   google: '0 0 24 24',
-  'google-play': '-23 0 512 512',
+  'google-play': '-13.5 0 283 283',
   line: '0 0 24 24',
   linkedin: '0 0 24 24',
   microsoft: '0 0 24 24',
@@ -89,7 +90,7 @@ const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
   tiktok: '-1.4 -1.4 26.8 26.8',
   twitch: '0 0 24 24',
   twitter: '0 0 24 24',
-  zoom: '0 0 24 24',
+  zoom: '0 0 256 256',
 }
 
 const ONE_COLOR_VIEW_BOXES: Partial<Record<BrandIconName, string>> = {
@@ -110,7 +111,7 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   github: [null],
   gitlab: ['#FC6D26'],
   google: ['#4285F4', '#34A853', '#FBBC04', '#EA4335'],
-  'google-play': ['#EA4335', '#FBBC04', '#34A853', '#4285F4'],
+  'google-play': ['#EA4335', '#FBBC04', '#4285F4', '#34A853'],
   line: ['#06C755'],
   linkedin: ['#0A66C2'],
   microsoft: ['#F25022', '#7FBA00', '#00A4EF', '#FFB900'],
@@ -121,10 +122,10 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   tiktok: ['#25F4EE', '#FE2C55', null],
   twitch: ['#9146FF'],
   twitter: [null],
-  zoom: ['#0B5CFF'],
+  zoom: ['#0B5CFF', '#FFFFFF'],
 }
 
-const PATH_DIGEST = '68585067'
+const PATH_DIGEST = 'd5da0df0'
 
 function readViewBox(svg: string): string | null {
   return svg.match(/viewBox="([^"]+)"/)?.[1] ?? null
