@@ -37,6 +37,7 @@ import {
   SCREEN_MARGIN,
   SLOT_SIZE,
 } from './reaction-picker-rules'
+import { readStatusBarHeight } from './status-bar-height'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
@@ -169,7 +170,8 @@ export function ReactionPicker({
       }
 
       landingPlace.current.measureInWindow(function aim(x, y, width, height) {
-        const to = { x: x + width / 2, y: y + height / 2 }
+        const top = y + readStatusBarHeight()
+        const to = { x: x + width / 2, y: top + height / 2 }
 
         setFlight({ ...flight, to })
       })
@@ -197,7 +199,7 @@ export function ReactionPicker({
         return
       }
 
-      const message = { x, y, width, height }
+      const message = { x, y: y + readStatusBarHeight(), width, height }
       const row = placeRow({
         message,
         screen,
