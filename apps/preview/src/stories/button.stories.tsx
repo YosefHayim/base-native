@@ -151,7 +151,9 @@ export const WorkingButtonCannotBePressed: Story = {
 }
 
 async function pressDoneButton({ args, canvas, userEvent }: PlayStep) {
-  const button = canvas.getByRole('button', { name: copy.payLabel })
+  const button = canvas.getByRole('button', {
+    name: `${copy.payDone}, ${copy.payLabel}`,
+  })
 
   // Once for a screen reader, and once beside the check.
   await expect(await canvas.findAllByText(copy.payDone)).toHaveLength(2)
@@ -180,7 +182,9 @@ export const DoneButtonTurnsBackByItself: Story = {
 
 async function pressFailedButton({ args, canvas, userEvent }: PlayStep) {
   await expect(await canvas.findByText(copy.sendFailed)).toBeInTheDocument()
-  await userEvent.click(canvas.getByRole('button', { name: copy.sendLabel }))
+  await userEvent.click(
+    canvas.getByRole('button', { name: `Try again, ${copy.sendLabel}` }),
+  )
   await expect(args.onPress).toHaveBeenCalledTimes(1)
 }
 
@@ -463,7 +467,9 @@ async function readReasonThenTryAgain({ canvas, userEvent }: PlayStep) {
   await expect(findSeenWords(canvas, copy.deleteFailedReason)).toHaveLength(1)
   await expect(recordStatus).not.toHaveBeenCalled()
 
-  await userEvent.click(canvas.getByRole('button', { name: copy.deleteLabel }))
+  await userEvent.click(
+    canvas.getByRole('button', { name: `Try again, ${copy.deleteLabel}` }),
+  )
   await expect(canvas.queryByText(copy.deleteFailedReason)).toBeNull()
 }
 

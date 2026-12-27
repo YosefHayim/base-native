@@ -59,8 +59,13 @@ async function expectNoQuestion(canvas: Canvas) {
   })
 }
 
+// After a failure its name is "Try again, Delete photo".
+function isNameOfDelete(name: string) {
+  return name.endsWith(copy.deleteLabel)
+}
+
 async function pressDelete({ canvas, userEvent }: PlayStep) {
-  await userEvent.click(canvas.getByRole('button', { name: copy.deleteLabel }))
+  await userEvent.click(canvas.getByRole('button', { name: isNameOfDelete }))
 }
 
 async function askBeforeTheNextTry(step: PlayStep) {

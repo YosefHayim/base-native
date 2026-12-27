@@ -73,7 +73,7 @@
     {
       "name": "doneLabel",
       "kind": "string",
-      "notes": "Default Done. Said for done, and shown beside the check when the button is wide enough."
+      "notes": "Default Done. Said for done, and shown beside the check when the button is wide enough. Words in place of the label also stand before it in the button's name, so voice control finds what it shows."
     },
     {
       "name": "failedLabel",

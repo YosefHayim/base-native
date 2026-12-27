@@ -369,12 +369,35 @@ export function Button({
       hasDot: hasDot == true,
       describeUnread: unreadWords.unread,
     })
+    const shownWords = readWordsInPlaceOfLabel()
+
+    if (shownWords != null && label.includes(shownWords) == false) {
+      return `${shownWords}, ${unreadLabel ?? label}`
+    }
 
     if (unreadLabel == null && isIconOnly) {
       return label
     }
 
     return unreadLabel
+  }
+
+  // Voice control presses what it reads on the button, so these words have to
+  // be in its name. Where only a sign is drawn, the label stays the name.
+  function readWordsInPlaceOfLabel(): string | null {
+    if (isLiquid == false || isIconOnly) {
+      return null
+    }
+
+    if (moment == 'done') {
+      return answerWords.done
+    }
+
+    if (moment == 'failed') {
+      return answerWords.failed
+    }
+
+    return null
   }
 
   function readPlateColor(): string | null {
