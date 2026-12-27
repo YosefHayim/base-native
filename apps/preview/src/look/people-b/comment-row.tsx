@@ -3,33 +3,27 @@ import type { Design } from 'touchmade/design'
 import { prepareLooks, useLooks } from 'touchmade/design-provider'
 import { Text } from 'touchmade/text'
 
-import { NOA, type Person, pickPerson } from './person'
-import { Portrait } from './portrait'
+import { chosenPeople } from '@/docs/example-people'
 
-interface Reader {
-  name: string
-  person: Person
-}
+import { RoundPerson } from './round-person'
 
-const READERS: readonly Reader[] = [
-  { name: 'Noa Levi', person: NOA },
-  { name: 'Diego Cohen', person: pickPerson('Diego Cohen') },
-  { name: 'Zainab Silva', person: pickPerson('Zainab Silva') },
-  { name: 'Ruth Brooks', person: pickPerson('Ruth Brooks') },
-]
-
-const AUTHOR = 'Kwame Haddad'
+const [author, ...others] = chosenPeople
+const readers = others.slice(0, 4)
 
 // A comment, and the people who answered it lying over each other.
 export function CommentRow() {
   const looks = useLooks(describeLooks)
 
+  if (author == null) {
+    return null
+  }
+
   return (
     <View style={looks.card}>
-      <Portrait person={pickPerson(AUTHOR)} side={40} />
+      <RoundPerson name={author.name} person={author.person} size={40} />
       <View style={looks.words}>
         <View style={looks.heading}>
-          <Text style={looks.author}>{AUTHOR}</Text>
+          <Text style={looks.author}>{author.name}</Text>
           <Text style={looks.quiet}>2 h</Text>
         </View>
         <Text style={looks.comment}>
@@ -37,10 +31,10 @@ export function CommentRow() {
         </Text>
         <View style={looks.answers}>
           <View style={looks.group}>
-            {READERS.map(function drawReader(reader) {
+            {readers.map(function drawReader({ name, person }) {
               return (
-                <View key={reader.name} style={looks.ring}>
-                  <Portrait person={reader.person} side={28} />
+                <View key={name} style={looks.ring}>
+                  <RoundPerson name={name} person={person} size={28} />
                 </View>
               )
             })}
@@ -53,7 +47,7 @@ export function CommentRow() {
 }
 
 function describeLooks(design: Design) {
-  return StyleSheet.create({
+  const looks = StyleSheet.create({
     card: {
       flexDirection: 'row',
       gap: 12,
@@ -107,6 +101,8 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
   })
+
+  return looks
 }
 
 prepareLooks(describeLooks)

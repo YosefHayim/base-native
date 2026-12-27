@@ -1,33 +1,25 @@
 import { ScrollView, StyleSheet, View } from 'react-native'
-import type { Design } from 'touchmade/design'
+import { createDesign, type Design } from 'touchmade/design'
 import {
   DesignProvider,
   prepareLooks,
   useLooks,
 } from 'touchmade/design-provider'
+import { cutPeople } from 'touchmade/people-cut'
 import { Text } from 'touchmade/text'
 
+import { chosenPeople } from '@/docs/example-people'
+
+import { Callers } from './callers'
 import { CommentRow } from './comment-row'
-import { NOA } from './person'
+import { EveryChoice } from './every-choice'
 import { IncomingCallPhone, ProfilePhone, VideoCallPhone } from './phones'
-import { NameAvatar, Portrait } from './portrait'
+import { RoundPerson } from './round-person'
+import { SamePerson } from './same-person'
 
-const TWELVE_NAMES = [
-  'Dalia Costa',
-  'Kwame Haddad',
-  'Zainab Silva',
-  'Arthur Rossi',
-  'Keiko Tanaka',
-  'Harpreet Rossi',
-  'Zola Walsh',
-  'Avi Nasser',
-  'Ruth Brooks',
-  'Diego Cohen',
-  'Sofia Lind',
-  'Ravi Berg',
-]
+const cutDesign = createDesign({ people: cutPeople })
 
-// Any name gets a face, in any script, and so does somebody without one.
+// Only their names are known. Any script gives a face, and so does no name.
 const NAMES_FROM_EVERYWHERE = [
   'דניאל כהן',
   'محمد علي',
@@ -37,56 +29,18 @@ const NAMES_FROM_EVERYWHERE = [
   '',
 ]
 
-const FIRST_NAMES = ['Ada', 'Ben', 'Cleo', 'Dan', 'Fay', 'Gil', 'Hana', 'Ivo']
-const LAST_NAMES = [
-  'Abel',
-  'Brandt',
-  'Conte',
-  'Dahl',
-  'Eze',
-  'Fuchs',
-  'Grau',
-  'Hart',
-  'Ito',
-  'Jansen',
-  'Kaur',
-  'Lopez',
-]
-
-// Nobody was picked here: every name is drawn as it comes.
-const CROWD = FIRST_NAMES.flatMap(function joinLastNames(firstName) {
-  return LAST_NAMES.map(function joinNames(lastName) {
-    return `${firstName} ${lastName}`
-  })
-})
-
+// Direction B: a few flat tones with sharp edges, lit from the upper left. The
+// people come from the kit.
 export function PeoplePage() {
   return (
     <ScrollView>
-      <DesignProvider colorMode="light">
+      <DesignProvider colorMode="light" design={cutDesign}>
         <Sheet isDark={false} />
       </DesignProvider>
-      <DesignProvider colorMode="dark">
+      <DesignProvider colorMode="dark" design={cutDesign}>
         <Sheet isDark={true} />
-        <Crowd />
       </DesignProvider>
     </ScrollView>
-  )
-}
-
-function Crowd() {
-  const looks = useLooks(describeLooks)
-
-  return (
-    <View style={looks.sheet} testID="crowd">
-      <View style={looks.people}>
-        <View style={looks.row}>
-          {CROWD.map(function drawPerson(name) {
-            return <NameAvatar key={name} name={name} side={88} />
-          })}
-        </View>
-      </View>
-    </View>
   )
 }
 
@@ -104,56 +58,63 @@ function Sheet({ isDark }: SheetProps) {
         <IncomingCallPhone isDark={isDark} />
         <ProfilePhone isDark={isDark} />
       </View>
+      <SamePerson />
       <View style={looks.people} testID="people">
-        <NamedPeople names={TWELVE_NAMES} side={96} />
-        <SmallPeople names={TWELVE_NAMES} side={40} />
-        <SmallPeople names={TWELVE_NAMES} side={24} />
-        <NamedPeople names={NAMES_FROM_EVERYWHERE} side={56} />
-        <View style={looks.inset}>
-          <CommentRow />
+        <View style={looks.row}>
+          {chosenPeople.map(function drawPerson({ name, person }) {
+            return (
+              <View key={name} style={looks.named}>
+                <RoundPerson
+                  blinks={true}
+                  name={name}
+                  person={person}
+                  size={96}
+                />
+                <Text style={looks.name}>{name}</Text>
+              </View>
+            )
+          })}
         </View>
+        <SmallPeople size={40} />
+        <SmallPeople size={24} />
+        <View style={looks.row}>
+          {NAMES_FROM_EVERYWHERE.map(function drawPerson(name) {
+            return (
+              <View key={name} style={looks.named}>
+                <RoundPerson name={name} size={56} />
+                <Text style={looks.name}>{name || 'No name'}</Text>
+              </View>
+            )
+          })}
+        </View>
+        <CommentRow />
       </View>
+      <Callers />
+      {isDark == false && <EveryChoice />}
     </View>
   )
 }
 
-interface PeopleProps {
-  names: readonly string[]
-  side: number
+interface SmallPeopleProps {
+  size: number
 }
 
-function NamedPeople({ names, side }: PeopleProps) {
+function SmallPeople({ size }: SmallPeopleProps) {
   const looks = useLooks(describeLooks)
 
   return (
     <View style={looks.row}>
-      {names.map(function drawPerson(name) {
+      {chosenPeople.map(function drawPerson({ name, person }) {
         return (
-          <View key={name} style={looks.named}>
-            <NameAvatar blinks={true} name={name} side={side} />
-            <Text style={looks.name}>{name || 'No name'}</Text>
-          </View>
+          <RoundPerson key={name} name={name} person={person} size={size} />
         )
       })}
     </View>
   )
 }
 
-function SmallPeople({ names, side }: PeopleProps) {
-  const looks = useLooks(describeLooks)
-
-  return (
-    <View style={[looks.row, looks.inset]}>
-      <Portrait person={NOA} side={side} />
-      {names.map(function drawPerson(name) {
-        return <NameAvatar key={name} name={name} side={side} />
-      })}
-    </View>
-  )
-}
-
 function describeLooks(design: Design) {
-  return StyleSheet.create({
+  const looks = StyleSheet.create({
     sheet: {
       alignItems: 'center',
       gap: 56,
@@ -178,10 +139,6 @@ function describeLooks(design: Design) {
       flexWrap: 'wrap',
       gap: 16,
     },
-    // Starts where the first face above it starts.
-    inset: {
-      paddingStart: 12,
-    },
     named: {
       alignItems: 'center',
       gap: 8,
@@ -194,6 +151,8 @@ function describeLooks(design: Design) {
       lineHeight: 18,
     },
   })
+
+  return looks
 }
 
 prepareLooks(describeLooks)

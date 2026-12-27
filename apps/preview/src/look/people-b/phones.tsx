@@ -1,26 +1,20 @@
 import { useEffect, useState } from 'react'
-import { StyleSheet, View } from 'react-native'
 import { CallScreen } from 'touchmade/call-screen'
 import { IncomingCallScreen } from 'touchmade/incoming-call-screen'
+import { PersonDrawing } from 'touchmade/person-drawing'
 import { ProfileScreen } from 'touchmade/profile-screen'
 import { StreakMap } from 'touchmade/streak-map'
 
 import incomingCopy from '@/copy/incoming-call-screen.json'
 import profileCopy from '@/copy/profile-screen.json'
+import {
+  NoaInHerStudio,
+  noaCalling,
+  YouAtHome,
+} from '@/docs/call-pictures-example'
+import { exampleApp } from '@/docs/example-app'
+import { noa } from '@/docs/example-people'
 import { FULL_PHONE_INSETS, PhoneStage } from '@/docs/phone-stage'
-
-import { NoaOnCall, YouOnCall } from './call-pictures'
-import { NOA } from './person'
-import { Portrait } from './portrait'
-import { useSpeech } from './speech'
-
-const CALLER = { name: 'Noa Levi' }
-const TALKED_MILLISECONDS = 724_000
-const PROFILE_PICTURE_SIDE = 80
-const CALLER_PICTURE_SIDE = 124
-// Where the kit's own screen puts the caller's face.
-const CALLER_PICTURE_TOP = 343.5
-const PHONE_SCREEN_WIDTH = 390
 
 const HOURS_AT_THE_WHEEL = listHoursAtTheWheel()
 
@@ -41,41 +35,65 @@ function listHoursAtTheWheel() {
   return hours
 }
 
-function doNothing() {}
+// Noa talks for a while and then listens, never for the same time twice.
+function useTurnsInTalking(): boolean {
+  const [isNoaTalking, setIsNoaTalking] = useState(true)
 
-function answerNothing() {
-  return undefined
+  useEffect(
+    function takeTurns() {
+      let shortestTurn = 1400
+
+      if (isNoaTalking) {
+        shortestTurn = 3400
+      }
+
+      const turn = setTimeout(
+        function changeSpeaker() {
+          setIsNoaTalking(isNoaTalking == false)
+        },
+        shortestTurn * (1 + Math.random()),
+      )
+
+      return function stopTurn() {
+        clearTimeout(turn)
+      }
+    },
+    [isNoaTalking],
+  )
+
+  return isNoaTalking
 }
 
 export function VideoCallPhone() {
-  const speech = useSpeech()
-  const [startedAt, setStartedAt] = useState<number | undefined>()
+  const isNoaTalking = useTurnsInTalking()
+  const [startedAt] = useState(function readClock() {
+    return Date.now()
+  })
   const [isMuted, setIsMuted] = useState(false)
   const [isOnSpeaker, setIsOnSpeaker] = useState(true)
   const [isFilming, setIsFilming] = useState(true)
-  const [isSmall, setIsSmall] = useState(false)
+  let theirLevel = 0
 
-  useEffect(function startInThePast() {
-    setStartedAt(Date.now() - TALKED_MILLISECONDS)
-  }, [])
+  if (isNoaTalking) {
+    theirLevel = 0.6
+  }
 
   return (
     <PhoneStage device="iphone" hasLightSigns={true} isFull={true}>
       <CallScreen
         insets={FULL_PHONE_INSETS}
         muted={isMuted}
-        person={CALLER}
-        small={isSmall}
+        person={{ name: 'Noa Levi' }}
         speaker={isOnSpeaker}
         startedAt={startedAt}
-        theirLevel={speech.loudness}
-        theirVideo={<NoaOnCall spokenShape={speech.shape} />}
+        status="connected"
+        theirLevel={theirLevel}
+        theirVideo={<NoaInHerStudio isTalking={isNoaTalking} />}
         video={isFilming}
-        yourVideo={<YouOnCall />}
-        onEnd={doNothing}
-        onFlipCamera={doNothing}
+        yourVideo={<YouAtHome />}
+        onEnd={exampleApp.opensAnotherScreen}
+        onFlipCamera={exampleApp.opensAnotherScreen}
         onMutedChange={setIsMuted}
-        onSmallChange={setIsSmall}
         onSpeakerChange={setIsOnSpeaker}
         onVideoChange={setIsFilming}
       />
@@ -94,15 +112,12 @@ export function IncomingCallPhone({ isDark }: PhoneProps) {
         callId="noa-calls"
         insets={FULL_PHONE_INSETS}
         note={incomingCopy.note}
-        person={CALLER}
-        onAccept={answerNothing}
-        onDecline={doNothing}
-        onReply={answerNothing}
-        onSilence={doNothing}
+        person={noaCalling}
+        onAccept={exampleApp.opensAnotherScreen}
+        onDecline={exampleApp.opensAnotherScreen}
+        onReply={exampleApp.opensAnotherScreen}
+        onSilence={exampleApp.opensAnotherScreen}
       />
-      <View style={looks.callerPicture}>
-        <Portrait blinks={true} person={NOA} side={CALLER_PICTURE_SIDE} />
-      </View>
     </PhoneStage>
   )
 }
@@ -114,7 +129,7 @@ export function ProfilePhone({ isDark }: PhoneProps) {
         insets={FULL_PHONE_INSETS}
         numbers={profileCopy.numbers}
         person={profileCopy.person}
-        picture={<Portrait person={NOA} side={PROFILE_PICTURE_SIDE} />}
+        picture={<PersonDrawing name="Noa Levi" person={noa} size={80} />}
         sections={[
           {
             id: 'days',
@@ -128,19 +143,10 @@ export function ProfilePhone({ isDark }: PhoneProps) {
             ),
           },
         ]}
-        onBack={doNothing}
-        onEdit={doNothing}
-        onShare={doNothing}
+        onBack={exampleApp.opensAnotherScreen}
+        onEdit={exampleApp.opensAnotherScreen}
+        onShare={exampleApp.opensAnotherScreen}
       />
     </PhoneStage>
   )
 }
-
-const looks = StyleSheet.create({
-  callerPicture: {
-    position: 'absolute',
-    pointerEvents: 'none',
-    top: CALLER_PICTURE_TOP,
-    left: (PHONE_SCREEN_WIDTH - CALLER_PICTURE_SIDE) / 2,
-  },
-})

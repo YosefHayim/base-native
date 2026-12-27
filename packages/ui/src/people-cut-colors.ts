@@ -1,3 +1,11 @@
+import type {
+  ClothColor,
+  EyeColor,
+  HairColor,
+  PersonBackground,
+  Skin,
+} from './people-description'
+
 // Every surface has a few exact tones and nothing in between: what the window
 // lights, the surface itself, and what lies in shadow.
 export interface Tones {
@@ -7,9 +15,13 @@ export interface Tones {
   deep: string
 }
 
-export type Tone = keyof Tones
+// One flat piece with a sharp edge, on a square of 200.
+export interface Cut {
+  tone: keyof Tones
+  path: string
+}
 
-export interface Skin {
+export interface SkinTones {
   base: string
   shade: string
   // What the jaw throws on the neck.
@@ -19,7 +31,7 @@ export interface Skin {
   lipLight: string
 }
 
-export const SKINS = {
+export const SKIN_TONES: Record<Skin, SkinTones> = {
   porcelain: {
     base: '#f4cfb8',
     shade: '#d99c80',
@@ -28,7 +40,7 @@ export const SKINS = {
     lip: '#b4564c',
     lipLight: '#d98577',
   },
-  peach: {
+  fair: {
     base: '#ecba97',
     shade: '#c98560',
     cast: '#ab6746',
@@ -36,7 +48,7 @@ export const SKINS = {
     lip: '#a64a3e',
     lipLight: '#cf7863',
   },
-  sand: {
+  honey: {
     base: '#f0c79b',
     shade: '#cd9262',
     cast: '#ae7447',
@@ -44,7 +56,7 @@ export const SKINS = {
     lip: '#ab5245',
     lipLight: '#d07f6a',
   },
-  honey: {
+  tan: {
     base: '#d89e6e',
     shade: '#ac6b42',
     cast: '#8d5230',
@@ -52,7 +64,7 @@ export const SKINS = {
     lip: '#8f4336',
     lipLight: '#bb6a54',
   },
-  chestnut: {
+  brown: {
     base: '#b27448',
     shade: '#82482a',
     cast: '#67361e',
@@ -60,7 +72,7 @@ export const SKINS = {
     lip: '#74352a',
     lipLight: '#a85c49',
   },
-  cocoa: {
+  deep: {
     base: '#8d5635',
     shade: '#613420',
     cast: '#4a2616',
@@ -68,7 +80,7 @@ export const SKINS = {
     lip: '#572820',
     lipLight: '#985341',
   },
-  espresso: {
+  ebony: {
     base: '#6e432e',
     shade: '#472719',
     cast: '#341b11',
@@ -76,11 +88,12 @@ export const SKINS = {
     lip: '#40201a',
     lipLight: '#84493c',
   },
-} satisfies Record<string, Skin>
+}
 
-export type SkinName = keyof typeof SKINS
+// Where dark eyes alone would be lost on 24 points.
+export const DARKER_SKINS: readonly Skin[] = ['brown', 'deep', 'ebony']
 
-export const HAIR_COLORS = {
+export const HAIR_COLORS: Record<HairColor, Tones> = {
   black: {
     light: '#4f484c',
     base: '#2b2629',
@@ -99,7 +112,7 @@ export const HAIR_COLORS = {
     shade: '#4e2f1e',
     deep: '#3a2115',
   },
-  copper: {
+  red: {
     light: '#d98f58',
     base: '#ab5b2f',
     shade: '#773a1d',
@@ -123,24 +136,16 @@ export const HAIR_COLORS = {
     shade: '#aeaaa4',
     deep: '#85817c',
   },
-} satisfies Record<string, Tones>
-
-export type HairColorName = keyof typeof HAIR_COLORS
-
-export const IRIS_COLORS = {
-  dark: '#2f1c14',
-  hazel: '#7a5431',
-  blue: '#5d7f96',
-} satisfies Record<string, string>
-
-export type IrisName = keyof typeof IRIS_COLORS
-
-// Lips without paint on them.
-export function paleLips(skin: Skin): Skin {
-  return { ...skin, lip: skin.cast }
 }
 
-export const CLOTHS = {
+export const EYE_COLORS: Record<EyeColor, string> = {
+  brown: '#3f281c',
+  hazel: '#7a5431',
+  green: '#5f7350',
+  blue: '#5d7f96',
+}
+
+export const CLOTH_COLORS: Record<ClothColor, Tones> = {
   ink: { light: '#4c5158', base: '#33373d', shade: '#212429', deep: '#15171a' },
   navy: {
     light: '#546d8b',
@@ -148,17 +153,11 @@ export const CLOTHS = {
     shade: '#24364c',
     deep: '#182536',
   },
-  linen: {
-    light: '#fbf8f1',
-    base: '#e8e2d7',
-    shade: '#bdb4a6',
-    deep: '#968d80',
-  },
-  clay: {
-    light: '#cd8567',
-    base: '#ad6143',
-    shade: '#7d412a',
-    deep: '#5d2c19',
+  slate: {
+    light: '#8ca0b1',
+    base: '#647a8d',
+    shade: '#445768',
+    deep: '#2f3f4d',
   },
   moss: {
     light: '#a4a78a',
@@ -166,11 +165,11 @@ export const CLOTHS = {
     shade: '#545844',
     deep: '#3c3f30',
   },
-  mist: {
-    light: '#bccad5',
-    base: '#95a8b7',
-    shade: '#697d8e',
-    deep: '#4a5d6e',
+  clay: {
+    light: '#cd8567',
+    base: '#ad6143',
+    shade: '#7d412a',
+    deep: '#5d2c19',
   },
   wine: {
     light: '#8f5560',
@@ -178,9 +177,13 @@ export const CLOTHS = {
     shade: '#48252d',
     deep: '#31171d',
   },
-} satisfies Record<string, Tones>
-
-export type ClothName = keyof typeof CLOTHS
+  linen: {
+    light: '#fbf8f1',
+    base: '#e8e2d7',
+    shade: '#bdb4a6',
+    deep: '#968d80',
+  },
+}
 
 // A quiet wall, and the edge of the window's light on it.
 export interface Backdrop {
@@ -188,10 +191,9 @@ export interface Backdrop {
   lit: string
 }
 
-export const BACKDROPS: readonly Backdrop[] = [
-  { wall: '#c3c7cb', lit: '#dee1e4' },
-  { wall: '#cfc9c0', lit: '#e8e4dd' },
-  { wall: '#b6bfc7', lit: '#d5dce1' },
-  { wall: '#d3c5b9', lit: '#ebe1d7' },
-  { wall: '#bebdba', lit: '#dddcd9' },
-]
+export const BACKDROPS: Record<PersonBackground, Backdrop> = {
+  stone: { wall: '#cfc9c0', lit: '#e8e4dd' },
+  mist: { wall: '#b6bfc7', lit: '#d5dce1' },
+  sand: { wall: '#d6c2a9', lit: '#eddfcc' },
+  sage: { wall: '#b7beae', lit: '#d6dbcf' },
+}

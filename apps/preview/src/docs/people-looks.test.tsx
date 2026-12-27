@@ -1,5 +1,6 @@
 import { createElement, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { cutPeople } from 'touchmade/people-cut'
 import {
   BROWS,
   CLOTH_COLORS,
@@ -25,7 +26,7 @@ import { softPeople } from 'touchmade/people-soft'
 import { describe, expect, test, vi } from 'vitest'
 
 // A new look only has to be added here.
-const LOOKS: readonly PeopleLook[] = [softPeople, inkPeople]
+const LOOKS: readonly PeopleLook[] = [softPeople, cutPeople, inkPeople]
 
 // Writes every shape into a page, so a test can read what was drawn.
 vi.mock('react-native-svg', function writeShapes() {
