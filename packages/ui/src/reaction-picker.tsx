@@ -446,6 +446,7 @@ export function ReactionPicker({
 
     return (
       <Modal
+        navigationBarTranslucent
         onRequestClose={close}
         statusBarTranslucent
         transparent

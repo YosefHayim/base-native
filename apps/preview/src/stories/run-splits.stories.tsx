@@ -61,6 +61,17 @@ async function touchAKilometre({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText('8.42 km')).toBeVisible()
 }
 
+// A phone cuts a number that is wider than its place. Two digits need 24.
+async function readsTheLastNumber({ canvas }: PlayStep) {
+  await waitForWidth()
+
+  const lastNumber = canvas.getByText('9')
+
+  expect(lastNumber.getBoundingClientRect().width).toBeGreaterThanOrEqual(24)
+}
+
+export const NumbersHaveRoomForTwoDigits: Story = { play: readsTheLastNumber }
+
 export const KilometresByKeyboard: Story = { play: readKilometresByKeys }
 
 export const TouchedKilometre: Story = { play: touchAKilometre }

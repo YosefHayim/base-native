@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { TypingDots } from 'base-native/typing-dots'
+import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/typing-dots.json'
@@ -50,6 +52,46 @@ async function stopWriting({ canvas, userEvent }: PlayStep) {
 
 function showPreview() {
   return <TypingDotsPreview />
+}
+
+const DAAN = [{ name: 'Daan' }]
+
+const looks = StyleSheet.create({
+  center: {
+    alignItems: 'center',
+  },
+})
+
+function CenteredDots() {
+  return (
+    <View style={looks.center}>
+      <View>
+        <TypingDots people={DAAN} />
+      </View>
+    </View>
+  )
+}
+
+async function keepsItsWidth({ canvas }: PlayStep) {
+  const dots = await canvas.findByRole('img', { name: 'Daan is writing' })
+  const fold = dots.parentElement?.parentElement
+  const dotsWidth = dots.getBoundingClientRect().width
+
+  expect(dotsWidth).toBeGreaterThan(0)
+
+  // The dots measure themselves one frame after they are drawn.
+  await new Promise(function waitTwoFrames(finish) {
+    requestAnimationFrame(function waitForNextFrame() {
+      requestAnimationFrame(finish)
+    })
+  })
+
+  expect(fold?.getBoundingClientRect().width).toBeCloseTo(dotsWidth, 0)
+}
+
+export const CenteredDotsKeepTheirWidth: Story = {
+  render: CenteredDots,
+  play: keepsItsWidth,
 }
 
 export const FriendsAnswer: Story = {
