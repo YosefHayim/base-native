@@ -1,0 +1,198 @@
+{
+  "title": "Floating toolbar",
+  "description": "Tools in a pill over the content. It closes around the chosen tool while you read on, and grows when there are more tools than room.",
+  "sampleLabel": "Floating toolbar",
+  "showcase": {
+    "heading": "The lamp on Merrow Point",
+    "line": "Reading group, page 12 of 86",
+    "toolbar": "Marks for the text",
+    "highlight": "Highlight",
+    "clear": "Clear all",
+    "erase": "Remove mark",
+    "undo": "Undo",
+    "redo": "Redo",
+    "question": "Question",
+    "key": "Key point",
+    "larger": "Larger",
+    "smaller": "Smaller",
+    "hint": "Choose a mark and press a sentence. Scroll to see the tools make room.",
+    "paragraphs": [
+      [
+        {
+          "id": "keeper",
+          "words": "The keeper climbed the stairs at four every afternoon, whatever the sky looked like."
+        },
+        {
+          "id": "steps",
+          "words": "There were ninety-one steps, and she had a name for each of the nine that were worn."
+        }
+      ],
+      [
+        {
+          "id": "glass",
+          "words": "First she wiped the glass, always from the sea side to the land side."
+        },
+        {
+          "id": "salt",
+          "words": "Salt left in one corner, she said, throws a shadow two miles long."
+        },
+        {
+          "id": "oil",
+          "words": "Then she filled the oil to the second ring and not a drop higher."
+        }
+      ],
+      [
+        {
+          "id": "visitors",
+          "words": "Visitors asked her about storms, and she told them about fog."
+        },
+        {
+          "id": "storm",
+          "words": "In a storm every ship looks for the light."
+        },
+        {
+          "id": "fog",
+          "words": "In fog they forget that it is there."
+        }
+      ],
+      [
+        {
+          "id": "book",
+          "words": "She wrote both in the same book, one line a night, with the hour and the wind."
+        },
+        {
+          "id": "years",
+          "words": "Twenty-six years fit on one shelf."
+        },
+        {
+          "id": "last",
+          "words": "The last line only says that the wind had turned and that the kettle was on."
+        }
+      ],
+      [
+        {
+          "id": "museum",
+          "words": "The shelf is in the harbor museum now, behind glass that someone wipes from left to right."
+        }
+      ]
+    ]
+  },
+  "exampleTitle": "Shapes",
+  "exampleNote": "The row, the folded circle, and the tools behind the last button. Press them.",
+  "groupsName": "Groups",
+  "groupsApi": "groups",
+  "foldedName": "Folded",
+  "foldedApi": "folded",
+  "moreName": "More tools",
+  "moreApi": "moreTools",
+  "topName": "At the top",
+  "topApi": "side=\"top\"",
+  "select": "Select",
+  "pencil": "Pencil",
+  "comment": "Comment",
+  "color": "Color",
+  "crop": "Crop",
+  "picture": "Picture",
+  "link": "Link",
+  "place": "Place",
+  "attach": "Attach",
+  "list": "List",
+  "undo": "Undo",
+  "redo": "Redo",
+  "share": "Share",
+  "installCommand": "npx touchmade add floating-toolbar",
+  "manualImport": "import { FloatingToolbar } from 'touchmade/floating-toolbar'",
+  "codeSample": "import { useState } from 'react'\nimport { ScrollView, Text, View } from 'react-native'\nimport {\n  FloatingToolbar,\n  type FloatingToolGroup,\n  useToolbarFold,\n} from 'touchmade/floating-toolbar'\n\nexport function Notes() {\n  const [tool, setTool] = useState('pencil')\n  const fold = useToolbarFold()\n\n  function undo() {\n    // Take the last stroke back.\n  }\n\n  const groups: FloatingToolGroup[] = [\n    {\n      id: 'draw',\n      tools: [\n        { id: 'pencil', label: 'Pencil', icon: 'edit' },\n        { id: 'comment', label: 'Comment', icon: 'comment' },\n      ],\n    },\n    {\n      id: 'history',\n      tools: [{ id: 'undo', label: 'Undo', icon: 'undo', onPress: undo }],\n    },\n  ]\n\n  return (\n    <View style={{ flex: 1 }}>\n      <ScrollView {...fold.page}>\n        <Text>Your content</Text>\n      </ScrollView>\n\n      <FloatingToolbar\n        groups={groups}\n        value={tool}\n        onValueChange={setTool}\n        {...fold.toolbar}\n      />\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "groups",
+      "kind": "FloatingToolGroup[]",
+      "notes": "The tools in the row, each group with id and tools. A thin line stands between two groups. A tool has id, label, icon, and optionally disabled and onPress. With onPress it acts at once, without it, it can be chosen. Required."
+    },
+    {
+      "name": "moreTools",
+      "kind": "FloatingTool[]",
+      "notes": "Tools behind the last button. The bar grows to show them with their names. Tools of the row that find no room go there by themselves."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The id of the chosen tool, held by your app. Null for none."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "The tool that is chosen first when the toolbar holds the choice itself. Default null."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(toolId: string) => void",
+      "notes": "Another tool was chosen. The marker can also be dragged there."
+    },
+    {
+      "name": "folded",
+      "kind": "boolean",
+      "notes": "Closes the bar around the chosen tool. A press opens it again. useToolbarFold does this while a page scrolls."
+    },
+    {
+      "name": "defaultFolded",
+      "kind": "boolean",
+      "notes": "Folded at first when the toolbar holds this itself. Default false."
+    },
+    {
+      "name": "onFoldedChange",
+      "kind": "(isFolded: boolean) => void",
+      "notes": "The person pressed the folded toolbar."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the tools behind the last button are shown, held by your app."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Shown at first when the toolbar holds this itself. Default false."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(isOpen: boolean) => void",
+      "notes": "The person opened or closed the tools behind the last button."
+    },
+    {
+      "name": "side",
+      "kind": "'top' | 'bottom'",
+      "notes": "The edge of its place that it stands at. It grows away from it. Default 'bottom'."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The name of the toolbar for a screen reader. Default 'Tools'."
+    },
+    {
+      "name": "showLabel",
+      "kind": "string",
+      "notes": "What a screen reader says on the folded toolbar, before the chosen tool. Default 'Show tools'."
+    },
+    {
+      "name": "moreLabel",
+      "kind": "string",
+      "notes": "The name of the last button. Default 'More tools'."
+    },
+    {
+      "name": "fewerLabel",
+      "kind": "string",
+      "notes": "The name of the last button while it is open. Default 'Fewer tools'."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Without it, the entrance of your design."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Where it stands, such as another distance from the edge. It lies over the place around it."
+    }
+  ]
+}

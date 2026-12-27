@@ -6,9 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import Svg, { Circle, G, Path } from 'react-native-svg'
+import Svg, { G, Path } from 'react-native-svg'
 
 import { useDesign } from './design-provider'
+import { MovingCircle, MovingPath } from './moving-drawing'
 import { useTimeScale } from './use-reduced-motion'
 
 interface BrandWordProps {
@@ -96,18 +97,13 @@ function PressedLetter({ press }: PressedLetterProps) {
 
   return (
     <>
-      <AnimatedPath
+      <MovingPath
         d={ring}
         fill="none"
         stroke={design.foreground}
         strokeWidth={104}
       />
-      <AnimatedCircle
-        cx={262}
-        cy={fingertipY}
-        fill={design.foreground}
-        r={86}
-      />
+      <MovingCircle cx={262} cy={fingertipY} fill={design.foreground} r={86} />
     </>
   )
 }
@@ -122,9 +118,6 @@ const looks = StyleSheet.create({
     overflow: 'visible',
   },
 })
-
-const AnimatedPath = Animated.createAnimatedComponent(Path)
-const AnimatedCircle = Animated.createAnimatedComponent(Circle)
 
 const MARK_SIZE = 24
 const WORD_HEIGHT = 18

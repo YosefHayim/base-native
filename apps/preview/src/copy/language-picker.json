@@ -1,0 +1,139 @@
+{
+  "title": "Language picker",
+  "description": "Every language in its own words, the phone's one first. The button and the small page show the chosen language before anything changes.",
+  "statesTitle": "As a list",
+  "statesNote": "For settings: a choice counts at once. The same names follow the language of the app.",
+  "listName": "A few languages, without a search",
+  "listApi": "<LanguagePicker languages={['en', 'de', 'he']} />",
+  "translatedName": "In a Spanish app",
+  "translatedApi": "createLanguage({ locale: 'es' })",
+  "hint": "Try a language from right to left, such as עברית.",
+  "languages": [
+    "en-GB",
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "hi",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt-BR",
+    "sv",
+    "tr",
+    "uk",
+    "zh-Hans"
+  ],
+  "fewLanguages": ["en", "de", "fr", "he", "ja"],
+  "spanishLanguages": ["es", "ca", "en", "ar", "pt-PT"],
+  "phoneLanguage": "de-AT",
+  "spanishPhone": "es-ES",
+  "welcomes": [
+    { "code": "en-GB", "title": "Welcome", "back": "Back" },
+    { "code": "ar", "title": "مرحبًا", "back": "رجوع" },
+    { "code": "de", "title": "Willkommen", "back": "Zurück" },
+    { "code": "es", "title": "Te damos la bienvenida", "back": "Atrás" },
+    { "code": "fr", "title": "Bienvenue", "back": "Retour" },
+    { "code": "he", "title": "ברוכים הבאים", "back": "חזרה" },
+    { "code": "hi", "title": "स्वागत है", "back": "वापस" },
+    { "code": "it", "title": "Ti diamo il benvenuto", "back": "Indietro" },
+    { "code": "ja", "title": "ようこそ", "back": "戻る" },
+    { "code": "ko", "title": "환영합니다", "back": "뒤로" },
+    { "code": "nl", "title": "Welkom", "back": "Terug" },
+    { "code": "pl", "title": "Witamy", "back": "Wstecz" },
+    { "code": "pt-BR", "title": "Boas-vindas", "back": "Voltar" },
+    { "code": "sv", "title": "Välkommen", "back": "Tillbaka" },
+    { "code": "tr", "title": "Hoş geldiniz", "back": "Geri" },
+    { "code": "uk", "title": "Вітаємо", "back": "Назад" },
+    { "code": "zh-Hans", "title": "欢迎", "back": "返回" }
+  ],
+  "installCommand": "npx touchmade add language-picker",
+  "manualImport": "import { LanguagePicker } from 'touchmade/language-picker'",
+  "codeSample": "import { useState } from 'react'\nimport { LanguagePicker } from 'touchmade/language-picker'\n\nconst languages = ['en', 'de', 'es', 'he', 'ja', 'pt-BR']\n\nexport function LanguagePickerSample() {\n  const [code, setCode] = useState('en')\n\n  return (\n    <LanguagePicker\n      languages={languages}\n      value={code}\n      onValueChange={setCode}\n    />\n  )\n}",
+  "spanishWords": {
+    "title": "Elige tu idioma",
+    "phoneLanguage": "Idioma de este teléfono",
+    "allLanguages": "Todos los idiomas",
+    "searchLanguages": "Buscar idiomas",
+    "rightToLeft": "Se escribe de derecha a izquierda",
+    "leftToRight": "Se escribe de izquierda a derecha"
+  },
+  "phoneTitle": "The language of the phone",
+  "phoneNote": "An app knows it best from expo-localization. A phone in Austria then finds German first.",
+  "phoneSample": "import { getLocales } from 'expo-localization'\nimport { LanguagePicker } from 'touchmade/language-picker'\n\nconst [firstLocale] = getLocales()\n\n<LanguagePicker\n  languages={languages}\n  phoneLanguage={firstLocale?.languageTag}\n/>",
+  "api": [
+    {
+      "name": "languages",
+      "kind": "(string | PickerLanguage)[]",
+      "notes": "Codes such as de or pt-BR. The kit knows the names of more than 50. For any other, or for other names: { code, ownName, translatedName, continueLabel }. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The code of the chosen language, when the app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "The language chosen at first. A whole screen starts with the one of the phone, a list with none."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(code: string) => void",
+      "notes": "Told when another language is chosen."
+    },
+    {
+      "name": "layout",
+      "kind": "'list' | 'screen'",
+      "notes": "Only the list, or a whole screen with a title and a button. 'list' by default."
+    },
+    {
+      "name": "phoneLanguage",
+      "kind": "string",
+      "notes": "The language of the phone, such as de-AT from expo-localization. It stands first, and German is found for it too. By default the one JavaScript knows."
+    },
+    {
+      "name": "showSearch",
+      "kind": "boolean",
+      "notes": "The search above the list. By default from 8 languages on."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Nothing can be chosen, for instance while the app saves. false by default."
+    },
+    {
+      "name": "onContinue",
+      "kind": "(code: string) => void",
+      "notes": "Told the chosen language when the button of the screen is pressed."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Adds a back button to the screen."
+    },
+    {
+      "name": "insets",
+      "kind": "{ top: number; bottom: number }",
+      "notes": "Room for the status bar and the home line, with layout screen. None by default."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<LanguagePickerWords>",
+      "notes": "Other words, such as title. The app's words by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How the list arrives. The one of the app by default."
+    }
+  ]
+}

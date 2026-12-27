@@ -1,0 +1,122 @@
+{
+  "title": "Video trimmer",
+  "description": "Cut a video down to the part worth keeping. Two handles move in whole frames, the picture shows where the clip begins and ends, and play runs only that part.",
+  "sampleLabel": "Part of the video to keep",
+  "showcaseTitle": "Trim your video",
+  "showcaseLine": "Dolphin off Sagres, 14 Jun 2027",
+  "showcaseSave": "Save the clip",
+  "showcaseSaved": "Clip saved, {seconds} seconds",
+  "showcaseAgain": "Trim it again",
+  "lengthTitle": "How long it may be",
+  "lengthNote": "At the longest length a handle takes the other one along, so the same length slides over the video. At the shortest length it stops and says why.",
+  "mostName": "At most 6 seconds",
+  "mostApi": "maxLength={6}",
+  "leastName": "At least 5 seconds",
+  "leastApi": "minLength={5}",
+  "stateTitle": "Before and after",
+  "stateNote": "Until the player knows how long the video is, the film stays gray and nothing can be moved.",
+  "waitingName": "Still loading",
+  "waitingApi": "duration={0}",
+  "lockedName": "While the clip is saved",
+  "lockedApi": "disabled",
+  "installCommand": "npx touchmade add video-trimmer",
+  "manualImport": "import { VideoTrimmer } from 'touchmade/video-trimmer'",
+  "codeSample": "import { useEvent } from 'expo'\nimport { useVideoPlayer, type VideoThumbnail, VideoView } from 'expo-video'\nimport { useEffect, useState } from 'react'\nimport { type TrimRange, VideoTrimmer } from 'touchmade/video-trimmer'\n\ninterface TrimVideoProps {\n  address: string\n  duration: number\n  onTrim: (range: TrimRange) => void\n}\n\nexport function TrimVideo({ address, duration, onTrim }: TrimVideoProps) {\n  const [frames, setFrames] = useState<VideoThumbnail[]>([])\n  const player = useVideoPlayer(address, (videoPlayer) => {\n    videoPlayer.timeUpdateEventInterval = 0.1\n  })\n  const { isPlaying } = useEvent(player, 'playingChange', {\n    isPlaying: player.playing,\n  })\n  const { currentTime } = useEvent(player, 'timeUpdate', {\n    currentTime: 0,\n    currentLiveTimestamp: null,\n    currentOffsetFromLive: null,\n    bufferedPosition: 0,\n  })\n\n  useEffect(() => {\n    const times = [...Array(8).keys()].map((place) => (duration * (place + 0.5)) / 8)\n\n    player.generateThumbnailsAsync(times, { maxHeight: 160 }).then(setFrames)\n  }, [duration, player])\n\n  function playOrPause(playing: boolean) {\n    if (playing) {\n      player.play()\n      return\n    }\n\n    player.pause()\n  }\n\n  return (\n    <>\n      <VideoView nativeControls={false} player={player} style={{ height: 220 }} />\n      <VideoTrimmer\n        duration={duration}\n        frames={frames}\n        label=\"Part of the video to keep\"\n        maxLength={15}\n        onPlayingChange={playOrPause}\n        onPositionChange={(seconds) => {\n          player.currentTime = seconds\n        }}\n        onValueChange={onTrim}\n        playing={isPlaying}\n        position={currentTime}\n      />\n    </>\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What is trimmed, for a screen reader. Required."
+    },
+    {
+      "name": "duration",
+      "kind": "number",
+      "notes": "Length of the whole video in seconds. 0 while the player doesn't know it yet. Required."
+    },
+    {
+      "name": "frames",
+      "kind": "ImageSourcePropType[]",
+      "notes": "Pictures of the video at even steps, from its start to its end. Any number: the film shows as many as fit."
+    },
+    {
+      "name": "renderFrame",
+      "kind": "(seconds: number) => ReactNode",
+      "notes": "Draws the picture of a moment yourself, instead of frames. Declare it outside your component, so the film is drawn once."
+    },
+    {
+      "name": "value",
+      "kind": "{ start: number; end: number }",
+      "notes": "The part to keep, in seconds, when your app decides. A part that breaks the limits is shown as the nearest one that fits."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "{ start: number; end: number }",
+      "notes": "The part at the start, when the trimmer decides. The whole video by default, or as much of it as maxLength allows."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(range: TrimRange) => void",
+      "notes": "Runs with the new part, always on whole frames."
+    },
+    {
+      "name": "minLength",
+      "kind": "number",
+      "notes": "Shortest length in seconds. 1 by default."
+    },
+    {
+      "name": "maxLength",
+      "kind": "number",
+      "notes": "Longest length in seconds. No limit by default."
+    },
+    {
+      "name": "frameRate",
+      "kind": "number",
+      "notes": "Frames in a second of the video. The handles move from frame to frame. 30 by default."
+    },
+    {
+      "name": "position",
+      "kind": "number",
+      "notes": "Where your player is, in seconds. Tell it a few times a second: the playhead glides in between."
+    },
+    {
+      "name": "onPositionChange",
+      "kind": "(seconds: number) => void",
+      "notes": "Runs when your player should go somewhere: under a moved handle, at a pressed place on the film, and back to the start of the part."
+    },
+    {
+      "name": "playing",
+      "kind": "boolean",
+      "notes": "If your player plays."
+    },
+    {
+      "name": "onPlayingChange",
+      "kind": "(playing: boolean) => void",
+      "notes": "Runs when it should play or pause. A touched handle pauses it."
+    },
+    {
+      "name": "loop",
+      "kind": "boolean",
+      "notes": "Plays the part again and again. true by default. With false it stops at the start of the part."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Fades it and ignores every touch."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<VideoTrimmerLabels>",
+      "notes": "Your own words: start, end, length, atLeast, atMost, fine, playhead, frameEarlier, frameLater, chooseHandle."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra style for the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. The entrance of your design by default."
+    }
+  ]
+}

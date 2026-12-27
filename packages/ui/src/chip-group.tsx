@@ -1,0 +1,250 @@
+import { useState } from 'react'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+
+import { Announcement } from './announcement'
+import { type ChipSize, useRefusalPulse } from './chip-group-chip'
+import { ChipLane, ChipRows } from './chip-group-layouts'
+import { type ChipGroupChip, pressOneOfSeveral } from './chip-group-rules'
+import { type ChipGroupWords, englishChipGroupWords } from './chip-group-words'
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
+import { Entrance, type EntrancePreset } from './entrance'
+import { MovingNumber } from './moving-number'
+import { Text } from './text'
+import { useWords } from './use-words'
+
+export type { ChipGroupChip }
+
+interface ChipGroupSharedProps {
+  label: string
+  // Without it the label is only heard, with a screen reader.
+  showLabel?: boolean
+  chips: readonly ChipGroupChip[]
+  // A row that scrolls stays one line high.
+  layout?: 'wrap' | 'scroll'
+  size?: ChipSize
+  // The rest waits behind "3 more". Only for chips that wrap.
+  visibleCount?: number
+  // The color behind a row that scrolls. Only phones need it.
+  fadeColor?: string
+  disabled?: boolean
+  labels?: Partial<ChipGroupWords>
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface ChipGroupSingleProps extends ChipGroupSharedProps {
+  type: 'single'
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  limit?: never
+}
+
+interface ChipGroupMultipleProps extends ChipGroupSharedProps {
+  type: 'multiple'
+  value?: readonly string[]
+  defaultValue?: readonly string[]
+  onValueChange?: (values: string[]) => void
+  // How many can be chosen at most.
+  limit?: number
+}
+
+export type ChipGroupProps = ChipGroupSingleProps | ChipGroupMultipleProps
+
+export function ChipGroup(groupProps: ChipGroupProps) {
+  const {
+    type,
+    label,
+    showLabel = true,
+    chips,
+    layout = 'wrap',
+    size = 'md',
+    visibleCount = Number.POSITIVE_INFINITY,
+    fadeColor,
+    disabled = false,
+    labels,
+    style,
+    entrance,
+  } = groupProps
+  const looks = useLooks(describeLooks)
+  const words = useWords('chipGroup', englishChipGroupWords, labels)
+  const vibrate = useVibration()
+  const { pulse, playPulse } = useRefusalPulse()
+  const [storedValues, setStoredValues] = useState(function readStart() {
+    return listValues(groupProps.defaultValue)
+  })
+  const [isRefused, setIsRefused] = useState(false)
+
+  const chosenValues = listValues(groupProps.value ?? storedValues)
+  const limit = readLimit(groupProps)
+
+  function chooseOne(value: string) {
+    if (groupProps.type != 'single' || chosenValues.includes(value)) {
+      return
+    }
+
+    vibrate('tick')
+    setStoredValues([value])
+    groupProps.onValueChange?.(value)
+  }
+
+  function pressChip(pressedValue: string) {
+    if (groupProps.type == 'single') {
+      chooseOne(pressedValue)
+      return
+    }
+
+    const nextValues = pressOneOfSeveral({ chosenValues, pressedValue, limit })
+
+    // The chosen ones answer, because one of them has to go.
+    if (nextValues == null) {
+      vibrate('warning')
+      setIsRefused(true)
+      playPulse()
+      return
+    }
+
+    vibrate('tick')
+    setIsRefused(false)
+    setStoredValues(nextValues)
+    groupProps.onValueChange?.(nextValues)
+  }
+
+  const layoutProps = {
+    type,
+    label,
+    chips,
+    chosenValues,
+    isFull: limit != null && chosenValues.length >= limit,
+    isGroupDisabled: disabled,
+    size,
+    pulse,
+    onPress: pressChip,
+  }
+
+  return (
+    <Entrance preset={entrance} style={[looks.group, style]}>
+      <View style={looks.group}>
+        {(showLabel || limit != null) && (
+          <View style={looks.heading}>
+            {showLabel && (
+              <Text numberOfLines={1} style={looks.label}>
+                {label}
+              </Text>
+            )}
+
+            {limit != null && (
+              <LimitLine
+                chosenCount={chosenValues.length}
+                isRefused={isRefused}
+                limit={limit}
+                words={words}
+              />
+            )}
+          </View>
+        )}
+
+        {layout == 'scroll' && (
+          <ChipLane {...layoutProps} fadeColor={fadeColor} />
+        )}
+
+        {layout == 'wrap' && (
+          <ChipRows
+            {...layoutProps}
+            visibleCount={visibleCount}
+            words={words}
+          />
+        )}
+      </View>
+    </Entrance>
+  )
+}
+
+interface LimitLineProps {
+  chosenCount: number
+  limit: number
+  isRefused: boolean
+  words: ChipGroupWords
+}
+
+function LimitLine({ chosenCount, limit, isRefused, words }: LimitLineProps) {
+  const looks = useLooks(describeLooks)
+  const countWords = words.chosenCount(chosenCount, limit)
+
+  if (isRefused) {
+    const refusal = words.limitReached(limit)
+
+    return (
+      <>
+        <Text style={[looks.limit, looks.refusal]}>{refusal}</Text>
+        <Announcement words={refusal} />
+      </>
+    )
+  }
+
+  return (
+    <>
+      <MovingNumber style={looks.limit} usualEffect="roll">
+        {countWords}
+      </MovingNumber>
+      <Announcement words={countWords} />
+    </>
+  )
+}
+
+function listValues(
+  value: string | readonly string[] | undefined,
+): readonly string[] {
+  if (value == null) {
+    return []
+  }
+
+  if (typeof value == 'string') {
+    return [value]
+  }
+
+  return value
+}
+
+function readLimit(groupProps: ChipGroupProps): number | null {
+  if (groupProps.type == 'single') {
+    return null
+  }
+
+  return groupProps.limit ?? null
+}
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    group: {
+      width: '100%',
+      gap: design.captionGap,
+    },
+    heading: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      columnGap: design.dialogGap,
+    },
+    label: {
+      flexShrink: 1,
+      color: design.foreground,
+      fontSize: design.labelSize,
+      fontWeight: '600',
+    },
+    limit: {
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+    refusal: {
+      color: design.foreground,
+      fontWeight: '500',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

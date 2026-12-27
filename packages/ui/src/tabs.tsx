@@ -73,6 +73,8 @@ interface TabsShared {
 }
 
 interface TabsListFields {
+  // The marker comes once the chosen tab has its place.
+  isMeasured: boolean
   // The tab under the marker, also while the marker is on its way.
   shownTab: string | null
   variant: TabsListVariant
@@ -546,6 +548,7 @@ export function TabsList({
   }
 
   const listFields: TabsListFields = {
+    isMeasured: selectedFrame != null,
     rememberTriggerFrame,
     shownTab: pickShownTab(),
     variant,
@@ -702,6 +705,14 @@ export function TabsTrigger({
       style={pickPressableLook}
       onPress={handleTriggerPress}
     >
+      {isSelected && listFields.isMeasured == false && (
+        <View
+          style={[
+            pickIndicatorChrome(listFields.variant, looks),
+            pickFirstPlace(listFields.variant, shared.orientation),
+          ]}
+        />
+      )}
       {showFace()}
     </Pressable>
   )
@@ -1189,6 +1200,22 @@ function readAcross(
   }
 
   return { start: frame.y, size: frame.height }
+}
+
+// Inside the chosen tab, where the marker will stand.
+function pickFirstPlace(
+  variant: TabsListVariant,
+  orientation: TabsOrientation,
+): ViewStyle {
+  if (variant != 'line' && variant != 'underline') {
+    return { left: 0, right: 0, top: 0, bottom: 0 }
+  }
+
+  if (orientation == 'vertical') {
+    return { right: 0, top: 0, bottom: 0, width: LINE_BAR_THICKNESS }
+  }
+
+  return { left: 0, right: 0, bottom: 0, height: LINE_BAR_THICKNESS }
 }
 
 function readIndicatorShift(

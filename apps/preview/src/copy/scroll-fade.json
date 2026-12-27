@@ -1,0 +1,132 @@
+{
+  "title": "Scroll fade",
+  "description": "The edges of a list fade only where there is more to see. At the end the fade is gone, so nobody scrolls for nothing.",
+  "sampleRows": [
+    "Rye loaf",
+    "Olive bread",
+    "Walnut roll",
+    "Milk bun",
+    "Focaccia"
+  ],
+  "showcaseTitle": "Bread for tomorrow",
+  "showcaseNote": "Order before 18:00",
+  "kindsLabel": "Kinds of bread",
+  "breadsLabel": "Breads",
+  "allKinds": "All",
+  "kinds": ["Sourdough", "Rye", "Seeds", "Sweet", "Gluten free"],
+  "breads": [
+    { "name": "Country loaf", "kind": "Sourdough", "price": "€5.20" },
+    { "name": "Dark rye", "kind": "Rye", "price": "€4.80" },
+    { "name": "Baguette", "kind": "Sourdough", "price": "€2.60" },
+    { "name": "Pumpkin seed roll", "kind": "Seeds", "price": "€1.40" },
+    { "name": "Cardamom bun", "kind": "Sweet", "price": "€2.90" },
+    { "name": "Rye and walnut", "kind": "Rye", "price": "€5.60" },
+    { "name": "Buckwheat loaf", "kind": "Gluten free", "price": "€6.40" },
+    { "name": "Olive bread", "kind": "Sourdough", "price": "€5.90" },
+    { "name": "Butter braid", "kind": "Sweet", "price": "€4.50" }
+  ],
+  "directionsTitle": "Both directions",
+  "directionsNote": "The fade grows with what is hidden. A finger passes through it, and the keyboard never stops under it.",
+  "sidewaysName": "Sideways",
+  "sidewaysApi": "orientation=\"horizontal\"",
+  "sidewaysLabel": "Stops of the coast line",
+  "stops": [
+    "Harbor",
+    "Fish market",
+    "Old lighthouse",
+    "Dune path",
+    "Sailing club",
+    "East beach",
+    "Ferry pier"
+  ],
+  "downName": "Only the end",
+  "downApi": "edges=\"end\"\nfadeSize={64}",
+  "downLabel": "Rules of the reading room",
+  "rules": [
+    "The reading room is open every day from 9 to 20.",
+    "Bags stay in the lockers next to the door. The key costs nothing.",
+    "Maps and old newspapers may be looked at, but not taken home.",
+    "Phones are silent. Calls are fine in the hall downstairs.",
+    "Coffee is welcome at the long table by the window.",
+    "The last books are given out at 19:30."
+  ],
+  "photoTitle": "Over a photo",
+  "photoNote": "In a browser the content itself fades, so any background shows through. A phone lays a color over the edges instead: over a photo, give it the photo's color at each end.",
+  "photoName": "Any background",
+  "photoApi": "fadeColor={{ start: '#f0b48c', end: '#3f4468' }}",
+  "photoLabel": "Voices from the walk",
+  "voices": [
+    { "name": "Noor", "words": "Everyone at the gate at six?" },
+    { "name": "Elias", "words": "Five minutes late, sorry." },
+    { "name": "Mara", "words": "The path along the lake is open again." },
+    { "name": "Noor", "words": "Then we take that one." },
+    { "name": "Ilse", "words": "I have tea for all of us." },
+    { "name": "Elias", "words": "Look at that light." }
+  ],
+  "ownTitle": "A list of your own",
+  "ownNote": "useScrollFade follows a FlatList or any list that scrolls by itself.",
+  "ownName": "FlatList, 200 rows",
+  "ownApi": "const track = useScrollFade()\n<FlatList {...track.listProps} />",
+  "ownRow": "Parcel",
+  "playgroundChildren": "Every parcel has a number. Keep it until the parcel is there. You can change the day until the evening before, and choose a neighbor who takes it for you. If nobody is at home, the parcel waits in the shop on the corner for seven days. After that it goes back. A parcel that arrives damaged is photographed at the door, and you may refuse it. The shop then sends a new one within two days, and you pay nothing for the way back.",
+  "installCommand": "npx touchmade add scroll-fade",
+  "manualImport": "import { ScrollFade } from 'touchmade/scroll-fade'",
+  "codeSample": "import { StyleSheet } from 'react-native'\nimport { ScrollFade } from 'touchmade/scroll-fade'\nimport { Text } from 'touchmade/text'\n\nconst stops = ['Harbor', 'Fish market', 'Old lighthouse', 'Dune path']\n\nexport function CoastLine() {\n  return (\n    <ScrollFade contentStyle={looks.row} orientation=\"horizontal\">\n      {stops.map(function showStop(stop) {\n        return <Text key={stop}>{stop}</Text>\n      })}\n    </ScrollFade>\n  )\n}\n\nconst looks = StyleSheet.create({\n  row: { gap: 24 },\n})",
+  "api": [
+    {
+      "name": "ScrollFade children",
+      "kind": "ReactNode",
+      "notes": "What scrolls. With a track, your own list."
+    },
+    {
+      "name": "ScrollFade orientation",
+      "kind": "vertical | horizontal",
+      "notes": "Default vertical. Down, it needs a height or a maxHeight in style."
+    },
+    {
+      "name": "ScrollFade edges",
+      "kind": "both | start | end",
+      "notes": "Default both. The edges that may fade. Start is the top, or the side where a row begins."
+    },
+    {
+      "name": "ScrollFade fadeSize",
+      "kind": "number",
+      "notes": "Default 40. How far the fade reaches, in points. Never more than a third of the window."
+    },
+    {
+      "name": "ScrollFade fadeColor",
+      "kind": "string | ScrollFadeColors",
+      "notes": "Default the background of the design. The color behind the content, or one for the start and one for the end. Only phones need it: React Native has no mask, so there the color is laid over the edges."
+    },
+    {
+      "name": "ScrollFade track",
+      "kind": "ScrollFadeTrack",
+      "notes": "From useScrollFade, for a list that scrolls by itself. The orientation then comes from the hook."
+    },
+    {
+      "name": "ScrollFade label",
+      "kind": "string",
+      "notes": "Its name for a screen reader. The keyboard can then scroll it too. Give one when nothing inside can be pressed."
+    },
+    {
+      "name": "ScrollFade contentStyle",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles what scrolls, such as a gap or padding."
+    },
+    {
+      "name": "ScrollFade style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside."
+    },
+    {
+      "name": "ScrollFade entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    },
+    {
+      "name": "useScrollFade orientation",
+      "kind": "vertical | horizontal",
+      "notes": "Default vertical. Returns the track. Spread its listProps on your list."
+    }
+  ]
+}

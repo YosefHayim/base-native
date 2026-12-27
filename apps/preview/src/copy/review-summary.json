@@ -1,0 +1,168 @@
+{
+  "title": "Review summary",
+  "description": "The average, bars that filter, the words people use often and how happy they are with each, and the most helpful praise and criticism.",
+  "locale": "en-US",
+  "sampleLabel": "Review summary",
+  "showcaseTitle": "Everyday mug",
+  "showcaseNote": "Fernhill Pottery",
+  "showcaseMore": "Newest that fit",
+  "showcaseNone": "None of the newest reviews fit. Show all to see them.",
+  "counts": { "5": 214, "4": 61, "3": 19, "2": 11, "1": 7 },
+  "topics": [
+    { "id": "glaze", "label": "glaze", "count": 124, "happyCount": 117 },
+    { "id": "handle", "label": "handle", "count": 96, "happyCount": 87 },
+    { "id": "heavy", "label": "heavy", "count": 58, "happyCount": 24 },
+    { "id": "delivery", "label": "delivery", "count": 41, "happyCount": 15 },
+    { "id": "gift", "label": "gift", "count": 37, "happyCount": 36 }
+  ],
+  "goodTitle": "Stays warm through a whole call",
+  "goodText": "The handle fits three fingers and stays cool. The glaze is deeper than in the photos, and each mug in our set of four is a little different. Two months in the dishwasher and they still look new.",
+  "goodAuthor": "Marit Oost",
+  "goodDetail": "350 ml, Moss",
+  "criticalTitle": "Beautiful, but too heavy for my mother",
+  "criticalText": "The glaze is lovely. Empty it is already as heavy as other mugs when they are full, and with her wrists she needs both hands. Delivery took nine days instead of three. Sending it back was easy.",
+  "criticalAuthor": "Jonas Feld",
+  "criticalDetail": "350 ml, Sand",
+  "newest": [
+    {
+      "id": "ines",
+      "author": "Ines Duarte",
+      "stars": 5,
+      "text": "Bought as a gift and kept it. The glaze changes with the light.",
+      "topicIds": ["gift", "glaze"]
+    },
+    {
+      "id": "tomas",
+      "author": "Tomas Lind",
+      "stars": 4,
+      "text": "A little heavy, and I like that. The handle is just right.",
+      "topicIds": ["heavy", "handle"]
+    },
+    {
+      "id": "aylin",
+      "author": "Aylin Kaya",
+      "stars": 3,
+      "text": "Good mug, slow delivery. It arrived after the birthday.",
+      "topicIds": ["delivery"]
+    },
+    {
+      "id": "peter",
+      "author": "Peter Novak",
+      "stars": 2,
+      "text": "The handle got hot in the microwave.",
+      "topicIds": ["handle"]
+    },
+    {
+      "id": "sofia",
+      "author": "Sofia Brandt",
+      "stars": 1,
+      "text": "Broken in the parcel. The new one came within two days, so the delivery can be fast.",
+      "topicIds": ["delivery"]
+    }
+  ],
+  "amountTitle": "From none to thousands",
+  "amountNote": "A few reviews don't pretend to be many, and 5.0 is only for something that everybody gave five stars.",
+  "noneName": "None yet",
+  "noneApi": "all counts 0",
+  "fewName": "Three reviews",
+  "fewApi": "counts and nothing else",
+  "fewCounts": { "5": 2, "4": 0, "3": 1, "2": 0, "1": 0 },
+  "noCounts": { "5": 0, "4": 0, "3": 0, "2": 0, "1": 0 },
+  "manyName": "Thousands, almost all of them happy",
+  "manyApi": "color=\"#d9902f\"",
+  "manyCounts": { "5": 18420, "4": 212, "3": 31, "2": 9, "1": 14 },
+  "filterTitle": "While somebody filters",
+  "filterNote": "The word is marked in both reviews, and the line says how many are left. Your app loads those.",
+  "topicName": "By a word",
+  "topicApi": "value={{ stars: null, topicId: 'heavy' }}",
+  "hebrewName": "In Hebrew",
+  "hebrewApi": "labels={…}",
+  "hebrewReviews": "{count} ביקורות",
+  "hebrewStars": "עם {stars} כוכבים",
+  "hebrewLabels": {
+    "mentions": "על מה כותבים",
+    "mentionsNote": "הקו מראה כמה מהם מרוצים.",
+    "withTopic": "על {topic}",
+    "happyShare": "{percent} מהם מרוצים",
+    "showAll": "הכל",
+    "averageStars": "{average} מתוך 5 כוכבים",
+    "topicSpoken": "{topic}, {reviews}, {percent} מהם מרוצים"
+  },
+  "hebrewTopics": [
+    { "id": "glaze", "label": "הזיגוג", "count": 124, "happyCount": 117 },
+    { "id": "heavy", "label": "המשקל", "count": 58, "happyCount": 24 },
+    { "id": "delivery", "label": "המשלוח", "count": 41, "happyCount": 15 }
+  ],
+  "starsName": "By stars and a word",
+  "starsApi": "value={{ stars: 2, topicId: 'heavy' }}\nshownCount={6}",
+  "installCommand": "npx touchmade add review-summary",
+  "manualImport": "import { ReviewSummary } from 'touchmade/review-summary'",
+  "codeSample": "import { ReviewSummary } from 'touchmade/review-summary'\n\nexport function MugReviews() {\n  return (\n    <ReviewSummary\n      counts={{ 5: 214, 4: 61, 3: 19, 2: 11, 1: 7 }}\n      helpfulCritical={{\n        id: 'jonas',\n        author: 'Jonas Feld',\n        stars: 2,\n        text: 'Beautiful, but too heavy for my mother.',\n        date: '2027-01-22',\n        helpfulCount: 63,\n      }}\n      helpfulGood={{\n        id: 'marit',\n        author: 'Marit Oost',\n        stars: 5,\n        text: 'The glaze is deeper than in the photos.',\n        date: '2027-02-14',\n        helpfulCount: 48,\n      }}\n      topics={[\n        { id: 'glaze', label: 'glaze', count: 124, happyCount: 117 },\n        { id: 'heavy', label: 'heavy', count: 58, happyCount: 24 },\n      ]}\n      // Load the reviews that fit, and show them below.\n      onValueChange={(filter) => console.log(filter.stars, filter.topicId)}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "counts",
+      "kind": "ReviewCounts",
+      "notes": "How many people gave each number of stars, from 5 to 1. The average and the bars come from it. With only zeros it says No reviews yet. Required."
+    },
+    {
+      "name": "topics",
+      "kind": "ReviewTopic[]",
+      "notes": "Words that people use often: id, label, in how many reviews, and how many of those are happy. None by default."
+    },
+    {
+      "name": "helpfulGood",
+      "kind": "Review",
+      "notes": "The praise that helped most people: id, author, stars and text, and if you like a title, a date, a detail and a helpfulCount."
+    },
+    {
+      "name": "helpfulCritical",
+      "kind": "Review",
+      "notes": "The criticism that helped most people. It gets the same room as the praise."
+    },
+    {
+      "name": "value",
+      "kind": "ReviewFilter",
+      "notes": "What is filtered, when your app holds it: { stars: 2, topicId: null }."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "ReviewFilter",
+      "notes": "The filter at the start. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(filter: ReviewFilter) => void",
+      "notes": "Runs with the new filter. Load the reviews that fit and show them below."
+    },
+    {
+      "name": "shownCount",
+      "kind": "number",
+      "notes": "How many reviews fit the filter. Only needed for stars and a word together, which only your app can count."
+    },
+    {
+      "name": "color",
+      "kind": "string",
+      "notes": "The color of the stars. Default: the text color of the design."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "How numbers and dates are written, such as de-DE. The app's language by default, or else the device's."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<ReviewSummaryWords>",
+      "notes": "Other words, such as mentions, helpfulGood and showAll. The app's list of words by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}

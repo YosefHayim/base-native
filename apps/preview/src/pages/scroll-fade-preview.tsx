@@ -1,0 +1,250 @@
+import { FlatList, StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ScrollFade, useScrollFade } from 'touchmade/scroll-fade'
+import { Text } from 'touchmade/text'
+
+import copy from '@/copy/scroll-fade.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import {
+  EveningPicture,
+  eveningColors,
+  eveningInk,
+} from '@/pages/scroll-fade-evening'
+
+export function ScrollFadePreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.photoNote} title={copy.photoTitle}>
+        <SampleCase api={copy.photoApi} name={copy.photoName} span="full">
+          <VoicesOverPhoto />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.directionsNote} title={copy.directionsTitle}>
+        <SampleCase api={copy.sidewaysApi} name={copy.sidewaysName} span="half">
+          <Stops />
+        </SampleCase>
+
+        <SampleCase api={copy.downApi} name={copy.downName} span="half">
+          <Rules />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.ownNote} title={copy.ownTitle}>
+        <SampleCase api={copy.ownApi} name={copy.ownName} span="full">
+          <Parcels />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
+function VoicesOverPhoto() {
+  return (
+    <View style={looks.photo}>
+      <EveningPicture />
+      <ScrollFade
+        contentStyle={looks.voices}
+        entrance="none"
+        fadeColor={eveningColors}
+        fadeSize={72}
+        label={copy.photoLabel}
+        style={looks.voicesWindow}
+      >
+        {copy.voices.map(function showVoice({ name, words }) {
+          return (
+            <View key={words} style={looks.voice}>
+              <Text style={looks.voiceName}>{name}</Text>
+              <Text style={looks.voiceWords}>{words}</Text>
+            </View>
+          )
+        })}
+      </ScrollFade>
+    </View>
+  )
+}
+
+function Stops() {
+  return (
+    <ScrollFade
+      contentStyle={looks.stops}
+      entrance="none"
+      label={copy.sidewaysLabel}
+      orientation="horizontal"
+    >
+      {copy.stops.map(function showStop(stop, place) {
+        return (
+          <View key={stop} style={looks.stop}>
+            <View style={looks.stopLine}>
+              <View style={[looks.track, place == 0 && looks.noTrack]} />
+              <View style={looks.stopDot} />
+              <View
+                style={[
+                  looks.track,
+                  place == copy.stops.length - 1 && looks.noTrack,
+                ]}
+              />
+            </View>
+            <Text style={looks.stopName}>{stop}</Text>
+          </View>
+        )
+      })}
+    </ScrollFade>
+  )
+}
+
+function Rules() {
+  return (
+    <ScrollFade
+      contentStyle={looks.rules}
+      edges="end"
+      entrance="none"
+      fadeSize={64}
+      label={copy.downLabel}
+      style={looks.rulesWindow}
+    >
+      {copy.rules.map(function showRule(rule) {
+        return (
+          <Text key={rule} style={looks.rule}>
+            {rule}
+          </Text>
+        )
+      })}
+    </ScrollFade>
+  )
+}
+
+const parcelNumbers = Array.from(
+  { length: 200 },
+  function numberParcel(_empty, place) {
+    return 4100 + place
+  },
+)
+
+function Parcels() {
+  const track = useScrollFade()
+
+  return (
+    <ScrollFade entrance="none" style={looks.parcels} track={track}>
+      <FlatList
+        {...track.listProps}
+        data={parcelNumbers}
+        initialNumToRender={8}
+        keyExtractor={String}
+        renderItem={showParcel}
+        showsVerticalScrollIndicator={false}
+      />
+    </ScrollFade>
+  )
+}
+
+function showParcel({ item: parcelNumber }: { item: number }) {
+  return (
+    <View style={looks.parcel}>
+      <Text style={looks.parcelWords}>{copy.ownRow}</Text>
+      <Text style={looks.parcelNumber}>{parcelNumber}</Text>
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  photo: {
+    width: '100%',
+    maxWidth: 420,
+    height: 320,
+    overflow: 'hidden',
+    justifyContent: 'flex-end',
+    borderRadius: 20,
+    borderCurve: 'continuous',
+  },
+  voicesWindow: {
+    height: 260,
+  },
+  voices: {
+    gap: 18,
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+  },
+  voice: {
+    gap: 1,
+  },
+  voiceName: {
+    color: eveningInk,
+    fontSize: 13,
+    fontWeight: '600',
+    opacity: 0.82,
+  },
+  voiceWords: {
+    color: eveningInk,
+    fontSize: 17,
+    fontWeight: '500',
+    lineHeight: 23,
+  },
+  stops: {
+    paddingVertical: 8,
+  },
+  stop: {
+    minWidth: 104,
+    alignItems: 'center',
+    gap: 10,
+  },
+  stopLine: {
+    alignSelf: 'stretch',
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  track: {
+    flex: 1,
+    height: 2,
+    backgroundColor: design.border,
+  },
+  noTrack: {
+    opacity: 0,
+  },
+  stopDot: {
+    width: 12,
+    height: 12,
+    borderWidth: 2.5,
+    borderColor: design.primaryInk,
+    borderRadius: 6,
+    backgroundColor: design.background,
+  },
+  stopName: {
+    color: design.foreground,
+    fontSize: 14,
+    fontWeight: '500',
+    paddingHorizontal: 12,
+  },
+  rulesWindow: {
+    height: 176,
+  },
+  rules: {
+    gap: 12,
+  },
+  rule: {
+    color: design.foreground,
+    fontSize: 15,
+    lineHeight: 22,
+  },
+  parcels: {
+    height: 220,
+    width: '100%',
+    maxWidth: 420,
+    alignSelf: 'center',
+  },
+  parcel: {
+    height: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  parcelWords: {
+    color: design.foreground,
+    fontSize: 15,
+  },
+  parcelNumber: {
+    color: design.mutedForeground,
+    fontSize: 15,
+    fontVariant: ['tabular-nums'],
+  },
+})

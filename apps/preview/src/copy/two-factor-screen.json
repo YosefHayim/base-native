@@ -1,0 +1,208 @@
+{
+  "title": "Two-factor screen",
+  "description": "Adds a second step to signing in: a passkey, an authenticator app or a text message. A phone can't scan its own screen, so it first asks where the app is. Your server makes and checks every key, the screen only shows them.",
+  "hint": "The code that works is 482913. Try a wrong one twice. The key, the number and the recovery codes are invented and open nothing.",
+  "account": "noa.levi@example.com",
+  "phone": "+14155550142",
+  "rightCode": "482913",
+  "key": "DEMOONLYNOTAKEY2",
+  "address": "otpauth://totp/Quillon:noa.levi@example.com?secret=DEMOONLYNOTAKEY2&issuer=Quillon",
+  "recoveryCodes": [
+    "demo-0001",
+    "demo-0002",
+    "demo-0003",
+    "demo-0004",
+    "demo-0005",
+    "demo-0006",
+    "demo-0007",
+    "demo-0008"
+  ],
+  "wrongCode": "That code isn't right. Take the one you see now.",
+  "passkeyStopped": "You closed the window before the passkey was made.",
+  "tooManyTries": "That was a lot of tries. Wait ten minutes and try again.",
+  "serverBusy": "We can't make a key right now. Try again in a minute.",
+  "states": {
+    "ways": "Which way",
+    "waysLine": "The safest one first, each with its weak side",
+    "thisPhone": "The app is on this phone",
+    "thisPhoneLine": "Opens it, or copies the key",
+    "otherDevice": "The app is somewhere else",
+    "otherDeviceLine": "To scan, or to type in fours",
+    "wrong": "Wrong twice",
+    "wrongLine": "Points at the clock of the phone",
+    "text": "By text message",
+    "textLine": "Shows the number, to find a typo",
+    "codes": "Recovery codes",
+    "codesLine": "Asks once if nobody kept them",
+    "done": "Done",
+    "doneLine": "Says what changes from now on",
+    "loading": "Making the key",
+    "loadingLine": "The shape of what comes",
+    "failed": "No key came",
+    "failedLine": "One button to try again",
+    "offline": "Offline",
+    "offlineLine": "Nothing starts that can't end"
+  },
+  "installCommand": "npx touchmade add two-factor-screen",
+  "manualImport": "import { TwoFactorScreen } from 'touchmade/two-factor-screen'",
+  "codeSample": "import * as Clipboard from 'expo-clipboard'\nimport { Linking } from 'react-native'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport {\n  type TwoFactorCheck,\n  type TwoFactorKey,\n  type TwoFactorOn,\n  TwoFactorScreen,\n} from 'touchmade/two-factor-screen'\nimport type { ScreenProblem } from 'touchmade/use-screen-send'\n\ninterface TwoFactorPageProps {\n  email: string\n  // Your server makes the key and checks the code. The app never does.\n  makeKey: () => Promise<TwoFactorKey | ScreenProblem>\n  checkCode: (check: TwoFactorCheck) => Promise<TwoFactorOn | ScreenProblem>\n  leave: () => void\n}\n\nexport function TwoFactorPage({\n  email,\n  makeKey,\n  checkCode,\n  leave,\n}: TwoFactorPageProps) {\n  const insets = useSafeAreaInsets()\n\n  async function copy(text: string) {\n    await Clipboard.setStringAsync(text)\n  }\n\n  function openAuthenticator(address: string) {\n    Linking.openURL(address)\n  }\n\n  return (\n    <TwoFactorScreen\n      account={email}\n      insets={insets}\n      onBack={leave}\n      onCheckCode={checkCode}\n      onCopy={copy}\n      onDone={leave}\n      onMakeKey={makeKey}\n      onOpenApp={openAuthenticator}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "account",
+      "kind": "string",
+      "notes": "Whose account it is. Stands under the title. Required."
+    },
+    {
+      "name": "onCheckCode",
+      "kind": "(check: TwoFactorCheck) => Promise<TwoFactorOn | ScreenProblem>",
+      "notes": "Gets { way, code }. Return { recoveryCodes } when it is right, or { message }. An empty list leaves that step out. Required."
+    },
+    {
+      "name": "onDone",
+      "kind": "() => void",
+      "notes": "Someone pressed Done at the end. Required."
+    },
+    {
+      "name": "onMakeKey",
+      "kind": "() => Promise<TwoFactorKey | ScreenProblem>",
+      "notes": "Offers an authenticator app. Return { address, key } from your server. The screen forgets both once it is on."
+    },
+    {
+      "name": "onSendText",
+      "kind": "(phone: string) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Offers a text message. Gets the number with its country, such as +14155550142."
+    },
+    {
+      "name": "onPasskey",
+      "kind": "() => Promise<TwoFactorOn | ScreenProblem>",
+      "notes": "Offers a passkey. Open the phone's own window here."
+    },
+    {
+      "name": "onOpenApp",
+      "kind": "(address: string) => void",
+      "notes": "Shows the button that opens the authenticator app on the same phone."
+    },
+    {
+      "name": "onCopy",
+      "kind": "(text: string) => void | Promise<void>",
+      "notes": "Copies the key or the recovery codes on a phone. A browser copies by itself."
+    },
+    {
+      "name": "onSaveCodes",
+      "kind": "(codes: readonly string[]) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Shows Save as a file beside Copy all."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Leaves the screen from its first step. The other steps go back by themselves."
+    },
+    {
+      "name": "status",
+      "kind": "'ready' | 'offline'",
+      "notes": "Default ready. Offline closes the ways and says why."
+    },
+    {
+      "name": "codeLength",
+      "kind": "number",
+      "notes": "Default 6."
+    },
+    {
+      "name": "defaultPhone",
+      "kind": "string",
+      "notes": "A number you know already."
+    },
+    {
+      "name": "defaultCountry",
+      "kind": "string",
+      "notes": "Default US. The two letters of a country, for its dialling code."
+    },
+    {
+      "name": "autoFocus",
+      "kind": "boolean",
+      "notes": "Default true. Off when the screen stands inside another page."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<TwoFactorWords>",
+      "notes": "Every text on the screen that isn't yours. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    }
+  ],
+  "words": {
+    "back": "The spoken name of the arrow. Default Back.",
+    "title": "Default Add a second step.",
+    "line": "Under it. {account} becomes the account.",
+    "passkey": "Default Passkey.",
+    "passkeyLine": "Under it.",
+    "app": "Default Authenticator app.",
+    "appLine": "Under it.",
+    "text": "Default Text message.",
+    "textLine": "Under it.",
+    "offline": "Under the title without a connection.",
+    "addTitle": "Default Add us to your app.",
+    "addLine": "Asks where the authenticator app is.",
+    "place": "The spoken name of the two choices.",
+    "thisPhone": "Default On this phone.",
+    "otherDevice": "Default On another device.",
+    "openApp": "Default Open my authenticator app.",
+    "scan": "Under the square.",
+    "qrCode": "The spoken name of the square.",
+    "keyHere": "Over the key, when the app is on this phone.",
+    "keyThere": "Over the key, when the app is on another device.",
+    "copy": "The spoken name of the button beside the key. Default Copy.",
+    "copied": "For a moment afterwards. Default Copied.",
+    "loadingKey": "What a screen reader says until the key is there.",
+    "added": "Goes on to the code. Default I've added it.",
+    "tryAgain": "When no key came. Default Try again.",
+    "phoneTitle": "Default Where should the code go?",
+    "phoneLine": "Under it.",
+    "phone": "Over the field. Default Phone number.",
+    "phoneIncomplete": "Under the field, when the number is too short.",
+    "sendCode": "Default Send me a code.",
+    "appCodeTitle": "Default Type the code from your app.",
+    "appCodeLine": "Under it.",
+    "textCodeTitle": "Default Type the code.",
+    "textCodeLine": "Under it. {phone} becomes the number.",
+    "code": "The spoken name of the field.",
+    "check": "Default Turn it on.",
+    "codeIncomplete": "When somebody goes on too early.",
+    "clock": "After two wrong codes from an app.",
+    "sendAgain": "Default Send a new code.",
+    "sendAgainIn": "While it waits. {time} becomes the time that is left.",
+    "sentAgain": "Once a new code was sent.",
+    "otherPhone": "Default Use another number.",
+    "recoveryTitle": "Default Keep these codes.",
+    "recoveryLine": "Under it.",
+    "recoveryCodes": "The spoken name of the list.",
+    "copyCodes": "Default Copy all.",
+    "saveCodes": "Default Save as a file.",
+    "goOn": "Default Continue.",
+    "notKept": "When somebody goes on without copying or saving.",
+    "wroteDown": "The button then. Default I wrote them down.",
+    "doneTitle": "Default Your second step is on.",
+    "passkeyDone": "Under it, with a passkey.",
+    "appDone": "Under it, with an app.",
+    "textDone": "Under it, with a text message. {phone} becomes the number.",
+    "done": "Default Done.",
+    "failed": "When one of your functions throws."
+  },
+  "german": {
+    "title": "Zweiten Schritt einrichten",
+    "line": "Dann reicht ein gestohlenes Passwort nicht mehr für {account}.",
+    "app": "Authentifizierungs-App",
+    "appLine": "Alle 30 Sekunden ein neuer Code, auch ohne Verbindung.",
+    "text": "SMS",
+    "textLine": "Einfach, aber eine Nummer kann übernommen werden.",
+    "passkeyLine": "Dein Gesicht, dein Finger oder deine Bildschirmsperre. Am sichersten."
+  }
+}

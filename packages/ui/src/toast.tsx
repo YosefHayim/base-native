@@ -1404,8 +1404,8 @@ function pickAlignLook(position: ToastPosition, looks: Looks) {
 function pickToastOpening(variant: ToastVariant): ToastOpening {
   switch (variant) {
     case 'default':
-    case 'gray':
-    case 'brand':
+    case 'quiet':
+    case 'accent':
     case 'info':
     case 'success':
     case 'loading':
