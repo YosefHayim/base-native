@@ -15,6 +15,7 @@ import copy from '@/copy/theme-toggle.json'
 import { docsColors } from '@/docs/docs-colors'
 import { effectClock } from '@/theme-effects/clock'
 import { EffectBox } from '@/theme-effects/effect-box'
+import { countColumns, readStartTime } from '@/theme-effects/wall'
 
 interface PauseButtonProps {
   isPaused: boolean
@@ -66,8 +67,8 @@ export function ThemeToggleShowcase() {
           return (
             <EffectBox
               key={spread}
-              place={place}
               spread={spread}
+              startTime={readStartTime({ place, columns })}
               width={boxWidth}
             />
           )
@@ -99,14 +100,6 @@ function pickPauseLabel(isPaused: boolean) {
   return copy.showcasePause
 }
 
-function countColumns(wallWidth: number) {
-  if (wallWidth < NARROWEST_WALL_WITH_THREE) {
-    return 2
-  }
-
-  return 3
-}
-
 // A box is 4 wide and 3 high. In whole pixels, no thin line of the old theme is
 // left at its edges.
 function fitBoxWidth(wallWidth: number, columns: number) {
@@ -116,7 +109,6 @@ function fitBoxWidth(wallWidth: number, columns: number) {
 }
 
 const GAP = 16
-const NARROWEST_WALL_WITH_THREE = 480
 
 // The page is built before the wall can be measured, so it starts with this.
 const WALL_WIDTH_ON_WIDE_WINDOW = 718

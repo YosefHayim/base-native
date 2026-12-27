@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { DirectionProvider } from 'base-native/direction'
 import { StyleSheet, View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+import { expect, spyOn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/theme-toggle.json'
+import { storeThemeMode } from '@/docs/theme-document'
 import { ThemeToggleShowcase } from '@/pages/theme-toggle-showcase'
 
 const longerThanOneRound = 4000
@@ -120,6 +121,37 @@ async function startAtTheRight({ canvas }: PlayStep) {
   )
 }
 
+async function copyName({ canvas, userEvent }: PlayStep) {
+  const clipboard = spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Copy wave' }))
+
+  await expect(clipboard).toHaveBeenCalledWith('wave')
+  await expect(
+    await canvas.findByRole('button', { name: 'Copied wave' }),
+  ).toBeVisible()
+}
+
+async function restBehindThePageEffect({ canvas }: PlayStep) {
+  const firstMovingBox = await findBox(canvas, 'circle')
+  const wall = canvas.getByRole('group', { name: copy.showcaseGrid })
+
+  storeThemeMode('light')
+  firstMovingBox.scrollIntoView()
+  await wait(aFewFrames)
+  firstMovingBox.click()
+  await wait(aFewFrames)
+
+  const drawingInTheMiddle = readDrawing(wall)
+
+  await wait(aFewFrames)
+  await expect(readDrawing(wall)).toBe(drawingInTheMiddle)
+
+  await wait(longerThanOneRound / 2)
+  await expect(readDrawing(wall)).not.toBe(drawingInTheMiddle)
+  storeThemeMode('light')
+}
+
 function showBelowTheScreen() {
   return <ShowcaseBelowTheScreen />
 }
@@ -131,6 +163,12 @@ function showRightToLeft() {
 export const EveryBoxPlaysByItself: Story = { play: watchWithoutPressing }
 
 export const OneButtonPausesAll: Story = { play: pauseAndPlay }
+
+export const PressOnANameCopiesIt: Story = { play: copyName }
+
+export const BoxesRestBehindThePageEffect: Story = {
+  play: restBehindThePageEffect,
+}
 
 export const BoxesOutOfViewRest: Story = {
   render: showBelowTheScreen,

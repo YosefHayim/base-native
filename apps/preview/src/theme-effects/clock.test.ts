@@ -1,6 +1,14 @@
+import type { ThemeMode } from 'base-native/theme-toggle'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { effectClock, LONGEST_STEP_MILLISECONDS } from './clock'
+import { readEffectMoment } from './loop'
+import { isPageEffectPlaying } from './page-effect'
+import { readStartTime } from './wall'
+
+vi.mock('./page-effect')
+
+const pageEffect = vi.mocked(isPageEffectPlaying)
 
 type Frame = (frameTime: number) => void
 
@@ -111,6 +119,80 @@ describe('the clock of all theme effects', function describeClock() {
 
     expect(readLastStep(firstBox.drawnAt)).toBe(0)
   })
+
+  test('while an effect plays over the whole page the boxes rest, then go on without a jump', function playOnPage() {
+    effectClock.follow(firstBox.drawBox)
+    showNextFrame(1000)
+    pageEffect.mockReturnValue(true)
+
+    const drawnBefore = firstBox.drawnAt.length
+
+    showNextFrame(1016)
+    showNextFrame(1800)
+    expect(firstBox.drawnAt).toHaveLength(drawnBefore)
+
+    pageEffect.mockReturnValue(false)
+    showNextFrame(1816)
+    expect(readLastStep(firstBox.drawnAt)).toBe(16)
+  })
+
+  test.each([2, 3])(
+    'in %i columns, four neighbors that come into view one after another and are paused still change at most three times a second',
+    function followFourNeighbors(columns) {
+      const places = [0, 1, columns, columns + 1]
+      const changes: number[] = []
+      let wallTime = 0
+
+      const drawBoxes = places.map(function createNeighbor(place) {
+        const startTime = readStartTime({ place, columns })
+        let shownTheme: ThemeMode | null = null
+
+        return function rememberChange(clockMilliseconds: number) {
+          const { newTheme } = readEffectMoment(clockMilliseconds, startTime)
+
+          if (shownTheme != null && newTheme != shownTheme) {
+            changes.push(wallTime)
+          }
+
+          shownTheme = newTheme
+        }
+      })
+
+      function playFor(milliseconds: number) {
+        const end = wallTime + milliseconds
+
+        while (wallTime < end) {
+          wallTime += 10
+          showNextFrame(wallTime)
+        }
+      }
+
+      for (const drawBox of drawBoxes) {
+        effectClock.follow(drawBox)
+        playFor(700)
+      }
+
+      for (const milliseconds of [2150, 3300, 8000]) {
+        playFor(milliseconds)
+        effectClock.pause()
+        playFor(250)
+        effectClock.resume()
+      }
+
+      for (const drawBox of drawBoxes) {
+        effectClock.leave(drawBox)
+      }
+
+      const changesInNextSecond = changes.map(function countChanges(change) {
+        return changes.filter(function isInSameSecond(otherChange) {
+          return otherChange >= change && otherChange <= change + 1000
+        }).length
+      })
+
+      expect(changes.length).toBeGreaterThan(20)
+      expect(Math.max(...changesInNextSecond)).toBeLessThanOrEqual(3)
+    },
+  )
 
   test('after a hidden tab the boxes do not jump ahead', function hideTab() {
     effectClock.follow(firstBox.drawBox)

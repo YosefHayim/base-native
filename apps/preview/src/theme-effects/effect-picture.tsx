@@ -5,8 +5,8 @@ import { ThemeSpreadSign } from '@/docs/theme-spread-sign'
 
 export interface EffectPictureProps {
   spread: ThemeSpread
-  // Counted from the first box. A later box starts a little later.
-  place: number
+  // On the clock that all boxes share, so neighbors don't change together.
+  startTime: number
   width: number
 }
 

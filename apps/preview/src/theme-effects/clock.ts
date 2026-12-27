@@ -1,3 +1,5 @@
+import { isPageEffectPlaying } from './page-effect'
+
 type DrawBox = (clockMilliseconds: number) => void
 
 // A browser draws nothing in a hidden tab. After it, the boxes go on from where
@@ -56,6 +58,15 @@ function stopFrames() {
 }
 
 function drawFrame(frameTime: number) {
+  nextFrame = requestAnimationFrame(drawFrame)
+
+  // The boxes rest while an effect plays over the whole page.
+  if (isPageEffectPlaying()) {
+    lastFrameTime = frameTime
+
+    return
+  }
+
   const passed = frameTime - (lastFrameTime ?? frameTime)
 
   clockMilliseconds += Math.min(passed, LONGEST_STEP_MILLISECONDS)
@@ -64,6 +75,4 @@ function drawFrame(frameTime: number) {
   for (const drawBox of seenBoxes) {
     drawBox(clockMilliseconds)
   }
-
-  nextFrame = requestAnimationFrame(drawFrame)
 }

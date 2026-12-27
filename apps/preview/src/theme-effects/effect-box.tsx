@@ -18,7 +18,7 @@ interface EffectNameProps {
   spread: ThemeSpread
 }
 
-export function EffectBox({ spread, place, width }: EffectPictureProps) {
+export function EffectBox({ spread, startTime, width }: EffectPictureProps) {
   const [isHovered, setIsHovered] = useState(false)
 
   const { buttonRef, changeTheme, layer } = useThemeSpread({
@@ -46,7 +46,7 @@ export function EffectBox({ spread, place, width }: EffectPictureProps) {
         onHoverOut={handleHoverOut}
         onPress={changeTheme}
       >
-        <EffectPicture place={place} spread={spread} width={width} />
+        <EffectPicture spread={spread} startTime={startTime} width={width} />
       </Pressable>
 
       <EffectName spread={spread} />

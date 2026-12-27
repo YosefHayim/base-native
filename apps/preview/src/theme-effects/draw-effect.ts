@@ -43,6 +43,11 @@ export function drawEffect({
   const newLook = { ...PLAIN, ...describeNewPage(picture), zIndex: 1 }
   const oldLook = { ...PLAIN, ...describeOldPage(picture), zIndex: 0 }
 
+  // Otherwise a thin line of the old theme shines through at the round corners.
+  if (moment.progress == 1) {
+    oldLook.visibility = 'hidden'
+  }
+
   if (isGettingDark) {
     Object.assign(pages.dark.style, newLook)
     Object.assign(pages.light.style, oldLook)
@@ -62,4 +67,10 @@ function drawPicture(spread: ThemeSpread, moment: SpreadMoment): SpreadPicture {
 }
 
 // Takes away what the box drew when its themes had the other order.
-const PLAIN = { clipPath: 'none', maskImage: 'none', filter: 'none', scale: 1 }
+const PLAIN = {
+  clipPath: 'none',
+  maskImage: 'none',
+  filter: 'none',
+  scale: 1,
+  visibility: 'visible',
+}

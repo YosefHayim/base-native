@@ -11,7 +11,11 @@ import { type EffectMoment, HALFWAY_TO_DARK, readEffectMoment } from './loop'
 import { ReadingScreen } from './reading-screen'
 import { READING_SCREEN } from './reading-screen-size'
 
-export function EffectPicture({ spread, place, width }: EffectPictureProps) {
+export function EffectPicture({
+  spread,
+  startTime,
+  width,
+}: EffectPictureProps) {
   const isMotionReduced = useReducedMotion()
   const direction = useDirection()
   const pictureRef = useRef<HTMLDivElement>(null)
@@ -44,7 +48,7 @@ export function EffectPicture({ spread, place, width }: EffectPictureProps) {
       }
 
       function drawBox(clockMilliseconds: number) {
-        const moment = readEffectMoment(clockMilliseconds, place)
+        const moment = readEffectMoment(clockMilliseconds, startTime)
         const isResting =
           shownMoment?.newTheme == moment.newTheme &&
           shownMoment.progress == moment.progress
@@ -62,6 +66,9 @@ export function EffectPicture({ spread, place, width }: EffectPictureProps) {
             effectClock.leave(drawBox)
           }
         },
+        // A box takes up the clock just before it is seen, so it doesn't change
+        // in front of the reader for that.
+        { scrollMargin: '80px' },
       )
 
       observer.observe(picture)
@@ -71,7 +78,7 @@ export function EffectPicture({ spread, place, width }: EffectPictureProps) {
         effectClock.leave(drawBox)
       }
     },
-    [direction, isMotionReduced, place, spread],
+    [direction, isMotionReduced, spread, startTime],
   )
 
   const scale = width / READING_SCREEN.width
@@ -84,7 +91,7 @@ export function EffectPicture({ spread, place, width }: EffectPictureProps) {
             <ReadingScreen themeMode="light" />
           </ThemeScope>
         </div>
-        <div ref={darkRef} style={looks.page}>
+        <div ref={darkRef} style={looks.hiddenPage}>
           <ThemeScope themeMode="dark">
             <ReadingScreen themeMode="dark" />
           </ThemeScope>
@@ -114,12 +121,12 @@ const looks = {
     position: 'absolute',
     top: 0,
     left: 0,
-    zIndex: 1,
   },
-  page: {
+  hiddenPage: {
     ...READING_SCREEN,
     position: 'absolute',
     top: 0,
     left: 0,
+    visibility: 'hidden',
   },
 } satisfies Record<string, CSSProperties>
