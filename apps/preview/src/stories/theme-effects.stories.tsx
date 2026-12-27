@@ -89,12 +89,17 @@ async function pauseAndPlay({ canvas, userEvent }: PlayStep) {
     canvas.getByRole('button', { name: copy.showcasePause }),
   )
 
+  // The press moved the page up to its button.
+  box.scrollIntoView()
+  await wait(aFewFrames)
+
   const pausedDrawing = readDrawing(box)
 
   await wait(longerThanOneRound / 2)
   await expect(readDrawing(box)).toBe(pausedDrawing)
 
   await userEvent.click(canvas.getByRole('button', { name: copy.showcasePlay }))
+  box.scrollIntoView()
   await waitFor(
     function moveAgain() {
       return expect(readDrawing(box)).not.toBe(pausedDrawing)
