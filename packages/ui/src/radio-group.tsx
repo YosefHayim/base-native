@@ -224,9 +224,10 @@ function describeLooks(design: Design) {
     dot: {
       width: circleRadius,
       height: circleRadius,
-      borderRadius: selectedDotRadius,
     },
+    // Android draws a square when the color comes later than the round corners.
     shownDot: {
+      borderRadius: selectedDotRadius,
       backgroundColor: design.primary,
     },
     travellingDot: {
