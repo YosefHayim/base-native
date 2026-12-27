@@ -231,15 +231,13 @@ function Shape({ shape, colors, name }: ShapeProps) {
   )
 }
 
-function describeTransform(transform: string | null | undefined): {
-  transform?: string
-} {
-  if (transform == null) {
-    return {}
-  }
-
-  return { transform }
+// An iPhone keeps the last transform of a drawing when it gets none, and then a
+// rope that takes the place of a moved shape is drawn off the screen.
+function describeTransform(transform: string | null | undefined) {
+  return { transform: transform ?? UNMOVED }
 }
+
+const UNMOVED = 'translate(0 0)'
 
 // The button of a scene while nothing plays, in the middle of its own square.
 export function SceneButton({

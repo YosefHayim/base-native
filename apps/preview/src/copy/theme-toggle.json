@@ -63,8 +63,8 @@
     },
     {
       "name": "onColorModeChange",
-      "kind": "(themeMode: ThemeMode) => void",
-      "notes": "Runs once for every press, with the new theme. A scene that is taken back tells the old theme again. Required."
+      "kind": "(themeMode, change?) => void",
+      "notes": "Runs once for every press, with the new theme. A scene that is taken back tells the old theme again. In a browser, a rope that somebody still holds comes with change.isOnlyShown: show that theme, but don't save it yet. Required."
     },
     {
       "name": "spread",
@@ -104,12 +104,7 @@
     {
       "name": "spread",
       "kind": "ThemeScene",
-      "notes": "A whole scene, such as skeletonScene from touchmade/skeleton-scene. On phones, put ThemeScenePages from touchmade/theme-scene-pages around the screen. Without it the theme fades. A phone has no picture of a screen, so while a scene plays there, ThemeScenePages starts your screen a second time, and a third time for a few scenes. What the screen does when it opens then happens again: effects, requests to a server, autofocus and open modals. Keep requests above ThemeScenePages or in a cache. Typed text only shows in the second screen when it is kept there too, but nothing is lost. A press in the middle takes the theme back."
-    },
-    {
-      "name": "onColorModeChange",
-      "kind": "(colorMode, change) => void",
-      "notes": "Tells the new theme. In a browser, a rope that somebody still holds also shows it, with change.isOnlyShown. Show that theme, but save it only without isOnlyShown."
+      "notes": "A whole scene, such as skeletonScene from touchmade/skeleton-scene. On phones, put ThemeScenePages from touchmade/theme-scene-pages around the screen. Without it the theme fades. A phone has no picture of a screen, so while a scene plays there, ThemeScenePages starts your screen a second time, and more often for zip, skater, letter and sign. What the screen does when it opens then happens again: effects, requests to a server, autofocus and open modals. Keep requests above ThemeScenePages or in a cache. Typed text only shows in the second screen when it is kept there too, but nothing is lost. A press in the middle takes the theme back."
     },
     {
       "name": "duration",
