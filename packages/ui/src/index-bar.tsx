@@ -23,7 +23,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { IndexBarRail } from './index-bar-rail'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useFadeScale } from './use-reduced-motion'
 
 export interface IndexBarGroup {
@@ -90,6 +90,7 @@ export function IndexBar({
   entrance,
 }: IndexBarProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const session = useRef<IndexBarSession | null>(null)
   const railHeightRef = useRef(0)
   const seenLetter = useRef<string | null>(null)
@@ -173,6 +174,10 @@ export function IndexBar({
 
   const markLetter = useCallback(
     function markLetter(letter: string) {
+      if (letter != shownLetter) {
+        vibrate('tick')
+      }
+
       const isUncontrolled = value == null
 
       if (isUncontrolled) {
@@ -187,7 +192,7 @@ export function IndexBar({
 
       onValueChange(letter)
     },
-    [value, onValueChange],
+    [value, shownLetter, onValueChange, vibrate],
   )
 
   useLayoutEffect(

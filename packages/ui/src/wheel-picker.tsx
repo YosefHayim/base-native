@@ -24,7 +24,12 @@ import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import {
   keepRecentMoves,
@@ -255,6 +260,7 @@ function WheelColumnLane({
   restingIndex,
 }: WheelColumnLaneProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const theme = useTheme()
   const timeScale = useTimeScale()
   const choiceHeight = theme.controlHeight
@@ -262,6 +268,7 @@ function WheelColumnLane({
     return new Animated.Value(-restingIndex * choiceHeight)
   })
   const [shownIndex, setShownIndex] = useState(restingIndex)
+  const feltIndex = useRef(restingIndex)
   const laneHost = useRef<ViewInstance>(null)
   const laneRef = useRef<WheelLaneSession>({
     choiceCount: choices.length,
@@ -389,17 +396,25 @@ function WheelColumnLane({
     function showPassingChoice() {
       const listening = shift.addListener(function readPassing({ value }) {
         const laneLive = laneRef.current
-
-        laneLive.setShownIndex(
-          pickWheelRest(-value, laneLive.choiceCount, laneLive.choiceHeight),
+        const passingIndex = pickWheelRest(
+          -value,
+          laneLive.choiceCount,
+          laneLive.choiceHeight,
         )
+
+        if (passingIndex != feltIndex.current) {
+          feltIndex.current = passingIndex
+          vibrate('tick')
+        }
+
+        laneLive.setShownIndex(passingIndex)
       })
 
       return function stopShowing() {
         shift.removeListener(listening)
       }
     },
-    [shift],
+    [shift, vibrate],
   )
 
   function turnLane(distance: number) {

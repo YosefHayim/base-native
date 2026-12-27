@@ -35,10 +35,10 @@
   "felt": "A phone would vibrate now: {feeling}, {count}×",
   "adjustedInLight": "In light, buttons use {color} so they stay visible.",
   "adjustedInDark": "In dark, buttons use {color} so they stay visible.",
-  "codeLine": "Wrap your app once. Every control follows color, corners, density and mode. The other settings reach only some controls so far, such as button, switch, metric and calendar. A setting on one control wins over these, and less motion on the phone wins over everything.",
+  "codeLine": "Wrap your app once. Every control follows. What is drawn as a real thing, such as a photo print or a ticket, keeps its own shadow. A setting on one control wins over these, and less motion on the phone wins over everything.",
   "fontLine": "Load the font first, with expo-font. If it has a file for each weight, write font: { regular, medium, semibold, bold } with the four names.",
-  "languageLine": "Calendar, date picker, week strip and streak map write their dates in this language. The words are those of the calendar, and your editor lists them. A word you leave out stays English.",
-  "vibrationLine": "Install it with npx expo install expo-haptics. On an iPhone nothing is felt in Low Power Mode.",
+  "languageLine": "Every control writes its dates, times, numbers and amounts in this language. The words are those of the calendar, and your editor lists them. A word you leave out stays English. Other controls take their own words.",
+  "vibrationLine": "Install it with npx expo install expo-haptics. A switch, a choice, a drag that locks, a success and a failure are felt. A plain button never is. On an iPhone nothing is felt in Low Power Mode.",
   "staticLine": "Are your web pages built ahead of time? Also call prepareTheme(theme) from base-native/theme-provider, right after createTheme.",
   "corners": {
     "square": "Square",

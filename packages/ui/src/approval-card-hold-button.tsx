@@ -21,7 +21,12 @@ import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface HoldButtonProps {
@@ -42,6 +47,7 @@ export function HoldButton({
 }: HoldButtonProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const timeScale = useTimeScale()
 
@@ -100,6 +106,7 @@ export function HoldButton({
 
   function approve() {
     letGo()
+    vibrate('success')
     onApprove()
   }
 

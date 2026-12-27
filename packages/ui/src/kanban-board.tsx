@@ -68,7 +68,7 @@ import {
 import { useListScroll } from './reorder-list-scroll'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type { KanbanCard, KanbanColumn, KanbanMove } from './kanban-board-rules'
@@ -142,6 +142,7 @@ export function KanbanBoard<Card extends KanbanCard>({
   style,
 }: KanbanBoardProps<Card>) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useIsRightToLeft()
   const [storedCards, setStoredCards] = useState(defaultCards)
@@ -297,6 +298,7 @@ export function KanbanBoard<Card extends KanbanCard>({
       return
     }
 
+    vibrate('tick')
     setPressedId(null)
     setStoredLift({ id, spot, way })
     speak('lifted', id, spot)
@@ -333,6 +335,7 @@ export function KanbanBoard<Card extends KanbanCard>({
     }
 
     letGo()
+    vibrate('tick')
     placeCard(lift.id, landingSpot)
   }
 

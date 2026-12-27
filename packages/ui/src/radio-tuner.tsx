@@ -33,7 +33,7 @@ import {
 } from './radio-tuner-window'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type RadioTunerOption = TunerStation
@@ -121,6 +121,7 @@ function StationTuner({
   onValueChange,
   ...tunerProps
 }: StationTunerProps) {
+  const vibrate = useVibration()
   const [storedId, setStoredId] = useState(defaultValue)
   const heldId = value ?? storedId
 
@@ -141,6 +142,7 @@ function StationTuner({
       return
     }
 
+    vibrate('tick')
     setStoredId(station.id)
     onValueChange?.(station.id)
   }

@@ -52,7 +52,7 @@ import {
 } from './reorder-list-words'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 
 export type { ReorderListItem, ReorderListLayout, ReorderMove }
 
@@ -115,6 +115,7 @@ export function ReorderList<Item extends ReorderListItem>({
   entrance,
 }: ReorderListProps<Item>) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const [storedItems, setStoredItems] = useState(defaultItems)
   const [heights, setHeights] = useState<RowHeights>(new Map())
   const [hasPlaces, setHasPlaces] = useState(false)
@@ -247,6 +248,7 @@ export function ReorderList<Item extends ReorderListItem>({
       return
     }
 
+    vibrate('tick')
     setPressedId(null)
     setStoredLift({ id, index, way })
     speak('lifted', id, index)
@@ -279,6 +281,7 @@ export function ReorderList<Item extends ReorderListItem>({
     }
 
     letGo()
+    vibrate('tick')
     placeItem(lift.id, landingIndex)
   }
 

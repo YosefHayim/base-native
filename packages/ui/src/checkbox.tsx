@@ -10,7 +10,12 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 
 type CheckboxChecked = boolean | 'indeterminate'
 
@@ -37,6 +42,7 @@ export function Checkbox({
   entrance,
 }: CheckboxProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const theme = useTheme()
   const mark = pickCheckboxMark(checked)
   const accessibilityChecked = pickAccessibilityChecked(mark)
@@ -56,6 +62,7 @@ export function Checkbox({
 
     const nextChecked = pickNextChecked(checked)
 
+    vibrate('tick')
     onCheckedChange(nextChecked)
   }
 

@@ -26,7 +26,7 @@ import {
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -85,6 +85,7 @@ export function Dial({
   style,
 }: DialProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const [ownValue, setOwnValue] = useState(defaultValue ?? min)
   const [heldTurn, setHeldTurn] = useState<number | null>(null)
   const drag = useRef<KnobDrag | null>(null)
@@ -138,6 +139,7 @@ export function Dial({
       return
     }
 
+    vibrate('tick')
     setOwnValue(nextValue)
     onValueChange?.(nextValue)
   }

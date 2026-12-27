@@ -23,7 +23,12 @@ import { ChevronDownMark, ChevronUpMark } from './marks'
 import { Spinner } from './spinner'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 type RefreshCall = () => void | Promise<void>
@@ -85,6 +90,7 @@ export function PullToRefresh({
   entrance,
 }: PullToRefreshProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const timeScale = useTimeScale()
   const frozenPhase = readFrozenPhase(status)
   const refreshCall = readRefreshCall(onRefresh)
@@ -332,6 +338,11 @@ export function PullToRefresh({
 
     const downward = readDownward(gesture.dy)
     const distance = resistPull(downward, PULL_READY_DISTANCE)
+    const wasReady = pullSession.latestDistance >= PULL_READY_DISTANCE
+
+    if (distance >= PULL_READY_DISTANCE && wasReady == false) {
+      vibrate('tick')
+    }
 
     pullSession.latestDistance = distance
     travel.setValue(distance)

@@ -24,7 +24,12 @@ import {
 } from './multi-select-rules'
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useRowHeight } from './use-row-height'
 
 export interface MultiSelectLabels {
@@ -67,6 +72,7 @@ export function OptionList({
   labels,
 }: OptionListProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const theme = useTheme()
   const [search, setSearch] = useState('')
   const searchField = useRef<TextInputInstance>(null)
@@ -168,6 +174,7 @@ export function OptionList({
   function showOption(option: MultiSelectOption) {
     function handlePress() {
       focusedValue.current = option.value
+      vibrate('tick')
       toggle(option)
     }
 

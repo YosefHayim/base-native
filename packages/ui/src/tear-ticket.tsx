@@ -36,7 +36,12 @@ import {
 } from './tear-ticket-paper'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 export type TearTicketLayout = 'horizontal' | 'vertical'
@@ -101,6 +106,7 @@ export function TearTicket({
   style,
 }: TearTicketProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const timeScale = useTimeScale()
 
@@ -159,6 +165,7 @@ export function TearTicket({
       return
     }
 
+    vibrate('success')
     setStoredTorn(true)
 
     if (onTornChange != null) {

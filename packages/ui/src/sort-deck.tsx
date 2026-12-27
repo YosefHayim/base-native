@@ -20,7 +20,7 @@ import {
 } from './sort-deck-rules'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 
 export type { SortDeckDecision, SortDeckSide, SortDeckSides }
 
@@ -67,6 +67,7 @@ export function SortDeck({
   style,
 }: SortDeckProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
 
   const [storedDecisions, setStoredDecisions] = useState(defaultValue)
   const [flights, setFlights] = useState<SortDeckDecision[]>([])
@@ -100,6 +101,7 @@ export function SortDeck({
     }
 
     hasActed.current = true
+    vibrate('tick')
 
     const decision = { id: topItem.id, side }
 

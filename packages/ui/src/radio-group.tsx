@@ -9,7 +9,7 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 
@@ -83,10 +83,15 @@ export function RadioGroup({
   entrance,
 }: RadioGroupProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
   const selectedChoice = controlledChoice ?? storedChoice
 
   function pickChoice(choice: string) {
+    if (choice != selectedChoice) {
+      vibrate('tick')
+    }
+
     const isUncontrolled = controlledChoice == null
 
     if (isUncontrolled) {

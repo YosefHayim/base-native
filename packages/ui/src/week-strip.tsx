@@ -24,7 +24,12 @@ import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWeekStart } from './use-week-start'
 import {
@@ -112,6 +117,7 @@ export function WeekStrip({
 }: WeekStripProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const locale = useLocale(ownLocale)
   const weekStartsOn = useWeekStart(ownWeekStart)
   const isRightToLeft = useDirection() == 'rtl'
@@ -237,8 +243,9 @@ export function WeekStrip({
     setBrowsed(null)
     setStoredDay(day)
 
-    if (onValueChange != null && readDayKey(day) != chosenKey) {
-      onValueChange(day)
+    if (readDayKey(day) != chosenKey) {
+      vibrate('tick')
+      onValueChange?.(day)
     }
   }
 

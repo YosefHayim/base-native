@@ -26,7 +26,12 @@ import {
 import { readKeyTarget, resistAtEnds, settleOnStep } from './tape-measure-scale'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { TapeMeasureLayout }
@@ -93,6 +98,7 @@ export function TapeMeasure({
 }: TapeMeasureProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -148,10 +154,11 @@ export function TapeMeasure({
       }
 
       reported.current = shownValue
+      vibrate('tick')
       setStoredValue(shownValue)
       onValueChange?.(shownValue)
     },
-    [motion, shownValue, onValueChange],
+    [motion, shownValue, onValueChange, vibrate],
   )
 
   // One frame later, so the app has taken the last step before it is read back.

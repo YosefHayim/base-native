@@ -1,7 +1,10 @@
 import { Button } from 'base-native/button'
 import { Calendar } from 'base-native/calendar'
 import { createLanguage } from 'base-native/language'
+import { Leaderboard } from 'base-native/leaderboard'
 import { Metric } from 'base-native/metric'
+import { PriceTug } from 'base-native/price-tug'
+import { SavingsJar } from 'base-native/savings-jar'
 import { Text, TextInput } from 'base-native/text'
 import { createTheme, joinThemes, type Theme } from 'base-native/theme'
 import {
@@ -20,6 +23,7 @@ const popTheme = createTheme({ motion: { entrance: 'pop' } })
 const stillTheme = createTheme({ motion: { entrance: 'none' } })
 const offTheme = createTheme({ motion: { entrance: 'pop', speed: 'off' } })
 const rollTheme = createTheme({ motion: { numbers: 'roll' } })
+const quietNumbersTheme = createTheme({ motion: { numbers: 'none' } })
 
 const fontFiles = {
   regular: 'Inter_400Regular',
@@ -114,6 +118,36 @@ function rollsEveryNumber() {
 
   expect(plain).not.toContain('aria-hidden')
   expect(rolling).toContain('aria-hidden')
+}
+
+function stopsANumberThatUsuallyMoves() {
+  const jar = <SavingsJar label="Holiday" max={2000} value={1240} />
+  const usual = writeScreen(jar)
+  const quiet = writeScreen(
+    <ThemeProvider theme={quietNumbersTheme}>{jar}</ThemeProvider>,
+  )
+
+  expect(usual).toContain('aria-hidden')
+  expect(quiet).not.toContain('aria-hidden')
+  expect(quiet).toContain('>1,240<')
+}
+
+function writesAmountsInTheLanguage() {
+  const screen = writeScreen(
+    <ThemeProvider language={german} theme={quietNumbersTheme}>
+      <SavingsJar label="Holiday" max={2000} value={1240} />
+      <PriceTug currency="€" step={1} theirPrice={1900} yourPrice={1500} />
+      <Leaderboard
+        label="Week"
+        layout="list"
+        players={[{ id: 'noa', name: 'Noa', points: 9200 }]}
+      />
+    </ThemeProvider>,
+  )
+
+  expect(screen).toContain('1.240')
+  expect(screen).toContain('€1.700')
+  expect(screen).toContain('9.200')
 }
 
 function speaksTheLanguage() {
@@ -241,7 +275,15 @@ describe('settings for the whole app', function describeAppSettings() {
   test('a setting on one control wins', listensToTheControlFirst)
   test('speed off wins over the entrance of a control', turnsMotionOff)
   test('one line moves every number', rollsEveryNumber)
+  test(
+    'a number that usually moves stands still when the app says so',
+    stopsANumberThatUsuallyMoves,
+  )
   test('controls speak the language of the app', speaksTheLanguage)
+  test(
+    'amounts and points are written in the language of the app',
+    writesAmountsInTheLanguage,
+  )
   test(
     'a provider inside another one takes over the rest',
     takesOverFromTheProviderOutside,

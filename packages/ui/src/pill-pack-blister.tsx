@@ -22,7 +22,7 @@ import {
 import type { DoseLook, PillDose } from './pill-pack-rules'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface BlisterProps {
@@ -63,6 +63,7 @@ export function Blister({
   onMount,
 }: BlisterProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
   const [heldName, setHeldName] = useState<string>()
   const holdStart = useRef({ pageX: 0, pageY: 0 })
@@ -173,6 +174,7 @@ export function Blister({
   function takeNow() {
     if (takeable) {
       letGo()
+      vibrate('success')
       onTake(dose.id)
     }
   }

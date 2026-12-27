@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { Button } from 'base-native/button'
+import { EmailCodeScreen } from 'base-native/email-code-screen'
+import { RadioGroup, RadioGroupItem } from 'base-native/radio-group'
 import { Switch } from 'base-native/switch'
 import { TextInput } from 'base-native/text'
 import { type AppTheme, createTheme } from 'base-native/theme'
@@ -7,7 +10,7 @@ import { useTimeScale } from 'base-native/use-reduced-motion'
 import type { Feeling } from 'base-native/vibration'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { expect, fn } from 'storybook/test'
+import { expect, fn, waitFor } from 'storybook/test'
 
 interface FeltAppProps {
   vibrate: (feeling: Feeling) => void
@@ -35,10 +38,26 @@ function FeltApp({ vibrate }: FeltAppProps) {
   )
 }
 
+// The phone skips what comes within 40 ms, also from the story before.
+async function waitForAStillPhone() {
+  await new Promise(function wait(resolve) {
+    setTimeout(resolve, 60)
+  })
+}
+
+function refuseCode() {
+  return { message: 'That code isn’t right.' }
+}
+
+function sendNothing() {
+  return undefined
+}
+
 const meta = {
   title: 'App settings',
   component: FeltApp,
   args: { vibrate: fn() },
+  beforeEach: waitForAStillPhone,
 } satisfies Meta<typeof FeltApp>
 
 export default meta
@@ -59,6 +78,63 @@ export const ASwitchIsFeltOnce: Story = {
     await expect(args.vibrate).toHaveBeenCalledTimes(1)
     await expect(args.vibrate).toHaveBeenCalledWith('tick')
     await expect(liveSwitch).toBeChecked()
+  },
+}
+
+export const AChoiceIsFeltOnce: Story = {
+  render: function showChoices({ vibrate }) {
+    return (
+      <ThemeProvider colorMode="light" vibrate={vibrate}>
+        <RadioGroup defaultValue="card" label="Pay with">
+          <RadioGroupItem value="card">
+            <Text>Card</Text>
+          </RadioGroupItem>
+          <RadioGroupItem value="cash">
+            <Text>Cash</Text>
+          </RadioGroupItem>
+        </RadioGroup>
+      </ThemeProvider>
+    )
+  },
+  async play({ canvas, userEvent, args }) {
+    await userEvent.click(canvas.getByRole('radio', { name: 'Card' }))
+    await expect(args.vibrate).not.toHaveBeenCalled()
+    await userEvent.click(canvas.getByRole('radio', { name: 'Cash' }))
+    await expect(args.vibrate).toHaveBeenCalledExactlyOnceWith('tick')
+  },
+}
+
+export const APlainButtonIsNotFelt: Story = {
+  render: function showButton({ vibrate }) {
+    return (
+      <ThemeProvider colorMode="light" vibrate={vibrate}>
+        <Button label="Pay" />
+      </ThemeProvider>
+    )
+  },
+  async play({ canvas, userEvent, args }) {
+    await userEvent.click(canvas.getByRole('button', { name: 'Pay' }))
+    await expect(args.vibrate).not.toHaveBeenCalled()
+  },
+}
+
+export const AWrongCodeWarns: Story = {
+  render: function showCodeScreen({ vibrate }) {
+    return (
+      <ThemeProvider colorMode="light" vibrate={vibrate}>
+        <EmailCodeScreen
+          email="noa@example.com"
+          onCheck={refuseCode}
+          onResend={sendNothing}
+        />
+      </ThemeProvider>
+    )
+  },
+  async play({ canvas, userEvent, args }) {
+    await userEvent.type(canvas.getByRole('textbox'), '123456')
+    await waitFor(function wasFelt() {
+      return expect(args.vibrate).toHaveBeenCalledExactlyOnceWith('warning')
+    })
   },
 }
 

@@ -20,7 +20,12 @@ import {
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
@@ -62,6 +67,7 @@ export function InboxSwipe({
   onPulledChange,
 }: InboxSwipeProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
 
@@ -197,8 +203,19 @@ export function InboxSwipe({
     touch.current.pulled = pulled
     touch.current.time = nativeEvent.timestamp
     pull.setValue(pulled)
-    setIsReadyToStart(pulled >= START_ACTION_DISTANCE)
-    setIsReadyToEnd(isPulledToTheEnd(pulled, rowWidth))
+
+    const isNowReadyToStart = pulled >= START_ACTION_DISTANCE
+    const isNowReadyToEnd = isPulledToTheEnd(pulled, rowWidth)
+
+    if (
+      (isNowReadyToStart && isReadyToStart == false) ||
+      (isNowReadyToEnd && isReadyToEnd == false)
+    ) {
+      vibrate('tick')
+    }
+
+    setIsReadyToStart(isNowReadyToStart)
+    setIsReadyToEnd(isNowReadyToEnd)
   }
 
   function letGo() {

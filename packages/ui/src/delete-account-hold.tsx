@@ -11,7 +11,12 @@ import {
 import { Announcement } from './announcement'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
@@ -41,6 +46,7 @@ export function DeleteHoldButton({
 }: DeleteHoldButtonProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
   const timeScale = useTimeScale()
 
@@ -90,6 +96,7 @@ export function DeleteHoldButton({
 
   function finishHolding() {
     hasHeldEnough.current = true
+    vibrate('warning')
     progress.setValue(1)
     // When the app refuses, the next try starts from the beginning.
     setMoment('resting')

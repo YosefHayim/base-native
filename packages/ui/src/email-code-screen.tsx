@@ -13,7 +13,7 @@ import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenSendAgain, type ScreenSendAgainWords } from './screen-send-again'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useResendWait } from './use-resend-wait'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 
@@ -81,6 +81,7 @@ export function EmailCodeScreen({
   style,
 }: EmailCodeScreenProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const shownWords = { ...englishWords, ...words }
   const [code, setCode] = useState('')
   const [wrongCount, setWrongCount] = useState(0)
@@ -114,8 +115,10 @@ export function EmailCodeScreen({
       const foundProblem = await onCheck(completeCode)
 
       if (foundProblem == null) {
+        vibrate('success')
         setIsRight(true)
       } else {
+        vibrate('warning')
         setCode('')
         setWrongCount(function addOne(countBefore) {
           return countBefore + 1

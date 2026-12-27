@@ -12,7 +12,12 @@ import Svg, { Path } from 'react-native-svg'
 import { drawSunAndMoon } from './sun-and-moon'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import type { ThemeSpread } from './theme-spreads'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { type ThemeMode, useThemeSpread } from './use-theme-spread'
@@ -46,6 +51,7 @@ export function ThemeToggle({
   style,
 }: ThemeToggleProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const stateLabelId = useId()
   const stateLabels = { light: lightLabel, dark: darkLabel }
 
@@ -56,13 +62,18 @@ export function ThemeToggle({
     duration,
   })
 
+  function handlePress() {
+    vibrate('tick')
+    changeTheme()
+  }
+
   return (
     <>
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
         aria-describedby={stateLabelId}
-        onPress={changeTheme}
+        onPress={handlePress}
         ref={buttonRef}
         style={[looks.hit, style]}
         {...describeStateOnPhone(stateLabels[colorMode])}

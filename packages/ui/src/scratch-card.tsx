@@ -35,7 +35,12 @@ import {
   type ScratchPoint,
 } from './scratch-card-grid'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 export type { ScratchCardVariant } from './scratch-card-foil'
@@ -91,6 +96,7 @@ export function ScratchCard({
   style,
 }: ScratchCardProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const [storedRevealed, setStoredRevealed] = useState(defaultRevealed)
   const contentPlace = useRef<ComponentRef<typeof View>>(null)
   const hasPressedButton = useRef(false)
@@ -110,6 +116,7 @@ export function ScratchCard({
   )
 
   function reveal() {
+    vibrate('success')
     setStoredRevealed(true)
     onReveal?.()
   }

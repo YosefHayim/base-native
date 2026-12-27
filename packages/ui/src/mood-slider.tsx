@@ -18,7 +18,7 @@ import { MoodSliderFace } from './mood-slider-face'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type MoodSliderSize = 'sm' | 'md' | 'lg'
@@ -79,6 +79,7 @@ export function MoodSlider({
   style,
 }: MoodSliderProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
 
   const [heldMood, setHeldMood] = useState(defaultValue)
@@ -110,6 +111,7 @@ export function MoodSlider({
       return
     }
 
+    vibrate('tick')
     setHeldMood(settledMood)
     onValueChange?.(settledMood)
   }

@@ -40,7 +40,12 @@ import {
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 
 export type { DayRange } from './day-ring-time'
 
@@ -139,6 +144,7 @@ export function DayRing({
   style,
 }: DayRingProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const theme = useTheme()
   const [ownValue, setOwnValue] = useState(defaultValue)
   const [heldGrip, setHeldGrip] = useState<DayRingGrip | null>(null)
@@ -206,6 +212,7 @@ export function DayRing({
       return
     }
 
+    vibrate('tick')
     setOwnValue(nextRange)
     onValueChange?.(nextRange)
   }

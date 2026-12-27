@@ -23,7 +23,12 @@ import {
 } from './swipe-reply-pull'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -55,6 +60,7 @@ export function SwipeReply({
   style,
 }: SwipeReplyProps) {
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const theme = useTheme()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -118,6 +124,7 @@ export function SwipeReply({
     settle(tick, Number(isNowReady), isMotionReduced)
 
     if (isNowReady) {
+      vibrate('tick')
       onReady?.()
     }
   }

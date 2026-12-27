@@ -15,7 +15,12 @@ import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { type UnlockMoment, UnlockRing } from './unlock-screen-ring'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 
@@ -107,6 +112,7 @@ export function UnlockScreen({
 }: UnlockScreenProps) {
   const words = { ...englishWords, ...ownWords }
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
 
   const [pin, setPin] = useState('')
   const [isOpen, setIsOpen] = useState(false)
@@ -157,10 +163,12 @@ export function UnlockScreen({
       const foundProblem = await onUnlock(typedPin)
 
       if (foundProblem == null) {
+        vibrate('success')
         setIsOpen(true)
         return undefined
       }
 
+      vibrate('warning')
       setPin('')
       setWrongCount(function addOne(countBefore) {
         return countBefore + 1

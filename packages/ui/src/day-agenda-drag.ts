@@ -18,6 +18,7 @@ import {
   type AgendaTimes,
   isSameTimes,
 } from './day-agenda-places'
+import { useVibration } from './theme-provider'
 
 export interface EventHandle {
   id: string
@@ -83,6 +84,7 @@ export function useAgendaDrag({
   onDrop,
   onPress,
 }: AgendaDragOptions) {
+  const vibrate = useVibration()
   const gridRef = useRef<ComponentRef<typeof View>>(null)
   const hold = useRef<Hold>(null)
   const isMousePress = useRef(false)
@@ -165,6 +167,7 @@ export function useAgendaDrag({
     }
 
     held.isLifted = true
+    vibrate('tick')
     showLifted(held, 0)
   }
 
@@ -231,6 +234,7 @@ export function useAgendaDrag({
       const movedDown = event.nativeEvent.pageY - held.startY
       const { id, grip } = held
 
+      vibrate('tick')
       onDrop({ id, grip, minutes: movedDown / minuteHeight })
       return
     }

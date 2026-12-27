@@ -19,7 +19,12 @@ import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  prepareLooks,
+  useLooks,
+  useTheme,
+  useVibration,
+} from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type ConfirmSliderGesture = 'slide' | 'hold'
@@ -80,6 +85,7 @@ export function ConfirmSlider({
 }: ConfirmSliderProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const timeScale = useTimeScale()
 
@@ -159,6 +165,7 @@ export function ConfirmSlider({
       return
     }
 
+    vibrate('success')
     setStoredConfirmed(true)
     letGo()
     onConfirm()
