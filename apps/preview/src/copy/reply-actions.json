@@ -1,0 +1,146 @@
+{
+  "title": "Reply actions",
+  "description": "Copy, rate, try again or share an answer. Older answers keep their row, only lighter, until somebody reaches for it.",
+  "showcaseQuestion": "How long do I let it rest?",
+  "showcaseAnswers": [
+    "**Five minutes** for a steak of 2 cm, ten for a thick one. Rest it on a rack, not on a plate, or the crust turns soft.",
+    "Half as long as it was in the pan, and **never under five minutes**. Cover it loosely. It climbs another 3° while it waits."
+  ],
+  "olderQuestion": "Which pan for a steak?",
+  "olderAnswer": "Cast iron, dry, until a drop of water *dances*.",
+  "partsTitle": "Which buttons",
+  "partsNote": "A button is there when you handle it.",
+  "allName": "Everything",
+  "allApi": "onVoteChange onRetry onShare",
+  "fewName": "Only copy and try again",
+  "fewApi": "onRetry={askAgain}",
+  "stateTitle": "State",
+  "stateNote": "A rated answer keeps its thumb in full ink.",
+  "goodName": "Rated good",
+  "goodApi": "defaultVote=\"good\"",
+  "quietName": "Quiet",
+  "quietApi": "quiet",
+  "answerRest": "Let it rest for five minutes on a rack.",
+  "answerOven": "Set the oven to 120° and use the lower shelf.",
+  "sampleAnswer": "Five minutes, on a rack.",
+  "installCommand": "npx base-native add reply-actions",
+  "manualImport": "import { ReplyActions } from 'base-native/reply-actions'",
+  "codeSample": "import { ReplyActions, type ReplyVote } from 'base-native/reply-actions'\nimport { Text } from 'react-native'\n\ninterface AnswerProps {\n  text: string\n  onAskAgain: () => void\n  onVoteChange: (vote: ReplyVote | null) => void\n  onReasonPress: (reason: string) => void\n}\n\nexport function Answer({\n  text,\n  onAskAgain,\n  onVoteChange,\n  onReasonPress,\n}: AnswerProps) {\n  return (\n    <ReplyActions\n      text={text}\n      onRetry={onAskAgain}\n      onReasonPress={onReasonPress}\n      onVoteChange={onVoteChange}\n    >\n      <Text>{text}</Text>\n    </ReplyActions>\n  )\n}",
+  "api": [
+    {
+      "name": "text",
+      "kind": "string",
+      "notes": "What the copy button copies. Required."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The answer itself. With it, pointing anywhere at the answer wakes a quiet row."
+    },
+    {
+      "name": "quiet",
+      "kind": "boolean",
+      "notes": "Lighter until it is needed: for every answer but the newest. Off by default."
+    },
+    {
+      "name": "onCopy",
+      "kind": "(text: string) => void | Promise<void>",
+      "notes": "Copies on a phone, for example with expo-clipboard. The web needs nothing."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => void",
+      "notes": "Runs when the person wants another answer. Without it there is no such button."
+    },
+    {
+      "name": "onShare",
+      "kind": "() => void",
+      "notes": "Runs when the person wants to share. Without it there is no such button."
+    },
+    {
+      "name": "vote",
+      "kind": "good | bad | null",
+      "notes": "The rating, when your app holds it."
+    },
+    {
+      "name": "defaultVote",
+      "kind": "good | bad | null",
+      "notes": "The rating at the start, when the control holds it. Default null."
+    },
+    {
+      "name": "onVoteChange",
+      "kind": "(vote: ReplyVote | null) => void",
+      "notes": "Runs when a thumb is pressed. The same thumb again gives null. Without it there are no thumbs."
+    },
+    {
+      "name": "reasons",
+      "kind": "string[]",
+      "notes": "What to choose from after a bad rating. Four reasons by default. An empty list asks nothing."
+    },
+    {
+      "name": "onReasonPress",
+      "kind": "(reason: string) => void",
+      "notes": "Runs once with the chosen reason."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the row. Default About this answer."
+    },
+    {
+      "name": "copyLabel",
+      "kind": "string",
+      "notes": "Default Copy."
+    },
+    {
+      "name": "copiedLabel",
+      "kind": "string",
+      "notes": "Default Copied."
+    },
+    {
+      "name": "retryLabel",
+      "kind": "string",
+      "notes": "Default Try again."
+    },
+    {
+      "name": "shareLabel",
+      "kind": "string",
+      "notes": "Default Share."
+    },
+    {
+      "name": "goodLabel",
+      "kind": "string",
+      "notes": "Default Good answer."
+    },
+    {
+      "name": "badLabel",
+      "kind": "string",
+      "notes": "Default Bad answer."
+    },
+    {
+      "name": "reasonsLabel",
+      "kind": "string",
+      "notes": "The question above the reasons. Default What was wrong with it?"
+    },
+    {
+      "name": "thanksLabel",
+      "kind": "string",
+      "notes": "Shown for a moment after a reason. Default Thank you. That helps."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the button that closes the reasons. Default Close."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

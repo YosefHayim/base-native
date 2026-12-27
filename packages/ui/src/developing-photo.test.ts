@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 
 import {
   followShake,
+  GLOSS_PACE,
+  GLOSS_REACH,
   limitShare,
   MOST_GIVE_WAY,
   readDevelopingMilliseconds,
@@ -105,6 +107,15 @@ describe('what counts as a shake', function describeShakes() {
     expect(readGiveWay(2000)).toBeLessThan(MOST_GIVE_WAY)
     expect(readGiveWay(-2000)).toBeGreaterThan(-MOST_GIVE_WAY)
     expect(readGiveWay(20)).toBeGreaterThan(10)
+  })
+
+  it('never shows the edge of the light', function coversPicture() {
+    const furthestLeft = readGiveWay(5000) * GLOSS_PACE
+    const furthestRight = readGiveWay(-5000) * GLOSS_PACE
+
+    expect(furthestLeft).toBeLessThan(-70)
+    expect(GLOSS_REACH + furthestLeft).toBeGreaterThanOrEqual(0)
+    expect(furthestRight - GLOSS_REACH).toBeLessThanOrEqual(0)
   })
 })
 

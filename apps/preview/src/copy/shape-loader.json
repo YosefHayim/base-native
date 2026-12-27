@@ -1,0 +1,73 @@
+{
+  "title": "Shape loader",
+  "description": "One shape that softly turns into the next while people wait, and into a check when it is done.",
+  "showcaseTitle": "Lisbon, 14 to 16 May 2027",
+  "showcaseSteps": [
+    "Looking at the weather",
+    "Finding tables for two",
+    "Putting the days in order"
+  ],
+  "showcaseReady": "Your weekend is ready",
+  "showcaseReadyLine": "3 days, 9 places, 2 dinners",
+  "showcaseAgain": "Plan it again",
+  "sizeTitle": "Size",
+  "sizeNote": "size is sm, md or lg. Every shape covers the same area, so none looks bigger.",
+  "smallName": "Small, with a word",
+  "smallApi": "size=\"sm\"\nlabel=\"Saving\"",
+  "smallLabel": "Saving",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "choiceTitle": "Shapes and end",
+  "choiceNote": "shapes picks the shapes and their order. done turns the last one into a circle and draws a check.",
+  "shapesName": "Two shapes",
+  "shapesApi": "shapes={['circle', 'sun']}",
+  "doneName": "Done",
+  "doneApi": "done",
+  "finish": "Finish",
+  "restart": "Start again",
+  "installCommand": "npx base-native add shape-loader",
+  "manualImport": "import { ShapeLoader } from 'base-native/shape-loader'",
+  "codeSample": "import { ShapeLoader } from 'base-native/shape-loader'\n\nexport function SavingSign() {\n  return <ShapeLoader label=\"Saving\" size=\"sm\" />\n}",
+  "api": [
+    {
+      "name": "done",
+      "kind": "boolean",
+      "notes": "Turns into a circle with a check. Off by default."
+    },
+    {
+      "name": "shapes",
+      "kind": "('circle' | 'flower' | 'pill' | 'square' | 'sun' | 'triangle')[]",
+      "notes": "Which shapes, in which order. Default all six."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "24, 44 or 80 high. Default md."
+    },
+    {
+      "name": "label",
+      "kind": "string | null",
+      "notes": "A word beside it. Without one, a screen reader says Loading."
+    },
+    {
+      "name": "doneLabel",
+      "kind": "string",
+      "notes": "The word when it is done. Default Done."
+    },
+    {
+      "name": "color",
+      "kind": "string",
+      "notes": "The color of the shape. Default the theme's primary color."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

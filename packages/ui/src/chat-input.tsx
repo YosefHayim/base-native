@@ -459,6 +459,15 @@ function describeLooks(theme: Theme) {
       borderRadius: theme.radiusExtraLarge,
       borderCurve: 'continuous',
       backgroundColor: theme.background,
+      // An unseen ring. When iOS gets its first shadow on focus, it moves the
+      // field to another container, and the keyboard closes again.
+      boxShadow: [
+        {
+          offsetX: 0,
+          offsetY: 0,
+          color: theme.transparent,
+        },
+      ],
     },
     focused: {
       borderColor: theme.ring,

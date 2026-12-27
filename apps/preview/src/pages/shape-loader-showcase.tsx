@@ -1,0 +1,94 @@
+import { Button } from 'base-native/button'
+import { ShapeLoader } from 'base-native/shape-loader'
+import { theme } from 'base-native/theme'
+import { useEffect, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/shape-loader.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+const STEP_MILLISECONDS = 2300
+
+export function ShapeLoaderShowcase() {
+  const [stepIndex, setStepIndex] = useState(0)
+  const steps = copy.showcaseSteps
+  const shownStep = steps[stepIndex]
+  const isReady = shownStep == null
+
+  useEffect(
+    function goToNextStep() {
+      if (isReady) {
+        return
+      }
+
+      const timer = setTimeout(function finishStep() {
+        setStepIndex(stepIndex + 1)
+      }, STEP_MILLISECONDS)
+
+      return function stopWaiting() {
+        clearTimeout(timer)
+      }
+    },
+    [isReady, stepIndex],
+  )
+
+  function startAgain() {
+    setStepIndex(0)
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.waiting}>
+        <ShapeLoader done={isReady} entrance="none" size="lg" />
+
+        <View style={looks.words}>
+          <Text accessibilityLiveRegion="polite" style={looks.title}>
+            {shownStep ?? copy.showcaseReady}
+          </Text>
+          <Text style={looks.line}>{pickLine(isReady)}</Text>
+        </View>
+      </View>
+
+      <Button
+        disabled={isReady == false}
+        entrance="none"
+        label={copy.showcaseAgain}
+        onPress={startAgain}
+        variant="outline"
+      />
+    </ShowcaseSheet>
+  )
+}
+
+function pickLine(isReady: boolean): string {
+  if (isReady) {
+    return copy.showcaseReadyLine
+  }
+
+  return copy.showcaseTitle
+}
+
+const looks = StyleSheet.create({
+  waiting: {
+    alignItems: 'center',
+    gap: 28,
+    paddingTop: 28,
+    paddingBottom: 8,
+  },
+  words: {
+    alignItems: 'center',
+    gap: 6,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 18,
+    fontWeight: '600',
+    letterSpacing: -0.3,
+    textAlign: 'center',
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 14,
+    textAlign: 'center',
+  },
+})

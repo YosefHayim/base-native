@@ -1,0 +1,127 @@
+{
+  "title": "Plan comparison",
+  "description": "Plans side by side. On a phone the names stay and the plans are swiped, and one press hides every row that is the same.",
+  "showcaseTitle": "Choose your plan",
+  "showcaseLine": "Fieldnote, billed each month",
+  "showcaseLabel": "Fieldnote plans",
+  "showcaseContinue": "Continue with",
+  "startPlan": "Team",
+  "plans": [
+    { "name": "Solo", "price": "€0", "note": "forever" },
+    { "name": "Team", "price": "€9", "note": "a person" },
+    { "name": "Studio", "price": "€19", "note": "a person" }
+  ],
+  "features": [
+    { "name": "Notebooks", "values": ["3", "50", "Unlimited"] },
+    { "name": "Works offline", "values": [true, true, true] },
+    { "name": "Storage", "values": ["1 GB", "100 GB", "1 TB"] },
+    { "name": "Shared pages", "values": [false, true, true] },
+    { "name": "Export to PDF", "values": [true, true, true] },
+    { "name": "Page history", "values": ["7 days", "90 days", "Forever"] },
+    { "name": "Own web address", "values": [false, false, true] }
+  ],
+  "sampleLabel": "Plans",
+  "samplePlans": [
+    { "name": "Solo", "price": "€0" },
+    { "name": "Team", "price": "€9" }
+  ],
+  "sampleFeatures": [
+    { "name": "Files", "values": ["1 GB", "100 GB"] },
+    { "name": "Sharing", "values": [false, true] }
+  ],
+  "sizeTitle": "How many plans",
+  "sizeNote": "Plans share the room while they fit. When they don't, people swipe, and it rests on whole plans.",
+  "wideName": "Four plans",
+  "wideApi": "plans={plans}",
+  "wideLabel": "Climbing hall passes",
+  "wideStart": "Month",
+  "widePlans": [
+    { "name": "Day", "price": "€14" },
+    { "name": "Ten visits", "price": "€110" },
+    { "name": "Month", "price": "€59" },
+    { "name": "Year", "price": "€540" }
+  ],
+  "wideFeatures": [
+    { "name": "Bouldering", "values": [true, true, true, true] },
+    { "name": "Rope wall", "values": [true, true, true, true] },
+    { "name": "Shoes to borrow", "values": ["€4", "€4", true, true] },
+    { "name": "Morning classes", "values": [false, false, "2 a month", true] },
+    { "name": "Bring a friend", "values": [false, true, false, "Monthly"] }
+  ],
+  "differentName": "Only differences from the start",
+  "differentApi": "defaultDifferencesOnly",
+  "twoName": "Two plans",
+  "twoApi": "differencesLabel=\"What changes\"",
+  "twoLabel": "Phone contract",
+  "twoDifferences": "What changes",
+  "twoPlans": [
+    { "name": "Yours now", "price": "€22" },
+    { "name": "New", "price": "€18" }
+  ],
+  "twoFeatures": [
+    { "name": "Data", "values": ["20 GB", "45 GB"] },
+    { "name": "Calls and texts", "values": [true, true] },
+    { "name": "Abroad", "values": ["EU", "EU and UK"] },
+    { "name": "Ends any month", "values": [true, false] }
+  ],
+  "installCommand": "npx base-native add plan-comparison",
+  "manualImport": "import { PlanComparison } from 'base-native/plan-comparison'",
+  "codeSample": "import { PlanComparison } from 'base-native/plan-comparison'\nimport { useState } from 'react'\n\nconst plans = [\n  { name: 'Solo', price: '€0', note: 'forever' },\n  { name: 'Team', price: '€9', note: 'a person' },\n  { name: 'Studio', price: '€19', note: 'a person' },\n]\n\nconst features = [\n  { name: 'Storage', values: ['1 GB', '100 GB', '1 TB'] },\n  { name: 'Works offline', values: [true, true, true] },\n  { name: 'Shared pages', values: [false, true, true] },\n]\n\nexport function Plans() {\n  const [planName, setPlanName] = useState('Team')\n\n  return (\n    <PlanComparison\n      features={features}\n      label=\"Plans\"\n      onValueChange={setPlanName}\n      plans={plans}\n      value={planName}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the table. Required."
+    },
+    {
+      "name": "plans",
+      "kind": "readonly ComparedPlan[]",
+      "notes": "A name, a price as text and a short note for each plan. Required."
+    },
+    {
+      "name": "features",
+      "kind": "readonly PlanFeature[]",
+      "notes": "A name and one value for each plan. True and false show a mark, words are shown. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "notes": "Name of the chosen plan, when your app decides."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string",
+      "notes": "Name of the plan that is chosen at the start. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(planName: string) => void",
+      "notes": "Runs with the name of the plan somebody chooses."
+    },
+    {
+      "name": "defaultDifferencesOnly",
+      "kind": "boolean",
+      "notes": "Whether rows that are the same start hidden. Off by default."
+    },
+    {
+      "name": "differencesLabel",
+      "kind": "string",
+      "notes": "Words on the button that hides them. It is only there when some rows are the same. Default Only differences."
+    },
+    {
+      "name": "includedLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for a check. Default Included."
+    },
+    {
+      "name": "missingLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for a dash. Default Not included."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

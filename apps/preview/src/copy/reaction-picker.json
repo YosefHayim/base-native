@@ -1,0 +1,122 @@
+{
+  "title": "Reaction picker",
+  "description": "Hold a message and slide to a reaction without letting go. It flies to its place and is counted there.",
+  "showcaseTitle": "Saturday football",
+  "showcaseHint": "Hold a message, or right-click it",
+  "showcaseLines": [
+    {
+      "id": "pitch",
+      "name": "Daan",
+      "text": "We have the pitch from ten to twelve",
+      "counts": [{ "emoji": "👍", "count": 4 }, { "emoji": "🙏", "count": 1 }]
+    },
+    {
+      "id": "ball",
+      "name": "You",
+      "text": "I bring the ball and the oranges",
+      "counts": [{ "emoji": "❤️", "count": 2 }]
+    },
+    {
+      "id": "goal",
+      "name": "Mila",
+      "text": "Then I stand in goal again, no complaints",
+      "counts": []
+    }
+  ],
+  "you": "You",
+  "sidesTitle": "Both sides of the chat",
+  "sidesNote": "align puts the row and the counts at the side where the message stands.",
+  "startName": "Somebody else’s message",
+  "startApi": "align=\"start\"",
+  "startText": "The bridge is open again",
+  "endName": "Your own message",
+  "endApi": "align=\"end\"",
+  "endText": "Then I can be there at nine",
+  "ownTitle": "Your own reactions",
+  "ownNote": "reactions takes any set. The plus at the end opens all emoji.",
+  "ownName": "For a work chat",
+  "ownApi": "reactions={reactions}",
+  "ownText": "The drawings are ready to look at",
+  "ownReactions": [
+    { "emoji": "👀", "label": "Looking" },
+    { "emoji": "✅", "label": "Done" },
+    { "emoji": "🚀", "label": "Ship it" },
+    { "emoji": "🐛", "label": "Found a bug" }
+  ],
+  "startCounts": [
+    { "emoji": "👍", "count": 3, "mine": true },
+    { "emoji": "😮", "count": 1 }
+  ],
+  "endCounts": [{ "emoji": "❤️", "count": 1 }],
+  "ownCounts": [{ "emoji": "👀", "count": 2 }],
+  "installCommand": "npx base-native add reaction-picker",
+  "manualImport": "import { ReactionPicker } from 'base-native/reaction-picker'",
+  "codeSample": "import { Bubble, BubbleContent } from 'base-native/bubble'\nimport {\n  ReactionPicker,\n  type ReactionCount,\n} from 'base-native/reaction-picker'\nimport { useState } from 'react'\n\nconst firstCounts: ReactionCount[] = [{ emoji: '👍', count: 4 }]\n\nexport function PitchMessage() {\n  const [counts, setCounts] = useState(firstCounts)\n\n  return (\n    <ReactionPicker\n      label=\"Daan: We have the pitch\"\n      onValueChange={setCounts}\n      value={counts}\n    >\n      <Bubble entrance=\"none\" variant=\"muted\">\n        <BubbleContent>We have the pitch</BubbleContent>\n      </Bubble>\n    </ReactionPicker>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The message, such as a Bubble. Give it entrance none, so it stands still when it is lifted. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the message. Required."
+    },
+    {
+      "name": "align",
+      "kind": "start | end",
+      "notes": "The side the message stands on. Default start."
+    },
+    {
+      "name": "value",
+      "kind": "ReactionCount[]",
+      "notes": "The reactions given so far, when your app holds them. mine marks the one of this person."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "ReactionCount[]",
+      "notes": "The reactions at the start, when the control holds them. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(counts: ReactionCount[], emoji: string) => void",
+      "notes": "Runs with the new counts and the pressed emoji. The same one again takes it back."
+    },
+    {
+      "name": "reactions",
+      "kind": "ReactionChoice[]",
+      "notes": "The ones in the row, each with a name. By default six usual ones."
+    },
+    {
+      "name": "onHighlight",
+      "kind": "(emoji: string) => void",
+      "notes": "Runs when the finger reaches another one. The place for a small tick in the hand, with selectionAsync from expo-haptics."
+    },
+    {
+      "name": "reactLabel",
+      "kind": "string",
+      "notes": "What the button for mouse and keyboard says to a screen reader. Default React."
+    },
+    {
+      "name": "moreLabel",
+      "kind": "string",
+      "notes": "The name of the plus that opens all emoji. Default More reactions."
+    },
+    {
+      "name": "mineLabel",
+      "kind": "string",
+      "notes": "Said behind the count this person is part of. Default yours."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether nobody can react. The counts stay. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "title": "Audio player",
+  "description": "A waveform to look through with a finger. Pull the finger away and the wave opens up, so an hour of talk can be searched by the second.",
+  "sampleLabel": "Place in the episode",
+  "showcaseTitle": "The last keeper of Skerry Point",
+  "showcaseSeries": "Lighthouse Hours, episode 14",
+  "showcaseCover": "Cover of Lighthouse Hours",
+  "showcaseChapters": [
+    { "id": "letter", "title": "A letter from the coast guard", "start": 0 },
+    { "id": "stairs", "title": "212 stairs, twice a night", "start": 412 },
+    { "id": "storm", "title": "The winter storm of 1987", "start": 1105 },
+    { "id": "lamp", "title": "Who lights the lamp now", "start": 1920 }
+  ],
+  "exampleTitle": "Examples",
+  "exampleNote": "The same player for a talk, a song and a short clip.",
+  "songName": "A song",
+  "songApi": "skipSeconds={0}\nspeeds={[1]}\nonPrevious={playPrevious}\nonNext={playNext}",
+  "talkName": "A talk with chapters",
+  "talkApi": "chapters={chapters}\ndefaultPosition={1480}",
+  "clipName": "A short clip",
+  "clipApi": "speeds={[1, 2]}\nskipSeconds={5}",
+  "hebrewName": "Right to left",
+  "hebrewApi": "<DirectionProvider direction=\"rtl\">",
+  "hebrewChapters": [
+    { "id": "letter", "title": "מכתב ממשמר החופים", "start": 0 },
+    { "id": "stairs", "title": "212 מדרגות, פעמיים בלילה", "start": 412 },
+    { "id": "storm", "title": "הסערה של חורף 1987", "start": 1105 }
+  ],
+  "hebrewHint": "להתרחק לדיוק",
+  "hebrewFiner": "עדין יותר",
+  "hebrewPlace": "מיקום בהקלטה",
+  "offName": "Not ready yet",
+  "offApi": "disabled",
+  "playgroundLevels": [
+    0.1, 0.4, 0.7, 0.5, 0.8, 0.3, 0.1, 0.5, 0.9, 0.6, 0.4, 0.7, 0.2, 0.1, 0.6,
+    1, 0.7, 0.8, 0.4, 0.2, 0.5, 0.8, 0.6, 0.3, 0.1, 0.4, 0.7, 0.9, 0.5, 0.2
+  ],
+  "playgroundChapters": [
+    { "id": "letter", "title": "A letter from the coast guard", "start": 0 },
+    { "id": "stairs", "title": "212 stairs, twice a night", "start": 180 },
+    { "id": "storm", "title": "The winter storm", "start": 420 }
+  ],
+  "installCommand": "npx base-native add audio-player",
+  "manualImport": "import { AudioPlayer } from 'base-native/audio-player'",
+  "codeSample": "import { AudioPlayer } from 'base-native/audio-player'\nimport { useState } from 'react'\n\n// The kit draws, your app makes the sound. With expo-audio:\n//   const sound = useAudioPlayer(require('./episode.mp3'))\n//   const status = useAudioPlayerStatus(sound)\n// Pass status.currentTime, status.duration and status.playing, and call\n// sound.play(), sound.pause(), sound.seekTo() and sound.setPlaybackRate().\n\nconst levels = [0.1, 0.4, 0.8, 0.5, 0.9, 0.3, 0.6, 0.2]\n\nexport function Episode() {\n  const [playing, setPlaying] = useState(false)\n\n  return (\n    <AudioPlayer\n      chapters={[\n        { id: 'letter', title: 'A letter', start: 0 },\n        { id: 'storm', title: 'The storm', start: 420 },\n      ]}\n      levels={levels}\n      onPlayingChange={setPlaying}\n      playing={playing}\n      seconds={960}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "levels",
+      "kind": "number[]",
+      "notes": "Loudness from 0 to 1 for the whole sound, any number of them. More levels show more detail when the wave opens up. Required."
+    },
+    {
+      "name": "seconds",
+      "kind": "number",
+      "notes": "How long the sound is. Required."
+    },
+    {
+      "name": "position",
+      "kind": "number",
+      "notes": "Where your sound has got to, in seconds. Between two reports the player moves on by itself. Without it the player keeps its own time."
+    },
+    {
+      "name": "defaultPosition",
+      "kind": "number",
+      "notes": "Where the player begins when it keeps its own time. Default 0."
+    },
+    {
+      "name": "onSeek",
+      "kind": "(seconds: number) => void",
+      "notes": "Runs once when a finger lets go, and on every skip or chapter."
+    },
+    {
+      "name": "playing",
+      "kind": "boolean",
+      "notes": "Whether the sound plays, when your app decides."
+    },
+    {
+      "name": "onPlayingChange",
+      "kind": "(playing: boolean) => void",
+      "notes": "Runs on play and pause. Start or stop your sound here."
+    },
+    {
+      "name": "speed",
+      "kind": "number",
+      "notes": "The speed now, when your app decides. The time left counts it in. Starts at 1."
+    },
+    {
+      "name": "onSpeedChange",
+      "kind": "(speed: number) => void",
+      "notes": "Runs with the next speed on a press."
+    },
+    {
+      "name": "speeds",
+      "kind": "number[]",
+      "notes": "The speeds to press through, slowest first. One speed hides the button. Default 1, 1.25, 1.5 and 2."
+    },
+    {
+      "name": "skipSeconds",
+      "kind": "number",
+      "notes": "How far the two round arrows go. 0 hides them. Default 15."
+    },
+    {
+      "name": "chapters",
+      "kind": "AudioChapter[]",
+      "notes": "Parts with id, title and start in seconds. They get a dot under the wave and a list. None by default."
+    },
+    {
+      "name": "onPrevious",
+      "kind": "() => void",
+      "notes": "Adds a button for the sound before this one."
+    },
+    {
+      "name": "onNext",
+      "kind": "() => void",
+      "notes": "Adds a button for the sound after this one."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Turns everything off, such as while the sound loads. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "playLabel",
+      "kind": "string",
+      "notes": "Name of the play button. Default Play."
+    },
+    { "name": "pauseLabel", "kind": "string", "notes": "Default Pause." },
+    {
+      "name": "positionLabel",
+      "kind": "string",
+      "notes": "Name of the wave for a screen reader. Default Place in the recording."
+    },
+    {
+      "name": "skipBackLabel",
+      "kind": "string",
+      "notes": "Said before the number of seconds. Default Back."
+    },
+    {
+      "name": "skipForwardLabel",
+      "kind": "string",
+      "notes": "Said before the number of seconds. Default Forward."
+    },
+    { "name": "previousLabel", "kind": "string", "notes": "Default Previous." },
+    { "name": "nextLabel", "kind": "string", "notes": "Default Next." },
+    {
+      "name": "speedLabel",
+      "kind": "string",
+      "notes": "Said before the speed. Default Speed."
+    },
+    {
+      "name": "chaptersLabel",
+      "kind": "string",
+      "notes": "Name of the button for the list. Default Chapters."
+    },
+    {
+      "name": "scrubHint",
+      "kind": "string",
+      "notes": "Shown while a finger moves along the wave. Default Pull away to refine."
+    },
+    {
+      "name": "finerLabel",
+      "kind": "string",
+      "notes": "Stands after the number when the wave is open, as in 4.0× finer. Default finer."
+    }
+  ]
+}
