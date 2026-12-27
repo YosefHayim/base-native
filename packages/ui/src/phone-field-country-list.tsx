@@ -15,6 +15,7 @@ import { CheckMark } from './check-mark'
 import { type Direction, useDirection } from './direction'
 import { Flag, listFlagCodes } from './flag'
 import { SearchMark } from './marks'
+import { useModalRoom } from './modal-room'
 import type { PhoneCountry } from './phone-field-countries'
 import { searchPhoneCountries } from './phone-field-rules'
 import type { Theme } from './theme'
@@ -72,12 +73,22 @@ export function PhoneCountryList({
   const direction = useDirection()
   const isMotionReduced = useReducedMotion()
   const screen = useWindowDimensions()
+  const room = useModalRoom()
   const listRef = useRef<FlatList<PhoneCountry>>(null)
 
   const [search, setSearch] = useState('')
   const [highlightedPlace, setHighlightedPlace] = useState(0)
 
   const isPhone = screen.width < PHONE_SCREEN_WIDTH
+  // Only a phone gets the dark cover. On a wide screen the card stands beside
+  // its field, which is measured from below the status bar.
+  const coversBars = isPhone && room.coversBars
+  let roomTop = 0
+
+  if (coversBars) {
+    roomTop = room.top
+  }
+
   const foundCountries = searchPhoneCountries(countries, search)
   const highlightedCountry = foundCountries[highlightedPlace]
   const chosenPlace = countries.indexOf(chosenCountry)
@@ -140,6 +151,8 @@ export function PhoneCountryList({
   return (
     <Modal
       animationType={pickAnimation(isMotionReduced)}
+      navigationBarTranslucent={coversBars}
+      statusBarTranslucent={coversBars}
       transparent
       visible
       onRequestClose={onClose}
@@ -153,7 +166,11 @@ export function PhoneCountryList({
 
       <View
         dir={direction}
-        style={[looks.card, placeCard(fieldFrame, screen, direction)]}
+        style={[
+          looks.card,
+          placeCard(fieldFrame, screen, direction),
+          { marginTop: roomTop },
+        ]}
       >
         <View style={looks.searchRow}>
           <SearchMark color={theme.mutedForeground} />
