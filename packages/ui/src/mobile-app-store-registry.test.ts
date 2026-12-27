@@ -1,59 +1,27 @@
 import { describe, expect, test } from 'vitest'
 
+import { readBrandIconDefinition } from './brand-icon-registry'
 import {
   type MobileAppStore,
-  readStoreGlyphDefinition,
+  readStoreBrand,
 } from './mobile-app-store-registry'
 
-const STORES: readonly MobileAppStore[] = [
-  'google-play',
-  'apple-app-store',
-  'samsung-galaxy-store',
-  'huawei-appgallery',
-]
+function readLogoTitle(store: MobileAppStore): string {
+  const brand = readStoreBrand(store)
 
-function givesEveryStoreANonEmptyGlyph() {
-  for (const store of STORES) {
-    const definition = readStoreGlyphDefinition(store)
-
-    expect(definition.shapes.length).toBeGreaterThan(0)
-    expect(definition.source.length).toBeGreaterThan(0)
-  }
+  return readBrandIconDefinition(brand).title
 }
 
-function sharesOneGlyphCanvas() {
-  const viewBoxes = STORES.map(function readViewBox(store) {
-    return readStoreGlyphDefinition(store).viewBox
-  })
-
-  expect(new Set(viewBoxes).size).toBe(1)
+function wearsTheLogoOfItsOwnStore() {
+  expect(readLogoTitle('google-play')).toBe('Google Play')
+  expect(readLogoTitle('apple-app-store')).toBe('Apple')
+  expect(readLogoTitle('samsung-galaxy-store')).toBe('Galaxy Store')
+  expect(readLogoTitle('huawei-appgallery')).toBe('AppGallery')
 }
 
-function pointsToOfficialArtworkGuidanceWhereRequired() {
-  expect(readStoreGlyphDefinition('google-play').source).toContain(
-    'play.google.com',
-  )
-  expect(readStoreGlyphDefinition('apple-app-store').source).toContain(
-    'developer.apple.com',
-  )
-}
-
-function throwsWhenTheStoreIsUnknown() {
-  const unknown = 'not-a-store' as MobileAppStore
-
-  expect(function readUnknownStore() {
-    readStoreGlyphDefinition(unknown)
-  }).toThrow('store glyph name is unknown')
-}
-
-function describeReadStoreGlyphDefinition() {
-  test('gives every store a non-empty glyph', givesEveryStoreANonEmptyGlyph)
-  test('shares one glyph canvas', sharesOneGlyphCanvas)
+describe('app store logos', function describeAppStoreLogos() {
   test(
-    'points to official artwork guidance where required',
-    pointsToOfficialArtworkGuidanceWhereRequired,
+    'every button wears the logo of its own store',
+    wearsTheLogoOfItsOwnStore,
   )
-  test('throws when the store is unknown', throwsWhenTheStoreIsUnknown)
-}
-
-describe('readStoreGlyphDefinition', describeReadStoreGlyphDefinition)
+})

@@ -11,6 +11,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { listZeros, mixAmounts, useGlide } from './use-glide'
 
 export type ActivityGaugeSize = 'xs' | 'sm' | 'md' | 'lg'
 
@@ -158,12 +159,19 @@ export function ActivityGauge({
 
   const gaugeLabel = readGaugeLabel({ rings, subtitle: description, title })
 
+  const portions = rings.map(readRingPortion)
+  const shownPortions = useGlide({
+    start: listZeros(portions),
+    target: portions,
+    mix: mixAmounts,
+  })
+
   function drawRing(
     ring: ActivityGaugeRing,
     ringIndex: number,
   ): ActivityGaugeRingDrawn {
     const radius = readRingRadius({ ringIndex, side, stroke })
-    const portion = readRingPortion(ring)
+    const portion = shownPortions[ringIndex] ?? 0
     const strength = readRingStrength(ringIndex)
 
     return {

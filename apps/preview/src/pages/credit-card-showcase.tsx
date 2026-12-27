@@ -1,5 +1,6 @@
 import { Button } from 'base-native/button'
 import { CreditCard } from 'base-native/credit-card'
+import { CrossFade } from 'base-native/cross-fade'
 import { Switch } from 'base-native/switch'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -72,14 +73,16 @@ export function CreditCardShowcase() {
         onLayout={measureCard}
         style={[looks.card, isFrozen && looks.frozenCard]}
       >
-        <CreditCard
-          company={chosenCard.company}
-          entrance="none"
-          expiry={chosenCard.expiry}
-          holder={copy.holder}
-          lastDigits={chosenCard.lastDigits}
-          width={cardWidth}
-        />
+        <CrossFade name={chosenCard.company}>
+          <CreditCard
+            company={chosenCard.company}
+            entrance="none"
+            expiry={chosenCard.expiry}
+            holder={copy.holder}
+            lastDigits={chosenCard.lastDigits}
+            width={cardWidth}
+          />
+        </CrossFade>
       </View>
 
       <View style={looks.setting}>

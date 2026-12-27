@@ -1,6 +1,6 @@
 import { ApprovalCard, type ApprovalValue } from 'base-native/approval-card'
 import { Button } from 'base-native/button'
-import { Entrance } from 'base-native/entrance'
+import { CrossFade } from 'base-native/cross-fade'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -69,44 +69,56 @@ export function ApprovalCardShowcase() {
       />
 
       <View style={looks.footer}>
-        {answer == 'waiting' && (
-          <Text style={looks.hint}>{copy.showcaseHint}</Text>
-        )}
+        <CrossFade name={String(answer == 'waiting')}>
+          <View style={looks.answerRoom}>
+            {answer == 'waiting' && (
+              <Text style={looks.hint}>{copy.showcaseHint}</Text>
+            )}
 
-        {answer != 'waiting' && (
-          <Button
-            entrance="none"
-            label={copy.showcaseAgain}
-            onPress={askAgain}
-            size="sm"
-            variant="ghost"
-          />
-        )}
+            {answer != 'waiting' && (
+              <Button
+                entrance="none"
+                label={copy.showcaseAgain}
+                onPress={askAgain}
+                size="sm"
+                variant="ghost"
+              />
+            )}
+          </View>
+        </CrossFade>
       </View>
     </ShowcaseSheet>
   )
 }
 
 function CalendarDay({ dayName, events }: CalendarDayProps) {
+  const eventTimes = events.map(function readTime(event) {
+    return event.time
+  })
+
   return (
     <View style={looks.day}>
       <Text style={looks.dayName}>{dayName}</Text>
 
-      {events.map(function showEvent(event) {
-        const isDentist = event.name == copy.showcaseOldVisit.name
+      <CrossFade name={eventTimes.join(', ')}>
+        <View style={looks.events}>
+          {events.map(function showEvent(event) {
+            const isDentist = event.name == copy.showcaseOldVisit.name
 
-        return (
-          <Entrance
-            key={event.time}
-            style={[looks.event, isDentist && looks.dentist]}
-          >
-            <Text style={looks.eventTime}>{event.time}</Text>
-            <Text numberOfLines={1} style={looks.eventName}>
-              {event.name}
-            </Text>
-          </Entrance>
-        )
-      })}
+            return (
+              <View
+                key={event.time}
+                style={[looks.event, isDentist && looks.dentist]}
+              >
+                <Text style={looks.eventTime}>{event.time}</Text>
+                <Text numberOfLines={1} style={looks.eventName}>
+                  {event.name}
+                </Text>
+              </View>
+            )
+          })}
+        </View>
+      </CrossFade>
     </View>
   )
 }
@@ -140,6 +152,9 @@ const looks = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
   },
+  events: {
+    gap: 6,
+  },
   event: {
     height: 38,
     justifyContent: 'center',
@@ -163,10 +178,12 @@ const looks = StyleSheet.create({
     lineHeight: 19,
   },
   footer: {
+    marginTop: -8,
+  },
+  answerRoom: {
     height: 32,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: -8,
   },
   hint: {
     color: theme.mutedForeground,

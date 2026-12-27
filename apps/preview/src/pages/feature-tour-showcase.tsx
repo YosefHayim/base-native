@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { FeatureTour } from 'base-native/feature-tour'
 import { theme } from 'base-native/theme'
 import { useRef, useState } from 'react'
@@ -107,7 +108,9 @@ export function FeatureTourShowcase() {
             </View>
           </View>
 
-          {hasDraft && <InvoiceRow invoice={copy.showcase.draft} />}
+          <CrossFade name={String(hasDraft)}>
+            {hasDraft && <InvoiceRow invoice={copy.showcase.draft} />}
+          </CrossFade>
 
           {copy.showcase.invoices.map(function showInvoice(invoice) {
             return <InvoiceRow invoice={invoice} key={invoice.detail} />

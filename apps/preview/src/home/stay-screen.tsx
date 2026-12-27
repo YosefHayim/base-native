@@ -69,6 +69,7 @@ export function StayScreen({ stay, onStayChange }: StayScreenProps) {
       </View>
 
       <Calendar
+        captionLayout="dropdown"
         entrance="none"
         mode="range"
         value={stay.dates}

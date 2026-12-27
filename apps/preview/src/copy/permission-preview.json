@@ -47,7 +47,7 @@
   "showcaseDescription": "Mare only needs your town to show the forecast.",
   "showcaseApproximateSees": ["Your town", "Its weather"],
   "showcaseApproximateNever": ["Your street", "Where you sleep"],
-  "showcaseExactSees": ["Your street and building", "Where you sleep and work"],
+  "showcaseExactSees": ["Your building", "Home and work"],
   "showcaseExactNever": ["Where you are when closed"],
   "showcaseApproximateCaption": "Mare sees this area, about 3 km across.",
   "showcaseExactCaption": "Mare sees the very building you are in.",

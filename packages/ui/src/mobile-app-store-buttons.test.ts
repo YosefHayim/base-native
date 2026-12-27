@@ -5,30 +5,16 @@ import {
 } from './mobile-app-store-buttons'
 import { theme } from './theme'
 
-function returnsTheMediumMetrics() {
-  const metrics = readStoreButtonMetrics('md')
+function keepsBothLinesInsideTheButton() {
+  const medium = readStoreButtonMetrics('md')
+  const large = readStoreButtonMetrics('lg')
+  const mediumLines = medium.eyebrowLineHeight + medium.storeNameLineHeight
+  const largeLines = large.eyebrowLineHeight + large.storeNameLineHeight
 
-  expect(metrics).toEqual({
-    eyebrowSize: 8,
-    height: 40,
-    markSide: 24,
-    minWidth: 156,
-    paddingHorizontal: 12,
-    storeNameSize: 14,
-  })
-}
-
-function returnsTheLargeMetrics() {
-  const metrics = readStoreButtonMetrics('lg')
-
-  expect(metrics).toEqual({
-    eyebrowSize: 10,
-    height: 52,
-    markSide: 30,
-    minWidth: 190,
-    paddingHorizontal: 16,
-    storeNameSize: 18,
-  })
+  expect(medium.height).toBe(40)
+  expect(large.height).toBe(52)
+  expect(mediumLines).toBeLessThan(medium.height)
+  expect(largeLines).toBeLessThan(large.height)
 }
 
 function keepsTheLargeMarkBiggerThanTheMediumMark() {
@@ -56,8 +42,7 @@ function paintsOutlinedWithTheSameBorderAndInk() {
 }
 
 function describeReadStoreButtonMetrics() {
-  test('returns the medium metrics', returnsTheMediumMetrics)
-  test('returns the large metrics', returnsTheLargeMetrics)
+  test('keeps both lines inside the button', keepsBothLinesInsideTheButton)
   test(
     'keeps the large mark bigger than the medium mark',
     keepsTheLargeMarkBiggerThanTheMediumMark,

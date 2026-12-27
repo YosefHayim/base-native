@@ -1,18 +1,29 @@
 {
   "title": "Calendar",
-  "description": "A month of days. Pick one to highlight it. The arrows move to the previous and next month.",
+  "description": "A month of days. Press its title to jump to another month or year. The arrows turn the page, and a range works the same way.",
   "today": "Today",
   "todayChosen": "Today was chosen.",
   "bothEndsChosen": "Both ends were chosen.",
+  "showcaseHint": "Press the month to pick another month or year",
   "modesTitle": "Modes",
   "modesNote": "mode=\"single\" picks one day. mode=\"range\" picks a start and an end.",
   "singleName": "One day",
   "singleApi": "mode=\"single\"",
   "rangeName": "A range",
   "rangeApi": "mode=\"range\"",
+  "monthsTitle": "Months and years",
+  "monthsNote": "The title goes from days to months, and from months to years. Escape goes back.",
+  "openMonthsName": "Opens on its months",
+  "openMonthsApi": "defaultView=\"months\"",
+  "limitsName": "Bookings from 10 May to 20 September",
+  "limitsApi": "minDate, maxDate",
+  "pairTitle": "Two months",
+  "pairNote": "Two calendars hold one range. Each title moves its own month, and the first always stays before the second.",
+  "pairName": "Side by side",
+  "pairApi": "month, onMonthChange",
   "installCommand": "npx base-native add calendar",
   "manualImport": "import { Calendar } from 'base-native/calendar'",
-  "codeSample": "import { Calendar } from 'base-native/calendar'\n\nexport function CalendarSample() {\n  return <Calendar />\n}",
+  "codeSample": "import { Calendar } from 'base-native/calendar'\nimport { useState } from 'react'\n\nconst firstBookingDay = new Date(2027, 4, 10)\nconst lastBookingDay = new Date(2027, 8, 20)\n\nexport function CalendarSample() {\n  const [day, setDay] = useState(firstBookingDay)\n\n  return (\n    <Calendar\n      captionLayout=\"dropdown\"\n      maxDate={lastBookingDay}\n      minDate={firstBookingDay}\n      value={day}\n      onValueChange={setDay}\n    />\n  )\n}",
   "api": [
     {
       "name": "CalendarDayButton day",
@@ -50,6 +61,11 @@
       "notes": "Default false."
     },
     {
+      "name": "CalendarDayButton disabled",
+      "kind": "boolean",
+      "notes": "Default false. The day looks faded and can't be pressed."
+    },
+    {
       "name": "CalendarDayButton onPress",
       "kind": "() => void",
       "notes": "Runs when someone presses the day."
@@ -58,36 +74,6 @@
       "name": "CalendarDayButton style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
-    },
-    {
-      "name": "Calendar showOutsideDays",
-      "kind": "boolean",
-      "notes": "Shows days from neighbouring months. On by default."
-    },
-    {
-      "name": "Calendar captionLayout",
-      "kind": "label | dropdown",
-      "notes": "dropdown adds a down arrow beside the month. Default label."
-    },
-    {
-      "name": "Calendar buttonVariant",
-      "kind": "ghost | default",
-      "notes": "Look of the month arrow buttons. Default ghost."
-    },
-    {
-      "name": "Calendar showToday",
-      "kind": "boolean",
-      "notes": "Adds a button that picks today. Off by default."
-    },
-    {
-      "name": "Calendar style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "Calendar entrance",
-      "kind": "EntrancePreset",
-      "notes": "Default rise. Plays when it mounts."
     },
     {
       "name": "Calendar mode",
@@ -103,6 +89,71 @@
       "name": "Calendar onValueChange",
       "kind": "(day: Date) => void, or (span: { from, to }) => void",
       "notes": "Called with the new day or range."
+    },
+    {
+      "name": "Calendar minDate",
+      "kind": "Date",
+      "notes": "The first day that can be chosen. Months and years before it can't be opened."
+    },
+    {
+      "name": "Calendar maxDate",
+      "kind": "Date",
+      "notes": "The last day that can be chosen. Months and years after it can't be opened."
+    },
+    {
+      "name": "Calendar month",
+      "kind": "Date",
+      "notes": "The month whose days are shown, when your app holds it."
+    },
+    {
+      "name": "Calendar defaultMonth",
+      "kind": "Date",
+      "notes": "The month it opens on. Without it, the chosen day's month, or this month."
+    },
+    {
+      "name": "Calendar onMonthChange",
+      "kind": "(month: Date) => void",
+      "notes": "Called with the first day of the new month. Looking around in months and years doesn't call it."
+    },
+    {
+      "name": "Calendar defaultView",
+      "kind": "days | months | years",
+      "notes": "Default days. What it shows when it opens."
+    },
+    {
+      "name": "Calendar captionLayout",
+      "kind": "label | dropdown",
+      "notes": "Default label. The title can be pressed in both, dropdown also draws a frame and an arrow."
+    },
+    {
+      "name": "Calendar buttonVariant",
+      "kind": "ghost | default",
+      "notes": "Look of the back and next arrows. Default ghost."
+    },
+    {
+      "name": "Calendar showOutsideDays",
+      "kind": "boolean",
+      "notes": "Shows days from neighbouring months. On by default."
+    },
+    {
+      "name": "Calendar showToday",
+      "kind": "boolean",
+      "notes": "Adds a button that picks today. Off by default."
+    },
+    {
+      "name": "Calendar labels",
+      "kind": "Partial<CalendarLabels>",
+      "notes": "Its words: today, chooseMonth, chooseYear, backToDays, previousMonth, nextMonth, previousYear, nextYear, previousYears, nextYears, days, months and years. English by default."
+    },
+    {
+      "name": "Calendar style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root."
+    },
+    {
+      "name": "Calendar entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
     }
   ]
 }

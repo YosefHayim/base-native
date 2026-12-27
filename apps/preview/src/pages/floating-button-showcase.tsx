@@ -1,3 +1,4 @@
+import { Entrance } from 'base-native/entrance'
 import { FloatingButton } from 'base-native/floating-button'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -63,7 +64,9 @@ function AnswerBar({ answer, onAccept, onChange, onDecline }: AnswerBarProps) {
 
   return (
     <>
-      <Text style={looks.reply}>{readReply(answer)}</Text>
+      <Entrance key={answer} preset="fade">
+        <Text style={looks.reply}>{readReply(answer)}</Text>
+      </Entrance>
       <FloatingButton
         entrance="none"
         label={copy.showcaseChange}

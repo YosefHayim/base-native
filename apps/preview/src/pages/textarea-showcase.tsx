@@ -24,7 +24,7 @@ export function TextareaShowcase() {
 
   if (isPosted) {
     return (
-      <ShowcaseSheet>
+      <ShowcaseSheet view="posted">
         <Text style={looks.title}>{copy.showcasePosted}</Text>
         <Text style={looks.words}>{reply}</Text>
         <Button
@@ -38,7 +38,7 @@ export function TextareaShowcase() {
   }
 
   return (
-    <ShowcaseSheet>
+    <ShowcaseSheet view="form">
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
       <Text style={looks.review}>{copy.showcaseReview}</Text>
 

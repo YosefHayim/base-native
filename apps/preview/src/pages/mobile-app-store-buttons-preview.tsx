@@ -1,146 +1,154 @@
+import { DirectionProvider } from 'base-native/direction'
 import {
   type MobileAppStore,
   MobileAppStoreButton,
   type MobileAppStoreVariant,
 } from 'base-native/mobile-app-store-buttons'
 import { theme } from 'base-native/theme'
-import { StyleSheet, View } from 'react-native'
+import { Linking, StyleSheet, View } from 'react-native'
+
 import copy from '@/copy/mobile-app-store-buttons.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface StoreCase {
-  api: string
   eyebrow: string
   name: string
   store: MobileAppStore
+  storePage: string
 }
 
-interface VariantBoard {
-  cases: readonly StoreCase[]
-  note: string
-  title: string
+interface StorePairProps {
+  storeCase: StoreCase
   variant: MobileAppStoreVariant
 }
 
-function showStoreCase(storeCase: StoreCase, variant: MobileAppStoreVariant) {
+function StorePair({ storeCase, variant }: StorePairProps) {
+  function openStorePage() {
+    Linking.openURL(storeCase.storePage)
+  }
+
+  return (
+    <View style={looks.pair}>
+      <MobileAppStoreButton
+        entrance="none"
+        eyebrow={storeCase.eyebrow}
+        size="md"
+        store={storeCase.store}
+        storeName={storeCase.name}
+        variant={variant}
+        onPress={openStorePage}
+      />
+
+      <MobileAppStoreButton
+        entrance="none"
+        eyebrow={storeCase.eyebrow}
+        size="lg"
+        store={storeCase.store}
+        storeName={storeCase.name}
+        variant={variant}
+        onPress={openStorePage}
+      />
+    </View>
+  )
+}
+
+function showFilledStore(storeCase: StoreCase) {
   return (
     <SampleCase
-      api={storeCase.api}
-      key={`${variant}-${storeCase.store}`}
+      api={`store="${storeCase.store}"`}
+      key={storeCase.store}
       name={storeCase.name}
       span="half"
     >
-      <View style={looks.stack}>
-        <MobileAppStoreButton
-          entrance="none"
-          eyebrow={storeCase.eyebrow}
-          size="md"
-          store={storeCase.store}
-          storeName={storeCase.name}
-          variant={variant}
-        />
-
-        <MobileAppStoreButton
-          entrance="none"
-          eyebrow={storeCase.eyebrow}
-          size="lg"
-          store={storeCase.store}
-          storeName={storeCase.name}
-          variant={variant}
-        />
-      </View>
+      <StorePair storeCase={storeCase} variant="default" />
     </SampleCase>
   )
 }
 
-function showVariantBoard(board: VariantBoard) {
-  function showCase(storeCase: StoreCase) {
-    return showStoreCase(storeCase, board.variant)
-  }
-
+function showOutlinedStore(storeCase: StoreCase) {
   return (
-    <SampleGroup key={board.variant} note={board.note} title={board.title}>
-      {board.cases.map(showCase)}
-    </SampleGroup>
+    <SampleCase
+      api={`store="${storeCase.store}"\nvariant="outline"`}
+      key={storeCase.store}
+      name={storeCase.name}
+      span="half"
+    >
+      <StorePair storeCase={storeCase} variant="outline" />
+    </SampleCase>
   )
 }
 
 export function MobileAppStoreButtonsPreview() {
-  return <SampleBoard>{VARIANT_BOARDS.map(showVariantBoard)}</SampleBoard>
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.filledNote} title={copy.filledTitle}>
+        {STORES.map(showFilledStore)}
+      </SampleGroup>
+
+      <SampleGroup note={copy.outlinedNote} title={copy.outlinedTitle}>
+        {STORES.map(showOutlinedStore)}
+      </SampleGroup>
+
+      <SampleGroup note={copy.languagesNote} title={copy.languagesTitle}>
+        <SampleCase api={copy.germanApi} name={copy.germanCaseName} span="half">
+          <StorePair storeCase={GERMAN_CASE} variant="default" />
+        </SampleCase>
+
+        <SampleCase api={copy.hebrewApi} name={copy.hebrewCaseName} span="half">
+          <DirectionProvider direction="rtl" entrance="none">
+            <StorePair storeCase={HEBREW_CASE} variant="default" />
+          </DirectionProvider>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
 }
 
 const looks = StyleSheet.create({
-  stack: {
-    width: '100%',
-    gap: theme.actionGap,
+  pair: {
+    alignItems: 'center',
+    maxWidth: '100%',
+    gap: theme.actionGap * 2,
   },
 })
 
-const FILLED_CASES: readonly StoreCase[] = [
+const STORES: readonly StoreCase[] = [
   {
-    api: copy.googlePlayFilledApi,
-    eyebrow: copy.googlePlayEyebrow,
-    name: copy.googlePlayName,
-    store: 'google-play',
-  },
-  {
-    api: copy.appleStoreFilledApi,
     eyebrow: copy.appleStoreEyebrow,
     name: copy.appleStoreName,
     store: 'apple-app-store',
+    storePage: 'https://www.apple.com/app-store/',
   },
   {
-    api: copy.galaxyStoreFilledApi,
-    eyebrow: copy.galaxyStoreEyebrow,
-    name: copy.galaxyStoreName,
-    store: 'samsung-galaxy-store',
-  },
-  {
-    api: copy.appGalleryFilledApi,
-    eyebrow: copy.appGalleryEyebrow,
-    name: copy.appGalleryName,
-    store: 'huawei-appgallery',
-  },
-]
-
-const OUTLINED_CASES: readonly StoreCase[] = [
-  {
-    api: copy.googlePlayOutlinedApi,
     eyebrow: copy.googlePlayEyebrow,
     name: copy.googlePlayName,
     store: 'google-play',
+    storePage: 'https://play.google.com/store/apps',
   },
   {
-    api: copy.appleStoreOutlinedApi,
-    eyebrow: copy.appleStoreEyebrow,
-    name: copy.appleStoreName,
-    store: 'apple-app-store',
-  },
-  {
-    api: copy.galaxyStoreOutlinedApi,
     eyebrow: copy.galaxyStoreEyebrow,
     name: copy.galaxyStoreName,
     store: 'samsung-galaxy-store',
+    storePage: 'https://galaxystore.samsung.com/',
   },
   {
-    api: copy.appGalleryOutlinedApi,
     eyebrow: copy.appGalleryEyebrow,
     name: copy.appGalleryName,
     store: 'huawei-appgallery',
+    storePage: 'https://appgallery.huawei.com/',
   },
 ]
 
-const VARIANT_BOARDS: readonly VariantBoard[] = [
-  {
-    cases: FILLED_CASES,
-    note: copy.filledNote,
-    title: copy.filledTitle,
-    variant: 'default',
-  },
-  {
-    cases: OUTLINED_CASES,
-    note: copy.outlinedNote,
-    title: copy.outlinedTitle,
-    variant: 'outline',
-  },
-]
+const GERMAN_CASE: StoreCase = {
+  eyebrow: copy.germanEyebrow,
+  name: copy.germanName,
+  store: 'samsung-galaxy-store',
+  storePage: 'https://galaxystore.samsung.com/',
+}
+
+const HEBREW_CASE: StoreCase = {
+  eyebrow: copy.hebrewEyebrow,
+  name: copy.googlePlayName,
+  store: 'google-play',
+  storePage: 'https://play.google.com/store/apps',
+}

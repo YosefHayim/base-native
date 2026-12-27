@@ -30,7 +30,17 @@
     {
       "name": "labels",
       "kind": "DatePickerLabels",
-      "notes": "All the words the picker shows or reads aloud. Required."
+      "notes": "All the words the picker shows or reads aloud. Its calendar key takes the calendar's own words. Required."
+    },
+    {
+      "name": "minDate",
+      "kind": "Date",
+      "notes": "The first day that can be chosen."
+    },
+    {
+      "name": "maxDate",
+      "kind": "Date",
+      "notes": "The last day that can be chosen."
     },
     {
       "name": "layout",

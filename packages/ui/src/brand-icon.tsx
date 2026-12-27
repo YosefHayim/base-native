@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { StyleProp, ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
 
@@ -5,6 +6,7 @@ import {
   type BrandIconName,
   readBrandIconDefinition,
 } from './brand-icon-registry'
+import { BRAND_SHADE_ID } from './brand-icon-svgs'
 import { useTheme } from './theme-provider'
 
 export type { BrandIconDefinition, BrandIconName } from './brand-icon-registry'
@@ -30,7 +32,9 @@ export function BrandIcon({
   const size = width ?? height ?? 24
   const iconHeight = height ?? width ?? size
   const isMonochrome = color != null
-  const xml = isMonochrome ? definition.monoSvg : definition.svg
+  const shadeId = useId()
+  const artwork = isMonochrome ? definition.monoSvg : definition.svg
+  const xml = artwork.replaceAll(BRAND_SHADE_ID, shadeId)
   const fill = color ?? theme.foreground
 
   return (

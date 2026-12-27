@@ -61,6 +61,13 @@ function listsTheButtonAndItsLocalImports() {
   expect(names).toContain('entrance.tsx')
 }
 
+function listsTheWebVersionOfAFile() {
+  const files = listComponentFiles(sourceDirectory, 'thumb-menu')
+
+  expect(files).toContain(join(sourceDirectory, 'thumb-menu-page.ts'))
+  expect(files).toContain(join(sourceDirectory, 'thumb-menu-page.web.ts'))
+}
+
 function copiesTheButtonIntoTheDestination() {
   const destinationDirectory = mkdtempSync(join(tmpdir(), 'base-native-add-'))
 
@@ -91,11 +98,27 @@ describe('pickComponentFile', function describePickComponentFile() {
   test('finds the button file', findsTheButtonFile)
 })
 
+function listsTheFileThatOnlyTheWebUses() {
+  const files = listComponentFiles(sourceDirectory, 'cross-fade')
+  const names = files?.map(function readName(filePath) {
+    return filePath.split('/').at(-1)
+  })
+
+  expect(names).toContain('cross-fade-focus.ts')
+  expect(names).toContain('cross-fade-focus.web.ts')
+}
+
 describe('listComponentFiles', function describeListComponentFiles() {
+  test(
+    'also lists the file that takes its place on the web',
+    listsTheFileThatOnlyTheWebUses,
+  )
+
   test(
     'lists the button and its local imports',
     listsTheButtonAndItsLocalImports,
   )
+  test('lists the web version of a file too', listsTheWebVersionOfAFile)
 })
 
 function copiesTheButtonAgainWhenTheCopyMatches() {

@@ -1,15 +1,172 @@
 {
   "title": "Chart",
-  "showcaseTitle": "Corner bakery, March 2027",
+  "showcaseTitle": "Corner bakery",
+  "showcaseSubtitle": "Sold on Saturdays",
+  "showcaseMarch": "March",
+  "showcaseApril": "April",
+  "showcaseMay": "May",
+  "showcaseLine": "Line",
+  "showcaseArea": "Area",
   "showcaseBars": "Bars",
-  "showcaseLines": "Lines",
+  "showcaseStacked": "Stacked",
+  "showcaseSteps": "Steps",
+  "showcaseDots": "Dots",
+  "showcaseTypes": "Chart type",
+  "showcaseMonths": "Month",
+  "showcaseMonthsOfSales": [
+    {
+      "id": "march",
+      "series": [
+        {
+          "name": "Loaves",
+          "readings": [
+            {
+              "label": "6 Mar",
+              "amount": 280
+            },
+            {
+              "label": "13 Mar",
+              "amount": 320
+            },
+            {
+              "label": "20 Mar",
+              "amount": 300
+            },
+            {
+              "label": "27 Mar",
+              "amount": 400
+            }
+          ]
+        },
+        {
+          "name": "Pastries",
+          "readings": [
+            {
+              "label": "6 Mar",
+              "amount": 160
+            },
+            {
+              "label": "13 Mar",
+              "amount": 240
+            },
+            {
+              "label": "20 Mar",
+              "amount": 180
+            },
+            {
+              "label": "27 Mar",
+              "amount": 200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "april",
+      "series": [
+        {
+          "name": "Loaves",
+          "readings": [
+            {
+              "label": "3 Apr",
+              "amount": 420
+            },
+            {
+              "label": "10 Apr",
+              "amount": 390
+            },
+            {
+              "label": "17 Apr",
+              "amount": 460
+            },
+            {
+              "label": "24 Apr",
+              "amount": 500
+            }
+          ]
+        },
+        {
+          "name": "Pastries",
+          "readings": [
+            {
+              "label": "3 Apr",
+              "amount": 230
+            },
+            {
+              "label": "10 Apr",
+              "amount": 280
+            },
+            {
+              "label": "17 Apr",
+              "amount": 260
+            },
+            {
+              "label": "24 Apr",
+              "amount": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "may",
+      "series": [
+        {
+          "name": "Loaves",
+          "readings": [
+            {
+              "label": "1 May",
+              "amount": 440
+            },
+            {
+              "label": "8 May",
+              "amount": 360
+            },
+            {
+              "label": "15 May",
+              "amount": 380
+            },
+            {
+              "label": "22 May",
+              "amount": 310
+            },
+            {
+              "label": "29 May",
+              "amount": 330
+            }
+          ]
+        },
+        {
+          "name": "Pastries",
+          "readings": [
+            {
+              "label": "1 May",
+              "amount": 260
+            },
+            {
+              "label": "8 May",
+              "amount": 240
+            },
+            {
+              "label": "15 May",
+              "amount": 190
+            },
+            {
+              "label": "22 May",
+              "amount": 220
+            },
+            {
+              "label": "29 May",
+              "amount": 170
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "showcaseLoaves": "Loaves",
   "showcasePastries": "Pastries",
-  "showcaseFirstWeek": "1 Mar",
-  "showcaseSecondWeek": "8 Mar",
-  "showcaseThirdWeek": "15 Mar",
-  "showcaseFourthWeek": "22 Mar",
-  "description": "A line or a row of bars for amounts across a few months.",
+  "description": "Amounts over time as a line, an area, bars, stacked bars, steps or dots. The type can change while people look, and pointing at the chart shows the exact values.",
   "january": "January",
   "february": "February",
   "march": "March",
@@ -24,9 +181,58 @@
   "oneLine": "One line",
   "groupedBars": "Grouped bars",
   "casesTitle": "Cases",
-  "chartNote": "One series is a line. Two series share the bars.",
+  "chartNote": "Chart takes any of the six types. ChartLine and ChartBars are shortcuts for two of them.",
   "lineApi": "ChartLine",
   "barsApi": "ChartBars",
+  "areaName": "Savings by month",
+  "areaApi": "type=\"area\" formatValue",
+  "stackedName": "Two amounts that add up",
+  "stackedApi": "type=\"stacked\"",
+  "sidewaysName": "Names beside the bars",
+  "sidewaysApi": "axis=\"horizontal\"",
+  "saved": "Saved",
+  "money": "€{amount}",
+  "orders": "Orders",
+  "savedReadings": [
+    {
+      "label": "Jan",
+      "amount": 120
+    },
+    {
+      "label": "Feb",
+      "amount": 260
+    },
+    {
+      "label": "Mar",
+      "amount": 240
+    },
+    {
+      "label": "Apr",
+      "amount": 410
+    },
+    {
+      "label": "May",
+      "amount": 560
+    },
+    {
+      "label": "Jun",
+      "amount": 720
+    }
+  ],
+  "orderReadings": [
+    {
+      "label": "Shop",
+      "amount": 84
+    },
+    {
+      "label": "Web",
+      "amount": 120
+    },
+    {
+      "label": "Phone",
+      "amount": 62
+    }
+  ],
   "visitJanuary": 42,
   "visitFebruary": 68,
   "visitMarch": 51,
@@ -40,9 +246,34 @@
   "signupMay": 33,
   "signupJune": 58,
   "installCommand": "npx base-native add chart",
-  "manualImport": "import { ChartLine } from 'base-native/chart'",
-  "codeSample": "import { ChartLine } from 'base-native/chart'\n\nconst series = [\n  {\n    name: 'Loaves',\n    readings: [\n      { label: '1 Mar', amount: 320 },\n      { label: '8 Mar', amount: 355 },\n    ],\n  },\n]\n\nexport function ChartLineSample() {\n  return <ChartLine series={series} />\n}",
+  "manualImport": "import { Chart } from 'base-native/chart'",
+  "codeSample": "import { Chart } from 'base-native/chart'\n\nconst series = [\n  {\n    name: 'Loaves',\n    readings: [\n      { label: '6 Mar', amount: 280 },\n      { label: '13 Mar', amount: 320 },\n      { label: '20 Mar', amount: 300 },\n      { label: '27 Mar', amount: 400 },\n    ],\n  },\n]\n\nexport function ChartSample() {\n  return <Chart series={series} type=\"area\" />\n}",
   "api": [
+    {
+      "name": "Chart series",
+      "kind": "readonly ChartSeries[]",
+      "notes": "Named sets of labelled amounts. All of them share the labels of the first. Required."
+    },
+    {
+      "name": "Chart type",
+      "kind": "line | area | bars | stacked | steps | dots",
+      "notes": "Default line. Another type moves from the old drawing to the new one."
+    },
+    {
+      "name": "Chart formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the amounts in the label and for screen readers, such as a price. Default: the plain number."
+    },
+    {
+      "name": "Chart style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the root. The chart fills the width it gets here."
+    },
+    {
+      "name": "Chart entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Moves the frame when it mounts. The chart draws itself in either way."
+    },
     {
       "name": "ChartContainer config",
       "kind": "ChartConfig",
@@ -119,6 +350,11 @@
       "notes": "Named sets of labelled amounts to draw as lines. Required."
     },
     {
+      "name": "ChartLine formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the amounts in the label and for screen readers, such as a price. Default: the plain number."
+    },
+    {
       "name": "ChartLine style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
@@ -137,6 +373,11 @@
       "name": "ChartBars axis",
       "kind": "vertical | horizontal",
       "notes": "Default vertical."
+    },
+    {
+      "name": "ChartBars formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the amounts in the label and for screen readers, such as a price. Default: the plain number."
     },
     {
       "name": "ChartBars style",

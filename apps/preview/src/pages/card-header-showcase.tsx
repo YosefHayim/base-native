@@ -1,4 +1,5 @@
 import { CardHeader } from 'base-native/card-header'
+import { CrossFade } from 'base-native/cross-fade'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -50,9 +51,11 @@ export function CardHeaderShowcase() {
         title={copy.showcaseTitle}
       />
 
-      <Text accessibilityLiveRegion="polite" style={looks.note}>
-        {note}
-      </Text>
+      <View accessibilityLiveRegion="polite">
+        <CrossFade name={note}>
+          <Text style={looks.note}>{note}</Text>
+        </CrossFade>
+      </View>
     </View>
   )
 }

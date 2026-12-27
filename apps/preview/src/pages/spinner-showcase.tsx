@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { Spinner } from 'base-native/spinner'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -21,9 +22,11 @@ export function SpinnerShowcase() {
         <Text style={looks.line}>{copy.showcaseAccount}</Text>
       </View>
 
-      <View style={looks.status}>
-        <SyncStatus isSyncing={isSyncing} />
-      </View>
+      <CrossFade name={String(isSyncing)}>
+        <View style={looks.status}>
+          <SyncStatus isSyncing={isSyncing} />
+        </View>
+      </CrossFade>
 
       <Button
         entrance="none"
