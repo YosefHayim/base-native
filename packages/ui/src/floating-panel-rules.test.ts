@@ -111,6 +111,19 @@ describe('the place of an open panel', function describePlace() {
     expect(placePanel({ ...placed, anchor: atLeft }).left).toBe(8)
   })
 
+  test('stays above a keyboard that covers its field', function clearKeys() {
+    const covered = { ...button, top: 730 }
+    const aboveKeyboard = { width: 390, height: 540 }
+    const panel = { ...placed, anchor: covered, windowSize: aboveKeyboard }
+
+    expect(pickPanelSide(panel)).toBe('top')
+    expect(placePanel({ ...panel, side: 'top' })).toEqual({
+      left: 100,
+      top: 292,
+      maxHeight: 524,
+    })
+  })
+
   test('gives a long list the room at its side', function shrinkList() {
     const long = { ...placed, panelSize: { width: 200, height: 900 } }
 

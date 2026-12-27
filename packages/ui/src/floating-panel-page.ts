@@ -20,7 +20,9 @@ export interface KeyboardPanel {
   isRightToLeft: boolean
   onClose: () => void
   onMark: (rowId: string | null) => void
-  onSideways: ((step: SidewaysStep) => void) | undefined
+  // In a menubar the keys sideways open the next menu.
+  hasNeighbours: boolean
+  onSideways: (step: SidewaysStep) => void
 }
 
 export interface MenuButton {
@@ -50,7 +52,7 @@ export function followContextMenu(_menuButton: MenuButton): () => void {
 }
 
 export function followPressOutside(
-  _parts: readonly unknown[],
+  _panelAndButton: readonly [panel: unknown, button: unknown],
   _onPressOutside: () => void,
 ): () => void {
   return stopNothing

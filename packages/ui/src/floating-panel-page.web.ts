@@ -67,6 +67,14 @@ declare const document: {
   addEventListener: PageListening
   removeEventListener: PageListening
 }
+declare class MutationObserver {
+  constructor(onChange: () => void)
+  observe(
+    element: PageElement,
+    options: { childList: boolean; subtree: boolean },
+  ): void
+  disconnect(): void
+}
 declare const window: { scrollX: number; scrollY: number }
 declare const queueMicrotask: (runAfterThisStep: () => void) => void
 
@@ -99,12 +107,25 @@ if (typeof document != 'undefined') {
   document.addEventListener('pointerdown', rememberPointer, true)
 }
 
+// A panel can open from inside another one. The last one is on top, and only
+// that one answers Escape or a press beside it.
+const openPanels: unknown[] = []
+
+function isTopPanel(panel: unknown) {
+  return openPanels.at(-1) == panel
+}
+
+function forgetOpenPanel(panel: unknown) {
+  openPanels.splice(openPanels.lastIndexOf(panel), 1)
+}
+
 export function followPanelKeys({
   panel,
   opener,
   field,
   keys,
   isRightToLeft,
+  hasNeighbours,
   onClose,
   onMark,
   onSideways,
@@ -218,7 +239,7 @@ export function followPanelKeys({
       return true
     }
 
-    if (onSideways == null) {
+    if (hasNeighbours == false) {
       return false
     }
 
@@ -339,7 +360,7 @@ export function followPanelKeys({
 
   // Only the panel closes, not also a dialog that it was opened from.
   function closeOnEscape(event: PageEvent) {
-    if (event.key != 'Escape') {
+    if (event.key != 'Escape' || isTopPanel(card) == false) {
       return
     }
 
@@ -419,7 +440,33 @@ export function followPanelKeys({
     }
   }
 
+  // Typing in the field can take the marked row away. The mark then goes to the
+  // first row that is left.
+  function moveLostMark() {
+    if (markedRow == null || card.contains(markedRow)) {
+      return
+    }
+
+    const [firstRow] = listRows()
+
+    if (firstRow != null) {
+      goToRow(firstRow)
+      return
+    }
+
+    markedRow = null
+    onMark(null)
+    keySource.removeAttribute('aria-activedescendant')
+  }
+
+  const rowChanges = new MutationObserver(moveLostMark)
+
+  openPanels.push(card)
   card.addEventListener('mousedown', keepFieldFocus)
+
+  if (field != null) {
+    rowChanges.observe(card, { childList: true, subtree: true })
+  }
 
   if (keys == 'links') {
     card.addEventListener('keydown', walkLinks)
@@ -438,6 +485,8 @@ export function followPanelKeys({
   }
 
   return function stopFollowing() {
+    forgetOpenPanel(card)
+    rowChanges.disconnect()
     document.removeEventListener('keydown', closeOnEscape, true)
     document.removeEventListener('keydown', goDownToLinks)
     keySource.removeEventListener('keydown', handleKey)
@@ -607,10 +656,15 @@ export function followContextMenu({ button, onOpen }: MenuButton) {
 }
 
 export function followPressOutside(
-  parts: readonly unknown[],
+  [panel, button]: readonly [panel: unknown, button: unknown],
   onPressOutside: () => void,
 ) {
   function closeOnPress({ target }: PageEvent) {
+    if (isTopPanel(panel) == false) {
+      return
+    }
+
+    const parts = [panel, button]
     const isInside = parts.some(function holdsPress(part) {
       return isPageElement(part) && part.contains(target)
     })

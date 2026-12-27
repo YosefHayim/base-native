@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import {
   Combobox,
+  ComboboxChips,
+  ComboboxChipsInput,
   ComboboxContent,
   ComboboxInput,
   ComboboxItem,
@@ -58,7 +60,7 @@ import {
 } from 'base-native/select'
 import { Tooltip, TooltipContent, TooltipTrigger } from 'base-native/tooltip'
 import { type ReactNode, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, fn, screen, waitFor } from 'storybook/test'
 
 import { DatePickerShowcase } from '@/pages/date-picker-showcase'
@@ -320,6 +322,39 @@ function CityCombobox() {
   )
 }
 
+function DialogWithCombobox() {
+  const [isOpen, setIsOpen] = useState(true)
+
+  return (
+    <Dialog
+      closeLabel={WORDS.close}
+      description={WORDS.detail}
+      onOpenChange={setIsOpen}
+      open={isOpen}
+      title={WORDS.title}
+    >
+      <CityCombobox />
+    </Dialog>
+  )
+}
+
+// This list has no window of its own, so the dialog would hear Escape as well.
+async function escapeOnlyTheSuggestions({ userEvent }: PlayStep) {
+  const field = await screen.findByRole('combobox')
+
+  await userEvent.click(field)
+  await expect(screen.getByRole('listbox')).toBeInTheDocument()
+
+  await userEvent.keyboard('{Escape}')
+  await expectClosed('listbox')
+  await expect(screen.getByText(WORDS.title)).toBeVisible()
+}
+
+export const ComboboxInADialog: Story = {
+  render: DialogWithCombobox,
+  play: escapeOnlyTheSuggestions,
+}
+
 function readMarkedWords(field: HTMLElement) {
   const markedId = field.getAttribute('aria-activedescendant') ?? ''
 
@@ -362,6 +397,193 @@ export const ComboboxByKeyboard: Story = {
     )
   },
   play: findCityWithKeys,
+}
+
+async function filterTheMarkedRowAway(step: PlayStep) {
+  const { canvas, userEvent } = step
+
+  await goToFirstControl(step)
+
+  const field = canvas.getByRole('combobox')
+
+  await userEvent.keyboard('{ArrowDown}')
+  await expect(readMarkedWords(field)).toBe(WORDS.berlin)
+
+  await userEvent.keyboard('o')
+  await waitFor(function expectFirstRowLeft() {
+    expect(readMarkedWords(field)).toBe(WORDS.boston)
+  })
+
+  await userEvent.keyboard('x')
+  await waitFor(function expectNoMark() {
+    expect(field).not.toHaveAttribute('aria-activedescendant')
+  })
+}
+
+export const MarkMovesWhenItsRowIsFilteredAway: Story = {
+  render: function showCombobox() {
+    return (
+      <StoryRoom>
+        <CityCombobox />
+      </StoryRoom>
+    )
+  },
+  play: filterTheMarkedRowAway,
+}
+
+async function reopenChipsWithArrow(step: PlayStep) {
+  const { userEvent } = step
+
+  await goToFirstControl(step)
+  await expect(screen.getByRole('listbox')).toBeInTheDocument()
+
+  await userEvent.keyboard('{Escape}')
+  await expectClosed('listbox')
+
+  await userEvent.keyboard('{ArrowDown}')
+  await expect(screen.getByRole('listbox')).toBeInTheDocument()
+}
+
+export const ChipsFieldOpensWithArrow: Story = {
+  render: function showChips() {
+    return (
+      <StoryRoom>
+        <Combobox>
+          <ComboboxChips>
+            <ComboboxChipsInput label={WORDS.city} />
+          </ComboboxChips>
+          <ComboboxContent>
+            <ComboboxItem value="oslo">{WORDS.oslo}</ComboboxItem>
+          </ComboboxContent>
+        </Combobox>
+      </StoryRoom>
+    )
+  },
+  play: reopenChipsWithArrow,
+}
+
+const tellCityAtClosing = fn()
+
+function MenuWithLatestCity() {
+  const [city, setCity] = useState<string>(WORDS.berlin)
+
+  return (
+    <StoryRoom>
+      <DropdownMenu
+        onOpenChange={function tellCity(isOpen) {
+          if (isOpen == false) {
+            tellCityAtClosing(city)
+          }
+        }}
+      >
+        <DropdownMenuTrigger>{WORDS.more}</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>{WORDS.rename}</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <Pressable
+        accessibilityLabel={WORDS.oslo}
+        accessibilityRole="button"
+        onPress={function moveToOslo() {
+          setCity(WORDS.oslo)
+        }}
+      >
+        <Text>{city}</Text>
+      </Pressable>
+    </StoryRoom>
+  )
+}
+
+async function closeAfterTheAppChanged(step: PlayStep, key: string) {
+  const { canvas, userEvent } = step
+
+  tellCityAtClosing.mockClear()
+  await goToFirstControl(step)
+  await userEvent.keyboard('{Enter}')
+  await expect(screen.getByRole('menu')).toBeInTheDocument()
+
+  canvas.getByText(WORDS.berlin).click()
+  await expect(await canvas.findByText(WORDS.oslo)).toBeInTheDocument()
+
+  await userEvent.keyboard(`{${key}}`)
+  await expectClosed('menu')
+  await expect(tellCityAtClosing).toHaveBeenCalledWith(WORDS.oslo)
+}
+
+export const EscapeTellsTheLatestCallback: Story = {
+  render: MenuWithLatestCity,
+  play: function closeWithEscape(step) {
+    return closeAfterTheAppChanged(step, 'Escape')
+  },
+}
+
+export const TabTellsTheLatestCallback: Story = {
+  render: MenuWithLatestCity,
+  play: function closeWithTab(step) {
+    return closeAfterTheAppChanged(step, 'Tab')
+  },
+}
+
+function NavigationWithPopover() {
+  return (
+    <StoryRoom>
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem value="file">
+            <NavigationMenuTrigger>{WORDS.file}</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <Popover>
+                <PopoverTrigger>
+                  <Text>{WORDS.more}</Text>
+                </PopoverTrigger>
+                <PopoverContent>
+                  <PopoverTitle>{WORDS.title}</PopoverTitle>
+                  <CityCombobox />
+                </PopoverContent>
+              </Popover>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    </StoryRoom>
+  )
+}
+
+// Three are open, and each Escape closes only the one on top.
+async function escapeOneByOne(step: PlayStep) {
+  const { canvas, userEvent } = step
+
+  await goToFirstControl(step)
+
+  const file = canvas.getByRole('button', { name: WORDS.file })
+
+  await userEvent.keyboard('{Enter}{ArrowDown}{Enter}')
+
+  const title = await screen.findByText(WORDS.title)
+
+  await userEvent.click(title)
+  await expect(file).toHaveAttribute('aria-expanded', 'true')
+
+  await userEvent.click(screen.getByRole('combobox'))
+  await expect(screen.getByRole('listbox')).toBeInTheDocument()
+
+  await userEvent.keyboard('{Escape}')
+  await expectClosed('listbox')
+  await expect(title).toBeVisible()
+
+  await userEvent.keyboard('{Escape}')
+  await waitFor(function expectNoPopover() {
+    expect(screen.queryByText(WORDS.title)).toBeNull()
+  })
+  await expect(file).toHaveAttribute('aria-expanded', 'true')
+
+  await userEvent.keyboard('{Escape}')
+  await expect(file).toHaveAttribute('aria-expanded', 'false')
+}
+
+export const EscapeClosesOnlyTheTopPanel: Story = {
+  render: NavigationWithPopover,
+  play: escapeOneByOne,
 }
 
 function FileMenu() {

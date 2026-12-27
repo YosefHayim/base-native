@@ -362,7 +362,10 @@ export function Combobox(props: ComboboxProps) {
   }
 
   return (
-    <Entrance preset={entrance} style={props.style}>
+    <Entrance
+      preset={entrance}
+      style={[isOpen && looks.aboveNextField, props.style]}
+    >
       <sharedCombobox.Provider value={shared}>
         <View collapsable={false} ref={anchorRef} style={looks.anchor}>
           {props.children}
@@ -677,6 +680,12 @@ export function ComboboxChipsInput({
     shared.changeOpen(true)
   }
 
+  function openWithArrows({ nativeEvent }: TextInputKeyPressEvent) {
+    if (opensPanel(nativeEvent.key)) {
+      shared.changeOpen(true)
+    }
+  }
+
   return (
     <TextInput
       accessibilityLabel={label}
@@ -693,6 +702,7 @@ export function ComboboxChipsInput({
       ref={inputRef}
       onChangeText={handleTypedChangeEvent}
       onFocus={handleFieldFocusEvent}
+      onKeyPress={openWithArrows}
     />
   )
 }
@@ -752,6 +762,11 @@ function describeLooks(theme: Theme) {
     anchor: {
       alignSelf: 'stretch',
       gap: theme.captionGap,
+    },
+    // On a phone the list is a part of the page, and the next field would be
+    // drawn over it.
+    aboveNextField: {
+      zIndex: 1,
     },
     field: {
       alignSelf: 'stretch',

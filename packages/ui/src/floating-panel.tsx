@@ -387,6 +387,17 @@ function OpenPanel({
     }
   }
 
+  // The app can hand over new functions while the panel is open.
+  const closeNow = useEffectEvent(function closeNow() {
+    onClose()
+  })
+
+  const stepSideways = useEffectEvent(function stepSideways(
+    step: SidewaysStep,
+  ) {
+    onSideways?.(step)
+  })
+
   const listenToKeys = useEffectEvent(function listenToKeys() {
     return followPanelKeys({
       panel: cardNode.current,
@@ -394,11 +405,14 @@ function OpenPanel({
       field: fieldRef?.current,
       keys,
       isRightToLeft,
+      hasNeighbours: onSideways != null,
       onClose: function closeByKey() {
-        onClose()
+        closeNow()
       },
       onMark: setMarkedRow,
-      onSideways,
+      onSideways: function stepByKey(step) {
+        stepSideways(step)
+      },
     })
   })
 
@@ -418,21 +432,18 @@ function OpenPanel({
     return listenToKeys()
   }, [])
 
-  const closeByPress = useEffectEvent(function closeByPress() {
-    onClose()
-  })
-
   useEffect(
     function closeOnPressBeside() {
       if (isPageAlive == false) {
         return
       }
 
-      const parts = [cardNode.current, anchorRef?.current]
-
-      return followPressOutside(parts, function closeIt() {
-        closeByPress()
-      })
+      return followPressOutside(
+        [cardNode.current, anchorRef?.current],
+        function closeByPress() {
+          closeNow()
+        },
+      )
     },
     [isPageAlive, anchorRef],
   )
@@ -611,6 +622,25 @@ function OpenPanel({
     </View>
   )
 
+  // Android gives no touch to what is outside a layer without a size, so on a
+  // phone the layer only tells where it stands.
+  if (isPageAlive && Platform.OS != 'web') {
+    return (
+      <>
+        <View
+          collapsable={false}
+          pointerEvents="none"
+          ref={layerNode}
+          style={looks.layer}
+        />
+        {ignoresTouches == false && standing != null && (
+          <PressBeside onPress={onClose} standing={standing} />
+        )}
+        {card}
+      </>
+    )
+  }
+
   if (isPageAlive) {
     return (
       <View
@@ -636,6 +666,46 @@ function OpenPanel({
         {card}
       </View>
     </Modal>
+  )
+}
+
+interface PressBesideProps {
+  standing: Standing
+  onPress: () => void
+}
+
+// Above and below the field, so the field itself can still be pressed.
+function PressBeside({ standing, onPress }: PressBesideProps) {
+  const looks = useLooks(describeLooks)
+  const { width, height } = useWindowDimensions()
+  const { anchor, origin } = standing
+  const anchorBottom = anchor.top + anchor.height
+  const left = mirrorLeft(-origin.left, 0, width)
+
+  return (
+    <>
+      <Pressable
+        accessible={false}
+        onPress={onPress}
+        style={[
+          looks.standing,
+          { left, top: -origin.top, width, height: anchor.top },
+        ]}
+      />
+      <Pressable
+        accessible={false}
+        onPress={onPress}
+        style={[
+          looks.standing,
+          {
+            left,
+            top: anchorBottom - origin.top,
+            width,
+            height: Math.max(height - anchorBottom, 0),
+          },
+        ]}
+      />
+    </>
   )
 }
 
