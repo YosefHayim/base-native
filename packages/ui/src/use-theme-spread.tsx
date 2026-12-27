@@ -11,16 +11,19 @@ import { useAppDesign } from './design-provider'
 import { useDirection } from './direction'
 import { readStatusBarHeight } from './status-bar-height'
 import { canSpreadOverPage, spreadOverPage } from './theme-page-spread'
+import type { ThemeScene } from './theme-scene'
 import { ThemeSpreadLayer } from './theme-spread-layer'
 import type { SpreadScreen, ThemeSpread } from './theme-spreads'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useThemeScene } from './use-theme-scene'
 
 export type ThemeMode = 'light' | 'dark'
 
 interface ThemeSpreadSettings {
   colorMode: ThemeMode
   onColorModeChange: (themeMode: ThemeMode) => void
-  spread?: ThemeSpread | undefined
+  // The name of an effect, or a whole scene such as skeletonScene.
+  spread?: ThemeSpread | ThemeScene | undefined
   duration?: number | undefined
 }
 
@@ -28,6 +31,9 @@ interface ThemeSpreadParts {
   buttonRef: RefObject<ViewInstance | null>
   changeTheme: () => void
   layer: ReactNode
+  // Only for a button that a scene draws itself, like the ThemeToggle.
+  isButtonDrawnByScene: boolean
+  pullHandlers: object
 }
 
 // One press that has not reached the screen yet.
@@ -45,15 +51,30 @@ interface CoveringPress {
 export function useThemeSpread({
   colorMode,
   onColorModeChange,
-  spread = 'none',
-  duration = 800,
+  spread: chosenSpread = 'none',
+  duration,
 }: ThemeSpreadSettings): ThemeSpreadParts {
   const appDesign = useAppDesign()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const spreadMilliseconds = duration * timeScale
+  const spreadMilliseconds = (duration ?? USUAL_MILLISECONDS) * timeScale
   const isRightToLeft = useIsRightToLeft()
   const buttonRef = useRef<ViewInstance>(null)
+  const { spread, scene } = splitChoice(chosenSpread)
+  let playedScene = scene
+
+  if (isMotionReduced) {
+    playedScene = null
+  }
+
+  const themeScene = useThemeScene({
+    scene: playedScene,
+    buttonRef,
+    colorMode,
+    onColorModeChange,
+    duration,
+    timeScale,
+  })
   const waitingPress = useRef<ThemePress | null>(null)
   const latestOnColorModeChange = useRef(onColorModeChange)
   const [covering, setCovering] = useState<CoveringPress | null>(null)
@@ -85,6 +106,12 @@ export function useThemeSpread({
   }, [])
 
   function changeTheme() {
+    if (themeScene.canPlay) {
+      themeScene.play()
+
+      return
+    }
+
     const button = buttonRef.current
 
     // Without the button there is no place to start from.
@@ -172,8 +199,11 @@ export function useThemeSpread({
     setCovering(null)
   }
 
+  const { isButtonDrawnByScene, pullHandlers } = themeScene
+  const parts = { buttonRef, changeTheme, isButtonDrawnByScene, pullHandlers }
+
   if (covering == null || spread == 'none') {
-    return { buttonRef, changeTheme, layer: null }
+    return { ...parts, layer: null }
   }
 
   const { press, start } = covering
@@ -191,7 +221,20 @@ export function useThemeSpread({
     />
   )
 
-  return { buttonRef, changeTheme, layer }
+  return { ...parts, layer }
+}
+
+// Where a scene can't play, for example without ThemeScenePages on a phone, the
+// new theme fades in.
+function splitChoice(spread: ThemeSpread | ThemeScene): {
+  spread: ThemeSpread
+  scene: ThemeScene | null
+} {
+  if (typeof spread == 'string') {
+    return { spread, scene: null }
+  }
+
+  return { spread: 'fade', scene: spread }
 }
 
 // A phone follows its own language, the web follows the DirectionProvider.
@@ -214,6 +257,8 @@ function pickOtherMode(themeMode: ThemeMode): ThemeMode {
 }
 
 function doNothing() {}
+
+const USUAL_MILLISECONDS = 800
 
 // Some apps save the choice first, or refuse it. The page never waits longer.
 const LONGEST_WAIT_MILLISECONDS = 300

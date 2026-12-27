@@ -18,6 +18,9 @@ import {
 } from './design-provider'
 import { drawSunAndMoon } from './sun-and-moon'
 import { Text } from './text'
+import { drawScene, RESTING_PROMISE, type ThemeScene } from './theme-scene'
+import { SceneButton } from './theme-scene-art'
+import { pickSceneColors } from './theme-scene-looks'
 import type { ThemeSpread } from './theme-spreads'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { type ThemeMode, useThemeSpread } from './use-theme-spread'
@@ -48,7 +51,8 @@ interface ThemeToggleProps {
   label: string
   colorMode: ThemeMode
   onColorModeChange: (themeMode: ThemeMode) => void
-  spread?: ThemeSpread
+  // The name of an effect, or a whole scene such as skeletonScene.
+  spread?: ThemeSpread | ThemeScene
   duration?: number
   lightLabel?: string
   darkLabel?: string
@@ -57,6 +61,10 @@ interface ThemeToggleProps {
 
 interface SunAndMoonProps {
   colorMode: ThemeMode
+}
+
+interface RestingSceneButtonProps extends SunAndMoonProps {
+  scene: ThemeScene
 }
 
 export function ThemeToggle({
@@ -81,12 +89,14 @@ export function ThemeToggle({
     dark: words.darkThemeIsOn,
   }
 
-  const { buttonRef, changeTheme, layer } = useThemeSpread({
+  const { isButtonDrawnByScene, ...themeSpread } = useThemeSpread({
     colorMode,
     onColorModeChange,
     spread,
     duration,
   })
+  const { buttonRef, changeTheme, layer, pullHandlers } = themeSpread
+  const scene = pickScene(spread)
 
   function handlePress() {
     vibrate('tick')
@@ -101,10 +111,14 @@ export function ThemeToggle({
         aria-describedby={stateLabelId}
         onPress={handlePress}
         ref={buttonRef}
-        style={[looks.hit, style]}
+        style={[looks.hit, scene != null && looks.sceneHit, style]}
         {...describeStateOnPhone(stateLabels[colorMode])}
+        {...pullHandlers}
       >
-        <SunAndMoon colorMode={colorMode} />
+        {scene == null && <SunAndMoon colorMode={colorMode} />}
+        {scene != null && isButtonDrawnByScene == false && (
+          <RestingSceneButton colorMode={colorMode} scene={scene} />
+        )}
         <Text id={stateLabelId} style={looks.stateLabel}>
           {stateLabels[colorMode]}
         </Text>
@@ -122,6 +136,46 @@ function describeStateOnPhone(stateLabel: string) {
   }
 
   return { accessibilityValue: { text: stateLabel } }
+}
+
+function pickScene(spread: ThemeSpread | ThemeScene | undefined) {
+  if (spread == null || typeof spread == 'string') {
+    return null
+  }
+
+  return spread
+}
+
+// The first picture of the scene, so the button looks the same before and in it.
+function RestingSceneButton({ colorMode, scene }: RestingSceneButtonProps) {
+  const design = useDesign()
+  const middle = SCENE_BUTTON_SIZE / 2
+
+  const { art } = drawScene(scene, {
+    width: SCENE_BUTTON_SIZE,
+    height: SCENE_BUTTON_SIZE,
+    button: { x: middle, y: middle },
+    isGettingDark: colorMode == 'light',
+    action: { kind: 'resting' },
+    promise: RESTING_PROMISE,
+  })
+
+  const shapes = art
+    .filter(function isDrawnNow({ theme }) {
+      return theme == colorMode
+    })
+    .flatMap(function readShapes(ownArt) {
+      return ownArt.shapes
+    })
+
+  return (
+    <SceneButton
+      colors={pickSceneColors(design)}
+      height={SCENE_BUTTON_SIZE}
+      shapes={shapes}
+      width={SCENE_BUTTON_SIZE}
+    />
+  )
 }
 
 function SunAndMoon({ colorMode }: SunAndMoonProps) {
@@ -203,6 +257,7 @@ function SunAndMoon({ colorMode }: SunAndMoonProps) {
 
 const TURN_MILLISECONDS = 520
 const SETTLE_MILLISECONDS = 100
+const SCENE_BUTTON_SIZE = 44
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -215,6 +270,14 @@ function describeLooks(design: Design) {
       borderWidth: 1,
       borderColor: design.border,
       backgroundColor: design.background,
+    },
+    // A scene brings its own round button.
+    sceneHit: {
+      width: SCENE_BUTTON_SIZE,
+      height: SCENE_BUTTON_SIZE,
+      borderWidth: 0,
+      borderRadius: SCENE_BUTTON_SIZE / 2,
+      backgroundColor: 'transparent',
     },
     stateLabel: {
       display: 'none',

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
-import type { ThemeSpread } from 'touchmade/theme-toggle'
 import { useThemeSpread } from 'touchmade/use-theme-spread'
 
 import copy from '@/copy/theme-toggle.json'
@@ -12,10 +11,44 @@ import { storeThemeMode } from '@/docs/theme-document'
 import { usePageTheme } from '@/docs/use-page-theme'
 
 import { EffectPicture, type EffectPictureProps } from './effect-picture'
-import { READING_SCREEN } from './reading-screen-size'
+import {
+  READING_SCREEN,
+  SCREEN_PADDING,
+  TOGGLE_SIDE,
+} from './reading-screen-size'
+import { ScenePicture, type ScenePictureProps } from './scene-picture'
+
+const TOGGLE_MIDDLE = SCREEN_PADDING + TOGGLE_SIDE / 2
 
 interface EffectNameProps {
-  spread: ThemeSpread
+  name: string
+}
+
+// The scene plays over the whole page, out of the button on the small screen.
+export function SceneBox({ scene, startTime }: ScenePictureProps) {
+  const { buttonRef, changeTheme, layer } = useThemeSpread({
+    colorMode: usePageTheme(),
+    onColorModeChange: storeThemeMode,
+    spread: scene,
+  })
+
+  return (
+    <View style={looks.box}>
+      <Pressable
+        accessibilityLabel={`${copy.showcaseWay} ${scene.name}`}
+        accessibilityRole="button"
+        style={looks.picture}
+        onPress={changeTheme}
+      >
+        <ScenePicture scene={scene} startTime={startTime} />
+        <View ref={buttonRef} style={looks.buttonOfScene} />
+      </Pressable>
+
+      <EffectName name={scene.name} />
+
+      {layer}
+    </View>
+  )
 }
 
 export function EffectBox({ spread, startTime }: EffectPictureProps) {
@@ -49,18 +82,18 @@ export function EffectBox({ spread, startTime }: EffectPictureProps) {
         <EffectPicture spread={spread} startTime={startTime} />
       </Pressable>
 
-      <EffectName spread={spread} />
+      <EffectName name={spread} />
 
       {layer}
     </View>
   )
 }
 
-function EffectName({ spread }: EffectNameProps) {
+function EffectName({ name }: EffectNameProps) {
   const [isCopied, setIsCopied] = useState(false)
 
   async function copyName() {
-    const didCopy = await writeClipboardSample(spread)
+    const didCopy = await writeClipboardSample(name)
 
     setIsCopied(didCopy)
   }
@@ -71,7 +104,7 @@ function EffectName({ spread }: EffectNameProps) {
 
   return (
     <Pressable
-      accessibilityLabel={writeCopyLabel(spread, isCopied)}
+      accessibilityLabel={writeCopyLabel(name, isCopied)}
       accessibilityRole="button"
       style={looks.name}
       onBlur={forgetCopy}
@@ -79,7 +112,7 @@ function EffectName({ spread }: EffectNameProps) {
       onPress={copyName}
     >
       <Text numberOfLines={1} style={looks.nameWords}>
-        {spread}
+        {name}
       </Text>
       {isCopied && <Icon name="check" width={14} />}
       {isCopied == false && (
@@ -89,12 +122,12 @@ function EffectName({ spread }: EffectNameProps) {
   )
 }
 
-function writeCopyLabel(spread: ThemeSpread, isCopied: boolean) {
+function writeCopyLabel(name: string, isCopied: boolean) {
   if (isCopied) {
-    return `${copy.showcaseCopied} ${spread}`
+    return `${copy.showcaseCopied} ${name}`
   }
 
-  return `${copy.showcaseCopy} ${spread}`
+  return `${copy.showcaseCopy} ${name}`
 }
 
 const looks = StyleSheet.create({
@@ -112,6 +145,14 @@ const looks = StyleSheet.create({
     borderCurve: 'continuous',
     boxShadow: `0px 0px 0px 1px ${docsColors.hairline}`,
     backgroundColor: design.background,
+  },
+  // Where the reading screen has its toggle.
+  buttonOfScene: {
+    position: 'absolute',
+    top: `${(TOGGLE_MIDDLE / READING_SCREEN.height) * 100}%`,
+    insetInlineEnd: `${(TOGGLE_MIDDLE / READING_SCREEN.width) * 100}%`,
+    width: 0,
+    height: 0,
   },
   hoveredPicture: {
     boxShadow: `0px 0px 0px 2px ${docsColors.accent}`,

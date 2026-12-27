@@ -133,6 +133,31 @@ function bringsOnlyTheTwelve() {
   expect(listCopiedScenes('illustration')).toEqual([])
 }
 
+function bringsOnlyTheThemeSceneYouPick() {
+  const themeScenes = Object.keys(packageDetails.exports)
+    .map(function readControlName(publishedPath) {
+      return basename(publishedPath)
+    })
+    .filter(function isThemeScene(controlName) {
+      return controlName.endsWith('-scene')
+    })
+
+  function listCopiedThemeScenes(controlName) {
+    const files = listComponentFiles(sourceDirectory, controlName)
+
+    return themeScenes.filter(function isCopied(sceneName) {
+      return files.includes(join(sourceDirectory, `${sceneName}.ts`))
+    })
+  }
+
+  expect(themeScenes).toContain('skeleton-scene')
+  expect(listCopiedThemeScenes('theme-toggle')).toEqual([])
+
+  for (const sceneName of themeScenes) {
+    expect(listCopiedThemeScenes(sceneName)).toEqual([sceneName])
+  }
+}
+
 function listsTheFileThatOnlyTheWebUses() {
   const files = listComponentFiles(sourceDirectory, 'cross-fade')
   const names = files?.map(function readName(filePath) {
@@ -148,6 +173,10 @@ describe('listComponentFiles', function describeListComponentFiles() {
   test(
     'Illustration brings none of the scenes with a file of their own',
     bringsOnlyTheTwelve,
+  )
+  test(
+    'the theme toggle brings no scene, and a theme scene brings only itself',
+    bringsOnlyTheThemeSceneYouPick,
   )
   test(
     'also lists the file that takes its place on the web',

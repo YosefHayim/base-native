@@ -1,6 +1,6 @@
 {
   "title": "Theme toggle",
-  "description": "A sun that turns into a moon. The new theme spreads over the whole screen, in one of 29 ways.",
+  "description": "A sun that turns into a moon. The new theme spreads over the whole screen in one of 29 ways, or a small scene brings it.",
   "themeLabel": "Change the theme",
   "showcaseChapter": "Chapter 4",
   "showcaseTitle": "The last ferry",
@@ -19,8 +19,24 @@
   "softApi": "spread=\"soft-circle\"",
   "ringsName": "Rings, one after another",
   "ringsApi": "spread=\"rings\"",
+  "sceneTitle": "A whole scene",
+  "sceneNote": "A scene is a file of its own, so only the ones you import are copied into your app. Point at a button for a first look, then press it. The rope can also be pulled by hand. A press in the middle takes the scene back, or hurries the skeleton along.",
+  "sceneNames": {
+    "skeleton": "A skeleton pulls it down",
+    "screw": "The page hangs on one screw",
+    "swallow": "A swallow peels it off",
+    "skater": "A bear cuts it on skates",
+    "cat": "A cat pushes the sun off",
+    "penguin": "A penguin pulls the tablecloth",
+    "octopus": "Eight arms gather it up",
+    "ball": "A steel ball tips it over",
+    "zip": "It opens like a jacket",
+    "sign": "An old billboard turns",
+    "letter": "It folds up and posts itself",
+    "air-cushion": "Somebody pumps it up"
+  },
   "timeTitle": "How long it takes",
-  "timeNote": "duration is in milliseconds. The default is 800.",
+  "timeNote": "duration is in milliseconds. The default is 800, and a scene takes its own time of about two seconds.",
   "quickName": "Quick",
   "quickApi": "duration={450}",
   "slowName": "Slow",
@@ -48,7 +64,7 @@
     {
       "name": "onColorModeChange",
       "kind": "(themeMode: ThemeMode) => void",
-      "notes": "Runs once for every press, with the new theme. Required."
+      "notes": "Runs once for every press, with the new theme. A scene that is taken back tells the old theme again. Required."
     },
     {
       "name": "spread",
@@ -86,9 +102,14 @@
       "notes": "Quiet ones, without a shape. On phones blur looks like fade."
     },
     {
+      "name": "spread",
+      "kind": "ThemeScene",
+      "notes": "A whole scene, such as skeletonScene from touchmade/skeleton-scene. On phones, put ThemeScenePages from touchmade/theme-scene-pages around the screen. Without it the theme fades. While a scene plays there, the new screen only shows typed text that is kept in a store or above ThemeScenePages. Nothing is lost. A press in the middle takes the theme back."
+    },
+    {
       "name": "duration",
       "kind": "number",
-      "notes": "How long the spread takes, in milliseconds. Default 800. With reduce motion the theme changes at once."
+      "notes": "How long the spread takes, in milliseconds. Default 800, and a scene has its own time. With reduce motion the theme changes at once."
     },
     {
       "name": "lightLabel",
