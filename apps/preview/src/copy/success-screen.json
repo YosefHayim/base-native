@@ -1,0 +1,127 @@
+{
+  "title": "Success screen",
+  "description": "The moment after something worked: paid, booked or sent. It says so, shows the facts people want to keep, and leads on.",
+  "hint": "Copy the booking number. Done goes back, so you can book again.",
+  "class": {
+    "title": "Glazing for beginners",
+    "line": "Thursday 14 January, 18:30. Clay and tea are included.",
+    "pay": "Pay €48.00"
+  },
+  "booked": {
+    "title": "Your place is booked",
+    "line": "We sent the ticket to noa.levi@example.com.",
+    "facts": [
+      { "label": "Paid", "value": "€48.00" },
+      { "label": "When", "value": "Thu 14 January, 18:30" },
+      { "label": "Booking number", "value": "KLN-7204", "copyable": true }
+    ],
+    "more": "See my booking"
+  },
+  "paid": {
+    "title": "Payment sent",
+    "line": "Omar sees it right away.",
+    "facts": [
+      { "label": "Amount", "value": "€120.00" },
+      { "label": "To", "value": "Omar Haddad" },
+      { "label": "Date", "value": "27 December 2026" },
+      { "label": "Reference", "value": "PAY-88213", "copyable": true }
+    ],
+    "more": "Send another"
+  },
+  "sent": {
+    "title": "Your message is on its way",
+    "line": "We answer within one working day."
+  },
+  "long": {
+    "title": "Ihre Bestellung ist eingegangen",
+    "line": "Die Bestätigung kommt in den nächsten Minuten per E-Mail.",
+    "facts": [
+      { "label": "Betrag", "value": "1.248,00 €" },
+      {
+        "label": "Lieferadresse",
+        "value": "Töpferei am Alten Hafen, Speicherstraße 114, 20457 Hamburg"
+      },
+      { "label": "Bestellnummer", "value": "DE-2026-004418", "copyable": true }
+    ],
+    "words": {
+      "done": "Weiter einkaufen",
+      "more": "Bestellung ansehen",
+      "copied": "Kopiert"
+    }
+  },
+  "states": {
+    "booked": "Booked",
+    "bookedLine": "copyable puts a copy button next to a value",
+    "paid": "Paid",
+    "paidLine": "onMore shows the second, quiet way on",
+    "sent": "Only the news",
+    "sentLine": "Without facts and onMore",
+    "long": "Long words",
+    "longLine": "A long value goes below its label, never cut off"
+  },
+  "installCommand": "npx base-native add success-screen",
+  "manualImport": "import { SuccessScreen } from 'base-native/success-screen'",
+  "codeSample": "import * as Clipboard from 'expo-clipboard'\nimport { SuccessScreen } from 'base-native/success-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function BookedPage({ booking }: BookedPageProps) {\n  const insets = useSafeAreaInsets()\n\n  async function copyNumber(bookingNumber: string) {\n    await Clipboard.setStringAsync(bookingNumber)\n  }\n\n  return (\n    <SuccessScreen\n      facts={[\n        { label: 'Paid', value: booking.price },\n        { label: 'When', value: booking.startsAt },\n        { label: 'Booking number', value: booking.number, copyable: true },\n      ]}\n      insets={insets}\n      line=\"We sent the ticket to your email.\"\n      title=\"Your place is booked\"\n      onCopy={copyNumber}\n      onDone={openHome}\n      onMore={openBooking}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "What worked. A screen reader hears it when the screen opens. Required."
+    },
+    {
+      "name": "line",
+      "kind": "string",
+      "notes": "One sentence about what happens next."
+    },
+    {
+      "name": "facts",
+      "kind": "readonly SuccessFact[]",
+      "notes": "{ label, value, copyable }: the amount, the date, a number to copy."
+    },
+    {
+      "name": "onDone",
+      "kind": "() => void",
+      "notes": "The main button. Required."
+    },
+    {
+      "name": "onMore",
+      "kind": "() => void",
+      "notes": "Shows the second, quiet button."
+    },
+    {
+      "name": "onCopy",
+      "kind": "(value: string) => void | Promise<void>",
+      "notes": "Copies on a phone, for example with expo-clipboard. A browser copies by itself."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<SuccessWords>",
+      "notes": "The words of the buttons. English by default."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Takes the place of the drawing."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "SuccessWords copy",
+      "kind": "(label: string) => string",
+      "notes": "The spoken name of a copy button. Default Copy: Booking number."
+    }
+  ],
+  "words": {
+    "done": "Default Done.",
+    "more": "Default See the details.",
+    "copied": "Default Copied."
+  }
+}

@@ -52,6 +52,8 @@ interface StackedFieldProps extends FieldRowProps {
 
 type ChoiceKind = Extract<SettingKind, { type: 'choice' }>
 type NumberKind = Extract<SettingKind, { type: 'number' }>
+type ExamplesKind = Extract<SettingKind, { type: 'examples' }>
+type HandlerKind = Extract<SettingKind, { type: 'handler' }>
 
 export function SettingField({
   setting,
@@ -111,6 +113,26 @@ export function SettingField({
         </FieldRow>
       )
 
+    case 'examples':
+      return (
+        <ExamplesField
+          kind={kind}
+          name={label}
+          shownValue={shownValue}
+          onChange={onChange}
+        />
+      )
+
+    case 'handler':
+      return (
+        <HandlerField
+          kind={kind}
+          name={label}
+          shownValue={shownValue}
+          onChange={onChange}
+        />
+      )
+
     case 'words':
       return (
         <TextField
@@ -125,6 +147,59 @@ export function SettingField({
     default:
       return null
   }
+}
+
+function ExamplesField({
+  name,
+  kind,
+  shownValue,
+  onChange,
+}: FieldProps<ExamplesKind>) {
+  const exampleNames = Object.keys(kind.examples)
+
+  const shownName = exampleNames.find(function isShown(exampleName) {
+    return kind.examples[exampleName] == shownValue
+  })
+
+  function handleChoose(nextName: unknown) {
+    onChange(kind.examples[String(nextName)])
+  }
+
+  return (
+    <ChoiceField
+      kind={{ type: 'choice', choices: exampleNames }}
+      name={name}
+      shownValue={shownName}
+      onChange={handleChoose}
+    />
+  )
+}
+
+function HandlerField({
+  name,
+  kind,
+  shownValue,
+  onChange,
+}: FieldProps<HandlerKind>) {
+  function handleSwitch(isGiven: boolean) {
+    if (isGiven) {
+      onChange(kind.handler)
+
+      return
+    }
+
+    onChange(undefined)
+  }
+
+  return (
+    <FieldRow name={name}>
+      <Switch
+        checked={shownValue != null}
+        entrance="none"
+        onCheckedChange={handleSwitch}
+      />
+    </FieldRow>
+  )
 }
 
 function ChoiceField({

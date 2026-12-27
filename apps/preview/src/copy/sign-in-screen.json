@@ -1,0 +1,123 @@
+{
+  "title": "Sign in screen",
+  "description": "The whole screen, for any backend. Your app gets the email and the password, and answers with nothing or with what is wrong.",
+  "hint": "Try it: the right password is bread-and-butter, the right code is 204060. Every link opens the next screen.",
+  "states": {
+    "typing": "Typing",
+    "typingLine": "Nothing is judged yet",
+    "wrong": "Wrong password",
+    "wrongLine": "The link offers to reset it for this email",
+    "waiting": "Waiting",
+    "waitingLine": "A second press does nothing",
+    "failed": "No connection",
+    "failedLine": "onSignIn threw an error"
+  },
+  "installCommand": "npx base-native add sign-in-screen",
+  "manualImport": "import { SignInScreen } from 'base-native/sign-in-screen'",
+  "codeSample": "import { SignInScreen } from 'base-native/sign-in-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\ninterface TypedAccount {\n  email: string\n  password: string\n}\n\nexport function SignInPage() {\n  const insets = useSafeAreaInsets()\n\n  async function signIn({ email, password }: TypedAccount) {\n    const isRight = await account.signIn(email, password)\n\n    if (isRight == false) {\n      return { field: 'password', message: \"That password isn't right\" }\n    }\n\n    router.replace('/home')\n  }\n\n  return (\n    <SignInScreen\n      insets={insets}\n      onForgotPassword={openForgotPassword}\n      onSignIn={signIn}\n      onSignUp={openSignUp}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "onSignIn",
+      "kind": "(typed: { email: string; password: string }) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Return nothing when it worked, or { message, field }. The field is email or password. Required."
+    },
+    {
+      "name": "defaultEmail",
+      "kind": "string",
+      "notes": "The email at the start, such as the last one used."
+    },
+    {
+      "name": "onForgotPassword",
+      "kind": "(email: string) => void",
+      "notes": "Gets the typed email. Without it, the link isn't shown."
+    },
+    {
+      "name": "onSignUp",
+      "kind": "() => void",
+      "notes": "Shows the link to a new account."
+    },
+    {
+      "name": "onApple",
+      "kind": "() => void",
+      "notes": "Shows the Apple button."
+    },
+    {
+      "name": "onGoogle",
+      "kind": "() => void",
+      "notes": "Shows the Google button."
+    },
+    {
+      "name": "onPasskey",
+      "kind": "() => void",
+      "notes": "Shows the passkey button."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<SignInWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Stands above the title, such as your logo."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    }
+  ],
+  "words": {
+    "title": "Default Welcome back.",
+    "back": "The spoken name of the back button. Default Back.",
+    "email": "Default Email.",
+    "emailExample": "Shown in the empty field. Default you@example.com.",
+    "password": "Default Password.",
+    "showPassword": "The spoken name of the eye. Default Show password.",
+    "hidePassword": "The same eye while the password shows. Default Hide password.",
+    "forgot": "Default Forgot password?",
+    "resetFor": "Takes its place after a wrong password. {email} becomes the typed one. Default Reset it for {email}.",
+    "signIn": "The main button. Default Sign in.",
+    "or": "Between the main button and the others. Default or.",
+    "apple": "Default Continue with Apple.",
+    "google": "Default Continue with Google.",
+    "passkey": "Default Use a passkey.",
+    "newHere": "Default New here?",
+    "signUp": "Default Create an account.",
+    "emailMissing": "Default Type your email.",
+    "emailIncomplete": "Default Check your email, it looks unfinished.",
+    "passwordMissing": "Default Type your password.",
+    "failed": "When onSignIn throws. Default We couldn't sign you in. Check your connection and try again."
+  },
+  "email": "noa.levi@example.com",
+  "unfinishedEmail": "noa.levi",
+  "wrongPassword": "clay-pot",
+  "rightPassword": "Kiln-fire-27",
+  "problem": "That password isn't right",
+  "german": {
+    "title": "Schön, dass Sie wieder da sind",
+    "email": "E-Mail-Adresse",
+    "password": "Passwort",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "forgot": "Haben Sie Ihr Passwort vergessen?",
+    "resetFor": "Passwort für {email} zurücksetzen",
+    "signIn": "Mit E-Mail-Adresse anmelden",
+    "or": "oder",
+    "apple": "Mit Apple fortfahren",
+    "google": "Mit Google fortfahren",
+    "passkey": "Stattdessen einen Passkey verwenden",
+    "newHere": "Sind Sie zum ersten Mal hier?",
+    "signUp": "Kostenloses Benutzerkonto erstellen"
+  }
+}

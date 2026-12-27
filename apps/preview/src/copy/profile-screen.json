@@ -1,0 +1,142 @@
+{
+  "person": {
+    "name": "Noa Levi",
+    "userName": "@noa.clay",
+    "line": "Cups, bowls and the odd teapot. I share a gas kiln with six people in Haifa."
+  },
+  "newPerson": { "name": "Tom Whitfield", "userName": "@tom.w" },
+  "numbers": [
+    { "id": "pieces", "amount": "148", "label": "pieces" },
+    { "id": "firings", "amount": "31", "label": "firings" },
+    { "id": "followers", "amount": "1,204", "label": "followers" }
+  ],
+  "days": {
+    "title": "Days at the wheel",
+    "label": "Days at the wheel",
+    "hours": [
+      0, 2, 1, 0, 3, 4, 0, 0, 1, 0, 2, 0, 0, 5, 1, 0, 0, 0, 2, 3, 0, 1, 4, 0, 0,
+      2, 0, 1, 0, 0, 3
+    ]
+  },
+  "firings": {
+    "title": "Latest firings",
+    "rows": [
+      {
+        "id": "1",
+        "title": "Celadon bowls",
+        "line": "9 pieces, 1 cracked",
+        "value": "Friday"
+      },
+      {
+        "id": "2",
+        "title": "Teapot, third try",
+        "line": "The lid fits",
+        "value": "4 June"
+      },
+      {
+        "id": "3",
+        "title": "Test tiles",
+        "line": "12 glazes",
+        "value": "28 May"
+      }
+    ]
+  },
+  "about": {
+    "title": "Good to know",
+    "rows": [
+      { "id": "place", "title": "Haifa", "icon": "place" },
+      { "id": "site", "title": "noalevi.example", "icon": "globe" },
+      { "id": "since", "title": "Here since March 2024", "icon": "calendar" }
+    ]
+  },
+  "german": {
+    "edit": "Bearbeiten",
+    "share": "Profil teilen",
+    "addLine": "Ein paar Worte über Sie hinzufügen"
+  },
+  "longName": "Alexandra-Marie von Hohenstein-Waldburg",
+  "otherPerson": {
+    "name": "Jonas Berg",
+    "userName": "@jonas.berg",
+    "line": "Tall vases, mostly blue. Teaches on Tuesdays."
+  },
+  "title": "Profile screen",
+  "description": "A person's own page: picture, name, a few numbers and your sections. While you scroll, the picture gets small and moves into the bar.",
+  "hint": "Scroll, and the picture moves into the bar. Press Edit, change the name and save: it comes back with the new one.",
+  "states": {
+    "own": "Own page",
+    "ownLine": "Edit and share show with their callbacks",
+    "new": "Just signed up",
+    "newLine": "Without a line, it offers to add one",
+    "other": "Someone else",
+    "otherLine": "Without onEdit, nothing can be changed",
+    "long": "A long name",
+    "longLine": "Two lines on the page, cut short in the bar"
+  },
+  "installCommand": "npx base-native add profile-screen",
+  "manualImport": "import { ProfileScreen } from 'base-native/profile-screen'",
+  "codeSample": "import { ProfileScreen } from 'base-native/profile-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function MyProfilePage() {\n  const insets = useSafeAreaInsets()\n  const person = useMe()\n\n  return (\n    <ProfileScreen\n      insets={insets}\n      numbers={[\n        { id: 'pieces', amount: '148', label: 'pieces' },\n        { id: 'followers', amount: '1,204', label: 'followers' },\n      ]}\n      person={person}\n      sections={[\n        { id: 'latest', title: 'Latest', children: <LatestPieces /> },\n      ]}\n      onBack={router.back}\n      onEdit={openEditProfile}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "person",
+      "kind": "ProfilePerson",
+      "notes": "{ name, userName, line }. Only the name must be there. Required."
+    },
+    {
+      "name": "numbers",
+      "kind": "readonly ProfileNumber[]",
+      "notes": "{ id, amount, label, onPress }. The amount is text, so you write it the way people do there."
+    },
+    {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How a number moves when it changes. Default none."
+    },
+    {
+      "name": "sections",
+      "kind": "readonly ProfileSection[]",
+      "notes": "{ id, title, children }. Anything of yours, under a title."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "A photo of any size, cut round at 80. Without it, the name gets its own drawing."
+    },
+    {
+      "name": "onEdit",
+      "kind": "() => void",
+      "notes": "Shows Edit in the bar, and offers to add a line when there is none."
+    },
+    {
+      "name": "onShare",
+      "kind": "() => void",
+      "notes": "Shows the share button."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<ProfileWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    }
+  ],
+  "words": {
+    "back": "Spoken for the back button. Default Back.",
+    "edit": "Default Edit.",
+    "share": "Spoken for the share button. Default Share profile.",
+    "addLine": "Default Add a few words about you."
+  }
+}

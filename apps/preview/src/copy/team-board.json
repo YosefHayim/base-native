@@ -1,0 +1,267 @@
+{
+  "english": {
+    "useTitle": "What do you want to keep track of?",
+    "uses": {
+      "orders": {
+        "label": "Orders",
+        "line": "From the first request to the delivery",
+        "rows": [
+          "Café Miro bowls",
+          "Wedding plates",
+          "12 espresso cups",
+          "Vase, blue glaze",
+          "Bakery tiles",
+          "Lamp shade",
+          "Sushi set, Dana",
+          "Garden pots",
+          "Hotel mugs",
+          "Birthday tray"
+        ]
+      },
+      "projects": {
+        "label": "Projects",
+        "line": "Who does what, and by when",
+        "rows": [
+          "Spring collection",
+          "New website",
+          "October market",
+          "Second kiln",
+          "Photo day",
+          "Apprentice",
+          "Glaze shelf",
+          "Winter classes",
+          "Shop window",
+          "Year in numbers"
+        ]
+      },
+      "customers": {
+        "label": "Customers",
+        "line": "Everybody you talk to, in one list",
+        "rows": [
+          "Café Miro",
+          "Dana Azulay",
+          "Hotel Lindholm",
+          "Fifth Bakery",
+          "Tomás Ortega",
+          "Studio Fern",
+          "Mei Tanaka",
+          "Garden House",
+          "Ruth Adler",
+          "Little Oven"
+        ]
+      },
+      "content": {
+        "label": "Posts and videos",
+        "line": "Ideas, drafts and what is live",
+        "rows": [
+          "How bowls start",
+          "Meet the team",
+          "Glaze test, 3",
+          "Open studio day",
+          "Five mistakes",
+          "Packing orders",
+          "Our first kiln",
+          "A day with Noa",
+          "Winter colors",
+          "Ask us anything"
+        ]
+      }
+    },
+    "peopleTitle": "How many are you?",
+    "peopleLine": "Count everybody who should see it",
+    "teamTitle": "What is your team called?",
+    "teamExample": "Clay & Co",
+    "columnsTitle": "What do you want to see for each one?",
+    "columnsLine": "Choose as many as you like",
+    "columns": {
+      "owner": "Who",
+      "status": "Status",
+      "due": "Due date",
+      "price": "Price",
+      "files": "Files",
+      "place": "Place"
+    },
+    "experienceTitle": "Have you used an app like this?",
+    "experienceLine": "We show you around when it's new",
+    "experienceLow": "Never",
+    "experienceHigh": "Every day",
+    "tip": "Press a row to open it",
+    "statuses": ["Doing", "Done", "New", "Doing"],
+    "dueDates": [
+      "4 Jan",
+      "9 Jan",
+      "12 Jan",
+      "20 Jan",
+      "2 Feb",
+      "8 Feb",
+      "11 Feb",
+      "19 Feb",
+      "1 Mar",
+      "6 Mar"
+    ],
+    "prices": [
+      "$480",
+      "$1,260",
+      "$216",
+      "$95",
+      "$740",
+      "$130",
+      "$310",
+      "$88",
+      "$560",
+      "$45"
+    ],
+    "places": [
+      "Haifa",
+      "Lisbon",
+      "Oslo",
+      "Haifa",
+      "Porto",
+      "Rome",
+      "Kyoto",
+      "Oslo",
+      "Lisbon",
+      "Porto"
+    ]
+  },
+  "hebrew": {
+    "useTitle": "אחרי מה תרצו לעקוב?",
+    "uses": {
+      "orders": {
+        "label": "הזמנות",
+        "line": "מהבקשה הראשונה ועד המשלוח",
+        "rows": [
+          "קערות לקפה מירו",
+          "צלחות לחתונה",
+          "12 כוסות אספרסו",
+          "אגרטל כחול",
+          "אריחים למאפייה",
+          "אהיל",
+          "סט סושי לדנה",
+          "עציצים לגינה",
+          "ספלים למלון",
+          "מגש יום הולדת"
+        ]
+      },
+      "projects": {
+        "label": "פרויקטים",
+        "line": "מי עושה מה, ועד מתי",
+        "rows": [
+          "קולקציית אביב",
+          "אתר חדש",
+          "יריד אוקטובר",
+          "תנור שני",
+          "יום צילומים",
+          "שוליה",
+          "מדף גלזורות",
+          "חוגי חורף",
+          "חלון ראווה",
+          "סיכום שנה"
+        ]
+      },
+      "customers": {
+        "label": "לקוחות",
+        "line": "כל מי שאתם בקשר איתו, ברשימה אחת",
+        "rows": [
+          "קפה מירו",
+          "דנה אזולאי",
+          "מלון לינדהולם",
+          "המאפייה בחמישי",
+          "תומאס אורטגה",
+          "סטודיו שרך",
+          "מיי טנאקה",
+          "בית הגן",
+          "רות אדלר",
+          "התנור הקטן"
+        ]
+      },
+      "content": {
+        "label": "פוסטים וסרטונים",
+        "line": "רעיונות, טיוטות ומה שכבר באוויר",
+        "rows": [
+          "איך נולדת קערה",
+          "הכירו את הצוות",
+          "ניסוי גלזורה 3",
+          "יום פתוח",
+          "חמש טעויות",
+          "אריזת הזמנות",
+          "התנור הראשון",
+          "יום עם נועה",
+          "צבעי חורף",
+          "שאלו אותנו"
+        ]
+      }
+    },
+    "peopleTitle": "כמה אתם?",
+    "peopleLine": "כל מי שצריך לראות את הלוח",
+    "teamTitle": "איך קוראים לצוות?",
+    "teamExample": "חומר ושות׳",
+    "columnsTitle": "מה תרצו לראות בכל שורה?",
+    "columnsLine": "אפשר לבחור כמה שרוצים",
+    "columns": {
+      "owner": "מי",
+      "status": "מצב",
+      "due": "תאריך יעד",
+      "price": "מחיר",
+      "files": "קבצים",
+      "place": "מקום"
+    },
+    "experienceTitle": "השתמשתם פעם באפליקציה כזאת?",
+    "experienceLine": "אם זה חדש לכם, נראה לכם איך",
+    "experienceLow": "אף פעם",
+    "experienceHigh": "כל יום",
+    "tip": "לחיצה על שורה פותחת אותה",
+    "statuses": ["בעבודה", "מוכן", "חדש", "בעבודה"],
+    "dueDates": [
+      "4.1",
+      "9.1",
+      "12.1",
+      "20.1",
+      "2.2",
+      "8.2",
+      "11.2",
+      "19.2",
+      "1.3",
+      "6.3"
+    ],
+    "prices": [
+      "₪480",
+      "₪1,260",
+      "₪216",
+      "₪95",
+      "₪740",
+      "₪130",
+      "₪310",
+      "₪88",
+      "₪560",
+      "₪45"
+    ],
+    "places": [
+      "חיפה",
+      "ליסבון",
+      "אוסלו",
+      "חיפה",
+      "פורטו",
+      "רומא",
+      "קיוטו",
+      "אוסלו",
+      "ליסבון",
+      "פורטו"
+    ]
+  },
+  "people": [
+    "Noa Levi",
+    "Tomás Ortega",
+    "Mei Tanaka",
+    "Amara Okafor",
+    "Jonas Lind",
+    "Dana Azulay"
+  ],
+  "finishedAnswers": {
+    "use": "orders",
+    "people": 8,
+    "team": "Clay & Co",
+    "columns": ["owner", "status", "due"],
+    "experience": 4
+  }
+}

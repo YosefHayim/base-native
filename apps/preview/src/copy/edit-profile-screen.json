@@ -1,0 +1,130 @@
+{
+  "profile": {
+    "name": "Noa Levi",
+    "userName": "noa.clay",
+    "about": "Cups, bowls and the odd teapot. I share a gas kiln with six people in Haifa."
+  },
+  "typedUserName": "Noa Levi",
+  "takenUserNames": ["noa.levi", "noa"],
+  "ideas": ["noa.levi.27", "noa.pots"],
+  "freeUserName": "noa.kiln",
+  "longAbout": "I make cups, bowls and the odd teapot, mostly from a dark clay that comes from the hills near Safed. I share a gas kiln with six people in Haifa, and on Fridays the studio is open to anyone who wants to try.",
+  "finishing": {
+    "title": "One last thing",
+    "choosePicture": "Add a photo",
+    "save": "Done"
+  },
+  "german": {
+    "title": "Profil bearbeiten",
+    "line": "Das sehen andere",
+    "choosePicture": "Profilfoto ändern",
+    "name": "Vor- und Nachname",
+    "userName": "Benutzername",
+    "userNameTaken": "{userName} ist leider schon vergeben",
+    "freeIdeas": "Noch verfügbar",
+    "about": "Über Sie",
+    "lettersLeft": "noch {count} Zeichen",
+    "save": "Änderungen speichern",
+    "unsaved": "Ihre Änderungen sind noch nicht gespeichert",
+    "leave": "Ohne Speichern verlassen"
+  },
+  "changedName": "Noa Levi-Berg",
+  "newName": "Tom Whitfield",
+  "checkFree": "Free",
+  "checkTaken": "Taken",
+  "justTaken": "Someone just took this one",
+  "title": "Edit profile screen",
+  "description": "Name, user name, a few words and a picture. It checks the user name while someone types, offers free ones, and asks once before changes get lost.",
+  "hint": "Type noa.levi as the user name: it is taken, and two free ones can be pressed. Or press back after a change.",
+  "states": {
+    "taken": "User name taken",
+    "takenLine": "A press on a free one fills it in",
+    "free": "User name free",
+    "freeLine": "onCheckUserName answered { isFree: true }",
+    "leaving": "Leaving with changes",
+    "leavingLine": "Asks once, also for the back button of Android",
+    "new": "Right after signing up",
+    "newLine": "The name suggests a user name and draws a picture",
+    "tooLong": "Too many words",
+    "tooLongLine": "Says how many, and never cuts off the text",
+    "failed": "No connection",
+    "failedLine": "What was typed stays"
+  },
+  "installCommand": "npx base-native add edit-profile-screen",
+  "manualImport": "import { EditProfileScreen } from 'base-native/edit-profile-screen'",
+  "codeSample": "import {\n  type EditedProfile,\n  EditProfileScreen,\n} from 'base-native/edit-profile-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function EditProfilePage() {\n  const insets = useSafeAreaInsets()\n  const me = useMe()\n\n  async function checkUserName(userName: string) {\n    const isFree = await users.isFree(userName)\n\n    return { isFree }\n  }\n\n  async function save(profile: EditedProfile) {\n    const isSaved = await users.save(profile)\n\n    if (isSaved == false) {\n      return { field: 'userName', message: 'Someone just took this one' }\n    }\n\n    router.back()\n  }\n\n  return (\n    <EditProfileScreen\n      defaultProfile={me}\n      insets={insets}\n      onBack={router.back}\n      onCheckUserName={checkUserName}\n      onSave={save}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "onSave",
+      "kind": "(profile: EditedProfile) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Return nothing when it is saved, or { message, field }. The field is name, userName or about. Required."
+    },
+    {
+      "name": "defaultProfile",
+      "kind": "EditedProfile",
+      "notes": "{ name, userName, about } at the start. Empty for someone who just signed up."
+    },
+    {
+      "name": "onCheckUserName",
+      "kind": "(userName: string) => Promise<UserNameCheck>",
+      "notes": "Return { isFree, ideas }. It is asked after a short pause in typing, and never about the user name this person already has."
+    },
+    {
+      "name": "onChoosePicture",
+      "kind": "() => void",
+      "notes": "Shows Change photo. Open the photos of the phone, then give the screen a new picture."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "A photo of any size, cut round at 80. Without it, the name gets its own drawing."
+    },
+    {
+      "name": "aboutLength",
+      "kind": "number",
+      "notes": "How many letters the text about the person may have. Default 160."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button. With changes, the first press asks and the second one leaves."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<EditProfileWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    }
+  ],
+  "words": {
+    "back": "Spoken for the back button. Default Back.",
+    "title": "Default Edit profile.",
+    "line": "Default This is what others see.",
+    "choosePicture": "Default Change photo.",
+    "name": "Default Name.",
+    "userName": "Default User name.",
+    "userNameFree": "{userName} becomes the typed one. Default {userName} is yours if you want it.",
+    "userNameTaken": "Default {userName} is taken.",
+    "freeIdeas": "Stands before the free ones. Default Still free.",
+    "about": "Default About you.",
+    "aboutExample": "Default What would you tell someone you just met?",
+    "lettersLeft": "{count} becomes the number. Default {count} left.",
+    "lettersTooMany": "Default {count} too many.",
+    "save": "Default Save.",
+    "unsaved": "Default You haven't saved your changes.",
+    "leave": "Default Leave without saving.",
+    "nameMissing": "Default Type your name.",
+    "userNameShort": "Default Use at least 3 letters or numbers.",
+    "aboutTooLong": "Default Make this a little shorter.",
+    "failed": "Shown when your app throws. Default We couldn't save that. Check your connection and try again."
+  }
+}

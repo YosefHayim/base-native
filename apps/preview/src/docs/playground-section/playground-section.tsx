@@ -8,6 +8,7 @@ import en from '@/en.json'
 import { CodeText } from '../code-box'
 import { CopyCodeButton } from '../copy-code-button'
 import { docsColors } from '../docs-colors'
+import { ScreenPhone } from '../screen-phone'
 import { writeCodeSample } from './code-sample'
 import {
   connectControls,
@@ -67,7 +68,7 @@ export function PlaygroundSection({ playground }: PlaygroundSectionProps) {
 
   const panelLayout = pickPanelLayout(isNarrow, isWide)
 
-  const drawnControl = (
+  let drawnControl = (
     <View
       key={mountKey}
       style={[looks.drawing, playground.isWide == true && looks.wideDrawing]}
@@ -75,6 +76,16 @@ export function PlaygroundSection({ playground }: PlaygroundSectionProps) {
       {connectControls(playground, drawing, handleChange)}
     </View>
   )
+
+  if (playground.isScreen == true) {
+    drawnControl = (
+      <ScreenPhone>
+        <View key={mountKey} style={looks.wholeScreen}>
+          {connectControls(playground, drawing, handleChange)}
+        </View>
+      </ScreenPhone>
+    )
+  }
 
   return (
     <RoundedFrame>
@@ -180,6 +191,9 @@ function describeLooks(theme: Theme) {
     },
     drawing: {
       maxWidth: '100%',
+    },
+    wholeScreen: {
+      flex: 1,
     },
     wideDrawing: {
       alignSelf: 'stretch',
