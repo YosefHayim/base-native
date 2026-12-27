@@ -20,6 +20,7 @@ import { PageHeaderPicture } from './page-header-picture'
 import {
   describePictureJourney,
   describeSeating,
+  hasRoomForPicture,
   isSeated,
   type PicturePlace,
   readLeavingDistance,
@@ -105,9 +106,15 @@ export function PageHeaderBar({
     titleStart = EARLIER_PAGES_START + EARLIER_PAGES_WIDTH
   }
 
+  let endGapWithAction = BAR_PADDING
+
+  if (primaryAction != null) {
+    endGapWithAction = BAR_PADDING + actionWidth + SEAT_GAP
+  }
+
   // The title has the whole bar until the action arrives.
-  if (primaryAction != null && isActionSeated) {
-    titleEndGap = BAR_PADDING + actionWidth + SEAT_GAP
+  if (isActionSeated) {
+    titleEndGap = endGapWithAction
   }
 
   if (pictureBox != null && frameWidth > 0) {
@@ -120,14 +127,27 @@ export function PageHeaderBar({
       seatTop: topInset + (height - topInset - SEATED_PICTURE_HEIGHT) / 2,
     })
 
+    const startAfterPicture =
+      titleStart + place.width * journey.smallestScale + SEAT_GAP
+    const staysInBar = hasRoomForPicture({
+      frameWidth,
+      titleStart: startAfterPicture,
+      titleEndGap: endGapWithAction,
+    })
+
     nameLeavesAt = journey.distance
-    titleStart += place.width * journey.smallestScale + SEAT_GAP
+
+    if (staysInBar) {
+      titleStart = startAfterPicture
+    }
+
     shownPicture = (
       <PageHeaderPicture
         journey={journey}
         picture={picture}
         place={place}
         scrolledDown={scrolledDown}
+        staysInBar={staysInBar}
       />
     )
   }

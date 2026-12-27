@@ -142,7 +142,9 @@ function ListRow({ label, detail }: ListRowProps) {
 const looks = StyleSheet.create({
   screen: {
     width: '100%',
+    maxWidth: 360,
     height: 400,
+    alignSelf: 'center',
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: design.border,

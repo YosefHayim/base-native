@@ -122,7 +122,10 @@ export function CardHeader({
   const state = states[place]
   const nextState = findNextState(states, place)
   const shownDetail = detail != null && (
-    <Text numberOfLines={1} style={looks.detail}>
+    <Text
+      numberOfLines={1}
+      style={[looks.detail, state == null && looks.detailBesideTitle]}
+    >
       {detail}
     </Text>
   )
@@ -162,7 +165,7 @@ export function CardHeader({
           </View>
         )}
 
-        <View style={looks.secondLine}>
+        <View style={[looks.secondLine, state != null && looks.wrappingLine]}>
           <View style={looks.words}>
             <Text accessibilityRole="header" style={looks.title}>
               {title}
@@ -442,12 +445,20 @@ function describeLooks(design: Design) {
       fontVariant: ['tabular-nums'],
       lineHeight: design.labelSize + 6,
     },
+    // A price stays whole. The title can take a second line instead.
+    detailBesideTitle: {
+      flexShrink: 0,
+      maxWidth: '60%',
+    },
     secondLine: {
       flexDirection: 'row',
-      flexWrap: 'wrap',
       alignItems: 'center',
       columnGap: design.dialogGap,
       rowGap: design.actionGap,
+    },
+    // A button needs room. A price or three dots always fit beside the title.
+    wrappingLine: {
+      flexWrap: 'wrap',
     },
     words: {
       flexGrow: 1,

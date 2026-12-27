@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   describePictureJourney,
+  hasRoomForPicture,
   isSeated,
   readLeavingDistance,
 } from './page-header-seats'
@@ -54,6 +55,17 @@ describe('page header', function describePageHeader() {
     })
 
     expect(distance).toBe(readLeavingDistance(160, barHeight))
+  })
+
+  it('leaves the picture out of a bar where the title would be cut', function leavesOut() {
+    const barWithEverything = { titleStart: 117, titleEndGap: 85 }
+
+    expect(hasRoomForPicture({ ...barWithEverything, frameWidth: 390 })).toBe(
+      true,
+    )
+    expect(hasRoomForPicture({ ...barWithEverything, frameWidth: 246 })).toBe(
+      false,
+    )
   })
 
   it('hands a press to the bar only after the large one is gone', function hands() {

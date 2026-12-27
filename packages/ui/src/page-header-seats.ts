@@ -51,6 +51,25 @@ export function describePictureJourney({
   }
 }
 
+// About two words of the title on each of its two lines.
+const LEAST_TITLE_ROOM = 96
+
+interface BarRoom {
+  frameWidth: number
+  // With the picture before it and the action after it.
+  titleStart: number
+  titleEndGap: number
+}
+
+// In a narrow bar the title matters more than a small picture.
+export function hasRoomForPicture({
+  frameWidth,
+  titleStart,
+  titleEndGap,
+}: BarRoom): boolean {
+  return frameWidth - titleStart - titleEndGap >= LEAST_TITLE_ROOM
+}
+
 const TAKES_A_SEAT_WITHIN = 24
 
 export function describeSeating(leavingDistance: number): [number, number] {

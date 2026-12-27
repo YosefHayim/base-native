@@ -16,6 +16,8 @@ interface PageHeaderPictureProps {
   place: PicturePlace
   journey: PictureJourney
   scrolledDown: Animated.Value
+  // In a narrow bar it fades on the way and leaves its seat to the title.
+  staysInBar: boolean
 }
 
 // One picture all the way: it shrinks from its place in the page into the bar
@@ -25,11 +27,17 @@ export function PageHeaderPicture({
   place,
   journey,
   scrolledDown,
+  staysInBar,
 }: PageHeaderPictureProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
   const { distance, smallestScale, moveDown } = journey
+  let seatedOpacity = 0
+
+  if (staysInBar) {
+    seatedOpacity = 1
+  }
 
   let moveSideways = journey.moveTowardsEnd
   let transformOrigin = 'left top'
@@ -44,7 +52,7 @@ export function PageHeaderPicture({
       return {
         opacity: scrolledDown.interpolate({
           inputRange: describeSeating(distance),
-          outputRange: [0, 1],
+          outputRange: [0, seatedOpacity],
           extrapolate: 'clamp',
         }),
         transform: [
@@ -73,7 +81,13 @@ export function PageHeaderPicture({
       extrapolate: 'clamp',
     })
 
-    return { transform: [{ translateY }, { translateX }, { scale }] }
+    const opacity = scrolledDown.interpolate({
+      inputRange: [distance / 2, distance],
+      outputRange: [1, seatedOpacity],
+      extrapolate: 'clamp',
+    })
+
+    return { opacity, transform: [{ translateY }, { translateX }, { scale }] }
   }
 
   return (
