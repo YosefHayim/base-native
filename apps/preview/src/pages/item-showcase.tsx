@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import {
   Item,
   ItemActions,
@@ -86,15 +87,17 @@ export function ItemShowcase() {
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
 
       <View onLayout={rememberFullHeight} style={room.held}>
-        <ItemGroup>{devices.map(showDevice)}</ItemGroup>
+        <CrossFade name={String(devices.length)}>
+          <ItemGroup>{devices.map(showDevice)}</ItemGroup>
 
-        {isAnySignedOut && (
-          <Button
-            label={copy.showcaseRestore}
-            onPress={restoreDevices}
-            variant="ghost"
-          />
-        )}
+          {isAnySignedOut && (
+            <Button
+              label={copy.showcaseRestore}
+              onPress={restoreDevices}
+              variant="ghost"
+            />
+          )}
+        </CrossFade>
       </View>
     </ShowcaseSheet>
   )

@@ -1,5 +1,6 @@
 import { Alert, AlertDescription, AlertTitle } from 'base-native/alert'
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
@@ -18,7 +19,9 @@ export function AlertShowcase() {
     <ShowcaseSheet>
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
 
-      <PaymentAlert isCardReplaced={isCardReplaced} />
+      <CrossFade name={String(isCardReplaced)}>
+        <PaymentAlert isCardReplaced={isCardReplaced} />
+      </CrossFade>
 
       <Button
         entrance="none"

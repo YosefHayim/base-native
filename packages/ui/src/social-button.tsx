@@ -15,7 +15,10 @@ import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 const SOCIAL_ICON_SIDE = 20
 
-export type SocialPlatform = Exclude<BrandIconName, 'google-play'>
+export type SocialPlatform = Exclude<
+  BrandIconName,
+  'appgallery' | 'galaxy-store' | 'google-play'
+>
 
 export type SocialButtonVariant = 'brand' | 'color' | 'gray'
 export type SocialButtonSize = 'md' | 'lg'

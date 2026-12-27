@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { theme } from 'base-native/theme'
 import { listCitiesOffWork, TimeZoneRibbon } from 'base-native/time-zone-ribbon'
 import { useState } from 'react'
@@ -57,32 +58,35 @@ export function TimeZoneRibbonShowcase() {
       />
 
       <View style={looks.footer}>
-        <View style={looks.answerPlace}>
-          <Text
-            accessibilityLiveRegion="polite"
-            style={[looks.answer, suitsEveryone && looks.goodAnswer]}
-          >
-            {describeAnswer()}
-          </Text>
+        <View accessibilityLiveRegion="polite">
+          <CrossFade name={String(isSent)}>
+            <View style={looks.answerPlace}>
+              <Text style={[looks.answer, suitsEveryone && looks.goodAnswer]}>
+                {describeAnswer()}
+              </Text>
+            </View>
+          </CrossFade>
         </View>
 
-        {isSent == false && (
-          <Button
-            disabled={suitsEveryone == false}
-            entrance="none"
-            label={copy.showcaseSend}
-            onPress={send}
-          />
-        )}
+        <CrossFade name={String(isSent)}>
+          {isSent == false && (
+            <Button
+              disabled={suitsEveryone == false}
+              entrance="none"
+              label={copy.showcaseSend}
+              onPress={send}
+            />
+          )}
 
-        {isSent && (
-          <Button
-            entrance="none"
-            label={copy.showcaseChange}
-            onPress={changeTime}
-            variant="outline"
-          />
-        )}
+          {isSent && (
+            <Button
+              entrance="none"
+              label={copy.showcaseChange}
+              onPress={changeTime}
+              variant="outline"
+            />
+          )}
+        </CrossFade>
       </View>
     </ShowcaseSheet>
   )

@@ -1,20 +1,19 @@
-import type { ReactNode } from 'react'
 import {
+  Pressable,
   type StyleProp,
   StyleSheet,
   Text,
   View,
   type ViewStyle,
 } from 'react-native'
-import { Circle, Path, Rect, Svg } from 'react-native-svg'
 
+import { BrandIcon } from './brand-icon'
 import { Entrance, type EntrancePreset } from './entrance'
 import {
   type MobileAppStore,
   type MobileAppStoreSize,
+  readStoreBrand,
   readStoreButtonMetrics,
-  readStoreGlyphDefinition,
-  type StoreGlyphShape,
 } from './mobile-app-store-registry'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -27,43 +26,100 @@ export {
   readStoreButtonMetrics,
 } from './mobile-app-store-registry'
 
-interface StoreGlyphProps {
-  color: string
-  side: number
-  store: MobileAppStore
-}
-
 interface StorePalette {
   border: string
   ink: string
   plate: string
 }
 
+interface StoreFaceProps {
+  eyebrow: string
+  ink: string
+  size: MobileAppStoreSize
+  store: MobileAppStore
+  storeName: string
+}
+
+interface PressState {
+  pressed: boolean
+}
+
 interface MobileAppStoreButtonProps {
   eyebrow: string
   store: MobileAppStore
   storeName: string
+  onPress?: () => void
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
   size?: MobileAppStoreSize
   variant?: MobileAppStoreVariant
 }
 
-function StoreGlyph({ color, side, store }: StoreGlyphProps): ReactNode {
-  const definition = readStoreGlyphDefinition(store)
+function StoreFace({ eyebrow, ink, size, store, storeName }: StoreFaceProps) {
+  const looks = useLooks(describeLooks)
+  const metrics = readStoreButtonMetrics(size)
+  const eyebrowLook = {
+    color: ink,
+    fontSize: metrics.eyebrowSize,
+    lineHeight: metrics.eyebrowLineHeight,
+  }
+  const storeNameLook = {
+    color: ink,
+    fontSize: metrics.storeNameSize,
+    lineHeight: metrics.storeNameLineHeight,
+  }
 
   return (
-    <Svg height={side} viewBox={definition.viewBox} width={side}>
-      {definition.shapes.map(function insertShape(shape, index) {
-        return drawGlyphShape(shape, color, index)
-      })}
-    </Svg>
+    <>
+      <StoreMark ink={ink} side={metrics.markSide} store={store} />
+
+      <View style={looks.words}>
+        <Text numberOfLines={1} style={[looks.eyebrow, eyebrowLook]}>
+          {eyebrow}
+        </Text>
+
+        <Text numberOfLines={1} style={[looks.storeName, storeNameLook]}>
+          {storeName}
+        </Text>
+      </View>
+    </>
   )
 }
+
+interface StoreMarkProps {
+  ink: string
+  side: number
+  store: MobileAppStore
+}
+
+function StoreMark({ ink, side, store }: StoreMarkProps) {
+  const brand = readStoreBrand(store)
+
+  // Apple's logo has no colors of its own. The other three keep theirs.
+  if (brand == 'apple') {
+    const appleLook = { marginHorizontal: -side * APPLE_EMPTY_SIDE_SHARE }
+
+    return (
+      <BrandIcon
+        color={ink}
+        height={side}
+        name={brand}
+        style={appleLook}
+        width={side}
+      />
+    )
+  }
+
+  return <BrandIcon height={side} name={brand} width={side} />
+}
+
+// The apple is narrower than its square. Without this it sits too far in.
+const APPLE_EMPTY_SIDE_SHARE = 0.08
 
 export function MobileAppStoreButton({
   entrance = 'rise',
   eyebrow,
+  onPress,
   size = 'md',
   store,
   storeName,
@@ -74,46 +130,70 @@ export function MobileAppStoreButton({
   const theme = useTheme()
   const metrics = readStoreButtonMetrics(size)
   const palette = readStoreButtonPalette(variant, theme)
+  const spokenName = `${eyebrow} ${storeName}`
   const plateLook = {
     backgroundColor: palette.plate,
     borderColor: palette.border,
-    height: metrics.height,
+    gap: metrics.gap,
+    minHeight: metrics.height,
     minWidth: metrics.minWidth,
     paddingHorizontal: metrics.paddingHorizontal,
   }
-  const entranceLook = { height: metrics.height }
+  const face = (
+    <StoreFace
+      eyebrow={eyebrow}
+      ink={palette.ink}
+      size={size}
+      store={store}
+      storeName={storeName}
+    />
+  )
+
+  function pickPressedLook({ pressed }: PressState) {
+    if (pressed) {
+      return [looks.plate, plateLook, looks.pressed]
+    }
+
+    return [looks.plate, plateLook]
+  }
+
+  if (onPress == null) {
+    return (
+      <Entrance preset={entrance} style={style}>
+        <View
+          accessible
+          accessibilityLabel={spokenName}
+          style={[looks.plate, plateLook]}
+        >
+          {face}
+        </View>
+      </Entrance>
+    )
+  }
 
   return (
-    <Entrance preset={entrance} style={[entranceLook, style]}>
-      <View
-        accessible
-        accessibilityLabel={`${eyebrow} ${storeName}`}
-        style={[looks.plate, plateLook]}
+    <Entrance preset={entrance} style={style}>
+      <Pressable
+        accessibilityLabel={spokenName}
+        accessibilityRole="link"
+        hitSlop={readTouchMargin(metrics.height)}
+        style={pickPressedLook}
+        onPress={onPress}
       >
-        <StoreGlyph color={palette.ink} side={metrics.markSide} store={store} />
-
-        <View style={looks.words}>
-          <Text
-            style={[
-              looks.eyebrow,
-              { color: palette.ink, fontSize: metrics.eyebrowSize },
-            ]}
-          >
-            {eyebrow}
-          </Text>
-
-          <Text
-            style={[
-              looks.storeName,
-              { color: palette.ink, fontSize: metrics.storeNameSize },
-            ]}
-          >
-            {storeName}
-          </Text>
-        </View>
-      </View>
+        {face}
+      </Pressable>
     </Entrance>
   )
+}
+
+const COMFORTABLE_TOUCH_HEIGHT = 44
+
+function readTouchMargin(buttonHeight: number): number {
+  if (buttonHeight >= COMFORTABLE_TOUCH_HEIGHT) {
+    return 0
+  }
+
+  return (COMFORTABLE_TOUCH_HEIGHT - buttonHeight) / 2
 }
 
 function describeLooks(theme: Theme) {
@@ -121,80 +201,28 @@ function describeLooks(theme: Theme) {
     plate: {
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'flex-start',
-      gap: theme.actionGap,
+      justifyContent: 'center',
       borderWidth: 1,
       borderRadius: theme.radiusMedium,
+      borderCurve: 'continuous',
+    },
+    pressed: {
+      opacity: 0.85,
+      transform: [{ scale: 0.98 }],
     },
     words: {
       flexShrink: 1,
-      gap: 1,
     },
     eyebrow: {
       fontWeight: '500',
-      letterSpacing: 0.4,
     },
     storeName: {
-      fontWeight: '700',
-      letterSpacing: -0.2,
+      fontWeight: '600',
+      letterSpacing: -0.3,
     },
   })
 
   return looks
-}
-
-function drawGlyphShape(
-  shape: StoreGlyphShape,
-  color: string,
-  index: number,
-): ReactNode {
-  if (shape.kind === 'rect') {
-    return (
-      <Rect
-        fill={color}
-        height={shape.height}
-        key={index}
-        rx={shape.rx}
-        width={shape.width}
-        x={shape.x}
-        y={shape.y}
-      />
-    )
-  }
-
-  if (shape.kind === 'circle') {
-    return (
-      <Circle
-        cx={shape.cx}
-        cy={shape.cy}
-        fill={color}
-        key={index}
-        r={shape.r}
-      />
-    )
-  }
-
-  const isStroked = shape.stroke == true
-  const optionalLook = {
-    ...(shape.fillOpacity == null ? {} : { fillOpacity: shape.fillOpacity }),
-    ...(isStroked ? { stroke: color } : {}),
-    ...(shape.strokeLinecap == null
-      ? {}
-      : { strokeLinecap: shape.strokeLinecap }),
-    ...(shape.strokeLinejoin == null
-      ? {}
-      : { strokeLinejoin: shape.strokeLinejoin }),
-    ...(shape.strokeWidth == null ? {} : { strokeWidth: shape.strokeWidth }),
-  }
-
-  return (
-    <Path
-      d={shape.d}
-      fill={isStroked ? 'none' : color}
-      key={index}
-      {...optionalLook}
-    />
-  )
 }
 
 export function readStoreButtonPalette(

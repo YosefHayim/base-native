@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { OfflineOutbox, type OutboxItem } from 'base-native/offline-outbox'
 import { Switch } from 'base-native/switch'
 import { theme } from 'base-native/theme'
@@ -104,12 +105,14 @@ export function OfflineOutboxShowcase() {
         </Pressable>
       </View>
 
-      <OfflineOutbox
-        items={shownVisits}
-        onRemove={removeVisit}
-        onRetry={retryVisit}
-        online={isOnline}
-      />
+      <CrossFade name={String(visits.length)}>
+        <OfflineOutbox
+          items={shownVisits}
+          onRemove={removeVisit}
+          onRetry={retryVisit}
+          online={isOnline}
+        />
+      </CrossFade>
 
       <Button
         entrance="none"

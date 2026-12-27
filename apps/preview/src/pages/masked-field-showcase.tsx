@@ -28,7 +28,7 @@ export function MaskedFieldShowcase() {
 
   if (isCheckedIn) {
     return (
-      <ShowcaseSheet>
+      <ShowcaseSheet view="done">
         <Text style={looks.title}>{copy.showcaseDone}</Text>
         <Text style={looks.line}>{shownPhone}</Text>
         <Button
@@ -42,7 +42,7 @@ export function MaskedFieldShowcase() {
   }
 
   return (
-    <ShowcaseSheet>
+    <ShowcaseSheet view="form">
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
 
       <MaskedField
