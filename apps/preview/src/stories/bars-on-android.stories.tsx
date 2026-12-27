@@ -13,8 +13,9 @@ import {
   TableHeader,
   TableRow,
 } from 'base-native/table'
+import { type ThemeMode, ThemeToggle } from 'base-native/theme-toggle'
 import { ThumbMenu } from 'base-native/thumb-menu'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import {
   Animated,
   Dimensions,
@@ -24,10 +25,13 @@ import {
   StatusBar,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
   type ViewInstance,
 } from 'react-native'
 import { expect, fireEvent, screen, spyOn, waitFor } from 'storybook/test'
+
+import { rememberBrowser, removeViewTransitions } from './old-browser'
 
 const STATUS_BAR = 40
 const BUTTON_BAR = 48
@@ -41,9 +45,10 @@ const looks = StyleSheet.create({
   lowSentence: {
     paddingTop: 60,
   },
-  atTheEnd: {
+  wholePage: {
     position: 'absolute',
-    bottom: 0,
+    top: 0,
+    justifyContent: 'flex-end',
   },
   narrowTable: {
     width: 240,
@@ -297,6 +302,54 @@ export const ExpandingCardGrowsOutOfItsPlace: Story = {
   },
 }
 
+function ToggleOfTheTheme() {
+  const [colorMode, setColorMode] = useState<ThemeMode>('light')
+
+  return (
+    <ThemeToggle
+      colorMode={colorMode}
+      label="Theme"
+      spread="circle"
+      onColorModeChange={setColorMode}
+    />
+  )
+}
+
+async function spreadsFromItsButton() {
+  const toggle = screen.getByLabelText('Theme')
+  const place = toggle.getBoundingClientRect()
+
+  fireEvent.click(toggle)
+
+  await waitFor(function growsAroundTheButton() {
+    const circle = document.querySelector('[aria-hidden="true"] svg path')
+
+    if (circle == null) {
+      throw new Error('No color spreads over the page')
+    }
+
+    const color = circle.getBoundingClientRect()
+    const circleMiddle = color.top + color.height / 2
+    const buttonMiddle = place.top + place.height / 2
+
+    expect(color.height).toBeGreaterThan(0)
+    expect(circleMiddle - buttonMiddle).toBeCloseTo(STATUS_BAR, 0)
+  })
+}
+
+export const ThemeSpreadsFromItsButton: Story = {
+  render: ToggleOfTheTheme,
+  play: spreadsFromItsButton,
+  beforeEach() {
+    const putBrowserBack = rememberBrowser()
+
+    // Without them the kit draws the color itself, as on a phone.
+    removeViewTransitions()
+
+    return putBrowserBack
+  },
+}
+
 const SOURCES = [
   {
     id: 'cup',
@@ -351,8 +404,10 @@ export const SourceCardOpensBesideItsNumber: Story = {
 }
 
 function SourceAtTheVeryEnd() {
+  const { height } = useWindowDimensions()
+
   return (
-    <View style={looks.atTheEnd}>
+    <View style={[looks.wholePage, { height }]}>
       <SourcePeek label="1" sources={SOURCES} />
     </View>
   )
@@ -408,11 +463,34 @@ async function columnsStartTogether() {
   const cell = screen.getByText(TABLE_WORDS.editor).getBoundingClientRect()
 
   expect(cell.left).toBeCloseTo(heading.left, 0)
+
+  // A browser lines them up anyway. Android only does with one starting width.
+  expect(findColumn(TABLE_WORDS.editor)).toHaveStyle({ flexBasis: 'auto' })
+}
+
+function findColumn(words: string) {
+  return screen.getByText(words).parentElement
 }
 
 export const TableColumnsStandUnderEachOther: Story = {
   render: TableWithALongName,
   play: columnsStartTogether,
+}
+
+async function columnsKeepTheirRule() {
+  expect(findColumn(TABLE_WORDS.editor)).toHaveStyle({
+    flexBasis: '0px',
+    flexShrink: 1,
+    minWidth: '72px',
+  })
+}
+
+export const TableStaysAsItWasElsewhere: Story = {
+  render: TableWithALongName,
+  play: columnsKeepTheirRule,
+  beforeEach() {
+    Platform.OS = 'ios'
+  },
 }
 
 function ButtonsInAColumn() {
@@ -439,17 +517,13 @@ export const ButtonsInAColumnStayLow: Story = {
 async function leavesTheSidesToAndroid() {
   const words = await screen.findByTestId('words')
 
-  await waitFor(function isAtTheEnd() {
-    const roomBelow = innerHeight - words.getBoundingClientRect().bottom
-
-    expect(roomBelow).toBe(0)
-  })
+  expect(words.getBoundingClientRect().top).toBe(0)
 }
 
 // On its side, Android keeps the whole modal beside the bars. Room for them
 // would come twice.
 export const PhoneOnItsSideKeepsNoSecondRoom: Story = {
-  render: DrawerAtBottom,
+  render: SheetAtSide,
   play: leavesTheSidesToAndroid,
   beforeEach() {
     const windowSize = Dimensions.get('window')

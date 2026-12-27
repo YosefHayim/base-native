@@ -170,7 +170,7 @@ function readBox(element: Element | null) {
 }
 
 function readWords(element: Element) {
-  const { left, top } = element.getBoundingClientRect()
+  const { left, top, bottom } = element.getBoundingClientRect()
   const { borderTopWidth, fontSize, paddingLeft, paddingTop } =
     getComputedStyle(element)
   const edge = Number.parseFloat(borderTopWidth)
@@ -178,6 +178,8 @@ function readWords(element: Element) {
   return {
     left: left + edge + Number.parseFloat(paddingLeft),
     top: top + edge + Number.parseFloat(paddingTop),
+    // Down to here a press reaches the words.
+    pressableTo: bottom - edge,
     fontSize,
   }
 }
