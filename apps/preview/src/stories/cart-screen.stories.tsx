@@ -188,6 +188,9 @@ async function keepCouponAfterServerError({ canvas }: PlayStep) {
     await canvas.findByRole('button', { name: 'Check the coupon again' }),
   ).toBeVisible()
   await expect(canvas.getByText('Not checked yet')).toBeVisible()
+
+  // The bowl and its delivery. The coupon takes nothing off.
+  await expect(await canvas.findByText('€42.90')).toBeVisible()
 }
 
 export const CouponOffline: Story = {
