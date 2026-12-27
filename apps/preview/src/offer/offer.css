@@ -1,0 +1,693 @@
+/* A ticket: the offer stays with the visitor, the stub is torn off and sent. */
+
+.offer {
+  --paper: #ffffff;
+  --paper-low: #f8f8fa;
+  --paper-line: rgba(20, 22, 40, 0.1);
+  --engraved: rgba(30, 34, 60, 0.27);
+  --saved: #0a7a4a;
+  --bad: #c42626;
+  --hole: #c9cbd3;
+  --cast:
+    0 1px 2px rgba(15, 18, 30, 0.06), 0 12px 24px -8px rgba(15, 18, 30, 0.14),
+    0 40px 72px -16px rgba(15, 18, 30, 0.34);
+
+  color: var(--tm-foreground);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+:root[data-theme="dark"] .offer {
+  --paper: #222328;
+  --paper-low: #1b1c20;
+  --paper-line: rgba(255, 255, 255, 0.13);
+  --engraved: rgba(214, 220, 245, 0.25);
+  --saved: #4ade99;
+  --bad: #ff8f8f;
+  --hole: #55575f;
+  --cast:
+    0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 24px -8px rgba(0, 0, 0, 0.5),
+    0 44px 80px -12px rgba(0, 0, 0, 0.85);
+}
+
+.offer *,
+.offer *::before,
+.offer *::after {
+  box-sizing: border-box;
+}
+
+/* Above the bar of the stage, wherever a page has one. */
+:root:has(#stage-dock) {
+  --offer-lift: 146px;
+}
+
+/* The settings of the stage open at the same edge, so the ticket waits. */
+:root:has(#stage-settings) .offer {
+  visibility: hidden;
+}
+
+/* Where the ticket hangs. A low window has no room to lift it. */
+.offer-place {
+  position: fixed;
+  inset-block-end: clamp(24px, 100dvh - 620px, var(--offer-lift, 24px));
+  inset-inline-end: 24px;
+  z-index: 50;
+  width: 340px;
+}
+
+.offer-popup {
+  outline: none;
+}
+
+.offer-ticket {
+  position: relative;
+  animation: offer-rise 0.95s
+    linear(
+      0,
+      0.09 6%,
+      0.32 14%,
+      0.62 24%,
+      0.85 34%,
+      0.97 43%,
+      1.018 52%,
+      1.022 62%,
+      1.008 76%,
+      1
+    )
+    backwards;
+  transition: transform 0.75s 0.1s cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+
+/* Without its stub the ticket comes down to the corner. */
+.offer-ticket[data-loose="true"] {
+  transform: translateY(var(--stub-height));
+}
+
+@keyframes offer-rise {
+  from {
+    transform: translateY(calc(100% + 60px)) rotate(5deg);
+  }
+}
+
+.offer-place[data-leaving="true"] {
+  animation: offer-leave 0.42s cubic-bezier(0.55, 0, 0.9, 0.5) forwards;
+}
+
+@keyframes offer-leave {
+  to {
+    transform: translateX(calc(100% + 60px)) rotate(4deg);
+  }
+}
+
+[dir="rtl"] .offer-place[data-leaving="true"] {
+  animation-name: offer-leave-left;
+}
+
+@keyframes offer-leave-left {
+  to {
+    transform: translateX(calc(-100% - 60px)) rotate(-4deg);
+  }
+}
+
+/* The paper */
+.offer-paper {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.offer-paper-face {
+  fill: var(--paper);
+  stroke: var(--paper-line);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.offer-stub .offer-paper-face {
+  fill: var(--paper-low);
+}
+
+.offer-joint {
+  fill: none;
+  stroke: var(--paper-low);
+  stroke-width: 2.5;
+}
+
+.offer-holes {
+  fill: none;
+  stroke: var(--hole);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.offer-shadow {
+  position: absolute;
+  border-radius: 28px;
+  box-shadow: var(--cast);
+}
+
+.offer-main-shadow {
+  inset: 0 0 var(--stub-height);
+}
+
+.offer-stub-shadow {
+  inset: 0;
+}
+
+.offer-main {
+  position: relative;
+  z-index: 1;
+  padding: 18px 24px 22px;
+}
+
+/* The stub arrives folded behind the ticket and swings down on its dots. */
+.offer-ticket {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.offer-fold {
+  transform-origin: 50% 0;
+  animation: offer-unfold 1.25s 0.3s backwards;
+}
+
+@keyframes offer-unfold {
+  0% {
+    transform: perspective(1000px) rotateX(-179deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.6);
+  }
+
+  36% {
+    transform: perspective(1000px) rotateX(0deg);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+
+  50% {
+    transform: perspective(1000px) rotateX(26deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  70% {
+    transform: perspective(1000px) rotateX(-11deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  86% {
+    transform: perspective(1000px) rotateX(4deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  100% {
+    transform: perspective(1000px) rotateX(0deg);
+  }
+}
+
+.offer-fold-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: #05060c;
+  opacity: 0;
+  pointer-events: none;
+  animation: offer-shade 1.25s 0.3s backwards;
+}
+
+@keyframes offer-shade {
+  0% {
+    opacity: 0.6;
+  }
+
+  36% {
+    opacity: 0.04;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  70% {
+    opacity: 0.02;
+  }
+}
+
+.offer-stub {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+}
+
+.offer-stub[data-held="true"] {
+  cursor: grabbing;
+}
+
+.offer-ticket[data-loose="true"] .offer-stub {
+  animation: offer-fall 0.6s cubic-bezier(0.5, 0, 0.9, 0.55) forwards;
+}
+
+@keyframes offer-fall {
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-18px, 150px) rotate(11deg);
+  }
+}
+
+[dir="rtl"] .offer-ticket[data-loose="true"] .offer-stub {
+  animation-name: offer-fall-left;
+}
+
+@keyframes offer-fall-left {
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(18px, 150px) rotate(-11deg);
+  }
+}
+
+.offer-stub-content {
+  position: relative;
+  padding: 18px 24px 22px;
+}
+
+/* A grip: this part can be pulled. */
+.offer-stub-content::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 8px;
+  width: 32px;
+  height: 4px;
+  margin-inline: auto;
+  border-radius: 2px;
+  background: var(--hole);
+  transition: background 0.2s;
+}
+
+.offer-stub:hover .offer-stub-content::after {
+  background: var(--tm-mutedForeground);
+}
+
+/* The fine lines behind the number. Green means: these 20% are yours. */
+.offer-art {
+  position: absolute;
+  inset: 1px;
+  overflow: hidden;
+  border-radius: 27px 27px 0 0;
+  pointer-events: none;
+  mask-image: radial-gradient(
+    262px 178px at 100% 104px,
+    #000 30%,
+    transparent 100%
+  );
+}
+
+[dir="rtl"] .offer-art {
+  mask-image: radial-gradient(
+    262px 178px at 0% 104px,
+    #000 30%,
+    transparent 100%
+  );
+}
+
+.offer-engraving {
+  position: absolute;
+  top: -176px;
+  right: -270px;
+  width: 560px;
+  height: 560px;
+  fill: none;
+  stroke: var(--engraved);
+  stroke-width: 0.7;
+  transition:
+    stroke 0.9s 0.25s,
+    transform 1.6s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[dir="rtl"] .offer-engraving {
+  right: auto;
+  left: -270px;
+}
+
+.offer-art[data-saved="true"] .offer-engraving {
+  stroke: color-mix(in srgb, var(--saved) 62%, transparent);
+  transform: rotate(45deg);
+}
+
+.offer-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+}
+
+.offer-close {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: radial-gradient(closest-side, var(--paper) 55%, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+
+.offer-close:hover {
+  background: var(--docs-fill);
+}
+
+.offer-number {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 8px 0 0;
+  margin-inline-start: -5px;
+  font-size: 116px;
+  font-weight: 600;
+  line-height: 96px;
+  letter-spacing: -0.065em;
+}
+
+.offer-number small {
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* The percent sign stands at the edge here, and the word is longer. */
+[dir="rtl"] .offer-number {
+  margin-inline-start: 3px;
+  font-size: min(110px, 28vw);
+}
+
+[dir="rtl"] .offer-number small {
+  font-size: min(28px, 7.6vw);
+}
+
+.offer-texts {
+  position: relative;
+  display: grid;
+  min-height: 104px;
+  margin-top: 16px;
+}
+
+.offer-text {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.offer-text[data-shown="true"] {
+  opacity: 1;
+  transition-delay: 0.3s;
+}
+
+.offer-text h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.offer-text p {
+  margin: 4px 0 0;
+  color: var(--tm-mutedForeground);
+  text-wrap: pretty;
+}
+
+.offer-text bdi {
+  color: var(--tm-foreground);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.offer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tm-foreground);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--hole);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.offer-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.offer-text > .offer-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+/* The stub */
+.offer-form {
+  margin: 0;
+}
+
+.offer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.offer-message {
+  min-height: 20px;
+  margin: 10px 0 0;
+  color: var(--tm-mutedForeground);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.offer-message[data-tone="bad"] {
+  color: var(--bad);
+}
+
+/* The way back: the end of the ticket at the edge of the page. */
+.offer-tab {
+  position: fixed;
+  inset-block-end: var(--offer-tab-lift, 88px);
+  inset-inline-end: -10px;
+  z-index: 50;
+  height: 44px;
+  padding: 0 22px 0 14px;
+  padding-inline: 14px 22px;
+  border: 1px solid var(--paper-line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--cast);
+  color: var(--tm-foreground);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  animation: offer-tab 0.4s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+
+.offer-tab[data-saved="true"] {
+  color: var(--saved);
+}
+
+[dir="rtl"] .offer-tab {
+  animation-name: offer-tab-left;
+}
+
+.offer-tab:hover {
+  transform: translateX(-6px);
+}
+
+[dir="rtl"] .offer-tab:hover {
+  transform: translateX(6px);
+}
+
+@keyframes offer-tab {
+  from {
+    transform: translateX(80px);
+  }
+}
+
+@keyframes offer-tab-left {
+  from {
+    transform: translateX(-80px);
+  }
+}
+
+/* The dialog on a phone */
+.offer-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(12, 13, 20, 0.5);
+  animation: offer-darken 0.4s backwards;
+  transition: opacity 0.3s;
+}
+
+.offer-scrim[data-leaving="true"] {
+  opacity: 0;
+}
+
+@keyframes offer-darken {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (width < 640px) {
+  /* Here the bar has two rows and reaches the edge. */
+  :root:has(#stage-dock) {
+    --offer-tab-lift: 128px;
+  }
+
+  /* The other way around, so the email stays seen when the room is too low. */
+  .offer-place {
+    inset: var(--seen-top, 0) 0 auto;
+    width: auto;
+    height: var(--seen-height, 100dvh);
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding: 16px;
+    container: offer-place / size;
+  }
+
+  .offer-popup {
+    width: 100%;
+    max-width: 392px;
+    margin-block: auto;
+  }
+
+  .offer-place[data-leaving="true"] {
+    animation-name: offer-leave-down;
+  }
+
+  @keyframes offer-leave-down {
+    to {
+      transform: translateY(100%) rotate(3deg);
+    }
+  }
+
+  .offer-ticket[data-loose="true"] {
+    transform: translateY(calc(var(--stub-height) / 2));
+  }
+
+  .offer-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .offer-close {
+    width: 44px;
+    height: 44px;
+    margin-inline-end: -12px;
+  }
+}
+
+@media (width < 380px) {
+  .offer-main {
+    padding-inline: 20px;
+  }
+
+  .offer-stub-content {
+    padding-inline: 20px;
+  }
+
+  .offer-number {
+    margin-top: 6px;
+    font-size: 104px;
+    line-height: 88px;
+  }
+
+  .offer-texts {
+    margin-top: 12px;
+  }
+
+  .offer-text h2 {
+    font-size: 17px;
+  }
+
+  .offer-message {
+    font-size: 12px;
+  }
+
+  .offer-number small {
+    font-size: 28px;
+  }
+}
+
+/* The keyboard is open: the number, the field and the X stay above it. */
+@container offer-place (height < 500px) {
+  .offer-texts {
+    min-height: 0;
+  }
+
+  .offer-text[data-shown="false"],
+  .offer-text > h2 + p:only-of-type {
+    display: none;
+  }
+}
+
+@container offer-place (height < 440px) {
+  .offer-main {
+    padding-block: 12px;
+  }
+
+  .offer-head > :first-child {
+    visibility: hidden;
+  }
+
+  .offer-number {
+    position: absolute;
+    top: 12px;
+    margin: 0;
+    font-size: 40px;
+    line-height: 44px;
+    letter-spacing: -0.05em;
+  }
+
+  .offer-number small {
+    font-size: 20px;
+  }
+
+  .offer-texts {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-ticket,
+  .offer-fold,
+  .offer-fold-shade,
+  .offer-tab {
+    animation: none;
+  }
+
+  .offer-ticket {
+    transition: none;
+  }
+}

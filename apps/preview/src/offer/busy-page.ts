@@ -1,0 +1,28 @@
+import { isPageEffectPlaying } from '@/theme-effects/page-effect'
+
+// Dialogs, search and the scenes of the theme on a phone lie over the page as
+// a modal. The last three are the website's menu, its settings and a field.
+const BUSY_PARTS = [
+  '[aria-modal="true"]',
+  '[role="dialog"]',
+  '[role="alertdialog"]',
+  '[role="menu"]',
+  '[role="listbox"]',
+  '[role="banner"] [aria-expanded="true"]',
+  '#stage-settings',
+  ':is(input, textarea):focus',
+]
+
+const OFFER = '.offer'
+
+export function isPageBusy(): boolean {
+  if (isPageEffectPlaying()) {
+    return true
+  }
+
+  const busyParts = [...document.querySelectorAll(BUSY_PARTS.join(', '))]
+
+  return busyParts.some(function isBesideOffer(part) {
+    return part.closest(OFFER) == null
+  })
+}
