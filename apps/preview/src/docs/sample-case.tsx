@@ -2,6 +2,8 @@ import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 
+import en from '../en.json'
+import { CopyCodeButton } from './copy-code-button'
 import { docsColors, pickCodeFont } from './docs-colors'
 
 const cellGap = 6
@@ -17,6 +19,8 @@ interface SampleCaseProps {
   // Plain words, where no single setting makes the difference.
   line?: string
   span: SampleSpan
+  // Shows a button that copies this instead of the short line on the tile.
+  codeToCopy?: string
   children: ReactNode
 }
 
@@ -54,6 +58,7 @@ export function SampleCase({
   api,
   line,
   span,
+  codeToCopy,
   children,
 }: SampleCaseProps) {
   const viewport = useWindowDimensions()
@@ -64,9 +69,19 @@ export function SampleCase({
         <View style={looks.well}>{children}</View>
 
         <View style={looks.caption}>
-          <Text style={looks.name}>{name}</Text>
-          {api != null && <Text style={looks.api}>{api}</Text>}
-          {line != null && <Text style={looks.line}>{line}</Text>}
+          <View style={looks.words}>
+            <Text style={looks.name}>{name}</Text>
+            {api != null && <Text style={looks.api}>{api}</Text>}
+            {line != null && <Text style={looks.line}>{line}</Text>}
+          </View>
+
+          {codeToCopy != null && (
+            <CopyCodeButton
+              copiedLabel={en.copiedCode}
+              label={`${en.copyCode}: ${name}`}
+              sample={codeToCopy}
+            />
+          )}
         </View>
       </View>
     </View>
@@ -134,12 +149,19 @@ const looks = StyleSheet.create({
     paddingVertical: 28,
   },
   caption: {
-    gap: 2,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 4,
     paddingHorizontal: 12,
     paddingVertical: 12,
     borderTopWidth: 1,
     borderTopColor: docsColors.hairline,
     backgroundColor: docsColors.stage,
+  },
+  words: {
+    flex: 1,
+    minWidth: 0,
+    gap: 2,
   },
   name: {
     color: theme.foreground,

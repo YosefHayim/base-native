@@ -14,6 +14,8 @@ export interface Playground {
   alsoTries?: readonly string[]
   kinds?: Readonly<Partial<Record<string, SettingKind>>>
   dataTypes?: Readonly<Partial<Record<string, string>>>
+  // Choices that an app imports instead of writing them as a word.
+  importedChoices?: Readonly<Record<string, Readonly<Record<string, unknown>>>>
   isWide?: boolean
   // A whole app screen, shown on a phone.
   isScreen?: boolean
@@ -46,6 +48,37 @@ export function createPlayground<Props>(
 }
 
 const settingChanges = new WeakMap<object, SettingChange>()
+
+// "cart" in the panel is cartScene in the app.
+export function readChosenValue(
+  playground: Playground,
+  settingName: string,
+  shownValue: unknown,
+) {
+  const importedChoices = playground.importedChoices?.[settingName] ?? {}
+
+  if (typeof shownValue == 'string' && shownValue in importedChoices) {
+    return importedChoices[shownValue]
+  }
+
+  return shownValue
+}
+
+export function nameChosenValue(
+  playground: Playground,
+  settingName: string,
+  chosenValue: unknown,
+) {
+  const importedChoices = playground.importedChoices?.[settingName] ?? {}
+
+  for (const [choice, importedValue] of Object.entries(importedChoices)) {
+    if (importedValue == chosenValue) {
+      return choice
+    }
+  }
+
+  return chosenValue
+}
 
 export function changesSetting(settingName: string) {
   return markChange({ settingName })

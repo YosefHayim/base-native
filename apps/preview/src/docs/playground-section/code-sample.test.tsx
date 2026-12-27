@@ -255,7 +255,55 @@ function writesWhatAPressDoes() {
   expect(code).toContain('<Knob onPress={handlePress} />')
 }
 
+const lanternShape = { sides: 6 }
+
+function Lantern(_lantern: { shape: 'round' | typeof lanternShape }) {
+  return null
+}
+
+function importsAChoiceOfItsOwnFile() {
+  const lanternPlayground = createPlayground({
+    control: Lantern,
+    apiRows: [{ name: 'shape', kind: 'round | six-sided', notes: 'Required.' }],
+    importsByPath: {
+      'base-native/lantern': { Lantern },
+      'base-native/lantern-six-sided': { lanternShape },
+    },
+    importedChoices: { shape: { 'six-sided': lanternShape } },
+    start: <Lantern shape="round" />,
+  })
+
+  function writeLanternCode(shape: string) {
+    const drawing = drawWithSettings(lanternPlayground, {
+      'Lantern shape': shape,
+    })
+
+    return writeCodeSample(lanternPlayground, drawing)
+  }
+
+  expect(
+    writeLanternCode('round'),
+  ).toBe(`import { Lantern } from 'base-native/lantern'
+
+export function LanternSample() {
+  return <Lantern shape="round" />
+}`)
+
+  expect(
+    writeLanternCode('six-sided'),
+  ).toBe(`import { Lantern } from 'base-native/lantern'
+import { lanternShape } from 'base-native/lantern-six-sided'
+
+export function LanternSample() {
+  return <Lantern shape={lanternShape} />
+}`)
+}
+
 function describeCodeSample() {
+  test(
+    'imports a choice that has a file of its own',
+    importsAChoiceOfItsOwnFile,
+  )
   test('writes what a press does', writesWhatAPressDoes)
   test('shows the parts, state and handlers', showsPartsStateAndHandlers)
   test('leaves a setting at its default out', leavesDefaultsOut)
