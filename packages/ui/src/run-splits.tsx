@@ -873,9 +873,12 @@ function describeLooks(theme: Theme) {
       fontSize: 11,
       fontVariant: ['tabular-nums'],
     },
+    // Wider than a thin bar, because a phone cuts a number that has no room.
     barNumber: {
+      minWidth: 24,
       color: theme.mutedForeground,
       fontSize: 11,
+      textAlign: 'center',
       fontVariant: ['tabular-nums'],
     },
     chosenWords: {
