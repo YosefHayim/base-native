@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, type LayoutChangeEvent } from 'react-native'
 
 import {
+  completeStop,
   type EndlessMoveProps,
   listMoveMoments,
   type MoveStop,
+  namesOpacity,
   namesTransform,
   readRoundMilliseconds,
 } from './endless-move-stops'
@@ -25,10 +27,15 @@ export function EndlessMove({
   style,
 }: EndlessMoveProps) {
   const passedShare = useRef(0)
-  const [width, setWidth] = useState(0)
+  const [width, setWidth] = useState<number | null>(null)
   const [clock] = useState(function createClock() {
     return new Animated.Value(0)
   })
+
+  const movesByItsWidth = stops.some(function namesItsWidth(stop) {
+    return stop.translateXPercent != null
+  })
+  const isWaitingForWidth = movesByItsWidth && width == null
 
   useEffect(
     function goRound() {
@@ -37,7 +44,7 @@ export function EndlessMove({
         return
       }
 
-      if (isPaused) {
+      if (isPaused || isWaitingForWidth) {
         return
       }
 
@@ -66,23 +73,46 @@ export function EndlessMove({
         })
       }
     },
-    [clock, isPaused, stops],
+    [clock, isPaused, isWaitingForWidth, stops],
   )
 
   function rememberWidth({ nativeEvent }: LayoutChangeEvent) {
     setWidth(nativeEvent.layout.width)
   }
 
-  const movesByItsWidth = stops[0]?.translateXPercent != null
+  function describeLook() {
+    if (isWaitingForWidth) {
+      return describeFirstLook(stops)
+    }
+
+    return describeMovingLook({ clock, stops, width: width ?? 0 })
+  }
 
   return (
     <Animated.View
       {...(movesByItsWidth && { onLayout: rememberWidth })}
-      style={[style, describeMovingLook({ clock, stops, width })]}
+      style={[style, describeLook()]}
     >
       {children}
     </Animated.View>
   )
+}
+
+// Stands still where the round begins, so nothing jumps when it starts.
+function describeFirstLook(stops: readonly MoveStop[]) {
+  const [firstStop = {}] = stops
+  const { opacity, translateX, translateXPercent, rotateDegrees, scale } =
+    completeStop(firstStop)
+
+  const percent: `${number}%` = `${translateXPercent}%`
+  const transform = [
+    { translateX },
+    { translateX: percent },
+    { rotate: `${rotateDegrees}deg` },
+    { scale },
+  ]
+
+  return { ...(stops.some(namesOpacity) && { opacity }), transform }
 }
 
 function describeMovingLook({ clock, stops, width }: MovingLook) {
@@ -100,25 +130,20 @@ function describeMovingLook({ clock, stops, width }: MovingLook) {
     })
   }
 
-  function followText(writeText: (stop: Required<MoveStop>) => string) {
-    return clock.interpolate({
-      inputRange,
-      outputRange: moments.map(function writeMoment({ look }) {
-        return writeText(look)
-      }),
-    })
-  }
-
   const transform = [
     {
-      // In points, because a phone can't move something by a share of its width.
+      // In points. A share of the width closes the whole app on a phone, where
+      // every place of a movement that runs outside JavaScript is a number.
       translateX: followNumber(function readShift(look) {
         return look.translateX + (look.translateXPercent / 100) * width
       }),
     },
     {
-      rotate: followText(function writeTurn({ rotateDegrees }) {
-        return `${rotateDegrees.toFixed(3)}deg`
+      rotate: clock.interpolate({
+        inputRange,
+        outputRange: moments.map(function writeTurn({ look }) {
+          return `${look.rotateDegrees.toFixed(3)}deg`
+        }),
       }),
     },
     {
@@ -132,10 +157,8 @@ function describeMovingLook({ clock, stops, width }: MovingLook) {
     return opacity
   })
 
-  const [firstStop = {}] = stops
-
   return {
-    ...(firstStop.opacity != null && { opacity }),
-    ...(namesTransform(firstStop) && { transform }),
+    ...(stops.some(namesOpacity) && { opacity }),
+    ...(stops.some(namesTransform) && { transform }),
   }
 }

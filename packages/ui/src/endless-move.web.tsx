@@ -7,6 +7,7 @@ import {
   MOVE_CURVES,
   type MoveCurve,
   type MoveStop,
+  namesOpacity,
   namesTransform,
   readRoundMilliseconds,
 } from './endless-move-stops'
@@ -86,8 +87,10 @@ export function EndlessMove({
     [isPaused, movement],
   )
 
+  const [firstStop = {}] = stops
+
   return (
-    <View ref={viewRef} style={[style, stops[0] && describeStop(stops[0])]}>
+    <View ref={viewRef} style={[style, describeStop(firstStop, stops)]}>
       {children}
     </View>
   )
@@ -104,7 +107,7 @@ function listKeyframes(stops: readonly MoveStop[]): MoveKeyframe[] {
     passedMilliseconds += stop.milliseconds ?? 0
 
     return {
-      ...describeStop(stop),
+      ...describeStop(stop, stops),
       offset: passedMilliseconds / roundMilliseconds,
       easing: writeCurve(nextStop?.curve ?? 'linear'),
     }
@@ -115,7 +118,7 @@ function writeCurve(curve: MoveCurve) {
   return `cubic-bezier(${MOVE_CURVES[curve].join(', ')})`
 }
 
-function describeStop(stop: MoveStop) {
+function describeStop(stop: MoveStop, stops: readonly MoveStop[]) {
   const { opacity, translateX, translateXPercent, rotateDegrees, scale } =
     completeStop(stop)
 
@@ -127,8 +130,8 @@ function describeStop(stop: MoveStop) {
   ].join(' ')
 
   return {
-    ...(stop.opacity != null && { opacity }),
-    ...(namesTransform(stop) && { transform }),
+    ...(stops.some(namesOpacity) && { opacity }),
+    ...(stops.some(namesTransform) && { transform }),
   }
 }
 
