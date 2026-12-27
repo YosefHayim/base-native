@@ -280,6 +280,14 @@ function writeAttribute({ name, value }: PropToWrite, notes: SampleNotes) {
     return `${name}={${writeHandlerName(name, value, notes)}}`
   }
 
+  const importedValue = notes.knownNames.get(value)
+
+  if (typeof value == 'object' && importedValue != null) {
+    noteImport(notes, importedValue.path, importedValue.importedAs)
+
+    return `${name}={${importedValue.tag}}`
+  }
+
   const [firstLine = '', ...otherLines] = writeValue(
     value,
     notes,
