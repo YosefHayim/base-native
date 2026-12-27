@@ -27,6 +27,7 @@ import { sharedSheetPanel, useSheet } from './sheet-shared'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { ToastFloor } from './toast-window'
+import { useWindowBackButton } from './use-back-button'
 import { useRightToLeft } from './use-right-to-left'
 
 type SheetSize = 'md' | 'sm'
@@ -118,6 +119,8 @@ export function SheetContent({
   function closeSheet() {
     changeOpen(false)
   }
+
+  const goBack = useWindowBackButton(movement.isMounted, closeSheet)
 
   if (movement.isMounted == false) {
     return null
@@ -248,7 +251,7 @@ export function SheetContent({
       statusBarTranslucent
       transparent
       visible
-      onRequestClose={closeSheet}
+      onRequestClose={goBack}
     >
       <Animated.View style={[looks.backdrop, { opacity: backdropOpacity }]}>
         <SheetOverlay />

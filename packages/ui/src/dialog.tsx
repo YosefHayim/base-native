@@ -22,6 +22,7 @@ import { useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { ToastWindow } from './toast-window'
+import { useWindowBackButton } from './use-back-button'
 import { useReducedMotion } from './use-reduced-motion'
 
 type DialogLayout = 'stacked' | 'horizontal'
@@ -201,6 +202,8 @@ export function Dialog({
     onOpenChange(false)
   }
 
+  const goBack = useWindowBackButton(isMounted, handleRequestClose)
+
   const cardScale = fade.interpolate({
     inputRange: [0, 1],
     outputRange: [pickClosedScale(isMotionReduced), 1],
@@ -237,7 +240,7 @@ export function Dialog({
         statusBarTranslucent
         transparent
         visible={isMounted}
-        onRequestClose={handleRequestClose}
+        onRequestClose={goBack}
       >
         <View
           style={[
