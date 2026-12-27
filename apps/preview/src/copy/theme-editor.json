@@ -17,6 +17,9 @@
   "shadowsTitle": "Shadows",
   "entranceTitle": "Entrance",
   "numbersTitle": "Numbers",
+  "selectionTitle": "Selection",
+  "selectionExample": "Try the selection",
+  "selectionExampleChoices": ["Day", "Week", "Month"],
   "speedTitle": "Speed",
   "languageTitle": "Language",
   "vibrationTitle": "Vibration",
@@ -65,6 +68,10 @@
     "fade": "Fade",
     "bounce": "Bounce",
     "count": "Count"
+  },
+  "selections": {
+    "liquid": "Liquid",
+    "classic": "Classic"
   },
   "speeds": {
     "calm": "Calm",

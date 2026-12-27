@@ -6,6 +6,7 @@ import {
   createTheme,
   type Density,
   type MotionSpeed,
+  type SelectionMotion,
   type Shadows,
   type ThemeChoices,
   type ThemeMotion,
@@ -27,6 +28,7 @@ export interface ThemeSettings {
   shadows: Shadows
   entrance: EntrancePreset
   numbers: NumberEffect
+  selection: SelectionMotion
   speed: MotionSpeed
   language: EditorLanguage
   vibration: EditorVibration
@@ -41,6 +43,7 @@ export const defaultSettings: ThemeSettings = {
   shadows: 'soft',
   entrance: 'rise',
   numbers: 'none',
+  selection: 'liquid',
   speed: 'normal',
   language: 'english',
   vibration: 'off',
@@ -71,6 +74,10 @@ export const numbersChoices: readonly NumberEffect[] = [
   'fade',
   'bounce',
   'count',
+]
+export const selectionChoices: readonly SelectionMotion[] = [
+  'liquid',
+  'classic',
 ]
 export const speedChoices: readonly MotionSpeed[] = [
   'calm',
@@ -118,7 +125,8 @@ export function pickThemeChoices(settings: ThemeSettings): ThemeChoices {
   return choices
 }
 
-function pickMotionChoices({ entrance, numbers, speed }: ThemeSettings) {
+function pickMotionChoices(settings: ThemeSettings) {
+  const { entrance, numbers, selection, speed } = settings
   const choices: Partial<ThemeMotion> = {}
 
   if (entrance != defaultSettings.entrance) {
@@ -127,6 +135,10 @@ function pickMotionChoices({ entrance, numbers, speed }: ThemeSettings) {
 
   if (numbers != defaultSettings.numbers) {
     choices.numbers = numbers
+  }
+
+  if (selection != defaultSettings.selection) {
+    choices.selection = selection
   }
 
   if (speed != defaultSettings.speed) {

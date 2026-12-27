@@ -276,9 +276,14 @@ export type Density = 'compact' | 'regular' | 'roomy'
 export type Shadows = 'none' | 'soft' | 'deep'
 export type MotionSpeed = 'calm' | 'normal' | 'quick' | 'off'
 
+// How a choice moves in tabs, choice groups, a switch and a slider, and how
+// menus open. Liquid stretches on its way, classic slides as it is.
+export type SelectionMotion = 'liquid' | 'classic'
+
 export interface ThemeMotion {
   entrance: EntrancePreset
   numbers: NumberEffect
+  selection: SelectionMotion
   speed: MotionSpeed
 }
 
@@ -296,6 +301,7 @@ export interface FontPerWeight {
 const usualMotion: ThemeMotion = {
   entrance: 'rise',
   numbers: 'none',
+  selection: 'liquid',
   speed: 'normal',
 }
 
@@ -352,6 +358,7 @@ export function createTheme(choices: ThemeChoices = {}): AppTheme {
     motion: {
       entrance: motion.entrance ?? usualMotion.entrance,
       numbers: motion.numbers ?? usualMotion.numbers,
+      selection: motion.selection ?? usualMotion.selection,
       speed: motion.speed ?? usualMotion.speed,
     },
   }

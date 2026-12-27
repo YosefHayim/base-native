@@ -51,6 +51,7 @@ const fullSettings: ThemeSettings = {
   shadows: 'deep',
   entrance: 'slide-start',
   numbers: 'roll',
+  selection: 'classic',
   speed: 'calm',
   language: 'french',
   vibration: 'on',

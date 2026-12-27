@@ -1,10 +1,12 @@
 import { entrancePresets } from 'base-native/entrance'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/theme-editor.json'
 import { EntranceTiles } from '@/docs/entrance-tiles'
 
 import { BrandChoice } from './brand-choice'
 import { ChoiceTiles } from './choice-tiles'
+import { SelectionExample } from './selection-example'
 import { ColorModeGlyph, CornersGlyph, DensityGlyph } from './setting-glyphs'
 import {
   colorModeChoices,
@@ -13,6 +15,7 @@ import {
   fontChoices,
   languageChoices,
   numbersChoices,
+  selectionChoices,
   shadowsChoices,
   speedChoices,
   type ThemeSettings,
@@ -155,6 +158,22 @@ export function SettingChoice({
         />
       )
 
+    case 'selection':
+      return (
+        <View style={[looks.example, isShort && looks.shortExample]}>
+          <WordChoice
+            choices={nameChoices(selectionChoices, copy.selections)}
+            chosenId={settings.selection}
+            isShort={false}
+            title={copy.selectionTitle}
+            onChoose={function chooseSelection(selection) {
+              change({ selection })
+            }}
+          />
+          <SelectionExample selection={settings.selection} />
+        </View>
+      )
+
     case 'speed':
       return (
         <WordChoice
@@ -205,10 +224,22 @@ export const settingTitles: readonly { name: SettingName; title: string }[] = [
   { name: 'shadows', title: copy.shadowsTitle },
   { name: 'entrance', title: copy.entranceTitle },
   { name: 'numbers', title: copy.numbersTitle },
+  { name: 'selection', title: copy.selectionTitle },
   { name: 'speed', title: copy.speedTitle },
   { name: 'language', title: copy.languageTitle },
   { name: 'vibration', title: copy.vibrationTitle },
 ]
+
+const looks = StyleSheet.create({
+  example: {
+    gap: 10,
+  },
+  shortExample: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+  },
+})
 
 const cornersTiles = cornersChoices.map(function createTile(corners) {
   return {

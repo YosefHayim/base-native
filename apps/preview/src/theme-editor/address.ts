@@ -9,6 +9,7 @@ import {
   fontChoices,
   languageChoices,
   numbersChoices,
+  selectionChoices,
   shadowsChoices,
   speedChoices,
   type ThemeSettings,
@@ -27,6 +28,7 @@ export interface ThemeAddress {
   shadows?: AddressWord
   entrance?: AddressWord
   numbers?: AddressWord
+  selection?: AddressWord
   speed?: AddressWord
   language?: AddressWord
   vibration?: AddressWord
@@ -83,6 +85,11 @@ export function readThemeAddress(address: ThemeAddress): ThemeSettings {
       choices: numbersChoices,
       otherwise: usual.numbers,
     }),
+    selection: readChoice({
+      word: address.selection,
+      choices: selectionChoices,
+      otherwise: usual.selection,
+    }),
     speed: readChoice({
       word: address.speed,
       choices: speedChoices,
@@ -124,6 +131,7 @@ export function writeThemeAddress(settings: ThemeSettings) {
     shadows: leaveOutDefault(settings, 'shadows'),
     entrance: leaveOutDefault(settings, 'entrance'),
     numbers: leaveOutDefault(settings, 'numbers'),
+    selection: leaveOutDefault(settings, 'selection'),
     speed: leaveOutDefault(settings, 'speed'),
     language: leaveOutDefault(settings, 'language'),
     vibration: leaveOutDefault(settings, 'vibration'),

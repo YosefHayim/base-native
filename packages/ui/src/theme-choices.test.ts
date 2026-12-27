@@ -9,6 +9,7 @@ function keepsTheLookOfToday() {
   expect(light.motion).toEqual({
     entrance: 'rise',
     numbers: 'none',
+    selection: 'liquid',
     speed: 'normal',
   })
   expect(light.panelShadow).toBe(
@@ -47,7 +48,7 @@ function takesOverTheRest() {
     brand: '#2563eb',
     corners: 'round',
     font: 'Inter',
-    motion: { entrance: 'pop', speed: 'calm' },
+    motion: { entrance: 'pop', selection: 'classic', speed: 'calm' },
   })
   const partTheme = createTheme({
     corners: 'square',
@@ -61,6 +62,7 @@ function takesOverTheRest() {
   expect(light.primary).toBe('#2563eb')
   expect(light.font).toBe('Inter')
   expect(light.motion.entrance).toBe('pop')
+  expect(light.motion.selection).toBe('classic')
 }
 
 function paintsAnotherBrandClean() {
