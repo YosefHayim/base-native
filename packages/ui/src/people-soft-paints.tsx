@@ -32,6 +32,7 @@ const PAINT_NAMES = [
   'eyeWhite',
   'lowerLip',
   'beard',
+  'stubble',
   'faceOnly',
   'eyesOnly',
   'bounce',
@@ -82,6 +83,18 @@ export function PersonPaints({ person, paints }: PersonPaintsProps) {
         <Path d={EYE_WHITES[person.eyeShape]} />
       </ClipPath>
 
+      {/* Thin on the cheeks, so it has no edge there. */}
+      <LinearGradient
+        gradientUnits="userSpaceOnUse"
+        id={paints.stubble}
+        x1="120"
+        x2="120"
+        y1="106"
+        y2="146"
+      >
+        <Stop offset="0" stopColor={hairColor.base} stopOpacity="0" />
+        <Stop offset="1" stopColor={hairColor.base} stopOpacity="1" />
+      </LinearGradient>
       <LinearGradient
         gradientUnits="userSpaceOnUse"
         id={paints.bounce}

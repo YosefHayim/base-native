@@ -4,6 +4,7 @@ import { InviteScreen } from 'touchmade/invite-screen'
 import copy from '@/copy/invite-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { exampleApp, waitLikeANetwork } from '@/docs/example-app'
+import { noa } from '@/docs/example-people'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -51,7 +52,7 @@ function Invitation() {
       code={copy.code}
       friends={friends}
       link={copy.link}
-      person={{ name: copy.person }}
+      person={{ name: copy.person, person: noa }}
       onBack={exampleApp.opensAnotherScreen}
       onShare={share}
     />

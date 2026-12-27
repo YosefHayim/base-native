@@ -3,6 +3,7 @@ import { entrancePresets } from 'touchmade/entrance'
 
 import copy from '@/copy/design-editor.json'
 import { EntranceTiles } from '@/docs/entrance-tiles'
+import { PeopleRow } from '@/docs/people-row'
 
 import { BrandChoice } from './brand-choice'
 import { ChoiceTiles } from './choice-tiles'
@@ -16,6 +17,8 @@ import {
   fontChoices,
   languageChoices,
   numbersChoices,
+  peopleChoices,
+  peopleLooks,
   selectionChoices,
   shadowsChoices,
   speedChoices,
@@ -117,6 +120,22 @@ export function SettingChoice({
             change({ shadows })
           }}
         />
+      )
+
+    case 'people':
+      return (
+        <View style={[looks.example, isShort && looks.shortExample]}>
+          <WordChoice
+            choices={nameChoices(peopleChoices, copy.peopleLooks)}
+            chosenId={settings.people}
+            isShort={false}
+            title={copy.peopleTitle}
+            onChoose={function choosePeople(people) {
+              change({ people })
+            }}
+          />
+          <PeopleRow people={peopleLooks[settings.people]} size="md" />
+        </View>
       )
 
     case 'entrance':
@@ -222,6 +241,7 @@ export const settingTitles: readonly { name: SettingName; title: string }[] = [
   { name: 'colorMode', title: copy.colorModeTitle },
   { name: 'font', title: copy.fontTitle },
   { name: 'shadows', title: copy.shadowsTitle },
+  { name: 'people', title: copy.peopleTitle },
   { name: 'entrance', title: copy.entranceTitle },
   { name: 'numbers', title: copy.numbersTitle },
   { name: 'selection', title: copy.selectionTitle },

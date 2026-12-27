@@ -1,5 +1,11 @@
-import type { ReactNode } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { type ReactNode, useState } from 'react'
+import {
+  type LayoutChangeEvent,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
 
 import { useDesign } from './design-provider'
 import { defaultPeople } from './people-default'
@@ -25,6 +31,7 @@ interface PersonDrawingProps {
 
 const LARGEST_SMALL_AVATAR = 28
 const LARGEST_AVATAR = 120
+const WIDEST_TILE = 200
 
 // A person without a photo. It fills the room it gets and is only decoration:
 // whoever shows it says the name.
@@ -59,7 +66,7 @@ interface PersonOnCallProps {
   name: string
   person?: Partial<DrawnPerson> | undefined
   talking?: boolean
-  // A tile is the small picture of yourself.
+  // A tile is the small picture of yourself. Follows the width when left out.
   frame?: CallFrame
   // The room behind them.
   room?: ReactNode
@@ -72,18 +79,39 @@ export function PersonOnCall({
   name,
   person,
   talking = false,
-  frame = 'screen',
+  frame,
   room,
   people,
   style,
 }: PersonOnCallProps) {
   const look = usePeopleLook(people)
   const described = describePerson(name, person)
+  const [frameForWidth, setFrameForWidth] = useState<CallFrame>('screen')
+
+  // Your own picture fills the screen while it rings, and is a tile after that.
+  function followWidth({ nativeEvent }: LayoutChangeEvent) {
+    if (nativeEvent.layout.width <= WIDEST_TILE) {
+      setFrameForWidth('tile')
+
+      return
+    }
+
+    setFrameForWidth('screen')
+  }
 
   return (
-    <View aria-hidden pointerEvents="none" style={[looks.whole, style]}>
+    <View
+      aria-hidden
+      pointerEvents="none"
+      style={[looks.whole, style]}
+      onLayout={followWidth}
+    >
       {room}
-      <look.OnCall frame={frame} isTalking={talking} person={described} />
+      <look.OnCall
+        frame={frame ?? frameForWidth}
+        isTalking={talking}
+        person={described}
+      />
     </View>
   )
 }

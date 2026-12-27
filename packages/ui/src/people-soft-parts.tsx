@@ -245,14 +245,14 @@ export function Beard({ person, paints, detail }: PartProps) {
   if (person.beard == 'stubble') {
     return (
       <G clipPath={paintWith(paints.faceOnly)}>
-        <Path d={outline} fill={person.hairColor.base} opacity={0.14} />
+        <Path d={outline} fill={paintWith(paints.stubble)} opacity={0.2} />
         <Path
           d={outline}
-          fill={person.hairColor.base}
-          opacity={0.14}
-          stroke={person.hairColor.base}
+          fill={paintWith(paints.stubble)}
+          opacity={0.12}
+          stroke={paintWith(paints.stubble)}
           strokeOpacity={0.6}
-          strokeWidth={4}
+          strokeWidth={5}
         />
       </G>
     )

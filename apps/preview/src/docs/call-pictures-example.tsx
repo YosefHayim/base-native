@@ -35,7 +35,6 @@ interface YouAtHomeProps {
 export function YouAtHome({ people }: YouAtHomeProps) {
   return (
     <PersonOnCall
-      frame="tile"
       name="You"
       people={people}
       person={you}
