@@ -27,6 +27,7 @@ import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useIsInBuiltPage } from './use-is-in-built-page'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 
 export type ProblemKind =
@@ -374,6 +375,7 @@ interface BackAtProps {
 
 function BackAt({ backAt, words, latestTry }: BackAtProps) {
   const looks = useLooks(describeLooks)
+  const isInBuiltPage = useIsInBuiltPage()
   const backAtMoment = backAt.getTime()
 
   const [minutesLeft, setMinutesLeft] = useState(function readMinutes() {
@@ -405,6 +407,16 @@ function BackAt({ backAt, words, latestTry }: BackAtProps) {
     },
     [backAtMoment, latestTry, minutesLeft],
   )
+
+  // The two lines keep their room, so nothing jumps when the time comes in.
+  if (isInBuiltPage) {
+    return (
+      <View style={looks.backAt}>
+        <Text style={looks.backAtTime}>{EMPTY_LINE}</Text>
+        <Text style={looks.minutesLeft}>{EMPTY_LINE}</Text>
+      </View>
+    )
+  }
 
   return (
     <View style={looks.backAt}>
@@ -494,6 +506,7 @@ function FixedSign() {
   )
 }
 
+const EMPTY_LINE = '\u00a0'
 const SIGN_SIDE = 56
 const TOUCH_SIDE = 44
 
