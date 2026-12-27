@@ -27,6 +27,7 @@ import { ToastShowcase } from '@/pages/toast-showcase'
 import { AppWithMotion } from '@/stories/app-with-motion'
 import { dragSlowly, waitMilliseconds } from '@/stories/drag'
 import { holdMovements } from '@/stories/held-movements'
+import { isToastInButton } from '@/stories/toast-in-button'
 
 const SHORT_STAY_MILLISECONDS = 600
 const CALLED_MESSAGE = 'Rota published'
@@ -412,26 +413,6 @@ async function saveSendAndUndoTheFirst({ canvas, userEvent }: PlayStep) {
   toast.dismiss()
 }
 
-// Whether some part of the toast is where its button is.
-function isToastInButton(button: Element) {
-  const buttonFrame = button.getBoundingClientRect()
-  const parts = Array.from(document.querySelectorAll('[role=alert] *'))
-
-  return parts.some(function isPartInButton(part) {
-    const { top, left, width, height } = part.getBoundingClientRect()
-    const middleDown = top + height / 2
-    const middleAcross = left + width / 2
-
-    return (
-      width > 0 &&
-      middleDown > buttonFrame.top &&
-      middleDown < buttonFrame.bottom &&
-      middleAcross > buttonFrame.left &&
-      middleAcross < buttonFrame.right
-    )
-  })
-}
-
 async function comeOutOfTheButton({ userEvent }: PlayStep) {
   const button = await screen.findByRole('button', { name: 'Show' })
   const { endMovements } = holdMovements()
@@ -475,6 +456,9 @@ async function arriveInItsPlace({ userEvent }: PlayStep) {
 
   await userEvent.click(button)
   await expect(await screen.findByText(CALLED_MESSAGE)).toBeInTheDocument()
+
+  // A drop would show up in the button now, and stay there while it is held.
+  await waitMilliseconds(100)
   await expect(isToastInButton(button)).toBe(false)
 
   await endMovements()

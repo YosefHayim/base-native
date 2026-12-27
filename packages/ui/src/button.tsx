@@ -49,6 +49,7 @@ import {
   englishUnreadCountWords,
   readUnreadLabel,
 } from './unread-count-words'
+import { useButtonQuestion } from './use-button-question'
 import { useReducedMotion } from './use-reduced-motion'
 import { useSelectionMotion } from './use-selection-motion'
 import { useWords } from './use-words'
@@ -152,8 +153,6 @@ export function Button({
   const selectionMotion = useSelectionMotion()
   const isRightToLeft = useIsRightToLeft()
   const buttonNode = useRef<ComponentRef<typeof View>>(null)
-  const canAnswer = useRef(false)
-  const [wasAsked, setWasAsked] = useState(false)
   const [split, setSplit] = useState<ButtonSplit | null>(null)
   const [touch, setTouch] = useState<ButtonTouch | null>(null)
   const [nudge, setNudge] = useState(NO_NUDGE)
@@ -199,13 +198,6 @@ export function Button({
     joint == null &&
     variant != 'link'
   const question = readQuestion(confirm)
-  const moment = pickMoment({
-    isDisabled,
-    isIconOnly,
-    status: shownStatus,
-    isAsking: wasAsked && question != null,
-  })
-  const isAsking = moment == 'asking'
   const isLocked = isDisabled && disabledReason != null
   const answerWords = {
     done: words.finished,
@@ -213,6 +205,18 @@ export function Button({
     yes: question?.yes ?? words.yes,
     no: question?.no ?? words.no,
   }
+  const { isAsking, safeAnswerNode, ask, takeBack, refuseDoublePress } =
+    useButtonQuestion({
+      buttonNode,
+      subject: readSubject(),
+      hasAnswers: split != null,
+    })
+  const moment = pickMoment({
+    isDisabled,
+    isIconOnly,
+    status: shownStatus,
+    isAsking,
+  })
   const note = pickNote()
 
   useEffect(
@@ -232,24 +236,16 @@ export function Button({
     [refusals],
   )
 
-  useEffect(
-    function takeAnswersAfterADoublePress() {
-      canAnswer.current = false
+  // What would run after a yes. Null while the button can't run anything.
+  function readSubject(): string | null {
+    if (question == null || isPressBlocked) {
+      return null
+    }
 
-      if (isAsking == false) {
-        return
-      }
-
-      const answerTimer = setTimeout(function takeAnswers() {
-        canAnswer.current = true
-      }, DOUBLE_PRESS_MILLISECONDS)
-
-      return function stopWaiting() {
-        clearTimeout(answerTimer)
-      }
-    },
-    [isAsking],
-  )
+    return [label, question.question, answerWords.yes, answerWords.no].join(
+      '\n',
+    )
+  }
 
   function pickNote(): string | null {
     if (question != null && isAsking) {
@@ -290,7 +286,7 @@ export function Button({
       return statusText
     }
 
-    if (shownStatus == 'failed' && isDisabled == false) {
+    if (moment == 'failed') {
       return `${statusText}. ${note}`
     }
 
@@ -325,13 +321,8 @@ export function Button({
     setTouch(readButtonTouch({ event, frame, isRightToLeft }))
   }
 
-  function ask() {
-    setSplit(null)
-    setWasAsked(true)
-  }
-
   function keepAsItWas() {
-    setWasAsked(false)
+    takeBack()
 
     if (Platform.OS == 'web') {
       buttonNode.current?.focus()
@@ -404,17 +395,17 @@ export function Button({
       return
     }
 
-    if (question != null && shownStatus == 'idle' && isAsking == false) {
+    if (question != null && isAsking == false) {
+      setSplit(null)
       ask()
       return
     }
 
-    // The second half of a double press is not an answer.
-    if (isAsking && canAnswer.current == false) {
+    if (isAsking && refuseDoublePress()) {
       return
     }
 
-    setWasAsked(false)
+    takeBack()
 
     const isMissingPress = onPress == null
 
@@ -766,11 +757,13 @@ export function Button({
             ]}
           />
           <Pressable
+            accessibilityHint={question?.question}
             accessibilityLabel={answerWords.no}
             accessibilityRole="button"
             hitSlop={readTouchMargin(chosenSize.height)}
             onKeyDown={keepByEscape}
             onPress={keepAsItWas}
+            ref={safeAnswerNode}
             style={[
               looks.secondChoice,
               {
@@ -846,6 +839,10 @@ export function pickMoment({
       return 'done'
 
     case 'failed':
+      if (isAsking) {
+        return 'asking'
+      }
+
       return 'failed'
 
     case 'idle':
@@ -889,7 +886,6 @@ function readLockSide(buttonHeight: number) {
 
 const NO_NUDGE: ButtonNudge = { number: 0, kind: 'refusal' }
 const REFUSAL_MILLISECONDS = 2400
-const DOUBLE_PRESS_MILLISECONDS = 400
 
 export function readButtonHeight(design: Design, size: ButtonSize = 'md') {
   switch (size) {

@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
-import { Button } from 'touchmade/button'
+import { Button, type ButtonStatus } from 'touchmade/button'
 import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import { DirectionProvider } from 'touchmade/direction'
@@ -396,15 +397,32 @@ export const CardDoesNotCutOffTheReason: Story = {
   play: readReasonInTheCard,
 }
 
+// A screen reader hears the same words from a place that nobody can see.
+function findSeenWords(canvas: PlayStep['canvas'], words: string) {
+  return canvas.queryAllByText(words).filter(function isSeen(element) {
+    const isLargeEnough = element.getBoundingClientRect().height > 10
+    let seenShare = 1
+    let parent: Element | null = element
+
+    while (parent != null) {
+      seenShare *= Number(getComputedStyle(parent).opacity)
+      parent = parent.parentElement
+    }
+
+    return isLargeEnough && seenShare > 0.9
+  })
+}
+
 async function askWhyItIsLocked({ args, canvas, userEvent }: PlayStep) {
   const button = canvas.getByRole('button', { name: copy.shareLabel })
 
   await expect(button).toHaveAttribute('aria-disabled', 'true')
+  await expect(findSeenWords(canvas, copy.lockedReason)).toHaveLength(0)
   await userEvent.click(button)
   await expect(args.onPress).not.toHaveBeenCalled()
-  await expect(
-    (await canvas.findAllByText(copy.lockedReason)).length,
-  ).toBeGreaterThan(0)
+  await waitFor(async function showsTheReason() {
+    await expect(findSeenWords(canvas, copy.lockedReason)).toHaveLength(1)
+  })
 }
 
 export const DisabledButtonSaysWhy: Story = {
@@ -419,25 +437,39 @@ export const DisabledButtonSaysWhy: Story = {
 
 const TIME_AFTER_THE_USUAL_ENDING = 2300
 
-async function readReasonInPeace({ args, canvas }: PlayStep) {
+function FailureWithANextTry() {
+  const [status, setStatus] = useState<ButtonStatus>('failed')
+
+  function tryAgain() {
+    setStatus('loading')
+  }
+
+  return (
+    <Button
+      failedReason={copy.deleteFailedReason}
+      label={copy.deleteLabel}
+      onPress={tryAgain}
+      onStatusChange={recordStatus}
+      status={status}
+    />
+  )
+}
+
+async function readReasonThenTryAgain({ canvas, userEvent }: PlayStep) {
   await new Promise(function waitForTheEnding(finishWait) {
     setTimeout(finishWait, TIME_AFTER_THE_USUAL_ENDING)
   })
 
-  await expect(
-    canvas.getAllByText(copy.deleteFailedReason).length,
-  ).toBeGreaterThan(0)
-  await expect(args.onStatusChange).not.toHaveBeenCalled()
+  await expect(findSeenWords(canvas, copy.deleteFailedReason)).toHaveLength(1)
+  await expect(recordStatus).not.toHaveBeenCalled()
+
+  await userEvent.click(canvas.getByRole('button', { name: copy.deleteLabel }))
+  await expect(canvas.queryByText(copy.deleteFailedReason)).toBeNull()
 }
 
-export const FailureStaysWithItsReason: Story = {
-  args: {
-    failedReason: copy.deleteFailedReason,
-    label: copy.deleteLabel,
-    onStatusChange: recordStatus,
-    status: 'failed',
-  },
-  play: readReasonInPeace,
+export const FailureStaysWithItsReasonUntilTheNextTry: Story = {
+  render: FailureWithANextTry,
+  play: readReasonThenTryAgain,
 }
 
 function showSameWidth() {

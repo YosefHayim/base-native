@@ -14,7 +14,6 @@ import {
   Animated,
   type LayoutChangeEvent,
   Platform,
-  type PointerEvent,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
@@ -58,6 +57,7 @@ import {
   useToastFloorHeight,
 } from './toast-window'
 import { usePilePlace } from './use-pile-place'
+import { usePileSpread } from './use-pile-spread'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useSelectionMotion } from './use-selection-motion'
 import {
@@ -143,6 +143,8 @@ interface PileSeat {
   // In a dialog the place is only known once the toast is measured.
   isPlaced: boolean
   isSpread: boolean
+  // Spreads the pile for a finger. Null when nothing is covered.
+  onOpen: (() => void) | null
   onArrive: () => void
   onMeasure: (height: number) => void
 }
@@ -212,7 +214,12 @@ function PlacedToaster({
   const [pileWidth, setPileWidth] = useState(0)
   const [heights, setHeights] = useState<Record<string, number>>({})
   const [arrivedIds, setArrivedIds] = useState<readonly string[]>([])
-  const [isPointedAt, setIsPointedAt] = useState(false)
+  const ownToasts = shownToasts.filter(function isOwn(shownToast) {
+    return shownToast.toasterId == toasterId
+  })
+  const { isSpread, pileNode, openByFinger, pileHandlers } = usePileSpread(
+    ownToasts.length,
+  )
   const selectionMotion = useSelectionMotion()
   const isMotionReduced = useReducedMotion()
   const isPile = selectionMotion == 'liquid' && isMotionReduced == false
@@ -236,10 +243,6 @@ function PlacedToaster({
     return null
   }
 
-  const ownToasts = shownToasts.filter(function isOwn(shownToast) {
-    return shownToast.toasterId == toasterId
-  })
-
   const pile = {
     toasts: ownToasts.map(function describeInPile({ id, isLeaving }) {
       return {
@@ -250,7 +253,7 @@ function PlacedToaster({
     }),
     width: pileWidth,
     gap: design.actionGap,
-    isSpread: isPointedAt,
+    isSpread,
   }
   let toastsHeight = listHeight
 
@@ -258,29 +261,9 @@ function PlacedToaster({
     toastsHeight = findFrontToast(pile.toasts)?.height ?? 0
   }
 
-  // The mouse can't leave what is no longer there.
-  if (isPointedAt && ownToasts.length == 0) {
-    setIsPointedAt(false)
-  }
-
   function measureToasts(event: LayoutChangeEvent) {
     setListHeight(event.nativeEvent.layout.height)
     setPileWidth(event.nativeEvent.layout.width)
-  }
-
-  function handlePointerEnter(event: PointerEvent) {
-    // A finger never leaves again, so only a mouse spreads the pile.
-    if (event.nativeEvent.pointerType == 'mouse') {
-      setIsPointedAt(true)
-    }
-  }
-
-  function spreadPile() {
-    setIsPointedAt(true)
-  }
-
-  function gatherPile() {
-    setIsPointedAt(false)
   }
 
   function pickPlace() {
@@ -315,10 +298,18 @@ function PlacedToaster({
 
   if (isPile) {
     const places = placeToasts({ ...pile, edge })
+    const hasCovered = places.some(function isCovered({ depth }) {
+      return depth > 0
+    })
     let pileHeight = toastsHeight
+    let onOpen: (() => void) | null = null
 
-    if (isPointedAt) {
+    if (isSpread) {
       pileHeight = readSpreadHeight({ ...pile, edge })
+    }
+
+    if (hasCovered && isSpread == false) {
+      onOpen = openByFinger
     }
 
     return (
@@ -334,17 +325,15 @@ function PlacedToaster({
         ]}
       >
         <View
+          {...pileHandlers}
           pointerEvents="box-none"
+          ref={pileNode}
           style={[
             looks.room,
             { height: pileHeight },
             isWaitingForSize && looks.unseen,
           ]}
-          onBlur={gatherPile}
-          onFocus={spreadPile}
           onLayout={measureToasts}
-          onPointerEnter={handlePointerEnter}
-          onPointerLeave={gatherPile}
         >
           <sharedEdge.Provider value={edge}>
             {ownToasts.map(function showToastCard(shownToast, order) {
@@ -370,7 +359,8 @@ function PlacedToaster({
                   pileSeat={{
                     place,
                     isPlaced: isWaitingForSize == false,
-                    isSpread: isPointedAt,
+                    isSpread,
+                    onOpen,
                     onArrive: handleArrive,
                     onMeasure: handleMeasure,
                   }}
@@ -471,6 +461,15 @@ function ToastCard({
     toast.dismiss(id)
   }
 
+  function pressWords() {
+    if (pileSeat?.onOpen != null) {
+      pileSeat.onOpen()
+      return
+    }
+
+    dismissToast()
+  }
+
   const undoneRef = useRef(false)
 
   // Dismissed first, so an action can show the same toast again.
@@ -527,7 +526,7 @@ function ToastCard({
             <Pressable
               accessibilityRole="button"
               style={looks.words}
-              onPress={dismissToast}
+              onPress={pressWords}
             >
               {words}
             </Pressable>
@@ -664,6 +663,7 @@ function ToastPlate({
     edge,
     opacity,
     onSwipeAway: pickSwipeAnswer(),
+    onTap: seat?.onOpen ?? null,
   })
   const isHeld = isPlateHeld || seat?.isSpread == true
 
@@ -867,13 +867,24 @@ function ToastPlate({
     return null
   }
 
-  // Only the front one can be touched, unless they stand one below the other.
+  // The buttons of a covered toast can't be pressed, but its edge that looks out
+  // spreads the pile.
   function pickRoomTouches() {
     if (seat == null || seat.isSpread || seat.place?.depth == 0) {
       return 'box-none'
     }
 
+    if (seat.place?.isSeen) {
+      return 'box-only'
+    }
+
     return 'none'
+  }
+
+  function openWhenCovered() {
+    if (seat != null && seat.place?.depth != 0) {
+      seat.onOpen?.()
+    }
   }
 
   function pickRoomLook() {
@@ -937,6 +948,7 @@ function ToastPlate({
         pointerEvents={pickRoomTouches()}
         ref={roomRef}
         style={pickRoomLook()}
+        onTouchEnd={openWhenCovered}
       >
         <Animated.View
           {...plateHandlers}

@@ -39,7 +39,7 @@
   "secondAction": "Dismiss",
   "closeLabel": "Close",
   "callsTitle": "From anywhere",
-  "callsNote": "Put one Toaster in the app, then call toast() in any file. No provider is needed. Several toasts lie in a pile with the newest in front, and stand one after the other under the mouse or the focus.",
+  "callsNote": "Put one Toaster in the app, then call toast() in any file. No provider is needed. Several toasts lie in a pile with the newest in front, and stand one after the other under the mouse, the focus or after a tap.",
   "kindsName": "Kinds",
   "kindsApi": "toast()\ntoast.success()\ntoast.warning()\ntoast.error()\ntoast.destructive()",
   "plainLabel": "Plain",

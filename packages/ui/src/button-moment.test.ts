@@ -32,8 +32,15 @@ function answersBeforeItWorks() {
   ).toBe('working')
 }
 
+function asksOverAFailure() {
+  expect(pickMoment({ ...quietButton, isAsking: true, status: 'failed' })).toBe(
+    'asking',
+  )
+}
+
 describe('what a button shows', function describeMoments() {
   test('disabled wins from every status', staysDisabledWhateverElseHappens)
   test('an icon alone only gets paler', onlyPalesAnIcon)
   test('work that began takes the question away', answersBeforeItWorks)
+  test('a failed button asks before the next try', asksOverAFailure)
 })

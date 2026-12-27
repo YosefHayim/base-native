@@ -88,7 +88,7 @@
     {
       "name": "confirm",
       "kind": "string | { question: string, yes?: string, no?: string }",
-      "notes": "Asked before onPress. The button comes apart into two answers, and onPress runs only for the first one. Without own words they are the app's Yes and No."
+      "notes": "Asked before onPress. The button comes apart into two answers, and onPress runs only for the first one. It asks before every run, also after a failure. The question goes away after ten seconds, when somebody presses or moves the focus elsewhere on the web, and when the label or the question changes. In a list that reuses its rows, give the button a key for each item. Without own words they are the app's Yes and No."
     },
     {
       "name": "disabledReason",
