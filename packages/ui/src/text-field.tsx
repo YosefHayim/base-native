@@ -60,7 +60,7 @@ export function TextField({
     onChangeText(nextTypedText)
   }
 
-  function pickRingLook() {
+  function pickBorderLook() {
     if (isFocused) {
       return looks.fieldFocused
     }
@@ -86,7 +86,7 @@ export function TextField({
     return null
   }
 
-  const ringLook = pickRingLook()
+  const borderLook = pickBorderLook()
   const invalidLook = pickInvalidLook()
   const shellLook = pickShellLook()
 
@@ -96,23 +96,25 @@ export function TextField({
         <Text nativeID={labelId} style={looks.caption}>
           {label}
         </Text>
-        <TextInput
-          accessibilityLabel={label}
-          accessibilityLabelledBy={labelId}
-          accessibilityState={{ disabled: isDisabled }}
-          aria-invalid={isInvalid}
-          autoCapitalize={autoCapitalize}
-          editable={isFieldEditable}
-          keyboardType={keyboardType}
-          placeholder={placeholder}
-          placeholderTextColor={theme.mutedForeground}
-          secureTextEntry={isPassword}
-          style={[looks.field, ringLook, invalidLook]}
-          value={value}
-          onBlur={handleBlur}
-          onChangeText={handleType}
-          onFocus={handleFocus}
-        />
+        <View style={[looks.frame, isFocused && looks.ring]}>
+          <TextInput
+            accessibilityLabel={label}
+            accessibilityLabelledBy={labelId}
+            accessibilityState={{ disabled: isDisabled }}
+            aria-invalid={isInvalid}
+            autoCapitalize={autoCapitalize}
+            editable={isFieldEditable}
+            keyboardType={keyboardType}
+            placeholder={placeholder}
+            placeholderTextColor={theme.mutedForeground}
+            secureTextEntry={isPassword}
+            style={[looks.field, borderLook, invalidLook]}
+            value={value}
+            onBlur={handleBlur}
+            onChangeText={handleType}
+            onFocus={handleFocus}
+          />
+        </View>
       </View>
     </Entrance>
   )
@@ -129,6 +131,8 @@ function describeLooks(theme: Theme) {
     field: {
       height: theme.controlHeight,
       paddingHorizontal: theme.fieldPaddingHorizontal,
+      // Android's own padding would push the words up.
+      paddingVertical: 0,
       borderRadius: theme.radiusMedium,
       borderWidth: 1,
       borderColor: theme.input,
@@ -141,6 +145,13 @@ function describeLooks(theme: Theme) {
     },
     fieldFocused: {
       borderColor: theme.ring,
+    },
+    // Android drops a field's padding when the field itself gets a shadow.
+    frame: {
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.background,
+    },
+    ring: {
       boxShadow: [
         {
           offsetX: 0,
