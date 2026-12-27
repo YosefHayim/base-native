@@ -1,0 +1,234 @@
+import type { Meta, StoryObj } from '@storybook/react-native'
+import { View } from 'react-native'
+import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+
+import {
+  listMomentsOfScreens,
+  type ScreenMomentCase,
+} from './moments-of-screens'
+
+const meta = {
+  title: 'Moments of the screens',
+  component: AllMoments,
+  args: { width: 390, height: 844, direction: 'ltr' },
+} satisfies Meta<typeof AllMoments>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+interface AllMomentsProps {
+  width: number
+  height: number
+  direction: 'ltr' | 'rtl'
+}
+
+const moments = listMomentsOfScreens({ top: 0, bottom: 0 })
+const LONG_WAIT = { timeout: 5000 }
+
+function AllMoments({ width, height, direction }: AllMomentsProps) {
+  return (
+    <DirectionProvider direction={direction}>
+      {moments.map(function showMoment({ name, screen }) {
+        return (
+          <View key={name} style={{ width, height }} testID={name}>
+            {screen}
+          </View>
+        )
+      })}
+    </DirectionProvider>
+  )
+}
+
+// What a person does before the moment comes.
+async function reachMoment(phone: HTMLElement, moment: ScreenMomentCase) {
+  const screen = within(phone)
+
+  if (moment.typed != null) {
+    const [field] = [
+      ...screen.queryAllByRole('searchbox'),
+      ...phone.querySelectorAll('input, textarea'),
+    ]
+
+    if (field == null) {
+      throw new Error(`${moment.name} has no field`)
+    }
+
+    await userEvent.type(field, moment.typed)
+  }
+
+  if (moment.pressed != null) {
+    const button = screen.getByRole('button', { name: moment.pressed })
+
+    await userEvent.click(button)
+  }
+
+  if (moment.held != null) {
+    fireEvent.mouseDown(screen.getByRole('button', { name: moment.held }))
+  }
+}
+
+function findScrollRoom(words: HTMLElement): HTMLElement {
+  let part = words.parentElement
+
+  while (part != null) {
+    if (getComputedStyle(part).overflowY == 'auto') {
+      return part
+    }
+
+    part = part.parentElement
+  }
+
+  throw new Error('The moment stands in no room that scrolls')
+}
+
+function isFreeRoom(part: Element | null) {
+  return part != null && part.innerHTML == ''
+}
+
+function hasFreeRoomAround(part: HTMLElement) {
+  return (
+    isFreeRoom(part.previousElementSibling) &&
+    isFreeRoom(part.nextElementSibling)
+  )
+}
+
+interface MeasuredMoment {
+  words: HTMLElement
+  phone: HTMLElement
+}
+
+// The group, and the free room around it: from the header or the search field
+// down to the buttons.
+function measureMoment({ words, phone }: MeasuredMoment) {
+  const scrollRoom = findScrollRoom(words)
+  let group = words
+
+  // The group is the part that has free room above and below it.
+  while (hasFreeRoomAround(group) == false) {
+    const { parentElement } = group
+
+    if (parentElement == null || parentElement == scrollRoom) {
+      throw new Error('Nothing keeps the group in the middle')
+    }
+
+    group = parentElement
+  }
+
+  const roomAbove = group.previousElementSibling ?? group
+  const roomBelow = group.nextElementSibling ?? group
+
+  return {
+    group: group.getBoundingClientRect(),
+    roomTop: roomAbove.getBoundingClientRect().top,
+    roomBottom: roomBelow.getBoundingClientRect().bottom,
+    words: words.getBoundingClientRect(),
+    phone: phone.getBoundingClientRect(),
+    scrollRoom,
+  }
+}
+
+async function findWords(phone: HTMLElement, { title }: ScreenMomentCase) {
+  return waitFor(function findTitle() {
+    const headings = within(phone).getAllByRole('heading')
+    const words = headings.find(function saysIt(heading) {
+      return heading.textContent?.includes(title)
+    })
+
+    if (words == null) {
+      throw new Error(`“${title}” isn't there yet`)
+    }
+
+    return words
+  }, LONG_WAIT)
+}
+
+async function standInTheMiddle({ canvas, args }: PlayStep) {
+  for (const moment of moments) {
+    const phone = canvas.getByTestId(moment.name)
+
+    await reachMoment(phone, moment)
+
+    const words = await findWords(phone, moment)
+    const measured = measureMoment({ words, phone })
+    const { group, roomTop, roomBottom } = measured
+    const roomHeight = roomBottom - roomTop
+    const isTallerThanRoom = group.height >= roomHeight - 1
+
+    // Left and right stay equal in both directions.
+    const middleAcross = measured.words.left + measured.words.width / 2
+    const phoneMiddleAcross = measured.phone.left + args.width / 2
+
+    expect(
+      Math.abs(middleAcross - phoneMiddleAcross),
+      `${moment.name} across`,
+    ).toBeLessThan(1)
+
+    if (isTallerThanRoom) {
+      expect(group.top - roomTop, `${moment.name} at the top`).toBeLessThan(1)
+      continue
+    }
+
+    const roomMiddle = roomTop + roomHeight / 2
+    const groupMiddle = group.top + group.height / 2
+    const shareAboveMiddle = (roomMiddle - groupMiddle) / roomHeight
+
+    expect(shareAboveMiddle, `${moment.name} height`).toBeGreaterThan(0)
+    expect(shareAboveMiddle, `${moment.name} height`).toBeLessThan(0.065)
+
+    // It uses the whole room that is free, not a small part at the top.
+    const { bottom } = measured.scrollRoom.getBoundingClientRect()
+
+    expect(bottom - roomBottom, `${moment.name} room`).toBeLessThan(130)
+  }
+}
+
+// The phone is lower than what stands in it. People can read the first word, and
+// scroll to the last one.
+async function cutNothingOff({ canvas }: PlayStep) {
+  for (const moment of moments) {
+    const phone = canvas.getByTestId(moment.name)
+
+    await reachMoment(phone, moment)
+
+    const words = await findWords(phone, moment)
+    const { scrollRoom } = measureMoment({ words, phone })
+
+    scrollRoom.scrollTop = 0
+
+    const atTheTop = measureMoment({ words, phone })
+    const visibleRoom = scrollRoom.getBoundingClientRect()
+
+    expect(atTheTop.group.top, `${moment.name} top`).toBeGreaterThanOrEqual(
+      visibleRoom.top,
+    )
+
+    scrollRoom.scrollTop = scrollRoom.scrollHeight
+
+    const atTheEnd = measureMoment({ words, phone })
+
+    expect(atTheEnd.group.bottom, `${moment.name} end`).toBeLessThanOrEqual(
+      visibleRoom.bottom,
+    )
+  }
+}
+
+export const OnAPhone: Story = { play: standInTheMiddle }
+
+export const OnASmallPhone: Story = {
+  args: { width: 320, height: 640 },
+  play: standInTheMiddle,
+}
+
+export const RightToLeft: Story = {
+  args: { direction: 'rtl' },
+  play: standInTheMiddle,
+}
+
+export const HardlyAnyRoom: Story = {
+  args: { width: 320, height: 330 },
+  play: cutNothingOff,
+}

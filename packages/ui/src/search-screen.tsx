@@ -17,6 +17,7 @@ import { markFoundWords } from './help-search'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
+import { ScreenMoment } from './screen-moment'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import {
   SearchScreenField,
@@ -614,46 +615,59 @@ function NoResults({
     return `“${way.question.text}”`
   }
 
+  // The ways are a list from the top, no ways is a moment in the middle. The
+  // title waits until it knows its place, so it never jumps.
+  if (ways == null) {
+    return <WaitingWays />
+  }
+
+  let askButton: ReactNode = null
+
+  if (onAsk != null) {
+    askButton = (
+      <ScreenButton
+        label={words.ask}
+        variant="outline"
+        onPress={function askTheApp() {
+          onAsk(question.text)
+        }}
+      />
+    )
+  }
+
+  if (ways.length == 0) {
+    return (
+      <ScreenMoment
+        footer={askButton}
+        line={words.noWays}
+        size="small"
+        title={words.noResults(question.text)}
+      />
+    )
+  }
+
   return (
     <View style={looks.noResults}>
-      <Text accessibilityRole="header" style={looks.noticeTitle}>
+      <Text accessibilityRole="header" style={looks.noResultsTitle}>
         {words.noResults(question.text)}
       </Text>
 
-      {ways == null && <WaitingWays />}
+      <ScreenRowGroup style={looks.ways} title={words.waysOn}>
+        {ways.map(function showWay(way) {
+          return (
+            <ScreenRow
+              key={`${way.question.text} ${way.question.filterIds.join(' ')}`}
+              title={writeWay(way)}
+              value={words.results(way.resultCount)}
+              onPress={function takeThisWay() {
+                onTakeWay(way)
+              }}
+            />
+          )
+        })}
+      </ScreenRowGroup>
 
-      {ways != null && ways.length > 0 && (
-        <ScreenRowGroup style={looks.ways} title={words.waysOn}>
-          {ways.map(function showWay(way) {
-            return (
-              <ScreenRow
-                key={`${way.question.text} ${way.question.filterIds.join(' ')}`}
-                title={writeWay(way)}
-                value={words.results(way.resultCount)}
-                onPress={function takeThisWay() {
-                  onTakeWay(way)
-                }}
-              />
-            )
-          })}
-        </ScreenRowGroup>
-      )}
-
-      {ways != null && ways.length == 0 && (
-        <Text style={looks.noticeLine}>{words.noWays}</Text>
-      )}
-
-      {ways != null && onAsk != null && (
-        <View style={looks.ask}>
-          <ScreenButton
-            label={words.ask}
-            variant="outline"
-            onPress={function askTheApp() {
-              onAsk(question.text)
-            }}
-          />
-        </View>
-      )}
+      {askButton != null && <View style={looks.ask}>{askButton}</View>}
     </View>
   )
 }
@@ -669,9 +683,7 @@ function Notice({ title, line, children }: NoticeProps) {
 
   return (
     <View accessibilityLiveRegion="polite" style={looks.notice}>
-      <Text style={looks.noticeTitle}>{title}</Text>
-      <Text style={looks.noticeLine}>{line}</Text>
-      {children != null && <View style={looks.ask}>{children}</View>}
+      <ScreenMoment footer={children} line={line} size="small" title={title} />
     </View>
   )
 }
@@ -780,6 +792,7 @@ function describeLooks(design: Design) {
       paddingHorizontal: SIDE_GAP,
     },
     answer: {
+      flexGrow: 1,
       gap: 24,
     },
     olderAnswer: {
@@ -893,18 +906,12 @@ function describeLooks(design: Design) {
     noResults: {
       paddingTop: 12,
     },
-    noticeTitle: {
+    noResultsTitle: {
       color: design.foreground,
       fontSize: 20,
       fontWeight: '600',
       letterSpacing: -0.3,
       lineHeight: 27,
-    },
-    noticeLine: {
-      marginTop: 8,
-      color: design.mutedForeground,
-      fontSize: 16,
-      lineHeight: 23,
     },
     ways: {
       marginTop: 20,
@@ -913,7 +920,7 @@ function describeLooks(design: Design) {
       marginTop: 24,
     },
     notice: {
-      paddingTop: 12,
+      flexGrow: 1,
     },
     waitingRows: {
       gap: 20,

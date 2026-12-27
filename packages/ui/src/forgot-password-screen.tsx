@@ -170,6 +170,7 @@ export function ForgotPasswordScreen({
         insets={insets}
         line={sentLine}
         picture={picture}
+        placement="middle"
         style={style}
         title={shownWords.sentTitle}
         onBack={typeOtherEmail}
@@ -178,6 +179,7 @@ export function ForgotPasswordScreen({
 
         <View>
           <ScreenSendAgain
+            isCentered
             isSending={isSending}
             secondsLeft={resendWait.secondsLeft}
             words={shownWords}
@@ -187,10 +189,14 @@ export function ForgotPasswordScreen({
 
           <View accessibilityLiveRegion="polite">
             {isSentAgain && (
-              <Text style={looks.quietWords}>{shownWords.sentAgain}</Text>
+              <Text style={[looks.quietWords, looks.centeredWords]}>
+                {shownWords.sentAgain}
+              </Text>
             )}
             {problem != null && (
-              <Text style={looks.problemWords}>{problem.message}</Text>
+              <Text style={[looks.problemWords, looks.centeredWords]}>
+                {problem.message}
+              </Text>
             )}
           </View>
         </View>
@@ -273,6 +279,9 @@ function looksLikeEmail(email: string) {
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
+    centeredWords: {
+      textAlign: 'center',
+    },
     suggestion: {
       minHeight: 44,
       justifyContent: 'center',

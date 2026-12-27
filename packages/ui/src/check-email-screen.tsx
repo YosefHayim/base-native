@@ -127,6 +127,7 @@ export function CheckEmailScreen({
       insets={insets}
       line={words.line(email)}
       picture={picture}
+      placement="middle"
       style={style}
       title={words.title}
       onBack={onBack}
@@ -154,6 +155,7 @@ export function CheckEmailScreen({
 
       <View>
         <ScreenSendAgain
+          isCentered
           isSending={isSending}
           secondsLeft={resendWait.secondsLeft}
           words={words}
@@ -308,6 +310,7 @@ function describeLooks(design: Design) {
       color: design.foreground,
       fontSize: 15,
       lineHeight: 21,
+      textAlign: 'center',
     },
     problem: {
       color: design.destructive,
