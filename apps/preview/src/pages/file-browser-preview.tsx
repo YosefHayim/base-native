@@ -1,0 +1,162 @@
+import { type BrowserEntry, FileBrowser } from 'base-native/file-browser'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+
+import copy from '@/copy/file-browser.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { studioFiles } from '@/pages/file-browser-files'
+import { PotteryPhoto } from '@/pages/file-browser-photo'
+
+export function FileBrowserPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.listNote} title={copy.listTitle}>
+        <SampleCase line={copy.listLine} name={copy.listName} span="full">
+          <ListWithActions />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.uploadNote} title={copy.uploadTitle}>
+        <SampleCase api={copy.uploadApi} name={copy.uploadName} span="half">
+          <UploadsOnTheirWay />
+        </SampleCase>
+
+        <SampleCase api={copy.emptyApi} name={copy.emptyName} span="half">
+          <FileBrowser
+            defaultFolderId="scans"
+            entries={studioFiles}
+            onUpload={doNothing}
+          />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.stateNote} title={copy.stateTitle}>
+        <SampleCase api={copy.loadingApi} name={copy.loadingName} span="half">
+          <FileBrowser entries={[]} status="loading" />
+        </SampleCase>
+
+        <SampleCase api={copy.failedApi} name={copy.failedName} span="half">
+          <FolderThatFailed />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
+function ListWithActions() {
+  const [line, setLine] = useState(copy.listHint)
+
+  function sayOpened(file: BrowserEntry) {
+    setLine(`${copy.listOpened} ${file.name}`)
+  }
+
+  function sayShared(fileIds: readonly string[]) {
+    setLine(`${copy.listShared} ${fileIds.length}`)
+  }
+
+  function sayMoved(fileIds: readonly string[]) {
+    setLine(`${copy.listMoved} ${fileIds.length}`)
+  }
+
+  return (
+    <>
+      <FileBrowser
+        actions={[
+          { id: 'share', label: copy.share, icon: 'share', onPress: sayShared },
+          { id: 'move', label: copy.move, icon: 'folder', onPress: sayMoved },
+        ]}
+        defaultFolderId="cafe"
+        entries={studioFiles}
+        onOpenFile={sayOpened}
+        style={looks.wideBrowser}
+      />
+      <Text aria-live="polite" style={looks.line}>
+        {line}
+      </Text>
+    </>
+  )
+}
+
+const uploads: readonly BrowserEntry[] = [
+  {
+    id: 'upload-moving',
+    name: 'Glaze test.jpg',
+    kind: 'jpg',
+    status: 'uploading',
+    progress: 62,
+    picture: <PotteryPhoto glaze="#7b8f4b" shape="bowl" wall="#ece7dc" />,
+  },
+  {
+    id: 'upload-failed',
+    name: 'Long video of the kiln.mp4',
+    kind: 'mp4',
+    status: 'failed',
+  },
+  {
+    id: 'here',
+    name: 'Clay order.pdf',
+    kind: 'pdf',
+    byteCount: 88_000,
+    changedLabel: '3 Feb',
+  },
+]
+
+function UploadsOnTheirWay() {
+  const [files, setFiles] = useState(uploads)
+
+  function tryAgain(fileId: string) {
+    setFiles(
+      files.map(function restart(file): BrowserEntry {
+        if (file.id == fileId) {
+          return { ...file, status: 'uploading', progress: 4 }
+        }
+
+        return file
+      }),
+    )
+  }
+
+  function cancel(fileId: string) {
+    setFiles(
+      files.filter(function isOther(file) {
+        return file.id != fileId
+      }),
+    )
+  }
+
+  return (
+    <FileBrowser
+      entries={files}
+      onUploadCancel={cancel}
+      onUploadRetry={tryAgain}
+    />
+  )
+}
+
+function FolderThatFailed() {
+  const [hasFailed, setHasFailed] = useState(true)
+
+  function openAgain() {
+    setHasFailed(false)
+  }
+
+  if (hasFailed) {
+    return <FileBrowser entries={[]} onRetry={openAgain} status="failed" />
+  }
+
+  return <FileBrowser defaultFolderId="clients" entries={studioFiles} />
+}
+
+function doNothing() {}
+
+const looks = StyleSheet.create({
+  wideBrowser: {
+    maxWidth: 520,
+  },
+  line: {
+    paddingTop: 14,
+    color: theme.mutedForeground,
+    fontSize: 13,
+  },
+})

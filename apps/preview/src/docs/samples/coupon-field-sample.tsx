@@ -1,0 +1,27 @@
+import { CouponField } from 'base-native/coupon-field'
+import { StyleSheet } from 'react-native'
+
+import copy from '@/copy/coupon-field.json'
+import { checkPotteryCode } from '@/pages/coupon-field-shop'
+
+const appliedCoupon = { code: copy.workingCode, savings: 1980 }
+
+export function CouponFieldSample() {
+  return (
+    <CouponField
+      currency="USD"
+      defaultValue={appliedCoupon}
+      entrance="none"
+      locale={copy.locale}
+      style={looks.field}
+      onCheck={checkPotteryCode}
+    />
+  )
+}
+
+const looks = StyleSheet.create({
+  field: {
+    width: 232,
+    alignSelf: 'center',
+  },
+})

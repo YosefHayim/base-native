@@ -1,0 +1,271 @@
+{
+  "title": "Comment thread",
+  "description": "A question and its answers, tied to the exact thing they are about. Each person can change their own words, take them back, or close the matter.",
+  "sampleLabel": "Comments",
+  "sampleQuote": "The date",
+  "sampleComment": "Is Saturday the 13th still right?",
+  "sampleAnswer": "Yes, the kiln is free all day.",
+  "people": {
+    "noa": { "id": "noa", "name": "Noa Peretz" },
+    "tomas": { "id": "tomas", "name": "Tomás Reis" },
+    "ines": { "id": "ines", "name": "Inês Duarte" }
+  },
+  "showcaseTitle": "Kiln open day",
+  "showcaseLine": "Poster, third draft",
+  "showcaseOpen": "open",
+  "showcaseAllResolved": "Ready to print",
+  "showcaseNow": "Just now",
+  "showcaseResolvedNote": "Resolved by you",
+  "poster": {
+    "label": "The poster: two glazed vases on a table, with the words Kiln open day",
+    "firstLine": "Kiln",
+    "secondLine": "open day",
+    "date": "13 March 2027",
+    "place": "Rua da Bica 21, Lisbon"
+  },
+  "showcaseThreads": [
+    {
+      "id": "date",
+      "number": 1,
+      "quote": "The date",
+      "across": 0.45,
+      "down": 0.81,
+      "comments": [
+        {
+          "id": "date-1",
+          "author": "ines",
+          "text": "Is it the 13th or the 14th? The website still says Sunday.",
+          "timeLabel": "Mon 09:12"
+        },
+        {
+          "id": "date-2",
+          "author": "tomas",
+          "text": "Saturday the 13th. I changed the website this morning.",
+          "timeLabel": "Mon 09:40"
+        },
+        {
+          "id": "date-3",
+          "author": "noa",
+          "text": "Then the poster is right.",
+          "timeLabel": "Mon 10:02"
+        }
+      ]
+    },
+    {
+      "id": "vase",
+      "number": 2,
+      "quote": "The tall vase",
+      "across": 0.73,
+      "down": 0.33,
+      "comments": [
+        {
+          "id": "vase-1",
+          "author": "tomas",
+          "text": "Can its blue be a little deeper? It turned pale on the last print.",
+          "timeLabel": "Mon 11:25"
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "number": 3,
+      "quote": "The title",
+      "across": 0.3,
+      "down": 0.16,
+      "comments": [
+        {
+          "id": "title-1",
+          "author": "ines",
+          "text": "Larger, please. It has to be read from across the street.",
+          "timeLabel": "Fri 16:30"
+        },
+        {
+          "id": "title-2",
+          "author": "noa",
+          "text": "Now twice the size.",
+          "timeLabel": "Fri 17:05"
+        }
+      ]
+    }
+  ],
+  "threadTitle": "A thread",
+  "threadNote": "The question stays in sight, and only your own words can be changed.",
+  "longName": "Long thread",
+  "longLine": "The answers between wait behind one line",
+  "longQuote": "Payment within 14 days",
+  "longComments": [
+    {
+      "id": "long-1",
+      "author": "tomas",
+      "text": "Can we make this 30 days? Our bookkeeper comes only once a month.",
+      "timeLabel": "3 May"
+    },
+    {
+      "id": "long-2",
+      "author": "ines",
+      "text": "I would rather not. We pay the clay in advance.",
+      "timeLabel": "3 May"
+    },
+    {
+      "id": "long-3",
+      "author": "tomas",
+      "text": "Then 21?",
+      "timeLabel": "4 May"
+    },
+    {
+      "id": "long-4",
+      "author": "noa",
+      "text": "21 works if the first half is paid when the order is placed.",
+      "timeLabel": "4 May"
+    },
+    {
+      "id": "long-5",
+      "author": "tomas",
+      "text": "Agreed, half and half.",
+      "timeLabel": "5 May"
+    },
+    {
+      "id": "long-6",
+      "author": "noa",
+      "text": "I changed the paragraph. Please read it once more.",
+      "timeLabel": "5 May",
+      "edited": true
+    }
+  ],
+  "resolvedName": "Resolved",
+  "resolvedApi": "defaultResolved",
+  "resolvedPreviewNote": "Resolved by Inês, 6 May",
+  "sendingTitle": "On its way",
+  "sendingNote": "What isn't sent yet says so, and a failed one can be sent again.",
+  "failedName": "Not sent",
+  "failedApi": "status: 'failed'\nonRetry={sendAgain}",
+  "failedQuote": "Page 4, the photo",
+  "failedComments": [
+    {
+      "id": "failed-1",
+      "author": "ines",
+      "text": "This one is a bit dark. Do we have another?",
+      "timeLabel": "14:20"
+    },
+    {
+      "id": "failed-2",
+      "author": "noa",
+      "text": "Yes, three from the same morning.",
+      "timeLabel": "14:26",
+      "status": "failed"
+    }
+  ],
+  "emptyName": "Nothing written yet",
+  "emptyApi": "comments={[]}",
+  "emptyQuote": "The opening hours",
+  "wordsTitle": "Marks",
+  "wordsNote": "The same number stands on the thing and on its thread. A resolved one turns quiet.",
+  "marksName": "Three marks",
+  "marksApi": "<CommentMark number={1} label=\"…\" />",
+  "markLabels": ["Comments 1", "Comments 2", "Comments 3, resolved"],
+  "installCommand": "npx base-native add comment-thread",
+  "manualImport": "import { CommentMark, CommentThread } from 'base-native/comment-thread'",
+  "codeSample": "import { CommentThread } from 'base-native/comment-thread'\n\nconst noa = { id: 'noa', name: 'Noa Peretz' }\nconst ines = { id: 'ines', name: 'Inês Duarte' }\n\nexport function DateThread() {\n  return (\n    <CommentThread\n      defaultComments={[\n        {\n          id: 'first',\n          author: ines,\n          text: 'Is it the 13th or the 14th?',\n          timeLabel: 'Mon 09:12',\n        },\n      ]}\n      number={1}\n      quote=\"The date\"\n      user={noa}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "comments",
+      "kind": "ThreadComment[]",
+      "notes": "The comments, oldest first, when your app holds them. Each has an id, author, text and timeLabel, and can be edited, deleted, or have the status sending or failed."
+    },
+    {
+      "name": "defaultComments",
+      "kind": "ThreadComment[]",
+      "notes": "The comments at the start, when the thread holds them. Default none."
+    },
+    {
+      "name": "onCommentsChange",
+      "kind": "(comments: ThreadComment[], change: CommentChange) => void",
+      "notes": "Runs when a comment is added, edited or deleted. The change says which one, so you can send only that."
+    },
+    {
+      "name": "user",
+      "kind": "CommentAuthor",
+      "notes": "Who is reading. Their own comments can be changed. Without it the thread can only be read."
+    },
+    {
+      "name": "resolved",
+      "kind": "boolean",
+      "notes": "Whether the matter is closed, when your app decides."
+    },
+    {
+      "name": "defaultResolved",
+      "kind": "boolean",
+      "notes": "Whether it is closed at the start, when the thread decides. Off by default."
+    },
+    {
+      "name": "onResolvedChange",
+      "kind": "(isResolved: boolean) => void",
+      "notes": "Runs when somebody resolves or reopens it."
+    },
+    {
+      "name": "resolvedNote",
+      "kind": "string",
+      "notes": "The line of a resolved thread, such as who closed it. Default the quote."
+    },
+    {
+      "name": "number",
+      "kind": "number",
+      "notes": "The number of its mark."
+    },
+    {
+      "name": "quote",
+      "kind": "string",
+      "notes": "The words or the thing the thread is about."
+    },
+    {
+      "name": "onQuotePress",
+      "kind": "() => void",
+      "notes": "Runs when the quote is pressed, to show the thing itself."
+    },
+    {
+      "name": "onRetry",
+      "kind": "(commentId: string) => void",
+      "notes": "Sends a failed comment again. Without it the button is left out."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<CommentThreadLabels>",
+      "notes": "The thread's own words, for another language."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "CommentMark number",
+      "kind": "number",
+      "notes": "The number it shows. Required."
+    },
+    {
+      "name": "CommentMark label",
+      "kind": "string",
+      "notes": "What a screen reader says for it. Required."
+    },
+    {
+      "name": "CommentMark place",
+      "kind": "{ across: number, down: number }",
+      "notes": "Where its tip points on the picture around it, as shares from 0 to 1. Without it the mark stands in the row."
+    },
+    {
+      "name": "CommentMark selected",
+      "kind": "boolean",
+      "notes": "Whether its thread is the open one. Off by default."
+    },
+    {
+      "name": "CommentMark resolved",
+      "kind": "boolean",
+      "notes": "Shows a quiet check instead of the number. Off by default."
+    },
+    {
+      "name": "CommentMark onPress",
+      "kind": "() => void",
+      "notes": "Runs when the mark is pressed."
+    }
+  ]
+}

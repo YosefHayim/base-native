@@ -1,0 +1,630 @@
+import { type ReactNode, useEffect, useState } from 'react'
+import {
+  Animated,
+  Easing,
+  Platform,
+  Pressable,
+  type PressableStateCallbackType,
+  type StyleProp,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Announcement } from './announcement'
+import { CrossFade } from './cross-fade'
+import { Entrance, type EntrancePreset } from './entrance'
+import { ChevronDownMark } from './marks'
+import { writeMoney } from './money-text'
+import { MovingNumber, type NumberEffect } from './moving-number'
+import { canUseNativeDriver } from './native-driver'
+import { OrderSummaryFold } from './order-summary-fold'
+import {
+  countPieces,
+  explainChange,
+  listAmountMistakes,
+  listOrderParts,
+  type OrderAmounts,
+  type OrderChange,
+  type OrderLine,
+  type OrderPart,
+  readLineCents,
+  readPartsTotal,
+} from './order-summary-sums'
+import { Text } from './text'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useControlledOpen } from './use-controlled-open'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+export { writeMoney } from './money-text'
+export type {
+  OrderAmounts,
+  OrderDiscount,
+  OrderLine,
+} from './order-summary-sums'
+export { readOrderTotal } from './order-summary-sums'
+
+export type OrderSummaryFolding = 'phone' | 'always' | 'never'
+
+export type OrderSummaryVariant = 'outline' | 'ghost'
+
+export interface OrderSummaryLabels {
+  subtotal: string
+  delivery: string
+  tax: string
+  total: string
+  free: string
+  notKnownYet: string
+  taxIncluded: string
+  countPieces: (pieces: number) => string
+}
+
+interface OrderSummaryProps extends OrderAmounts {
+  currency: string
+  locale?: string
+  title?: string
+  folding?: OrderSummaryFolding
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  variant?: OrderSummaryVariant
+  labels?: Partial<OrderSummaryLabels>
+  numberEffect?: NumberEffect
+  // Between the lines and the sums, such as a coupon field.
+  children?: ReactNode
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+type WriteAmount = (cents: number) => string
+
+interface HeadingProps {
+  title: string
+  pieces: string
+  isOpen: boolean
+  isFoldable: boolean
+  onPress: () => void
+}
+
+interface LineRowProps {
+  line: OrderLine
+  writeAmount: WriteAmount
+  numberEffect: NumberEffect | undefined
+}
+
+interface PartRowProps {
+  part: OrderPart
+  labels: OrderSummaryLabels
+  writeAmount: WriteAmount
+  numberEffect: NumberEffect | undefined
+}
+
+export function OrderSummary({
+  lines,
+  discounts,
+  delivery,
+  tax,
+  taxIncluded = false,
+  currency,
+  locale,
+  title = 'Your order',
+  folding = 'phone',
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  variant = 'outline',
+  labels: ownLabels,
+  numberEffect,
+  children,
+  style,
+  entrance = 'rise',
+}: OrderSummaryProps) {
+  const looks = useLooks(describeLooks)
+  const screen = useWindowDimensions()
+  const folded = useControlledOpen(open, defaultOpen, onOpenChange)
+
+  const labels = { ...ENGLISH_LABELS, ...ownLabels }
+  const parts = listOrderParts({
+    lines,
+    discounts,
+    delivery,
+    tax,
+    taxIncluded,
+  })
+  const total = readPartsTotal(parts)
+  const change = useRecentChange(parts)
+
+  const isFoldable = canFold(folding, screen.width)
+  const isOpen = folded.isOpen || isFoldable == false
+  const hasOnlyLines = parts.length == 1
+  const hasIncludedTax = taxIncluded && tax != null
+  const mistakes = listAmountMistakes({ lines, discounts }).join(' ')
+
+  useEffect(
+    function warnDeveloper() {
+      if (__DEV__ && mistakes != '') {
+        console.warn(`OrderSummary: ${mistakes}`)
+      }
+    },
+    [mistakes],
+  )
+
+  function writeAmount(cents: number) {
+    return writeMoney({ cents, currency, locale })
+  }
+
+  function toggleFold() {
+    folded.changeOpen(folded.isOpen == false)
+  }
+
+  function describeChange({ cents, changedParts }: OrderChange) {
+    const reasons = changedParts.map(function nameChangedPart(part) {
+      return namePart(part, labels)
+    })
+    const amount = writeMoney({ cents, currency, locale, hasPlus: true })
+
+    return `${amount} ${reasons.join(', ')}`
+  }
+
+  let changeWords = ''
+  let spokenChange = ''
+
+  if (change != null) {
+    changeWords = describeChange(change)
+    spokenChange = `${labels.total} ${writeAmount(total)}, ${changeWords}`
+  }
+
+  return (
+    <Entrance preset={entrance} style={style}>
+      <View style={[looks.card, variant == 'outline' && looks.outlined]}>
+        <Heading
+          isFoldable={isFoldable}
+          isOpen={isOpen}
+          pieces={labels.countPieces(countPieces(lines))}
+          title={title}
+          onPress={toggleFold}
+        />
+
+        <OrderSummaryFold isOpen={isOpen}>
+          <View style={looks.lines}>
+            {lines.map(function showLine(line) {
+              return (
+                <LineRow
+                  key={line.id}
+                  line={line}
+                  numberEffect={numberEffect}
+                  writeAmount={writeAmount}
+                />
+              )
+            })}
+          </View>
+
+          {children != null && <View style={looks.between}>{children}</View>}
+
+          {hasOnlyLines == false && (
+            <View style={looks.parts}>
+              {parts.map(function showPart(part) {
+                return (
+                  <PartRow
+                    key={part.id}
+                    labels={labels}
+                    numberEffect={numberEffect}
+                    part={part}
+                    writeAmount={writeAmount}
+                  />
+                )
+              })}
+            </View>
+          )}
+        </OrderSummaryFold>
+
+        <View style={looks.total}>
+          <View style={looks.totalRow}>
+            <View style={looks.totalWords}>
+              <Text style={looks.totalLabel}>{labels.total}</Text>
+
+              <CrossFade name={changeWords} style={looks.change}>
+                <Text aria-hidden numberOfLines={2} style={looks.changeWords}>
+                  {changeWords}
+                </Text>
+              </CrossFade>
+            </View>
+
+            <MovingNumber effect={numberEffect} style={looks.totalAmount}>
+              {writeAmount(total)}
+            </MovingNumber>
+          </View>
+
+          {hasIncludedTax && (
+            <Text style={looks.quiet}>
+              {`${labels.taxIncluded} ${writeAmount(tax)}`}
+            </Text>
+          )}
+        </View>
+
+        <Announcement words={spokenChange} />
+      </View>
+    </Entrance>
+  )
+}
+
+const CHANGE_MILLISECONDS = 6000
+const TURN_MILLISECONDS = 200
+const PHONE_WIDTH = 640
+
+const ENGLISH_LABELS: OrderSummaryLabels = {
+  subtotal: 'Subtotal',
+  delivery: 'Delivery',
+  tax: 'Tax',
+  total: 'Total',
+  free: 'Free',
+  notKnownYet: 'Next step',
+  taxIncluded: 'Includes tax of',
+  countPieces: countInEnglish,
+}
+
+function countInEnglish(pieces: number): string {
+  if (pieces == 1) {
+    return '1 item'
+  }
+
+  return `${pieces} items`
+}
+
+function canFold(folding: OrderSummaryFolding, screenWidth: number): boolean {
+  switch (folding) {
+    case 'always':
+      return true
+
+    case 'never':
+      return false
+
+    case 'phone':
+      return screenWidth < PHONE_WIDTH
+  }
+}
+
+// What moved the total stands beside it for a moment.
+function useRecentChange(parts: readonly OrderPart[]): OrderChange | null {
+  const key = JSON.stringify(parts)
+  const [seen, setSeen] = useState({ key, parts })
+  const [change, setChange] = useState<OrderChange | null>(null)
+
+  if (seen.key != key) {
+    const nextChange = explainChange(seen.parts, parts)
+
+    setSeen({ key, parts })
+
+    if (nextChange != null) {
+      setChange(nextChange)
+    }
+  }
+
+  useEffect(
+    function forgetAfterAMoment() {
+      if (change == null) {
+        return
+      }
+
+      const timer = setTimeout(function forget() {
+        setChange(null)
+      }, CHANGE_MILLISECONDS)
+
+      return function stopWaiting() {
+        clearTimeout(timer)
+      }
+    },
+    [change],
+  )
+
+  return change
+}
+
+function namePart(part: OrderPart, labels: OrderSummaryLabels): string {
+  switch (part.kind) {
+    case 'lines':
+      return labels.subtotal
+
+    case 'discount':
+      return part.label ?? ''
+
+    case 'delivery':
+      return labels.delivery
+
+    case 'tax':
+      return labels.tax
+  }
+}
+
+function Heading({ title, pieces, isOpen, isFoldable, onPress }: HeadingProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const turn = useTurn(isOpen)
+
+  const words = (
+    <>
+      <Text style={looks.title}>{title}</Text>
+      <Text style={looks.pieces}>{pieces}</Text>
+    </>
+  )
+
+  if (isFoldable == false) {
+    return <View style={looks.heading}>{words}</View>
+  }
+
+  function pickHeadingLook({ pressed }: PressableStateCallbackType) {
+    return [looks.heading, pressed && looks.pressed]
+  }
+
+  const rotate = turn.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0deg', '180deg'],
+  })
+
+  return (
+    <Pressable
+      accessibilityLabel={`${title}, ${pieces}`}
+      accessibilityRole="button"
+      accessibilityState={{ expanded: isOpen }}
+      aria-expanded={isOpen}
+      style={pickHeadingLook}
+      onPress={onPress}
+    >
+      {words}
+      <Animated.View style={{ transform: [{ rotate }] }}>
+        <ChevronDownMark color={theme.mutedForeground} size={16} />
+      </Animated.View>
+    </Pressable>
+  )
+}
+
+function useTurn(isOpen: boolean): Animated.Value {
+  const isMotionReduced = useReducedMotion()
+  const [turn] = useState(function createTurn() {
+    return new Animated.Value(Number(isOpen))
+  })
+
+  useEffect(
+    function turnChevron() {
+      const turning = Animated.timing(turn, {
+        toValue: Number(isOpen),
+        duration: pickMotionMilliseconds(isMotionReduced, TURN_MILLISECONDS),
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      turning.start()
+
+      return function stopTurning() {
+        turning.stop()
+      }
+    },
+    [isMotionReduced, isOpen, turn],
+  )
+
+  return turn
+}
+
+function LineRow({ line, writeAmount, numberEffect }: LineRowProps) {
+  const looks = useLooks(describeLooks)
+  const { title, description, quantity = 1, price, media } = line
+
+  return (
+    <View style={looks.line}>
+      {media}
+
+      <View style={looks.lineWords}>
+        <Text style={looks.lineTitle}>{title}</Text>
+
+        {description != null && <Text style={looks.quiet}>{description}</Text>}
+
+        {quantity != 1 && (
+          <Text
+            style={looks.quiet}
+          >{`${quantity} × ${writeAmount(price)}`}</Text>
+        )}
+      </View>
+
+      <MovingNumber effect={numberEffect} style={looks.lineAmount}>
+        {writeAmount(readLineCents(line))}
+      </MovingNumber>
+    </View>
+  )
+}
+
+function PartRow({ part, labels, writeAmount, numberEffect }: PartRowProps) {
+  const looks = useLooks(describeLooks)
+  const isDiscount = part.kind == 'discount'
+
+  return (
+    <View style={looks.part}>
+      <Text style={[looks.partLabel, isDiscount && looks.strong]}>
+        {namePart(part, labels)}
+      </Text>
+
+      <PartAmount
+        labels={labels}
+        numberEffect={numberEffect}
+        part={part}
+        writeAmount={writeAmount}
+      />
+    </View>
+  )
+}
+
+function PartAmount({ part, labels, writeAmount, numberEffect }: PartRowProps) {
+  const looks = useLooks(describeLooks)
+
+  if (part.cents == null) {
+    return <Text style={looks.quiet}>{labels.notKnownYet}</Text>
+  }
+
+  if (part.kind == 'delivery' && part.cents == 0) {
+    return <Text style={looks.partAmount}>{labels.free}</Text>
+  }
+
+  return (
+    <MovingNumber effect={numberEffect} style={looks.partAmount}>
+      {writeAmount(part.cents)}
+    </MovingNumber>
+  )
+}
+
+const TOUCH_HEIGHT = 44
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    card: {
+      alignSelf: 'stretch',
+    },
+    outlined: {
+      paddingHorizontal: 20,
+      paddingTop: 10,
+      paddingBottom: 18,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusExtraLarge,
+      borderCurve: 'continuous',
+      backgroundColor: theme.card,
+    },
+    heading: {
+      minHeight: TOUCH_HEIGHT,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      borderRadius: theme.radiusMedium,
+    },
+    pressed: {
+      opacity: 0.6,
+    },
+    title: {
+      flex: 1,
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+      letterSpacing: -0.2,
+    },
+    pieces: {
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+    lines: {
+      gap: 14,
+      paddingTop: 10,
+      paddingBottom: 18,
+    },
+    line: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+    },
+    lineWords: {
+      flex: 1,
+      gap: 2,
+    },
+    lineTitle: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+      lineHeight: 20,
+    },
+    lineAmount: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+    },
+    quiet: {
+      color: theme.mutedForeground,
+      fontSize: 13,
+      fontVariant: ['tabular-nums'],
+      lineHeight: 18,
+    },
+    between: {
+      paddingBottom: 18,
+    },
+    parts: {
+      gap: 10,
+      paddingVertical: 16,
+      borderTopWidth: 1,
+      borderColor: theme.border,
+    },
+    part: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      gap: 12,
+    },
+    partLabel: {
+      flexShrink: 1,
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
+      lineHeight: 20,
+    },
+    strong: {
+      color: theme.foreground,
+      fontWeight: '500',
+    },
+    partAmount: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+      lineHeight: 20,
+    },
+    total: {
+      gap: 2,
+      paddingTop: 14,
+      borderTopWidth: 1,
+      borderColor: theme.border,
+    },
+    totalRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+    },
+    totalLabel: {
+      color: theme.foreground,
+      fontSize: theme.bodySize,
+      fontWeight: '600',
+    },
+    // What changed goes under the word when both don't fit beside each other.
+    totalWords: {
+      flex: 1,
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      columnGap: 10,
+    },
+    change: {
+      flexShrink: 1,
+    },
+    changeWords: {
+      color: theme.mutedForeground,
+      fontSize: 13,
+      fontVariant: ['tabular-nums'],
+      lineHeight: 16,
+    },
+    totalAmount: {
+      color: theme.foreground,
+      fontSize: 22,
+      fontWeight: '600',
+      fontVariant: ['tabular-nums'],
+      letterSpacing: -0.5,
+      ...pickEvenLines(),
+    },
+  })
+
+  return looks
+}
+
+// Android adds room above the letters, which pushes a large amount down.
+function pickEvenLines() {
+  if (Platform.OS == 'android') {
+    return { includeFontPadding: false }
+  }
+
+  return {}
+}
+
+prepareLooks(describeLooks)

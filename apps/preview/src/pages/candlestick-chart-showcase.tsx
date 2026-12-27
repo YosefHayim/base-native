@@ -1,0 +1,75 @@
+import { CandlestickChart } from 'base-native/candlestick-chart'
+import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/candlestick-chart.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+import { harbourDays } from './candlestick-chart-days'
+
+// Trading days in two weeks, one month and three months.
+const SPANS = [
+  { span: '10', name: copy.showcaseTwoWeeks },
+  { span: '22', name: copy.showcaseMonth },
+  { span: '64', name: copy.showcaseQuarter },
+]
+
+export function CandlestickChartShowcase() {
+  const [span, setSpan] = useState('22')
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.words}>
+        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <Text style={looks.subtitle}>{copy.showcaseSubtitle}</Text>
+      </View>
+
+      <CandlestickChart
+        days={harbourDays}
+        entrance="none"
+        formatValue={writeEuros}
+        label={copy.showcaseLabel}
+        span={Number(span)}
+      />
+
+      <Tabs entrance="none" onValueChange={setSpan} value={span}>
+        <TabsList style={looks.spans}>
+          {SPANS.map(function showSpan({ span: spanName, name }) {
+            return (
+              <TabsTrigger key={spanName} style={looks.span} value={spanName}>
+                {name}
+              </TabsTrigger>
+            )
+          })}
+        </TabsList>
+      </Tabs>
+    </ShowcaseSheet>
+  )
+}
+
+export function writeEuros(amount: number) {
+  return copy.money.replace('{amount}', amount.toFixed(2))
+}
+
+const looks = StyleSheet.create({
+  words: {
+    gap: 4,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  subtitle: {
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  spans: {
+    width: '100%',
+  },
+  span: {
+    flex: 1,
+  },
+})

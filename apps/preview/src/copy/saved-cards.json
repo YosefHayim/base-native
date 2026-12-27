@@ -1,0 +1,107 @@
+{
+  "title": "Saved cards",
+  "description": "Choose the card that pays, in the color of the real one. A removed card can be brought back, and no other card is chosen in its place by itself.",
+  "sampleLabel": "Pay with",
+  "daily": { "brand": "Visa", "lastDigits": "4242" },
+  "work": { "brand": "Mastercard", "lastDigits": "8210" },
+  "old": { "brand": "Visa", "lastDigits": "0037" },
+  "fresh": { "brand": "Mastercard", "lastDigits": "5519" },
+  "pay": "Pay $131.52",
+  "choose": "Choose a card",
+  "paid": "Paid",
+  "chooseTitle": "Choosing",
+  "chooseNote": "onAddPress, onRemove and onRenewPress each bring their own button.",
+  "cardsName": "Three cards",
+  "cardsApi": "today={…}\nonRenewPress={…}",
+  "plainName": "Only choose",
+  "plainApi": "cards={…}",
+  "emptyName": "No cards yet",
+  "emptyApi": "cards={[]}\nonAddPress={…}",
+  "hebrewName": "From right to left",
+  "hebrewApi": "labels={{…}}",
+  "hebrewLabel": "אמצעי תשלום",
+  "hebrewWords": {
+    "add": "הוספת כרטיס",
+    "edit": "עריכה",
+    "done": "סיום",
+    "remove": "הסרה",
+    "undo": "ביטול",
+    "renew": "עדכון",
+    "notRemoved": "לא הצלחנו להסיר את הכרטיס. נסו שוב."
+  },
+  "hebrewEnding": "מסתיים בספרות",
+  "hebrewExpires": "בתוקף עד",
+  "hebrewSoon": "עומד לפוג,",
+  "hebrewExpired": "פג תוקף",
+  "hebrewRemoved": "הוסר",
+  "installCommand": "npx base-native add saved-cards",
+  "manualImport": "import { SavedCards } from 'base-native/saved-cards'",
+  "codeSample": "import { type SavedCard, SavedCards } from 'base-native/saved-cards'\nimport { useState } from 'react'\n\n// Your payment service keeps the numbers. The app only knows the last four.\nconst cards: SavedCard[] = [\n  {\n    id: 'pm_1',\n    brand: 'Visa',\n    lastDigits: '4242',\n    expiryMonth: 8,\n    expiryYear: 2029,\n    color: '#1f3b5b',\n  },\n]\n\nasync function removeCard(cardId: string) {\n  await fetch(`https://example.com/cards/${cardId}`, { method: 'DELETE' })\n}\n\nexport function PaymentCards() {\n  const [cardId, setCardId] = useState<string | null>('pm_1')\n\n  return (\n    <SavedCards\n      cards={cards}\n      value={cardId}\n      onRemove={removeCard}\n      onValueChange={setCardId}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "cards",
+      "kind": "SavedCard[]",
+      "notes": "id, brand, lastDigits, expiryMonth from 1 to 12, expiryYear with four digits, and the color of the real card. Only the last four digits are ever shown. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The id of the chosen card, when your app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "The card that is chosen at the start. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(cardId: string | null) => void",
+      "notes": "Runs when a card is chosen, and with null when the chosen one is removed, expired or not among the cards. Load the cards before you show them, so nothing gets lost."
+    },
+    {
+      "name": "onAddPress",
+      "kind": "() => void",
+      "notes": "Shows a last row that adds a card. Open the form of your payment service here."
+    },
+    {
+      "name": "onRemove",
+      "kind": "(cardId: string) => Promise<void>",
+      "notes": "Shows Edit. Runs once the time to undo is over, or when the screen is left before. If it fails, the card comes back."
+    },
+    {
+      "name": "onRenewPress",
+      "kind": "(cardId: string) => void",
+      "notes": "Shows a button on expired cards that updates them."
+    },
+    {
+      "name": "undoSeconds",
+      "kind": "number",
+      "notes": "How long a removed card can be brought back. Default 8, and ten times as long with a screen reader. It stands still while somebody is on the row."
+    },
+    {
+      "name": "today",
+      "kind": "Date",
+      "notes": "Decides which cards have expired. The device decides by default."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above the cards. Default Pay with."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<SavedCardsLabels>",
+      "notes": "Other words for add, edit, done, remove, undo, renew, notRemoved, empty, endingIn, removed, expires, expiresSoon and expired."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { createContext, type ReactNode } from 'react'
+import { createContext, type ReactNode, useContext } from 'react'
 import {
   type StyleProp,
   StyleSheet,
@@ -25,6 +25,8 @@ export type { ChartReading, ChartSeries, ChartType } from './chart-scale'
 
 interface ChartSeriesLabel {
   label: string
+  // Instead of the color of the theme, in the drawing and in the legend.
+  color?: string
 }
 
 export type ChartConfig = Record<string, ChartSeriesLabel>
@@ -40,6 +42,7 @@ interface TooltipWordsProps {
 
 interface ChartLegendNameProps {
   name: string
+  seriesIndex: number
 }
 
 interface ChartContainerProps {
@@ -110,19 +113,36 @@ function TooltipWords({ copy, wordLook }: TooltipWordsProps) {
   return <Text style={wordLook}>{copy}</Text>
 }
 
-function ChartLegendName({ name }: ChartLegendNameProps) {
+function ChartLegendName({ name, seriesIndex }: ChartLegendNameProps) {
   const looks = useLooks(describeLooks)
+  const config = useContext(sharedChart)
 
   return (
     <View style={looks.nameGroup}>
-      <ChartSwatch seriesIndex={0} />
+      <ChartSwatch
+        color={readConfigColor(config, name)}
+        seriesIndex={seriesIndex}
+      />
       <Text style={looks.name}>{name}</Text>
     </View>
   )
 }
 
-function showLegendName(name: string) {
-  return <ChartLegendName key={name} name={name} />
+function showLegendName(name: string, seriesIndex: number) {
+  return <ChartLegendName key={name} name={name} seriesIndex={seriesIndex} />
+}
+
+// A series is found by its name in the config, or by the label it has there.
+export function readConfigColor(
+  config: ChartConfig | null,
+  name: string,
+): string | undefined {
+  const entries = Object.entries(config ?? {})
+  const ownEntry = entries.find(function isNamed([key, { label }]) {
+    return key == name || label == name
+  })
+
+  return ownEntry?.[1].color
 }
 
 export function ChartContainer({
@@ -247,7 +267,15 @@ function ChartBox({
   entrance,
 }: ChartBoxProps) {
   const looks = useLooks(describeLooks)
+  const config = useContext(sharedChart)
   const callerLook = StyleSheet.flatten(style)
+
+  const coloredSeries = series.map(function addConfigColor(oneSeries) {
+    const color = oneSeries.color ?? readConfigColor(config, oneSeries.name)
+
+    return { ...oneSeries, color }
+  })
+
   const boxSpan = readBoxSpan(callerLook, WIDEST_CHART)
   const hasNoReading = listLabels(series).length == 0
 
@@ -261,7 +289,7 @@ function ChartBox({
           formatValue={formatValue}
           gap={callerLook?.gap}
           key={axis}
-          series={series}
+          series={coloredSeries}
           type={type}
           widest={widest}
         />

@@ -38,6 +38,8 @@ interface UndoButtonProps {
   counting?: boolean
   onCountingChange?: (isCounting: boolean) => void
   seconds?: number
+  // The time stands still, and after it starts again in full.
+  paused?: boolean
   undoLabel?: string
   doneLabel?: string
   startedLabel?: string
@@ -71,6 +73,7 @@ export function UndoButton({
   counting,
   onCountingChange,
   seconds = 5,
+  paused = false,
   undoLabel = 'Undo',
   doneLabel = 'Done',
   startedLabel = `${seconds} seconds to undo`,
@@ -90,8 +93,9 @@ export function UndoButton({
 
   const isCounting = counting ?? storedCounting
   const phase = pickPhase(isCounting, isDone)
+  const isTimeRunning = phase == 'counting' && paused == false
   const secondsLeft = useSecondsLeft({
-    isCounting: phase == 'counting',
+    isCounting: isTimeRunning,
     seconds,
     onEnd: finish,
   })
@@ -231,7 +235,7 @@ export function UndoButton({
             color={colors.line}
             cornerRadius={theme.radiusMedium}
             height={height}
-            isCounting={phase == 'counting'}
+            isCounting={isTimeRunning}
             seconds={seconds}
             secondsLeft={secondsLeft}
           />

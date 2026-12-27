@@ -76,6 +76,11 @@
       "notes": "Runs when a press starts the countdown or takes it back, and when the time is over, just before onCommit."
     },
     {
+      "name": "paused",
+      "kind": "boolean",
+      "notes": "The time stands still, such as while a finger is on its row. After that it starts again in full."
+    },
+    {
       "name": "undoLabel",
       "kind": "string",
       "notes": "The word during the countdown. Default Undo."

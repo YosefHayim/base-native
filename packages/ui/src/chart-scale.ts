@@ -8,7 +8,12 @@ export interface ChartReading {
 export interface ChartSeries {
   name: string
   readings: readonly ChartReading[]
+  // Instead of the color of the theme.
+  color?: string | undefined
 }
+
+// The colors that the app gave, one place per series.
+export type SeriesColors = readonly (string | undefined)[]
 
 export type ChartType = 'line' | 'area' | 'bars' | 'stacked' | 'steps' | 'dots'
 export type ChartAxis = 'vertical' | 'horizontal'
@@ -22,6 +27,8 @@ export interface PlotSize {
   pad: number
   // The amount at the far end of the plot.
   peak: number
+  // The amount at the near end. Zero, unless the plot starts elsewhere.
+  floor?: number
 }
 
 export interface ChartTick {
@@ -52,6 +59,12 @@ export function listLabels(series: readonly ChartSeries[]): string[] {
 
   return firstSeries.readings.map(function readLabel(reading) {
     return reading.label
+  })
+}
+
+export function listColors(series: readonly ChartSeries[]): SeriesColors {
+  return series.map(function readColor({ color }) {
+    return color
   })
 }
 
@@ -91,7 +104,12 @@ export function readPeak(
     })
   }
 
-  const peak = Math.max(0, ...tops)
+  let peak = 0
+
+  // Math.max(...tops) fails with a very long history.
+  for (const top of tops) {
+    peak = Math.max(peak, top)
+  }
 
   // A chart full of zeros still needs a scale.
   if (peak == 0) {
@@ -149,7 +167,8 @@ function hasTick(scale: ChartScale, amount: number): boolean {
 
 // A number that travels past the end of the plot fades before it is out.
 export function fadeBeyondPlot(tick: ChartTick, size: PlotSize): number {
-  const beyond = (readShare(tick.amount, size) - 1) * readInnerHeight(size)
+  const share = readShare(tick.amount, size)
+  const beyond = Math.max(share - 1, -share) * readInnerHeight(size)
 
   if (beyond <= 0) {
     return tick.strength
@@ -158,8 +177,11 @@ export function fadeBeyondPlot(tick: ChartTick, size: PlotSize): number {
   return tick.strength * Math.max(0, 1 - beyond / FADE_BEYOND_PLOT)
 }
 
-export function readShare(amount: number, size: PlotSize): number {
-  return amount / size.peak
+export function readShare(
+  amount: number,
+  { floor = 0, peak }: PlotSize,
+): number {
+  return (amount - floor) / (peak - floor)
 }
 
 function readInnerHeight(size: PlotSize): number {

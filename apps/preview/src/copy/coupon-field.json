@@ -1,0 +1,105 @@
+{
+  "title": "Coupon field",
+  "description": "Checks a code with your server, says what it saves, and says why when it does not work. Remove puts the code back in the field, so a slip costs one press.",
+  "locale": "en-US",
+  "sampleLabel": "Coupon code",
+  "workingCode": "CLAY15",
+  "workingNote": "15% off everything",
+  "endedCode": "WINTER26",
+  "endedNote": "This code ended on 28 February.",
+  "largeCode": "SHELF30",
+  "largeNote": "This code works from $150.00. You are $18.00 away.",
+  "unknownCode": "CLAY51",
+  "showcaseTitle": "Fernhill Pottery",
+  "showcaseNote": "3 pieces, ready on 12 March 2027",
+  "showcaseTry": "Codes to try",
+  "showcaseTotal": "To pay",
+  "placeTitle": "In an order",
+  "placeNote": "It starts as one quiet line, so nobody leaves the shop to look for a code.",
+  "closedName": "Closed",
+  "closedApi": "onCheck={…}",
+  "openName": "Open from the start",
+  "openApi": "defaultOpen",
+  "stateTitle": "Answers",
+  "stateNote": "Your server answers with a status. Words of its own replace the usual ones.",
+  "appliedName": "Applied",
+  "appliedApi": "status: 'applied'\nsavings: 1980",
+  "euroName": "Applied in Germany",
+  "euroApi": "currency=\"EUR\"\nlocale=\"de-DE\"",
+  "euroCode": "TON10",
+  "euroNote": "10 € ab 80 € Bestellwert",
+  "euroSavings": "Sie sparen",
+  "euroRemove": "Entfernen:",
+  "lateName": "Stopped working when the cart changed",
+  "lateApi": "error=\"…\"",
+  "smallCartNote": "This code works from $100.00. You are $24.00 away.",
+  "checkWorks": "Works",
+  "checkWrong": "Wrong code",
+  "checkEnded": "Ended",
+  "checkSmall": "Order too small",
+  "installCommand": "npx base-native add coupon-field",
+  "manualImport": "import { CouponField } from 'base-native/coupon-field'",
+  "codeSample": "import { type CouponAnswer, CouponField } from 'base-native/coupon-field'\n\n// Your server decides. The app only shows what it answers.\nasync function checkCode(code: string): Promise<CouponAnswer> {\n  const response = await fetch(`https://example.com/coupons/${code}`)\n\n  return response.json()\n}\n\nexport function OrderCoupon() {\n  return <CouponField currency=\"USD\" onCheck={checkCode} />\n}",
+  "api": [
+    {
+      "name": "currency",
+      "kind": "string",
+      "notes": "The three letters of the currency that is saved, such as USD. Required."
+    },
+    {
+      "name": "onCheck",
+      "kind": "(code: string) => Promise<CouponAnswer>",
+      "notes": "Asks your server. The code comes without spaces and in capitals. Answer with status applied and savings in cents, or with wrong, expired or refused and a message. Required."
+    },
+    {
+      "name": "value",
+      "kind": "Coupon | null",
+      "notes": "The coupon that is on the order, when your app holds it: code, savings and description."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "Coupon | null",
+      "notes": "The coupon at the start, when the field holds it. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(coupon: Coupon | null) => void",
+      "notes": "Runs when a code was applied, and with null when it was removed."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether the field shows at once. Default false: one quiet line that opens it."
+    },
+    {
+      "name": "error",
+      "kind": "string",
+      "notes": "What your app found out later, such as a cart that got too small. An applied coupon says it in place of its savings. Mark its discount in the order summary invalid too, and clear the error when the coupon changes."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above the field. Default Coupon code."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "How the amount is written, such as de-DE. The device decides by default."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<CouponFieldLabels>",
+      "notes": "Other words for add, apply, checking, remove, removed, wrong, expired, failed and savings."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    }
+  ]
+}

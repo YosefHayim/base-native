@@ -91,6 +91,18 @@ export type CatalogueHref =
   | '/components/highlight-text'
   | '/components/loading-cover'
   | '/components/detail-list'
+  | '/components/event-calendar'
+  | '/components/project-timeline'
+  | '/components/address-search'
+  | '/components/coupon-field'
+  | '/components/saved-cards'
+  | '/components/order-summary'
+  | '/components/heat-map'
+  | '/components/candlestick-chart'
+  | '/components/grouped-bars'
+  | '/components/file-browser'
+  | '/components/comment-thread'
+  | '/components/document-viewer'
   | '/components/section-list'
   | '/components/pill-pack'
   | '/components/body-map'
@@ -407,6 +419,18 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Highlight text', '/components/highlight-text'),
   createLiveCard('Loading cover', '/components/loading-cover'),
   createLiveCard('Detail list', '/components/detail-list'),
+  createLiveCard('Event calendar', '/components/event-calendar'),
+  createLiveCard('Project timeline', '/components/project-timeline'),
+  createLiveCard('Address search', '/components/address-search'),
+  createLiveCard('Coupon field', '/components/coupon-field'),
+  createLiveCard('Saved cards', '/components/saved-cards'),
+  createLiveCard('Order summary', '/components/order-summary'),
+  createLiveCard('Heat map', '/components/heat-map'),
+  createLiveCard('Candlestick chart', '/components/candlestick-chart'),
+  createLiveCard('Grouped bars', '/components/grouped-bars'),
+  createLiveCard('File browser', '/components/file-browser'),
+  createLiveCard('Comment thread', '/components/comment-thread'),
+  createLiveCard('Document viewer', '/components/document-viewer'),
   createLiveCard('Section list', '/components/section-list'),
   createLiveCard('Pill pack', '/components/pill-pack'),
   createLiveCard('Body map', '/components/body-map'),

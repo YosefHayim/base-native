@@ -1,0 +1,142 @@
+import { type ReactNode, useState } from 'react'
+import { type KeyDownEvent, Platform, StyleSheet, View } from 'react-native'
+
+import { Text, TextInput } from './text'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+interface CommentFieldProps {
+  label: string
+  text: string
+  onTextChange: (text: string) => void
+  onSend: () => void
+  onCancel?: () => void
+  autoFocus?: boolean
+  // The buttons under the words.
+  children?: ReactNode
+}
+
+export function CommentField({
+  label,
+  text,
+  onTextChange,
+  onSend,
+  onCancel,
+  autoFocus = false,
+  children,
+}: CommentFieldProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const [isFocused, setIsFocused] = useState(false)
+
+  function handleFocus() {
+    setIsFocused(true)
+  }
+
+  function handleBlur() {
+    setIsFocused(false)
+  }
+
+  function handleKeyDown(event: KeyDownEvent) {
+    const { key, metaKey, ctrlKey } = event.nativeEvent
+
+    if (key == 'Escape' && onCancel != null) {
+      event.stopPropagation()
+      onCancel()
+    }
+
+    if (key == 'Enter' && (metaKey || ctrlKey)) {
+      event.preventDefault()
+      onSend()
+    }
+  }
+
+  return (
+    <View
+      onKeyDown={handleKeyDown}
+      style={[looks.frame, isFocused && looks.focused]}
+    >
+      <View style={looks.words}>
+        {isWeb && (
+          <Text aria-hidden={true} style={[looks.typed, looks.unseen]}>
+            {`${text}${ZERO_WIDTH_SPACE}`}
+          </Text>
+        )}
+
+        <TextInput
+          accessibilityLabel={label}
+          autoFocus={autoFocus}
+          multiline={true}
+          onBlur={handleBlur}
+          onChangeText={onTextChange}
+          onFocus={handleFocus}
+          placeholder={label}
+          placeholderTextColor={theme.mutedForeground}
+          style={[looks.typed, looks.input, isWeb && looks.overUnseen]}
+          submitBehavior="newline"
+          value={text}
+        />
+      </View>
+
+      {children}
+    </View>
+  )
+}
+
+const ZERO_WIDTH_SPACE = '\u200b'
+
+// A browser's field doesn't grow with its words, but a text does. So the same
+// words stand unseen behind the field and give it its height.
+const isWeb = Platform.OS == 'web'
+
+const LINE_HEIGHT = 20
+const FIELD_HEIGHT = 44
+const BORDER_WIDTH = 1
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    frame: {
+      borderWidth: BORDER_WIDTH,
+      borderColor: theme.input,
+      borderRadius: Math.min(theme.radiusPanel, FIELD_HEIGHT / 2),
+      borderCurve: 'continuous',
+      backgroundColor: theme.background,
+    },
+    focused: {
+      borderColor: theme.ring,
+      boxShadow: `0 0 0 ${theme.focusRingWidth}px ${theme.focusRing}`,
+    },
+    words: {
+      maxHeight: 160,
+      overflow: 'hidden',
+    },
+    typed: {
+      minHeight: FIELD_HEIGHT - BORDER_WIDTH * 2,
+      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingVertical: (FIELD_HEIGHT - LINE_HEIGHT) / 2 - BORDER_WIDTH,
+      color: theme.foreground,
+      fontSize: 15,
+      lineHeight: LINE_HEIGHT,
+    },
+    input: {
+      textAlignVertical: 'top',
+      outlineStyle: 'solid',
+      outlineWidth: 0,
+    },
+    unseen: {
+      opacity: 0,
+      userSelect: 'none',
+    },
+    overUnseen: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

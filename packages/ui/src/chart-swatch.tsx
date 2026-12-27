@@ -1,58 +1,122 @@
-import { View, type ViewStyle } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
-import type { Theme } from './theme'
+import {
+  readSeriesColor,
+  readSeriesForm,
+  type SeriesForm,
+  SOFT_STRENGTH,
+} from './chart-series-look'
 import { useTheme } from './theme-provider'
 
 interface ChartSwatchProps {
   seriesIndex: number
+  // The color that the app gave this series.
+  color?: string | undefined
+  // A chart of lines shows a piece of the line instead of a square.
+  isLine?: boolean
 }
 
-const SWATCH_SIDE = 8
+interface SwatchPartProps {
+  form: SeriesForm
+  color: string
+}
 
-export const BAR_OUTLINE = 2
+interface LinePiece {
+  name: string
+  width: number
+}
 
-// The small square that says which series a name belongs to.
-export function ChartSwatch({ seriesIndex }: ChartSwatchProps) {
+// A piece of the line of every form, as long as the others.
+const LINE_PIECES: Record<SeriesForm, readonly LinePiece[]> = {
+  solid: [{ name: 'line', width: 27 }],
+  hollow: [
+    { name: 'first dash', width: 7 },
+    { name: 'second dash', width: 7 },
+    { name: 'third dash', width: 7 },
+  ],
+  soft: [
+    { name: 'first dot', width: 2 },
+    { name: 'second dot', width: 2 },
+    { name: 'third dot', width: 2 },
+    { name: 'fourth dot', width: 2 },
+    { name: 'fifth dot', width: 2 },
+    { name: 'sixth dot', width: 2 },
+  ],
+  striped: [
+    { name: 'first dash', width: 11 },
+    { name: 'dot', width: 2 },
+    { name: 'second dash', width: 8 },
+  ],
+}
+
+// The small mark that says which series a name belongs to.
+export function ChartSwatch({
+  seriesIndex,
+  color,
+  isLine = false,
+}: ChartSwatchProps) {
   const theme = useTheme()
+  const form = readSeriesForm(seriesIndex)
+  const seriesColor = readSeriesColor(seriesIndex, theme, color)
 
-  return <View style={describeSwatch(seriesIndex, theme)} />
-}
-
-function describeSwatch(seriesIndex: number, theme: Theme): ViewStyle {
-  const color = readSeriesColor(seriesIndex, theme)
-  const square = { width: SWATCH_SIDE, height: SWATCH_SIDE }
-
-  if (isHollowSeries(seriesIndex)) {
-    return {
-      ...square,
-      backgroundColor: theme.background,
-      borderColor: color,
-      borderWidth: BAR_OUTLINE,
-    }
+  if (isLine) {
+    return <SwatchLine color={seriesColor} form={form} />
   }
 
-  return { ...square, backgroundColor: color }
+  return <SwatchSquare color={seriesColor} form={form} />
 }
 
-export function readSeriesColor(seriesIndex: number, theme: Theme): string {
-  const colors = [
-    theme.primaryInk,
-    theme.mutedForeground,
-    theme.foreground,
-    theme.ring,
-  ]
+function SwatchLine({ form, color }: SwatchPartProps) {
+  return (
+    <View style={looks.line}>
+      {LINE_PIECES[form].map(function showPiece({ name, width }) {
+        const piece = { width, backgroundColor: color }
 
-  return colors[seriesIndex % colors.length] ?? theme.primaryInk
+        return <View key={name} style={[looks.piece, piece]} />
+      })}
+    </View>
+  )
 }
 
-// Every second series is outlined, so two series never differ by colour alone.
-export function isHollowSeries(seriesIndex: number): boolean {
-  return seriesIndex % 2 == 1
+function SwatchSquare({ form, color }: SwatchPartProps) {
+  const theme = useTheme()
+  const inside = { backgroundColor: color }
+  const outline = { backgroundColor: theme.background, borderColor: color }
+
+  if (form == 'solid') {
+    return <View style={[looks.square, inside]} />
+  }
+
+  return (
+    <View style={[looks.square, looks.outlined, outline]}>
+      {form == 'soft' && <View style={[looks.soft, inside]} />}
+      {form == 'striped' && <View style={[looks.stripe, inside]} />}
+    </View>
+  )
 }
 
-// A dash pattern of "0" draws a solid line.
-export function readLineDash(seriesIndex: number): string {
-  const lineDashes = ['0', '6 4', '2 4', '10 4']
-
-  return lineDashes[seriesIndex % lineDashes.length] ?? '0'
-}
+const looks = StyleSheet.create({
+  square: {
+    width: 10,
+    height: 10,
+  },
+  outlined: {
+    justifyContent: 'center',
+    borderWidth: 2,
+  },
+  soft: {
+    flex: 1,
+    opacity: SOFT_STRENGTH,
+  },
+  stripe: {
+    height: 2,
+  },
+  line: {
+    flexDirection: 'row',
+    gap: 3,
+  },
+  piece: {
+    height: 2,
+    borderRadius: 1,
+  },
+})
