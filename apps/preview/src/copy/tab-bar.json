@@ -26,6 +26,14 @@
   "boardNote": "Home is active. Alerts shows a count. More shows a dot.",
   "boardName": "Four tabs",
   "boardApi": "value\ncount\nhasDot",
+  "movingTitle": "A count that moves",
+  "movingNote": "A higher number comes up from below, a lower one comes down. At zero the count shrinks away, and above 99 it stays 99+.",
+  "movingName": "Mail arrives",
+  "movingApi": "count",
+  "inboxLabel": "Inbox",
+  "receiveLabel": "One more",
+  "receiveManyLabel": "90 more",
+  "readLabel": "Read all",
   "installCommand": "npx base-native add tab-bar",
   "manualImport": "import { TabBar } from 'base-native/tab-bar'",
   "codeSample": "import { TabBar } from 'base-native/tab-bar'\n\nexport function TabBarSample() {\n  return (\n    <TabBar\n      defaultValue=\"home\"\n      tabs={[\n        { name: 'home', label: 'Home', icon: 'menu', count: null, hasDot: false },\n        { name: 'search', label: 'Search', icon: 'search', count: null, hasDot: false },\n        { name: 'alerts', label: 'Alerts', icon: 'warning', count: 3, hasDot: false },\n        { name: 'more', label: 'More', icon: 'ellipsis', count: null, hasDot: true },\n      ]}\n    />\n  )\n}",
@@ -33,7 +41,12 @@
     {
       "name": "tabs",
       "kind": "TabBarTab[]",
-      "notes": "Each tab has a name, a label, an icon, a count, and a dot flag."
+      "notes": "Each tab has a name, a label, an icon, a count, and a dot flag. Above 99 the count is 99+, and a new count moves in."
+    },
+    {
+      "name": "describeUnread",
+      "kind": "(count: number | null) => string",
+      "notes": "Words a screen reader says after a tab's label. Default 3 unread, or new for the dot."
     },
     {
       "name": "value",

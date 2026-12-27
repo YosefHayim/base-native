@@ -40,6 +40,10 @@
   "leadingApi": "groups={groups}",
   "movedName": "C at the top",
   "movedApi": "value=\"C\"",
+  "railName": "Only the letters",
+  "railApi": "layout=\"rail\"\nletters={alphabet}",
+  "railLetters": "ABCDEFGHIJKLM",
+  "railWords": "Slide over the letters. The pale ones have nobody.",
   "installCommand": "npx base-native add index-bar",
   "manualImport": "import { IndexBar } from 'base-native/index-bar'",
   "codeSample": "import { IndexBar } from 'base-native/index-bar'\n\nexport function IndexBarSample() {\n  return (\n    <IndexBar\n      groups={[{ letter: 'A', names: ['Amber'] }]}\n    />\n  )\n}",
@@ -48,6 +52,21 @@
       "name": "groups",
       "kind": "readonly IndexBarGroup[]",
       "notes": "Required. Each group has a letter and names."
+    },
+    {
+      "name": "layout",
+      "kind": "list | rail",
+      "notes": "Default list. Rail shows only the letters, to stand beside a list of your own. Section list has it built in: indexLetters."
+    },
+    {
+      "name": "letters",
+      "kind": "readonly string[]",
+      "notes": "Optional, for the rail. All letters to show. Those without a group are pale and lead to the next one."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Default Letters. What a screen reader calls the rail."
     },
     {
       "name": "value",

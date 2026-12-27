@@ -9,16 +9,18 @@ import {
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { ListFooterStatus } from './list-footer-next-page'
 import { WarningMark } from './marks'
 import { Spinner } from './spinner'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
-export type ListFooterStatus = 'idle' | 'loading' | 'error' | 'end'
+export { type ListFooterStatus, useNextPage } from './list-footer-next-page'
 
 interface ListFooterProps {
   status: ListFooterStatus
   onLoadMore: () => void
+  automatic?: boolean
   onRetry?: () => void
   moreLabel?: string
   loadingLabel?: string
@@ -54,6 +56,7 @@ interface SpokenStatus {
 export function ListFooter({
   status,
   onLoadMore,
+  automatic = false,
   onRetry = onLoadMore,
   moreLabel = 'Load more',
   loadingLabel = 'Loading more',
@@ -73,7 +76,7 @@ export function ListFooter({
 
   return (
     <Entrance preset={entrance} style={[looks.frame, style]}>
-      {status == 'idle' && (
+      {status == 'idle' && automatic == false && (
         <Button
           entrance="none"
           label={moreLabel}

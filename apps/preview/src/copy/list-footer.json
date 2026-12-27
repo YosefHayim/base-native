@@ -40,7 +40,7 @@
   "endWords": "You have seen all 48 flats",
   "installCommand": "npx base-native add list-footer",
   "manualImport": "import { ListFooter } from 'base-native/list-footer'",
-  "codeSample": "import {\n  createEndReached,\n  ListFooter,\n  type ListFooterStatus,\n} from 'base-native/list-footer'\nimport { useState } from 'react'\nimport { FlatList, Text } from 'react-native'\n\nconst firstOrders: readonly string[] = ['Linen apron', 'Cast iron pan']\n\n// Ask your own server here.\nasync function fetchOlderOrders(): Promise<readonly string[]> {\n  return ['Bread basket', 'Pepper mill']\n}\n\nexport function Orders() {\n  const [orders, setOrders] = useState(firstOrders)\n  const [status, setStatus] = useState<ListFooterStatus>('idle')\n\n  async function loadMore() {\n    setStatus('loading')\n\n    try {\n      const olderOrders = await fetchOlderOrders()\n\n      setOrders([...orders, ...olderOrders])\n      setStatus('end')\n    } catch {\n      setStatus('error')\n    }\n  }\n\n  return (\n    <FlatList\n      data={orders}\n      ListFooterComponent={<ListFooter status={status} onLoadMore={loadMore} />}\n      renderItem={function showOrder({ item: order }) {\n        return <Text>{order}</Text>\n      }}\n      onEndReached={createEndReached({ status, onLoadMore: loadMore })}\n      onEndReachedThreshold={0.2}\n    />\n  )\n}",
+  "codeSample": "import {\n  ListFooter,\n  type ListFooterStatus,\n  useNextPage,\n} from 'base-native/list-footer'\nimport { useState } from 'react'\nimport { FlatList, Text } from 'react-native'\n\nconst firstOrders: readonly string[] = ['Linen apron', 'Cast iron pan']\n\n// Ask your own server here.\nasync function fetchOlderOrders(): Promise<readonly string[]> {\n  return ['Bread basket', 'Pepper mill']\n}\n\nexport function Orders() {\n  const [orders, setOrders] = useState(firstOrders)\n  const [status, setStatus] = useState<ListFooterStatus>('idle')\n\n  async function loadMore() {\n    setStatus('loading')\n\n    try {\n      const olderOrders = await fetchOlderOrders()\n\n      setOrders([...orders, ...olderOrders])\n      setStatus('end')\n    } catch {\n      setStatus('error')\n    }\n  }\n\n  const nextPage = useNextPage({ status, onLoadMore: loadMore })\n\n  return (\n    <FlatList\n      {...nextPage}\n      data={orders}\n      ListFooterComponent={\n        <ListFooter automatic status={status} onLoadMore={loadMore} />\n      }\n      renderItem={function showOrder({ item: order }) {\n        return <Text>{order}</Text>\n      }}\n    />\n  )\n}",
   "api": [
     {
       "name": "status",
@@ -51,6 +51,11 @@
       "name": "onLoadMore",
       "kind": "() => void",
       "notes": "Load the next page. The button calls it."
+    },
+    {
+      "name": "automatic",
+      "kind": "boolean",
+      "notes": "Default false. Leaves out the button, for a list that loads by itself with useNextPage."
     },
     {
       "name": "onRetry",
@@ -91,6 +96,11 @@
       "name": "entrance",
       "kind": "EntrancePreset",
       "notes": "Default rise. Plays when it mounts."
+    },
+    {
+      "name": "Helper useNextPage",
+      "kind": "({ status, onLoadMore, distance }) => props",
+      "notes": "Spread what it returns on any ScrollView or list. It asks for the next page 300 points before the end, or your distance, once at a time, and at once when the first page doesn't fill the screen. After an error it waits for the retry button."
     },
     {
       "name": "Helper createEndReached",

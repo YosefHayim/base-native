@@ -1,3 +1,4 @@
+import { Button } from 'base-native/button'
 import { TabBar, type TabBarTab } from 'base-native/tab-bar'
 import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
@@ -84,12 +85,87 @@ function TabBarSample() {
   )
 }
 
+function MovingCountSample() {
+  const [unreadCount, setUnreadCount] = useState(8)
+
+  function receiveOne() {
+    setUnreadCount(unreadCount + 1)
+  }
+
+  function receiveMany() {
+    setUnreadCount(unreadCount + 90)
+  }
+
+  function readAll() {
+    setUnreadCount(0)
+  }
+
+  const tabs: readonly TabBarTab[] = [
+    {
+      count: unreadCount,
+      hasDot: false,
+      icon: 'mail',
+      label: copy.inboxLabel,
+      name: 'inbox',
+    },
+    {
+      count: null,
+      hasDot: false,
+      icon: 'search',
+      label: copy.searchLabel,
+      name: copy.searchName,
+    },
+    {
+      count: null,
+      hasDot: true,
+      icon: 'ellipsis',
+      label: copy.moreLabel,
+      name: copy.moreName,
+    },
+  ]
+
+  return (
+    <View style={looks.phone}>
+      <View style={looks.buttons}>
+        <Button
+          entrance="none"
+          label={copy.receiveLabel}
+          onPress={receiveOne}
+          size="sm"
+          variant="outline"
+        />
+        <Button
+          entrance="none"
+          label={copy.receiveManyLabel}
+          onPress={receiveMany}
+          size="sm"
+          variant="outline"
+        />
+        <Button
+          entrance="none"
+          label={copy.readLabel}
+          onPress={readAll}
+          size="sm"
+          variant="outline"
+        />
+      </View>
+      <TabBar entrance="none" tabs={tabs} />
+    </View>
+  )
+}
+
 export function TabBarPreview() {
   return (
     <SampleBoard>
       <SampleGroup note={copy.boardNote} title={copy.boardTitle}>
         <SampleCase api={copy.boardApi} name={copy.boardName} span="full">
           <TabBarSample />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.movingNote} title={copy.movingTitle}>
+        <SampleCase api={copy.movingApi} name={copy.movingName} span="full">
+          <MovingCountSample />
         </SampleCase>
       </SampleGroup>
     </SampleBoard>
@@ -109,6 +185,12 @@ const looks = StyleSheet.create({
     minHeight: PHONE_MIN_HEIGHT,
     overflow: 'hidden',
     width: '100%',
+  },
+  buttons: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: theme.actionGap,
+    padding: theme.dialogPadding,
   },
   pageLabel: {
     color: theme.foreground,

@@ -1,0 +1,99 @@
+{
+  "title": "Time picker",
+  "description": "Type 930 or 2pm, or turn the wheels. Shows 12 or 24 hours the way the reader’s country does.",
+  "showcaseTitle": "Pick up your bread",
+  "showcaseLine": "Saturday, March 6, from seven until half past one.",
+  "pickupLabel": "Pickup time",
+  "pickupPlaceholder": "Choose a time",
+  "pickupReady": "Ready in the blue box at the door.",
+  "clocksTitle": "Clocks",
+  "clocksNote": "The value is always written like 14:30, whatever the field shows.",
+  "twelveName": "Twelve hours",
+  "twelveApi": "clock={12}",
+  "fullDayName": "Full day",
+  "fullDayApi": "clock={24}",
+  "startLabel": "Start",
+  "limitsTitle": "Limits",
+  "limitsNote": "A typed time outside the limits moves to the closest one and says so.",
+  "quarterName": "Quarter hours in the morning",
+  "quarterApi": "minuteStep={15} minTime=\"08:00\" maxTime=\"12:00\"",
+  "appointmentLabel": "Appointment",
+  "nightName": "Through the night",
+  "nightApi": "minTime=\"22:00\" maxTime=\"06:00\"",
+  "nightLabel": "Night shift starts",
+  "installCommand": "npx base-native add time-picker",
+  "manualImport": "import { TimePicker } from 'base-native/time-picker'",
+  "codeSample": "import { TimePicker } from 'base-native/time-picker'\nimport { useState } from 'react'\n\nexport function PickupTime() {\n  const [time, setTime] = useState<string | null>('09:30')\n\n  return (\n    <TimePicker\n      label=\"Pickup time\"\n      maxTime=\"13:30\"\n      minTime=\"07:00\"\n      onValueChange={setTime}\n      value={time}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above the field, also read aloud. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The time, when your app keeps it. Always like 14:30, null for none."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "The time at the start, when the field keeps it itself. Default null."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(time: string | null) => void",
+      "notes": "Called with a time like 14:30, or null when the field is emptied."
+    },
+    {
+      "name": "minuteStep",
+      "kind": "number",
+      "notes": "Default 5. The minutes between two times."
+    },
+    {
+      "name": "minTime",
+      "kind": "string",
+      "notes": "The earliest time, like 07:00."
+    },
+    {
+      "name": "maxTime",
+      "kind": "string",
+      "notes": "The latest time. Before minTime it means the next morning."
+    },
+    {
+      "name": "clock",
+      "kind": "12 | 24",
+      "notes": "Hours on the clock. The reader’s language decides by default."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Shown while no time is chosen."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. The time can't be changed."
+    },
+    {
+      "name": "invalid",
+      "kind": "boolean",
+      "notes": "Default false. Gives the field a red edge."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<TimePickerLabels>",
+      "notes": "Other words for open, title, cancel, confirm, notATime and movedTime."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

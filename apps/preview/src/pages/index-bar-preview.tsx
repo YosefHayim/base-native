@@ -1,6 +1,7 @@
 import { IndexBar, type IndexBarGroup } from 'base-native/index-bar'
-import { useEffect } from 'react'
-import { StyleSheet } from 'react-native'
+import { theme } from 'base-native/theme'
+import { useEffect, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/index-bar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { installThemeColors } from '@/docs/theme-document'
@@ -32,8 +33,38 @@ export function IndexBarPreview() {
             style={looks.bar}
           />
         </SampleCase>
+
+        <SampleCase api={copy.railApi} name={copy.railName} span="half">
+          <RailBesideOwnContent />
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
+  )
+}
+
+function RailBesideOwnContent() {
+  const [letter, setLetter] = useState('A')
+
+  const chosenGroup = copy.showcaseGroups.find(function hasLetter(group) {
+    return group.letter == letter
+  })
+
+  return (
+    <View style={looks.ownContent}>
+      <View style={looks.words}>
+        <Text style={looks.names}>{chosenGroup?.names.join('\n')}</Text>
+        <Text style={looks.hint}>{copy.railWords}</Text>
+      </View>
+
+      <IndexBar
+        entrance="none"
+        groups={copy.showcaseGroups}
+        layout="rail"
+        letters={RAIL_LETTERS}
+        value={letter}
+        onValueChange={setLetter}
+      />
+    </View>
   )
 }
 
@@ -42,4 +73,27 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
     width: '100%',
   },
+  ownContent: {
+    width: '100%',
+    height: 220,
+    flexDirection: 'row',
+    gap: 16,
+  },
+  words: {
+    flex: 1,
+    justifyContent: 'space-between',
+  },
+  names: {
+    color: theme.foreground,
+    fontSize: 17,
+    fontWeight: '500',
+    lineHeight: 26,
+  },
+  hint: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    lineHeight: 18,
+  },
 })
+
+const RAIL_LETTERS = Array.from(copy.railLetters)

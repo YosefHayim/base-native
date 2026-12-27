@@ -1,6 +1,6 @@
 {
   "title": "Rating",
-  "description": "Stars and a wreath badge, including a partial star.",
+  "description": "Stars to read or to give, with halves, and a wreath badge.",
   "empty": "Empty",
   "partial": "Partial",
   "full": "Full",
@@ -20,14 +20,54 @@
   "showcaseTitle": "Ridgeline trail shoe",
   "showcaseReviews": "reviews",
   "showcaseQuestion": "How did yours fit?",
+  "showcaseHint": "Tap or slide. Tap again to take it back.",
+  "showcaseOfFive": "of 5 stars",
+  "inputTitle": "Input",
+  "inputNote": "With onValueChange the stars take taps, a sliding finger, arrow keys and the numbers 0 to 5.",
+  "wholeName": "Whole stars",
+  "wholeApi": "onValueChange={setRating}",
+  "halfName": "Half stars",
+  "halfApi": "step={0.5}",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
   "installCommand": "npx base-native add rating-stars\nnpx base-native add rating-badge",
   "manualImport": "import { RatingStars } from 'base-native/rating-stars'\nimport { RatingBadge } from 'base-native/rating-badge'",
-  "codeSample": "import { RatingBadge } from 'base-native/rating-badge'\nimport { RatingStars } from 'base-native/rating-stars'\n\nexport function RatingSample() {\n  return (\n    <>\n      <RatingStars value={4.5} />\n      <RatingBadge title=\"Best Design Tool\" description=\"2,000+ reviews\" value={5} />\n    </>\n  )\n}",
+  "codeSample": "import { RatingBadge } from 'base-native/rating-badge'\nimport { RatingStars } from 'base-native/rating-stars'\nimport { useState } from 'react'\n\nexport function RatingSample() {\n  const [rating, setRating] = useState(0)\n\n  return (\n    <>\n      <RatingStars value={4.5} />\n      <RatingStars\n        label=\"How did yours fit?\"\n        onValueChange={setRating}\n        step={0.5}\n        value={rating}\n      />\n      <RatingBadge title=\"Best Design Tool\" description=\"2,000+ reviews\" value={5} />\n    </>\n  )\n}",
   "api": [
     {
       "name": "RatingStars value",
       "kind": "number",
-      "notes": "Score from 0 to 5; part stars show. Required."
+      "notes": "Score from 0 to 5; part stars show."
+    },
+    {
+      "name": "RatingStars onValueChange",
+      "kind": "(rating: number) => void",
+      "notes": "With this the stars can be tapped, slid over and moved by arrow keys. Called when the finger lets go."
+    },
+    {
+      "name": "RatingStars defaultValue",
+      "kind": "number",
+      "notes": "The score at the start, when the stars keep it themselves. Default 0."
+    },
+    {
+      "name": "RatingStars step",
+      "kind": "0.5 | 1",
+      "notes": "Default 1. With 0.5 people can give half stars."
+    },
+    {
+      "name": "RatingStars label",
+      "kind": "string",
+      "notes": "Read aloud with the score when the stars can be changed. Default Rating."
+    },
+    {
+      "name": "RatingStars describeValue",
+      "kind": "(rating: number) => string",
+      "notes": "The score in words, read aloud. Default 3 of 5 stars."
+    },
+    {
+      "name": "RatingStars disabled",
+      "kind": "boolean",
+      "notes": "Default false. The score can't be changed."
     },
     {
       "name": "RatingStars color",

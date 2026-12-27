@@ -82,6 +82,13 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/cascade-picker',
       '/components/emoji-picker',
       '/components/week-strip',
+      '/components/keyboard-form',
+      '/components/number-field',
+      '/components/money-field',
+      '/components/phone-field',
+      '/components/multi-select',
+      '/components/time-picker',
+      '/components/editable-text',
     ],
   },
   {
@@ -147,6 +154,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/live-pill',
       '/components/offline-outbox',
       '/components/permission-preview',
+      '/components/loading-cover',
     ],
   },
   {
@@ -216,6 +224,9 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/reorder-list',
       '/components/streak-map',
       '/components/day-agenda',
+      '/components/section-list',
+      '/components/detail-list',
+      '/components/highlight-text',
     ],
   },
   {
