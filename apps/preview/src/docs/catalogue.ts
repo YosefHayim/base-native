@@ -101,6 +101,14 @@ export type CatalogueHref =
   | '/components/approval-card'
   | '/components/thinking-trail'
   | '/components/voice-orb'
+  | '/components/one-line'
+  | '/components/sand-plate'
+  | '/components/compass-field'
+  | '/components/flock'
+  | '/components/mercury'
+  | '/components/eclipse'
+  | '/components/folded-paper'
+  | '/components/listener'
   | '/components/source-peek'
   | '/components/confidence-text'
   | '/components/floating-button'
@@ -366,6 +374,14 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Approval card', '/components/approval-card'),
   createLiveCard('Thinking trail', '/components/thinking-trail'),
   createLiveCard('Voice orb', '/components/voice-orb'),
+  createLiveCard('One line', '/components/one-line'),
+  createLiveCard('Sand plate', '/components/sand-plate'),
+  createLiveCard('Compass field', '/components/compass-field'),
+  createLiveCard('Flock', '/components/flock'),
+  createLiveCard('Mercury', '/components/mercury'),
+  createLiveCard('Eclipse', '/components/eclipse'),
+  createLiveCard('Folded paper', '/components/folded-paper'),
+  createLiveCard('Listener', '/components/listener'),
   createLiveCard('Source peek', '/components/source-peek'),
   createLiveCard('Confidence text', '/components/confidence-text'),
   createLiveCard('Floating button', '/components/floating-button'),

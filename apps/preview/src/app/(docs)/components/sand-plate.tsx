@@ -1,0 +1,10 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
+import { SandPlatePage } from '@/pages/sand-plate-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('Sand plate')
+}
+
+export default function SandPlateRoute() {
+  return <SandPlatePage />
+}

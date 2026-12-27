@@ -1,0 +1,125 @@
+{
+  "title": "Mercury",
+  "description": "A drop of liquid metal. Rings run over it when it hears a voice. It splits and melts together to think and throws beads to speak.",
+  "showcaseTitle": "The loaf in the oven",
+  "showcaseTime": "16:05",
+  "showcaseHint": "Ask if the bread is done.",
+  "showcaseStart": "Start talking",
+  "showcaseAgain": "Ask again",
+  "showcaseListening": "Listening",
+  "showcaseThinking": "Checking the recipe",
+  "showcaseSpeaking": "Answering",
+  "showcaseStop": "Stop",
+  "showcaseQuestion": [
+    { "word": "My", "levels": [0.4, 0.62, 0.3] },
+    { "word": "bread", "levels": [0.72, 0.94, 0.56] },
+    { "word": "is", "levels": [0.36, 0.28] },
+    { "word": "ninety", "levels": [0.6, 0.82, 0.5, 0.34] },
+    { "word": "degrees", "levels": [0.48, 0.76, 0.62, 0.36] },
+    { "word": "inside.", "levels": [0.56, 0.84, 0.4, 0.1, 0.04, 0.03] },
+    { "word": "Is", "levels": [0.5, 0.36] },
+    { "word": "it", "levels": [0.38, 0.28] },
+    { "word": "done?", "levels": [0.78, 0.98, 0.6, 0.24, 0.07, 0.03] }
+  ],
+  "showcaseAnswer": [
+    { "word": "Almost.", "levels": [0.7, 0.92, 0.56, 0.18, 0.05, 0.03] },
+    { "word": "Give", "levels": [0.52, 0.74, 0.4] },
+    { "word": "it", "levels": [0.34, 0.26] },
+    { "word": "five", "levels": [0.66, 0.88, 0.46] },
+    { "word": "more", "levels": [0.44, 0.6, 0.36] },
+    { "word": "minutes,", "levels": [0.62, 0.8, 0.5, 0.2, 0.05] },
+    { "word": "then", "levels": [0.4, 0.54, 0.3] },
+    { "word": "let", "levels": [0.48, 0.6, 0.32] },
+    { "word": "it", "levels": [0.32, 0.24] },
+    { "word": "cool", "levels": [0.7, 0.9, 0.52] },
+    { "word": "for", "levels": [0.36, 0.28] },
+    { "word": "an", "levels": [0.34, 0.26] },
+    { "word": "hour.", "levels": [0.68, 0.84, 0.46, 0.16, 0.05, 0.03] }
+  ],
+  "statesTitle": "Four states",
+  "statesNote": "Always the same metal, never more or less. Press one to put it to rest, and again to make it listen.",
+  "idleName": "Idle",
+  "idleApi": "state=\"idle\"",
+  "listeningName": "Listening",
+  "listeningApi": "state=\"listening\"",
+  "thinkingName": "Thinking",
+  "thinkingApi": "state=\"thinking\"",
+  "speakingName": "Speaking",
+  "speakingApi": "state=\"speaking\"",
+  "voiceTitle": "The voice",
+  "voiceNote": "level goes from 0 to 1. A louder voice sends clearer rings over the metal, and while it speaks it throws the beads farther.",
+  "loudnessName": "Move the voice yourself",
+  "loudnessApi": "level={loudness}",
+  "sizesName": "Three sizes",
+  "sizesApi": "size=\"sm\" | \"md\" | \"lg\"",
+  "installCommand": "npx base-native add mercury",
+  "manualImport": "import { Mercury, type VoiceOrbState } from 'base-native/mercury'",
+  "codeSample": "import { Mercury, type VoiceOrbState } from 'base-native/mercury'\nimport { useState } from 'react'\n\ninterface AssistantProps {\n  microphoneLevel: number\n}\n\nexport function Assistant({ microphoneLevel }: AssistantProps) {\n  const [state, setState] = useState<VoiceOrbState>('idle')\n\n  return (\n    <Mercury\n      level={microphoneLevel}\n      onStateChange={setState}\n      size=\"lg\"\n      state={state}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "state",
+      "kind": "idle | listening | thinking | speaking",
+      "notes": "What the metal is doing, when your app decides."
+    },
+    {
+      "name": "defaultState",
+      "kind": "idle | listening | thinking | speaking",
+      "notes": "What it does at the start, when the metal decides. Default idle."
+    },
+    {
+      "name": "onStateChange",
+      "kind": "(nextState: VoiceOrbState) => void",
+      "notes": "Runs on a press: listening when it was idle, otherwise idle."
+    },
+    {
+      "name": "level",
+      "kind": "number",
+      "notes": "How loud the voice is, from 0 to 1. It moves the metal while it listens or speaks. Default 0."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the drawing is: 64, 136 or 224. Default md."
+    },
+    {
+      "name": "showLabel",
+      "kind": "boolean",
+      "notes": "Whether the state is written under the metal. On by default. A screen reader hears it either way."
+    },
+    {
+      "name": "idleLabel",
+      "kind": "string",
+      "notes": "The words while it rests, and the name of the button then. Default Tap to talk."
+    },
+    {
+      "name": "listeningLabel",
+      "kind": "string",
+      "notes": "The words while it listens. Default Listening."
+    },
+    {
+      "name": "thinkingLabel",
+      "kind": "string",
+      "notes": "The words while it thinks. Default Thinking."
+    },
+    {
+      "name": "speakingLabel",
+      "kind": "string",
+      "notes": "The words while it speaks. Default Speaking."
+    },
+    {
+      "name": "stopLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the press while the metal is busy. Default Stop."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether it can't be pressed. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}
