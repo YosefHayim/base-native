@@ -1,8 +1,10 @@
 import {
   createContext,
   type ReactNode,
+  type RefObject,
   useContext,
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
@@ -12,47 +14,49 @@ import {
   type StyleProp,
   StyleSheet,
   Text,
+  type TextStyle,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { FloatingPanel } from './floating-panel'
+import { followTriggerKeys } from './floating-panel-page'
 import { ChevronDownMark } from './marks'
+import { useIsRightToLeft } from './moving-marker'
+import { describePanelLooks } from './panel-looks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useRowHeight } from './use-row-height'
 
-interface NavigationMenuFace {
-  pressed: boolean
-}
-
-interface NavigationMenuPanel {
+interface SectionPanel {
   children: ReactNode
   panelStyle: StyleProp<ViewStyle> | undefined
 }
 
-type NavigationMenuPanels = Record<string, NavigationMenuPanel>
-
-interface RememberedPanel {
-  children: ReactNode
-  panelStyle: StyleProp<ViewStyle> | undefined
-  sectionName: string
-}
+type SectionPanels = Readonly<Record<string, SectionPanel>>
 
 interface NavigationMenuShared {
+  close: () => void
   forgetPanel: (sectionName: string) => void
   isViewportShown: boolean
+  listRef: RefObject<ViewInstance | null>
   openName: string | null
-  panels: NavigationMenuPanels
-  rememberPanel: (panel: RememberedPanel) => void
+  openTriggerRef: RefObject<ViewInstance | null>
+  panels: SectionPanels
+  rememberPanel: (sectionName: string, panel: SectionPanel) => void
   toggleSection: (sectionName: string) => void
 }
 
 interface NavigationMenuSection {
   sectionName: string
+  triggerRef: RefObject<ViewInstance | null>
 }
 
-interface NavigationMenuWordsProps {
+interface MenuWordsProps {
   children: ReactNode
+  style: TextStyle
 }
 
 interface NavigationMenuProps {
@@ -99,78 +103,12 @@ interface NavigationMenuViewportProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface SectionIndicatorProps {
-  indicatorStyle: StyleProp<ViewStyle> | undefined
-  sectionName: string
-}
-
-interface MenuIndicatorProps {
-  indicatorStyle: StyleProp<ViewStyle> | undefined
-}
-
-function showIdleViewport(
-  children: ReactNode,
-  viewportStyle: StyleProp<ViewStyle> | undefined,
-  looks: Looks,
-) {
-  const isChildrenMissing = children == null
-
-  if (isChildrenMissing) {
-    return null
-  }
-
-  return <View style={[looks.panel, viewportStyle]}>{children}</View>
-}
-
-function NavigationMenuTriggerLabel({ children }: NavigationMenuWordsProps) {
-  const looks = useLooks(describeLooks)
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
-    return <Text style={looks.triggerLabel}>{children}</Text>
+function MenuWords({ children, style }: MenuWordsProps) {
+  if (typeof children == 'string') {
+    return <Text style={style}>{children}</Text>
   }
 
   return children
-}
-
-function NavigationMenuLinkLabel({ children }: NavigationMenuWordsProps) {
-  const looks = useLooks(describeLooks)
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
-    return <Text style={looks.linkLabel}>{children}</Text>
-  }
-
-  return children
-}
-
-function SectionNavigationMenuIndicator({
-  indicatorStyle,
-  sectionName,
-}: SectionIndicatorProps) {
-  const looks = useLooks(describeLooks)
-  const menu = useNavigationMenu()
-
-  const isSectionClosed = menu.openName != sectionName
-
-  if (isSectionClosed) {
-    return null
-  }
-
-  return <View accessible={false} style={[looks.indicator, indicatorStyle]} />
-}
-
-function MenuNavigationMenuIndicator({ indicatorStyle }: MenuIndicatorProps) {
-  const looks = useLooks(describeLooks)
-  const menu = useNavigationMenu()
-
-  const isMenuClosed = menu.openName == null
-
-  if (isMenuClosed) {
-    return null
-  }
-
-  return <View accessible={false} style={[looks.indicator, indicatorStyle]} />
 }
 
 export function NavigationMenu({
@@ -180,93 +118,66 @@ export function NavigationMenu({
   entrance = 'rise',
 }: NavigationMenuProps) {
   const looks = useLooks(describeLooks)
+  const listRef = useRef<ViewInstance | null>(null)
+  const openTriggerRef = useRef<ViewInstance | null>(null)
   const [openName, setOpenName] = useState<string | null>(null)
-  const [panels, setPanels] = useState(EMPTY_PANELS)
+  const [panels, setPanels] = useState<SectionPanels>({})
 
-  function toggleSection(sectionName: string) {
-    function pickNextOpenName(currentName: string | null) {
-      const isAlreadyOpen = currentName == sectionName
-
-      if (isAlreadyOpen) {
-        return null
-      }
-
-      return sectionName
-    }
-
-    setOpenName(pickNextOpenName)
+  function close() {
+    setOpenName(null)
   }
 
-  function rememberPanel(panel: RememberedPanel) {
-    function keepPanels(current: NavigationMenuPanels) {
-      const existing = current[panel.sectionName]
-      const isMissingPanel = existing == null
-
-      if (isMissingPanel) {
-        return placePanel(current, panel)
-      }
-
-      const isSameChildren = existing.children == panel.children
-
-      if (isSameChildren == false) {
-        return placePanel(current, panel)
-      }
-
-      const isSameStyle = existing.panelStyle == panel.panelStyle
-
-      if (isSameStyle) {
-        return current
-      }
-
-      return placePanel(current, panel)
+  function toggleSection(sectionName: string) {
+    if (openName == sectionName) {
+      close()
+      return
     }
 
-    setPanels(keepPanels)
+    setOpenName(sectionName)
+  }
+
+  function rememberPanel(sectionName: string, panel: SectionPanel) {
+    setPanels(function keepPanel(knownPanels) {
+      const knownPanel = knownPanels[sectionName]
+      const isSamePanel =
+        knownPanel?.children == panel.children &&
+        knownPanel?.panelStyle == panel.panelStyle
+
+      if (knownPanel != null && isSamePanel) {
+        return knownPanels
+      }
+
+      return { ...knownPanels, [sectionName]: panel }
+    })
   }
 
   function forgetPanel(sectionName: string) {
-    function dropPanel(current: NavigationMenuPanels) {
-      const existing = current[sectionName]
-      const isMissingPanel = existing == null
+    setPanels(function dropPanel(knownPanels) {
+      const { [sectionName]: _dropped, ...otherPanels } = knownPanels
 
-      if (isMissingPanel) {
-        return current
-      }
-
-      return omitPanel(current, sectionName)
-    }
-
-    setPanels(dropPanel)
+      return otherPanels
+    })
   }
 
   const sharedMenu: NavigationMenuShared = {
+    close,
     forgetPanel,
     isViewportShown: viewport,
+    listRef,
     openName,
+    openTriggerRef,
     panels,
     rememberPanel,
     toggleSection,
   }
 
-  const isSharedPanel = viewport
-
-  if (isSharedPanel) {
-    return (
-      <Entrance preset={entrance}>
-        <sharedNavigationMenu.Provider value={sharedMenu}>
-          <View style={[looks.root, style]}>
-            {children}
-            <NavigationMenuViewport />
-          </View>
-        </sharedNavigationMenu.Provider>
-      </Entrance>
-    )
-  }
-
   return (
     <Entrance preset={entrance}>
       <sharedNavigationMenu.Provider value={sharedMenu}>
-        <View style={[looks.root, style]}>{children}</View>
+        <View style={[looks.root, style]}>
+          {children}
+          {viewport && <NavigationMenuViewport />}
+        </View>
       </sharedNavigationMenu.Provider>
     </Entrance>
   )
@@ -277,8 +188,26 @@ export function NavigationMenuList({
   style,
 }: NavigationMenuListProps) {
   const looks = useLooks(describeLooks)
+  const isRightToLeft = useIsRightToLeft()
+  const { listRef } = useNavigationMenu()
 
-  return <View style={[looks.list, style]}>{children}</View>
+  const listen = useEffectEvent(function listen() {
+    return followTriggerKeys({
+      bar: listRef.current,
+      triggerRole: 'button',
+      isRightToLeft,
+    })
+  })
+
+  useEffect(function walkWithArrows() {
+    return listen()
+  }, [])
+
+  return (
+    <View collapsable={false} ref={listRef} style={[looks.list, style]}>
+      {children}
+    </View>
+  )
 }
 
 export function NavigationMenuItem({
@@ -287,12 +216,12 @@ export function NavigationMenuItem({
   style,
 }: NavigationMenuItemProps) {
   const looks = useLooks(describeLooks)
-  const section: NavigationMenuSection = { sectionName }
+  const triggerRef = useRef<ViewInstance | null>(null)
 
   return (
-    <sharedNavigationMenuSection.Provider value={section}>
+    <sharedSection.Provider value={{ sectionName, triggerRef }}>
       <View style={[looks.section, style]}>{children}</View>
-    </sharedNavigationMenuSection.Provider>
+    </sharedSection.Provider>
   )
 }
 
@@ -301,47 +230,26 @@ export function NavigationMenuTrigger({
   style,
 }: NavigationMenuTriggerProps) {
   const looks = useLooks(describeLooks)
-  const menu = useNavigationMenu()
-  const section = useNavigationMenuSection()
-  const isSectionOpen = menu.openName == section.sectionName
-
-  function handleTriggerPress() {
-    menu.toggleSection(section.sectionName)
-  }
-
-  function pickTriggerFace({ pressed }: NavigationMenuFace) {
-    const isPressed = pressed
-
-    if (isPressed) {
-      return [looks.trigger, looks.triggerOpen, style]
-    }
-
-    const isOpen = isSectionOpen
-
-    if (isOpen) {
-      return [looks.trigger, looks.triggerOpen, style]
-    }
-
-    return [looks.trigger, style]
-  }
-
-  function pickChevronLook() {
-    if (isSectionOpen) {
-      return looks.chevronOpen
-    }
-
-    return undefined
-  }
+  const { openName, openTriggerRef, toggleSection } = useNavigationMenu()
+  const { sectionName, triggerRef } = useSection()
+  const isOpen = openName == sectionName
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ expanded: isSectionOpen }}
-      onPress={handleTriggerPress}
-      style={pickTriggerFace}
+      accessibilityState={{ expanded: isOpen }}
+      aria-expanded={isOpen}
+      onPress={function pressSection() {
+        openTriggerRef.current = triggerRef.current
+        toggleSection(sectionName)
+      }}
+      ref={triggerRef}
+      style={function pickTriggerLook({ pressed }) {
+        return [looks.trigger, (pressed || isOpen) && looks.pointed, style]
+      }}
     >
-      <NavigationMenuTriggerLabel>{children}</NavigationMenuTriggerLabel>
-      <View style={pickChevronLook()}>
+      <MenuWords style={looks.triggerLabel}>{children}</MenuWords>
+      <View style={isOpen && looks.chevronOpen}>
         <ChevronDownMark />
       </View>
     </Pressable>
@@ -353,55 +261,42 @@ export function NavigationMenuContent({
   style,
 }: NavigationMenuContentProps) {
   const looks = useLooks(describeLooks)
-  const menu = useNavigationMenu()
-  const section = useNavigationMenuSection()
-  const forgetPanelRef = useRef(menu.forgetPanel)
+  const { sectionName, triggerRef } = useSection()
+  const { close, isViewportShown, openName, ...menu } = useNavigationMenu()
 
-  useEffect(function keepForgetPanel() {
-    forgetPanelRef.current = menu.forgetPanel
-  })
+  const forgetPanel = useEffectEvent(menu.forgetPanel)
 
   useLayoutEffect(
     function forgetPanelOnUnmount() {
-      const sectionName = section.sectionName
-
-      function forgetThisPanel() {
-        forgetPanelRef.current(sectionName)
+      return function forgetThisPanel() {
+        forgetPanel(sectionName)
       }
-
-      return forgetThisPanel
     },
-    [section.sectionName],
+    [sectionName],
   )
 
-  useLayoutEffect(function rememberOpenPanel() {
-    const isLocalPanel = menu.isViewportShown == false
-
-    if (isLocalPanel) {
-      return
+  useLayoutEffect(function handPanelToViewport() {
+    if (isViewportShown) {
+      menu.rememberPanel(sectionName, { children, panelStyle: style })
     }
-
-    menu.rememberPanel({
-      children,
-      panelStyle: style,
-      sectionName: section.sectionName,
-    })
   })
 
-  const isSharedPanel = menu.isViewportShown
-
-  if (isSharedPanel) {
-    return null
-  }
-
-  const isSectionClosed = menu.openName != section.sectionName
-
-  if (isSectionClosed) {
+  if (isViewportShown) {
     return null
   }
 
   return (
-    <View style={[looks.panel, looks.contentColumn, style]}>{children}</View>
+    <FloatingPanel
+      anchorRef={triggerRef}
+      isOpen={openName == sectionName}
+      isPageAlive
+      keys="links"
+      leastWidth={PANEL_MIN_WIDTH}
+      onClose={close}
+      style={[looks.links, style]}
+    >
+      {children}
+    </FloatingPanel>
   )
 }
 
@@ -412,31 +307,44 @@ export function NavigationMenuLink({
   style,
 }: NavigationMenuLinkProps) {
   const looks = useLooks(describeLooks)
+  const rowHeight = useRowHeight()
+  const { close } = useNavigationMenu()
+  const [isPointed, setIsPointed] = useState(false)
 
-  function pickLinkFace({ pressed }: NavigationMenuFace) {
-    const isPressed = pressed
+  function mark() {
+    setIsPointed(true)
+  }
 
-    if (isPressed) {
-      return [looks.link, looks.linkActive, style]
-    }
+  function dropMark() {
+    setIsPointed(false)
+  }
 
-    const isChosen = active
-
-    if (isChosen) {
-      return [looks.link, looks.linkActive, style]
-    }
-
-    return [looks.link, style]
+  function follow() {
+    onPress?.()
+    close()
   }
 
   return (
     <Pressable
       accessibilityRole="link"
       accessibilityState={{ selected: active }}
-      onPress={onPress}
-      style={pickLinkFace}
+      onBlur={dropMark}
+      onFocus={mark}
+      onHoverIn={mark}
+      onHoverOut={dropMark}
+      onPress={follow}
+      style={function pickLinkLook({ pressed }) {
+        const isMarked = pressed || isPointed || active
+
+        return [
+          looks.link,
+          { minHeight: rowHeight },
+          isMarked && looks.pointed,
+          style,
+        ]
+      }}
     >
-      <NavigationMenuLinkLabel>{children}</NavigationMenuLinkLabel>
+      <MenuWords style={looks.linkLabel}>{children}</MenuWords>
     </Pressable>
   )
 }
@@ -444,20 +352,20 @@ export function NavigationMenuLink({
 export function NavigationMenuIndicator({
   style,
 }: NavigationMenuIndicatorProps) {
-  const section = useContext(sharedNavigationMenuSection)
+  const looks = useLooks(describeLooks)
+  const { openName } = useNavigationMenu()
+  const section = useContext(sharedSection)
+  let isShown = openName != null
 
-  const isInsideSection = section != null
-
-  if (isInsideSection) {
-    return (
-      <SectionNavigationMenuIndicator
-        indicatorStyle={style}
-        sectionName={section.sectionName}
-      />
-    )
+  if (section != null) {
+    isShown = openName == section.sectionName
   }
 
-  return <MenuNavigationMenuIndicator indicatorStyle={style} />
+  if (isShown == false) {
+    return null
+  }
+
+  return <View accessible={false} style={[looks.indicator, style]} />
 }
 
 export function NavigationMenuViewport({
@@ -465,26 +373,37 @@ export function NavigationMenuViewport({
   style,
 }: NavigationMenuViewportProps) {
   const looks = useLooks(describeLooks)
+  const { surface } = useLooks(describePanelLooks)
   const menu = useNavigationMenu()
-  const panel = pickShownPanel(menu)
+  const { openName, isViewportShown } = menu
+  let panel: SectionPanel | undefined
 
-  const isPanelMissing = panel == null
+  if (openName != null && isViewportShown) {
+    panel = menu.panels[openName]
+  }
 
-  if (isPanelMissing) {
-    return showIdleViewport(children, style, looks)
+  if (panel == null && children != null) {
+    return <View style={[surface, looks.idle, style]}>{children}</View>
   }
 
   return (
-    <View style={[looks.panel, style]}>
+    <FloatingPanel
+      anchorRef={menu.listRef}
+      isOpen={panel != null}
+      isPageAlive
+      key={openName}
+      keys="links"
+      leastWidth={PANEL_MIN_WIDTH}
+      onClose={menu.close}
+      openerRef={menu.openTriggerRef}
+      style={[looks.links, style, panel?.panelStyle]}
+    >
       {children}
-      <View style={[looks.contentColumn, panel.panelStyle]}>
-        {panel.children}
-      </View>
-    </View>
+      {panel?.children}
+    </FloatingPanel>
   )
 }
 
-const panelBorderWidth = 1
 const PANEL_MIN_WIDTH = 200
 
 function describeLooks(theme: Theme) {
@@ -510,7 +429,7 @@ function describeLooks(theme: Theme) {
       height: theme.controlHeight,
       paddingHorizontal: theme.buttonPaddingHorizontal,
     },
-    triggerOpen: {
+    pointed: {
       backgroundColor: theme.accent,
     },
     triggerLabel: {
@@ -521,29 +440,22 @@ function describeLooks(theme: Theme) {
     chevronOpen: {
       transform: [{ rotate: '180deg' }],
     },
-    panel: {
+    idle: {
       minWidth: PANEL_MIN_WIDTH,
-      backgroundColor: theme.background,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      borderWidth: panelBorderWidth,
       marginTop: theme.actionGap,
     },
-    contentColumn: {
+    links: {
       flexDirection: 'column',
-      gap: theme.captionGap,
+      gap: 2,
       padding: theme.captionGap,
     },
     link: {
-      borderRadius: theme.radiusMedium,
-      paddingHorizontal: theme.buttonPaddingSmall,
-      paddingVertical: theme.captionGap,
-      minHeight: theme.controlHeightSmall,
-      justifyContent: 'center',
       alignSelf: 'stretch',
-    },
-    linkActive: {
-      backgroundColor: theme.accent,
+      borderRadius: theme.radiusMedium,
+      justifyContent: 'center',
+      outlineWidth: 0,
+      paddingHorizontal: theme.actionGap,
+      paddingVertical: theme.captionGap,
     },
     linkLabel: {
       color: theme.foreground,
@@ -561,26 +473,20 @@ function describeLooks(theme: Theme) {
   return looks
 }
 
-type Looks = ReturnType<typeof describeLooks>
-
 function useNavigationMenu(): NavigationMenuShared {
   const menu = useContext(sharedNavigationMenu)
 
-  const isMenuMissing = menu == null
-
-  if (isMenuMissing) {
+  if (menu == null) {
     throw new Error('Navigation menu parts need to sit inside NavigationMenu')
   }
 
   return menu
 }
 
-function useNavigationMenuSection(): NavigationMenuSection {
-  const section = useContext(sharedNavigationMenuSection)
+function useSection(): NavigationMenuSection {
+  const section = useContext(sharedSection)
 
-  const isSectionMissing = section == null
-
-  if (isSectionMissing) {
+  if (section == null) {
     throw new Error(
       'Navigation menu parts need to sit inside NavigationMenuItem',
     )
@@ -589,71 +495,8 @@ function useNavigationMenuSection(): NavigationMenuSection {
   return section
 }
 
-function readOpenPanel(
-  panels: NavigationMenuPanels,
-  openName: string | null,
-): NavigationMenuPanel | null {
-  const isClosed = openName == null
-
-  if (isClosed) {
-    return null
-  }
-
-  const panel = panels[openName]
-
-  const isPanelMissing = panel == null
-
-  if (isPanelMissing) {
-    return null
-  }
-
-  return panel
-}
-
-function pickShownPanel(
-  menu: NavigationMenuShared,
-): NavigationMenuPanel | null {
-  const isLocalPanel = menu.isViewportShown == false
-
-  if (isLocalPanel) {
-    return null
-  }
-
-  return readOpenPanel(menu.panels, menu.openName)
-}
-
-function placePanel(
-  current: NavigationMenuPanels,
-  panel: RememberedPanel,
-): NavigationMenuPanels {
-  const nextPanel: NavigationMenuPanel = {
-    children: panel.children,
-    panelStyle: panel.panelStyle,
-  }
-
-  return {
-    ...current,
-    [panel.sectionName]: nextPanel,
-  }
-}
-
-function omitPanel(
-  current: NavigationMenuPanels,
-  sectionName: string,
-): NavigationMenuPanels {
-  const remaining = { ...current }
-
-  delete remaining[sectionName]
-
-  return remaining
-}
-
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedNavigationMenu = createContext<NavigationMenuShared | null>(null)
-const sharedNavigationMenuSection = createContext<NavigationMenuSection | null>(
-  null,
-)
-
-const EMPTY_PANELS: NavigationMenuPanels = {}
+const sharedSection = createContext<NavigationMenuSection | null>(null)
 
 prepareLooks(describeLooks)

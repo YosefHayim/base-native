@@ -115,17 +115,16 @@ export function TimePicker({
         />
       </View>
 
-      {isOpen && (
-        <TimeWheels
-          anchorRef={field}
-          format={format}
-          labels={words}
-          limits={limits}
-          time={time}
-          onClose={closeWheels}
-          onTimeChange={changeTime}
-        />
-      )}
+      <TimeWheels
+        anchorRef={field}
+        format={format}
+        isOpen={isOpen}
+        labels={words}
+        limits={limits}
+        time={time}
+        onClose={closeWheels}
+        onTimeChange={changeTime}
+      />
     </Entrance>
   )
 }

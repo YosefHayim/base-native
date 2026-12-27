@@ -118,7 +118,7 @@
     {
       "name": "ComboboxContent sideOffset",
       "kind": "number",
-      "notes": "Default defaultSideOffset."
+      "notes": "Default 6."
     },
     {
       "name": "ComboboxContent align",
@@ -128,7 +128,7 @@
     {
       "name": "ComboboxContent alignOffset",
       "kind": "number",
-      "notes": "Default defaultAlignOffset."
+      "notes": "Default 0."
     },
     {
       "name": "ComboboxContent style",

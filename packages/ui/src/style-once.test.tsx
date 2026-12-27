@@ -19,6 +19,9 @@ vi.mock('react', async function useStillHooks(importReact) {
       return { size: 'default', wrap: false }
     },
     useEffect: function skipEffect() {},
+    useEffectEvent: function keepEvent(handleEvent: unknown) {
+      return handleEvent
+    },
     useRef: function keepRef(current: unknown) {
       return { current }
     },
