@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   Animated,
   type GestureResponderEvent,
@@ -172,39 +166,33 @@ export function IndexBar({
   const shownLetter = readShownLetter(value, heldLetter, groups)
   const orderedGroups = readOrderedGroups(groups, shownLetter)
 
-  const markLetter = useCallback(
-    function markLetter(letter: string) {
-      if (letter != shownLetter) {
-        vibrate('tick')
-      }
+  function markLetter(letter: string) {
+    if (letter != shownLetter) {
+      vibrate('tick')
+    }
 
-      const isUncontrolled = value == null
+    const isUncontrolled = value == null
 
-      if (isUncontrolled) {
-        setHeldLetter(letter)
-      }
+    if (isUncontrolled) {
+      setHeldLetter(letter)
+    }
 
-      const isMissingListener = onValueChange == null
+    const isMissingListener = onValueChange == null
 
-      if (isMissingListener) {
-        return
-      }
+    if (isMissingListener) {
+      return
+    }
 
-      onValueChange(letter)
-    },
-    [value, shownLetter, onValueChange, vibrate],
-  )
+    onValueChange(letter)
+  }
 
-  useLayoutEffect(
-    function rememberRailSession() {
-      session.current = {
-        letters,
-        railHeight: railHeightRef.current,
-        markLetter,
-      }
-    },
-    [letters, markLetter],
-  )
+  useLayoutEffect(function rememberRailSession() {
+    session.current = {
+      letters,
+      railHeight: railHeightRef.current,
+      markLetter,
+    }
+  })
 
   useEffect(
     function fadeOrderedGroups() {

@@ -72,15 +72,14 @@ function listImportedNames(importLines) {
 }
 
 function takesTextFromThePhone({ source }) {
-  const [importLines, ...rest] = source.split("from 'react-native'\n")
+  // Every part but the last one ends with the names of an import.
+  const importsFromThePhone = source.split("from 'react-native'\n").slice(0, -1)
 
-  if (rest.length == 0) {
-    return false
-  }
-
-  return listImportedNames(importLines).some(function writes(name) {
-    return WRITING_PARTS.includes(name)
-  })
+  return importsFromThePhone
+    .flatMap(listImportedNames)
+    .some(function writes(name) {
+      return WRITING_PARTS.includes(name)
+    })
 }
 
 function choosesItsOwnMovement({ source }) {
