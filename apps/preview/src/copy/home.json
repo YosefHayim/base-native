@@ -91,6 +91,26 @@
       "line": "Use it in client work and in products you sell."
     }
   ],
+  "heardVolume": "Volume",
+  "heardOn": "Weekly report, switch, on",
+  "heardOff": "Weekly report, switch, off",
+  "heardSlider": "Volume, slider, 60%",
+  "heardButton": "Save changes, button",
+  "motionSetting": "Reduce Motion",
+  "motionTable": "Table for two",
+  "motionTime": "Friday, 19:30",
+  "motionConfirm": "Confirm",
+  "typeProblem": "Type '\"press\"' is not assignable\nto type 'ConfirmSliderGesture'",
+  "testNames": [
+    "A short press does nothing",
+    "Holding it confirms",
+    "A screen reader can confirm"
+  ],
+  "licenseName": "MIT",
+  "licenseLine": "Use, change and sell",
+  "licenseStudio": "Harbor Studio",
+  "licenseProduct": "Booking app",
+  "licensePrice": "€49",
   "endingTitle": "Start with a button",
   "start": "Get started",
   "footerLibrary": "Library",

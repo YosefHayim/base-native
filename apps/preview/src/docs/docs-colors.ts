@@ -34,7 +34,8 @@ const darkDocsColors: typeof lightDocsColors = {
   dotRim: 'rgba(255, 255, 255, 0.4)',
 }
 
-// The laptop and the glass of the three devices on the front page.
+// The things on the front page: the laptop, the glass of the three devices and
+// the plates in the small scenes.
 const lightDeviceColors = {
   glass: 'rgba(255, 255, 255, 0.2)',
   glow: 'transparent',
@@ -52,6 +53,11 @@ const lightDeviceColors = {
   browserBottom: '#efeff1',
   browserLine: '#dcdce0',
   address: '#e3e3e7',
+  sceneLight: 'rgba(255, 255, 255, 1)',
+  plate: '#ffffff',
+  plateRim: 'rgba(255, 255, 255, 1)',
+  plateLine: 'rgba(20, 20, 40, 0.09)',
+  plateShade: 'rgba(20, 20, 40, 0.16)',
 }
 
 const darkDeviceColors: typeof lightDeviceColors = {
@@ -71,6 +77,11 @@ const darkDeviceColors: typeof lightDeviceColors = {
   browserBottom: '#242428',
   browserLine: '#000000',
   address: '#3a3a40',
+  sceneLight: 'rgba(160, 170, 200, 0.12)',
+  plate: '#1b1b1f',
+  plateRim: 'rgba(255, 255, 255, 0.16)',
+  plateLine: 'rgba(255, 255, 255, 0.08)',
+  plateShade: 'rgba(0, 0, 0, 0.6)',
 }
 
 type DocsColorName = keyof typeof lightDocsColors

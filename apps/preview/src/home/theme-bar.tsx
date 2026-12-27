@@ -12,7 +12,7 @@ import type { WindowLook } from '@/docs/window-look'
 
 import { narrowWindow } from './window-widths'
 
-interface ThemeChoices {
+export interface ThemeChoices {
   brand: string
   corners: Corners
 }
