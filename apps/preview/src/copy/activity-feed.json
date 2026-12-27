@@ -43,6 +43,11 @@
       "notes": "Name shown in the row; its first letter fills the avatar. Required."
     },
     {
+      "name": "ActivityFeedItem person",
+      "kind": "Partial<DrawnPerson>",
+      "notes": "Draws their face, as in Avatar, in place of the first letter."
+    },
+    {
       "name": "ActivityFeedItem action",
       "kind": "string",
       "notes": "Words after the name saying what the person did. Required."

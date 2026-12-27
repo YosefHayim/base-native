@@ -34,7 +34,7 @@ interface AvatarProps {
   name?: string
   drawing?: AvatarDrawingFamily
   // How they look, such as the hair they chose. A name only gives a neutral face.
-  person?: Partial<DrawnPerson>
+  person?: Partial<DrawnPerson> | undefined
   // Another look for drawn people than createDesign({ people }).
   people?: PeopleLook
   blinks?: boolean

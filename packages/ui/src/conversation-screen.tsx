@@ -36,6 +36,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { CloseMark, EllipsisMark } from './marks'
+import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { Skeleton } from './skeleton'
@@ -59,6 +60,8 @@ export interface ConversationPerson {
   // Under the name, such as Online or 4 people.
   line?: string | undefined
   photo?: string | undefined
+  // How their drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
   presence?: Presence | undefined
 }
 
@@ -405,7 +408,12 @@ function OneConversation({
 
       {isReadable && messages.length == 0 && (
         <View style={looks.note}>
-          <Avatar entrance="none" name={person.name} size="xl">
+          <Avatar
+            entrance="none"
+            name={person.name}
+            person={person.person}
+            size="xl"
+          >
             {person.photo != null && <AvatarImage src={person.photo} />}
           </Avatar>
           <Text accessibilityRole="header" style={looks.noteTitle}>
@@ -552,6 +560,7 @@ function ConversationBar({
             drawing={drawing}
             entrance="none"
             name={name}
+            person={person.person}
             size="lg"
             {...(presence != null && { presence })}
           >

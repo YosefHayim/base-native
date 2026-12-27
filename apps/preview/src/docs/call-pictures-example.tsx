@@ -1,14 +1,11 @@
 import type { PeopleLook } from 'touchmade/people-look'
-import { PersonDrawing, PersonOnCall } from 'touchmade/person-drawing'
+import { PersonOnCall } from 'touchmade/person-drawing'
 
 import { CeramicsStudio, QuietRoom } from './call-rooms-example'
 import { noa, you } from './example-people'
 
 // Who calls in every example, with the face she has in the video.
-export const noaCalling = {
-  name: 'Noa Levi',
-  portrait: <PersonDrawing blinks name="Noa Levi" person={noa} size={128} />,
-}
+export const noaCalling = { name: 'Noa Levi', person: noa }
 
 interface NoaInHerStudioProps {
   isTalking?: boolean

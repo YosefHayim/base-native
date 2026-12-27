@@ -24,6 +24,7 @@ import {
   englishIncomingCallScreenWords,
   type IncomingCallWords,
 } from './incoming-call-screen-words'
+import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { Text } from './text'
@@ -37,6 +38,8 @@ export type { IncomingCallWords } from './incoming-call-screen-words'
 export interface CallPerson {
   name: string
   photo?: string | undefined
+  // How their drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
   // Your own picture in the circle instead of a photo, such as PersonDrawing.
   portrait?: ReactNode
 }
@@ -345,7 +348,12 @@ function CallerFace({ person, isRinging }: CallerFaceProps) {
 
       {person.portrait == null && (
         <View style={looks.face}>
-          <Avatar entrance="none" name={person.name} size="xl">
+          <Avatar
+            entrance="none"
+            name={person.name}
+            person={person.person}
+            size="xl"
+          >
             {person.photo != null && <AvatarImage src={person.photo} />}
           </Avatar>
         </View>

@@ -76,7 +76,7 @@
     {
       "name": "person",
       "kind": "SettingsPerson",
-      "notes": "{ name, line, picture, onPress }: whose settings these are. The picture can have any size and is cut round at 56."
+      "notes": "{ name, line, picture, person, onPress }: whose settings these are. The picture can have any size and is cut round at 56. Without one, person is how their drawn face looks, as in Avatar."
     },
     {
       "name": "version",

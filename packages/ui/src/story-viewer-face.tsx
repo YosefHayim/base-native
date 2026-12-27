@@ -136,6 +136,7 @@ export function StoryAvatar({ story }: StoryAvatarProps) {
     <AvatarDrawing
       blinks={false}
       family="people"
+      person={story.person}
       personName={story.name}
       size={STORY_AVATAR_SIZE}
     />

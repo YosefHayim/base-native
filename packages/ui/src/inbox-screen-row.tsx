@@ -54,6 +54,7 @@ export const InboxRow = memo(function InboxRow({
     id,
     name,
     photo,
+    person,
     presence,
     time,
     pinned: isPinned,
@@ -184,6 +185,7 @@ export const InboxRow = memo(function InboxRow({
               drawing={drawing}
               entrance="none"
               name={name}
+              person={person}
               size="lg"
               style={looks.avatar}
               {...(presence != null && { presence })}

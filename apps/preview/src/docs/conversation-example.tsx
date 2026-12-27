@@ -10,6 +10,7 @@ import { copyText } from 'touchmade/copy-text'
 import copy from '@/copy/conversation-screen.json'
 
 import { exampleApp } from './example-app'
+import { noa as noaFace } from './example-people'
 
 interface ConversationExampleProps {
   status?: ConversationStatus
@@ -27,6 +28,7 @@ const ANSWER_MILLISECONDS = 4800
 export const noa = {
   name: copy.person,
   line: copy.online,
+  person: noaFace,
   presence: 'online',
 } as const
 

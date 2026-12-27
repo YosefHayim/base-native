@@ -15,6 +15,7 @@ import { Icon, type IconName } from './icon'
 import type { SharedWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
+import type { DrawnPerson } from './people-description'
 import type { ScreenInsets } from './screen-frame'
 import { ScreenPicture } from './screen-picture'
 import { AnimatedText, Text } from './text'
@@ -47,6 +48,8 @@ export interface ProfilePerson {
   userName?: string
   // A few words about the person.
   line?: string
+  // How their drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
 }
 
 export interface ProfileNumber {
@@ -223,6 +226,7 @@ export function ProfileScreen({
       >
         <ScreenPicture
           name={person.name}
+          person={person.person}
           picture={picture}
           side={PICTURE_SIDE}
         />

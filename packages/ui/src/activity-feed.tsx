@@ -18,6 +18,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
+import type { DrawnPerson } from './people-description'
 import { Separator } from './separator'
 import { Text } from './text'
 
@@ -45,6 +46,8 @@ interface ActivityUnreadDotProps {
 
 interface ActivityFeedItemProps {
   personName: string
+  // Draws their face, as in Avatar, in place of the first letter.
+  person?: Partial<DrawnPerson> | undefined
   action: string
   timeLabel: string
   unreadLabel: string
@@ -122,6 +125,7 @@ function ActivityUnreadDot({ isUnread, unreadLabel }: ActivityUnreadDotProps) {
 
 export function ActivityFeedItem({
   personName,
+  person,
   action,
   timeLabel,
   unreadLabel,
@@ -156,9 +160,15 @@ export function ActivityFeedItem({
       onPress={markRead}
     >
       <View style={looks.rail}>
-        <Avatar size="md">
-          <AvatarFallback>{initial}</AvatarFallback>
-        </Avatar>
+        {person != null && (
+          <Avatar name={personName} person={person} size="md" />
+        )}
+
+        {person == null && (
+          <Avatar size="md">
+            <AvatarFallback>{initial}</AvatarFallback>
+          </Avatar>
+        )}
         <ActivityConnector isConnectorShown={isConnectorShown} />
       </View>
 

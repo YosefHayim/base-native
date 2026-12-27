@@ -11,6 +11,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import type { SharedWords } from './language'
+import type { DrawnPerson } from './people-description'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenPicture } from './screen-picture'
 import { ScreenRowArrow, ScreenRowGroup } from './screen-row'
@@ -55,6 +56,8 @@ export interface SettingsPerson {
   line?: string
   // A photo of any size, cut round. Without it, the name gets its own drawing.
   picture?: ReactNode
+  // How that drawing looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
   onPress?: () => void
 }
 
@@ -211,7 +214,12 @@ function PersonRow({ person }: PersonRowProps) {
   const inside = (
     <>
       <View aria-hidden>
-        <ScreenPicture name={person.name} picture={person.picture} side={56} />
+        <ScreenPicture
+          name={person.name}
+          person={person.person}
+          picture={person.picture}
+          side={56}
+        />
       </View>
       <View style={looks.personWords}>
         <Text style={looks.personName}>{person.name}</Text>
