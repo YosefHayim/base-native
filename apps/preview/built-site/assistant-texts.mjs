@@ -1,10 +1,18 @@
-import { mkdir, writeFile } from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
+import { writeFile } from 'node:fs/promises'
 
-import copy from '../src/copy/getting-started.json' with { type: 'json' }
-import home from '../src/copy/home.json' with { type: 'json' }
 import { githubUrl, siteUrl } from '../src/docs/docs-urls.ts'
-import en from '../src/en.json' with { type: 'json' }
 import { builtFolder } from './open-built-site.mjs'
+
+function readCopy(fileName) {
+  const file = new URL(`../src/${fileName}`, import.meta.url)
+
+  return JSON.parse(readFileSync(file, 'utf8'))
+}
+
+const en = readCopy('en.json')
+const home = readCopy('copy/home.json')
+const copy = readCopy('copy/getting-started.json')
 
 // Runs in the browser, on the page that shows all components.
 function readGroups() {
@@ -166,8 +174,6 @@ export async function saveAssistantTexts(site) {
   await page.goto(`${site.address}/components/index`)
 
   const groups = await page.evaluate(readGroups)
-
-  await mkdir(`${builtFolder}/components`, { recursive: true })
 
   for (const group of groups) {
     for (const listed of group.components) {
