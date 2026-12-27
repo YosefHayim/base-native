@@ -12,7 +12,7 @@ import {
 import { readStatusBarHeight } from './status-bar-height'
 
 // How much of a modal lies under something else at its edges.
-export interface ModalRoom {
+interface ModalRoom {
   top: number
   bottom: number
   keyboard: number
