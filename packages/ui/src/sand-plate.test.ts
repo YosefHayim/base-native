@@ -160,15 +160,20 @@ test('every state stays inside its frame and light enough for a phone', function
 
         const { airborne, coarse, fine } = drawSand(sand, 224)
 
-        for (const dot of [
+        const dots = [
           ...listDots(airborne),
           ...listDots(coarse),
           ...listDots(fine),
-        ]) {
-          expect(Math.min(dot.x, dot.y)).toBeGreaterThan(0)
-          expect(Math.max(dot.x, dot.y)).toBeLessThan(SHEET_SIDE)
-        }
+        ]
 
+        const dotsOutsideFrame = dots.filter(function isOutsideFrame(dot) {
+          const isInsideFrame =
+            Math.min(dot.x, dot.y) > 0 && Math.max(dot.x, dot.y) < SHEET_SIDE
+
+          return isInsideFrame == false
+        })
+
+        expect(dotsOutsideFrame).toEqual([])
         expect(writeAllPaths(sand).length).toBeLessThan(MOST_LETTERS_ON_A_PHONE)
       }
     }
