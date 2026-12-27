@@ -1,32 +1,193 @@
 {
   "title": "Illustrations",
-  "description": "Small scenes for the moments when a screen has nothing to show or something went wrong. Each one plays a short story, and answers when you tap it.",
-  "scenesTitle": "One scene for each moment",
-  "scenesNote": "The scene tells people what happened before they read a word. Tap one to see it answer.",
-  "documentsName": "No documents yet",
-  "documentsApi": "subject=\"documents\"",
-  "boxName": "Nothing in here yet",
-  "boxApi": "subject=\"box\"",
-  "cloudName": "No connection",
-  "cloudApi": "subject=\"cloud\"",
-  "cardName": "Waiting for a card",
-  "cardApi": "subject=\"credit-card\"",
-  "searchName": "Nothing found",
-  "searchApi": "subject=\"search\"",
-  "inboxName": "All read",
-  "inboxApi": "subject=\"inbox\"",
-  "bellName": "No news today",
-  "bellApi": "subject=\"bell\"",
-  "calendarName": "A free day",
-  "calendarApi": "subject=\"calendar\"",
-  "chatName": "Say something first",
-  "chatApi": "subject=\"chat\"",
-  "mapName": "Nothing near you",
-  "mapApi": "subject=\"map\"",
-  "lockName": "Sign in first",
-  "lockApi": "subject=\"lock\"",
-  "doneName": "All done",
-  "doneApi": "subject=\"done\"",
+  "description": "40 small scenes for the moments when a screen has nothing to show, something went wrong or something went well. Each one plays a short story, and answers when you tap it.",
+  "searchLabel": "Search 40 scenes",
+  "nothingFoundTitle": "No scene for",
+  "nothingFoundLine": "Try one plain word, such as cart or offline.",
+  "sceneGroups": {
+    "everyday": {
+      "title": "Everyday moments",
+      "note": "These twelve come with the control, so their name is enough. Tap one to see it answer."
+    },
+    "shopping": {
+      "title": "Shopping and money",
+      "note": "All scenes outside Everyday moments are files of their own, so your app only carries the ones it imports. The copy button gives you both lines."
+    },
+    "media": {
+      "title": "Media",
+      "note": "For photos, sound, video and reading."
+    },
+    "system": {
+      "title": "System and safety",
+      "note": "For repairs, passwords, downloads and updates."
+    },
+    "people": {
+      "title": "People and moments",
+      "note": "For teams, goals, breaks and first steps."
+    }
+  },
+  "scenes": {
+    "documents": {
+      "title": "No documents yet",
+      "searchWords": "files paper folder upload empty"
+    },
+    "box": {
+      "title": "Nothing in here yet",
+      "searchWords": "empty package items list"
+    },
+    "cloud": {
+      "title": "No connection",
+      "searchWords": "offline internet network sync server"
+    },
+    "credit-card": {
+      "title": "Waiting for a card",
+      "searchWords": "payment pay checkout reader declined"
+    },
+    "search": {
+      "title": "Nothing found",
+      "searchWords": "no results magnifier filter find"
+    },
+    "inbox": {
+      "title": "All read",
+      "searchWords": "mail email messages letters"
+    },
+    "bell": {
+      "title": "No news today",
+      "searchWords": "notifications alerts reminders"
+    },
+    "calendar": {
+      "title": "A free day",
+      "searchWords": "events schedule appointments date"
+    },
+    "chat": {
+      "title": "Say something first",
+      "searchWords": "messages conversation talk comments"
+    },
+    "map": {
+      "title": "Nothing near you",
+      "searchWords": "location place address pin"
+    },
+    "lock": {
+      "title": "Sign in first",
+      "searchWords": "login private locked access"
+    },
+    "done": {
+      "title": "All done",
+      "searchWords": "success finished check tasks complete"
+    },
+    "cart": {
+      "title": "Your bag is empty",
+      "searchWords": "basket shopping checkout store order"
+    },
+    "parcel": {
+      "title": "Your parcel is on its way",
+      "searchWords": "delivery van shipping order track"
+    },
+    "wallet": {
+      "title": "No money in here yet",
+      "searchWords": "balance cash funds pay"
+    },
+    "receipt": {
+      "title": "No receipts yet",
+      "searchWords": "bill invoice purchases orders history"
+    },
+    "gift": {
+      "title": "A gift for you",
+      "searchWords": "present reward voucher birthday surprise"
+    },
+    "ticket": {
+      "title": "No tickets yet",
+      "searchWords": "event booking pass coupon cinema"
+    },
+    "shop": {
+      "title": "The shop is closed",
+      "searchWords": "store business opening hours sign"
+    },
+    "photos": {
+      "title": "No photos yet",
+      "searchWords": "pictures gallery album images"
+    },
+    "camera": {
+      "title": "Take your first photo",
+      "searchWords": "picture permission scan lens"
+    },
+    "music": {
+      "title": "Nothing playing",
+      "searchWords": "songs playlist record player audio"
+    },
+    "video": {
+      "title": "No videos yet",
+      "searchWords": "film movie clip clapperboard"
+    },
+    "book": {
+      "title": "Nothing to read yet",
+      "searchWords": "reading library articles pages"
+    },
+    "favorites": {
+      "title": "No favorites yet",
+      "searchWords": "heart likes saved wishlist"
+    },
+    "microphone": {
+      "title": "Record your first note",
+      "searchWords": "voice audio podcast permission"
+    },
+    "tools": {
+      "title": "We're fixing something",
+      "searchWords": "maintenance repair settings down"
+    },
+    "shield": {
+      "title": "You're protected",
+      "searchWords": "security privacy safe verified"
+    },
+    "key": {
+      "title": "Choose a new password",
+      "searchWords": "login access forgot reset"
+    },
+    "trash": {
+      "title": "The bin is empty",
+      "searchWords": "delete deleted removed rubbish"
+    },
+    "download": {
+      "title": "Your download is here",
+      "searchWords": "file save export tray"
+    },
+    "battery": {
+      "title": "The battery is low",
+      "searchWords": "power charge energy device"
+    },
+    "phone-update": {
+      "title": "Time for an update",
+      "searchWords": "new version app upgrade"
+    },
+    "team": {
+      "title": "Invite your team",
+      "searchWords": "people members group colleagues"
+    },
+    "trophy": {
+      "title": "You did it",
+      "searchWords": "win award prize achievement goal"
+    },
+    "rocket": {
+      "title": "Ready to launch",
+      "searchWords": "start publish release space"
+    },
+    "target": {
+      "title": "Set your first goal",
+      "searchWords": "aim objective arrow focus"
+    },
+    "coffee": {
+      "title": "Take a break",
+      "searchWords": "pause rest cup cafe"
+    },
+    "plant": {
+      "title": "Just getting started",
+      "searchWords": "grow new sprout beginning"
+    },
+    "hourglass": {
+      "title": "One moment",
+      "searchWords": "wait loading time pending"
+    }
+  },
   "sizesTitle": "Three sizes",
   "sizesNote": "It is the same drawing each time. The small one leaves out the fine parts, so it stays clear.",
   "sizesName": "Small, medium and large",
@@ -51,6 +212,11 @@
       "name": "subject",
       "kind": "bell | box | calendar | chat | cloud | credit-card | documents | done | inbox | lock | map | search",
       "notes": "Required. Which scene to show."
+    },
+    {
+      "name": "subject",
+      "kind": "IllustrationScene",
+      "notes": "Or one of the 28 scenes with a file of its own, such as cartScene from base-native/illustration-cart. Your app only carries the ones it imports."
     },
     {
       "name": "size",
