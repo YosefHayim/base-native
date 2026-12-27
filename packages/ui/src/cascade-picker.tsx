@@ -31,7 +31,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from './sheet'
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRowHeight } from './use-row-height'
 
 export type { CascadeOption }
@@ -540,6 +540,7 @@ function SlidingColumn({
   children,
 }: SlidingColumnProps) {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isRightToLeft = useDirection() == 'rtl'
   const [shift] = useState(function createShift() {
     return new Animated.Value(0)
@@ -576,7 +577,7 @@ function SlidingColumn({
 
       const timing = {
         toValue: 0,
-        duration: SLIDE_MILLISECONDS,
+        duration: SLIDE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       }
@@ -586,7 +587,7 @@ function SlidingColumn({
         Animated.timing(opacity, { ...timing, toValue: 1 }),
       ]).start()
     },
-    [step, isMotionReduced, isRightToLeft, shift, opacity],
+    [step, isMotionReduced, isRightToLeft, shift, opacity, timeScale],
   )
 
   const movement = { opacity, transform: [{ translateX: shift }] }
