@@ -14,9 +14,11 @@ import {
   listStoriesWithSlides,
   type Story,
 } from './story-viewer-rules'
+import { englishStoryViewerWords } from './story-viewer-words'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export type StoryRingsSize = 'sm' | 'md' | 'lg'
 
@@ -41,11 +43,15 @@ export function StoryRings({
   seen = NOTHING_SEEN,
   onPress,
   size = 'md',
-  newLabel = 'New',
-  seenLabel = 'Seen',
+  newLabel,
+  seenLabel,
   style,
 }: StoryRingsProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('storyViewer', englishStoryViewerWords, {
+    newStory: newLabel,
+    seenStory: seenLabel,
+  })
   const storiesWithSlides = listStoriesWithSlides(stories)
   const side = RING_SIDES[size]
 
@@ -65,10 +71,10 @@ export function StoryRings({
 
         function pickStateLabel() {
           if (isSeen) {
-            return seenLabel
+            return words.seenStory
           }
 
-          return newLabel
+          return words.newStory
         }
 
         return (

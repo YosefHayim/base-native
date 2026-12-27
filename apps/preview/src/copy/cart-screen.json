@@ -167,7 +167,7 @@
     "shop": "Default Look around.",
     "failedTitle": "Default Your cart didn't load.",
     "failedLine": "Default Nothing in it is lost.",
-    "retry": "Default Try again."
+    "tryAgain": "Default Try again."
   },
   "exampleCoupon": {
     "code": "KILN10",

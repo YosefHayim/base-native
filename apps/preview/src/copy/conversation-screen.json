@@ -192,11 +192,11 @@
     "toNewest": "The spoken name of the arrow down.",
     "earlier": "Over the oldest message. Default Earlier messages.",
     "offline": "Over the field without a connection.",
-    "loading": "What a screen reader says while it loads.",
+    "loadingMessages": "What a screen reader says while it loads.",
     "emptyLine": "Under Say hello.",
     "failedTitle": "Default This conversation didn't load.",
     "failedLine": "Says that nothing is lost.",
-    "retry": "Default Try again.",
+    "tryAgain": "Default Try again.",
     "stillFailed": "When trying again failed. Default Still not working."
   },
   "person": "Noa Levi",

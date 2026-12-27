@@ -30,6 +30,33 @@ import {
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
+
+interface NumberFieldWords {
+  lowest: (amount: string) => string
+  highest: (amount: string) => string
+  decrease: string
+  increase: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    numberField: NumberFieldWords
+  }
+}
+
+const englishWords = {
+  lowest: function writeLowest(amount: string) {
+    return `Lowest: ${amount}`
+  },
+  highest: function writeHighest(amount: string) {
+    return `Highest: ${amount}`
+  },
+  // Only heard, with a screen reader.
+  decrease: 'Decrease',
+  increase: 'Increase',
+}
 
 type StepDirection = 'up' | 'down'
 
@@ -77,13 +104,17 @@ export function NumberField({
   description,
   error,
   disabled = false,
-  decreaseLabel = 'Decrease',
-  increaseLabel = 'Increase',
-  minLabel = 'Lowest:',
-  maxLabel = 'Highest:',
+  decreaseLabel,
+  increaseLabel,
+  minLabel,
+  maxLabel,
   style,
   entrance,
 }: NumberFieldProps) {
+  const words = useWords('numberField', englishWords, {
+    decrease: decreaseLabel,
+    increase: increaseLabel,
+  })
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
   const theme = useTheme()
@@ -241,13 +272,28 @@ export function NumberField({
     }
   }
 
+  // A label of the app's own stands before the number, as it always has.
+  function writeLimit(
+    limit: number,
+    ownLabel: string | undefined,
+    writeWords: (amount: string) => string,
+  ) {
+    const amount = formatNumber(limit, signs, decimals)
+
+    if (ownLabel != null) {
+      return `${ownLabel} ${amount}`
+    }
+
+    return writeWords(amount)
+  }
+
   function pickNote() {
     if (passedLimit == 'max' && max != null) {
-      return `${maxLabel} ${formatNumber(max, signs, decimals)}`
+      return writeLimit(max, maxLabel, words.highest)
     }
 
     if (passedLimit == 'min') {
-      return `${minLabel} ${formatNumber(min, signs, decimals)}`
+      return writeLimit(min, minLabel, words.lowest)
     }
 
     return description
@@ -301,7 +347,7 @@ export function NumberField({
         direction="down"
         isAtLimit={isAtLowest}
         isDisabled={disabled}
-        label={decreaseLabel}
+        label={words.decrease}
         onHold={setHeldDirection}
         onStep={takeOneStep}
       />
@@ -309,7 +355,7 @@ export function NumberField({
         direction="up"
         isAtLimit={isAtHighest}
         isDisabled={disabled}
-        label={increaseLabel}
+        label={words.increase}
         onHold={setHeldDirection}
         onStep={takeOneStep}
       />

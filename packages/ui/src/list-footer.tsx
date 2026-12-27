@@ -2,12 +2,14 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SharedWords } from './language'
 import type { ListFooterStatus } from './list-footer-next-page'
 import { WarningMark } from './marks'
 import { Spinner } from './spinner'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export { type ListFooterStatus, useNextPage } from './list-footer-next-page'
 
@@ -47,25 +49,54 @@ interface SpokenStatus {
   endMessage: string
 }
 
+interface ListFooterWords extends Pick<SharedWords, 'tryAgain'> {
+  loadMore: string
+  loadingMore: string
+  loadingFailed: string
+  endReached: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    listFooter: ListFooterWords
+  }
+}
+
+const englishWords = {
+  loadMore: 'Load more',
+  loadingFailed: 'Could not load more.',
+  endReached: 'You have seen everything',
+  // Only heard, with a screen reader.
+  loadingMore: 'Loading more',
+}
+
 export function ListFooter({
   status,
   onLoadMore,
   automatic = false,
   onRetry = onLoadMore,
-  moreLabel = 'Load more',
-  loadingLabel = 'Loading more',
-  errorMessage = 'Could not load more.',
-  retryLabel = 'Try again',
-  endMessage = 'You have seen everything',
+  moreLabel,
+  loadingLabel,
+  errorMessage,
+  retryLabel,
+  endMessage,
   style,
   entrance,
 }: ListFooterProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('listFooter', englishWords, {
+    loadMore: moreLabel,
+    loadingMore: loadingLabel,
+    loadingFailed: errorMessage,
+    tryAgain: retryLabel,
+    endReached: endMessage,
+  })
   const spokenWords = pickSpokenWords({
     status,
-    loadingLabel,
-    errorMessage,
-    endMessage,
+    loadingLabel: words.loadingMore,
+    errorMessage: words.loadingFailed,
+    endMessage: words.endReached,
   })
 
   return (
@@ -73,24 +104,26 @@ export function ListFooter({
       {status == 'idle' && automatic == false && (
         <Button
           entrance="none"
-          label={moreLabel}
+          label={words.loadMore}
           size="sm"
           variant="outline"
           onPress={onLoadMore}
         />
       )}
 
-      {status == 'loading' && <Spinner entrance="none" label={loadingLabel} />}
+      {status == 'loading' && (
+        <Spinner entrance="none" label={words.loadingMore} />
+      )}
 
       {status == 'error' && (
         <LoadFailure
-          message={errorMessage}
-          retryLabel={retryLabel}
+          message={words.loadingFailed}
+          retryLabel={words.tryAgain}
           onRetry={onRetry}
         />
       )}
 
-      {status == 'end' && <ListEnd message={endMessage} />}
+      {status == 'end' && <ListEnd message={words.endReached} />}
 
       <Announcement words={spokenWords} />
     </Entrance>

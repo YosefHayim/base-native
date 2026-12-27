@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Announcement } from './announcement'
+import type { SharedWords } from './language'
 import { MoodSlider } from './mood-slider'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
@@ -16,9 +17,16 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
-export interface FeedbackWords {
-  close: string
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    feedbackScreen: FeedbackWords
+  }
+}
+
+export interface FeedbackWords extends Pick<SharedWords, 'close' | 'done'> {
   title: string
   line: string
   mood: string
@@ -29,7 +37,7 @@ export interface FeedbackWords {
   askSoSo: string
   askHappy: string
   messageExample: string
-  send: string
+  sendToTeam: string
   reviewInStore: string
   answerMissing: string
   // Takes how many letters fit in.
@@ -37,7 +45,6 @@ export interface FeedbackWords {
   failed: string
   sentTitle: string
   sentLine: string
-  done: string
 }
 
 // Open this screen when people ask for it, in settings or help. To ask for a
@@ -62,8 +69,7 @@ interface FeedbackScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const englishWords: FeedbackWords = {
-  close: 'Close',
+const englishWords = {
   title: 'How is it going?',
   line: 'Your answer goes straight to the people who make this app.',
   mood: 'How it is going',
@@ -72,16 +78,15 @@ const englishWords: FeedbackWords = {
   askSoSo: 'What would make it better?',
   askHappy: 'What do you like most?',
   messageExample: 'A few words are enough',
-  send: 'Send to the team',
+  sendToTeam: 'Send to the team',
   reviewInStore: 'Write a review in the store',
   answerMissing: 'Move the face or write a few words',
-  messageTooLong: function writeTooLong(maxLength) {
+  messageTooLong: function writeTooLong(maxLength: number) {
     return `Make it shorter, up to ${maxLength} letters`
   },
   failed: 'It wasn’t sent. Check your connection and try again.',
   sentTitle: 'Thank you, we got it',
   sentLine: 'Someone on our team reads every message.',
-  done: 'Done',
 }
 
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
@@ -97,7 +102,7 @@ export function FeedbackScreen({
   words: ownWords,
   style,
 }: FeedbackScreenProps) {
-  const words = { ...englishWords, ...ownWords }
+  const words = useWords('feedbackScreen', englishWords, ownWords)
   const looks = useLooks(describeLooks)
 
   const [mood, setMood] = useState<number | null>(null)
@@ -199,7 +204,7 @@ export function FeedbackScreen({
 
           <ScreenButton
             isWaiting={isSending}
-            label={words.send}
+            label={words.sendToTeam}
             onPress={sendFeedback}
           />
         </>

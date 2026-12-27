@@ -43,8 +43,27 @@ import {
   useVibration,
 } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type TearTicketLayout = 'horizontal' | 'vertical'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    tearTicket: TearTicketWords
+  }
+}
+
+interface TearTicketWords {
+  used: string
+  tearOffStub: string
+}
+
+const englishWords = {
+  used: 'Used',
+  // Only heard, with a screen reader.
+  tearOffStub: 'Tear off the stub',
+}
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // element, where it keeps the page from scrolling away with the stub.
@@ -100,12 +119,16 @@ export function TearTicket({
   defaultTorn = false,
   onTornChange,
   layout = 'horizontal',
-  stampLabel = 'Used',
-  tearLabel = 'Tear off the stub',
+  stampLabel,
+  tearLabel,
   disabled = false,
   style,
 }: TearTicketProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('tearTicket', englishWords, {
+    used: stampLabel,
+    tearOffStub: tearLabel,
+  })
   const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const timeScale = useTimeScale()
@@ -318,7 +341,7 @@ export function TearTicket({
         >
           {isTorn && isMeasured && (
             <TicketStamp
-              label={stampLabel}
+              label={words.used}
               room={readStampRoom(stubPlace)}
               stamp={motion.stamp}
             />
@@ -346,8 +369,10 @@ export function TearTicket({
 
         {isStubReachable && (
           <View
-            accessibilityActions={[{ name: 'activate', label: tearLabel }]}
-            accessibilityLabel={tearLabel}
+            accessibilityActions={[
+              { name: 'activate', label: words.tearOffStub },
+            ]}
+            accessibilityLabel={words.tearOffStub}
             accessibilityRole="button"
             accessibilityState={{ disabled }}
             accessible={true}

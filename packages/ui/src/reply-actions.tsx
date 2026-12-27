@@ -12,14 +12,37 @@ import { CheckMark } from './check-mark'
 import { copyText } from './copy-text'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import type { SharedWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { ActionButton } from './reply-actions-button'
 import { Reasons } from './reply-actions-reasons'
 import { type ReplyVote, Thumb } from './reply-actions-thumb'
 import { useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { ReplyVote } from './reply-actions-thumb'
+
+interface ReplyActionsWords
+  extends Pick<SharedWords, 'copy' | 'copied' | 'tryAgain' | 'close'> {
+  whatWasWrong: string
+  thanks: string
+  notCorrect: string
+  notWhatIAsked: string
+  tooLong: string
+  somethingElse: string
+  aboutThisAnswer: string
+  share: string
+  goodAnswer: string
+  badAnswer: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    replyActions: ReplyActionsWords
+  }
+}
 
 type ReasonStep = 'closed' | 'asking' | 'answered'
 
@@ -66,21 +89,39 @@ export function ReplyActions({
   vote,
   defaultVote = null,
   onVoteChange,
-  reasons = DEFAULT_REASONS,
+  reasons,
   onReasonPress,
-  label = 'About this answer',
-  copyLabel = 'Copy',
-  copiedLabel = 'Copied',
-  retryLabel = 'Try again',
-  shareLabel = 'Share',
-  goodLabel = 'Good answer',
-  badLabel = 'Bad answer',
-  reasonsLabel = 'What was wrong with it?',
-  thanksLabel = 'Thank you. That helps.',
-  closeLabel = 'Close',
+  label,
+  copyLabel,
+  copiedLabel,
+  retryLabel,
+  shareLabel,
+  goodLabel,
+  badLabel,
+  reasonsLabel,
+  thanksLabel,
+  closeLabel,
   style,
   entrance,
 }: ReplyActionsProps) {
+  const words = useWords('replyActions', englishWords, {
+    aboutThisAnswer: label,
+    copy: copyLabel,
+    copied: copiedLabel,
+    tryAgain: retryLabel,
+    share: shareLabel,
+    goodAnswer: goodLabel,
+    badAnswer: badLabel,
+    whatWasWrong: reasonsLabel,
+    thanks: thanksLabel,
+    close: closeLabel,
+  })
+  const offeredReasons = reasons ?? [
+    words.notCorrect,
+    words.notWhatIAsked,
+    words.tooLong,
+    words.somethingElse,
+  ]
   const [ownVote, setOwnVote] = useState(defaultVote)
   const [reasonStep, setReasonStep] = useState<ReasonStep>('closed')
   const [isAnswered, setIsAnswered] = useState(false)
@@ -114,7 +155,7 @@ export function ReplyActions({
     setOwnVote(nextVote)
     onVoteChange?.(nextVote)
 
-    if (nextVote == 'bad' && reasons.length > 0) {
+    if (nextVote == 'bad' && offeredReasons.length > 0) {
       setIsAnswered(false)
       setReasonStep('asking')
       return
@@ -173,13 +214,13 @@ export function ReplyActions({
 
       <Entrance preset={entrance}>
         <Animated.View
-          aria-label={label}
+          aria-label={words.aboutThisAnswer}
           role="group"
           style={[looks.row, { opacity: ink }]}
         >
           <CopyAction
-            copiedLabel={copiedLabel}
-            label={copyLabel}
+            copiedLabel={words.copied}
+            label={words.copy}
             onCopy={onCopy}
             text={text}
           />
@@ -187,7 +228,7 @@ export function ReplyActions({
           {onVoteChange != null && (
             <ActionButton
               chosen={shownVote == 'good'}
-              label={goodLabel}
+              label={words.goodAnswer}
               move="rock"
               onPress={handleGoodPress}
             >
@@ -198,7 +239,7 @@ export function ReplyActions({
           {onVoteChange != null && (
             <ActionButton
               chosen={shownVote == 'bad'}
-              label={badLabel}
+              label={words.badAnswer}
               move="rock"
               onPress={handleBadPress}
             >
@@ -207,13 +248,13 @@ export function ReplyActions({
           )}
 
           {onRetry != null && (
-            <ActionButton label={retryLabel} move="turn" onPress={onRetry}>
+            <ActionButton label={words.tryAgain} move="turn" onPress={onRetry}>
               <Icon color="mutedForeground" name="refresh" width={ICON_SIDE} />
             </ActionButton>
           )}
 
           {onShare != null && (
-            <ActionButton label={shareLabel} onPress={onShare}>
+            <ActionButton label={words.share} onPress={onShare}>
               <Icon color="mutedForeground" name="share" width={ICON_SIDE} />
             </ActionButton>
           )}
@@ -221,14 +262,14 @@ export function ReplyActions({
       </Entrance>
 
       <Reasons
-        closeLabel={closeLabel}
+        closeLabel={words.close}
         isAnswered={isAnswered}
         isOpen={isAskingWhy}
         onClose={closeReasons}
         onReasonPress={handleReasonPress}
-        reasons={reasons}
-        thanksLabel={thanksLabel}
-        title={reasonsLabel}
+        reasons={offeredReasons}
+        thanksLabel={words.thanks}
+        title={words.whatWasWrong}
       />
     </View>
   )
@@ -341,12 +382,19 @@ function pickNextVote(
   return pressedVote
 }
 
-const DEFAULT_REASONS = [
-  'Not correct',
-  'Not what I asked',
-  'Too long',
-  'Something else',
-]
+const englishWords = {
+  whatWasWrong: 'What was wrong with it?',
+  thanks: 'Thank you. That helps.',
+  notCorrect: 'Not correct',
+  notWhatIAsked: 'Not what I asked',
+  tooLong: 'Too long',
+  somethingElse: 'Something else',
+  // Only heard, with a screen reader.
+  aboutThisAnswer: 'About this answer',
+  share: 'Share',
+  goodAnswer: 'Good answer',
+  badAnswer: 'Bad answer',
+}
 
 const ICON_SIDE = 18
 const QUIET_INK = 0.45

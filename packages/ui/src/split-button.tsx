@@ -18,8 +18,25 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { SplitButtonAction } from './split-button-menu'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    splitButton: SplitButtonWords
+  }
+}
+
+interface SplitButtonWords {
+  moreOptions: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  moreOptions: 'More options',
+}
 
 export type SplitButtonVariant =
   'primary' | 'secondary' | 'outline' | 'destructive'
@@ -53,7 +70,7 @@ export function SplitButton({
   label,
   onPress,
   actions,
-  menuLabel = 'More options',
+  menuLabel,
   open,
   defaultOpen = false,
   onOpenChange,
@@ -65,6 +82,9 @@ export function SplitButton({
 }: SplitButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const words = useWords('splitButton', englishWords, {
+    moreOptions: menuLabel,
+  })
   const isMotionReduced = useReducedMotion()
   const buttonRef = useRef<ViewInstance>(null)
   const arrowRef = useRef<ViewInstance>(null)
@@ -172,7 +192,7 @@ export function SplitButton({
           <View style={[looks.seam, { backgroundColor: paints.seam }]} />
 
           <Pressable
-            accessibilityLabel={menuLabel}
+            accessibilityLabel={words.moreOptions}
             accessibilityRole="button"
             accessibilityState={{ disabled, expanded: isOpen }}
             aria-expanded={isOpen}
@@ -195,7 +215,7 @@ export function SplitButton({
         arrowRef={arrowRef}
         buttonRef={buttonRef}
         isOpen={isOpen}
-        label={menuLabel}
+        label={words.moreOptions}
         onClose={closeMenu}
       />
     </Entrance>

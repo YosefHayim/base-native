@@ -27,6 +27,7 @@ import {
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useWheel } from './image-cropper-wheel'
+import type { SharedWords } from './language'
 import { pickSweepScroll, sweepPhotos, toggleDay } from './photo-grid-choice'
 import { PhotoLayer } from './photo-grid-layer'
 import {
@@ -45,6 +46,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so one finger still scrolls and two fingers belong to the grid.
@@ -55,6 +57,40 @@ declare module 'react-native' {
 }
 
 export type { PhotoGridPhoto }
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    photoGrid: PhotoGridWords
+  }
+}
+
+interface PhotoGridWords extends Pick<SharedWords, 'done'> {
+  choose: string
+  chosenCount: (count: number) => string
+  noPhotos: string
+  chooseDay: (day: string) => string
+  largerPhotos: string
+  smallerPhotos: string
+}
+
+const englishWords = {
+  choose: 'Choose',
+  chosenCount: function writeChosenCount(count: number) {
+    if (count == 0) {
+      return 'Choose photos'
+    }
+
+    return `${count} chosen`
+  },
+  noPhotos: 'No photos yet',
+  // Only heard, with a screen reader.
+  chooseDay: function writeChooseDay(day: string) {
+    return `Choose all of ${day}`
+  },
+  largerPhotos: 'Larger photos',
+  smallerPhotos: 'Smaller photos',
+}
 
 interface PhotoGridProps<Photo extends PhotoGridPhoto> {
   photos: readonly Photo[]
@@ -115,17 +151,34 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
   columnChoices = USUAL_COLUMNS,
   height,
   tools = true,
-  chooseLabel = 'Choose',
-  doneLabel = 'Done',
-  chooseDayLabel = 'Choose all of',
-  largerLabel = 'Larger photos',
-  smallerLabel = 'Smaller photos',
-  emptyLabel = 'No photos yet',
-  formatCount = writeCount,
+  chooseLabel,
+  doneLabel,
+  chooseDayLabel,
+  largerLabel,
+  smallerLabel,
+  emptyLabel,
+  formatCount,
   style,
   entrance,
 }: PhotoGridProps<Photo>) {
   const looks = useLooks(describeLooks)
+  let ownChooseDay: ((day: string) => string) | undefined
+
+  if (chooseDayLabel != null) {
+    ownChooseDay = function writeOwnChooseDay(day: string) {
+      return `${chooseDayLabel} ${day}`
+    }
+  }
+
+  const words = useWords('photoGrid', englishWords, {
+    choose: chooseLabel,
+    done: doneLabel,
+    chooseDay: ownChooseDay,
+    largerPhotos: largerLabel,
+    smallerPhotos: smallerLabel,
+    noPhotos: emptyLabel,
+    chosenCount: formatCount,
+  })
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
 
@@ -613,7 +666,7 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
 
   function pickToolbarWords() {
     if (isSelecting) {
-      return formatCount(chosenList.length)
+      return words.chosenCount(chosenList.length)
     }
 
     return dayWords
@@ -629,7 +682,7 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
 
     return (
       <PhotoLayer
-        chooseDayLabel={chooseDayLabel}
+        chooseDay={words.chooseDay}
         chosenIds={chosenIds}
         focusedIndex={focusedIndex}
         isMovedByKeys={isMovedByKeys}
@@ -675,13 +728,13 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
           canGoFurther={
             pickNextColumns(shownColumns, columnChoices, 'further') != null
           }
-          chooseLabel={chooseLabel}
-          doneLabel={doneLabel}
+          chooseLabel={words.choose}
+          doneLabel={words.done}
           isSelecting={isSelecting}
-          largerLabel={largerLabel}
+          largerLabel={words.largerPhotos}
           onSelectingPress={toggleSelecting}
           onStep={stepColumns}
-          smallerLabel={smallerLabel}
+          smallerLabel={words.smallerPhotos}
           words={pickToolbarWords()}
         />
       )}
@@ -730,7 +783,9 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
           </Animated.View>
         </ScrollView>
 
-        {photos.length == 0 && <Text style={looks.empty}>{emptyLabel}</Text>}
+        {photos.length == 0 && (
+          <Text style={looks.empty}>{words.noPhotos}</Text>
+        )}
       </View>
     </Entrance>
   )
@@ -740,14 +795,6 @@ export function PhotoGrid<Photo extends PhotoGridPhoto>({
 
     return `${fromLeft}px ${focus.y}px`
   }
-}
-
-function writeCount(count: number) {
-  if (count == 0) {
-    return 'Choose photos'
-  }
-
-  return `${count} chosen`
 }
 
 // How far apart two fingers are, 0 for one.

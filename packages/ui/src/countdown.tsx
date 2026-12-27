@@ -5,11 +5,32 @@ import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    countdown: CountdownWords
+  }
+}
 
 export type CountdownUnit = 'days' | 'hours' | 'minutes' | 'seconds'
 export type CountdownVariant = 'boxes' | 'line'
 export type CountdownSize = 'sm' | 'md' | 'lg'
 export type CountdownLabels = Record<CountdownUnit, string>
+
+interface CountdownWords extends CountdownLabels {
+  shortDays: string
+  shortHours: string
+  shortMinutes: string
+  shortSeconds: string
+  countDays: (count: number) => string
+  countHours: (count: number) => string
+  countMinutes: (count: number) => string
+  timeLeft: (counts: string) => string
+  lastMinute: string
+  timeIsUp: string
+}
 
 export interface CountdownPart {
   unit: CountdownUnit
@@ -44,7 +65,7 @@ export function Countdown({
   units = UNITS_FROM_LARGEST,
   labels,
   onEnd,
-  describeTimeLeft = describeInEnglish,
+  describeTimeLeft,
   numberEffect,
   style,
   entrance,
@@ -53,7 +74,8 @@ export function Countdown({
   const millisecondsLeft = useMillisecondsLeft(Number(endsAt), onEnd)
   const isWaitingForClock = millisecondsLeft == null
   const parts = splitTimeLeft(millisecondsLeft ?? 0, units)
-  const shownLabels = { ...pickEnglishLabels(variant), ...labels }
+  const words = useWords('countdown', englishWords)
+  const shownLabels = { ...pickLabels(variant, words), ...labels }
 
   // The first real time replaces the empty figures without a movement.
   function pickNumberEffect() {
@@ -87,7 +109,11 @@ export function Countdown({
       return undefined
     }
 
-    return describeTimeLeft(parts)
+    if (describeTimeLeft != null) {
+      return describeTimeLeft(parts)
+    }
+
+    return sayTimeLeft(parts, words)
   }
 
   // The spoken words are a label, not live text, so a screen reader reads the
@@ -357,27 +383,62 @@ const MILLISECONDS_IN_UNIT: Record<CountdownUnit, number> = {
   seconds: SECOND,
 }
 
-const boxLabels: CountdownLabels = {
+export const englishWords = {
+  // Under the figures.
   days: 'Days',
   hours: 'Hours',
   minutes: 'Minutes',
   seconds: 'Seconds',
+  // Right behind the figures, such as 02h 15m.
+  shortDays: 'd',
+  shortHours: 'h',
+  shortMinutes: 'm',
+  shortSeconds: 's',
+  // Only heard, with a screen reader.
+  countDays(count: number) {
+    if (count == 1) {
+      return '1 day'
+    }
+
+    return `${count} days`
+  },
+  countHours(count: number) {
+    if (count == 1) {
+      return '1 hour'
+    }
+
+    return `${count} hours`
+  },
+  countMinutes(count: number) {
+    if (count == 1) {
+      return '1 minute'
+    }
+
+    return `${count} minutes`
+  },
+  // The counts from above, such as "1 day, 4 hours".
+  timeLeft(counts: string) {
+    return `${counts} left`
+  },
+  lastMinute: 'Less than a minute left',
+  timeIsUp: 'Time is up',
 }
 
-const lineLabels: CountdownLabels = {
-  days: 'd',
-  hours: 'h',
-  minutes: 'm',
-  seconds: 's',
-}
-
-function pickEnglishLabels(variant: CountdownVariant): CountdownLabels {
+function pickLabels(
+  variant: CountdownVariant,
+  words: CountdownWords,
+): CountdownLabels {
   switch (variant) {
     case 'boxes':
-      return boxLabels
+      return words
 
     case 'line':
-      return lineLabels
+      return {
+        days: words.shortDays,
+        hours: words.shortHours,
+        minutes: words.shortMinutes,
+        seconds: words.shortSeconds,
+      }
   }
 }
 
@@ -434,41 +495,39 @@ function writeFigure(amount: number, isWaitingForClock: boolean): string {
 }
 
 // Leaves the seconds out: they are gone before the sentence is spoken.
-export function describeInEnglish(parts: readonly CountdownPart[]): string {
+export function sayTimeLeft(
+  parts: readonly CountdownPart[],
+  words: CountdownWords,
+): string {
   const isOver = parts.every(function isEmpty(part) {
     return part.amount == 0
   })
 
   if (isOver) {
-    return 'Time is up'
+    return words.timeIsUp
   }
 
-  const spokenParts = parts.filter(function isWorthSaying(part) {
-    return part.unit != 'seconds' && part.amount > 0
-  })
+  const spokenCounts: string[] = []
 
-  if (spokenParts.length == 0) {
-    return 'Less than a minute left'
+  for (const { unit, amount } of parts) {
+    if (unit == 'days' && amount > 0) {
+      spokenCounts.push(words.countDays(amount))
+    }
+
+    if (unit == 'hours' && amount > 0) {
+      spokenCounts.push(words.countHours(amount))
+    }
+
+    if (unit == 'minutes' && amount > 0) {
+      spokenCounts.push(words.countMinutes(amount))
+    }
   }
 
-  const spokenAmounts = spokenParts.map(writeSpokenAmount)
-
-  return `${spokenAmounts.join(', ')} left`
-}
-
-function writeSpokenAmount({ unit, amount }: CountdownPart): string {
-  if (amount == 1) {
-    return `1 ${spokenSingleUnit[unit]}`
+  if (spokenCounts.length == 0) {
+    return words.lastMinute
   }
 
-  return `${amount} ${unit}`
-}
-
-const spokenSingleUnit: CountdownLabels = {
-  days: 'day',
-  hours: 'hour',
-  minutes: 'minute',
-  seconds: 'second',
+  return words.timeLeft(spokenCounts.join(', '))
 }
 
 prepareLooks(describeLooks)

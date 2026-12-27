@@ -18,11 +18,13 @@ import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import {
   describeLengthRule,
   isEveryRuleMet,
-  type NewPasswordFieldWords,
-  newPasswordFieldWords,
   ScreenNewPasswordField,
 } from './screen-new-password-field'
-import { OtherWays, type OtherWaysWords } from './screen-other-ways'
+import { OtherWays } from './screen-other-ways'
+import {
+  englishSignUpScreenWords,
+  type SignUpWords,
+} from './sign-up-screen-words'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
@@ -31,30 +33,9 @@ import {
   type ScreenProblem,
   useScreenSend,
 } from './use-screen-send'
+import { useWords } from './use-words'
 
-export interface SignUpWords extends NewPasswordFieldWords, OtherWaysWords {
-  back: string
-  title: string
-  haveAccount: string
-  signIn: string
-  name: string
-  email: string
-  emailExample: string
-  // Stands before the repaired address: "Did you mean noa@gmail.com".
-  didYouMean: string
-  lengthRule: string
-  create: string
-  // Stands before the two links.
-  agree: string
-  terms: string
-  privacy: string
-  nameMissing: string
-  emailMissing: string
-  emailIncomplete: string
-  passwordMissing: string
-  passwordWeak: string
-  failed: string
-}
+export type { SignUpWords } from './sign-up-screen-words'
 
 interface NewAccount {
   name: string
@@ -78,34 +59,6 @@ interface SignUpScreenProps {
   onGoogle?: (() => void) | undefined
 }
 
-const DEFAULT_WORDS: SignUpWords = {
-  ...newPasswordFieldWords,
-  back: 'Back',
-  title: 'Create your account',
-  haveAccount: 'Already have one?',
-  signIn: 'Sign in',
-  name: 'Name',
-  email: 'Email',
-  emailExample: 'you@example.com',
-  didYouMean: 'Did you mean',
-  lengthRule: 'At least 8 characters',
-  create: 'Create account',
-  agree: 'By joining you agree to our',
-  terms: 'Terms',
-  privacy: 'Privacy policy',
-  or: 'or',
-  apple: 'Continue with Apple',
-  google: 'Continue with Google',
-  passkey: 'Use a passkey',
-  nameMissing: 'Type your name',
-  emailMissing: 'Type your email',
-  emailIncomplete: 'Check your email, it looks unfinished',
-  passwordMissing: 'Choose a password',
-  passwordWeak: 'This password needs a little more',
-  failed:
-    "We couldn't create your account. Check your connection and try again.",
-}
-
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function SignUpScreen({
@@ -121,7 +74,7 @@ export function SignUpScreen({
   onApple,
   onGoogle,
 }: SignUpScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('signUpScreen', englishSignUpScreenWords, ownWords)
   const looks = useLooks(describeLooks)
   const nameField = useRef<TextInputInstance>(null)
   const emailField = useRef<TextInputInstance>(null)
@@ -328,11 +281,12 @@ export function SignUpScreen({
         </View>
 
         <ScreenNewPasswordField
+          label={words.password}
           password={password}
           problem={passwordProblem}
           ref={passwordField}
           rules={passwordRules}
-          words={words}
+          words={ownWords}
           onChangePassword={typePassword}
           onSubmit={createAccount}
         />
@@ -367,7 +321,7 @@ export function SignUpScreen({
       <View style={{ paddingBottom: insets.bottom }}>
         <OtherWays
           disabled={isSending}
-          words={words}
+          words={ownWords}
           onApple={onApple}
           onGoogle={onGoogle}
         />

@@ -53,7 +53,7 @@ import {
 import { SmallPages } from './document-viewer-small-pages'
 import {
   type DocumentViewerLabels,
-  englishViewerLabels,
+  englishDocumentViewerWords,
 } from './document-viewer-words'
 import { useWheel, type WheelTurn } from './image-cropper-wheel'
 import { canUseNativeDriver } from './native-driver'
@@ -63,6 +63,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { DrawnPage, RenderPage } from './document-viewer-page'
 export type { DocumentHit, DocumentPage } from './document-viewer-rules'
@@ -143,7 +144,11 @@ export function DocumentViewer({
   const isMotionReduced = useReducedMotion()
   // Pages stretched too far also glide back with less motion, so never 0.
   const settleScale = useFadeScale()
-  const labels = { ...englishViewerLabels, ...givenLabels }
+  const labels = useWords(
+    'documentViewer',
+    englishDocumentViewerWords,
+    givenLabels,
+  )
 
   const deskRef = useRef<ComponentRef<typeof View>>(null)
   const downRef = useRef<ScrollViewInstance | null>(null)
@@ -804,7 +809,11 @@ export function DocumentViewer({
 
           {status == 'loading' && (
             <View style={looks.note}>
-              <Spinner entrance="none" label={labels.loading} size="md" />
+              <Spinner
+                entrance="none"
+                label={labels.openingDocument}
+                size="md"
+              />
             </View>
           )}
 
@@ -814,7 +823,7 @@ export function DocumentViewer({
               {onRetry != null && (
                 <Button
                   entrance="none"
-                  label={labels.retry}
+                  label={labels.tryAgain}
                   onPress={onRetry}
                   size="sm"
                   variant="outline"

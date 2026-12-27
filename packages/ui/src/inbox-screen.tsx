@@ -29,7 +29,7 @@ import {
   InboxRow,
   InboxSearch,
 } from './inbox-screen-row'
-import { englishInboxWords, type InboxWords } from './inbox-screen-words'
+import { englishInboxScreenWords, type InboxWords } from './inbox-screen-words'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { SearchBar } from './search-bar'
@@ -39,6 +39,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
 export type { InboxConversation } from './inbox-conversations'
 export type { InboxWords } from './inbox-screen-words'
@@ -89,12 +90,7 @@ export function InboxScreen({
   style,
 }: InboxScreenProps) {
   const looks = useLooks(describeLooks)
-  const words = useMemo(
-    function mixWords() {
-      return { ...englishInboxWords, ...ownWords }
-    },
-    [ownWords],
-  )
+  const words = useWords('inboxScreen', englishInboxScreenWords, ownWords)
 
   const [search, setSearch] = useState(defaultSearch)
   const [isUnreadOnly, setIsUnreadOnly] = useState(false)
@@ -221,7 +217,7 @@ export function InboxScreen({
 
       {hasConversations && status != 'loading' && (
         <SearchBar
-          cancelLabel={words.cancelSearch}
+          cancelLabel={words.cancel}
           clearLabel={words.clearSearch}
           entrance="none"
           label={words.search}
@@ -266,7 +262,7 @@ export function InboxScreen({
       {status == 'loading' && (
         <View style={looks.list}>
           {header}
-          <LoadingRows label={words.loading} />
+          <LoadingRows label={words.loadingMessages} />
         </View>
       )}
 
@@ -533,7 +529,7 @@ function FailedNote({ words, onRetry }: FailedNoteProps) {
       {onRetry != null && (
         <ScreenButton
           isWaiting={isSending}
-          label={words.retry}
+          label={words.tryAgain}
           onPress={function retry() {
             send(onRetry)
           }}

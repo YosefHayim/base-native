@@ -140,7 +140,7 @@
     "nothingToDo": "Without tasks. Default Nothing needs you today.",
     "nothingElse": "After the last task. Default Nothing else needs you today.",
     "allDone": "Large, after the last task of a leading list. Default That's everything for today.",
-    "done": "The button of the next task. Default Done.",
+    "finishTask": "The button of the next task. Default Done.",
     "open": "Its second button, for a task with onPress. Default Open.",
     "late": "Before the line of a late task. Default Late.",
     "periods": "The spoken name of the choice of time spans. Default Time span.",
@@ -324,7 +324,7 @@
   ],
   "german": {
     "allDone": "Für heute ist alles erledigt",
-    "done": "Als erledigt markieren",
+    "finishTask": "Als erledigt markieren",
     "open": "Öffnen",
     "late": "Überfällig",
     "tryAgain": "Erneut versuchen"

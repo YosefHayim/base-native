@@ -37,6 +37,7 @@ import {
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { AgendaLabels } from './day-agenda-block'
 export type { AgendaEvent, AgendaVariant } from './day-agenda-places'
@@ -88,14 +89,22 @@ const FIRST_LINE_TOP = 10
 const LABEL_HEIGHT = 16
 const NO_EVENTS: readonly AgendaEvent[] = []
 
-const DEFAULT_LABELS: AgendaLabels = {
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    dayAgenda: AgendaLabels
+  }
+}
+
+const englishWords = {
   add: 'New event',
+  // Only heard, with a screen reader.
+  keyboardHint: 'The arrow keys move it. With Shift they change its length.',
   end: 'End',
   moveEarlier: 'Move earlier',
   moveLater: 'Move later',
   shorten: 'Make shorter',
   lengthen: 'Make longer',
-  keyboardHint: 'The arrow keys move it. With Shift they change its length.',
 }
 
 export function DayAgenda({
@@ -121,7 +130,7 @@ export function DayAgenda({
   const [lastStep, setLastStep] = useState({ id: '', count: 0 })
   const [news, setNews] = useState('')
 
-  const allLabels = { ...DEFAULT_LABELS, ...labels }
+  const allLabels = useWords('dayAgenda', englishWords, labels)
   const day = readDay(fromHour, toHour)
   const hours = listHours(day)
   const minuteHeight = HOUR_HEIGHTS[size] / 60

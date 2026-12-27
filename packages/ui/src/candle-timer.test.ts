@@ -10,6 +10,7 @@ import {
   readAgain,
   spreadLabels,
 } from './candle-timer-clock'
+import { englishCandleTimerWords } from './candle-timer-words'
 
 const breadMarks = [
   { secondsLeft: 1200, label: 'Take off the lid' },
@@ -78,9 +79,11 @@ function writesTime() {
 }
 
 function speaksMinutes() {
-  expect(describeMinutesLeft(1080)).toBe('18 minutes left')
-  expect(describeMinutesLeft(61)).toBe('1 minute left')
-  expect(describeMinutesLeft(59)).toBe('Less than a minute left')
+  const words = englishCandleTimerWords
+
+  expect(describeMinutesLeft(1080, words)).toBe('18 minutes left')
+  expect(describeMinutesLeft(61, words)).toBe('1 minute left')
+  expect(describeMinutesLeft(59, words)).toBe('Less than a minute left')
 }
 
 describe('candle timer', function testCandle() {

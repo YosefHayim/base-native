@@ -29,6 +29,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type {
   PromptSuggestion,
@@ -36,6 +37,18 @@ export type {
 } from './prompt-suggestions-button'
 
 export type PromptSuggestionsLayout = 'row' | 'wrap'
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  suggestionList: 'Suggestions',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    promptSuggestions: typeof englishWords
+  }
+}
 
 interface PromptSuggestionsProps {
   suggestions: readonly PromptSuggestion[]
@@ -63,11 +76,14 @@ export function PromptSuggestions({
   layout = 'row',
   inset = 0,
   title,
-  label = 'Suggestions',
+  label,
   disabled: isDisabled = false,
   style,
   entrance,
 }: PromptSuggestionsProps) {
+  const words = useWords('promptSuggestions', englishWords, {
+    suggestionList: label,
+  })
   const looks = useLooks(describeLooks)
   const [pickedId, setPickedId] = useState<string | null>(null)
 
@@ -117,7 +133,7 @@ export function PromptSuggestions({
     <Entrance preset={entrance} style={[looks.frame, style]}>
       {title != null && <Text style={looks.title}>{title}</Text>}
 
-      <View aria-label={label} role="list">
+      <View aria-label={words.suggestionList} role="list">
         {layout == 'wrap' && <View style={looks.wrap}>{buttons}</View>}
 
         {layout == 'row' && (

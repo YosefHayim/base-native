@@ -26,6 +26,25 @@ import {
   useVibration,
 } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    confirmSlider: ConfirmSliderWords
+  }
+}
+
+interface ConfirmSliderWords {
+  holdEnter: string
+  doubleTap: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  holdEnter: 'Press and hold Enter to confirm',
+  doubleTap: 'Double tap to confirm',
+}
 
 export type ConfirmSliderGesture = 'slide' | 'hold'
 export type ConfirmSliderVariant = 'primary' | 'destructive'
@@ -79,12 +98,13 @@ export function ConfirmSlider({
   gesture = 'slide',
   variant = 'primary',
   disabled = false,
-  hint = readDefaultHint(),
+  hint,
   style,
   entrance,
 }: ConfirmSliderProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const words = useWords('confirmSlider', englishWords)
   const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const timeScale = useTimeScale()
@@ -299,7 +319,7 @@ export function ConfirmSlider({
     <Entrance preset={entrance} style={[looks.outside, style]}>
       <View
         accessibilityActions={[{ name: 'activate', label }]}
-        accessibilityHint={hint}
+        accessibilityHint={hint ?? pickHint(words)}
         accessibilityLabel={shownLabel}
         accessibilityRole="button"
         accessibilityState={{ busy, disabled: isLocked }}
@@ -552,12 +572,12 @@ function pickColors(variant: ConfirmSliderVariant, theme: Theme) {
   }
 }
 
-function readDefaultHint(): string {
+function pickHint(words: ConfirmSliderWords): string {
   if (Platform.OS == 'web') {
-    return 'Press and hold Enter to confirm'
+    return words.holdEnter
   }
 
-  return 'Double tap to confirm'
+  return words.doubleTap
 }
 
 function keepTouch() {

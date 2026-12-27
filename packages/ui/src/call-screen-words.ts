@@ -1,4 +1,13 @@
-export interface CallWords {
+import type { SharedWords } from './language'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    callScreen: CallWords
+  }
+}
+
+export interface CallWords extends Pick<SharedWords, 'close'> {
   makeSmall: string
   // The spoken name of the small call.
   makeLarge: (name: string) => string
@@ -23,17 +32,12 @@ export interface CallWords {
   turnOffVideo: string
   theirVideoOff: (name: string) => string
   callAgain: string
-  close: string
 }
 
-export const englishCallWords: CallWords = {
-  makeSmall: 'Make the call small',
-  makeLarge: function writeMakeLarge(name) {
-    return `Back to the call with ${name}`
-  },
+export const englishCallScreenWords = {
   calling: 'Calling',
   ended: 'Call ended',
-  lasted: function writeLasted(time) {
+  lasted(time: string) {
     return `You talked for ${time}`
   },
   mute: 'Mute',
@@ -42,22 +46,26 @@ export const englishCallWords: CallWords = {
   video: 'Video',
   flip: 'Flip',
   end: 'End',
-  yourPicture: 'Your picture. Press to move it.',
-  moveToCorner: 'Move to the next corner',
   lost: 'Connecting again',
   lostLine: 'Stay here, it usually takes a few seconds.',
   weak: 'Your connection is weak',
-  theirsWeak: function writeTheirsWeak(name) {
+  theirsWeak(name: string) {
     return `${name}'s connection is weak`
   },
-  talkingWhileMuted: function writeTalkingWhileMuted(name) {
+  talkingWhileMuted(name: string) {
     return `${name} can't hear you`
   },
   unmute: 'Unmute',
   turnOffVideo: 'Turn off video',
-  theirVideoOff: function writeTheirVideoOff(name) {
+  theirVideoOff(name: string) {
     return `${name}'s video is off`
   },
   callAgain: 'Call again',
-  close: 'Close',
+  // Only heard, with a screen reader.
+  makeSmall: 'Make the call small',
+  makeLarge(name: string) {
+    return `Back to the call with ${name}`
+  },
+  yourPicture: 'Your picture. Press to move it.',
+  moveToCorner: 'Move to the next corner',
 }

@@ -40,6 +40,32 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    notificationStack: NotificationStackWords
+  }
+}
+
+interface NotificationStackWords {
+  showLess: string
+  clearAll: string
+  remove: string
+  countNotifications: (count: number) => string
+}
+
+const englishWords = {
+  showLess: 'Show less',
+  clearAll: 'Clear all',
+  // Only heard, with a screen reader.
+  remove: 'Remove',
+  // How many are in the closed pile, which holds two or more.
+  countNotifications(count: number) {
+    return `${count} notifications`
+  },
+}
 
 export interface StackedNotification {
   // Its own name in the list, such as the id from your server.
@@ -91,14 +117,19 @@ export function NotificationStack({
   onOpenChange,
   onPress,
   onRemove,
-  countLabel = 'notifications',
-  showLessLabel = 'Show less',
-  clearLabel = 'Clear all',
-  removeLabel = 'Remove',
+  countLabel,
+  showLessLabel,
+  clearLabel,
+  removeLabel,
   style,
   entrance,
 }: NotificationStackProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('notificationStack', englishWords, {
+    showLess: showLessLabel,
+    clearAll: clearLabel,
+    remove: removeLabel,
+  })
   const { fontScale } = useWindowDimensions()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -119,6 +150,11 @@ export function NotificationStack({
   const listedNames = notifications.map(readName)
   const listKey = listedNames.join(' ')
   const [knownList, setKnownList] = useState(listKey)
+  let spokenCount = words.countNotifications(count)
+
+  if (countLabel != null) {
+    spokenCount = `${count} ${countLabel}`
+  }
 
   const [shownHeight] = useState(function createShownHeight() {
     return new Animated.Value(height)
@@ -219,17 +255,17 @@ export function NotificationStack({
               {label}
             </Text>
 
-            <HeaderButton label={showLessLabel} onPress={pileUp} />
+            <HeaderButton label={words.showLess} onPress={pileUp} />
 
             {onRemove != null && (
-              <HeaderButton label={clearLabel} onPress={clearAll} />
+              <HeaderButton label={words.clearAll} onPress={clearAll} />
             )}
           </Entrance>
         )}
 
         {notifications.map(function showCard(notification, index) {
-          const words = `${notification.title}, ${notification.description}`
-          let spokenName = words
+          const notificationWords = `${notification.title}, ${notification.description}`
+          let spokenName = notificationWords
           let ref: Ref<ComponentRef<typeof Pressable>> = null
 
           if (index == 0) {
@@ -237,7 +273,7 @@ export function NotificationStack({
           }
 
           if (isPile && isOpen == false) {
-            spokenName = `${label}, ${count} ${countLabel}. ${words}`
+            spokenName = `${label}, ${spokenCount}. ${notificationWords}`
           }
 
           function removeOne() {
@@ -276,7 +312,7 @@ export function NotificationStack({
             <StackCard
               arrives={hasChanged}
               cardHeight={cardHeight}
-              removeLabel={removeLabel}
+              removeLabel={words.remove}
               index={index}
               isOpen={isOpen}
               isPile={isPile}

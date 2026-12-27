@@ -21,6 +21,25 @@ import {
 import type { ThemeSpread } from './theme-spreads'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { type ThemeMode, useThemeSpread } from './use-theme-spread'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    themeToggle: ThemeToggleWords
+  }
+}
+
+interface ThemeToggleWords {
+  lightThemeIsOn: string
+  darkThemeIsOn: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  lightThemeIsOn: 'Light theme is on',
+  darkThemeIsOn: 'Dark theme is on',
+}
 
 export { THEME_SPREADS, type ThemeSpread } from './theme-spreads'
 export type { ThemeMode } from './use-theme-spread'
@@ -46,14 +65,21 @@ export function ThemeToggle({
   onColorModeChange,
   spread,
   duration,
-  lightLabel = 'Light theme is on',
-  darkLabel = 'Dark theme is on',
+  lightLabel,
+  darkLabel,
   style,
 }: ThemeToggleProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const stateLabelId = useId()
-  const stateLabels = { light: lightLabel, dark: darkLabel }
+  const words = useWords('themeToggle', englishWords, {
+    lightThemeIsOn: lightLabel,
+    darkThemeIsOn: darkLabel,
+  })
+  const stateLabels = {
+    light: words.lightThemeIsOn,
+    dark: words.darkThemeIsOn,
+  }
 
   const { buttonRef, changeTheme, layer } = useThemeSpread({
     colorMode,

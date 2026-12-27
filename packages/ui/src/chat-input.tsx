@@ -29,13 +29,41 @@ import {
 } from './attachment'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
+import type { SharedWords } from './language'
 import { ArrowUpMark, CloseMark, PlusMark } from './marks'
 import { Spinner } from './spinner'
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export type ChatFileStatus = 'uploading' | 'complete' | 'failed'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    chatInput: ChatInputWords
+  }
+}
+
+interface ChatInputWords extends Pick<SharedWords, 'send'> {
+  message: string
+  writeAMessage: string
+  attachFile: string
+  removeFile: (fileName: string) => string
+  stop: string
+}
+
+const englishWords = {
+  writeAMessage: 'Write a message',
+  // Only heard, with a screen reader.
+  message: 'Message',
+  attachFile: 'Attach a file',
+  removeFile(fileName: string) {
+    return `Remove ${fileName}`
+  },
+  stop: 'Stop',
+}
 
 export interface ChatFile {
   id: string
@@ -88,15 +116,31 @@ export function ChatInput({
   actions,
   maxLines = 6,
   disabled = false,
-  label = 'Message',
-  placeholder = 'Write a message',
-  attachLabel = 'Attach a file',
-  removeLabel = 'Remove',
-  sendLabel = 'Send',
-  stopLabel = 'Stop',
+  label,
+  placeholder,
+  attachLabel,
+  removeLabel,
+  sendLabel,
+  stopLabel,
   style,
   entrance,
 }: ChatInputProps) {
+  const words = useWords('chatInput', englishWords, {
+    message: label,
+    writeAMessage: placeholder,
+    attachFile: attachLabel,
+    send: sendLabel,
+    stop: stopLabel,
+  })
+
+  function writeRemoveLabel(fileName: string) {
+    if (removeLabel != null) {
+      return `${removeLabel} ${fileName}`
+    }
+
+    return words.removeFile(fileName)
+  }
+
   const [storedText, setStoredText] = useState(defaultValue)
   const [isFocused, setIsFocused] = useState(false)
   const fieldRef = useRef<TextInputInstance | null>(null)
@@ -182,7 +226,7 @@ export function ChatInput({
                     file={file}
                     key={file.id}
                     onRemove={handleRemove}
-                    removeLabel={removeLabel}
+                    removeLabel={writeRemoveLabel(file.name)}
                   />
                 )
               })}
@@ -194,7 +238,7 @@ export function ChatInput({
           {onAttach != null && (
             <AttachButton
               disabled={disabled}
-              label={attachLabel}
+              label={words.attachFile}
               onPress={onAttach}
             />
           )}
@@ -204,13 +248,13 @@ export function ChatInput({
           <GrowingField
             disabled={disabled}
             fieldRef={fieldRef}
-            label={label}
+            label={words.message}
             maxLines={maxLines}
             onBlur={handleBlur}
             onChangeText={changeText}
             onFocus={handleFocus}
             onKeyPress={handleKeyPress}
-            placeholder={placeholder}
+            placeholder={words.writeAMessage}
             text={text}
           />
 
@@ -219,8 +263,8 @@ export function ChatInput({
             canStop={busy && onStop != null && disabled == false}
             onSend={handleSendPress}
             onStop={onStop}
-            sendLabel={sendLabel}
-            stopLabel={stopLabel}
+            sendLabel={words.send}
+            stopLabel={words.stop}
           />
         </View>
       </View>
@@ -269,7 +313,7 @@ function AttachedFile({
 
       {canRemove && (
         <AttachmentAction
-          label={`${removeLabel} ${file.name}`}
+          label={removeLabel}
           onPress={handleRemovePress}
           style={looks.touchArea}
         >

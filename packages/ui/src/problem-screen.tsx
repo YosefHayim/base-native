@@ -22,6 +22,11 @@ import {
   isSameDay,
   pickSecondsUntilNextTry,
 } from './problem-screen-waits'
+import {
+  englishProblemScreenWords,
+  type ProblemScreenWords,
+  type ProblemWords,
+} from './problem-screen-words'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
@@ -29,30 +34,12 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useIsInBuiltPage } from './use-is-in-built-page'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
 export type ProblemKind =
   'offline' | 'update' | 'maintenance' | 'not-found' | 'broken'
 
-export interface ProblemWords {
-  title: string
-  line: string
-  // The main button.
-  main: string
-  goBack: string
-  report: string
-  // Stands over the button while the screen waits to try again by itself.
-  tryingIn: (secondsLeft: number) => string
-  // Gets the time as the phone writes it, such as 14:30.
-  backAt: (time: string) => string
-  minutesLeft: (minutes: number) => string
-  fixedTitle: string
-  fixedLine: string
-  done: string
-  reference: string
-  copyReference: string
-  copied: string
-  failed: string
-}
+export type { ProblemWords } from './problem-screen-words'
 
 interface ProblemScreenProps {
   kind: ProblemKind
@@ -76,73 +63,60 @@ interface ProblemScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const sharedWords = {
-  goBack: 'Go back',
-  report: 'Tell us what happened',
-  tryingIn: function writeTryingIn(secondsLeft: number) {
-    if (secondsLeft == 1) {
-      return 'Trying again in 1 second'
-    }
+// The app's list holds all five problems. One screen shows the words of one.
+function pickProblemWords(
+  kind: ProblemKind,
+  words: ProblemScreenWords,
+): ProblemWords {
+  switch (kind) {
+    case 'offline':
+      return {
+        ...words,
+        title: words.offlineTitle,
+        line: words.offlineLine,
+        main: words.tryAgain,
+        fixedTitle: words.offlineFixedTitle,
+        failed: words.offlineFailed,
+      }
 
-    return `Trying again in ${secondsLeft} seconds`
-  },
-  backAt: function writeBackAt(time: string) {
-    return `Back at ${time}`
-  },
-  minutesLeft: function writeMinutesLeft(minutes: number) {
-    if (minutes == 1) {
-      return 'about a minute from now'
-    }
+    case 'update':
+      return {
+        ...words,
+        title: words.updateTitle,
+        line: words.updateLine,
+        main: words.updateMain,
+        goBack: words.updateGoBack,
+        failed: words.updateFailed,
+      }
 
-    return `about ${minutes} minutes from now`
-  },
-  fixedTitle: "It's working again",
-  fixedLine: 'You can go on where you were.',
-  done: 'Continue',
-  reference: 'Reference',
-  copyReference: 'Copy the reference',
-  copied: 'Copied',
-}
+    case 'maintenance':
+      return {
+        ...words,
+        title: words.maintenanceTitle,
+        line: words.maintenanceLine,
+        main: words.maintenanceMain,
+        fixedTitle: words.maintenanceFixedTitle,
+        failed: words.maintenanceFailed,
+      }
 
-const englishWords: Record<ProblemKind, ProblemWords> = {
-  offline: {
-    ...sharedWords,
-    title: "You're offline",
-    line: 'Check your Wi-Fi or mobile data. Nothing you did here is lost.',
-    main: 'Try again',
-    fixedTitle: "You're back online",
-    failed: 'Still no connection',
-  },
-  update: {
-    ...sharedWords,
-    title: 'Time for an update',
-    line: 'This version is too old to work with the newest one. The update takes a minute.',
-    main: 'Update the app',
-    goBack: 'Not now',
-    failed: 'The store did not open',
-  },
-  maintenance: {
-    ...sharedWords,
-    title: "We're working on the app",
-    line: 'Everything you saved is safe.',
-    main: 'Check again',
-    fixedTitle: "We're back",
-    failed: 'Not ready yet',
-  },
-  'not-found': {
-    ...sharedWords,
-    title: "This isn't here anymore",
-    line: 'It was moved or deleted, or the link has a mistake in it.',
-    main: 'Go back',
-    failed: 'Still not there',
-  },
-  broken: {
-    ...sharedWords,
-    title: 'Something broke',
-    line: "It's on our side, not yours. Trying again often helps.",
-    main: 'Try again',
-    failed: 'Still not working',
-  },
+    case 'not-found':
+      return {
+        ...words,
+        title: words.notFoundTitle,
+        line: words.notFoundLine,
+        main: words.goBack,
+        failed: words.notFoundFailed,
+      }
+
+    case 'broken':
+      return {
+        ...words,
+        title: words.brokenTitle,
+        line: words.brokenLine,
+        main: words.tryAgain,
+        failed: words.brokenFailed,
+      }
+  }
 }
 
 const drawings: Record<ProblemKind, IllustrationSubject | 'tool' | 'plug'> = {
@@ -168,7 +142,8 @@ export function ProblemScreen({
   insets,
   style,
 }: ProblemScreenProps) {
-  const words = { ...englishWords[kind], ...ownWords }
+  const appWords = useWords('problemScreen', englishProblemScreenWords)
+  const words = { ...pickProblemWords(kind, appWords), ...ownWords }
   const looks = useLooks(describeLooks)
   // The good news belongs to one problem. The next kind starts again.
   const [fixedKind, setFixedKind] = useState<ProblemKind | null>(null)
@@ -211,7 +186,7 @@ export function ProblemScreen({
     return (
       <ScreenFrame
         footer={
-          onDone != null && <ScreenButton label={words.done} onPress={onDone} />
+          onDone != null && <ScreenButton label={words.goOn} onPress={onDone} />
         }
         insets={insets}
         line={words.fixedLine}

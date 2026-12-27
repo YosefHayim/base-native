@@ -31,7 +31,7 @@ export function MarkdownCode({ code, language }: MarkdownCodeProps) {
 
         <CopyButton
           {...copying}
-          copiedLabel={copiedLabel}
+          {...(copiedLabel != null && { copiedLabel })}
           entrance="none"
           label={copyLabel}
           size="sm"

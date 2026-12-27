@@ -18,7 +18,9 @@ const germanCoupon = {
 }
 
 const germanLabels = {
-  remove: copy.euroRemove,
+  removeCode: function writeGermanRemoval(code: string) {
+    return `${copy.euroRemove} ${code}`
+  },
   savings: function writeGermanSavings(amount: string) {
     return `${copy.euroSavings} ${amount}`
   },

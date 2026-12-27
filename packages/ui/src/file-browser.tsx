@@ -29,15 +29,17 @@ import {
   readPath,
 } from './file-browser-rules'
 import {
-  englishBrowserLabels,
+  englishFileBrowserWords,
   type FileBrowserLabels,
 } from './file-browser-words'
+import { readByteLabel } from './file-upload'
 import type { IconName } from './icon'
 import { SelectionBar } from './selection-bar'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { FileLayout } from './file-browser-entry'
 export type { BrowserEntry, FileOrder } from './file-browser-rules'
@@ -100,7 +102,9 @@ export function FileBrowser({
   style,
 }: FileBrowserProps) {
   const looks = useLooks(describeLooks)
-  const labels = { ...englishBrowserLabels, ...givenLabels }
+  const words = useWords('fileBrowser', englishFileBrowserWords, givenLabels)
+  const formatBytes = givenLabels?.formatBytes ?? readByteLabel
+  const labels = { ...words, formatBytes }
 
   const [ownFolderId, setOwnFolderId] = useState(defaultFolderId)
   const [ownLayout, setOwnLayout] = useState(defaultLayout)
@@ -315,7 +319,7 @@ export function FileBrowser({
               {onRetry != null && (
                 <Button
                   entrance="none"
-                  label={labels.retry}
+                  label={labels.tryAgain}
                   onPress={onRetry}
                   size="sm"
                   variant="outline"

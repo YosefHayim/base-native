@@ -24,6 +24,27 @@ import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    dictationButton: DictationWords
+  }
+}
+
+interface DictationWords {
+  dictate: string
+  stopDictating: string
+  listening: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  dictate: 'Dictate',
+  stopDictating: 'Stop dictating',
+  listening: 'Listening',
+}
 
 interface DictationButtonProps {
   // The text of the field, and how to change it.
@@ -51,15 +72,20 @@ export function DictationButton({
   level,
   listening,
   onListeningChange,
-  label = 'Dictate',
-  stopLabel = 'Stop dictating',
-  listeningLabel = 'Listening',
+  label,
+  stopLabel,
+  listeningLabel,
   hidesWhileTyping = false,
   disabled = false,
   style,
   entrance,
 }: DictationButtonProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('dictationButton', englishWords, {
+    dictate: label,
+    stopDictating: stopLabel,
+    listening: listeningLabel,
+  })
   const theme = useTheme()
   const timeScale = useTimeScale()
   const [ownListening, setOwnListening] = useState(false)
@@ -234,13 +260,13 @@ export function DictationButton({
     onChangeText(textBefore.current)
   }
 
-  let shownLabel = label
+  let shownLabel = words.dictate
   let spokenState = ''
   let ink = theme.mutedForeground
 
   if (isListening) {
-    shownLabel = stopLabel
-    spokenState = listeningLabel
+    shownLabel = words.stopDictating
+    spokenState = words.listening
     ink = theme.primaryForeground
   }
 

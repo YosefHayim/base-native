@@ -53,7 +53,7 @@ export function TableMessage({ view }: TableMessageProps) {
       {view == 'error' && onRetry != null && (
         <Button
           entrance="none"
-          label={labels.retry}
+          label={labels.tryAgain}
           onPress={onRetry}
           style={looks.action}
           variant="outline"
@@ -86,7 +86,7 @@ export function OldRowsNotice() {
       {onRetry != null && (
         <Button
           entrance="none"
-          label={labels.retry}
+          label={labels.tryAgain}
           onPress={onRetry}
           size="sm"
           variant="outline"

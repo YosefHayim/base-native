@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import {
-  describeUnreadInEnglish,
+  englishUnreadCountWords,
   pickUnreadMark,
   readUnreadLabel,
   writeUnreadCount,
@@ -12,7 +12,7 @@ function sayAlerts(count: number | null, hasDot: boolean) {
     label: 'Alerts',
     count,
     hasDot,
-    describeUnread: describeUnreadInEnglish,
+    describeUnread: englishUnreadCountWords.unread,
   })
 }
 

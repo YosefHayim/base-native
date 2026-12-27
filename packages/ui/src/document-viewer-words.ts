@@ -1,7 +1,16 @@
+import type { SharedWords } from './language'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    documentViewer: DocumentViewerLabels
+  }
+}
+
 // Every word the viewer brings itself.
-export interface DocumentViewerLabels {
+export interface DocumentViewerLabels
+  extends Pick<SharedWords, 'search' | 'tryAgain'> {
   page: string
-  search: string
   closeSearch: string
   previousHit: string
   nextHit: string
@@ -12,37 +21,31 @@ export interface DocumentViewerLabels {
   zoomBack: string
   showPages: string
   hidePages: string
-  loading: string
+  openingDocument: string
   failed: string
-  retry: string
   formatPage: (pageNumber: number, pageCount: number) => string
   formatHit: (hitNumber: number, hitCount: number) => string
 }
 
-export const englishViewerLabels: DocumentViewerLabels = {
+export const englishDocumentViewerWords = {
+  noHits: 'Not found',
+  failed: 'The document did not open',
+  formatHit: function formatHit(hitNumber: number, hitCount: number) {
+    return `${hitNumber} of ${hitCount}`
+  },
+  formatPage: function formatPage(pageNumber: number, pageCount: number) {
+    return `Page ${pageNumber} of ${pageCount}`
+  },
+  // Only heard, with a screen reader.
   page: 'Page',
-  search: 'Search',
   closeSearch: 'Close search',
   previousHit: 'Previous hit',
   nextHit: 'Next hit',
-  noHits: 'Not found',
   searching: 'Searching',
   zoomIn: 'Larger',
   zoomOut: 'Smaller',
   zoomBack: 'Fit the width',
   showPages: 'Show small pages',
   hidePages: 'Hide small pages',
-  loading: 'Opening the document',
-  failed: 'The document did not open',
-  retry: 'Try again',
-  formatPage: formatPageInEnglish,
-  formatHit: formatHitInEnglish,
-}
-
-function formatPageInEnglish(pageNumber: number, pageCount: number): string {
-  return `Page ${pageNumber} of ${pageCount}`
-}
-
-function formatHitInEnglish(hitNumber: number, hitCount: number): string {
-  return `${hitNumber} of ${hitCount}`
+  openingDocument: 'Opening the document',
 }

@@ -2,9 +2,10 @@ import { describe, expect, test } from 'vitest'
 
 import {
   type CountdownPart,
-  describeInEnglish,
+  englishWords,
   readTickDelay,
   readTimeLeft,
+  sayTimeLeft,
   splitTimeLeft,
 } from './countdown'
 
@@ -91,19 +92,19 @@ describe('time left', describeCountdownTime)
 function saysTheTimeWithoutSeconds() {
   const parts = splitTimeLeft(DAY + 4 * HOUR + 8 * SECOND, ALL_UNITS)
 
-  expect(describeInEnglish(parts)).toBe('1 day, 4 hours left')
+  expect(sayTimeLeft(parts, englishWords)).toBe('1 day, 4 hours left')
 }
 
 function saysTheLastMinuteWithoutCounting() {
   const parts = splitTimeLeft(42 * SECOND, ALL_UNITS)
 
-  expect(describeInEnglish(parts)).toBe('Less than a minute left')
+  expect(sayTimeLeft(parts, englishWords)).toBe('Less than a minute left')
 }
 
 function saysThatTimeIsUp() {
   const parts = splitTimeLeft(0, ALL_UNITS)
 
-  expect(describeInEnglish(parts)).toBe('Time is up')
+  expect(sayTimeLeft(parts, englishWords)).toBe('Time is up')
 }
 
 describe('words for a screen reader', function describeSpokenTime() {

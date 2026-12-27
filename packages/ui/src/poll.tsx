@@ -7,14 +7,16 @@ import { usePollClock } from './poll-clock'
 import {
   chooseOption,
   countVotes,
-  formatTimeLeft as formatTimeLeftInEnglish,
+  formatTimeLeft as formatTimeLeftInWords,
   type PollCount,
   type PollOption,
   sumVotes,
 } from './poll-rules'
+import { englishPollWords } from './poll-words'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { PollCount, PollOption } from './poll-rules'
 
@@ -57,15 +59,22 @@ export function Poll({
   secondsLeft,
   onEnd,
   disabled = false,
-  voteLabel = 'Vote',
-  changeLabel = 'Change my vote',
-  closedLabel = 'Closed',
-  formatVotes = formatVotesInEnglish,
-  formatTimeLeft = formatTimeLeftInEnglish,
-  describeResult = describeResultInEnglish,
+  voteLabel,
+  changeLabel,
+  closedLabel,
+  formatVotes,
+  formatTimeLeft,
+  describeResult,
   style,
 }: PollProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('poll', englishPollWords, {
+    vote: voteLabel,
+    changeVote: changeLabel,
+    closed: closedLabel,
+    votes: formatVotes,
+    describeResult,
+  })
   const [storedAnswer, setStoredAnswer] = useState(defaultValue)
 
   // Several answers are collected first and given all at once.
@@ -133,7 +142,7 @@ export function Poll({
     let spokenLabel = option.label
 
     if (areResultsShown) {
-      spokenLabel = describeResult(option.label, count)
+      spokenLabel = words.describeResult(option.label, count)
     }
 
     return (
@@ -154,14 +163,22 @@ export function Poll({
     )
   }
 
+  function writeTimeLeft(seconds: number): string {
+    if (formatTimeLeft != null) {
+      return formatTimeLeft(seconds)
+    }
+
+    return formatTimeLeftInWords(seconds, words)
+  }
+
   let timeWords = ''
 
   if (shownSecondsLeft != null) {
-    timeWords = formatTimeLeft(shownSecondsLeft)
+    timeWords = writeTimeLeft(shownSecondsLeft)
   }
 
   if (isClosed) {
-    timeWords = closedLabel
+    timeWords = words.closed
   }
 
   let groupRole: 'radiogroup' | 'group' = 'radiogroup'
@@ -184,7 +201,7 @@ export function Poll({
       <View style={looks.footer}>
         <View style={looks.facts}>
           <MovingNumber usualEffect="count" style={looks.quiet}>
-            {formatVotes(sumVotes(counts))}
+            {words.votes(sumVotes(counts))}
           </MovingNumber>
           {timeWords != '' && <View style={looks.point} />}
           {timeWords != '' && <Text style={looks.quiet}>{timeWords}</Text>}
@@ -194,7 +211,7 @@ export function Poll({
           <Button
             disabled={disabled || (chosenIds.length == 0 && hasVoted == false)}
             entrance="none"
-            label={voteLabel}
+            label={words.vote}
             onPress={sendDraft}
             size="sm"
           />
@@ -204,7 +221,7 @@ export function Poll({
           <Button
             disabled={disabled}
             entrance="none"
-            label={changeLabel}
+            label={words.changeVote}
             onPress={changeDraft}
             size="sm"
             variant="outline"
@@ -213,18 +230,6 @@ export function Poll({
       </View>
     </View>
   )
-}
-
-function formatVotesInEnglish(totalVotes: number): string {
-  if (totalVotes == 1) {
-    return '1 vote'
-  }
-
-  return `${totalVotes} votes`
-}
-
-function describeResultInEnglish(label: string, count: PollCount): string {
-  return `${label}, ${count.percent} percent, ${formatVotesInEnglish(count.votes)}`
 }
 
 function describeLooks(theme: Theme) {

@@ -40,8 +40,24 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { describeSpokenPlace, READING_ACTIONS } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
+import { useWords } from './use-words'
 
 export type { HeatValue } from './heat-map-scale'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    heatMap: HeatMapWords
+  }
+}
+
+interface HeatMapWords {
+  noData: string
+}
+
+const englishWords = {
+  noData: 'No data',
+}
 
 interface HeatMapProps {
   label: string
@@ -91,12 +107,13 @@ export function HeatMap({
   min,
   max,
   formatValue = String,
-  missingLabel = 'No data',
+  missingLabel,
   legend = true,
   style,
   entrance,
 }: HeatMapProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('heatMap', englishWords, { noData: missingLabel })
   const isRightToLeft = useIsRightToLeft()
   const [width, setWidth] = useState(0)
   const [heldCell, setHeldCell] = useState<HeatCell | null>(null)
@@ -113,7 +130,7 @@ export function HeatMap({
     return (
       <Entrance preset={entrance} style={[looks.outside, style]}>
         <View accessibilityLabel={label} role="group" style={looks.empty}>
-          <Text style={looks.axisName}>{missingLabel}</Text>
+          <Text style={looks.axisName}>{words.noData}</Text>
         </View>
       </Entrance>
     )
@@ -138,7 +155,7 @@ export function HeatMap({
 
   function writeValue(value: HeatValue) {
     if (value == null) {
-      return missingLabel
+      return words.noData
     }
 
     return formatValue(value)

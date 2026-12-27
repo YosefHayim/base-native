@@ -15,10 +15,11 @@ import { readClockTime, writeClockTime } from './time-picker-rules'
 import { TimeWheels } from './time-picker-wheels'
 import {
   type Clock,
-  defaultTimeLabels,
+  englishTimePickerWords,
   type TimePickerLabels,
   useTimeFormat,
 } from './time-picker-words'
+import { useWords } from './use-words'
 
 interface TimePickerProps {
   label: string
@@ -60,7 +61,10 @@ export function TimePicker({
   const [storedValue, setStoredValue] = useState(defaultValue)
   const [isOpen, setIsOpen] = useState(false)
 
-  const words = { ...defaultTimeLabels, title: label, ...labels }
+  const words = useWords('timePicker', englishTimePickerWords, {
+    title: label,
+    ...labels,
+  })
   const time = readChosenTime(pickValue(value, storedValue))
 
   const limits = {

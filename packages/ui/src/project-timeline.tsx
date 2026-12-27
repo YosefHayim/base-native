@@ -72,7 +72,7 @@ import {
 } from './project-timeline-tasks'
 import {
   createTimelineWriter,
-  englishTimelineLabels,
+  englishProjectTimelineWords,
   type ProjectTimelineLabels,
   writeSpanWithDays,
 } from './project-timeline-words'
@@ -86,6 +86,7 @@ import {
   useVibration,
 } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { TimelineZoom } from './project-timeline-scale'
 export type { TimelineTask } from './project-timeline-tasks'
@@ -170,7 +171,11 @@ export function ProjectTimeline({
   const scrolled = useAnimatedValue(0)
 
   const shownZoom = zoom ?? ownZoom
-  const allLabels = { ...englishTimelineLabels, ...labels }
+  const allLabels = useWords(
+    'projectTimeline',
+    englishProjectTimelineWords,
+    labels,
+  )
   const writer = createTimelineWriter(locale)
   const isNarrow = width < LEAST_WIDE_WIDTH
   const weekStart = pickWeekStart(language, weekStartsOn)
@@ -487,7 +492,7 @@ export function ProjectTimeline({
     }
 
     if (task.progress != null) {
-      parts.push(allLabels.done(Math.round(task.progress * 100)))
+      parts.push(allLabels.percentDone(Math.round(task.progress * 100)))
     }
 
     if (blockerTitles.length > 0) {

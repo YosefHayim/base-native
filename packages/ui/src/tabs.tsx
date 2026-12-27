@@ -35,11 +35,12 @@ import { prepareLooks, useLooks } from './theme-provider'
 import { UnreadCount } from './unread-count'
 import {
   type DescribeUnread,
-  describeUnreadInEnglish,
+  englishUnreadCountWords,
   readUnreadLabel,
 } from './unread-count-words'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 import { useSelectionMotion } from './use-selection-motion'
+import { useWords } from './use-words'
 
 type TabsOrientation = 'horizontal' | 'vertical'
 type TabsListVariant =
@@ -591,9 +592,12 @@ export function TabsTrigger({
   disabled,
   count = null,
   hasDot = false,
-  describeUnread = describeUnreadInEnglish,
+  describeUnread,
 }: TabsTriggerProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('unreadCount', englishUnreadCountWords, {
+    unread: describeUnread,
+  })
   const shared = useTabsShared()
   const listFields = useTabsListFields()
   const isDisabled = disabled == true
@@ -682,7 +686,7 @@ export function TabsTrigger({
     children,
     count,
     hasDot,
-    describeUnread,
+    describeUnread: words.unread,
   })
 
   return (

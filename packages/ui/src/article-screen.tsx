@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import { Entrance } from './entrance'
 import { Icon, type IconName } from './icon'
+import type { SharedWords } from './language'
 import { MovingNumber } from './moving-number'
 import { countMinutesLeft, countWords } from './reading-time'
 import type { ScreenInsets } from './screen-frame'
@@ -19,6 +20,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReadingPlace } from './use-reading-place'
 import { useRightToLeft } from './use-right-to-left'
+import { useWords } from './use-words'
 
 export type ArticlePart =
   | { kind: 'paragraph' | 'heading' | 'quote'; text: string }
@@ -47,20 +49,36 @@ export interface ArticleWords {
   next: string
 }
 
-const DEFAULT_WORDS: ArticleWords = {
-  back: 'Back',
-  minutesLeft: function writeMinutesLeft(minutes) {
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    articleScreen: ArticleListWords
+  }
+}
+
+interface ArticleListWords extends Pick<SharedWords, 'back'> {
+  minutesLeft: (minutes: number) => string
+  finished: string
+  letterSize: string
+  letterSizeSmall: string
+  letterSizeNormal: string
+  letterSizeLarge: string
+  letterSizeHuge: string
+  next: string
+}
+
+const englishWords = {
+  minutesLeft(minutes: number) {
     return `${minutes} min left`
   },
   finished: 'Finished',
-  letterSize: 'Letter size',
-  letterSizes: {
-    small: 'Small letters',
-    normal: 'Normal letters',
-    large: 'Large letters',
-    huge: 'Huge letters',
-  },
   next: 'Read next',
+  // Only heard, with a screen reader.
+  letterSize: 'Letter size',
+  letterSizeSmall: 'Small letters',
+  letterSizeNormal: 'Normal letters',
+  letterSizeLarge: 'Large letters',
+  letterSizeHuge: 'Huge letters',
 }
 
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
@@ -106,7 +124,15 @@ export function ArticleScreen({
   onFinish,
   onBack,
 }: ArticleScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const { letterSizes: ownLetterSizes, ...ownFlatWords } = ownWords ?? {}
+  const words = useWords('articleScreen', englishWords, ownFlatWords)
+  const letterSizes: Record<ArticleLetterSize, string> = {
+    small: words.letterSizeSmall,
+    normal: words.letterSizeNormal,
+    large: words.letterSizeLarge,
+    huge: words.letterSizeHuge,
+    ...ownLetterSizes,
+  }
   const looks = useLooks(describeLooks)
   const [letterSize, setLetterSize] = useState(defaultLetterSize)
   const [areSizesOpen, setAreSizesOpen] = useState(false)
@@ -179,7 +205,7 @@ export function ArticleScreen({
         areSizesOpen && (
           <LetterSizes
             chosen={letterSize}
-            labels={words.letterSizes}
+            labels={letterSizes}
             onChoose={changeLetterSize}
           />
         )

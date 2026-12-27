@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import { BODY_AREAS, findBodyArea } from './body-map-areas'
-import { raiseLevel, readLevel, writeAreaName } from './body-map-levels'
+import { raiseLevel, readLevel } from './body-map-levels'
+import { englishBodyMapWords } from './body-map-words'
 
 describe('finding the touched area', function describeFinding() {
   it("takes left and right as the person's own on both sides", function checkOwnSides() {
@@ -60,6 +61,8 @@ describe('marking an area', function describeMarking() {
 
 describe('naming an area', function describeNaming() {
   it('writes the id as words', function checkName() {
-    expect(writeAreaName('left-upper-arm')).toBe('Left upper arm')
+    expect(englishBodyMapWords.areaName('left-upper-arm')).toBe(
+      'Left upper arm',
+    )
   })
 })

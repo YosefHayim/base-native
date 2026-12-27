@@ -26,6 +26,7 @@ import { PlanTables } from './floor-plan-tables'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
 
 // React Native's View types omit dir. React Native Web forwards it to the element.
 declare module 'react-native' {
@@ -89,6 +90,32 @@ interface ItemPlaceProps extends PressPlaceProps {
   item: FloorItem
 }
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    floorPlan: FloorPlanWords
+  }
+}
+
+interface FloorPlanWords {
+  floorPlan: string
+  chosen: string
+  busy: string
+  closed: string
+  light: (level: number) => string
+}
+
+const englishWords = {
+  busy: 'Busy',
+  closed: 'Closed',
+  // Only heard, with a screen reader.
+  floorPlan: 'Floor plan',
+  chosen: 'Chosen',
+  light: function writeLight(level: number) {
+    return `light ${Math.round(level * 100)}%`
+  },
+}
+
 export function FloorPlan({
   rooms,
   doors = [],
@@ -102,13 +129,20 @@ export function FloorPlan({
   onSelectedChange,
   switchable = true,
   disabled = false,
-  label = 'Floor plan',
-  chosenLabel = 'Chosen',
-  busyLabel = 'Busy',
-  closedLabel = 'Closed',
-  formatLight = writeLight,
+  label,
+  chosenLabel,
+  busyLabel,
+  closedLabel,
+  formatLight,
   style,
 }: FloorPlanProps) {
+  const words = useWords('floorPlan', englishWords, {
+    floorPlan: label,
+    chosen: chosenLabel,
+    busy: busyLabel,
+    closed: closedLabel,
+    light: formatLight,
+  })
   const looks = useLooks(describeLooks)
   const [heldLights, setHeldLights] = useState(defaultValue)
   const [heldChoice, setHeldChoice] = useState(defaultSelected)
@@ -174,10 +208,10 @@ export function FloorPlan({
   function pickStateWord(state: FloorState | undefined) {
     switch (state) {
       case 'busy':
-        return busyLabel
+        return words.busy
 
       case 'closed':
-        return closedLabel
+        return words.closed
 
       default:
         return ''
@@ -186,7 +220,7 @@ export function FloorPlan({
 
   function pickChosenWord(id: string) {
     if (id == chosenId) {
-      return chosenLabel
+      return words.chosen
     }
 
     return ''
@@ -204,7 +238,7 @@ export function FloorPlan({
     }
 
     if (lightLevel != null && lightLevel > 0) {
-      lightWords = formatLight(lightLevel)
+      lightWords = words.light(lightLevel)
     }
 
     const hasTables = items.some(function standsInRoom(item) {
@@ -277,7 +311,7 @@ export function FloorPlan({
 
   return (
     <View
-      accessibilityLabel={label}
+      accessibilityLabel={words.floorPlan}
       dir="ltr"
       role="group"
       style={[
@@ -574,10 +608,6 @@ function readRoomAccessibility(
     accessibilityRole: 'switch' as const,
     accessibilityState: { disabled: isBlocked, checked: lightLevel > 0 },
   }
-}
-
-function writeLight(level: number): string {
-  return `light ${Math.round(level * 100)}%`
 }
 
 function joinWords(words: readonly (string | undefined)[]): string {

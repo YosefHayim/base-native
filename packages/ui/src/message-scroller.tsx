@@ -25,6 +25,25 @@ import { ArrowDownMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+interface MessageScrollerWords {
+  goToFirstMessage: string
+  goToLatestMessage: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    messageScroller: MessageScrollerWords
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  goToFirstMessage: 'Go to the first message',
+  goToLatestMessage: 'Go to the latest message',
+}
 
 type MessageScrollerDirection = 'start' | 'end'
 
@@ -394,6 +413,7 @@ export function MessageScrollerButton({
   const looks = useLooks(describeLooks)
   const controls = useMessageScroller()
   const visibility = useMessageScrollerVisibility()
+  const words = useWords('messageScroller', englishWords)
   const buttonChildren = children ?? null
   const isHidden = readIsButtonHidden(direction, visibility)
 
@@ -427,7 +447,7 @@ export function MessageScrollerButton({
     <View pointerEvents="box-none" style={place}>
       <Pressable
         accessibilityLabel={
-          label ?? pickArrowLabel(direction, buttonChildren == null)
+          label ?? pickArrowLabel(direction, buttonChildren == null, words)
         }
         accessibilityRole="button"
         style={pickPressedLook}
@@ -445,16 +465,17 @@ export function MessageScrollerButton({
 function pickArrowLabel(
   direction: MessageScrollerDirection,
   isArrowShown: boolean,
+  words: MessageScrollerWords,
 ): string | undefined {
   if (isArrowShown == false) {
     return undefined
   }
 
   if (direction == 'start') {
-    return 'Go to the first message'
+    return words.goToFirstMessage
   }
 
-  return 'Go to the latest message'
+  return words.goToLatestMessage
 }
 
 const START_MARK_TURN = '180deg'

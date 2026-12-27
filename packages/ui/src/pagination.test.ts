@@ -20,6 +20,16 @@ vi.mock('react-native', async function readPhoneScreen(importOriginal) {
   return { ...reactNative, useWindowDimensions }
 })
 
+// The parts are called here as plain functions, so nothing can hand them the
+// app's words. They get the English ones.
+vi.mock('./use-words', function readEnglishWords() {
+  function useWords(_control: string, englishWords: object) {
+    return englishWords
+  }
+
+  return { useWords }
+})
+
 interface DrawnProps {
   children?: ReactNode
   style?: (press: { pressed: boolean }) => object[]

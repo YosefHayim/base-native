@@ -1,3 +1,4 @@
+import { DirectionProvider } from 'base-native/direction'
 import { createLanguage } from 'base-native/language'
 import { ThemeProvider } from 'base-native/theme-provider'
 import type { Feeling } from 'base-native/vibration'
@@ -10,7 +11,7 @@ import {
   subscribeToTheme,
 } from '@/docs/theme-document'
 
-import { readLanguageChoices } from './languages'
+import { readDirection, readLanguageChoices } from './languages'
 import { createThemeFromSettings, type ThemeSettings } from './settings'
 
 interface SettingsScopeProps {
@@ -65,7 +66,12 @@ export function SettingsScope({
         theme={chosenTheme}
         vibrate={vibrate}
       >
-        {children}
+        <DirectionProvider
+          direction={readDirection(settings.language)}
+          entrance="none"
+        >
+          {children}
+        </DirectionProvider>
       </ThemeProvider>
     </ThemeProvider>
   )

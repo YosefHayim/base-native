@@ -15,12 +15,14 @@ import {
 import { Announcement } from './announcement'
 import { CopyButton } from './copy-button'
 import { Icon, type IconName } from './icon'
+import type { SharedWords } from './language'
 import { pickTileWidth, readInitials, TILE_WIDTH } from './share-sheet-rules'
 import { Sheet, SheetContent } from './sheet'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { useWords } from './use-words'
 
 export interface SharePerson {
   id: string
@@ -42,6 +44,31 @@ export interface ShareAction {
   icon: IconName
   variant?: 'default' | 'destructive'
   onPress?: () => unknown
+}
+
+interface ShareSheetWords
+  extends Pick<SharedWords, 'copy' | 'copied' | 'tryAgain'> {
+  sending: string
+  sent: string
+  finished: string
+  sentTo: (name: string) => string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    shareSheet: ShareSheetWords
+  }
+}
+
+const englishWords = {
+  sending: 'Sending',
+  sent: 'Sent',
+  finished: 'Done',
+  // Only heard, with a screen reader.
+  sentTo(name: string) {
+    return `Sent to ${name}`
+  },
 }
 
 interface SharePanelProps {
@@ -131,15 +158,24 @@ function PanelBody({
   people = [],
   targets = [],
   actions = [],
-  sendingLabel = 'Sending',
-  sentLabel = 'Sent',
-  doneLabel = 'Done',
-  failedLabel = 'Try again',
-  copyLabel = 'Copy',
-  copiedLabel = 'Copied',
-  formatSent = writeSentTo,
+  sendingLabel,
+  sentLabel,
+  doneLabel,
+  failedLabel,
+  copyLabel,
+  copiedLabel,
+  formatSent,
   style,
 }: SharePanelProps) {
+  const words = useWords('shareSheet', englishWords, {
+    sending: sendingLabel,
+    sent: sentLabel,
+    finished: doneLabel,
+    tryAgain: failedLabel,
+    copy: copyLabel,
+    copied: copiedLabel,
+    sentTo: formatSent,
+  })
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const [sendStates, setSendStates] = useState<Record<string, SendState>>({})
@@ -165,24 +201,24 @@ function PanelBody({
     } catch {
       startedKeys.current.delete(key)
       rememberState(key, 'failed')
-      setSpokenWords(`${name}: ${failedLabel}`)
+      setSpokenWords(`${name}: ${words.tryAgain}`)
       return
     }
 
     rememberState(key, 'sent')
-    setSpokenWords(formatSent(name))
+    setSpokenWords(words.sentTo(name))
   }
 
   function readWords(state: SendState | undefined, finishedLabel: string) {
     switch (state) {
       case 'sending':
-        return sendingLabel
+        return words.sending
 
       case 'sent':
         return finishedLabel
 
       case 'failed':
-        return failedLabel
+        return words.tryAgain
 
       case undefined:
         return ''
@@ -210,7 +246,7 @@ function PanelBody({
           onPress={handlePress}
           picture={face}
           state={sendStates[key]}
-          stateWords={readWords(sendStates[key], sentLabel)}
+          stateWords={readWords(sendStates[key], words.sent)}
           width={tileWidth}
         />
       )
@@ -239,7 +275,7 @@ function PanelBody({
             />
           }
           state={sendStates[key]}
-          stateWords={readWords(sendStates[key], sentLabel)}
+          stateWords={readWords(sendStates[key], words.sent)}
           width={tileWidth}
         />
       )
@@ -248,7 +284,7 @@ function PanelBody({
 
   const actionRows = actions.map(function toRow(action, position) {
     const key = `action ${action.id}`
-    const stateWords = readWords(sendStates[key], doneLabel)
+    const stateWords = readWords(sendStates[key], words.finished)
     let iconInk = theme.foreground
 
     // Only the icon is red: small red words are hard to read on a dark row.
@@ -312,9 +348,9 @@ function PanelBody({
             {url.split('://').pop()}
           </Text>
           <CopyButton
-            copiedLabel={copiedLabel}
+            copiedLabel={words.copied}
             entrance="none"
-            label={copyLabel}
+            label={words.copy}
             size="sm"
             text={url}
           />
@@ -411,10 +447,6 @@ function Tile({ name, state, stateWords, width, picture, onPress }: TileProps) {
       </Text>
     </Pressable>
   )
-}
-
-function writeSentTo(name: string): string {
-  return `Sent to ${name}`
 }
 
 const TALLEST_SHARE = 0.85

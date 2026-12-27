@@ -10,6 +10,25 @@ import Svg, { Path, Rect } from 'react-native-svg'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { useTheme } from './theme-provider'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    playButton: PlayButtonWords
+  }
+}
+
+interface PlayButtonWords {
+  play: string
+  pause: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  play: 'Play',
+  pause: 'Pause',
+}
 
 export type PlayButtonSize = 'sm' | 'md' | 'lg' | 'xl'
 export type PlayMarkKind = 'play' | 'pause'
@@ -91,6 +110,7 @@ export function PlayButton({
   entrance,
 }: PlayButtonProps) {
   const theme = useTheme()
+  const words = useWords('playButton', englishWords)
   const side = readPlayButtonSide(size)
   const radius = side / 2
   const press = onPress ?? null
@@ -118,7 +138,7 @@ export function PlayButton({
     return (
       <Entrance preset={entrance} style={[frame, style]}>
         <Pressable
-          accessibilityLabel={readMarkName(mark)}
+          accessibilityLabel={words[mark]}
           accessibilityRole="button"
           onPress={press}
           style={pickPressedLook}
@@ -144,16 +164,6 @@ const looks = StyleSheet.create({
     transform: [{ scale: 0.96 }],
   },
 })
-
-function readMarkName(mark: PlayMarkKind): string {
-  switch (mark) {
-    case 'play':
-      return 'Play'
-
-    case 'pause':
-      return 'Pause'
-  }
-}
 
 function readPlayButtonSide(size: PlayButtonSize): number {
   switch (size) {

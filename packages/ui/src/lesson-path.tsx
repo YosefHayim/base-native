@@ -25,6 +25,7 @@ import {
 } from './lesson-path-trail'
 import { useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type {
   LessonStep,
@@ -54,15 +55,44 @@ interface HillsProps {
   width: number
 }
 
+interface LessonPathWords {
+  start: string
+  doneStep: (stepName: string) => string
+  nextStep: (stepName: string) => string
+  lockedStep: (stepName: string) => string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    lessonPath: LessonPathWords
+  }
+}
+
+const englishWords = {
+  start: 'Start',
+  // Only heard, with a screen reader.
+  doneStep(stepName: string) {
+    return `${stepName}, done`
+  },
+  nextStep(stepName: string) {
+    return `${stepName}, next`
+  },
+  lockedStep(stepName: string) {
+    return `${stepName}, locked`
+  },
+}
+
 export function LessonPath({
   label,
   steps,
   doneCount,
   onStepPress,
-  startLabel = 'Start',
-  describeStep = describeStepInEnglish,
+  startLabel,
+  describeStep: ownDescribeStep,
   style,
 }: LessonPathProps) {
+  const words = useWords('lessonPath', englishWords, { start: startLabel })
   const isRightToLeft = useIsRightToLeft()
   const [width, setWidth] = useState(EXPECTED_WIDTH)
 
@@ -73,6 +103,14 @@ export function LessonPath({
 
   function measureWidth(event: LayoutChangeEvent) {
     setWidth(event.nativeEvent.layout.width)
+  }
+
+  function describeStep(step: LessonStep, state: LessonStepState): string {
+    if (ownDescribeStep != null) {
+      return ownDescribeStep(step, state)
+    }
+
+    return describeStepWithWords(step, state, words)
   }
 
   function drawStop(step: LessonStep, index: number) {
@@ -97,7 +135,7 @@ export function LessonPath({
         key={step.id}
         onPress={handlePress}
         spokenLabel={describeStep(step, readStepState(index, doneCount))}
-        startLabel={startLabel}
+        startLabel={words.start}
         state={state}
         step={step}
         width={width}
@@ -260,31 +298,29 @@ function useWalk(target: number): number {
   return walked
 }
 
-function describeStepInEnglish(
+function describeStepWithWords(
   step: LessonStep,
   state: LessonStepState,
+  words: LessonPathWords,
 ): string {
-  const words = [step.label]
+  const names = [step.label]
 
   if (step.description != null) {
-    words.push(step.description)
+    names.push(step.description)
   }
+
+  const stepName = names.join(', ')
 
   switch (state) {
     case 'done':
-      words.push('done')
-      break
+      return words.doneStep(stepName)
 
     case 'current':
-      words.push('next')
-      break
+      return words.nextStep(stepName)
 
     case 'locked':
-      words.push('locked')
-      break
+      return words.lockedStep(stepName)
   }
-
-  return words.join(', ')
 }
 
 const looks = StyleSheet.create({

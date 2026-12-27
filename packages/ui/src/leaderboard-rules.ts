@@ -45,15 +45,3 @@ export function readPodiumStart(index: number, placeWidth: number): number {
 
   return placesFromStart * placeWidth
 }
-
-export function describeMoved(moved: number): string {
-  if (moved > 0) {
-    return `up ${moved}`
-  }
-
-  if (moved < 0) {
-    return `down ${Math.abs(moved)}`
-  }
-
-  return ''
-}

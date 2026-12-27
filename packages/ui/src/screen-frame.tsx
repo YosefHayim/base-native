@@ -17,6 +17,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
+import { useSharedWords } from './use-words'
 
 // The parts of the phone that the camera and the home bar cover.
 export interface ScreenInsets {
@@ -59,7 +60,7 @@ export function ScreenFrame({
   picture,
   children,
   footer,
-  backLabel = 'Back',
+  backLabel,
   backSign = 'back',
   onBack,
   action,
@@ -68,6 +69,7 @@ export function ScreenFrame({
   style,
 }: ScreenFrameProps) {
   const looks = useLooks(describeLooks)
+  const words = useSharedWords({ back: backLabel })
   const scrollView = useRef<ScrollViewInstance>(null)
   const heights = useRef({ room: 0, content: 0, scrolled: 0 })
   const [hasMoreBelow, setHasMoreBelow] = useState(false)
@@ -113,7 +115,7 @@ export function ScreenFrame({
     >
       <View style={looks.bar}>
         {onBack != null && (
-          <BackButton label={backLabel} sign={backSign} onPress={onBack} />
+          <BackButton label={words.back} sign={backSign} onPress={onBack} />
         )}
         {action != null && <View style={looks.action}>{action}</View>}
       </View>

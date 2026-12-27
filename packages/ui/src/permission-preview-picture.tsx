@@ -266,13 +266,13 @@ export function CameraPicture({
 
 interface ContactsPictureProps {
   contacts: PreviewContact[]
-  hiddenLabel: string
+  writeHiddenContacts: (count: number) => string
   style?: StyleProp<ViewStyle>
 }
 
 export function ContactsPicture({
   contacts,
-  hiddenLabel,
+  writeHiddenContacts,
   style,
 }: ContactsPictureProps) {
   const looks = useLooks(describeLooks)
@@ -310,7 +310,7 @@ export function ContactsPicture({
       })}
 
       <Text style={looks.quietCaption}>
-        {`${hiddenContacts.length} ${hiddenLabel}`}
+        {writeHiddenContacts(hiddenContacts.length)}
       </Text>
     </View>
   )

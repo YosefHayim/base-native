@@ -61,6 +61,10 @@ import {
   stepSpot,
 } from './kanban-board-rules'
 import {
+  englishKanbanBoardWords,
+  type KanbanBoardWords,
+} from './kanban-board-words'
+import {
   readFingerOnScreen,
   readTopOnScreen,
   useStillPage,
@@ -70,6 +74,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { KanbanCard, KanbanColumn, KanbanMove } from './kanban-board-rules'
 
@@ -130,18 +135,29 @@ export function KanbanBoard<Card extends KanbanCard>({
   renderCard,
   columnWidth = 248,
   disabled = false,
-  hint = readDefaultHint(),
-  fullLabel = 'Full',
-  emptyLabel = 'Nothing here',
-  moveUpLabel = 'Move up',
-  moveDownLabel = 'Move down',
-  moveToLabel = nameColumnMove,
-  moveCardLabel = nameMoveButton,
-  cancelLabel = 'Cancel',
-  describeMove = describeCardMove,
+  hint,
+  fullLabel,
+  emptyLabel,
+  moveUpLabel,
+  moveDownLabel,
+  moveToLabel,
+  moveCardLabel,
+  cancelLabel,
+  describeMove,
   style,
 }: KanbanBoardProps<Card>) {
   const looks = useLooks(describeLooks)
+  const words = useWords('kanbanBoard', englishKanbanBoardWords, {
+    keyboardHint: hint,
+    touchHint: hint,
+    fullColumn: fullLabel,
+    emptyColumn: emptyLabel,
+    moveUp: moveUpLabel,
+    moveDown: moveDownLabel,
+    moveToColumn: moveToLabel,
+    moveCard: moveCardLabel,
+    cancel: cancelLabel,
+  })
   const vibrate = useVibration()
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useIsRightToLeft()
@@ -272,22 +288,28 @@ export function KanbanBoard<Card extends KanbanCard>({
       return givenColumn.id == spot.columnId
     })
 
-    return describeMove({
+    const move = {
       step,
       label: card?.label ?? '',
       columnLabel: column?.label ?? '',
       position: spot.index + 1,
       count: listColumnCards(describedCards, spot.columnId).length,
-    })
+    }
+
+    if (describeMove != null) {
+      return describeMove(move)
+    }
+
+    return describeCardMove(move, words)
   }
 
   function speak(step: KanbanMove['step'], id: string, spot: CardSpot) {
-    const words = describe(step, id, spot)
+    const sentence = describe(step, id, spot)
 
-    setSpokenWords(words)
+    setSpokenWords(sentence)
 
     if (Platform.OS == 'ios') {
-      AccessibilityInfo.announceForAccessibility(words)
+      AccessibilityInfo.announceForAccessibility(sentence)
     }
   }
 
@@ -714,12 +736,12 @@ export function KanbanBoard<Card extends KanbanCard>({
     const sameColumnChoices = [
       {
         name: 'moveUp',
-        label: moveUpLabel,
+        label: words.moveUp,
         spot: stepSpot({ ...steps, direction: 'up' }),
       },
       {
         name: 'moveDown',
-        label: moveDownLabel,
+        label: words.moveDown,
         spot: stepSpot({ ...steps, direction: 'down' }),
       },
     ].filter(function movesTheCard(choice) {
@@ -736,7 +758,7 @@ export function KanbanBoard<Card extends KanbanCard>({
     const otherColumnChoices = otherColumns.map(function offerColumn(column) {
       return {
         name: `column-${column.id}`,
-        label: moveToLabel(column.label),
+        label: words.moveToColumn(column.label),
         spot: { columnId: column.id, index: 0 },
       }
     })
@@ -756,7 +778,7 @@ export function KanbanBoard<Card extends KanbanCard>({
 
     return (
       <KanbanMoveButton
-        label={moveCardLabel(card.label)}
+        label={words.moveCard(card.label)}
         onPress={function openForCard() {
           openMoveSheet(card.id)
         }}
@@ -813,7 +835,7 @@ export function KanbanBoard<Card extends KanbanCard>({
           return { name: choice.name, label: choice.label }
         }),
       ],
-      accessibilityHint: hint,
+      accessibilityHint: pickHint(words),
       accessibilityLabel: describe('resting', id, spot),
       accessibilityRole: 'button',
       accessible: true,
@@ -865,8 +887,8 @@ export function KanbanBoard<Card extends KanbanCard>({
       <KanbanColumnPlate
         cardCount={listColumnCards(shownCards, column.id).length}
         column={column}
-        emptyLabel={emptyLabel}
-        fullLabel={fullLabel}
+        emptyLabel={words.emptyColumn}
+        fullLabel={words.fullColumn}
         key={column.id}
         state={state}
         width={shownColumnWidth}
@@ -977,7 +999,7 @@ export function KanbanBoard<Card extends KanbanCard>({
 
       {menuCard != null && (
         <KanbanMoveSheet
-          cancelLabel={cancelLabel}
+          cancelLabel={words.cancel}
           choices={listMoveChoices(menuCard.id)}
           onChoose={function moveMenuCard(spot) {
             placeCard(menuCard.id, spot)
@@ -1037,20 +1059,12 @@ function readScrollSide(isRightToLeft: boolean): number {
   return 1
 }
 
-function readDefaultHint(): string {
+function pickHint(words: KanbanBoardWords): string {
   if (Platform.OS == 'web') {
-    return 'Space picks it up, the arrows move it, Space puts it down, Escape brings it back'
+    return words.keyboardHint
   }
 
-  return 'Hold and drag, or use the actions to move it'
-}
-
-function nameColumnMove(columnLabel: string): string {
-  return `Move to ${columnLabel}`
-}
-
-function nameMoveButton(cardLabel: string): string {
-  return `Move ${cardLabel}`
+  return words.touchHint
 }
 
 function isMouse(touch: object): boolean {

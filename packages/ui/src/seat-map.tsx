@@ -26,9 +26,11 @@ import {
   walkSeats,
 } from './seat-map-rules'
 import { SeatButton, type SeatLook, SeatMark } from './seat-map-seat'
+import { englishSeatMapWords, writeAfter } from './seat-map-words'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export type {
   Seat,
@@ -111,21 +113,35 @@ export function SeatMap({
   layout = 'curved',
   disabled = false,
   formatPrice = formatTwoDecimals,
-  stageLabel = 'Stage',
-  rowLabel = 'Row',
-  seatLabel = 'seat',
-  freeLabel = 'free',
-  takenLabel = 'taken',
-  chosenLabel = 'chosen',
-  legroomLabel = 'extra legroom',
-  wheelchairLabel = 'wheelchair place',
-  closerLabel = 'Closer',
-  wholeLabel = 'Whole room',
-  fullLabel = 'No more seats can be chosen',
-  noRoomLabel = 'No free seats together here',
+  stageLabel,
+  rowLabel,
+  seatLabel,
+  freeLabel,
+  takenLabel,
+  chosenLabel,
+  legroomLabel,
+  wheelchairLabel,
+  closerLabel,
+  wholeLabel,
+  fullLabel,
+  noRoomLabel,
   style,
 }: SeatMapProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('seatMap', englishSeatMapWords, {
+    stage: stageLabel,
+    rowName: writeAfter(rowLabel),
+    seatName: writeAfter(seatLabel),
+    free: freeLabel,
+    taken: takenLabel,
+    chosen: chosenLabel,
+    extraLegroom: legroomLabel,
+    wheelchairPlace: wheelchairLabel,
+    closer: closerLabel,
+    wholeRoom: wholeLabel,
+    noMoreSeats: fullLabel,
+    noRoomTogether: noRoomLabel,
+  })
   const [storedIds, setStoredIds] = useState(defaultValue)
   const [windowWidth, setWindowWidth] = useState(0)
   const [zoom, setZoom] = useState(1)
@@ -228,12 +244,12 @@ export function SeatMap({
     })
 
     if (answer.refusal == 'full') {
-      setNotice(fullLabel)
+      setNotice(words.noMoreSeats)
       return
     }
 
     if (answer.refusal == 'noRoom') {
-      setNotice(noRoomLabel)
+      setNotice(words.noRoomTogether)
       return
     }
 
@@ -406,57 +422,65 @@ export function SeatMap({
   function nameSeat(placed: PlacedSeat, look: SeatLook) {
     const { seat } = placed
     const stateWords = {
-      free: freeLabel,
-      taken: takenLabel,
-      chosen: chosenLabel,
+      free: words.free,
+      taken: words.taken,
+      chosen: words.chosen,
     }
-    const words = [
-      `${rowLabel} ${placed.rowLabel}`,
-      `${seatLabel} ${seat.label}`,
+    const nameParts = [
+      words.rowName(placed.rowLabel),
+      words.seatName(seat.label),
     ]
 
     if (seat.price != null) {
-      words.push(formatPrice(seat.price))
+      nameParts.push(formatPrice(seat.price))
     }
 
     if (seat.kind == 'legroom') {
-      words.push(legroomLabel)
+      nameParts.push(words.extraLegroom)
     }
 
     if (seat.kind == 'wheelchair') {
-      words.push(wheelchairLabel)
+      nameParts.push(words.wheelchairPlace)
     }
 
-    words.push(stateWords[look])
+    nameParts.push(stateWords[look])
 
-    return words.join(', ')
+    return nameParts.join(', ')
   }
 
   function listLegend() {
     const entries: LegendEntry[] = [
-      { look: 'free', words: freeLabel },
-      { look: 'chosen', words: chosenLabel },
-      { look: 'taken', words: takenLabel },
+      { look: 'free', words: words.free },
+      { look: 'chosen', words: words.chosen },
+      { look: 'taken', words: words.taken },
     ]
     const kinds = plan.seats.map(function readKind(placed) {
       return placed.seat.kind
     })
 
     if (kinds.includes('legroom')) {
-      entries.push({ look: 'free', kind: 'legroom', words: legroomLabel })
+      entries.push({
+        look: 'free',
+        kind: 'legroom',
+        words: words.extraLegroom,
+      })
     }
 
     if (kinds.includes('wheelchair')) {
-      entries.push({ look: 'free', kind: 'wheelchair', words: wheelchairLabel })
+      entries.push({
+        look: 'free',
+        kind: 'wheelchair',
+        words: words.wheelchairPlace,
+      })
     }
 
     return entries
   }
 
-  let zoomLabel = closerLabel
+  let zoomLabel = words.closer
 
   if (isZoomed) {
-    zoomLabel = wholeLabel
+    zoomLabel = words.wholeRoom
   }
 
   const planPlace = {
@@ -468,7 +492,7 @@ export function SeatMap({
 
   return (
     <View style={[looks.frame, style]}>
-      <Stage label={stageLabel} />
+      <Stage label={words.stage} />
 
       <View
         // A seating plan is a picture of a room, so it is never mirrored.

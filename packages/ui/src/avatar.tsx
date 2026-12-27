@@ -16,11 +16,7 @@ import {
 } from 'react-native'
 import { AvatarDrawing, type AvatarDrawingFamily } from './avatar-drawing'
 import { Entrance, type EntrancePreset } from './entrance'
-import {
-  describePresenceInEnglish,
-  type Presence,
-  PresenceMark,
-} from './presence-mark'
+import { type Presence, PresenceMark, usePresenceWords } from './presence-mark'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -149,6 +145,7 @@ export function Avatar({
 }: AvatarProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const presenceWords = usePresenceWords()
   const chosenSize = pickAvatarPlate(size, looks)
   const avatarLook = joinViewLook([looks.avatar, chosenSize], style)
 
@@ -164,7 +161,7 @@ export function Avatar({
   let spokenPresence: string | undefined
 
   if (presence != null) {
-    spokenPresence = presenceLabel ?? describePresenceInEnglish(presence)
+    spokenPresence = presenceLabel ?? presenceWords[presence]
   }
 
   if (name != null && spokenPresence != null) {

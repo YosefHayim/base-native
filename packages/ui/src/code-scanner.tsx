@@ -34,10 +34,37 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { ScannedCode } from './code-scanner-corners'
 
 export type CodeScannerStatus = 'searching' | 'found' | 'invalid'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    codeScanner: CodeScannerWords
+  }
+}
+
+interface CodeScannerWords {
+  scannerName: string
+  searching: string
+  found: string
+  invalid: string
+  light: string
+  typeCode: string
+}
+
+const englishWords = {
+  searching: 'Point the camera at a code',
+  found: 'Found',
+  invalid: 'This code is not valid here',
+  typeCode: 'Type the code',
+  // Only heard, with a screen reader.
+  scannerName: 'Code scanner',
+  light: 'Light',
+}
 
 interface CodeScannerProps {
   // The camera of the app. It fills the scanner.
@@ -67,16 +94,16 @@ export function CodeScanner({
   children,
   code = null,
   status = 'searching',
-  label = 'Code scanner',
-  searchingLabel = 'Point the camera at a code',
-  foundLabel = 'Found',
-  invalidLabel = 'This code is not valid here',
+  label,
+  searchingLabel,
+  foundLabel,
+  invalidLabel,
   torch,
   defaultTorch = false,
   onTorchChange,
-  torchLabel = 'Light',
+  torchLabel,
   onTypePress,
-  typeLabel = 'Type the code',
+  typeLabel,
   style,
   entrance,
 }: CodeScannerProps) {
@@ -86,10 +113,18 @@ export function CodeScanner({
   const codeInSight = useCodeInSight(code, status)
 
   const isTorchOn = torch ?? storedTorch
-  const messages = {
+  const words = useWords('codeScanner', englishWords, {
+    scannerName: label,
     searching: searchingLabel,
     found: foundLabel,
     invalid: invalidLabel,
+    light: torchLabel,
+    typeCode: typeLabel,
+  })
+  const messages = {
+    searching: words.searching,
+    found: words.found,
+    invalid: words.invalid,
   }
 
   function rememberSize(event: LayoutChangeEvent) {
@@ -106,7 +141,7 @@ export function CodeScanner({
   return (
     <Entrance preset={entrance} style={[looks.outside, style]}>
       <View
-        aria-label={label}
+        aria-label={words.scannerName}
         onLayout={rememberSize}
         role="group"
         style={looks.view}
@@ -125,7 +160,7 @@ export function CodeScanner({
               {onTorchChange != null && (
                 <TorchButton
                   isOn={isTorchOn}
-                  label={torchLabel}
+                  label={words.light}
                   onPress={switchTorch}
                 />
               )}
@@ -137,7 +172,7 @@ export function CodeScanner({
                   style={pickTypeLook}
                 >
                   <Text numberOfLines={1} style={looks.toolWords}>
-                    {typeLabel}
+                    {words.typeCode}
                   </Text>
                 </Pressable>
               )}

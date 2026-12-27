@@ -32,7 +32,7 @@ import { pickWeekStart } from './event-calendar-week'
 import {
   createCalendarWriter,
   type EventCalendarLabels,
-  englishCalendarLabels,
+  englishEventCalendarWords,
 } from './event-calendar-words'
 import type { WeekStart } from './language'
 import { useLocale } from './locale'
@@ -46,6 +46,7 @@ import {
   useLooks,
   useVibration,
 } from './theme-provider'
+import { useWords } from './use-words'
 import { addDays, listWeekDays, startOfWeek } from './week-strip-days'
 
 export type {
@@ -136,7 +137,7 @@ export function EventCalendar({
   })
   const shownView = view ?? ownView
   const shownDate = date ?? ownDate
-  const allLabels = { ...englishCalendarLabels, ...labels }
+  const allLabels = useWords('eventCalendar', englishEventCalendarWords, labels)
   const writer = createCalendarWriter(locale)
   const isNarrow = width < LEAST_WIDE_WIDTH
 

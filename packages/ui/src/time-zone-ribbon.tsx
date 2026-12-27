@@ -35,6 +35,33 @@ import {
   writeTime,
 } from './time-zone-ribbon-hours'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    timeZoneRibbon: TimeZoneRibbonWords
+  }
+}
+
+interface TimeZoneRibbonWords {
+  everyoneAtWork: string
+  dayBefore: string
+  nextDay: string
+  morning: string
+  afternoon: string
+  time: string
+}
+
+const englishWords = {
+  everyoneAtWork: 'Everyone is at work',
+  dayBefore: 'Day before',
+  nextDay: 'Next day',
+  morning: 'AM',
+  afternoon: 'PM',
+  // Only heard, with a screen reader.
+  time: 'Time',
+}
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -100,16 +127,24 @@ export function TimeZoneRibbon({
   onValueChange,
   step = 30,
   hourCycle = 'h23',
-  label = 'Time',
-  sharedLabel = 'Everyone is at work',
-  previousDayLabel = 'Day before',
-  nextDayLabel = 'Next day',
-  morningLabel = 'AM',
-  afternoonLabel = 'PM',
+  label,
+  sharedLabel,
+  previousDayLabel,
+  nextDayLabel,
+  morningLabel,
+  afternoonLabel,
   disabled = false,
   style,
 }: TimeZoneRibbonProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('timeZoneRibbon', englishWords, {
+    time: label,
+    everyoneAtWork: sharedLabel,
+    dayBefore: previousDayLabel,
+    nextDay: nextDayLabel,
+    morning: morningLabel,
+    afternoon: afternoonLabel,
+  })
   const direction = useReadingDirection()
   const isMotionReduced = useReducedMotion()
 
@@ -314,11 +349,11 @@ export function TimeZoneRibbon({
 
   function pickDayLabel(dayShift: number) {
     if (dayShift < 0) {
-      return previousDayLabel
+      return words.dayBefore
     }
 
     if (dayShift > 0) {
-      return nextDayLabel
+      return words.nextDay
     }
 
     return ''
@@ -336,7 +371,11 @@ export function TimeZoneRibbon({
 
     return {
       city,
-      time: writeTime(minutes, { hourCycle, morningLabel, afternoonLabel }),
+      time: writeTime(minutes, {
+        hourCycle,
+        morningLabel: words.morning,
+        afternoonLabel: words.afternoon,
+      }),
       dayLabel: pickDayLabel(dayShift),
       isAtWork: isCityAtWork(moment),
     }
@@ -345,14 +384,14 @@ export function TimeZoneRibbon({
   return (
     <View
       accessibilityActions={ADJUST_ACTIONS}
-      accessibilityLabel={label}
+      accessibilityLabel={words.time}
       accessibilityRole="adjustable"
       accessibilityState={{ disabled }}
       accessibilityValue={{
         min: 0,
         max: readLastStep(step),
         now: value,
-        text: describeTimes(shownCities, sharedLabel),
+        text: describeTimes(shownCities, words.everyoneAtWork),
       }}
       accessible
       onAccessibilityAction={handleAccessibilityAction}

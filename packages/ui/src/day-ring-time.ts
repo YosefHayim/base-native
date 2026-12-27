@@ -1,3 +1,5 @@
+import type { DayRingWords } from './day-ring-words'
+
 // A time is minutes after midnight. An angle is degrees clockwise from the top
 // of the ring, where midnight is.
 export interface DayRange {
@@ -135,17 +137,19 @@ export function writeTime(minute: number): string {
   return `${hours}:${minutes}`
 }
 
-export function writeLength(length: number): string {
+export function writeLength(length: number, words: DayRingWords): string {
   const hours = Math.floor(length / 60)
   const minutes = length % 60
 
   if (hours == 0) {
-    return `${minutes} min`
+    return words.lengthMinutes(minutes)
   }
 
   if (minutes == 0) {
-    return `${hours} h`
+    return words.lengthHours(hours)
   }
 
-  return `${hours} h ${String(minutes).padStart(2, '0')}`
+  const twoDigitMinutes = String(minutes).padStart(2, '0')
+
+  return words.lengthHoursAndMinutes(hours, twoDigitMinutes)
 }

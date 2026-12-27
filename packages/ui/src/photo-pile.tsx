@@ -28,10 +28,29 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { PhotoPileItem } from './photo-pile-print'
 
 export type PhotoPileSize = 'sm' | 'md' | 'lg'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    photoPile: PhotoPileWords
+  }
+}
+
+interface PhotoPileWords {
+  opensPhoto: string
+  putsPhotoBack: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  opensPhoto: 'Opens the photo',
+  putsPhotoBack: 'Puts the photo back',
+}
 
 interface PhotoPileProps {
   items: PhotoPileItem[]
@@ -56,11 +75,15 @@ export function PhotoPile({
   description,
   defaultSpread = false,
   size = 'md',
-  openLabel = 'Opens the photo',
-  closeLabel = 'Puts the photo back',
+  openLabel,
+  closeLabel,
   style,
 }: PhotoPileProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('photoPile', englishWords, {
+    opensPhoto: openLabel,
+    putsPhotoBack: closeLabel,
+  })
   const timeScale = useTimeScale()
   const [storedValue, setStoredValue] = useState(defaultValue)
   const [stageWidth, setStageWidth] = useState(FIRST_WIDTH)
@@ -331,10 +354,10 @@ export function PhotoPile({
 
         {items.map(function drawPrint(item, position) {
           const isOpen = item.id == openItem?.id
-          let hint = openLabel
+          let hint = words.opensPhoto
 
           if (isOpen) {
-            hint = closeLabel
+            hint = words.putsPhotoBack
           }
 
           function keepPressable(pressable: ComponentRef<typeof View> | null) {

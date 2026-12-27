@@ -1,6 +1,9 @@
+import { useMemo } from 'react'
+
 import {
   englishSharedWords,
   type SharedWords,
+  type SomeWords,
   type WordsOfControls,
 } from './language'
 import { useLanguage } from './theme-provider'
@@ -12,11 +15,15 @@ type EnglishWords<Control extends ControlName> = Omit<
   keyof SharedWords
 >
 
-// A control passes on its props, and those that nobody wrote are undefined.
-type OwnWords<Control extends ControlName> = {
-  [Word in keyof WordsOfControls[Control]]?:
-    | WordsOfControls[Control][Word]
-    | undefined
+function keepWrittenWords(words: object = {}) {
+  const writtenWords = Object.entries(words).filter(function isWritten([
+    ,
+    word,
+  ]) {
+    return word != null
+  })
+
+  return Object.fromEntries(writtenWords)
 }
 
 // The words of one control. Its own words win over the app's, and a word that
@@ -24,25 +31,30 @@ type OwnWords<Control extends ControlName> = {
 export function useWords<Control extends ControlName>(
   control: Control,
   englishWords: EnglishWords<Control>,
-  ownWords: OwnWords<Control> = {},
+  ownWords?: SomeWords<WordsOfControls[Control]>,
 ) {
   const { wordLists } = useLanguage()
-  const words = { ...englishSharedWords, ...englishWords }
 
-  for (const wordList of wordLists) {
-    Object.assign(words, wordList.shared, wordList[control])
-  }
+  return useMemo(
+    function joinWords() {
+      const words = { ...englishSharedWords, ...englishWords }
 
-  for (const [name, ownWord] of Object.entries(ownWords)) {
-    if (ownWord != null) {
-      Object.assign(words, { [name]: ownWord })
-    }
-  }
+      for (const wordList of wordLists) {
+        const sharedWords = keepWrittenWords(wordList.shared)
+        const controlWords = keepWrittenWords(wordList[control])
 
-  return words
+        Object.assign(words, sharedWords, controlWords)
+      }
+
+      Object.assign(words, keepWrittenWords(ownWords))
+
+      return words
+    },
+    [control, englishWords, ownWords, wordLists],
+  )
 }
 
 // For a control that has no words but the shared ones, such as "Close".
-export function useSharedWords(ownWords?: OwnWords<'shared'>) {
-  return useWords('shared', {}, ownWords)
+export function useSharedWords(ownWords?: SomeWords<SharedWords>) {
+  return useWords('shared', englishSharedWords, ownWords)
 }

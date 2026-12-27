@@ -20,6 +20,30 @@ import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+interface MoodSliderWords {
+  awful: string
+  bad: string
+  okay: string
+  good: string
+  great: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    moodSlider: MoodSliderWords
+  }
+}
+
+const englishWords = {
+  awful: 'Awful',
+  bad: 'Bad',
+  okay: 'Okay',
+  good: 'Good',
+  great: 'Great',
+}
 
 export type MoodSliderSize = 'sm' | 'md' | 'lg'
 export type MoodSliderVariant = 'mood' | 'primary'
@@ -71,7 +95,7 @@ export function MoodSlider({
   value,
   defaultValue = 50,
   onValueChange,
-  words = USUAL_WORDS,
+  words: ownWords,
   step = 1,
   variant = 'mood',
   size = 'md',
@@ -81,6 +105,14 @@ export function MoodSlider({
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
+  const usual = useWords('moodSlider', englishWords)
+  const words = ownWords ?? [
+    usual.awful,
+    usual.bad,
+    usual.okay,
+    usual.good,
+    usual.great,
+  ]
 
   const [heldMood, setHeldMood] = useState(defaultValue)
   const [isDragging, setIsDragging] = useState(false)
@@ -460,7 +492,6 @@ function useFaceMotion(chosenMood: number, isDragging: boolean) {
   return { shownMood, turn: readTurn(), follow }
 }
 
-const USUAL_WORDS = ['Awful', 'Bad', 'Okay', 'Good', 'Great']
 const BALL_SIDES = { sm: 52, md: 72, lg: 92 }
 const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const WORD_MILLISECONDS = 260

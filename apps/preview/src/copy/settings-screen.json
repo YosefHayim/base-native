@@ -44,7 +44,7 @@
   "searchedNothing": "unicorn",
   "german": {
     "title": "Einstellungen",
-    "search": "Einstellungen durchsuchen"
+    "searchSettings": "Einstellungen durchsuchen"
   },
   "withoutPerson": "Nobody",
   "title": "Settings screen",
@@ -147,7 +147,7 @@
   "words": {
     "back": "Spoken for the back button. Default Back.",
     "title": "Default Settings.",
-    "search": "Default Search settings.",
+    "searchSettings": "Default Search settings.",
     "clearSearch": "Spoken for the cross. Default Clear search.",
     "nothingFound": "{searched} becomes what was typed. Default Nothing here is called “{searched}”.",
     "failed": "Shown when your app throws. Default That didn't go through. Check your connection and try again."

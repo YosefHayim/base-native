@@ -1,7 +1,11 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
   "files": {
-    "includes": ["**", "!**/.rnstorybook/storybook.requires.ts"]
+    "includes": [
+      "**",
+      "!**/.rnstorybook/storybook.requires.ts",
+      "!apps/preview/public/english-words.ts"
+    ]
   },
   "vcs": {
     "enabled": true,

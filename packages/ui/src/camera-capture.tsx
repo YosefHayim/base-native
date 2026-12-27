@@ -31,6 +31,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { CameraZoomStep } from './camera-capture-zoom'
 
@@ -40,7 +41,30 @@ export interface CameraCaptureMode {
   films?: boolean
 }
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    cameraCapture: CameraCaptureLabels
+  }
+}
+
+const englishWords = {
+  photo: 'Photo',
+  video: 'Video',
+  // Only heard, with a screen reader.
+  modes: 'Mode',
+  takePicture: 'Take a picture',
+  startFilming: 'Start filming',
+  stopFilming: 'Stop filming',
+  zoom: 'Zoom',
+  grid: 'Grid lines',
+  flip: 'Turn the camera around',
+  lastPicture: 'Last picture',
+}
+
 export interface CameraCaptureLabels {
+  photo: string
+  video: string
   modes: string
   takePicture: string
   startFilming: string
@@ -85,9 +109,9 @@ interface PressState {
 
 export function CameraCapture({
   children,
-  modes = DEFAULT_MODES,
+  modes: ownModes,
   mode,
-  defaultMode = modes[0]?.id ?? '',
+  defaultMode = ownModes?.[0]?.id ?? 'picture',
   onModeChange,
   onCapture,
   recording,
@@ -117,7 +141,12 @@ export function CameraCapture({
   const [storedGrid, setStoredGrid] = useState(defaultGrid)
   const [pictureCount, setPictureCount] = useState(0)
 
-  const words = { ...DEFAULT_LABELS, ...labels }
+  const words = useWords('cameraCapture', englishWords, labels)
+  const defaultModes: readonly CameraCaptureMode[] = [
+    { id: 'picture', label: words.photo },
+    { id: 'video', label: words.video, films: true },
+  ]
+  const modes = ownModes ?? defaultModes
   const isGridShown = grid ?? storedGrid
   const isRecording = recording ?? storedRecording
   const shownZoom = zoom ?? storedZoom
@@ -294,22 +323,6 @@ export function CameraCapture({
       </View>
     </Entrance>
   )
-}
-
-const DEFAULT_MODES: readonly CameraCaptureMode[] = [
-  { id: 'picture', label: 'Photo' },
-  { id: 'video', label: 'Video', films: true },
-]
-
-const DEFAULT_LABELS: CameraCaptureLabels = {
-  modes: 'Mode',
-  takePicture: 'Take a picture',
-  startFilming: 'Start filming',
-  stopFilming: 'Stop filming',
-  zoom: 'Zoom',
-  grid: 'Grid lines',
-  flip: 'Turn the camera around',
-  lastPicture: 'Last picture',
 }
 
 const NO_STEPS: readonly CameraZoomStep[] = []

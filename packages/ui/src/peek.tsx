@@ -35,6 +35,27 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+interface PeekControlWords {
+  hidden: string
+  reveal: string
+  hide: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    peek: PeekControlWords
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  hidden: 'Hidden',
+  reveal: 'Reveal',
+  hide: 'Hide',
+}
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, where it decides which drags scroll the page.
@@ -83,11 +104,16 @@ export function Peek({
   defaultOpen = false,
   onOpenChange,
   textStyle,
-  hiddenLabel = 'Hidden',
-  revealLabel = 'Reveal',
-  hideLabel = 'Hide',
+  hiddenLabel,
+  revealLabel,
+  hideLabel,
   style,
 }: PeekProps) {
+  const words = useWords('peek', englishWords, {
+    hidden: hiddenLabel,
+    reveal: revealLabel,
+    hide: hideLabel,
+  })
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
@@ -339,10 +365,10 @@ export function Peek({
 
   function writeButtonWords() {
     if (isOpen) {
-      return `${label}, ${secret}. ${hideLabel}`
+      return `${label}, ${secret}. ${words.hide}`
     }
 
-    return `${hiddenLabel}, ${label}. ${revealLabel}`
+    return `${words.hidden}, ${label}. ${words.reveal}`
   }
 
   function pickSpokenWords() {

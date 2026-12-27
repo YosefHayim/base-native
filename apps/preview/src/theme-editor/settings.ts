@@ -92,6 +92,7 @@ export const languageChoices: readonly EditorLanguage[] = [
   'english',
   'german',
   'french',
+  'hebrew',
 ]
 export const vibrationChoices: readonly EditorVibration[] = ['off', 'on']
 

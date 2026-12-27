@@ -16,6 +16,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 import { VoiceNoteButton, VoiceNoteMark } from './voice-note-parts'
 import {
   CANCEL_DISTANCE,
@@ -34,6 +35,7 @@ import {
   VoiceNoteWave,
   VoiceNoteWaveTrack,
 } from './voice-note-wave'
+import { englishVoiceNoteWords } from './voice-note-words'
 
 export type { VoiceNoteTrim } from './voice-note-rules'
 
@@ -117,24 +119,43 @@ export function VoiceNote({
   numberEffect,
   disabled = false,
   style,
-  recordLabel = 'Record a voice note',
-  stopLabel = 'Stop recording',
-  cancelLabel = 'Cancel recording',
-  sendLabel = 'Send',
-  deleteLabel = 'Delete',
-  playLabel = 'Play',
-  pauseLabel = 'Pause',
-  positionLabel = 'Place in the note',
-  trimStartLabel = 'Start of the note',
-  trimEndLabel = 'End of the note',
-  holdHint = 'Hold to record',
-  slideHint = 'Slide to cancel',
-  releaseHint = 'Release to cancel',
-  tooShortHint = 'Keep holding to record',
-  recordingLabel = 'Recording',
-  cancelledLabel = 'Recording cancelled',
-  sentLabel = 'Voice note sent',
+  recordLabel,
+  stopLabel,
+  cancelLabel,
+  sendLabel,
+  deleteLabel,
+  playLabel,
+  pauseLabel,
+  positionLabel,
+  trimStartLabel,
+  trimEndLabel,
+  holdHint,
+  slideHint,
+  releaseHint,
+  tooShortHint,
+  recordingLabel,
+  cancelledLabel,
+  sentLabel,
 }: VoiceNoteProps) {
+  const words = useWords('voiceNote', englishVoiceNoteWords, {
+    record: recordLabel,
+    stopRecording: stopLabel,
+    cancelRecording: cancelLabel,
+    send: sendLabel,
+    deleteNote: deleteLabel,
+    play: playLabel,
+    pause: pauseLabel,
+    positionInNote: positionLabel,
+    trimStart: trimStartLabel,
+    trimEnd: trimEndLabel,
+    holdHint,
+    slideHint,
+    releaseHint,
+    tooShortHint,
+    recording: recordingLabel,
+    recordingCancelled: cancelledLabel,
+    noteSent: sentLabel,
+  })
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const [state, setState] = useState<VoiceNoteState>(defaultState)
@@ -399,11 +420,11 @@ export function VoiceNote({
   }
 
   let playSign: 'play' | 'pause' = 'play'
-  let playWords = playLabel
+  let playWords = words.play
 
   if (isPlaying) {
     playSign = 'pause'
-    playWords = pauseLabel
+    playWords = words.pause
   }
 
   let playedWhileRecording = 1
@@ -437,11 +458,11 @@ export function VoiceNote({
       onSeek={seek}
       onTrim={trimHandler}
       position={shownPosition}
-      positionLabel={positionLabel}
+      positionLabel={words.positionInNote}
       seconds={seconds}
       start={shownTrim.start}
-      trimEndLabel={trimEndLabel}
-      trimStartLabel={trimStartLabel}
+      trimEndLabel={words.trimEnd}
+      trimStartLabel={words.trimStart}
     />
   )
 
@@ -470,7 +491,7 @@ export function VoiceNote({
         </View>
         <View style={looks.noteRow}>
           <VoiceNoteButton
-            label={deleteLabel}
+            label={words.deleteNote}
             onPress={deleteNote}
             sign="bin"
           />
@@ -483,7 +504,7 @@ export function VoiceNote({
           </MovingNumber>
           <VoiceNoteButton
             disabled={disabled}
-            label={sendLabel}
+            label={words.send}
             look="solid"
             onPress={sendNote}
             sign="send"
@@ -497,35 +518,35 @@ export function VoiceNote({
   let status = ''
 
   if (isRecording) {
-    status = recordingLabel
+    status = words.recording
   }
 
   if (notice == 'cancelled') {
-    status = cancelledLabel
+    status = words.recordingCancelled
   }
 
   if (notice == 'sent') {
-    status = sentLabel
+    status = words.noteSent
   }
 
-  let underLine = slideHint
+  let underLine = words.slideHint
 
   if (isCancelNear) {
-    underLine = releaseHint
+    underLine = words.releaseHint
   }
 
-  let idleLine = holdHint
+  let idleLine = words.holdHint
 
   if (notice == 'tooShort') {
-    idleLine = tooShortHint
+    idleLine = words.tooShortHint
   }
 
   const roomForButton = { marginEnd: GROWN_ROOM + readButtonShift(move) }
 
-  let buttonWords = recordLabel
+  let buttonWords = words.record
 
   if (isRecording) {
-    buttonWords = stopLabel
+    buttonWords = words.stopRecording
   }
 
   function cancelByEscape(event: KeyDownEvent) {
@@ -545,7 +566,7 @@ export function VoiceNote({
 
       {state == 'locked' && (
         <VoiceNoteButton
-          label={cancelLabel}
+          label={words.cancelRecording}
           onPress={cancelByPerson}
           sign="bin"
         />

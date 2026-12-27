@@ -3,11 +3,20 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { CopyButton } from './copy-button'
 import { Illustration } from './illustration'
+import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    successScreen: SuccessWords
+  }
+}
 
 export interface SuccessFact {
   label: string
@@ -16,11 +25,9 @@ export interface SuccessFact {
   copyable?: boolean
 }
 
-export interface SuccessWords {
-  done: string
+export interface SuccessWords extends Pick<SharedWords, 'done' | 'copied'> {
   more: string
-  copy: (label: string) => string
-  copied: string
+  copyValue: (label: string) => string
 }
 
 interface SuccessScreenProps {
@@ -40,13 +47,12 @@ interface SuccessScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const englishWords: SuccessWords = {
-  done: 'Done',
+const englishWords = {
   more: 'See the details',
-  copy: function writeCopy(label: string) {
+  // Only heard, with a screen reader.
+  copyValue(label: string) {
     return `Copy: ${label}`
   },
-  copied: 'Copied',
 }
 
 const NO_FACTS: readonly SuccessFact[] = []
@@ -63,7 +69,7 @@ export function SuccessScreen({
   insets,
   style,
 }: SuccessScreenProps) {
-  const words = { ...englishWords, ...ownWords }
+  const words = useWords('successScreen', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const spokenWords = useWordsAfterArriving(joinSentences(title, line))
 
@@ -134,7 +140,7 @@ function Fact({ fact, words, onCopy }: FactProps) {
         <CopyButton
           copiedLabel={words.copied}
           entrance="none"
-          label={words.copy(fact.label)}
+          label={words.copyValue(fact.label)}
           size="sm"
           style={looks.copyButton}
           text={fact.value}

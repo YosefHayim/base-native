@@ -5,8 +5,25 @@ import { View } from 'react-native'
 import { readBlocks, switchTask } from './markdown-blocks'
 import { MarkdownBlocks } from './markdown-parts'
 import { type MarkdownSize, sharedReading } from './markdown-reading'
+import { useWords } from './use-words'
 
 export type { MarkdownSize } from './markdown-reading'
+
+interface MarkdownWords {
+  copyCode: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    markdown: MarkdownWords
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  copyCode: 'Copy code',
+}
 
 interface MarkdownProps {
   text: string
@@ -27,10 +44,12 @@ export function Markdown({
   onLinkPress,
   onCopy,
   size = 'md',
-  copyLabel = 'Copy code',
-  copiedLabel = 'Copied',
+  copyLabel,
+  copiedLabel,
   style,
 }: MarkdownProps) {
+  const words = useWords('markdown', englishWords, { copyCode: copyLabel })
+
   const blocks = useMemo(
     function readText() {
       return readBlocks(text, isStreaming)
@@ -46,7 +65,7 @@ export function Markdown({
 
       return {
         size,
-        copyLabel,
+        copyLabel: words.copyCode,
         copiedLabel,
         copying: describeCopying(onCopy),
         onLinkPress,
@@ -57,7 +76,7 @@ export function Markdown({
     },
     [
       size,
-      copyLabel,
+      words.copyCode,
       copiedLabel,
       onCopy,
       onLinkPress,

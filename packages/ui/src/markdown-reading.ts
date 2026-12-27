@@ -9,7 +9,8 @@ export type MarkdownSize = 'sm' | 'md' | 'lg'
 interface MarkdownReading {
   size: MarkdownSize
   copyLabel: string
-  copiedLabel: string
+  // Without one, the button says its usual word.
+  copiedLabel: string | undefined
   // Empty when the app gave no way to copy. On a phone nothing is copied then.
   copying: { onCopy?: (code: string) => void | Promise<void> }
   onLinkPress: ((link: string) => void) | undefined
@@ -20,7 +21,7 @@ interface MarkdownReading {
 export const sharedReading = createContext<MarkdownReading>({
   size: 'md',
   copyLabel: '',
-  copiedLabel: '',
+  copiedLabel: undefined,
   copying: {},
   onLinkPress: undefined,
   canChangeTasks: false,

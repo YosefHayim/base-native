@@ -11,6 +11,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
@@ -25,12 +26,21 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { type UserNameCheck, useUserNameCheck } from './use-user-name-check'
+import { useWords } from './use-words'
 import { cleanUserName, SHORTEST_USER_NAME } from './user-name'
 
 export type { UserNameCheck } from './use-user-name-check'
 
-export interface EditProfileWords extends UserNameFieldWords {
-  back: string
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    editProfileScreen: EditProfileWords
+  }
+}
+
+export interface EditProfileWords
+  extends UserNameFieldWords,
+    Pick<SharedWords, 'back'> {
   title: string
   line: string
   choosePicture: string
@@ -49,8 +59,7 @@ export interface EditProfileWords extends UserNameFieldWords {
   failed: string
 }
 
-const DEFAULT_WORDS: EditProfileWords = {
-  back: 'Back',
+const englishWords = {
   title: 'Edit profile',
   line: 'This is what others see',
   choosePicture: 'Change photo',
@@ -106,7 +115,7 @@ export function EditProfileScreen({
   onSave,
   onBack,
 }: EditProfileScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('editProfileScreen', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const nameField = useRef<TextInputInstance>(null)
   const userNameField = useRef<TextInputInstance>(null)

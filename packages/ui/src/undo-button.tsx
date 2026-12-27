@@ -16,6 +16,7 @@ import { CheckMark } from './check-mark'
 import { readTickDelay, readTimeLeft } from './countdown'
 import { useDirection } from './direction'
 import { Entrance } from './entrance'
+import type { SharedWords } from './language'
 import {
   MovingNumber,
   type NumberEffect,
@@ -27,6 +28,29 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { UndoButtonLine } from './undo-button-line'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    undoButton: UndoButtonWords
+  }
+}
+
+interface UndoButtonWords extends Pick<SharedWords, 'undo'> {
+  jobDone: string
+  secondsToUndo: (seconds: number) => string
+  undone: string
+}
+
+const englishWords = {
+  jobDone: 'Done',
+  // Only heard, with a screen reader.
+  secondsToUndo(seconds: number) {
+    return `${seconds} seconds to undo`
+  },
+  undone: 'Undone',
+}
 
 export type UndoButtonVariant =
   'primary' | 'destructive' | 'outline' | 'secondary'
@@ -77,10 +101,10 @@ export function UndoButton({
   onCountingChange,
   seconds = 5,
   paused = false,
-  undoLabel = 'Undo',
-  doneLabel = 'Done',
-  startedLabel = `${seconds} seconds to undo`,
-  undoneLabel = 'Undone',
+  undoLabel,
+  doneLabel,
+  startedLabel,
+  undoneLabel,
   variant = 'primary',
   size = 'md',
   numberEffect: ownNumberEffect,
@@ -90,6 +114,12 @@ export function UndoButton({
   const looks = useLooks(describeLooks)
   const numberEffect = useNumberEffect(ownNumberEffect)
   const theme = useTheme()
+  const words = useWords('undoButton', englishWords, {
+    undo: undoLabel,
+    jobDone: doneLabel,
+    undone: undoneLabel,
+  })
+  const startedWords = startedLabel ?? words.secondsToUndo(seconds)
   const [storedCounting, setStoredCounting] = useState(false)
   const [isDone, setIsDone] = useState(false)
   const [spokenWords, setSpokenWords] = useState('')
@@ -143,7 +173,7 @@ export function UndoButton({
 
   function finish() {
     setIsDone(true)
-    setSpokenWords(doneLabel)
+    setSpokenWords(words.jobDone)
     changeCounting(false)
     onCommit()
   }
@@ -156,7 +186,7 @@ export function UndoButton({
 
     if (phase == 'ready') {
       pressedAt.current = Date.now()
-      setSpokenWords(startedLabel)
+      setSpokenWords(startedWords)
       changeCounting(true)
       return
     }
@@ -168,7 +198,7 @@ export function UndoButton({
       return
     }
 
-    setSpokenWords(undoneLabel)
+    setSpokenWords(words.undone)
     changeCounting(false)
   }
 
@@ -195,16 +225,16 @@ export function UndoButton({
         return label
 
       case 'counting':
-        return undoLabel
+        return words.undo
 
       case 'done':
-        return doneLabel
+        return words.jobDone
     }
   }
 
   // When the app took it back the words are cleared, so the next start is heard.
   function pickAnnouncement() {
-    if (phase == 'ready' && spokenWords == startedLabel) {
+    if (phase == 'ready' && spokenWords == startedWords) {
       return ''
     }
 
@@ -256,7 +286,7 @@ export function UndoButton({
             <UndoMark color={theme.foreground} />
 
             <Text numberOfLines={1} style={looks.label}>
-              {undoLabel}
+              {words.undo}
             </Text>
 
             {numberEffect == 'none' && (
@@ -284,7 +314,7 @@ export function UndoButton({
               numberOfLines={1}
               style={[looks.label, { color: colors.ink }]}
             >
-              {doneLabel}
+              {words.jobDone}
             </Text>
           </ButtonFace>
         </View>

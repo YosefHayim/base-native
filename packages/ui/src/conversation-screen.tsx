@@ -45,6 +45,7 @@ import { useConversationPlace } from './use-conversation-place'
 import { useConversationResend } from './use-conversation-resend'
 import { useRightToLeft } from './use-right-to-left'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
 export type { ChatFile } from './chat-input'
 export type { ConversationMessage } from './conversation-lines'
@@ -144,11 +145,10 @@ function OneConversation({
   style,
 }: Omit<ConversationScreenProps, 'conversationId'>) {
   const looks = useLooks(describeLooks)
-  const words = useMemo(
-    function mixWords() {
-      return { ...englishConversationWords, ...ownWords }
-    },
-    [ownWords],
+  const words = useWords(
+    'conversationScreen',
+    englishConversationWords,
+    ownWords,
   )
   const isReadable = status == 'ready' || status == 'offline'
   const isShown = isReadable && messages.length > 0
@@ -336,7 +336,7 @@ function OneConversation({
   let earlierLabel = words.earlier
 
   if (earlierLoad.problem != null) {
-    earlierLabel = words.retry
+    earlierLabel = words.tryAgain
   }
 
   const earlierButton = (
@@ -378,7 +378,7 @@ function OneConversation({
         onVideoCall={onVideoCall}
       />
 
-      {status == 'loading' && <LoadingMessages label={words.loading} />}
+      {status == 'loading' && <LoadingMessages label={words.loadingMessages} />}
 
       {status == 'failed' && (
         <View style={looks.note}>
@@ -389,7 +389,7 @@ function OneConversation({
           {onRetry != null && (
             <ScreenButton
               isWaiting={isSending}
-              label={words.retry}
+              label={words.tryAgain}
               variant="outline"
               onPress={function retry() {
                 send(onRetry)

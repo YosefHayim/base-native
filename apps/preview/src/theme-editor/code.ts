@@ -1,4 +1,4 @@
-import { readLanguageChoices } from './languages'
+import { readDirection, readLanguageChoices } from './languages'
 import {
   defaultSettings,
   pickThemeChoices,
@@ -35,11 +35,22 @@ export function writeThemeCode(settings: ThemeSettings) {
     providerWords.push('vibrate={vibrate}')
   }
 
+  let home = ['      <Home />']
+
+  if (readDirection(settings.language) == 'rtl') {
+    imports.unshift(DIRECTION_IMPORT)
+    home = [
+      '      <DirectionProvider direction="rtl">',
+      '        <Home />',
+      '      </DirectionProvider>',
+    ]
+  }
+
   const app = [
     'export function App() {',
     '  return (',
     `    <${providerWords.join(' ')}>`,
-    '      <Home />',
+    ...home,
     '    </ThemeProvider>',
     '  )',
     '}',
@@ -76,6 +87,8 @@ function writeWord(word: string) {
 const THEME_IMPORT = "import { createTheme } from 'base-native/theme'"
 const PROVIDER_IMPORT =
   "import { ThemeProvider } from 'base-native/theme-provider'"
+const DIRECTION_IMPORT =
+  "import { DirectionProvider } from 'base-native/direction'"
 const LANGUAGE_IMPORT = "import { createLanguage } from 'base-native/language'"
 const FEELING_IMPORT = "import type { Feeling } from 'base-native/vibration'"
 const HAPTICS_IMPORT = "import * as Haptics from 'expo-haptics'"

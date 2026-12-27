@@ -11,6 +11,25 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    tag: TagWords
+  }
+}
+
+interface TagWords {
+  removeTag: (label: string) => string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  removeTag(label: string) {
+    return `Remove ${label}`
+  },
+}
 
 interface TagProps {
   label: string
@@ -31,6 +50,7 @@ interface PressState {
 function TagClose({ label, onClose }: TagCloseProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const words = useWords('tag', englishWords)
   const closeSide = 12
   const closeStrokeWidth = 1.5
 
@@ -44,7 +64,7 @@ function TagClose({ label, onClose }: TagCloseProps) {
 
   return (
     <Pressable
-      accessibilityLabel={`Remove ${label}`}
+      accessibilityLabel={words.removeTag(label)}
       accessibilityRole="button"
       hitSlop={theme.actionGap}
       onPress={onClose}

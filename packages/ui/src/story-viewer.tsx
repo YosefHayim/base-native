@@ -48,6 +48,7 @@ import {
   type StoryDrag,
   type StoryStep,
 } from './story-viewer-rules'
+import { englishStoryViewerWords } from './story-viewer-words'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -58,6 +59,7 @@ import {
   useReducedMotion,
   useTimeScale,
 } from './use-reduced-motion'
+import { useWords } from './use-words'
 import { WindowTop } from './window-top'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -143,14 +145,22 @@ export function StoryViewer({
   seen = NOTHING_SEEN,
   onSeen,
   stage = 'screen',
-  closeLabel = 'Close',
-  pauseLabel = 'Pause',
-  playLabel = 'Play',
-  earlierLabel = 'Back',
-  laterLabel = 'Next',
-  formatPlace = writePlace,
+  closeLabel,
+  pauseLabel,
+  playLabel,
+  earlierLabel,
+  laterLabel,
+  formatPlace,
   style,
 }: StoryViewerProps) {
+  const words = useWords('storyViewer', englishStoryViewerWords, {
+    close: closeLabel,
+    pause: pauseLabel,
+    play: playLabel,
+    previousSlide: earlierLabel,
+    nextSlide: laterLabel,
+    slidePlace: formatPlace,
+  })
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -192,18 +202,18 @@ export function StoryViewer({
   return (
     <Shell label={shownStory.name} onClose={close} stage={stage}>
       <StoryStage
-        closeLabel={closeLabel}
-        earlierLabel={earlierLabel}
-        formatPlace={formatPlace}
+        closeLabel={words.close}
+        earlierLabel={words.previousSlide}
+        formatPlace={words.slidePlace}
         isOpen={isOpen}
         isThereAtOnce={wasClosed == false}
-        laterLabel={laterLabel}
+        laterLabel={words.nextSlide}
         onClose={close}
         onGone={rememberGone}
         onSeen={onSeen}
         onStoryChange={changeStory}
-        pauseLabel={pauseLabel}
-        playLabel={playLabel}
+        pauseLabel={words.pause}
+        playLabel={words.play}
         seen={seen}
         shownStory={shownStory}
         stage={stage}
@@ -878,10 +888,6 @@ function StepButton({
       )}
     </Pressable>
   )
-}
-
-function writePlace(slideNumber: number, slideCount: number) {
-  return `${slideNumber} of ${slideCount}`
 }
 
 function takeTouch() {

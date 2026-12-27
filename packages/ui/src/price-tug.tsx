@@ -33,12 +33,28 @@ import {
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
 declare module 'react-native' {
   interface ViewStyle {
     touchAction?: 'none' | 'pan-y'
+  }
+}
+
+const englishWords = {
+  yourOffer: 'You offer',
+  theirAsk: 'They ask',
+  likely: 'Likely',
+  // Only heard, with a screen reader.
+  price: 'Price',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    priceTug: typeof englishWords
   }
 }
 
@@ -95,13 +111,19 @@ export function PriceTug({
   currency = '',
   formatPrice: ownFormatPrice,
   numberEffect,
-  label = 'Price',
-  yourLabel = 'You offer',
-  theirLabel = 'They ask',
-  likelyLabel = 'Likely',
+  label,
+  yourLabel,
+  theirLabel,
+  likelyLabel,
   disabled = false,
   style,
 }: PriceTugProps) {
+  const words = useWords('priceTug', englishWords, {
+    yourOffer: yourLabel,
+    theirAsk: theirLabel,
+    likely: likelyLabel,
+    price: label,
+  })
   const looks = useLooks(describeLooks)
   const locale = useLocale()
   const direction = useRopeDirection()
@@ -240,7 +262,7 @@ export function PriceTug({
     const spokenParts = [formatPrice(price), yourGap, theirGap]
 
     if (isLikely) {
-      spokenParts.push(likelyLabel)
+      spokenParts.push(words.likely)
     }
 
     return spokenParts.filter(Boolean).join(', ')
@@ -280,21 +302,21 @@ export function PriceTug({
     <View style={[looks.root, disabled && looks.disabled, style]}>
       <View style={looks.captions}>
         <Caption
-          label={yourLabel}
+          label={words.yourOffer}
           price={formatPrice(yourPrice)}
           side="start"
         />
 
         {hasLikelyPart && (
           <Caption
-            label={likelyLabel}
+            label={words.likely}
             price={`${formatPrice(likelyFrom)}–${formatPrice(likelyTo)}`}
             side="middle"
           />
         )}
 
         <Caption
-          label={theirLabel}
+          label={words.theirAsk}
           price={formatPrice(theirPrice)}
           side="end"
         />
@@ -302,7 +324,7 @@ export function PriceTug({
 
       <View
         accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={label}
+        accessibilityLabel={words.price}
         accessibilityRole="adjustable"
         accessibilityState={{ disabled }}
         accessibilityValue={{

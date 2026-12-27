@@ -18,12 +18,13 @@ import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { UnreadCount } from './unread-count'
 import {
   type DescribeUnread,
-  describeUnreadInEnglish,
+  englishUnreadCountWords,
   readUnreadLabel,
 } from './unread-count-words'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
 import { useTimeScale } from './use-reduced-motion'
 import { useSelectionMotion } from './use-selection-motion'
+import { useWords } from './use-words'
 
 const INDICATOR_WIDTH = 56
 
@@ -85,11 +86,14 @@ export function TabBar({
   value: passedName,
   defaultValue,
   onValueChange,
-  describeUnread = describeUnreadInEnglish,
+  describeUnread,
   style,
   entrance,
 }: TabBarProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('unreadCount', englishUnreadCountWords, {
+    unread: describeUnread,
+  })
   const theme = useTheme()
   const isRightToLeft = useIsRightToLeft()
   const selectionMotion = useSelectionMotion()
@@ -140,7 +144,7 @@ export function TabBar({
   function showTab(tab: TabBarTab) {
     return (
       <TabBarTabButton
-        describeUnread={describeUnread}
+        describeUnread={words.unread}
         isActive={tab.name == activeName}
         isLast={tab == tabs.at(-1)}
         isShownActive={tab.name == shownName}

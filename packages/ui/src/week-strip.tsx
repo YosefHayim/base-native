@@ -19,6 +19,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useDirection } from './direction'
+import type { SharedWords } from './language'
 import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
@@ -32,6 +33,7 @@ import {
 } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWeekStart } from './use-week-start'
+import { useWords } from './use-words'
 import {
   addDays,
   DAYS_IN_WEEK,
@@ -47,6 +49,28 @@ import { useWeekSwipe } from './week-strip-swipe'
 export interface WeekStripMark {
   date: Date
   count: number
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  previousWeek: 'Previous week',
+  nextWeek: 'Next week',
+  marked: function writeMarked(count: number) {
+    return `${count} marked`
+  },
+}
+
+interface WeekStripWords extends Pick<SharedWords, 'today'> {
+  previousWeek: string
+  nextWeek: string
+  marked: (count: number) => string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    weekStrip: WeekStripWords
+  }
 }
 
 interface WeekStripProps {
@@ -105,16 +129,22 @@ export function WeekStrip({
   defaultValue = null,
   onValueChange,
   marks = [],
-  formatMarks = formatDefaultMarks,
+  formatMarks,
   minDate,
   maxDate,
   weekStartsOn: ownWeekStart,
   locale: ownLocale,
-  previousLabel = 'Previous week',
-  nextLabel = 'Next week',
-  todayLabel = 'today',
+  previousLabel,
+  nextLabel,
+  todayLabel,
   style,
 }: WeekStripProps) {
+  const words = useWords('weekStrip', englishWords, {
+    previousWeek: previousLabel,
+    nextWeek: nextLabel,
+    today: todayLabel,
+    marked: formatMarks,
+  })
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
@@ -451,14 +481,14 @@ export function WeekStrip({
     const spokenParts = [spokenNames.format(day)]
 
     if (isToday) {
-      spokenParts.push(todayLabel)
+      spokenParts.push(words.today)
     }
 
     if (markCount > 0) {
-      spokenParts.push(formatMarks(markCount))
+      spokenParts.push(words.marked(markCount))
     }
 
-    const words = {
+    const dayWords = {
       weekday: weekdayNames.format(day),
       spoken: spokenParts.join(', '),
     }
@@ -485,7 +515,7 @@ export function WeekStrip({
         isToday={isToday}
         key={dayKey}
         markCount={markCount}
-        words={words}
+        words={dayWords}
         {...presses}
       />
     )
@@ -576,7 +606,7 @@ export function WeekStrip({
         </Text>
 
         <Pressable
-          accessibilityLabel={previousLabel}
+          accessibilityLabel={words.previousWeek}
           accessibilityRole="button"
           accessibilityState={{ disabled: !canGoBack }}
           disabled={!canGoBack}
@@ -589,7 +619,7 @@ export function WeekStrip({
         </Pressable>
 
         <Pressable
-          accessibilityLabel={nextLabel}
+          accessibilityLabel={words.nextWeek}
           accessibilityRole="button"
           accessibilityState={{ disabled: !canGoOn }}
           disabled={!canGoOn}
@@ -719,10 +749,6 @@ function pickPageSize(width: number) {
   }
 
   return { width }
-}
-
-function formatDefaultMarks(count: number) {
-  return `${count} marked`
 }
 
 function pickReach(isOnScreen: boolean) {

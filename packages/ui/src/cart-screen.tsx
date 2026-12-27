@@ -15,7 +15,7 @@ import {
 import { LoadingCartRows } from './cart-screen-loading'
 import { CartRow } from './cart-screen-row'
 import { CartSums } from './cart-screen-sums'
-import { type CartWords, englishCartWords } from './cart-screen-words'
+import { type CartWords, englishCartScreenWords } from './cart-screen-words'
 import { CouponField, type CouponFieldLabels } from './coupon-field'
 import type { Coupon } from './coupon-field-rules'
 import { cartScene } from './illustration-cart'
@@ -40,6 +40,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { type CheckCoupon, useCartCoupon } from './use-cart-coupon'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
 export type { CartItem } from './cart-items'
 export type { CartWords } from './cart-screen-words'
@@ -100,7 +101,7 @@ export function CartScreen({
   insets,
   style,
 }: CartScreenProps) {
-  const words = { ...englishCartWords, ...ownWords }
+  const words = useWords('cartScreen', englishCartScreenWords, ownWords)
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
   const [ownItems, setOwnItems] = useState(defaultItems)
@@ -267,7 +268,7 @@ export function CartScreen({
   if (status == 'loading') {
     return (
       <ScreenFrame {...frame} title={words.title}>
-        <LoadingCartRows label={words.loading} />
+        <LoadingCartRows label={words.cartLoading} />
       </ScreenFrame>
     )
   }
@@ -306,7 +307,9 @@ export function CartScreen({
   const couponLabels: Partial<CouponFieldLabels> = {
     add: words.addCoupon,
     apply: words.applyCoupon,
-    remove: words.removeCoupon,
+    removeCode(code: string) {
+      return `${words.removeCoupon} ${code}`
+    },
   }
 
   if (spokenChange != '' && isCounting == false) {

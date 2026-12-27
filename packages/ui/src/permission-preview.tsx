@@ -17,9 +17,11 @@ import {
   type PreviewContact,
   type PreviewMessage,
 } from './permission-preview-picture'
+import { englishPermissionPreviewWords } from './permission-preview-words'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { LocationPrecision, PreviewContact, PreviewMessage }
 
@@ -73,21 +75,35 @@ export function PermissionPreview({
   messages = [],
   onContinue,
   onDecline,
-  seesLabel = 'Sees',
-  neverSeesLabel = 'Never sees',
-  precisionLabel = 'How precise',
-  approximateLabel = 'Approximate',
-  exactLabel = 'Exact',
-  approximateCaption = 'The app sees this area, not where you stand in it.',
-  exactCaption = 'The app sees the exact spot where you stand.',
-  frameLabel = 'In the frame: the app sees it',
-  outsideLabel = 'Outside: it does not',
-  hiddenLabel = 'others stay hidden',
-  countLabel = 'notifications in a day',
-  continueLabel = 'Continue',
-  declineLabel = 'Not now',
+  seesLabel,
+  neverSeesLabel,
+  precisionLabel,
+  approximateLabel,
+  exactLabel,
+  approximateCaption,
+  exactCaption,
+  frameLabel,
+  outsideLabel,
+  hiddenLabel,
+  countLabel,
+  continueLabel,
+  declineLabel,
   style,
 }: PermissionPreviewProps) {
+  const words = useWords('permissionPreview', englishPermissionPreviewWords, {
+    sees: seesLabel,
+    neverSees: neverSeesLabel,
+    precision: precisionLabel,
+    approximate: approximateLabel,
+    exact: exactLabel,
+    approximateCaption,
+    exactCaption,
+    inFrame: frameLabel,
+    outsideFrame: outsideLabel,
+    notificationsInADay: countLabel,
+    continue: continueLabel,
+    notNow: declineLabel,
+  })
   const looks = useLooks(describeLooks)
   const [ownPrecision, setOwnPrecision] = useState(defaultPrecision)
   const [given, setGiven] = useState<GivenAnswer>()
@@ -97,10 +113,19 @@ export function PermissionPreview({
   const shownPrecision = precision ?? ownPrecision
   const isAnswered = given?.kind == kind
 
-  let caption = approximateCaption
+  let caption = words.approximateCaption
 
   if (shownPrecision == 'exact') {
-    caption = exactCaption
+    caption = words.exactCaption
+  }
+
+  // A label of the app's own stands after the number, as it always has.
+  function writeHiddenContacts(count: number) {
+    if (hiddenLabel != null) {
+      return `${count} ${hiddenLabel}`
+    }
+
+    return words.othersHidden(count)
   }
 
   const spokenParts: string[] = []
@@ -110,11 +135,11 @@ export function PermissionPreview({
   }
 
   if (sees.length > 0) {
-    spokenParts.push(`${seesLabel}: ${sees.join(', ')}.`)
+    spokenParts.push(`${words.sees}: ${sees.join(', ')}.`)
   }
 
   if (neverSees.length > 0) {
-    spokenParts.push(`${neverSeesLabel}: ${neverSees.join(', ')}.`)
+    spokenParts.push(`${words.neverSees}: ${neverSees.join(', ')}.`)
   }
 
   const summary = spokenParts.join(' ')
@@ -176,15 +201,26 @@ export function PermissionPreview({
 
       case 'camera':
         return (
-          <CameraPicture frameLabel={frameLabel} outsideLabel={outsideLabel} />
+          <CameraPicture
+            frameLabel={words.inFrame}
+            outsideLabel={words.outsideFrame}
+          />
         )
 
       case 'contacts':
-        return <ContactsPicture contacts={contacts} hiddenLabel={hiddenLabel} />
+        return (
+          <ContactsPicture
+            contacts={contacts}
+            writeHiddenContacts={writeHiddenContacts}
+          />
+        )
 
       case 'notifications':
         return (
-          <NotificationsPicture countLabel={countLabel} messages={messages} />
+          <NotificationsPicture
+            countLabel={words.notificationsInADay}
+            messages={messages}
+          />
         )
     }
   }
@@ -206,7 +242,7 @@ export function PermissionPreview({
 
       {kind == 'location' && (
         <View
-          accessibilityLabel={precisionLabel}
+          accessibilityLabel={words.precision}
           role="radiogroup"
           onKeyDown={chooseWithArrow}
           style={looks.choices}
@@ -214,14 +250,14 @@ export function PermissionPreview({
           <PrecisionChoice
             choiceRef={approximateChoice}
             isChosen={shownPrecision == 'approximate'}
-            label={approximateLabel}
+            label={words.approximate}
             precision="approximate"
             onChoose={choosePrecision}
           />
           <PrecisionChoice
             choiceRef={exactChoice}
             isChosen={shownPrecision == 'exact'}
-            label={exactLabel}
+            label={words.exact}
             precision="exact"
             onChoose={choosePrecision}
           />
@@ -231,13 +267,13 @@ export function PermissionPreview({
       {(sees.length > 0 || neverSees.length > 0) && (
         <View style={looks.columns}>
           <SightColumn
-            heading={seesLabel}
+            heading={words.sees}
             lines={sees}
             settlesNewLines={hasChanged}
             isSeen
           />
           <SightColumn
-            heading={neverSeesLabel}
+            heading={words.neverSees}
             lines={neverSees}
             settlesNewLines={hasChanged}
             isSeen={false}
@@ -253,13 +289,13 @@ export function PermissionPreview({
         <AnswerButton
           disabled={isAnswered}
           isChosen={isAnswered && given?.answer == 'decline'}
-          label={declineLabel}
+          label={words.notNow}
           onPress={declineForNow}
         />
         <AnswerButton
           disabled={isAnswered}
           isChosen={isAnswered && given?.answer == 'continue'}
-          label={continueLabel}
+          label={words.continue}
           onPress={continueToTheSystem}
         />
       </View>

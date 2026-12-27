@@ -12,6 +12,7 @@ import { Announcement } from './announcement'
 import { BrandIcon, type BrandIconName } from './brand-icon'
 import { readBrandIconDefinition } from './brand-icon-registry'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { SharedWords } from './language'
 import { DoneAnswer, FailureRing, FailureShake } from './social-button-answer'
 import type { LoadingPaint } from './social-button-light'
 import { readBrandLights } from './social-button-lights'
@@ -25,6 +26,7 @@ import {
 } from './social-button-words'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 const SOCIAL_ICON_SIDE = 20
 
@@ -47,6 +49,24 @@ export type SocialButtonLoadingEffect =
   | 'relay'
   | 'beams'
   | 'quiet'
+
+interface SocialButtonWords extends Pick<SharedWords, 'loading'> {
+  finished: string
+  failed: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    socialButton: SocialButtonWords
+  }
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  finished: 'Done',
+  failed: 'That didn’t work',
+}
 
 interface SocialMarkProps {
   color: string | null
@@ -108,12 +128,12 @@ export function SocialButton({
   const isPressable = canPressAgain(status)
   const name = label ?? readBrandIconDefinition(platform).title
 
-  const statusWords = pickStatusWords({
-    doneLabel,
-    failedLabel,
-    loadingLabel,
-    shownStatus,
+  const spokenWords = useWords('socialButton', englishWords, {
+    finished: doneLabel,
+    failed: failedLabel,
+    loading: loadingLabel,
   })
+  const statusWords = pickStatusWords(shownStatus, spokenWords)
 
   const side = readControlSide(size, theme)
   const shownLabel = label ?? null
@@ -237,31 +257,22 @@ function measureContent(wordsWidth: number, besideWords: number): number {
   return besideWords + wordsWidth
 }
 
-interface StatusLabels {
-  doneLabel: string | undefined
-  failedLabel: string | undefined
-  loadingLabel: string | undefined
-  shownStatus: SocialButtonStatus
-}
-
-function pickStatusWords({
-  doneLabel = 'Done',
-  failedLabel = 'That didn’t work',
-  loadingLabel = 'Loading',
-  shownStatus,
-}: StatusLabels): string {
+function pickStatusWords(
+  shownStatus: SocialButtonStatus,
+  words: SocialButtonWords,
+): string {
   switch (shownStatus) {
     case 'idle':
       return ''
 
     case 'loading':
-      return loadingLabel
+      return words.loading
 
     case 'done':
-      return doneLabel
+      return words.finished
 
     case 'failed':
-      return failedLabel
+      return words.failed
   }
 }
 

@@ -21,6 +21,13 @@ const german = createLanguage({
 
 const austrian = createLanguage({ words: { shared: { today: 'Heit' } } })
 
+const longToday = createLanguage({
+  words: {
+    shared: { today: 'Heute' },
+    calendar: { today: 'Zum heutigen Tag', nextMonth: undefined },
+  },
+})
+
 const march = <Calendar showToday defaultMonth={new Date(2024, 2, 1)} />
 
 const toppings = (
@@ -47,6 +54,14 @@ function staysEnglishWhereAWordIsMissing() {
 
   expect(calendar).toContain('Nächster Monat')
   expect(calendar).toContain('Previous month')
+}
+
+function saysTheWordOfItsGroupFirst() {
+  expect(writeScreen(longToday, march)).toContain('Zum heutigen Tag')
+}
+
+function staysEnglishForAnUndefinedWord() {
+  expect(writeScreen(longToday, march)).toContain('Next month')
 }
 
 function bendsAWordAroundAName() {
@@ -76,6 +91,8 @@ function takesOverTheOtherWords() {
 describe('one list of words for the whole app', function describeWords() {
   test('a shared word is translated once', saysASharedWordEverywhere)
   test('a missing word stays English', staysEnglishWhereAWordIsMissing)
+  test('an undefined word stays English', staysEnglishForAnUndefinedWord)
+  test('a control can say a shared word its way', saysTheWordOfItsGroupFirst)
   test('a word can be built around a name', bendsAWordAroundAName)
   test('a word on one control wins', listensToTheControlFirst)
   test('a language inside another one keeps the rest', takesOverTheOtherWords)

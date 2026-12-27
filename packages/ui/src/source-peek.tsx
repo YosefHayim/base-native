@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native'
 import { followPageMoves } from './feature-tour-page'
+import type { SharedWords } from './language'
 import { type PeekSource, SourcePeekCard } from './source-peek-card'
 import {
   isOnScreen,
@@ -23,8 +24,33 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { useWords } from './use-words'
 
 export type { PeekSource } from './source-peek-card'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    sourcePeek: SourcePeekWords
+  }
+}
+
+interface SourcePeekWords extends Pick<SharedWords, 'close'> {
+  open: string
+  sourceNumber: (number: string) => string
+  previousSource: string
+  nextSource: string
+}
+
+const englishWords = {
+  open: 'Open',
+  // Only heard, with a screen reader.
+  sourceNumber(number: string) {
+    return `Source ${number}`
+  },
+  previousSource: 'Previous source',
+  nextSource: 'Next source',
+}
 
 interface SourcePeekProps {
   label: string
@@ -48,11 +74,11 @@ export function SourcePeek({
   defaultOpen = false,
   onOpenChange,
   onSourcePress = openInBrowser,
-  sourceLabel = 'Source',
-  openLabel = 'Open',
-  closeLabel = 'Close',
-  previousLabel = 'Previous source',
-  nextLabel = 'Next source',
+  sourceLabel,
+  openLabel,
+  closeLabel,
+  previousLabel,
+  nextLabel,
   style,
 }: SourcePeekProps) {
   const looks = useLooks(describeLooks)
@@ -70,7 +96,23 @@ export function SourcePeek({
   const [isOnlyHovered, setIsOnlyHovered] = useState(false)
 
   const isPinned = isOpen && isOnlyHovered == false
-  const spokenName = `${sourceLabel} ${label}`
+  let writeOwnSourceNumber: ((number: string) => string) | undefined
+
+  // The app's own word for "Source" stands before the number.
+  if (sourceLabel != null) {
+    writeOwnSourceNumber = function writeSourceNumber(number: string) {
+      return `${sourceLabel} ${number}`
+    }
+  }
+
+  const words = useWords('sourcePeek', englishWords, {
+    sourceNumber: writeOwnSourceNumber,
+    open: openLabel,
+    close: closeLabel,
+    previousSource: previousLabel,
+    nextSource: nextLabel,
+  })
+  const spokenName = words.sourceNumber(label)
 
   // A card that the mouse only visits lets the page scroll on without it.
   const leaveVisitedCard = useEffectEvent(function leaveVisitedCard() {
@@ -250,7 +292,12 @@ export function SourcePeek({
             open={isOpen}
             pinned={isPinned}
             sources={sources}
-            words={{ openLabel, closeLabel, previousLabel, nextLabel }}
+            words={{
+              openLabel: words.open,
+              closeLabel: words.close,
+              previousLabel: words.previousSource,
+              nextLabel: words.nextSource,
+            }}
           />
         )}
       </View>

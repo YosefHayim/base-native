@@ -37,6 +37,7 @@ import {
   writeLength,
   writeTime,
 } from './day-ring-time'
+import { englishDayRingWords } from './day-ring-words'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import type { Theme } from './theme'
@@ -46,6 +47,7 @@ import {
   useTheme,
   useVibration,
 } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { DayRange } from './day-ring-time'
 
@@ -134,10 +136,10 @@ export function DayRing({
   longest = DAY_MINUTES - 30,
   startSign,
   endSign,
-  startLabel = 'From',
-  endLabel = 'To',
+  startLabel,
+  endLabel,
   formatTime = writeTime,
-  formatLength = writeLength,
+  formatLength,
   numberEffect,
   size = 'md',
   disabled = false,
@@ -155,7 +157,17 @@ export function DayRing({
   const ringRef = useRef<ComponentRef<typeof View>>(null)
   const appRange = value ?? ownValue
   const range = fitRange(appRange, limits)
-  const lengthWords = formatLength(readLength(range))
+  const words = useWords('dayRing', englishDayRingWords, {
+    from: startLabel,
+    to: endLabel,
+  })
+  const length = readLength(range)
+  let lengthWords = writeLength(length, words)
+
+  if (formatLength != null) {
+    lengthWords = formatLength(length)
+  }
+
   const startWords = formatTime(range.start)
   const endWords = formatTime(range.end)
   const apartMinutes =
@@ -371,7 +383,7 @@ export function DayRing({
         <Handle
           disabled={disabled}
           isHeld={heldGrip == 'start' || heldGrip == 'both'}
-          label={startLabel}
+          label={words.from}
           minute={range.start}
           shownAt={shownEnds.start}
           onMove={moveStart}
@@ -383,7 +395,7 @@ export function DayRing({
         <Handle
           disabled={disabled}
           isHeld={heldGrip == 'end' || heldGrip == 'both'}
-          label={endLabel}
+          label={words.to}
           minute={range.end}
           shownAt={shownEnds.end}
           onMove={moveEnd}

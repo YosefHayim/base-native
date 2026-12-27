@@ -1,12 +1,19 @@
+import type { SharedWords } from './language'
 import { useLocale } from './locale'
 import { type DayHalf, readHour, readMinute } from './time-picker-rules'
 
 export type Clock = 12 | 24
 
-export interface TimePickerLabels {
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    timePicker: TimePickerLabels
+  }
+}
+
+export interface TimePickerLabels extends Pick<SharedWords, 'cancel'> {
   open: string
   title: string
-  cancel: string
   confirm: string
   notATime: (example: string) => string
   movedTime: (time: string) => string
@@ -17,15 +24,14 @@ export interface TimeFormat {
   clock: Clock
 }
 
-export const defaultTimeLabels: TimePickerLabels = {
+export const englishTimePickerWords = {
   open: 'Choose a time',
   title: 'Time',
-  cancel: 'Cancel',
   confirm: 'Done',
-  notATime(example) {
+  notATime(example: string) {
     return `Type a time like ${example}.`
   },
-  movedTime(time) {
+  movedTime(time: string) {
     return `Set to ${time}, the closest one you can choose.`
   },
 }

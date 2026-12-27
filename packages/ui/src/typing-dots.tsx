@@ -14,8 +14,13 @@ import { Fold } from './swipe-reply-fold'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { describeWriters, listDotMoments } from './typing-dots-words'
+import {
+  describeWriters,
+  englishTypingDotsWords,
+  listDotMoments,
+} from './typing-dots-words'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type TypingDotsLayout = 'bubble' | 'line'
 
@@ -36,10 +41,11 @@ export function TypingDots({
   people,
   layout = 'bubble',
   avatars: hasAvatars = true,
-  describe = describeWriters,
+  describe,
   style,
 }: TypingDotsProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('typingDots', englishTypingDotsWords)
   const isWriting = people.length > 0
 
   // The last ones stay drawn while the row folds away.
@@ -49,8 +55,18 @@ export function TypingDots({
     setDrawnPeople(people)
   }
 
-  const spokenWords = describe(people.map(readName))
-  const drawnWords = describe(drawnPeople.map(readName))
+  function writeSentence(writers: readonly TypingPerson[]): string {
+    const names = writers.map(readName)
+
+    if (describe != null) {
+      return describe(names)
+    }
+
+    return describeWriters(names, words)
+  }
+
+  const spokenWords = writeSentence(people)
+  const drawnWords = writeSentence(drawnPeople)
 
   return (
     <View style={[looks.outside, style]}>

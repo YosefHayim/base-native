@@ -29,11 +29,12 @@ import {
   toggleRow,
   writeDayInWords,
 } from './data-table-rules'
-import { type DataTableLabels, englishLabels } from './data-table-words'
+import { type DataTableLabels, englishDataTableWords } from './data-table-words'
 import type { IconName } from './icon'
 import type { ListFooterStatus } from './list-footer-next-page'
 import { useLocale } from './locale'
 import { useRightToLeft } from './use-right-to-left'
+import { useWords } from './use-words'
 
 // A date is written as 2027-05-01, with or without a time behind it.
 export type DataTableColumnKind = 'text' | 'number' | 'date' | 'choice'
@@ -191,7 +192,7 @@ export function useDataTableState<Row extends DataTableRow>(
 
   const isRightToLeft = useRightToLeft()
   const locale = useLocale()
-  const labels = { ...englishLabels, ...settings.labels }
+  const labels = useWords('dataTable', englishDataTableWords, settings.labels)
 
   const [sort, setSort] = useHeld(
     settings.sort,

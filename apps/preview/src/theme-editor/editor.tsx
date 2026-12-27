@@ -7,6 +7,7 @@ import copy from '@/copy/theme-editor.json'
 import { CodeBox } from '@/docs/code-box'
 
 import { writeThemeCode } from './code'
+import { EveryWord } from './every-word'
 import type { SettingsControl } from './setting-choice'
 import { findAdjustedBrand, type ThemeSettings } from './settings'
 import { SettingsDock } from './settings-dock'
@@ -78,6 +79,7 @@ export function ThemeEditor({ settings, onSettingsChange }: SettingsControl) {
                 </Text>
               )
             })}
+            <EveryWord />
           </View>
         )}
       </View>

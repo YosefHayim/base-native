@@ -1,8 +1,17 @@
+import type { SharedWords } from './language'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    checkoutScreen: CheckoutWords
+  }
+}
+
 // Words in braces become the real amount.
-export interface CheckoutWords {
+export interface CheckoutWords
+  extends Pick<SharedWords, 'back' | 'copied' | 'done' | 'tryAgain'> {
   title: string
-  back: string
-  loading: string
+  orderLoading: string
   addAddress: string
   addDelivery: string
   addPayment: string
@@ -39,19 +48,14 @@ export interface CheckoutWords {
   orderNumber: string
   arrives: string
   copyOrderNumber: string
-  copied: string
   track: string
-  done: string
   failedTitle: string
   failedLine: string
   failed: string
-  retry: string
 }
 
-export const englishCheckoutWords: CheckoutWords = {
+export const englishCheckoutScreenWords = {
   title: 'Checkout',
-  back: 'Back',
-  loading: 'Your order is loading',
   addAddress: 'Add an address',
   addDelivery: 'Choose a delivery',
   addPayment: 'Choose how to pay',
@@ -86,11 +90,10 @@ export const englishCheckoutWords: CheckoutWords = {
   orderNumber: 'Order',
   arrives: 'Arrives',
   copyOrderNumber: 'Copy the order number',
-  copied: 'Copied',
   track: 'Follow your order',
-  done: 'Done',
   failedTitle: "Your order didn't load",
   failedLine: 'Check your connection and try again.',
   failed: "That didn't work. Check your connection and try again.",
-  retry: 'Try again',
+  // Only heard, with a screen reader.
+  orderLoading: 'Your order is loading',
 }

@@ -26,6 +26,30 @@ import { AnimatedText, Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    confidenceText: ConfidenceTextWords
+  }
+}
+
+interface ConfidenceTextWords {
+  fairlySure: string
+  lessSure: string
+  aGuess: string
+  check: string
+  dimWhatIsSure: string
+}
+
+const englishWords = {
+  fairlySure: 'Fairly sure',
+  lessSure: 'Less sure',
+  aGuess: 'A guess',
+  check: 'Check',
+  dimWhatIsSure: 'Dim what is sure',
+}
 
 export type Confidence = 'sure' | 'likely' | 'unsure' | 'guess'
 export type ConfidenceTextSize = 'sm' | 'md' | 'lg'
@@ -88,14 +112,21 @@ export function ConfidenceText({
   onDimmedChange,
   filter: hasFilter = true,
   size = 'md',
-  likelyLabel = 'Fairly sure',
-  unsureLabel = 'Less sure',
-  guessLabel = 'A guess',
-  checkLabel = 'Check',
-  filterLabel = 'Dim what is sure',
+  likelyLabel,
+  unsureLabel,
+  guessLabel,
+  checkLabel,
+  filterLabel,
   style,
 }: ConfidenceTextProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('confidenceText', englishWords, {
+    fairlySure: likelyLabel,
+    lessSure: unsureLabel,
+    aGuess: guessLabel,
+    check: checkLabel,
+    dimWhatIsSure: filterLabel,
+  })
   const [lines, setLines] = useState<readonly TextLine[]>([])
   const [storedOpenPart, setStoredOpenPart] = useState(defaultOpenPart)
   const { isOpen: isDimmed, changeOpen: changeDimmed } = useControlledOpen(
@@ -139,13 +170,13 @@ export function ConfidenceText({
         return ''
 
       case 'likely':
-        return likelyLabel
+        return words.fairlySure
 
       case 'unsure':
-        return unsureLabel
+        return words.lessSure
 
       case 'guess':
-        return guessLabel
+        return words.aGuess
     }
   }
 
@@ -216,7 +247,7 @@ export function ConfidenceText({
       <Announcement words={writeNoteWords(shownPart, shownLevelLabel)} />
 
       <Note
-        checkLabel={checkLabel}
+        checkLabel={words.check}
         levelLabel={shownLevelLabel}
         onCheck={pickCheckPress()}
         part={shownPart}
@@ -225,7 +256,7 @@ export function ConfidenceText({
       {hasFilter && hasMarkedPart && (
         <FilterSwitch
           isOn={isDimmed}
-          label={filterLabel}
+          label={words.dimWhatIsSure}
           onPress={toggleDimmed}
         />
       )}

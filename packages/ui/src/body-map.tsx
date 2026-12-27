@@ -25,14 +25,15 @@ import {
   listLevelNames,
   raiseLevel,
   readLevel,
-  writeAreaName,
 } from './body-map-levels'
+import { englishBodyMapWords as englishWords } from './body-map-words'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { BodyAreaId } from './body-map-areas'
 export type { BodySide } from './body-map-drawing'
@@ -87,15 +88,27 @@ export function BodyMap({
   onSideChange,
   size = 'md',
   disabled: isDisabled = false,
-  label = 'Body map',
+  label,
   areaLabels = NO_LABELS,
-  levelLabels = listLevelNames(levels),
-  showBackLabel = 'Show the back',
-  showFrontLabel = 'Show the front',
-  leftLabel = 'L',
-  rightLabel = 'R',
+  levelLabels: ownLevelLabels,
+  showBackLabel: ownShowBackLabel,
+  showFrontLabel: ownShowFrontLabel,
+  leftLabel: ownLeftLabel,
+  rightLabel: ownRightLabel,
   style,
 }: BodyMapProps) {
+  const words = useWords('bodyMap', englishWords, {
+    mapName: label,
+    showBack: ownShowBackLabel,
+    showFront: ownShowFrontLabel,
+    leftLetter: ownLeftLabel,
+    rightLetter: ownRightLabel,
+  })
+  const showBackLabel = words.showBack
+  const showFrontLabel = words.showFront
+  const leftLabel = words.leftLetter
+  const rightLabel = words.rightLetter
+  const levelLabels = ownLevelLabels ?? listLevelNames(levels, words)
   const looks = useLooks(describeLooks)
   const [ownValue, setOwnValue] = useState(defaultValue)
   const [ownSide, setOwnSide] = useState(defaultSide)
@@ -171,7 +184,7 @@ export function BodyMap({
   }
 
   function describeAreaState(areaId: BodyAreaId) {
-    const areaLabel = areaLabels[areaId] ?? writeAreaName(areaId)
+    const areaLabel = areaLabels[areaId] ?? words.areaName(areaId)
     const level = readLevel({ value: shownValue, areaId, levels })
     const levelLabel = levelLabels[level] ?? String(level)
 
@@ -191,7 +204,11 @@ export function BodyMap({
   }
 
   return (
-    <View accessibilityLabel={label} role="group" style={[looks.frame, style]}>
+    <View
+      accessibilityLabel={words.mapName}
+      role="group"
+      style={[looks.frame, style]}
+    >
       <View dir="ltr" style={[figureSize, PHONE_DIRECTION]}>
         {BODY_AREAS[shownSide].map(function renderAreaButton(area) {
           return (

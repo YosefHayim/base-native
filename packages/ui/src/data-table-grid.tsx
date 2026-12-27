@@ -352,7 +352,7 @@ function AfterRows() {
           loadingLabel={labels.loadingMore}
           onLoadMore={onLoadMore}
           onRetry={onRetry ?? onLoadMore}
-          retryLabel={labels.retry}
+          retryLabel={labels.tryAgain}
           status={moreStatus}
         />
       )

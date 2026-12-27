@@ -19,10 +19,27 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useFadeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export interface IndexBarGroup {
   letter: string
   names: readonly string[]
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    indexBar: IndexBarWords
+  }
+}
+
+interface IndexBarWords {
+  letters: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  letters: 'Letters',
 }
 
 type IndexBarLayout = 'list' | 'rail'
@@ -76,7 +93,7 @@ export function IndexBar({
   groups,
   layout = 'list',
   letters: railLetters,
-  label = 'Letters',
+  label,
   value,
   defaultValue,
   onValueChange,
@@ -84,6 +101,7 @@ export function IndexBar({
   entrance,
 }: IndexBarProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('indexBar', englishWords, { letters: label })
   const vibrate = useVibration()
   const session = useRef<IndexBarSession | null>(null)
   const railHeightRef = useRef(0)
@@ -264,7 +282,7 @@ export function IndexBar({
     return (
       <Entrance preset={entrance} style={[looks.railAlone, style]}>
         <IndexBarRail
-          label={label}
+          label={words.letters}
           letter={shownLetter}
           letters={railLetters ?? letters}
           usedLetters={letters}

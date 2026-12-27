@@ -22,6 +22,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { useWords } from './use-words'
 
 export interface WelcomePage {
   title: string
@@ -36,10 +37,18 @@ export interface WelcomeWords {
   progress: string
 }
 
-const DEFAULT_WORDS: WelcomeWords = {
+const englishWords = {
   start: 'Get started',
   signIn: 'I already have an account',
+  // Only heard, with a screen reader.
   progress: 'Page {now} of {all}',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    welcomeScreen: WelcomeWords
+  }
 }
 
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
@@ -62,7 +71,7 @@ export function WelcomeScreen({
   onStart,
   onSignIn,
 }: WelcomeScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('welcomeScreen', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const windowSize = useWindowDimensions()
   // A page that is built ahead of time doesn't know the window yet.

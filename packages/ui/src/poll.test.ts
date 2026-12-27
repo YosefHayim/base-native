@@ -7,6 +7,7 @@ import {
   type PollOption,
   sumVotes,
 } from './poll-rules'
+import { englishPollWords } from './poll-words'
 
 const cities: readonly PollOption[] = [
   { id: 'lisbon', label: 'Lisbon', votes: 4 },
@@ -101,6 +102,6 @@ describe('time left', function describeTimeLeft() {
     [3599, '59 min left'],
     [42, '42 s left'],
   ])('%s seconds read as %s', function readsAs(seconds, words) {
-    expect(formatTimeLeft(seconds)).toBe(words)
+    expect(formatTimeLeft(seconds, englishPollWords)).toBe(words)
   })
 })

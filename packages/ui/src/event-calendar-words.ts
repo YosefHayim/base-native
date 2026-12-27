@@ -4,9 +4,17 @@ import {
   isDayLong,
   readLastDay,
 } from './event-calendar-times'
+import type { SharedWords } from './language'
 
-export interface EventCalendarLabels {
-  today: string
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    eventCalendar: EventCalendarLabels
+  }
+}
+
+export interface EventCalendarLabels
+  extends Pick<SharedWords, 'today' | 'undo'> {
   month: string
   week: string
   day: string
@@ -18,7 +26,6 @@ export interface EventCalendarLabels {
   nothing: string
   add: string
   end: string
-  undo: string
   moveEarlier: string
   moveLater: string
   moveDayBefore: string
@@ -28,39 +35,34 @@ export interface EventCalendarLabels {
   keyboardHint: string
 }
 
-export const englishCalendarLabels: EventCalendarLabels = {
-  today: 'Today',
+export const englishEventCalendarWords = {
   month: 'Month',
   week: 'Week',
   day: 'Day',
-  previous: 'Back',
-  next: 'Forward',
   allDay: 'All day',
-  more: writeMore,
-  events: writeEventCount,
+  more: function writeMore(count: number) {
+    return `${count} more`
+  },
   nothing: 'Nothing planned',
   add: 'New event',
+  // Only heard, with a screen reader.
   end: 'End',
-  undo: 'Undo',
+  keyboardHint: 'The arrow keys move it. With Shift they change its length.',
+  previous: 'Back',
+  next: 'Forward',
+  events: function writeEventCount(count: number) {
+    if (count == 1) {
+      return '1 event'
+    }
+
+    return `${count} events`
+  },
   moveEarlier: 'Move earlier',
   moveLater: 'Move later',
   moveDayBefore: 'Move to the day before',
   moveDayAfter: 'Move to the day after',
   shorten: 'Make shorter',
   lengthen: 'Make longer',
-  keyboardHint: 'The arrow keys move it. With Shift they change its length.',
-}
-
-function writeMore(count: number) {
-  return `${count} more`
-}
-
-function writeEventCount(count: number) {
-  if (count == 1) {
-    return '1 event'
-  }
-
-  return `${count} events`
 }
 
 export type CalendarWriter = ReturnType<typeof createCalendarWriter>

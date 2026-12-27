@@ -1,6 +1,42 @@
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    typingDots: TypingDotsWords
+  }
+}
+
+export interface TypingDotsWords {
+  oneIsWriting: (name: string) => string
+  twoAreWriting: (first: string, second: string) => string
+  twoAndOneOtherAreWriting: (first: string, second: string) => string
+  twoAndOthersAreWriting: (
+    first: string,
+    second: string,
+    otherCount: number,
+  ) => string
+}
+
+export const englishTypingDotsWords = {
+  oneIsWriting(name: string) {
+    return `${name} is writing`
+  },
+  twoAreWriting(first: string, second: string) {
+    return `${first} and ${second} are writing`
+  },
+  twoAndOneOtherAreWriting(first: string, second: string) {
+    return `${first}, ${second} and 1 other are writing`
+  },
+  twoAndOthersAreWriting(first: string, second: string, otherCount: number) {
+    return `${first}, ${second} and ${otherCount} others are writing`
+  },
+}
+
 const NAMED_WRITERS = 2
 
-export function describeWriters(names: readonly string[]): string {
+export function describeWriters(
+  names: readonly string[],
+  words: TypingDotsWords,
+): string {
   const [first, second] = names
 
   if (first == null) {
@@ -8,20 +44,20 @@ export function describeWriters(names: readonly string[]): string {
   }
 
   if (second == null) {
-    return `${first} is writing`
+    return words.oneIsWriting(first)
   }
 
   const otherCount = names.length - NAMED_WRITERS
 
   if (otherCount == 0) {
-    return `${first} and ${second} are writing`
+    return words.twoAreWriting(first, second)
   }
 
   if (otherCount == 1) {
-    return `${first}, ${second} and 1 other are writing`
+    return words.twoAndOneOtherAreWriting(first, second)
   }
 
-  return `${first}, ${second} and ${otherCount} others are writing`
+  return words.twoAndOthersAreWriting(first, second, otherCount)
 }
 
 // When each burst of the dots starts, as a share of the whole round. Uneven on

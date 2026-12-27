@@ -1,8 +1,17 @@
+import type { SharedWords } from './language'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    cartScreen: CartWords
+  }
+}
+
 // Words in braces become the real name, number or amount.
-export interface CartWords {
+export interface CartWords
+  extends Pick<SharedWords, 'back' | 'tryAgain' | 'undo'> {
   title: string
-  back: string
-  loading: string
+  cartLoading: string
   // Buttons on a thing. A screen reader says them with {title}.
   less: string
   more: string
@@ -13,7 +22,6 @@ export interface CartWords {
   moveToCart: string
   moveNamed: string
   removed: string
-  undo: string
   undoNamed: string
   // What changed since it was put in.
   soldOut: string
@@ -51,24 +59,14 @@ export interface CartWords {
   shop: string
   failedTitle: string
   failedLine: string
-  retry: string
 }
 
-export const englishCartWords: CartWords = {
+export const englishCartScreenWords = {
   title: 'Cart',
-  back: 'Back',
-  loading: 'Your cart is loading',
-  less: 'One less: {title}',
-  more: 'One more: {title}',
   remove: 'Remove',
-  removeNamed: 'Remove {title}',
   saveForLater: 'Save for later',
-  saveNamed: 'Save for later: {title}',
   moveToCart: 'Move to cart',
-  moveNamed: 'Move to cart: {title}',
   removed: '{title} removed',
-  undo: 'Undo',
-  undoNamed: 'Put {title} back',
   soldOut: 'Sold out',
   soldOutLine: "Sold out meanwhile. It isn't in the total.",
   fewerLeft: 'Only {count} left. You had {wanted}.',
@@ -101,5 +99,12 @@ export const englishCartWords: CartWords = {
   shop: 'Look around',
   failedTitle: "Your cart didn't load",
   failedLine: 'Nothing in it is lost.',
-  retry: 'Try again',
+  // Only heard, with a screen reader.
+  cartLoading: 'Your cart is loading',
+  less: 'One less: {title}',
+  more: 'One more: {title}',
+  removeNamed: 'Remove {title}',
+  saveNamed: 'Save for later: {title}',
+  moveNamed: 'Move to cart: {title}',
+  undoNamed: 'Put {title} back',
 }

@@ -52,7 +52,7 @@ interface LoadFailedWords {
   failedTitle: string
   failedLine: string
   failed: string
-  retry: string
+  tryAgain: string
 }
 
 interface LoadFailedProps {
@@ -81,7 +81,7 @@ export function LoadFailed({
         {problem != null && <ProblemLine message={problem.message} />}
         <ScreenButton
           isWaiting={isSending}
-          label={words.retry}
+          label={words.tryAgain}
           onPress={function tryAgain() {
             send(onRetry)
           }}

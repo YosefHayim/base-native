@@ -132,7 +132,7 @@
   ],
   "words": {
     "back": "The spoken name of the back button. Default Back.",
-    "loading": "Spoken while status is 'loading'.",
+    "parcelLoading": "Spoken while status is 'loading'.",
     "refresh": "The spoken name of the round arrow. Default Look again.",
     "refreshFailed": "When onRefresh throws.",
     "arrives": "Above the day. Default Arrives.",
@@ -155,7 +155,7 @@
     "failedTitle": "Default We can't show your parcel right now.",
     "failedLine": "Default Check your connection and try again.",
     "failed": "When onRetry throws.",
-    "retry": "Default Try again."
+    "tryAgain": "Default Try again."
   },
   "onTime": "On time",
   "known": "Known",

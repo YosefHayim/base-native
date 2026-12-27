@@ -11,7 +11,10 @@ import {
   listShots,
   pickShape,
 } from './identity-check-rules'
-import { type IdentityCheckWords, nameShape } from './identity-check-words'
+import {
+  type IdentityCheckWords,
+  nameShape,
+} from './identity-check-screen-words'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
@@ -208,7 +211,7 @@ export function ReadyPage({
 
           <ScreenButton
             isWaiting={isSending}
-            label={words.send(shots.length)}
+            label={words.sendPictures(shots.length)}
             onPress={onSend}
           />
         </View>
@@ -283,7 +286,7 @@ export function AnswerPage(props: AnswerPageProps) {
           {...props}
           button={
             onDone != null && (
-              <ScreenButton label={words.done} onPress={onDone} />
+              <ScreenButton label={words.goOn} onPress={onDone} />
             )
           }
           line={review.line}

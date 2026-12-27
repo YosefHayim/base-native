@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Icon } from './icon'
+import type { SharedWords } from './language'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenPicture } from './screen-picture'
 import { ScreenRowArrow, ScreenRowGroup } from './screen-row'
@@ -21,24 +22,29 @@ import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
+import { useWords } from './use-words'
 
 export type { SettingsGroup, SettingsRow } from './settings-rows'
 
-export interface SettingsWords {
-  back: string
+export interface SettingsWords
+  extends Pick<SharedWords, 'back' | 'clearSearch'> {
   title: string
-  search: string
-  clearSearch: string
+  searchSettings: string
   // {searched} becomes what was typed.
   nothingFound: string
   failed: string
 }
 
-const DEFAULT_WORDS: SettingsWords = {
-  back: 'Back',
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    settingsScreen: SettingsWords
+  }
+}
+
+const englishWords = {
   title: 'Settings',
-  search: 'Search settings',
-  clearSearch: 'Clear search',
+  searchSettings: 'Search settings',
   nothingFound: 'Nothing here is called “{searched}”',
   failed: "That didn't go through. Check your connection and try again.",
 }
@@ -77,7 +83,7 @@ export function SettingsScreen({
   style,
   onBack,
 }: SettingsScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('settingsScreen', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const [searched, setSearched] = useState('')
 
@@ -165,11 +171,11 @@ function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
         width={20}
       />
       <TextInput
-        accessibilityLabel={words.search}
+        accessibilityLabel={words.searchSettings}
         autoCapitalize="none"
         autoCorrect={false}
         inputMode="search"
-        placeholder={words.search}
+        placeholder={words.searchSettings}
         placeholderTextColor={theme.mutedForeground}
         returnKeyType="search"
         style={[looks.searchInput, isRightToLeft && looks.searchFromTheRight]}

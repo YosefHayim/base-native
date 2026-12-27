@@ -21,8 +21,13 @@ export interface WordsOfControls {
   shared: SharedWords
 }
 
+// A word that is undefined counts as left out.
+export type SomeWords<Words> = {
+  [Word in keyof Words]?: Words[Word] | undefined
+}
+
 export type WordChoices = {
-  [Control in keyof WordsOfControls]?: Partial<WordsOfControls[Control]>
+  [Control in keyof WordsOfControls]?: SomeWords<WordsOfControls[Control]>
 }
 
 export type WeekStart = 'sunday' | 'monday' | 'saturday'

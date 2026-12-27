@@ -27,6 +27,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { glideEase, listZeros, mixAmounts, useGlide } from './use-glide'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { FunnelStep } from './funnel-chart-steps'
 
@@ -69,6 +70,27 @@ interface FigureProps {
   label: string
 }
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    funnelChart: FunnelChartWords
+  }
+}
+
+interface FunnelChartWords {
+  ofEveryone: string
+  ofStepBefore: string
+  leftBeforeThis: string
+  biggestDrop: string
+}
+
+const englishWords = {
+  ofEveryone: 'of everyone',
+  ofStepBefore: 'of the step before',
+  leftBeforeThis: 'left before this',
+  biggestDrop: 'Biggest drop',
+}
+
 export function FunnelChart({
   label,
   steps,
@@ -76,10 +98,10 @@ export function FunnelChart({
   defaultValue,
   onValueChange,
   formatValue = String,
-  ofFirstLabel = 'of everyone',
-  ofBeforeLabel = 'of the step before',
-  lostLabel = 'left before this',
-  biggestDropLabel = 'Biggest drop',
+  ofFirstLabel,
+  ofBeforeLabel,
+  lostLabel,
+  biggestDropLabel,
   style,
   entrance,
 }: FunnelChartProps) {
@@ -88,6 +110,12 @@ export function FunnelChart({
   const measuredSteps = measureSteps(steps)
   const biggestDrop = findBiggestDrop(measuredSteps)
   const shownStep = pickShownStep()
+  const words = useWords('funnelChart', englishWords, {
+    ofEveryone: ofFirstLabel,
+    ofStepBefore: ofBeforeLabel,
+    leftBeforeThis: lostLabel,
+    biggestDrop: biggestDropLabel,
+  })
 
   // Nobody has to look for the weak spot: it is open from the start.
   function pickShownStep() {
@@ -123,7 +151,7 @@ export function FunnelChart({
           if (step.shareOfBefore != null) {
             const share = writeShare(step.shareOfBefore)
 
-            spokenStep = `${spokenStep}, ${share} ${ofBeforeLabel}`
+            spokenStep = `${spokenStep}, ${share} ${words.ofStepBefore}`
           }
 
           function chooseStep() {
@@ -178,10 +206,10 @@ export function FunnelChart({
             formatValue={formatValue}
             isBiggestDrop={shownStep == biggestDrop}
             labels={{
-              ofFirst: ofFirstLabel,
-              ofBefore: ofBeforeLabel,
-              lost: lostLabel,
-              biggestDrop: biggestDropLabel,
+              ofFirst: words.ofEveryone,
+              ofBefore: words.ofStepBefore,
+              lost: words.leftBeforeThis,
+              biggestDrop: words.biggestDrop,
             }}
             step={shownStep}
           />

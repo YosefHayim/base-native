@@ -33,8 +33,25 @@ import {
   useVibration,
 } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { TapeMeasureLayout }
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    tapeMeasure: TapeMeasureWords
+  }
+}
+
+interface TapeMeasureWords {
+  length: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  length: 'Length',
+}
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -87,7 +104,7 @@ export function TapeMeasure({
   max = 300,
   step = 1,
   majorEvery = 10,
-  label = 'Length',
+  label,
   unitLabel = '',
   formatValue = String,
   formatTick = String,
@@ -99,6 +116,7 @@ export function TapeMeasure({
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
+  const labels = useWords('tapeMeasure', englishWords, { length: label })
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -211,7 +229,7 @@ export function TapeMeasure({
         return
       }
 
-      const move = `${asked} to ${held}`
+      const move = `${asked}>${held}`
 
       if (motion != 'still' || toldMove.current == move) {
         return
@@ -428,7 +446,7 @@ export function TapeMeasure({
         accessibilityValue={describeForScreenReader()}
         accessible={true}
         aria-disabled={disabled}
-        aria-label={label}
+        aria-label={labels.length}
         onAccessibilityAction={handleAccessibilityAction}
         onKeyDown={handleKeyDown}
         onLayout={rememberWidth}

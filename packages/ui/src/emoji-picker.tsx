@@ -37,11 +37,13 @@ import {
   searchEmoji,
   takesSkinTone,
 } from './emoji-picker-grid'
+import { englishEmojiPickerWords } from './emoji-picker-words'
 import { canUseNativeDriver } from './native-driver'
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { EmojiGroup, EmojiSkinTone }
 
@@ -90,18 +92,6 @@ const GROUPS: EmojiGroup[] = [
   'symbols',
 ]
 
-const GROUP_LABELS: Record<SectionId, string> = {
-  recent: 'Recently used',
-  smileys: 'Smileys',
-  people: 'People',
-  animals: 'Animals and nature',
-  food: 'Food and drink',
-  activities: 'Activities',
-  travel: 'Travel and places',
-  objects: 'Objects',
-  symbols: 'Symbols',
-}
-
 const GROUP_PICTURES: Record<SectionId, string> = {
   recent: '🕘',
   smileys: '😀',
@@ -112,15 +102,6 @@ const GROUP_PICTURES: Record<SectionId, string> = {
   travel: '🚗',
   objects: '💡',
   symbols: '❤️',
-}
-
-const TONE_LABELS: Record<EmojiSkinTone, string> = {
-  none: 'Default',
-  light: 'Light',
-  mediumLight: 'Medium light',
-  medium: 'Medium',
-  mediumDark: 'Medium dark',
-  dark: 'Dark',
 }
 
 // A title, five rows and a clear peek of the sixth.
@@ -134,9 +115,9 @@ export function EmojiPicker({
   skinTone,
   onSkinToneChange,
   groupLabels,
-  searchLabel = 'Search emoji',
-  emptyLabel = 'No emoji found',
-  skinToneLabel = 'Skin tone',
+  searchLabel,
+  emptyLabel,
+  skinToneLabel,
   skinToneLabels,
   style,
 }: EmojiPickerProps) {
@@ -162,8 +143,34 @@ export function EmojiPicker({
 
   const tone = skinTone || ownTone
   const recentEmoji = recent || shownOwnRecent
-  const labels = { ...GROUP_LABELS, ...groupLabels }
-  const toneNames = { ...TONE_LABELS, ...skinToneLabels }
+  const words = useWords('emojiPicker', englishEmojiPickerWords, {
+    searchEmoji: searchLabel,
+    noEmojiFound: emptyLabel,
+    skinTone: skinToneLabel,
+    recent: groupLabels?.recent,
+    smileys: groupLabels?.smileys,
+    people: groupLabels?.people,
+    animals: groupLabels?.animals,
+    food: groupLabels?.food,
+    activities: groupLabels?.activities,
+    travel: groupLabels?.travel,
+    objects: groupLabels?.objects,
+    symbols: groupLabels?.symbols,
+    defaultTone: skinToneLabels?.none,
+    lightTone: skinToneLabels?.light,
+    mediumLightTone: skinToneLabels?.mediumLight,
+    mediumTone: skinToneLabels?.medium,
+    mediumDarkTone: skinToneLabels?.mediumDark,
+    darkTone: skinToneLabels?.dark,
+  })
+  const toneNames: Record<EmojiSkinTone, string> = {
+    none: words.defaultTone,
+    light: words.lightTone,
+    mediumLight: words.mediumLightTone,
+    medium: words.mediumTone,
+    mediumDark: words.mediumDarkTone,
+    dark: words.darkTone,
+  }
   const columns = pickColumns(width)
   const isSearching = query.trim() != ''
   const sections = listSections()
@@ -235,13 +242,13 @@ export function EmojiPicker({
         return []
       }
 
-      return [{ id: 'found', title: searchLabel, entries: found }]
+      return [{ id: 'found', title: words.searchEmoji, entries: found }]
     }
 
     const groups = GROUPS.map(function toSection(group) {
       return {
         id: group,
-        title: labels[group],
+        title: words[group],
         entries: readEntries(EMOJI_LISTS[group]),
       }
     })
@@ -252,7 +259,7 @@ export function EmojiPicker({
 
     const entries = recentEmoji.map(toRecentEntry)
 
-    return [{ id: 'recent', title: labels.recent, entries }, ...groups]
+    return [{ id: 'recent', title: words.recent, entries }, ...groups]
   }
 
   function scrollGrid(top: number) {
@@ -446,7 +453,7 @@ export function EmojiPicker({
 
   function readActions(emoji: string) {
     if (takesSkinTone(emoji)) {
-      return [{ name: 'longpress', label: skinToneLabel }]
+      return [{ name: 'longpress', label: words.skinTone }]
     }
 
     return []
@@ -512,10 +519,10 @@ export function EmojiPicker({
     <View style={[looks.frame, style]}>
       <View style={looks.top}>
         <TextInput
-          accessibilityLabel={searchLabel}
+          accessibilityLabel={words.searchEmoji}
           onChangeText={changeQuery}
           onKeyPress={enterTheGrid}
-          placeholder={searchLabel}
+          placeholder={words.searchEmoji}
           placeholderTextColor={theme.mutedForeground}
           ref={searchField}
           style={looks.search}
@@ -523,7 +530,7 @@ export function EmojiPicker({
         />
 
         <Pressable
-          accessibilityLabel={`${skinToneLabel}: ${toneNames[tone]}`}
+          accessibilityLabel={`${words.skinTone}: ${toneNames[tone]}`}
           accessibilityRole="button"
           aria-expanded={toneTarget == 'all'}
           onPress={function toggleTones() {
@@ -553,7 +560,7 @@ export function EmojiPicker({
 
         {sections.length == 0 && (
           <View style={looks.empty}>
-            <Text style={looks.title}>{emptyLabel}</Text>
+            <Text style={looks.title}>{words.noEmojiFound}</Text>
           </View>
         )}
       </View>

@@ -1,10 +1,19 @@
-export interface InboxWords {
-  back: string
+import type { SharedWords } from './language'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    inboxScreen: InboxWords
+  }
+}
+
+export interface InboxWords
+  extends Pick<
+    SharedWords,
+    'back' | 'search' | 'clearSearch' | 'cancel' | 'undo' | 'tryAgain'
+  > {
   title: string
   compose: string
-  search: string
-  clearSearch: string
-  cancelSearch: string
   // On the button that shows only what is unread.
   unread: (count: number) => string
   // Gets the name of whoever wrote the oldest message nobody answered.
@@ -23,8 +32,7 @@ export interface InboxWords {
   // The spoken name of the three dots of a row.
   more: (name: string) => string
   archived: (name: string) => string
-  undo: string
-  loading: string
+  loadingMessages: string
   offline: string
   emptyTitle: string
   emptyLine: string
@@ -35,52 +43,48 @@ export interface InboxWords {
   showAll: string
   failedTitle: string
   failedLine: string
-  retry: string
   stillFailed: string
 }
 
-export const englishInboxWords: InboxWords = {
-  back: 'Back',
+export const englishInboxScreenWords = {
   title: 'Messages',
   compose: 'New message',
-  search: 'Search',
-  clearSearch: 'Clear search',
-  cancelSearch: 'Cancel',
-  unread: function writeUnread(count) {
+  unread: function writeUnread(count: number) {
     return `Unread ${count}`
   },
-  waitedLongest: function writeWaitedLongest(name) {
+  waitedLongest: function writeWaitedLongest(name: string) {
     return `${name} has waited longest`
   },
   allRead: "You're all caught up",
   you: 'You:',
   draft: 'Draft',
   notSent: 'Not sent',
-  typing: writeTyping,
-  unreadMessages: function writeUnreadMessages(count) {
-    if (count == 1) {
-      return '1 unread message'
+  typing: function writeTyping(names: readonly string[]) {
+    const [firstName, secondName] = names
+
+    if (names.length == 1) {
+      return `${firstName} is typing`
     }
 
-    return `${count} unread messages`
+    if (names.length == 2) {
+      return `${firstName} and ${secondName} are typing`
+    }
+
+    return `${names.length} people are typing`
   },
   markRead: 'Read',
   markUnread: 'Unread',
   pin: 'Pin',
   unpin: 'Unpin',
   archive: 'Archive',
-  more: function writeMore(name) {
-    return `More for ${name}`
-  },
-  archived: function writeArchived(name) {
+  archived: function writeArchived(name: string) {
     return `${name} is archived`
   },
-  undo: 'Undo',
-  loading: 'Loading your messages',
+  loadingMessages: 'Loading your messages',
   offline: "You're offline. New messages come when you're back.",
   emptyTitle: 'No messages yet',
   emptyLine: 'Write to someone and it starts here.',
-  nothingFound: function writeNothingFound(search) {
+  nothingFound: function writeNothingFound(search: string) {
     return `Nothing about “${search}”`
   },
   nothingFoundLine: 'Try a name, or a word from the last message.',
@@ -89,20 +93,16 @@ export const englishInboxWords: InboxWords = {
   showAll: 'Show everything',
   failedTitle: "Your messages didn't load",
   failedLine: 'They are safe. Only the way here is broken.',
-  retry: 'Try again',
   stillFailed: 'Still not working',
-}
+  // Only heard, with a screen reader.
+  unreadMessages: function writeUnreadMessages(count: number) {
+    if (count == 1) {
+      return '1 unread message'
+    }
 
-function writeTyping(names: readonly string[]) {
-  const [firstName, secondName] = names
-
-  if (names.length == 1) {
-    return `${firstName} is typing`
-  }
-
-  if (names.length == 2) {
-    return `${firstName} and ${secondName} are typing`
-  }
-
-  return `${names.length} people are typing`
+    return `${count} unread messages`
+  },
+  more: function writeMore(name: string) {
+    return `More for ${name}`
+  },
 }

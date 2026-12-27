@@ -17,9 +17,9 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export interface NewPasswordFieldWords {
-  password: string
   showPassword: string
   hidePassword: string
   strength: string
@@ -29,10 +29,29 @@ export interface NewPasswordFieldWords {
   ruleNotMet: string
 }
 
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    screenNewPasswordField: NewPasswordFieldWords
+  }
+}
+
+export const englishNewPasswordFieldWords = {
+  strengths: ['Weak', 'Fair', 'Good', 'Strong'] as const,
+  // Only heard, with a screen reader.
+  showPassword: 'Show password',
+  hidePassword: 'Hide password',
+  strength: 'Strength',
+  ruleMet: 'done',
+  ruleNotMet: 'not yet',
+}
+
 interface ScreenNewPasswordFieldProps {
+  label: string
   password: string
   rules: readonly PasswordRule[]
-  words: NewPasswordFieldWords
+  // The words the screen was given. They win over the app's.
+  words?: Partial<NewPasswordFieldWords> | undefined
   problem: string | null
   autoFocus?: boolean
   ref: Ref<TextInputInstance>
@@ -41,16 +60,6 @@ interface ScreenNewPasswordFieldProps {
 }
 
 const PART_NUMBERS = [1, 2, 3, 4] as const
-
-export const newPasswordFieldWords: NewPasswordFieldWords = {
-  password: 'Password',
-  showPassword: 'Show password',
-  hidePassword: 'Hide password',
-  strength: 'Strength',
-  strengths: ['Weak', 'Fair', 'Good', 'Strong'],
-  ruleMet: 'done',
-  ruleNotMet: 'not yet',
-}
 
 // Length protects better than signs and digits, so it is the only rule.
 export function describeLengthRule(label: string): PasswordRule[] {
@@ -75,15 +84,21 @@ export function isEveryRuleMet(
 }
 
 export function ScreenNewPasswordField({
+  label,
   password,
   rules,
-  words,
+  words: ownWords,
   problem,
   autoFocus = false,
   ref,
   onChangePassword,
   onSubmit,
 }: ScreenNewPasswordFieldProps) {
+  const words = useWords(
+    'screenNewPasswordField',
+    englishNewPasswordFieldWords,
+    ownWords,
+  )
   const looks = useLooks(describeLooks)
   const [isShown, setIsShown] = useState(false)
 
@@ -101,7 +116,7 @@ export function ScreenNewPasswordField({
         end={
           <EyeButton isShown={isShown} words={words} onPress={toggleShown} />
         }
-        label={words.password}
+        label={label}
         problem={problem}
         ref={ref}
         returnKeyType="go"

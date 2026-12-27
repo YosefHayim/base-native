@@ -19,9 +19,11 @@ import {
   toggleMemoryPause,
 } from './memory-shelf-list'
 import { MemoryNote } from './memory-shelf-note'
+import { englishMemoryShelfWords } from './memory-shelf-words'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
 
 export type { Memory } from './memory-shelf-list'
 
@@ -68,25 +70,43 @@ export function MemoryShelf({
   defaultAllPaused = false,
   onAllPausedChange,
   title,
-  pauseAllLabel = 'Pause all',
-  resumeAllLabel = 'Use again',
-  wordsLabel = 'What is remembered',
-  saveLabel = 'Save',
-  closeLabel = 'Close',
-  pauseLabel = 'Pause',
-  resumeLabel = 'Use again',
-  removeLabel = 'Throw away',
-  removedLabel = 'Thrown away',
-  undoLabel = 'Undo',
-  pausedLabel = 'Paused',
-  newLabel = 'New',
-  emptyLabel = 'Nothing is remembered yet.',
-  unsavedLabel = 'Not saved',
-  changedLabel = 'Changed to',
-  discardLabel = 'Discard',
+  pauseAllLabel,
+  resumeAllLabel,
+  wordsLabel,
+  saveLabel,
+  closeLabel,
+  pauseLabel,
+  resumeLabel,
+  removeLabel,
+  removedLabel,
+  undoLabel,
+  pausedLabel,
+  newLabel,
+  emptyLabel,
+  unsavedLabel,
+  changedLabel,
+  discardLabel,
   style,
 }: MemoryShelfProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('memoryShelf', englishMemoryShelfWords, {
+    pauseAll: pauseAllLabel,
+    resumeAll: resumeAllLabel,
+    rememberedField: wordsLabel,
+    save: saveLabel,
+    close: closeLabel,
+    pause: pauseLabel,
+    resume: resumeLabel,
+    remove: removeLabel,
+    removed: removedLabel,
+    undo: undoLabel,
+    paused: pausedLabel,
+    newMemory: newLabel,
+    nothingRemembered: emptyLabel,
+    unsaved: unsavedLabel,
+    changedTo: changedLabel,
+    discard: discardLabel,
+  })
   const [ownMemories, setOwnMemories] = useState(defaultValue)
   const [isOwnAllPaused, setIsOwnAllPaused] = useState(defaultAllPaused)
   const [openId, setOpenId] = useState<string | null>(null)
@@ -220,17 +240,6 @@ export function MemoryShelf({
     setNotesPerShelf(countNotesPerShelf(width))
   }
 
-  const editorWords = {
-    wordsLabel,
-    saveLabel,
-    closeLabel,
-    pauseLabel,
-    resumeLabel,
-    removeLabel,
-    pausedLabel,
-    changedLabel,
-  }
-
   // Typed words whose note the app has taken away stay readable.
   const orphanDrafts = Array.from(drafts).filter(function hasNoNote([id]) {
     const isOnShelf = memories.some(function isSame(memory) {
@@ -240,10 +249,10 @@ export function MemoryShelf({
     return isOnShelf == false && removed?.memory.id != id
   })
 
-  let allPausedWord = pauseAllLabel
+  let allPausedWord = words.pauseAll
 
   if (isAllPaused) {
-    allPausedWord = resumeAllLabel
+    allPausedWord = words.resumeAll
   }
 
   return (
@@ -258,7 +267,9 @@ export function MemoryShelf({
         )}
       </View>
 
-      {memories.length == 0 && <Text style={looks.empty}>{emptyLabel}</Text>}
+      {memories.length == 0 && (
+        <Text style={looks.empty}>{words.nothingRemembered}</Text>
+      )}
 
       {groupByTheme(memories).map(function showTheme(shelf) {
         const rows = splitIntoRows(shelf.memories, notesPerShelf)
@@ -309,11 +320,11 @@ export function MemoryShelf({
                           key={memory.id}
                           memory={memory}
                           isUnsaved={drafts.has(memory.id)}
-                          newLabel={newLabel}
-                          unsavedLabel={unsavedLabel}
+                          newLabel={words.newMemory}
+                          unsavedLabel={words.unsaved}
                           onFocusTaken={forgetReturn}
                           onPress={pressNote}
-                          pausedLabel={pausedLabel}
+                          pausedLabel={words.paused}
                           shouldFocus={memory.id == returnId}
                           turnDelay={order * TURN_STEP_MILLISECONDS}
                         />
@@ -342,13 +353,13 @@ export function MemoryShelf({
                   key={`editor-${openMemory.id}`}
                   memory={openMemory}
                   onClose={closeNote}
-                  onDraftChange={function keepTypedWords(words) {
-                    keepDraft(openMemory, words)
+                  onDraftChange={function keepTypedWords(typedWords) {
+                    keepDraft(openMemory, typedWords)
                   }}
                   onPauseToggle={togglePause}
                   onRemove={throwAway}
                   onSave={saveWords}
-                  words={editorWords}
+                  words={words}
                 />
               )
 
@@ -362,10 +373,10 @@ export function MemoryShelf({
         return (
           <View key={id} style={looks.removed}>
             <Text style={looks.removedWords}>
-              {`${unsavedLabel}: ${draft.words}`}
+              {`${words.unsaved}: ${draft.words}`}
             </Text>
             <ShelfButton
-              label={discardLabel}
+              label={words.discard}
               onPress={function discardDraft() {
                 dropDraft(id)
               }}
@@ -378,9 +389,9 @@ export function MemoryShelf({
         {thrownMemory != null && (
           <View key={thrownMemory.id} style={looks.removed}>
             <Text numberOfLines={1} style={looks.removedWords}>
-              {`${removedLabel}: ${thrownMemory.text}`}
+              {`${words.removed}: ${thrownMemory.text}`}
             </Text>
-            <ShelfButton label={undoLabel} onPress={undoRemoval} shouldFocus />
+            <ShelfButton label={words.undo} onPress={undoRemoval} shouldFocus />
           </View>
         )}
       </View>

@@ -37,11 +37,13 @@ import {
   readPercent,
   startShakeTrack,
 } from './developing-photo-time'
+import type { SharedWords } from './language'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { DevelopingPhotoState } from './developing-photo-time'
 
@@ -87,14 +89,21 @@ export function DevelopingPhoto({
   onRetry,
   ratio = 1,
   size = 'md',
-  shakeLabel = 'Shake the print',
-  developedLabel = 'The picture is ready',
-  failedLabel = 'The picture didn’t come through',
-  retryLabel = 'Try again',
-  describeDeveloping = describeDevelopingInEnglish,
+  shakeLabel,
+  developedLabel,
+  failedLabel,
+  retryLabel,
+  describeDeveloping,
   style,
 }: DevelopingPhotoProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('developingPhoto', englishWords, {
+    shake: shakeLabel,
+    developed: developedLabel,
+    failed: failedLabel,
+    tryAgain: retryLabel,
+    developing: describeDeveloping,
+  })
   const isMotionReduced = useReducedMotion()
 
   const pictureName = namePicture(source, children)
@@ -390,7 +399,7 @@ export function DevelopingPhoto({
       return label
     }
 
-    return `${label}. ${describeDeveloping(pickSpokenPercent())}`
+    return `${label}. ${words.developing(pickSpokenPercent())}`
   }
 
   // Before the picture is there, the app's progress is all there is to tell.
@@ -404,11 +413,11 @@ export function DevelopingPhoto({
 
   function pickNews() {
     if (isFailed) {
-      return failedLabel
+      return words.failed
     }
 
     if (hasFinished && isDeveloped) {
-      return developedLabel
+      return words.developed
     }
 
     return ''
@@ -460,11 +469,11 @@ export function DevelopingPhoto({
                 style={[looks.layer, looks.failure]}
                 tabIndex={-1}
               >
-                <Text style={looks.failureWords}>{failedLabel}</Text>
+                <Text style={looks.failureWords}>{words.failed}</Text>
                 {(isBroken || onRetry != null) && (
                   <Button
                     entrance="none"
-                    label={retryLabel}
+                    label={words.tryAgain}
                     onPress={tryAgain}
                     size="sm"
                     variant="secondary"
@@ -484,7 +493,7 @@ export function DevelopingPhoto({
         {hasShakeButton && (
           <Pressable
             ref={shakeButton}
-            accessibilityLabel={shakeLabel}
+            accessibilityLabel={words.shake}
             accessibilityRole="button"
             onBlur={noteShakeBlur}
             onFocus={noteShakeFocus}
@@ -528,8 +537,28 @@ function namePicture(
   return null
 }
 
-function describeDevelopingInEnglish(percent: number): string {
-  return `Still developing, ${percent} percent`
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    developingPhoto: DevelopingPhotoWords
+  }
+}
+
+interface DevelopingPhotoWords extends Pick<SharedWords, 'tryAgain'> {
+  shake: string
+  developed: string
+  failed: string
+  developing: (percent: number) => string
+}
+
+const englishWords = {
+  developed: 'The picture is ready',
+  failed: 'The picture didn’t come through',
+  // Only heard, with a screen reader.
+  shake: 'Shake the print',
+  developing: function writeDeveloping(percent: number) {
+    return `Still developing, ${percent} percent`
+  },
 }
 
 function keepTouch() {

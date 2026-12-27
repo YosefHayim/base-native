@@ -47,6 +47,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useChartReader } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
+import { useWords } from './use-words'
 
 export type { CandleDay } from './candlestick-chart-candles'
 
@@ -54,11 +55,18 @@ export interface CandlestickWords {
   open: string
   high: string
   low: string
-  close: string
+  closingPrice: string
   volume: string
   empty: string
   // Below the chart, when several days share one candle.
   joinedDays: (dayCount: number) => string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    candlestickChart: CandlestickWords
+  }
 }
 
 interface CandlestickChartProps {
@@ -108,14 +116,14 @@ const PRICE_HEIGHT = 176
 const VOLUME_HEIGHT = 36
 const VOLUME_STRENGTH = 0.55
 
-const ENGLISH_WORDS: CandlestickWords = {
+const englishWords = {
   open: 'Open',
   high: 'High',
   low: 'Low',
-  close: 'Close',
+  closingPrice: 'Close',
   volume: 'Volume',
   empty: 'No prices yet',
-  joinedDays: function writeJoinedDays(dayCount) {
+  joinedDays(dayCount: number) {
     return `1 candle = ${dayCount} days`
   },
 }
@@ -133,7 +141,7 @@ export function CandlestickChart({
   entrance,
 }: CandlestickChartProps) {
   const looks = useLooks(describeLooks)
-  const shownWords = { ...ENGLISH_WORDS, ...words }
+  const shownWords = useWords('candlestickChart', englishWords, words)
 
   return (
     <Entrance preset={entrance} style={[looks.outside, style]}>
@@ -222,7 +230,7 @@ function CandlestickFrame({
 
     const change = writeChange(readChangeShare(candles, firstCandle + slot))
     const prices = [
-      `${words.close} ${formatValue(day.close)}`,
+      `${words.closingPrice} ${formatValue(day.close)}`,
       change,
       `${words.open} ${formatValue(day.open)}`,
       `${words.high} ${formatValue(day.high)}`,

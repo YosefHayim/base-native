@@ -42,6 +42,19 @@ import {
   useVibration,
 } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+const englishWords = {
+  scratchHere: 'Scratch here',
+  reveal: 'Reveal',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    scratchCard: typeof englishWords
+  }
+}
 
 export type { ScratchCardVariant } from './scratch-card-foil'
 export type { ScratchPoint } from './scratch-card-grid'
@@ -91,10 +104,14 @@ export function ScratchCard({
   revealAt = 0.55,
   defaultScratch = NO_SCRATCH,
   variant = 'secondary',
-  label = 'Scratch here',
-  revealLabel = 'Reveal',
+  label,
+  revealLabel,
   style,
 }: ScratchCardProps) {
+  const words = useWords('scratchCard', englishWords, {
+    scratchHere: label,
+    reveal: revealLabel,
+  })
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const [storedRevealed, setStoredRevealed] = useState(defaultRevealed)
@@ -143,11 +160,11 @@ export function ScratchCard({
       <ScratchCover
         defaultScratch={defaultScratch}
         isRevealed={isRevealed}
-        label={label}
+        label={words.scratchHere}
         onRevealPress={revealByButton}
         onScratchedEnough={reveal}
         revealAt={revealAt}
-        revealLabel={revealLabel}
+        revealLabel={words.reveal}
         variant={variant}
       />
     </View>

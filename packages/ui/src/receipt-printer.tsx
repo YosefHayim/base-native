@@ -24,8 +24,24 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { ReceiptLine }
+
+const englishWords = {
+  tearOff: 'Tear off',
+  tornOff: 'Torn off',
+  // Only heard, with a screen reader.
+  receipt: 'Receipt',
+  printing: 'Printing',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    receiptPrinter: typeof englishWords
+  }
+}
 
 // The parts of a browser's page element that a phone's types leave out.
 interface TouchedScreen {
@@ -67,12 +83,18 @@ export function ReceiptPrinter({
   printing = true,
   speed = 7,
   onTear,
-  label = 'Receipt',
-  tearLabel = 'Tear off',
-  tornLabel = 'Torn off',
-  printingLabel = 'Printing',
+  label,
+  tearLabel,
+  tornLabel,
+  printingLabel,
   style,
 }: ReceiptPrinterProps) {
+  const words = useWords('receiptPrinter', englishWords, {
+    receipt: label,
+    tearOff: tearLabel,
+    tornOff: tornLabel,
+    printing: printingLabel,
+  })
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const content = JSON.stringify(lines)
@@ -325,11 +347,11 @@ export function ReceiptPrinter({
   let status = ''
 
   if (isComplete == false) {
-    status = printingLabel
+    status = words.printing
   }
 
   if (isTorn) {
-    status = tornLabel
+    status = words.tornOff
   }
 
   return (
@@ -385,7 +407,7 @@ export function ReceiptPrinter({
 
       {isComplete && (
         <Text style={looks.spoken}>
-          {`${label}. ${writeReceiptText(lines)}`}
+          {`${words.receipt}. ${writeReceiptText(lines)}`}
         </Text>
       )}
 
@@ -394,7 +416,7 @@ export function ReceiptPrinter({
       </Text>
 
       <View style={looks.under}>
-        {isTorn && <Text style={looks.quiet}>{tornLabel}</Text>}
+        {isTorn && <Text style={looks.quiet}>{words.tornOff}</Text>}
 
         {isPullable && (
           <Pressable
@@ -402,7 +424,7 @@ export function ReceiptPrinter({
             onPress={tear}
             style={looks.button}
           >
-            <Text style={looks.buttonWords}>{tearLabel}</Text>
+            <Text style={looks.buttonWords}>{words.tearOff}</Text>
           </Pressable>
         )}
       </View>

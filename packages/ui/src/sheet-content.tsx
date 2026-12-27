@@ -24,11 +24,13 @@ import {
   type SheetSide,
 } from './sheet-rules'
 import { sharedSheetPanel, useSheet } from './sheet-shared'
+import { englishSheetWords } from './sheet-words'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { ToastFloor } from './toast-window'
 import { useWindowBackButton } from './use-back-button'
 import { useRightToLeft } from './use-right-to-left'
+import { useWords } from './use-words'
 import { WindowTop } from './window-top'
 
 type SheetSize = 'md' | 'sm'
@@ -73,14 +75,18 @@ export function SheetContent({
   stop,
   defaultStop,
   onStopChange,
-  handleLabel = 'Sheet height',
+  handleLabel,
   showCloseButton = true,
-  closeLabel = 'Close',
+  closeLabel,
   label,
   topInset = 0,
   bottomInset = 0,
   style,
 }: SheetContentProps) {
+  const words = useWords('sheet', englishSheetWords, {
+    sheetHeight: handleLabel,
+    close: closeLabel,
+  })
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const { isOpen, changeOpen, panelStyle } = useSheet()
@@ -282,7 +288,7 @@ export function SheetContent({
               {usedStops == null && <SheetHandleBar />}
               {usedStops != null && (
                 <SheetHandle
-                  label={handleLabel}
+                  label={words.sheetHeight}
                   shownStop={movement.shownStop}
                   stops={usedStops}
                   onStopChange={movement.changeStop}
@@ -299,7 +305,7 @@ export function SheetContent({
 
           {showCloseButton && (
             <SheetClose
-              label={closeLabel}
+              label={words.close}
               style={[looks.closeCorner, { top: roomLook.paddingTop }]}
             />
           )}
@@ -309,11 +315,8 @@ export function SheetContent({
   )
 }
 
-export function SheetClose({
-  children,
-  label = 'Close',
-  style,
-}: SheetCloseProps) {
+export function SheetClose({ children, label, style }: SheetCloseProps) {
+  const words = useWords('sheet', englishSheetWords, { close: label })
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const { changeOpen } = useSheet()
@@ -340,7 +343,7 @@ export function SheetClose({
 
   return (
     <Pressable
-      accessibilityLabel={label}
+      accessibilityLabel={words.close}
       accessibilityRole="button"
       hitSlop={(TOUCH_SIDE - theme.controlHeightSmall) / 2}
       style={pickCrossLook}

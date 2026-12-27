@@ -197,7 +197,7 @@
     "failedTitle": "Default Your order didn't load.",
     "failedLine": "Default Check your connection and try again.",
     "failed": "When your app throws.",
-    "retry": "Default Try again."
+    "tryAgain": "Default Try again."
   },
   "paymentTable": {
     "title": "Every payment state",

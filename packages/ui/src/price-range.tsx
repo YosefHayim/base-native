@@ -35,8 +35,21 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export { countInRange, type PriceRangeValue } from './price-range-rules'
+
+const englishWords = {
+  lowestPrice: 'Lowest price',
+  highestPrice: 'Highest price',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    priceRange: typeof englishWords
+  }
+}
 
 interface PriceRangeProps {
   label: string
@@ -87,12 +100,16 @@ export function PriceRange({
   formatValue = String,
   openEnded = false,
   countLabel,
-  lowestLabel = 'Lowest price',
-  highestLabel = 'Highest price',
+  lowestLabel,
+  highestLabel,
   disabled = false,
   style,
   entrance,
 }: PriceRangeProps) {
+  const words = useWords('priceRange', englishWords, {
+    lowestPrice: lowestLabel,
+    highestPrice: highestLabel,
+  })
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
   const timeScale = useTimeScale()
@@ -353,7 +370,7 @@ export function PriceRange({
               disabled={disabled}
               handle="lowest"
               held={heldPart == 'lowest' || heldPart == 'both'}
-              label={lowestLabel}
+              label={words.lowestPrice}
               limits={[min, highest]}
               onStep={stepHandle}
               place={chosenStart}
@@ -365,7 +382,7 @@ export function PriceRange({
               disabled={disabled}
               handle="highest"
               held={heldPart == 'highest' || heldPart == 'both'}
-              label={highestLabel}
+              label={words.highestPrice}
               limits={[lowest, max]}
               onStep={stepHandle}
               place={placeOnRail(highestShare)}
@@ -380,7 +397,7 @@ export function PriceRange({
         <PriceField
           disabled={disabled}
           handle="lowest"
-          label={lowestLabel}
+          label={words.lowestPrice}
           onPriceTyped={changeTypedPrice}
           price={lowest}
           shownPrice={formatValue(lowest)}
@@ -391,7 +408,7 @@ export function PriceRange({
         <PriceField
           disabled={disabled}
           handle="highest"
-          label={highestLabel}
+          label={words.highestPrice}
           onPriceTyped={changeTypedPrice}
           price={highest}
           shownPrice={writeHighest()}

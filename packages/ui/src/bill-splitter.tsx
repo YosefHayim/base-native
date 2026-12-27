@@ -50,6 +50,29 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    billSplitter: BillSplitterWords
+  }
+}
+
+interface BillSplitterWords {
+  total: string
+  even: string
+  moveMoneyBetween: (personBefore: string, personAfter: string) => string
+}
+
+const englishWords = {
+  total: 'Total',
+  even: 'Even',
+  // Only heard, with a screen reader.
+  moveMoneyBetween(personBefore: string, personAfter: string) {
+    return `Move money between: ${personBefore}, ${personAfter}`
+  },
+}
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -119,14 +142,27 @@ export function BillSplitter({
   defaultValue,
   onValueChange,
   step = 50,
-  label = 'Total',
-  evenLabel = 'Even',
-  borderLabel = 'Move money between',
+  label,
+  evenLabel,
+  borderLabel,
   formatAmount = writePlainAmount,
   numberEffect,
   disabled = false,
   style,
 }: BillSplitterProps) {
+  const billWords = useWords('billSplitter', englishWords, {
+    total: label,
+    even: evenLabel,
+  })
+
+  function writeBorderLabel(personBefore: string, personAfter: string) {
+    if (borderLabel != null) {
+      return `${borderLabel}: ${personBefore}, ${personAfter}`
+    }
+
+    return billWords.moveMoneyBetween(personBefore, personAfter)
+  }
+
   const looks = useLooks(describeLooks)
   const direction = useDirection()
   const timeScale = useTimeScale()
@@ -356,7 +392,7 @@ export function BillSplitter({
     return (
       <View
         accessibilityActions={ADJUST_ACTIONS}
-        accessibilityLabel={`${borderLabel}: ${personBefore}, ${personAfter}`}
+        accessibilityLabel={writeBorderLabel(personBefore, personAfter)}
         accessibilityRole="adjustable"
         accessibilityState={{ disabled }}
         accessibilityValue={{
@@ -401,7 +437,7 @@ export function BillSplitter({
     <View style={[looks.frame, style]}>
       <View style={looks.heading}>
         <View style={looks.total}>
-          <Text style={looks.label}>{label}</Text>
+          <Text style={looks.label}>{billWords.total}</Text>
           <MovingNumber effect={numberEffect} style={looks.totalAmount}>
             {formatAmount(total)}
           </MovingNumber>
@@ -410,7 +446,7 @@ export function BillSplitter({
         <Button
           disabled={disabled || isSplitEvenly(shares)}
           entrance="none"
-          label={evenLabel}
+          label={billWords.even}
           onPress={splitTheSame}
           size="sm"
           variant="secondary"

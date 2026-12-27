@@ -30,6 +30,10 @@ import {
   toggleChoice,
 } from './questions-screen-rules'
 import { NumberAnswer, TextAnswer } from './questions-screen-typed'
+import {
+  englishQuestionsScreenWords,
+  type QuestionsWords,
+} from './questions-screen-words'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
@@ -37,6 +41,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
 export type {
   Question,
@@ -45,41 +50,7 @@ export type {
   QuestionChoice,
 } from './questions-screen-rules'
 
-export interface QuestionsWords {
-  back: string
-  skip: string
-  next: string
-  done: string
-  less: string
-  more: string
-  // {now} and {all} become numbers. Only a screen reader says it.
-  progress: string
-  choiceMissing: string
-  textMissing: string
-  numberMissing: string
-  // The last page, with the finished preview.
-  ready: string
-  readyLine: string
-  start: string
-  failed: string
-}
-
-const DEFAULT_WORDS: QuestionsWords = {
-  back: 'Back',
-  skip: 'Skip',
-  next: 'Continue',
-  done: 'Done',
-  less: 'One less',
-  more: 'One more',
-  progress: 'Question {now} of {all}',
-  choiceMissing: 'Choose at least one',
-  textMissing: 'Type an answer first',
-  numberMissing: 'Type a number first',
-  ready: 'Ready for you',
-  readyLine: 'You can change all of this later',
-  start: 'Get started',
-  failed: "We couldn't save your answers. Check your connection and try again.",
-}
+export type { QuestionsWords } from './questions-screen-words'
 
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
@@ -120,7 +91,11 @@ export function QuestionsScreen({
   onDone,
   onBack,
 }: QuestionsScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords(
+    'questionsScreen',
+    englishQuestionsScreenWords,
+    ownWords,
+  )
   const looks = useLooks(describeLooks)
   const [answers, setAnswers] = useState(defaultAnswers)
   const [place, setPlace] = useState<Place>(findStart)

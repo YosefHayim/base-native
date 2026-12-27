@@ -17,6 +17,7 @@ import { Spinner } from './spinner'
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
 
 export interface EditableTextLabels {
   saving: string
@@ -77,7 +78,7 @@ export function EditableText({
   const [saveState, setSaveState] = useState<SaveState>('resting')
   const [reason, setReason] = useState('')
 
-  const words = { ...defaultLabels, ...labels }
+  const words = useWords('editableText', englishWords, labels)
   const savedText = value ?? storedText
   const shownText = typedText ?? savedText
   const isSaving = saveState == 'saving'
@@ -264,10 +265,18 @@ function StateMark({ saveState, isEditing, isDisabled }: StateMarkProps) {
 const SAVED_MILLISECONDS = 1600
 const FRAME_REACH = 6
 
-const defaultLabels: EditableTextLabels = {
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    editableText: EditableTextLabels
+  }
+}
+
+const englishWords = {
+  refused: 'That could not be saved. Please try again.',
+  // Only heard, with a screen reader.
   saving: 'Saving',
   saved: 'Saved',
-  refused: 'That could not be saved. Please try again.',
 }
 
 interface SpokenWords {

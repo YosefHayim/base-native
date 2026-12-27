@@ -51,6 +51,7 @@ import {
   type ToastEdge,
   useSwipeAway,
 } from './use-swipe-away'
+import { useSharedWords } from './use-words'
 
 export { type ToastVariant, toast } from './toast-shelf'
 
@@ -149,7 +150,7 @@ function PlacedToaster({
   position = 'bottom-center',
   duration = USUAL_STAY_MILLISECONDS,
   showCloseButton = true,
-  closeLabel = 'Close',
+  closeLabel,
   topInset = 0,
   bottomInset = 0,
   toasterId,
@@ -158,6 +159,7 @@ function PlacedToaster({
 }: ToasterProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const words = useSharedWords({ close: closeLabel })
   const key = useId()
   const shownToasts = useShownToasts()
   const dialog = useDialogPlaces()
@@ -236,7 +238,7 @@ function PlacedToaster({
           {ownToasts.map(function showToastCard(shownToast) {
             return (
               <ToastCard
-                closeLabel={closeLabel}
+                closeLabel={words.close}
                 key={shownToast.id}
                 shownToast={shownToast}
                 showCloseButton={showCloseButton}
@@ -705,9 +707,10 @@ function ToastWords({ children, style }: ToastWordsProps) {
   return children
 }
 
-export function ToastClose({ label = 'Close', style }: ToastCloseProps) {
+export function ToastClose({ label, style }: ToastCloseProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const words = useSharedWords({ close: label })
   const { dismiss, variant } = useToastPart()
 
   if (dismiss == null) {
@@ -722,7 +725,7 @@ export function ToastClose({ label = 'Close', style }: ToastCloseProps) {
 
   return (
     <Pressable
-      accessibilityLabel={label}
+      accessibilityLabel={words.close}
       accessibilityRole="button"
       hitSlop={(TOUCH_SIDE - theme.controlHeightSmall) / 2}
       style={[looks.closeButton, style]}

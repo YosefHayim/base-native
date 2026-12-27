@@ -14,11 +14,12 @@ import {
 import { Announcement } from './announcement'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
-import { countSelected, listShownActions } from './selection-bar-actions'
+import { listShownActions } from './selection-bar-actions'
 import { AnimatedText, Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -26,6 +27,26 @@ declare module 'react-native' {
   interface ViewProps {
     inert?: boolean
   }
+}
+
+interface SelectionBarWords {
+  selected: (count: number) => string
+  clearSelection: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    selectionBar: SelectionBarWords
+  }
+}
+
+export const englishWords = {
+  selected(count: number) {
+    return `${count} selected`
+  },
+  // Only heard, with a screen reader.
+  clearSelection: 'Clear selection',
 }
 
 export interface SelectionBarAction {
@@ -79,10 +100,14 @@ export function SelectionBar({
   count,
   actions,
   onClear,
-  formatCount = countSelected,
-  clearLabel = 'Clear selection',
+  formatCount,
+  clearLabel,
   style,
 }: SelectionBarProps) {
+  const words = useWords('selectionBar', englishWords, {
+    selected: formatCount,
+    clearSelection: clearLabel,
+  })
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
@@ -196,7 +221,7 @@ export function SelectionBar({
   let spokenCount = ''
 
   if (isOpen) {
-    spokenCount = formatCount(count)
+    spokenCount = words.selected(count)
   }
 
   function rememberHeight(event: LayoutChangeEvent) {
@@ -270,11 +295,11 @@ export function SelectionBar({
                   numberOfLines={1}
                   style={[looks.count, countMotion]}
                 >
-                  {formatCount(shown.count)}
+                  {words.selected(shown.count)}
                 </AnimatedText>
 
                 <Pressable
-                  accessibilityLabel={clearLabel}
+                  accessibilityLabel={words.clearSelection}
                   accessibilityRole="button"
                   hitSlop={8}
                   onPress={onClear}

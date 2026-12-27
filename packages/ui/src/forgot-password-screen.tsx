@@ -9,6 +9,7 @@ import {
 } from 'react-native'
 import { Announcement } from './announcement'
 import { suggestEmail } from './email-typo'
+import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
@@ -18,20 +19,29 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useResendWait } from './use-resend-wait'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
-export interface ForgotPasswordWords extends ScreenSendAgainWords {
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    forgotPasswordScreen: ForgotPasswordWords
+  }
+}
+
+export interface ForgotPasswordWords
+  extends ScreenSendAgainWords,
+    Pick<SharedWords, 'back'> {
   title: string
   line: string
   email: string
   emailPlaceholder: string
   // Stands before an address that looks mistyped, such as anna@gmial.com.
   didYouMean: string
-  send: string
+  sendLink: string
   sentTitle: string
   sentLine: (email: string) => string
   sentAgain: string
-  done: string
-  back: string
+  backToSignIn: string
   emailMissing: string
   emailIncomplete: string
   failed: string
@@ -49,26 +59,25 @@ interface ForgotPasswordScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const englishWords: ForgotPasswordWords = {
+const englishWords = {
   title: 'Forgot your password?',
   line: 'Type your email and we’ll send you a link to choose a new one.',
   email: 'Email',
   emailPlaceholder: 'you@example.com',
   didYouMean: 'Did you mean',
-  send: 'Send the link',
+  sendLink: 'Send the link',
   sentTitle: 'Check your email',
   // Never say whether an account exists. That tells a stranger who uses the app.
-  sentLine: function writeSentLine(email) {
+  sentLine: function writeSentLine(email: string) {
     return `If there is an account for ${email}, a link is on its way. It can take a minute, and it may be in your spam folder.`
   },
   sendAgain: 'Send it again',
-  sendAgainIn: function writeSendAgainIn(timeLeft) {
+  sendAgainIn: function writeSendAgainIn(timeLeft: string) {
     return `Send again in ${timeLeft}`
   },
   sentAgain: 'Sent once more',
   otherEmail: 'Use another email',
-  done: 'Back to sign in',
-  back: 'Back',
+  backToSignIn: 'Back to sign in',
   emailMissing: 'Type your email first',
   emailIncomplete: 'This email isn’t complete, like name@example.com',
   failed: 'That didn’t go through. Check your connection and try again.',
@@ -88,7 +97,7 @@ export function ForgotPasswordScreen({
   style,
 }: ForgotPasswordScreenProps) {
   const looks = useLooks(describeLooks)
-  const shownWords = { ...englishWords, ...words }
+  const shownWords = useWords('forgotPasswordScreen', englishWords, words)
   const [email, setEmail] = useState(defaultEmail)
   const [sentCount, setSentCount] = useState(0)
   const emailField = useRef<TextInputInstance>(null)
@@ -155,7 +164,7 @@ export function ForgotPasswordScreen({
         backLabel={shownWords.back}
         footer={
           onBack != null && (
-            <ScreenButton label={shownWords.done} onPress={onBack} />
+            <ScreenButton label={shownWords.backToSignIn} onPress={onBack} />
           )
         }
         insets={insets}
@@ -195,7 +204,7 @@ export function ForgotPasswordScreen({
       footer={
         <ScreenButton
           isWaiting={isSending}
-          label={shownWords.send}
+          label={shownWords.sendLink}
           onPress={sendLink}
         />
       }

@@ -31,7 +31,7 @@ import {
 import {
   type IdentityCheckWords,
   pickCaptureWords,
-} from './identity-check-words'
+} from './identity-check-screen-words'
 import { canUseNativeDriver } from './native-driver'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'

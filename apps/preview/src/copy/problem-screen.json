@@ -111,7 +111,7 @@
     "report": "Default Tell us what happened.",
     "fixedTitle": "When onRetry worked, such as You're back online.",
     "fixedLine": "Default You can go on where you were.",
-    "done": "Default Continue.",
+    "goOn": "Default Continue.",
     "reference": "Stands before the reference. Default Reference.",
     "copyReference": "The spoken help of the reference. Default Copy the reference.",
     "copied": "Default Copied.",

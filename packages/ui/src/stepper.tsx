@@ -19,14 +19,32 @@ import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useFadeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    stepper: StepperWords
+  }
+}
+
+interface StepperWords {
+  decrease: string
+  increase: string
+  amount: string
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  decrease: 'Decrease',
+  increase: 'Increase',
+  amount: 'Amount',
+}
 
 const LEAST_AMOUNT = 0
 const MOST_AMOUNT = 10
 const AMOUNT_STEP = 1
 const DEFAULT_AMOUNT = 1
-const DECREASE_LABEL = 'Decrease'
-const INCREASE_LABEL = 'Increase'
-const AMOUNT_LABEL = 'Amount'
 const MINUS_MARK = '−'
 const PLUS_MARK = '+'
 const AMOUNT_FIELD_MIN_WIDTH = 48
@@ -70,6 +88,7 @@ export function Stepper({
 }: StepperProps) {
   const looks = useLooks(describeLooks)
   const numberEffect = useNumberEffect(ownNumberEffect)
+  const words = useWords('stepper', englishWords)
 
   function createHeldAmount() {
     const isDefaultMissing = defaultValue == null
@@ -395,7 +414,7 @@ export function Stepper({
     <Entrance preset={entrance} style={style}>
       <View style={frameLook}>
         <Pressable
-          accessibilityLabel={DECREASE_LABEL}
+          accessibilityLabel={words.decrease}
           accessibilityRole="button"
           accessibilityState={{ disabled: isDecreaseBlocked }}
           disabled={isDecreaseBlocked}
@@ -407,7 +426,7 @@ export function Stepper({
 
         <Animated.View style={amountMotion}>
           <TextInput
-            accessibilityLabel={AMOUNT_LABEL}
+            accessibilityLabel={words.amount}
             accessibilityState={{ disabled: isDisabled }}
             editable={isAmountEditable}
             keyboardType={amountKeyboard}
@@ -430,7 +449,7 @@ export function Stepper({
         </Animated.View>
 
         <Pressable
-          accessibilityLabel={INCREASE_LABEL}
+          accessibilityLabel={words.increase}
           accessibilityRole="button"
           accessibilityState={{ disabled: isIncreaseBlocked }}
           disabled={isIncreaseBlocked}

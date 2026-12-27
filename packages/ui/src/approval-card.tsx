@@ -29,8 +29,38 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { ApprovalChange, ApprovalLabels, ApprovalRisk, ApprovalValue }
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    approvalCard: ApprovalCardWords
+  }
+}
+
+interface ApprovalCardWords extends ApprovalLabels {
+  lowRisk: string
+  mediumRisk: string
+  highRisk: string
+}
+
+const englishWords = {
+  hold: 'Hold to approve',
+  pressAgain: 'Press again',
+  decline: 'Decline',
+  approved: 'Approved',
+  declined: 'Declined',
+  expired: 'Expired',
+  before: 'Before',
+  after: 'After',
+  lowRisk: 'Low risk',
+  mediumRisk: 'Medium risk',
+  highRisk: 'High risk',
+  // Only heard, with a screen reader.
+  hint: 'Press and hold to approve',
+}
 
 interface ApprovalCardProps {
   title: string
@@ -58,7 +88,7 @@ export function ApprovalCard({
   description,
   icon = <PencilMark />,
   risk = 'low',
-  riskLabel = pickRiskWords(risk),
+  riskLabel: ownRiskLabel,
   value,
   defaultValue = 'waiting',
   onValueChange,
@@ -76,7 +106,8 @@ export function ApprovalCard({
   const [buttonsWidth, setButtonsWidth] = useState(0)
 
   const shownValue = value ?? storedValue
-  const shownLabels = { ...ENGLISH_LABELS, ...labels }
+  const shownLabels = useWords('approvalCard', englishWords, labels)
+  const riskLabel = ownRiskLabel ?? pickRiskWords(risk, shownLabels)
   const answerWords = pickAnswerWords(shownValue, shownLabels)
   const isWaiting = shownValue == 'waiting'
   const isApproved = shownValue == 'approved'
@@ -275,18 +306,6 @@ function PencilMark() {
   )
 }
 
-const ENGLISH_LABELS: ApprovalLabels = {
-  hold: 'Hold to approve',
-  pressAgain: 'Press again',
-  hint: 'Press and hold to approve',
-  decline: 'Decline',
-  approved: 'Approved',
-  declined: 'Declined',
-  expired: 'Expired',
-  before: 'Before',
-  after: 'After',
-}
-
 const SETTLE_MILLISECONDS = 320
 const SPACE_BELOW_HEADING = 20
 const RISK_BAR_HEIGHTS = [5, 9, 13]
@@ -295,16 +314,16 @@ function listChangeWords({ label, before, after }: ApprovalChange) {
   return [label, before, after]
 }
 
-function pickRiskWords(risk: ApprovalRisk): string {
+function pickRiskWords(risk: ApprovalRisk, words: ApprovalCardWords): string {
   switch (risk) {
     case 'low':
-      return 'Low risk'
+      return words.lowRisk
 
     case 'medium':
-      return 'Medium risk'
+      return words.mediumRisk
 
     case 'high':
-      return 'High risk'
+      return words.highRisk
   }
 }
 

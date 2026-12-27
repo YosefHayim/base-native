@@ -14,54 +14,18 @@ import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
-import { OtherWays, type OtherWaysWords } from './screen-other-ways'
+import { OtherWays } from './screen-other-ways'
+import {
+  englishSignInScreenWords,
+  type SignInWords,
+} from './sign-in-screen-words'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
-export interface SignInWords extends OtherWaysWords {
-  back: string
-  title: string
-  email: string
-  emailExample: string
-  password: string
-  showPassword: string
-  hidePassword: string
-  forgot: string
-  // Takes the place of "forgot" after a wrong password. {email} becomes the typed email.
-  resetFor: string
-  signIn: string
-  newHere: string
-  signUp: string
-  emailMissing: string
-  emailIncomplete: string
-  passwordMissing: string
-  failed: string
-}
-
-const DEFAULT_WORDS: SignInWords = {
-  back: 'Back',
-  title: 'Welcome back',
-  email: 'Email',
-  emailExample: 'you@example.com',
-  password: 'Password',
-  showPassword: 'Show password',
-  hidePassword: 'Hide password',
-  forgot: 'Forgot password?',
-  resetFor: 'Reset it for {email}',
-  signIn: 'Sign in',
-  or: 'or',
-  apple: 'Continue with Apple',
-  google: 'Continue with Google',
-  passkey: 'Use a passkey',
-  newHere: 'New here?',
-  signUp: 'Create an account',
-  emailMissing: 'Type your email',
-  emailIncomplete: 'Check your email, it looks unfinished',
-  passwordMissing: 'Type your password',
-  failed: "We couldn't sign you in. Check your connection and try again.",
-}
+export type { SignInWords } from './sign-in-screen-words'
 
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
@@ -97,7 +61,7 @@ export function SignInScreen({
   onPasskey,
   onBack,
 }: SignInScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords('signInScreen', englishSignInScreenWords, ownWords)
   const looks = useLooks(describeLooks)
   const emailField = useRef<TextInputInstance>(null)
   const passwordField = useRef<TextInputInstance>(null)
@@ -280,7 +244,7 @@ export function SignInScreen({
 
       <OtherWays
         disabled={isSending}
-        words={words}
+        words={ownWords}
         onApple={onApple}
         onGoogle={onGoogle}
         onPasskey={onPasskey}
@@ -306,7 +270,7 @@ export function SignInScreen({
 
 interface EyeButtonProps {
   isShown: boolean
-  words: SignInWords
+  words: Pick<SignInWords, 'showPassword' | 'hidePassword'>
   onChange: (isShown: boolean) => void
 }
 

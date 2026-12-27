@@ -8,7 +8,7 @@ import { CheckoutPay } from './checkout-screen-pay'
 import { CheckoutProblem } from './checkout-screen-problem'
 import {
   type CheckoutWords,
-  englishCheckoutWords,
+  englishCheckoutScreenWords,
 } from './checkout-screen-words'
 import { Icon, type IconName } from './icon'
 import { creditCardScene } from './illustration-credit-card'
@@ -26,6 +26,7 @@ import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useBackButton } from './use-back-button'
 import { type PaymentRequest, useCheckoutPayment } from './use-checkout-payment'
 import type { ScreenAnswer } from './use-screen-send'
+import { useWords } from './use-words'
 
 export type { CheckoutPayment, PaymentAnswer } from './checkout-payment'
 export type { CheckoutWords } from './checkout-screen-words'
@@ -112,7 +113,7 @@ function CheckoutOfOrder({
   insets,
   style,
 }: CheckoutScreenProps) {
-  const words = { ...englishCheckoutWords, ...ownWords }
+  const words = useWords('checkoutScreen', englishCheckoutScreenWords, ownWords)
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
   const isOffline = status == 'offline'
@@ -234,7 +235,7 @@ function CheckoutOfOrder({
   if (status == 'loading') {
     return (
       <ScreenFrame {...frame} title={words.title} onBack={onBack}>
-        <LoadingCheckout label={words.loading} />
+        <LoadingCheckout label={words.orderLoading} />
       </ScreenFrame>
     )
   }

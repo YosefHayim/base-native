@@ -18,13 +18,32 @@ import {
 import { splitFieldLook } from './android-field-look'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import type { SharedWords } from './language'
 import { SearchMark } from './marks'
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type SearchBarSize = 'sm' | 'md' | 'lg'
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  searching: 'Searching',
+}
+
+interface SearchBarWords
+  extends Pick<SharedWords, 'search' | 'cancel' | 'clearSearch'> {
+  searching: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    searchBar: SearchBarWords
+  }
+}
 
 type SearchBarPart = 'field' | 'clear' | 'cancel'
 
@@ -81,20 +100,27 @@ const CANCEL_WAIT_MILLISECONDS = 80
 export function SearchBar({
   value,
   onChangeText,
-  placeholder = 'Search',
-  label = placeholder,
+  placeholder,
+  label,
   onSubmit,
   onCancel,
   showCancel = true,
-  cancelLabel = 'Cancel',
-  clearLabel = 'Clear search',
+  cancelLabel,
+  clearLabel,
   busy = false,
-  busyLabel = 'Searching',
+  busyLabel,
   disabled = false,
   size = 'md',
   entrance,
   style,
 }: SearchBarProps) {
+  const words = useWords('searchBar', englishWords, {
+    search: placeholder,
+    cancel: cancelLabel,
+    clearSearch: clearLabel,
+    searching: busyLabel,
+  })
+  const spokenLabel = label ?? words.search
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
@@ -198,12 +224,12 @@ export function SearchBar({
   function showField(fieldLook: StyleProp<TextStyle>) {
     return (
       <TextInput
-        accessibilityLabel={label}
+        accessibilityLabel={spokenLabel}
         accessibilityState={{ busy: busy, disabled }}
         autoCapitalize="none"
         autoCorrect={false}
         editable={disabled == false}
-        placeholder={placeholder}
+        placeholder={words.search}
         placeholderTextColor={theme.mutedForeground}
         ref={fieldRef}
         returnKeyType="search"
@@ -241,11 +267,11 @@ export function SearchBar({
       <View style={looks.fieldSlot}>
         {field}
 
-        <SearchBarMark busy={busy} busyLabel={busyLabel} />
+        <SearchBarMark busy={busy} busyLabel={words.searching} />
 
         <ClearButton
           isShown={value != '' && disabled == false}
-          label={clearLabel}
+          label={words.clearSearch}
           onBlur={forgetFocus}
           onFocus={followClear}
           onPress={clearSearch}
@@ -256,7 +282,7 @@ export function SearchBar({
         <CancelButton
           buttonRef={cancelRef}
           isMounted={isCancelMounted}
-          label={cancelLabel}
+          label={words.cancel}
           onBlur={forgetFocus}
           onFocus={followCancel}
           onLayout={measureCancel}

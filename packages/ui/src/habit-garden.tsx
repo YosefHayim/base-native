@@ -32,10 +32,46 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type { HabitGardenVariant } from './habit-garden-drawing'
 export type { HabitStage } from './habit-garden-growth'
 export type { HabitPlantKind } from './habit-garden-plants'
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    habitGarden: HabitGardenWords
+  }
+}
+
+interface HabitGardenWords extends Record<HabitStage, string> {
+  days: (count: number) => string
+  missedDays: (count: number) => string
+}
+
+const englishWords = {
+  days: function writeDays(count: number) {
+    if (count == 1) {
+      return '1 day'
+    }
+
+    return `${count} days`
+  },
+  // Only heard, with a screen reader.
+  missedDays: function writeMissedDays(count: number) {
+    if (count == 1) {
+      return '1 day missed'
+    }
+
+    return `${count} days missed`
+  },
+  seed: 'a seed',
+  sprout: 'sprouting',
+  leaf: 'in leaf',
+  bud: 'in bud',
+  flower: 'in flower',
+}
 
 export type HabitGardenSize = 'sm' | 'md' | 'lg'
 
@@ -83,24 +119,29 @@ export function HabitGarden({
   onHabitPress,
   variant = 'natural',
   size = 'md',
-  formatDays = writeDays,
-  formatMissedDays = writeMissedDays,
+  formatDays,
+  formatMissedDays,
   numberEffect,
-  stageLabels = STAGE_LABELS,
+  stageLabels,
   style,
 }: HabitGardenProps) {
   const looks = useLooks(describeLooks)
+  const words = useWords('habitGarden', englishWords, {
+    days: formatDays,
+    missedDays: formatMissedDays,
+    ...stageLabels,
+  })
   const scale = pickScale(size)
   const soilPlace = { top: PLANT_HEIGHT * scale }
 
   function describeHabit(habit: GardenHabit) {
     const growth = measureGrowth(habit.days, daysToFlower)
     const stage = pickStage(growth)
-    const facts = [habit.label, formatDays(habit.days), stageLabels[stage]]
+    const facts = [habit.label, words.days(habit.days), words[stage]]
     const missedDays = habit.missedDays ?? 0
 
     if (missedDays > 0) {
-      facts.push(formatMissedDays(missedDays))
+      facts.push(words.missedDays(missedDays))
     }
 
     return facts.join(', ')
@@ -109,7 +150,7 @@ export function HabitGarden({
   function showPlot(habit: GardenHabit, plotIndex: number) {
     const plot = (
       <Plot
-        daysLabel={formatDays(habit.days)}
+        daysLabel={words.days(habit.days)}
         growth={measureGrowth(habit.days, daysToFlower)}
         habit={habit}
         numberEffect={numberEffect}
@@ -348,14 +389,6 @@ const PEBBLES: readonly Pebble[] = [
   { start: '94%', top: 23, width: 6, height: 4 },
 ]
 
-const STAGE_LABELS = {
-  seed: 'a seed',
-  sprout: 'sprouting',
-  leaf: 'in leaf',
-  bud: 'in bud',
-  flower: 'in flower',
-}
-
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
     garden: {
@@ -426,18 +459,6 @@ function pickScale(size: HabitGardenSize): number {
     case 'lg':
       return 1.25
   }
-}
-
-function writeDays(days: number): string {
-  if (days == 1) {
-    return '1 day'
-  }
-
-  return `${days} days`
-}
-
-function writeMissedDays(missedDays: number): string {
-  return `${writeDays(missedDays)} missed`
 }
 
 prepareLooks(describeLooks)

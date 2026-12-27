@@ -35,8 +35,21 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWords } from './use-words'
 
 export type RadioTunerOption = TunerStation
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  betweenStations: 'Between stations',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    radioTuner: typeof englishWords
+  }
+}
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -220,10 +233,13 @@ function Tuner({
   majorEvery = 10,
   unitLabel = '',
   formatMark = String,
-  betweenLabel = 'Between stations',
+  betweenLabel,
   disabled = false,
   style,
 }: TunerProps) {
+  const words = useWords('radioTuner', englishWords, {
+    betweenStations: betweenLabel,
+  })
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -549,7 +565,7 @@ function Tuner({
 
   function describeTuned() {
     if (tunedPosition == null) {
-      return betweenLabel
+      return words.betweenStations
     }
 
     const mark = `${formatMark(tunedPosition)} ${unitLabel}`.trim()

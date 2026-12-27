@@ -21,6 +21,10 @@ import {
 } from './order-screen-parts'
 import { OrderRoad } from './order-tracking-road'
 import {
+  englishOrderTrackingScreenWords,
+  type OrderTrackingWords,
+} from './order-tracking-screen-words'
+import {
   findCurrentPlace,
   isDelivered,
   listTrackingMoments,
@@ -35,68 +39,10 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { Timeline } from './timeline'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
+export type { OrderTrackingWords } from './order-tracking-screen-words'
 export type { TrackingStop } from './order-tracking-stops'
-
-// Words in braces become the real name, number or time.
-export interface OrderTrackingWords {
-  back: string
-  loading: string
-  refresh: string
-  refreshFailed: string
-  arrives: string
-  arrived: string
-  // Instead of arrives, while something needs the person.
-  waits: string
-  // Said before a date that no longer holds.
-  before: string
-  place: string
-  stopCount: string
-  // Instead of the road, when currentStopId isn't one of the stops.
-  placeUnknown: string
-  updated: string
-  offline: string
-  offlineSince: string
-  call: string
-  message: string
-  history: string
-  order: string
-  copyOrderNumber: string
-  copied: string
-  help: string
-  failedTitle: string
-  failedLine: string
-  failed: string
-  retry: string
-}
-
-const englishWords: OrderTrackingWords = {
-  back: 'Back',
-  loading: 'Looking for your parcel',
-  refresh: 'Look again',
-  refreshFailed: "We couldn't look again. This is what we knew last.",
-  arrives: 'Arrives',
-  arrived: 'Arrived',
-  waits: 'Waits for you',
-  before: 'It was {date} before',
-  place: '{stop}, stop {number} of {count}',
-  stopCount: '{number} of {count}',
-  placeUnknown: "We don't know where it is right now",
-  updated: 'Updated {time}',
-  offline: "You're offline",
-  offlineSince: "You're offline. This is from {time}.",
-  call: 'Call {name}',
-  message: 'Write to {name}',
-  history: 'The whole way',
-  order: 'Order {number}',
-  copyOrderNumber: 'Copy the order number',
-  copied: 'Copied',
-  help: 'Something is wrong',
-  failedTitle: "We can't show your parcel right now",
-  failedLine: 'Check your connection and try again.',
-  failed: "That didn't work. Check your connection and try again.",
-  retry: 'Try again',
-}
 
 export interface OrderArrival {
   // Large, such as Thursday, 14 January.
@@ -189,7 +135,11 @@ export function OrderTrackingScreen({
   insets,
   style,
 }: OrderTrackingScreenProps) {
-  const words = { ...englishWords, ...ownWords }
+  const words = useWords(
+    'orderTrackingScreen',
+    englishOrderTrackingScreenWords,
+    ownWords,
+  )
   const looks = useLooks(describeLooks)
   const { isSending, problem, send } = useScreenSend(words.refreshFailed)
   const frame = { backLabel: words.back, insets, onBack, style }
@@ -197,7 +147,7 @@ export function OrderTrackingScreen({
   if (status == 'loading') {
     return (
       <ScreenFrame {...frame}>
-        <LoadingOrder label={words.loading} />
+        <LoadingOrder label={words.parcelLoading} />
       </ScreenFrame>
     )
   }

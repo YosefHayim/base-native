@@ -62,6 +62,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useChartReader } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
+import { useWords } from './use-words'
 
 export type { ChartReading, ChartSeries } from './chart-scale'
 export type { BarsSpan } from './grouped-bars-span'
@@ -98,11 +99,19 @@ interface BarsProps {
   formatValue: FormatValue
 }
 
-const ENGLISH_WORDS: GroupedBarsWords = {
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    groupedBars: GroupedBarsWords
+  }
+}
+
+const englishWords = {
+  empty: 'Nothing to show yet',
+  // Only heard, with a screen reader.
   span: 'Shown part',
   spanStart: 'Start of the shown part',
   spanEnd: 'End of the shown part',
-  empty: 'Nothing to show yet',
 }
 
 // Room for an amount above the highest bar.
@@ -127,7 +136,7 @@ export function GroupedBars({
   const isRightToLeft = useIsRightToLeft()
   const [width, setWidth] = useState(0)
   const [storedSpan, setStoredSpan] = useState(defaultSpan)
-  const shownWords = { ...ENGLISH_WORDS, ...words }
+  const shownWords = useWords('groupedBars', englishWords, words)
   const isStacked = layout == 'stacked'
   const labels = listLabels(series)
   const amounts = listAmounts(series)

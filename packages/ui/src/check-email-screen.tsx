@@ -2,6 +2,7 @@ import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { Entrance } from './entrance'
+import type { SharedWords } from './language'
 import { useLocale } from './locale'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
@@ -12,9 +13,18 @@ import { prepareLooks, useLooks } from './theme-provider'
 import { useIsInBuiltPage } from './use-is-in-built-page'
 import { useResendWait } from './use-resend-wait'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+import { useWords } from './use-words'
 
-export interface CheckEmailWords extends ScreenSendAgainWords {
-  back: string
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    checkEmailScreen: CheckEmailWords
+  }
+}
+
+export interface CheckEmailWords
+  extends ScreenSendAgainWords,
+    Pick<SharedWords, 'back'> {
   title: string
   line: (email: string) => string
   lookFor: string
@@ -42,17 +52,16 @@ interface CheckEmailScreenProps {
   style?: StyleProp<ViewStyle>
 }
 
-const englishWords: CheckEmailWords = {
-  back: 'Back',
+const englishWords = {
   title: 'Check your email',
-  line: function writeLine(email) {
+  line(email: string) {
     return `We sent a link to ${email}. Open it on this phone and you’re in.`
   },
   lookFor: 'Look for this one',
   openMail: 'Open my email',
   useNewer: 'Use the newer one',
   sendAgain: 'Send it again',
-  sendAgainIn: function writeSendAgainIn(timeLeft) {
+  sendAgainIn(timeLeft: string) {
     return `Send again in ${timeLeft}`
   },
   sentAgain: 'A new link is on its way',
@@ -76,7 +85,7 @@ export function CheckEmailScreen({
   words: ownWords,
   style,
 }: CheckEmailScreenProps) {
-  const words = { ...englishWords, ...ownWords }
+  const words = useWords('checkEmailScreen', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
   const resendWait = useResendWait(resendSeconds)

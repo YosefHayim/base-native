@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { countSelected, listShownActions } from './selection-bar-actions'
+import { englishWords } from './selection-bar'
+import { listShownActions } from './selection-bar-actions'
 
 describe('selection bar', function describeSelectionBar() {
   it('shows only the first four actions', function firstFour() {
@@ -14,6 +15,6 @@ describe('selection bar', function describeSelectionBar() {
   })
 
   it('says how many are selected', function saysCount() {
-    expect(countSelected(3)).toBe('3 selected')
+    expect(englishWords.selected(3)).toBe('3 selected')
   })
 })

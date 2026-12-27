@@ -30,6 +30,7 @@ import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
+import { useWords } from './use-words'
 import { ClipPage, type FeedClip } from './video-feed-clip'
 import { isNearClip, pickClipIndex } from './video-feed-rules'
 
@@ -38,6 +39,22 @@ export type { FeedAction, FeedClip } from './video-feed-clip'
 export interface ClipState {
   // Only the clip in sight ever plays.
   playing: boolean
+}
+
+const englishWords = {
+  // Only heard, with a screen reader.
+  play: 'Play',
+  pause: 'Pause',
+  positionInClip: 'Place in the clip',
+  clipBefore: 'Clip before',
+  nextClip: 'Next clip',
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    videoFeed: typeof englishWords
+  }
 }
 
 interface VideoFeedProps<Clip extends FeedClip> {
@@ -93,14 +110,21 @@ export function VideoFeed<Clip extends FeedClip>({
   height,
   arrows = Platform.OS == 'web',
   locale: ownLocale,
-  playLabel = 'Play',
-  pauseLabel = 'Pause',
-  progressLabel = 'Place in the clip',
-  earlierLabel = 'Clip before',
-  laterLabel = 'Next clip',
+  playLabel,
+  pauseLabel,
+  progressLabel,
+  earlierLabel,
+  laterLabel,
   style,
   entrance,
 }: VideoFeedProps<Clip>) {
+  const words = useWords('videoFeed', englishWords, {
+    play: playLabel,
+    pause: pauseLabel,
+    positionInClip: progressLabel,
+    clipBefore: earlierLabel,
+    nextClip: laterLabel,
+  })
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
   const isMotionReduced = useReducedMotion()
@@ -275,10 +299,10 @@ export function VideoFeed<Clip extends FeedClip>({
         onLike={onLike && like}
         onSeek={onSeek && seek}
         onTogglePlaying={togglePlaying}
-        pauseLabel={pauseLabel}
-        playLabel={playLabel}
+        pauseLabel={words.pause}
+        playLabel={words.play}
         progress={clipProgress}
-        progressLabel={progressLabel}
+        progressLabel={words.positionInClip}
         scroll={scroll}
         top={index * size.height}
         video={renderClip?.(clip, { playing: plays })}
@@ -322,13 +346,13 @@ export function VideoFeed<Clip extends FeedClip>({
             <ArrowButton
               disabled={shownIndex == 0}
               icon="chevron-up"
-              label={earlierLabel}
+              label={words.clipBefore}
               onPress={goEarlier}
             />
             <ArrowButton
               disabled={shownIndex >= lastIndex}
               icon="chevron-down"
-              label={laterLabel}
+              label={words.nextClip}
               onPress={goLater}
             />
           </View>

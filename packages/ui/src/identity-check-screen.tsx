@@ -29,7 +29,10 @@ import {
   listShotsToTake,
   writeReviewKey,
 } from './identity-check-rules'
-import { DEFAULT_WORDS, type IdentityCheckWords } from './identity-check-words'
+import {
+  englishIdentityCheckWords,
+  type IdentityCheckWords,
+} from './identity-check-screen-words'
 import type { ScreenInsets } from './screen-frame'
 import { useIdentityPictures } from './use-identity-pictures'
 import {
@@ -37,6 +40,7 @@ import {
   type ScreenProblem,
   useScreenSend,
 } from './use-screen-send'
+import { useWords } from './use-words'
 
 export type { IdentityPictureUse } from './identity-check-pages'
 export type { IdentityPicture } from './identity-check-piece'
@@ -46,7 +50,7 @@ export type {
   IdentityReview,
   IdentityShot,
 } from './identity-check-rules'
-export type { IdentityCheckWords } from './identity-check-words'
+export type { IdentityCheckWords } from './identity-check-screen-words'
 
 export interface SentIdentity {
   documentId: string
@@ -119,7 +123,11 @@ export function IdentityCheckScreen({
   insets = NO_INSETS,
   style,
 }: IdentityCheckScreenProps) {
-  const words = { ...DEFAULT_WORDS, ...ownWords }
+  const words = useWords(
+    'identityCheckScreen',
+    englishIdentityCheckWords,
+    ownWords,
+  )
   const [step, setStep] = useState(function startStep() {
     return findFirstStep(review)
   })

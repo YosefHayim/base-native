@@ -15,10 +15,11 @@ import { TimeField } from './time-picker-field'
 import { TimeWheels } from './time-picker-wheels'
 import {
   type Clock,
-  defaultTimeLabels,
+  englishTimePickerWords,
   type TimePickerLabels,
   useTimeFormat,
 } from './time-picker-words'
+import { useWords } from './use-words'
 
 interface MomentLabels {
   openCalendar: string
@@ -69,11 +70,10 @@ export function MomentFields({
   const [waitingTime, setWaitingTime] = useState<number | null>(null)
   const [openPart, setOpenPart] = useState<OpenPart>('none')
 
-  const words = {
-    ...defaultTimeLabels,
+  const words = useWords('timePicker', englishTimePickerWords, {
     title: labels.timeLabel,
     ...labels.time,
-  }
+  })
   const day = moment ?? waitingDay
   const time = readMomentTime(moment) ?? waitingTime
   const limits = { ...dayLimits, minuteStep }

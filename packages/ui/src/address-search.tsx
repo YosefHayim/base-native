@@ -25,6 +25,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWords } from './use-words'
 
 export type {
   Address,
@@ -37,6 +38,48 @@ export { listMissingParts } from './address-search-rules'
 export interface AddressSearchLabels extends AddressSearchBoxLabels {
   searchAgain: string
   optional: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    addressSearch: AddressSearchWords
+  }
+}
+
+interface AddressSearchWords extends AddressSearchLabels {
+  address: string
+  startTyping: string
+  street: string
+  apartment: string
+  city: string
+  state: string
+  zipCode: string
+}
+
+const englishWords = {
+  address: 'Address',
+  startTyping: 'Start typing your street',
+  street: 'Street and number',
+  apartment: 'Apartment or floor',
+  city: 'City',
+  state: 'State',
+  zipCode: 'ZIP code',
+  byHand: 'Enter it by hand',
+  searchAgain: 'Search again',
+  optional: 'optional',
+  noMatch: 'No address found. Check the spelling, or enter it by hand.',
+  failed: 'The search is not working right now.',
+  // Only heard, with a screen reader.
+  clear: 'Clear',
+  searching: 'Searching',
+  found(count: number) {
+    if (count == 1) {
+      return '1 address found'
+    }
+
+    return `${count} addresses found`
+  },
 }
 
 interface AddressSearchProps {
@@ -67,10 +110,10 @@ export function AddressSearch({
   value,
   defaultValue = null,
   onValueChange,
-  fields = AMERICAN_ADDRESS_FIELDS,
+  fields: ownFields,
   errors = {},
-  label = 'Address',
-  placeholder = 'Start typing your street',
+  label: ownLabel,
+  placeholder: ownPlaceholder,
   unitWords = ENGLISH_UNIT_WORDS,
   attribution,
   labels: ownLabels,
@@ -78,7 +121,21 @@ export function AddressSearch({
   entrance,
 }: AddressSearchProps) {
   const looks = useLooks(describeLooks)
-  const labels = { ...ENGLISH_LABELS, ...ownLabels }
+  const labels = useWords('addressSearch', englishWords, {
+    ...ownLabels,
+    address: ownLabel,
+    startTyping: ownPlaceholder,
+  })
+  const label = labels.address
+  const placeholder = labels.startTyping
+  const translatedFields: readonly AddressField[] = [
+    { part: 'street', label: labels.street },
+    { part: 'extra', label: labels.apartment, optional: true },
+    { part: 'city', label: labels.city },
+    { part: 'region', label: labels.state, width: 'half' },
+    { part: 'postalCode', label: labels.zipCode, width: 'half' },
+  ]
+  const fields = ownFields ?? translatedFields
 
   const [storedAddress, setStoredAddress] = useState(defaultValue)
   const [startPart, setStartPart] = useState<AddressPart | null>(null)
@@ -175,30 +232,12 @@ export function AddressSearch({
 }
 
 export const AMERICAN_ADDRESS_FIELDS: readonly AddressField[] = [
-  { part: 'street', label: 'Street and number' },
-  { part: 'extra', label: 'Apartment or floor', optional: true },
-  { part: 'city', label: 'City' },
-  { part: 'region', label: 'State', width: 'half' },
-  { part: 'postalCode', label: 'ZIP code', width: 'half' },
+  { part: 'street', label: englishWords.street },
+  { part: 'extra', label: englishWords.apartment, optional: true },
+  { part: 'city', label: englishWords.city },
+  { part: 'region', label: englishWords.state, width: 'half' },
+  { part: 'postalCode', label: englishWords.zipCode, width: 'half' },
 ]
-
-const ENGLISH_LABELS: AddressSearchLabels = {
-  byHand: 'Enter it by hand',
-  searchAgain: 'Search again',
-  clear: 'Clear',
-  searching: 'Searching',
-  optional: 'optional',
-  noMatch: 'No address found. Check the spelling, or enter it by hand.',
-  failed: 'The search is not working right now.',
-  tryAgain: 'Try again',
-  found: function countResults(count) {
-    if (count == 1) {
-      return '1 address found'
-    }
-
-    return `${count} addresses found`
-  },
-}
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({

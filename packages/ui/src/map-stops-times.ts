@@ -1,3 +1,4 @@
+import type { MapStopsWords } from './map-stops-words'
 import type { ReorderListItem } from './reorder-list-rules'
 
 export interface MapStop extends ReorderListItem {
@@ -103,20 +104,20 @@ export function measureTotalMinutes(
   return last.leaves - first.arrives
 }
 
-export function formatDuration(minutes: number): string {
+export function formatDuration(minutes: number, words: MapStopsWords): string {
   const wholeMinutes = Math.round(minutes)
   const hours = Math.floor(wholeMinutes / 60)
   const restMinutes = wholeMinutes % 60
 
   if (hours == 0) {
-    return `${restMinutes} min`
+    return words.minutes(restMinutes)
   }
 
   if (restMinutes == 0) {
-    return `${hours} h`
+    return words.hours(hours)
   }
 
-  return `${hours} h ${restMinutes} min`
+  return words.hoursAndMinutes(hours, restMinutes)
 }
 
 // While a row is carried, the map already shows the new order. A stop the app
