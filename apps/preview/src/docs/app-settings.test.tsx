@@ -40,7 +40,7 @@ const boldLook: TextStyle = { fontWeight: '700' }
 const german = createLanguage({
   locale: 'de-DE',
   weekStartsOn: 'monday',
-  words: { nextMonth: 'Nächster Monat' },
+  words: { calendar: { nextMonth: 'Nächster Monat' } },
 })
 
 // The page a server sends shows the first moment of every movement.

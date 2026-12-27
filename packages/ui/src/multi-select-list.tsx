@@ -13,6 +13,7 @@ import {
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
 import { HighlightText } from './highlight-text'
+import type { SharedWords } from './language'
 import { SearchMark } from './marks'
 import {
   findOptions,
@@ -32,8 +33,7 @@ import {
 } from './theme-provider'
 import { useRowHeight } from './use-row-height'
 
-export interface MultiSelectLabels {
-  search: string
+export interface MultiSelectLabels extends Pick<SharedWords, 'search'> {
   selectAll: string
   clearAll: string
   nothingFound: string

@@ -17,6 +17,13 @@ import type { MultiSelectOption } from './multi-select-rules'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWords } from './use-words'
+
+declare module './language' {
+  interface WordsOfControls {
+    multiSelect: MultiSelectLabels
+  }
+}
 
 interface MultiSelectProps {
   label: string
@@ -64,7 +71,7 @@ export function MultiSelect({
   const [storedValues, setStoredValues] = useState(defaultValue)
   const [isOpen, setIsOpen] = useState(false)
 
-  const words = { ...defaultLabels, ...labels }
+  const words = useWords('multiSelect', englishWords, labels)
   const chosenValues = value ?? storedValues
   const chosenOptions = listChosenOptions(chosenValues, options)
   const hasRoomForAll = limit == null || limit >= options.length
@@ -193,19 +200,18 @@ export function MultiSelect({
 
 const NOTHING_CHOSEN: readonly string[] = []
 
-const defaultLabels: MultiSelectLabels = {
-  search: 'Search',
+const englishWords = {
   selectAll: 'Select all',
   clearAll: 'Clear all',
   nothingFound: 'Nothing found',
-  chosenCount(count, limit) {
+  chosenCount(count: number, limit: number | null) {
     if (limit == null) {
       return `${count} chosen`
     }
 
     return `${count} of ${limit} chosen`
   },
-  remove(label) {
+  remove(label: string) {
     return `Remove ${label}`
   },
 }

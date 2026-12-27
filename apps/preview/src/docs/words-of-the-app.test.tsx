@@ -1,0 +1,82 @@
+import { Calendar } from 'base-native/calendar'
+import { CopyButton } from 'base-native/copy-button'
+import { createLanguage, type Language } from 'base-native/language'
+import { MultiSelect } from 'base-native/multi-select'
+import { ThemeProvider } from 'base-native/theme-provider'
+import type { ReactNode } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, test } from 'vitest'
+
+const german = createLanguage({
+  words: {
+    shared: { copy: 'Kopieren', today: 'Heute' },
+    calendar: { nextMonth: 'Nächster Monat' },
+    multiSelect: {
+      remove(label) {
+        return `${label} entfernen`
+      },
+    },
+  },
+})
+
+const austrian = createLanguage({ words: { shared: { today: 'Heit' } } })
+
+const march = <Calendar showToday defaultMonth={new Date(2024, 2, 1)} />
+
+const toppings = (
+  <MultiSelect
+    defaultValue={['basil']}
+    label="Toppings"
+    options={[{ value: 'basil', label: 'Basil' }]}
+  />
+)
+
+function writeScreen(language: Language, screen: ReactNode) {
+  return renderToStaticMarkup(
+    <ThemeProvider language={language}>{screen}</ThemeProvider>,
+  )
+}
+
+function saysASharedWordEverywhere() {
+  expect(writeScreen(german, <CopyButton text="A-120" />)).toContain('Kopieren')
+  expect(writeScreen(german, march)).toContain('Heute')
+}
+
+function staysEnglishWhereAWordIsMissing() {
+  const calendar = writeScreen(german, march)
+
+  expect(calendar).toContain('Nächster Monat')
+  expect(calendar).toContain('Previous month')
+}
+
+function bendsAWordAroundAName() {
+  expect(writeScreen(german, toppings)).toContain('Basil entfernen')
+}
+
+function listensToTheControlFirst() {
+  const button = writeScreen(
+    german,
+    <CopyButton label="Nummer kopieren" text="A-120" />,
+  )
+
+  expect(button).toContain('Nummer kopieren')
+  expect(button).not.toContain('Kopieren')
+}
+
+function takesOverTheOtherWords() {
+  const calendar = writeScreen(
+    german,
+    <ThemeProvider language={austrian}>{march}</ThemeProvider>,
+  )
+
+  expect(calendar).toContain('Heit')
+  expect(calendar).toContain('Nächster Monat')
+}
+
+describe('one list of words for the whole app', function describeWords() {
+  test('a shared word is translated once', saysASharedWordEverywhere)
+  test('a missing word stays English', staysEnglishWhereAWordIsMissing)
+  test('a word can be built around a name', bendsAWordAroundAName)
+  test('a word on one control wins', listensToTheControlFirst)
+  test('a language inside another one keeps the rest', takesOverTheOtherWords)
+})

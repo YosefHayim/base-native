@@ -48,6 +48,7 @@ import {
 } from './calendar-periods'
 import {
   type CalendarLabels,
+  englishCalendarWords,
   readPageWords,
   writePageTitle,
 } from './calendar-words'
@@ -63,6 +64,7 @@ import {
   useVibration,
 } from './theme-provider'
 import { useIsInBuiltPage } from './use-is-in-built-page'
+import { useWords } from './use-words'
 
 export {
   isSameCalendarDay,
@@ -227,8 +229,7 @@ function CalendarFrame({
 }: CalendarRoomProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const { words } = useLanguage()
-  const allLabels: CalendarLabels = { ...words, ...labels }
+  const allLabels = useWords('calendar', englishCalendarWords, labels)
 
   function waitForVisit() {}
 
@@ -287,13 +288,13 @@ function CalendarPages({
   const theme = useTheme()
   const isRightToLeft = useIsRightToLeft()
   const titleRef = useRef<ComponentRef<typeof View>>(null)
-  const { weekStartsOn, words } = useLanguage()
+  const { weekStartsOn } = useLanguage()
   const locale = useLocale()
   const vibrate = useVibration()
   const isInBuiltPage = useIsInBuiltPage()
   const limits = { minDate, maxDate }
   const isTodayAllowed = isPeriodAllowed('days', today, limits)
-  const allLabels: CalendarLabels = { ...words, ...labels }
+  const allLabels = useWords('calendar', englishCalendarWords, labels)
 
   const [heldMonth, setHeldMonth] = useState(function createHeldMonth() {
     if (defaultMonth != null) {

@@ -18,6 +18,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
+import { useSharedWords } from './use-words'
 
 export type CopyButtonVariant = 'words' | 'icon'
 export type CopyButtonSize = 'sm' | 'md' | 'lg'
@@ -50,8 +51,8 @@ interface WidthHoldersProps {
 
 export function CopyButton({
   text,
-  label = 'Copy',
-  copiedLabel = 'Copied',
+  label,
+  copiedLabel,
   variant = 'words',
   size = 'md',
   disabled = false,
@@ -62,9 +63,10 @@ export function CopyButton({
 }: CopyButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const words = useSharedWords({ copy: label, copied: copiedLabel })
   const [isCopied, setIsCopied] = useState(false)
   const [copyCount, setCopyCount] = useState(0)
-  const shownLabel = pickShownLabel(isCopied, label, copiedLabel)
+  const shownLabel = pickShownLabel(isCopied, words.copy, words.copied)
   const plateLook = pickPlateLook(variant, size, looks)
   const plateHeight = readPlateHeight(size, theme)
 
@@ -131,11 +133,11 @@ export function CopyButton({
         </View>
 
         {variant == 'words' && (
-          <WidthHolders copiedLabel={copiedLabel} label={label} />
+          <WidthHolders copiedLabel={words.copied} label={words.copy} />
         )}
       </Pressable>
 
-      <Announcement words={pickSpokenWords(isCopied, copiedLabel)} />
+      <Announcement words={pickSpokenWords(isCopied, words.copied)} />
     </Entrance>
   )
 }
