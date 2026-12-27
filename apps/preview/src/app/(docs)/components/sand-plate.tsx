@@ -2,7 +2,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { SandPlatePage } from '@/pages/sand-plate-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Sand plate')
+  return writeControlMetadata('Sand plate', '/components/sand-plate')
 }
 
 export default function SandPlateRoute() {

@@ -2,7 +2,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { WelcomeScreenPage } from '@/pages/welcome-screen-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Welcome screen')
+  return writeControlMetadata('Welcome screen', '/components/welcome-screen')
 }
 
 export default function WelcomeScreenRoute() {

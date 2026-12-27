@@ -1,0 +1,186 @@
+import { mkdir, writeFile } from 'node:fs/promises'
+
+import copy from '../src/copy/getting-started.json' with { type: 'json' }
+import home from '../src/copy/home.json' with { type: 'json' }
+import { githubUrl, siteUrl } from '../src/docs/docs-urls.ts'
+import en from '../src/en.json' with { type: 'json' }
+import { builtFolder } from './open-built-site.mjs'
+
+// Runs in the browser, on the page that shows all components.
+function readGroups() {
+  const titles = [...document.querySelectorAll('h2')]
+
+  return titles.map(function readGroup(title) {
+    const group = title.parentElement.parentElement
+    const links = [...group.querySelectorAll('a[href*="/components/"]')]
+
+    return {
+      title: title.textContent,
+      line: title.nextElementSibling.textContent,
+      components: links.map(function readLink(link) {
+        return {
+          name: link.getAttribute('aria-label'),
+          fileName: link.getAttribute('href').split('/').at(-1),
+        }
+      }),
+    }
+  })
+}
+
+// Runs in the browser, on the page of one component.
+function readComponent() {
+  function readAll(selector) {
+    const found = [...document.querySelectorAll(selector)]
+
+    return found.map(function readText(element) {
+      return element.textContent
+    })
+  }
+
+  const [installCommand, manualImport, ...stepCodes] = readAll(
+    '#installation [data-testid="code"]',
+  )
+  const settings = document.querySelectorAll(
+    '#api-reference [data-testid="part"], #api-reference [data-testid="setting"]',
+  )
+
+  return {
+    title: document.querySelector('h1').textContent,
+    description: readAll('[data-testid="description"]').join(''),
+    installCommand,
+    manualImport,
+    stepTitle: readAll('#installation h3').join(''),
+    stepNote: readAll('#installation [data-testid="install-note"]').join(''),
+    stepCodes,
+    sample: readAll('#usage [data-testid="code"]').join(''),
+    settings: [...settings].map(function readSetting(element) {
+      if (element.dataset.testid == 'part') {
+        return { partName: element.textContent }
+      }
+
+      const [name, kind, notes] = [...element.children]
+
+      return {
+        name: name.textContent,
+        kind: kind.textContent,
+        notes: notes.textContent,
+      }
+    }),
+  }
+}
+
+function writeCode(code, language) {
+  return `\`\`\`${language}\n${code}\n\`\`\``
+}
+
+function writeSetting(setting) {
+  if (setting.partName != null) {
+    return `\n### ${setting.partName}\n`
+  }
+
+  return `- \`${setting.name}\` (\`${setting.kind}\`): ${setting.notes}`
+}
+
+function writeInstallStep(component) {
+  if (component.stepTitle == '') {
+    return []
+  }
+
+  const [command, sample] = component.stepCodes
+
+  return [
+    `### ${component.stepTitle}`,
+    component.stepNote,
+    writeCode(command, 'sh'),
+    writeCode(sample, 'tsx'),
+  ]
+}
+
+function writeComponentText(component, fileName) {
+  const settings = component.settings.map(writeSetting).join('\n')
+
+  const paragraphs = [
+    `# ${component.title}`,
+    `> ${component.description}`,
+    `Part of ${en.productName}. The page with live examples: ${siteUrl}/components/${fileName}`,
+    `## ${en.referenceInstall}`,
+    writeCode(component.installCommand, 'sh'),
+    en.referenceManual,
+    writeCode(component.manualImport, 'tsx'),
+    ...writeInstallStep(component),
+    `## ${en.referenceCode}`,
+    writeCode(component.sample, 'tsx'),
+    `## ${en.referenceApi}`,
+    settings.trim(),
+  ]
+
+  return `${paragraphs.join('\n\n')}\n`
+}
+
+function writeComponentLine({ name, fileName, description }) {
+  const [firstSentence] = description.split('. ')
+
+  return `- [${name}](${siteUrl}/components/${fileName}.md): ${firstSentence}`
+}
+
+function writeGroup(group) {
+  const lines = group.components.map(writeComponentLine).join('\n')
+
+  return `## ${group.title}\n\n${group.line}.\n\n${lines}`
+}
+
+// The order of the parts is the one of https://llmstxt.org.
+function writeComponentList(groups) {
+  const componentCount = groups.flatMap(function listComponents(group) {
+    return group.components
+  }).length
+
+  const paragraphs = [
+    `# ${en.productName}`,
+    `> ${home.title}. ${en.componentsBody.replace('{count}', componentCount)}`,
+    copy.needsLine,
+    writeCode(copy.needsCommand, 'sh'),
+    `### ${copy.addTitle}`,
+    copy.addLine,
+    writeCode(copy.addCommand, 'sh'),
+    copy.filesLine,
+    writeCode(copy.files, ''),
+    `### ${copy.useTitle}`,
+    copy.useLine,
+    writeCode(copy.useCode, 'tsx'),
+    `### ${copy.ownTitle}`,
+    copy.ownLine,
+    writeCode(copy.ownCode, 'tsx'),
+    ...groups.map(writeGroup),
+    `## More\n\n- [Getting started](${siteUrl}/getting-started): ${copy.description}\n- [Source code](${githubUrl}): Every component is one file you can read`,
+  ]
+
+  return `${paragraphs.join('\n\n')}\n`
+}
+
+// Reads the finished pages, so a text always says what its page says.
+export async function saveAssistantTexts(site) {
+  const context = await site.browser.newContext({ javaScriptEnabled: false })
+  const page = await context.newPage()
+
+  await page.goto(`${site.address}/components/index`)
+
+  const groups = await page.evaluate(readGroups)
+
+  await mkdir(`${builtFolder}/components`, { recursive: true })
+
+  for (const group of groups) {
+    for (const listed of group.components) {
+      await page.goto(`${site.address}/components/${listed.fileName}`)
+
+      const component = await page.evaluate(readComponent)
+      const text = writeComponentText(component, listed.fileName)
+
+      listed.description = component.description
+      await writeFile(`${builtFolder}/components/${listed.fileName}.md`, text)
+    }
+  }
+
+  await writeFile(`${builtFolder}/llms.txt`, writeComponentList(groups))
+  await context.close()
+}

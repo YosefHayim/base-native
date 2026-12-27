@@ -4,6 +4,7 @@ import {
 } from 'expo-router/html'
 import type { ReactNode } from 'react'
 
+import { siteUrl } from '@/docs/docs-urls'
 import {
   applyStoredThemeEarly,
   createPageStyleSheet,
@@ -29,6 +30,7 @@ export default function BuiltPage({ children }: BuiltPageProps) {
         />
         <ScrollViewStyleReset />
         {headNodes}
+        <link href={`${siteUrl}/llms.txt`} rel="describedby" />
         <style id="bn-theme">{createPageStyleSheet()}</style>
         <script>{applyStoredThemeEarly}</script>
       </head>

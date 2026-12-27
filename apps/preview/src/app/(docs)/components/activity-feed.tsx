@@ -2,7 +2,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { ActivityFeedPage } from '@/pages/activity-feed-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Activity feed')
+  return writeControlMetadata('Activity feed', '/components/activity-feed')
 }
 
 export default function ActivityFeedRoute() {

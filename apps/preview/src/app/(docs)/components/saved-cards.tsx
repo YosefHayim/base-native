@@ -2,7 +2,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { SavedCardsPage } from '@/pages/saved-cards-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Saved cards')
+  return writeControlMetadata('Saved cards', '/components/saved-cards')
 }
 
 export default function SavedCardsRoute() {

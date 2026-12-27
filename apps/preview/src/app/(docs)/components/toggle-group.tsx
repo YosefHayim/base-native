@@ -2,7 +2,7 @@ import { writeControlMetadata } from '@/docs/page-metadata'
 import { ToggleGroupPage } from '@/pages/toggle-group-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Toggle group')
+  return writeControlMetadata('Toggle group', '/components/toggle-group')
 }
 
 export default function ToggleGroupRoute() {
