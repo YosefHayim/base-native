@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { EventCalendar } from 'base-native/event-calendar'
+import { useState } from 'react'
+import { Button, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
 
 import {
@@ -124,7 +126,59 @@ async function staysWhereItIs({ canvas }: PlayStep) {
   await expect(canvas.queryByRole('button', { name: /^Dentist/ })).toBeNull()
 }
 
+function CalendarOnLockedPage() {
+  const [isLifted, setIsLifted] = useState(false)
+  const [isShown, setIsShown] = useState(true)
+
+  function hideCalendar() {
+    setIsShown(false)
+  }
+
+  return (
+    <View>
+      {isShown && (
+        <EventCalendar
+          defaultEvents={familyEvents}
+          now={studioNow}
+          onLiftedChange={setIsLifted}
+        />
+      )}
+      <Text>{isLifted && 'Page is locked'}</Text>
+      <Button onPress={hideCalendar} title="Hide calendar" />
+    </View>
+  )
+}
+
+function showOnLockedPage() {
+  return <CalendarOnLockedPage />
+}
+
+async function locksThePageOnlyWhileHeld({ canvas, userEvent }: PlayStep) {
+  await waitForDrawing()
+
+  const dentist = canvas.getByRole('button', { name: /^Dentist/ })
+  const drag = describeDragDown(dentist, 32)
+
+  await userEvent.pointer(drag.slice(0, 3))
+  await expect(canvas.getByText('Page is locked')).toBeVisible()
+
+  await userEvent.pointer(drag.slice(3))
+  await expect(canvas.queryByText('Page is locked')).toBeNull()
+
+  await userEvent.pointer(describeDragDown(dentist, 32).slice(0, 3))
+  await expect(canvas.getByText('Page is locked')).toBeVisible()
+
+  canvas.getByRole('button', { name: 'Hide calendar' }).click()
+  await waitForDrawing()
+  await expect(canvas.queryByText('Page is locked')).toBeNull()
+}
+
 export const Moved: Story = { play: movesAnEvent }
+
+export const PageLockedWhileHeld: Story = {
+  render: showOnLockedPage,
+  play: locksThePageOnlyWhileHeld,
+}
 
 export const MovedByKeyboard: Story = { play: movesWithTheKeyboard }
 
