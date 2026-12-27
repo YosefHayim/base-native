@@ -72,6 +72,11 @@
       "notes": "Default rise. Plays when it mounts."
     },
     {
+      "name": "TooltipTrigger label",
+      "kind": "string",
+      "notes": "Names a trigger that shows only an icon, for screen readers."
+    },
+    {
       "name": "TooltipTrigger children",
       "kind": "ReactNode",
       "notes": "What the control draws."

@@ -25,6 +25,7 @@
   "workspacePlaceholder": "Name it",
   "reminders": "Reminders",
   "weeklyReport": "Weekly report",
+  "volume": "Volume",
   "saveChanges": "Save changes",
   "groupsTitle": "Browse all {count} components",
   "groupsTitleEnd": "from a plain button to a seat map",

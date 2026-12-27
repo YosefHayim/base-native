@@ -300,7 +300,13 @@
     "./confetti": "./src/confetti.tsx",
     "./chat-input": "./src/chat-input.tsx",
     "./cross-fade": "./src/cross-fade.tsx",
+    "./growing-shape": "./src/growing-shape.ts",
+    "./moving-marker": "./src/moving-marker.tsx",
+    "./moving-marker-shape": "./src/moving-marker-shape.ts",
+    "./use-marker-choices": "./src/use-marker-choices.ts",
+    "./use-moving-pose": "./src/use-moving-pose.ts",
     "./use-reduced-motion": "./src/use-reduced-motion.ts",
+    "./use-selection-motion": "./src/use-selection-motion.ts",
     "./use-theme-spread": "./src/use-theme-spread.tsx"
   },
   "bin": {

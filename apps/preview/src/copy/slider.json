@@ -2,13 +2,16 @@
   "title": "Slider",
   "description": "A thumb you drag along a track between a minimum and a maximum. Pass a list of numbers when the slider has more than one thumb.",
   "caption": "Forty",
+  "volumeName": "Volume",
+  "rangeLabels": ["Lowest price", "Highest price"],
+  "showcaseSaving": "Saved each month",
   "trackTitle": "Track",
   "trackNote": "value holds the thumbs. onValueChange reports the next list.",
   "defaultName": "Default",
   "defaultApi": "onValueChange",
   "installCommand": "npx base-native add slider",
   "manualImport": "import { Slider } from 'base-native/slider'",
-  "codeSample": "import { Slider } from 'base-native/slider'\n\nexport function SliderSample() {\n  return <Slider defaultValue={[40]} />\n}",
+  "codeSample": "import { Slider } from 'base-native/slider'\n\nexport function SliderSample() {\n  return <Slider label=\"Volume\" defaultValue={[40]} />\n}",
   "rangeName": "Two thumbs",
   "rangeApi": "value={[20, 70]}",
   "disabledName": "Disabled",
@@ -37,6 +40,16 @@
     "June"
   ],
   "api": [
+    {
+      "name": "label",
+      "kind": "string | readonly string[]",
+      "notes": "What a screen reader says for the slider. With more than one handle, a name for each."
+    },
+    {
+      "name": "describeValue",
+      "kind": "(value: number) => string",
+      "notes": "Says a value in your own words, such as € 40."
+    },
     {
       "name": "value",
       "kind": "readonly number[]",

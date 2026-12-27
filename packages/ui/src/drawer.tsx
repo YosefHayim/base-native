@@ -41,6 +41,7 @@ interface DrawerProps {
 
 interface DrawerTriggerProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -50,6 +51,7 @@ interface DrawerPortalProps {
 
 interface DrawerCloseProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -112,7 +114,7 @@ export function Drawer({
   )
 }
 
-export function DrawerTrigger({ children, style }: DrawerTriggerProps) {
+export function DrawerTrigger({ children, label, style }: DrawerTriggerProps) {
   const looks = useLooks(describeLooks)
   const drawerShared = useDrawer()
 
@@ -122,6 +124,7 @@ export function DrawerTrigger({ children, style }: DrawerTriggerProps) {
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       onPress={handleTriggerPress}
       style={[looks.pressable, style]}
@@ -131,7 +134,7 @@ export function DrawerTrigger({ children, style }: DrawerTriggerProps) {
   )
 }
 
-export function DrawerClose({ children, style }: DrawerCloseProps) {
+export function DrawerClose({ children, label, style }: DrawerCloseProps) {
   const looks = useLooks(describeLooks)
   const drawerShared = useDrawer()
 
@@ -141,6 +144,7 @@ export function DrawerClose({ children, style }: DrawerCloseProps) {
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       onPress={handleClosePress}
       style={[looks.pressable, style]}

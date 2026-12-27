@@ -109,11 +109,13 @@ export function ActionSheet({
 
 interface ActionSheetTriggerProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
 export function ActionSheetTrigger({
   children,
+  label,
   style,
 }: ActionSheetTriggerProps) {
   const openFlags = useActionSheetOpen()
@@ -126,7 +128,11 @@ export function ActionSheetTrigger({
 
   if (isStyleMissing) {
     return (
-      <Pressable accessibilityRole="button" onPress={handleTriggerPress}>
+      <Pressable
+        accessibilityLabel={label}
+        accessibilityRole="button"
+        onPress={handleTriggerPress}
+      >
         {children}
       </Pressable>
     )
@@ -134,6 +140,7 @@ export function ActionSheetTrigger({
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       onPress={handleTriggerPress}
       style={style}

@@ -21,6 +21,7 @@
   "progressName": "Follows your app",
   "progressApi": "progress={progress}",
   "progressCaption": "Move the slider",
+  "progressSlider": "Developed",
   "stateTitle": "When it isn't there",
   "stateNote": "state is loading, ready or failed.",
   "loadingName": "Still being made",

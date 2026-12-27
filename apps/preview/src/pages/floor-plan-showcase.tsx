@@ -72,6 +72,7 @@ export function FloorPlanShowcase() {
 
           <Slider
             entrance="none"
+            label={chosenRoom.label}
             onValueChange={dimChosenRoom}
             value={[readPercent(lights, chosenRoom.id)]}
           />
