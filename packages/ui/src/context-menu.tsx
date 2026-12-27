@@ -24,6 +24,7 @@ import { ChevronRightMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { usePanelWindow } from './use-panel-window'
 
 type MenuVariant = 'default' | 'destructive'
 
@@ -314,13 +315,16 @@ export function ContextMenuContent({
   const looks = useLooks(describeLooks)
   const menuOpen = useMenuOpen()
 
+  const { isShown, isClosing, shrinkWhenClosed } = usePanelWindow(
+    menuOpen.isOpen,
+  )
+
   function handleDismissPress() {
+    shrinkWhenClosed()
     menuOpen.changeOpen(false)
   }
 
-  const isClosed = menuOpen.isOpen == false
-
-  if (isClosed) {
+  if (isShown == false) {
     return null
   }
 
@@ -347,6 +351,7 @@ export function ContextMenuContent({
 
         <GrowingPanel
           from={{ ...fingerPlace, width: 0, height: 0 }}
+          isClosing={isClosing}
           place={fingerPlace}
           style={[looks.card, style]}
         >

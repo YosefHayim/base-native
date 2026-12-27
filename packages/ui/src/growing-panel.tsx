@@ -36,6 +36,8 @@ interface GrowingPanelProps extends ViewProps {
   // What opened the panel, measured in the window like the panel's own place.
   from: ShapeFrame
   place: PanelPlace
+  // On a phone the panel stays in its window for a moment and shrinks there.
+  isClosing: boolean
   // The panel's own look, without its place.
   style: StyleProp<ViewStyle>
 }
@@ -57,6 +59,7 @@ export function GrowingPanel({
   from,
   place,
   style,
+  isClosing,
   onLayout,
   ...panel
 }: GrowingPanelProps) {
@@ -64,7 +67,7 @@ export function GrowingPanel({
   const strength = useMarkerStrength()
   const panelNode = useRef<ViewInstance>(null)
   const [size, setSize] = useState<PanelSize | null>(null)
-  const goal = pickGrowthGoal(size)
+  const goal = pickGrowthGoal(size, isClosing)
 
   const isMotionReduced = useReducedMotion()
 
@@ -161,7 +164,12 @@ export function GrowingPanel({
   const shownLooks = pickLooks()
 
   return (
-    <View style={shownLooks.place}>
+    <View
+      accessibilityElementsHidden={isClosing}
+      importantForAccessibility={pickReading(isClosing)}
+      pointerEvents={pickTouches(isClosing)}
+      style={shownLooks.place}
+    >
       <View
         {...panel}
         onLayout={rememberSize}
@@ -174,10 +182,30 @@ export function GrowingPanel({
   )
 }
 
+function pickReading(isClosing: boolean) {
+  if (isClosing) {
+    return 'no-hide-descendants'
+  }
+
+  return 'auto'
+}
+
+function pickTouches(isClosing: boolean) {
+  if (isClosing) {
+    return 'none'
+  }
+
+  return 'auto'
+}
+
 // It starts a little open, so the very first picture already answers the press.
 const FIRST_PICTURE = 0.05
 
-function pickGrowthGoal(size: PanelSize | null): number {
+function pickGrowthGoal(size: PanelSize | null, isClosing: boolean): number {
+  if (isClosing) {
+    return 0
+  }
+
   if (size == null) {
     return FIRST_PICTURE
   }

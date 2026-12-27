@@ -25,6 +25,7 @@ import { ChevronRightMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { usePanelWindow } from './use-panel-window'
 
 type MenuChecked = boolean | 'indeterminate'
 type MenuRowVariant = 'default' | 'destructive'
@@ -86,6 +87,7 @@ interface MenuFlowCardProps {
 interface MenuAnchoredCardProps {
   anchor: MenuAnchor
   children: ReactNode
+  isClosing: boolean
   onDismiss: () => void
   sideOffset: number
   style: StyleProp<ViewStyle> | undefined
@@ -243,6 +245,7 @@ function MenuFlowCard({ children, sideOffset, style }: MenuFlowCardProps) {
 function MenuAnchoredCard({
   anchor,
   children,
+  isClosing,
   onDismiss,
   sideOffset,
   style,
@@ -270,6 +273,7 @@ function MenuAnchoredCard({
         <GrowingPanel
           accessibilityRole="menu"
           from={triggerFrame}
+          isClosing={isClosing}
           onStartShouldSetResponder={claimMenuCard}
           place={cardPlace}
           style={[looks.card, style]}
@@ -387,13 +391,16 @@ export function DropdownMenuContent({
   const menuOpen = useMenuOpen()
   const anchor = menuOpen.anchor
 
+  const { isShown, isClosing, shrinkWhenClosed } = usePanelWindow(
+    menuOpen.isOpen,
+  )
+
   function handleOutsidePress() {
+    shrinkWhenClosed()
     menuOpen.changeOpen(false)
   }
 
-  const isClosed = menuOpen.isOpen == false
-
-  if (isClosed) {
+  if (isShown == false) {
     return null
   }
 
@@ -410,6 +417,7 @@ export function DropdownMenuContent({
   return (
     <MenuAnchoredCard
       anchor={anchor}
+      isClosing={isClosing}
       onDismiss={handleOutsidePress}
       sideOffset={sideOffset}
       style={style}

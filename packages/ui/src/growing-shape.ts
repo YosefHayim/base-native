@@ -71,8 +71,8 @@ export function moveGrowth({
 function pickGrowthPull(goal: number, strength: MarkerStrength) {
   if (goal == 0) {
     return {
-      across: { stiffness: 1100, damping: 1 },
-      down: { stiffness: 1600, damping: 1 },
+      across: { stiffness: 1500, damping: 1 },
+      down: { stiffness: 2100, damping: 1 },
     }
   }
 

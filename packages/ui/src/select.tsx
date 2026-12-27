@@ -35,6 +35,7 @@ import { ChevronDownMark, ChevronUpMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { usePanelWindow } from './use-panel-window'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type SelectAlign = 'center' | 'start' | 'end'
@@ -131,6 +132,7 @@ interface FadingSelectCardProps {
 }
 
 interface SelectListCardProps extends FadingSelectCardProps {
+  isClosing: boolean
   placedList: PlacedList | null
   position: SelectPosition
   triggerFrame: TriggerFrame | null
@@ -524,6 +526,7 @@ function FadingSelectCard({
 
 function SelectListCard({
   children,
+  isClosing,
   placedList,
   position,
   style,
@@ -536,6 +539,7 @@ function SelectListCard({
     return (
       <GrowingPanel
         from={triggerFrame}
+        isClosing={isClosing}
         onLayout={onLayout}
         place={placedList.place}
         style={[style, placedList.size]}
@@ -601,6 +605,7 @@ export function SelectContent({
   const looks = useLooks(describeLooks)
   const shared = useSelectShared()
   const isMotionReduced = useReducedMotion()
+  const { isShown, isClosing, shrinkWhenClosed } = usePanelWindow(shared.isOpen)
   const listNode = useSelectListNode()
   const listTop = useRef<number>(0)
   const [measuredCardWidth, setMeasuredCardWidth] = useState<number | null>(
@@ -673,10 +678,12 @@ export function SelectContent({
   }
 
   function handleRequestClose() {
+    shrinkWhenClosed()
     shared.changeOpen(false)
   }
 
   function handleOutsidePress() {
+    shrinkWhenClosed()
     shared.changeOpen(false)
   }
 
@@ -686,9 +693,7 @@ export function SelectContent({
 
   useEffect(attachListScroller)
 
-  const isClosed = shared.isOpen == false
-
-  if (isClosed) {
+  if (isShown == false) {
     return null
   }
 
@@ -716,6 +721,7 @@ export function SelectContent({
         <Pressable style={looks.overlay} onPress={handleOutsidePress} />
 
         <SelectListCard
+          isClosing={isClosing}
           placedList={placedList}
           position={position}
           style={cardLook}

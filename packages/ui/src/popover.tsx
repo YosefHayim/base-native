@@ -26,6 +26,7 @@ import { GrowingPanel } from './growing-panel'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { usePanelWindow } from './use-panel-window'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 type PopoverSide = 'top' | 'right' | 'bottom' | 'left'
@@ -305,6 +306,7 @@ export function PopoverContent({
 }: PopoverContentProps) {
   const looks = useLooks(describeLooks)
   const shared = usePopoverShared()
+  const { isShown, isClosing, shrinkWhenClosed } = usePanelWindow(shared.isOpen)
   const [cardHeight, setCardHeight] = useState<number | null>(null)
 
   function storeCardHeight(layoutEvent: LayoutChangeEvent) {
@@ -320,12 +322,11 @@ export function PopoverContent({
   }
 
   function closePopover() {
+    shrinkWhenClosed()
     shared.changeOpen(false)
   }
 
-  const isClosed = shared.isOpen == false
-
-  if (isClosed) {
+  if (isShown == false) {
     return null
   }
 
@@ -366,6 +367,7 @@ export function PopoverContent({
       <GrowingPanel
         accessibilityViewIsModal
         from={triggerFrame}
+        isClosing={isClosing}
         onLayout={storeCardHeight}
         onStartShouldSetResponder={claimCardPress}
         place={origin}
