@@ -34,6 +34,7 @@ import {
   writeTextBetween,
 } from './moving-number-text'
 import { canUseNativeDriver } from './native-driver'
+import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
 import { useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -151,6 +152,7 @@ function MovingText({
   ...textProps
 }: MovingTextProps) {
   const theme = useTheme()
+  const isRightToLeft = useIsRightToLeft()
   const timeScale = useTimeScale()
   const letters = useLetters({ style, ...textProps })
   const overlay = useRef<ComponentRef<typeof View>>(null)
@@ -344,7 +346,13 @@ function MovingText({
           looks.overlay,
           pickPhoneDirection('ltr'),
           letters.box,
-          { justifyContent: pickRowPlace(letters.textAlign, text) },
+          {
+            justifyContent: pickRowPlace(
+              letters.textAlign,
+              text,
+              isRightToLeft,
+            ),
+          },
           change.isMoving == false && looks.unseen,
         ]}
       >
@@ -538,7 +546,7 @@ function useLetters({
   }
 }
 
-function pickRowPlace(textAlign: string, text: string) {
+function pickRowPlace(textAlign: string, text: string, isRightToLeft: boolean) {
   switch (textAlign) {
     case 'center':
       return 'center'
@@ -550,7 +558,7 @@ function pickRowPlace(textAlign: string, text: string) {
       return 'flex-end'
   }
 
-  if (readTextDirection(text) == 'rtl') {
+  if (isRightToLeft || readTextDirection(text) == 'rtl') {
     return 'flex-end'
   }
 

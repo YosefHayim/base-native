@@ -185,11 +185,7 @@ export function Metric({
             {shownMenu}
           </View>
 
-          <MovingNumber
-            effect={numberEffect}
-            frameStyle={looks.figurePlace}
-            style={[looks.figurePlace, looks.figure]}
-          >
+          <MovingNumber effect={numberEffect} style={looks.figure}>
             {figure}
           </MovingNumber>
           {shownChange}
@@ -240,10 +236,6 @@ function describeLooks(theme: Theme) {
       flexShrink: copyFlex,
       color: theme.mutedForeground,
       fontSize: theme.labelSize,
-    },
-    // Under the label, also in a language that reads from right to left.
-    figurePlace: {
-      alignSelf: 'flex-start',
     },
     figure: {
       color: theme.foreground,

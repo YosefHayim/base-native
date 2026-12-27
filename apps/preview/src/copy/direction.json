@@ -20,7 +20,7 @@
     {
       "name": "direction",
       "kind": "ltr | rtl",
-      "notes": "Which way the text reads. Default ltr, left to right."
+      "notes": "Which way the text reads. Default ltr, left to right. With rtl, an English name or a number stands on the right too, when it is drawn with Text from base-native/text."
     },
     {
       "name": "style",

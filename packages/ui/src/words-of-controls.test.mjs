@@ -11,6 +11,9 @@ const WHY_LINE =
 
 const LANGUAGE_FILE = 'language.ts'
 
+// Milliseconds. It takes one second, and more on a busy computer.
+const READS_EVERY_FILE_WITHIN = 30_000
+
 // Names of countries, brands, emoji, and of the parts that a picture is drawn
 // from. They are no words of a control.
 const FILES_WITH_NAMES = [
@@ -247,12 +250,16 @@ test('a shared word is written once', function writesSharedWordsOnce() {
   expect(repeatedWords).toEqual([])
 })
 
-test('no control has an English word that an app cannot translate', function hasNoFixedWords() {
-  const fixedWords = kitFiles
-    .filter(function mayHoldWords({ fileName }) {
-      return FILES_WITH_NAMES.includes(fileName) == false
-    })
-    .flatMap(listFixedWords)
+test(
+  'no control has an English word that an app cannot translate',
+  function hasNoFixedWords() {
+    const fixedWords = kitFiles
+      .filter(function mayHoldWords({ fileName }) {
+        return FILES_WITH_NAMES.includes(fileName) == false
+      })
+      .flatMap(listFixedWords)
 
-  expect(fixedWords).toEqual([])
-})
+    expect(fixedWords).toEqual([])
+  },
+  READS_EVERY_FILE_WITHIN,
+)

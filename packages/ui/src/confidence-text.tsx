@@ -22,6 +22,7 @@ import {
   useMovingNumber,
 } from './confidence-text-threads'
 import type { Direction } from './direction'
+import { sharedDirection } from './shared-direction'
 import { AnimatedText, Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
@@ -227,40 +228,42 @@ export function ConfidenceText({
   }
 
   return (
-    <View
-      dir={direction}
-      style={[looks.frame, pickPhoneDirection(direction), style]}
-    >
-      <View>
-        <ThreadLayer
-          lines={lines}
-          openPartIndex={openPartIndex}
-          parts={parts}
-          textLook={textLook}
+    <sharedDirection.Provider value={direction}>
+      <View
+        dir={direction}
+        style={[looks.frame, pickPhoneDirection(direction), style]}
+      >
+        <View>
+          <ThreadLayer
+            lines={lines}
+            openPartIndex={openPartIndex}
+            parts={parts}
+            textLook={textLook}
+          />
+
+          <Text onTextLayout={rememberLines} style={textLook}>
+            {parts.map(renderPart)}
+          </Text>
+        </View>
+
+        <Announcement words={writeNoteWords(shownPart, shownLevelLabel)} />
+
+        <Note
+          checkLabel={words.check}
+          levelLabel={shownLevelLabel}
+          onCheck={pickCheckPress()}
+          part={shownPart}
         />
 
-        <Text onTextLayout={rememberLines} style={textLook}>
-          {parts.map(renderPart)}
-        </Text>
+        {hasFilter && hasMarkedPart && (
+          <FilterSwitch
+            isOn={isDimmed}
+            label={words.dimWhatIsSure}
+            onPress={toggleDimmed}
+          />
+        )}
       </View>
-
-      <Announcement words={writeNoteWords(shownPart, shownLevelLabel)} />
-
-      <Note
-        checkLabel={words.check}
-        levelLabel={shownLevelLabel}
-        onCheck={pickCheckPress()}
-        part={shownPart}
-      />
-
-      {hasFilter && hasMarkedPart && (
-        <FilterSwitch
-          isOn={isDimmed}
-          label={words.dimWhatIsSure}
-          onPress={toggleDimmed}
-        />
-      )}
-    </View>
+    </sharedDirection.Provider>
   )
 }
 

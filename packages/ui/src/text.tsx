@@ -3,11 +3,13 @@ import {
   Animated,
   Text as PhoneText,
   TextInput as PhoneTextInput,
+  Platform,
   type StyleProp,
   StyleSheet,
   type TextStyle,
 } from 'react-native'
 
+import { sharedDirection } from './shared-direction'
 import type { FontPerWeight, ThemeFont } from './theme'
 import { useTheme } from './theme-provider'
 
@@ -20,18 +22,23 @@ export function Text({
   ...textProps
 }: ComponentProps<typeof PhoneText>) {
   const { font } = useTheme()
+  const direction = useContext(sharedDirection)
   const isInsideText = useContext(sharedIsInsideText)
+  const look = addSide(direction, style)
 
   if (font == null) {
     return (
-      <PhoneText style={style} {...textProps}>
+      <PhoneText style={look} {...textProps}>
         {children}
       </PhoneText>
     )
   }
 
   return (
-    <PhoneText style={addFont({ font, style, isInsideText })} {...textProps}>
+    <PhoneText
+      style={addFont({ font, style: look, isInsideText })}
+      {...textProps}
+    >
       <sharedIsInsideText.Provider value={true}>
         {children}
       </sharedIsInsideText.Provider>
@@ -60,6 +67,26 @@ export function TextInput({
     />
   )
 }
+
+// In a browser each text takes its side from its own first letter, so an English
+// name would stand on the left of a Hebrew app. On a phone it already stands
+// where the app starts.
+function addSide(
+  direction: 'ltr' | 'rtl',
+  style: StyleProp<TextStyle>,
+): StyleProp<TextStyle> {
+  if (Platform.OS == 'web' && direction == 'rtl') {
+    return [looks.fromTheRight, style]
+  }
+
+  return style
+}
+
+const looks = StyleSheet.create({
+  fromTheRight: {
+    textAlign: 'right',
+  },
+})
 
 interface FontPlace {
   font: ThemeFont
