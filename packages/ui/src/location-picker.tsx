@@ -106,7 +106,7 @@ export function LocationPicker({
     function countMove() {
       moveCount.current += 1
     },
-    [point.latitude, point.longitude],
+    [isMoving, point.latitude, point.longitude],
   )
 
   const { found, tryAgain } = useFoundAddress({
@@ -131,7 +131,6 @@ export function LocationPicker({
   }
 
   function lift() {
-    moveCount.current += 1
     setIsMoving(true)
     setMyPlace('unknown')
   }
