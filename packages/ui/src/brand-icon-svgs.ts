@@ -1,4 +1,9 @@
-/** Exact shapes from each company or a kept collection of logos. Do not redraw these paths. */
+/**
+ * The logos are trademarks of their companies. Do not redraw these paths.
+ * Many come from Simple Icons (CC0). Google, Facebook, Apple, X, Figma and Dribbble
+ * are drawn as in Untitled UI's components, MIT License, Copyright (c) 2025 Untitled UI.
+ * The full notes: https://github.com/YosefHayim/touchmade/tree/main/packages/ui/licenses
+ */
 
 const NS = 'http://www.w3.org/2000/svg'
 

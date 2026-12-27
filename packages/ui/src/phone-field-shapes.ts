@@ -33,7 +33,7 @@ const SHORT_SWEDISH_AREAS = [
 // How 45 countries group their own numbers, mobiles first.
 //
 // Copyright (C) 2009 The Libphonenumber Authors. Licensed under the Apache
-// License 2.0, see LICENSE-libphonenumber.txt. Taken from Google's
+// License 2.0, see licenses/libphonenumber.txt. Taken from Google's
 // resources/PhoneNumberMetadata.xml in December 2026 and changed: only these
 // countries, and written as shapes and first digits.
 export const PHONE_SHAPES: Readonly<Record<string, readonly PhoneShape[]>> = {
