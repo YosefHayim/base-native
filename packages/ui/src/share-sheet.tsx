@@ -110,7 +110,7 @@ export function ShareSheet({
 
   return (
     <Sheet entrance="none" onOpenChange={changeOpen} open={isOpen}>
-      <SheetContent side="bottom" style={looks.sheet}>
+      <SheetContent label={panel.title} side="bottom" style={looks.sheet}>
         <ScrollView style={[looks.scroll, roomLook]}>
           <SharePanel {...panel} style={[looks.inSheet, style]} />
         </ScrollView>
@@ -431,7 +431,7 @@ function describeLooks(theme: Theme) {
     },
     scroll: {
       // The picture's middle lines up with the middle of the sheet's cross.
-      marginTop: (theme.controlHeight - FACE_SIDE) / 2,
+      marginTop: (theme.controlHeightSmall - FACE_SIDE) / 2,
     },
     inSheet: {
       paddingStart: theme.dialogPadding,

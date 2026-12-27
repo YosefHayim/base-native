@@ -1,60 +1,163 @@
 import { Avatar, AvatarFallback } from 'base-native/avatar'
+import { Button } from 'base-native/button'
 import { theme } from 'base-native/theme'
 import {
   Toast,
   ToastAction,
   ToastClose,
   ToastDescription,
+  Toaster,
   ToastIcon,
-  ToastProvider,
   ToastTitle,
   type ToastVariant,
+  toast,
 } from 'base-native/toast'
+import { useRef } from 'react'
 import { Image, StyleSheet, Text, View } from 'react-native'
+
 import copy from '@/copy/toast.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
+// Each example shows only its own toasts.
+const KINDS_TOASTER = 'kinds'
+const WAITING_TOASTER = 'waiting'
+const SENDING_MILLISECONDS = 1400
 const SAMPLE_IMAGE_SIDE = 72
 
-function ignorePress() {}
-
-type ToastKind = 'success' | 'image'
-
-interface ToastSample {
-  kind: ToastKind
-  name: string
-  api: string
+interface ToastCall {
+  label: string
+  message: string
+  variant: ToastVariant
 }
 
 interface IconToastPlateProps {
   title: string
   description: string
   variant: ToastVariant
-  onClose: () => void
+  onClose?: () => void
 }
 
 interface ProgressToastPlateProps {
   portion: number
 }
 
-const TOAST_SAMPLES: readonly ToastSample[] = [
+const TOAST_CALLS: readonly ToastCall[] = [
+  { label: copy.plainLabel, message: copy.plainMessage, variant: 'default' },
   {
-    kind: 'success',
-    name: copy.successCaption,
-    api: copy.successApi,
+    label: copy.successLabel,
+    message: copy.successMessage,
+    variant: 'success',
   },
   {
-    kind: 'image',
-    name: copy.imageCaption,
-    api: copy.imageApi,
+    label: copy.warningLabel,
+    message: copy.warningMessage,
+    variant: 'warning',
+  },
+  { label: copy.errorLabel, message: copy.errorMessage, variant: 'error' },
+  {
+    label: copy.destructiveLabel,
+    message: copy.destructiveMessage,
+    variant: 'destructive',
   },
 ]
 
-function showToastAction(actionLabel: string) {
+export function ToastPreview() {
   return (
-    <ToastAction key={actionLabel} onPress={ignorePress}>
-      {actionLabel}
-    </ToastAction>
+    <SampleBoard>
+      <SampleGroup note={copy.callsNote} title={copy.callsTitle}>
+        <SampleCase api={copy.kindsApi} name={copy.kindsName} span="full">
+          <KindsSample />
+        </SampleCase>
+
+        <SampleCase api={copy.waitingApi} name={copy.waitingName} span="full">
+          <WaitingSample />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.partsNote} title={copy.partsTitle}>
+        <SampleCase api={copy.imageApi} name={copy.imageCaption} span="half">
+          <ImageToastPlate />
+        </SampleCase>
+
+        <SampleCase
+          api={copy.progressApi}
+          name={copy.progressCaption}
+          span="half"
+        >
+          <ProgressToastPlate portion={0.75} />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
+function KindsSample() {
+  return (
+    <View style={looks.stage}>
+      <View style={looks.calls}>
+        {TOAST_CALLS.map(function showCall({ label, message, variant }) {
+          function callToast() {
+            toast(message, { variant, toasterId: KINDS_TOASTER })
+          }
+
+          return (
+            <Button
+              entrance="none"
+              key={variant}
+              label={label}
+              variant="outline"
+              onPress={callToast}
+            />
+          )
+        })}
+      </View>
+
+      <Toaster closeLabel={copy.closeLabel} toasterId={KINDS_TOASTER} />
+    </View>
+  )
+}
+
+export function WaitingSample() {
+  const tryCount = useRef(0)
+
+  // The connection comes back after the first try.
+  function sendInvoice() {
+    tryCount.current += 1
+
+    const isFirstTry = tryCount.current % 2 == 1
+
+    return new Promise<void>(function waitForServer(finish, fail) {
+      function answer() {
+        if (isFirstTry) {
+          fail(new Error(copy.waitingError))
+          return
+        }
+
+        finish()
+      }
+
+      setTimeout(answer, SENDING_MILLISECONDS)
+    })
+  }
+
+  function callToast() {
+    toast.promise(
+      sendInvoice,
+      {
+        loading: copy.waitingLoading,
+        success: copy.waitingSuccess,
+        error: copy.waitingError,
+        retryLabel: copy.waitingRetry,
+      },
+      { id: 'invoice', toasterId: WAITING_TOASTER },
+    )
+  }
+
+  return (
+    <View style={looks.lowStage}>
+      <Button entrance="none" label={copy.waitingTrigger} onPress={callToast} />
+      <Toaster closeLabel={copy.closeLabel} toasterId={WAITING_TOASTER} />
+    </View>
   )
 }
 
@@ -64,23 +167,30 @@ export function IconToastPlate({
   variant,
   onClose,
 }: IconToastPlateProps) {
-  const actionLabels = [copy.action, copy.secondAction]
+  const content = (
+    <View style={looks.withIcon}>
+      <ToastIcon />
 
-  return (
-    <Toast variant={variant}>
-      <View style={looks.withIcon}>
-        <ToastIcon />
+      <View style={looks.lines}>
+        <ToastTitle>{title}</ToastTitle>
+        <ToastDescription>{description}</ToastDescription>
 
-        <View style={looks.lines}>
-          <ToastTitle>{title}</ToastTitle>
-
-          <ToastDescription>{description}</ToastDescription>
-
-          <View style={looks.actions}>{actionLabels.map(showToastAction)}</View>
+        <View style={looks.actions}>
+          <ToastAction onPress={ignorePress}>{copy.action}</ToastAction>
+          <ToastAction onPress={ignorePress}>{copy.secondAction}</ToastAction>
         </View>
       </View>
+    </View>
+  )
 
-      <ToastClose label={copy.closeLabel} onPress={onClose} />
+  if (onClose == null) {
+    return <Toast variant={variant}>{content}</Toast>
+  }
+
+  return (
+    <Toast variant={variant} onClose={onClose}>
+      {content}
+      <ToastClose label={copy.closeLabel} />
     </Toast>
   )
 }
@@ -96,24 +206,18 @@ export function ProgressToastPlate({ portion }: ProgressToastPlateProps) {
           <ToastDescription>{copy.progressDescription}</ToastDescription>
         </View>
       </View>
-
-      <ToastClose label={copy.closeLabel} onPress={ignorePress} />
     </Toast>
   )
 }
 
 export function ImageToastPlate() {
-  const picture = { uri: copy.sampleImageAddress }
-
   return (
     <Toast>
-      <View style={looks.withIcon}>
+      <View style={looks.withPicture}>
         <Image
           accessibilityLabel={copy.imageLabel}
-          height={SAMPLE_IMAGE_SIDE}
-          source={picture}
+          source={{ uri: copy.sampleImageAddress }}
           style={looks.thumbnail}
-          width={SAMPLE_IMAGE_SIDE}
         />
 
         <View style={looks.lines}>
@@ -121,8 +225,6 @@ export function ImageToastPlate() {
           <ToastDescription>{copy.imageDescription}</ToastDescription>
         </View>
       </View>
-
-      <ToastClose label={copy.closeLabel} onPress={ignorePress} />
     </Toast>
   )
 }
@@ -130,7 +232,7 @@ export function ImageToastPlate() {
 export function AvatarToastPlate() {
   return (
     <Toast>
-      <View style={looks.withIcon}>
+      <View style={looks.withPicture}>
         <Avatar entrance="none" size="lg">
           <AvatarFallback>{copy.personInitials}</AvatarFallback>
         </Avatar>
@@ -144,78 +246,47 @@ export function AvatarToastPlate() {
           <ToastDescription>{copy.avatarMessage}</ToastDescription>
         </View>
       </View>
-
-      <ToastClose label={copy.closeLabel} onPress={ignorePress} />
     </Toast>
   )
 }
 
-function showToastPlate(kind: ToastKind) {
-  const isSuccess = kind == 'success'
-
-  if (isSuccess) {
-    return (
-      <IconToastPlate
-        description={copy.successDescription}
-        onClose={ignorePress}
-        title={copy.successTitle}
-        variant="success"
-      />
-    )
-  }
-
-  return <ImageToastPlate />
-}
-
-function showToastSample(sample: ToastSample) {
-  const plate = showToastPlate(sample.kind)
-
-  return (
-    <SampleCase
-      key={sample.kind}
-      api={sample.api}
-      name={sample.name}
-      span="half"
-    >
-      <View style={looks.fill}>{plate}</View>
-    </SampleCase>
-  )
-}
-
-export function ToastPreview() {
-  return (
-    <ToastProvider style={looks.host}>
-      <SampleBoard>
-        <SampleGroup note={copy.looksNote} title={copy.looksTitle}>
-          {TOAST_SAMPLES.map(showToastSample)}
-        </SampleGroup>
-      </SampleBoard>
-    </ToastProvider>
-  )
-}
+function ignorePress() {}
 
 const looks = StyleSheet.create({
-  host: {
+  stage: {
     alignSelf: 'stretch',
-    width: '100%',
+    height: 360,
   },
-  fill: {
+  lowStage: {
     alignSelf: 'stretch',
-    width: '100%',
+    alignItems: 'center',
+    height: 160,
+  },
+  calls: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: theme.actionGap,
   },
   withIcon: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: theme.actionGap,
   },
+  withPicture: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
   lines: {
-    flexShrink: 1,
-    gap: theme.captionGap,
+    flex: 1,
+    gap: 2,
   },
   actions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: theme.actionGap,
+    marginTop: 8,
   },
   nameLine: {
     flexDirection: 'row',
@@ -230,7 +301,6 @@ const looks = StyleSheet.create({
   thumbnail: {
     width: SAMPLE_IMAGE_SIDE,
     height: SAMPLE_IMAGE_SIDE,
-    overflow: 'hidden',
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.secondary,
   },

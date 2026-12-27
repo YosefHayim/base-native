@@ -1,30 +1,62 @@
-import {
-  Toast,
-  ToastAction,
-  ToastDescription,
-  ToastTitle,
-} from 'base-native/toast'
+import { Button } from 'base-native/button'
+import { Toaster, toast } from 'base-native/toast'
+import { View, type ViewStyle } from 'react-native'
 
 import copy from '@/copy/toast.json'
 
-import { createPlayground } from '../playground-section/playground'
+import { createPlayground, runsLine } from '../playground-section/playground'
 
-const stageWidth = { width: 320, maxWidth: '100%' } as const
+const positions = [
+  'top-left',
+  'top-center',
+  'top-right',
+  'bottom-left',
+  'bottom-center',
+  'bottom-right',
+]
 
-function handlePress() {}
+const smallScreen: ViewStyle = {
+  width: 236,
+  height: 240,
+  alignItems: 'center',
+  justifyContent: 'center',
+}
+
+const showSavedToast = runsLine(
+  function postSavedLine() {
+    toast.success(copy.successMessage)
+  },
+  {
+    handlerName: 'handlePress',
+    line: `toast.success('${copy.successMessage}')`,
+    uses: toast,
+  },
+)
 
 export const toastPlayground = createPlayground({
-  control: Toast,
+  control: Toaster,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/toast': { Toast, ToastAction, ToastDescription, ToastTitle },
+    'base-native/button': { Button },
+    'base-native/toast': { Toaster, toast },
+    'react-native': { View },
   },
   start: (
-    <Toast style={stageWidth}>
-      <ToastTitle>{copy.defaultTitle}</ToastTitle>
-      <ToastDescription>{copy.defaultDescription}</ToastDescription>
-      <ToastAction onPress={handlePress}>{copy.action}</ToastAction>
-    </Toast>
+    <View style={smallScreen}>
+      <Button label={copy.successLabel} onPress={showSavedToast} />
+      <Toaster
+        position="bottom-center"
+        duration={4000}
+        topInset={0}
+        bottomInset={0}
+      />
+    </View>
   ),
-  leavesOut: ['toastId'],
+  leavesOut: ['toasterId'],
+  kinds: {
+    position: { type: 'choice', choices: positions },
+    duration: { type: 'number', least: 1000, most: 10000, step: 1000 },
+    topInset: { type: 'number', least: 0, most: 60, step: 4 },
+    bottomInset: { type: 'number', least: 0, most: 60, step: 4 },
+  },
 })

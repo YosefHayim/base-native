@@ -1,10 +1,11 @@
+import { Redirect } from 'expo-router'
+
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { BottomSheetPage } from '@/pages/bottom-sheet-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Bottom sheet')
+  return writeControlMetadata('Sheet')
 }
 
 export default function BottomSheetRoute() {
-  return <BottomSheetPage />
+  return <Redirect href="/components/sheet" />
 }

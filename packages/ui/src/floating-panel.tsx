@@ -69,6 +69,7 @@ import { useMovingPose } from './use-moving-pose'
 import { usePanelWindow } from './use-panel-window'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useMarkerStrength, useSelectionMotion } from './use-selection-motion'
+import { useWindowTop, WindowTop } from './window-top'
 
 type PanelRole = 'menu' | 'listbox' | 'tooltip'
 
@@ -187,10 +188,13 @@ function OpenPanel({
   const windowHeight = Math.min(appWindow.height, keyboardTop)
   const windowSize = { width: windowWidth, height: windowHeight }
   let layerWidth = windowWidth
+  let windowTop = useWindowTop()
 
-  // Over a page that stays alive the layer is only a point.
+  // Over a page that stays alive the layer is only a point. It stands in the
+  // same window as its button, so both are measured from the same top.
   if (isPageAlive) {
     layerWidth = 0
+    windowTop = 0
   }
 
   const isListOnPage = isPageAlive && ignoresTouches == false
@@ -252,7 +256,10 @@ function OpenPanel({
     const origin = { left: layer?.left ?? 0, top: layer?.top ?? 0 }
 
     if (pressPoint != null) {
-      return { anchor: { ...pressPoint, width: 0, height: 0 }, origin }
+      const { left } = pressPoint
+      const top = pressPoint.top - windowTop
+
+      return { anchor: { left, top, width: 0, height: 0 }, origin }
     }
 
     const frame = findAnchorNode()?.getBoundingClientRect()
@@ -263,7 +270,8 @@ function OpenPanel({
       return { anchor: { ...middle, width: 0, height: 0 }, origin }
     }
 
-    const { left, top, width, height } = frame
+    const { left, width, height } = frame
+    const top = frame.top - windowTop
 
     return { anchor: { left, top, width, height }, origin }
   }
@@ -676,7 +684,7 @@ function OpenPanel({
           onPress={pressOutside}
           style={looks.outside}
         />
-        {card}
+        <WindowTop coversBars={false}>{card}</WindowTop>
       </View>
     </Modal>
   )

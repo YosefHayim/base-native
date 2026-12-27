@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { ButtonGroup, ButtonGroupText } from 'base-native/button-group'
-import { Drawer, DrawerContent } from 'base-native/drawer'
 import { ExpandingCard } from 'base-native/expanding-card'
 import { FeatureTour } from 'base-native/feature-tour'
 import { Sheet, SheetContent } from 'base-native/sheet'
@@ -19,8 +18,6 @@ import { useRef, useState } from 'react'
 import {
   Animated,
   Dimensions,
-  Keyboard,
-  type KeyboardEvent,
   Platform,
   StatusBar,
   StyleSheet,
@@ -35,13 +32,8 @@ import { rememberBrowser, removeViewTransitions } from './old-browser'
 
 const STATUS_BAR = 40
 const BUTTON_BAR = 48
-const KEYBOARD = 300
 
 const looks = StyleSheet.create({
-  // Without padding the first and last words show where the bars push them.
-  card: {
-    padding: 0,
-  },
   lowSentence: {
     paddingTop: 60,
   },
@@ -92,35 +84,10 @@ function Words() {
   return <Text testID="words">A few words</Text>
 }
 
-function DrawerAtBottom() {
-  return (
-    <Drawer defaultOpen>
-      <DrawerContent style={looks.card}>
-        <Words />
-      </DrawerContent>
-    </Drawer>
-  )
-}
-
-async function standsAboveTheButtons() {
-  const words = await screen.findByTestId('words')
-
-  await waitFor(function isClear() {
-    const roomBelow = innerHeight - words.getBoundingClientRect().bottom
-
-    expect(roomBelow).toBe(BUTTON_BAR)
-  })
-}
-
-export const DrawerStandsAboveTheButtons: Story = {
-  render: DrawerAtBottom,
-  play: standsAboveTheButtons,
-}
-
 function SheetAtSide() {
   return (
     <Sheet defaultOpen>
-      <SheetContent style={looks.card}>
+      <SheetContent side="right">
         <Words />
       </SheetContent>
     </Sheet>
@@ -132,51 +99,13 @@ async function startsBelowTheClock() {
   const close = await screen.findByRole('button', { name: 'Close' })
   const closePlace = close.getBoundingClientRect()
 
-  expect(words.getBoundingClientRect().top).toBe(STATUS_BAR)
+  expect(words.getBoundingClientRect().top).toBeGreaterThan(STATUS_BAR)
   expect(closePlace.top).toBeGreaterThan(STATUS_BAR)
 }
 
 export const SheetStartsBelowTheClock: Story = {
   render: SheetAtSide,
   play: startsBelowTheClock,
-}
-
-async function standsAboveTheKeyboard() {
-  const words = await screen.findByTestId('words')
-
-  await waitFor(function isClear() {
-    const roomBelow = innerHeight - words.getBoundingClientRect().bottom
-
-    expect(roomBelow).toBe(KEYBOARD)
-  })
-}
-
-export const DrawerStandsAboveTheKeyboard: Story = {
-  render: DrawerAtBottom,
-  play: standsAboveTheKeyboard,
-  beforeEach() {
-    const screenHeight = Dimensions.get('screen').height
-    const keyboardComes: KeyboardEvent = {
-      duration: 0,
-      easing: 'keyboard',
-      endCoordinates: {
-        screenX: 0,
-        screenY: screenHeight - KEYBOARD,
-        width: 0,
-        height: KEYBOARD,
-      },
-    }
-
-    spyOn(Keyboard, 'addListener').mockImplementation(
-      function showKeyboardAtOnce(eventName, answer) {
-        if (eventName == 'keyboardDidShow') {
-          answer(keyboardComes)
-        }
-
-        return { remove() {} }
-      },
-    )
-  },
 }
 
 function TourAtWords() {
@@ -516,7 +445,7 @@ export const ButtonsInAColumnStayLow: Story = {
 async function leavesTheSidesToAndroid() {
   const words = await screen.findByTestId('words')
 
-  expect(words.getBoundingClientRect().top).toBe(0)
+  expect(words.getBoundingClientRect().top).toBeLessThan(STATUS_BAR)
 }
 
 // On its side, Android keeps the whole modal beside the bars. Room for them

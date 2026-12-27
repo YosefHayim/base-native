@@ -1,10 +1,11 @@
+import { Redirect } from 'expo-router'
+
 import { writeControlMetadata } from '@/docs/page-metadata'
-import { DrawerPage } from '@/pages/drawer-page'
 
 export function generateMetadata() {
-  return writeControlMetadata('Drawer')
+  return writeControlMetadata('Sheet')
 }
 
 export default function DrawerRoute() {
-  return <DrawerPage />
+  return <Redirect href="/components/sheet" />
 }

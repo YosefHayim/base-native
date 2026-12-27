@@ -25,6 +25,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from 'base-native/input-otp'
 import { NativeSelect, NativeSelectOption } from 'base-native/native-select'
 import { Popover, PopoverContent, PopoverTrigger } from 'base-native/popover'
 import { RadioGroup, RadioGroupItem } from 'base-native/radio-group'
+import { Sheet, SheetContent, SheetTrigger } from 'base-native/sheet'
 import { Textarea } from 'base-native/textarea'
 import { Toggle } from 'base-native/toggle'
 import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
@@ -115,6 +116,15 @@ function ControlsWithoutWords() {
           <Picture />
         </PopoverContent>
       </Popover>
+
+      <Sheet>
+        <SheetTrigger label="Order details">
+          <Picture />
+        </SheetTrigger>
+        <SheetContent>
+          <Picture />
+        </SheetContent>
+      </Sheet>
     </View>
   )
 }
@@ -164,6 +174,7 @@ async function findEachByName({ canvas }: PlayStep) {
     ['combobox', 'Fruit, Lemon'],
     ['button', 'More choices'],
     ['button', 'Help'],
+    ['button', 'Order details'],
   ] as const
 
   for (const [role, name] of names) {

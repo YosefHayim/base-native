@@ -15,6 +15,7 @@ import { useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { WindowTop } from './window-top'
 
 type AlertDialogContentSize = 'md' | 'sm'
 type AlertDialogContentLayout = 'stacked' | 'horizontal'
@@ -232,7 +233,9 @@ export function AlertDialogContent({
               accessibilityViewIsModal
               style={[looks.content, arrangement, widthLook, style]}
             >
-              <AlertDialogBody layout={layout}>{children}</AlertDialogBody>
+              <WindowTop coversBars={room.coversBars}>
+                <AlertDialogBody layout={layout}>{children}</AlertDialogBody>
+              </WindowTop>
             </View>
           </View>
         </View>

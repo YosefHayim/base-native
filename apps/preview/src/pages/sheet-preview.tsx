@@ -1,143 +1,329 @@
 import { Button } from 'base-native/button'
+import { CheckMark } from 'base-native/check-mark'
 import {
   Sheet,
+  SheetBody,
+  SheetClose,
   SheetContent,
   SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from 'base-native/sheet'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
+
 import copy from '@/copy/sheet.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const TRIGGER_BORDER_WIDTH = 1
-const NO_ENTRANCE = 'none' as const
+const CUP_PRICE = 4.5
+const THREE_STOPS = [0.3, 0.6, 0.9]
+const NEXT_STEP_STOP = 0.4
+const EVERY_STEP_STOP = 0.8
+const WALK_STOPS = [NEXT_STEP_STOP, EVERY_STEP_STOP]
 
-interface ClauseChoice {
-  id: string
+interface Train {
+  leaves: string
+  platform: string
+}
+
+interface TriggerProps {
   label: string
 }
 
-interface ClausePressProps {
-  label: string
-}
-
-interface AppliedNoteProps {
-  note: string | null
-}
-
-const clauseChoices: readonly ClauseChoice[] = [
-  { id: 'open', label: copy.clauseOpen },
-  { id: 'mine', label: copy.clauseMine },
-  { id: 'due', label: copy.clauseDue },
-]
-
-function pickClauseLook(isChosen: boolean) {
-  const isWaiting = isChosen == false
-
-  if (isWaiting) {
-    return looks.clause
-  }
-
-  return [looks.clause, looks.clauseChosen]
-}
-
-function ClausePress({ label }: ClausePressProps) {
-  const [isChosen, setIsChosen] = useState(false)
-
-  function handleClausePress() {
-    const nextChosen = isChosen == false
-
-    setIsChosen(nextChosen)
-  }
-
-  const clauseLook = pickClauseLook(isChosen)
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected: isChosen }}
-      onPress={handleClausePress}
-      style={clauseLook}
-    >
-      <Text style={looks.clauseLabel}>{label}</Text>
-    </Pressable>
-  )
-}
-
-function showClause(clause: ClauseChoice) {
-  return <ClausePress key={clause.id} label={clause.label} />
-}
-
-function AppliedNote({ note }: AppliedNoteProps) {
-  const isNoteMissing = note == null
-
-  if (isNoteMissing) {
-    return null
-  }
-
-  return <Text style={looks.applied}>{note}</Text>
+interface FilterRowProps {
+  filter: string
 }
 
 export function SheetPreview() {
-  const [appliedNote, setAppliedNote] = useState<string | null>(null)
-  const [isOpen, setIsOpen] = useState(false)
-
-  function handleOpenChange(nextOpen: boolean) {
-    setIsOpen(nextOpen)
-  }
-
-  function handleApplyPress() {
-    setAppliedNote(copy.filtersApplied)
-    setIsOpen(false)
-  }
-
   return (
     <SampleBoard>
-      <SampleGroup note={copy.panelNote} title={copy.panelTitle}>
-        <SampleCase api={copy.filtersApi} name={copy.filtersName} span="third">
-          <Sheet
-            entrance={NO_ENTRANCE}
-            onOpenChange={handleOpenChange}
-            open={isOpen}
-          >
-            <SheetTrigger style={looks.trigger}>
-              <Text style={looks.triggerLabel}>{copy.trigger}</Text>
-            </SheetTrigger>
+      <SampleGroup note={copy.sidesNote} title={copy.sidesTitle}>
+        <SampleCase api={copy.bottomApi} name={copy.bottomName} span="half">
+          <AmountSample />
+        </SampleCase>
 
-            <SheetContent>
-              <SheetHeader style={looks.header}>
-                <SheetTitle>{copy.filtersTitle}</SheetTitle>
-                <SheetDescription>{copy.filtersDescription}</SheetDescription>
-              </SheetHeader>
+        <SampleCase api={copy.rightApi} name={copy.rightName} span="half">
+          <FiltersSample />
+        </SampleCase>
 
-              <View style={looks.clauses}>{clauseChoices.map(showClause)}</View>
+        <SampleCase api={copy.leftApi} name={copy.leftName} span="half">
+          <MenuSample />
+        </SampleCase>
 
-              <AppliedNote note={appliedNote} />
+        <SampleCase api={copy.topApi} name={copy.topName} span="half">
+          <OrderSample />
+        </SampleCase>
+      </SampleGroup>
 
-              <Button
-                entrance={NO_ENTRANCE}
-                label={copy.apply}
-                onPress={handleApplyPress}
-              />
-            </SheetContent>
-          </Sheet>
+      <SampleGroup note={copy.stopsNote} title={copy.stopsTitle}>
+        <SampleCase api={copy.threeApi} name={copy.threeName} span="half">
+          <DeparturesSample />
+        </SampleCase>
+
+        <SampleCase api={copy.appApi} name={copy.appName} span="half">
+          <WalkSample />
         </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
 
+function Trigger({ label }: TriggerProps) {
+  return (
+    <SheetTrigger style={looks.trigger}>
+      <Text style={looks.triggerLabel}>{label}</Text>
+    </SheetTrigger>
+  )
+}
+
+function AmountSample() {
+  const [isOpen, setIsOpen] = useState(false)
+  const [cups, setCups] = useState(1)
+
+  const total = cups * CUP_PRICE
+
+  function takeOneLess() {
+    setCups(cups - 1)
+  }
+
+  function addOne() {
+    setCups(cups + 1)
+  }
+
+  function closeSheet() {
+    setIsOpen(false)
+  }
+
+  return (
+    <Sheet entrance="none" open={isOpen} onOpenChange={setIsOpen}>
+      <Trigger label={copy.bottomTrigger} />
+
+      <SheetContent closeLabel={copy.close}>
+        <SheetHeader>
+          <SheetTitle>{copy.drink}</SheetTitle>
+          <SheetDescription>{copy.price}</SheetDescription>
+        </SheetHeader>
+
+        <View style={looks.counter}>
+          <Button
+            disabled={cups == 1}
+            entrance="none"
+            label={copy.fewer}
+            variant="outline"
+            onPress={takeOneLess}
+          />
+          <Text style={looks.cups}>{cups}</Text>
+          <Button
+            entrance="none"
+            label={copy.more}
+            variant="outline"
+            onPress={addOne}
+          />
+        </View>
+
+        <SheetFooter>
+          <Button
+            entrance="none"
+            label={`${copy.updateOrder} · $${total.toFixed(2)}`}
+            onPress={closeSheet}
+          />
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+function FiltersSample() {
+  const [isOpen, setIsOpen] = useState(false)
+
+  function closeSheet() {
+    setIsOpen(false)
+  }
+
+  return (
+    <Sheet entrance="none" open={isOpen} onOpenChange={setIsOpen}>
+      <Trigger label={copy.rightTrigger} />
+
+      <SheetContent closeLabel={copy.close} side="right">
+        <SheetHeader>
+          <SheetTitle>{copy.filtersTitle}</SheetTitle>
+          <SheetDescription>{copy.filtersDescription}</SheetDescription>
+        </SheetHeader>
+
+        <View>
+          {copy.filters.map(function showFilter(filter) {
+            return <FilterRow filter={filter} key={filter} />
+          })}
+        </View>
+
+        <SheetFooter>
+          <Button entrance="none" label={copy.apply} onPress={closeSheet} />
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+function FilterRow({ filter }: FilterRowProps) {
+  const [isChosen, setIsChosen] = useState(filter == copy.filters[0])
+
+  function switchFilter() {
+    setIsChosen(isChosen == false)
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: isChosen }}
+      style={looks.row}
+      onPress={switchFilter}
+    >
+      <Text style={looks.rowWords}>{filter}</Text>
+      {isChosen && <CheckMark color={theme.foreground} />}
+    </Pressable>
+  )
+}
+
+function MenuSample() {
+  return (
+    <Sheet entrance="none">
+      <Trigger label={copy.leftTrigger} />
+
+      <SheetContent closeLabel={copy.close} side="left" size="sm">
+        <SheetHeader>
+          <SheetTitle>{copy.leftTitle}</SheetTitle>
+        </SheetHeader>
+
+        <View>
+          {copy.shelves.map(function showShelf(shelf) {
+            return (
+              <SheetClose key={shelf} style={looks.row}>
+                <Text style={looks.rowWords}>{shelf}</Text>
+              </SheetClose>
+            )
+          })}
+        </View>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+function OrderSample() {
+  return (
+    <Sheet entrance="none">
+      <Trigger label={copy.topTrigger} />
+
+      <SheetContent closeLabel={copy.close} side="top">
+        <SheetHeader>
+          <SheetTitle>{copy.topTitle}</SheetTitle>
+        </SheetHeader>
+
+        <Text style={looks.line}>{copy.topLine}</Text>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+function DeparturesSample() {
+  return (
+    <Sheet entrance="none">
+      <Trigger label={copy.threeTrigger} />
+
+      <SheetContent closeLabel={copy.close} stops={THREE_STOPS}>
+        <SheetHeader>
+          <SheetTitle>{copy.threeTitle}</SheetTitle>
+        </SheetHeader>
+
+        <SheetBody scrollable={false}>
+          <FlatList
+            data={copy.threeTrains}
+            keyExtractor={readTrainKey}
+            renderItem={showTrain}
+          />
+        </SheetBody>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+function readTrainKey(train: Train): string {
+  return train.leaves
+}
+
+function showTrain({ item: train }: { item: Train }) {
+  return (
+    <View style={looks.train}>
+      <Text style={looks.leaves}>{train.leaves}</Text>
+      <Text style={looks.platform}>{train.platform}</Text>
+    </View>
+  )
+}
+
+function WalkSample() {
+  const [stop, setStop] = useState(NEXT_STEP_STOP)
+
+  function switchStop() {
+    if (stop == EVERY_STEP_STOP) {
+      setStop(NEXT_STEP_STOP)
+      return
+    }
+
+    setStop(EVERY_STEP_STOP)
+  }
+
+  return (
+    <Sheet entrance="none">
+      <Trigger label={copy.appTrigger} />
+
+      <SheetContent
+        closeLabel={copy.close}
+        stop={stop}
+        stops={WALK_STOPS}
+        onStopChange={setStop}
+      >
+        <SheetHeader>
+          <SheetTitle>{copy.appSheetTitle}</SheetTitle>
+        </SheetHeader>
+
+        <SheetBody>
+          {copy.appSteps.map(function showStep(step) {
+            return (
+              <Text key={step} style={looks.step}>
+                {step}
+              </Text>
+            )
+          })}
+        </SheetBody>
+
+        <SheetFooter>
+          <Button
+            entrance="none"
+            label={pickSwitchLabel(stop)}
+            variant="secondary"
+            onPress={switchStop}
+          />
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+function pickSwitchLabel(stop: number): string {
+  if (stop == EVERY_STEP_STOP) {
+    return copy.appLower
+  }
+
+  return copy.appRaise
+}
+
 const looks = StyleSheet.create({
   trigger: {
-    alignSelf: 'flex-start',
-    justifyContent: 'center',
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    borderWidth: TRIGGER_BORDER_WIDTH,
+    minHeight: 44,
+    paddingHorizontal: theme.buttonPaddingHorizontal,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusMedium,
     backgroundColor: theme.background,
@@ -147,28 +333,62 @@ const looks = StyleSheet.create({
     fontSize: theme.labelSize,
     fontWeight: '500',
   },
-  header: {
-    paddingEnd: theme.controlHeight,
+  counter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 24,
+    paddingVertical: 12,
   },
-  clauses: {
-    gap: theme.actionGap,
-  },
-  clause: {
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: TRIGGER_BORDER_WIDTH,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    paddingVertical: theme.buttonPaddingExtraSmall,
-  },
-  clauseChosen: {
-    backgroundColor: theme.secondary,
-  },
-  clauseLabel: {
+  cups: {
+    minWidth: 32,
     color: theme.foreground,
-    fontSize: theme.labelSize,
+    fontSize: 24,
+    fontVariant: ['tabular-nums'],
+    fontWeight: '600',
+    textAlign: 'center',
   },
-  applied: {
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    minHeight: 48,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.border,
+  },
+  rowWords: {
     color: theme.foreground,
-    fontSize: theme.labelSize,
+    fontSize: 15,
+  },
+  line: {
+    color: theme.foreground,
+    fontSize: 15,
+    lineHeight: 23,
+  },
+  train: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    minHeight: 52,
+    marginHorizontal: theme.dialogPadding,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.border,
+  },
+  leaves: {
+    color: theme.foreground,
+    fontSize: 16,
+    fontVariant: ['tabular-nums'],
+    fontWeight: '500',
+  },
+  platform: {
+    color: theme.mutedForeground,
+    fontSize: 14,
+  },
+  step: {
+    paddingVertical: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.border,
+    color: theme.foreground,
+    fontSize: 15,
   },
 })
