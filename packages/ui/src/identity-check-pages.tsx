@@ -1,0 +1,563 @@
+import type { ReactNode } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import { Entrance, type EntrancePreset } from './entrance'
+import { Icon } from './icon'
+import type { IdentityPictures } from './identity-check-capture'
+import { IdentityPiece, PieceStack } from './identity-check-piece'
+import {
+  type IdentityDocument,
+  type IdentityReview,
+  type IdentityShot,
+  listShots,
+  pickShape,
+} from './identity-check-rules'
+import { type IdentityCheckWords, nameShape } from './identity-check-words'
+import { ScreenButton } from './screen-button'
+import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenRow, ScreenRowGroup } from './screen-row'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+// What happens to the pictures. The screen says it before the first one, and
+// says nothing about it that isn't written here.
+export interface IdentityPictureUse {
+  purpose: string
+  seenBy: string
+  keptUntil: string
+}
+
+interface PageProps {
+  words: IdentityCheckWords
+  insets: ScreenInsets
+  // How the page comes in, so forward and back look different.
+  movement: EntrancePreset
+  onBack: (() => void) | undefined
+}
+
+interface WhyPageProps extends PageProps {
+  reason: string
+  pictureUse: IdentityPictureUse
+  documents: readonly IdentityDocument[]
+  // A small phone shows what happens to the pictures instead of the drawing.
+  isShort: boolean
+  onPrivacy: (() => void) | undefined
+  onStart: () => void
+}
+
+// Why it is asked, what is needed, and what happens to the pictures.
+export function WhyPage({
+  words,
+  insets,
+  movement,
+  reason,
+  pictureUse,
+  documents,
+  isShort,
+  onPrivacy,
+  onStart,
+  onBack,
+}: WhyPageProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <ScreenFrame
+      backLabel={words.back}
+      footer={<ScreenButton label={words.start} onPress={onStart} />}
+      insets={insets}
+      pageId="why"
+      onBack={onBack}
+    >
+      <Entrance key="why" preset={movement} style={looks.page}>
+        {isShort == false && (
+          <DocumentStack document={documents[0]} pictures={NO_PICTURES} />
+        )}
+        <Heading line={reason} title={words.title} />
+
+        <View style={looks.uses}>
+          <PictureUseRow answer={pictureUse.purpose} question={words.purpose} />
+          <PictureUseRow answer={pictureUse.seenBy} question={words.seenBy} />
+          <PictureUseRow
+            answer={pictureUse.keptUntil}
+            question={words.keptUntil}
+          />
+          {onPrivacy != null && (
+            <ScreenRow title={words.privacy} onPress={onPrivacy} />
+          )}
+        </View>
+      </Entrance>
+    </ScreenFrame>
+  )
+}
+
+interface PictureUseRowProps {
+  question: string
+  answer: string
+}
+
+function PictureUseRow({ question, answer }: PictureUseRowProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View style={looks.use}>
+      <Text style={looks.question}>{question}</Text>
+      <Text style={looks.answer}>{answer}</Text>
+    </View>
+  )
+}
+
+interface DocumentPageProps extends PageProps {
+  documents: readonly IdentityDocument[]
+  onChoose: (document: IdentityDocument) => void
+}
+
+export function DocumentPage({
+  words,
+  insets,
+  movement,
+  documents,
+  onChoose,
+  onBack,
+}: DocumentPageProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <ScreenFrame
+      backLabel={words.back}
+      insets={insets}
+      pageId="document"
+      onBack={onBack}
+    >
+      <Entrance key="document" preset={movement} style={looks.page}>
+        <Heading line={words.documentLine} title={words.document} />
+
+        <ScreenRowGroup>
+          {documents.map(function showDocument(document) {
+            return (
+              <ScreenRow
+                key={document.id}
+                line={document.line}
+                sign={
+                  <IdentityPiece
+                    shape={pickShape(document, 'front')}
+                    width={48}
+                  />
+                }
+                title={document.name}
+                onPress={function chooseThis() {
+                  onChoose(document)
+                }}
+              />
+            )
+          })}
+        </ScreenRowGroup>
+      </Entrance>
+    </ScreenFrame>
+  )
+}
+
+interface ReadyPageProps extends PageProps {
+  document: IdentityDocument
+  shots: readonly IdentityShot[]
+  pictures: IdentityPictures
+  isSending: boolean
+  problem: string | undefined
+  onChoose: (shot: IdentityShot) => void
+  onSend: () => void
+}
+
+// The last look before the pictures leave the phone.
+export function ReadyPage({
+  words,
+  insets,
+  movement,
+  document,
+  shots,
+  pictures,
+  isSending,
+  problem,
+  onChoose,
+  onSend,
+  onBack,
+}: ReadyPageProps) {
+  const looks = useLooks(describeLooks)
+  let title = words.ready
+  let line = words.readyLine
+
+  if (isSending) {
+    title = words.sending
+    line = words.sendingLine
+  }
+
+  return (
+    <ScreenFrame
+      backLabel={words.back}
+      footer={
+        <View>
+          <View accessibilityLiveRegion="polite">
+            {problem != null && <Text style={looks.problem}>{problem}</Text>}
+          </View>
+
+          <ScreenButton
+            isWaiting={isSending}
+            label={words.send(shots.length)}
+            onPress={onSend}
+          />
+        </View>
+      }
+      insets={insets}
+      pageId="ready"
+      onBack={onBack}
+    >
+      <Entrance key="ready" preset={movement} style={looks.page}>
+        <Heading line={line} title={title} />
+
+        <ScreenRowGroup>
+          {shots.map(function showPicture(shot) {
+            const shape = pickShape(document, shot)
+            let line: string | undefined = document.name
+
+            if (shot == 'selfie') {
+              line = undefined
+            }
+
+            return (
+              <ScreenRow
+                key={shot}
+                disabled={isSending}
+                line={line}
+                sign={
+                  <View style={looks.rowPicture}>
+                    <IdentityPiece
+                      framed={pictures[shot]}
+                      shape={shape}
+                      width={ROW_PICTURE_WIDTHS[shape]}
+                    />
+                  </View>
+                }
+                style={looks.pictureRow}
+                title={nameShape(words, shape)}
+                onPress={function lookAtThis() {
+                  onChoose(shot)
+                }}
+              />
+            )
+          })}
+        </ScreenRowGroup>
+      </Entrance>
+    </ScreenFrame>
+  )
+}
+
+interface AnswerPageProps extends PageProps {
+  review: IdentityReview
+  document: IdentityDocument | undefined
+  pictures: IdentityPictures
+  onStartAgain: () => void
+  onDone: (() => void) | undefined
+  onHelp: (() => void) | undefined
+}
+
+export function AnswerPage(props: AnswerPageProps) {
+  const { review, document, pictures, words, onDone } = props
+
+  switch (review.status) {
+    case 'waiting':
+      return (
+        <AnswerFrame {...props} line={review.line} title={words.waiting}>
+          <DocumentStack
+            document={document}
+            isBeingChecked={true}
+            pictures={pictures}
+          />
+        </AnswerFrame>
+      )
+
+    case 'accepted':
+      return (
+        <AnswerFrame
+          {...props}
+          button={
+            onDone != null && (
+              <ScreenButton label={words.done} onPress={onDone} />
+            )
+          }
+          line={review.line}
+          title={words.accepted}
+        >
+          <DocumentStack
+            document={document}
+            mark={<AcceptedMark />}
+            pictures={pictures}
+          />
+        </AnswerFrame>
+      )
+
+    case 'rejected':
+      return <RejectedPage {...props} review={review} />
+  }
+}
+
+interface RejectedPageProps extends AnswerPageProps {
+  review: Extract<IdentityReview, { status: 'rejected' }>
+}
+
+// Every reason stands over the picture it is about, so a small phone shows it.
+function RejectedPage({ review, ...props }: RejectedPageProps) {
+  const looks = useLooks(describeLooks)
+  const { words, document, pictures, onStartAgain, onHelp } = props
+  const { problems } = review
+
+  const needsNewDocument = problems.some(function isAboutDocument({ step }) {
+    return step == 'document'
+  })
+
+  let title = words.rejected(problems.length)
+  let buttonLabel = words.takeAgain
+
+  if (problems.length > 1) {
+    buttonLabel = words.takeAllAgain
+  }
+
+  if (needsNewDocument) {
+    title = words.otherDocument
+    buttonLabel = words.chooseDocument
+  }
+
+  if (problems.length == 0) {
+    title = words.refused
+  }
+
+  return (
+    <AnswerFrame
+      {...props}
+      button={
+        <View style={looks.ways}>
+          {problems.length > 0 && (
+            <ScreenButton label={buttonLabel} onPress={onStartAgain} />
+          )}
+          {onHelp != null && (
+            <ScreenButton label={words.help} variant="quiet" onPress={onHelp} />
+          )}
+        </View>
+      }
+      line={review.line}
+      review={review}
+      title={title}
+    >
+      {problems.map(function showProblem({ step, reason }) {
+        let shot: IdentityShot = 'front'
+
+        if (step != 'document') {
+          shot = step
+        }
+
+        const shape = pickShape(document ?? ANY_CARD, shot)
+        let name = nameShape(words, shape)
+
+        if (step == 'document' && document != null) {
+          name = document.name
+        }
+
+        return (
+          <View key={step} style={looks.wrong}>
+            <View style={looks.wrongWords}>
+              <Text style={looks.question}>{name}</Text>
+              <Text style={looks.wrongReason}>{reason}</Text>
+            </View>
+            <IdentityPiece
+              framed={pictures[shot]}
+              shape={shape}
+              width={WRONG_PICTURE_WIDTHS[shape]}
+            />
+          </View>
+        )
+      })}
+    </AnswerFrame>
+  )
+}
+
+interface AnswerFrameProps extends AnswerPageProps {
+  title: string
+  line: string | undefined
+  button?: ReactNode
+  children: ReactNode
+}
+
+function AnswerFrame({
+  words,
+  insets,
+  movement,
+  review,
+  title,
+  line,
+  button,
+  children,
+  onBack,
+}: AnswerFrameProps) {
+  const looks = useLooks(describeLooks)
+  const isAboutPictures = review.status == 'rejected'
+
+  return (
+    <ScreenFrame
+      backLabel={words.close}
+      backSign="close"
+      footer={button}
+      insets={insets}
+      pageId={review.status}
+      onBack={onBack}
+    >
+      <Entrance key={review.status} preset={movement} style={looks.page}>
+        {isAboutPictures == false && children}
+        <Heading line={line} title={title} />
+        {isAboutPictures && children}
+      </Entrance>
+    </ScreenFrame>
+  )
+}
+
+function AcceptedMark() {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+
+  return (
+    <Entrance preset="pop" style={looks.mark}>
+      <Icon
+        color={theme.primaryForeground}
+        height={24}
+        name="check"
+        strokeWidth={2.5}
+        width={24}
+      />
+    </Entrance>
+  )
+}
+
+interface DocumentStackProps {
+  document: IdentityDocument | undefined
+  pictures: IdentityPictures
+  isBeingChecked?: boolean
+  mark?: ReactNode
+}
+
+function DocumentStack({
+  document = ANY_CARD,
+  pictures,
+  isBeingChecked = false,
+  mark,
+}: DocumentStackProps) {
+  const pieces = listShots(document).map(function describePiece(shot) {
+    return { shape: pickShape(document, shot), framed: pictures[shot] }
+  })
+
+  return (
+    <PieceStack isBeingChecked={isBeingChecked} mark={mark} pieces={pieces} />
+  )
+}
+
+interface HeadingProps {
+  title: string
+  line: string | undefined
+}
+
+function Heading({ title, line }: HeadingProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View accessibilityLiveRegion="polite" style={looks.heading}>
+      <Text accessibilityRole="header" style={looks.title}>
+        {title}
+      </Text>
+      {line != null && <Text style={looks.line}>{line}</Text>}
+    </View>
+  )
+}
+
+const NO_PICTURES: IdentityPictures = {}
+
+// Somebody who comes back to an answer may not have a document here any more.
+const ANY_CARD: IdentityDocument = { id: 'card', name: '', kind: 'card' }
+
+const ROW_PICTURE_WIDTHS = { front: 84, back: 84, page: 76, face: 41 }
+const WRONG_PICTURE_WIDTHS = { front: 240, back: 240, page: 220, face: 128 }
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    page: {
+      gap: 28,
+    },
+    heading: {
+      gap: 8,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: 30,
+      fontWeight: '700',
+      letterSpacing: -0.8,
+      lineHeight: 36,
+    },
+    line: {
+      color: theme.mutedForeground,
+      fontSize: 16,
+      lineHeight: 23,
+    },
+    uses: {
+      gap: 18,
+    },
+    use: {
+      gap: 2,
+    },
+    question: {
+      color: theme.mutedForeground,
+      fontSize: 14,
+      lineHeight: 20,
+    },
+    answer: {
+      color: theme.foreground,
+      fontSize: 16,
+      lineHeight: 23,
+    },
+    rowPicture: {
+      width: 84,
+      alignItems: 'center',
+    },
+    pictureRow: {
+      minHeight: 80,
+    },
+    problem: {
+      paddingBottom: 12,
+      color: theme.destructive,
+      fontSize: 15,
+      lineHeight: 21,
+    },
+    ways: {
+      gap: 4,
+    },
+    wrong: {
+      gap: 14,
+    },
+    wrongWords: {
+      gap: 2,
+    },
+    wrongReason: {
+      color: theme.foreground,
+      fontSize: 18,
+      fontWeight: '600',
+      lineHeight: 25,
+    },
+    mark: {
+      width: 44,
+      height: 44,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 3,
+      borderColor: theme.background,
+      borderRadius: 22,
+      backgroundColor: theme.primary,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

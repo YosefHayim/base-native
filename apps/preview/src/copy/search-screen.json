@@ -1,0 +1,393 @@
+{
+  "title": "Search screen",
+  "description": "One field that finds everything in your app. When nothing is found, it shows which change does find something, and how much.",
+  "hint": "Type mug. Then try galze, or blue mug with Under €20.",
+  "openedLine": "Your app opens it here.",
+  "states": {
+    "start": "Before typing",
+    "startLine": "The last searches and a few good ones",
+    "found": "Found",
+    "foundLine": "In groups, with filters on top",
+    "nothing": "Nothing found",
+    "nothingLine": "Every way on was tried first",
+    "typo": "Typed wrong",
+    "typoLine": "The right spelling, with what it finds",
+    "waiting": "Waiting",
+    "waitingLine": "Only shown when it takes long",
+    "failed": "It didn't work",
+    "failedLine": "The words stay, and one button tries again",
+    "offline": "No connection",
+    "offlineLine": "Searches by itself when it's back"
+  },
+  "installCommand": "npx base-native add search-screen",
+  "manualImport": "import { SearchScreen } from 'base-native/search-screen'",
+  "codeSample": "import {\n  type SearchAnswer,\n  type SearchRequest,\n  SearchScreen,\n} from 'base-native/search-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function SearchPage() {\n  const insets = useSafeAreaInsets()\n\n  async function search({ text, filterIds, signal }: SearchRequest) {\n    const response = await fetch('https://example.com/search', {\n      method: 'POST',\n      body: JSON.stringify({ text, filterIds }),\n      signal,\n    })\n    const answer: SearchAnswer = await response.json()\n\n    return answer\n  }\n\n  function openResult(resultId: string, groupId: string) {\n    router.push(`/${groupId}/${resultId}`)\n  }\n\n  return (\n    <SearchScreen\n      autoFocus={true}\n      filters={[\n        { id: 'in-stock', label: 'In stock' },\n        { id: 'under-20', label: 'Under €20', set: 'price' },\n        { id: 'under-40', label: 'Under €40', set: 'price' },\n      ]}\n      ideas={['Mugs', 'Beginner classes']}\n      insets={insets}\n      onBack={router.back}\n      onOpen={openResult}\n      onSearch={search}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "onSearch",
+      "kind": "(request: SearchRequest) => Promise<SearchAnswer>",
+      "notes": "request has { text, filterIds, signal }. Answer with { groups, completions?, closest?, waysOn? }. A late answer never replaces a newer one. Required."
+    },
+    {
+      "name": "mostExtraSearches",
+      "kind": "number",
+      "notes": "When nothing is found, onSearch is called again with small changes, to offer only those that find something. This is the most extra calls for one empty answer. 0 makes none. Default 3."
+    },
+    {
+      "name": "SearchAnswer waysOn",
+      "kind": "readonly { change, question, filterId?, resultCount }[]",
+      "notes": "The ways on from your server, sent with the empty answer. Then there are no extra calls. change is closest, filter, all-filters or word, and question is the search it leads to."
+    },
+    {
+      "name": "onOpen",
+      "kind": "(resultId: string, groupId: string) => void",
+      "notes": "Someone chose a result. The search joins the recent ones. Required."
+    },
+    {
+      "name": "filters",
+      "kind": "readonly SearchFilter[]",
+      "notes": "Each has { id, label, set? }. Only one filter of the same set is on at a time."
+    },
+    {
+      "name": "defaultFilterIds",
+      "kind": "readonly string[]",
+      "notes": "The filters that are on when it opens."
+    },
+    {
+      "name": "ideas",
+      "kind": "readonly string[]",
+      "notes": "Searches worth a try, before anything is typed."
+    },
+    {
+      "name": "recent",
+      "kind": "readonly string[]",
+      "notes": "The last searches, when your app keeps them. The screen stores nothing on the phone."
+    },
+    {
+      "name": "defaultRecent",
+      "kind": "readonly string[]",
+      "notes": "The last searches when it opens. The screen goes on from there."
+    },
+    {
+      "name": "onRecentChange",
+      "kind": "(recent: string[]) => void",
+      "notes": "The list after a search, a removal or an undo, at most 6. Save it here."
+    },
+    {
+      "name": "defaultSearch",
+      "kind": "string",
+      "notes": "What is already typed when it opens."
+    },
+    {
+      "name": "offline",
+      "kind": "boolean",
+      "notes": "No connection. What was found stays, and it searches by itself afterwards. Default false."
+    },
+    {
+      "name": "autoFocus",
+      "kind": "boolean",
+      "notes": "Opens the keyboard with the screen. Default false."
+    },
+    {
+      "name": "onAsk",
+      "kind": "(text: string) => void",
+      "notes": "Shows a button when nothing is found, such as to write to you."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows Cancel beside the field."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<SearchWords>",
+      "notes": "Every text on the screen that isn't yours. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "SearchAnswer groups",
+      "kind": "readonly SearchGroup[]",
+      "notes": "Each has { id, title, results }. A result has { id, title, line?, value?, picture?, icon? }."
+    },
+    {
+      "name": "SearchAnswer completions",
+      "kind": "readonly string[]",
+      "notes": "Whole searches that begin with what is typed. The first 3 stand over the results."
+    },
+    {
+      "name": "SearchAnswer closest",
+      "kind": "readonly string[]",
+      "notes": "Words that come close when nothing is found, such as glaze for galze."
+    },
+    {
+      "name": "SearchWords results",
+      "kind": "(count: number) => string",
+      "notes": "Such as 4 results."
+    },
+    {
+      "name": "SearchWords showAll",
+      "kind": "(count: number) => string",
+      "notes": "Opens the rest of a group. Default Show all 4."
+    },
+    {
+      "name": "SearchWords noResults",
+      "kind": "(text: string) => string",
+      "notes": "When nothing is found, with the typed words in it."
+    },
+    {
+      "name": "SearchWords withoutFilter",
+      "kind": "(label: string) => string",
+      "notes": "A way on that leaves out one filter."
+    },
+    {
+      "name": "SearchWords onlyWords",
+      "kind": "(text: string) => string",
+      "notes": "A way on that leaves out one of the words."
+    },
+    {
+      "name": "SearchWords forget",
+      "kind": "(text: string) => string",
+      "notes": "The spoken name of the cross at a recent search."
+    },
+    {
+      "name": "SearchWords offlineLine",
+      "kind": "(text: string) => string",
+      "notes": "What happens to the search without a connection."
+    }
+  ],
+  "words": {
+    "cancel": "Default Cancel.",
+    "search": "In the empty field. Default Search.",
+    "clearSearch": "The spoken name of the cross. Default Clear search.",
+    "filters": "The spoken name of the row of filters. Default Filters.",
+    "recent": "Default Recent.",
+    "clearRecent": "Default Clear.",
+    "forgotten": "After a recent search is gone. Default Removed.",
+    "undo": "Default Undo.",
+    "ideas": "Default Good to start with.",
+    "startTitle": "Without recent searches and ideas.",
+    "startLine": "Under startTitle.",
+    "waysOn": "Over the changes that do find something. Default Closest matches.",
+    "withoutFilters": "The way that leaves out every filter.",
+    "noWays": "When no change finds anything.",
+    "ask": "Default Ask us.",
+    "failed": "When onSearch throws.",
+    "failedLine": "Under failed.",
+    "tryAgain": "Default Try again.",
+    "offline": "Default You're offline."
+  },
+  "answerFinds": "Finds things",
+  "answerNothing": "Finds nothing",
+  "answerFails": "Fails",
+  "groupTitles": {
+    "pieces": "Pieces",
+    "classes": "Classes",
+    "people": "People",
+    "questions": "Questions"
+  },
+  "filters": [
+    { "id": "in-stock", "label": "In stock" },
+    { "id": "under-20", "label": "Under €20", "set": "price" },
+    { "id": "under-40", "label": "Under €40", "set": "price" },
+    { "id": "beginners", "label": "For beginners" }
+  ],
+  "recent": ["blue bowl", "glazing", "Noa"],
+  "ideas": ["Mug", "Beginners", "Gift", "Vase"],
+  "searchFound": "mug",
+  "searchNothing": "blue mug",
+  "searchTypo": "galze",
+  "german": {
+    "cancel": "Abbrechen",
+    "search": "Töpferwerkstatt durchsuchen",
+    "recent": "Zuletzt gesucht",
+    "clearRecent": "Verlauf löschen",
+    "ideas": "Empfohlene Suchbegriffe"
+  },
+  "completions": [
+    "mug with a handle",
+    "mug set of two",
+    "blue mug",
+    "blue bowl",
+    "glaze classes",
+    "glaze samples",
+    "vase for one flower",
+    "beginners on the wheel",
+    "bowl for ramen"
+  ],
+  "knownWords": ["glaze", "vase", "bowl", "mug", "kiln", "wheel", "gift"],
+  "pieces": [
+    {
+      "id": "tall-mug",
+      "title": "Tall mug",
+      "line": "Speckled white, 380 ml",
+      "value": "€34",
+      "form": "mug",
+      "glaze": "speckled",
+      "otherWords": "gift",
+      "filterIds": ["in-stock", "under-40"]
+    },
+    {
+      "id": "ash-mug",
+      "title": "Ash blue mug",
+      "line": "Back on 9 March",
+      "value": "€28",
+      "form": "mug",
+      "glaze": "cobalt",
+      "otherWords": "",
+      "filterIds": ["under-40"]
+    },
+    {
+      "id": "breakfast-mug",
+      "title": "Breakfast mug",
+      "line": "Blue rim, 450 ml",
+      "value": "€38",
+      "form": "mug",
+      "glaze": "sand",
+      "otherWords": "",
+      "filterIds": ["in-stock", "under-40"]
+    },
+    {
+      "id": "espresso-mugs",
+      "title": "Espresso mugs, set of two",
+      "line": "Iron red, 90 ml",
+      "value": "€42",
+      "form": "mug",
+      "glaze": "iron",
+      "otherWords": "gift mug",
+      "filterIds": ["in-stock"]
+    },
+    {
+      "id": "second-mug",
+      "title": "Mug with a small flaw",
+      "line": "Different every time",
+      "value": "€16",
+      "form": "mug",
+      "glaze": "moss",
+      "otherWords": "",
+      "filterIds": ["in-stock", "under-20", "under-40"]
+    },
+    {
+      "id": "ramen-bowl",
+      "title": "Ramen bowl",
+      "line": "Moss green, 900 ml",
+      "value": "€39",
+      "form": "bowl",
+      "glaze": "moss",
+      "otherWords": "",
+      "filterIds": ["in-stock", "under-40"]
+    },
+    {
+      "id": "serving-bowl",
+      "title": "Blue serving bowl",
+      "line": "28 cm across",
+      "value": "€64",
+      "form": "bowl",
+      "glaze": "cobalt",
+      "otherWords": "gift",
+      "filterIds": ["in-stock"]
+    },
+    {
+      "id": "salt-bowl",
+      "title": "Salt bowl",
+      "line": "Blue glaze, 8 cm",
+      "value": "€12",
+      "form": "bowl",
+      "glaze": "cobalt",
+      "otherWords": "",
+      "filterIds": ["in-stock", "under-20", "under-40"]
+    },
+    {
+      "id": "bud-vase",
+      "title": "Vase for one flower",
+      "line": "Sand, 14 cm",
+      "value": "€24",
+      "form": "vase",
+      "glaze": "sand",
+      "otherWords": "gift",
+      "filterIds": ["in-stock", "under-40"]
+    },
+    {
+      "id": "moon-vase",
+      "title": "Moon vase",
+      "line": "Speckled white, 32 cm",
+      "value": "€120",
+      "form": "vase",
+      "glaze": "speckled",
+      "otherWords": "",
+      "filterIds": ["in-stock"]
+    }
+  ],
+  "classes": [
+    {
+      "id": "first-mug",
+      "title": "Make your first mug",
+      "line": "Saturday, 10:00, 3 places left",
+      "value": "€55",
+      "day": "16",
+      "month": "Jan",
+      "otherWords": "beginners gift",
+      "filterIds": ["in-stock", "beginners"]
+    },
+    {
+      "id": "glazing",
+      "title": "Glazing for beginners",
+      "line": "Thursday, 18:30, 5 places left",
+      "value": "€48",
+      "day": "21",
+      "month": "Jan",
+      "otherWords": "glaze",
+      "filterIds": ["in-stock", "beginners"]
+    },
+    {
+      "id": "blue-white",
+      "title": "Painting blue on white",
+      "line": "Sunday, 11:00, full",
+      "value": "€62",
+      "day": "24",
+      "month": "Jan",
+      "otherWords": "glaze",
+      "filterIds": []
+    }
+  ],
+  "people": [
+    {
+      "id": "noa",
+      "title": "Noa Levi",
+      "line": "Teaches mugs and bowls",
+      "otherWords": "beginners wheel mug",
+      "filterIds": []
+    },
+    {
+      "id": "daniel",
+      "title": "Daniel Roth",
+      "line": "Mixes every glaze here",
+      "otherWords": "",
+      "filterIds": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "dishwasher",
+      "title": "Can a mug go in the dishwasher?",
+      "line": "Yes, and in the microwave too",
+      "otherWords": "",
+      "filterIds": []
+    },
+    {
+      "id": "glaze-safe",
+      "title": "Is the glaze safe for food?",
+      "line": "Everything we sell is lead free",
+      "otherWords": "",
+      "filterIds": []
+    }
+  ]
+}

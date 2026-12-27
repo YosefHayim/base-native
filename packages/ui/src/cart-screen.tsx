@@ -1,0 +1,438 @@
+import { useState } from 'react'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+
+import { Announcement } from './announcement'
+import {
+  type CartDelivery,
+  type CartItem,
+  changeItem,
+  listCartLines,
+  placeRemovedItems,
+  readBuyableQuantity,
+  readCartDelivery,
+  removeItem,
+} from './cart-items'
+import { LoadingCartRows } from './cart-screen-loading'
+import { CartRow } from './cart-screen-row'
+import { CartSums } from './cart-screen-sums'
+import { type CartWords, englishCartWords } from './cart-screen-words'
+import { CouponField } from './coupon-field'
+import type { Coupon } from './coupon-field-rules'
+import { cartScene } from './illustration-cart'
+import { writeMoney } from './money-text'
+import { MovingNumber } from './moving-number'
+import {
+  LoadFailed,
+  OrderPicture,
+  type OrderScreenStatus,
+  ProblemLine,
+} from './order-screen-parts'
+import {
+  listOrderParts,
+  type OrderDiscount,
+  readPartsTotal,
+} from './order-summary-sums'
+import { ScreenButton } from './screen-button'
+import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { Text } from './text'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
+import { type CheckCoupon, useCartCoupon } from './use-cart-coupon'
+import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+
+export type { CartItem } from './cart-items'
+export type { CartWords } from './cart-screen-words'
+export type { Coupon, CouponAnswer } from './coupon-field-rules'
+
+export interface CheckedOutCart {
+  // Without what is sold out or saved for later.
+  items: CartItem[]
+  coupon: Coupon | null
+  // The total on the screen, in cents.
+  total: number
+}
+
+interface CartScreenProps {
+  items?: readonly CartItem[] | undefined
+  defaultItems?: readonly CartItem[]
+  onItemsChange?: ((items: CartItem[]) => void) | undefined
+  currency: string
+  locale?: string
+  status?: OrderScreenStatus
+  // Cents. Null or nothing when the next step knows it.
+  delivery?: number | null
+  // From this many cents on, delivery costs nothing.
+  freeDeliveryFrom?: number
+  defaultCoupon?: Coupon | null
+  // Asked for a new code, and again after every change of the cart.
+  onCheckCoupon?: CheckCoupon | undefined
+  onCheckout: (cart: CheckedOutCart) => ScreenAnswer | Promise<ScreenAnswer>
+  onOpenItem?: ((itemId: string) => void) | undefined
+  // The way out of an empty cart.
+  onShop?: (() => void) | undefined
+  onRetry?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
+  onBack?: (() => void) | undefined
+  words?: Partial<CartWords> | undefined
+  insets?: ScreenInsets | undefined
+  style?: StyleProp<ViewStyle>
+}
+
+const NO_ITEMS: readonly CartItem[] = []
+
+export function CartScreen({
+  items: heldItems,
+  defaultItems = NO_ITEMS,
+  onItemsChange,
+  currency,
+  locale,
+  status = 'ready',
+  delivery,
+  freeDeliveryFrom,
+  defaultCoupon = null,
+  onCheckCoupon,
+  onCheckout,
+  onOpenItem,
+  onShop,
+  onRetry,
+  onBack,
+  words: ownWords,
+  insets,
+  style,
+}: CartScreenProps) {
+  const words = { ...englishCartWords, ...ownWords }
+  const looks = useLooks(describeLooks)
+  const [ownItems, setOwnItems] = useState(defaultItems)
+  const items = heldItems ?? ownItems
+  const [removedItems, setRemovedItems] = useState<readonly CartItem[]>([])
+  const [order, setOrder] = useState<readonly string[]>([])
+  const [spokenChange, setSpokenChange] = useState('')
+  const { isSending, problem, setProblem, clearProblem, send } = useScreenSend(
+    words.failed,
+  )
+
+  const lines = listCartLines(items)
+  const { coupon, setCoupon, isCounting, lostMessage, checkCode } =
+    useCartCoupon({
+      defaultCoupon,
+      lines,
+      onCheckCoupon,
+      failedMessage: words.couponFailed,
+    })
+
+  const linesCents = readPartsTotal(listOrderParts({ lines }))
+  const cartDelivery = readCartDelivery({
+    linesCents,
+    delivery,
+    freeDeliveryFrom,
+  })
+  const parts = listOrderParts({
+    lines,
+    discounts: listDiscounts(coupon),
+    delivery: readDeliveryCents(cartDelivery),
+  })
+  const total = readPartsTotal(parts)
+
+  const allRows = placeRemovedItems({ items, removedItems, order })
+  const cartRows = allRows.filter(function isInCart(item) {
+    return item.savedForLater != true
+  })
+  const savedRows = allRows.filter(function isSaved(item) {
+    return item.savedForLater == true
+  })
+
+  function writeAmount(cents: number) {
+    return writeMoney({ cents, currency, locale })
+  }
+
+  function changeItems(nextItems: CartItem[]) {
+    clearProblem()
+    setOwnItems(nextItems)
+    onItemsChange?.(nextItems)
+  }
+
+  function changeQuantity(item: CartItem, quantity: number) {
+    setSpokenChange(`${item.title}, ${quantity}`)
+    changeItems(changeItem({ items, itemId: item.id, change: { quantity } }))
+  }
+
+  function remove(item: CartItem) {
+    const shownIds = allRows.map(function readId(row) {
+      return row.id
+    })
+
+    setOrder(shownIds)
+    setRemovedItems([...removedItems, item])
+    setSpokenChange(words.removed.replace('{title}', item.title))
+    changeItems(removeItem(items, item.id))
+  }
+
+  function undoRemove(item: CartItem) {
+    const itemsWithThing = placeRemovedItems({
+      items,
+      removedItems: [item],
+      order,
+    })
+
+    setRemovedItems(removeItem(removedItems, item.id))
+    setSpokenChange(item.title)
+    changeItems(itemsWithThing)
+  }
+
+  function changeSaved(item: CartItem, isSavedForLater: boolean) {
+    let spokenWords = words.moveNamed
+
+    if (isSavedForLater) {
+      spokenWords = words.saveNamed
+    }
+
+    setSpokenChange(spokenWords.replace('{title}', item.title))
+    changeItems(
+      changeItem({
+        items,
+        itemId: item.id,
+        change: { savedForLater: isSavedForLater },
+      }),
+    )
+  }
+
+  function checkOut() {
+    if (status == 'offline') {
+      setProblem({ message: words.offlineCheckout })
+      return
+    }
+
+    if (lines.length == 0) {
+      setProblem({ message: words.nothingToBuy })
+      return
+    }
+
+    const boughtItems = items.filter(function isBought(item) {
+      return item.savedForLater != true && readBuyableQuantity(item) > 0
+    })
+    const countedItems = boughtItems.map(function countWhatIsLeft(item) {
+      return { ...item, quantity: readBuyableQuantity(item) }
+    })
+
+    send(function giveToApp() {
+      return onCheckout({ items: countedItems, coupon, total })
+    })
+  }
+
+  function showRow(item: CartItem) {
+    const isRemoved = removedItems.some(function isThisOne(removedItem) {
+      return removedItem.id == item.id
+    })
+
+    return (
+      <CartRow
+        key={item.id}
+        isRemoved={isRemoved}
+        item={item}
+        words={words}
+        writeAmount={writeAmount}
+        onOpenItem={onOpenItem}
+        onQuantityChange={changeQuantity}
+        onRemove={remove}
+        onSavedChange={changeSaved}
+        onUndo={undoRemove}
+      />
+    )
+  }
+
+  const frame = { backLabel: words.back, insets, onBack, style }
+
+  if (status == 'loading') {
+    return (
+      <ScreenFrame {...frame} title={words.title}>
+        <LoadingCartRows label={words.loading} />
+      </ScreenFrame>
+    )
+  }
+
+  if (status == 'failed') {
+    return (
+      <LoadFailed
+        {...frame}
+        scene={cartScene}
+        words={words}
+        onRetry={onRetry}
+      />
+    )
+  }
+
+  if (allRows.length == 0) {
+    return (
+      <ScreenFrame
+        {...frame}
+        footer={
+          onShop != null && <ScreenButton label={words.shop} onPress={onShop} />
+        }
+        line={words.emptyLine}
+        picture={<OrderPicture scene={cartScene} />}
+        title={words.emptyTitle}
+      />
+    )
+  }
+
+  let spokenWords = ''
+  let offlineLine: string | undefined
+  const couponSettings: { locale?: string; error?: string } = {}
+
+  if (spokenChange != '' && isCounting == false) {
+    spokenWords = `${spokenChange}. ${words.total} ${writeAmount(total)}`
+  }
+
+  if (status == 'offline') {
+    offlineLine = words.offline
+  }
+
+  if (locale != null) {
+    couponSettings.locale = locale
+  }
+
+  if (lostMessage != null) {
+    couponSettings.error = lostMessage
+  }
+
+  return (
+    <ScreenFrame
+      {...frame}
+      footer={
+        <View style={looks.footer}>
+          {problem != null && <ProblemLine message={problem.message} />}
+
+          <View style={looks.total}>
+            <Text style={looks.totalLabel}>{words.total}</Text>
+            <View style={isCounting && looks.uncertain}>
+              <MovingNumber style={looks.totalAmount}>
+                {writeAmount(total)}
+              </MovingNumber>
+            </View>
+          </View>
+
+          <ScreenButton
+            isWaiting={isSending || isCounting}
+            label={words.checkOut}
+            onPress={checkOut}
+          />
+        </View>
+      }
+      line={offlineLine}
+      title={words.title}
+    >
+      {cartRows.length > 0 && (
+        <View style={looks.rows}>{cartRows.map(showRow)}</View>
+      )}
+
+      {lines.length > 0 && (
+        <CartSums
+          delivery={cartDelivery}
+          freeDeliveryFrom={freeDeliveryFrom}
+          linesCents={linesCents}
+          parts={parts}
+          words={words}
+          writeAmount={writeAmount}
+        >
+          {onCheckCoupon != null && (
+            <CouponField
+              {...couponSettings}
+              currency={currency}
+              defaultOpen={defaultCoupon != null}
+              entrance="none"
+              label={words.coupon}
+              labels={{
+                add: words.addCoupon,
+                apply: words.applyCoupon,
+                remove: words.removeCoupon,
+              }}
+              value={coupon}
+              onCheck={checkCode}
+              onValueChange={setCoupon}
+            />
+          )}
+        </CartSums>
+      )}
+
+      {savedRows.length > 0 && (
+        <View style={looks.saved}>
+          <Text accessibilityRole="header" style={looks.savedTitle}>
+            {words.savedTitle}
+          </Text>
+          {savedRows.map(showRow)}
+        </View>
+      )}
+
+      <Announcement words={spokenWords} />
+    </ScreenFrame>
+  )
+}
+
+function listDiscounts(coupon: Coupon | null): readonly OrderDiscount[] {
+  if (coupon == null) {
+    return []
+  }
+
+  return [{ id: 'coupon', label: coupon.code, savings: coupon.savings }]
+}
+
+function readDeliveryCents(delivery: CartDelivery): number | null {
+  switch (delivery.kind) {
+    case 'unknown':
+      return null
+
+    case 'free':
+      return 0
+
+    case 'paid':
+      return delivery.cents
+  }
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    // The first row has its own room above it.
+    rows: {
+      marginTop: -14,
+    },
+    saved: {
+      paddingTop: 12,
+    },
+    savedTitle: {
+      color: theme.foreground,
+      fontSize: 20,
+      fontWeight: '700',
+      letterSpacing: -0.4,
+      lineHeight: 26,
+    },
+    footer: {
+      gap: 12,
+    },
+    total: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      justifyContent: 'space-between',
+      gap: 16,
+    },
+    totalLabel: {
+      color: theme.foreground,
+      fontSize: 16,
+      fontWeight: '600',
+      lineHeight: 28,
+    },
+    totalAmount: {
+      color: theme.foreground,
+      fontSize: 22,
+      fontVariant: ['tabular-nums'],
+      fontWeight: '700',
+      letterSpacing: -0.5,
+      lineHeight: 28,
+    },
+    uncertain: {
+      opacity: 0.4,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

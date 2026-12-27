@@ -1,0 +1,202 @@
+{
+  "title": "Cart screen",
+  "description": "What somebody is about to buy. Remove a thing and get it back, keep it for later, add a coupon, and see what sold out meanwhile.",
+  "hint": "Take one thing out and put it back, or type KILN10. Check out leads to the next screen.",
+  "states": {
+    "changed": "The amount changed",
+    "changedLine": "Everything is added up again, and delivery is free",
+    "removed": "Removed",
+    "removedLine": "Undo stays right where it was",
+    "coupon": "With a coupon",
+    "couponLine": "Counted again after every change",
+    "empty": "Nothing in it",
+    "emptyLine": "With a way back to the shop",
+    "loading": "Loading",
+    "loadingLine": "Before your app has the cart",
+    "failed": "Didn't load",
+    "failedLine": "Says that nothing is lost",
+    "offline": "No connection",
+    "offlineLine": "The cart stays, checking out waits"
+  },
+  "installCommand": "npx base-native add cart-screen",
+  "manualImport": "import { CartScreen } from 'base-native/cart-screen'",
+  "codeSample": "import { type CartItem, CartScreen, type CheckedOutCart } from 'base-native/cart-screen'\nimport { useState } from 'react'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\n// Every price is in cents, so nothing is ever rounded.\nconst firstItems: CartItem[] = [\n  { id: 'bowl', title: 'Speckled bowl', price: 3800, quantity: 2, inStock: 3 },\n  { id: 'cup', title: 'Espresso cup', price: 1800, quantity: 1, inStock: 0 },\n]\n\nexport function CartPage() {\n  const insets = useSafeAreaInsets()\n  const [items, setItems] = useState(firstItems)\n\n  async function checkOut({ items, total }: CheckedOutCart) {\n    const response = await fetch('https://example.com/orders', {\n      method: 'POST',\n      body: JSON.stringify({ items, total }),\n    })\n\n    // Your server adds it up once more and knows the last word on stock.\n    if (response.status == 409) {\n      return { message: 'Somebody just bought the last bowl.' }\n    }\n\n    // Open your checkout here.\n    return undefined\n  }\n\n  return (\n    <CartScreen\n      currency=\"EUR\"\n      delivery={490}\n      freeDeliveryFrom={15000}\n      insets={insets}\n      items={items}\n      onCheckout={checkOut}\n      onItemsChange={setItems}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "items",
+      "kind": "readonly CartItem[]",
+      "notes": "What is in the cart. Use it with onItemsChange, or start with defaultItems."
+    },
+    {
+      "name": "defaultItems",
+      "kind": "readonly CartItem[]",
+      "notes": "What is in it at the start, when the screen keeps the cart itself."
+    },
+    {
+      "name": "onItemsChange",
+      "kind": "(items: CartItem[]) => void",
+      "notes": "After every change. A removed thing is already gone from it."
+    },
+    {
+      "name": "currency",
+      "kind": "string",
+      "notes": "Such as EUR. Required."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "How amounts are written, such as de-DE. The phone's own by default."
+    },
+    {
+      "name": "status",
+      "kind": "'ready' | 'loading' | 'offline' | 'failed'",
+      "notes": "Default 'ready'. An empty cart needs no status."
+    },
+    {
+      "name": "delivery",
+      "kind": "number | null",
+      "notes": "In cents. Without it, the screen says that the next step knows it."
+    },
+    {
+      "name": "freeDeliveryFrom",
+      "kind": "number",
+      "notes": "From this many cents on, delivery is free. The screen says how much is missing."
+    },
+    {
+      "name": "defaultCoupon",
+      "kind": "Coupon | null",
+      "notes": "{ code, savings, description? }: a coupon that is already on it."
+    },
+    {
+      "name": "onCheckCoupon",
+      "kind": "(code: string, lines: readonly OrderLine[]) => CouponAnswer | Promise<CouponAnswer>",
+      "notes": "Shows the coupon field. Asked for a new code, and again after every change of the cart."
+    },
+    {
+      "name": "onCheckout",
+      "kind": "(cart: CheckedOutCart) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Gets { items, coupon, total } without what is sold out or saved. Return { message } when it can't go on. Required."
+    },
+    {
+      "name": "onOpenItem",
+      "kind": "(itemId: string) => void",
+      "notes": "Makes the pictures buttons."
+    },
+    {
+      "name": "onShop",
+      "kind": "() => void",
+      "notes": "The way out of an empty cart."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Shows Try again when status is 'failed'."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<CartWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "CartItem",
+      "kind": "{ id, title, description?, price, priceBefore?, quantity, inStock?, savedForLater?, picture? }",
+      "notes": "price is for one, in cents. priceBefore is what it cost when it was put in. inStock 0 is sold out."
+    }
+  ],
+  "words": {
+    "title": "Default Cart.",
+    "back": "The spoken name of the back button. Default Back.",
+    "loading": "Spoken while status is 'loading'.",
+    "less": "Spoken, with {title}. Default One less: {title}.",
+    "more": "Spoken, with {title}. Default One more: {title}.",
+    "remove": "Default Remove.",
+    "removeNamed": "Spoken, with {title}. Default Remove {title}.",
+    "saveForLater": "Default Save for later.",
+    "saveNamed": "Spoken, with {title}.",
+    "moveToCart": "Default Move to cart.",
+    "moveNamed": "Spoken, with {title}.",
+    "removed": "Stands where the thing was. Default {title} removed.",
+    "undo": "Default Undo.",
+    "undoNamed": "Spoken, with {title}. Default Put {title} back.",
+    "soldOut": "Instead of the price. Default Sold out.",
+    "soldOutLine": "Default Sold out meanwhile. It isn't in the total.",
+    "fewerLeft": "With {count} and {wanted}. Default Only {count} left. You had {wanted}.",
+    "allThereAre": "When every one of them is in the cart. Default That's all there are.",
+    "cheaperNow": "With {amount}. Default {amount} less than when you added it.",
+    "dearerNow": "With {amount}. Default {amount} more than when you added it.",
+    "savedTitle": "Default Saved for later.",
+    "untilFree": "With {amount}. Default {amount} more and delivery is free.",
+    "freeNow": "Default Delivery is free.",
+    "subtotal": "Default Subtotal.",
+    "delivery": "Default Delivery.",
+    "free": "Default Free.",
+    "deliveryUnknown": "Default Next step.",
+    "total": "Default Total.",
+    "addCoupon": "Default Add a coupon.",
+    "coupon": "Default Coupon code.",
+    "applyCoupon": "Default Apply.",
+    "removeCoupon": "Default Remove.",
+    "couponFailed": "When a coupon couldn't be counted again.",
+    "checkOut": "The main button. Default Check out.",
+    "nothingToBuy": "When everything is sold out or saved.",
+    "failed": "When your app throws.",
+    "offline": "Under the title when status is 'offline'.",
+    "offlineCheckout": "After pressing Check out without a connection.",
+    "emptyTitle": "Default Nothing in here yet.",
+    "emptyLine": "Default What you add waits here for you.",
+    "shop": "Default Look around.",
+    "failedTitle": "Default Your cart didn't load.",
+    "failedLine": "Default Nothing in it is lost.",
+    "retry": "Default Try again."
+  },
+  "exampleCoupon": {
+    "code": "KILN10",
+    "savings": 1300,
+    "description": "10% off everything"
+  },
+  "refused": "Somebody just bought the last bowl.",
+  "unknownDelivery": "Not known",
+  "never": "Never",
+  "german": {
+    "title": "Warenkorb",
+    "back": "Zurück",
+    "remove": "Entfernen",
+    "saveForLater": "Für später aufheben",
+    "moveToCart": "In den Warenkorb legen",
+    "removed": "{title} entfernt",
+    "undo": "Rückgängig machen",
+    "soldOut": "Ausverkauft",
+    "soldOutLine": "Inzwischen ausverkauft. Der Gesamtbetrag ist ohne diesen Artikel.",
+    "fewerLeft": "Nur noch {count} verfügbar. Sie hatten {wanted}.",
+    "cheaperNow": "{amount} günstiger als beim Hinzufügen",
+    "dearerNow": "{amount} teurer als beim Hinzufügen",
+    "savedTitle": "Für später aufgehoben",
+    "untilFree": "Noch {amount}, dann ist der Versand kostenlos",
+    "freeNow": "Der Versand ist kostenlos",
+    "subtotal": "Zwischensumme",
+    "delivery": "Versandkosten",
+    "free": "Kostenlos",
+    "deliveryUnknown": "Im nächsten Schritt",
+    "total": "Gesamtbetrag",
+    "addCoupon": "Gutscheincode hinzufügen",
+    "coupon": "Gutscheincode",
+    "applyCoupon": "Einlösen",
+    "removeCoupon": "Entfernen",
+    "checkOut": "Weiter zur Kasse"
+  }
+}

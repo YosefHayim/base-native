@@ -1,0 +1,10 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
+import { CheckoutScreenPage } from '@/pages/checkout-screen-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('Checkout screen')
+}
+
+export default function CheckoutScreenRoute() {
+  return <CheckoutScreenPage />
+}

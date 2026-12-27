@@ -1,0 +1,786 @@
+import { type ReactNode, useCallback, useEffect, useState } from 'react'
+import {
+  FlatList,
+  KeyboardAvoidingView,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Announcement } from './announcement'
+import { Icon, type IconName } from './icon'
+import { Illustration } from './illustration'
+import {
+  arrangeInbox,
+  findLongestWaiting,
+  type InboxConversation,
+  isWaiting,
+} from './inbox-conversations'
+import { INBOX_FACE_SIDE, INBOX_SIDE_GAP, InboxRow } from './inbox-screen-row'
+import { englishInboxWords, type InboxWords } from './inbox-screen-words'
+import { ScreenButton } from './screen-button'
+import type { ScreenInsets } from './screen-frame'
+import { SearchBar } from './search-bar'
+import { Skeleton } from './skeleton'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useRightToLeft } from './use-right-to-left'
+import { type ScreenAnswer, useScreenSend } from './use-screen-send'
+
+export type { InboxConversation } from './inbox-conversations'
+export type { InboxWords } from './inbox-screen-words'
+
+export type InboxStatus = 'ready' | 'loading' | 'offline' | 'failed'
+
+interface InboxScreenProps {
+  // The newest first. The pinned ones move to the top by themselves.
+  conversations: readonly InboxConversation[]
+  status?: InboxStatus
+  defaultSearch?: string
+  onOpen: (conversationId: string) => void
+  onCompose?: (() => void) | undefined
+  onReadChange?: ((conversationId: string, read: boolean) => void) | undefined
+  onPinnedChange?:
+    | ((conversationId: string, pinned: boolean) => void)
+    | undefined
+  onArchive?: ((conversationId: string) => void) | undefined
+  // Shows a way back for a moment after archiving.
+  onUndoArchive?: ((conversationId: string) => void) | undefined
+  onRetry?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
+  onBack?: (() => void) | undefined
+  // Stands under the last conversation, such as a ListFooter that loads more.
+  footer?: ReactNode
+  words?: Partial<InboxWords> | undefined
+  insets?: ScreenInsets | undefined
+  style?: StyleProp<ViewStyle>
+}
+
+const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
+const UNDO_MILLISECONDS = 6000
+
+export function InboxScreen({
+  conversations,
+  status = 'ready',
+  defaultSearch = '',
+  onOpen,
+  onCompose,
+  onReadChange,
+  onPinnedChange,
+  onArchive,
+  onUndoArchive,
+  onRetry,
+  onBack,
+  footer,
+  words: ownWords,
+  insets = NO_INSETS,
+  style,
+}: InboxScreenProps) {
+  const looks = useLooks(describeLooks)
+  const words = { ...englishInboxWords, ...ownWords }
+
+  const [search, setSearch] = useState(defaultSearch)
+  const [isUnreadOnly, setIsUnreadOnly] = useState(false)
+  const [openRowId, setOpenRowId] = useState<string | null>(null)
+  const [archivedConversation, setArchivedConversation] =
+    useState<InboxConversation | null>(null)
+
+  const { pinnedConversations, otherConversations } = arrangeInbox(
+    conversations,
+    { search, isUnreadOnly },
+  )
+  const shownConversations = [...pinnedConversations, ...otherConversations]
+  const hasConversations = conversations.length > 0
+
+  const changeOpenRow = useCallback(function changeOpenRow(
+    conversationId: string,
+    open: boolean,
+  ) {
+    if (open) {
+      setOpenRowId(conversationId)
+      return
+    }
+
+    setOpenRowId(function closeOwnRow(openId) {
+      if (openId == conversationId) {
+        return null
+      }
+
+      return openId
+    })
+  }, [])
+
+  useEffect(
+    function forgetArchived() {
+      if (archivedConversation == null) {
+        return
+      }
+
+      const forgetting = setTimeout(function hideUndo() {
+        setArchivedConversation(null)
+      }, UNDO_MILLISECONDS)
+
+      return function keepUndo() {
+        clearTimeout(forgetting)
+      }
+    },
+    [archivedConversation],
+  )
+
+  function archive(conversationId: string) {
+    const conversation = conversations.find(function isArchived({ id }) {
+      return id == conversationId
+    })
+
+    setOpenRowId(null)
+    setArchivedConversation(conversation ?? null)
+    onArchive?.(conversationId)
+  }
+
+  function undoArchive() {
+    if (archivedConversation != null) {
+      onUndoArchive?.(archivedConversation.id)
+    }
+
+    setArchivedConversation(null)
+  }
+
+  function showEverything() {
+    setSearch('')
+    setIsUnreadOnly(false)
+  }
+
+  function showRow({ item: conversation }: { item: InboxConversation }) {
+    let shownConversation = conversation
+
+    // Nobody knows who is online or typing without a connection.
+    if (status == 'offline') {
+      shownConversation = {
+        ...conversation,
+        presence: undefined,
+        typingNames: undefined,
+      }
+    }
+
+    return (
+      <InboxRow
+        conversation={shownConversation}
+        open={openRowId == conversation.id}
+        search={search}
+        words={words}
+        onArchive={onArchive && archive}
+        onOpenChange={changeOpenRow}
+        onPinnedChange={onPinnedChange}
+        onPress={onOpen}
+        onReadChange={onReadChange}
+      />
+    )
+  }
+
+  const header = (
+    <View style={looks.header}>
+      <Text accessibilityRole="header" style={looks.title}>
+        {words.title}
+      </Text>
+
+      {status == 'offline' && (
+        <View style={looks.offline}>
+          <OfflineSign />
+          <Text style={looks.offlineWords}>{words.offline}</Text>
+        </View>
+      )}
+
+      {hasConversations && status != 'loading' && (
+        <SearchBar
+          cancelLabel={words.cancelSearch}
+          clearLabel={words.clearSearch}
+          entrance="none"
+          label={words.search}
+          placeholder={words.search}
+          size="lg"
+          value={search}
+          onChangeText={setSearch}
+        />
+      )}
+
+      {hasConversations && status != 'loading' && search == '' && (
+        <WaitingLine
+          conversations={conversations}
+          isUnreadOnly={isUnreadOnly}
+          words={words}
+          onOpen={onOpen}
+          onUnreadOnlyChange={setIsUnreadOnly}
+        />
+      )}
+    </View>
+  )
+
+  return (
+    <KeyboardAvoidingView
+      behavior="padding"
+      style={[looks.screen, { paddingTop: insets.top }, style]}
+    >
+      <View style={looks.bar}>
+        {onBack != null && <BackButton label={words.back} onPress={onBack} />}
+        {onCompose != null && (
+          <Pressable
+            accessibilityLabel={words.compose}
+            accessibilityRole="button"
+            style={[looks.barButton, looks.compose]}
+            onPress={onCompose}
+          >
+            <ComposeSign />
+          </Pressable>
+        )}
+      </View>
+
+      {status == 'loading' && (
+        <View style={looks.list}>
+          {header}
+          <LoadingRows label={words.loading} />
+        </View>
+      )}
+
+      {status == 'failed' && (
+        <View style={looks.list}>
+          {header}
+          <FailedNote words={words} onRetry={onRetry} />
+        </View>
+      )}
+
+      {status != 'loading' && status != 'failed' && (
+        <FlatList
+          ListEmptyComponent={
+            <EmptyNote
+              hasConversations={hasConversations}
+              search={search}
+              words={words}
+              onCompose={onCompose}
+              onShowEverything={showEverything}
+            />
+          }
+          ListFooterComponent={<View>{footer}</View>}
+          ListHeaderComponent={header}
+          contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+          data={shownConversations}
+          extraData={openRowId}
+          initialNumToRender={ROWS_ON_ONE_SCREEN}
+          keyExtractor={readId}
+          keyboardShouldPersistTaps="handled"
+          renderItem={showRow}
+          style={looks.list}
+        />
+      )}
+
+      {archivedConversation != null && onUndoArchive != null && (
+        <View style={[looks.undoPlace, { bottom: insets.bottom + 16 }]}>
+          <View style={looks.undoBar}>
+            <Text numberOfLines={2} style={looks.undoWords}>
+              {words.archived(archivedConversation.name)}
+            </Text>
+            <Pressable
+              accessibilityLabel={words.undo}
+              accessibilityRole="button"
+              style={looks.undoButton}
+              onPress={undoArchive}
+            >
+              <Text style={looks.undoLabel}>{words.undo}</Text>
+            </Pressable>
+          </View>
+          <Announcement words={words.archived(archivedConversation.name)} />
+        </View>
+      )}
+    </KeyboardAvoidingView>
+  )
+}
+
+interface WaitingLineProps {
+  conversations: readonly InboxConversation[]
+  isUnreadOnly: boolean
+  words: InboxWords
+  onOpen: (conversationId: string) => void
+  onUnreadOnlyChange: (isUnreadOnly: boolean) => void
+}
+
+// An inbox shows the newest first, so whoever waits the longest slips out of
+// sight. This line brings them back.
+function WaitingLine({
+  conversations,
+  isUnreadOnly,
+  words,
+  onOpen,
+  onUnreadOnlyChange,
+}: WaitingLineProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const isRightToLeft = useRightToLeft()
+
+  const waitingCount = conversations.filter(isWaiting).length
+  const longestWaiting = findLongestWaiting(conversations)
+  let arrow: IconName = 'chevron-right'
+
+  if (isRightToLeft) {
+    arrow = 'chevron-left'
+  }
+
+  if (longestWaiting == null && isUnreadOnly == false) {
+    return (
+      <View style={looks.waitingLine}>
+        <Icon
+          color={theme.mutedForeground}
+          height={18}
+          name="check"
+          width={18}
+        />
+        <Text style={looks.allRead}>{words.allRead}</Text>
+      </View>
+    )
+  }
+
+  return (
+    <View style={looks.waitingLine}>
+      <Pressable
+        accessibilityLabel={words.unread(waitingCount)}
+        accessibilityRole="button"
+        aria-pressed={isUnreadOnly}
+        hitSlop={4}
+        style={looks.unreadTouch}
+        onPress={function toggleUnread() {
+          onUnreadOnlyChange(isUnreadOnly == false)
+        }}
+      >
+        <View
+          style={[looks.unreadButton, isUnreadOnly && looks.unreadButtonOn]}
+        >
+          <Text
+            style={[looks.unreadWords, isUnreadOnly && looks.unreadWordsOn]}
+          >
+            {words.unread(waitingCount)}
+          </Text>
+        </View>
+      </Pressable>
+
+      {longestWaiting != null && (
+        <Pressable
+          accessibilityLabel={words.waitedLongest(longestWaiting.name)}
+          accessibilityRole="button"
+          style={looks.longest}
+          onPress={function openLongestWaiting() {
+            onOpen(longestWaiting.id)
+          }}
+        >
+          <Text numberOfLines={2} style={looks.longestWords}>
+            {words.waitedLongest(longestWaiting.name)}
+          </Text>
+          <Icon
+            color={theme.mutedForeground}
+            height={16}
+            name={arrow}
+            width={16}
+          />
+        </Pressable>
+      )}
+    </View>
+  )
+}
+
+interface BackButtonProps {
+  label: string
+  onPress: () => void
+}
+
+function BackButton({ label, onPress }: BackButtonProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const isRightToLeft = useRightToLeft()
+  let arrow: IconName = 'chevron-left'
+
+  if (isRightToLeft) {
+    arrow = 'chevron-right'
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      style={looks.barButton}
+      onPress={onPress}
+    >
+      <Icon color={theme.foreground} height={24} name={arrow} width={24} />
+    </Pressable>
+  )
+}
+
+function ComposeSign() {
+  const theme = useTheme()
+
+  return <Icon color={theme.foreground} height={24} name="edit" width={24} />
+}
+
+function OfflineSign() {
+  const theme = useTheme()
+
+  return (
+    <Icon color={theme.mutedForeground} height={18} name="cloud" width={18} />
+  )
+}
+
+interface EmptyNoteProps {
+  hasConversations: boolean
+  search: string
+  words: InboxWords
+  onCompose: (() => void) | undefined
+  onShowEverything: () => void
+}
+
+function EmptyNote({
+  hasConversations,
+  search,
+  words,
+  onCompose,
+  onShowEverything,
+}: EmptyNoteProps) {
+  if (hasConversations == false) {
+    return (
+      <Note
+        line={words.emptyLine}
+        picture={<Illustration entrance="none" subject="chat" />}
+        title={words.emptyTitle}
+      >
+        {onCompose != null && (
+          <ScreenButton label={words.compose} onPress={onCompose} />
+        )}
+      </Note>
+    )
+  }
+
+  if (search != '') {
+    return (
+      <Note
+        line={words.nothingFoundLine}
+        title={words.nothingFound(search.trim())}
+      >
+        <ScreenButton
+          label={words.showAll}
+          variant="outline"
+          onPress={onShowEverything}
+        />
+      </Note>
+    )
+  }
+
+  return (
+    <Note
+      line={words.allReadLine}
+      picture={<Illustration entrance="none" subject="inbox" />}
+      title={words.allReadTitle}
+    >
+      <ScreenButton
+        label={words.showAll}
+        variant="outline"
+        onPress={onShowEverything}
+      />
+    </Note>
+  )
+}
+
+interface FailedNoteProps {
+  words: InboxWords
+  onRetry: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
+}
+
+function FailedNote({ words, onRetry }: FailedNoteProps) {
+  const looks = useLooks(describeLooks)
+  const { send, isSending, problem } = useScreenSend(words.stillFailed)
+
+  return (
+    <Note
+      line={words.failedLine}
+      picture={<Illustration entrance="none" subject="cloud" />}
+      title={words.failedTitle}
+    >
+      {onRetry != null && (
+        <ScreenButton
+          isWaiting={isSending}
+          label={words.retry}
+          onPress={function retry() {
+            send(onRetry)
+          }}
+        />
+      )}
+      {problem != null && (
+        <Text role="alert" style={looks.problem}>
+          {problem.message}
+        </Text>
+      )}
+    </Note>
+  )
+}
+
+interface NoteProps {
+  title: string
+  line: string
+  picture?: ReactNode
+  children?: ReactNode
+}
+
+function Note({ title, line, picture, children }: NoteProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View style={looks.note}>
+      {picture}
+      <View style={looks.noteWords}>
+        <Text accessibilityRole="header" style={looks.noteTitle}>
+          {title}
+        </Text>
+        <Text style={looks.noteLine}>{line}</Text>
+      </View>
+      <View style={looks.noteActions}>{children}</View>
+    </View>
+  )
+}
+
+interface LoadingRowsProps {
+  label: string
+}
+
+function LoadingRows({ label }: LoadingRowsProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View accessible={true} aria-busy={true} aria-label={label} role="status">
+      {LOADING_WIDTHS.map(function showLoadingRow(width) {
+        return (
+          <View key={width} style={looks.loadingRow}>
+            <Skeleton entrance="none" style={looks.loadingFace} />
+            <View style={looks.loadingWords}>
+              <Skeleton entrance="none" style={looks.loadingName} />
+              <Skeleton
+                entrance="none"
+                style={[looks.loadingLine, { width }]}
+              />
+            </View>
+          </View>
+        )
+      })}
+    </View>
+  )
+}
+
+function readId(conversation: InboxConversation) {
+  return conversation.id
+}
+
+const ROWS_ON_ONE_SCREEN = 12
+const TOUCH_SIDE = 44
+const LOADING_WIDTHS = [212, 168, 236, 190, 148, 224, 176] as const
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    screen: {
+      flex: 1,
+      minHeight: 0,
+      backgroundColor: theme.background,
+    },
+    bar: {
+      height: 52,
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 12,
+    },
+    barButton: {
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: TOUCH_SIDE / 2,
+    },
+    compose: {
+      marginStart: 'auto',
+    },
+    list: {
+      flex: 1,
+    },
+    header: {
+      gap: 14,
+      paddingTop: 12,
+      paddingBottom: 6,
+      paddingHorizontal: INBOX_SIDE_GAP,
+    },
+    title: {
+      color: theme.foreground,
+      fontSize: 30,
+      fontWeight: '700',
+      letterSpacing: -0.8,
+      lineHeight: 36,
+    },
+    offline: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      paddingVertical: 10,
+      paddingHorizontal: 14,
+      borderRadius: theme.radiusLarge,
+      borderCurve: 'continuous',
+      backgroundColor: theme.accent,
+    },
+    offlineWords: {
+      flex: 1,
+      color: theme.foreground,
+      fontSize: 14,
+      lineHeight: 19,
+    },
+    waitingLine: {
+      minHeight: TOUCH_SIDE,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+    },
+    allRead: {
+      flex: 1,
+      color: theme.mutedForeground,
+      fontSize: 15,
+      lineHeight: 20,
+    },
+    unreadTouch: {
+      height: TOUCH_SIDE,
+      justifyContent: 'center',
+    },
+    unreadButton: {
+      height: 34,
+      justifyContent: 'center',
+      paddingHorizontal: 14,
+      borderRadius: 17,
+      backgroundColor: theme.secondary,
+    },
+    unreadButtonOn: {
+      backgroundColor: theme.primary,
+    },
+    unreadWords: {
+      color: theme.secondaryForeground,
+      fontSize: 14,
+      fontWeight: '600',
+      lineHeight: 18,
+      fontVariant: ['tabular-nums'],
+    },
+    unreadWordsOn: {
+      color: theme.primaryForeground,
+    },
+    longest: {
+      flex: 1,
+      minHeight: TOUCH_SIDE,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+    },
+    longestWords: {
+      flexShrink: 1,
+      color: theme.mutedForeground,
+      fontSize: 14,
+      lineHeight: 19,
+    },
+    note: {
+      alignItems: 'center',
+      gap: 20,
+      paddingTop: 40,
+      paddingHorizontal: 40,
+    },
+    noteWords: {
+      alignItems: 'center',
+      gap: 6,
+    },
+    noteTitle: {
+      color: theme.foreground,
+      fontSize: 20,
+      fontWeight: '600',
+      letterSpacing: -0.3,
+      lineHeight: 26,
+      textAlign: 'center',
+    },
+    noteLine: {
+      color: theme.mutedForeground,
+      fontSize: 16,
+      lineHeight: 23,
+      textAlign: 'center',
+    },
+    noteActions: {
+      alignSelf: 'stretch',
+      gap: 12,
+    },
+    problem: {
+      color: theme.destructive,
+      fontSize: 15,
+      lineHeight: 21,
+      textAlign: 'center',
+    },
+    loadingRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 14,
+      paddingVertical: 14,
+      paddingHorizontal: INBOX_SIDE_GAP,
+    },
+    loadingFace: {
+      width: INBOX_FACE_SIDE,
+      height: INBOX_FACE_SIDE,
+      borderRadius: INBOX_FACE_SIDE / 2,
+    },
+    loadingWords: {
+      flex: 1,
+      gap: 9,
+    },
+    loadingName: {
+      width: 116,
+      height: 13,
+    },
+    loadingLine: {
+      maxWidth: '100%',
+      height: 12,
+    },
+    undoPlace: {
+      position: 'absolute',
+      start: 16,
+      end: 16,
+      alignItems: 'center',
+    },
+    undoBar: {
+      width: '100%',
+      maxWidth: 420,
+      minHeight: 52,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      paddingStart: 18,
+      paddingEnd: 6,
+      borderRadius: theme.radiusPanel,
+      borderCurve: 'continuous',
+      backgroundColor: theme.primary,
+    },
+    undoWords: {
+      flex: 1,
+      color: theme.primaryForeground,
+      fontSize: 15,
+      lineHeight: 20,
+    },
+    undoButton: {
+      minWidth: TOUCH_SIDE,
+      height: TOUCH_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 12,
+    },
+    undoLabel: {
+      color: theme.primaryForeground,
+      fontSize: 15,
+      fontWeight: '700',
+      lineHeight: 20,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

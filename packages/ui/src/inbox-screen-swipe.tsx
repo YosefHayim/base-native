@@ -1,0 +1,453 @@
+import { type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  Animated,
+  Easing,
+  type GestureResponderEvent,
+  type LayoutChangeEvent,
+  Pressable,
+  type PressableStateCallbackType,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
+
+import { Icon, type IconName } from './icon'
+import {
+  isPulledToTheEnd,
+  limitRowPull,
+  pickSwipeEnd,
+  readRowPull,
+  START_ACTION_DISTANCE,
+} from './inbox-swipe'
+import { canUseNativeDriver } from './native-driver'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
+
+// React Native's styles leave out touchAction. React Native Web gives it to the
+// browser, so a finger that moves up or down still scrolls the list.
+declare module 'react-native' {
+  interface ViewStyle {
+    touchAction?: 'none' | 'pan-y'
+  }
+}
+
+export interface InboxAction {
+  label: string
+  icon: IconName
+  onPress: () => void
+}
+
+interface InboxSwipeProps {
+  children: ReactNode
+  // Pulling the row forward does this at once.
+  startAction?: InboxAction | undefined
+  // Uncovered at the end of the row. Pulling all the way does the last one.
+  endActions: readonly InboxAction[]
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  // Says false when a finger comes down and true once it pulls. A browser sends
+  // a click after a pull, which the row then leaves out.
+  onPulledChange: (pulled: boolean) => void
+}
+
+export function InboxSwipe({
+  children,
+  startAction,
+  endActions,
+  open,
+  onOpenChange,
+  onPulledChange,
+}: InboxSwipeProps) {
+  const looks = useLooks(describeLooks)
+  const isRightToLeft = useRightToLeft()
+  const isMotionReduced = useReducedMotion()
+
+  const [rowWidth, setRowWidth] = useState(0)
+  const [isUncovered, setIsUncovered] = useState(false)
+  const [isReadyToStart, setIsReadyToStart] = useState(false)
+  const [isReadyToEnd, setIsReadyToEnd] = useState(false)
+  const [pull] = useState(function createPull() {
+    return new Animated.Value(0)
+  })
+  const touch = useRef({
+    firstX: 0,
+    firstY: 0,
+    startPulled: 0,
+    pulled: 0,
+    time: 0,
+    speed: 0,
+  })
+
+  // Goes on for a moment after closing, until the row covers the buttons again.
+  const showsActions = open || isUncovered
+  const buttonsWidth = endActions.length * BUTTON_WIDTH
+  let direction = 1
+
+  if (isRightToLeft) {
+    direction = -1
+  }
+
+  useEffect(
+    function followOpen() {
+      let goal = 0
+
+      if (open) {
+        goal = -buttonsWidth
+      }
+
+      touch.current.pulled = goal
+
+      glide({
+        pull,
+        goal,
+        isMotionReduced,
+        onArrive: function coverButtons() {
+          setIsUncovered(open)
+        },
+      })
+    },
+    [open, buttonsWidth, isMotionReduced, pull],
+  )
+
+  function settle(goal: number, afterwards?: () => void) {
+    touch.current.pulled = goal
+
+    glide({
+      pull,
+      goal,
+      isMotionReduced,
+      onArrive: function finish() {
+        setIsUncovered(goal != 0)
+        afterwards?.()
+      },
+    })
+  }
+
+  function measureRow({ nativeEvent }: LayoutChangeEvent) {
+    setRowWidth(nativeEvent.layout.width)
+  }
+
+  // Asked on the way down, only to remember where the finger came down.
+  function rememberFirstTouch({ nativeEvent }: GestureResponderEvent) {
+    touch.current.firstX = nativeEvent.pageX
+    touch.current.firstY = nativeEvent.pageY
+    onPulledChange(false)
+
+    return false
+  }
+
+  function isAcross({ nativeEvent }: GestureResponderEvent) {
+    const movedAcross = Math.abs(nativeEvent.pageX - touch.current.firstX)
+    const movedDown = Math.abs(nativeEvent.pageY - touch.current.firstY)
+
+    return movedAcross >= DRAG_SLOP && movedAcross > movedDown * 1.5
+  }
+
+  function startPulling({ nativeEvent }: GestureResponderEvent) {
+    touch.current.firstX = nativeEvent.pageX
+    touch.current.startPulled = touch.current.pulled
+    touch.current.time = nativeEvent.timestamp
+    touch.current.speed = 0
+    onPulledChange(true)
+    setIsUncovered(true)
+  }
+
+  function followFinger({ nativeEvent }: GestureResponderEvent) {
+    const asked = readRowPull({
+      startPulled: touch.current.startPulled,
+      movedRight: nativeEvent.pageX - touch.current.firstX,
+      isRightToLeft,
+    })
+    const pulled = limitRowPull(asked, {
+      hasStartAction: startAction != null,
+      buttonsWidth,
+      rowWidth,
+    })
+    const passedTime = nativeEvent.timestamp - touch.current.time
+
+    if (passedTime > 0) {
+      touch.current.speed = (pulled - touch.current.pulled) / passedTime
+    }
+
+    touch.current.pulled = pulled
+    touch.current.time = nativeEvent.timestamp
+    pull.setValue(pulled)
+    setIsReadyToStart(pulled >= START_ACTION_DISTANCE)
+    setIsReadyToEnd(isPulledToTheEnd(pulled, rowWidth))
+  }
+
+  function letGo() {
+    const { pulled, speed } = touch.current
+    const swipeEnd = pickSwipeEnd({ pulled, speed, buttonsWidth, rowWidth })
+
+    setIsReadyToStart(false)
+
+    switch (swipeEnd) {
+      case 'startAction':
+        settle(0)
+        onOpenChange(false)
+        startAction?.onPress()
+        break
+
+      case 'endAction':
+        settle(-rowWidth, endActions.at(-1)?.onPress)
+        break
+
+      case 'open':
+        settle(-buttonsWidth)
+        onOpenChange(true)
+        break
+
+      case 'closed':
+        settle(0)
+        onOpenChange(false)
+        break
+    }
+  }
+
+  const touches = {
+    onStartShouldSetResponderCapture: rememberFirstTouch,
+    onMoveShouldSetResponderCapture: isAcross,
+    onResponderGrant: startPulling,
+    onResponderMove: followFinger,
+    onResponderRelease: letGo,
+    onResponderTerminate: letGo,
+    onResponderTerminationRequest: keepTouch,
+  }
+
+  return (
+    <View style={looks.row} onLayout={measureRow} {...touches}>
+      {showsActions && startAction != null && (
+        <StartMark action={startAction} isReady={isReadyToStart} pull={pull} />
+      )}
+
+      {showsActions && (
+        <EndButtons
+          actions={endActions}
+          isPulledAllTheWay={isReadyToEnd}
+          pull={pull}
+          onAct={function closeAfterwards() {
+            settle(0)
+            onOpenChange(false)
+          }}
+        />
+      )}
+
+      <Animated.View
+        style={[
+          looks.face,
+          { transform: [{ translateX: Animated.multiply(pull, direction) }] },
+        ]}
+      >
+        {children}
+      </Animated.View>
+    </View>
+  )
+}
+
+interface StartMarkProps {
+  action: InboxAction
+  isReady: boolean
+  pull: Animated.Value
+}
+
+// Turns to the accent once letting go does something.
+function StartMark({ action, isReady, pull }: StartMarkProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  let ink = theme.secondaryForeground
+
+  if (isReady) {
+    ink = theme.primaryForeground
+  }
+
+  const opacity = pull.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 1],
+    extrapolate: 'clamp',
+  })
+
+  return (
+    <Animated.View
+      aria-hidden={true}
+      style={[looks.startSide, isReady && looks.mainButton, { opacity }]}
+    >
+      <View style={looks.button}>
+        <Icon color={ink} height={22} name={action.icon} width={22} />
+        <Text numberOfLines={1} style={[looks.buttonLabel, { color: ink }]}>
+          {action.label}
+        </Text>
+      </View>
+    </Animated.View>
+  )
+}
+
+interface EndButtonsProps {
+  actions: readonly InboxAction[]
+  isPulledAllTheWay: boolean
+  pull: Animated.Value
+  onAct: () => void
+}
+
+function EndButtons({
+  actions,
+  isPulledAllTheWay,
+  pull,
+  onAct,
+}: EndButtonsProps) {
+  const looks = useLooks(describeLooks)
+  const lastAction = actions.at(-1)
+  // The ground goes on in the color of the button beside it.
+  const hasMainGround = isPulledAllTheWay || actions.length == 1
+
+  const opacity = pull.interpolate({
+    inputRange: [-1, 0],
+    outputRange: [1, 0],
+    extrapolate: 'clamp',
+  })
+
+  return (
+    <Animated.View
+      style={[looks.endSide, hasMainGround && looks.mainButton, { opacity }]}
+    >
+      {actions.map(function showAction(action) {
+        const isLast = action == lastAction
+
+        return (
+          <EndButton
+            action={action}
+            isHidden={isPulledAllTheWay && isLast == false}
+            isMain={isLast}
+            key={action.label}
+            onAct={onAct}
+          />
+        )
+      })}
+    </Animated.View>
+  )
+}
+
+interface EndButtonProps {
+  action: InboxAction
+  isMain: boolean
+  isHidden: boolean
+  onAct: () => void
+}
+
+function EndButton({ action, isMain, isHidden, onAct }: EndButtonProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  let ink = theme.secondaryForeground
+
+  if (isMain) {
+    ink = theme.primaryForeground
+  }
+
+  function act() {
+    onAct()
+    action.onPress()
+  }
+
+  function pickLook({ pressed }: PressableStateCallbackType) {
+    return [
+      looks.button,
+      isMain && looks.mainButton,
+      isHidden && looks.hidden,
+      pressed && looks.pressed,
+    ]
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={action.label}
+      accessibilityRole="button"
+      style={pickLook}
+      onPress={act}
+    >
+      <Icon color={ink} height={22} name={action.icon} width={22} />
+      <Text numberOfLines={1} style={[looks.buttonLabel, { color: ink }]}>
+        {action.label}
+      </Text>
+    </Pressable>
+  )
+}
+
+function keepTouch() {
+  return false
+}
+
+interface Glide {
+  pull: Animated.Value
+  goal: number
+  isMotionReduced: boolean
+  onArrive: () => void
+}
+
+function glide({ pull, goal, isMotionReduced, onArrive }: Glide) {
+  const gliding = Animated.timing(pull, {
+    toValue: goal,
+    duration: pickMotionMilliseconds(isMotionReduced, SETTLE_MILLISECONDS),
+    easing: Easing.out(Easing.cubic),
+    useNativeDriver: canUseNativeDriver(),
+  })
+
+  gliding.start(function finish({ finished }) {
+    if (finished) {
+      onArrive()
+    }
+  })
+}
+
+const BUTTON_WIDTH = 76
+const DRAG_SLOP = 8
+const SETTLE_MILLISECONDS = 220
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    row: {
+      overflow: 'hidden',
+      touchAction: 'pan-y',
+    },
+    face: {
+      backgroundColor: theme.background,
+    },
+    startSide: {
+      ...StyleSheet.absoluteFill,
+      flexDirection: 'row',
+      backgroundColor: theme.secondary,
+    },
+    endSide: {
+      ...StyleSheet.absoluteFill,
+      flexDirection: 'row',
+      justifyContent: 'flex-end',
+      backgroundColor: theme.secondary,
+    },
+    mainButton: {
+      backgroundColor: theme.primary,
+    },
+    button: {
+      width: BUTTON_WIDTH,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 6,
+      paddingHorizontal: 4,
+    },
+    hidden: {
+      opacity: 0,
+    },
+    pressed: {
+      opacity: 0.7,
+    },
+    buttonLabel: {
+      fontSize: 12,
+      fontWeight: '500',
+      lineHeight: 16,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

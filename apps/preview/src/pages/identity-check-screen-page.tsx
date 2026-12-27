@@ -1,0 +1,33 @@
+import copy from '@/copy/identity-check-screen.json'
+import { ComponentPage } from '@/docs/component-page'
+import { IdentityCheckExample } from '@/docs/identity-check-example'
+import { ScreenPhone } from '@/docs/screen-phone'
+import { describeWords } from '@/docs/screen-words'
+
+import { IdentityCheckScreenPreview } from './identity-check-screen-preview'
+
+export function IdentityCheckScreenPage() {
+  return (
+    <ComponentPage
+      description={copy.description}
+      previewPath="/preview/identity-check-screen"
+      reference={{
+        apiRows: [
+          ...copy.api,
+          ...describeWords('IdentityCheckWords', copy.words),
+        ],
+        codeSample: copy.codeSample,
+        installCommand: copy.installCommand,
+        manualImport: copy.manualImport,
+      }}
+      showcase={
+        <ScreenPhone hint={copy.hint}>
+          <IdentityCheckExample cutsFirstPicture={true} />
+        </ScreenPhone>
+      }
+      title={copy.title}
+    >
+      <IdentityCheckScreenPreview />
+    </ComponentPage>
+  )
+}

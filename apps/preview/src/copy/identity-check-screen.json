@@ -1,0 +1,294 @@
+{
+  "title": "Identity check screen",
+  "description": "Checks who somebody is with a document and their face. Every picture lands on its own place, and when one comes back, only that one is taken again, with the exact reason beside it.",
+  "hint": "Try it: the first picture of the front misses a corner, so it comes back. The camera, the documents and the person are drawn.",
+  "reason": "You’re opening a savings account at Quillon. The law wants every bank to know its customers.",
+  "pictureUse": {
+    "purpose": "Only for this check, never for ads",
+    "seenBy": "Four people at Quillon in Lisbon",
+    "keptUntil": "Deleted 30 days after the answer"
+  },
+  "documents": {
+    "licence": {
+      "name": "Driving licence",
+      "line": "Front and back"
+    },
+    "identityCard": {
+      "name": "Identity card",
+      "line": "Front and back"
+    },
+    "passport": {
+      "name": "Passport",
+      "line": "The page with your photo"
+    }
+  },
+  "hints": {
+    "cut": "Move it a little to the left and down",
+    "good": "That’s it, hold still"
+  },
+  "answers": {
+    "waiting": "This usually takes under ten minutes. You can close this, we’ll send you a message.",
+    "accepted": "Your savings account is open, Mara.",
+    "rejected": "Everything else is fine and stays as it is.",
+    "cutCorner": "The top right corner is cut off",
+    "darkFace": "Your face is in the shade",
+    "expired": "Your licence ran out on 3 March 2027",
+    "refused": "The name on your licence isn’t the one you signed up with. Somebody from our team can look at it with you."
+  },
+  "blurred": "That came out blurred. Hold the phone still and take it again.",
+  "sendRefused": "Your sign in ran out. Sign in again, your pictures stay here.",
+  "drawn": {
+    "specimen": "SPECIMEN",
+    "invented": "Valmera is an invented country",
+    "licence": {
+      "title": "VALMERA DRIVING LICENCE",
+      "lines": [
+        { "label": "1. Name", "words": "VOSS" },
+        { "label": "2. First name", "words": "MARA" },
+        { "label": "3. Born", "words": "14.09.1994" },
+        { "label": "4. Valid until", "words": "02.05.2036" }
+      ],
+      "kinds": [
+        { "name": "B", "dates": "02.05.2016 to 02.05.2036" },
+        { "name": "AM", "dates": "02.05.2016 to 02.05.2036" },
+        { "name": "L", "dates": "11.07.2019 to 02.05.2036" }
+      ]
+    },
+    "passport": {
+      "title": "REPUBLIC OF VALMERA",
+      "lines": [
+        { "label": "Name", "words": "VOSS" },
+        { "label": "First name", "words": "MARA" },
+        { "label": "Born", "words": "14 SEP 1994" },
+        { "label": "Valid until", "words": "02 MAY 2036" }
+      ],
+      "codes": [
+        "P<XVAVOSS<<MARA<<<<<<<<<<<<<<<<<<<<<<",
+        "SPECIMEN00XVA9409140F3605020<<<<<<<00"
+      ]
+    }
+  },
+  "german": {
+    "back": "Zurück",
+    "close": "Schließen",
+    "title": "Wir prüfen, dass du es bist",
+    "purpose": "Wofür deine Bilder sind",
+    "seenBy": "Wer sie sieht",
+    "keptUntil": "Wie lange sie bleiben",
+    "privacy": "Datenschutzerklärung lesen",
+    "start": "Weiter",
+    "document": "Welchen Ausweis hast du dabei?",
+    "documentLine": "Es muss das Original sein, keine Kopie und kein Bildschirm",
+    "takeFront": "Die Vorderseite",
+    "takeFrontLine": "Alle vier Ecken gehören in den Rahmen",
+    "takeBack": "Jetzt die Rückseite",
+    "takeBackLine": "Umdrehen und wieder in den Rahmen legen",
+    "takePage": "Die Seite mit deinem Foto",
+    "takePageLine": "Die ganze Seite gehört in den Rahmen",
+    "takeFace": "Jetzt dein Gesicht",
+    "takeFaceLine": "Schau geradeaus, ohne Brille und ohne Mütze",
+    "takePicture": "Foto aufnehmen",
+    "checkDocument": "Kannst du jedes Wort lesen?",
+    "checkDocumentLine": "Nichts abgeschnitten, keine hellen Flecken",
+    "checkFace": "Ist dein Gesicht gut zu sehen?",
+    "checkFaceLine": "Im Licht und von nichts verdeckt",
+    "usePicture": "Dieses Bild verwenden",
+    "takeAgain": "Noch einmal aufnehmen",
+    "front": "Vorderseite",
+    "backSide": "Rückseite",
+    "page": "Seite mit Foto",
+    "face": "Dein Gesicht",
+    "ready": "Bereit zum Senden",
+    "readyLine": "Schau noch einmal hin. Tippe auf ein Bild, um es neu aufzunehmen.",
+    "sending": "Deine Bilder werden gesendet",
+    "sendingLine": "Lass die App noch einen Moment offen",
+    "waiting": "Deine Bilder werden geprüft",
+    "accepted": "Du bist es",
+    "done": "Weiter",
+    "takeAllAgain": "Noch einmal aufnehmen",
+    "otherDocument": "Ein anderer Ausweis ist nötig",
+    "chooseDocument": "Anderen Ausweis wählen",
+    "refused": "Wir konnten nicht prüfen, wer du bist",
+    "help": "Hilfe bekommen"
+  },
+  "playground": {
+    "none": "Not sent yet",
+    "waiting": "Being checked",
+    "accepted": "Accepted",
+    "oneAgain": "One picture again",
+    "twoAgain": "Two pictures again",
+    "otherDocument": "Another document",
+    "refused": "Nothing to take again"
+  },
+  "states": {
+    "camera": "The front",
+    "cameraLine": "The camera is yours, the frame is ours",
+    "check": "Just taken",
+    "checkLine": "One look before it counts",
+    "back": "The back",
+    "backLine": "The first picture lies on its place",
+    "sending": "Sending",
+    "sendingLine": "onSend hasn’t answered yet",
+    "offline": "No connection",
+    "offlineLine": "onSend threw, and no picture is lost",
+    "waiting": "Being checked",
+    "waitingLine": "review is waiting, with your own words",
+    "rejected": "Needed again",
+    "rejectedLine": "The exact reason, and only that picture",
+    "expired": "Another document",
+    "expiredLine": "The face doesn’t have to be taken again",
+    "accepted": "Accepted",
+    "acceptedLine": "review is accepted",
+    "blocked": "Camera is off",
+    "blockedLine": "cameraBlocked, with the way to Settings"
+  },
+  "installCommand": "npx base-native add identity-check-screen",
+  "manualImport": "import { IdentityCheckScreen } from 'base-native/identity-check-screen'",
+  "codeSample": "import {\n  IdentityCheckScreen,\n  type IdentityReview,\n  type IdentityShot,\n  type SentIdentity,\n} from 'base-native/identity-check-screen'\nimport { CameraView } from 'expo-camera'\nimport { useRef } from 'react'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\ninterface IdentityPageProps {\n  review: IdentityReview | undefined\n  sendToServer: (identity: SentIdentity) => Promise<void>\n}\n\nexport function IdentityPage({ review, sendToServer }: IdentityPageProps) {\n  const insets = useSafeAreaInsets()\n  const cameraView = useRef<CameraView>(null)\n\n  function showCamera(shot: IdentityShot) {\n    let facing: 'front' | 'back' = 'back'\n\n    if (shot == 'selfie') {\n      facing = 'front'\n    }\n\n    return (\n      <CameraView facing={facing} ref={cameraView} style={{ flex: 1 }} />\n    )\n  }\n\n  async function takePicture() {\n    const picture = await cameraView.current?.takePictureAsync()\n\n    if (picture == null) {\n      return { message: 'The camera is still starting' }\n    }\n\n    return { uri: picture.uri }\n  }\n\n  return (\n    <IdentityCheckScreen\n      camera={showCamera}\n      documents={[\n        { id: 'licence', kind: 'card', name: 'Driving licence' },\n        { id: 'passport', kind: 'page', name: 'Passport' },\n      ]}\n      insets={insets}\n      pictureUse={{\n        purpose: 'What you use them for',\n        seenBy: 'Who can open them',\n        keptUntil: 'When you delete them',\n      }}\n      reason=\"Why you have to ask\"\n      review={review}\n      onSend={sendToServer}\n      onTakePicture={takePicture}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "reason",
+      "kind": "string",
+      "notes": "Why your app has to ask, in one or two sentences. Required."
+    },
+    {
+      "name": "pictureUse",
+      "kind": "{ purpose; seenBy; keptUntil }",
+      "notes": "What the pictures are for, who sees them and how long they are kept. Said before the first picture. The screen adds nothing of its own, so it has to be true in your app. Required."
+    },
+    {
+      "name": "documents",
+      "kind": "IdentityDocument[]",
+      "notes": "What people can show: { id, name, line?, kind }. A card is taken from both sides, a page only once. With one document nobody has to choose. Required."
+    },
+    {
+      "name": "camera",
+      "kind": "(shot, document) => ReactNode",
+      "notes": "Your camera. It fills the picture behind the frame. The shot is front, back or selfie. Required."
+    },
+    {
+      "name": "onTakePicture",
+      "kind": "(shot, document) => Promise<{ uri, view? } | { message }>",
+      "notes": "Take the picture and give back where it is, or a message such as a blurred one. A view is drawn instead of the picture at uri. Required."
+    },
+    {
+      "name": "onSend",
+      "kind": "(identity: SentIdentity) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Gets { documentId, pictures }: a uri for front, back and selfie. After a no, only the ones taken again. Return nothing when it worked, or { message }. Required."
+    },
+    {
+      "name": "review",
+      "kind": "IdentityReview",
+      "notes": "The answer, whenever it comes: { status: 'waiting' | 'accepted' | 'rejected', line? }. A rejected one also has problems: { step, reason }[]. The step is front, back, selfie or document. Without problems nothing can be taken again. Set it to waiting when new pictures arrive."
+    },
+    {
+      "name": "defaultDocumentId",
+      "kind": "string",
+      "notes": "Which document was sent, for somebody who opens the app again."
+    },
+    {
+      "name": "hint",
+      "kind": "string",
+      "notes": "What your camera sees right now, such as Move a little closer. It takes the place of the usual line."
+    },
+    {
+      "name": "inFrame",
+      "kind": "boolean",
+      "notes": "Default false. Your camera sees all of it, and the frame gets a strong line."
+    },
+    {
+      "name": "cameraBlocked",
+      "kind": "boolean",
+      "notes": "Default false. The phone doesn't let the app use the camera."
+    },
+    {
+      "name": "onOpenSettings",
+      "kind": "() => void",
+      "notes": "Shows the button to the phone's settings when the camera is blocked."
+    },
+    {
+      "name": "onPrivacy",
+      "kind": "() => void",
+      "notes": "Shows the way to the privacy policy."
+    },
+    {
+      "name": "onDone",
+      "kind": "() => void",
+      "notes": "Shows the button that goes on after a yes."
+    },
+    {
+      "name": "onHelp",
+      "kind": "() => void",
+      "notes": "Shows a way to people after a no."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Leaves the screen, from its first page and from the answer. In between, back goes one step back and no picture is lost."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<IdentityCheckWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "IdentityCheckWords send",
+      "kind": "(pictureCount: number) => string",
+      "notes": "The button that sends, such as Send 3 pictures."
+    },
+    {
+      "name": "IdentityCheckWords rejected",
+      "kind": "(pictureCount: number) => string",
+      "notes": "The title after a no, such as One picture is needed again."
+    }
+  ],
+  "words": {
+    "title": "The first page. Default Check that it’s you.",
+    "purpose": "Stands over pictureUse.purpose. Default What your pictures are for.",
+    "seenBy": "Stands over pictureUse.seenBy. Default Who sees them.",
+    "keptUntil": "Stands over pictureUse.keptUntil. Default How long they’re kept.",
+    "privacy": "Default Read the privacy policy.",
+    "start": "Default Continue.",
+    "document": "Default What do you have with you?",
+    "documentLine": "Default It has to be the real one, not a copy or a screen.",
+    "takeFront": "Default The front. Its line: takeFrontLine.",
+    "takeBack": "Default Now the back. Its line: takeBackLine.",
+    "takePage": "Default The page with your photo. Its line: takePageLine.",
+    "takeFace": "Default Now your face. Its line: takeFaceLine.",
+    "takePicture": "The spoken name of the shutter. Default Take the picture.",
+    "checkDocument": "After a picture of a document. Default Can you read every word? Its line: checkDocumentLine.",
+    "checkFace": "After a picture of the face. Default Is your face clear? Its line: checkFaceLine.",
+    "usePicture": "Default Use this picture.",
+    "takeAgain": "Default Take it again.",
+    "cameraFailed": "When onTakePicture throws. Default The camera didn’t answer. Try again.",
+    "blocked": "Default The camera is off for this app. Its line: blockedLine.",
+    "openSettings": "Default Open Settings.",
+    "front": "The name of a picture in a list. Default Front.",
+    "backSide": "The name of a picture in a list. Default Back.",
+    "page": "The name of a picture in a list. Default Photo page.",
+    "face": "The name of a picture in a list. Default Your face.",
+    "ready": "Default Ready to send. Its line: readyLine.",
+    "sending": "Default Sending your pictures. Its line: sendingLine.",
+    "sendingFailed": "When onSend throws. Default That didn’t go through. Check your connection and try again, your pictures are still here.",
+    "waiting": "Default Your pictures are being checked.",
+    "accepted": "Default It’s you.",
+    "done": "Default Continue.",
+    "takeAllAgain": "When more than one picture is wrong. Default Take them again.",
+    "otherDocument": "When a problem is about the document. Default Another document is needed.",
+    "chooseDocument": "Default Choose another document.",
+    "refused": "A no without problems. Default We couldn’t check who you are.",
+    "help": "Default Get help.",
+    "back": "The spoken name of the arrow. Default Back.",
+    "close": "The spoken name of the cross. Default Close."
+  }
+}

@@ -1,0 +1,155 @@
+import type { Meta, StoryObj } from '@storybook/react-native'
+import { DirectionProvider } from 'base-native/direction'
+import { InboxScreen } from 'base-native/inbox-screen'
+import { StyleSheet, View } from 'react-native'
+import { expect, fn, waitFor } from 'storybook/test'
+
+import { exampleConversations, InboxExample } from '@/docs/inbox-example'
+
+const meta = {
+  title: 'Inbox screen',
+  component: InboxScreen,
+  args: {
+    conversations: exampleConversations,
+    onOpen: fn(),
+    onReadChange: fn(),
+    onPinnedChange: fn(),
+    onArchive: fn(),
+    onRetry: fn(),
+  },
+  decorators: [
+    function inARoom(ShowStory) {
+      return (
+        <View style={looks.room}>
+          <ShowStory />
+        </View>
+      )
+    },
+  ],
+} satisfies Meta<typeof InboxScreen>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+interface Pull {
+  row: HTMLElement
+  distance: number
+}
+
+async function pullRow({ userEvent }: PlayStep, { row, distance }: Pull) {
+  const place = row.getBoundingClientRect()
+  const middleX = place.left + place.width / 2
+  const middleY = place.top + place.height / 2
+
+  function readSpot(movedX: number) {
+    const across = middleX + movedX
+
+    return { clientX: across, pageX: across, clientY: middleY, pageY: middleY }
+  }
+
+  await userEvent.pointer([
+    { keys: '[MouseLeft>]', target: row, coords: readSpot(0) },
+    { target: row, coords: readSpot(Math.sign(distance) * 12) },
+    { target: row, coords: readSpot(distance) },
+    { keys: '[/MouseLeft]', target: row, coords: readSpot(distance) },
+  ])
+}
+
+async function openWhoWaitedLongest({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Daniel Roth has waited longest' }),
+  )
+  await expect(args.onOpen).toHaveBeenCalledExactlyOnceWith('daniel')
+}
+
+async function pullToRead(step: PlayStep) {
+  const row = step.canvas.getByRole('button', {
+    name: 'Omer Katz, 1 unread message, Ten bowls, all the same blue, 08:47',
+  })
+
+  await pullRow(step, { row, distance: 130 })
+  await expect(step.args.onReadChange).toHaveBeenCalledExactlyOnceWith(
+    'omer',
+    true,
+  )
+  await expect(step.args.onOpen).not.toHaveBeenCalled()
+}
+
+async function archiveAndUndo({ canvas, userEvent }: PlayStep) {
+  const moreForLena = { name: 'More for Lena Brandt' }
+
+  canvas.getByRole('button', moreForLena).focus()
+  await userEvent.keyboard('{Enter}')
+  await userEvent.click(await canvas.findByRole('button', { name: 'Archive' }))
+  await waitFor(function isArchived() {
+    return expect(canvas.queryByRole('button', moreForLena)).toBeNull()
+  })
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+  await expect(
+    await canvas.findByRole('button', moreForLena),
+  ).toBeInTheDocument()
+}
+
+async function searchNothing({ canvas, userEvent }: PlayStep) {
+  await userEvent.type(canvas.getByRole('searchbox'), 'parking')
+  await expect(canvas.getByText('Nothing about “parking”')).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Clear search' }))
+  await expect(
+    canvas.getByRole('button', { name: 'More for Noa Levi' }),
+  ).toBeInTheDocument()
+}
+
+async function tryAgain({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Try again' }))
+  await expect(args.onRetry).toHaveBeenCalledOnce()
+}
+
+export const WhoWaited: Story = {
+  play: openWhoWaitedLongest,
+}
+
+export const PullingToRead: Story = {
+  play: pullToRead,
+}
+
+export const Archiving: Story = {
+  render: function showExample() {
+    return <InboxExample />
+  },
+  play: archiveAndUndo,
+}
+
+export const NothingFound: Story = {
+  play: searchNothing,
+}
+
+export const Failed: Story = {
+  args: { status: 'failed', conversations: [] },
+  play: tryAgain,
+}
+
+export const Empty: Story = {
+  args: { conversations: [] },
+}
+
+export const RightToLeft: Story = {
+  render: function showRightToLeft(args) {
+    return (
+      <DirectionProvider direction="rtl">
+        <InboxScreen {...args} />
+      </DirectionProvider>
+    )
+  },
+}
+
+const looks = StyleSheet.create({
+  room: {
+    width: 360,
+    height: 720,
+  },
+})

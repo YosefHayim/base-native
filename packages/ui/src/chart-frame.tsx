@@ -39,6 +39,7 @@ import {
   mixScales,
   type PlotSize,
   readPeak,
+  writeTick,
 } from './chart-scale'
 import { ChartShape } from './chart-shape'
 import { CrossFade } from './cross-fade'
@@ -51,6 +52,8 @@ interface ChartFrameProps {
   type: ChartType
   axis: ChartAxis
   formatValue: FormatValue
+  // How the axis writes its numbers.
+  formatTick?: FormatValue | undefined
   gap: ViewStyle['gap']
   // Some charts stay this small in a wider box.
   widest: number | undefined
@@ -71,6 +74,7 @@ export function ChartFrame({
   type,
   axis,
   formatValue,
+  formatTick = writeTick,
   gap,
   widest,
 }: ChartFrameProps) {
@@ -219,7 +223,7 @@ export function ChartFrame({
       {axis == 'vertical' && (
         <>
           <View style={looks.plotRow}>
-            <TickColumn scale={scale} size={size} />
+            <TickColumn scale={scale} size={size} writeAmount={formatTick} />
 
             <View style={looks.plot}>
               <LevelLines scale={scale} size={size} />

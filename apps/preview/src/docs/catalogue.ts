@@ -237,6 +237,16 @@ export type CatalogueHref =
   | '/components/feedback-screen'
   | '/components/help-screen'
   | '/components/legal-screen'
+  | '/components/identity-check-screen'
+  | '/components/dashboard-screen'
+  | '/components/search-screen'
+  | '/components/inbox-screen'
+  | '/components/conversation-screen'
+  | '/components/incoming-call-screen'
+  | '/components/call-screen'
+  | '/components/cart-screen'
+  | '/components/checkout-screen'
+  | '/components/order-tracking-screen'
   | '/components/success-screen'
   | '/components/problem-screen'
 
@@ -536,6 +546,16 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Article', '/components/article-screen'),
   createLiveCard('Help', '/components/help-screen'),
   createLiveCard('Terms and privacy', '/components/legal-screen'),
+  createLiveCard('Identity check', '/components/identity-check-screen'),
+  createLiveCard('Dashboard', '/components/dashboard-screen'),
+  createLiveCard('Search', '/components/search-screen'),
+  createLiveCard('Inbox', '/components/inbox-screen'),
+  createLiveCard('Conversation', '/components/conversation-screen'),
+  createLiveCard('Incoming call', '/components/incoming-call-screen'),
+  createLiveCard('Call', '/components/call-screen'),
+  createLiveCard('Cart', '/components/cart-screen'),
+  createLiveCard('Checkout', '/components/checkout-screen'),
+  createLiveCard('Order tracking', '/components/order-tracking-screen'),
   createLiveCard('When it worked', '/components/success-screen'),
   createLiveCard('When things go wrong', '/components/problem-screen'),
 ]

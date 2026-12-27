@@ -12,6 +12,10 @@ import { type ColorStop, Glass, GroundShadow, Metal } from './device-light'
 interface PhoneDeviceProps {
   // Seen from the front, without a visible side.
   isStraight: boolean
+  // The app draws under the status bar and the home line too.
+  isFull?: boolean
+  // The time, the signs and the home line are white, for a dark picture.
+  hasLightSigns?: boolean
   children: ReactNode
 }
 
@@ -22,7 +26,9 @@ interface PhoneKey {
   height: number
 }
 
-interface PhoneBodyProps extends PhoneDeviceProps {
+interface PhoneBodyProps {
+  isStraight: boolean
+  children: ReactNode
   // Which way it is turned: 1 shows its left side, -1 its right side.
   turnDirection: 1 | -1
   radius: number
@@ -49,7 +55,12 @@ const FAR_AWAY = 1900
 const EDGE_LAYERS = [9, 8, 7, 6, 5, 4, 3, 2, 1]
 const EDGE_STEP = 0.9
 
-export function IphoneDevice({ isStraight, children }: PhoneDeviceProps) {
+export function IphoneDevice({
+  isStraight,
+  isFull = false,
+  hasLightSigns = false,
+  children,
+}: PhoneDeviceProps) {
   return (
     <PhoneBody
       isStraight={isStraight}
@@ -59,21 +70,40 @@ export function IphoneDevice({ isStraight, children }: PhoneDeviceProps) {
       screenInset={10}
       turnDirection={1}
     >
-      <View style={[looks.status, looks.iphoneStatus]}>
-        <Text style={looks.iphoneTime}>{copy.deviceTime}</Text>
-        <IphoneSigns />
+      <View
+        style={[
+          looks.status,
+          looks.iphoneStatus,
+          isFull && looks.statusOverApp,
+        ]}
+      >
+        <Text style={[looks.iphoneTime, hasLightSigns && looks.lightTime]}>
+          {copy.deviceTime}
+        </Text>
+        <IphoneSigns color={pickSignColor(hasLightSigns)} />
       </View>
       <View style={looks.island}>
         <Camera side={11} />
       </View>
 
       {children}
-      <View style={looks.homeLine} />
+      <View
+        style={[
+          looks.homeLine,
+          isFull && looks.homeLineOverApp,
+          hasLightSigns && looks.lightHomeLine,
+        ]}
+      />
     </PhoneBody>
   )
 }
 
-export function AndroidDevice({ isStraight, children }: PhoneDeviceProps) {
+export function AndroidDevice({
+  isStraight,
+  isFull = false,
+  hasLightSigns = false,
+  children,
+}: PhoneDeviceProps) {
   return (
     <PhoneBody
       isStraight={isStraight}
@@ -83,18 +113,41 @@ export function AndroidDevice({ isStraight, children }: PhoneDeviceProps) {
       screenInset={8}
       turnDirection={-1}
     >
-      <View style={[looks.status, looks.androidStatus]}>
-        <Text style={looks.androidTime}>{copy.deviceTime}</Text>
-        <AndroidSigns />
+      <View
+        style={[
+          looks.status,
+          looks.androidStatus,
+          isFull && looks.statusOverApp,
+        ]}
+      >
+        <Text style={[looks.androidTime, hasLightSigns && looks.lightTime]}>
+          {copy.deviceTime}
+        </Text>
+        <AndroidSigns color={pickSignColor(hasLightSigns)} />
       </View>
       <View style={looks.lens}>
         <Camera side={12} />
       </View>
 
       {children}
-      <View style={[looks.homeLine, looks.androidHomeLine]} />
+      <View
+        style={[
+          looks.homeLine,
+          looks.androidHomeLine,
+          isFull && looks.homeLineOverApp,
+          hasLightSigns && looks.lightHomeLine,
+        ]}
+      />
     </PhoneBody>
   )
+}
+
+function pickSignColor(hasLightSigns: boolean) {
+  if (hasLightSigns) {
+    return theme.destructiveForeground
+  }
+
+  return theme.foreground
 }
 
 function PhoneBody({
@@ -134,6 +187,15 @@ function PhoneBody({
     padding: screenInset,
     borderRadius: radius,
     boxShadow: writeRim(metal),
+  }
+
+  // One pixel over the screen and one over the frame.
+  const screenEdgeLook = {
+    top: screenInset - 1,
+    bottom: screenInset - 1,
+    left: screenInset - 1,
+    right: screenInset - 1,
+    borderRadius: radius - screenInset + 1,
   }
 
   function startUsing() {
@@ -185,6 +247,7 @@ function PhoneBody({
             {children}
             <Glass height={screenHeight} width={screenWidth} />
           </View>
+          <View style={[looks.screenEdge, screenEdgeLook]} />
         </View>
       </Animated.View>
     </View>
@@ -243,11 +306,15 @@ function Camera({ side }: { side: number }) {
   )
 }
 
+interface PhoneSignsProps {
+  color: string
+}
+
 // Signal, Wi-Fi and battery as iOS draws them.
-function IphoneSigns() {
+function IphoneSigns({ color }: PhoneSignsProps) {
   return (
     <Svg aria-hidden height={10} viewBox="0 0 66 12" width={56}>
-      <G fill={theme.foreground}>
+      <G fill={color}>
         <Rect height="4" rx="1" width="3" x="0" y="8" />
         <Rect height="6" rx="1" width="3" x="4.6" y="6" />
         <Rect height="8.5" rx="1" width="3" x="9.2" y="3.5" />
@@ -263,7 +330,7 @@ function IphoneSigns() {
         height="10.5"
         opacity="0.45"
         rx="3.2"
-        stroke={theme.foreground}
+        stroke={color}
         width="20"
         x="41.5"
         y="0.75"
@@ -273,10 +340,10 @@ function IphoneSigns() {
 }
 
 // Wi-Fi, signal and battery as Android draws them.
-function AndroidSigns() {
+function AndroidSigns({ color }: PhoneSignsProps) {
   return (
     <Svg aria-hidden height={13} viewBox="0 0 50 13" width={50}>
-      <G fill={theme.foreground}>
+      <G fill={color}>
         <Path d="M8 12 0 3.200a12.500 12.500 0 0 1 16 0Z" />
         <Path d="M33 1v11H21Z" />
         <Path d="M41 2.500h1.500V1h3v1.500H47a1 1 0 0 1 1 1V11a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V3.500a1 1 0 0 1 1-1Z" />
@@ -358,6 +425,15 @@ const looks = StyleSheet.create({
     borderCurve: 'continuous',
     backgroundColor: theme.background,
   },
+  // Browsers cut the straight and the round part of a screen between two pixels
+  // differently, which left a step in its edge. This line covers it.
+  screenEdge: {
+    position: 'absolute',
+    borderWidth: 2,
+    borderColor: FRAME_BLACK,
+    borderCurve: 'continuous',
+    pointerEvents: 'none',
+  },
   status: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -373,6 +449,27 @@ const looks = StyleSheet.create({
     height: 40,
     paddingStart: 24,
   },
+  statusOverApp: {
+    position: 'absolute',
+    top: 0,
+    start: 0,
+    end: 0,
+    zIndex: 1,
+    pointerEvents: 'none',
+  },
+  homeLineOverApp: {
+    position: 'absolute',
+    bottom: 7,
+    zIndex: 1,
+    margin: 0,
+    pointerEvents: 'none',
+  },
+  lightTime: {
+    color: theme.destructiveForeground,
+  },
+  lightHomeLine: {
+    backgroundColor: theme.destructiveForeground,
+  },
   iphoneTime: {
     color: theme.foreground,
     fontSize: 14.5,
@@ -387,6 +484,7 @@ const looks = StyleSheet.create({
   island: {
     position: 'absolute',
     top: 11,
+    zIndex: 1,
     width: 76,
     height: 24,
     alignItems: 'flex-end',
@@ -399,6 +497,7 @@ const looks = StyleSheet.create({
   lens: {
     position: 'absolute',
     top: 12,
+    zIndex: 1,
     width: 18,
     height: 18,
     alignItems: 'center',

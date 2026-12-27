@@ -1,0 +1,345 @@
+import { useState } from 'react'
+import {
+  Pressable,
+  type PressableStateCallbackType,
+  type StyleProp,
+  StyleSheet,
+  type ViewStyle,
+} from 'react-native'
+
+import { Announcement } from './announcement'
+import { Button, type ButtonStatus } from './button'
+import {
+  type Coupon,
+  type CouponAnswer,
+  readProblem,
+  tidyCode,
+} from './coupon-field-rules'
+import { CouponTicket } from './coupon-field-ticket'
+import { CrossFade } from './cross-fade'
+import { Entrance, type EntrancePreset } from './entrance'
+import { Icon } from './icon'
+import { writeMoney } from './money-text'
+import { ScreenField } from './screen-field'
+import { Text } from './text'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
+
+export type { Coupon, CouponAnswer } from './coupon-field-rules'
+
+export interface CouponFieldLabels {
+  add: string
+  apply: string
+  checking: string
+  remove: string
+  removed: string
+  wrong: string
+  expired: string
+  // The check itself did not work, such as without a connection.
+  failed: string
+  savings: (amount: string) => string
+}
+
+interface CouponFieldProps {
+  // The three letters of the currency that is saved.
+  currency: string
+  // Asks your server about a code. Its answer says what the code saves.
+  onCheck: (code: string) => Promise<CouponAnswer> | CouponAnswer
+  value?: Coupon | null
+  defaultValue?: Coupon | null
+  onValueChange?: (coupon: Coupon | null) => void
+  // Closed it is one quiet line, so nobody leaves to look for a code.
+  defaultOpen?: boolean
+  // What your app found out later, such as at the last step.
+  error?: string
+  label?: string
+  locale?: string
+  labels?: Partial<CouponFieldLabels>
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface AddLineProps {
+  label: string
+  onPress: () => void
+}
+
+type CouponView = 'closed' | 'field' | 'ticket'
+
+export function CouponField({
+  currency,
+  onCheck,
+  value,
+  defaultValue = null,
+  onValueChange,
+  defaultOpen = false,
+  error,
+  label = 'Coupon code',
+  locale,
+  labels: ownLabels,
+  style,
+  entrance = 'rise',
+}: CouponFieldProps) {
+  const looks = useLooks(describeLooks)
+  const labels = { ...ENGLISH_LABELS, ...ownLabels }
+
+  const [storedCoupon, setStoredCoupon] = useState(defaultValue)
+  const [isOpen, setIsOpen] = useState(defaultOpen)
+  // Only for somebody who just asked for the field. Otherwise the keyboard
+  // would cover the page by itself.
+  const [wantsKeyboard, setWantsKeyboard] = useState(false)
+  const [typedCode, setTypedCode] = useState('')
+  const [problem, setProblem] = useState<string | null>(null)
+  const [isChecking, setIsChecking] = useState(false)
+  const [spokenWords, setSpokenWords] = useState('')
+
+  const coupon = pickCoupon(value, storedCoupon)
+  const view = pickView(coupon, isOpen)
+
+  function writeSavings(cents: number) {
+    return labels.savings(writeMoney({ cents, currency, locale }))
+  }
+
+  function changeCoupon(nextCoupon: Coupon | null) {
+    setStoredCoupon(nextCoupon)
+    onValueChange?.(nextCoupon)
+  }
+
+  function openField() {
+    setIsOpen(true)
+    setWantsKeyboard(true)
+  }
+
+  function handleType(nextCode: string) {
+    if (isChecking) {
+      return
+    }
+
+    setTypedCode(nextCode)
+    setProblem(null)
+  }
+
+  async function checkCode() {
+    const code = tidyCode(typedCode)
+
+    if (code == '' || isChecking) {
+      return
+    }
+
+    setTypedCode(code)
+    setProblem(null)
+    setIsChecking(true)
+
+    try {
+      const answer = await onCheck(code)
+
+      showAnswer(code, answer)
+    } catch {
+      setProblem(labels.failed)
+    }
+
+    setIsChecking(false)
+  }
+
+  function showAnswer(code: string, answer: CouponAnswer) {
+    if (answer.status != 'applied') {
+      setProblem(
+        readProblem(answer, {
+          wrongLabel: labels.wrong,
+          expiredLabel: labels.expired,
+        }),
+      )
+      return
+    }
+
+    const { savings, description } = answer
+
+    if (description == null) {
+      changeCoupon({ code, savings })
+    } else {
+      changeCoupon({ code, savings, description })
+    }
+
+    setSpokenWords(`${code}, ${writeSavings(savings)}`)
+  }
+
+  // The code goes back into the field, so a slip costs one press and no typing.
+  function removeCoupon() {
+    if (coupon == null) {
+      return
+    }
+
+    setTypedCode(coupon.code)
+    setProblem(null)
+    setIsOpen(true)
+    setWantsKeyboard(false)
+    setSpokenWords(`${coupon.code} ${labels.removed}`)
+    changeCoupon(null)
+  }
+
+  function showView() {
+    switch (view) {
+      case 'closed':
+        return <AddLine label={labels.add} onPress={openField} />
+
+      case 'field':
+        return (
+          <ScreenField
+            autoCapitalize="characters"
+            autoComplete="off"
+            autoCorrect={false}
+            autoFocus={wantsKeyboard}
+            end={
+              <Button
+                disabled={tidyCode(typedCode) == ''}
+                entrance="none"
+                label={labels.apply}
+                loadingLabel={labels.checking}
+                status={pickButtonStatus(isChecking)}
+                style={looks.apply}
+                onPress={checkCode}
+              />
+            }
+            label={label}
+            problem={problem ?? error}
+            returnKeyType="done"
+            spellCheck={false}
+            submitBehavior="submit"
+            value={typedCode}
+            onChangeText={handleType}
+            onSubmitEditing={checkCode}
+          />
+        )
+
+      case 'ticket':
+        return showTicket()
+    }
+  }
+
+  function showTicket() {
+    if (coupon == null) {
+      return null
+    }
+
+    return (
+      <CouponTicket
+        code={coupon.code}
+        description={coupon.description}
+        removeLabel={`${labels.remove} ${coupon.code}`}
+        savings={writeSavings(coupon.savings)}
+        onRemove={removeCoupon}
+      />
+    )
+  }
+
+  return (
+    <Entrance preset={entrance} style={[looks.whole, style]}>
+      <CrossFade name={view}>{showView()}</CrossFade>
+      <Announcement words={spokenWords} />
+    </Entrance>
+  )
+}
+
+const ENGLISH_LABELS: CouponFieldLabels = {
+  add: 'Add a coupon',
+  apply: 'Apply',
+  checking: 'Checking the code',
+  remove: 'Remove',
+  removed: 'removed',
+  wrong: 'We don’t know this code. Check the letters and try again.',
+  expired: 'This code has ended.',
+  failed: 'The code could not be checked. Try again.',
+  savings: describeSavingsInEnglish,
+}
+
+function describeSavingsInEnglish(amount: string): string {
+  return `You save ${amount}`
+}
+
+function pickCoupon(
+  value: Coupon | null | undefined,
+  storedCoupon: Coupon | null,
+): Coupon | null {
+  if (value === undefined) {
+    return storedCoupon
+  }
+
+  return value
+}
+
+function pickView(coupon: Coupon | null, isOpen: boolean): CouponView {
+  if (coupon != null) {
+    return 'ticket'
+  }
+
+  if (isOpen) {
+    return 'field'
+  }
+
+  return 'closed'
+}
+
+function pickButtonStatus(isChecking: boolean): ButtonStatus {
+  if (isChecking) {
+    return 'loading'
+  }
+
+  return 'idle'
+}
+
+function AddLine({ label, onPress }: AddLineProps) {
+  const looks = useLooks(describeLooks)
+
+  function pickLineLook({ pressed }: PressableStateCallbackType) {
+    return [looks.add, pressed && looks.pressed]
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      style={pickLineLook}
+      onPress={onPress}
+    >
+      <Icon color="mutedForeground" height={18} name="tag" width={18} />
+      <Text style={looks.addWords}>{label}</Text>
+      <Icon color="mutedForeground" height={16} name="plus" width={16} />
+    </Pressable>
+  )
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    whole: {
+      alignSelf: 'stretch',
+    },
+    apply: {
+      marginEnd: 8,
+    },
+    add: {
+      minHeight: 48,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      paddingHorizontal: 14,
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusLarge,
+      borderCurve: 'continuous',
+      backgroundColor: theme.background,
+    },
+    pressed: {
+      backgroundColor: theme.accent,
+    },
+    addWords: {
+      flex: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+      fontWeight: '500',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

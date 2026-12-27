@@ -1,0 +1,522 @@
+import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+
+import {
+  type CheckoutPayment,
+  FIRST_PAYMENT,
+  type PaymentAnswer,
+} from './checkout-payment'
+import { CheckoutPay } from './checkout-screen-pay'
+import {
+  type CheckoutWords,
+  englishCheckoutWords,
+} from './checkout-screen-words'
+import { Icon, type IconName } from './icon'
+import { creditCardScene } from './illustration-credit-card'
+import { writeMoney } from './money-text'
+import {
+  LoadFailed,
+  type OrderScreenStatus,
+  ProblemLine,
+} from './order-screen-parts'
+import { OrderSummary } from './order-summary'
+import { type OrderAmounts, readOrderTotal } from './order-summary-sums'
+import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenRow } from './screen-row'
+import { Skeleton } from './skeleton'
+import { type SuccessFact, SuccessScreen } from './success-screen'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { type PaymentRequest, useCheckoutPayment } from './use-checkout-payment'
+import type { ScreenAnswer } from './use-screen-send'
+
+export type { CheckoutPayment, PaymentAnswer } from './checkout-payment'
+export type { CheckoutWords } from './checkout-screen-words'
+export type { OrderAmounts } from './order-summary-sums'
+export type { PaymentRequest } from './use-checkout-payment'
+
+// What was chosen for one row, in the words of your app.
+export interface CheckoutChoice {
+  title: string
+  line?: string
+  // Instead of the usual sign, such as the logo of a card.
+  sign?: ReactNode
+}
+
+interface CheckoutScreenProps {
+  // The same for every try to pay this order.
+  orderId: string
+  // The number people see. The order id when there is none.
+  orderNumber?: string
+  // Cents. The total is always their sum.
+  amounts: OrderAmounts
+  currency: string
+  locale?: string
+  status?: OrderScreenStatus
+  // Null when nothing is chosen yet.
+  address: CheckoutChoice | null
+  delivery: CheckoutChoice | null
+  payment: CheckoutChoice | null
+  // They open your own screens.
+  onAddress: () => void
+  onDelivery: () => void
+  onPayment: () => void
+  onPay: (request: PaymentRequest) => Promise<PaymentAnswer>
+  // Asked after the connection broke while paying.
+  onCheckPayment: (paymentId: string) => Promise<PaymentAnswer>
+  // Keep it on the phone, and give it back when the app opens again.
+  onPaymentChange?: ((state: CheckoutPayment) => void) | undefined
+  defaultPaymentState?: CheckoutPayment
+  onDone: () => void
+  onTrack?: (() => void) | undefined
+  // A phone has no clipboard without a package, so the app copies.
+  onCopy?: ((orderNumber: string) => void) | undefined
+  onRetry?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
+  onBack?: (() => void) | undefined
+  note?: string | undefined
+  words?: Partial<CheckoutWords> | undefined
+  insets?: ScreenInsets | undefined
+  style?: StyleProp<ViewStyle>
+}
+
+type MissingChoice = 'address' | 'delivery' | 'payment'
+
+export function CheckoutScreen({
+  orderId,
+  orderNumber = orderId,
+  amounts,
+  currency,
+  locale,
+  status = 'ready',
+  address,
+  delivery,
+  payment: chosenPayment,
+  onAddress,
+  onDelivery,
+  onPayment,
+  onPay,
+  onCheckPayment,
+  onPaymentChange,
+  defaultPaymentState = FIRST_PAYMENT,
+  onDone,
+  onTrack,
+  onCopy,
+  onRetry,
+  onBack,
+  note,
+  words: ownWords,
+  insets,
+  style,
+}: CheckoutScreenProps) {
+  const words = { ...englishCheckoutWords, ...ownWords }
+  const looks = useLooks(describeLooks)
+  const isOffline = status == 'offline'
+  const { payment, pay, check } = useCheckoutPayment({
+    orderId,
+    defaultPayment: defaultPaymentState,
+    offline: isOffline,
+    onPay,
+    onCheckPayment,
+    onPaymentChange,
+  })
+  const total = readOrderTotal(amounts)
+  const { totalBefore, isSeen } = useTotalChange(total)
+  // An app may empty the cart as soon as it is paid.
+  const [paidTotal, setPaidTotal] = useState(total)
+  const [missing, setMissing] = useState<MissingChoice | null>(null)
+  const [pressCount, setPressCount] = useState(0)
+  const [offlineProblem, setOfflineProblem] = useState<string | null>(null)
+
+  const isPaymentOpen =
+    payment.status == 'paying' ||
+    payment.status == 'checking' ||
+    payment.status == 'unsure'
+  const missingNow = keepMissing(missing, {
+    address,
+    delivery,
+    payment: chosenPayment,
+  })
+
+  function writeAmount(cents: number) {
+    return writeMoney({ cents, currency, locale })
+  }
+
+  function payNow() {
+    // The amount jumped under the finger. Nobody agreed to the new one yet.
+    if (isSeen() == false) {
+      return
+    }
+
+    const firstMissing = findMissing({
+      address,
+      delivery,
+      payment: chosenPayment,
+    })
+
+    setMissing(firstMissing)
+
+    if (firstMissing != null) {
+      setPressCount(pressCount + 1)
+      return
+    }
+
+    if (isOffline) {
+      setOfflineProblem(words.offlinePay)
+      return
+    }
+
+    setOfflineProblem(null)
+    setPaidTotal(total)
+    pay(total)
+  }
+
+  const frame = { backLabel: words.back, insets, style }
+
+  if (payment.status == 'paid') {
+    const facts: SuccessFact[] = [
+      { label: words.orderNumber, value: orderNumber, copyable: true },
+      { label: words.total, value: writeAmount(paidTotal) },
+    ]
+
+    if (delivery != null) {
+      facts.push({ label: words.arrives, value: delivery.title })
+    }
+
+    const successWords = {
+      done: words.done,
+      more: words.done,
+      copied: words.copied,
+      copy: function writeCopy() {
+        return words.copyOrderNumber
+      },
+    }
+
+    if (onTrack != null) {
+      return (
+        <SuccessScreen
+          facts={facts}
+          insets={insets}
+          line={words.paidLine}
+          style={style}
+          title={words.paid}
+          // The parcel is what people want to see next, so it leads.
+          words={{ ...successWords, done: words.track }}
+          onCopy={onCopy}
+          onDone={onTrack}
+          onMore={onDone}
+        />
+      )
+    }
+
+    return (
+      <SuccessScreen
+        facts={facts}
+        insets={insets}
+        line={words.paidLine}
+        style={style}
+        title={words.paid}
+        words={successWords}
+        onCopy={onCopy}
+        onDone={onDone}
+      />
+    )
+  }
+
+  if (status == 'loading') {
+    return (
+      <ScreenFrame {...frame} title={words.title} onBack={onBack}>
+        <LoadingCheckout label={words.loading} />
+      </ScreenFrame>
+    )
+  }
+
+  if (status == 'failed') {
+    return (
+      <LoadFailed
+        {...frame}
+        scene={creditCardScene}
+        words={words}
+        onBack={onBack}
+        onRetry={onRetry}
+      />
+    )
+  }
+
+  let backAction = onBack
+  let amountBefore: string | null = null
+  let offlineLine: string | undefined
+  let shownProblem: string | null = null
+
+  // Nobody leaves while the money is on its way.
+  if (payment.status == 'paying') {
+    backAction = undefined
+  }
+
+  if (totalBefore != null) {
+    amountBefore = writeAmount(totalBefore)
+  }
+
+  if (isOffline) {
+    offlineLine = words.offline
+    shownProblem = offlineProblem
+  }
+
+  return (
+    <ScreenFrame
+      {...frame}
+      footer={
+        <CheckoutPay
+          amount={writeAmount(total)}
+          amountBefore={amountBefore}
+          note={note}
+          payment={payment}
+          problem={shownProblem}
+          words={words}
+          onCheckAgain={check}
+          onOtherPayment={onPayment}
+          onPay={payNow}
+        />
+      }
+      line={offlineLine}
+      pageId={`press ${pressCount}`}
+      title={words.title}
+      onBack={backAction}
+    >
+      <View style={looks.rows}>
+        <ChoiceRow
+          choice={address}
+          emptyTitle={words.addAddress}
+          isLocked={isPaymentOpen}
+          isMissing={missingNow == 'address'}
+          missingWords={words.addressMissing}
+          sign="place"
+          onPress={onAddress}
+        />
+        <ChoiceRow
+          choice={delivery}
+          emptyTitle={words.addDelivery}
+          isLocked={isPaymentOpen}
+          isMissing={missingNow == 'delivery'}
+          missingWords={words.deliveryMissing}
+          sign="calendar"
+          onPress={onDelivery}
+        />
+        <ChoiceRow
+          choice={chosenPayment}
+          emptyTitle={words.addPayment}
+          isLocked={isPaymentOpen}
+          isMissing={missingNow == 'payment'}
+          missingWords={words.paymentMissing}
+          sign="card"
+          onPress={onPayment}
+        />
+      </View>
+
+      <OrderSummary
+        {...amounts}
+        {...(locale != null && { locale })}
+        currency={currency}
+        defaultOpen={true}
+        entrance="none"
+        folding="always"
+        labels={{
+          subtotal: words.subtotal,
+          delivery: words.delivery,
+          tax: words.tax,
+          taxIncluded: words.taxIncluded,
+          total: words.total,
+          free: words.free,
+          notKnownYet: words.deliveryUnknown,
+          countPieces: function writePieces(pieces) {
+            if (pieces == 1) {
+              return words.onePiece
+            }
+
+            return words.pieces.replace('{count}', String(pieces))
+          },
+        }}
+        title={words.order}
+        variant="ghost"
+      />
+    </ScreenFrame>
+  )
+}
+
+// Somebody who already moves the finger needs this long to see a new amount.
+const SEEING_MILLISECONDS = 700
+
+function useTotalChange(total: number) {
+  const [totals, setTotals] = useState<{ now: number; before: number | null }>({
+    now: total,
+    before: null,
+  })
+  const changedAt = useRef(0)
+
+  if (totals.now != total) {
+    setTotals({ now: total, before: totals.now })
+  }
+
+  useEffect(
+    function rememberWhenItChanged() {
+      if (totals.before != null) {
+        changedAt.current = Date.now()
+      }
+    },
+    [totals],
+  )
+
+  function isSeen() {
+    return Date.now() - changedAt.current >= SEEING_MILLISECONDS
+  }
+
+  return { totalBefore: totals.before, isSeen }
+}
+
+type Choices = Record<MissingChoice, CheckoutChoice | null>
+
+function findMissing(choices: Choices): MissingChoice | null {
+  if (choices.address == null) {
+    return 'address'
+  }
+
+  if (choices.delivery == null) {
+    return 'delivery'
+  }
+
+  if (choices.payment == null) {
+    return 'payment'
+  }
+
+  return null
+}
+
+// The words about a missing choice go as soon as it is made.
+function keepMissing(missing: MissingChoice | null, choices: Choices) {
+  if (missing == null || choices[missing] != null) {
+    return null
+  }
+
+  return missing
+}
+
+interface ChoiceRowProps {
+  choice: CheckoutChoice | null
+  emptyTitle: string
+  sign: IconName
+  isMissing: boolean
+  missingWords: string
+  isLocked: boolean
+  onPress: () => void
+}
+
+function ChoiceRow({
+  choice,
+  emptyTitle,
+  sign,
+  isMissing,
+  missingWords,
+  isLocked,
+  onPress,
+}: ChoiceRowProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const usualSign = (
+    <Icon color={theme.foreground} height={22} name={sign} width={22} />
+  )
+
+  return (
+    <View>
+      <ScreenRow
+        disabled={isLocked}
+        line={choice?.line}
+        sign={choice?.sign ?? usualSign}
+        style={looks.row}
+        title={choice?.title ?? emptyTitle}
+        onPress={onPress}
+      />
+      {isMissing && (
+        <View style={looks.problem}>
+          <ProblemLine message={missingWords} />
+        </View>
+      )}
+    </View>
+  )
+}
+
+const WAITING_ROWS = ['address', 'delivery', 'payment', 'order']
+
+interface LoadingCheckoutProps {
+  label: string
+}
+
+function LoadingCheckout({ label }: LoadingCheckoutProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View
+      accessibilityLabel={label}
+      accessible
+      role="status"
+      style={looks.waiting}
+    >
+      {WAITING_ROWS.map(function showWaitingRow(row) {
+        return (
+          <View key={row} style={looks.waitingRow}>
+            <Skeleton entrance="none" style={looks.waitingSign} />
+            <View style={looks.waitingWords}>
+              <Skeleton entrance="none" style={looks.waitingTitle} />
+              <Skeleton entrance="none" style={looks.waitingLine} />
+            </View>
+          </View>
+        )
+      })}
+    </View>
+  )
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    rows: {
+      marginTop: -8,
+      borderBottomWidth: 1,
+      borderColor: theme.border,
+      overflow: 'hidden',
+    },
+    row: {
+      minHeight: 68,
+    },
+    // Starts where the words of the row start.
+    problem: {
+      paddingBottom: 12,
+      paddingStart: 38,
+    },
+    waiting: {
+      gap: 28,
+    },
+    waitingRow: {
+      flexDirection: 'row',
+      gap: 14,
+    },
+    waitingSign: {
+      width: 24,
+      height: 24,
+      borderRadius: 12,
+    },
+    waitingWords: {
+      flex: 1,
+      gap: 8,
+    },
+    waitingTitle: {
+      width: 168,
+      height: 14,
+    },
+    waitingLine: {
+      width: 116,
+      height: 12,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

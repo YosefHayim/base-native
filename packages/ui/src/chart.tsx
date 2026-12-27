@@ -75,11 +75,15 @@ interface ChartProps {
   series: readonly ChartSeries[]
   type?: ChartType
   formatValue?: FormatValue
+  // How the axis writes its numbers, such as €11k. Keep it short.
+  formatTick?: FormatValue | undefined
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
-interface ChartBoxProps extends Required<Omit<ChartProps, 'style'>> {
+interface ChartBoxProps
+  extends Required<Omit<ChartProps, 'style' | 'formatTick'>> {
+  formatTick?: FormatValue | undefined
   axis?: ChartAxis
   widest?: number
   style: StyleProp<ViewStyle>
@@ -185,12 +189,14 @@ export function Chart({
   series,
   type = 'line',
   formatValue = String,
+  formatTick,
   style,
   entrance = 'rise',
 }: ChartProps) {
   return (
     <ChartBox
       entrance={entrance}
+      formatTick={formatTick}
       formatValue={formatValue}
       series={series}
       style={style}
@@ -242,6 +248,7 @@ function ChartBox({
   type,
   axis = 'vertical',
   formatValue,
+  formatTick,
   widest,
   style,
   entrance,
@@ -258,6 +265,7 @@ function ChartBox({
       {hasNoReading == false && (
         <ChartFrame
           axis={axis}
+          formatTick={formatTick}
           formatValue={formatValue}
           gap={callerLook?.gap}
           key={axis}

@@ -1,0 +1,81 @@
+import { CartScreen } from 'base-native/cart-screen'
+
+import shop from '@/copy/buying-flow.json'
+import copy from '@/copy/cart-screen.json'
+import en from '@/en.json'
+
+import { exampleApp, listAnswers } from '../example-app'
+import { createPlayground, runsLine } from '../playground-section/playground'
+import { exampleShop } from '../shop-example'
+
+const opensScreen = {
+  type: 'handler',
+  handler: exampleApp.opensAnotherScreen,
+} as const
+
+async function checkCoupon(
+  code: string = shop.coupon,
+  lines: readonly { price: number; quantity?: number }[] = shop.items,
+) {
+  return exampleShop.checkCoupon(code, lines)
+}
+
+// The code under the phone shows what the server would answer.
+runsLine(checkCoupon, {
+  handlerName: 'checkCoupon',
+  line: "return Promise.resolve({ status: 'applied', savings: 1300 } as const)",
+  uses: CartScreen,
+})
+
+const refuseCheckout = exampleApp.saysNo({ message: copy.refused })
+
+export const cartScreenPlayground = createPlayground({
+  control: CartScreen,
+  apiRows: copy.api,
+  importsByPath: { 'base-native/cart-screen': { CartScreen } },
+  isScreen: true,
+  start: (
+    <CartScreen
+      currency={shop.currency}
+      defaultItems={shop.items}
+      delivery={shop.deliveryCents}
+      freeDeliveryFrom={shop.freeDeliveryFrom}
+      locale={shop.locale}
+      onCheckCoupon={checkCoupon}
+      onCheckout={exampleApp.saysYes}
+    />
+  ),
+  leavesOut: ['defaultItems', 'items', 'defaultCoupon'],
+  kinds: {
+    currency: {
+      type: 'examples',
+      examples: { EUR: 'EUR', USD: 'USD', JPY: 'JPY' },
+    },
+    locale: {
+      type: 'examples',
+      examples: { 'en-IE': 'en-IE', 'de-DE': 'de-DE', 'en-US': 'en-US' },
+    },
+    delivery: {
+      type: 'examples',
+      examples: { '4.90': 490, '0': 0, [copy.unknownDelivery]: null },
+    },
+    freeDeliveryFrom: {
+      type: 'examples',
+      examples: { '150': 15000, '100': 10000, [copy.never]: undefined },
+    },
+    onCheckCoupon: { type: 'handler', handler: checkCoupon },
+    onCheckout: { type: 'examples', examples: listAnswers(refuseCheckout) },
+    words: {
+      type: 'examples',
+      examples: {
+        [en.wordsEnglish]: undefined,
+        [en.wordsGerman]: copy.german,
+      },
+    },
+    onOpenItem: opensScreen,
+    onShop: opensScreen,
+    onRetry: opensScreen,
+    onBack: opensScreen,
+    onItemsChange: opensScreen,
+  },
+})

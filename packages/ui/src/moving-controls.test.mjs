@@ -8,8 +8,8 @@ const folder = fileURLToPath(new URL('.', import.meta.url))
 // These two only shrink a little under a finger. Nothing travels.
 const CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED = ['stepper.tsx', 'toggle.tsx']
 
-// A new page starts at its top at once. Nobody sees it scroll.
-const CONTROLS_THAT_ONLY_JUMP = ['screen-frame.tsx']
+// A new page or a new answer starts at its top at once. Nobody sees it scroll.
+const CONTROLS_THAT_ONLY_JUMP = ['screen-frame.tsx', 'search-screen.tsx']
 
 function isMoving(source) {
   const isAnimated =

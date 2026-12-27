@@ -265,6 +265,11 @@
       "notes": "Writes the amounts in the label and for screen readers, such as a price. Default: the plain number."
     },
     {
+      "name": "Chart formatTick",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the numbers beside the plot, up to 5 characters, such as €11k. Default: the plain number."
+    },
+    {
       "name": "Chart style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root. The chart fills the width it gets here."

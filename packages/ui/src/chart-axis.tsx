@@ -26,6 +26,14 @@ interface TickProps {
   size: PlotSize
 }
 
+interface TickColumnProps extends AxisProps {
+  writeAmount?: (amount: number) => string
+}
+
+interface TickBesidePlotProps extends TickProps {
+  writeAmount: (amount: number) => string
+}
+
 interface AxisProps {
   scale: ChartScale
   size: PlotSize
@@ -60,19 +68,30 @@ export function ChartLegendRow({ series }: ChartLegendRowProps) {
   )
 }
 
-export function TickColumn({ scale, size }: AxisProps) {
+export function TickColumn({
+  scale,
+  size,
+  writeAmount = writeTick,
+}: TickColumnProps) {
   const looks = useLooks(describeLooks)
 
   return (
     <View style={looks.tickColumn}>
       {scale.ticks.map(function showTick(tick) {
-        return <TickBesidePlot key={tick.amount} size={size} tick={tick} />
+        return (
+          <TickBesidePlot
+            key={tick.amount}
+            size={size}
+            tick={tick}
+            writeAmount={writeAmount}
+          />
+        )
       })}
     </View>
   )
 }
 
-function TickBesidePlot({ tick, size }: TickProps) {
+function TickBesidePlot({ tick, size, writeAmount }: TickBesidePlotProps) {
   const looks = useLooks(describeLooks)
   const place = {
     top: readAmountY(tick.amount, size) - LABEL_LINE_HEIGHT / 2,
@@ -80,8 +99,8 @@ function TickBesidePlot({ tick, size }: TickProps) {
   }
 
   return (
-    <Text style={[looks.tick, looks.tickBesidePlot, place]}>
-      {writeTick(tick.amount)}
+    <Text numberOfLines={1} style={[looks.tick, looks.tickBesidePlot, place]}>
+      {writeAmount(tick.amount)}
     </Text>
   )
 }

@@ -259,8 +259,8 @@ function describeLooks(theme: Theme) {
       fontWeight: '500',
       lineHeight: 20,
     },
-    // Every row draws a line at its top. The rows stand one point too high, so
-    // the first line is cut off.
+    // Every row draws a line at its top. The rows stand two points too high, so
+    // the first line is cut off, even when rounding to pixels takes a part back.
     rows: {
       overflow: 'hidden',
     },
@@ -274,7 +274,7 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'stretch',
       gap: 14,
-      top: -1,
+      top: -2,
     },
     pressed: {
       opacity: 0.55,
