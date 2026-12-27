@@ -1,7 +1,8 @@
 import { Avatar } from 'base-native/avatar'
 import { Badge } from 'base-native/badge'
 import { Button } from 'base-native/button'
-import { StyleSheet, Text, View } from 'react-native'
+import { Text } from 'base-native/text'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/home.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,7 +1,8 @@
+import { Text } from 'base-native/text'
 import type { Theme } from 'base-native/theme'
 import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import type { ReactNode } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 interface ControlRowProps {
   label: string

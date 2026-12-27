@@ -2,9 +2,10 @@ import { Badge, type BadgeVariant } from 'base-native/badge'
 import { Card, CardDescription, CardHeader, CardTitle } from 'base-native/card'
 import { Separator } from 'base-native/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'
+import { Text } from 'base-native/text'
 import type { Theme } from 'base-native/theme'
 import { prepareLooks, useLooks } from 'base-native/theme-provider'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/pottery-studio.json'
 

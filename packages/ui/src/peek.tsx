@@ -34,7 +34,7 @@ import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, where it decides which drags scroll the page.
@@ -90,7 +90,7 @@ export function Peek({
 }: PeekProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -126,20 +126,24 @@ export function Peek({
 
   useEffect(
     function sharpenOrBlurWords() {
-      const isInstant = isMotionReduced || shouldHideAtOnce.current
+      let milliseconds = REVEAL_MILLISECONDS * timeScale
+
+      if (shouldHideAtOnce.current) {
+        milliseconds = 0
+      }
 
       shouldHideAtOnce.current = false
 
       const sharpening = Animated.timing(sharpness, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isInstant, REVEAL_MILLISECONDS),
+        duration: milliseconds,
         easing: Easing.inOut(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
 
       sharpening.start()
     },
-    [isOpen, isMotionReduced, sharpness],
+    [isOpen, sharpness, timeScale],
   )
 
   useEffect(function stopHoldWhenGone() {

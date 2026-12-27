@@ -22,11 +22,7 @@ import {
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import {
-  pickMotionMilliseconds,
-  useReducedMotion,
-  useTimeScale,
-} from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type { OutboxItem, OutboxState } from './offline-outbox-state'
 
@@ -288,7 +284,6 @@ const LANDING_MILLISECONDS = 800
 // for the keyboard or a screen reader.
 function Fold({ folded, children }: FoldProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [isGone, setIsGone] = useState(folded)
   const [height, setHeight] = useState(0)
@@ -302,12 +297,15 @@ function Fold({ folded, children }: FoldProps) {
 
   useEffect(
     function foldRows() {
+      let landingMilliseconds = 0
+
+      if (folded) {
+        landingMilliseconds = LANDING_MILLISECONDS * timeScale
+      }
+
       const folding = Animated.timing(openness, {
         toValue: Number(folded == false),
-        delay: pickMotionMilliseconds(
-          isMotionReduced || folded == false,
-          LANDING_MILLISECONDS,
-        ),
+        delay: landingMilliseconds,
         duration: FOLD_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: false,
@@ -323,7 +321,7 @@ function Fold({ folded, children }: FoldProps) {
         folding.stop()
       }
     },
-    [folded, isMotionReduced, openness, timeScale],
+    [folded, openness, timeScale],
   )
 
   if (isGone) {

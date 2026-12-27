@@ -1,6 +1,7 @@
+import { Text } from 'base-native/text'
 import { theme } from 'base-native/theme'
 import { type ComponentType, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import type { CatalogueHref } from '@/docs/catalogue'
 import { HoverLink } from '@/docs/hover-link'

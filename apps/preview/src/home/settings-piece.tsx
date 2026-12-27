@@ -1,9 +1,10 @@
 import { Button } from 'base-native/button'
 import { Slider } from 'base-native/slider'
 import { Switch } from 'base-native/switch'
+import { Text } from 'base-native/text'
 import { TextField } from 'base-native/text-field'
 import { useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 import copy from '@/copy/home.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

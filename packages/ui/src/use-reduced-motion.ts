@@ -37,6 +37,18 @@ export function useTimeScale(): number {
   return readTimeScale(motion.speed)
 }
 
+// The same for something that only fades. Nothing travels in it, so with less
+// motion it stays and keeps its usual time.
+export function useFadeScale(): number {
+  const timeScale = useTimeScale()
+
+  if (timeScale == 0) {
+    return 1
+  }
+
+  return timeScale
+}
+
 export function readTimeScale(speed: MotionSpeed): number {
   switch (speed) {
     case 'calm':
@@ -51,17 +63,6 @@ export function readTimeScale(speed: MotionSpeed): number {
     case 'off':
       return 0
   }
-}
-
-export function pickMotionMilliseconds(
-  isMotionReduced: boolean,
-  milliseconds: number,
-): number {
-  if (isMotionReduced) {
-    return 0
-  }
-
-  return milliseconds
 }
 
 export function readReducedMotion(): boolean {

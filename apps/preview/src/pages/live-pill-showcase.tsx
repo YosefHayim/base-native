@@ -1,10 +1,7 @@
 import { Button } from 'base-native/button'
 import { LivePill } from 'base-native/live-pill'
 import { theme } from 'base-native/theme'
-import {
-  pickMotionMilliseconds,
-  useReducedMotion,
-} from 'base-native/use-reduced-motion'
+import { useTimeScale } from 'base-native/use-reduced-motion'
 import { useEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
@@ -239,7 +236,7 @@ function RouteMap({ way }: RouteMapProps) {
 }
 
 function useRidingShare(way: number): number {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [shownShare, setShownShare] = useState(way)
   const [riding] = useState(function createRiding() {
     return new Animated.Value(way)
@@ -253,7 +250,7 @@ function useRidingShare(way: number): number {
 
       const ride = Animated.timing(riding, {
         toValue: way,
-        duration: pickMotionMilliseconds(isMotionReduced, RIDE_MILLISECONDS),
+        duration: RIDE_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: false,
       })
@@ -265,7 +262,7 @@ function useRidingShare(way: number): number {
         riding.removeListener(listener)
       }
     },
-    [way, isMotionReduced, riding],
+    [way, riding, timeScale],
   )
 
   return shownShare
