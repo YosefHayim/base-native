@@ -38,7 +38,7 @@ async function filterThenPickApple({ canvas, userEvent }: PlayStep) {
 
   await userEvent.clear(filter)
 
-  const apple = canvas.getByRole('button', { name: namesTheApple })
+  const apple = canvas.getByRole('option', { name: namesTheApple })
 
   await userEvent.click(apple)
 

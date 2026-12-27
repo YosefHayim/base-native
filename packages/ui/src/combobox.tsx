@@ -3,29 +3,46 @@ import {
   createContext,
   isValidElement,
   type ReactNode,
+  type RefObject,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from 'react'
 import {
+  Platform,
   Pressable,
+  ScrollView,
   type StyleProp,
   StyleSheet,
   Text,
   TextInput,
+  type TextInputInstance,
+  type TextInputKeyPressEvent,
+  type TextInputProps,
   type TextStyle,
+  useWindowDimensions,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { FloatingPanel } from './floating-panel'
+import {
+  PANEL_GAP,
+  type PanelAlign,
+  type PanelSide,
+} from './floating-panel-rules'
 import { ChevronDownMark, CloseMark } from './marks'
+import { opensPanel } from './panel-keys'
+import { describePanelLooks } from './panel-looks'
+import { PanelRow, PanelWords } from './panel-row'
+import { nameWithChoice } from './spoken-name'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-
-type ComboboxSide = 'top' | 'bottom' | 'left' | 'right'
-type ComboboxAlign = 'start' | 'center' | 'end'
+import { useBackButton } from './use-back-button'
 
 interface KnownChoice {
   choice: string
@@ -33,7 +50,13 @@ interface KnownChoice {
 }
 
 interface ComboboxShared {
+  anchorRef: RefObject<ViewInstance | null>
+  // Missing where only a button opens the list.
+  inputRef: RefObject<TextInputInstance | null>
+  openFromField: (cause: 'focus' | 'press') => void
+  rememberListTouch: () => void
   changeOpen: (nextOpen: boolean) => void
+  leaveField: () => void
   choose: (choice: string, label: string) => void
   clearPicked: () => void
   isListEmpty: boolean
@@ -64,11 +87,8 @@ interface SlotWordsProps {
   style: StyleProp<TextStyle>
 }
 
-interface ChoiceMarkProps {
-  isPicked: boolean
-}
-
 interface ComboboxMarkButtonProps {
+  label: string
   isBlocked: boolean
   isShown: boolean
   mark: ReactNode
@@ -85,6 +105,10 @@ interface ComboboxProps {
 }
 
 interface ComboboxInputProps {
+  // What a screen reader says. Nothing is shown.
+  label?: string
+  openLabel?: string
+  clearLabel?: string
   children?: ReactNode
   disabled?: boolean
   showTrigger?: boolean
@@ -95,9 +119,9 @@ interface ComboboxInputProps {
 
 interface ComboboxContentProps {
   children: ReactNode
-  side?: ComboboxSide
+  side?: PanelSide
   sideOffset?: number
-  align?: ComboboxAlign
+  align?: PanelAlign
   alignOffset?: number
   style?: StyleProp<ViewStyle>
 }
@@ -144,16 +168,20 @@ interface ComboboxChipsProps {
 
 interface ComboboxChipProps {
   children: ReactNode
+  removeLabel?: string
   showRemove?: boolean
   style?: StyleProp<ViewStyle>
 }
 
 interface ComboboxChipsInputProps {
+  label?: string
   placeholder?: string
   style?: StyleProp<TextStyle>
 }
 
 interface ComboboxTriggerProps {
+  // What a screen reader says before the choice. Nothing is shown.
+  label?: string
   children?: ReactNode
   style?: StyleProp<ViewStyle>
 }
@@ -174,17 +202,8 @@ function SlotWords({ children, style }: SlotWordsProps) {
   return children
 }
 
-function ChoiceMark({ isPicked }: ChoiceMarkProps) {
-  const isHidden = isPicked == false
-
-  if (isHidden) {
-    return null
-  }
-
-  return <CheckMark />
-}
-
 function ComboboxMarkButton({
+  label,
   isBlocked,
   isShown,
   mark,
@@ -199,6 +218,7 @@ function ComboboxMarkButton({
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ disabled: isBlocked }}
       disabled={isBlocked}
@@ -212,6 +232,9 @@ function ComboboxMarkButton({
 
 export function Combobox(props: ComboboxProps) {
   const looks = useLooks(describeLooks)
+  const anchorRef = useRef<ViewInstance | null>(null)
+  const inputRef = useRef<TextInputInstance | null>(null)
+  const listTouchedAt = useRef(0)
   const entrance = props.entrance ?? 'rise'
   const isControlled = Object.hasOwn(props, 'value')
   const isParentDisabled = props.disabled ?? false
@@ -277,7 +300,46 @@ export function Combobox(props: ComboboxProps) {
       return
     }
 
+    // The keys work in the field, also when a button opened the list. On a
+    // phone this would open the keyboard over it.
+    if (nextOpen && Platform.OS == 'web') {
+      inputRef.current?.focus()
+    }
+
     setIsOpen(nextOpen)
+  }
+
+  // Android gives the focus to the next field when one loses it, which would
+  // open the list of a field nobody pressed. There only a press opens it.
+  function openFromField(cause: 'focus' | 'press') {
+    if (Platform.OS == 'android' && cause == 'press') {
+      changeOpen(true)
+    }
+
+    if (Platform.OS != 'android' && cause == 'focus') {
+      changeOpen(true)
+    }
+  }
+
+  function rememberListTouch() {
+    listTouchedAt.current = Date.now()
+  }
+
+  // A press beside the list can take the focus without reaching anything of the
+  // combobox. On a page that closes the keyboard first, a press in the list
+  // takes the focus too, and the list has to stay for the next press.
+  function leaveField() {
+    if (Platform.OS != 'android') {
+      return
+    }
+
+    const sinceListTouch = Date.now() - listTouchedAt.current
+
+    if (sinceListTouch < BLUR_AFTER_TOUCH_MILLISECONDS) {
+      return
+    }
+
+    setIsOpen(false)
   }
 
   function choose(choice: string, label: string) {
@@ -323,7 +385,12 @@ export function Combobox(props: ComboboxProps) {
   }
 
   const shared: ComboboxShared = {
+    anchorRef,
+    inputRef,
+    openFromField,
+    rememberListTouch,
     changeOpen,
+    leaveField,
     choose,
     clearPicked,
     isListEmpty,
@@ -338,15 +405,23 @@ export function Combobox(props: ComboboxProps) {
   }
 
   return (
-    <Entrance preset={entrance} style={props.style}>
+    <Entrance
+      preset={entrance}
+      style={[isOpen && looks.aboveNextField, props.style]}
+    >
       <sharedCombobox.Provider value={shared}>
-        <View style={looks.anchor}>{props.children}</View>
+        <View collapsable={false} ref={anchorRef} style={looks.anchor}>
+          {props.children}
+        </View>
       </sharedCombobox.Provider>
     </Entrance>
   )
 }
 
 export function ComboboxInput({
+  label,
+  openLabel = 'Show choices',
+  clearLabel = 'Clear',
   children,
   disabled = false,
   showTrigger = true,
@@ -356,7 +431,7 @@ export function ComboboxInput({
 }: ComboboxInputProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const shared = useComboboxShared()
+  const { inputRef, ...shared } = useComboboxShared()
   const isBlocked = readIsBlocked(shared.isParentDisabled, disabled)
   const isEditable = isBlocked == false
   const blockedLook = pickBlockedLook(isBlocked, looks)
@@ -374,7 +449,21 @@ export function ComboboxInput({
       return
     }
 
-    shared.changeOpen(true)
+    shared.openFromField('focus')
+  }
+
+  function handleFieldPressEvent() {
+    if (isBlocked) {
+      return
+    }
+
+    shared.openFromField('press')
+  }
+
+  function openWithArrows({ nativeEvent }: TextInputKeyPressEvent) {
+    if (opensPanel(nativeEvent.key)) {
+      shared.changeOpen(true)
+    }
   }
 
   function handleTriggerPressEvent() {
@@ -390,6 +479,7 @@ export function ComboboxInput({
   return (
     <View style={[looks.field, buttonEndLook, blockedLook, style]}>
       <TextInput
+        accessibilityLabel={label}
         autoCapitalize="none"
         autoCorrect={false}
         editable={isEditable}
@@ -399,8 +489,13 @@ export function ComboboxInput({
         style={looks.query}
         underlineColorAndroid={theme.transparent}
         value={shared.untouchedLabel ?? shared.typedWords}
+        {...pickListField(shared.isOpen)}
+        ref={inputRef}
+        onBlur={shared.leaveField}
         onChangeText={handleTypedChangeEvent}
         onFocus={handleFieldFocusEvent}
+        onKeyPress={openWithArrows}
+        onPress={handleFieldPressEvent}
       />
 
       {children}
@@ -408,6 +503,7 @@ export function ComboboxInput({
       <ComboboxMarkButton
         isBlocked={isBlocked}
         isShown={showTrigger}
+        label={openLabel}
         mark={<ChevronDownMark color={theme.mutedForeground} />}
         onPress={handleTriggerPressEvent}
       />
@@ -415,6 +511,7 @@ export function ComboboxInput({
       <ComboboxMarkButton
         isBlocked={isBlocked}
         isShown={showClear}
+        label={clearLabel}
         mark={<CloseMark color={theme.mutedForeground} />}
         onPress={handleClearPressEvent}
       />
@@ -422,27 +519,106 @@ export function ComboboxInput({
   )
 }
 
+// A phone already says that it is a field to type in.
+function pickListField(isOpen: boolean): TextInputProps {
+  if (Platform.OS != 'web') {
+    return {}
+  }
+
+  return { accessibilityRole: 'combobox', 'aria-expanded': isOpen }
+}
+
 export function ComboboxContent({
   children,
   side = 'bottom',
-  sideOffset = defaultSideOffset,
+  sideOffset = PANEL_GAP,
   align = 'start',
-  alignOffset = defaultAlignOffset,
+  alignOffset = 0,
   style,
 }: ComboboxContentProps) {
-  const looks = useLooks(describeLooks)
+  const { rows } = useLooks(describePanelLooks)
   const shared = useComboboxShared()
-  const isClosed = shared.isOpen == false
 
-  if (isClosed) {
+  if (Platform.OS == 'android') {
+    return <ListUnderField style={style}>{children}</ListUnderField>
+  }
+
+  return (
+    <FloatingPanel
+      align={align}
+      alignShift={alignOffset}
+      anchorRef={shared.anchorRef}
+      canShrink
+      fieldRef={shared.inputRef}
+      gap={sideOffset}
+      isAsWideAsAnchor
+      isOpen={shared.isOpen}
+      isPageAlive
+      keys="list"
+      onClose={function closeList() {
+        shared.changeOpen(false)
+      }}
+      role="listbox"
+      scrolls
+      side={side}
+      style={[rows, style]}
+    >
+      {children}
+    </FloatingPanel>
+  )
+}
+
+interface ListUnderFieldProps {
+  children: ReactNode
+  style: StyleProp<ViewStyle>
+}
+
+// Android cuts a floating list at the edges of the card or sheet around it, and
+// a window of its own would close the keyboard. So the list takes its own room.
+function ListUnderField({ children, style }: ListUnderFieldProps) {
+  const looks = useLooks(describeLooks)
+  const { surface, rows } = useLooks(describePanelLooks)
+  const { changeOpen, isOpen, rememberListTouch } = useComboboxShared()
+  const { width, height } = useWindowDimensions()
+
+  function closeList() {
+    changeOpen(false)
+  }
+
+  useBackButton(isOpen, closeList)
+
+  if (isOpen == false) {
     return null
   }
 
-  const sideGap = readSideGap(side, sideOffset)
-  const alignShift = readAlignShift(align, alignOffset)
+  const everythingAround = {
+    top: -height,
+    bottom: -height,
+    left: -width,
+    right: -width,
+  }
 
   return (
-    <View style={[looks.panel, sideGap, alignShift, style]}>{children}</View>
+    <>
+      <Pressable
+        accessible={false}
+        style={[looks.besideList, everythingAround]}
+        onPress={closeList}
+      />
+
+      <View
+        style={[surface, looks.listUnderField, style]}
+        onTouchEnd={rememberListTouch}
+      >
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled
+          style={looks.asTallAsItsRows}
+        >
+          <View style={rows}>{children}</View>
+        </ScrollView>
+      </View>
+    </>
   )
 }
 
@@ -461,12 +637,11 @@ export function ComboboxItem({
   children,
   style,
 }: ComboboxItemProps) {
-  const looks = useLooks(describeLooks)
+  const { markSlot, wordsChosen } = useLooks(describePanelLooks)
   const shared = useComboboxShared()
   const label = readChoiceLabel(children, choice)
   const isKept = readLabelStays(label, shared.typedWords)
   const isPicked = shared.pickedChoice == choice
-  const blockedLook = pickBlockedLook(shared.isParentDisabled, looks)
 
   function watchChoice() {
     shared.rememberChoice(choice, label)
@@ -491,19 +666,16 @@ export function ComboboxItem({
   }
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{
-        disabled: shared.isParentDisabled,
-        selected: isPicked,
-      }}
+    <PanelRow
       disabled={shared.isParentDisabled}
-      style={[looks.choice, blockedLook, style]}
+      isChosen={isPicked}
       onPress={handleChoicePressEvent}
+      role="option"
+      style={style}
     >
-      <SlotWords style={looks.choiceWords}>{children}</SlotWords>
-      <ChoiceMark isPicked={isPicked} />
-    </Pressable>
+      <View style={markSlot}>{isPicked && <CheckMark />}</View>
+      <PanelWords style={isPicked && wordsChosen}>{children}</PanelWords>
+    </PanelRow>
   )
 }
 
@@ -511,16 +683,21 @@ export function ComboboxGroup({ children, style }: ComboboxGroupProps) {
   const isStyleMissing = style == null
 
   if (isStyleMissing) {
-    return <View>{children}</View>
+    return <View role="group">{children}</View>
   }
 
-  return <View style={style}>{children}</View>
+  return (
+    <View role="group" style={style}>
+      {children}
+    </View>
+  )
 }
 
 export function ComboboxLabel({ children, style }: ComboboxLabelProps) {
+  const { label } = useLooks(describePanelLooks)
   const looks = useLooks(describeLooks)
 
-  return <Text style={[looks.groupLabel, style]}>{children}</Text>
+  return <Text style={[label, looks.groupLabel, style]}>{children}</Text>
 }
 
 export function ComboboxCollection({
@@ -549,9 +726,9 @@ export function ComboboxEmpty({ children, style }: ComboboxEmptyProps) {
 }
 
 export function ComboboxSeparator({ style }: ComboboxSeparatorProps) {
-  const looks = useLooks(describeLooks)
+  const { separator } = useLooks(describePanelLooks)
 
-  return <View style={[looks.rule, style]} />
+  return <View style={[separator, style]} />
 }
 
 export function ComboboxChips({ children, style }: ComboboxChipsProps) {
@@ -562,6 +739,7 @@ export function ComboboxChips({ children, style }: ComboboxChipsProps) {
 
 export function ComboboxChip({
   children,
+  removeLabel = 'Remove',
   showRemove = true,
   style,
 }: ComboboxChipProps) {
@@ -580,6 +758,7 @@ export function ComboboxChip({
       <ComboboxMarkButton
         isBlocked={shared.isParentDisabled}
         isShown={showRemove}
+        label={nameWithChoice(removeLabel, children) ?? removeLabel}
         mark={<CloseMark color={theme.mutedForeground} />}
         onPress={handleRemovePressEvent}
       />
@@ -588,12 +767,13 @@ export function ComboboxChip({
 }
 
 export function ComboboxChipsInput({
+  label,
   placeholder,
   style,
 }: ComboboxChipsInputProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const shared = useComboboxShared()
+  const { inputRef, ...shared } = useComboboxShared()
   const isEditable = shared.isParentDisabled == false
   const hint = readHint(placeholder)
 
@@ -602,17 +782,22 @@ export function ComboboxChipsInput({
   }
 
   function handleFieldFocusEvent() {
-    const isBlocked = shared.isParentDisabled
+    shared.openFromField('focus')
+  }
 
-    if (isBlocked) {
-      return
+  function handleFieldPressEvent() {
+    shared.openFromField('press')
+  }
+
+  function openWithArrows({ nativeEvent }: TextInputKeyPressEvent) {
+    if (opensPanel(nativeEvent.key)) {
+      shared.changeOpen(true)
     }
-
-    shared.changeOpen(true)
   }
 
   return (
     <TextInput
+      accessibilityLabel={label}
       autoCapitalize="none"
       autoCorrect={false}
       editable={isEditable}
@@ -622,13 +807,22 @@ export function ComboboxChipsInput({
       style={[looks.chipsQuery, style]}
       underlineColorAndroid={theme.transparent}
       value={shared.typedWords}
+      {...pickListField(shared.isOpen)}
+      ref={inputRef}
+      onBlur={shared.leaveField}
       onChangeText={handleTypedChangeEvent}
       onFocus={handleFieldFocusEvent}
+      onKeyPress={openWithArrows}
+      onPress={handleFieldPressEvent}
     />
   )
 }
 
-export function ComboboxTrigger({ children, style }: ComboboxTriggerProps) {
+export function ComboboxTrigger({
+  children,
+  label,
+  style,
+}: ComboboxTriggerProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const shared = useComboboxShared()
@@ -642,6 +836,7 @@ export function ComboboxTrigger({ children, style }: ComboboxTriggerProps) {
 
   return (
     <Pressable
+      accessibilityLabel={nameWithChoice(label, shared.pickedLabel)}
       accessibilityRole="button"
       accessibilityState={{
         disabled: shared.isParentDisabled,
@@ -672,12 +867,30 @@ const FIELD_CHROME = 0
 const FILL_FLEX = 1
 const HAIRLINE_WIDTH = 1
 const CHEVRON_SIZE = 16
+const TALLEST_LIST_UNDER_FIELD = 240
+const BLUR_AFTER_TOUCH_MILLISECONDS = 500
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
     anchor: {
       alignSelf: 'stretch',
       gap: theme.captionGap,
+    },
+    // On a phone the list is a part of the page, and the next field would be
+    // drawn over it.
+    aboveNextField: {
+      zIndex: 1,
+    },
+    // Over the rest of the page, but under the field and its list.
+    besideList: {
+      position: 'absolute',
+      zIndex: -1,
+    },
+    listUnderField: {
+      maxHeight: TALLEST_LIST_UNDER_FIELD,
+    },
+    asTallAsItsRows: {
+      flexGrow: 0,
     },
     field: {
       alignSelf: 'stretch',
@@ -716,42 +929,15 @@ function describeLooks(theme: Theme) {
       minWidth: theme.controlHeightExtraSmall,
       minHeight: theme.controlHeightExtraSmall,
     },
-    panel: {
-      alignSelf: 'stretch',
-      backgroundColor: theme.background,
-      borderWidth: HAIRLINE_WIDTH,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      padding: theme.captionGap,
-    },
     groupLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
-      paddingHorizontal: theme.actionGap,
-      paddingVertical: theme.captionGap,
-    },
-    choice: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: theme.actionGap,
-      minHeight: theme.controlHeightSmall,
-      paddingHorizontal: theme.actionGap,
-    },
-    choiceWords: {
-      color: theme.foreground,
-      flexShrink: FILL_FLEX,
-      fontSize: theme.labelSize,
+      // Starts where the rows' words start: past their padding, mark and gap.
+      paddingStart: theme.actionGap + theme.switchThumb + theme.actionGap,
     },
     empty: {
       color: theme.mutedForeground,
       fontSize: theme.labelSize,
       paddingVertical: theme.actionGap,
       textAlign: 'center',
-    },
-    rule: {
-      height: HAIRLINE_WIDTH,
-      backgroundColor: theme.border,
     },
     chips: {
       alignSelf: 'stretch',
@@ -1004,35 +1190,6 @@ function pickButtonEndLook(endsInButton: boolean, looks: Looks) {
   return null
 }
 
-function readSideGap(side: ComboboxSide, sideOffset: number): ViewStyle {
-  switch (side) {
-    case 'bottom':
-      return { marginTop: sideOffset }
-
-    case 'top':
-      return { marginBottom: sideOffset }
-
-    case 'left':
-      return { marginRight: sideOffset }
-
-    case 'right':
-      return { marginLeft: sideOffset }
-  }
-}
-
-function readAlignShift(align: ComboboxAlign, alignOffset: number): ViewStyle {
-  switch (align) {
-    case 'start':
-      return { marginLeft: alignOffset }
-
-    case 'center':
-      return { marginHorizontal: alignOffset }
-
-    case 'end':
-      return { marginRight: alignOffset }
-  }
-}
-
 function useComboboxShared(): ComboboxShared {
   const shared = useContext(sharedCombobox)
   const isMissingCombobox = shared == null
@@ -1053,8 +1210,5 @@ export function useComboboxAnchor() {
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedCombobox = createContext<ComboboxShared | null>(null)
-
-const defaultSideOffset = 6
-const defaultAlignOffset = 0
 
 prepareLooks(describeLooks)

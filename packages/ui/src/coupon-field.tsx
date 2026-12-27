@@ -50,8 +50,9 @@ interface CouponFieldProps {
   onValueChange?: (coupon: Coupon | null) => void
   // Closed it is one quiet line, so nobody leaves to look for a code.
   defaultOpen?: boolean
-  // What your app found out later, such as at the last step.
-  error?: string
+  // What your app found out later, such as when the cart changed. An applied
+  // coupon then says it in place of its savings.
+  error?: string | undefined
   label?: string
   locale?: string
   labels?: Partial<CouponFieldLabels>
@@ -85,8 +86,7 @@ export function CouponField({
 
   const [storedCoupon, setStoredCoupon] = useState(defaultValue)
   const [isOpen, setIsOpen] = useState(defaultOpen)
-  // Only for somebody who just asked for the field. Otherwise the keyboard
-  // would cover the page by itself.
+  // Only for somebody who asked for the field, not for one that is just there.
   const [wantsKeyboard, setWantsKeyboard] = useState(false)
   const [typedCode, setTypedCode] = useState('')
   const [problem, setProblem] = useState<string | null>(null)
@@ -95,6 +95,11 @@ export function CouponField({
 
   const coupon = pickCoupon(value, storedCoupon)
   const view = pickView(coupon, isOpen)
+  let ticketProblem = ''
+
+  if (coupon != null && error != null) {
+    ticketProblem = `${coupon.code}, ${error}`
+  }
 
   function writeSavings(cents: number) {
     return labels.savings(writeMoney({ cents, currency, locale }))
@@ -225,6 +230,7 @@ export function CouponField({
       <CouponTicket
         code={coupon.code}
         description={coupon.description}
+        problem={error}
         removeLabel={`${labels.remove} ${coupon.code}`}
         savings={writeSavings(coupon.savings)}
         onRemove={removeCoupon}
@@ -236,6 +242,7 @@ export function CouponField({
     <Entrance preset={entrance} style={[looks.whole, style]}>
       <CrossFade name={view}>{showView()}</CrossFade>
       <Announcement words={spokenWords} />
+      <Announcement words={ticketProblem} />
     </Entrance>
   )
 }

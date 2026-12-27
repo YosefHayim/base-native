@@ -61,6 +61,11 @@
       "notes": "Default rise. Plays when it mounts."
     },
     {
+      "name": "AlertDialogTrigger label",
+      "kind": "string",
+      "notes": "Names a trigger that shows only an icon, for screen readers."
+    },
+    {
       "name": "AlertDialogTrigger children",
       "kind": "ReactNode",
       "notes": "What the control draws."

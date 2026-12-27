@@ -29,7 +29,11 @@ export function SliderShowcase() {
 
       <View style={looks.track}>
         <Slider
+          describeValue={function sayEuros(euros) {
+            return `€ ${euros}`
+          }}
           entrance="none"
+          label={copy.showcaseSaving}
           max={LARGEST_SAVING}
           min={SMALLEST_SAVING}
           step={10}

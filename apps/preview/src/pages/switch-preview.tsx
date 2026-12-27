@@ -34,6 +34,7 @@ function SwitchLine({ label, size, isDisabled }: SwitchLineProps) {
       <Text style={looks.label}>{label}</Text>
       <Switch
         entrance="none"
+        label={label}
         disabled={isDisabled}
         checked={isOn}
         size={size}

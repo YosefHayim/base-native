@@ -75,6 +75,11 @@
       "notes": "Optional. Extra layout for the item."
     },
     {
+      "name": "MessageScrollerButton label",
+      "kind": "string",
+      "notes": "What a screen reader says. The arrow alone says Go to the latest message."
+    },
+    {
       "name": "MessageScrollerButton children",
       "kind": "ReactNode",
       "notes": "Optional. Replaces the arrow."

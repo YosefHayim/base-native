@@ -11,7 +11,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const stageWidth = { width: 316 }
+const stageWidth = { width: 316, maxWidth: '100%' } as const
 
 export const textEditorsPlayground = createPlayground({
   control: TextEditor,
@@ -25,7 +25,6 @@ export const textEditorsPlayground = createPlayground({
   },
   start: (
     <TextEditor
-      labels={copy.labels}
       value={copy.playgroundText}
       onChangeText={changesSetting('value')}
       style={stageWidth}
@@ -34,6 +33,6 @@ export const textEditorsPlayground = createPlayground({
       <TextEditorSurface />
     </TextEditor>
   ),
-  leavesOut: ['defaultValue'],
-  dataTypes: { labels: 'EditorLabels' },
+  leavesOut: ['defaultValue', 'onPickImage'],
+  dataTypes: { labels: 'Partial<EditorLabels>' },
 })

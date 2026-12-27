@@ -1,0 +1,145 @@
+{
+  "title": "Document viewer",
+  "description": "A contract, a report or a book of 365 pages, with zoom, small pages and search. Your app draws each page, for example with a PDF package.",
+  "leaseTitle": "Workshop lease",
+  "leaseDescription": "PDF · 11 Jan 2027",
+  "leaseFoot": "Lease of Studio 4",
+  "landlord": "For Casa Alecrim, Lda.",
+  "tenant": "Lina Duarte",
+  "logbookTitle": "Harbour logbook 2027",
+  "logbookDescription": "One page for each day",
+  "hour": "Hour",
+  "tide": "Tide",
+  "wind": "Wind",
+  "sky": "Sky",
+  "fog": "Fog",
+  "rain": "Rain",
+  "cloudy": "Cloudy",
+  "clear": "Clear",
+  "longTitle": "A long document",
+  "longNote": "Only the pages in sight are drawn. Drag the grip at the edge to fly through the year, or type a day into the page field.",
+  "longName": "365 pages",
+  "longApi": "defaultPage, defaultSmallPages",
+  "searchTitle": "Search",
+  "searchNote": "Your app finds the words and says where they are. The viewer starts at the page you read, and marks every hit along the edge.",
+  "searchName": "Every hit in the lease",
+  "searchApi": "hits, onSearchChange, defaultSearch",
+  "stateTitle": "While it opens",
+  "stateNote": "A file from far away takes a moment, and sometimes it doesn't come.",
+  "paperName": "Pages not drawn yet",
+  "paperApi": "renderPage",
+  "loadingName": "Loading",
+  "loadingApi": "status=\"loading\"",
+  "failedName": "Failed",
+  "failedApi": "status=\"failed\", onRetry",
+  "installCommand": "npx base-native add document-viewer",
+  "manualImport": "import { DocumentViewer } from 'base-native/document-viewer'",
+  "codeSample": "import {\n  type DocumentPage,\n  DocumentViewer,\n  type DrawnPage,\n} from 'base-native/document-viewer'\nimport { useState } from 'react'\nimport { View } from 'react-native'\n// Your own choice: npx expo install react-native-pdf react-native-blob-util\nimport Pdf from 'react-native-pdf'\n\nconst lease = { uri: 'https://example.com/lease.pdf' }\n\nexport function LeaseScreen() {\n  const [pages, setPages] = useState<DocumentPage[]>([])\n\n  function countPages(\n    pageCount: number,\n    _path: string,\n    size: { width: number; height: number },\n  ) {\n    const countedPages = Array.from({ length: pageCount }, function createPage(\n      _empty,\n      position,\n    ) {\n      return { id: `page-${position + 1}`, ...size }\n    })\n\n    setPages(countedPages)\n  }\n\n  function drawPage({ pageNumber, width, height }: DrawnPage) {\n    return (\n      <View pointerEvents=\"none\">\n        <Pdf\n          page={pageNumber}\n          singlePage={true}\n          source={lease}\n          style={{ width, height }}\n        />\n      </View>\n    )\n  }\n\n  if (pages.length == 0) {\n    return (\n      <>\n        <DocumentViewer pages={[]} status=\"loading\" title=\"Lease\" />\n        <Pdf\n          onLoadComplete={countPages}\n          source={lease}\n          style={{ width: 1, height: 1 }}\n        />\n      </>\n    )\n  }\n\n  return <DocumentViewer pages={pages} renderPage={drawPage} title=\"Lease\" />\n}",
+  "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "The name of the document. Required."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "A quiet line under the title, such as a date."
+    },
+    {
+      "name": "pages",
+      "kind": "DocumentPage[]",
+      "notes": "Every page with its id, width and height, in any unit. Required."
+    },
+    {
+      "name": "renderPage",
+      "kind": "(drawnPage: DrawnPage) => ReactNode",
+      "notes": "Draws one page at the width and height it gets. Small pages come with small: true, for a simpler drawing. Without it, the paper shows quiet lines."
+    },
+    {
+      "name": "page",
+      "kind": "number",
+      "notes": "The page to go to, when your app decides. The first is 1."
+    },
+    {
+      "name": "defaultPage",
+      "kind": "number",
+      "notes": "The page it opens at, such as where somebody stopped. Default 1."
+    },
+    {
+      "name": "onPageChange",
+      "kind": "(pageNumber: number) => void",
+      "notes": "Runs when another page is the one being read."
+    },
+    {
+      "name": "zoom",
+      "kind": "number",
+      "notes": "The size, when your app decides. At 1 the page fills the width."
+    },
+    {
+      "name": "defaultZoom",
+      "kind": "number",
+      "notes": "The size at the start. Default 1."
+    },
+    {
+      "name": "onZoomChange",
+      "kind": "(zoom: number) => void",
+      "notes": "Runs once after a pinch, a double tap, a button or a key."
+    },
+    {
+      "name": "maxZoom",
+      "kind": "number",
+      "notes": "The largest size. Default 4. The smallest is 0.5."
+    },
+    {
+      "name": "defaultSmallPages",
+      "kind": "boolean",
+      "notes": "Opens with the small pages, beside the document or under it on a phone."
+    },
+    {
+      "name": "search",
+      "kind": "string",
+      "notes": "The words in the search field, when your app decides."
+    },
+    {
+      "name": "defaultSearch",
+      "kind": "string",
+      "notes": "Opens with a search already in the field."
+    },
+    {
+      "name": "onSearchChange",
+      "kind": "(search: string) => void",
+      "notes": "Runs while somebody types, and with nothing when the search closes. Without it there is no search."
+    },
+    {
+      "name": "hits",
+      "kind": "DocumentHit[]",
+      "notes": "What your app found: a page number, and the place on it in shares from 0 to 1."
+    },
+    {
+      "name": "searching",
+      "kind": "boolean",
+      "notes": "Shows that the app is still looking."
+    },
+    {
+      "name": "status",
+      "kind": "ready | loading | failed",
+      "notes": "How the document itself is doing. Default ready."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => void",
+      "notes": "Opens a failed document again."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<DocumentViewerLabels>",
+      "notes": "The viewer's own words, for another language."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a height. It is 520 high by itself."
+    }
+  ]
+}

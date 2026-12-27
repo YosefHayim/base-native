@@ -82,6 +82,7 @@ export function FieldShowcase() {
         </FieldContent>
         <Switch
           entrance="none"
+          label={copy.showcaseReceiptLabel}
           checked={needsReceipts}
           onCheckedChange={handleReceipts}
         />

@@ -27,7 +27,12 @@ test('a page that is built ahead of time has the styles of every control', funct
   const controlsWithoutStyles = controlFiles.filter(
     function isMissingStyles(fileName) {
       const source = readFileSync(`${folder}${fileName}`, 'utf8')
-      const sheetNames = listSheetNames(source)
+      const sheetNames = listSheetNames(source).filter(
+        // The looks of all open panels are handed over once, in their own file.
+        function isOwnSheet(sheetName) {
+          return sheetName != 'describePanelLooks'
+        },
+      )
 
       return sheetNames.some(function isLeftOut(sheetName) {
         return source.includes(`prepareLooks(${sheetName})`) == false
@@ -35,7 +40,10 @@ test('a page that is built ahead of time has the styles of every control', funct
     },
   )
 
+  const panelSource = readFileSync(`${folder}panel-looks.ts`, 'utf8')
+
   expect(controlsWithoutStyles).toEqual([])
+  expect(panelSource).toContain('prepareLooks(describePanelLooks)')
 })
 
 test("a page that is built ahead of time has the app's own corners and sizes", function preparesTheAppTheme() {

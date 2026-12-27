@@ -113,7 +113,7 @@
     {
       "name": "closeLabel",
       "kind": "string",
-      "notes": "What a screen reader says for the area that closes the list. Default Close the list."
+      "notes": "What a screen reader says for the cross that closes the list. Default Close the list."
     },
     {
       "name": "style",

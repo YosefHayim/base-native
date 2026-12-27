@@ -1,0 +1,168 @@
+import type { ComponentRef } from 'react'
+import {
+  type NativeSyntheticEvent,
+  Pressable,
+  type PressableStateCallbackType,
+  StyleSheet,
+  View,
+} from 'react-native'
+
+import { HighlightText } from './highlight-text'
+import { Icon, type IconName } from './icon'
+import { Spinner } from './spinner'
+import { Text } from './text'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
+
+export type AddressRowElement = ComponentRef<typeof Pressable>
+
+interface AddressSearchRowProps {
+  title: string
+  description?: string | undefined
+  // The typed letters are marked in the title.
+  search: string
+  iconName: IconName
+  rowIndex: number
+  isBusy?: boolean
+  // It belongs to words that were changed meanwhile, so it can't be picked.
+  isOutdated?: boolean
+  onKeep: (rowIndex: number, row: AddressRowElement | null) => void
+  onMove: (rowIndex: number, step: 1 | -1) => void
+  onLeave: () => void
+  onPress: () => void
+}
+
+export function AddressSearchRow({
+  title,
+  description,
+  search,
+  iconName,
+  rowIndex,
+  isBusy = false,
+  isOutdated = false,
+  onKeep,
+  onMove,
+  onLeave,
+  onPress,
+}: AddressSearchRowProps) {
+  const looks = useLooks(describeLooks)
+  const spokenParts = [title]
+
+  if (description != null) {
+    spokenParts.push(description)
+  }
+
+  function keep(row: AddressRowElement | null) {
+    onKeep(rowIndex, row)
+  }
+
+  function handleKeyDown(event: NativeSyntheticEvent<{ key: string }>) {
+    switch (event.nativeEvent.key) {
+      case 'ArrowDown':
+        event.preventDefault()
+        onMove(rowIndex, 1)
+        break
+
+      case 'ArrowUp':
+        event.preventDefault()
+        onMove(rowIndex, -1)
+        break
+
+      case 'Escape':
+        onLeave()
+        break
+    }
+  }
+
+  function pickRowLook({ pressed }: PressableStateCallbackType) {
+    return [
+      looks.row,
+      rowIndex > 0 && looks.ruled,
+      isOutdated && looks.outdated,
+      pressed && looks.pressed,
+    ]
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={spokenParts.join(', ')}
+      accessibilityRole="button"
+      accessibilityState={{ busy: isBusy, disabled: isOutdated }}
+      disabled={isOutdated}
+      ref={keep}
+      style={pickRowLook}
+      onKeyDown={handleKeyDown}
+      onPress={onPress}
+    >
+      <View style={looks.sign}>
+        {isBusy && <Spinner entrance="none" size="sm" />}
+        {isBusy == false && (
+          <Icon
+            color="mutedForeground"
+            height={18}
+            name={iconName}
+            width={18}
+          />
+        )}
+      </View>
+
+      <View style={looks.words}>
+        <HighlightText
+          search={search}
+          style={looks.title}
+          text={title}
+          variant="quiet"
+        />
+
+        {description != null && (
+          <Text style={looks.description}>{description}</Text>
+        )}
+      </View>
+    </Pressable>
+  )
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    row: {
+      minHeight: 52,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      paddingHorizontal: 14,
+      paddingVertical: 9,
+      outlineOffset: -3,
+    },
+    ruled: {
+      borderTopWidth: 1,
+      borderColor: theme.border,
+    },
+    outdated: {
+      opacity: theme.disabledOpacity,
+    },
+    pressed: {
+      backgroundColor: theme.accent,
+    },
+    sign: {
+      width: 20,
+      alignItems: 'center',
+    },
+    words: {
+      flex: 1,
+      gap: 1,
+    },
+    title: {
+      fontWeight: '500',
+      lineHeight: 20,
+    },
+    description: {
+      color: theme.mutedForeground,
+      fontSize: 13,
+      lineHeight: 18,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

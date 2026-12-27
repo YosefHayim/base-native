@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { MultiSelect } from 'base-native/multi-select'
-import { expect, screen } from 'storybook/test'
+import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/multi-select.json'
 import { MultiSelectShowcase } from '@/pages/multi-select-showcase'
@@ -43,6 +43,12 @@ async function chooseUntilTheLimit({ canvas, userEvent }: PlayStep) {
 }
 
 async function chooseWithTheKeyboard({ canvas, userEvent }: PlayStep) {
+  // The picture of the story before can still shrink, and the pretended Tab
+  // would stop in it.
+  await waitFor(function expectNoPicture() {
+    expect(document.querySelector('[inert]')).toBeNull()
+  })
+
   await userEvent.tab()
   await userEvent.keyboard('{ArrowDown}')
   await userEvent.keyboard('theo{Enter}')

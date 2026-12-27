@@ -75,7 +75,7 @@ export function VoiceDrawingBoard({ copy, Drawing }: VoiceDrawingBoardProps) {
 
       <SampleGroup note={copy.voiceNote} title={copy.voiceTitle}>
         <SampleCase api={copy.loudnessApi} name={copy.loudnessName} span="full">
-          <LoudnessCase Drawing={Drawing} />
+          <LoudnessCase Drawing={Drawing} label={copy.loudnessName} />
         </SampleCase>
 
         <SampleCase api={copy.sizesApi} name={copy.sizesName} span="full">
@@ -105,7 +105,11 @@ export function VoiceDrawingBoard({ copy, Drawing }: VoiceDrawingBoardProps) {
   )
 }
 
-function LoudnessCase({ Drawing }: Pick<VoiceDrawingBoardProps, 'Drawing'>) {
+interface LoudnessCaseProps extends Pick<VoiceDrawingBoardProps, 'Drawing'> {
+  label: string
+}
+
+function LoudnessCase({ Drawing, label }: LoudnessCaseProps) {
   const [thumbs, setThumbs] = useState<readonly number[]>([0.35])
   const [loudness = 0] = thumbs
 
@@ -113,6 +117,7 @@ function LoudnessCase({ Drawing }: Pick<VoiceDrawingBoardProps, 'Drawing'>) {
     <View style={looks.loudness}>
       <Drawing defaultState="listening" level={loudness} size="lg" />
       <Slider
+        label={label}
         max={1}
         min={0}
         onValueChange={setThumbs}

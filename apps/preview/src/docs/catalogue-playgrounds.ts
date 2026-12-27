@@ -4,6 +4,7 @@ import { accordionPlayground } from './playgrounds/accordion'
 import { actionSheetPlayground } from './playgrounds/action-sheet'
 import { activityFeedPlayground } from './playgrounds/activity-feed'
 import { activityGaugePlayground } from './playgrounds/activity-gauge'
+import { addressSearchPlayground } from './playgrounds/address-search'
 import { alertPlayground } from './playgrounds/alert'
 import { alertDialogPlayground } from './playgrounds/alert-dialog'
 import { appBarPlayground } from './playgrounds/app-bar'
@@ -18,7 +19,6 @@ import { badgePlayground } from './playgrounds/badge'
 import { badgeGroupPlayground } from './playgrounds/badge-group'
 import { billSplitterPlayground } from './playgrounds/bill-splitter'
 import { bodyMapPlayground } from './playgrounds/body-map'
-import { bottomSheetPlayground } from './playgrounds/bottom-sheet'
 import { brandIconPlayground } from './playgrounds/brand-icon'
 import { breadcrumbPlayground } from './playgrounds/breadcrumb'
 import { breathPacerPlayground } from './playgrounds/breath-pacer'
@@ -28,6 +28,7 @@ import { buttonGroupPlayground } from './playgrounds/button-group'
 import { calendarPlayground } from './playgrounds/calendar'
 import { callScreenPlayground } from './playgrounds/call-screen'
 import { candleTimerPlayground } from './playgrounds/candle-timer'
+import { candlestickChartPlayground } from './playgrounds/candlestick-chart'
 import { cardPlayground } from './playgrounds/card'
 import { cardHeaderPlayground } from './playgrounds/card-header'
 import { cardWalletPlayground } from './playgrounds/card-wallet'
@@ -45,6 +46,7 @@ import { collapsiblePlayground } from './playgrounds/collapsible'
 import { colorPickerPlayground } from './playgrounds/color-picker'
 import { comboboxPlayground } from './playgrounds/combobox'
 import { commandPlayground } from './playgrounds/command'
+import { commentThreadPlayground } from './playgrounds/comment-thread'
 import { compassFieldPlayground } from './playgrounds/compass-field'
 import { confidenceTextPlayground } from './playgrounds/confidence-text'
 import { confirmSliderPlayground } from './playgrounds/confirm-slider'
@@ -52,8 +54,10 @@ import { contextMenuPlayground } from './playgrounds/context-menu'
 import { conversationScreenPlayground } from './playgrounds/conversation-screen'
 import { copyButtonPlayground } from './playgrounds/copy-button'
 import { countdownPlayground } from './playgrounds/countdown'
+import { couponFieldPlayground } from './playgrounds/coupon-field'
 import { creditCardPlayground } from './playgrounds/credit-card'
 import { dashboardScreenPlayground } from './playgrounds/dashboard-screen'
+import { dataTablePlayground } from './playgrounds/data-table'
 import { datePickerPlayground } from './playgrounds/date-picker'
 import { dayAgendaPlayground } from './playgrounds/day-agenda'
 import { dayRingPlayground } from './playgrounds/day-ring'
@@ -64,8 +68,8 @@ import { developingPhotoPlayground } from './playgrounds/developing-photo'
 import { dialPlayground } from './playgrounds/dial'
 import { dialogPlayground } from './playgrounds/dialog'
 import { directionPlayground } from './playgrounds/direction'
+import { documentViewerPlayground } from './playgrounds/document-viewer'
 import { dotPlayground } from './playgrounds/dot'
-import { drawerPlayground } from './playgrounds/drawer'
 import { dropdownMenuPlayground } from './playgrounds/dropdown-menu'
 import { eclipsePlayground } from './playgrounds/eclipse'
 import { editProfileScreenPlayground } from './playgrounds/edit-profile-screen'
@@ -75,11 +79,13 @@ import { emojiPickerPlayground } from './playgrounds/emoji-picker'
 import { emptyPlayground } from './playgrounds/empty'
 import { entrancePlayground } from './playgrounds/entrance'
 import { envelopePlayground } from './playgrounds/envelope'
+import { eventCalendarPlayground } from './playgrounds/event-calendar'
 import { expandingCardPlayground } from './playgrounds/expanding-card'
 import { featureTourPlayground } from './playgrounds/feature-tour'
 import { featuredIconPlayground } from './playgrounds/featured-icon'
 import { feedbackScreenPlayground } from './playgrounds/feedback-screen'
 import { fieldPlayground } from './playgrounds/field'
+import { fileBrowserPlayground } from './playgrounds/file-browser'
 import { fileIconPlayground } from './playgrounds/file-icon'
 import { fileUploadPlayground } from './playgrounds/file-upload'
 import { filterBarPlayground } from './playgrounds/filter-bar'
@@ -92,8 +98,10 @@ import { foldedPaperPlayground } from './playgrounds/folded-paper'
 import { forgotPasswordScreenPlayground } from './playgrounds/forgot-password-screen'
 import { formPlayground } from './playgrounds/form'
 import { gradientPickerPlayground } from './playgrounds/gradient-picker'
+import { groupedBarsPlayground } from './playgrounds/grouped-bars'
 import { habitGardenPlayground } from './playgrounds/habit-garden'
 import { headerNavigationPlayground } from './playgrounds/header-navigation'
+import { heatMapPlayground } from './playgrounds/heat-map'
 import { helpScreenPlayground } from './playgrounds/help-screen'
 import { highlightTextPlayground } from './playgrounds/highlight-text'
 import { hintPlayground } from './playgrounds/hint'
@@ -146,6 +154,7 @@ import { numberKeypadPlayground } from './playgrounds/number-keypad'
 import { numberTickerPlayground } from './playgrounds/number-ticker'
 import { offlineOutboxPlayground } from './playgrounds/offline-outbox'
 import { oneLinePlayground } from './playgrounds/one-line'
+import { orderSummaryPlayground } from './playgrounds/order-summary'
 import { orderTrackingScreenPlayground } from './playgrounds/order-tracking-screen'
 import { pageHeaderPlayground } from './playgrounds/page-header'
 import { paginationPlayground } from './playgrounds/pagination'
@@ -164,6 +173,7 @@ import { problemScreenPlayground } from './playgrounds/problem-screen'
 import { profileScreenPlayground } from './playgrounds/profile-screen'
 import { progressPlayground } from './playgrounds/progress'
 import { progressStepsPlayground } from './playgrounds/progress-steps'
+import { projectTimelinePlayground } from './playgrounds/project-timeline'
 import { pullToRefreshPlayground } from './playgrounds/pull-to-refresh'
 import { qrCodePlayground } from './playgrounds/qr-code'
 import { questionnairePlayground } from './playgrounds/questionnaire'
@@ -176,6 +186,7 @@ import { receiptPrinterPlayground } from './playgrounds/receipt-printer'
 import { reorderListPlayground } from './playgrounds/reorder-list'
 import { resizablePlayground } from './playgrounds/resizable'
 import { sandPlatePlayground } from './playgrounds/sand-plate'
+import { savedCardsPlayground } from './playgrounds/saved-cards'
 import { savingsJarPlayground } from './playgrounds/savings-jar'
 import { scratchCardPlayground } from './playgrounds/scratch-card'
 import { scrollAreaPlayground } from './playgrounds/scroll-area'
@@ -200,9 +211,7 @@ import { signaturePadPlayground } from './playgrounds/signature-pad'
 import { skeletonPlayground } from './playgrounds/skeleton'
 import { sliderPlayground } from './playgrounds/slider'
 import { socialButtonPlayground } from './playgrounds/social-button'
-import { sonnerPlayground } from './playgrounds/sonner'
 import { sortDeckPlayground } from './playgrounds/sort-deck'
-import { sortableTablePlayground } from './playgrounds/sortable-table'
 import { sourcePeekPlayground } from './playgrounds/source-peek'
 import { speedDialPlayground } from './playgrounds/speed-dial'
 import { spinnerPlayground } from './playgrounds/spinner'
@@ -268,7 +277,6 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/badge-group': badgeGroupPlayground,
   '/components/bill-splitter': billSplitterPlayground,
   '/components/body-map': bodyMapPlayground,
-  '/components/bottom-sheet': bottomSheetPlayground,
   '/components/brand-icon': brandIconPlayground,
   '/components/breadcrumb': breadcrumbPlayground,
   '/components/breath-pacer': breathPacerPlayground,
@@ -307,7 +315,6 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/dialog': dialogPlayground,
   '/components/direction': directionPlayground,
   '/components/dot': dotPlayground,
-  '/components/drawer': drawerPlayground,
   '/components/dropdown-menu': dropdownMenuPlayground,
   '/components/emoji-picker': emojiPickerPlayground,
   '/components/empty': emptyPlayground,
@@ -332,6 +339,18 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/highlight-text': highlightTextPlayground,
   '/components/loading-cover': loadingCoverPlayground,
   '/components/detail-list': detailListPlayground,
+  '/components/event-calendar': eventCalendarPlayground,
+  '/components/project-timeline': projectTimelinePlayground,
+  '/components/address-search': addressSearchPlayground,
+  '/components/coupon-field': couponFieldPlayground,
+  '/components/saved-cards': savedCardsPlayground,
+  '/components/order-summary': orderSummaryPlayground,
+  '/components/heat-map': heatMapPlayground,
+  '/components/candlestick-chart': candlestickChartPlayground,
+  '/components/grouped-bars': groupedBarsPlayground,
+  '/components/file-browser': fileBrowserPlayground,
+  '/components/comment-thread': commentThreadPlayground,
+  '/components/document-viewer': documentViewerPlayground,
   '/components/section-list': sectionListPlayground,
   '/components/floating-button': floatingButtonPlayground,
   '/components/floor-plan': floorPlanPlayground,
@@ -458,9 +477,8 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/skeleton': skeletonPlayground,
   '/components/slider': sliderPlayground,
   '/components/social-button': socialButtonPlayground,
-  '/components/sonner': sonnerPlayground,
   '/components/sort-deck': sortDeckPlayground,
-  '/components/sortable-table': sortableTablePlayground,
+  '/components/data-table': dataTablePlayground,
   '/components/source-peek': sourcePeekPlayground,
   '/components/speed-dial': speedDialPlayground,
   '/components/spinner': spinnerPlayground,

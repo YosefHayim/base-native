@@ -192,6 +192,50 @@
   "sidewaysApi": "axis=\"horizontal\"",
   "saved": "Saved",
   "money": "€{amount}",
+  "fourLinesName": "Four lines",
+  "fourLinesNote": "Each has its own dashes, so nobody needs the color",
+  "fourBarsName": "Four kinds of bars",
+  "fourBarsNote": "Solid, hollow, soft and striped",
+  "ownColorsName": "Your own colors",
+  "ownColorsApi": "config={{ rye: { label, color } }}",
+  "breadSeries": [
+    {
+      "name": "Rye",
+      "readings": [
+        { "label": "Mon", "amount": 62 },
+        { "label": "Tue", "amount": 70 },
+        { "label": "Wed", "amount": 66 },
+        { "label": "Thu", "amount": 88 }
+      ]
+    },
+    {
+      "name": "Wheat",
+      "readings": [
+        { "label": "Mon", "amount": 48 },
+        { "label": "Tue", "amount": 44 },
+        { "label": "Wed", "amount": 57 },
+        { "label": "Thu", "amount": 60 }
+      ]
+    },
+    {
+      "name": "Spelt",
+      "readings": [
+        { "label": "Mon", "amount": 30 },
+        { "label": "Tue", "amount": 36 },
+        { "label": "Wed", "amount": 33 },
+        { "label": "Thu", "amount": 42 }
+      ]
+    },
+    {
+      "name": "Oat",
+      "readings": [
+        { "label": "Mon", "amount": 14 },
+        { "label": "Tue", "amount": 19 },
+        { "label": "Wed", "amount": 24 },
+        { "label": "Thu", "amount": 22 }
+      ]
+    }
+  ],
   "orders": "Orders",
   "savedReadings": [
     {
@@ -252,7 +296,7 @@
     {
       "name": "Chart series",
       "kind": "readonly ChartSeries[]",
-      "notes": "Named sets of labelled amounts. All of them share the labels of the first. Required."
+      "notes": "Named sets of labelled amounts. All of them share the labels of the first. Each may have its own color. Required."
     },
     {
       "name": "Chart type",
@@ -282,7 +326,7 @@
     {
       "name": "ChartContainer config",
       "kind": "ChartConfig",
-      "notes": "Name of each series, read by screen readers. Required."
+      "notes": "Label of each series, read by screen readers, and its own color if you like. A chart inside finds it by the name of its series. Required."
     },
     {
       "name": "ChartContainer children",

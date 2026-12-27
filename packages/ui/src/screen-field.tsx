@@ -1,5 +1,7 @@
-import { type ReactNode, type Ref, useState } from 'react'
+import { type ReactNode, type Ref, useEffect, useState } from 'react'
 import {
+  AccessibilityInfo,
+  Platform,
   StyleSheet,
   Text,
   TextInput,
@@ -36,6 +38,25 @@ export function ScreenField({
   const looks = useLooks(describeLooks)
   const [isFocused, setIsFocused] = useState(false)
   const isWrong = problem != null
+
+  // VoiceOver knows no live regions. The pause lets it finish the letter or the
+  // button, and words that change while somebody types are said only once.
+  useEffect(
+    function sayProblemOnIphone() {
+      if (Platform.OS != 'ios' || problem == null) {
+        return
+      }
+
+      const timer = setTimeout(function sayProblem() {
+        AccessibilityInfo.announceForAccessibility(problem)
+      }, SPEAKING_PAUSE)
+
+      return function stopWaiting() {
+        clearTimeout(timer)
+      }
+    },
+    [problem],
+  )
 
   return (
     <View style={looks.whole}>
@@ -86,6 +107,8 @@ export function ScreenField({
   )
 }
 
+const SPEAKING_PAUSE = 600
+
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
     whole: {
@@ -117,6 +140,7 @@ function describeLooks(theme: Theme) {
     },
     input: {
       flex: 1,
+      minWidth: 0,
       minHeight: 50,
       paddingHorizontal: 16,
       color: theme.foreground,

@@ -19,6 +19,7 @@ import { CHANGE_MILLISECONDS } from './use-glide'
 
 interface ChartLegendRowProps {
   series: readonly ChartSeries[]
+  isLine: boolean
 }
 
 interface TickProps {
@@ -51,7 +52,7 @@ export const LABEL_LINE_HEIGHT = 16
 
 const NARROWEST_CATEGORY = 46
 
-export function ChartLegendRow({ series }: ChartLegendRowProps) {
+export function ChartLegendRow({ series, isLine }: ChartLegendRowProps) {
   const looks = useLooks(describeLooks)
 
   return (
@@ -59,7 +60,11 @@ export function ChartLegendRow({ series }: ChartLegendRowProps) {
       {series.map(function showName(oneSeries, seriesIndex) {
         return (
           <View key={oneSeries.name} style={looks.legendName}>
-            <ChartSwatch seriesIndex={seriesIndex} />
+            <ChartSwatch
+              color={oneSeries.color}
+              isLine={isLine}
+              seriesIndex={seriesIndex}
+            />
             <Text style={looks.name}>{oneSeries.name}</Text>
           </View>
         )

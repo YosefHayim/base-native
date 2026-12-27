@@ -1,0 +1,133 @@
+{
+  "title": "File browser",
+  "description": "Folders and files as a list or as pictures. A folder shows what is in it before you open it, and coming back you find the one you left.",
+  "showcaseTitle": "Studio files",
+  "showcaseHint": "Hold a file to choose it, then more with one press each",
+  "showcaseUpload": "New cups",
+  "showcaseToday": "Today",
+  "showcaseDeleted": "deleted",
+  "showcaseBringBack": "Bring back",
+  "delete": "Delete",
+  "share": "Share",
+  "move": "Move",
+  "listTitle": "List",
+  "listNote": "One more press on Name, Date or Size turns the order round.",
+  "listName": "Two folders deep",
+  "listLine": "The way back stands on top. Shift chooses everything between two files.",
+  "listHint": "Open a file, or choose some",
+  "listOpened": "Opened",
+  "listShared": "Shared:",
+  "listMoved": "Moved:",
+  "uploadTitle": "Uploading",
+  "uploadNote": "What is still on its way stands first and can't be chosen yet.",
+  "uploadName": "One moving, one failed",
+  "uploadApi": "status: 'uploading' | 'failed'\nprogress: 62",
+  "emptyName": "An empty folder",
+  "emptyApi": "onUpload={pickFiles}",
+  "stateTitle": "The folder itself",
+  "stateNote": "For folders that come from a server one by one.",
+  "loadingName": "Loading",
+  "loadingApi": "status=\"loading\"",
+  "failedName": "Did not open",
+  "failedApi": "status=\"failed\"\nonRetry={openAgain}",
+  "installCommand": "npx base-native add file-browser",
+  "manualImport": "import { FileBrowser } from 'base-native/file-browser'",
+  "codeSample": "import { type BrowserEntry, FileBrowser } from 'base-native/file-browser'\n\nconst entries: BrowserEntry[] = [\n  { id: 'clients', name: 'Clients', kind: 'folder' },\n  {\n    id: 'order',\n    name: 'Order 214.pdf',\n    kind: 'pdf',\n    folderId: 'clients',\n    byteCount: 96000,\n    changedLabel: '9 Feb',\n  },\n]\n\nexport function StudioFiles() {\n  return <FileBrowser entries={entries} />\n}",
+  "api": [
+    {
+      "name": "entries",
+      "kind": "BrowserEntry[]",
+      "notes": "All folders and files in one list. Each has an id, a name and a kind (folder, or the ending of a file), and says with folderId where it lies. Optional: byteCount, changedAt, changedLabel, picture, status and progress. Required."
+    },
+    {
+      "name": "onOpenFile",
+      "kind": "(file: BrowserEntry) => void",
+      "notes": "Runs when a file is pressed. Folders open by themselves."
+    },
+    {
+      "name": "actions",
+      "kind": "FileAction[]",
+      "notes": "What can be done with chosen files, up to 4. Each has an id, label, icon and onPress, which gets the chosen ids. Without them nothing can be chosen."
+    },
+    {
+      "name": "onUpload",
+      "kind": "(folderId: string | null) => void",
+      "notes": "Shows the plus button. Open your file picker here, and add the files to entries."
+    },
+    {
+      "name": "onUploadRetry",
+      "kind": "(entryId: string) => void",
+      "notes": "Uploads a failed file again. Without it the button is left out."
+    },
+    {
+      "name": "onUploadCancel",
+      "kind": "(entryId: string) => void",
+      "notes": "Stops an upload, or takes a failed one away. Without it the button is left out."
+    },
+    {
+      "name": "folderId",
+      "kind": "string | null",
+      "notes": "The open folder, when your app decides. Null is the top."
+    },
+    {
+      "name": "defaultFolderId",
+      "kind": "string | null",
+      "notes": "The folder that is open at the start. Default null, the top."
+    },
+    {
+      "name": "onFolderChange",
+      "kind": "(folderId: string | null) => void",
+      "notes": "Runs when another folder is opened, a good moment to load it."
+    },
+    {
+      "name": "layout",
+      "kind": "list | grid",
+      "notes": "Rows or pictures, when your app decides."
+    },
+    {
+      "name": "defaultLayout",
+      "kind": "list | grid",
+      "notes": "Rows or pictures at the start. Default list."
+    },
+    {
+      "name": "onLayoutChange",
+      "kind": "(layout: FileLayout) => void",
+      "notes": "Runs when somebody changes between the two."
+    },
+    {
+      "name": "order",
+      "kind": "name | name-reversed | newest | oldest | largest | smallest",
+      "notes": "The order, when your app decides. Folders always stand before files."
+    },
+    {
+      "name": "defaultOrder",
+      "kind": "name | name-reversed | newest | oldest | largest | smallest",
+      "notes": "The order at the start. Default name."
+    },
+    {
+      "name": "onOrderChange",
+      "kind": "(order: FileOrder) => void",
+      "notes": "Runs when somebody changes the order."
+    },
+    {
+      "name": "status",
+      "kind": "ready | loading | failed",
+      "notes": "How the open folder itself is doing. Default ready."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => void",
+      "notes": "Opens a failed folder again."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<FileBrowserLabels>",
+      "notes": "The browser's own words, for another language."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

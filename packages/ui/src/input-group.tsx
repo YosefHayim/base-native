@@ -94,6 +94,8 @@ interface InputGroupAddonProps {
 }
 
 interface InputGroupButtonProps {
+  // Names a button that shows only an icon.
+  label?: string
   children: ReactNode
   variant?: InputGroupButtonVariant
   size?: InputGroupButtonSize
@@ -108,6 +110,8 @@ interface InputGroupTextProps {
 }
 
 interface InputGroupInputProps {
+  // What a screen reader says. Nothing is shown.
+  label?: string
   value?: string
   onChangeText?: (typed: string) => void
   placeholder?: string
@@ -116,6 +120,8 @@ interface InputGroupInputProps {
 }
 
 interface InputGroupTextareaProps {
+  // What a screen reader says. Nothing is shown.
+  label?: string
   value?: string
   onChangeText?: (typed: string) => void
   placeholder?: string
@@ -255,6 +261,7 @@ export function InputGroupAddon({
 }
 
 export function InputGroupButton({
+  label,
   children,
   variant = 'ghost',
   size = 'xs',
@@ -294,6 +301,7 @@ export function InputGroupButton({
   // A blocked button still takes the press, so the addon does not focus.
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ disabled: isBlocked }}
       onPress={handlePress}
@@ -311,6 +319,7 @@ export function InputGroupText({ children, style }: InputGroupTextProps) {
 }
 
 export function InputGroupInput({
+  label,
   value: typed,
   onChangeText,
   placeholder,
@@ -344,6 +353,7 @@ export function InputGroupInput({
 
   return (
     <TextInput
+      accessibilityLabel={label}
       accessibilityState={{ disabled: isFieldDisabled }}
       editable={isEditable}
       placeholderTextColor={theme.mutedForeground}
@@ -358,6 +368,7 @@ export function InputGroupInput({
 }
 
 export function InputGroupTextarea({
+  label,
   value: typed,
   onChangeText,
   placeholder,
@@ -391,6 +402,7 @@ export function InputGroupTextarea({
 
   return (
     <TextInput
+      accessibilityLabel={label}
       accessibilityState={{ disabled: isFieldDisabled }}
       editable={isEditable}
       multiline={true}

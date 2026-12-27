@@ -43,6 +43,9 @@ interface ChartReadingProps {
   axis: ChartAxis
   size: PlotSize
   formatValue: FormatValue
+  isLine?: boolean
+  // Without it only the line is drawn, for a chart whose legend has the values.
+  hasLabel?: boolean
 }
 
 // Over the row of names, which it repeats, so it covers less of the drawing.
@@ -147,6 +150,8 @@ export function ChartReadingMark({
   axis,
   size,
   formatValue,
+  isLine = false,
+  hasLabel = true,
 }: ChartReadingProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
@@ -214,31 +219,37 @@ export function ChartReadingMark({
         ]}
       />
 
-      <View onLayout={measureLabel} style={[looks.label, labelPlace]}>
-        <Text numberOfLines={1} style={looks.place}>
-          {readPlaceName(series, shownSlot)}
-        </Text>
+      {hasLabel && (
+        <View onLayout={measureLabel} style={[looks.label, labelPlace]}>
+          <Text numberOfLines={1} style={looks.place}>
+            {readPlaceName(series, shownSlot)}
+          </Text>
 
-        {series.map(function showAmount(oneSeries, seriesIndex) {
-          const reading = oneSeries.readings[shownSlot]
+          {series.map(function showAmount(oneSeries, seriesIndex) {
+            const reading = oneSeries.readings[shownSlot]
 
-          if (reading == null) {
-            return null
-          }
+            if (reading == null) {
+              return null
+            }
 
-          return (
-            <View key={oneSeries.name} style={looks.amountRow}>
-              <ChartSwatch seriesIndex={seriesIndex} />
-              <Text numberOfLines={1} style={looks.name}>
-                {oneSeries.name}
-              </Text>
-              <Text numberOfLines={1} style={looks.amount}>
-                {formatValue(reading.amount)}
-              </Text>
-            </View>
-          )
-        })}
-      </View>
+            return (
+              <View key={oneSeries.name} style={looks.amountRow}>
+                <ChartSwatch
+                  color={oneSeries.color}
+                  isLine={isLine}
+                  seriesIndex={seriesIndex}
+                />
+                <Text numberOfLines={1} style={looks.name}>
+                  {oneSeries.name}
+                </Text>
+                <Text numberOfLines={1} style={looks.amount}>
+                  {formatValue(reading.amount)}
+                </Text>
+              </View>
+            )
+          })}
+        </View>
+      )}
     </Animated.View>
   )
 }

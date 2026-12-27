@@ -18,6 +18,11 @@
   "codeSample": "import { Toggle } from 'base-native/toggle'\n\nexport function ToggleSample() {\n  return <Toggle>Bold</Toggle>\n}",
   "api": [
     {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says. Required when the toggle shows an icon instead of words."
+    },
+    {
       "name": "pressed",
       "kind": "boolean",
       "notes": "Whether it is on. Leave out to let it manage itself."

@@ -130,6 +130,9 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/multi-select',
       '/components/time-picker',
       '/components/editable-text',
+      '/components/address-search',
+      '/components/coupon-field',
+      '/components/saved-cards',
     ],
   },
   {
@@ -162,9 +165,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/dialog',
       '/components/alert-dialog',
       '/components/sheet',
-      '/components/bottom-sheet',
       '/components/action-sheet',
-      '/components/drawer',
       '/components/popover',
       '/components/tooltip',
       '/components/hover-card',
@@ -183,7 +184,6 @@ export const componentGroups: readonly ComponentGroup[] = [
     line: 'Saying what happened and what is running',
     hrefs: [
       '/components/toast',
-      '/components/sonner',
       '/components/alert',
       '/components/notice-bar',
       '/components/progress',
@@ -237,7 +237,7 @@ export const componentGroups: readonly ComponentGroup[] = [
     line: 'Lists, numbers and charts',
     hrefs: [
       '/components/table',
-      '/components/sortable-table',
+      '/components/data-table',
       '/components/chart',
       '/components/pie-chart',
       '/components/radar-chart',
@@ -268,6 +268,13 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/section-list',
       '/components/detail-list',
       '/components/highlight-text',
+      '/components/event-calendar',
+      '/components/project-timeline',
+      '/components/order-summary',
+      '/components/heat-map',
+      '/components/candlestick-chart',
+      '/components/grouped-bars',
+      '/components/file-browser',
     ],
   },
   {
@@ -322,6 +329,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/confidence-text',
       '/components/voice-note',
       '/components/memory-shelf',
+      '/components/comment-thread',
     ],
   },
   {
@@ -339,6 +347,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/video-player',
       '/components/image-cropper',
       '/components/story-viewer',
+      '/components/document-viewer',
     ],
   },
 ]

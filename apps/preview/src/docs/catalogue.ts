@@ -12,7 +12,6 @@ export type CatalogueHref =
   | '/components/background-pattern'
   | '/components/badge'
   | '/components/badge-group'
-  | '/components/bottom-sheet'
   | '/components/brand-icon'
   | '/components/breadcrumb'
   | '/components/bubble'
@@ -37,7 +36,6 @@ export type CatalogueHref =
   | '/components/dialog'
   | '/components/direction'
   | '/components/dot'
-  | '/components/drawer'
   | '/components/dropdown-menu'
   | '/components/empty'
   | '/components/entrance'
@@ -58,6 +56,18 @@ export type CatalogueHref =
   | '/components/highlight-text'
   | '/components/loading-cover'
   | '/components/detail-list'
+  | '/components/event-calendar'
+  | '/components/project-timeline'
+  | '/components/address-search'
+  | '/components/coupon-field'
+  | '/components/saved-cards'
+  | '/components/order-summary'
+  | '/components/heat-map'
+  | '/components/candlestick-chart'
+  | '/components/grouped-bars'
+  | '/components/file-browser'
+  | '/components/comment-thread'
+  | '/components/document-viewer'
   | '/components/section-list'
   | '/components/pill-pack'
   | '/components/body-map'
@@ -170,8 +180,7 @@ export type CatalogueHref =
   | '/components/skeleton'
   | '/components/slider'
   | '/components/social-button'
-  | '/components/sonner'
-  | '/components/sortable-table'
+  | '/components/data-table'
   | '/components/speed-dial'
   | '/components/stepper'
   | '/components/spinner'
@@ -296,7 +305,6 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Background pattern', '/components/background-pattern'),
   createLiveCard('Badge', '/components/badge'),
   createLiveCard('Badge group', '/components/badge-group'),
-  createLiveCard('Bottom sheet', '/components/bottom-sheet'),
   createLiveCard('Brand icon', '/components/brand-icon'),
   createLiveCard('Breadcrumb', '/components/breadcrumb'),
   createLiveCard('Bubble', '/components/bubble'),
@@ -331,7 +339,6 @@ export const catalogueEntries: CatalogueEntry[] = [
   },
   createLiveCard('Direction', '/components/direction'),
   createLiveCard('Dot', '/components/dot'),
-  createLiveCard('Drawer', '/components/drawer'),
   createLiveCard('Dropdown menu', '/components/dropdown-menu'),
   createLiveCard('Empty', '/components/empty'),
   createLiveCard('Entrance', '/components/entrance'),
@@ -352,6 +359,18 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Highlight text', '/components/highlight-text'),
   createLiveCard('Loading cover', '/components/loading-cover'),
   createLiveCard('Detail list', '/components/detail-list'),
+  createLiveCard('Event calendar', '/components/event-calendar'),
+  createLiveCard('Project timeline', '/components/project-timeline'),
+  createLiveCard('Address search', '/components/address-search'),
+  createLiveCard('Coupon field', '/components/coupon-field'),
+  createLiveCard('Saved cards', '/components/saved-cards'),
+  createLiveCard('Order summary', '/components/order-summary'),
+  createLiveCard('Heat map', '/components/heat-map'),
+  createLiveCard('Candlestick chart', '/components/candlestick-chart'),
+  createLiveCard('Grouped bars', '/components/grouped-bars'),
+  createLiveCard('File browser', '/components/file-browser'),
+  createLiveCard('Comment thread', '/components/comment-thread'),
+  createLiveCard('Document viewer', '/components/document-viewer'),
   createLiveCard('Section list', '/components/section-list'),
   createLiveCard('Pill pack', '/components/pill-pack'),
   createLiveCard('Body map', '/components/body-map'),
@@ -469,8 +488,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   },
   createLiveCard('Slider', '/components/slider'),
   createLiveCard('Social button', '/components/social-button'),
-  createLiveCard('Sonner', '/components/sonner'),
-  createLiveCard('Sortable table', '/components/sortable-table'),
+  createLiveCard('Data table', '/components/data-table'),
   createLiveCard('Speed dial', '/components/speed-dial'),
   createLiveCard('Stepper', '/components/stepper'),
   createLiveCard('Spinner', '/components/spinner'),

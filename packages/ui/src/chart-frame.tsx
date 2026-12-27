@@ -35,12 +35,14 @@ import {
   type ChartType,
   describeScale,
   listAmounts,
+  listColors,
   listLabels,
   mixScales,
   type PlotSize,
   readPeak,
   writeTick,
 } from './chart-scale'
+import { isDrawnAsLine } from './chart-series-look'
 import { ChartShape } from './chart-shape'
 import { CrossFade } from './cross-fade'
 import type { Theme } from './theme'
@@ -85,6 +87,7 @@ export function ChartFrame({
   const labels = listLabels(series)
   const amounts = listAmounts(series)
   const slotCount = labels.length
+  const isLine = isDrawnAsLine(type)
 
   const targetScale = describeScale(readPeak(series, type))
   const scale = useGlide({
@@ -172,6 +175,7 @@ export function ChartFrame({
           <ChartShape
             amounts={amounts}
             axis={axis}
+            colors={listColors(series)}
             drawsIn={shapeName == firstShapeName}
             isMirrored={isRightToLeft}
             size={size}
@@ -194,6 +198,7 @@ export function ChartFrame({
         <ChartReadingMark
           axis={axis}
           formatValue={formatValue}
+          isLine={isLine}
           series={series}
           size={size}
           slot={slot}
@@ -218,7 +223,9 @@ export function ChartFrame({
       style={[looks.drawing, { maxWidth: widest }, gap != null && { gap }]}
       tabIndex={0}
     >
-      <ChartLegendRow series={series} />
+      <CrossFade milliseconds={CHANGE_MILLISECONDS} name={`legend-${isLine}`}>
+        <ChartLegendRow isLine={isLine} series={series} />
+      </CrossFade>
 
       {axis == 'vertical' && (
         <>

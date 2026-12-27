@@ -19,9 +19,11 @@ import { ChevronDownMark } from './marks'
 import { writeMoney } from './money-text'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
+import { OrderSummaryFold } from './order-summary-fold'
 import {
   countPieces,
   explainChange,
+  listAmountMistakes,
   listOrderParts,
   type OrderAmounts,
   type OrderChange,
@@ -36,6 +38,7 @@ import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
+export { writeMoney } from './money-text'
 export type {
   OrderAmounts,
   OrderDiscount,
@@ -137,11 +140,16 @@ export function OrderSummary({
   const isOpen = folded.isOpen || isFoldable == false
   const hasOnlyLines = parts.length == 1
   const hasIncludedTax = taxIncluded && tax != null
-  let foldName = 'folded'
+  const mistakes = listAmountMistakes({ lines, discounts }).join(' ')
 
-  if (isOpen) {
-    foldName = 'open'
-  }
+  useEffect(
+    function warnDeveloper() {
+      if (__DEV__ && mistakes != '') {
+        console.warn(`OrderSummary: ${mistakes}`)
+      }
+    },
+    [mistakes],
+  )
 
   function writeAmount(cents: number) {
     return writeMoney({ cents, currency, locale })
@@ -179,54 +187,50 @@ export function OrderSummary({
           onPress={toggleFold}
         />
 
-        <CrossFade name={foldName}>
-          {isOpen && (
-            <View>
-              <View style={looks.lines}>
-                {lines.map(function showLine(line) {
-                  return (
-                    <LineRow
-                      key={line.id}
-                      line={line}
-                      numberEffect={numberEffect}
-                      writeAmount={writeAmount}
-                    />
-                  )
-                })}
-              </View>
+        <OrderSummaryFold isOpen={isOpen}>
+          <View style={looks.lines}>
+            {lines.map(function showLine(line) {
+              return (
+                <LineRow
+                  key={line.id}
+                  line={line}
+                  numberEffect={numberEffect}
+                  writeAmount={writeAmount}
+                />
+              )
+            })}
+          </View>
 
-              {children != null && (
-                <View style={looks.between}>{children}</View>
-              )}
+          {children != null && <View style={looks.between}>{children}</View>}
 
-              {hasOnlyLines == false && (
-                <View style={looks.parts}>
-                  {parts.map(function showPart(part) {
-                    return (
-                      <PartRow
-                        key={part.id}
-                        labels={labels}
-                        numberEffect={numberEffect}
-                        part={part}
-                        writeAmount={writeAmount}
-                      />
-                    )
-                  })}
-                </View>
-              )}
+          {hasOnlyLines == false && (
+            <View style={looks.parts}>
+              {parts.map(function showPart(part) {
+                return (
+                  <PartRow
+                    key={part.id}
+                    labels={labels}
+                    numberEffect={numberEffect}
+                    part={part}
+                    writeAmount={writeAmount}
+                  />
+                )
+              })}
             </View>
           )}
-        </CrossFade>
+        </OrderSummaryFold>
 
         <View style={looks.total}>
           <View style={looks.totalRow}>
-            <Text style={looks.totalLabel}>{labels.total}</Text>
+            <View style={looks.totalWords}>
+              <Text style={looks.totalLabel}>{labels.total}</Text>
 
-            <CrossFade name={changeWords} style={looks.change}>
-              <Text aria-hidden numberOfLines={1} style={looks.changeWords}>
-                {changeWords}
-              </Text>
-            </CrossFade>
+              <CrossFade name={changeWords} style={looks.change}>
+                <Text aria-hidden numberOfLines={2} style={looks.changeWords}>
+                  {changeWords}
+                </Text>
+              </CrossFade>
+            </View>
 
             <MovingNumber effect={numberEffect} style={looks.totalAmount}>
               {writeAmount(total)}
@@ -577,21 +581,29 @@ function describeLooks(theme: Theme) {
     totalRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 10,
+      gap: 8,
     },
     totalLabel: {
       color: theme.foreground,
       fontSize: theme.bodySize,
       fontWeight: '600',
     },
-    change: {
+    // What changed goes under the word when both don't fit beside each other.
+    totalWords: {
       flex: 1,
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      columnGap: 10,
+    },
+    change: {
+      flexShrink: 1,
     },
     changeWords: {
       color: theme.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
-      textAlign: 'right',
+      lineHeight: 16,
     },
     totalAmount: {
       color: theme.foreground,

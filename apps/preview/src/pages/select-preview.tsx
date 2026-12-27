@@ -89,7 +89,7 @@ function showFruit(fruit: string) {
 function FruitFields({ fruits, position, size }: FruitFieldsProps) {
   return (
     <>
-      <SelectTrigger size={size}>
+      <SelectTrigger label={copy.fruitLabel} size={size}>
         <SelectValue placeholder={copy.placeholder} />
       </SelectTrigger>
 

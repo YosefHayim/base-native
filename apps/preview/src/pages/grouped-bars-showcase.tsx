@@ -1,0 +1,95 @@
+import { GroupedBars, type GroupedBarsLayout } from 'base-native/grouped-bars'
+import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/grouped-bars.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+import { listFerrySeries } from './grouped-bars-weeks'
+
+const spring = { first: 14, last: 21 }
+const islandSeries = listFerrySeries(copy.island)
+const citySeries = listFerrySeries(copy.city)
+
+export function GroupedBarsShowcase() {
+  const [route, setRoute] = useState('island')
+  const [layout, setLayout] = useState<GroupedBarsLayout>('grouped')
+  let series = islandSeries
+
+  if (route == 'city') {
+    series = citySeries
+  }
+
+  function chooseLayout(chosen: string) {
+    if (chosen == 'stacked') {
+      setLayout('stacked')
+      return
+    }
+
+    setLayout('grouped')
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.words}>
+        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <Text style={looks.subtitle}>{copy.showcaseSubtitle}</Text>
+      </View>
+
+      <Tabs entrance="none" onValueChange={setRoute} value={route}>
+        <TabsList style={looks.choices}>
+          <TabsTrigger style={looks.choice} value="island">
+            {copy.showcaseIsland}
+          </TabsTrigger>
+          <TabsTrigger style={looks.choice} value="city">
+            {copy.showcaseCity}
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+
+      <GroupedBars
+        defaultSpan={spring}
+        entrance="none"
+        label={copy.showcaseLabel}
+        layout={layout}
+        series={series}
+      />
+
+      <Tabs entrance="none" onValueChange={chooseLayout} value={layout}>
+        <TabsList style={looks.choices}>
+          <TabsTrigger style={looks.choice} value="grouped">
+            {copy.showcaseBeside}
+          </TabsTrigger>
+          <TabsTrigger style={looks.choice} value="stacked">
+            {copy.showcaseStacked}
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+    </ShowcaseSheet>
+  )
+}
+
+const looks = StyleSheet.create({
+  words: {
+    gap: 4,
+  },
+  title: {
+    textAlign: 'center',
+    color: theme.foreground,
+    fontSize: theme.titleSize,
+    fontWeight: '600',
+  },
+  subtitle: {
+    textAlign: 'center',
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  choices: {
+    width: '100%',
+  },
+  choice: {
+    flex: 1,
+  },
+})

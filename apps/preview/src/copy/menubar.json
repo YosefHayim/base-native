@@ -84,12 +84,12 @@
     {
       "name": "MenubarContent alignOffset",
       "kind": "number",
-      "notes": "Default -4."
+      "notes": "Default -3, in line with the bar."
     },
     {
       "name": "MenubarContent sideOffset",
       "kind": "number",
-      "notes": "Default 8."
+      "notes": "Default 9, which is 6 under the bar."
     },
     {
       "name": "MenubarContent style",

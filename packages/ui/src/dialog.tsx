@@ -7,6 +7,7 @@ import {
 } from 'react'
 import {
   Animated,
+  type LayoutChangeEvent,
   Modal,
   Pressable,
   type StyleProp,
@@ -17,8 +18,11 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { useModalRoom } from './modal-room'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { ToastWindow } from './toast-window'
+import { useWindowBackButton } from './use-back-button'
 import { useReducedMotion } from './use-reduced-motion'
 
 type DialogLayout = 'stacked' | 'horizontal'
@@ -48,17 +52,13 @@ interface DialogWordsProps {
   closeLabel: string
   isCloseShown: boolean
   onClose: () => void
+  onHeadingLayout: (event: LayoutChangeEvent) => void
+  onFooterLayout: (event: LayoutChangeEvent) => void
   children: ReactNode
 }
 
-interface DialogFaceProps {
+interface DialogFaceProps extends DialogWordsProps {
   layout: DialogLayout
-  title: string
-  message: string
-  closeLabel: string
-  isCloseShown: boolean
-  onClose: () => void
-  children: ReactNode
 }
 
 function DialogWords(words: DialogWordsProps) {
@@ -66,7 +66,7 @@ function DialogWords(words: DialogWordsProps) {
 
   return (
     <>
-      <View style={looks.heading}>
+      <View style={looks.heading} onLayout={words.onHeadingLayout}>
         <Text accessibilityRole="header" style={looks.title}>
           {words.title}
         </Text>
@@ -77,26 +77,18 @@ function DialogWords(words: DialogWordsProps) {
         />
       </View>
       <Text style={looks.message}>{words.message}</Text>
-      <View style={looks.actions}>{words.children}</View>
+      <View style={looks.actions} onLayout={words.onFooterLayout}>
+        {words.children}
+      </View>
     </>
   )
 }
 
-function DialogFace(face: DialogFaceProps): ReactElement {
+function DialogFace({ layout, ...face }: DialogFaceProps): ReactElement {
   const looks = useLooks(describeLooks)
-  const words = (
-    <DialogWords
-      closeLabel={face.closeLabel}
-      isCloseShown={face.isCloseShown}
-      message={face.message}
-      title={face.title}
-      onClose={face.onClose}
-    >
-      {face.children}
-    </DialogWords>
-  )
+  const words = <DialogWords {...face} />
 
-  switch (face.layout) {
+  switch (layout) {
     case 'horizontal':
       return (
         <>
@@ -150,6 +142,9 @@ export function Dialog({
 
   const [fade] = useState(createFade)
   const [isMounted, setIsMounted] = useState(false)
+  const [cardLine, setCardLine] = useState(NOT_MEASURED)
+  const [headingLine, setHeadingLine] = useState(NOT_MEASURED)
+  const [footerLine, setFooterLine] = useState(NOT_MEASURED)
   const isOpenRef = useRef(isOpen)
   const isReadyToMount = shouldMountNow(isOpen, isMounted)
 
@@ -207,49 +202,99 @@ export function Dialog({
     onOpenChange(false)
   }
 
+  const goBack = useWindowBackButton(isMounted, handleRequestClose)
+
   const cardScale = fade.interpolate({
     inputRange: [0, 1],
     outputRange: [pickClosedScale(isMotionReduced), 1],
   })
   const cardArrangement = pickCardArrangement(layout, looks)
+  const theme = useTheme()
+  const room = useModalRoom()
+
+  // The heading and the footer are measured from the top of the card.
+  const cardPlaces = {
+    cardTop: cardLine.top,
+    cardBottom: cardLine.bottom,
+    headingBottom: cardLine.top + headingLine.bottom,
+    footerTop: cardLine.top + footerLine.top,
+  }
+
+  function measureCard(event: LayoutChangeEvent) {
+    setCardLine(readLine(event))
+  }
+
+  function measureHeading(event: LayoutChangeEvent) {
+    setHeadingLine(readLine(event))
+  }
+
+  function measureFooter(event: LayoutChangeEvent) {
+    setFooterLine(readLine(event))
+  }
 
   return (
     <Entrance preset={entrance}>
       <Modal
         animationType="none"
+        navigationBarTranslucent
+        statusBarTranslucent
         transparent
         visible={isMounted}
-        onRequestClose={handleRequestClose}
+        onRequestClose={goBack}
       >
-        <View style={looks.fill}>
+        <View
+          style={[
+            looks.fill,
+            {
+              paddingTop: theme.dialogGap + room.top,
+              paddingBottom: theme.dialogGap + room.bottom + room.keyboard,
+            },
+          ]}
+        >
           <Animated.View style={[looks.scrim, { opacity: fade }]}>
-            <Pressable style={looks.scrimPress} onPress={handleRequestClose} />
+            <Pressable
+              accessible={false}
+              style={looks.scrimPress}
+              onPress={handleRequestClose}
+            />
           </Animated.View>
-          <Animated.View
-            accessibilityViewIsModal
-            style={[
-              looks.card,
-              cardArrangement,
-              { opacity: fade, transform: [{ scale: cardScale }] },
-              style,
-            ]}
-          >
-            <DialogFace
-              closeLabel={closeLabel}
-              isCloseShown={showCloseButton}
-              layout={layout}
-              message={description}
-              title={title}
-              onClose={handleRequestClose}
+          <ToastWindow card={cardPlaces}>
+            <Animated.View
+              style={[
+                looks.card,
+                cardArrangement,
+                { opacity: fade, transform: [{ scale: cardScale }] },
+                style,
+              ]}
+              onLayout={measureCard}
             >
-              {children}
-            </DialogFace>
-          </Animated.View>
+              <DialogFace
+                closeLabel={closeLabel}
+                isCloseShown={showCloseButton}
+                layout={layout}
+                message={description}
+                title={title}
+                onClose={handleRequestClose}
+                onFooterLayout={measureFooter}
+                onHeadingLayout={measureHeading}
+              >
+                {children}
+              </DialogFace>
+            </Animated.View>
+          </ToastWindow>
         </View>
       </Modal>
     </Entrance>
   )
 }
+
+function readLine(event: LayoutChangeEvent) {
+  const { y, height } = event.nativeEvent.layout
+
+  return { top: y, bottom: y + height }
+}
+
+const NOT_MEASURED = { top: 0, bottom: 0 }
 const horizontalPlateWidth = 160
 const sideFill = 1
 const tightEdge = 0
