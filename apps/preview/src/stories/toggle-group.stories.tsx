@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+import { expect } from 'storybook/test'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
@@ -119,7 +119,20 @@ function readSeenFill(toggle: HTMLElement): number {
   return seenShare
 }
 
-const TIME_TO_STAND_STILL = { timeout: 3000 }
+const TIME_TO_STAND_STILL = 1500
+
+// The right fill can also show for a moment on the way, so it looks only later.
+async function expectRightFilledAtRest(canvas: PlayStep['canvas']) {
+  await new Promise(function waitForTheEnd(finishWait) {
+    setTimeout(finishWait, TIME_TO_STAND_STILL)
+  })
+
+  const seenFills = TOGGLE_CHOICES.map(function readFill(choice) {
+    return readSeenFill(canvas.getByRole('button', { name: choice }))
+  })
+
+  await expect(seenFills).toEqual([0, 0, 1])
+}
 
 async function chooseWithTheKeyboard({ canvas, userEvent }: PlayStep) {
   const right = canvas.getByRole('button', { name: copy.right })
@@ -128,13 +141,7 @@ async function chooseWithTheKeyboard({ canvas, userEvent }: PlayStep) {
   await userEvent.keyboard('{Enter}')
   await expect(right).toHaveAttribute('aria-pressed', 'true')
 
-  await waitFor(function showsTheNewChoice() {
-    const seenFills = TOGGLE_CHOICES.map(function readFill(choice) {
-      return readSeenFill(canvas.getByRole('button', { name: choice }))
-    })
-
-    return expect(seenFills).toEqual([0, 0, 1])
-  }, TIME_TO_STAND_STILL)
+  await expectRightFilledAtRest(canvas)
 }
 
 const HALF_A_FADE = 90
@@ -151,13 +158,7 @@ async function changeItsMindTwice({ canvas, userEvent }: PlayStep) {
     })
   }
 
-  await waitFor(function showsTheLastChoice() {
-    const seenFills = TOGGLE_CHOICES.map(function readFill(choice) {
-      return readSeenFill(canvas.getByRole('button', { name: choice }))
-    })
-
-    return expect(seenFills).toEqual([0, 0, 1])
-  }, TIME_TO_STAND_STILL)
+  await expectRightFilledAtRest(canvas)
 }
 
 export const FillStaysAfterQuickPresses: Story = {
@@ -191,13 +192,7 @@ function GroupChosenByTheApp() {
 
 async function chooseFromOutside({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: ALIGN_RIGHT }))
-  await waitFor(function showsTheChoiceOfTheApp() {
-    const seenFills = TOGGLE_CHOICES.map(function readFill(choice) {
-      return readSeenFill(canvas.getByRole('button', { name: choice }))
-    })
-
-    return expect(seenFills).toEqual([0, 0, 1])
-  }, TIME_TO_STAND_STILL)
+  await expectRightFilledAtRest(canvas)
 }
 
 export const FillFollowsAChoiceOfTheApp: Story = {
