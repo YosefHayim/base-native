@@ -2,9 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 import { Button } from 'touchmade/button'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/button.json'
 import en from '../en.json'
+
+const classicDesign = createDesign({ motion: { selection: 'classic' } })
 
 const recordPress = fn()
 const recordStatus = fn()
@@ -140,7 +145,8 @@ export const WorkingButtonCannotBePressed: Story = {
 async function pressDoneButton({ args, canvas, userEvent }: PlayStep) {
   const button = canvas.getByRole('button', { name: copy.payLabel })
 
-  await expect(await canvas.findByText(copy.payDone)).toBeInTheDocument()
+  // Once for a screen reader, and once beside the check.
+  await expect(await canvas.findAllByText(copy.payDone)).toHaveLength(2)
   await userEvent.click(button)
   await expect(args.onPress).not.toHaveBeenCalled()
 
@@ -178,6 +184,180 @@ export const FailedButtonCanBePressedAtOnce: Story = {
     status: 'failed',
   },
   play: pressFailedButton,
+}
+
+async function waitPastADoublePress() {
+  await new Promise(function waitOn(finishWait) {
+    setTimeout(finishWait, 500)
+  })
+}
+
+async function confirmDeletion({ args, canvas, userEvent }: PlayStep) {
+  await userEvent.dblClick(
+    canvas.getByRole('button', { name: copy.deleteLabel }),
+  )
+  await expect(args.onPress).not.toHaveBeenCalled()
+
+  const answer = await canvas.findByRole('button', { name: copy.deleteYes })
+
+  await canvas.findByRole('button', { name: copy.deleteNo })
+  await waitPastADoublePress()
+  await userEvent.click(answer)
+  await expect(args.onPress).toHaveBeenCalledTimes(1)
+}
+
+const DELETE_QUESTION = {
+  question: copy.deleteQuestion,
+  yes: copy.deleteYes,
+  no: copy.deleteNo,
+}
+
+export const AsksOnceMoreBeforeItDeletes: Story = {
+  args: {
+    confirm: DELETE_QUESTION,
+    label: copy.deleteLabel,
+    onPress: recordPress,
+  },
+  play: confirmDeletion,
+}
+
+function askInAClassicApp() {
+  return (
+    <DesignProvider design={classicDesign}>
+      <Button
+        confirm={DELETE_QUESTION}
+        label={copy.deleteLabel}
+        onPress={recordPress}
+      />
+    </DesignProvider>
+  )
+}
+
+export const AsksInAClassicAppToo: Story = {
+  args: { onPress: recordPress },
+  render: askInAClassicApp,
+  play: confirmDeletion,
+}
+
+function askFromRightToLeft() {
+  return (
+    <DirectionProvider direction="rtl">
+      <View style={looks.start}>
+        <Button confirm={DELETE_QUESTION} label={copy.deleteLabel} />
+      </View>
+    </DirectionProvider>
+  )
+}
+
+async function splitTowardsTheLeft({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.deleteLabel }))
+
+  const yes = await canvas.findByRole('button', { name: copy.deleteYes })
+  const no = await canvas.findByRole('button', { name: copy.deleteNo })
+
+  await expect(no.getBoundingClientRect().right).toBeLessThan(
+    yes.getBoundingClientRect().right,
+  )
+  await expect(no.getBoundingClientRect().left).toBeLessThan(
+    yes.getBoundingClientRect().left,
+  )
+}
+
+async function pressBetweenTheChoices({ args, canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.deleteLabel }))
+
+  const no = await canvas.findByRole('button', { name: copy.deleteNo })
+  const { left, top, height } = no.getBoundingClientRect()
+  const between = document.elementFromPoint(left - 4, top + height / 2)
+
+  await waitPastADoublePress()
+
+  if (between == null) {
+    throw new Error('Nothing lies between the two choices')
+  }
+
+  await userEvent.click(between)
+  await expect(args.onPress).not.toHaveBeenCalled()
+}
+
+export const GapBetweenTheChoicesDeletesNothing: Story = {
+  args: {
+    confirm: DELETE_QUESTION,
+    label: copy.deleteLabel,
+    onPress: recordPress,
+  },
+  play: pressBetweenTheChoices,
+}
+
+export const SplitsFromRightToLeft: Story = {
+  render: askFromRightToLeft,
+  play: splitTowardsTheLeft,
+}
+
+async function keepPhoto({ args, canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.deleteLabel }))
+  await userEvent.click(
+    await canvas.findByRole('button', { name: copy.deleteNo }),
+  )
+
+  await expect(args.onPress).not.toHaveBeenCalled()
+  await expect(
+    canvas.getByRole('button', { name: copy.deleteLabel }),
+  ).toHaveFocus()
+  await expect(canvas.queryByRole('button', { name: copy.deleteNo })).toBeNull()
+}
+
+export const KeepsEverythingAfterNo: Story = {
+  args: {
+    confirm: DELETE_QUESTION,
+    label: copy.deleteLabel,
+    onPress: recordPress,
+  },
+  play: keepPhoto,
+}
+
+async function askWhyItIsLocked({ args, canvas, userEvent }: PlayStep) {
+  const button = canvas.getByRole('button', { name: copy.shareLabel })
+
+  await expect(button).toHaveAttribute('aria-disabled', 'true')
+  await userEvent.click(button)
+  await expect(args.onPress).not.toHaveBeenCalled()
+  await expect(
+    (await canvas.findAllByText(copy.lockedReason)).length,
+  ).toBeGreaterThan(0)
+}
+
+export const DisabledButtonSaysWhy: Story = {
+  args: {
+    disabled: true,
+    disabledReason: copy.lockedReason,
+    label: copy.shareLabel,
+    onPress: recordPress,
+  },
+  play: askWhyItIsLocked,
+}
+
+const TIME_AFTER_THE_USUAL_ENDING = 2300
+
+async function readReasonInPeace({ args, canvas }: PlayStep) {
+  await new Promise(function waitForTheEnding(finishWait) {
+    setTimeout(finishWait, TIME_AFTER_THE_USUAL_ENDING)
+  })
+
+  await expect(
+    canvas.getAllByText(copy.deleteFailedReason).length,
+  ).toBeGreaterThan(0)
+  await expect(args.onStatusChange).not.toHaveBeenCalled()
+}
+
+export const FailureStaysWithItsReason: Story = {
+  args: {
+    failedReason: copy.deleteFailedReason,
+    label: copy.deleteLabel,
+    onStatusChange: recordStatus,
+    status: 'failed',
+  },
+  play: readReasonInPeace,
 }
 
 function showSameWidth() {

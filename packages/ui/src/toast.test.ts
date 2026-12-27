@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { pressedButton } from './pressed-button'
 import { pickStayMilliseconds, toast, toastShelf } from './toast-shelf'
 
 function readTitles() {
@@ -63,6 +64,73 @@ describe('toasts called from anywhere', function describeCalls() {
     toast('Uploading', { id: uploadId, progressPortion: 0.5 })
 
     expect(readOnlyToast().round).not.toBe(firstRound)
+  })
+})
+
+describe('the button a toast comes out of', function describeButton() {
+  const saveButton = { node: 'save', color: 'black', radius: 8 }
+  const sendButton = { node: 'send', color: 'gray', radius: 8 }
+
+  beforeEach(function stopClock() {
+    vi.useFakeTimers()
+
+    return function startClock() {
+      vi.runAllTimers()
+      vi.useRealTimers()
+    }
+  })
+
+  it('is the one that was pressed last', function findsLastPressed() {
+    pressedButton.remember(sendButton)
+    pressedButton.remember(saveButton)
+    toast('Rota saved')
+
+    expect(readOnlyToast().button).toBe(saveButton)
+  })
+
+  it('is forgotten a second after the press', function forgets() {
+    pressedButton.remember(sendButton)
+    vi.advanceTimersByTime(600)
+    pressedButton.remember(saveButton)
+    vi.advanceTimersByTime(900)
+    expect(toast.button()).toBe(saveButton)
+
+    vi.advanceTimersByTime(200)
+    toast('Rota saved')
+    expect(readOnlyToast().button).toBeNull()
+  })
+
+  it('can be kept for a toast that comes after a long wait', function keepsButton() {
+    pressedButton.remember(saveButton)
+    const button = toast.button()
+
+    vi.advanceTimersByTime(5000)
+    toast('Rota saved', { from: button })
+
+    expect(readOnlyToast().button).toBe(saveButton)
+  })
+
+  it('is none when the app says so', function hasNone() {
+    pressedButton.remember(saveButton)
+    toast('Rota saved', { from: null })
+
+    expect(readOnlyToast().button).toBeNull()
+  })
+
+  it('can be a control of the app', function takesRef() {
+    toast('Rota saved', { from: { current: 'own control' } })
+
+    expect(readOnlyToast().button?.node).toBe('own control')
+  })
+
+  it('stays the same when the toast changes', function staysSame() {
+    pressedButton.remember(sendButton)
+    const sendingId = toast.loading('Sending the rota')
+
+    pressedButton.remember(saveButton)
+    toast.success('Rota sent', { id: sendingId })
+
+    expect(readOnlyToast().button).toBe(sendButton)
   })
 })
 

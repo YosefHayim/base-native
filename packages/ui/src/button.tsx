@@ -1,5 +1,14 @@
-import { type ReactNode, useContext } from 'react'
 import {
+  type ComponentRef,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import {
+  type GestureResponderEvent,
+  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -9,23 +18,38 @@ import {
 
 import { Announcement } from './announcement'
 import { readJoinedLook, sharedButtonJoint } from './button-joint'
+import { ButtonLiquid, LockSign } from './button-liquid'
+import type { ButtonTouch } from './button-liquid-body'
+import {
+  type ButtonMoment,
+  type ButtonNudge,
+  type ButtonNudgeKind,
+  type ButtonSplit,
+  readFlatDepth,
+} from './button-liquid-pose'
+import { ButtonNote } from './button-note'
 import {
   type ButtonStatus,
   ButtonStatusFace,
   readStatusWords,
   useShownStatus,
 } from './button-status'
+import { readButtonTouch } from './button-touch'
 import { ButtonUnreadCount } from './button-unread-count'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
+import { useIsRightToLeft } from './moving-marker'
+import { pressedButton } from './pressed-button'
 import { Text } from './text'
 import {
   type DescribeUnread,
   englishUnreadCountWords,
   readUnreadLabel,
 } from './unread-count-words'
+import { useReducedMotion } from './use-reduced-motion'
+import { useSelectionMotion } from './use-selection-motion'
 import { useWords } from './use-words'
 
 export type { ButtonStatus } from './button-status'
@@ -37,15 +61,28 @@ declare module './language' {
   }
 }
 
-interface ButtonWords extends Pick<SharedWords, 'loading'> {
+interface ButtonWords extends Pick<SharedWords, 'loading' | 'tryAgain'> {
   finished: string
   failed: string
+  yes: string
+  no: string
 }
 
 const englishWords = {
-  // Only heard, with a screen reader.
+  // Seen for a moment on a button that has the room for it, and heard.
   finished: 'Done',
+  // Only heard, with a screen reader.
   failed: 'Failed',
+  // The two answers to `confirm`.
+  yes: 'Yes',
+  no: 'No',
+}
+
+// Words for this one question. Without them it is answered with yes or no.
+export interface ButtonQuestion {
+  question: string
+  yes?: string
+  no?: string
 }
 
 export type ButtonVariant =
@@ -67,6 +104,12 @@ interface ButtonProps {
   loadingLabel?: string
   doneLabel?: string
   failedLabel?: string
+  // Beside the failed button, which then stays failed until the next try.
+  failedReason?: string
+  // Asked before `onPress`. The button comes apart into the two answers.
+  confirm?: string | ButtonQuestion
+  // Shown when somebody presses the disabled button.
+  disabledReason?: string
   count?: number | null
   hasDot?: boolean
   describeUnread?: DescribeUnread
@@ -90,6 +133,9 @@ export function Button({
   loadingLabel,
   doneLabel,
   failedLabel,
+  failedReason,
+  confirm,
+  disabledReason,
   count,
   hasDot,
   describeUnread,
@@ -101,7 +147,27 @@ export function Button({
   const chosenSize = pickButtonSize(size, looks)
   const chosenLook = pickButtonLook(variant, looks)
   const joint = useContext(sharedButtonJoint)
-  const shownStatus = useShownStatus(status ?? 'idle', onStatusChange)
+  const isMotionReduced = useReducedMotion()
+  const selectionMotion = useSelectionMotion()
+  const isRightToLeft = useIsRightToLeft()
+  const buttonNode = useRef<ComponentRef<typeof View>>(null)
+  const canAnswer = useRef(false)
+  const [wasAsked, setWasAsked] = useState(false)
+  const [split, setSplit] = useState<ButtonSplit | null>(null)
+  const [touch, setTouch] = useState<ButtonTouch | null>(null)
+  const [nudge, setNudge] = useState(NO_NUDGE)
+  const [isBodyAtRest, setIsBodyAtRest] = useState(true)
+  // Counts the refused presses, so that each one shows the reason in full.
+  const [refusals, setRefusals] = useState(0)
+
+  if (isDisabled == false && refusals > 0) {
+    setRefusals(0)
+  }
+
+  const shownStatus = useShownStatus(status ?? 'idle', {
+    onStatusChange,
+    staysFailed: failedReason != null,
+  })
   const words = useWords('button', englishWords, {
     loading: loadingLabel,
     finished: doneLabel,
@@ -121,7 +187,155 @@ export function Button({
   const isBusy = shownStatus == 'loading'
   const isPressBlocked = isDisabled || isBusy || shownStatus == 'done'
   const isIconOnly = icon != null && ICON_SIZES.includes(size)
-  const hasBarePlate = variant == 'ghost' || variant == 'link' || joint != null
+  const hasNoPlate = variant == 'ghost' || variant == 'link'
+  const hasBarePlate = hasNoPlate || joint != null
+  const hasColoredPlate = variant == 'primary' || variant == 'destructive'
+
+  // The parts of a group share one outline, and a link has no body.
+  const isLiquid =
+    selectionMotion == 'liquid' &&
+    isMotionReduced == false &&
+    joint == null &&
+    variant != 'link'
+  const question = readQuestion(confirm)
+  const moment = pickMoment({
+    isDisabled,
+    isIconOnly,
+    status: shownStatus,
+    isAsking: wasAsked && question != null,
+  })
+  const isAsking = moment == 'asking'
+  const isLocked = isDisabled && disabledReason != null
+  const answerWords = {
+    done: words.finished,
+    failed: words.tryAgain,
+    yes: question?.yes ?? words.yes,
+    no: question?.no ?? words.no,
+  }
+  const note = pickNote()
+
+  useEffect(
+    function hideRefusalAfterAMoment() {
+      if (refusals == 0) {
+        return
+      }
+
+      const refusalTimer = setTimeout(function hideRefusal() {
+        setRefusals(0)
+      }, REFUSAL_MILLISECONDS)
+
+      return function keepRefusal() {
+        clearTimeout(refusalTimer)
+      }
+    },
+    [refusals],
+  )
+
+  useEffect(
+    function takeAnswersAfterADoublePress() {
+      canAnswer.current = false
+
+      if (isAsking == false) {
+        return
+      }
+
+      const answerTimer = setTimeout(function takeAnswers() {
+        canAnswer.current = true
+      }, DOUBLE_PRESS_MILLISECONDS)
+
+      return function stopWaiting() {
+        clearTimeout(answerTimer)
+      }
+    },
+    [isAsking],
+  )
+
+  function pickNote(): string | null {
+    if (question != null && isAsking) {
+      return question.question
+    }
+
+    if (isDisabled) {
+      return pickRefusal()
+    }
+
+    if (shownStatus == 'failed') {
+      return failedReason ?? null
+    }
+
+    return null
+  }
+
+  function pickNoteDepth(): number {
+    if (isLiquid && moment == 'disabled' && hasNoPlate == false) {
+      return readFlatDepth(chosenSize.height) / 2
+    }
+
+    return 0
+  }
+
+  function pickRefusal(): string | null {
+    if (refusals > 0) {
+      return disabledReason ?? null
+    }
+
+    return null
+  }
+
+  function pickAnnouncement(): string {
+    const statusText = readStatusWords(shownStatus, statusWords)
+
+    if (note == null) {
+      return statusText
+    }
+
+    if (shownStatus == 'failed' && isDisabled == false) {
+      return `${statusText}. ${note}`
+    }
+
+    return note
+  }
+
+  function nudgeBody(kind: ButtonNudgeKind) {
+    setNudge(function pushAgain(lastNudge) {
+      return { number: lastNudge.number + 1, kind }
+    })
+  }
+
+  function refuse() {
+    nudgeBody('refusal')
+    setRefusals(refusals + 1)
+  }
+
+  // A press that nobody takes still belongs to what is behind the button.
+  function refuseAndPassOn() {
+    nudgeBody('refusal')
+
+    return false
+  }
+
+  function handlePressIn(event: GestureResponderEvent) {
+    if (isLiquid == false) {
+      return
+    }
+
+    const frame = buttonNode.current?.getBoundingClientRect()
+
+    setTouch(readButtonTouch({ event, frame, isRightToLeft }))
+  }
+
+  function ask() {
+    setSplit(null)
+    setWasAsked(true)
+  }
+
+  function keepAsItWas() {
+    setWasAsked(false)
+
+    if (Platform.OS == 'web') {
+      buttonNode.current?.focus()
+    }
+  }
 
   // Null and false mean that nothing is unread now, and a mark may still shrink
   // away. A button without these props draws nothing extra.
@@ -142,6 +356,10 @@ export function Button({
   }
 
   function readSpokenLabel() {
+    if (isAsking) {
+      return answerWords.yes
+    }
+
     const unreadLabel = readUnreadLabel({
       label,
       count: count ?? null,
@@ -156,10 +374,35 @@ export function Button({
     return unreadLabel
   }
 
-  function handlePress() {
+  function readPlateColor(): string | null {
+    if (hasNoPlate) {
+      return null
+    }
+
+    return chosenLook.plate.backgroundColor
+  }
+
+  function handlePress(event: GestureResponderEvent) {
+    if (isLocked) {
+      refuse()
+      return
+    }
+
     if (isPressBlocked) {
       return
     }
+
+    if (question != null && shownStatus == 'idle' && isAsking == false) {
+      ask()
+      return
+    }
+
+    // The second half of a double press is not an answer.
+    if (isAsking && canAnswer.current == false) {
+      return
+    }
+
+    setWasAsked(false)
 
     const isMissingPress = onPress == null
 
@@ -167,10 +410,60 @@ export function Button({
       return
     }
 
+    // A toast that this press calls for comes out of this button.
+    pressedButton.remember({
+      node: event?.currentTarget,
+      color: readPlateColor(),
+      radius: design.radiusMedium,
+      onDrop: function moveWithDrop(way) {
+        if (isLiquid) {
+          nudgeBody(`drop-${way}`)
+        }
+      },
+    })
+
     onPress()
   }
 
+  // The drawn body takes the place of the plate, so nothing changes its size.
+  function pickBodilessLook() {
+    const bodilessLook = {
+      backgroundColor: design.transparent,
+      borderWidth: 0,
+      paddingHorizontal: chosenSize.paddingHorizontal,
+    }
+
+    if (variant == 'outline' && joint == null) {
+      bodilessLook.paddingHorizontal += 1
+    }
+
+    return [
+      looks.plate,
+      chosenSize,
+      bodilessLook,
+      isDisabled && isIconOnly && looks.disabled,
+    ]
+  }
+
+  function isBodyShown({ pressed }: ButtonFaceProps): boolean {
+    if (isAsking) {
+      return true
+    }
+
+    if (isLiquid == false) {
+      return false
+    }
+
+    const isGivingWay = pressed && isPressBlocked == false
+
+    return moment != 'rest' || isGivingWay || isBodyAtRest == false
+  }
+
   function pickPressedLook({ pressed }: ButtonFaceProps) {
+    if (isBodyShown({ pressed })) {
+      return pickBodilessLook()
+    }
+
     if (isDisabled) {
       return joinWithGroup([
         looks.plate,
@@ -194,6 +487,10 @@ export function Button({
   }
 
   function pickLabelLook({ pressed }: ButtonFaceProps) {
+    if (isLiquid && moment == 'disabled') {
+      return [looks.label, chosenLook.label, looks.drainedLabel]
+    }
+
     const isLinkPressed = pressed
 
     if (isLinkPressed == false) {
@@ -227,17 +524,158 @@ export function Button({
 
     return (
       <View style={looks.iconAndLabel}>
-        {icon}
+        {showIcon()}
         {words}
       </View>
     )
   }
 
+  // An icon made for the colored plate can't be seen on the empty one, so a lock
+  // takes its place. With a reason the lock says that a press tells more.
+  function showIcon() {
+    const isDrained = isLiquid && moment == 'disabled'
+    let lockColor: string = chosenLook.label.color
+
+    if (isDrained) {
+      lockColor = design.mutedForeground
+    }
+
+    if (isLocked || (isDrained && hasColoredPlate)) {
+      return (
+        <View>
+          <View style={looks.hiddenIcon}>{icon}</View>
+          <View style={looks.lock}>
+            <LockSign
+              color={lockColor}
+              side={readLockSide(chosenSize.height)}
+            />
+          </View>
+        </View>
+      )
+    }
+
+    if (isDrained) {
+      return <View style={looks.disabled}>{icon}</View>
+    }
+
+    return icon
+  }
+
+  function pickPaint(isPressed: boolean) {
+    let plate = chosenLook.plate.backgroundColor
+    let border = null
+    let drained = design.secondary
+    let failed = design.destructive
+    let firstChoice = design.primary
+
+    if (isPressed && isAsking == false) {
+      plate = chosenLook.pressed.backgroundColor
+    }
+
+    if (variant == 'outline' && joint == null) {
+      border = design.border
+      drained = design.background
+    }
+
+    if (hasNoPlate) {
+      drained = design.transparent
+      failed = design.transparent
+    }
+
+    if (variant == 'destructive') {
+      firstChoice = design.destructive
+    }
+
+    return {
+      plate,
+      border,
+      drained,
+      failed,
+      firstChoice,
+      secondChoice: design.secondary,
+    }
+  }
+
+  function pickInk() {
+    let failed = design.destructiveForeground
+    let firstChoice = design.primaryForeground
+
+    if (hasNoPlate) {
+      failed = design.destructive
+    }
+
+    if (variant == 'destructive') {
+      firstChoice = design.destructiveForeground
+    }
+
+    return {
+      label: chosenLook.label.color,
+      failed,
+      firstChoice,
+      secondChoice: design.secondaryForeground,
+    }
+  }
+
+  // A drop of a white or an empty plate couldn't be seen beside the button.
+  function pickDropColor(): string | null {
+    if (isLiquid == false) {
+      return null
+    }
+
+    if (hasColoredPlate) {
+      return chosenLook.plate.backgroundColor
+    }
+
+    return design.destructive
+  }
+
+  // Its icon has the color of the plate, so it can only stand on such a plate.
+  function pickChoiceIcon() {
+    if (hasColoredPlate && isIconOnly == false) {
+      return icon
+    }
+
+    return null
+  }
+
+  function showLiquid(labelAndIcon: ReactNode, pressed: boolean) {
+    const isGivingWay = pressed && isPressBlocked == false
+
+    return (
+      <ButtonLiquid
+        canLieFlat={hasNoPlate == false}
+        choiceIcon={pickChoiceIcon()}
+        corner={design.radiusMedium}
+        height={chosenSize.height}
+        ink={pickInk()}
+        isBodyShown={isBodyShown({ pressed })}
+        isMoving={isLiquid}
+        isPressed={isGivingWay}
+        moment={moment}
+        nudge={nudge}
+        onRestChange={setIsBodyAtRest}
+        onSplit={setSplit}
+        paint={pickPaint(isGivingWay)}
+        split={split}
+        touch={touch}
+        unreadCount={showUnreadCount()}
+        words={answerWords}
+      >
+        {labelAndIcon}
+      </ButtonLiquid>
+    )
+  }
+
   function renderButtonFace({ pressed }: ButtonFaceProps) {
     const labelAndIcon = showLabelAndIcon({ pressed })
+    const isDrawn = isLiquid || isAsking
 
-    if (status == null && canHaveUnread == false) {
+    if (isDrawn == false && status == null && canHaveUnread == false) {
       return labelAndIcon
+    }
+
+    if (isDrawn) {
+      return showLiquid(labelAndIcon, pressed)
     }
 
     return (
@@ -254,37 +692,190 @@ export function Button({
           </ButtonStatusFace>
         )}
 
-        {canHaveUnread && (
-          <ButtonUnreadCount
-            count={count ?? null}
-            hasBarePlate={hasBarePlate}
-            hasDot={hasDot == true}
-          />
-        )}
+        {showUnreadCount()}
       </>
     )
   }
 
+  function showUnreadCount() {
+    if (canHaveUnread == false) {
+      return null
+    }
+
+    return (
+      <ButtonUnreadCount
+        count={count ?? null}
+        dropColor={pickDropColor()}
+        hasBarePlate={hasBarePlate}
+        hasDot={hasDot == true}
+      />
+    )
+  }
+
+  const canSaySomething =
+    status != null || confirm != null || disabledReason != null
+  const isAboveItsNeighbors = note != null || isAsking
+
+  // A button with a reason can be reached and pressed, so that the reason is
+  // found by everybody. It still counts as disabled.
   return (
-    <Entrance preset={entrance} style={style}>
+    <Entrance
+      preset={entrance}
+      style={[style, isAboveItsNeighbors && looks.aboveNeighbors]}
+    >
       <Pressable
+        accessibilityHint={pickHint(isLocked, disabledReason)}
         accessibilityLabel={readSpokenLabel()}
         accessibilityRole="button"
         accessibilityState={{ disabled: isDisabled, busy: isBusy || undefined }}
-        disabled={isDisabled}
+        {...describeDisabled(isDisabled, isLocked)}
         hitSlop={readTouchMargin(chosenSize.height)}
         onPress={handlePress}
+        onPressIn={handlePressIn}
+        ref={buttonNode}
         style={pickPressedLook}
       >
         {renderButtonFace}
       </Pressable>
 
-      {status != null && (
-        <Announcement words={readStatusWords(shownStatus, statusWords)} />
+      {isAsking && split != null && (
+        <>
+          {/* A press between the two choices is no answer. */}
+          <View
+            aria-hidden={true}
+            style={[
+              looks.secondChoice,
+              {
+                start: split.firstEnd,
+                width: split.secondStart - split.firstEnd,
+                height: chosenSize.height,
+              },
+            ]}
+          />
+          <Pressable
+            accessibilityLabel={answerWords.no}
+            accessibilityRole="button"
+            hitSlop={readTouchMargin(chosenSize.height)}
+            onPress={keepAsItWas}
+            style={[
+              looks.secondChoice,
+              {
+                start: split.secondStart,
+                width: split.end - split.secondStart,
+                height: chosenSize.height,
+              },
+            ]}
+          />
+        </>
       )}
+
+      {isLiquid && isDisabled && isLocked == false && (
+        <View
+          aria-hidden={true}
+          onStartShouldSetResponder={refuseAndPassOn}
+          style={StyleSheet.absoluteFill}
+        />
+      )}
+
+      {note != null && (isAsking == false || split != null) && (
+        <ButtonNote
+          buttonHeight={chosenSize.height}
+          key={note}
+          lowerBy={pickNoteDepth()}
+          reach={readReach(isAsking, split)}
+          words={note}
+        />
+      )}
+
+      {canSaySomething && <Announcement words={pickAnnouncement()} />}
     </Entrance>
   )
 }
+
+function readQuestion(
+  confirm: string | ButtonQuestion | undefined,
+): ButtonQuestion | null {
+  if (typeof confirm == 'string') {
+    return { question: confirm }
+  }
+
+  return confirm ?? null
+}
+
+interface ButtonSituation {
+  isDisabled: boolean
+  isIconOnly: boolean
+  status: ButtonStatus
+  isAsking: boolean
+}
+
+export function pickMoment({
+  isDisabled,
+  isIconOnly,
+  status,
+  isAsking,
+}: ButtonSituation): ButtonMoment {
+  // The color of an icon can't change with the plate. It only gets paler.
+  if (isDisabled && isIconOnly) {
+    return 'rest'
+  }
+
+  if (isDisabled) {
+    return 'disabled'
+  }
+
+  switch (status) {
+    case 'loading':
+      return 'working'
+
+    case 'done':
+      return 'done'
+
+    case 'failed':
+      return 'failed'
+
+    case 'idle':
+      if (isAsking) {
+        return 'asking'
+      }
+
+      return 'rest'
+  }
+}
+
+// A locked button says that it is disabled, and still takes the press.
+function describeDisabled(isDisabled: boolean, isLocked: boolean) {
+  if (isLocked) {
+    return { 'aria-disabled': true }
+  }
+
+  return { disabled: isDisabled }
+}
+
+function pickHint(isLocked: boolean, reason: string | undefined) {
+  if (isLocked) {
+    return reason
+  }
+
+  return undefined
+}
+
+// How far the two answers reach. They may be wider than the button was.
+function readReach(isAsking: boolean, split: ButtonSplit | null): number {
+  if (isAsking) {
+    return split?.end ?? 0
+  }
+
+  return 0
+}
+
+function readLockSide(buttonHeight: number) {
+  return Math.max(Math.round(buttonHeight * 0.41), 14)
+}
+
+const NO_NUDGE: ButtonNudge = { number: 0, kind: 'refusal' }
+const REFUSAL_MILLISECONDS = 2400
+const DOUBLE_PRESS_MILLISECONDS = 400
 
 export function readButtonHeight(design: Design, size: ButtonSize = 'md') {
   switch (size) {
@@ -414,6 +1005,25 @@ function describeLooks(design: Design) {
     },
     disabled: {
       opacity: design.disabledOpacity,
+    },
+    drainedLabel: {
+      color: design.mutedForeground,
+    },
+    hiddenIcon: {
+      opacity: 0,
+    },
+    lock: {
+      ...StyleSheet.absoluteFill,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    secondChoice: {
+      position: 'absolute',
+      top: 0,
+      borderRadius: design.radiusMedium,
+    },
+    aboveNeighbors: {
+      zIndex: 1,
     },
     label: {
       fontSize: design.labelSize,

@@ -7,9 +7,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
-import { prepareLooks, useLooks, useVibration } from './design-provider'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
+import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 
@@ -51,13 +57,12 @@ interface RadioGroupItemProps {
 
 function ChoiceDot({ isSelected }: ChoiceDotProps) {
   const looks = useLooks(describeLooks)
-  const isDotHidden = isSelected == false
+  const { stopRef, hasOwnMark } = useMarkStop(isSelected)
 
-  if (isDotHidden) {
-    return null
-  }
-
-  return <View style={looks.dot} />
+  // The place of the dot is always there, so the dot of the group finds it.
+  return (
+    <View ref={stopRef} style={[looks.dot, hasOwnMark && looks.shownDot]} />
+  )
 }
 
 function ChoiceWords({ children }: ChoiceWordsProps) {
@@ -83,6 +88,7 @@ export function RadioGroup({
   entrance,
 }: RadioGroupProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
   const vibrate = useVibration()
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
   const selectedChoice = controlledChoice ?? storedChoice
@@ -118,13 +124,18 @@ export function RadioGroup({
   return (
     <Entrance preset={entrance}>
       <RadioGroupSelectionSlot.Provider value={selection}>
-        <View
+        <TravellingMarkRoom
           accessibilityLabel={label}
           accessibilityRole="radiogroup"
+          // Side by side the dot jumps over the words between two circles.
+          hopHeight={design.switchThumb}
+          inFront={true}
+          markStyle={looks.travellingDot}
+          radius={design.switchThumb / 4}
           style={[looks.group, chosenGroupLook, style]}
         >
           {children}
-        </View>
+        </TravellingMarkRoom>
       </RadioGroupSelectionSlot.Provider>
     </Entrance>
   )
@@ -214,6 +225,11 @@ function describeLooks(design: Design) {
       width: circleRadius,
       height: circleRadius,
       borderRadius: selectedDotRadius,
+    },
+    shownDot: {
+      backgroundColor: design.primary,
+    },
+    travellingDot: {
       backgroundColor: design.primary,
     },
     blocked: {

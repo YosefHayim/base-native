@@ -1,24 +1,32 @@
 import {
+  type ComponentRef,
   createContext,
   type ReactNode,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from 'react'
 import {
   type AccessibilityRole,
   Animated,
+  type GestureResponderEvent,
   Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
+  type View,
   type ViewStyle,
 } from 'react-native'
+import { readButtonTouch } from './button-touch'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { useIsRightToLeft } from './moving-marker'
 import { Text } from './text'
-import { useFadeScale } from './use-reduced-motion'
+import { type SpreadPlace, ToggleSpread } from './toggle-spread'
+import { useFadeScale, useReducedMotion } from './use-reduced-motion'
+import { useSelectionMotion } from './use-selection-motion'
 
 type ToggleVariant = 'default' | 'outline'
 
@@ -89,6 +97,17 @@ export function Toggle({
   const looks = useLooks(describeLooks)
   const sharedFill = useContext(sharedToggleFill)
   const isFillShown = sharedFill == null || sharedFill.isTravelling == false
+  const selectionMotion = useSelectionMotion()
+  const isMotionReduced = useReducedMotion()
+  const isRightToLeft = useIsRightToLeft()
+  const toggleNode = useRef<ComponentRef<typeof View>>(null)
+  const [touchedPlace, setTouchedPlace] = useState<SpreadPlace | null>(null)
+
+  // In a group with one choice the fill travels between the toggles instead.
+  const isLiquid =
+    selectionMotion == 'liquid' &&
+    isMotionReduced == false &&
+    sharedFill == null
   const [storedPressed, setStoredPressed] = useState(defaultPressed)
   const pressedOrNull = pressed ?? null
   const shownPressed = pickTogglePressed(pressedOrNull, storedPressed)
@@ -115,6 +134,27 @@ export function Toggle({
     },
     [fadeScale, fill, shownPressed],
   )
+
+  function handlePressIn(event: GestureResponderEvent) {
+    sharedFill?.onPressIn()
+
+    const frame = toggleNode.current?.getBoundingClientRect()
+
+    if (isLiquid == false || frame == null) {
+      return
+    }
+
+    const { width, height } = frame
+    const touch = readButtonTouch({ event, frame, isRightToLeft })
+
+    // A press from the keyboard has no place, so the color starts in the middle.
+    setTouchedPlace({
+      start: touch?.across ?? width / 2,
+      top: (touch?.down ?? 0.5) * height,
+      width,
+      height,
+    })
+  }
 
   function handlePress() {
     const isPressBlocked = disabled
@@ -166,11 +206,20 @@ export function Toggle({
         aria-pressed={shownPressed}
         disabled={disabled}
         onPress={handlePress}
-        onPressIn={sharedFill?.onPressIn}
+        onPressIn={handlePressIn}
         onPressOut={sharedFill?.onPressOut}
+        ref={toggleNode}
         style={pickChosenStyle}
       >
-        {isFillShown && (
+        {isLiquid && (
+          <ToggleSpread
+            color={looks.fill.backgroundColor}
+            isOn={shownPressed}
+            place={touchedPlace}
+          />
+        )}
+
+        {isLiquid == false && isFillShown && (
           <Animated.View
             pointerEvents="none"
             style={[looks.fill, { opacity: fill }]}
