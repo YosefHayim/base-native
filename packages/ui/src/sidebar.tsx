@@ -25,6 +25,7 @@ import { pickBarsLook, useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { WindowTop } from './window-top'
 
 type SidebarOpenness = 'expanded' | 'collapsed'
 
@@ -384,7 +385,7 @@ function SidebarPhone({ children, side, variant, style }: SidebarPhoneProps) {
         <View
           style={[looks.phoneColumn, sideLook, variantLook, barsLook, style]}
         >
-          {children}
+          <WindowTop coversBars={room.coversBars}>{children}</WindowTop>
         </View>
       </View>
     </Modal>

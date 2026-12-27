@@ -29,6 +29,7 @@ import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { ToastFloor } from './toast-window'
 import { useWindowBackButton } from './use-back-button'
 import { useRightToLeft } from './use-right-to-left'
+import { WindowTop } from './window-top'
 
 type SheetSize = 'md' | 'sm'
 
@@ -291,7 +292,9 @@ export function SheetContent({
           )}
 
           <sharedSheetPanel.Provider value={panel}>
-            <ToastFloor height={toastFloor}>{children}</ToastFloor>
+            <WindowTop coversBars={room.coversBars}>
+              <ToastFloor height={toastFloor}>{children}</ToastFloor>
+            </WindowTop>
           </sharedSheetPanel.Provider>
 
           {showCloseButton && (
