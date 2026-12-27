@@ -362,8 +362,8 @@ function ChangeLine({ change }: ChangeLineProps) {
   return (
     <View style={looks.change}>
       <Text style={looks.sentence}>
-        <Text style={looks.personName}>{change.personName}</Text>{' '}
-        {change.action}
+        <Text style={looks.personName}>{change.personName}</Text>
+        {` ${change.action}`}
       </Text>
 
       {change.note != null && <Text style={looks.note}>{change.note}</Text>}

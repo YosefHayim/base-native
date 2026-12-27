@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import {
   type LayoutChangeEvent,
+  Platform,
   Pressable,
   type PressableInstance,
   type PressableStateCallbackType,
@@ -16,6 +17,7 @@ import { Button, readButtonHeight } from './button'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { FirstFrameRules } from './first-frame-rules'
 import { Icon, type IconName } from './icon'
 import type { SharedWords } from './language'
 import { MovingNumber } from './moving-number'
@@ -78,6 +80,13 @@ interface SectionHeaderProps {
   entrance?: EntrancePreset
 }
 
+interface HeaderActionProps {
+  action: SectionHeaderAction
+  rowId: string
+  // 0 until it is measured.
+  rowWidth: number
+}
+
 interface SearchFieldProps {
   hint: string
   place: SearchPlace
@@ -124,6 +133,7 @@ export function SectionHeader({
   // A search that hides part of the list never hides itself, also when the app
   // brings it back from the last visit.
   const isOpen = isHeldOpen || (hasSearch && text != '')
+  const rowId = `section-header-${useId().replaceAll(':', '')}`
   const [row, setRow] = useState({ width: 0, height: 0 })
   // Only sizes are measured: a browser doesn't tell when something just moves.
   const [wordsHeight, setWordsHeight] = useState(0)
@@ -321,6 +331,7 @@ export function SectionHeader({
         )}
 
         <View
+          id={rowId}
           onLayout={rememberRow}
           pointerEvents="box-none"
           style={[looks.row, { minHeight: fieldHeight + LABEL_ROOM }]}
@@ -380,7 +391,11 @@ export function SectionHeader({
               onLayout={rememberAction}
               style={[toolsMove, { opacity: fadeEarly(coverShare) }]}
             >
-              <HeaderAction action={action} rowWidth={row.width} />
+              <HeaderAction
+                action={action}
+                rowId={rowId}
+                rowWidth={row.width}
+              />
             </View>
           )}
 
@@ -428,37 +443,57 @@ export function SectionHeader({
   )
 }
 
-function HeaderAction({
-  action,
-  rowWidth,
-}: {
-  action: SectionHeaderAction
-  rowWidth: number
-}) {
+function HeaderAction({ action, rowId, rowWidth }: HeaderActionProps) {
   const { label, icon, onPress = ignorePress } = action
-  const hasRoomForWords = rowWidth == 0 || rowWidth >= LEAST_ROOM_FOR_WORDS
 
   if (icon == null) {
     return <Button entrance="none" label={label} onPress={onPress} />
   }
 
   const drawing = <Icon color="primaryForeground" name={icon} width={16} />
+  const isMeasured = rowWidth > 0
+  const hasRoomForWords = rowWidth >= LEAST_ROOM_FOR_WORDS
 
-  if (hasRoomForWords) {
-    return (
-      <Button entrance="none" icon={drawing} label={label} onPress={onPress} />
-    )
-  }
+  // A built page has both, and its rules show the one that fits. That one stays
+  // once the row is measured, so an early press isn't lost.
+  const isBuiltPage = isMeasured == false && Platform.OS == 'web'
 
   return (
-    <Button
-      entrance="none"
-      icon={drawing}
-      label={label}
-      onPress={onPress}
-      size="icon"
-    />
+    <>
+      {isBuiltPage && <FirstFrameRules rules={writeActionRules(rowId)} />}
+
+      {(isMeasured == false || hasRoomForWords) && (
+        <View id={`${rowId}-words`}>
+          <Button
+            entrance="none"
+            icon={drawing}
+            label={label}
+            onPress={onPress}
+          />
+        </View>
+      )}
+
+      {(isBuiltPage || (isMeasured && hasRoomForWords == false)) && (
+        <View id={`${rowId}-sign`}>
+          <Button
+            entrance="none"
+            icon={drawing}
+            label={label}
+            onPress={onPress}
+            size="icon"
+          />
+        </View>
+      )}
+    </>
   )
+}
+
+function writeActionRules(rowId: string) {
+  return [
+    `#${rowId}{container-type:inline-size}`,
+    `@container (width < ${LEAST_ROOM_FOR_WORDS}px){#${rowId}-words{display:none !important}}`,
+    `@container (width >= ${LEAST_ROOM_FOR_WORDS}px){#${rowId}-sign{display:none !important}}`,
+  ]
 }
 
 function SearchField({
