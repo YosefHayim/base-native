@@ -84,8 +84,9 @@ interface ChartProps {
 }
 
 interface ChartBoxProps
-  extends Required<Omit<ChartProps, 'style' | 'formatTick'>> {
+  extends Required<Omit<ChartProps, 'style' | 'formatTick' | 'entrance'>> {
   formatTick?: FormatValue | undefined
+  entrance?: EntrancePreset | undefined
   axis?: ChartAxis
   widest?: number
   style: StyleProp<ViewStyle>
