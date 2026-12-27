@@ -42,6 +42,7 @@ const CHOICE_SEPARATOR = ' | '
 const TYPE_NAMES = ['string', 'number', 'boolean', 'null', 'undefined']
 const LOWERCASE_LETTERS = 'abcdefghijklmnopqrstuvwxyz'
 const DEFAULT_WORD = 'Default '
+const THEME_DEFAULT_WORDS = 'Default: the theme, or else '
 const USUAL_NUMBERS = { type: 'number', least: 0, most: 100, step: 1 } as const
 
 export function createSettingId(partName: string, settingName: string) {
@@ -189,9 +190,10 @@ function readDefault(kind: SettingKind | null, notes: string): unknown {
   }
 }
 
-// "Default medium. Icon sizes are square." and "Default 24, or the height."
+// "Default medium. Icon sizes are square.", "Default 24, or the height." and
+// "Default: the theme, or else rise."
 function readWrittenDefault(notes: string): string | undefined {
-  const sentences = notes.split('. ')
+  const sentences = notes.replace(THEME_DEFAULT_WORDS, DEFAULT_WORD).split('. ')
 
   const defaultSentence = sentences.find(function namesTheDefault(sentence) {
     return sentence.startsWith(DEFAULT_WORD)

@@ -121,7 +121,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme. Plays when it mounts."
+      "notes": "Default: the theme, or else rise. Plays when it mounts."
     },
     {
       "name": "style",

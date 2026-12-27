@@ -94,7 +94,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it comes in. Default: the theme."
+      "notes": "How it comes in. Default: the theme, or else rise."
     }
   ]
 }

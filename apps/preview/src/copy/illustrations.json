@@ -251,7 +251,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the theme. How it appears."
+      "notes": "Default: the theme, or else rise. How it appears."
     },
     {
       "name": "IllustrationIcon",

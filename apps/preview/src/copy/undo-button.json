@@ -118,7 +118,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the seconds move when they change. Default: the theme. None lets each second rise a little."
+      "notes": "How the seconds move when they change. Default: the theme, or else rise. None lets each second rise a little."
     },
     {
       "name": "style",

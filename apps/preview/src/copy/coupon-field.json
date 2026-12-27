@@ -99,7 +99,7 @@
     {
       "name": "entrance",
       "kind": "EntrancePreset",
-      "notes": "How it appears. Default: the theme."
+      "notes": "How it appears. Default: the theme, or else rise."
     }
   ]
 }
