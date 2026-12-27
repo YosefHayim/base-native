@@ -18,7 +18,11 @@ import {
   findFilter,
 } from './data-table-column-filter'
 import { PanelLine, TablePanel } from './data-table-panel'
-import { countChosen, type DataTableFilter, readDay } from './data-table-rules'
+import {
+  countChosen,
+  type DataTableFilter,
+  writeDayInWords,
+} from './data-table-rules'
 import {
   type DataTableAction,
   type DataTableState,
@@ -363,7 +367,7 @@ function FilterChip({ filter }: FilterChipProps) {
 
     const days = new Intl.DateTimeFormat(table.locale, { dateStyle: 'medium' })
 
-    return days.format(readDay(value))
+    return writeDayInWords(value, days)
   }
 
   function removeChip() {

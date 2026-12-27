@@ -335,6 +335,20 @@ export function readDay(writtenDay: string): Date {
   return new Date(year, month - 1, day)
 }
 
+// What isn't a day, such as "Not planned", stays as the app wrote it.
+export function writeDayInWords(
+  writtenDay: string,
+  days: Intl.DateTimeFormat,
+): string {
+  const day = readDay(writtenDay)
+
+  if (Number.isNaN(day.getTime())) {
+    return writtenDay
+  }
+
+  return days.format(day)
+}
+
 export function isFilterEmpty(filter: DataTableFilter): boolean {
   switch (filter.kind) {
     case 'dates':

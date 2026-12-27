@@ -1,6 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
 import { Dialog } from 'base-native/dialog'
+import { ExpandingCard } from 'base-native/expanding-card'
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarTrigger,
+} from 'base-native/menubar'
 import { Popover, PopoverContent, PopoverTrigger } from 'base-native/popover'
 import {
   Sheet,
@@ -20,8 +28,16 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  View,
 } from 'react-native'
-import { expect, screen, spyOn, waitFor, within } from 'storybook/test'
+import {
+  expect,
+  fireEvent,
+  screen,
+  spyOn,
+  waitFor,
+  within,
+} from 'storybook/test'
 
 import copy from '@/copy/dialog.json'
 
@@ -338,4 +354,79 @@ export const PanelFromASheet: Story = {
   beforeEach: closeKeyboard,
   render: PanelInASheet,
   play: panelIsPlacedBelowTheClock,
+}
+
+function PanelInAnOpenedCard() {
+  return (
+    <ExpandingCard defaultOpen picture={<View />} title={copy.cardTitle}>
+      <NoteBesideButton />
+    </ExpandingCard>
+  )
+}
+
+export const PanelFromAnOpenedCard: Story = {
+  beforeEach: closeKeyboard,
+  render: PanelInAnOpenedCard,
+  play: panelIsPlacedBelowTheClock,
+}
+
+const MENUS = [
+  { word: 'File', row: 'New file' },
+  { word: 'Edit', row: 'Undo typing' },
+]
+
+function MenubarInADialog() {
+  return (
+    <Dialog
+      closeLabel={copy.close}
+      open
+      description={copy.message}
+      title={copy.cardTitle}
+      onOpenChange={saveNote}
+    >
+      <Menubar entrance="none">
+        {MENUS.map(function showMenu({ word, row }) {
+          return (
+            <MenubarMenu key={word}>
+              <MenubarTrigger>{word}</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>{row}</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+          )
+        })}
+      </Menubar>
+    </Dialog>
+  )
+}
+
+// The window of the open menu starts below the clock, so a phone tells the
+// place of the press one clock higher than a browser does.
+function pressAsOnAPhone(word: string) {
+  const { left, top, width, height } = screen
+    .getByText(word)
+    .getBoundingClientRect()
+  const clientX = left + width / 2
+  const clientY = top + height / 2 - STATUS_BAR
+  const pressed = document.elementFromPoint(clientX, clientY)
+
+  if (pressed == null) {
+    throw new Error(`Nothing takes a press on ${word}`)
+  }
+
+  fireEvent.click(pressed, { clientX, clientY })
+}
+
+async function nextWordOpensItsMenu({ userEvent }: PlayStep) {
+  await userEvent.click(await screen.findByText('File'))
+  await screen.findByText('New file')
+  pressAsOnAPhone('Edit')
+  await expect(await screen.findByText('Undo typing')).toBeInTheDocument()
+  await expect(screen.queryByText('New file')).toBeNull()
+}
+
+export const NextMenuInADialog: Story = {
+  beforeEach: closeKeyboard,
+  render: MenubarInADialog,
+  play: nextWordOpensItsMenu,
 }

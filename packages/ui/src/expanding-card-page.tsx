@@ -27,7 +27,9 @@ import {
 import { CloseMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWindowBackButton } from './use-back-button'
 import { useReducedMotion } from './use-reduced-motion'
+import { WindowTop } from './window-top'
 
 interface ExpandingCardPageProps {
   title: string
@@ -81,6 +83,7 @@ export function ExpandingCardPage({
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useIsRightToLeft()
+  const goBack = useWindowBackButton(open, onClose)
 
   const stageRef = useRef<ViewInstance>(null)
   const closeRef = useRef<ViewInstance>(null)
@@ -406,7 +409,7 @@ export function ExpandingCardPage({
       accessibilityLabel={title}
       animationType="none"
       navigationBarTranslucent
-      onRequestClose={onClose}
+      onRequestClose={goBack}
       statusBarTranslucent
       transparent
       visible
@@ -511,7 +514,7 @@ export function ExpandingCardPage({
                         { paddingBottom: theme.dialogPadding + bottomInset },
                       ]}
                     >
-                      {children}
+                      <WindowTop coversBars>{children}</WindowTop>
                     </View>
                   </Animated.View>
                 </Animated.View>
