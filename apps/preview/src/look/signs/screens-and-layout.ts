@@ -434,8 +434,7 @@ const navigationSigns: Record<string, ListSign> = {
     still: [
       box({ x: 3.5, y: 3.5, width: 17, height: 17, corner: 4 }),
       line('M3.5 16h17'),
-      dot(12.75, 7.5),
-      dot(16.75, 7.5),
+      dot(16.5, 7.5),
     ],
     moving: [line('M7.25 12h7')],
     movement: arriveFrom({ y: 3 }),
