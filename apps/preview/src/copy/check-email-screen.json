@@ -1,0 +1,114 @@
+{
+  "title": "Check email screen",
+  "description": "After you sent a link: which email to look for, a way to open the mail app, and another try when nothing comes.",
+  "hint": "Wait three seconds and send it again: the older email says which one to use.",
+  "email": "noa.levi@example.com",
+  "mail": {
+    "sender": "Common Table",
+    "subject": "Your link to sign in"
+  },
+  "tooOften": "That’s the third link in a minute. Try again a little later.",
+  "german": {
+    "title": "Schau in deine E-Mails",
+    "lookFor": "Nach dieser E-Mail suchen",
+    "openMail": "Mein E-Mail-Programm öffnen",
+    "sendAgain": "Link noch einmal senden",
+    "otherEmail": "Andere E-Mail-Adresse verwenden"
+  },
+  "states": {
+    "sent": "Sent",
+    "sentLine": "Shows the email as the inbox does",
+    "again": "Sent again",
+    "againLine": "The older email says to use the newer one",
+    "refused": "Too often",
+    "refusedLine": "onResend answered with a problem",
+    "bare": "Only the address",
+    "bareLine": "Without mail and onOpenMail"
+  },
+  "installCommand": "npx base-native add check-email-screen",
+  "manualImport": "import { CheckEmailScreen } from 'base-native/check-email-screen'",
+  "codeSample": "import { CheckEmailScreen } from 'base-native/check-email-screen'\nimport { Linking } from 'react-native'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nconst mail = { sender: 'Common Table', subject: 'Your link to sign in' }\n\nexport function CheckEmailPage({ email }: { email: string }) {\n  const insets = useSafeAreaInsets()\n\n  function openMail() {\n    Linking.openURL('message://')\n  }\n\n  async function sendAgain() {\n    await account.sendLink(email)\n  }\n\n  return (\n    <CheckEmailScreen\n      email={email}\n      insets={insets}\n      mail={mail}\n      onBack={router.back}\n      onOpenMail={openMail}\n      onResend={sendAgain}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "email",
+      "kind": "string",
+      "notes": "Where the link was sent. Required."
+    },
+    {
+      "name": "onResend",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Sends a new link. Return nothing when it is on its way, or { message }. Required."
+    },
+    {
+      "name": "mail",
+      "kind": "{ sender: string; subject: string }",
+      "notes": "How your email looks in the inbox, so people find it at once."
+    },
+    {
+      "name": "onOpenMail",
+      "kind": "() => void",
+      "notes": "Shows the main button. Open the mail app here: message:// on iPhone."
+    },
+    {
+      "name": "resendSeconds",
+      "kind": "number",
+      "notes": "Default 30. How long to wait before a new link can be sent."
+    },
+    {
+      "name": "onChangeEmail",
+      "kind": "() => void",
+      "notes": "Shows the way to use another email."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "Writes the time the way people do there, such as de-DE. The phone's own by default."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<CheckEmailWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Stands above the title, such as your logo."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "CheckEmailWords line",
+      "kind": "(email: string) => string",
+      "notes": "Says where the link was sent and what to do with it."
+    },
+    {
+      "name": "CheckEmailWords sendAgainIn",
+      "kind": "(timeLeft: string) => string",
+      "notes": "Gets the time that is left, such as 0:24."
+    }
+  ],
+  "words": {
+    "title": "Default Check your email.",
+    "lookFor": "Stands over the email. Default Look for this one.",
+    "openMail": "The main button. Default Open my email.",
+    "useNewer": "Stands under an email that was sent before the last one. Default Use the newer one.",
+    "sendAgain": "Default Send it again.",
+    "sentAgain": "Default A new link is on its way.",
+    "otherEmail": "Default Use another email.",
+    "failed": "When onResend throws. Default That didn’t go through. Check your connection and try again.",
+    "back": "The spoken name of the back button. Default Back."
+  }
+}

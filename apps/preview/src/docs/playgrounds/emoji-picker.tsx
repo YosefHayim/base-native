@@ -4,7 +4,7 @@ import copy from '@/copy/emoji-picker.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const pickerWidth = { width: 320 }
+const pickerWidth = { width: 320, maxWidth: '100%' } as const
 
 export const emojiPickerPlayground = createPlayground({
   control: EmojiPicker,

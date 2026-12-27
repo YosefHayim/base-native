@@ -1,8 +1,11 @@
 import { Button, type ButtonSize, type ButtonVariant } from 'base-native/button'
+import { Icon } from 'base-native/icon'
 import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
+import copy from '@/copy/button.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { SyncingButton, WorkingButton } from '@/pages/button-status-samples'
 import en from '../en.json'
 
 interface LookSample {
@@ -115,6 +118,90 @@ export function ButtonPreview() {
         title={en.buttonCombinations}
       >
         {MIX_SAMPLES.map(showMix)}
+      </SampleGroup>
+
+      <SampleGroup note={copy.statusNote} title={copy.statusTitle}>
+        <SampleCase api={copy.payApi} name={copy.payName} span="third">
+          <WorkingButton
+            endLabel={copy.payDone}
+            ending="done"
+            label={copy.payLabel}
+            loadingLabel={copy.payLoading}
+            variant="primary"
+          />
+        </SampleCase>
+
+        <SampleCase api={copy.sendApi} name={copy.sendName} span="third">
+          <WorkingButton
+            endLabel={copy.sendFailed}
+            ending="failed"
+            label={copy.sendLabel}
+            loadingLabel={copy.sendLoading}
+            variant="outline"
+          />
+        </SampleCase>
+
+        <SampleCase api={copy.syncApi} name={copy.syncName} span="third">
+          <SyncingButton />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.unreadNote} title={copy.unreadTitle}>
+        <SampleCase api={copy.countApi} name={copy.countName} span="quarter">
+          <Button
+            count={3}
+            entrance="none"
+            icon={<Icon name="mail" />}
+            label={copy.inboxLabel}
+            size="icon"
+            variant="outline"
+          />
+        </SampleCase>
+
+        <SampleCase
+          api={copy.longCountApi}
+          name={copy.longCountName}
+          span="quarter"
+        >
+          <Button
+            count={128}
+            entrance="none"
+            icon={<Icon name="bell" />}
+            label={copy.alertsLabel}
+            size="icon"
+            variant="secondary"
+          />
+        </SampleCase>
+
+        <SampleCase api={copy.dotApi} name={copy.dotName} span="quarter">
+          <Button
+            entrance="none"
+            hasDot={true}
+            icon={<Icon name="bell" />}
+            label={copy.alertsLabel}
+            size="icon"
+            variant="ghost"
+          />
+        </SampleCase>
+
+        <SampleCase
+          api={copy.iconLabelApi}
+          name={copy.iconLabelName}
+          span="quarter"
+        >
+          <Button
+            entrance="none"
+            icon={
+              <Icon
+                color="primaryForeground"
+                height={16}
+                name="edit"
+                width={16}
+              />
+            }
+            label={copy.newMessageLabel}
+          />
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )

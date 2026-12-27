@@ -1,16 +1,32 @@
-import { useContext } from 'react'
+import { type ReactNode, useContext } from 'react'
 import {
   Pressable,
   type StyleProp,
   StyleSheet,
   Text,
+  View,
   type ViewStyle,
 } from 'react-native'
 
+import { Announcement } from './announcement'
 import { readJoinedLook, sharedButtonJoint } from './button-joint'
+import {
+  type ButtonStatus,
+  ButtonStatusFace,
+  readStatusWords,
+  useShownStatus,
+} from './button-status'
+import { ButtonUnreadCount } from './button-unread-count'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  type DescribeUnread,
+  describeUnreadInEnglish,
+  readUnreadLabel,
+} from './unread-count-words'
+
+export type { ButtonStatus } from './button-status'
 
 export type ButtonVariant =
   'primary' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link'
@@ -20,10 +36,20 @@ export type ButtonSize =
 
 interface ButtonProps {
   label: string
+  // Before the label. An icon size shows only the icon, and the label is said.
+  icon?: ReactNode
   onPress?: () => void
   variant?: ButtonVariant
   size?: ButtonSize
   disabled?: boolean
+  status?: ButtonStatus
+  onStatusChange?: (nextStatus: ButtonStatus) => void
+  loadingLabel?: string
+  doneLabel?: string
+  failedLabel?: string
+  count?: number | null
+  hasDot?: boolean
+  describeUnread?: DescribeUnread
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -38,6 +64,15 @@ export function Button({
   variant = 'primary',
   size = 'md',
   disabled: isDisabled = false,
+  icon,
+  status,
+  onStatusChange,
+  loadingLabel = 'Loading',
+  doneLabel = 'Done',
+  failedLabel = 'Failed',
+  count,
+  hasDot,
+  describeUnread = describeUnreadInEnglish,
   style,
   entrance = 'rise',
 }: ButtonProps) {
@@ -46,6 +81,19 @@ export function Button({
   const chosenSize = pickButtonSize(size, looks)
   const chosenLook = pickButtonLook(variant, looks)
   const joint = useContext(sharedButtonJoint)
+  const shownStatus = useShownStatus(status ?? 'idle', onStatusChange)
+  const statusWords = { loadingLabel, doneLabel, failedLabel }
+
+  // A failed button can be pressed again at once. A working or finished one
+  // stays quiet, but keeps the keyboard's focus.
+  const isBusy = shownStatus == 'loading'
+  const isPressBlocked = isDisabled || isBusy || shownStatus == 'done'
+  const isIconOnly = icon != null && ICON_SIZES.includes(size)
+  const hasBarePlate = variant == 'ghost' || variant == 'link' || joint != null
+
+  // Null and false mean that nothing is unread now, and a mark may still shrink
+  // away. A button without these props draws nothing extra.
+  const canHaveUnread = count !== undefined || hasDot !== undefined
 
   function joinWithGroup(plateLooks: ViewStyle[]) {
     if (joint == null) {
@@ -61,9 +109,22 @@ export function Button({
     return [...plateLooks, joinedLook, joinedSize]
   }
 
-  function handlePress() {
-    const isPressBlocked = isDisabled
+  function readSpokenLabel() {
+    const unreadLabel = readUnreadLabel({
+      label,
+      count: count ?? null,
+      hasDot: hasDot == true,
+      describeUnread,
+    })
 
+    if (unreadLabel == null && isIconOnly) {
+      return label
+    }
+
+    return unreadLabel
+  }
+
+  function handlePress() {
     if (isPressBlocked) {
       return
     }
@@ -78,9 +139,7 @@ export function Button({
   }
 
   function pickPressedLook({ pressed }: ButtonFaceProps) {
-    const isPressBlocked = isDisabled
-
-    if (isPressBlocked) {
+    if (isDisabled) {
       return joinWithGroup([
         looks.plate,
         chosenSize,
@@ -89,9 +148,7 @@ export function Button({
       ])
     }
 
-    const isPressed = pressed
-
-    if (isPressed) {
+    if (pressed && isPressBlocked == false) {
       return joinWithGroup([
         looks.plate,
         chosenSize,
@@ -120,21 +177,68 @@ export function Button({
     return [looks.label, chosenLook.label, looks.linkLabelPressed]
   }
 
-  function renderButtonFace({ pressed }: ButtonFaceProps) {
-    const labelLook = pickLabelLook({ pressed })
+  function showLabelAndIcon({ pressed }: ButtonFaceProps) {
+    if (isIconOnly) {
+      return icon
+    }
 
-    return (
+    const labelLook = pickLabelLook({ pressed })
+    const words = (
       <Text numberOfLines={1} style={labelLook}>
         {label}
       </Text>
+    )
+
+    if (icon == null) {
+      return words
+    }
+
+    return (
+      <View style={looks.iconAndLabel}>
+        {icon}
+        {words}
+      </View>
+    )
+  }
+
+  function renderButtonFace({ pressed }: ButtonFaceProps) {
+    const labelAndIcon = showLabelAndIcon({ pressed })
+
+    if (status == null && canHaveUnread == false) {
+      return labelAndIcon
+    }
+
+    return (
+      <>
+        {status == null && labelAndIcon}
+
+        {status != null && (
+          <ButtonStatusFace
+            color={chosenLook.label.color}
+            markSide={readMarkSide(chosenSize.height)}
+            status={shownStatus}
+          >
+            {labelAndIcon}
+          </ButtonStatusFace>
+        )}
+
+        {canHaveUnread && (
+          <ButtonUnreadCount
+            count={count ?? null}
+            hasBarePlate={hasBarePlate}
+            hasDot={hasDot == true}
+          />
+        )}
+      </>
     )
   }
 
   return (
     <Entrance preset={entrance} style={style}>
       <Pressable
+        accessibilityLabel={readSpokenLabel()}
         accessibilityRole="button"
-        accessibilityState={{ disabled: isDisabled }}
+        accessibilityState={{ disabled: isDisabled, busy: isBusy || undefined }}
         disabled={isDisabled}
         hitSlop={readTouchMargin(chosenSize.height)}
         onPress={handlePress}
@@ -142,6 +246,10 @@ export function Button({
       >
         {renderButtonFace}
       </Pressable>
+
+      {status != null && (
+        <Announcement words={readStatusWords(shownStatus, statusWords)} />
+      )}
     </Entrance>
   )
 }
@@ -166,6 +274,16 @@ export function readButtonHeight(theme: Theme, size: ButtonSize = 'md') {
   }
 }
 
+function readMarkSide(buttonHeight: number) {
+  return Math.round(buttonHeight / 2)
+}
+
+const ICON_SIZES: readonly ButtonSize[] = [
+  'icon',
+  'icon-xs',
+  'icon-sm',
+  'icon-lg',
+]
 const ICON_PADDING = 0
 const COMFORTABLE_TOUCH_HEIGHT = 44
 
@@ -268,6 +386,11 @@ function describeLooks(theme: Theme) {
     label: {
       fontSize: theme.labelSize,
       fontWeight: '500',
+    },
+    iconAndLabel: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: theme.actionGap,
     },
     primaryLabel: {
       color: theme.primaryForeground,

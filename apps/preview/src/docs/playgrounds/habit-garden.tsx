@@ -4,7 +4,7 @@ import copy from '@/copy/habit-garden.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const gardenWidth = { width: 300 }
+const gardenWidth = { width: 300, maxWidth: '100%' } as const
 
 export const habitGardenPlayground = createPlayground({
   control: HabitGarden,

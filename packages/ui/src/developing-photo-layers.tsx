@@ -1,12 +1,5 @@
-import { useEffect, useId, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  type LayoutChangeEvent,
-  Platform,
-  StyleSheet,
-  View,
-} from 'react-native'
+import { useId } from 'react'
+import { Animated, Platform, StyleSheet, View } from 'react-native'
 import Svg, {
   Defs,
   LinearGradient,
@@ -16,7 +9,8 @@ import Svg, {
 } from 'react-native-svg'
 
 import { GLOSS_PACE, GLOSS_REACH } from './developing-photo-time'
-import { canUseNativeDriver } from './native-driver'
+import { EndlessMove } from './endless-move'
+import type { MoveStop } from './endless-move-stops'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface DevelopingLayersProps {
@@ -105,61 +99,10 @@ export function DevelopingLayers({ development }: DevelopingLayersProps) {
 export function WaitingSurface() {
   const isMotionReduced = useReducedMotion()
   const lightId = useId()
-  const [width, setWidth] = useState(0)
-  const [wander] = useState(function createWander() {
-    return new Animated.Value(0)
-  })
-
-  useEffect(
-    function keepWandering() {
-      if (isMotionReduced) {
-        return
-      }
-
-      const wandering = Animated.loop(
-        Animated.sequence([
-          Animated.timing(wander, {
-            toValue: 1,
-            duration: WANDER_MILLISECONDS,
-            easing: Easing.inOut(Easing.sin),
-            useNativeDriver: canUseNativeDriver(),
-          }),
-          Animated.timing(wander, {
-            toValue: 0,
-            duration: WANDER_MILLISECONDS,
-            easing: Easing.inOut(Easing.sin),
-            useNativeDriver: canUseNativeDriver(),
-          }),
-        ]),
-      )
-
-      wandering.start()
-
-      return function stopWandering() {
-        wandering.stop()
-      }
-    },
-    [isMotionReduced, wander],
-  )
-
-  function measureSurface({ nativeEvent }: LayoutChangeEvent) {
-    setWidth(nativeEvent.layout.width)
-  }
-
-  // In points, because a phone can't move something by a share of its width.
-  const wanderDistance = width * WANDER_SHARE
-  const translateX = wander.interpolate({
-    inputRange: [0, 1],
-    outputRange: [-wanderDistance, wanderDistance],
-  })
 
   return (
-    <View
-      onLayout={measureSurface}
-      pointerEvents="none"
-      style={[looks.layer, looks.evenVeil]}
-    >
-      <Animated.View style={[looks.layer, { transform: [{ translateX }] }]}>
+    <View pointerEvents="none" style={[looks.layer, looks.evenVeil]}>
+      <EndlessMove stops={pickWander(isMotionReduced)} style={looks.layer}>
         <Svg height="100%" width="100%">
           <Defs>
             <RadialGradient cx="50%" cy="46%" id={lightId} r="46%">
@@ -169,9 +112,17 @@ export function WaitingSurface() {
           </Defs>
           <Rect fill={`url(#${lightId})`} height="100%" width="100%" />
         </Svg>
-      </Animated.View>
+      </EndlessMove>
     </View>
   )
+}
+
+function pickWander(isMotionReduced: boolean) {
+  if (isMotionReduced) {
+    return restingLight
+  }
+
+  return wanderingLight
 }
 
 // The light on the shiny surface stays in the room while the print moves.
@@ -205,7 +156,22 @@ const LIGHT = '#ffffff'
 const NO_COLOR = '#808080'
 const WARM_CAST = '#ffd3a1'
 const WANDER_MILLISECONDS = 2600
-const WANDER_SHARE = 0.22
+
+const restingLight: MoveStop[] = [{ translateXPercent: -22 }]
+
+const wanderingLight: MoveStop[] = [
+  { translateXPercent: -22 },
+  {
+    translateXPercent: 22,
+    milliseconds: WANDER_MILLISECONDS,
+    curve: 'sineInOut',
+  },
+  {
+    translateXPercent: -22,
+    milliseconds: WANDER_MILLISECONDS,
+    curve: 'sineInOut',
+  },
+]
 
 // Android mixes a layer with the picture under it from version 10 on. Before,
 // the grey and warm layers would only cover it, so one veil fades instead.

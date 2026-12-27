@@ -9,7 +9,7 @@ import copy from '@/copy/toast.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const stageWidth = { width: 320 }
+const stageWidth = { width: 320, maxWidth: '100%' } as const
 
 function handlePress() {}
 

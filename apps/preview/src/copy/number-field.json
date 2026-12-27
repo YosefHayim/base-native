@@ -1,0 +1,149 @@
+{
+  "title": "Number field",
+  "description": "A number to type, or to change with minus and plus. Hold them to go faster.",
+  "locale": "en-US",
+  "showcaseTitle": "Casa do Forno, Lisbon",
+  "showcaseNote": "14 May 2027",
+  "showcaseGuests": "Guests",
+  "showcaseGuestsNote": "The house sleeps eight",
+  "showcaseNights": "Nights",
+  "showcaseNightsNote": "Three or more",
+  "showcaseTotal": "Total",
+  "showcaseCurrency": "€",
+  "sampleLabel": "Guests",
+  "limitsTitle": "Limits and steps",
+  "limitsNote": "min, max and step. Typing past a limit says so, and leaving the field puts it right.",
+  "stepName": "Steps of five",
+  "stepApi": "min={10}\nmax={120}\nstep={5}",
+  "stepLabel": "Timer",
+  "stepUnit": "min",
+  "decimalName": "Quarter steps",
+  "decimalApi": "step={0.25}\nmax={60}",
+  "decimalLabel": "Barbell",
+  "decimalUnit": "kg",
+  "countryTitle": "Other countries",
+  "countryNote": "locale sets the signs. A number pasted from anywhere is understood: try 1.234,5 or 1,234.5.",
+  "germanName": "Germany",
+  "germanApi": "locale=\"de-DE\"\ndecimals={1}",
+  "germanLabel": "Fläche",
+  "germanUnit": "m²",
+  "negativeName": "Below zero",
+  "negativeApi": "min={-40}\nmax={60}",
+  "negativeLabel": "Outside temperature",
+  "negativeUnit": "°C",
+  "stateTitle": "States",
+  "stateNote": "error and disabled.",
+  "errorName": "Error",
+  "errorApi": "error=\"…\"",
+  "errorLabel": "Tickets",
+  "errorText": "Only 4 are left for this evening",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "disabledLabel": "Seats in the plan",
+  "disabledNote": "Your admin can change this",
+  "installCommand": "npx base-native add number-field",
+  "manualImport": "import { NumberField } from 'base-native/number-field'",
+  "codeSample": "import { NumberField } from 'base-native/number-field'\nimport { useState } from 'react'\n\nexport function GuestsField() {\n  const [guests, setGuests] = useState<number | null>(2)\n\n  return (\n    <NumberField\n      label=\"Guests\"\n      min={1}\n      max={8}\n      value={guests}\n      onValueChange={setGuests}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above the field. Required."
+    },
+    {
+      "name": "value",
+      "kind": "number | null",
+      "notes": "The number, when your app holds it. null is an empty field."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number | null",
+      "notes": "The number at the start, when the field holds it. Empty by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: number | null) => void",
+      "notes": "Runs with every change. The number is always between min and max."
+    },
+    {
+      "name": "min",
+      "kind": "number",
+      "notes": "The lowest number. Default 0. Go below zero to allow a minus."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "The highest number. No limit by default."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "How much minus and plus change, counted from min. Default 1. A typed number can stand between two steps."
+    },
+    {
+      "name": "decimals",
+      "kind": "number",
+      "notes": "How many digits can follow the decimal sign. As many as step has by default."
+    },
+    {
+      "name": "unit",
+      "kind": "string",
+      "notes": "A quiet word after the number, such as kg."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "Whose signs to use, such as de-DE. The device decides by default."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Shows while the field is empty."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "A quiet line under the field."
+    },
+    {
+      "name": "error",
+      "kind": "string",
+      "notes": "What is wrong. Shows in red instead of the description."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether it can't be changed. Off by default."
+    },
+    {
+      "name": "decreaseLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the minus. Default Decrease."
+    },
+    {
+      "name": "increaseLabel",
+      "kind": "string",
+      "notes": "The same for the plus. Default Increase."
+    },
+    {
+      "name": "minLabel",
+      "kind": "string",
+      "notes": "Comes before the lowest number when somebody typed a lower one. Default Lowest:"
+    },
+    {
+      "name": "maxLabel",
+      "kind": "string",
+      "notes": "Comes before the highest number when somebody typed a higher one. Default Highest:"
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    }
+  ]
+}

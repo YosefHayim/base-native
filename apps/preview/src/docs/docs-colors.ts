@@ -34,7 +34,8 @@ const darkDocsColors: typeof lightDocsColors = {
   dotRim: 'rgba(255, 255, 255, 0.4)',
 }
 
-// The laptop and the glass of the three devices on the front page.
+// The things on the front page: the laptop, the glass of the three devices and
+// the plates in the small scenes.
 const lightDeviceColors = {
   glass: 'rgba(255, 255, 255, 0.2)',
   glow: 'transparent',
@@ -52,6 +53,11 @@ const lightDeviceColors = {
   browserBottom: '#efeff1',
   browserLine: '#dcdce0',
   address: '#e3e3e7',
+  sceneLight: 'rgba(255, 255, 255, 1)',
+  plate: '#ffffff',
+  plateRim: 'rgba(255, 255, 255, 1)',
+  plateLine: 'rgba(20, 20, 40, 0.09)',
+  plateShade: 'rgba(20, 20, 40, 0.16)',
 }
 
 const darkDeviceColors: typeof lightDeviceColors = {
@@ -71,6 +77,11 @@ const darkDeviceColors: typeof lightDeviceColors = {
   browserBottom: '#242428',
   browserLine: '#000000',
   address: '#3a3a40',
+  sceneLight: 'rgba(160, 170, 200, 0.12)',
+  plate: '#1b1b1f',
+  plateRim: 'rgba(255, 255, 255, 0.16)',
+  plateLine: 'rgba(255, 255, 255, 0.08)',
+  plateShade: 'rgba(0, 0, 0, 0.6)',
 }
 
 type DocsColorName = keyof typeof lightDocsColors
@@ -126,9 +137,16 @@ export function createDocsStyleSheet(): string {
     '#front-page *{scroll-margin-block:80px}',
     '#front-headline,#front-introduction{text-wrap:balance}',
     '#front-headline>span{display:block}',
+    // The centered names would move each time a slow connection delivers one.
+    '#front-platforms:not(:has(+ #front-platforms-end)){visibility:hidden}',
     '#front-wall-section{overflow:clip}',
     '#front-wall{mask-image:linear-gradient(#000 82%,transparent 98%)}',
     '#front-theme-bar{position:sticky;bottom:24px}',
+    // The built page must already look right, before a script knows the window.
+    '@media (width < 1240px){#page-links-column{display:none}}',
+    '@media (width >= 1240px){#component-page{justify-content:flex-start}}',
+    // Three boxes a row, or two when three would be narrower than 150 pixels.
+    '#theme-effects-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(33% - 11px,min(150px,50% - 8px)),1fr))}',
     'a{transition:color .2s,background-color .2s,border-color .2s,opacity .2s}',
     '@keyframes docsPageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
     '@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}',

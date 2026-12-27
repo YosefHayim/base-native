@@ -12,7 +12,7 @@ import { createPlayground } from '../playground-section/playground'
 
 const swatches = copy.showcaseSwatches.slice(0, 3)
 
-const pickerWidth = { width: 300 }
+const pickerWidth = { width: 300, maxWidth: '100%' } as const
 
 export const colorPickerPlayground = createPlayground({
   control: ColorPicker,

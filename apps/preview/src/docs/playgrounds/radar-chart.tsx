@@ -11,9 +11,13 @@ const scores = [
   { label: copy.craft, portion: 0.5 },
 ]
 
+const looks = {
+  chart: { width: 300, maxWidth: '100%' },
+} as const
+
 export const radarChartPlayground = createPlayground({
   control: RadarChart,
   apiRows: copy.api,
   importsByPath: { 'base-native/radar-chart': { RadarChart } },
-  start: <RadarChart scores={scores} />,
+  start: <RadarChart scores={scores} style={looks.chart} />,
 })

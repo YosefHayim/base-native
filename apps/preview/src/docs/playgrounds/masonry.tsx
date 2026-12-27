@@ -4,7 +4,7 @@ import copy from '@/copy/masonry.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const boardWidth = { width: 280 }
+const boardWidth = { width: 280, maxWidth: '100%' } as const
 
 export const masonryPlayground = createPlayground({
   control: Masonry,

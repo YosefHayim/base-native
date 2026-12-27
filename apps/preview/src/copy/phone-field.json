@@ -1,0 +1,129 @@
+{
+  "title": "Phone field",
+  "description": "A phone number with its country. It groups the digits as that country does, and understands a pasted +49 151 12345678.",
+  "showcaseTitle": "What is your number?",
+  "showcaseNote": "We text you a code. Try pasting a number with + from another country.",
+  "showcaseLabel": "Mobile number",
+  "showcaseSend": "Text me a code",
+  "showcaseSentTitle": "Code sent",
+  "showcaseSentTo": "To",
+  "showcaseAgain": "Use another number",
+  "sampleLabel": "Mobile number",
+  "sampleValue": "+4915112345678",
+  "countryTitle": "Countries",
+  "countryNote": "defaultCountry is where an empty field starts. countries keeps the list short.",
+  "frenchName": "Starts in France",
+  "frenchApi": "defaultCountry=\"FR\"",
+  "frenchLabel": "Téléphone",
+  "shortName": "Three countries",
+  "shortApi": "countries={['DE', 'AT', 'CH']}",
+  "shortLabel": "Handynummer",
+  "shortNames": {
+    "AT": "Österreich",
+    "CH": "Schweiz",
+    "DE": "Deutschland"
+  },
+  "shortSearch": "Land suchen",
+  "stateTitle": "States",
+  "stateNote": "error and disabled. The field groups numbers, but only a text message shows whether one exists.",
+  "errorName": "Error",
+  "errorApi": "error=\"…\"",
+  "errorLabel": "Emergency contact",
+  "errorValue": "+9725012345",
+  "errorText": "Two digits are missing",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "disabledLabel": "Account phone",
+  "disabledValue": "+12015550123",
+  "disabledNote": "Verified on 8 February 2027",
+  "installCommand": "npx base-native add phone-field",
+  "manualImport": "import { PhoneField } from 'base-native/phone-field'",
+  "codeSample": "import { PhoneField } from 'base-native/phone-field'\nimport { useState } from 'react'\n\nexport function MobileField() {\n  const [mobileNumber, setMobileNumber] = useState('')\n\n  return (\n    <PhoneField\n      defaultCountry=\"DE\"\n      label=\"Mobile number\"\n      value={mobileNumber}\n      onValueChange={setMobileNumber}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above the field. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "notes": "The number with + and its country, when your app holds it, such as +4915112345678. Empty text is an empty field."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string",
+      "notes": "The number at the start, when the field holds it. Empty by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: string) => void",
+      "notes": "Runs with every change. It doesn't check whether the number is complete or exists."
+    },
+    {
+      "name": "defaultCountry",
+      "kind": "string",
+      "notes": "The two letters of the country an empty field starts with. Default US."
+    },
+    {
+      "name": "countries",
+      "kind": "readonly string[]",
+      "notes": "The countries to choose from, as two letters each. All of them by default. A pasted number can still bring another one."
+    },
+    {
+      "name": "countryNames",
+      "kind": "Record<string, string>",
+      "notes": "The names in your language, by their two letters. English by default."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Shows while the field is empty. Default the pattern of the country in zeros."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "A quiet line under the field."
+    },
+    {
+      "name": "error",
+      "kind": "string",
+      "notes": "What is wrong. Shows in red instead of the description."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether it can't be changed. Off by default."
+    },
+    {
+      "name": "countryLabel",
+      "kind": "string",
+      "notes": "What a screen reader says before the country. Default Country."
+    },
+    {
+      "name": "searchLabel",
+      "kind": "string",
+      "notes": "The words in the search. Default Search countries."
+    },
+    {
+      "name": "emptyLabel",
+      "kind": "string",
+      "notes": "Shows when the search finds nothing. Default No country found."
+    },
+    {
+      "name": "closeLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the area that closes the list. Default Close the list."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    }
+  ]
+}

@@ -47,6 +47,7 @@ export function ToggleGroupPreview({
         <SampleCase api={copy.singleApi} name={copy.singleName} span="half">
           <ToggleGroup
             entrance="none"
+            label={copy.sideLabel}
             type="single"
             value={shownChoice}
             onValueChange={handleChoiceChange}

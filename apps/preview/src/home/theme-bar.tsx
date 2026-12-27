@@ -10,9 +10,7 @@ import { usePageTheme } from '@/docs/use-page-theme'
 import { WindowBox } from '@/docs/window-box'
 import type { WindowLook } from '@/docs/window-look'
 
-import { narrowWindow } from './window-widths'
-
-interface ThemeChoices {
+export interface ThemeChoices {
   brand: string
   corners: Corners
 }
@@ -63,7 +61,11 @@ export function ThemeBar({ choices, onChoicesChange }: ThemeBarProps) {
       style={looks.bar}
       windowLooks={barLooks}
     >
-      <View style={[looks.choices, looks.brands]}>
+      <WindowBox
+        id="front-theme-brands"
+        style={[looks.choices, looks.brands]}
+        windowLooks={brandLooks}
+      >
         {brands.map(function showBrand(brand) {
           return (
             <BrandChoice
@@ -77,7 +79,7 @@ export function ThemeBar({ choices, onChoicesChange }: ThemeBarProps) {
             />
           )
         })}
-      </View>
+      </WindowBox>
 
       <View style={looks.choices}>
         {cornerChoices.map(function showCorners({ corners, label }) {
@@ -104,11 +106,7 @@ export function ThemeBar({ choices, onChoicesChange }: ThemeBarProps) {
         })}
       </View>
 
-      <WindowBox
-        id="front-theme-modes"
-        style={looks.choices}
-        windowLooks={modeLooks}
-      >
+      <View style={looks.choices}>
         {modeChoices.map(function showMode({ mode, label }) {
           const isChosen = mode == pageTheme
 
@@ -127,7 +125,7 @@ export function ThemeBar({ choices, onChoicesChange }: ThemeBarProps) {
             </Choice>
           )
         })}
-      </WindowBox>
+      </View>
     </WindowBox>
   )
 }
@@ -143,10 +141,12 @@ function BrandChoice({
       accessibilityLabel={label}
       accessibilityRole="button"
       aria-pressed={isChosen}
-      style={[looks.brand, isChosen && { borderColor: color }]}
+      style={looks.pressArea}
       onPress={onChoose}
     >
-      <View style={[looks.brandDot, { backgroundColor: color }]} />
+      <View style={[looks.brand, isChosen && { borderColor: color }]}>
+        <View style={[looks.brandDot, { backgroundColor: color }]} />
+      </View>
     </Pressable>
   )
 }
@@ -162,10 +162,10 @@ function Choice({
       accessibilityLabel={label}
       accessibilityRole="button"
       aria-pressed={isChosen}
-      style={[looks.choice, isChosen && looks.chosen]}
+      style={looks.pressArea}
       onPress={onChoose}
     >
-      {children}
+      <View style={[looks.choice, isChosen && looks.chosen]}>{children}</View>
     </Pressable>
   )
 }
@@ -179,7 +179,8 @@ const looks = StyleSheet.create({
     gap: 6,
     marginTop: -90,
     marginBottom: 34,
-    padding: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
     borderWidth: 1,
     borderColor: docsColors.hairline,
     borderRadius: 18,
@@ -190,13 +191,19 @@ const looks = StyleSheet.create({
   choices: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 2,
   },
   brands: {
+    height: 30,
     paddingStart: 2,
     paddingEnd: 8,
     borderEndWidth: 1,
     borderEndColor: docsColors.hairline,
+  },
+  pressArea: {
+    minWidth: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   brand: {
     width: 30,
@@ -245,12 +252,29 @@ const looks = StyleSheet.create({
   },
 })
 
+// Side by side the choices are 500 wide. A phone gets the colors in one row and
+// the rest in a second one, so each stays wide enough for a finger.
+const twoRowsWindow = 540
+
 const barLooks: WindowLook[] = [
-  { below: narrowWindow, look: { gap: 2, padding: 5 } },
+  {
+    below: twoRowsWindow,
+    look: {
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+      columnGap: 2,
+      rowGap: 0,
+      maxWidth: 264,
+    },
+  },
 ]
 
-// The smallest phones have no room. There the button at the top does the same.
-const modeLooks: WindowLook[] = [{ below: 388, look: { display: 'none' } }]
+const brandLooks: WindowLook[] = [
+  {
+    below: twoRowsWindow,
+    look: { borderColor: theme.transparent, paddingInline: 0, height: 44 },
+  },
+]
 
 const cornerLooks = {
   square: { borderTopStartRadius: 0 },

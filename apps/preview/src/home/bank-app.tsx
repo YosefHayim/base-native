@@ -144,6 +144,7 @@ function CardScreen({ bank, onBankChange }: BankScreenProps) {
         <Switch
           checked={bank.isCardFrozen}
           entrance="none"
+          label={copy.bankFreeze}
           onCheckedChange={function freezeCard(isCardFrozen) {
             onBankChange({ ...bank, isCardFrozen })
           }}

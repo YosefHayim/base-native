@@ -127,3 +127,26 @@ export const LettersStayWhereWritten: Story = {
   render: showLetters,
   play: keepLetters,
 }
+
+function showPresence() {
+  return (
+    <View>
+      <Avatar entrance="none" name="Maya Levin" presence="away" />
+      <Avatar entrance="none" presence="busy" presenceLabel="In a meeting">
+        <AvatarFallback>{copy.fallbackLetters}</AvatarFallback>
+      </Avatar>
+    </View>
+  )
+}
+
+async function hearPresence({ canvas }: PlayStep) {
+  await expect(
+    canvas.getByRole('img', { name: 'Maya Levin, Away' }),
+  ).toBeVisible()
+  await expect(canvas.getByRole('img', { name: 'In a meeting' })).toBeVisible()
+}
+
+export const PresenceIsSaidOnce: Story = {
+  render: showPresence,
+  play: hearPresence,
+}

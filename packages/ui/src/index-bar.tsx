@@ -22,6 +22,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { IndexBarRail } from './index-bar-rail'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -30,8 +31,13 @@ export interface IndexBarGroup {
   names: readonly string[]
 }
 
+type IndexBarLayout = 'list' | 'rail'
+
 interface IndexBarProps {
   groups: readonly IndexBarGroup[]
+  layout?: IndexBarLayout
+  letters?: readonly string[]
+  label?: string
   value?: string
   defaultValue?: string
   onValueChange?: (letter: string) => void
@@ -74,6 +80,9 @@ const LIST_SHIFT_MILLISECONDS = 160
 
 export function IndexBar({
   groups,
+  layout = 'list',
+  letters: railLetters,
+  label = 'Letters',
   value,
   defaultValue,
   onValueChange,
@@ -254,6 +263,20 @@ export function IndexBar({
         isLast={isLast}
         isMarked={isMarked}
       />
+    )
+  }
+
+  if (layout == 'rail') {
+    return (
+      <Entrance preset={entrance} style={[looks.railAlone, style]}>
+        <IndexBarRail
+          label={label}
+          letter={shownLetter}
+          letters={railLetters ?? letters}
+          usedLetters={letters}
+          onSelectLetter={markLetter}
+        />
+      </Entrance>
     )
   }
 
@@ -439,6 +462,10 @@ function describeLooks(theme: Theme) {
     },
     rail: {
       flexGrow: 1,
+    },
+    railAlone: {
+      height: '100%',
+      justifyContent: 'center',
     },
     letterHit: {
       alignItems: 'center',

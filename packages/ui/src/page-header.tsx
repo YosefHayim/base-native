@@ -347,6 +347,7 @@ function describeLooks(theme: Theme) {
     actions: {
       flexShrink: headerFill,
       flexDirection: 'row',
+      flexWrap: 'wrap',
       alignItems: 'center',
       gap: theme.actionGap,
     },

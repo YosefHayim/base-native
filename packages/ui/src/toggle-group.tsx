@@ -5,14 +5,20 @@ import {
   type ReactElement,
   type ReactNode,
   useContext,
+  useEffect,
+  useLayoutEffect,
   useState,
 } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { MarkerPlate, useIsRightToLeft, useMarkerPose } from './moving-marker'
+import { isMarkerStill, type MarkerGoal } from './moving-marker-shape'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
-import { Toggle } from './toggle'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { sharedToggleFill, Toggle, type ToggleFace } from './toggle'
+import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
+import { useSelectionMotion } from './use-selection-motion'
 
 type ToggleGroupKind = 'single' | 'multiple'
 
@@ -30,7 +36,25 @@ interface PlacedToggle {
   variant: ToggleVariant
 }
 
+interface TravellingFillProps {
+  goal: MarkerGoal
+  isJoined: boolean
+  onTravel: (isTravelling: boolean) => void
+  thickness: number
+}
+
+interface TravelStopProps {
+  children: ReactNode
+  choice: string
+  isDisabled: boolean
+  isFillTravelling: boolean
+  marker: MarkerChoices
+}
+
 interface ToggleGroupShare {
+  // Nothing where the fill can't travel, as where several are chosen.
+  marker: MarkerChoices | null
+  isFillTravelling: boolean
   isGroupDisabled: boolean
   orientation: ToggleGroupOrientation
   pressChoice: (choice: string) => void
@@ -41,6 +65,8 @@ interface ToggleGroupShare {
 
 interface ToggleGroupSharedProps {
   children: ReactNode
+  // What a screen reader says for the whole group. Nothing is shown.
+  label?: string
   disabled?: boolean
   orientation?: ToggleGroupOrientation
   size?: ToggleSize
@@ -66,14 +92,15 @@ interface ToggleGroupMultipleProps extends ToggleGroupSharedProps {
 
 type ToggleGroupProps = ToggleGroupSingleProps | ToggleGroupMultipleProps
 
-interface ToggleGroupItemProps {
-  children: ReactNode
+interface ToggleGroupItemSettings {
   disabled?: boolean
   size?: ToggleSize
   style?: StyleProp<ViewStyle>
   value: string
   variant?: ToggleVariant
 }
+
+type ToggleGroupItemProps = ToggleGroupItemSettings & ToggleFace
 
 function placeChoices(children: ReactNode, isJoined: boolean): ReactNode {
   const childList = Children.toArray(children)
@@ -130,7 +157,21 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
     publishKeys(groupProps, nextKeys)
   }
 
+  const isRightToLeft = useIsRightToLeft()
+  const selectionMotion = useSelectionMotion()
+  // One fill can only travel between choices where one of them is chosen.
+  const hasOneChoice = groupProps.type == 'single'
+  const canFillTravel =
+    hasOneChoice && orientation == 'horizontal' && selectionMotion == 'liquid'
+  const [isFillTravelling, setIsFillTravelling] = useState(false)
+  const marker = useMarkerChoices({
+    value: pickTravellingKey(selectedKeys, canFillTravel),
+    onChoose: pressChoice,
+  })
+
   const share: ToggleGroupShare = {
+    marker: pickSharedMarker(marker, canFillTravel),
+    isFillTravelling: isFillTravelling && marker.goal != null,
     isGroupDisabled,
     orientation,
     pressChoice,
@@ -143,10 +184,32 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
   const gapLook = pickGapLook(spacing, isJoined, looks)
   const placedChildren = placeChoices(groupProps.children, isJoined)
 
+  // The other direction puts every choice in a new place, and a browser only
+  // reports a new size. Drawn anew, they are all measured again.
   return (
     <Entrance preset={entrance}>
       <sharedToggleGroup.Provider value={share}>
-        <View style={[direction, gapLook, groupProps.style]}>
+        <View
+          accessibilityLabel={groupProps.label}
+          key={String(isRightToLeft)}
+          role="group"
+          style={[
+            direction,
+            gapLook,
+            canFillTravel && looks.draggable,
+            groupProps.style,
+          ]}
+          {...(canFillTravel && marker.touches)}
+        >
+          {marker.goal != null && (
+            <TravellingFill
+              goal={marker.goal}
+              isJoined={isJoined}
+              onTravel={setIsFillTravelling}
+              thickness={marker.thickness}
+            />
+          )}
+
           {placedChildren}
         </View>
       </sharedToggleGroup.Provider>
@@ -154,13 +217,53 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
   )
 }
 
+// At rest the chosen toggle draws its own fill. This one only takes over while
+// it is pressed, carried or on its way.
+function TravellingFill({
+  goal,
+  isJoined,
+  onTravel,
+  thickness,
+}: TravellingFillProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const pose = useMarkerPose(goal)
+  const isTravelling = goal.held || isMarkerStill(pose, goal) == false
+
+  useLayoutEffect(
+    function hideFillsOfToggles() {
+      onTravel(isTravelling)
+    },
+    [isTravelling, onTravel],
+  )
+
+  if (isTravelling == false) {
+    return null
+  }
+
+  return (
+    <View
+      pointerEvents="none"
+      style={[looks.fillRoom, isJoined && looks.fillRoomJoined]}
+    >
+      <MarkerPlate
+        pose={pose}
+        radius={pickFillRadius({ isJoined, lift: pose.lift.at, theme })}
+        raised={false}
+        style={looks.fill}
+        thickness={thickness}
+      />
+    </View>
+  )
+}
+
 export function ToggleGroupItem({
-  children,
   disabled = false,
   size,
   style,
   value: choice,
   variant,
+  ...face
 }: ToggleGroupItemProps) {
   const looks = useLooks(describeLooks)
   const share = useToggleGroupShare()
@@ -183,21 +286,107 @@ export function ToggleGroupItem({
       return
     }
 
+    if (share.marker != null) {
+      share.marker.readChoiceEvents(choice).onPress()
+      return
+    }
+
     share.pressChoice(choice)
   }
 
-  return (
+  const toggle = (
     <Toggle
+      {...face}
       disabled={isChoiceDisabled}
       pressed={isPressed}
       size={chosenSize}
       style={choiceLook}
       variant={chosenVariant}
       onPressedChange={handlePressedChange}
-    >
-      {children}
-    </Toggle>
+    />
   )
+
+  if (share.marker == null) {
+    return toggle
+  }
+
+  return (
+    <TravelStop
+      choice={choice}
+      isDisabled={isChoiceDisabled}
+      isFillTravelling={share.isFillTravelling}
+      marker={share.marker}
+    >
+      {toggle}
+    </TravelStop>
+  )
+}
+
+function TravelStop({
+  children,
+  choice,
+  isDisabled,
+  isFillTravelling,
+  marker,
+}: TravelStopProps) {
+  const { onLayout, onStartShouldSetResponderCapture, onPressIn, onPressOut } =
+    marker.readChoiceEvents(choice)
+  const { rememberDisabled } = marker
+
+  useEffect(function tellWhereItCannotLand() {
+    rememberDisabled(choice, isDisabled)
+  })
+
+  return (
+    <sharedToggleFill.Provider
+      value={{ isTravelling: isFillTravelling, onPressIn, onPressOut }}
+    >
+      <View
+        onLayout={onLayout}
+        onStartShouldSetResponderCapture={onStartShouldSetResponderCapture}
+      >
+        {children}
+      </View>
+    </sharedToggleFill.Provider>
+  )
+}
+
+function pickTravellingKey(
+  selectedKeys: readonly string[],
+  canFillTravel: boolean,
+): string | null {
+  if (canFillTravel == false) {
+    return null
+  }
+
+  return selectedKeys[0] ?? null
+}
+
+function pickSharedMarker(
+  marker: MarkerChoices,
+  canFillTravel: boolean,
+): MarkerChoices | null {
+  if (canFillTravel) {
+    return marker
+  }
+
+  return null
+}
+
+interface FillCorners {
+  isJoined: boolean
+  lift: number
+  theme: Theme
+}
+
+// Between joined toggles the fill ends in straight edges. It rounds them as it
+// rises and lands with straight edges again.
+function pickFillRadius({ isJoined, lift, theme }: FillCorners): number {
+  if (isJoined) {
+    return theme.radiusMedium * Math.min(Math.max(lift, 0), 1)
+  }
+
+  return theme.radiusMedium
 }
 
 const JOINED_SPACING = 0
@@ -216,6 +405,24 @@ function describeLooks(theme: Theme) {
     },
     joined: {
       gap: JOINED_SPACING,
+    },
+    draggable: {
+      touchAction: 'pan-y',
+      userSelect: 'none',
+    },
+    fillRoom: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+    },
+    fillRoomJoined: {
+      overflow: 'hidden',
+      borderRadius: theme.radiusMedium,
+    },
+    fill: {
+      backgroundColor: theme.secondary,
     },
     plain: {},
     square: {

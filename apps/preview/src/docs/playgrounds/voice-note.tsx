@@ -4,7 +4,7 @@ import copy from '@/copy/voice-note.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const noteWidth = { width: 300 }
+const noteWidth = { width: 300, maxWidth: '100%' } as const
 
 export const voiceNotePlayground = createPlayground({
   control: VoiceNote,

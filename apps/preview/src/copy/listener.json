@@ -1,0 +1,126 @@
+{
+  "title": "Listener",
+  "description": "A dark round body with two calm eyes. It follows your pointer or finger, nods after a sentence and watches a thought circle.",
+  "showcaseTitle": "Before the exam",
+  "showcaseTime": "21:15",
+  "showcaseHint": "Tell it what worries you.",
+  "showcaseStart": "Start talking",
+  "showcaseAgain": "Talk again",
+  "showcaseListening": "Listening",
+  "showcaseThinking": "Thinking about it",
+  "showcaseSpeaking": "Answering",
+  "showcaseStop": "Stop",
+  "showcaseQuestion": [
+    { "word": "I", "levels": [0.5, 0.4] },
+    { "word": "keep", "levels": [0.64, 0.82, 0.44] },
+    { "word": "mixing", "levels": [0.6, 0.86, 0.5] },
+    { "word": "up", "levels": [0.42, 0.3] },
+    { "word": "the", "levels": [0.32, 0.24] },
+    { "word": "dates.", "levels": [0.74, 0.92, 0.5, 0.18, 0.04, 0.03, 0.02] },
+    { "word": "The", "levels": [0.38, 0.28] },
+    { "word": "exam", "levels": [0.68, 0.9, 0.52] },
+    { "word": "is", "levels": [0.36, 0.3] },
+    { "word": "in", "levels": [0.4, 0.28] },
+    { "word": "two", "levels": [0.62, 0.78, 0.4] },
+    { "word": "days.", "levels": [0.7, 0.84, 0.44, 0.16, 0.05, 0.03] }
+  ],
+  "showcaseAnswer": [
+    { "word": "Two", "levels": [0.6, 0.8, 0.42] },
+    { "word": "days", "levels": [0.66, 0.84, 0.46] },
+    { "word": "is", "levels": [0.36, 0.28] },
+    { "word": "enough.", "levels": [0.68, 0.88, 0.5, 0.2, 0.05, 0.03] },
+    { "word": "Tell", "levels": [0.56, 0.74, 0.4] },
+    { "word": "me", "levels": [0.4, 0.32] },
+    { "word": "the", "levels": [0.32, 0.24] },
+    { "word": "first", "levels": [0.66, 0.86, 0.48] },
+    { "word": "three", "levels": [0.6, 0.78, 0.44] },
+    { "word": "you", "levels": [0.42, 0.34] },
+    { "word": "remember.", "levels": [0.64, 0.9, 0.62, 0.34, 0.1, 0.03] }
+  ],
+  "statesTitle": "Four states",
+  "statesNote": "The eyes move first and the head comes after them. Press one to put it to rest, and again to make it listen.",
+  "idleName": "Idle",
+  "idleApi": "state=\"idle\"",
+  "listeningName": "Listening",
+  "listeningApi": "state=\"listening\"",
+  "thinkingName": "Thinking",
+  "thinkingApi": "state=\"thinking\"",
+  "speakingName": "Speaking",
+  "speakingApi": "state=\"speaking\"",
+  "voiceTitle": "The voice",
+  "voiceNote": "level goes from 0 to 1. A louder voice opens the pupils, and the rings carry it to the eyes. When it speaks, they carry it away.",
+  "loudnessName": "Move the voice yourself",
+  "loudnessApi": "level={loudness}",
+  "sizesName": "Three sizes",
+  "sizesApi": "size=\"sm\" | \"md\" | \"lg\"",
+  "installCommand": "npx base-native add listener",
+  "manualImport": "import { Listener, type VoiceOrbState } from 'base-native/listener'",
+  "codeSample": "import { Listener, type VoiceOrbState } from 'base-native/listener'\nimport { useState } from 'react'\nimport { StyleSheet } from 'react-native'\n\ninterface AssistantProps {\n  microphoneLevel: number\n}\n\nexport function Assistant({ microphoneLevel }: AssistantProps) {\n  const [state, setState] = useState<VoiceOrbState>('idle')\n\n  return (\n    <Listener\n      level={microphoneLevel}\n      onStateChange={setState}\n      size=\"lg\"\n      state={state}\n      style={looks.wholePage}\n    />\n  )\n}\n\nconst looks = StyleSheet.create({\n  wholePage: {\n    flex: 1,\n  },\n})",
+  "api": [
+    {
+      "name": "state",
+      "kind": "idle | listening | thinking | speaking",
+      "notes": "What it is doing, when your app decides."
+    },
+    {
+      "name": "defaultState",
+      "kind": "idle | listening | thinking | speaking",
+      "notes": "What it does at the start, when it decides by itself. Default idle."
+    },
+    {
+      "name": "onStateChange",
+      "kind": "(nextState: VoiceOrbState) => void",
+      "notes": "Runs on a press: listening when it was idle, otherwise idle."
+    },
+    {
+      "name": "level",
+      "kind": "number",
+      "notes": "How loud the voice is, from 0 to 1. It moves the pupils, the rings and the body while it listens or speaks. Default 0."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the drawing is: 64, 136 or 224. Default md."
+    },
+    {
+      "name": "showLabel",
+      "kind": "boolean",
+      "notes": "Whether the state is written under it. On by default. A screen reader hears it either way."
+    },
+    {
+      "name": "idleLabel",
+      "kind": "string",
+      "notes": "The words while it rests, and the name of the button then. Default Tap to talk."
+    },
+    {
+      "name": "listeningLabel",
+      "kind": "string",
+      "notes": "The words while it listens. Default Listening."
+    },
+    {
+      "name": "thinkingLabel",
+      "kind": "string",
+      "notes": "The words while it thinks. Default Thinking."
+    },
+    {
+      "name": "speakingLabel",
+      "kind": "string",
+      "notes": "The words while it speaks. Default Speaking."
+    },
+    {
+      "name": "stopLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the press while it is busy. Default Stop."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether it can't be pressed. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "The room around it. The eyes follow a pointer or a finger anywhere in this room, so flex 1 lets them follow over the whole page."
+    }
+  ]
+}

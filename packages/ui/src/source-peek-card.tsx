@@ -17,7 +17,6 @@ import {
   type PressableInstance,
   StyleSheet,
   Text,
-  useWindowDimensions,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -38,6 +37,7 @@ import {
   readCardWidth,
   splitQuote,
 } from './source-peek-rules'
+import { useModalSize } from './status-bar-height'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
@@ -148,7 +148,7 @@ export function SourcePeekCard({
   const cardView = useRef<ViewInstance | null>(null)
   const theme = useTheme()
   const looks = useLooks(describeLooks)
-  const screen = useWindowDimensions()
+  const screen = useModalSize()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
   const [pagesHeight, setPagesHeight] = useState(0)
