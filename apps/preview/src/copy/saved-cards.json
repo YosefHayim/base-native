@@ -56,7 +56,7 @@
     {
       "name": "onValueChange",
       "kind": "(cardId: string | null) => void",
-      "notes": "Runs when a card is chosen, and with null when the chosen one is removed."
+      "notes": "Runs when a card is chosen, and with null when the chosen one is removed, expired or not among the cards. Load the cards before you show them, so nothing gets lost."
     },
     {
       "name": "onAddPress",

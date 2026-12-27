@@ -63,6 +63,8 @@ export interface CarryScroller {
 interface CarryOptions {
   canCarry: boolean
   scroller?: CarryScroller
+  // Bars that move sideways in whole steps are drawn again once per step.
+  stepWidth?: number
   onDrop: (carry: Carry) => void
   onPress: (id: string) => void
   // An iPhone scrolls the page around the bars along with the finger. Only the
@@ -98,6 +100,7 @@ const FASTEST_SCROLL = 9
 export function useCarry({
   canCarry,
   scroller,
+  stepWidth,
   onDrop,
   onPress,
   onLiftedChange,
@@ -206,6 +209,25 @@ export function useCarry({
     return { id, grip, moveX, moveY: moveY + scrolled }
   }
 
+  function showCarry(held: Hold) {
+    const nextCarry = readCarry(held)
+
+    setCarry(function keepUntilNextStep(shownCarry) {
+      if (shownCarry == null || stepWidth == null) {
+        return nextCarry
+      }
+
+      const shownStep = Math.round(shownCarry.moveX / stepWidth)
+      const nextStep = Math.round(nextCarry.moveX / stepWidth)
+
+      if (shownStep == nextStep) {
+        return shownCarry
+      }
+
+      return nextCarry
+    })
+  }
+
   function lift() {
     const held = hold.current
 
@@ -214,7 +236,7 @@ export function useCarry({
     }
 
     held.isLifted = true
-    setCarry(readCarry(held))
+    showCarry(held)
 
     if (held.isMouse == false) {
       vibrate('tick')
@@ -280,7 +302,7 @@ export function useCarry({
     }
 
     if (held.isLifted) {
-      setCarry(readCarry(held))
+      showCarry(held)
       scrollAtEdge()
     }
   }
@@ -309,7 +331,7 @@ export function useCarry({
         return
       }
 
-      setCarry(readCarry(held))
+      showCarry(held)
       scrollAtEdge()
     })
   }

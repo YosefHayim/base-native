@@ -1,9 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { StyleSheet, View } from 'react-native'
-import { expect } from 'storybook/test'
+import { Button } from 'base-native/button'
+import { CouponField } from 'base-native/coupon-field'
+import { ScreenField } from 'base-native/screen-field'
+import { useState } from 'react'
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native'
+import { expect, spyOn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/coupon-field.json'
 import { CouponFieldPreview } from '@/pages/coupon-field-preview'
+import { checkPotteryCode } from '@/pages/coupon-field-shop'
 import { CouponFieldShowcase } from '@/pages/coupon-field-showcase'
 
 const meta = {
@@ -76,6 +81,91 @@ async function openTheQuietLine({ canvas, userEvent }: PlayStep) {
     'aria-label',
     copy.sampleLabel,
   )
+}
+
+async function readTheProblemOnTheTicket({ canvas }: PlayStep) {
+  await expect(canvas.getAllByText(copy.smallCartNote)[0]).toBeVisible()
+  await expect(canvas.queryByText('You save $19.80')).toBeNull()
+  await expect(
+    canvas.getByRole('button', { name: `Remove ${copy.workingCode}` }),
+  ).toBeVisible()
+}
+
+function showACouponThatStoppedWorking() {
+  return (
+    <CouponField
+      currency="USD"
+      defaultValue={{ code: copy.workingCode, savings: 1980 }}
+      error={copy.smallCartNote}
+      locale={copy.locale}
+      onCheck={checkPotteryCode}
+    />
+  )
+}
+
+// VoiceOver hears nothing of a live region, so an iPhone is told with words.
+async function listenOnAnIphone({ canvas, userEvent }: PlayStep) {
+  const announce = spyOn(AccessibilityInfo, 'announceForAccessibility')
+
+  Platform.OS = 'ios'
+
+  try {
+    await userEvent.click(canvas.getByRole('button', { name: 'Check' }))
+    await waitFor(async function hearProblem() {
+      await expect(announce).toHaveBeenCalledWith(copy.endedNote)
+    })
+
+    await userEvent.type(canvas.getByLabelText(copy.sampleLabel), 'abc')
+    await wait(SPOKEN_AGAIN_TIME)
+    await expect(announce).toHaveBeenCalledTimes(1)
+  } finally {
+    Platform.OS = 'web'
+    announce.mockRestore()
+  }
+}
+
+const SPOKEN_AGAIN_TIME = 1200
+
+function wait(milliseconds: number) {
+  return new Promise(function startWaiting(resolve) {
+    setTimeout(resolve, milliseconds)
+  })
+}
+
+function FieldWithAProblem() {
+  const [typedCode, setTypedCode] = useState('')
+  const [problem, setProblem] = useState<string | null>(null)
+
+  return (
+    <View>
+      <ScreenField
+        label={copy.sampleLabel}
+        problem={problem}
+        value={typedCode}
+        onChangeText={setTypedCode}
+      />
+      <Button
+        label="Check"
+        onPress={function showProblem() {
+          setProblem(copy.endedNote)
+        }}
+      />
+    </View>
+  )
+}
+
+function showFieldWithAProblem() {
+  return <FieldWithAProblem />
+}
+
+export const StoppedWorking: Story = {
+  render: showACouponThatStoppedWorking,
+  play: readTheProblemOnTheTicket,
+}
+
+export const SpokenOnAnIphone: Story = {
+  render: showFieldWithAProblem,
+  play: listenOnAnIphone,
 }
 
 function showPreview() {

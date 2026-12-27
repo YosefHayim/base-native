@@ -53,16 +53,21 @@ import {
   type TimelineZoom,
 } from './project-timeline-scale'
 import {
+  countDaysTooEarly,
   countTaskDays,
+  isStillAsLeft,
   listBlockers,
   listConflicts,
   listRows,
+  mapTasksById,
   moveFollowers,
   moveTask,
   readRange,
+  type TaskChange,
   type TaskMove,
   type TimelineRow,
   type TimelineTask,
+  takeBackDays,
 } from './project-timeline-tasks'
 import {
   createTimelineWriter,
@@ -102,10 +107,8 @@ interface ProjectTimelineProps {
   entrance?: EntrancePreset
 }
 
-interface LastChange {
+interface LastChange extends TaskChange {
   taskId: string
-  before: readonly TimelineTask[]
-  after: readonly TimelineTask[]
 }
 
 const NO_TASKS: readonly TimelineTask[] = []
@@ -209,6 +212,7 @@ export function ProjectTimeline({
   } = useCarry({
     canCarry: isChangeable,
     scroller,
+    stepWidth: scale.dayWidth,
     onDrop: dropBar,
     onPress: pressTask,
     onLiftedChange,
@@ -302,7 +306,7 @@ export function ProjectTimeline({
     // Several steps with the keys are one change, so one press takes all back.
     let before = allTasks
 
-    if (lastChange?.taskId == id && lastChange.after == allTasks) {
+    if (lastChange?.taskId == id && isStillAsLeft(allTasks, lastChange)) {
       before = lastChange.before
     }
 
@@ -315,7 +319,7 @@ export function ProjectTimeline({
 
   function takeBack() {
     if (lastChange != null) {
-      saveTasks(lastChange.before)
+      saveTasks(takeBackDays(allTasks, lastChange))
       setLastChange(null)
     }
   }
@@ -398,9 +402,23 @@ export function ProjectTimeline({
   }
 
   const rows = listRows(liveTasks)
-  const conflicts = listConflicts(liveTasks)
   const rowTops = listRowTops(rows, taskHeight)
   const rowsHeight = rowTops.at(-1) ?? 0
+  const liveTasksById = mapTasksById(liveTasks)
+  const rowTopsById = new Map<string, number>()
+  const daysTooEarlyById = new Map<string, number>()
+
+  for (const [position, row] of rows.entries()) {
+    if (row.kind == 'task') {
+      rowTopsById.set(row.task.id, rowTops[position] ?? 0)
+    }
+  }
+
+  for (const { taskId, daysTooEarly } of listConflicts(liveTasks)) {
+    const mostDays = Math.max(readDaysTooEarly(taskId), daysTooEarly)
+
+    daysTooEarlyById.set(taskId, mostDays)
+  }
 
   function readPlace(task: TimelineTask, rowTop: number): BarPlace {
     const daysWidth = countTaskDays(task) * scale.dayWidth
@@ -423,39 +441,23 @@ export function ProjectTimeline({
   }
 
   function findRowTop(id: string) {
-    const position = rows.findIndex(function isRowOfTask(row) {
-      return row.kind == 'task' && row.task.id == id
-    })
-
-    return rowTops[position] ?? 0
+    return rowTopsById.get(id) ?? 0
   }
 
   function readDaysTooEarly(id: string) {
-    const daysTooEarly = conflicts
-      .filter(function isOfTask({ taskId }) {
-        return taskId == id
-      })
-      .map(function readDays(conflict) {
-        return conflict.daysTooEarly
-      })
-
-    return Math.max(0, ...daysTooEarly)
+    return daysTooEarlyById.get(id) ?? 0
   }
 
   function listLines() {
     const lines: TaskLine[] = []
 
     for (const task of liveTasks) {
-      for (const blocker of listBlockers(task, liveTasks)) {
-        const isTooEarly = conflicts.some(function isThisLine(conflict) {
-          return conflict.taskId == task.id && conflict.blockerId == blocker.id
-        })
-
+      for (const blocker of listBlockers(task, liveTasksById)) {
         lines.push({
           key: `${blocker.id} ${task.id}`,
           from: readPlace(blocker, findRowTop(blocker.id)),
           to: readPlace(task, findRowTop(task.id)),
-          isTooEarly,
+          isTooEarly: countDaysTooEarly(task, blocker) > 0,
         })
       }
     }
@@ -466,11 +468,11 @@ export function ProjectTimeline({
   function writeSpokenWords(task: TimelineTask) {
     const parts = [task.title]
     const daysTooEarly = readDaysTooEarly(task.id)
-    const blockerTitles = listBlockers(task, liveTasks).map(function readTitle({
-      title,
-    }) {
-      return title
-    })
+    const blockerTitles = listBlockers(task, liveTasksById).map(
+      function readTitle({ title }) {
+        return title
+      },
+    )
 
     if (task.milestone) {
       parts.push(allLabels.milestone)
@@ -497,9 +499,13 @@ export function ProjectTimeline({
     return parts.join(', ')
   }
 
-  // It is only shown while the tasks are still as the change left them.
+  // It is only shown while the tasks still lie as the change left them.
   function readShownChange() {
-    if (lastChange == null || carry != null || allTasks != lastChange.after) {
+    if (lastChange == null || carry != null) {
+      return null
+    }
+
+    if (isStillAsLeft(allTasks, lastChange) == false) {
       return null
     }
 

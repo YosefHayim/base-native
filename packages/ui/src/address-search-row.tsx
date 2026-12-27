@@ -24,6 +24,8 @@ interface AddressSearchRowProps {
   iconName: IconName
   rowIndex: number
   isBusy?: boolean
+  // It belongs to words that were changed meanwhile, so it can't be picked.
+  isOutdated?: boolean
   onKeep: (rowIndex: number, row: AddressRowElement | null) => void
   onMove: (rowIndex: number, step: 1 | -1) => void
   onLeave: () => void
@@ -37,6 +39,7 @@ export function AddressSearchRow({
   iconName,
   rowIndex,
   isBusy = false,
+  isOutdated = false,
   onKeep,
   onMove,
   onLeave,
@@ -72,14 +75,20 @@ export function AddressSearchRow({
   }
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [looks.row, rowIndex > 0 && looks.ruled, pressed && looks.pressed]
+    return [
+      looks.row,
+      rowIndex > 0 && looks.ruled,
+      isOutdated && looks.outdated,
+      pressed && looks.pressed,
+    ]
   }
 
   return (
     <Pressable
       accessibilityLabel={spokenParts.join(', ')}
       accessibilityRole="button"
-      accessibilityState={{ busy: isBusy }}
+      accessibilityState={{ busy: isBusy, disabled: isOutdated }}
+      disabled={isOutdated}
       ref={keep}
       style={pickRowLook}
       onKeyDown={handleKeyDown}
@@ -127,6 +136,9 @@ function describeLooks(theme: Theme) {
     ruled: {
       borderTopWidth: 1,
       borderColor: theme.border,
+    },
+    outdated: {
+      opacity: theme.disabledOpacity,
     },
     pressed: {
       backgroundColor: theme.accent,

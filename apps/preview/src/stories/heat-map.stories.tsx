@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { DirectionProvider } from 'base-native/direction'
 import { HeatMap } from 'base-native/heat-map'
 import { View } from 'react-native'
-import { expect, fireEvent, waitFor } from 'storybook/test'
+import { expect, fireEvent, spyOn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/heat-map.json'
 import { HeatMapPreview } from '@/pages/heat-map-preview'
@@ -126,7 +126,45 @@ async function readFromRightToLeft({ canvas }: PlayStep) {
   })
 }
 
+const roomValues = [
+  [10, 20],
+  [30, 40],
+]
+
+function SameNamesStory() {
+  return (
+    <HeatMap
+      columns={['Morning', 'Evening']}
+      entrance="none"
+      label="Two rooms with one name"
+      rows={['Studio', 'Studio']}
+      values={roomValues}
+    />
+  )
+}
+
+function watchErrors() {
+  spyOn(console, 'error')
+}
+
+async function readBothRooms({ canvas, userEvent }: PlayStep) {
+  const map = canvas.getByRole('slider')
+
+  map.focus()
+  await userEvent.keyboard('{ArrowDown}')
+  await expect(map).toHaveAttribute('aria-valuetext', 'Studio, Morning: 30')
+
+  // React says here that two rows share a key, and may mix them up.
+  await expect(console.error).not.toHaveBeenCalled()
+}
+
 export const Examples: Story = {}
+
+export const TwoRowsWithOneName: Story = {
+  render: SameNamesStory,
+  beforeEach: watchErrors,
+  play: readBothRooms,
+}
 
 export const TouchTellsTheValue: Story = {
   render: ShowcaseStory,

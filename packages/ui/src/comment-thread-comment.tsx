@@ -27,33 +27,37 @@ interface CommentRowProps {
   canChange: boolean
   // A fine line leads down to the next one.
   hasNext: boolean
+  // It is deleted, but there is still time to undo. The thread remembers it,
+  // because this row may go away before the time is over.
+  isLeaving: boolean
   onEdit: (comment: ThreadComment) => void
-  onDelete: (commentId: string) => void
+  onLeavingChange: (comment: ThreadComment, isLeaving: boolean) => void
+  onDelete: (comment: ThreadComment) => void
   onRetry: ((commentId: string) => void) | undefined
 }
-
-type RowState = 'reading' | 'editing' | 'leaving'
 
 export function CommentRow({
   comment,
   labels,
   canChange,
   hasNext,
+  isLeaving,
   onEdit,
+  onLeavingChange,
   onDelete,
   onRetry,
 }: CommentRowProps) {
   const looks = useLooks(describeLooks)
-  const [rowState, setRowState] = useState<RowState>('reading')
+  const [isEditing, setIsEditing] = useState(false)
   const [draft, setDraft] = useState('')
 
   function startEditing() {
     setDraft(comment.text)
-    setRowState('editing')
+    setIsEditing(true)
   }
 
   function stopEditing() {
-    setRowState('reading')
+    setIsEditing(false)
   }
 
   function saveDraft() {
@@ -67,22 +71,20 @@ export function CommentRow({
       onEdit({ ...comment, text: newText, edited: true })
     }
 
-    setRowState('reading')
+    setIsEditing(false)
   }
 
   function startLeaving() {
-    setRowState('leaving')
+    onLeavingChange(comment, true)
   }
 
   // Undo ends the countdown, and so does its end. By then the comment is gone.
   function followCountdown(isCounting: boolean) {
-    if (isCounting == false) {
-      setRowState('reading')
-    }
+    onLeavingChange(comment, isCounting)
   }
 
   function finishLeaving() {
-    onDelete(comment.id)
+    onDelete(comment)
   }
 
   function sendAgain() {
@@ -90,7 +92,8 @@ export function CommentRow({
   }
 
   const isDeleted = comment.deleted == true
-  const isPlainlyThere = rowState == 'reading' && isDeleted == false
+  const isPlainlyThere =
+    isEditing == false && isLeaving == false && isDeleted == false
   const isWaiting = comment.status != null
 
   return (
@@ -114,7 +117,7 @@ export function CommentRow({
 
         {isDeleted && <Text style={looks.deleted}>{labels.deleted}</Text>}
 
-        {rowState == 'leaving' && (
+        {isLeaving && (
           <View style={looks.leaving}>
             <Text style={looks.leavingWords}>{labels.deleted}</Text>
             <UndoButton
@@ -129,7 +132,7 @@ export function CommentRow({
           </View>
         )}
 
-        {rowState == 'editing' && (
+        {isEditing && (
           <View style={looks.editor}>
             <CommentField
               autoFocus={true}

@@ -3,13 +3,14 @@ import { describe, expect, test } from 'vitest'
 import {
   type AddressField,
   EMPTY_ADDRESS,
+  ENGLISH_UNIT_WORDS,
   fillAddress,
   listMissingParts,
   readNextRow,
   splitTypedUnit,
 } from './address-search-rules'
 
-const unitWords = ['apt', 'unit', 'floor']
+const unitWords = ['apt', 'floor']
 
 describe('an apartment typed into the search', function describeUnit() {
   test('is kept, and the service gets only the street', function keepsUnit() {
@@ -33,6 +34,43 @@ describe('an apartment typed into the search', function describeUnit() {
     })
     expect(splitTypedUnit('12 Carter St apt', unitWords).unit).toBe('')
     expect(splitTypedUnit('Floor Street 3', unitWords).unit).toBe('')
+  })
+
+  test.each([
+    // Typed address, what is searched for, the apartment.
+    ['350 5th Ave Suite 3300, New York', '350 5th Ave, New York', 'Suite 3300'],
+    ['1600 Amphitheatre Pkwy #200', '1600 Amphitheatre Pkwy', '#200'],
+    ['12 Carter St Apt B Portland', '12 Carter St Portland', 'Apt B'],
+    ['221 Baker St, Flat 2B, London', '221 Baker St, London', 'Flat 2B'],
+    ['45 George St Unit 7 Sydney', '45 George St Sydney', 'Unit 7'],
+    ['99 Rideau St, apt. 12, Ottawa', '99 Rideau St, Ottawa', 'apt. 12'],
+    ['14 Main St Ste. E', '14 Main St', 'Ste. E'],
+    ['31 MG Road, flat 5, Pune', '31 MG Road, Pune', 'flat 5'],
+  ])('is found in %s', function findsUnit(typedWords, search, unit) {
+    expect(splitTypedUnit(typedWords, ENGLISH_UNIT_WORDS)).toEqual({
+      search,
+      unit,
+    })
+  })
+
+  test.each([
+    '12 Flat Rock Rd, Hendersonville',
+    '12 Rue Ste Anne, Québec',
+    '7 Rue Sainte-Catherine, Montréal',
+    '240 Flat Shoals Ave SE, Atlanta',
+    '18 Unit Street, Bilston',
+    '9 Suite Lane, Dallas',
+    'Unter den Linden 77, Berlin',
+    'Calle 100 #8A-55, Bogotá',
+    'Via Roma 12, Torino',
+    'Dizengoff 99, Tel Aviv',
+    '3 Chome-1-1 Marunouchi, Tokyo',
+    'Flat 3, 12 Carter St, Leeds',
+  ])('is not made out of a street: %s', function keepsStreet(typedWords) {
+    expect(splitTypedUnit(typedWords, ENGLISH_UNIT_WORDS)).toEqual({
+      search: typedWords,
+      unit: '',
+    })
   })
 
   test('comes back into the fields, but never over a found one', function fillsUnit() {

@@ -104,7 +104,12 @@ export function readPeak(
     })
   }
 
-  const peak = Math.max(0, ...tops)
+  let peak = 0
+
+  // Math.max(...tops) fails with a very long history.
+  for (const top of tops) {
+    peak = Math.max(peak, top)
+  }
 
   // A chart full of zeros still needs a scale.
   if (peak == 0) {

@@ -22,6 +22,12 @@ export interface CandleDay {
 
 type Candle = Required<Omit<CandleDay, 'label'>>
 
+// One day, or several that share a candle.
+export interface JoinedDays extends CandleDay {
+  // Short enough to stand below the candle.
+  firstLabel: string
+}
+
 export interface CandlesMoment {
   candles: readonly Candle[]
   volumePeak: number
@@ -66,6 +72,10 @@ const CANDLE_OUTLINE = 1.5
 const NARROW_CANDLE = 5
 const THINNEST_BODY = 1.5
 const LOWEST_VOLUME = 1
+// Room for a hollow candle of 3 points and the gap beside it. A thinner one is
+// solid, and then only its color says whether the price rose.
+const NARROWEST_ROOM = 3.5
+const ROUND_DAY_COUNTS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]
 
 export function pickLatestWindow(
   dayCount: number,
@@ -76,27 +86,78 @@ export function pickLatestWindow(
   return { first: dayCount - count, count }
 }
 
-export function describePriceScale(days: readonly CandleDay[]) {
-  const lows = days.map(function readLow(day) {
-    return day.low
-  })
-  const highs = days.map(function readHigh(day) {
-    return day.high
+export function pickDaysPerCandle(dayCount: number, plotWidth: number): number {
+  // Until the width is known nobody can say how many fit.
+  if (plotWidth <= 0) {
+    return 1
+  }
+
+  const roundDayCount = ROUND_DAY_COUNTS.find(function hasRoom(daysPerCandle) {
+    return Math.ceil(dayCount / daysPerCandle) * NARROWEST_ROOM <= plotWidth
   })
 
-  return describeCloseScale({
-    lowest: Math.min(...lows),
-    highest: Math.max(...highs),
-  })
+  return roundDayCount ?? Math.ceil((dayCount * NARROWEST_ROOM) / plotWidth)
+}
+
+// Counted from the first day, so a new day only changes the last candle.
+export function joinDays(
+  days: readonly CandleDay[],
+  daysPerCandle: number,
+): JoinedDays[] {
+  const candles: JoinedDays[] = []
+
+  for (const [place, day] of days.entries()) {
+    const latestCandle = candles.at(-1)
+
+    if (latestCandle == null || place % daysPerCandle == 0) {
+      candles.push({ ...day, firstLabel: day.label })
+    } else {
+      candles[candles.length - 1] = addDay(latestCandle, day)
+    }
+  }
+
+  return candles
+}
+
+function addDay(candle: JoinedDays, day: CandleDay): JoinedDays {
+  const joined: JoinedDays = {
+    firstLabel: candle.firstLabel,
+    label: `${candle.firstLabel} - ${day.label}`,
+    open: candle.open,
+    high: Math.max(candle.high, day.high),
+    low: Math.min(candle.low, day.low),
+    close: day.close,
+  }
+
+  if (candle.volume == null && day.volume == null) {
+    return joined
+  }
+
+  return { ...joined, volume: (candle.volume ?? 0) + (day.volume ?? 0) }
+}
+
+export function describePriceScale(days: readonly CandleDay[]) {
+  let lowest = Number.POSITIVE_INFINITY
+  let highest = Number.NEGATIVE_INFINITY
+
+  // Math.min(...lows) fails with a very long history.
+  for (const day of days) {
+    lowest = Math.min(lowest, day.low)
+    highest = Math.max(highest, day.high)
+  }
+
+  return describeCloseScale({ lowest, highest })
 }
 
 // Zero when no day has a volume, and then there is no room for it either.
 export function readVolumePeak(days: readonly CandleDay[]): number {
-  const volumes = days.map(function readVolume(day) {
-    return day.volume ?? 0
-  })
+  let peak = 0
 
-  return Math.max(0, ...volumes)
+  for (const day of days) {
+    peak = Math.max(peak, day.volume ?? 0)
+  }
+
+  return peak
 }
 
 export function toCandle(day: CandleDay): Candle {
@@ -308,7 +369,11 @@ export function readChangeShare(
 
 // Open, high, low and volume, each as wide as the longest of them.
 export function fitInOneRow({ longestWords, room, gap }: RowRequest): boolean {
-  const widest = Math.max(0, ...longestWords.map(guessWidth))
+  let widest = 0
+
+  for (const words of longestWords) {
+    widest = Math.max(widest, guessWidth(words))
+  }
 
   return widest * AMOUNT_COUNT + gap * (AMOUNT_COUNT - 1) <= room
 }

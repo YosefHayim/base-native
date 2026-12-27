@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, waitFor } from 'storybook/test'
+import { Button } from 'base-native/button'
+import { DocumentViewer } from 'base-native/document-viewer'
+import { useState } from 'react'
+import { View } from 'react-native'
+import { expect, fn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/document-viewer.json'
 import { DocumentViewerPreview } from '@/pages/document-viewer-preview'
@@ -87,6 +91,159 @@ async function openAgainAfterAFailure({ canvas, userEvent }: PlayStep) {
   await waitFor(function hasOpened() {
     expect(canvas.queryByText('The document did not open')).toBeNull()
   })
+}
+
+const twelvePages = Array.from(
+  { length: 12 },
+  function createPage(_empty, position) {
+    return { id: `sheet-${position + 1}`, width: 600, height: 800 }
+  },
+)
+
+interface LateDocumentProps {
+  page?: number
+  defaultPage?: number
+}
+
+// Its pages come later, and another page can be asked for while it loads.
+function LateDocument({ page, defaultPage = 1 }: LateDocumentProps) {
+  const [isLoading, setIsLoading] = useState(true)
+  const [askedPage, setAskedPage] = useState(page)
+  const [pages, setPages] = useState(twelvePages.slice(0, 0))
+
+  function open() {
+    setPages(twelvePages)
+    setIsLoading(false)
+  }
+
+  function loadAgain() {
+    setPages([])
+    setIsLoading(true)
+  }
+
+  function askForNine() {
+    setAskedPage(9)
+  }
+
+  let asked = {}
+
+  if (askedPage != null) {
+    asked = { page: askedPage }
+  }
+
+  let status: 'loading' | 'ready' = 'ready'
+
+  if (isLoading) {
+    status = 'loading'
+  }
+
+  return (
+    <View>
+      <Button label="Pages come" onPress={open} />
+      <Button label="Load again" onPress={loadAgain} />
+      <Button label="Ask for nine" onPress={askForNine} />
+      <DocumentViewer
+        defaultPage={defaultPage}
+        pages={pages}
+        status={status}
+        title="Late"
+        {...asked}
+      />
+    </View>
+  )
+}
+
+// Both the number and the paper in sight, already in the first picture.
+async function expectOpenAt(canvas: PlayStep['canvas'], pageNumber: number) {
+  const name = `Page ${pageNumber} of 12`
+
+  await waitFor(function isInSight() {
+    const sheet = canvas.getByRole('group', { name })
+    const desk = canvas.getByRole('group', { name: 'Late' })
+    const sheetBox = sheet.getBoundingClientRect()
+    const deskBox = desk.getBoundingClientRect()
+
+    expect(canvas.getByRole('textbox', { name })).toHaveValue(`${pageNumber}`)
+    expect(sheetBox.top).toBeGreaterThanOrEqual(deskBox.top - sheetBox.height)
+    expect(sheetBox.top).toBeLessThan(deskBox.bottom)
+    expect(sheetBox.bottom).toBeGreaterThan(deskBox.top + deskBox.height / 2)
+  })
+}
+
+async function openLate({ canvas, canvasElement, userEvent }: PlayStep) {
+  const seeFirstPage = fn()
+  const watcher = new MutationObserver(function lookForFirstPage() {
+    if (canvas.queryByRole('group', { name: 'Page 1 of 12' }) != null) {
+      seeFirstPage()
+    }
+  })
+
+  await canvas.findByText('Late')
+  watcher.observe(canvasElement, { childList: true, subtree: true })
+  await userEvent.click(canvas.getByRole('button', { name: 'Pages come' }))
+  await expectOpenAt(canvas, 7)
+  watcher.disconnect()
+
+  // It never stood at the first page and jumped from there.
+  await expect(seeFirstPage).not.toHaveBeenCalled()
+}
+
+async function askWhileItLoads({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Ask for nine' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Pages come' }))
+  await expectOpenAt(canvas, 9)
+}
+
+async function askForTooMuch({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Pages come' }))
+  await expectOpenAt(canvas, 12)
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Ask for nine' }))
+  await expectOpenAt(canvas, 9)
+}
+
+async function loadTwice({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Pages come' }))
+  await expectOpenAt(canvas, 7)
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Load again' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Pages come' }))
+  await expectOpenAt(canvas, 7)
+}
+
+export const LateDocumentOpensAtItsPage: Story = {
+  render: function showLate() {
+    return <LateDocument page={7} />
+  },
+  play: openLate,
+}
+
+export const LateDocumentOpensAtItsDefaultPage: Story = {
+  render: function showLate() {
+    return <LateDocument defaultPage={7} />
+  },
+  play: openLate,
+}
+
+export const PageAskedForWhileLoading: Story = {
+  render: function showLate() {
+    return <LateDocument page={3} />
+  },
+  play: askWhileItLoads,
+}
+
+export const PagePastTheEndOpensTheLastOne: Story = {
+  render: function showLate() {
+    return <LateDocument page={50} />
+  },
+  play: askForTooMuch,
+}
+
+export const DocumentLoadedAgainKeepsItsPage: Story = {
+  render: function showLate() {
+    return <LateDocument defaultPage={7} />
+  },
+  play: loadTwice,
 }
 
 export const SearchFindsWords: Story = {

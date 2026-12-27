@@ -6,6 +6,7 @@ import {
   type DocumentPage,
   keepWordsInPlace,
   layOutPages,
+  limitPage,
   limitZoom,
   pickFirstHit,
   pickPagesToDraw,
@@ -158,6 +159,13 @@ describe('document viewer', function describeViewer() {
 
     expect(counts.get(2)).toBe(2)
     expect(counts.get(3)).toBeUndefined()
+  })
+
+  it('opens at a page that exists', function checkLimit() {
+    expect(limitPage(50, 12)).toBe(12)
+    expect(limitPage(0, 12)).toBe(1)
+    expect(limitPage(7, 12)).toBe(7)
+    expect(limitPage(7, 0)).toBe(1)
   })
 
   it('leads a typed number to a page that exists', function checkTyped() {

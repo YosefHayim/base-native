@@ -25,6 +25,31 @@ function NothingStory() {
   return <GroupedBars entrance="none" label={copy.oneLabel} series={[]} />
 }
 
+const gainsAndLosses = [
+  { name: 'Sales', readings: [{ label: 'Jan', amount: 110 }] },
+  { name: 'Costs', readings: [{ label: 'Jan', amount: -80 }] },
+]
+
+function GainsAndLossesStory() {
+  return (
+    <GroupedBars
+      entrance="none"
+      label={copy.oneLabel}
+      layout="stacked"
+      series={gainsAndLosses}
+    />
+  )
+}
+
+async function readBothSums({ canvas }: PlayStep) {
+  // Each amount stands in the line above the chart and at its end of the stack.
+  await waitFor(async function hasBothSums() {
+    await expect(canvas.getAllByText('110')).toHaveLength(2)
+    await expect(canvas.getAllByText('-80')).toHaveLength(2)
+  })
+  await expect(canvas.queryByText('30')).toBeNull()
+}
+
 async function zoomByArrowKeys({ canvas, userEvent }: PlayStep) {
   const chart = canvas.getByRole('slider', { name: copy.showcaseLabel })
   const spanStart = await canvas.findByRole('slider', {
@@ -116,6 +141,11 @@ export const TheFrameIsCarriedAlong: Story = {
 export const ReadsWhatIsShown: Story = {
   render: ShowcaseStory,
   play: readWhatIsShown,
+}
+
+export const GainsAndLossesHaveTheirOwnSum: Story = {
+  render: GainsAndLossesStory,
+  play: readBothSums,
 }
 
 export const NothingYet: Story = {

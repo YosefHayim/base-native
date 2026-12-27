@@ -157,7 +157,7 @@
     {
       "name": "span",
       "kind": "number",
-      "notes": "How many of the latest days are shown. Another number zooms. Default: all of them."
+      "notes": "How many of the latest days are shown. Another number zooms. Default: all of them. When there is no room for a hollow candle per day, several days share one: the open of the first, the close of the last, the highest and the lowest of all and their volume together. A line below the chart says how many."
     },
     {
       "name": "formatValue",
@@ -182,7 +182,7 @@
     {
       "name": "words",
       "kind": "Partial<CandlestickWords>",
-      "notes": "Replaces the English words: open, high, low, close, volume and empty."
+      "notes": "Replaces the English words: open, high, low, close, volume, empty and joinedDays, a function that gets the number of days in one candle."
     },
     {
       "name": "style",

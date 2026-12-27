@@ -66,8 +66,8 @@ export function CouponFieldPreview() {
         <SampleCase api={copy.lateApi} name={copy.lateName} span="half">
           <CouponField
             currency="USD"
-            defaultOpen
-            error={copy.endedNote}
+            defaultValue={clayCoupon}
+            error={copy.smallCartNote}
             locale={copy.locale}
             onCheck={checkPotteryCode}
           />

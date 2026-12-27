@@ -40,6 +40,7 @@ import {
   LEAST_SIDE_ROOM,
   LEAST_ZOOM,
   layOutPages,
+  limitPage,
   limitZoom,
   PAGE_GAP,
   pickFirstHit,
@@ -104,6 +105,7 @@ interface DeskSize {
 interface Stand {
   offset: DeskPoint
   startScale: number
+  zoom: number
 }
 
 interface ZoomStep {
@@ -159,7 +161,9 @@ export function DocumentViewer({
   const [hasMeasured, setHasMeasured] = useState(false)
   const [origin, setOrigin] = useState<DeskPoint>({ across: 0, down: 0 })
   const [windowTop, setWindowTop] = useState(0)
-  const [shownPage, setShownPage] = useState(page ?? defaultPage)
+  // The page somebody has scrolled to. Until then it is the asked one.
+  const [readPage, setReadPage] = useState<number | null>(null)
+  const [isOpened, setIsOpened] = useState(false)
   const [ownZoom, setOwnZoom] = useState(defaultZoom)
   const [ownSearch, setOwnSearch] = useState(defaultSearch)
   const [hasSmallPages, setHasSmallPages] = useState(defaultSmallPages)
@@ -181,12 +185,43 @@ export function DocumentViewer({
     [fitWidth, pages, zoom],
   )
 
+  const askedPage = page ?? defaultPage
+  const shownPage = limitPage(readPage ?? askedPage, pages.length)
+  const isReady = status == 'ready'
+  const canOpen = isReady && hasMeasured && pages.length > 0
+
+  // The pages may come long after the first picture. They are put at the asked
+  // page while drawing, so nobody sees the first page before it.
+  if (canOpen && isOpened == false) {
+    const down = readPageTop(layout, shownPage)
+
+    setIsOpened(true)
+    setReadPage(shownPage)
+    setStand({ offset: { across: 0, down }, startScale: 1, zoom })
+    setWindowTop(down)
+  }
+
+  // Loaded again, it opens where somebody was, or where the app wants it.
+  if (canOpen == false && isOpened) {
+    setIsOpened(false)
+
+    if (page != null) {
+      setReadPage(null)
+    }
+  }
+
   // The zoom at which the pages were last put in their place.
   const placedZoom = useRef(zoom)
   const contentWidth = Math.max(layout.width + LEAST_SIDE_ROOM * 2, desk.width)
   const deskMiddle = { across: desk.width / 2, down: desk.height / 2 }
+  let drawnTop = windowTop
+
+  if (isOpened == false) {
+    drawnTop = readPageTop(layout, shownPage)
+  }
+
   const drawnRange = pickPagesToDraw(layout, {
-    offset: windowTop,
+    offset: drawnTop,
     height: desk.height,
   })
   const drawnPages = layout.pages.slice(drawnRange.first - 1, drawnRange.last)
@@ -214,23 +249,8 @@ export function DocumentViewer({
       return
     }
 
-    // The first time, the document opens at the asked page.
-    if (hasMeasured == false) {
-      const nextLayout = layOutPages({
-        pages,
-        width: readFitWidth(width),
-        zoom,
-      })
-      const down = readPageTop(nextLayout, shownPage)
-
-      placedZoom.current = zoom
-      setStand({ offset: { across: 0, down }, startScale: 1 })
-      setWindowTop(down)
-      setHasMeasured(true)
-    }
-
     // Another height, such as under the search field, moves no page.
-    if (hasMeasured && width != desk.width) {
+    if (isOpened && width != desk.width) {
       prepareStand({
         zoom,
         width: readFitWidth(width),
@@ -238,6 +258,7 @@ export function DocumentViewer({
       })
     }
 
+    setHasMeasured(true)
     setDesk({ width, height })
   }
 
@@ -252,8 +273,8 @@ export function DocumentViewer({
       windowWidth: desk.width,
     })
 
-    placedZoom.current = nextZoom
     setStand({
+      zoom: nextZoom,
       offset: nextOffset,
       startScale: (stretchedBy.current * layout.width) / nextLayout.width,
     })
@@ -264,31 +285,43 @@ export function DocumentViewer({
     })
   }
 
+  function showProgress(down: number) {
+    const hiddenHeight = Math.max(layout.height - desk.height, 1)
+
+    progress.setValue(Math.min(Math.max(down / hiddenHeight, 0), 1))
+  }
+
+  const takeStand = useEffectEvent(function takeStand(nextStand: Stand) {
+    const { across, down } = nextStand.offset
+
+    placedZoom.current = nextStand.zoom
+    offset.current = nextStand.offset
+    waitingOffset.current = nextStand.offset
+    downRef.current?.scrollTo({ y: down, animated: false })
+    acrossRef.current?.scrollTo({ x: across, animated: false })
+    showProgress(down)
+    stretchedBy.current = 1
+
+    if (isMotionReduced || nextStand.startScale == 1) {
+      scale.setValue(1)
+      return
+    }
+
+    scale.setValue(nextStand.startScale)
+    settle(scale)
+  })
+
   useLayoutEffect(
-    function takeStand() {
-      if (stand == null) {
-        return
+    function followStand() {
+      if (stand != null) {
+        takeStand(stand)
       }
-
-      offset.current = stand.offset
-      waitingOffset.current = stand.offset
-      downRef.current?.scrollTo({ y: stand.offset.down, animated: false })
-      acrossRef.current?.scrollTo({ x: stand.offset.across, animated: false })
-      stretchedBy.current = 1
-
-      if (isMotionReduced || stand.startScale == 1) {
-        scale.setValue(1)
-        return
-      }
-
-      scale.setValue(stand.startScale)
-      settle(scale)
     },
-    [isMotionReduced, scale, stand],
+    [stand],
   )
 
   const followGivenZoom = useEffectEvent(function followGivenZoom() {
-    if (hasMeasured == false || placedZoom.current == zoom) {
+    if (isOpened == false || placedZoom.current == zoom) {
       return
     }
 
@@ -339,7 +372,11 @@ export function DocumentViewer({
       return
     }
 
-    prepareStand({ zoom: allowedZoom, width: fitWidth, focus })
+    // Before it has opened there is no reading place to keep.
+    if (isOpened) {
+      prepareStand({ zoom: allowedZoom, width: fitWidth, focus })
+    }
+
     setOwnZoom(allowedZoom)
     onZoomChange?.(allowedZoom)
   }
@@ -359,6 +396,10 @@ export function DocumentViewer({
   // The pages are only stretched while two fingers move. The app draws them
   // sharp once, when the fingers are gone.
   function stretch(growth: number, focus: DeskPoint) {
+    if (isOpened == false) {
+      return
+    }
+
     if (stretchedBy.current == 1) {
       setOrigin({
         across: offset.current.across + focus.across,
@@ -431,22 +472,27 @@ export function DocumentViewer({
   })
 
   function followDown(event: NativeSyntheticEvent<NativeScrollEvent>) {
+    // Pages that are taken away scroll to the top, but nobody reads there.
+    if (isOpened == false) {
+      return
+    }
+
     const down = event.nativeEvent.contentOffset.y
-    const hiddenHeight = Math.max(layout.height - desk.height, 1)
     const nextPage = readShownPage(layout, {
       offset: down,
       height: desk.height,
     })
 
     offset.current = { ...offset.current, down }
-    progress.setValue(Math.min(Math.max(down / hiddenHeight, 0), 1))
+    showProgress(down)
 
     if (Math.abs(down - windowTop) > desk.height / 4) {
       setWindowTop(down)
     }
 
+    setReadPage(nextPage)
+
     if (nextPage != shownPage) {
-      setShownPage(nextPage)
       onPageChange?.(nextPage)
     }
   }
@@ -462,12 +508,17 @@ export function DocumentViewer({
     const lowest = Math.max(layout.height - desk.height, 0)
     const target = Math.min(Math.max(down, 0), lowest)
 
+    // Or the pages would go back to where they were about to stand.
+    if (waitingOffset.current != null) {
+      waitingOffset.current = { ...waitingOffset.current, down: target }
+    }
+
     downRef.current?.scrollTo({ y: target, animated: isAnimated })
   }
 
   // A page nearby is scrolled to. A far one is there at once.
   function goToPage(pageNumber: number) {
-    const target = Math.min(Math.max(pageNumber, 1), pages.length)
+    const target = limitPage(pageNumber, pages.length)
     const isNear = Math.abs(target - shownPage) <= 2
 
     scrollDownTo(readPageTop(layout, target), isNear)
@@ -610,7 +661,6 @@ export function DocumentViewer({
     searchLabel = labels.closeSearch
   }
 
-  const isReady = status == 'ready'
   const smallPages = hasSmallPages && isReady
 
   function renderSmallPages(orientation: 'vertical' | 'horizontal') {

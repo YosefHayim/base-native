@@ -30,8 +30,9 @@
   "euroNote": "10 € ab 80 € Bestellwert",
   "euroSavings": "Sie sparen",
   "euroRemove": "Entfernen:",
-  "lateName": "Ended before paying",
+  "lateName": "Stopped working when the cart changed",
   "lateApi": "error=\"…\"",
+  "smallCartNote": "This code works from $100.00. You are $24.00 away.",
   "checkWorks": "Works",
   "checkWrong": "Wrong code",
   "checkEnded": "Ended",
@@ -73,7 +74,7 @@
     {
       "name": "error",
       "kind": "string",
-      "notes": "What your app found out later, such as a code that ended before the order was paid."
+      "notes": "What your app found out later, such as a cart that got too small. An applied coupon says it in place of its savings. Mark its discount in the order summary invalid too, and clear the error when the coupon changes."
     },
     {
       "name": "label",

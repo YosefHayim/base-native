@@ -1,9 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ProjectTimeline } from 'base-native/project-timeline'
+import {
+  ProjectTimeline,
+  type TimelineTask,
+} from 'base-native/project-timeline'
+import { useState } from 'react'
+import { Button, View } from 'react-native'
 import { expect } from 'storybook/test'
 
 import { ProjectTimelineShowcase } from '@/pages/project-timeline-showcase'
-import { earlyTasks } from '@/pages/project-timeline-tasks'
+import {
+  earlyTasks,
+  shopTasks,
+  shopToday,
+} from '@/pages/project-timeline-tasks'
 
 const meta = {
   title: 'Project timeline',
@@ -121,6 +130,53 @@ async function staysWhereItIs({ canvas }: PlayStep) {
   await expect(
     canvas.queryByRole('button', { name: /^Mix the glaze/ }),
   ).toBeNull()
+}
+
+function TimelineOfApp() {
+  const [tasks, setTasks] = useState<readonly TimelineTask[]>(shopTasks)
+
+  function renameFloor() {
+    setTasks(function renameTasks(currentTasks) {
+      return currentTasks.map(function renameTask(task) {
+        if (task.title == 'New floor') {
+          return { ...task, title: 'Oak floor' }
+        }
+
+        return task
+      })
+    })
+  }
+
+  return (
+    <View>
+      <ProjectTimeline now={shopToday} onTasksChange={setTasks} tasks={tasks} />
+      <Button onPress={renameFloor} title="Rename" />
+    </View>
+  )
+}
+
+function showTimelineOfApp() {
+  return <TimelineOfApp />
+}
+
+async function undoKeepsANewTitle({ canvas, userEvent }: PlayStep) {
+  await waitForDrawing()
+
+  const floor = canvas.getByRole('button', { name: /^New floor/ })
+
+  floor.focus()
+  await userEvent.keyboard('{ArrowRight}')
+  await userEvent.click(canvas.getByRole('button', { name: 'Rename' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+
+  await expect(
+    canvas.getByRole('button', { name: /^Oak floor/ }),
+  ).toHaveAccessibleName(/Mar 8 – Mar 13/)
+}
+
+export const UndoKeepsTheTitle: Story = {
+  render: showTimelineOfApp,
+  play: undoKeepsANewTitle,
 }
 
 export const MovedWithItsFollowers: Story = {

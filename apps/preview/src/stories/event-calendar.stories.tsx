@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { EventCalendar } from 'base-native/event-calendar'
+import { type CalendarEvent, EventCalendar } from 'base-native/event-calendar'
 import { useState } from 'react'
 import { Button, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
@@ -173,7 +173,71 @@ async function locksThePageOnlyWhileHeld({ canvas, userEvent }: PlayStep) {
   await expect(canvas.queryByText('Page is locked')).toBeNull()
 }
 
+function CalendarOfApp() {
+  const [events, setEvents] = useState<readonly CalendarEvent[]>(familyEvents)
+
+  function saveEvent(changedEvent: CalendarEvent) {
+    setEvents(function replaceEvent(currentEvents) {
+      return currentEvents.map(function pickEvent(event) {
+        if (event.id == changedEvent.id) {
+          return changedEvent
+        }
+
+        return event
+      })
+    })
+  }
+
+  function renameDentist() {
+    setEvents(function renameEvents(currentEvents) {
+      return currentEvents.map(function renameEvent(event) {
+        if (event.title == 'Dentist') {
+          return { ...event, title: 'Eye doctor' }
+        }
+
+        return event
+      })
+    })
+  }
+
+  return (
+    <View>
+      <EventCalendar
+        events={events}
+        now={studioNow}
+        onEventChange={saveEvent}
+      />
+      <Button onPress={renameDentist} title="Rename" />
+    </View>
+  )
+}
+
+function showCalendarOfApp() {
+  return <CalendarOfApp />
+}
+
+async function undoKeepsANewTitle({ canvas, userEvent }: PlayStep) {
+  await waitForDrawing()
+
+  const dentist = canvas.getByRole('button', { name: /^Dentist/ })
+  const wordsBefore = dentist.getAttribute('aria-label') ?? ''
+
+  dentist.focus()
+  await userEvent.keyboard('{ArrowDown}')
+  await userEvent.click(canvas.getByRole('button', { name: 'Rename' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
+
+  await expect(
+    canvas.getByRole('button', { name: /^Eye doctor/ }),
+  ).toHaveAccessibleName(wordsBefore.replace('Dentist', 'Eye doctor'))
+}
+
 export const Moved: Story = { play: movesAnEvent }
+
+export const UndoKeepsTheTitle: Story = {
+  render: showCalendarOfApp,
+  play: undoKeepsANewTitle,
+}
 
 export const PageLockedWhileHeld: Story = {
   render: showOnLockedPage,

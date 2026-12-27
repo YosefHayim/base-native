@@ -14,24 +14,16 @@ interface SavedCardsRemovedRowProps {
   undoLabel: string
   milliseconds: number
   onUndo: () => void
+}
+
+interface UndoTimeProps {
+  milliseconds: number
   onEnd: () => void
 }
 
-// Stands where the card was. The line under it is the time that is left.
-export function SavedCardsRemovedRow({
-  words,
-  undoLabel,
-  milliseconds,
-  onUndo,
-  onEnd,
-}: SavedCardsRemovedRowProps) {
-  const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
-  const isRightToLeft = useRightToLeft()
-  const [timeLeft] = useState(function createTimeLeft() {
-    return new Animated.Value(1)
-  })
-
+// Counts apart from the row: an app that loads its cards again can take the row
+// away, and the card must still be removed.
+export function UndoTime({ milliseconds, onEnd }: UndoTimeProps) {
   const endUndo = useEffectEvent(function endUndo() {
     onEnd()
   })
@@ -48,6 +40,23 @@ export function SavedCardsRemovedRow({
     },
     [milliseconds],
   )
+
+  return null
+}
+
+// Stands where the card was. The line under it is the time that is left.
+export function SavedCardsRemovedRow({
+  words,
+  undoLabel,
+  milliseconds,
+  onUndo,
+}: SavedCardsRemovedRowProps) {
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+  const isRightToLeft = useRightToLeft()
+  const [timeLeft] = useState(function createTimeLeft() {
+    return new Animated.Value(1)
+  })
 
   useEffect(
     function shortenLine() {

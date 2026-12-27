@@ -19,6 +19,8 @@ export interface OrderDiscount {
   label: string
   // The cents it takes off, above zero.
   savings: number
+  // For a coupon that stopped working: it takes nothing off.
+  invalid?: boolean
 }
 
 export interface OrderAmounts {
@@ -113,6 +115,28 @@ export function readOrderTotal(amounts: OrderAmounts): number {
   return readPartsTotal(parts)
 }
 
+// What a developer should hear about. The sums stay safe either way.
+export function listAmountMistakes({
+  lines,
+  discounts = [],
+}: OrderAmounts): readonly string[] {
+  const mistakes: string[] = []
+
+  for (const line of lines) {
+    if (readLineCents(line) < 0) {
+      mistakes.push(`The line "${line.title}" costs less than zero.`)
+    }
+  }
+
+  for (const { label, savings } of discounts) {
+    if (savings < 0) {
+      mistakes.push(`"${label}" has savings below zero. Nothing is taken off.`)
+    }
+  }
+
+  return mistakes
+}
+
 // Why the total is another one now, or null when it is the same.
 export function explainChange(
   partsBefore: readonly OrderPart[],
@@ -145,10 +169,14 @@ function listDiscounts(
   discounts: readonly OrderDiscount[],
   linesCents: number,
 ): readonly OrderPart[] {
-  let centsLeft = linesCents
+  const validDiscounts = discounts.filter(function isStillValid(discount) {
+    return !discount.invalid
+  })
+  let centsLeft = Math.max(linesCents, 0)
 
-  return discounts.map(function takeOff({ id, label, savings }) {
-    const takenCents = Math.min(Math.round(savings), centsLeft)
+  return validDiscounts.map(function takeOff({ id, label, savings }) {
+    const wantedCents = Math.max(Math.round(savings), 0)
+    const takenCents = Math.min(wantedCents, centsLeft)
 
     centsLeft -= takenCents
 

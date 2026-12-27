@@ -82,6 +82,79 @@ async function writeWhenTheSearchFails({ canvas, userEvent }: PlayStep) {
   await expect(await canvas.findByLabelText('City')).toBeVisible()
 }
 
+async function answerWithTheWords(search: string) {
+  return [
+    { id: search, title: `${search} Street`, address: { street: search } },
+  ]
+}
+
+async function pressEnterTooEarly({ canvas, userEvent, args }: PlayStep) {
+  const search = canvas.getByLabelText(copy.sampleLabel)
+
+  await userEvent.type(search, '12 car')
+  await canvas.findByRole('button', { name: '12 car Street' }, ANSWER_TIME)
+
+  // The results still belong to "12 car".
+  await userEvent.type(search, 'ter{Enter}')
+  await expect(args.onValueChange).not.toHaveBeenCalled()
+
+  await canvas.findByRole('button', { name: '12 carter Street' }, ANSWER_TIME)
+  await userEvent.type(search, '{Enter}')
+  await expect(args.onValueChange).toHaveBeenLastCalledWith(
+    expect.objectContaining({ street: '12 carter' }),
+  )
+}
+
+const HALF_A_SECOND = 500
+
+async function pickSlowly() {
+  await wait(HALF_A_SECOND)
+
+  return { street: '12 Carter Street', city: 'Portland' }
+}
+
+function wait(milliseconds: number) {
+  return new Promise(function startWaiting(resolve) {
+    setTimeout(resolve, milliseconds)
+  })
+}
+
+async function answerWithoutAddress() {
+  return [{ id: 'carter', title: '12 Carter Street' }]
+}
+
+async function writeWhileTheAnswerIsLate({ canvas, userEvent }: PlayStep) {
+  await userEvent.type(canvas.getByLabelText(copy.sampleLabel), '12 carter')
+  await userEvent.click(
+    await canvas.findByRole('button', { name: '12 Carter Street' }),
+  )
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Enter it by hand' }),
+  )
+
+  const city = await canvas.findByLabelText('City')
+
+  await userEvent.type(city, 'Bend')
+  await wait(HALF_A_SECOND * 2)
+
+  await expect(canvas.getByLabelText('City')).toHaveValue('Bend')
+}
+
+export const EnterTooEarly: Story = {
+  args: {
+    onSearch: answerWithTheWords,
+  },
+  play: pressEnterTooEarly,
+}
+
+export const LateAnswer: Story = {
+  args: {
+    onSearch: answerWithoutAddress,
+    onPick: pickSlowly,
+  },
+  play: writeWhileTheAnswerIsLate,
+}
+
 // Where the middle of each thing stands, from the left edge.
 function readPlaces(canvas: PlayStep['canvas']) {
   const search = canvas.getByLabelText(copy.sampleLabel)

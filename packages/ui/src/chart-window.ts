@@ -69,7 +69,12 @@ export function readLabelStep({
   plotWidth,
 }: ViewRequest): number {
   const slotWidth = plotWidth / shownWindow.count
-  const widestLabel = Math.max(0, ...labels.map(guessWidth))
+  let widestLabel = 0
+
+  // Math.max(...widths) fails with a very long history.
+  for (const label of labels) {
+    widestLabel = Math.max(widestLabel, guessWidth(label))
+  }
 
   // Until the width is known nobody can say which names fit.
   if (slotWidth <= 0) {

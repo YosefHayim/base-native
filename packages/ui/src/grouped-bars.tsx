@@ -52,10 +52,10 @@ import {
   describeBarsScale,
   type GroupBar,
   hasRoomForNames,
+  listStackSums,
   mixBarsMoments,
   placeGroupedBars,
   readBarsRange,
-  sumStack,
 } from './grouped-bars-places'
 import { type BarsSpan, keepSpan, toWindow } from './grouped-bars-span'
 import { GroupedBarsStrip, type StripWords } from './grouped-bars-strip'
@@ -472,19 +472,27 @@ function listStackNames({
     return bar.seriesIndex == 0
   })
 
-  return firstBars.map(function nameStack({ slot }) {
-    const { above, below } = sumStack(amounts, slot)
+  return firstBars.flatMap(function nameStack({ slot }) {
+    const center = readCenterInWindow({
+      slot,
+      shownWindow: view,
+      plotWidth: size.width,
+    })
 
-    return {
-      name: `sum-${slot}`,
-      written: formatValue(roundLike(above + below)),
-      center: readCenterInWindow({
-        slot,
-        shownWindow: view,
-        plotWidth: size.width,
-      }),
-      top: readAmountY(above, size) - NAME_HEIGHT,
-    }
+    return listStackSums(amounts, slot).map(function nameSum({ side, amount }) {
+      let top = readAmountY(amount, size)
+
+      if (side == 'above') {
+        top -= NAME_HEIGHT
+      }
+
+      return {
+        name: `${side}-${slot}`,
+        written: formatValue(roundLike(amount)),
+        center,
+        top,
+      }
+    })
   })
 }
 
@@ -503,10 +511,10 @@ function findLongest(
   if (isStacked) {
     const [firstAmounts = []] = amounts
 
-    written = firstAmounts.map(function writeSum(_amount, slot) {
-      const { above, below } = sumStack(amounts, slot)
-
-      return formatValue(roundLike(above + below))
+    written = firstAmounts.flatMap(function writeSums(_amount, slot) {
+      return listStackSums(amounts, slot).map(function writeSum({ amount }) {
+        return formatValue(roundLike(amount))
+      })
     })
   }
 

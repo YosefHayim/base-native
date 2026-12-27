@@ -42,6 +42,15 @@ export const EMPTY_ADDRESS: Address = {
   country: '',
 }
 
+export const ENGLISH_UNIT_WORDS: readonly string[] = [
+  'apt',
+  'apartment',
+  'unit',
+  'suite',
+  'ste',
+  'flat',
+]
+
 // "12 Carter St apt 4B, Portland" is a search for "12 Carter St, Portland", and
 // "apt 4B" is kept for the field that no address service can fill in.
 export function splitTypedUnit(
@@ -51,44 +60,49 @@ export function splitTypedUnit(
   const words = typedWords.split(' ').filter(function isNotEmpty(word) {
     return word != ''
   })
-  const wholeSearch = { search: words.join(' '), unit: '' }
 
   const unitStart = words.findIndex(function startsUnit(word, wordIndex) {
-    if (wordIndex == 0) {
+    const wordsBefore = words.slice(0, wordIndex)
+
+    if (wordsBefore.some(isStreetName) == false) {
       return false
     }
 
-    if (word.startsWith('#') && word.length > 1) {
-      return true
+    if (word.startsWith('#')) {
+      return isHouseNumber(words[0]) && isUnitName(word.slice(1))
     }
 
-    const hasNumberAfter = words[wordIndex + 1] != null
-
-    return hasNumberAfter && unitWords.includes(readPlainWord(word))
+    return (
+      unitWords.includes(readPlainWord(word)) &&
+      isUnitName(words[wordIndex + 1])
+    )
   })
 
   if (unitStart == -1) {
-    return wholeSearch
+    return { search: words.join(' '), unit: '' }
   }
 
-  const wordsBefore = words.slice(0, unitStart)
-  const wordsFromUnit = words.slice(unitStart)
-  const commaIndex = wordsFromUnit.findIndex(function endsWithComma(word) {
-    return word.endsWith(',')
-  })
+  let unitEnd = unitStart + 2
 
-  if (commaIndex == -1) {
-    return { search: wordsBefore.join(' '), unit: wordsFromUnit.join(' ') }
+  if (words[unitStart]?.startsWith('#')) {
+    unitEnd = unitStart + 1
   }
 
-  const unit = wordsFromUnit.slice(0, commaIndex + 1).join(' ')
-  const wordsAfter = wordsFromUnit.slice(commaIndex + 1)
-  const placeBefore = dropLastComma(wordsBefore.join(' '))
+  const street = words.slice(0, unitStart).join(' ')
+  const unit = words.slice(unitStart, unitEnd).join(' ')
+  const place = words.slice(unitEnd).join(' ')
+  const plainStreet = dropLastComma(street)
+  const plainUnit = dropLastComma(unit)
 
-  return {
-    search: `${placeBefore}, ${wordsAfter.join(' ')}`.trim(),
-    unit: dropLastComma(unit),
+  if (place == '') {
+    return { search: plainStreet, unit: plainUnit }
   }
+
+  if (street.endsWith(',') || unit.endsWith(',')) {
+    return { search: `${plainStreet}, ${place}`, unit: plainUnit }
+  }
+
+  return { search: `${street} ${place}`, unit }
 }
 
 // What the service knows, and the apartment that was typed.
@@ -137,6 +151,35 @@ export function readNextRow(
   }
 
   return Math.min(row + step, lastRow)
+}
+
+const DIGITS = '0123456789'
+
+function hasDigit(word: string): boolean {
+  return Array.from(word).some(function isDigit(character) {
+    return DIGITS.includes(character)
+  })
+}
+
+// "Carter", but not "12" and not "B".
+function isStreetName(word: string): boolean {
+  return word.length > 1 && hasDigit(word) == false
+}
+
+// In "Calle 100 #8A-55" the # stands before the house, not before an apartment.
+function isHouseNumber(word: string | undefined): boolean {
+  return word != null && hasDigit(word)
+}
+
+// 4B, 12 or E. Everything else after "Flat" is a street, such as Flat Rock Rd.
+function isUnitName(word: string | undefined): boolean {
+  if (word == null) {
+    return false
+  }
+
+  const plainWord = readPlainWord(dropLastComma(word))
+
+  return plainWord.length == 1 || hasDigit(plainWord)
 }
 
 function readPlainWord(word: string): string {

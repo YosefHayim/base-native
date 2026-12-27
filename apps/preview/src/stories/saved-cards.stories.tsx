@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { Button } from 'base-native/button'
 import { SavedCards } from 'base-native/saved-cards'
+import { type ComponentProps, useState } from 'react'
+import { View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/saved-cards.json'
@@ -92,6 +95,85 @@ async function failToRemove({ canvas, userEvent }: PlayStep) {
   await expect(
     await canvas.findByRole('button', { name: REMOVE_DAILY }),
   ).toBeVisible()
+}
+
+async function findNoExpiredChoice({ canvas, args }: PlayStep) {
+  await waitFor(async function hearThatNothingIsChosen() {
+    await expect(args.onValueChange).toHaveBeenCalledExactlyOnceWith(null)
+  })
+  await expect(canvas.queryByRole('radio', { checked: true })).toBeNull()
+}
+
+// The app loads its cards again, and one is not among them any more.
+async function loseTheChosenCard({ canvas, userEvent, args }: PlayStep) {
+  await expect(args.onValueChange).not.toHaveBeenCalled()
+
+  await userEvent.click(canvas.getByRole('button', { name: DROP_DAILY }))
+  await expect(args.onValueChange).toHaveBeenCalledExactlyOnceWith(null)
+}
+
+async function loseTheRowWhileUndoing({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Edit' }))
+  await userEvent.click(canvas.getByRole('button', { name: REMOVE_DAILY }))
+  await userEvent.click(canvas.getByRole('button', { name: DROP_DAILY }))
+
+  await waitFor(async function findRemovedCard() {
+    await expect(args.onRemove).toHaveBeenCalledExactlyOnceWith(dailyCard.id)
+  }, WAITING_TIME)
+
+  await userEvent.click(canvas.getByRole('button', { name: BRING_ALL }))
+  await expect(canvas.queryByRole('radio', { name: DAILY_NAME })).toBeNull()
+}
+
+const DROP_DAILY = 'Load cards without the first'
+const BRING_ALL = 'Load all cards'
+
+type SavedCardsProps = ComponentProps<typeof SavedCards>
+
+function CardsThatChange(cardsProps: SavedCardsProps) {
+  const [cards, setCards] = useState(cardsProps.cards)
+
+  return (
+    <View>
+      <SavedCards {...cardsProps} cards={cards} />
+      <Button
+        label={DROP_DAILY}
+        onPress={function dropDaily() {
+          setCards(cardsProps.cards.slice(1))
+        }}
+      />
+      <Button
+        label={BRING_ALL}
+        onPress={function bringAll() {
+          setCards(cardsProps.cards)
+        }}
+      />
+    </View>
+  )
+}
+
+function showCardsThatChange(cardsProps: SavedCardsProps) {
+  return <CardsThatChange {...cardsProps} />
+}
+
+export const ExpiredChoice: Story = {
+  args: {
+    defaultValue: oldCard.id,
+  },
+  play: findNoExpiredChoice,
+}
+
+export const ChoiceIsGone: Story = {
+  render: showCardsThatChange,
+  play: loseTheChosenCard,
+}
+
+export const RowGoneWhileUndoing: Story = {
+  args: {
+    undoSeconds: 1,
+  },
+  render: showCardsThatChange,
+  play: loseTheRowWhileUndoing,
 }
 
 export const ChosenWithTheKeyboard: Story = {

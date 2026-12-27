@@ -65,9 +65,18 @@ export function describeHeatScale({
   min,
   max,
 }: ScaleRequest): HeatScale {
-  const known = values.flat().filter(isKnown)
-  const lowest = min ?? Math.min(0, ...known)
-  const highest = max ?? Math.max(lowest, 0, ...known)
+  let lowestValue = 0
+  let highestValue = 0
+
+  for (const value of values.flat()) {
+    if (value != null) {
+      lowestValue = Math.min(lowestValue, value)
+      highestValue = Math.max(highestValue, value)
+    }
+  }
+
+  const lowest = min ?? lowestValue
+  const highest = max ?? Math.max(lowest, highestValue)
 
   if (min == null && lowest < 0) {
     const reach = Math.max(-lowest, highest)
@@ -81,10 +90,6 @@ export function describeHeatScale({
   }
 
   return { lowest, highest, from: lowest, reach: highest - lowest }
-}
-
-function isKnown(value: HeatValue): value is number {
-  return value != null
 }
 
 export function readHeat(value: number, scale: HeatScale): number {

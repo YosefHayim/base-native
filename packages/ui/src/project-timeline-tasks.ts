@@ -30,6 +30,19 @@ export interface TaskConflict {
   daysTooEarly: number
 }
 
+export interface TaskChange {
+  before: readonly TimelineTask[]
+  after: readonly TimelineTask[]
+}
+
+export type TasksById = ReadonlyMap<string, TimelineTask>
+
+// For every task the ones right before it and the ones right behind it.
+interface TaskLinks {
+  blockerIds: ReadonlyMap<string, readonly string[]>
+  followerIds: ReadonlyMap<string, readonly string[]>
+}
+
 export type TimelineRow =
   | { kind: 'group'; name: string; from: Date; to: Date }
   | { kind: 'task'; task: TimelineTask }
@@ -86,11 +99,22 @@ export function countDaysTooEarly(
   return Math.max(0, countDaysBetween(task.from, earliest))
 }
 
-export function listConflicts(tasks: readonly TimelineTask[]): TaskConflict[] {
-  const conflicts: TaskConflict[] = []
+export function mapTasksById(tasks: readonly TimelineTask[]) {
+  const tasksById = new Map<string, TimelineTask>()
 
   for (const task of tasks) {
-    for (const blocker of listBlockers(task, tasks)) {
+    tasksById.set(task.id, task)
+  }
+
+  return tasksById
+}
+
+export function listConflicts(tasks: readonly TimelineTask[]): TaskConflict[] {
+  const conflicts: TaskConflict[] = []
+  const tasksById = mapTasksById(tasks)
+
+  for (const task of tasks) {
+    for (const blocker of listBlockers(task, tasksById)) {
       const daysTooEarly = countDaysTooEarly(task, blocker)
 
       if (daysTooEarly > 0) {
@@ -102,70 +126,223 @@ export function listConflicts(tasks: readonly TimelineTask[]): TaskConflict[] {
   return conflicts
 }
 
+// The tasks that must be finished first and are still there, each one once.
 export function listBlockers(
   task: TimelineTask,
-  tasks: readonly TimelineTask[],
+  tasksById: TasksById,
 ): TimelineTask[] {
-  return tasks.filter(function isWaitedFor({ id }) {
-    return id != task.id && task.waitsFor?.includes(id) == true
-  })
+  const blockers: TimelineTask[] = []
+
+  for (const blockerId of new Set(task.waitsFor)) {
+    const blocker = tasksById.get(blockerId)
+
+    if (blocker != null && blockerId != task.id) {
+      blockers.push(blocker)
+    }
+  }
+
+  return blockers
+}
+
+function linkTasks(tasks: readonly TimelineTask[]): TaskLinks {
+  const tasksById = mapTasksById(tasks)
+  const blockerIds = new Map<string, string[]>()
+  const followerIds = new Map<string, string[]>()
+
+  for (const taskId of tasksById.keys()) {
+    followerIds.set(taskId, [])
+  }
+
+  for (const [taskId, task] of tasksById) {
+    const idsBefore = listBlockers(task, tasksById).map(readId)
+
+    blockerIds.set(taskId, idsBefore)
+
+    for (const blockerId of idsBefore) {
+      followerIds.get(blockerId)?.push(taskId)
+    }
+  }
+
+  return { blockerIds, followerIds }
+}
+
+function readId({ id }: TimelineTask): string {
+  return id
 }
 
 // Every task that waits for this one, directly or behind others.
-export function listFollowerIds(
+function listAllFollowerIds(
   id: string,
-  tasks: readonly TimelineTask[],
+  { followerIds }: TaskLinks,
 ): Set<string> {
-  const followerIds = new Set<string>()
-  const openIds = [id]
+  const allFollowerIds = new Set(followerIds.get(id))
 
-  while (openIds.length > 0) {
-    const openId = openIds.pop()
+  // The set grows while it is read, until nobody else waits.
+  for (const followerId of allFollowerIds) {
+    for (const nextId of followerIds.get(followerId) ?? []) {
+      allFollowerIds.add(nextId)
+    }
+  }
 
-    for (const task of tasks) {
-      const isWaiting = openId != null && task.waitsFor?.includes(openId)
+  return allFollowerIds
+}
 
-      if (isWaiting && followerIds.has(task.id) == false) {
-        followerIds.add(task.id)
-        openIds.push(task.id)
+// Every id comes after the ones before it. Ids in a circle never get their
+// turn, and neither do the ones behind it, so those are missing.
+function listInOrder(
+  ids: ReadonlySet<string>,
+  { blockerIds, followerIds }: TaskLinks,
+): string[] {
+  const openCounts = new Map<string, number>()
+
+  for (const id of ids) {
+    const openIds = (blockerIds.get(id) ?? []).filter(
+      function isInGroup(blockerId) {
+        return ids.has(blockerId)
+      },
+    )
+
+    openCounts.set(id, openIds.length)
+  }
+
+  const idsInOrder = [...ids].filter(function hasNothingBefore(id) {
+    return openCounts.get(id) == 0
+  })
+
+  // The list grows while it is read, until nobody else is free.
+  for (const id of idsInOrder) {
+    for (const followerId of followerIds.get(id) ?? []) {
+      const openCount = openCounts.get(followerId)
+
+      if (openCount == 1) {
+        idsInOrder.push(followerId)
+      }
+
+      if (openCount != null) {
+        openCounts.set(followerId, openCount - 1)
       }
     }
   }
 
-  return followerIds
+  return idsInOrder
+}
+
+// Takes away what is free from the front and then from the back. What is left
+// waits in a circle, or stands between two of them.
+function listCircleIds(
+  ids: ReadonlySet<string>,
+  links: TaskLinks,
+): Set<string> {
+  const circleIds = new Set(ids)
+
+  for (const id of listInOrder(circleIds, links)) {
+    circleIds.delete(id)
+  }
+
+  const linksFromTheBack = {
+    blockerIds: links.followerIds,
+    followerIds: links.blockerIds,
+  }
+
+  for (const id of listInOrder(circleIds, linksFromTheBack)) {
+    circleIds.delete(id)
+  }
+
+  return circleIds
 }
 
 // Moves the tasks behind a changed one as far as they must, and no further.
-// Tasks that wait for each other in a circle can never fit, so they stay.
+// Tasks that wait for each other in a circle can never fit, so they stay. It
+// runs at every step of a finger, so it goes through the tasks only once.
 export function moveFollowers(
   tasks: readonly TimelineTask[],
   changedId: string,
 ): TimelineTask[] {
-  const followerIds = listFollowerIds(changedId, tasks)
-  let current = [...tasks]
+  const links = linkTasks(tasks)
+  const movableIds = listAllFollowerIds(changedId, links)
 
-  // One round carries a change one task further, so this is always enough.
-  tasks.forEach(function carryChangeFurther() {
-    const before = current
+  for (const circleId of listCircleIds(movableIds, links)) {
+    movableIds.delete(circleId)
+  }
 
-    current = before.map(function moveBehindBlockers(task) {
-      const isInCircle = listFollowerIds(task.id, tasks).has(task.id)
+  const tasksById = mapTasksById(tasks)
 
-      if (followerIds.has(task.id) == false || isInCircle) {
-        return task
-      }
+  for (const id of listInOrder(movableIds, links)) {
+    const task = tasksById.get(id)
 
-      const delays = listBlockers(task, before).map(
-        function readDelay(blocker) {
-          return countDaysTooEarly(task, blocker)
-        },
-      )
+    if (task != null) {
+      const dayCount = countMostDaysTooEarly(task, tasksById)
 
-      return moveTask(task, { grip: 'all', dayCount: Math.max(0, ...delays) })
-    })
+      tasksById.set(id, moveTask(task, { grip: 'all', dayCount }))
+    }
+  }
+
+  return tasks.map(function pickMovedTask(task) {
+    return tasksById.get(task.id) ?? task
   })
+}
 
-  return current
+function countMostDaysTooEarly(task: TimelineTask, tasksById: TasksById) {
+  let mostDays = 0
+
+  for (const blocker of listBlockers(task, tasksById)) {
+    mostDays = Math.max(mostDays, countDaysTooEarly(task, blocker))
+  }
+
+  return mostDays
+}
+
+// True until somebody else moves a task that this change has moved.
+export function isStillAsLeft(
+  tasks: readonly TimelineTask[],
+  { before, after }: TaskChange,
+): boolean {
+  const tasksById = mapTasksById(tasks)
+  const beforeById = mapTasksById(before)
+
+  return after.every(function isStillThere(taskAfter) {
+    const taskBefore = beforeById.get(taskAfter.id)
+
+    if (taskBefore == null || hasSameDays(taskBefore, taskAfter)) {
+      return true
+    }
+
+    const task = tasksById.get(taskAfter.id)
+
+    return task != null && hasSameDays(task, taskAfter)
+  })
+}
+
+// Gives back only the days, so a name the app changed meanwhile stays.
+export function takeBackDays(
+  tasks: readonly TimelineTask[],
+  { before, after }: TaskChange,
+): TimelineTask[] {
+  const beforeById = mapTasksById(before)
+  const afterById = mapTasksById(after)
+
+  return tasks.map(function takeBackTask(task) {
+    const taskBefore = beforeById.get(task.id)
+    const taskAfter = afterById.get(task.id)
+
+    if (taskBefore == null || taskAfter == null) {
+      return task
+    }
+
+    if (hasSameDays(taskBefore, taskAfter)) {
+      return task
+    }
+
+    return { ...task, from: taskBefore.from, to: readTaskEnd(taskBefore) }
+  })
+}
+
+function hasSameDays(one: TimelineTask, other: TimelineTask): boolean {
+  const isSameStart = one.from.getTime() == other.from.getTime()
+
+  return (
+    isSameStart && readTaskEnd(one).getTime() == readTaskEnd(other).getTime()
+  )
 }
 
 export function listRows(tasks: readonly TimelineTask[]): TimelineRow[] {

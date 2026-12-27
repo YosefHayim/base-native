@@ -11,7 +11,7 @@ import Svg, { Path } from 'react-native-svg'
 
 import { writeBox } from './chart-boxes'
 import type { SeriesAmounts } from './chart-scale'
-import { sumStack } from './grouped-bars-places'
+import { listStacks, readBarsRange } from './grouped-bars-places'
 import {
   type BarsSpan,
   moveSpan,
@@ -332,22 +332,12 @@ interface StripRequest {
 
 // Everything of one place in one bar, losses below the line of zero.
 function writeStripPath({ amounts, slotCount, width }: StripRequest): string {
-  const slots = Array.from(Array.from({ length: slotCount }).keys())
-  const stacks = slots.map(function sumSlot(slot) {
-    return sumStack(amounts, slot)
+  const stacks = listStacks(amounts, slotCount)
+  const { lowest, highest } = readBarsRange({
+    amounts,
+    shownWindow: { first: 0, count: slotCount },
+    isStacked: true,
   })
-  const highest = Math.max(
-    0,
-    ...stacks.map(function readAbove({ above }) {
-      return above
-    }),
-  )
-  const lowest = Math.min(
-    0,
-    ...stacks.map(function readBelow({ below }) {
-      return below
-    }),
-  )
   const range = Math.max(highest - lowest, Number.MIN_VALUE)
   const pointsPerAmount = BARS_HEIGHT / range
   const slotWidth = width / slotCount

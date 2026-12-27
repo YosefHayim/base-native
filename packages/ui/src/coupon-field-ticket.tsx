@@ -15,6 +15,8 @@ interface CouponTicketProps {
   code: string
   savings: string
   description: string | undefined
+  // Why it saves nothing any more. Then the savings are not shown.
+  problem: string | undefined
   removeLabel: string
   onRemove: () => void
 }
@@ -24,10 +26,12 @@ export function CouponTicket({
   code,
   savings,
   description,
+  problem,
   removeLabel,
   onRemove,
 }: CouponTicketProps) {
   const looks = useLooks(describeLooks)
+  const isValid = problem == null
 
   function pickRemoveLook({ pressed }: PressableStateCallbackType) {
     return [looks.remove, pressed && looks.pressed]
@@ -36,7 +40,12 @@ export function CouponTicket({
   return (
     <View style={looks.ticket}>
       <View style={looks.stub}>
-        <Icon color="foreground" height={20} name="percent" width={20} />
+        {isValid && (
+          <Icon color="foreground" height={20} name="percent" width={20} />
+        )}
+        {isValid == false && (
+          <Icon color="destructive" height={20} name="warning" width={20} />
+        )}
       </View>
 
       <TicketSeam />
@@ -44,10 +53,11 @@ export function CouponTicket({
       <View style={looks.body}>
         <View style={looks.words}>
           <Text style={looks.code}>{code}</Text>
-          <Text style={looks.savings}>{savings}</Text>
-          {description != null && (
+          {isValid && <Text style={looks.savings}>{savings}</Text>}
+          {isValid && description != null && (
             <Text style={looks.description}>{description}</Text>
           )}
+          {isValid == false && <Text style={looks.problem}>{problem}</Text>}
         </View>
 
         <Pressable
@@ -159,6 +169,11 @@ function describeLooks(theme: Theme) {
     },
     description: {
       color: theme.mutedForeground,
+      fontSize: 13,
+      lineHeight: 18,
+    },
+    problem: {
+      color: theme.destructive,
       fontSize: 13,
       lineHeight: 18,
     },

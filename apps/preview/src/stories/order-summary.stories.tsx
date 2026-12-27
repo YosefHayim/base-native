@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect } from 'storybook/test'
+import { CouponField } from 'base-native/coupon-field'
+import { OrderSummary } from 'base-native/order-summary'
+import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/order-summary.json'
+import { checkPotteryCode } from '@/pages/coupon-field-shop'
 import { OrderSummaryPreview } from '@/pages/order-summary-preview'
+import { potteryLines } from '@/pages/order-summary-products'
 import { OrderSummaryShowcase } from '@/pages/order-summary-showcase'
 
 const meta = {
@@ -62,6 +66,49 @@ async function lookAtAllSums({ canvas }: PlayStep) {
   await expect(canvas.queryByText('-$200.00')).toBeNull()
 }
 
+// The coupon field holds its coupon itself here.
+async function foldAroundACoupon({ canvas, userEvent }: PlayStep) {
+  const heading = canvas.getByRole('button', {
+    name: `${copy.sampleLabel}, 4 items`,
+  })
+  const removeName = `Remove ${copy.couponCode}`
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Add a coupon' }))
+  await userEvent.type(
+    await canvas.findByLabelText('Coupon code'),
+    `${copy.couponCode}{Enter}`,
+  )
+  await canvas.findByRole('button', { name: removeName }, ANSWER_TIME)
+
+  await userEvent.click(heading)
+  await waitFor(async function findNothingInTheFold() {
+    await expect(canvas.queryByRole('button', { name: removeName })).toBeNull()
+  })
+
+  await userEvent.click(heading)
+  await expect(
+    await canvas.findByRole('button', { name: removeName }),
+  ).toBeVisible()
+}
+
+function showWithOwnCoupon() {
+  return (
+    <OrderSummary
+      currency="USD"
+      defaultOpen
+      folding="always"
+      lines={potteryLines}
+      locale={copy.locale}
+    >
+      <CouponField
+        currency="USD"
+        locale={copy.locale}
+        onCheck={checkPotteryCode}
+      />
+    </OrderSummary>
+  )
+}
+
 function showPreview() {
   return <OrderSummaryPreview />
 }
@@ -72,6 +119,11 @@ export const TotalFollowsTheOrder: Story = {
 
 export const Folded: Story = {
   play: foldTheOrder,
+}
+
+export const FoldedAroundACoupon: Story = {
+  render: showWithOwnCoupon,
+  play: foldAroundACoupon,
 }
 
 export const Examples: Story = {

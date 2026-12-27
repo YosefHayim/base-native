@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   Pressable,
   type PressableStateCallbackType,
@@ -90,10 +90,27 @@ export function CommentThread({
   const [isUnfolded, setIsUnfolded] = useState(false)
   // Kept while the thread is resolved, so half a sentence is never lost.
   const [draft, setDraft] = useState('')
+  // Deleted, with time left to undo. Kept here and not in the rows, because a
+  // row can go away before its time is over.
+  const [leavingComments, setLeavingComments] = useState(NO_COMMENTS)
+  const deletedIds = useRef(new Set<string>())
 
   const comments = givenComments ?? ownComments
   const isResolved = resolved ?? isOwnResolved
   const { opening, hiddenCount, answers } = foldThread(comments, isUnfolded)
+
+  const unseenDeletions = leavingComments.filter(function isUnseen({ id }) {
+    const isAnswerSeen = answers.some(function hasId(answer) {
+      return answer.id == id
+    })
+
+    return isResolved || (opening?.id != id && isAnswerSeen == false)
+  })
+  const unseenIds = unseenDeletions
+    .map(function readId({ id }) {
+      return id
+    })
+    .join(' ')
 
   function changeComments(
     nextComments: readonly ThreadComment[],
@@ -136,17 +153,74 @@ export function CommentThread({
     changeComments(nextComments, { type: 'edit', comment })
   }
 
-  function removeComment(commentId: string) {
-    const comment = comments.find(function hasId({ id }) {
-      return id == commentId
+  function changeLeaving(comment: ThreadComment, isLeaving: boolean) {
+    setLeavingComments(function writeLeaving(leavingBefore) {
+      const otherComments = leavingBefore.filter(function isOther({ id }) {
+        return id != comment.id
+      })
+
+      if (isLeaving) {
+        return [...otherComments, comment]
+      }
+
+      return otherComments
     })
 
-    if (comment != null) {
-      const nextComments = deleteComment(comments, commentId)
-
-      changeComments(nextComments, { type: 'delete', comment })
+    if (isLeaving) {
+      deletedIds.current.delete(comment.id)
     }
   }
+
+  // A row that is fading away may still ask for it a second time.
+  function deleteForGood(deletions: readonly ThreadComment[]) {
+    let commentsLeft = comments
+
+    for (const comment of deletions) {
+      if (deletedIds.current.has(comment.id) == false) {
+        deletedIds.current.add(comment.id)
+        commentsLeft = deleteComment(commentsLeft, comment.id)
+        changeComments(commentsLeft, { type: 'delete', comment })
+      }
+
+      changeLeaving(comment, false)
+    }
+  }
+
+  function removeComment(comment: ThreadComment) {
+    deleteForGood([comment])
+  }
+
+  const deleteUnseen = useEffectEvent(function deleteUnseen() {
+    deleteForGood(unseenDeletions)
+  })
+
+  const deleteWhatWaits = useEffectEvent(function deleteWhatWaits() {
+    deleteForGood(leavingComments)
+  })
+
+  // Resolved, folded or filtered away: nobody can undo it there any more.
+  useEffect(
+    function finishUnseenDeletions() {
+      if (unseenIds == '') {
+        return
+      }
+
+      const soon = setTimeout(function deleteSoon() {
+        deleteUnseen()
+      }, 0)
+
+      return function stopWaiting() {
+        clearTimeout(soon)
+      }
+    },
+    [unseenIds],
+  )
+
+  useEffect(function finishWhenLeaving() {
+    return function leave() {
+      deleteWhatWaits()
+    }
+  }, [])
 
   function resolve() {
     changeResolved(true)
@@ -166,16 +240,21 @@ export function CommentThread({
 
   function renderComment(comment: ThreadComment, hasNext: boolean) {
     const isOwn = comment.author.id == user?.id
+    const isLeaving = leavingComments.some(function hasId({ id }) {
+      return id == comment.id
+    })
 
     return (
       <CommentRow
         canChange={isOwn && isResolved == false}
         comment={comment}
         hasNext={hasNext}
+        isLeaving={isLeaving}
         key={comment.id}
         labels={labels}
         onDelete={removeComment}
         onEdit={saveComment}
+        onLeavingChange={changeLeaving}
         onRetry={onRetry}
       />
     )

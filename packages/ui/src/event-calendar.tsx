@@ -228,11 +228,20 @@ export function EventCalendar({
     })
   }
 
+  // Gives back only the time, so a title the app changed meanwhile stays.
   function takeBack() {
-    if (lastChange != null) {
-      replaceEvent(lastChange.before, lastChange.after)
-      setLastChange(null)
+    if (lastChange == null) {
+      return
     }
+
+    const { from, to, id } = lastChange.before
+    const event = findEvent(id)
+
+    if (event != null) {
+      replaceEvent({ ...event, from, to }, event)
+    }
+
+    setLastChange(null)
   }
 
   function pressEvent(id: string) {

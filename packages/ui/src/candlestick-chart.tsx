@@ -13,7 +13,10 @@ import {
   type CandleDay,
   describePriceScale,
   fitInOneRow,
+  type JoinedDays,
+  joinDays,
   mixCandlesMoments,
+  pickDaysPerCandle,
   pickLatestWindow,
   readChangeShare,
   readVolumePeak,
@@ -55,6 +58,8 @@ export interface CandlestickWords {
   close: string
   volume: string
   empty: string
+  // Below the chart, when several days share one candle.
+  joinedDays: (dayCount: number) => string
 }
 
 interface CandlestickChartProps {
@@ -72,7 +77,7 @@ interface CandlestickChartProps {
 }
 
 interface CandlesProps {
-  days: readonly CandleDay[]
+  candles: readonly JoinedDays[]
   shownWindow: ChartWindow
   size: PlotSize
   volumeHeight: number
@@ -111,6 +116,9 @@ const ENGLISH_WORDS: CandlestickWords = {
   close: 'Close',
   volume: 'Volume',
   empty: 'No prices yet',
+  joinedDays: function writeJoinedDays(dayCount) {
+    return `1 candle = ${dayCount} days`
+  },
 }
 
 export function CandlestickChart({
@@ -178,24 +186,28 @@ function CandlestickFrame({
   const isRightToLeft = useIsRightToLeft()
   const [width, setWidth] = useState(0)
 
-  const shownWindow = pickLatestWindow(days.length, span)
-  const shownDays = days.slice(shownWindow.first)
-  const volumePeak = readVolumePeak(days)
-  const hasVolume = volumePeak > 0
+  const plotWidth = width - SIDE_COLUMN_WIDTH
+  const shownDays = pickLatestWindow(days.length, span)
+  const daysPerCandle = pickDaysPerCandle(shownDays.count, plotWidth)
+  const candles = joinDays(days, daysPerCandle)
+  const firstCandle = Math.floor(shownDays.first / daysPerCandle)
+  const shownCandles = candles.slice(firstCandle)
+  const shownWindow = { first: firstCandle, count: shownCandles.length }
+  const hasVolume = readVolumePeak(days) > 0
   let volumeHeight = 0
 
   if (hasVolume) {
     volumeHeight = VOLUME_HEIGHT
   }
 
-  const targetScale = describePriceScale(shownDays)
+  const targetScale = describePriceScale(shownCandles)
   const scale = useGlide({
     start: targetScale,
     target: targetScale,
     mix: mixRangeScales,
   })
   const size: PlotSize = {
-    width: width - SIDE_COLUMN_WIDTH,
+    width: plotWidth,
     height: PRICE_HEIGHT,
     pad: PLOT_PAD,
     peak: scale.peak,
@@ -203,13 +215,13 @@ function CandlestickFrame({
   }
 
   function writeDay(slot: number) {
-    const day = shownDays[slot]
+    const day = shownCandles[slot]
 
     if (day == null) {
       return ''
     }
 
-    const change = writeChange(readChangeShare(days, shownWindow.first + slot))
+    const change = writeChange(readChangeShare(candles, firstCandle + slot))
     const prices = [
       `${words.close} ${formatValue(day.close)}`,
       change,
@@ -225,10 +237,18 @@ function CandlestickFrame({
     return `${day.label}: ${prices.join(', ')}`
   }
 
+  const joinedWords = words.joinedDays(daysPerCandle)
+  const isJoined = daysPerCandle > 1
+  let spokenLabel = label
+
+  if (isJoined) {
+    spokenLabel = `${label}, ${joinedWords}`
+  }
+
   const { slot, setSlot, readerProps } = useChartReader({
     slotCount: shownWindow.count,
     isRightToLeft,
-    label,
+    label: spokenLabel,
     writeSlot: writeDay,
   })
 
@@ -242,11 +262,11 @@ function CandlestickFrame({
 
   const isMeasured = size.width > 0
   const shownSlot = slot ?? shownWindow.count - 1
-  const shownDay = shownDays[shownSlot]
+  const shownDay = shownCandles[shownSlot]
   const [firstDay] = days
 
   // Asked once for all days, so nothing jumps from one day to the next.
-  const highPrices = shownDays.map(function writeHigh(day) {
+  const highPrices = shownCandles.map(function writeHigh(day) {
     return formatValue(day.high)
   })
   const hasRoomForRow = fitInOneRow({
@@ -260,7 +280,7 @@ function CandlestickFrame({
     <View {...readerProps} onLayout={measureWidth} style={looks.frame}>
       {shownDay != null && (
         <DayReading
-          changeShare={readChangeShare(days, shownWindow.first + shownSlot)}
+          changeShare={readChangeShare(candles, firstCandle + shownSlot)}
           day={shownDay}
           formatValue={formatValue}
           formatVolume={formatVolume}
@@ -281,10 +301,10 @@ function CandlestickFrame({
           {isMeasured && (
             <CrossFade
               milliseconds={CHANGE_MILLISECONDS}
-              name={firstDay?.label ?? ''}
+              name={`${firstDay?.label}, ${daysPerCandle}`}
             >
               <Candles
-                days={days}
+                candles={candles}
                 fallingColor={fallingColor ?? theme.mutedForeground}
                 isRightToLeft={isRightToLeft}
                 risingColor={risingColor ?? theme.primaryInk}
@@ -316,6 +336,8 @@ function CandlestickFrame({
           )}
         </View>
       </View>
+
+      {isJoined && <Text style={looks.joined}>{joinedWords}</Text>}
     </View>
   )
 }
@@ -399,7 +421,7 @@ function Change({ changeShare }: ChangeProps) {
 }
 
 function Candles({
-  days,
+  candles,
   shownWindow,
   size,
   volumeHeight,
@@ -409,8 +431,8 @@ function Candles({
 }: CandlesProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const labels = days.map(function readLabel(day) {
-    return day.label
+  const labels = candles.map(function readLabel({ firstLabel }) {
+    return firstLabel
   })
   const targetView = describeWindowView({
     shownWindow,
@@ -424,8 +446,8 @@ function Candles({
   })
 
   const target = {
-    candles: days.map(toCandle),
-    volumePeak: readVolumePeak(days.slice(shownWindow.first)),
+    candles: candles.map(toCandle),
+    volumePeak: readVolumePeak(candles.slice(shownWindow.first)),
     growth: 1,
   }
   const moment = useGlide({
@@ -510,6 +532,12 @@ function describeLooks(theme: Theme) {
     },
     day: {
       alignSelf: 'flex-start',
+    },
+    joined: {
+      alignSelf: 'flex-start',
+      marginStart: SIDE_COLUMN_WIDTH,
+      color: theme.mutedForeground,
+      fontSize: theme.labelSize,
     },
     place: {
       color: theme.mutedForeground,

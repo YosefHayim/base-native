@@ -90,7 +90,7 @@
     {
       "name": "discounts",
       "kind": "OrderDiscount[]",
-      "notes": "What is taken off: id, label and savings in cents above zero. Together they never take more than the lines cost."
+      "notes": "What is taken off: id, label and savings in cents above zero. Together they never take more than the lines cost. An invalid one counts nothing, for a coupon that stopped working."
     },
     {
       "name": "delivery",
@@ -145,7 +145,7 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "Between the lines and the sums, such as a coupon field."
+      "notes": "Between the lines and the sums, such as a coupon field. Folded they keep what was typed."
     },
     {
       "name": "labels",

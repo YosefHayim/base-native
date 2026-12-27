@@ -239,6 +239,11 @@ export function countHitsByPage(
   return counts
 }
 
+// A document with no pages yet counts as standing at its first one.
+export function limitPage(pageNumber: number, pageCount: number): number {
+  return Math.max(Math.min(pageNumber, pageCount), 1)
+}
+
 // 900 in a document of 24 pages leads to the last one. Words lead nowhere.
 export function readTypedPage(
   typedText: string,
@@ -250,5 +255,5 @@ export function readTypedPage(
     return null
   }
 
-  return Math.min(Math.max(typedNumber, 1), pageCount)
+  return limitPage(typedNumber, pageCount)
 }

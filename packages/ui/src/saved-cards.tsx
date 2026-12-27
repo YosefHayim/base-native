@@ -11,7 +11,7 @@ import { Announcement } from './announcement'
 import { Button } from './button'
 import { CrossFade } from './cross-fade'
 import { Entrance, type EntrancePreset } from './entrance'
-import { SavedCardsRemovedRow } from './saved-cards-removed-row'
+import { SavedCardsRemovedRow, UndoTime } from './saved-cards-removed-row'
 import {
   type CardRowElement,
   SavedCardsAddRow,
@@ -85,6 +85,8 @@ export function SavedCards({
   const [removals, setRemovals] = useState<Record<string, Removal>>({})
   // The chosen card that was removed. Undo chooses it again.
   const [unchosenCardId, setUnchosenCardId] = useState<string | null>(null)
+  // The chosen card that expired or is not among the cards any more.
+  const [lostCardId, setLostCardId] = useState<string | null>(null)
   const [failedCardId, setFailedCardId] = useState<string | null>(null)
   const [spokenWords, setSpokenWords] = useState('')
 
@@ -110,6 +112,23 @@ export function SavedCards({
   if (chosenCardId != null && usableIds.includes(chosenCardId)) {
     tabStopId = chosenCardId
   }
+
+  const isChoiceLost =
+    chosenCardId != null && usableIds.includes(chosenCardId) == false
+
+  if (isChoiceLost && lostCardId != chosenCardId) {
+    setLostCardId(chosenCardId)
+    setStoredCardId(null)
+  }
+
+  // The same card can be chosen and lost once more.
+  if (usableIds.includes(chosenCardId ?? '') && lostCardId != null) {
+    setLostCardId(null)
+  }
+
+  const waitingIds = Object.keys(removals).filter(function isWaiting(cardId) {
+    return removals[cardId] == 'waiting'
+  })
 
   const canEdit = onRemove != null && shownCards.length > 0
   const isEditingNow = canEdit && isEditing
@@ -173,7 +192,8 @@ export function SavedCards({
     changeRemoval(cardId, null)
     setSpokenWords('')
 
-    if (cardId == unchosenCardId) {
+    // The app may have chosen another card meanwhile, such as a new one.
+    if (cardId == unchosenCardId && chosenCardId == null) {
       setUnchosenCardId(null)
       chooseCard(cardId)
     }
@@ -192,12 +212,26 @@ export function SavedCards({
   }
 
   const removeWhatWaits = useEffectEvent(function removeWhatWaits() {
-    for (const [cardId, removal] of Object.entries(removals)) {
-      if (removal == 'waiting') {
-        onRemove?.(cardId)
-      }
+    for (const cardId of waitingIds) {
+      removeForGood(cardId)
     }
   })
+
+  // Otherwise the app would go on and pay with a card that nobody sees chosen.
+  const tellAppNothingIsChosen = useEffectEvent(
+    function tellAppNothingIsChosen() {
+      onValueChange?.(null)
+    },
+  )
+
+  useEffect(
+    function tellAppAboutLostChoice() {
+      if (lostCardId != null) {
+        tellAppNothingIsChosen()
+      }
+    },
+    [lostCardId],
+  )
 
   useEffect(function finishWhenLeaving() {
     return function leave() {
@@ -216,9 +250,6 @@ export function SavedCards({
           milliseconds={undoSeconds * 1000}
           undoLabel={labels.undo}
           words={labels.removed(nameCard(card))}
-          onEnd={function end() {
-            removeForGood(card.id)
-          }}
           onUndo={function undo() {
             bringBack(card.id)
           }}
@@ -287,6 +318,18 @@ export function SavedCards({
           <SavedCardsAddRow label={labels.add} onPress={onAddPress} />
         )}
       </View>
+
+      {waitingIds.map(function countUndoTime(cardId) {
+        return (
+          <UndoTime
+            key={cardId}
+            milliseconds={undoSeconds * 1000}
+            onEnd={function end() {
+              removeForGood(cardId)
+            }}
+          />
+        )
+      })}
 
       <Announcement words={spokenWords} />
     </Entrance>

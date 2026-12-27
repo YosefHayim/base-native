@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 import {
   countPieces,
   explainChange,
+  listAmountMistakes,
   listOrderParts,
   type OrderAmounts,
   readLineCents,
@@ -71,6 +72,40 @@ describe('the total', function describeTotal() {
 
     expect(cents).toEqual([6900, -5000, -1900, 800])
     expect(readOrderTotal(vouchers)).toBe(800)
+  })
+
+  test('is never raised by a discount, not even by a wrong one', function neverRaises() {
+    const refund = { id: 'refund', title: 'Returned shirt', price: -6900 }
+    const gift = { id: 'gift', label: 'Gift card', savings: 500 }
+    const wrong = { id: 'wrong', label: 'WRONG', savings: -500 }
+
+    expect(readOrderTotal({ lines: [refund], discounts: [gift] })).toBe(-6900)
+    expect(readOrderTotal({ lines: [shirt], discounts: [wrong] })).toBe(6900)
+    expect(readOrderTotal({ lines: [shirt], discounts: [wrong, gift] })).toBe(
+      6400,
+    )
+  })
+
+  test('does not count a coupon that stopped working', function skipsInvalid() {
+    const parts = listOrderParts({
+      lines: [shirt],
+      discounts: [
+        { id: 'spring', label: 'SPRING15', savings: 1705, invalid: true },
+      ],
+    })
+
+    expect(readPartsTotal(parts)).toBe(6900)
+    expect(parts).toHaveLength(1)
+  })
+
+  test('comes with a warning for amounts that can’t be right', function findsMistakes() {
+    const refund = { id: 'refund', title: 'Returned shirt', price: -6900 }
+    const wrong = { id: 'wrong', label: 'WRONG', savings: -500 }
+
+    expect(listAmountMistakes(order)).toEqual([])
+    expect(
+      listAmountMistakes({ lines: [refund], discounts: [wrong] }),
+    ).toHaveLength(2)
   })
 })
 

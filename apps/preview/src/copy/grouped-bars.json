@@ -131,7 +131,7 @@
     {
       "name": "layout",
       "kind": "grouped | stacked",
-      "notes": "Default grouped. The bars travel from beside each other to on top of each other."
+      "notes": "Default grouped. The bars travel from beside each other to on top of each other. Stacked, gains stand on the line of zero and losses hang below it, each side with its own sum. +100 and -80 never become one 20, because no bar is that high."
     },
     {
       "name": "zoomable",

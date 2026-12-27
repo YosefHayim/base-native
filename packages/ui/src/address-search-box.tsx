@@ -67,6 +67,8 @@ export function AddressSearchBox({
   const [suggestions, setSuggestions] = useState<readonly AddressSuggestion[]>(
     [],
   )
+  // The words that the results below belong to.
+  const [answeredSearch, setAnsweredSearch] = useState('')
   const [pickedId, setPickedId] = useState<string | null>(null)
 
   const field = useRef<TextInputInstance>(null)
@@ -74,8 +76,11 @@ export function AddressSearchBox({
   const typingTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   // Only the answer to the newest question counts, however late others come.
   const newestSearch = useRef(0)
+  // The same for the address of a picked result.
+  const newestPick = useRef(0)
 
   const { search, unit } = splitTypedUnit(typedWords, unitWords)
+  const areResultsCurrent = answeredSearch == search
   const hasNoMatch = status == 'found' && suggestions.length == 0
   const isPanelOpen = hasNoMatch || status == 'failed' || suggestions.length > 0
 
@@ -83,10 +88,19 @@ export function AddressSearchBox({
     return function forgetSearch() {
       clearTimeout(typingTimer.current)
       newestSearch.current += 1
+      newestPick.current += 1
     }
   }, [])
 
+  // Somebody goes on by hand or with other words, so a late address is not
+  // wanted any more.
+  function forgetPick() {
+    newestPick.current += 1
+    setPickedId(null)
+  }
+
   async function searchFor(wantedSearch: string) {
+    clearTimeout(typingTimer.current)
     newestSearch.current += 1
 
     const searchNumber = newestSearch.current
@@ -98,6 +112,7 @@ export function AddressSearchBox({
 
       if (searchNumber == newestSearch.current) {
         setSuggestions(foundSuggestions)
+        setAnsweredSearch(wantedSearch)
         setStatus('found')
       }
     } catch {
@@ -112,6 +127,7 @@ export function AddressSearchBox({
     const nextSearch = splitTypedUnit(nextWords, unitWords).search
 
     setTypedWords(nextWords)
+    forgetPick()
 
     // An apartment changes nothing for the service.
     if (nextSearch == search && status != 'idle') {
@@ -142,14 +158,18 @@ export function AddressSearchBox({
   }
 
   function enterByHand() {
+    forgetPick()
     onByHand(fillAddress({ street: search }, unit))
   }
 
   async function pickSuggestion(suggestion: AddressSuggestion) {
-    if (pickedId != null) {
+    if (pickedId != null || areResultsCurrent == false) {
       return
     }
 
+    newestPick.current += 1
+
+    const pickNumber = newestPick.current
     let foundAddress = suggestion.address
 
     if (foundAddress == null && onPick != null) {
@@ -163,11 +183,23 @@ export function AddressSearchBox({
       }
     }
 
+    if (pickNumber != newestPick.current) {
+      return
+    }
+
     onFound(fillAddress(foundAddress ?? { street: suggestion.title }, unit))
   }
 
+  // Enter before the results are there asks for them at once, and picks none:
+  // the old ones are another street.
   function pickFirstSuggestion() {
     const firstSuggestion = suggestions[0]
+    const isWaitingToSearch = status == 'found' && areResultsCurrent == false
+
+    if (isWaitingToSearch && search.length >= LEAST_LETTERS) {
+      searchFor(search)
+      return
+    }
 
     if (firstSuggestion != null && status == 'found') {
       pickSuggestion(firstSuggestion)
@@ -277,6 +309,7 @@ export function AddressSearchBox({
               description={suggestion.description}
               iconName="place"
               isBusy={suggestion.id == pickedId}
+              isOutdated={areResultsCurrent == false}
               key={suggestion.id}
               rowIndex={rowIndex}
               search={search}

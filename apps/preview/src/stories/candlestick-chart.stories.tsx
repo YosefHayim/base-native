@@ -22,6 +22,17 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const newDay = { label: '11 May', open: 57, high: 60, low: 50, close: 51 }
 
+const narrowLook = { width: 200 }
+const narrowDays = copy.harbour.opens.map(function createDay(open, place) {
+  return {
+    label: `Day ${place + 1}`,
+    open,
+    high: copy.harbour.highs[place] ?? open,
+    low: copy.harbour.lows[place] ?? open,
+    close: copy.harbour.closes[place] ?? open,
+  }
+})
+
 function ShowcaseStory() {
   return <CandlestickChartShowcase />
 }
@@ -93,6 +104,29 @@ async function addNewDay({ canvas, userEvent }: PlayStep) {
   })
 }
 
+function NarrowStory() {
+  return (
+    <CandlestickChart
+      days={narrowDays}
+      entrance="none"
+      label={copy.showcaseLabel}
+      style={narrowLook}
+    />
+  )
+}
+
+async function readJoinedDays({ canvas, userEvent }: PlayStep) {
+  const chart = canvas.getByRole('slider')
+
+  // The chart can only join days once its width is measured.
+  await expect(await canvas.findByText('1 candle = 2 days')).toBeVisible()
+  await expect(chart).toHaveAttribute('aria-valuemax', '32')
+
+  chart.focus()
+  await userEvent.keyboard('{Home}')
+  await expect(canvas.getByText('Day 1 - Day 2')).toBeVisible()
+}
+
 async function readEmptyChart({ canvas }: PlayStep) {
   await expect(canvas.getByText('No prices yet')).toBeVisible()
 }
@@ -112,6 +146,11 @@ export const ThreeMonths: Story = {
 export const ANewDaySlidesIn: Story = {
   render: NewDayStory,
   play: addNewDay,
+}
+
+export const DaysShareACandle: Story = {
+  render: NarrowStory,
+  play: readJoinedDays,
 }
 
 export const NoDays: Story = {

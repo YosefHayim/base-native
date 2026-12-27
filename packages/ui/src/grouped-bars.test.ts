@@ -4,6 +4,7 @@ import { type PlotSize, readAmountY } from './chart-scale'
 import {
   describeBarsScale,
   hasRoomForNames,
+  listStackSums,
   mixBarsMoments,
   placeGroupedBars,
   readBarsRange,
@@ -79,6 +80,32 @@ describe('the bars', function describeBars() {
     expect((gain?.y ?? 0) + (gain?.height ?? 0)).toBeCloseTo(zeroLine)
     expect(loss?.y).toBeCloseTo(zeroLine)
     expect(laterLoss?.y).toBeCloseTo(zeroLine)
+  })
+
+  test('a stack of gains and losses says both sums, never only the difference', function saysBothSums() {
+    expect(listStackSums([[100], [-80]], 0)).toEqual([
+      { side: 'above', amount: 100 },
+      { side: 'below', amount: -80 },
+    ])
+  })
+
+  test('a stack with one side has one number, also when it is empty', function saysOneSum() {
+    expect(listStackSums([[30], [12]], 0)).toEqual([
+      { side: 'above', amount: 42 },
+    ])
+    expect(listStackSums([[-30], [-12]], 0)).toEqual([
+      { side: 'below', amount: -42 },
+    ])
+    expect(listStackSums([[0], [0]], 0)).toEqual([{ side: 'above', amount: 0 }])
+  })
+
+  test('a very long list still has its scale', function scalesLongList() {
+    const longAmounts = [new Array<number>(300_000).fill(7)]
+    const shownWindow = { first: 0, count: 300_000 }
+
+    expect(
+      readBarsRange({ amounts: longAmounts, shownWindow, isStacked: false }),
+    ).toEqual({ lowest: 0, highest: 7 })
   })
 
   test('they grow from zero to their true amount', function growsBars() {

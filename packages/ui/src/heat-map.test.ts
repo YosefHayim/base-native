@@ -57,6 +57,17 @@ describe('the scale of the heat', function describeTheScale() {
     expect(readHeat(30, scale)).toBe(1)
   })
 
+  test('a very large map has a scale too', function measuresLargeMap() {
+    const row = Array.from({ length: 1000 }, function makeValue(_, column) {
+      return 999 - column
+    })
+    const values = Array.from({ length: 300 }, function makeRow() {
+      return row
+    })
+
+    expect(describeScale(values)).toMatchObject({ lowest: 0, highest: 999 })
+  })
+
   test('nothing but zeros has no heat and one mark in the legend', function staysCold() {
     const scale = describeScale([[0, 0]])
 

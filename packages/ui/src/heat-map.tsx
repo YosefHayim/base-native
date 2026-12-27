@@ -220,10 +220,8 @@ export function HeatMap({
           <View style={looks.rowNames}>
             {rows.map(function showRowName(name, row) {
               return (
-                <View
-                  key={name}
-                  style={[looks.rowName, { height: cellHeight }]}
-                >
+                // biome-ignore lint/suspicious/noArrayIndexKey: two rows may have the same name, their place is what tells them apart
+                <View key={row} style={[looks.rowName, { height: cellHeight }]}>
                   <Text
                     numberOfLines={1}
                     style={[looks.axisName, cell?.row == row && looks.readName]}
@@ -258,7 +256,7 @@ export function HeatMap({
 
             {isMeasured && (
               <View style={StyleSheet.absoluteFill}>
-                {rows.map(function listenToRow(name, row) {
+                {rows.map(function listenToRow(_name, row) {
                   // A row that lets go late must not end the reading of another.
                   function readRow(column: number | null) {
                     if (column != null) {
@@ -276,7 +274,8 @@ export function HeatMap({
                   }
 
                   return (
-                    <View key={name} style={{ height: cellHeight }}>
+                    // biome-ignore lint/suspicious/noArrayIndexKey: two rows may have the same name, their place is what tells them apart
+                    <View key={row} style={{ height: cellHeight }}>
                       <ReadingArea
                         axis="vertical"
                         isRightToLeft={isRightToLeft}

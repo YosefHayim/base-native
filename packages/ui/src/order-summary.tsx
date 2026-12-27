@@ -19,9 +19,11 @@ import { ChevronDownMark } from './marks'
 import { writeMoney } from './money-text'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
+import { OrderSummaryFold } from './order-summary-fold'
 import {
   countPieces,
   explainChange,
+  listAmountMistakes,
   listOrderParts,
   type OrderAmounts,
   type OrderChange,
@@ -138,11 +140,16 @@ export function OrderSummary({
   const isOpen = folded.isOpen || isFoldable == false
   const hasOnlyLines = parts.length == 1
   const hasIncludedTax = taxIncluded && tax != null
-  let foldName = 'folded'
+  const mistakes = listAmountMistakes({ lines, discounts }).join(' ')
 
-  if (isOpen) {
-    foldName = 'open'
-  }
+  useEffect(
+    function warnDeveloper() {
+      if (__DEV__ && mistakes != '') {
+        console.warn(`OrderSummary: ${mistakes}`)
+      }
+    },
+    [mistakes],
+  )
 
   function writeAmount(cents: number) {
     return writeMoney({ cents, currency, locale })
@@ -180,44 +187,38 @@ export function OrderSummary({
           onPress={toggleFold}
         />
 
-        <CrossFade name={foldName}>
-          {isOpen && (
-            <View>
-              <View style={looks.lines}>
-                {lines.map(function showLine(line) {
-                  return (
-                    <LineRow
-                      key={line.id}
-                      line={line}
-                      numberEffect={numberEffect}
-                      writeAmount={writeAmount}
-                    />
-                  )
-                })}
-              </View>
+        <OrderSummaryFold isOpen={isOpen}>
+          <View style={looks.lines}>
+            {lines.map(function showLine(line) {
+              return (
+                <LineRow
+                  key={line.id}
+                  line={line}
+                  numberEffect={numberEffect}
+                  writeAmount={writeAmount}
+                />
+              )
+            })}
+          </View>
 
-              {children != null && (
-                <View style={looks.between}>{children}</View>
-              )}
+          {children != null && <View style={looks.between}>{children}</View>}
 
-              {hasOnlyLines == false && (
-                <View style={looks.parts}>
-                  {parts.map(function showPart(part) {
-                    return (
-                      <PartRow
-                        key={part.id}
-                        labels={labels}
-                        numberEffect={numberEffect}
-                        part={part}
-                        writeAmount={writeAmount}
-                      />
-                    )
-                  })}
-                </View>
-              )}
+          {hasOnlyLines == false && (
+            <View style={looks.parts}>
+              {parts.map(function showPart(part) {
+                return (
+                  <PartRow
+                    key={part.id}
+                    labels={labels}
+                    numberEffect={numberEffect}
+                    part={part}
+                    writeAmount={writeAmount}
+                  />
+                )
+              })}
             </View>
           )}
-        </CrossFade>
+        </OrderSummaryFold>
 
         <View style={looks.total}>
           <View style={looks.totalRow}>

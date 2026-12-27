@@ -19,6 +19,7 @@ import {
   readPeak,
   readSlotAt,
 } from './chart-scale'
+import { readLabelStep } from './chart-window'
 import { readShares } from './metric-drawing'
 import { readBoxSpan as readPieSpan } from './pie-chart'
 import { readBoxSpan as readRadarSpan } from './radar-chart'
@@ -76,6 +77,24 @@ describe('the scale', function describeTheScale() {
   test('stacked bars need room for the sum of a place', function sumsStack() {
     expect(readPeak(sales, 'bars')).toBe(320)
     expect(readPeak(sales, 'stacked')).toBe(560)
+  })
+
+  test('a very long history has a scale and names too', function measuresLongHistory() {
+    const readings = Array.from({ length: 300_000 }, function read(_, place) {
+      return { label: '6 Mar', amount: 300_000 - place }
+    })
+    const labels = readings.map(function readLabel({ label }) {
+      return label
+    })
+    const longLabels = ['Wednesday', ...labels]
+    const shownWindow = { first: 0, count: 10 }
+
+    expect(readPeak([{ name: 'Loaves', readings }], 'line')).toBe(300_000)
+    expect(
+      readLabelStep({ shownWindow, labels: longLabels, plotWidth: 300 }),
+    ).toBe(
+      readLabelStep({ shownWindow, labels: ['Wednesday'], plotWidth: 300 }),
+    )
   })
 
   test('a chart full of zeros still has a scale', function keepsScale() {

@@ -4,13 +4,16 @@ import {
   type CandleDay,
   describePriceScale,
   fitInOneRow,
+  joinDays,
   mixCandlesMoments,
+  pickDaysPerCandle,
   pickLatestWindow,
   placeBody,
   placeWicks,
   readChangeShare,
   readVolumePeak,
   toCandle,
+  writeCandlePaths,
   writeChange,
 } from './candlestick-chart-candles'
 import { describeCloseScale, writeRangeTick } from './chart-range'
@@ -132,6 +135,83 @@ describe('the change of a day', function describeChange() {
     expect(writeChange(0.0364)).toBe('+3.64%')
     expect(writeChange(-0.0056)).toBe('-0.56%')
     expect(writeChange(-0.000001)).toBe('0.00%')
+  })
+})
+
+describe('many days', function describeManyDays() {
+  const week = [
+    { label: '3 May', open: 48, high: 52, low: 46, close: 51, volume: 10 },
+    { label: '4 May', open: 51, high: 58, low: 47, close: 48, volume: 20 },
+    { label: '5 May', open: 47, high: 50, low: 43, close: 44, volume: 5 },
+    { label: '6 May', open: 44, high: 49, low: 44, close: 45, volume: 5 },
+  ]
+
+  function listDays(dayCount: number): CandleDay[] {
+    return Array.from({ length: dayCount }, function createDay(_, place) {
+      return { label: `Day ${place}`, open: 42, high: 58, low: 41, close: 56 }
+    })
+  }
+
+  test('several days in one candle keep the first open, the last close and both ends', function joinsDays() {
+    const [firstCandle, lastCandle] = joinDays(week, 3)
+
+    expect(firstCandle).toEqual({
+      label: '3 May - 5 May',
+      firstLabel: '3 May',
+      open: 48,
+      high: 58,
+      low: 43,
+      close: 44,
+      volume: 35,
+    })
+    expect(lastCandle).toMatchObject({ label: '6 May', open: 44, close: 45 })
+  })
+
+  test('days without a volume do not get one', function keepsMissingVolume() {
+    expect(readVolumePeak(joinDays(days, 2))).toBe(0)
+  })
+
+  test('days are only joined when there is no room for each of them', function joinsWhenNeeded() {
+    expect(pickDaysPerCandle(64, 242)).toBe(1)
+    expect(pickDaysPerCandle(64, 139)).toBe(2)
+    expect(pickDaysPerCandle(250, 242)).toBe(5)
+    expect(pickDaysPerCandle(64, 0)).toBe(1)
+  })
+
+  test('a day that ended higher is hollow and one that ended lower is solid, however many there are', function keepsForm() {
+    for (const dayCount of [3, 64, 250, 2500, 200_000]) {
+      for (const plotWidth of [139, 242, 900]) {
+        const daysPerCandle = pickDaysPerCandle(dayCount, plotWidth)
+        const candles = joinDays(listDays(dayCount), daysPerCandle).map(
+          toCandle,
+        )
+        const fallingCandles = candles.map(function turnAround(candle) {
+          return { ...candle, open: candle.close, close: candle.open }
+        })
+        const drawing = {
+          shownWindow: { first: 0, count: candles.length },
+          size: { ...size, width: plotWidth },
+          volumeHeight: 0,
+        }
+        const moment = { candles, volumePeak: 0, growth: 1 }
+        const risen = writeCandlePaths({ ...drawing, moment })
+        const fallen = writeCandlePaths({
+          ...drawing,
+          moment: { ...moment, candles: fallingCandles },
+        })
+
+        expect(risen.risingHoles.split('M')).toHaveLength(candles.length + 1)
+        expect(fallen.risingHoles).toBe('')
+        expect(fallen.falling).not.toBe('')
+      }
+    }
+  })
+
+  test('a very long history still has its scale', function scalesLongHistory() {
+    const longHistory = listDays(300_000)
+
+    expect(describePriceScale(longHistory).peak).toBeGreaterThan(58)
+    expect(readVolumePeak(longHistory)).toBe(0)
   })
 })
 

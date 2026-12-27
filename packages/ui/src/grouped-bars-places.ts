@@ -86,16 +86,23 @@ export function readBarsRange({
   let ends = shownAmounts.flat()
 
   if (isStacked) {
-    const slots = Array.from({ length: shownWindow.count }).keys()
-
-    ends = Array.from(slots).flatMap(function readStackEnds(slot) {
-      const { above, below } = sumStack(shownAmounts, slot)
-
-      return [above, below]
-    })
+    ends = listStacks(shownAmounts, shownWindow.count).flatMap(
+      function readStackEnds({ above, below }) {
+        return [above, below]
+      },
+    )
   }
 
-  return { lowest: Math.min(0, ...ends), highest: Math.max(0, ...ends) }
+  let lowest = 0
+  let highest = 0
+
+  // Math.min(...ends) fails with a very long list.
+  for (const end of ends) {
+    lowest = Math.min(lowest, end)
+    highest = Math.max(highest, end)
+  }
+
+  return { lowest, highest }
 }
 
 export function describeBarsScale(
@@ -135,6 +142,36 @@ export function sumStack(amounts: SeriesAmounts, slot: number): Stack {
   }
 
   return { above, below }
+}
+
+export function listStacks(amounts: SeriesAmounts, slotCount: number): Stack[] {
+  const slots = Array.from({ length: slotCount }).keys()
+
+  return Array.from(slots, function sumSlot(slot) {
+    return sumStack(amounts, slot)
+  })
+}
+
+interface StackSum {
+  side: 'above' | 'below'
+  amount: number
+}
+
+// One number at each end that a stack has. The difference between the two
+// would stand on a bar of another height, and nobody could tell why.
+export function listStackSums(amounts: SeriesAmounts, slot: number) {
+  const { above, below } = sumStack(amounts, slot)
+  const sums: StackSum[] = []
+
+  if (above > 0 || below == 0) {
+    sums.push({ side: 'above', amount: above })
+  }
+
+  if (below < 0) {
+    sums.push({ side: 'below', amount: below })
+  }
+
+  return sums
 }
 
 export function mixBarsMoments({

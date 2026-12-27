@@ -12,11 +12,12 @@ import {
   type AddressSearchBoxLabels,
 } from './address-search-box'
 import { AddressSearchFields } from './address-search-fields'
-import type {
-  Address,
-  AddressField,
-  AddressPart,
-  AddressSuggestion,
+import {
+  type Address,
+  type AddressField,
+  type AddressPart,
+  type AddressSuggestion,
+  ENGLISH_UNIT_WORDS,
 } from './address-search-rules'
 import { Button } from './button'
 import { CrossFade } from './cross-fade'
@@ -180,8 +181,6 @@ export const AMERICAN_ADDRESS_FIELDS: readonly AddressField[] = [
   { part: 'region', label: 'State', width: 'half' },
   { part: 'postalCode', label: 'ZIP code', width: 'half' },
 ]
-
-const ENGLISH_UNIT_WORDS = ['apt', 'apartment', 'unit', 'suite', 'ste', 'flat']
 
 const ENGLISH_LABELS: AddressSearchLabels = {
   byHand: 'Enter it by hand',

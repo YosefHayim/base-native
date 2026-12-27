@@ -9,11 +9,13 @@ import {
 } from './project-timeline-scale'
 import {
   countTaskDays,
+  isStillAsLeft,
   listConflicts,
   listRows,
   moveFollowers,
   moveTask,
   type TimelineTask,
+  takeBackDays,
 } from './project-timeline-tasks'
 
 function onMarch(date: number) {
@@ -100,7 +102,7 @@ describe('tasks that wait for each other', function describeWaiting() {
 
   it('waits for the later one of two', function check() {
     const windows = makeTask('windows', [8, 19], ['permit'])
-    const open = makeTask('open', [15, 16], ['floor', 'windows'])
+    const open = makeTask('open', [15, 16], ['windows', 'floor'])
     const late = moveTask(permit, { grip: 'end', dayCount: 1 })
     const tasks = moveFollowers([late, floor, windows, open], 'permit')
 
@@ -114,8 +116,80 @@ describe('tasks that wait for each other', function describeWaiting() {
     expect(moveFollowers([one, two], 'one')).toEqual([one, two])
   })
 
+  it('moves a task behind a circle, but not the circle', function check() {
+    const one = makeTask('one', [6, 7], ['permit', 'two'])
+    const two = makeTask('two', [8, 9], ['one'])
+    const behind = makeTask('behind', [5, 6], ['two'])
+    const tasks = moveFollowers([permit, one, two, behind], 'permit')
+
+    expect(listDays(tasks)).toEqual([
+      ['permit', 1, 5],
+      ['one', 6, 7],
+      ['two', 8, 9],
+      ['behind', 10, 11],
+    ])
+  })
+
+  it('reads twice as much for twice as many tasks, not more', function check() {
+    function countReads(taskCount: number) {
+      let readCount = 0
+
+      const chain = Array.from({ length: taskCount }, function make(_, place) {
+        const task = makeTask(`task ${place}`, [1, 2], [`task ${place - 1}`])
+
+        return {
+          ...task,
+          get id() {
+            readCount += 1
+
+            return task.id
+          },
+          get waitsFor() {
+            readCount += 1
+
+            return task.waitsFor ?? []
+          },
+        }
+      })
+
+      const moved = moveFollowers(chain, 'task 0')
+
+      expect(listConflicts(moved)).toEqual([])
+
+      return readCount
+    }
+
+    expect(countReads(200) / countReads(100)).toBeLessThan(2.2)
+  })
+
   it('ignores a task that is no longer there', function check() {
     expect(listConflicts([makeTask('late', [1, 2], ['gone'])])).toEqual([])
+  })
+})
+
+describe('taking a change back', function describeUndo() {
+  const before = [permit, floor, paint]
+  const movedFloor = moveTask(floor, { grip: 'all', dayCount: 3 })
+  const change = { before, after: [permit, movedFloor, paint] }
+
+  it('gives back the days and keeps what else is new', function check() {
+    const renamedFloor = { ...movedFloor, title: 'Oak floor' }
+    const latePaint = moveTask(paint, { grip: 'all', dayCount: 1 })
+    const tasks = [permit, renamedFloor, latePaint]
+
+    expect(isStillAsLeft(tasks, change)).toBe(true)
+    expect(takeBackDays(tasks, change)).toEqual([
+      permit,
+      { ...floor, title: 'Oak floor' },
+      latePaint,
+    ])
+  })
+
+  it('is over when somebody else moves or deletes the task', function check() {
+    const movedAgain = moveTask(movedFloor, { grip: 'end', dayCount: 2 })
+
+    expect(isStillAsLeft([permit, movedAgain, paint], change)).toBe(false)
+    expect(isStillAsLeft([permit, paint], change)).toBe(false)
   })
 })
 
