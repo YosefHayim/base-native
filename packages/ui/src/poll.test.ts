@@ -21,11 +21,29 @@ function readPercents(options: readonly PollOption[], answer: string[]) {
 }
 
 describe('counting', function describeCounting() {
-  test('the percentages always add up to 100', function addUp() {
-    const percents = readPercents(cities, [])
+  test.each([
+    { votes: [1, 1, 1], percents: [34, 33, 33] },
+    { votes: [1, 2, 4], percents: [14, 29, 57] },
+    { votes: [1, 1, 1, 1, 1, 1, 1], percents: [15, 15, 14, 14, 14, 14, 14] },
+    { votes: [0, 1, 0], percents: [0, 100, 0] },
+    { votes: [1, 999], percents: [0, 100] },
+  ])(
+    '$votes votes are $percents percent, together 100',
+    function addUp({ votes, percents }) {
+      const options = votes.map(function toOption(optionVotes, place) {
+        const name = `answer ${place}`
 
-    expect(percents).toEqual([34, 33, 33])
-  })
+        return { id: name, label: name, votes: optionVotes }
+      })
+      const shownPercents = readPercents(options, [])
+      const total = shownPercents.reduce(function add(sum, percent) {
+        return sum + percent
+      }, 0)
+
+      expect(shownPercents).toEqual(percents)
+      expect(total).toBe(100)
+    },
+  )
 
   test('the own vote is added to the votes of the others', function addsOwn() {
     const counts = countVotes({ options: cities, answer: ['ghent'] })

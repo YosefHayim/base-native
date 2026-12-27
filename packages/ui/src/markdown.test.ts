@@ -204,8 +204,61 @@ describe('words with signs', () => {
   it('opens only addresses that can do no harm', () => {
     expect(isSafeLink('https://example.com')).toBe(true)
     expect(isSafeLink('MAILTO:hi@example.com')).toBe(true)
-    expect(isSafeLink('javascript:alert(1)')).toBe(false)
-    expect(isSafeLink('file:///etc/hosts')).toBe(false)
+  })
+
+  it.each([
+    'javascript:alert(1)',
+    'JavaScript:alert(1)',
+    ' javascript:alert(1)',
+    'java script:alert(1)',
+    '\tjavascript:alert(1)',
+    'data:text/html,<b>hi</b>',
+    'DATA:text/html,hi',
+    ' data:text/html,hi',
+    'file:///etc/hosts',
+    'FILE:///etc/hosts',
+    ' file:///etc/hosts',
+  ])('never opens "%s", also not while it is still written', (address) => {
+    const answer = `[Open](${address})`
+    const beginnings = Array.from(answer).map(function toBeginning(_, place) {
+      return answer.slice(0, place + 1)
+    })
+    const phrases = [
+      ...readPhrases(answer),
+      ...beginnings.flatMap(function readBeginning(beginning) {
+        return readPhrases(beginning, true)
+      }),
+    ]
+    const openedLinks = phrases.filter(function canOpen({ link }) {
+      return link != null && isSafeLink(link)
+    })
+
+    expect(isSafeLink(address)).toBe(false)
+    expect(openedLinks).toEqual([])
+  })
+
+  it('makes a link of a picture', () => {
+    expect(readPhrases('![A boat](https://example.com/boat.png)')).toEqual([
+      {
+        words: 'A boat',
+        link: 'https://example.com/boat.png',
+        isBold: false,
+        isItalic: false,
+        isStruck: false,
+        isCode: false,
+      },
+    ])
+  })
+
+  it('shows HTML as it is written, except a line break', () => {
+    const html = '<b>Hi</b><script>alert(1)</script><img src="x">'
+
+    expect(readPhrases(html)).toMatchObject([
+      { words: html, isBold: false, link: null },
+    ])
+    expect(readWords('one<br>two<br/>three<br />four')).toBe(
+      'one\ntwo\nthree\nfour',
+    )
   })
 })
 

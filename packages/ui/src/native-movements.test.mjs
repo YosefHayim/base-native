@@ -8,12 +8,14 @@ const pagesFolder = fileURLToPath(
   new URL('../../../apps/preview/src/pages/', import.meta.url),
 )
 
-function listDrawnFiles(folder) {
-  const fileNames = readdirSync(folder).filter(function isDrawn(fileName) {
-    return fileName.endsWith('.tsx')
+function listSourceFiles(folder) {
+  const fileNames = readdirSync(folder).filter(function isSource(fileName) {
+    const isTypeScript = fileName.endsWith('.ts') || fileName.endsWith('.tsx')
+
+    return isTypeScript && fileName.includes('.test.') == false
   })
 
-  return fileNames.map(function toDrawnFile(fileName) {
+  return fileNames.map(function toSourceFile(fileName) {
     return { fileName, source: readFileSync(`${folder}${fileName}`, 'utf8') }
   })
 }
@@ -30,20 +32,21 @@ function movesByShares(source) {
 
 function movesOutsideJavaScript(source) {
   return (
-    source.includes('useNativeDriver: canUseNativeDriver()') ||
+    source.includes('canUseNativeDriver()') ||
     source.includes('useNativeDriver: Platform.OS') ||
     source.includes('useNativeDriver: true')
   )
 }
 
 // React Native turns every end of a movement into a number there. A share such
-// as '50%' is none, so the whole app closes.
+// as '50%' is none, so the whole app closes. This looks at one file at a time:
+// a share in one file that another file moves is not seen.
 test('nothing moves by a share of its size outside JavaScript, which closes the app on a phone', function movesInPoints() {
-  const drawnFiles = [
-    ...listDrawnFiles(kitFolder),
-    ...listDrawnFiles(pagesFolder),
+  const sourceFiles = [
+    ...listSourceFiles(kitFolder),
+    ...listSourceFiles(pagesFolder),
   ]
-  const filesThatCloseTheApp = drawnFiles
+  const filesThatCloseTheApp = sourceFiles
     .filter(function closesTheApp({ source }) {
       return movesOutsideJavaScript(source) && movesByShares(source)
     })
