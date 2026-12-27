@@ -290,7 +290,8 @@
     "base-native": "src/add-component.mjs"
   },
   "files": [
-    "src"
+    "src",
+    "LICENSE-libphonenumber.txt"
   ],
   "scripts": {
     "test": "vitest run",

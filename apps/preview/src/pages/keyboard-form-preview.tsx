@@ -14,6 +14,9 @@ export function KeyboardFormPreview() {
         <SampleCase api={copy.typingApi} name={copy.typingName} span="half">
           <ShortForm bar="while-typing" />
         </SampleCase>
+        <SampleCase api={copy.lockedApi} name={copy.lockedName} span="half">
+          <ShortForm bar="while-typing" isCityLocked={true} />
+        </SampleCase>
         <SampleCase api={copy.noneApi} name={copy.noneName} span="half">
           <ShortForm bar="none" />
         </SampleCase>
@@ -22,7 +25,12 @@ export function KeyboardFormPreview() {
   )
 }
 
-function ShortForm({ bar }: { bar: KeyboardFormBar }) {
+interface ShortFormProps {
+  bar: KeyboardFormBar
+  isCityLocked?: boolean
+}
+
+function ShortForm({ bar, isCityLocked = false }: ShortFormProps) {
   const [street, setStreet] = useState(copy.streetValue)
   const [city, setCity] = useState(copy.cityValue)
   const [doorCode, setDoorCode] = useState('')
@@ -37,6 +45,7 @@ function ShortForm({ bar }: { bar: KeyboardFormBar }) {
           onChangeText={setStreet}
         />
         <TextField
+          disabled={isCityLocked}
           label={copy.cityLabel}
           placeholder={copy.cityPlaceholder}
           value={city}

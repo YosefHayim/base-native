@@ -30,8 +30,12 @@ const SHORT_SWEDISH_AREAS = [
   '11 13 16 18 19 21 23 26 31 33 35 36 40 42 44 46 54 60 63 7 90',
 ]
 
-// How 45 countries group their own numbers, mobiles first. Source: Google's
-// libphonenumber, resources/PhoneNumberMetadata.xml, read in December 2026.
+// How 45 countries group their own numbers, mobiles first.
+//
+// Copyright (C) 2009 The Libphonenumber Authors. Licensed under the Apache
+// License 2.0, see LICENSE-libphonenumber.txt. Taken from Google's
+// resources/PhoneNumberMetadata.xml in December 2026 and changed: only these
+// countries, and written as shapes and first digits.
 export const PHONE_SHAPES: Readonly<Record<string, readonly PhoneShape[]>> = {
   AE: [{ shape: '## ### ####', areas: ['5'] }, { shape: '# ### ####' }],
   AR: [

@@ -126,4 +126,6 @@ The version is only in `packages/ui/package.json`. A `v*` tag on the default bra
 
 The names of the parts follow [shadcn/ui](https://ui.shadcn.com). Many of the everyday components, and their look, were inspired by [Untitled UI](https://www.untitledui.com/), and credit for those designs goes to their team. base-native is independent and not affiliated with either.
 
+How `phone-field` groups the digits of a number comes from Google's [libphonenumber](https://github.com/google/libphonenumber), under the [Apache License 2.0](https://github.com/YosefHayim/base-native/blob/main/packages/ui/LICENSE-libphonenumber.txt).
+
 [MIT](https://github.com/YosefHayim/base-native/blob/main/LICENSE), made by [Yosef Hayim](https://yosefhayim.dev).

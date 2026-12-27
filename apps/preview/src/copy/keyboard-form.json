@@ -31,6 +31,8 @@
   "typingApi": "bar=\"while-typing\"",
   "noneName": "Without it",
   "noneApi": "bar=\"none\"",
+  "lockedName": "Next skips a locked field",
+  "lockedApi": "<TextField disabled />",
   "installCommand": "npx base-native add keyboard-form",
   "manualImport": "import { KeyboardForm } from 'base-native/keyboard-form'",
   "codeSample": "import { KeyboardForm } from 'base-native/keyboard-form'\nimport { TextField } from 'base-native/text-field'\nimport { useState } from 'react'\n\nexport function AddressScreen() {\n  const [street, setStreet] = useState('')\n  const [city, setCity] = useState('')\n\n  return (\n    <KeyboardForm>\n      <TextField\n        label=\"Street\"\n        placeholder=\"Street and number\"\n        value={street}\n        onChangeText={setStreet}\n      />\n      <TextField\n        label=\"City\"\n        placeholder=\"City\"\n        value={city}\n        onChangeText={setCity}\n      />\n    </KeyboardForm>\n  )\n}",
