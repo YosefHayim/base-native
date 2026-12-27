@@ -14,6 +14,8 @@ import {
 
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import { useModalRoom } from './modal-room'
+import { readStatusBarHeight } from './status-bar-height'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -245,10 +247,17 @@ function HeaderNavigationMenu({
   place,
 }: HeaderNavigationMenuProps) {
   const looks = useLooks(describeLooks)
+  const room = useModalRoom()
   const isClosed = place == null
 
   if (isClosed) {
     return null
+  }
+
+  const menuPlace = { ...place }
+
+  if (room.coversBars) {
+    menuPlace.top = place.top + readStatusBarHeight()
   }
 
   function showMenuLink(link: HeaderNavigationLink) {
@@ -286,7 +295,14 @@ function HeaderNavigationMenu({
   }
 
   return (
-    <Modal animationType="fade" onRequestClose={onDismiss} transparent visible>
+    <Modal
+      animationType="fade"
+      navigationBarTranslucent={room.coversBars}
+      onRequestClose={onDismiss}
+      statusBarTranslucent={room.coversBars}
+      transparent
+      visible
+    >
       <View style={looks.menuFill}>
         <View style={looks.scrim}>
           <Pressable
@@ -300,7 +316,7 @@ function HeaderNavigationMenu({
         <View
           accessibilityRole="menu"
           accessibilityViewIsModal
-          style={[looks.menuCard, place]}
+          style={[looks.menuCard, menuPlace]}
         >
           {links.map(showMenuLink)}
           {actions.map(showMenuAction)}

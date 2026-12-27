@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Animated, StyleSheet, Text, View } from 'react-native'
+import {
+  Animated,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
 
 import { canUseNativeDriver } from './native-driver'
@@ -31,6 +38,7 @@ export interface PreviewMessage {
 interface LocationPictureProps {
   precision: LocationPrecision
   caption: string
+  style?: StyleProp<ViewStyle>
 }
 
 const STREETS =
@@ -42,7 +50,11 @@ const SMALL_STREETS =
 const RIVER = 'M-10 150 C60 120 90 168 150 160 S260 92 330 78'
 const PARK = 'M222 100 L292 94 L300 132 L232 142 Z'
 
-export function LocationPicture({ precision, caption }: LocationPictureProps) {
+export function LocationPicture({
+  precision,
+  caption,
+  style,
+}: LocationPictureProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const isReducedMotion = useReducedMotion()
@@ -98,7 +110,7 @@ export function LocationPicture({ precision, caption }: LocationPictureProps) {
   }
 
   return (
-    <View>
+    <View style={style}>
       <View accessibilityLabel={caption} role="img" style={looks.picture}>
         <Svg
           height="100%"
@@ -139,6 +151,7 @@ export function LocationPicture({ precision, caption }: LocationPictureProps) {
 interface CameraPictureProps {
   frameLabel: string
   outsideLabel: string
+  style?: StyleProp<ViewStyle>
 }
 
 // A receipt is white paper with dark print, in light and in dark.
@@ -153,12 +166,13 @@ const FRAME_CORNERS =
 export function CameraPicture({
   frameLabel,
   outsideLabel,
+  style,
 }: CameraPictureProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
 
   return (
-    <View>
+    <View style={style}>
       <View
         accessibilityLabel={`${frameLabel}. ${outsideLabel}`}
         role="img"
@@ -254,11 +268,13 @@ export function CameraPicture({
 interface ContactsPictureProps {
   contacts: PreviewContact[]
   hiddenLabel: string
+  style?: StyleProp<ViewStyle>
 }
 
 export function ContactsPicture({
   contacts,
   hiddenLabel,
+  style,
 }: ContactsPictureProps) {
   const looks = useLooks(describeLooks)
   const hiddenContacts = contacts.filter(function isHidden(contact) {
@@ -266,7 +282,7 @@ export function ContactsPicture({
   })
 
   return (
-    <View style={looks.list}>
+    <View style={[looks.list, style]}>
       {contacts.map(function drawContact(contact, position) {
         if (contact.use == null) {
           // The name is never drawn, so nobody and no screen reader reads it.
@@ -304,16 +320,18 @@ export function ContactsPicture({
 interface NotificationsPictureProps {
   messages: PreviewMessage[]
   countLabel: string
+  style?: StyleProp<ViewStyle>
 }
 
 export function NotificationsPicture({
   messages,
   countLabel,
+  style,
 }: NotificationsPictureProps) {
   const looks = useLooks(describeLooks)
 
   return (
-    <View style={looks.list}>
+    <View style={[looks.list, style]}>
       <View style={looks.countLine}>
         <Text style={looks.count}>{messages.length}</Text>
         <Text style={looks.quietCaption}>{countLabel}</Text>

@@ -14,7 +14,10 @@ export type SampleSpan = 'third' | 'quarter' | 'half' | 'full' | 'gallery'
 
 interface SampleCaseProps {
   name: string
-  api: string
+  // The setting behind it, as it stands in the code.
+  api?: string
+  // Plain words, where no single setting makes the difference.
+  line?: string
   span: SampleSpan
   // Shows a button that copies this instead of the short line on the tile.
   codeToCopy?: string
@@ -53,6 +56,7 @@ export function SampleGroup({ title, note, children }: SampleGroupProps) {
 export function SampleCase({
   name,
   api,
+  line,
   span,
   codeToCopy,
   children,
@@ -67,7 +71,8 @@ export function SampleCase({
         <View style={looks.caption}>
           <View style={looks.words}>
             <Text style={looks.name}>{name}</Text>
-            <Text style={looks.api}>{api}</Text>
+            {api != null && <Text style={looks.api}>{api}</Text>}
+            {line != null && <Text style={looks.line}>{line}</Text>}
           </View>
 
           {codeToCopy != null && (
@@ -162,6 +167,11 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: 13,
     fontWeight: '500',
+    lineHeight: 18,
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 13,
     lineHeight: 18,
   },
   api: {

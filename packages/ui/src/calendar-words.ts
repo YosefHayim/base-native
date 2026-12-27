@@ -76,27 +76,34 @@ export function readPageWords(
   }
 }
 
-export function writePageTitle({ view, month }: CalendarPage): string {
+// Without a locale these follow the phone.
+export function writePageTitle(
+  { view, month }: CalendarPage,
+  locale: string | undefined,
+): string {
   switch (view) {
     case 'days':
-      return writeMonthAndYear(month)
+      return writeMonthAndYear(month, locale)
 
     case 'months':
-      return writeYear(month)
+      return writeYear(month, locale)
 
     case 'years': {
       const firstYear = readFirstYearOnPage(month.getFullYear())
       const lastYear = firstYear + YEARS_ON_PAGE - 1
-      const firstTitle = writeYear(new Date(firstYear, 0, 1))
-      const lastTitle = writeYear(new Date(lastYear, 0, 1))
+      const firstTitle = writeYear(new Date(firstYear, 0, 1), locale)
+      const lastTitle = writeYear(new Date(lastYear, 0, 1), locale)
 
       return `${firstTitle} – ${lastTitle}`
     }
   }
 }
 
-export function writeMonthAndYear(month: Date): string {
-  const formatter = new Intl.DateTimeFormat(undefined, {
+export function writeMonthAndYear(
+  month: Date,
+  locale: string | undefined,
+): string {
+  const formatter = new Intl.DateTimeFormat(locale, {
     month: 'long',
     year: 'numeric',
   })
@@ -104,14 +111,17 @@ export function writeMonthAndYear(month: Date): string {
   return formatter.format(month)
 }
 
-export function writeShortMonth(month: Date): string {
-  const formatter = new Intl.DateTimeFormat(undefined, { month: 'short' })
+export function writeShortMonth(
+  month: Date,
+  locale: string | undefined,
+): string {
+  const formatter = new Intl.DateTimeFormat(locale, { month: 'short' })
 
   return formatter.format(month)
 }
 
-export function writeYear(month: Date): string {
-  const formatter = new Intl.DateTimeFormat(undefined, { year: 'numeric' })
+export function writeYear(month: Date, locale: string | undefined): string {
+  const formatter = new Intl.DateTimeFormat(locale, { year: 'numeric' })
 
   return formatter.format(month)
 }

@@ -44,6 +44,12 @@ const RISE_MILLISECONDS = 70
 const FALL_MILLISECONDS = 380
 
 export function limitLevel(level: number): number {
+  // A microphone that is just starting can send a level that is no number. One
+  // of those would stay in the movement for good.
+  if (Number.isNaN(level)) {
+    return 0
+  }
+
   const levelFromZero = Math.max(level, 0)
 
   return Math.min(levelFromZero, 1)

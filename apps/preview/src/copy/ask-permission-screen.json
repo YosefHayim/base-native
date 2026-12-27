@@ -1,0 +1,154 @@
+{
+  "title": "Ask permission screen",
+  "description": "Shows what people get before the phone asks them for a permission. For anything but notifications there is only the Continue button, because Apple rejects apps that offer a way around the phone's question.",
+  "hint": "Press Continue. The example phone was told no, so you see the way back through Settings.",
+  "states": {
+    "notifications": "Notifications",
+    "notificationsLine": "Everything people would get in a normal week",
+    "location": "Location",
+    "locationLine": "Apple allows only one button here",
+    "failed": "The phone didn't ask",
+    "failedLine": "onAllow threw an error",
+    "blocked": "Said no before",
+    "blockedLine": "The phone won't ask again, so this shows the way"
+  },
+  "installCommand": "npx base-native add ask-permission-screen",
+  "manualImport": "import { AskPermissionScreen } from 'base-native/ask-permission-screen'",
+  "codeSample": "import { AskPermissionScreen } from 'base-native/ask-permission-screen'\nimport * as Location from 'expo-location'\nimport { Linking } from 'react-native'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function ClayNearYouPage() {\n  const insets = useSafeAreaInsets()\n  const [answer, askThePhone] = Location.useForegroundPermissions()\n\n  async function askForTheLocation() {\n    await askThePhone()\n    router.replace('/map')\n  }\n\n  return (\n    <AskPermissionScreen\n      insets={insets}\n      blocked={answer?.canAskAgain == false}\n      line=\"We look for shops around you while the map is open.\"\n      permission=\"location\"\n      settingsSteps={['Location', 'While using the app']}\n      title=\"Find clay near you\"\n      onAllow={askForTheLocation}\n      onGoWithout={router.back}\n      onOpenSettings={Linking.openSettings}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "permission",
+      "kind": "notifications | calendar | camera | contacts | location | microphone | photos | tracking",
+      "notes": "What the phone asks next. Only notifications can be left with onLater or onBack, as Apple rejects a way around the others. Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "What people get, in your own words. Required."
+    },
+    {
+      "name": "line",
+      "kind": "string",
+      "notes": "When you use it, and when you don't. Required."
+    },
+    {
+      "name": "example",
+      "kind": "ReactNode",
+      "notes": "The real thing they get, such as NotificationWeek or a map. Never a picture of the phone's question."
+    },
+    {
+      "name": "onAllow",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Ask the phone here, and show your next screen after it. Required."
+    },
+    {
+      "name": "onLater",
+      "kind": "() => void",
+      "notes": "Shows Not now. Only for notifications."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button. Only for notifications."
+    },
+    {
+      "name": "backSign",
+      "kind": "back | close",
+      "notes": "A cross for a screen that came up over another one. Only for notifications. Default back."
+    },
+    {
+      "name": "blocked",
+      "kind": "boolean",
+      "notes": "They said no before, so the phone won't ask again. Shows the way through Settings. Default false."
+    },
+    {
+      "name": "settingsSteps",
+      "kind": "readonly string[]",
+      "notes": "What to press in Settings, one step each."
+    },
+    {
+      "name": "onOpenSettings",
+      "kind": "() => void",
+      "notes": "The main button while it is blocked."
+    },
+    {
+      "name": "onGoWithout",
+      "kind": "() => void",
+      "notes": "The way on while it is blocked, so nobody is stuck."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<AskPermissionWords>",
+      "notes": "Every other text on the screen. English by default."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Stands above the title."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    }
+  ],
+  "words": {
+    "back": "The spoken name of the back button. Default Back.",
+    "goOn": "The main button. Apple wants Continue or Next, never Allow. Default Continue.",
+    "next": "Stands over the main button. Default Your phone asks next. You can change it later.",
+    "later": "Default Not now.",
+    "blocked": "Stands over the steps. Default It's off for this app. To turn it on in Settings:",
+    "openSettings": "Default Open Settings.",
+    "goWithout": "Default Go on without it.",
+    "failed": "When onAllow throws. Default Your phone didn't ask. Try again."
+  },
+  "noAnswer": "Your phone is busy. Try again in a moment.",
+  "notifications": {
+    "title": "Know when it's cool",
+    "line": "We only write when your kiln needs you.",
+    "caption": "All you would get in a normal week",
+    "week": [
+      {
+        "title": "Your kiln is cool",
+        "message": "38°. You can open it now.",
+        "at": "Tue 16:40"
+      },
+      {
+        "title": "Noa sent you a firing",
+        "message": "Blue glaze, 1240°, 9 hours",
+        "at": "Thu 10:05"
+      },
+      {
+        "title": "Glaze firing is done",
+        "message": "1240° reached, now cooling.",
+        "at": "Sat 18:20"
+      }
+    ],
+    "settingsSteps": ["Notifications", "Allow notifications"]
+  },
+  "location": {
+    "title": "Find clay near you",
+    "line": "We look for shops around you while the map is open, and never after that.",
+    "caption": "The part of town the app looks at",
+    "settingsSteps": ["Location", "While using the app"]
+  },
+  "german": {
+    "title": "Erfahren Sie sofort, wenn Ihr Brennofen abgekühlt ist",
+    "line": "Wir schreiben Ihnen nur, wenn es wirklich etwas zu tun gibt.",
+    "caption": "Alles, was Sie in einer normalen Woche bekommen",
+    "words": {
+      "back": "Zurück",
+      "goOn": "Weiter",
+      "next": "Ihr Telefon fragt Sie gleich. Sie können es jederzeit ändern.",
+      "later": "Vielleicht später",
+      "blocked": "Für diese App ausgeschaltet. So schalten Sie es in den Einstellungen ein:",
+      "openSettings": "Einstellungen öffnen",
+      "goWithout": "Ohne fortfahren"
+    }
+  }
+}

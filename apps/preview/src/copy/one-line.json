@@ -1,0 +1,130 @@
+{
+  "title": "One line",
+  "description": "One endless pen line. It rests as a circle, weaves a braid from the voice, ties knots to think and writes to speak.",
+  "showcaseTitle": "A card for Miriam",
+  "showcaseTime": "09:20",
+  "showcaseHint": "Say what the card should say.",
+  "showcaseStart": "Start talking",
+  "showcaseAgain": "Write another card",
+  "showcaseListening": "Listening",
+  "showcaseThinking": "Finding the words",
+  "showcaseSpeaking": "Writing the card",
+  "showcaseStop": "Stop",
+  "showcaseQuestion": [
+    { "word": "Thank", "levels": [0.3, 0.74, 0.86, 0.48] },
+    { "word": "Miriam", "levels": [0.6, 0.92, 0.7, 0.5] },
+    { "word": "for", "levels": [0.4, 0.28] },
+    { "word": "the", "levels": [0.3, 0.24] },
+    { "word": "soup,", "levels": [0.76, 0.98, 0.6, 0.2, 0.06, 0.04] },
+    { "word": "and", "levels": [0.34, 0.52, 0.28] },
+    { "word": "ask", "levels": [0.68, 0.84, 0.42] },
+    { "word": "her", "levels": [0.44, 0.3] },
+    { "word": "to", "levels": [0.36, 0.26] },
+    { "word": "come", "levels": [0.62, 0.8, 0.5] },
+    { "word": "on", "levels": [0.4, 0.32] },
+    { "word": "Friday.", "levels": [0.72, 0.94, 0.58, 0.26, 0.08, 0.03] }
+  ],
+  "showcaseAnswer": [
+    { "word": "Dear", "levels": [0.5, 0.78, 0.44] },
+    { "word": "Miriam,", "levels": [0.66, 0.9, 0.6, 0.3, 0.06] },
+    { "word": "your", "levels": [0.42, 0.56, 0.34] },
+    { "word": "soup", "levels": [0.7, 0.92, 0.5] },
+    { "word": "warmed", "levels": [0.58, 0.82, 0.56, 0.36] },
+    { "word": "the", "levels": [0.3, 0.26] },
+    { "word": "whole", "levels": [0.64, 0.86, 0.48] },
+    { "word": "house.", "levels": [0.72, 0.6, 0.3, 0.06, 0.03, 0.03] },
+    { "word": "Will", "levels": [0.5, 0.7, 0.4] },
+    { "word": "you", "levels": [0.44, 0.36] },
+    { "word": "eat", "levels": [0.66, 0.78, 0.4] },
+    { "word": "with", "levels": [0.4, 0.48, 0.3] },
+    { "word": "us", "levels": [0.56, 0.38] },
+    { "word": "on", "levels": [0.4, 0.3] },
+    { "word": "Friday?", "levels": [0.74, 0.96, 0.7, 0.34, 0.1, 0.04] }
+  ],
+  "statesTitle": "Four states",
+  "statesNote": "Always the same line, never cut. Press one to put it to rest, and again to make it listen.",
+  "idleName": "Idle",
+  "idleApi": "state=\"idle\"",
+  "listeningName": "Listening",
+  "listeningApi": "state=\"listening\"",
+  "thinkingName": "Thinking",
+  "thinkingApi": "state=\"thinking\"",
+  "speakingName": "Speaking",
+  "speakingApi": "state=\"speaking\"",
+  "voiceTitle": "The voice",
+  "voiceNote": "level goes from 0 to 1. The voice enters at the bottom and climbs up both sides, and in writing it sets the height of each letter.",
+  "loudnessName": "Move the voice yourself",
+  "loudnessApi": "level={loudness}",
+  "sizesName": "Three sizes",
+  "sizesApi": "size=\"sm\" | \"md\" | \"lg\"",
+  "installCommand": "npx base-native add one-line",
+  "manualImport": "import { OneLine, type VoiceOrbState } from 'base-native/one-line'",
+  "codeSample": "import { OneLine, type VoiceOrbState } from 'base-native/one-line'\nimport { useState } from 'react'\n\ninterface AssistantProps {\n  microphoneLevel: number\n}\n\nexport function Assistant({ microphoneLevel }: AssistantProps) {\n  const [state, setState] = useState<VoiceOrbState>('idle')\n\n  return (\n    <OneLine\n      level={microphoneLevel}\n      onStateChange={setState}\n      size=\"lg\"\n      state={state}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "state",
+      "kind": "idle | listening | thinking | speaking",
+      "notes": "What the line is doing, when your app decides."
+    },
+    {
+      "name": "defaultState",
+      "kind": "idle | listening | thinking | speaking",
+      "notes": "What it does at the start, when the line decides. Default idle."
+    },
+    {
+      "name": "onStateChange",
+      "kind": "(nextState: VoiceOrbState) => void",
+      "notes": "Runs on a press: listening when it was idle, otherwise idle."
+    },
+    {
+      "name": "level",
+      "kind": "number",
+      "notes": "How loud the voice is, from 0 to 1. It moves the line while it listens or speaks. Default 0."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the drawing is: 64, 136 or 224. Default md."
+    },
+    {
+      "name": "showLabel",
+      "kind": "boolean",
+      "notes": "Whether the state is written under the line. On by default. A screen reader hears it either way."
+    },
+    {
+      "name": "idleLabel",
+      "kind": "string",
+      "notes": "The words while it rests, and the name of the button then. Default Tap to talk."
+    },
+    {
+      "name": "listeningLabel",
+      "kind": "string",
+      "notes": "The words while it listens. Default Listening."
+    },
+    {
+      "name": "thinkingLabel",
+      "kind": "string",
+      "notes": "The words while it thinks. Default Thinking."
+    },
+    {
+      "name": "speakingLabel",
+      "kind": "string",
+      "notes": "The words while it speaks. Default Speaking."
+    },
+    {
+      "name": "stopLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the press while the line is busy. Default Stop."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether it can't be pressed. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}
