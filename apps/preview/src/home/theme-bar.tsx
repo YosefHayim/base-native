@@ -10,8 +10,6 @@ import { usePageTheme } from '@/docs/use-page-theme'
 import { WindowBox } from '@/docs/window-box'
 import type { WindowLook } from '@/docs/window-look'
 
-import { narrowWindow } from './window-widths'
-
 interface ThemeChoices {
   brand: string
   corners: Corners
@@ -63,7 +61,11 @@ export function ThemeBar({ choices, onChoicesChange }: ThemeBarProps) {
       style={looks.bar}
       windowLooks={barLooks}
     >
-      <View style={[looks.choices, looks.brands]}>
+      <WindowBox
+        id="front-theme-brands"
+        style={[looks.choices, looks.brands]}
+        windowLooks={brandLooks}
+      >
         {brands.map(function showBrand(brand) {
           return (
             <BrandChoice
@@ -77,7 +79,7 @@ export function ThemeBar({ choices, onChoicesChange }: ThemeBarProps) {
             />
           )
         })}
-      </View>
+      </WindowBox>
 
       <View style={looks.choices}>
         {cornerChoices.map(function showCorners({ corners, label }) {
@@ -104,11 +106,7 @@ export function ThemeBar({ choices, onChoicesChange }: ThemeBarProps) {
         })}
       </View>
 
-      <WindowBox
-        id="front-theme-modes"
-        style={looks.choices}
-        windowLooks={modeLooks}
-      >
+      <View style={looks.choices}>
         {modeChoices.map(function showMode({ mode, label }) {
           const isChosen = mode == pageTheme
 
@@ -127,7 +125,7 @@ export function ThemeBar({ choices, onChoicesChange }: ThemeBarProps) {
             </Choice>
           )
         })}
-      </WindowBox>
+      </View>
     </WindowBox>
   )
 }
@@ -193,7 +191,6 @@ const looks = StyleSheet.create({
   choices: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 2,
   },
   brands: {
     height: 30,
@@ -202,10 +199,10 @@ const looks = StyleSheet.create({
     borderEndWidth: 1,
     borderEndColor: docsColors.hairline,
   },
-  // All ten choices must fit beside each other on a small phone, so only the
-  // height is what a finger likes.
   pressArea: {
+    minWidth: 44,
     height: 44,
+    alignItems: 'center',
     justifyContent: 'center',
   },
   brand: {
@@ -255,12 +252,29 @@ const looks = StyleSheet.create({
   },
 })
 
+// Side by side the choices are 500 wide. A phone gets the colors in one row and
+// the rest in a second one, so each stays wide enough for a finger.
+const twoRowsWindow = 540
+
 const barLooks: WindowLook[] = [
-  { below: narrowWindow, look: { gap: 2, paddingInline: 5, paddingBlock: 0 } },
+  {
+    below: twoRowsWindow,
+    look: {
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+      columnGap: 2,
+      rowGap: 0,
+      maxWidth: 264,
+    },
+  },
 ]
 
-// The smallest phones have no room. There the button at the top does the same.
-const modeLooks: WindowLook[] = [{ below: 388, look: { display: 'none' } }]
+const brandLooks: WindowLook[] = [
+  {
+    below: twoRowsWindow,
+    look: { borderColor: theme.transparent, paddingInline: 0, height: 44 },
+  },
+]
 
 const cornerLooks = {
   square: { borderTopStartRadius: 0 },

@@ -1,8 +1,8 @@
+import { Spinner } from 'base-native/spinner'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import en from '../en.json'
-import { PageSpinner } from './page-spinner'
 
 const quietMilliseconds = 200
 
@@ -40,7 +40,7 @@ export function PageWait({ isPageLoading }: PageWaitProps) {
       {isPageLoading && isWaitLong && (
         <>
           <View aria-hidden={true}>
-            <PageSpinner />
+            <Spinner entrance="none" size="lg" />
           </View>
 
           <Text style={looks.spokenWords}>{en.pageLoading}</Text>

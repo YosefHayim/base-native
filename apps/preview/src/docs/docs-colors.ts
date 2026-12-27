@@ -131,9 +131,7 @@ export function createDocsStyleSheet(): string {
     '#front-theme-bar{position:sticky;bottom:24px}',
     'a{transition:color .2s,background-color .2s,border-color .2s,opacity .2s}',
     '@keyframes docsPageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
-    '@keyframes docsSpinnerTurn{to{transform:rotate(1turn)}}',
-    '#docs-page-spinner{animation:docsSpinnerTurn .9s linear infinite}',
-    '@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}#docs-page-spinner{animation-duration:3s!important}}',
+    '@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}',
   ].join('')
 }
 

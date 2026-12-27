@@ -1,11 +1,8 @@
-import { type ReactNode, useEffect, useState } from 'react'
-import {
-  Animated,
-  type StyleProp,
-  StyleSheet,
-  type ViewStyle,
-} from 'react-native'
+import type { ReactNode } from 'react'
+import { type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
 
+import { EndlessMove } from './endless-move'
+import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
@@ -25,56 +22,24 @@ export function Skeleton({
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
 
-  function createOpacity() {
-    return new Animated.Value(PULSE_FULL_OPACITY)
-  }
-
-  const [opacity] = useState(createOpacity)
-
-  useEffect(
-    function pulseOpacity() {
-      if (isMotionReduced) {
-        opacity.setValue(PULSE_FULL_OPACITY)
-        return
-      }
-
-      const pulseDimOpacity = 0.5
-
-      const dimStep = Animated.timing(opacity, {
-        toValue: pulseDimOpacity,
-        duration: PULSE_HALF_MILLISECONDS,
-        useNativeDriver: true,
-      })
-
-      const brightenStep = Animated.timing(opacity, {
-        toValue: PULSE_FULL_OPACITY,
-        duration: PULSE_HALF_MILLISECONDS,
-        useNativeDriver: true,
-      })
-
-      const pulseSteps = Animated.sequence([dimStep, brightenStep])
-      const pulse = Animated.loop(pulseSteps)
-
-      pulse.start()
-
-      function stopPulse() {
-        pulse.stop()
-      }
-
-      return stopPulse
-    },
-    [isMotionReduced, opacity],
-  )
-
-  const pulseLook = { opacity }
-
   return (
     <Entrance preset={entrance}>
-      <Animated.View style={[looks.plate, style, pulseLook]}>
+      <EndlessMove
+        stops={pickPulse(isMotionReduced)}
+        style={[looks.plate, style]}
+      >
         {children}
-      </Animated.View>
+      </EndlessMove>
     </Entrance>
   )
+}
+
+function pickPulse(isMotionReduced: boolean) {
+  if (isMotionReduced) {
+    return still
+  }
+
+  return pulse
 }
 
 function describeLooks(theme: Theme) {
@@ -89,6 +54,13 @@ function describeLooks(theme: Theme) {
 }
 
 const PULSE_HALF_MILLISECONDS = 1000
-const PULSE_FULL_OPACITY = 1
+
+const still: MoveStop[] = [{ opacity: 1 }]
+
+const pulse: MoveStop[] = [
+  { opacity: 1 },
+  { opacity: 0.5, milliseconds: PULSE_HALF_MILLISECONDS, curve: 'easeInOut' },
+  { opacity: 1, milliseconds: PULSE_HALF_MILLISECONDS, curve: 'easeInOut' },
+]
 
 prepareLooks(describeLooks)
