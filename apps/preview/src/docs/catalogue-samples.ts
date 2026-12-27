@@ -40,6 +40,7 @@ import { CollapsibleSample } from './samples/collapsible-sample'
 import { ColorPickerSample } from './samples/color-picker-sample'
 import { ComboboxSample } from './samples/combobox-sample'
 import { CommandSample } from './samples/command-sample'
+import { CompassFieldSample } from './samples/compass-field-sample'
 import { ConfettiSample } from './samples/confetti-sample'
 import { ConfidenceTextSample } from './samples/confidence-text-sample'
 import { ConfirmSliderSample } from './samples/confirm-slider-sample'
@@ -58,6 +59,7 @@ import { DirectionSample } from './samples/direction-sample'
 import { DotSample } from './samples/dot-sample'
 import { DrawerSample } from './samples/drawer-sample'
 import { DropdownMenuSample } from './samples/dropdown-menu-sample'
+import { EclipseSample } from './samples/eclipse-sample'
 import { EmojiPickerSample } from './samples/emoji-picker-sample'
 import { EmptySample } from './samples/empty-sample'
 import { EntranceSample } from './samples/entrance-sample'
@@ -72,7 +74,9 @@ import { FilterBarSample } from './samples/filter-bar-sample'
 import { FlagSample } from './samples/flag-sample'
 import { FlipCardSample } from './samples/flip-card-sample'
 import { FloatingButtonSample } from './samples/floating-button-sample'
+import { FlockSample } from './samples/flock-sample'
 import { FloorPlanSample } from './samples/floor-plan-sample'
+import { FoldedPaperSample } from './samples/folded-paper-sample'
 import { FormSample } from './samples/form-sample'
 import { GradientPickerSample } from './samples/gradient-picker-sample'
 import { HabitGardenSample } from './samples/habit-garden-sample'
@@ -94,6 +98,7 @@ import { JourneyLineSample } from './samples/journey-line-sample'
 import { KbdSample } from './samples/kbd-sample'
 import { LabelSample } from './samples/label-sample'
 import { ListFooterSample } from './samples/list-footer-sample'
+import { ListenerSample } from './samples/listener-sample'
 import { LivePillSample } from './samples/live-pill-sample'
 import { MarkerSample } from './samples/marker-sample'
 import { MarketingBannersSample } from './samples/marketing-banners-sample'
@@ -119,6 +124,7 @@ import { MaskedFieldSample } from './samples/masked-field-sample'
 import { MasonrySample } from './samples/masonry-sample'
 import { MemoryShelfSample } from './samples/memory-shelf-sample'
 import { MenubarSample } from './samples/menubar-sample'
+import { MercurySample } from './samples/mercury-sample'
 import { MessageSample } from './samples/message-sample'
 import { MessageScrollerSample } from './samples/message-scroller-sample'
 import { MetricSample } from './samples/metric-sample'
@@ -131,6 +137,7 @@ import { NoticeBarSample } from './samples/notice-bar-sample'
 import { NumberKeypadSample } from './samples/number-keypad-sample'
 import { NumberTickerSample } from './samples/number-ticker-sample'
 import { OfflineOutboxSample } from './samples/offline-outbox-sample'
+import { OneLineSample } from './samples/one-line-sample'
 import { PageHeaderSample } from './samples/page-header-sample'
 import { PaginationSample } from './samples/pagination-sample'
 import { PasswordFieldSample } from './samples/password-field-sample'
@@ -154,6 +161,7 @@ import { RatingSample } from './samples/rating-sample'
 import { ReceiptPrinterSample } from './samples/receipt-printer-sample'
 import { ReorderListSample } from './samples/reorder-list-sample'
 import { ResizableSample } from './samples/resizable-sample'
+import { SandPlateSample } from './samples/sand-plate-sample'
 import { SavingsJarSample } from './samples/savings-jar-sample'
 import { ScratchCardSample } from './samples/scratch-card-sample'
 import { ScrollAreaSample } from './samples/scroll-area-sample'
@@ -323,6 +331,14 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/approval-card': ApprovalCardSample,
   '/components/thinking-trail': ThinkingTrailSample,
   '/components/voice-orb': VoiceOrbSample,
+  '/components/one-line': OneLineSample,
+  '/components/sand-plate': SandPlateSample,
+  '/components/compass-field': CompassFieldSample,
+  '/components/flock': FlockSample,
+  '/components/mercury': MercurySample,
+  '/components/eclipse': EclipseSample,
+  '/components/folded-paper': FoldedPaperSample,
+  '/components/listener': ListenerSample,
   '/components/source-peek': SourcePeekSample,
   '/components/confidence-text': ConfidenceTextSample,
   '/components/floating-button': FloatingButtonSample,
