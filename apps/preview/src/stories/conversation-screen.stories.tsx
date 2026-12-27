@@ -483,7 +483,13 @@ async function sendWhileLookingForQuote({ canvas }: PlayStep) {
   canvas.getByRole('button', { name: 'You write' }).click()
   await waitUntilArrived()
 
-  await expect(scroller.scrollTop).toBeLessThan(40)
+  // On a slow computer the list may still be gliding there.
+  await waitFor(
+    function isAtNewest() {
+      expect(scroller.scrollTop).toBeLessThan(40)
+    },
+    { timeout: 5000 },
+  )
   await expect(canvas.getByText('On my way')).toBeVisible()
 }
 
