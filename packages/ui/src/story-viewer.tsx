@@ -52,8 +52,10 @@ import {
 } from './story-viewer-rules'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { WindowTop } from './window-top'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -210,6 +212,8 @@ export function StoryViewer({
 }
 
 function Shell({ stage, label, onClose, children }: ShellProps) {
+  const goBack = useWindowBackButton(stage == 'screen', onClose)
+
   if (stage == 'frame') {
     return children
   }
@@ -219,12 +223,12 @@ function Shell({ stage, label, onClose, children }: ShellProps) {
       accessibilityLabel={label}
       animationType="none"
       navigationBarTranslucent
-      onRequestClose={onClose}
+      onRequestClose={goBack}
       statusBarTranslucent
       transparent
       visible
     >
-      {children}
+      <WindowTop coversBars>{children}</WindowTop>
     </Modal>
   )
 }

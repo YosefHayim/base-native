@@ -1,10 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
-import { DataTable, type DataTableStatus } from 'base-native/data-table'
+import {
+  DataTable,
+  type DataTableColumn,
+  type DataTableFilter,
+  type DataTableStatus,
+} from 'base-native/data-table'
+import { createLanguage } from 'base-native/language'
 import type { ListFooterStatus } from 'base-native/list-footer'
+import { ThemeProvider } from 'base-native/theme-provider'
 import { useState } from 'react'
 import { View } from 'react-native'
-import { expect, fn, waitFor, within } from 'storybook/test'
+import { expect, fn, screen, waitFor, within } from 'storybook/test'
 
 import { INVOICE_COLUMNS, INVOICES } from '@/pages/data-table-invoices'
 import { DataTablePreview } from '@/pages/data-table-preview'
@@ -523,6 +530,84 @@ async function keepsShortNamesOnOneLine({ canvas }: PlayStep) {
   await expect(readHeight('Vantage Freight')).toBe(16)
 }
 
+interface Shift {
+  id: string
+  person: string
+  starts: string
+}
+
+const SHIFT_COLUMNS: readonly DataTableColumn<Shift>[] = [
+  { id: 'person', heading: 'Person' },
+  { id: 'starts', heading: 'Starts', kind: 'date' },
+]
+
+const SHIFTS: readonly Shift[] = [
+  { id: 'jonas', person: 'Jonas Weber', starts: 'Not planned' },
+  { id: 'leah', person: 'Leah Okonkwo', starts: '-' },
+  { id: 'noa', person: 'Noa Berg', starts: '2027-05-01' },
+  { id: 'ada', person: 'Ada Costa', starts: '2027-05-02T22:15:00Z' },
+]
+
+const german = createLanguage({ locale: 'de-DE' })
+
+interface ShiftTableProps {
+  filters?: readonly DataTableFilter[]
+}
+
+function ShiftTable({ filters = [] }: ShiftTableProps) {
+  return (
+    <ThemeProvider language={german}>
+      <DataTable
+        columns={SHIFT_COLUMNS}
+        defaultFilters={filters}
+        entrance="none"
+        label="Shifts"
+        rows={SHIFTS}
+      />
+    </ThemeProvider>
+  )
+}
+
+function FilteredShiftTable() {
+  return (
+    <ShiftTable
+      filters={[
+        {
+          kind: 'dates',
+          columnId: 'starts',
+          earliest: '2027-05-01',
+          latest: '2027-05-01',
+        },
+      ]}
+    />
+  )
+}
+
+async function writesDatesInTheLanguageOfTheApp({ canvas }: PlayStep) {
+  const grid = within(await canvas.findByRole('grid', { name: 'Shifts' }))
+
+  await expect(grid.getByText('01.05.2027')).toBeVisible()
+  await expect(grid.getByText('02.05.2027')).toBeVisible()
+  await expect(grid.getByText('Not planned')).toBeVisible()
+}
+
+async function opensTheCalendarAtTheFirstRealDay({
+  canvas,
+  userEvent,
+}: PlayStep) {
+  await userEvent.click(await canvas.findByRole('button', { name: 'Filter' }))
+
+  const filterPanel = within(await screen.findByRole('dialog'))
+
+  await userEvent.click(filterPanel.getByText('Starts'))
+  await expect(await screen.findByText('Mai 2027')).toBeInTheDocument()
+}
+
+async function writesCellAndFilterAlike({ canvas }: PlayStep) {
+  await canvas.findByRole('grid', { name: 'Shifts' })
+  await expect(canvas.getAllByText('01.05.2027')).toHaveLength(2)
+}
+
 const LONGER_THAN_TWO_ANSWERS = 1600
 
 async function keepsTheNewestAnswer({ canvas, userEvent }: PlayStep) {
@@ -588,6 +673,25 @@ export const KeepsANewSort: Story = {
 export const NamesOnOneLine: Story = {
   render: PhoneTable,
   play: keepsShortNamesOnOneLine,
+}
+
+export const DatesInTheLanguageOfTheApp: Story = {
+  render: function showShifts() {
+    return <ShiftTable />
+  },
+  play: writesDatesInTheLanguageOfTheApp,
+}
+
+export const CalendarOpensAtTheRows: Story = {
+  render: function showShifts() {
+    return <ShiftTable />
+  },
+  play: opensTheCalendarAtTheFirstRealDay,
+}
+
+export const FilteredDate: Story = {
+  render: FilteredShiftTable,
+  play: writesCellAndFilterAlike,
 }
 
 export const NewestAnswer: Story = {

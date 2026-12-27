@@ -24,6 +24,8 @@ import { CloseMark, SearchMark } from './marks'
 import { useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useWindowBackButton } from './use-back-button'
+import { WindowTop } from './window-top'
 
 interface NotedCommand {
   commandId: string
@@ -197,6 +199,8 @@ export function CommandDialog({
     onOpenChange(false)
   }
 
+  const goBack = useWindowBackButton(open, handleClosePress)
+
   return (
     <Modal
       animationType="fade"
@@ -204,7 +208,7 @@ export function CommandDialog({
       statusBarTranslucent={room.coversBars}
       transparent
       visible={open}
-      onRequestClose={handleClosePress}
+      onRequestClose={goBack}
     >
       <View
         style={[
@@ -232,7 +236,9 @@ export function CommandDialog({
             />
           </View>
 
-          <Command>{children}</Command>
+          <WindowTop coversBars={room.coversBars}>
+            <Command>{children}</Command>
+          </WindowTop>
         </View>
       </View>
     </Modal>

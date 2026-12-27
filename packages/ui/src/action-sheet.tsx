@@ -22,8 +22,10 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
+import { WindowTop } from './window-top'
 
 const ACTION_SHEET_MOTION_MILLISECONDS = 200
 const PANEL_TRAVEL = 280
@@ -274,6 +276,7 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
     openFlags.changeOpen(false)
   }
 
+  const goBack = useWindowBackButton(isMounted, handleRequestClose)
   const room = useModalRoom()
   const panelTravel = fade.interpolate({
     inputRange: [0, 1],
@@ -287,7 +290,7 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
       statusBarTranslucent={room.coversBars}
       transparent
       visible={isMounted}
-      onRequestClose={handleRequestClose}
+      onRequestClose={goBack}
     >
       <Animated.View style={[looks.overlayFrame, { opacity: fade }]}>
         <Pressable onPress={handleMaskPress} style={looks.mask} />
@@ -303,7 +306,7 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
             style,
           ]}
         >
-          {children}
+          <WindowTop coversBars={room.coversBars}>{children}</WindowTop>
         </Animated.View>
       </Animated.View>
     </Modal>

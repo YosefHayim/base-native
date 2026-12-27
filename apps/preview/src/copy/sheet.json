@@ -176,7 +176,7 @@
     {
       "name": "SheetContent showCloseButton",
       "kind": "boolean",
-      "notes": "Default true. A cross in the corner. Pass false for a sheet that has its own button, or that used to be a Drawer."
+      "notes": "Default true. A cross in the corner. Pass false for a sheet that has its own button."
     },
     {
       "name": "SheetContent closeLabel",

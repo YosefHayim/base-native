@@ -27,6 +27,7 @@ import {
   selectSpan,
   sortLines,
   toggleRow,
+  writeDayInWords,
 } from './data-table-rules'
 import { type DataTableLabels, englishLabels } from './data-table-words'
 import type { IconName } from './icon'
@@ -245,11 +246,13 @@ export function useDataTableState<Row extends DataTableRow>(
 
   const allLines = useMemo(
     function prepareLines() {
+      const days = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' })
+
       return rows.map(function toLine(row, place) {
-        return prepareLine({ row, place, columns })
+        return prepareLine({ row, place, columns, days })
       })
     },
-    [columns, rows],
+    [columns, locale, rows],
   )
 
   const matchingLines = useMemo(
@@ -558,12 +561,14 @@ interface PreparedRow<Row extends DataTableRow> {
   row: Row
   place: number
   columns: readonly DataTableColumn<Row>[]
+  days: Intl.DateTimeFormat
 }
 
 function prepareLine<Row extends DataTableRow>({
   row,
   place,
   columns,
+  days,
 }: PreparedRow<Row>): DataTableLine {
   const cells = new Map<string, DataTableCell>()
 
@@ -572,7 +577,7 @@ function prepareLine<Row extends DataTableRow>({
 
     cells.set(column.id, {
       value,
-      label: writeValue(value, column.formatValue),
+      label: writeValue(value, column, days),
     })
   }
 
@@ -595,19 +600,24 @@ function toValue(value: unknown): DataTableValue {
   return null
 }
 
-function writeValue(
+function writeValue<Row extends DataTableRow>(
   value: DataTableValue,
-  formatValue: ((value: string | number) => string) | undefined,
+  { kind, formatValue }: DataTableColumn<Row>,
+  days: Intl.DateTimeFormat,
 ): string {
   if (value == null) {
     return ''
   }
 
-  if (formatValue == null) {
-    return String(value)
+  if (formatValue != null) {
+    return formatValue(value)
   }
 
-  return formatValue(value)
+  if (kind == 'date' && typeof value == 'string') {
+    return writeDayInWords(value, days)
+  }
+
+  return String(value)
 }
 
 function prepareColumn<Row extends DataTableRow>(
