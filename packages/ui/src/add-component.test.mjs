@@ -226,29 +226,48 @@ function replacesAChangedCopyWhenAsked() {
   }
 }
 
+const FILES_WITH_WORK_OF_OTHERS = [
+  {
+    control: 'flag',
+    file: 'flag.tsx',
+    authors: ['@catamphetamine', 'Ben Darlow', 'HatScripts'],
+  },
+  {
+    control: 'brand-icon',
+    file: 'brand-icon-svgs.ts',
+    authors: ['Untitled UI', 'Bootstrap Authors', 'VK LLC'],
+  },
+  {
+    control: 'rating-badge',
+    file: 'rating-badge.tsx',
+    authors: ['Untitled UI'],
+  },
+  {
+    control: 'phone-field',
+    file: 'phone-field-shapes.ts',
+    authors: ['The Libphonenumber Authors'],
+  },
+]
+
 function keepsTheLicenseNoteInACopy() {
   const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
 
   try {
-    for (const name of ['flag', 'brand-icon']) {
-      copyComponentFiles({ sourceDirectory, name, destinationDirectory })
-    }
+    for (const { control, file, authors } of FILES_WITH_WORK_OF_OTHERS) {
+      copyComponentFiles({
+        sourceDirectory,
+        name: control,
+        destinationDirectory,
+      })
 
-    const flagCopy = readFileSync(
-      join(destinationDirectory, 'flag.tsx'),
-      'utf8',
-    )
-    const logosCopy = readFileSync(
-      join(destinationDirectory, 'brand-icon-svgs.ts'),
-      'utf8',
-    )
+      const copy = readFileSync(join(destinationDirectory, file), 'utf8')
 
-    for (const author of ['@catamphetamine', 'Ben Darlow', 'HatScripts']) {
-      expect(flagCopy).toContain(author)
-    }
+      for (const author of authors) {
+        expect(copy).toContain(author)
+      }
 
-    for (const author of ['Untitled UI', 'Bootstrap Authors', 'VK LLC']) {
-      expect(logosCopy).toContain(author)
+      // The full texts aren't copied, so the note needs their whole address.
+      expect(copy).toContain('https://github.com/YosefHayim/touchmade/')
     }
   } finally {
     rmSync(destinationDirectory, { recursive: true })
@@ -261,7 +280,7 @@ function publishesTheLicenseNotes() {
 
 describe('license notes', function describeLicenseNotes() {
   test(
-    'a copied flag or logo still names who drew it',
+    'a copied file names whose work is in it and links to the license',
     keepsTheLicenseNoteInACopy,
   )
   test(

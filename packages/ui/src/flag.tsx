@@ -1,4 +1,5 @@
-// The drawings come from open sets under the MIT License. Keep this note with them.
+// The drawings come from open sets under the MIT License. Keep this note and the
+// full license texts with them.
 // Rectangles: country-flag-icons, Copyright (c) 2020 @catamphetamine.
 // Squares and circles: square-flags, Copyright (c) 2023 Ben Darlow, made from
 // circle-flags, Copyright (c) 2026 HatScripts, whose regional flags are widened here.

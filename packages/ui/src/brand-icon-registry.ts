@@ -66,7 +66,8 @@ const OPEN_LOGOS_SLACK_SOURCE =
   'https://github.com/gilbarbara/logos/blob/main/logos/slack-icon.svg'
 const BOOTSTRAP_ICONS_AMAZON_SOURCE =
   'https://github.com/twbs/icons/blob/main/icons/amazon.svg'
-const BOXICONS_ZOOM_SOURCE = 'https://github.com/box-icons/boxicons'
+const OPEN_LOGOS_ZOOM_SOURCE =
+  'https://github.com/gilbarbara/logos/blob/main/logos/zoom-icon.svg'
 const VK_ICONS_GALAXY_STORE_SOURCE =
   'https://commons.wikimedia.org/wiki/File:VK_icons_galaxy_store_button_en_40.svg'
 const BRAND_USAGE =
@@ -278,7 +279,7 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
   zoom: {
     color: '#0b5cff',
     license: BRAND_USAGE,
-    source: BOXICONS_ZOOM_SOURCE,
+    source: OPEN_LOGOS_ZOOM_SOURCE,
     svg: BRAND_ICON_SVGS.zoom.svg,
     monoSvg: BRAND_ICON_SVGS.zoom.monoSvg,
     title: 'Zoom',

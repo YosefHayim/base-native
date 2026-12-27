@@ -53,7 +53,7 @@ const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
   tiktok: ['tiktokPath', 'tiktokPath', 'tiktokPath'],
   twitch: ['twitchPath'],
   twitter: ['twitterPath'],
-  zoom: ['zoomPath'],
+  zoom: ['zoomPlatePath', 'zoomLetterPath'],
 }
 
 // These logos have a shape of their own for one color.
@@ -63,6 +63,7 @@ const ONE_COLOR_PATHS: Partial<Record<BrandIconName, string>> = {
   figma: BRAND_ICON_PATHS.figmaOutlinePath,
   'galaxy-store': `${BRAND_ICON_PATHS.galaxyStorePlatePath}${BRAND_ICON_PATHS.galaxyStoreBagPath}`,
   'google-play': BRAND_ICON_PATHS.googlePlayOneColorPath,
+  zoom: `${BRAND_ICON_PATHS.zoomPlatePath}${BRAND_ICON_PATHS.zoomLetterPath}`,
 }
 
 const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
@@ -89,7 +90,7 @@ const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
   tiktok: '-1.4 -1.4 26.8 26.8',
   twitch: '0 0 24 24',
   twitter: '0 0 24 24',
-  zoom: '0 0 24 24',
+  zoom: '0 0 256 256',
 }
 
 const ONE_COLOR_VIEW_BOXES: Partial<Record<BrandIconName, string>> = {
@@ -121,10 +122,10 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   tiktok: ['#25F4EE', '#FE2C55', null],
   twitch: ['#9146FF'],
   twitter: [null],
-  zoom: ['#0B5CFF'],
+  zoom: ['#0B5CFF', '#FFFFFF'],
 }
 
-const PATH_DIGEST = '2f2b2ee6'
+const PATH_DIGEST = 'd5da0df0'
 
 function readViewBox(svg: string): string | null {
   return svg.match(/viewBox="([^"]+)"/)?.[1] ?? null

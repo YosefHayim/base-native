@@ -6,14 +6,16 @@ In the public domain under CC0 1.0:
 - AppGallery, Discord, Dropbox, GitHub, GitLab, LINE, LinkedIn, Notion, Reddit,
   Spotify, TikTok and Twitch, and Figma and Google Play in one color:
   Simple Icons, https://simpleicons.org
-- Slack, and Google Play in color: https://github.com/gilbarbara/logos
+- Slack, Zoom, and Google Play in color: https://github.com/gilbarbara/logos
+  Zoom is changed: one blue instead of its shade.
+
+Simple Icons says that CC0 covers its set, not always each logo in it. It names no
+other license for the logos used here.
 
 Under the MIT License, whose text is below:
 - Google, Facebook, Apple, X, Figma and Dribbble: Untitled UI, see untitled-ui.txt
 - Amazon: Bootstrap Icons, https://github.com/twbs/icons
   Copyright (c) 2019-2024 The Bootstrap Authors
-- Zoom: Boxicons, https://github.com/box-icons/boxicons
-  Copyright (c) 2015-2021 Aniket Suvarna
 - Galaxy Store: VK Icons, https://github.com/VKCOM/icons
   Copyright (c) 2017-present, VK LLC.
 
