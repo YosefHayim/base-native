@@ -20,6 +20,7 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark } from './marks'
+import { pickBarsLook, useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -225,8 +226,10 @@ export function SheetContent({
   const looks = useLooks(describeLooks)
   const openFlags = useSheetOpen()
   const isOpen = openFlags.isOpen
+  const room = useModalRoom()
   const cardStyle = [
     pickSheetCardLook({ side, size }, looks),
+    pickBarsLook(side, room),
     openFlags.panelStyle,
     style,
   ]
@@ -298,11 +301,15 @@ export function SheetContent({
     <SheetPortal>
       <Modal
         animationType="none"
+        navigationBarTranslucent
+        statusBarTranslucent
         transparent
         visible={isMounted}
         onRequestClose={handleRequestClose}
       >
-        <Animated.View style={[looks.frame, { opacity: fade }]}>
+        <Animated.View
+          style={[looks.frame, { bottom: room.keyboard, opacity: fade }]}
+        >
           <SheetOverlay />
 
           <View style={cardStyle}>

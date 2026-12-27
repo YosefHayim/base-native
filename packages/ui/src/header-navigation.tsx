@@ -14,6 +14,7 @@ import {
 
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import { readStatusBarHeight } from './status-bar-height'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -153,7 +154,7 @@ function HeaderNavigationActions({
 
     // measureInWindow gives the physical left edge, as in DropdownMenu.
     onOpenMenu({
-      top: top + height + theme.captionGap,
+      top: top + readStatusBarHeight() + height + theme.captionGap,
       left: Math.max(keptLeft, theme.actionGap),
     })
   }
@@ -286,7 +287,14 @@ function HeaderNavigationMenu({
   }
 
   return (
-    <Modal animationType="fade" onRequestClose={onDismiss} transparent visible>
+    <Modal
+      animationType="fade"
+      navigationBarTranslucent
+      onRequestClose={onDismiss}
+      statusBarTranslucent
+      transparent
+      visible
+    >
       <View style={looks.menuFill}>
         <View style={looks.scrim}>
           <Pressable

@@ -406,6 +406,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
 
     return (
       <Modal
+        navigationBarTranslucent
         onRequestClose={close}
         statusBarTranslucent
         transparent

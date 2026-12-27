@@ -30,6 +30,7 @@ import {
 } from 'react-native'
 
 import { CloseMark } from './marks'
+import { useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
@@ -145,6 +146,7 @@ export function BottomSheet({
   const looks = useLooks(describeLooks)
   const appWindow = useWindowDimensions()
   const keyboardTop = useKeyboardTop()
+  const room = useModalRoom()
   const isMotionReduced = useReducedMotion()
 
   const dragRef = useRef<SheetDrag | null>(null)
@@ -161,7 +163,13 @@ export function BottomSheet({
   const [releaseCount, setReleaseCount] = useState(0)
 
   const isKeyboardUp = keyboardTop != null
-  const coveredShare = pickCoveredShare(screenHeight, keyboardTop)
+  let keyboardTopInRoom = keyboardTop
+
+  if (keyboardTop != null) {
+    keyboardTopInRoom = keyboardTop - room.top
+  }
+
+  const coveredShare = pickCoveredShare(screenHeight, keyboardTopInRoom)
 
   const shownStop = stop ?? storedStop
   const raisedStop = pickRaisedStop(shownStop, coveredShare)
@@ -169,7 +177,8 @@ export function BottomSheet({
   const lowestHeight = pickLowestHeight(Math.min(...stops), coveredShare)
   const highestStop = Math.max(...stops)
 
-  const shownInset = pickShownInset(bottomInset, isKeyboardUp)
+  const wantedInset = Math.max(bottomInset, room.bottom)
+  const shownInset = pickShownInset(wantedInset, isKeyboardUp)
   const bodyInset = pickBodyInset(shownInset, footer)
 
   if (open && isMounted == false) {
@@ -349,22 +358,28 @@ export function BottomSheet({
     <Modal
       accessibilityLabel={title}
       animationType="none"
+      navigationBarTranslucent
+      statusBarTranslucent
       transparent
       visible
       onRequestClose={closeSheet}
     >
-      <View style={looks.screen} onLayout={measureScreen}>
-        <Animated.View style={[looks.backdrop, { opacity: backdropOpacity }]}>
-          <Pressable
-            accessible={false}
-            aria-hidden
-            focusable={false}
-            style={looks.backdropPress}
-            tabIndex={-1}
-            onPress={closeSheet}
-          />
-        </Animated.View>
+      <Animated.View style={[looks.backdrop, { opacity: backdropOpacity }]}>
+        <Pressable
+          accessible={false}
+          aria-hidden
+          focusable={false}
+          style={looks.backdropPress}
+          tabIndex={-1}
+          onPress={closeSheet}
+        />
+      </Animated.View>
 
+      <View
+        pointerEvents="box-none"
+        style={[looks.screen, { marginTop: room.top }]}
+        onLayout={measureScreen}
+      >
         <Animated.View
           accessibilityViewIsModal
           style={[

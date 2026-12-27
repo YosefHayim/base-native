@@ -26,6 +26,7 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
+import { useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -297,17 +298,27 @@ function PictureShell({
 }: PictureShellProps) {
   const looks = useLooks(describeLooks)
   const stageFade = readStageFade(fade)
+  const room = useModalRoom()
 
   switch (stage) {
     case 'screen':
       return (
         <Modal
           animationType="none"
+          navigationBarTranslucent
           onRequestClose={onRequestClose}
+          statusBarTranslucent
           transparent
           visible
         >
-          <Animated.View style={[looks.screen, stageFade, screenStyle]}>
+          <Animated.View
+            style={[
+              looks.screen,
+              stageFade,
+              { paddingTop: room.top, paddingBottom: room.bottom },
+              screenStyle,
+            ]}
+          >
             {children}
           </Animated.View>
         </Modal>
