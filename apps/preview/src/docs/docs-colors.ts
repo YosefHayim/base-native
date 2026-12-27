@@ -129,6 +129,11 @@ export function createDocsStyleSheet(): string {
     '#front-wall-section{overflow:clip}',
     '#front-wall{mask-image:linear-gradient(#000 82%,transparent 98%)}',
     '#front-theme-bar{position:sticky;bottom:24px}',
+    // The built page must already look right, before a script knows the window.
+    '@media (width < 1240px){#page-links-column{display:none}}',
+    '@media (width >= 1240px){#component-page{justify-content:flex-start}}',
+    // Three boxes a row, or two when three would be narrower than 150 pixels.
+    '#theme-effects-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(33% - 11px,min(150px,50% - 8px)),1fr))}',
     'a{transition:color .2s,background-color .2s,border-color .2s,opacity .2s}',
     '@keyframes docsPageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
     '@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}',

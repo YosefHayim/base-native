@@ -11,11 +11,7 @@ import { type EffectMoment, HALFWAY_TO_DARK, readEffectMoment } from './loop'
 import { ReadingScreen } from './reading-screen'
 import { READING_SCREEN } from './reading-screen-size'
 
-export function EffectPicture({
-  spread,
-  startTime,
-  width,
-}: EffectPictureProps) {
+export function EffectPicture({ spread, startTime }: EffectPictureProps) {
   const isMotionReduced = useReducedMotion()
   const direction = useDirection()
   const pictureRef = useRef<HTMLDivElement>(null)
@@ -81,11 +77,9 @@ export function EffectPicture({
     [direction, isMotionReduced, spread, startTime],
   )
 
-  const scale = width / READING_SCREEN.width
-
   return (
     <div aria-hidden ref={pictureRef} style={looks.picture}>
-      <div style={{ ...looks.screen, transform: `scale(${scale})` }}>
+      <div style={looks.screen}>
         <div ref={lightRef} style={looks.firstPage}>
           <ThemeScope themeMode="light">
             <ReadingScreen themeMode="light" />
@@ -101,8 +95,13 @@ export function EffectPicture({
   )
 }
 
+// The width of the box divided by the width of the screen. Not every browser can
+// divide two lengths yet, but all of them know the angle between them.
+const SCALE_TO_BOX = `scale(tan(atan2(100cqw, ${READING_SCREEN.width}px)))`
+
 const looks = {
   picture: {
+    containerType: 'inline-size',
     position: 'absolute',
     inset: 0,
     overflow: 'hidden',
@@ -114,6 +113,7 @@ const looks = {
     position: 'absolute',
     top: 0,
     left: 0,
+    transform: SCALE_TO_BOX,
     transformOrigin: '0 0',
   },
   firstPage: {

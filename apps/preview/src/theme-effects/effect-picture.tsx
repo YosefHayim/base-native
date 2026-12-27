@@ -7,7 +7,6 @@ export interface EffectPictureProps {
   spread: ThemeSpread
   // On the clock that all boxes share, so neighbors don't change together.
   startTime: number
-  width: number
 }
 
 // Only a browser can show both themes at once, so a phone shows the still sign.

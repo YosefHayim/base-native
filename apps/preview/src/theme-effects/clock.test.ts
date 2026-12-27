@@ -144,7 +144,7 @@ describe('the clock of all theme effects', function describeClock() {
       let wallTime = 0
 
       const drawBoxes = places.map(function createNeighbor(place) {
-        const startTime = readStartTime({ place, columns })
+        const startTime = readStartTime(place)
         let shownTheme: ThemeMode | null = null
 
         return function rememberChange(clockMilliseconds: number) {

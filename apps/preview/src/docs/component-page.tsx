@@ -1,7 +1,7 @@
 import { theme } from 'base-native/theme'
 import { usePathname } from 'expo-router'
 import type { ReactNode } from 'react'
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 
 import en from '../en.json'
 import type { ApiRow } from './api-parts'
@@ -19,8 +19,6 @@ import { OnThisPage, type PageSection } from './on-this-page'
 import { PageLinksColumn } from './page-links-column'
 import { PageTitle } from './page-title'
 import { PlaygroundSection } from './playground-section/playground-section'
-
-const windowWidthWithPageLinks = 1240
 
 export interface ComponentReference {
   apiRows: readonly ApiRow[]
@@ -72,14 +70,12 @@ export function ComponentPage({
   showcase,
   children,
 }: ComponentPageProps) {
-  const viewport = useWindowDimensions()
-  const hasPageLinks = viewport.width >= windowWidthWithPageLinks
   const sourceFileName = reference.installCommand.split(' ').at(-1)
   const entry = useShownEntry()
   const playground = entry && cataloguePlaygrounds[entry.href]
 
   return (
-    <View style={looks.columns}>
+    <View id="component-page" style={looks.columns}>
       <PageTitle title={title} />
 
       <View style={looks.page}>
@@ -130,14 +126,12 @@ export function ComponentPage({
         <ComponentNeighbors />
       </View>
 
-      {hasPageLinks && (
-        <PageLinksColumn>
-          {playground == null && <OnThisPage sections={pageSections} />}
-          {playground != null && (
-            <OnThisPage sections={pageSectionsWithPlayground} />
-          )}
-        </PageLinksColumn>
-      )}
+      <PageLinksColumn>
+        {playground == null && <OnThisPage sections={pageSections} />}
+        {playground != null && (
+          <OnThisPage sections={pageSectionsWithPlayground} />
+        )}
+      </PageLinksColumn>
     </View>
   )
 }

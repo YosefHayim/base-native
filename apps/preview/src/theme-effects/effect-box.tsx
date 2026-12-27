@@ -18,7 +18,7 @@ interface EffectNameProps {
   spread: ThemeSpread
 }
 
-export function EffectBox({ spread, startTime, width }: EffectPictureProps) {
+export function EffectBox({ spread, startTime }: EffectPictureProps) {
   const [isHovered, setIsHovered] = useState(false)
 
   const { buttonRef, changeTheme, layer } = useThemeSpread({
@@ -36,7 +36,7 @@ export function EffectBox({ spread, startTime, width }: EffectPictureProps) {
   }
 
   return (
-    <View style={{ width }}>
+    <View style={looks.box}>
       <Pressable
         accessibilityLabel={`${copy.showcaseWay} ${spread}`}
         accessibilityRole="button"
@@ -46,7 +46,7 @@ export function EffectBox({ spread, startTime, width }: EffectPictureProps) {
         onHoverOut={handleHoverOut}
         onPress={changeTheme}
       >
-        <EffectPicture spread={spread} startTime={startTime} width={width} />
+        <EffectPicture spread={spread} startTime={startTime} />
       </Pressable>
 
       <EffectName spread={spread} />
@@ -98,6 +98,12 @@ function writeCopyLabel(spread: ThemeSpread, isCopied: boolean) {
 }
 
 const looks = StyleSheet.create({
+  // For the phone app. In a browser the wall is a grid and gives the width.
+  box: {
+    flexGrow: 1,
+    flexBasis: 140,
+    minWidth: 0,
+  },
   picture: {
     width: '100%',
     aspectRatio: READING_SCREEN.width / READING_SCREEN.height,

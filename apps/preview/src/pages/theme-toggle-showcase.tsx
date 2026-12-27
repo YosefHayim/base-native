@@ -3,19 +3,13 @@ import { theme } from 'base-native/theme'
 import { THEME_SPREADS } from 'base-native/theme-toggle'
 import { useReducedMotion } from 'base-native/use-reduced-motion'
 import { useEffect, useState } from 'react'
-import {
-  type LayoutChangeEvent,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/theme-toggle.json'
 import { docsColors } from '@/docs/docs-colors'
 import { effectClock } from '@/theme-effects/clock'
 import { EffectBox } from '@/theme-effects/effect-box'
-import { countColumns, readStartTime } from '@/theme-effects/wall'
+import { readStartTime } from '@/theme-effects/wall'
 
 interface PauseButtonProps {
   isPaused: boolean
@@ -25,9 +19,6 @@ interface PauseButtonProps {
 export function ThemeToggleShowcase() {
   const isMotionReduced = useReducedMotion()
   const [isPaused, setIsPaused] = useState(false)
-  const [wallWidth, setWallWidth] = useState(WALL_WIDTH_ON_WIDE_WINDOW)
-  const columns = countColumns(wallWidth)
-  const boxWidth = fitBoxWidth(wallWidth, columns)
 
   useEffect(
     function pauseOrResume() {
@@ -44,10 +35,6 @@ export function ThemeToggleShowcase() {
     setIsPaused(isPaused == false)
   }
 
-  function measureWall(event: LayoutChangeEvent) {
-    setWallWidth(event.nativeEvent.layout.width)
-  }
-
   return (
     <View style={looks.showcase}>
       <View style={looks.top}>
@@ -59,17 +46,16 @@ export function ThemeToggleShowcase() {
 
       <View
         accessibilityLabel={copy.showcaseGrid}
+        id="theme-effects-wall"
         role="group"
         style={looks.wall}
-        onLayout={measureWall}
       >
         {THEME_SPREADS.map(function showBox(spread, place) {
           return (
             <EffectBox
               key={spread}
               spread={spread}
-              startTime={readStartTime({ place, columns })}
-              width={boxWidth}
+              startTime={readStartTime(place)}
             />
           )
         })}
@@ -100,23 +86,12 @@ function pickPauseLabel(isPaused: boolean) {
   return copy.showcasePause
 }
 
-// A box is 4 wide and 3 high. In whole pixels, no thin line of the old theme is
-// left at its edges.
-function fitBoxWidth(wallWidth: number, columns: number) {
-  const widest = (wallWidth - GAP * (columns - 1)) / columns
-
-  return Math.floor(widest / 4) * 4
-}
-
-const GAP = 16
-
-// The page is built before the wall can be measured, so it starts with this.
-const WALL_WIDTH_ON_WIDE_WINDOW = 718
-
 const looks = StyleSheet.create({
+  // Kept at the top of its frame, so it doesn't move while the page arrives.
   showcase: {
     width: '100%',
     gap: 24,
+    marginBottom: 'auto',
   },
   top: {
     flexDirection: 'row',
@@ -136,7 +111,7 @@ const looks = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    columnGap: 16,
     rowGap: 12,
   },
   pauseButton: {
