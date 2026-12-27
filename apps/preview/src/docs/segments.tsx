@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native'
 import { design } from 'touchmade/design'
+import { useRadioKeys } from 'touchmade/use-radio-keys'
 
 import { docsColors, readStageColor } from './docs-colors'
 
@@ -21,6 +22,8 @@ interface SegmentsProps<Name extends string> {
   label: string
   segments: readonly Segment<Name>[]
   chosen: Name
+  // Shows the label beside the sign, and lets the arrow keys choose.
+  isRadioGroup?: boolean
   onChoose: (name: Name) => void
 }
 
@@ -34,6 +37,7 @@ export function Segments<Name extends string>({
   label,
   segments,
   chosen,
+  isRadioGroup = false,
   onChoose,
 }: SegmentsProps<Name>) {
   const [places, setPlaces] = useState<ReadonlyMap<Name, SegmentPlace>>(
@@ -41,8 +45,26 @@ export function Segments<Name extends string>({
   )
   const chosenPlace = places.get(chosen)
 
+  const readRadioParts = useRadioKeys({
+    ids: segments.map(function readName(segment) {
+      return segment.name
+    }),
+    chosenId: chosen,
+    onChoose: function chooseByKey(id) {
+      const nextSegment = segments.find(function hasName(segment) {
+        return segment.name == id
+      })
+
+      if (nextSegment != null) {
+        onChoose(nextSegment.name)
+      }
+    },
+  })
+
   function showSegment({ name, label: segmentLabel, sign }: Segment<Name>) {
     const isChosen = name == chosen
+    const isSignOnly = sign != null && isRadioGroup == false
+    const buttonParts = { role: 'button', 'aria-pressed': isChosen } as const
 
     function rememberPlace(layoutEvent: LayoutChangeEvent) {
       const { x, width } = layoutEvent.nativeEvent.layout
@@ -55,9 +77,9 @@ export function Segments<Name extends string>({
     return (
       <Pressable
         key={name}
-        accessibilityLabel={sign == null ? undefined : segmentLabel}
-        aria-pressed={isChosen}
-        role="button"
+        {...(isSignOnly && { accessibilityLabel: segmentLabel })}
+        {...(isRadioGroup == false && buttonParts)}
+        {...(isRadioGroup && readRadioParts(name))}
         style={[
           looks.segment,
           sign != null && looks.signSegment,
@@ -69,7 +91,7 @@ export function Segments<Name extends string>({
         }}
       >
         {sign}
-        {sign == null && (
+        {isSignOnly == false && (
           <Text style={[looks.label, isChosen && looks.chosenLabel]}>
             {segmentLabel}
           </Text>
@@ -79,7 +101,12 @@ export function Segments<Name extends string>({
   }
 
   return (
-    <View accessibilityLabel={label} role="group" style={looks.row}>
+    <View
+      accessibilityLabel={label}
+      style={looks.row}
+      {...(isRadioGroup == false && { role: 'group' })}
+      {...(isRadioGroup && { role: 'radiogroup' })}
+    >
       {chosenPlace != null && (
         <View
           style={[
@@ -122,8 +149,10 @@ const looks = StyleSheet.create({
   },
   segment: {
     height: 34,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 7,
     paddingHorizontal: 13,
     borderRadius: 8,
   },

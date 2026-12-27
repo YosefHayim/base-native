@@ -1,14 +1,12 @@
 import { createElement, useEffect, useRef, useState } from 'react'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
-import { Spinner } from 'touchmade/spinner'
 
-import en from '../../en.json'
 import { writeDevicePageAddress } from '../device-page'
+import { AppGround } from './app-ground'
 import type { DevicePieceProps, DeviceWindowProps } from './device-window'
 import { adoptValue, packValues, unpackValues } from './sent-values'
-import { ShownPiece } from './shown-piece'
-import { ScreenGroundContext, type StageState } from './stage-state'
+import type { StageState } from './stage-state'
 
 interface SentState extends Omit<StageState, 'changedValues'> {
   sentValues: ReturnType<typeof packValues>
@@ -26,15 +24,24 @@ declare global {
 const STAGE_EVENT = 'touchmade-stage'
 const DEVICE_READY_EVENT = 'touchmade-device-ready'
 
+// What the screen shows: the component of this page as a picture, then the one
+// in the device over it, and then only that one.
+type ScreenMoment = 'picture' | 'fading' | 'alive'
+
 // A window of its own, so the component meets the real width of a phone or a
 // tablet, and what opens stays on that screen.
 export function DeviceWindow({
   title,
+  showcase,
   playground,
   stageState,
 }: DeviceWindowProps) {
   const frame = useRef<HTMLIFrameElement>(null)
-  const [isShown, setIsShown] = useState(false)
+  const [moment, setMoment] = useState<ScreenMoment>('picture')
+
+  function removePicture() {
+    setMoment('alive')
+  }
 
   useEffect(function keepDeviceInStep() {
     function changeFromDevice(settingId: string, nextValue: unknown) {
@@ -54,7 +61,13 @@ export function DeviceWindow({
         onChange: changeFromDevice,
       }
       deviceWindow.touchmadeShown = function showDevice() {
-        setIsShown(true)
+        setMoment(function startFading(currentMoment) {
+          if (currentMoment == 'picture') {
+            return 'fading'
+          }
+
+          return currentMoment
+        })
       }
       deviceWindow.dispatchEvent(new Event(STAGE_EVENT))
     }
@@ -68,25 +81,31 @@ export function DeviceWindow({
   })
 
   return (
-    <View aria-busy={isShown == false} style={looks.device}>
-      {isShown == false && (
-        <View role="status" style={looks.wait}>
-          <Spinner entrance="none" size="lg" />
-          <Text style={looks.waitWords}>{en.stageLoading}</Text>
+    <View aria-busy={moment == 'picture'} style={looks.device}>
+      {/* It can't be used yet, so nobody loses what they did on it. */}
+      {moment != 'alive' && (
+        <View aria-hidden inert style={looks.picture}>
+          <AppGround
+            playground={playground}
+            showcase={showcase}
+            stageState={stageState}
+          />
         </View>
       )}
 
       {createElement('iframe', {
-        id: 'device-window',
         ref: frame,
         src: writeDevicePageAddress(),
         style: {
+          position: 'relative',
           width: '100%',
           height: '100%',
           border: 0,
-          opacity: isShown ? 1 : 0,
+          opacity: Number(moment != 'picture'),
+          transition: 'opacity .24s',
         },
         title,
+        onTransitionEnd: removePicture,
       })}
     </View>
   )
@@ -126,11 +145,9 @@ export function DevicePiece({ showcase, playground }: DevicePieceProps) {
   }
 
   const { sentValues, ...stageState } = sentState
-  const isScreen = playground?.isScreen == true
 
-  const piece = (
-    <ShownPiece
-      isInDevice={true}
+  return (
+    <AppGround
       playground={playground}
       showcase={showcase}
       stageState={{
@@ -139,23 +156,7 @@ export function DevicePiece({ showcase, playground }: DevicePieceProps) {
       }}
     />
   )
-
-  if (isScreen) {
-    return (
-      <ScreenGroundContext value={windowGround}>
-        <View style={looks.ground}>{piece}</View>
-      </ScreenGroundContext>
-    )
-  }
-
-  return (
-    <ScrollView contentContainerStyle={looks.app} style={looks.ground}>
-      {piece}
-    </ScrollView>
-  )
 }
-
-const windowGround = { kind: 'window' } as const
 
 function readSentState() {
   return window.touchmadeStageState
@@ -168,28 +169,11 @@ const looks = StyleSheet.create({
     height: '100%',
     backgroundColor: design.background,
   },
-  wait: {
+  picture: {
     position: 'absolute',
     top: 0,
     bottom: 0,
     start: 0,
     end: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 12,
-  },
-  waitWords: {
-    color: design.mutedForeground,
-    fontSize: 15,
-  },
-  ground: {
-    flex: 1,
-    backgroundColor: design.background,
-  },
-  app: {
-    flexGrow: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
   },
 })

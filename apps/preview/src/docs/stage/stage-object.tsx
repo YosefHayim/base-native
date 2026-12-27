@@ -2,23 +2,21 @@ import { type ReactNode, useState } from 'react'
 import {
   type LayoutChangeEvent,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
 } from 'react-native'
-import { design } from 'touchmade/design'
 
+import { BrowserDevice } from '@/devices/browser-device'
+import { TabletDevice, tabletDrawings } from '@/devices/tablet-device'
 import en from '@/en.json'
-import { PHONE_HEIGHT, PHONE_WIDTH } from '@/home/phone-device'
 
-import { docsColors, readStageColor } from '../docs-colors'
-import { PhoneStage } from '../phone-stage'
 import type { Playground } from '../playground-section/playground'
 import { WindowBox } from '../window-box'
 import type { WindowLook } from '../window-look'
 import { narrowestWindowWithTopLinks } from '../window-widths'
 import { DeviceWindow } from './device-window'
 import { FittedPiece } from './fitted-piece'
+import { Phones } from './phones'
 import { ShownPiece } from './shown-piece'
 import {
   ScreenGroundContext,
@@ -33,15 +31,18 @@ interface StageObjectProps {
   playground: Playground | null
   device: StageDevice
   stageState: StageState
+  // How far the title and the command box reach down beside a phone.
+  wordsBesideHeight: number
 }
-
-const TABLET = { width: 1212, height: 852 }
 
 // Air above and below what stands on the stage by itself.
 const FILLED_PART = 0.9
 
 // The header, the words above the component and the two bars below it.
 const HEIGHT_AROUND_ROOM = 354
+
+// Where the shadow of a tablet or a browser falls.
+const ROOM_FOR_SHADOW = 16
 
 const windowGround = { kind: 'window' } as const
 
@@ -55,7 +56,10 @@ export function StageObject(props: StageObjectProps) {
   function measureRoom(layoutEvent: LayoutChangeEvent) {
     const { width, height } = layoutEvent.nativeEvent.layout
 
-    setRoom({ width, height })
+    // While the code is shown, the room is hidden and has no size.
+    if (width > 0 && height > 0) {
+      setRoom({ width, height })
+    }
   }
 
   return (
@@ -65,15 +69,17 @@ export function StageObject(props: StageObjectProps) {
       windowLooks={isOnDevice ? deviceRoomLooks : []}
       onLayout={measureRoom}
     >
-      <View style={isOnDevice ? looks.middle : looks.freeObject}>
+      <View
+        style={[
+          isOnDevice ? looks.middle : looks.freeObject,
+          device == 'phone' && looks.belowSwitch,
+        ]}
+      >
         <View
           key={device}
           id="stage-object"
           style={[looks.object, isOnDevice == false && looks.freeObject]}
         >
-          {isOnDevice && (device == 'tablet' || isScreen == false) && (
-            <View id="stage-shade" aria-hidden style={looks.shade} />
-          )}
           <Piece {...props} room={room} />
         </View>
       </View>
@@ -91,9 +97,34 @@ function Piece({
   playground,
   device,
   stageState,
+  wordsBesideHeight,
   room,
 }: PieceProps) {
-  const isScreen = playground?.isScreen == true
+  if (device == 'phone') {
+    return (
+      <Phones
+        wordsBesideHeight={wordsBesideHeight}
+        playground={playground}
+        room={room}
+        showcase={showcase}
+        stageState={stageState}
+        title={title}
+      />
+    )
+  }
+
+  if (device == 'tablet') {
+    return (
+      <Tablet room={room}>
+        <DeviceWindow
+          playground={playground}
+          showcase={showcase}
+          stageState={stageState}
+          title={`${title}, ${en.stageTablet}`}
+        />
+      </Tablet>
+    )
+  }
 
   const piece = (
     <ShownPiece
@@ -102,51 +133,22 @@ function Piece({
       stageState={stageState}
     />
   )
-  const deviceWindow = (
-    <DeviceWindow
-      playground={playground}
-      stageState={stageState}
-      title={`${title}, ${en.sectionPreview}`}
-    />
-  )
 
-  if (device == 'tablet') {
-    return <Tablet room={room}>{deviceWindow}</Tablet>
-  }
-
-  if (device == 'web' && isScreen) {
+  if (playground?.isScreen == true) {
     return (
       <ScreenGroundContext value={windowGround}>
-        <Browser room={room}>{piece}</Browser>
-      </ScreenGroundContext>
-    )
-  }
-
-  if (device == 'web') {
-    return <FreePiece room={room}>{piece}</FreePiece>
-  }
-
-  if (isScreen) {
-    // Some screens bring a switch of their own, which stands above the phone.
-    return (
-      <ScreenGroundContext value={{ kind: 'phone', device, room }}>
-        <FittedPiece leastTimes={0.7} mostTimes={1} room={room}>
+        <BrowserDevice
+          height={Math.min(640, room.height - ROOM_FOR_SHADOW)}
+          title={title}
+          width={Math.min(980, room.width)}
+        >
           {piece}
-        </FittedPiece>
+        </BrowserDevice>
       </ScreenGroundContext>
     )
   }
 
-  const phoneSize = { width: PHONE_WIDTH, height: PHONE_HEIGHT }
-
-  return (
-    <PhoneStage
-      device={device}
-      width={PHONE_WIDTH * pickScale(phoneSize, room)}
-    >
-      {deviceWindow}
-    </PhoneStage>
-  )
+  return <FreePiece room={room}>{piece}</FreePiece>
 }
 
 interface DrawnDeviceProps {
@@ -184,47 +186,34 @@ function FreePiece({ room, children }: DrawnDeviceProps) {
   )
 }
 
+// Upright where that makes it larger, as in the window of a phone.
 function Tablet({ room, children }: DrawnDeviceProps) {
-  const scale = pickScale(TABLET, room)
-  const place = { width: TABLET.width * scale, height: TABLET.height * scale }
+  const freeRoom = { width: room.width, height: room.height - ROOM_FOR_SHADOW }
+  const landscapeScale = pickScale(tabletDrawings.landscape.shape, freeRoom)
+  const portraitScale = pickScale(tabletDrawings.portrait.shape, freeRoom)
 
-  return (
-    <View style={place}>
-      <View style={[looks.tablet, { transform: [{ scale }] }]}>
-        <View style={looks.tabletScreen}>{children}</View>
-        <View style={looks.tabletLens} />
-      </View>
-    </View>
-  )
-}
-
-function Browser({ room, children }: DrawnDeviceProps) {
-  const size = {
-    width: Math.min(980, room.width),
-    height: Math.min(640, room.height),
+  if (portraitScale > landscapeScale) {
+    return (
+      <TabletDevice scale={portraitScale} turn="portrait">
+        {children}
+      </TabletDevice>
+    )
   }
 
   return (
-    <View style={[looks.browser, size]}>
-      <View aria-hidden style={looks.browserBar}>
-        <View style={looks.browserDots}>
-          <View style={looks.browserDot} />
-          <View style={looks.browserDot} />
-          <View style={looks.browserDot} />
-        </View>
-        <Text style={looks.browserAddress}>{en.stageWebAddress}</Text>
-        <View style={looks.browserDots} />
-      </View>
-      <View style={looks.browserPage}>{children}</View>
-    </View>
+    <TabletDevice scale={landscapeScale} turn="landscape">
+      {children}
+    </TabletDevice>
   )
 }
 
 function pickScale(device: StageRoom, room: StageRoom) {
   const widthScale = room.width / device.width
   const heightScale = room.height / device.height
+  const fittedWidth = device.width * Math.min(widthScale, heightScale)
 
-  return Math.min(widthScale, heightScale)
+  // The middle of an even width is a whole pixel, which keeps lines sharp.
+  return (Math.floor(fittedWidth / 2) * 2) / device.width
 }
 
 const looks = StyleSheet.create({
@@ -250,96 +239,16 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  // The switch has its place before the room is measured.
+  belowSwitch: {
+    justifyContent: 'flex-start',
+  },
   object: {
     maxWidth: '100%',
     alignItems: 'center',
   },
   freeObject: {
     width: '100%',
-  },
-  shade: {
-    position: 'absolute',
-    start: '4%',
-    end: '4%',
-    bottom: -30,
-    height: 44,
-    borderRadius: 999,
-  },
-  tablet: {
-    width: TABLET.width,
-    height: TABLET.height,
-    padding: 24,
-    borderWidth: 2,
-    borderColor: readStageColor('tabletRim'),
-    borderRadius: 50,
-    borderCurve: 'continuous',
-    backgroundColor: readStageColor('tabletGlass'),
-    boxShadow: `inset 0px 0px 0px 3px ${readStageColor('tabletEdge')}`,
-    transformOrigin: 'top left',
-  },
-  tabletScreen: {
-    flex: 1,
-    overflow: 'hidden',
-    borderRadius: 28,
-    backgroundColor: design.background,
-  },
-  tabletLens: {
-    position: 'absolute',
-    top: '50%',
-    left: 8,
-    width: 7,
-    height: 7,
-    borderRadius: 4,
-    backgroundColor: readStageColor('tabletEdge'),
-  },
-  browser: {
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: docsColors.hairline,
-    borderRadius: 16,
-    borderCurve: 'continuous',
-    backgroundColor: design.background,
-    boxShadow: `0px 40px 80px -40px ${readStageColor('stageShade')}`,
-  },
-  browserBar: {
-    height: 40,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 12,
-    paddingHorizontal: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: docsColors.hairline,
-    backgroundColor: docsColors.stage,
-  },
-  browserDots: {
-    width: 48,
-    flexDirection: 'row',
-    gap: 7,
-  },
-  browserDot: {
-    width: 11,
-    height: 11,
-    borderRadius: 6,
-    backgroundColor: design.border,
-  },
-  browserAddress: {
-    maxWidth: 280,
-    flexGrow: 1,
-    flexShrink: 1,
-    overflow: 'hidden',
-    paddingHorizontal: 12,
-    paddingVertical: 3,
-    borderRadius: 8,
-    backgroundColor: docsColors.surface,
-    color: design.mutedForeground,
-    fontSize: 12,
-    lineHeight: 18,
-    textAlign: 'center',
-  },
-  browserPage: {
-    flex: 1,
-    minHeight: 0,
   },
 })
 

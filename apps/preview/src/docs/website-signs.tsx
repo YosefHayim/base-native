@@ -94,10 +94,31 @@ export function PhoneSign() {
   )
 }
 
-export function AndroidSign() {
+// The two phones differ by their corners and by the camera.
+export function IphoneSign() {
   return (
     <LineSign>
-      <Path d="M3 17.5a9 9 0 0 1 18 0ZM7.250 9.900 5.250 6.500M16.750 9.900l2-3.400M8.500 14h.01M15.500 14h.01" />
+      <Rect height="19" rx="4" width="11" x="6.500" y="2.500" />
+      <Path d="M10.750 5.500h2.500" />
+    </LineSign>
+  )
+}
+
+export function AndroidPhoneSign() {
+  return (
+    <LineSign>
+      <Rect height="19" rx="1.750" width="11" x="6.500" y="2.500" />
+      <Path d="M12 5.500h.01" />
+    </LineSign>
+  )
+}
+
+export function BothPhonesSign() {
+  return (
+    <LineSign>
+      <Rect height="16" rx="3" width="8.500" x="2" y="4" />
+      <Rect height="16" rx="1.500" width="8.500" x="13.500" y="4" />
+      <Path d="M5.750 6.750h1M17.750 6.750h.01" />
     </LineSign>
   )
 }

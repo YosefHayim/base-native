@@ -1,13 +1,12 @@
-import { type ReactNode, useContext, useState } from 'react'
+import { type ReactNode, useContext, useLayoutEffect, useState } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import en from '@/en.json'
-import { PHONE_HEIGHT, PHONE_WIDTH } from '@/home/phone-device'
 
 import { FULL_PHONE_WIDTH, type PhoneKind, PhoneStage } from './phone-stage'
-import { ScreenGroundContext } from './stage/stage-state'
+import { type PhoneGround, ScreenGroundContext } from './stage/stage-state'
 
 interface ScreenPhoneProps {
   // What to try on it, such as the password that works.
@@ -20,10 +19,9 @@ interface ScreenPhoneProps {
 // The edges of the page and of the stage around the phone.
 const ROOM_BESIDE_PHONE = 84
 const NARROWEST_PHONE = 220
-const ROOM_FOR_HINT = 60
 
-// One whole screen on a phone that people can use. On the stage of a page the
-// bar in front picks the phone, and elsewhere the phone has its own switch.
+// One whole screen on a phone that people can use. The stage of a page picks
+// the phone, and elsewhere the phone has its own switch.
 export function ScreenPhone({
   hint,
   isFull = false,
@@ -48,33 +46,52 @@ export function ScreenPhone({
     return <View style={looks.window}>{children}</View>
   }
 
-  const { device, room } = ground
-  let roomForPhone = room.height
+  return (
+    <PhoneOnStage
+      ground={ground}
+      hasLightSigns={hasLightSigns}
+      hint={hint}
+      isFull={isFull}
+    >
+      {children}
+    </PhoneOnStage>
+  )
+}
 
-  if (hint != null) {
-    roomForPhone = room.height - ROOM_FOR_HINT
-  }
+interface PhoneOnStageProps {
+  ground: PhoneGround
+  hint: string | undefined
+  isFull: boolean
+  hasLightSigns: boolean
+  children: ReactNode
+}
 
-  const widthScale = room.width / PHONE_WIDTH
-  const heightScale = roomForPhone / PHONE_HEIGHT
+function PhoneOnStage({
+  ground,
+  hint,
+  isFull,
+  hasLightSigns,
+  children,
+}: PhoneOnStageProps) {
+  const { device, phoneWidth, onHint } = ground
+
+  // Before the first drawing, so the phone doesn't change its size after it.
+  useLayoutEffect(
+    function tellHint() {
+      onHint(hint)
+    },
+    [hint, onHint],
+  )
 
   return (
-    <View style={looks.placeOnStage}>
-      <PhoneStage
-        device={device}
-        hasLightSigns={hasLightSigns}
-        isFull={isFull}
-        width={PHONE_WIDTH * Math.min(widthScale, heightScale)}
-      >
-        {children}
-      </PhoneStage>
-
-      {hint != null && (
-        <Text numberOfLines={2} style={looks.hintOnStage}>
-          {hint}
-        </Text>
-      )}
-    </View>
+    <PhoneStage
+      device={device}
+      hasLightSigns={hasLightSigns}
+      isFull={isFull}
+      width={phoneWidth}
+    >
+      {children}
+    </PhoneStage>
   )
 }
 
@@ -137,19 +154,6 @@ const looks = StyleSheet.create({
     width: '100%',
     flex: 1,
     minHeight: 0,
-  },
-  placeOnStage: {
-    alignItems: 'center',
-    gap: 20,
-  },
-  hintOnStage: {
-    height: 40,
-    maxWidth: 420,
-    color: design.foreground,
-    fontSize: 13,
-    lineHeight: 20,
-    opacity: 0.72,
-    textAlign: 'center',
   },
   place: {
     alignItems: 'center',

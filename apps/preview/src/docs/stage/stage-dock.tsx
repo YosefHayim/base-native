@@ -1,6 +1,5 @@
 import { type ReactNode, useState } from 'react'
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native'
-import { BrandIcon } from 'touchmade/brand-icon'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
@@ -9,7 +8,7 @@ import en from '@/en.json'
 import { docsColors, readStageColor } from '../docs-colors'
 import { type Segment, Segments } from '../segments'
 import {
-  AndroidSign,
+  PhoneSign,
   RightToLeftSign,
   TabletSign,
   WebSign,
@@ -27,23 +26,7 @@ const viewSegments: Segment<StageView>[] = [
 ]
 
 const deviceSegments: Segment<StageDevice>[] = [
-  {
-    name: 'iphone',
-    label: en.stageIphone,
-    sign: (
-      <BrandIcon
-        color={design.foreground}
-        height={18}
-        name="apple"
-        width={18}
-      />
-    ),
-  },
-  {
-    name: 'android',
-    label: en.stageAndroid,
-    sign: <AndroidSign />,
-  },
+  { name: 'phone', label: en.stagePhone, sign: <PhoneSign /> },
   { name: 'tablet', label: en.stageTablet, sign: <TabletSign /> },
   { name: 'web', label: en.stageWeb, sign: <WebSign /> },
 ]

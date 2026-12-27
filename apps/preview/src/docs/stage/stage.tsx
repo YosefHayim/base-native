@@ -1,5 +1,5 @@
 import { type ReactNode, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import type { ThemeMode } from 'touchmade/theme-toggle'
@@ -66,7 +66,7 @@ export function Stage({
   const isScreen = playground?.isScreen == true
 
   const [view, setView] = useState<StageView>('preview')
-  const [device, setDevice] = useState<StageDevice>(isScreen ? 'iphone' : 'web')
+  const [device, setDevice] = useState<StageDevice>(isScreen ? 'phone' : 'web')
   const [ownTheme, setOwnTheme] = useState<ThemeMode | null>(null)
   const [isRightToLeft, setIsRightToLeft] = useState(false)
   const [playCount, setPlayCount] = useState(0)
@@ -75,9 +75,9 @@ export function Stage({
   const themeMode = ownTheme ?? pageTheme
   const hasChanges = Object.keys(changedValues).length > 0
   const isTryingSettings = isSettingsOpen || hasChanges
-  const hasPhone = device == 'iphone' || device == 'android'
   const isPhoneBesideWords =
-    view == 'preview' && hasPhone && isSettingsOpen == false
+    view == 'preview' && device == 'phone' && isSettingsOpen == false
+  const wordsBesideRoom = useWordsBesideRoom()
 
   function playAgain() {
     setPlayCount(playCount + 1)
@@ -125,7 +125,7 @@ export function Stage({
 
   return (
     <ThemeScope themeMode={ownTheme}>
-      <DesignProvider colorMode={themeMode}>
+      <DesignProvider {...readOwnColors(ownTheme)}>
         <View id="preview" style={looks.stage}>
           <StageLight />
 
@@ -138,6 +138,7 @@ export function Stage({
               id={isPhoneBesideWords ? 'stage-heading-beside' : 'stage-heading'}
               style={looks.heading}
               windowLooks={headingLooks}
+              onLayout={wordsBesideRoom.measureWords}
             >
               <View id="stage-words" style={looks.words}>
                 <WindowText
@@ -179,6 +180,7 @@ export function Stage({
               id="stage-middle"
               style={looks.middle}
               windowLooks={middleLooks}
+              onLayout={wordsBesideRoom.measureRoom}
             >
               <View
                 style={[looks.objectSide, view == 'code' && looks.hiddenObject]}
@@ -189,6 +191,7 @@ export function Stage({
                   showcase={showcase}
                   stageState={stageState}
                   title={title}
+                  wordsBesideHeight={wordsBesideRoom.height}
                 />
               </View>
 
@@ -250,6 +253,33 @@ export function Stage({
       </DesignProvider>
     </ThemeScope>
   )
+}
+
+// Until somebody presses the moon, the stage uses the colors of the page. They
+// stand in the built page, so the first drawing already has them.
+function readOwnColors(ownTheme: ThemeMode | null) {
+  if (ownTheme == null) {
+    return {}
+  }
+
+  return { colorMode: ownTheme }
+}
+
+// How far the words reach down into the room of the component. In narrow windows
+// they stand above it, and the answer is zero.
+function useWordsBesideRoom() {
+  const [wordsBottom, setWordsBottom] = useState(0)
+  const [roomTop, setRoomTop] = useState(0)
+
+  return {
+    height: Math.max(0, wordsBottom - roomTop),
+    measureWords: function measureWords({ nativeEvent }: LayoutChangeEvent) {
+      setWordsBottom(nativeEvent.layout.y + nativeEvent.layout.height)
+    },
+    measureRoom: function measureRoom({ nativeEvent }: LayoutChangeEvent) {
+      setRoomTop(nativeEvent.layout.y)
+    },
+  }
 }
 
 function isEntranceSetting(playground: Playground | null, settingId: string) {

@@ -42,6 +42,18 @@ const listRules = [
   '[dir=rtl] #docs-list [aria-expanded=false]>[data-testid=group-arrow]{transform:scaleX(-1)}',
 ]
 
+// Screens show a very soft gradient in steps, which look like stripes. A grain
+// that nobody sees by itself breaks them up.
+const GRAIN = [
+  '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240">',
+  '<filter id="grain" x="0" y="0" width="100%" height="100%">',
+  '<feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/>',
+  '<feColorMatrix values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1"/>',
+  '</filter>',
+  '<rect width="240" height="240" filter="url(#grain)"/>',
+  '</svg>',
+].join('')
+
 const stageRules = [
   '#preview{overflow:clip;isolation:isolate;min-height:clamp(640px,calc(100dvh - 112px),940px)}',
   '#stage-light{background:radial-gradient(62% 74% at 58% 34%,var(--docs-wallLight) 0%,transparent 72%),linear-gradient(100deg,var(--docs-wallEdge) 0%,transparent 34%,transparent 78%,var(--docs-wallEdge) 100%)}',
@@ -49,9 +61,10 @@ const stageRules = [
   '#stage-beam{background:linear-gradient(180deg,var(--docs-beam),transparent 88%);filter:blur(34px);transform:skewX(-24deg)}',
   '#stage-floor{background:radial-gradient(58% 120% at 60% 0%,var(--docs-floorNear),transparent 80%),linear-gradient(180deg,var(--docs-floorFar),transparent 82%);mask-image:linear-gradient(180deg,transparent,#000 26%)}',
   '#stage-end{background:linear-gradient(180deg,transparent,var(--tm-background))}',
-  '#stage-shade{background:radial-gradient(50% 50% at 50% 50%,var(--docs-stageShade),transparent);filter:blur(9px)}',
+  `#stage-light::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,${encodeURIComponent(GRAIN)}");mix-blend-mode:overlay;opacity:.07}`,
   '#stage-description{text-wrap:pretty}',
-  `#stage-object{animation:stageEnter .6s ${MOVE}}`,
+  // The switch above the phones can be pressed at once, so only they come in.
+  `#stage-object:not(:has(#stage-phones)),#stage-phones{animation:stageEnter .6s ${MOVE}}`,
   '@keyframes stageEnter{from{opacity:0;transform:translateY(26px) scale(.985)}}',
   `#stage-code{animation:stageEnter .42s ${MOVE}}`,
   '#stage-code [data-testid=code]{white-space:pre}',
@@ -61,10 +74,16 @@ const stageRules = [
   '@keyframes stageSettings{from{opacity:0;transform:translateX(40px)}}',
   '#stage-dock{position:sticky;bottom:16px;backdrop-filter:blur(24px) saturate(1.4)}',
   `[data-testid=segment-thumb]{transition:transform .34s ${MOVE},width .34s ${MOVE}}`,
-  '#device-window{transition:opacity .3s}',
+  '#stage-phone-switch{backdrop-filter:blur(24px) saturate(1.4)}',
+  // Where two phones don't fit, they slide sideways and stop in the middle.
+  '#stage-phones{scroll-snap-type:x mandatory;scrollbar-width:none}',
+  '#stage-phones [data-testid=stage-phone]{scroll-snap-align:center}',
   // A phone stands beside the words, so it can be as tall as the stage.
-  '@media (width >= 1380px) or (1060px <= width < 1180px){#stage-heading-beside{position:absolute;top:28px;inset-inline:304px 32px}#stage-heading-beside #stage-words{max-width:350px}}',
-  '@media (1060px <= width < 1180px){#stage-heading-beside{inset-inline:32px}}',
+  '@media (width >= 1280px) or (1000px <= width < 1180px){#stage-heading-beside{position:absolute;top:28px;inset-inline:304px 32px}#stage-heading-beside #stage-words{max-width:312px}#stage-heading-beside #stage-actions{max-width:334px}}',
+  '@media (width >= 1380px){#stage-heading-beside #stage-words{max-width:350px}}',
+  '@media (1000px <= width < 1180px){#stage-heading-beside{inset-inline:32px}}',
+  // Between the words and the command box there is only room for the names.
+  '@media (1000px <= width < 1380px){#stage-phone-switch svg{display:none}}',
 ]
 
 const barRules = [

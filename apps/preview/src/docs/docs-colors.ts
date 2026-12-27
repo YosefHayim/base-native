@@ -1,5 +1,6 @@
 import { Platform } from 'react-native'
 
+import { darkMetalColors, lightMetalColors } from '../devices/device-colors'
 import { componentPageRules } from './component-page-rules'
 
 const lightDocsColors = {
@@ -102,9 +103,6 @@ const lightStageColors = {
   thumb: '#ffffff',
   thumbShade: 'rgba(15, 18, 30, 0.12)',
   seeThroughSurface: 'rgba(255, 255, 255, 0.84)',
-  tabletGlass: '#0b0c0f',
-  tabletRim: '#8d9096',
-  tabletEdge: '#2a2c31',
   codeChange: 'rgba(28, 160, 96, 0.2)',
 }
 
@@ -123,9 +121,6 @@ const darkStageColors: typeof lightStageColors = {
   thumb: '#34343b',
   thumbShade: 'rgba(0, 0, 0, 0.4)',
   seeThroughSurface: 'rgba(16, 16, 19, 0.84)',
-  tabletGlass: '#0b0c0f',
-  tabletRim: '#8d9096',
-  tabletEdge: '#2a2c31',
   codeChange: 'rgba(74, 222, 153, 0.22)',
 }
 
@@ -170,12 +165,14 @@ export function createDocsStyleSheet(): string {
     ...lightDocsColors,
     ...lightDeviceColors,
     ...lightStageColors,
+    ...lightMetalColors,
   })
 
   const darkVariables = writeVariables({
     ...darkDocsColors,
     ...darkDeviceColors,
     ...darkStageColors,
+    ...darkMetalColors,
   })
 
   return [

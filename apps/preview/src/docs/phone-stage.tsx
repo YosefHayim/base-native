@@ -1,12 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-import {
-  AndroidDevice,
-  IphoneDevice,
-  PHONE_HEIGHT,
-  PHONE_WIDTH,
-} from '@/home/phone-device'
+import { AndroidDevice, IphoneDevice, PHONE_WIDTH } from '@/home/phone-device'
 
 export type PhoneKind = 'iphone' | 'android'
 
@@ -57,7 +52,6 @@ export function PhoneStage({
 }: PhoneStageProps) {
   const { Device, roomWidth, roomHeight, fullHeight } = stages[device]
   const screenScale = roomWidth / REAL_WIDTH
-  const deviceScale = width / PHONE_WIDTH
   let screenHeight = roomHeight
 
   if (isFull) {
@@ -71,24 +65,20 @@ export function PhoneStage({
   }
 
   return (
-    <View style={{ width, height: PHONE_HEIGHT * deviceScale }}>
-      <View style={[looks.device, { transform: [{ scale: deviceScale }] }]}>
-        <Device hasLightSigns={hasLightSigns} isFull={isFull} isStraight={true}>
-          <View style={looks.room}>
-            <View style={[looks.screen, screenLook]}>{children}</View>
-          </View>
-        </Device>
+    <Device
+      hasLightSigns={hasLightSigns}
+      isFull={isFull}
+      isStraight={true}
+      scale={width / PHONE_WIDTH}
+    >
+      <View style={looks.room}>
+        <View style={[looks.screen, screenLook]}>{children}</View>
       </View>
-    </View>
+    </Device>
   )
 }
 
 const looks = StyleSheet.create({
-  device: {
-    width: PHONE_WIDTH,
-    height: PHONE_HEIGHT,
-    transformOrigin: 'top left',
-  },
   room: {
     flex: 1,
   },
