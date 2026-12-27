@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import {
   type StyleProp,
   StyleSheet,
@@ -22,6 +23,7 @@ import {
   isPeriodAllowed,
   writePeriodKey,
 } from './calendar-periods'
+import { useLocale } from './locale'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -77,6 +79,13 @@ export function CalendarDayGrid({
   onDayPress,
 }: CalendarDayGridProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale()
+  const weekdays = useMemo(
+    function nameWeekdays() {
+      return listWeekdays(locale)
+    },
+    [locale],
+  )
   const weeks = listMonthWeeks(month, showOutsideDays)
 
   function showCell(cell: MonthCell) {
@@ -115,7 +124,7 @@ export function CalendarDayGrid({
   return (
     <View style={looks.grid}>
       <View style={looks.week}>
-        {WEEKDAYS.map(function showWeekday(weekday) {
+        {weekdays.map(function showWeekday(weekday) {
           return (
             <View key={weekday.id} style={looks.weekday}>
               <Text style={looks.weekdayLabel}>{weekday.label}</Text>
@@ -149,6 +158,7 @@ export function CalendarDay({
   style,
 }: CalendarDayProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale()
   const isChosen = selected || rangeStart || rangeEnd
 
   function press() {
@@ -160,7 +170,7 @@ export function CalendarDay({
       isChosen={isChosen}
       isDisabled={disabled}
       keyboard={keyboard}
-      label={writeSpokenDay(day)}
+      label={writeSpokenDay(day, locale)}
       style={[
         looks.day,
         rangeMiddle && looks.middleDay,
@@ -208,8 +218,8 @@ function pickRangeCorners(flags: CalendarDayFlags, hasSpanEnd: boolean) {
   return null
 }
 
-function writeSpokenDay(day: Date): string {
-  const formatter = new Intl.DateTimeFormat(undefined, {
+function writeSpokenDay(day: Date, locale: string | undefined): string {
+  const formatter = new Intl.DateTimeFormat(locale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -218,8 +228,8 @@ function writeSpokenDay(day: Date): string {
   return formatter.format(day)
 }
 
-function listWeekdays() {
-  const formatter = new Intl.DateTimeFormat(undefined, { weekday: 'narrow' })
+function listWeekdays(locale: string | undefined) {
+  const formatter = new Intl.DateTimeFormat(locale, { weekday: 'narrow' })
   // 7 January 2024 was a Sunday.
   const [firstWeek = []] = listMonthWeeks(new Date(2024, 0, 7), true)
 
@@ -227,8 +237,6 @@ function listWeekdays() {
     return { id: `weekday ${day.getDay()}`, label: formatter.format(day) }
   })
 }
-
-const WEEKDAYS = listWeekdays()
 
 const rangeCorners = StyleSheet.create({
   start: {

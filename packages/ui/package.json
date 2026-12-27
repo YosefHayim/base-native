@@ -192,6 +192,7 @@
     "./color-picker": "./src/color-picker.tsx",
     "./brand-mark": "./src/brand-mark.tsx",
     "./entrance": "./src/entrance.tsx",
+    "./locale": "./src/locale.tsx",
     "./theme-toggle": "./src/theme-toggle.tsx",
     "./theme": "./src/theme.ts",
     "./theme-provider": "./src/theme-provider.tsx",

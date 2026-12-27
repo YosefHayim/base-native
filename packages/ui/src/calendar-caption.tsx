@@ -12,6 +12,7 @@ import {
   readPageWords,
   writePageTitle,
 } from './calendar-words'
+import { useLocale } from './locale'
 import {
   ChevronDownMark,
   ChevronLeftMark,
@@ -104,7 +105,8 @@ function CalendarTitle({
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const [isHovered, setIsHovered] = useState(false)
-  const title = writePageTitle(page)
+  const locale = useLocale()
+  const title = writePageTitle(page, locale)
   const isDropdown = captionLayout == 'dropdown'
 
   function markHovered() {

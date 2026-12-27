@@ -52,8 +52,10 @@ import {
   writePageTitle,
 } from './calendar-words'
 import { Entrance, type EntrancePreset } from './entrance'
+import { useLocale } from './locale'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useIsInBuiltPage } from './use-is-in-built-page'
 
 export {
   isSameCalendarDay,
@@ -104,6 +106,10 @@ interface CalendarRoomProps extends CalendarBaseProps {
   onTodayChoose: (today: Date) => void
 }
 
+interface CalendarPagesProps extends CalendarRoomProps {
+  today: Date
+}
+
 interface TodayButtonProps {
   label: string
   isDisabled: boolean
@@ -117,6 +123,9 @@ interface GridFocus {
 }
 
 const noFocus: GridFocus = { date: null, isWanted: false }
+
+// Its month takes five rows, as most months do, so the room keeps its height.
+const LONG_AGO = new Date(2009, 11, 1)
 
 export function Calendar(props: CalendarProps) {
   const { entrance = 'rise' } = props
@@ -161,8 +170,35 @@ export function Calendar(props: CalendarProps) {
   )
 }
 
+// A website is built on one day and read on another. So a built page marks no
+// day as today, and a month that only today would choose waits unseen.
+function CalendarRoom(props: CalendarRoomProps) {
+  const looks = useLooks(describeLooks)
+  const isInBuiltPage = useIsInBuiltPage()
+
+  if (isInBuiltPage == false) {
+    return <CalendarPages key="visit" {...props} today={new Date()} />
+  }
+
+  const opensOnToday =
+    props.month == null &&
+    props.defaultMonth == null &&
+    props.selectedDay == null &&
+    props.selectedSpan == null
+
+  return (
+    <CalendarPages
+      key="built"
+      {...props}
+      style={[props.style, opensOnToday && looks.unseen]}
+      today={LONG_AGO}
+    />
+  )
+}
+
 // A caption above one room that holds the days, the months or the years.
-function CalendarRoom({
+function CalendarPages({
+  today,
   mode,
   selectedDay,
   selectedSpan,
@@ -180,12 +216,12 @@ function CalendarRoom({
   style,
   onDayChoose,
   onTodayChoose,
-}: CalendarRoomProps) {
+}: CalendarPagesProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const isRightToLeft = useIsRightToLeft()
   const titleRef = useRef<ComponentRef<typeof View>>(null)
-  const today = new Date()
+  const locale = useLocale()
   const limits = { minDate, maxDate }
   const allLabels = { ...defaultCalendarLabels, ...labels }
 
@@ -216,7 +252,7 @@ function CalendarRoom({
   const [hasMoved, setHasMoved] = useState(false)
 
   const page: CalendarPage = browsedPage ?? { view: 'days', month: daysMonth }
-  const title = writePageTitle(page)
+  const title = writePageTitle(page, locale)
   const weekCount = listMonthWeeks(daysMonth, showOutsideDays).length
   const gridSize = readDayGridSize(weekCount, theme)
   let spokenPage = ''
@@ -467,6 +503,9 @@ function describeLooks(theme: Theme) {
     room: {
       alignSelf: 'flex-start',
       gap: theme.dialogGap,
+    },
+    unseen: {
+      opacity: 0,
     },
     todayButton: {
       alignItems: 'center',
