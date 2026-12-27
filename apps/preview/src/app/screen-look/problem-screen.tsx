@@ -1,3 +1,4 @@
+import { DirectionProvider } from 'base-native/direction'
 import { ProblemScreen, type ProblemWords } from 'base-native/problem-screen'
 import { useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
@@ -77,7 +78,11 @@ function ProblemLook({ state, insets }: ProblemLookProps) {
       return <BrokenLook insets={insets} words={copy.german} />
 
     case 'hebrew':
-      return <BrokenLook insets={insets} words={copy.hebrew} />
+      return (
+        <DirectionProvider direction="rtl">
+          <BrokenLook insets={insets} words={copy.hebrew} />
+        </DirectionProvider>
+      )
 
     case 'back':
       return (
