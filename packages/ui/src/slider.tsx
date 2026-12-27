@@ -6,12 +6,20 @@ import {
   type StyleProp,
   StyleSheet,
   View,
+  type ViewProps,
   type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { useIsRightToLeft, useMarkerPose } from './moving-marker'
+import {
+  type MarkerGoal,
+  readMarkerBox,
+  readRestingGoal,
+} from './moving-marker-shape'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useMarkerStrength, useSelectionMotion } from './use-selection-motion'
 
 type SliderOrientation = 'horizontal' | 'vertical'
 
@@ -29,6 +37,7 @@ interface SliderProps {
 }
 
 interface SliderSession {
+  isRightToLeft: boolean
   shownThumbs: readonly number[]
   min: number
   max: number
@@ -59,7 +68,37 @@ interface ThumbPointer {
   fromEnd: boolean
 }
 
+interface SlidingThumbProps extends ViewProps {
+  isHeld: boolean
+  orientation: SliderOrientation
+  percent: number
+  trackLength: number
+}
+
+interface SlidingRangeProps {
+  endPercent: number
+  isHeld: boolean
+  orientation: SliderOrientation
+  startPercent: number
+  style: StyleProp<ViewStyle>
+  trackLength: number
+}
+
+interface ThumbGoal {
+  percent: number
+  trackLength: number
+  thumbSide: number
+  isHeld: boolean
+}
+
+interface SlidingThumbPlace {
+  box: ReturnType<typeof readMarkerBox>
+  orientation: SliderOrientation
+  thumbSide: number
+}
+
 interface ThumbDrag {
+  isRightToLeft: boolean
   thumbs: readonly number[]
   min: number
   max: number
@@ -111,6 +150,11 @@ export function Slider({
     return startingThumbs.slice()
   }
 
+  const isRightToLeft = useIsRightToLeft()
+  const selectionMotion = useSelectionMotion()
+  // Stays unknown for the classic slider, whose thumb jumps under the finger.
+  const [trackLength, setTrackLength] = useState<number | null>(null)
+  const [heldThumbIndex, setHeldThumbIndex] = useState<number | null>(null)
   const [heldThumbs, setHeldThumbs] = useState(createHeldThumbs)
   const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
     null,
@@ -151,6 +195,7 @@ export function Slider({
       }
 
       const drag = {
+        isRightToLeft: sliderSession.isRightToLeft,
         thumbs: sliderSession.shownThumbs,
         min: sliderSession.min,
         max: sliderSession.max,
@@ -170,6 +215,7 @@ export function Slider({
       }
 
       draggedThumbIndex.current = dragged.thumbIndex
+      setHeldThumbIndex(dragged.thumbIndex)
       publishThumbs(sliderSession, dragged.nextThumbs)
     }
 
@@ -206,12 +252,18 @@ export function Slider({
       return false
     }
 
+    function letGoOfThumb() {
+      setHeldThumbIndex(null)
+    }
+
     setPan(
       PanResponder.create({
         onStartShouldSetPanResponder: claimDrag,
         onMoveShouldSetPanResponder: claimDrag,
         onPanResponderGrant: placeThumbAtGrant,
         onPanResponderMove: placeThumbAtMove,
+        onPanResponderRelease: letGoOfThumb,
+        onPanResponderTerminate: letGoOfThumb,
         onPanResponderTerminationRequest: keepThumbDrag,
       }),
     )
@@ -225,6 +277,7 @@ export function Slider({
   useLayoutEffect(
     function rememberSliderSession() {
       session.current = {
+        isRightToLeft,
         shownThumbs,
         min,
         max,
@@ -240,6 +293,7 @@ export function Slider({
       changeThumbs,
       disabled,
       isControlled,
+      isRightToLeft,
       max,
       min,
       orientation,
@@ -248,30 +302,45 @@ export function Slider({
     ],
   )
 
-  function showThumb(spot: ThumbSpot) {
+  function showThumb(spot: ThumbSpot, thumbPlace: number) {
     const thumbEdge = pickThumbEdge(orientation, looks)
     const thumbAlong = placeThumbAlong(spot.percent, orientation)
 
+    const thumb = {
+      accessibilityRole: 'adjustable',
+      accessibilityState: { disabled },
+      accessibilityValue: { min, max, now: spot.thumb },
+      pointerEvents: 'none',
+      style: [looks.thumb, thumbEdge, thumbAlong],
+    } satisfies ViewProps
+
+    if (trackLength == null) {
+      return <View key={spot.spotKey} {...thumb} />
+    }
+
+    // Another track length is a new place, not a way to travel.
     return (
-      <View
-        accessibilityRole="adjustable"
-        accessibilityState={{ disabled }}
-        accessibilityValue={{
-          min,
-          max,
-          now: spot.thumb,
-        }}
-        key={spot.spotKey}
-        pointerEvents="none"
-        style={[looks.thumb, thumbEdge, thumbAlong]}
+      <SlidingThumb
+        {...thumb}
+        isHeld={thumbPlace == heldThumbIndex}
+        key={`${spot.spotKey}-${trackLength}`}
+        orientation={orientation}
+        percent={spot.percent}
+        trackLength={trackLength}
       />
     )
   }
 
   function rememberLayout(event: LayoutChangeEvent) {
-    layoutRef.current = {
+    const trackLayout = {
       width: event.nativeEvent.layout.width,
       height: event.nativeEvent.layout.height,
+    }
+
+    layoutRef.current = trackLayout
+
+    if (selectionMotion == 'liquid') {
+      setTrackLength(readTrackLength(trackLayout, orientation))
     }
   }
 
@@ -299,13 +368,83 @@ export function Slider({
         style={rootLook}
       >
         <View pointerEvents="none" style={[looks.track, chosenTrackLook]}>
-          <View style={[looks.range, chosenRangeDirection, rangePlace]} />
+          {trackLength == null && (
+            <View style={[looks.range, chosenRangeDirection, rangePlace]} />
+          )}
+
+          {trackLength != null && (
+            <SlidingRange
+              endPercent={rangeEnd}
+              isHeld={heldThumbIndex != null}
+              key={trackLength}
+              orientation={orientation}
+              startPercent={rangeStart}
+              style={[looks.range, chosenRangeDirection]}
+              trackLength={trackLength}
+            />
+          )}
         </View>
 
         {thumbSpots.map(showThumb)}
       </View>
     </Entrance>
   )
+}
+
+function SlidingThumb({
+  isHeld,
+  orientation,
+  percent,
+  style,
+  trackLength,
+  ...thumb
+}: SlidingThumbProps) {
+  const theme = useTheme()
+  const strength = useMarkerStrength()
+  const thumbSide = theme.switchThumb
+  const goal = readThumbGoal({ percent, trackLength, thumbSide, isHeld })
+  const pose = useMarkerPose(goal)
+
+  const box = readMarkerBox({ pose, thickness: thumbSide, strength })
+
+  return (
+    <View
+      {...thumb}
+      style={[
+        style,
+        writeThumbShadow(box.lift),
+        placeSlidingThumb({ box, orientation, thumbSide }),
+      ]}
+    />
+  )
+}
+
+// It ends in the middle of the thumbs, so it takes the very same way.
+function SlidingRange({
+  endPercent,
+  isHeld,
+  orientation,
+  startPercent,
+  style,
+  trackLength,
+}: SlidingRangeProps) {
+  const theme = useTheme()
+  const track = { trackLength, thumbSide: theme.switchThumb, isHeld }
+  const startGoal = readThumbGoal({ ...track, percent: startPercent })
+  const endGoal = readThumbGoal({ ...track, percent: endPercent })
+
+  const startPose = useMarkerPose(startGoal)
+  const endPose = useMarkerPose(endGoal)
+
+  const start = (startPose.left.at + startPose.right.at) / 2
+  const end = (endPose.left.at + endPose.right.at) / 2
+  const length = Math.max(end - start, 0)
+
+  if (orientation == 'vertical') {
+    return <View style={[style, { bottom: start, height: length }]} />
+  }
+
+  return <View style={[style, { start, width: length }]} />
 }
 
 const TRACK_THICKNESS = 6
@@ -372,7 +511,7 @@ function describeLooks(theme: Theme) {
     },
     thumbHorizontal: {
       top: CROSS_START,
-      marginLeft: -thumbHalf,
+      marginStart: -thumbHalf,
     },
     thumbVertical: {
       left: CROSS_START,
@@ -443,6 +582,74 @@ export function clampThumb(
   }
 
   return snapped
+}
+
+function readThumbGoal({
+  percent,
+  trackLength,
+  thumbSide,
+  isHeld,
+}: ThumbGoal): MarkerGoal {
+  const center = (percent / RANGE_END_PERCENT) * trackLength
+
+  return readRestingGoal(
+    { left: center - thumbSide / 2, width: thumbSide },
+    isHeld,
+  )
+}
+
+function placeSlidingThumb({
+  box,
+  orientation,
+  thumbSide,
+}: SlidingThumbPlace): ViewStyle {
+  const across = (thumbSide - box.height) / 2
+  const borderRadius = box.height / 2
+
+  if (orientation == 'vertical') {
+    return {
+      bottom: box.left,
+      left: across,
+      width: box.height,
+      height: box.width,
+      marginBottom: 0,
+      borderRadius,
+    }
+  }
+
+  return {
+    start: box.left,
+    top: across,
+    width: box.width,
+    height: box.height,
+    marginStart: 0,
+    borderRadius,
+  }
+}
+
+function writeThumbShadow(lift: number): ViewStyle | null {
+  if (lift == 0) {
+    return null
+  }
+
+  const down = lift * 3
+  const blur = lift * 10
+  const strength = lift * 0.18
+
+  return { boxShadow: `0 ${down}px ${blur}px rgba(0, 0, 0, ${strength})` }
+}
+
+// The minimum sits at the bottom of a vertical slider, and where reading starts
+// on a horizontal one.
+export function isCountedFromEnd(
+  orientation: SliderOrientation,
+  isRightToLeft: boolean,
+): boolean {
+  if (orientation == 'vertical') {
+    return true
+  }
+
+  return isRightToLeft
 }
 
 function readPercentLabel(percent: number): `${number}%` {
@@ -641,8 +848,7 @@ function readThumbDrag(drag: ThumbDrag): DraggedThumb | null {
 
   const along = readPointerAlong(drag.pointer, drag.orientation)
 
-  // The minimum sits at the bottom, matching the Radix vertical slider.
-  const isFromEnd = drag.orientation == 'vertical'
+  const isFromEnd = isCountedFromEnd(drag.orientation, drag.isRightToLeft)
   const nextThumb = readThumbFromPointer({
     along,
     length,
@@ -811,7 +1017,7 @@ function placeThumbAlong(
 
   switch (orientation) {
     case 'horizontal':
-      return { left: along }
+      return { start: along }
 
     case 'vertical':
       return { bottom: along }
@@ -829,7 +1035,7 @@ function placeRangeLook(
 
   switch (orientation) {
     case 'horizontal':
-      return { left: start, width: spanLabel }
+      return { start, width: spanLabel }
 
     case 'vertical':
       return { bottom: start, height: spanLabel }

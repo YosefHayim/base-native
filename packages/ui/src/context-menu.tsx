@@ -19,6 +19,7 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { GrowingPanel } from './growing-panel'
 import { ChevronRightMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -324,14 +325,14 @@ export function ContextMenuContent({
   }
 
   // pageX is the physical left of the finger, so the card uses left rather than start.
-  const cardPlace: ViewStyle = {
+  const fingerPlace = {
     top: menuOpen.pressPoint.pageY,
     left: menuOpen.pressPoint.pageX,
   }
 
   return (
     <Modal
-      animationType="fade"
+      animationType="none"
       statusBarTranslucent
       transparent
       visible
@@ -344,14 +345,15 @@ export function ContextMenuContent({
           onPress={handleDismissPress}
         />
 
-        <Entrance
-          preset="rise"
-          style={[looks.card, looks.cardAnchor, cardPlace, style]}
+        <GrowingPanel
+          from={{ ...fingerPlace, width: 0, height: 0 }}
+          place={fingerPlace}
+          style={[looks.card, style]}
         >
           <View accessibilityRole="menu" accessibilityViewIsModal>
             <PlainWords>{children}</PlainWords>
           </View>
-        </Entrance>
+        </GrowingPanel>
       </View>
     </Modal>
   )
@@ -680,7 +682,6 @@ const menuMinWidth = 128
 const insetStartPadding = 32
 const menuBorderWidth = 1
 const separatorThickness = 1
-const menuCardLayer = 1
 
 function describeLooks(theme: Theme) {
   const radioDotSize = theme.switchThumb / 2
@@ -701,10 +702,6 @@ function describeLooks(theme: Theme) {
       borderRadius: theme.radiusPanel,
       boxShadow: theme.panelShadow,
       padding: theme.actionGap,
-    },
-    cardAnchor: {
-      position: 'absolute',
-      zIndex: menuCardLayer,
     },
     subCard: {
       marginTop: theme.captionGap,

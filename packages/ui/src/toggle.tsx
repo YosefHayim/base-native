@@ -1,4 +1,10 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from 'react'
 import {
   Animated,
   Platform,
@@ -42,6 +48,15 @@ interface ToggleProps {
   entrance?: EntrancePreset
 }
 
+interface SharedToggleFill {
+  isTravelling: boolean
+  onPressIn: () => void
+  onPressOut: () => void
+}
+
+// A group lends its toggles one fill. While it travels, theirs are hidden.
+export const sharedToggleFill = createContext<SharedToggleFill | null>(null)
+
 function ToggleLabel({ children }: ToggleLabelProps) {
   const looks = useLooks(describeLooks)
   const isStringChild = typeof children == 'string'
@@ -65,6 +80,8 @@ export function Toggle({
   entrance = 'rise',
 }: ToggleProps) {
   const looks = useLooks(describeLooks)
+  const sharedFill = useContext(sharedToggleFill)
+  const isFillShown = sharedFill == null || sharedFill.isTravelling == false
   const [storedPressed, setStoredPressed] = useState(defaultPressed)
   const pressedOrNull = pressed ?? null
   const shownPressed = pickTogglePressed(pressedOrNull, storedPressed)
@@ -139,12 +156,16 @@ export function Toggle({
         accessibilityState={{ disabled, selected: shownPressed }}
         disabled={disabled}
         onPress={handlePress}
+        onPressIn={sharedFill?.onPressIn}
+        onPressOut={sharedFill?.onPressOut}
         style={pickChosenStyle}
       >
-        <Animated.View
-          pointerEvents="none"
-          style={[looks.fill, { opacity: fill }]}
-        />
+        {isFillShown && (
+          <Animated.View
+            pointerEvents="none"
+            style={[looks.fill, { opacity: fill }]}
+          />
+        )}
         <ToggleLabel>{children}</ToggleLabel>
       </Pressable>
     </Entrance>

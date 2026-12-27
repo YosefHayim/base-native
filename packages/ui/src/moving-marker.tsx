@@ -1,0 +1,191 @@
+import { useEffect, useEffectEvent } from 'react'
+import {
+  I18nManager,
+  Platform,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { useDirection } from './direction'
+import {
+  createRestingMarker,
+  isMarkerStill,
+  type MarkerGoal,
+  type MarkerPose,
+  type MarkerStrength,
+  moveMarker,
+  readMarkerBox,
+} from './moving-marker-shape'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
+import { useMovingPose } from './use-moving-pose'
+import { useMarkerStrength } from './use-selection-motion'
+
+// React Native's styles leave out touchAction. React Native Web gives it to the
+// browser, so a finger that moves up or down still scrolls the page.
+declare module 'react-native' {
+  interface ViewStyle {
+    touchAction?: 'none' | 'pan-y'
+  }
+}
+
+interface MovingMarkerProps {
+  goal: MarkerGoal
+  thickness: number
+  radius: number
+  strength?: MarkerStrength
+  // A raised marker is a plate above its track, a quiet one is only a color.
+  raised?: boolean
+  // Told on every picture where the middle is, so words can change under it.
+  onMove?: (center: number) => void
+  style?: StyleProp<ViewStyle>
+}
+
+interface MarkerPlateProps extends Omit<MovingMarkerProps, 'goal' | 'onMove'> {
+  pose: MarkerPose
+}
+
+export function MovingMarker({ goal, onMove, ...plate }: MovingMarkerProps) {
+  const pose = useMarkerPose(goal, plate.strength)
+  const center = (pose.left.at + pose.right.at) / 2
+
+  const tellCenter = useEffectEvent(function tellCenter(nextCenter: number) {
+    onMove?.(nextCenter)
+  })
+
+  useEffect(
+    function followCenter() {
+      tellCenter(center)
+    },
+    [center],
+  )
+
+  return <MarkerPlate pose={pose} {...plate} />
+}
+
+export function useMarkerPose(
+  goal: MarkerGoal,
+  strengthOfThisOne?: MarkerStrength,
+): MarkerPose {
+  const appStrength = useMarkerStrength()
+  const strength = strengthOfThisOne ?? appStrength
+
+  return useMovingPose<MarkerPose>({
+    restingPose: createRestingMarker(goal),
+    movePose: function moveToGoal({ pose, seconds }) {
+      return moveMarker({ pose, goal, strength, seconds })
+    },
+    isStill: function isAtGoal(pose) {
+      return isMarkerStill(pose, goal)
+    },
+  })
+}
+
+export function MarkerPlate({
+  pose,
+  thickness,
+  radius,
+  strength,
+  raised = true,
+  style,
+}: MarkerPlateProps) {
+  const looks = useLooks(describeLooks)
+  const isRightToLeft = useIsRightToLeft()
+  const appStrength = useMarkerStrength()
+
+  const box = readMarkerBox({
+    pose,
+    thickness,
+    strength: strength ?? appStrength,
+  })
+
+  return (
+    <View
+      aria-hidden={true}
+      pointerEvents="none"
+      style={[looks.lane, isRightToLeft && looks.laneFromRight]}
+    >
+      <View
+        style={[
+          looks.plate,
+          raised && looks.raisedPlate,
+          raised && { boxShadow: writeShadow(box.lift) },
+          style,
+          {
+            width: box.width,
+            height: box.height,
+            borderRadius: Math.min(radius, box.height / 2),
+            transform: [{ translateX: box.left }],
+          },
+        ]}
+      >
+        {raised && <View style={looks.light} />}
+      </View>
+    </View>
+  )
+}
+
+// A phone follows its own language, the web follows the DirectionProvider.
+export function useIsRightToLeft(): boolean {
+  const direction = useDirection()
+
+  if (Platform.OS == 'web') {
+    return direction == 'rtl'
+  }
+
+  return I18nManager.getConstants().isRTL
+}
+
+function writeShadow(lift: number): string {
+  const down = 1 + lift * 3
+  const blur = 3 + lift * 9
+  const strength = 0.12 + lift * 0.04
+
+  return `0 ${down}px ${blur}px rgba(0, 0, 0, ${strength}), ${EDGE_SHADOW}`
+}
+
+const EDGE_SHADOW = '0 0 0 0.5px rgba(0, 0, 0, 0.06)'
+
+// White on the light theme's white changes nothing. On the dark theme it lifts
+// the plate off the track, where a shadow can't be seen. More light than this
+// would make quiet words on the plate hard to read.
+const LIGHT_FROM_ABOVE = 'rgba(255, 255, 255, 0.18)'
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    lane: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      alignItems: 'flex-start',
+      justifyContent: 'center',
+    },
+    // The places are measured from the left, also where reading starts right.
+    laneFromRight: {
+      alignItems: 'flex-end',
+    },
+    plate: {
+      borderCurve: 'continuous',
+    },
+    raisedPlate: {
+      overflow: 'hidden',
+      backgroundColor: theme.background,
+    },
+    light: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      backgroundColor: LIGHT_FROM_ABOVE,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

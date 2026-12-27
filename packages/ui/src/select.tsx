@@ -30,6 +30,7 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { GrowingPanel } from './growing-panel'
 import { ChevronDownMark, ChevronUpMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -123,11 +124,21 @@ interface SelectContentProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface SelectListCardProps {
+interface FadingSelectCardProps {
   children: ReactNode
-  position: SelectPosition
   style: StyleProp<ViewStyle>
   onLayout: (layoutEvent: LayoutChangeEvent) => void
+}
+
+interface SelectListCardProps extends FadingSelectCardProps {
+  placedList: PlacedList | null
+  position: SelectPosition
+  triggerFrame: TriggerFrame | null
+}
+
+interface PlacedList {
+  place: { left: number; top: number }
+  size: ViewStyle | null
 }
 
 interface ScrollEdgeButtonProps {
@@ -479,7 +490,7 @@ function FadingSelectCard({
   children,
   style,
   onLayout,
-}: Omit<SelectListCardProps, 'position'>) {
+}: FadingSelectCardProps) {
   function rememberOpacity() {
     return createHiddenOpacity()
   }
@@ -513,10 +524,27 @@ function FadingSelectCard({
 
 function SelectListCard({
   children,
+  placedList,
   position,
   style,
+  triggerFrame,
   onLayout,
 }: SelectListCardProps) {
+  const isPlaced = placedList != null && triggerFrame != null
+
+  if (isPlaced) {
+    return (
+      <GrowingPanel
+        from={triggerFrame}
+        onLayout={onLayout}
+        place={placedList.place}
+        style={[style, placedList.size]}
+      >
+        {children}
+      </GrowingPanel>
+    )
+  }
+
   const isPopper = position == 'popper'
 
   if (isPopper) {
@@ -675,7 +703,7 @@ export function SelectContent({
   const listOverflows = readListOverflows(contentHeight, viewportHeight)
   const showUp = readShowScrollButton(shared.isUpClaimed, listOverflows)
   const showDown = readShowScrollButton(shared.isDownClaimed, listOverflows)
-  const cardLook = [looks.list, placedList, style]
+  const cardLook = [looks.list, style]
 
   return (
     <Modal
@@ -688,8 +716,10 @@ export function SelectContent({
         <Pressable style={looks.overlay} onPress={handleOutsidePress} />
 
         <SelectListCard
+          placedList={placedList}
           position={position}
           style={cardLook}
+          triggerFrame={shared.triggerFrame}
           onLayout={handleCardLayout}
         >
           <ScrollEdgeButton
@@ -1185,30 +1215,17 @@ function readShowScrollButton(
   return listOverflows
 }
 
-function placeList(
-  alignedLeft: number,
-  alignedTop: number,
-  popperWidth: number | null,
-): ViewStyle {
+function readListSize(popperWidth: number | null): ViewStyle | null {
   const isPopper = popperWidth != null
 
   if (isPopper) {
-    return {
-      position: 'absolute',
-      top: alignedTop,
-      left: alignedLeft,
-      width: popperWidth,
-    }
+    return { width: popperWidth }
   }
 
-  return {
-    position: 'absolute',
-    top: alignedTop,
-    left: alignedLeft,
-  }
+  return null
 }
 
-function readPlacedList(placement: ListPlacement): ViewStyle | null {
+function readPlacedList(placement: ListPlacement): PlacedList | null {
   const frame = placement.frame
   const isFrameMissing = frame == null
 
@@ -1225,7 +1242,10 @@ function readPlacedList(placement: ListPlacement): ViewStyle | null {
     placement.selectedOffset,
   )
 
-  return placeList(alignedLeft, alignedTop, popperWidth)
+  return {
+    place: { left: alignedLeft, top: alignedTop },
+    size: readListSize(popperWidth),
+  }
 }
 
 function useSelectShared(): SelectShared {

@@ -20,6 +20,7 @@ import {
 
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
+import { GrowingPanel } from './growing-panel'
 import { ChevronRightMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -247,20 +248,34 @@ function MenuAnchoredCard({
   style,
 }: MenuAnchoredCardProps) {
   const looks = useLooks(describeLooks)
-  const anchorLook = createAnchorLook(anchor, sideOffset)
+
+  const triggerFrame = {
+    left: anchor.pageX,
+    top: anchor.pageY,
+    width: anchor.width,
+    height: anchor.height,
+  }
+
+  // pageX from measureInWindow is the physical left edge.
+  const cardPlace = {
+    left: anchor.pageX,
+    top: anchor.pageY + anchor.height + sideOffset,
+  }
 
   return (
     <Modal animationType="none" onRequestClose={onDismiss} transparent visible>
       <View pointerEvents="box-none" style={looks.dismissFrame}>
         <Pressable onPress={onDismiss} style={looks.dismissFill} />
 
-        <View
+        <GrowingPanel
           accessibilityRole="menu"
+          from={triggerFrame}
           onStartShouldSetResponder={claimMenuCard}
-          style={[looks.card, anchorLook, style]}
+          place={cardPlace}
+          style={[looks.card, style]}
         >
           {children}
-        </View>
+        </GrowingPanel>
       </View>
     </Modal>
   )
@@ -1036,19 +1051,6 @@ function createFlowGap(sideOffset: number, looks: Looks): StyleProp<ViewStyle> {
   }
 }
 
-function createAnchorLook(anchor: MenuAnchor, sideOffset: number): ViewStyle {
-  const cardTop = anchor.pageY + anchor.height + sideOffset
-
-  // pageX from measureInWindow is the physical left edge.
-  return {
-    position: 'absolute',
-    top: cardTop,
-    left: anchor.pageX,
-    zIndex: menuCardLayer,
-    alignSelf: 'flex-start',
-  }
-}
-
 function claimMenuCard() {
   return true
 }
@@ -1056,7 +1058,6 @@ function claimMenuCard() {
 export function DropdownMenuPortal({ children }: DropdownMenuPortalProps) {
   return children
 }
-const menuCardLayer = 1
 
 // A missing parent is a bug, so the parts throw instead of guessing a flag.
 const sharedMenuOpen = createContext<MenuOpen | null>(null)
