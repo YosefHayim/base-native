@@ -1,8 +1,12 @@
 /**
  * The logos are trademarks of their companies. Do not redraw these paths.
- * Many come from Simple Icons (CC0). Google, Facebook, Apple, X, Figma and Dribbble
- * are drawn as in Untitled UI's components, MIT License, Copyright (c) 2025 Untitled UI.
- * The full notes: https://github.com/YosefHayim/touchmade/tree/main/packages/ui/licenses
+ * Many come from Simple Icons (CC0), Slack and Google Play in color from gilbarbara/logos (CC0).
+ * The others are under the MIT License. Keep this note with them:
+ * Google, Facebook, Apple, X, Figma, Dribbble: Copyright (c) 2025 Untitled UI.
+ * Amazon: Copyright (c) 2019-2024 The Bootstrap Authors.
+ * Zoom: Copyright (c) 2015-2021 Aniket Suvarna (Boxicons).
+ * Galaxy Store: Copyright (c) 2017-present, VK LLC.
+ * The full texts: https://github.com/YosefHayim/touchmade/tree/main/packages/ui/licenses
  */
 
 const NS = 'http://www.w3.org/2000/svg'
@@ -100,13 +104,13 @@ export const BRAND_ICON_PATHS = {
   figmaOutlinePath:
     'M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z',
   googlePlayRedPath:
-    'M199.9 237.8 1.4 470.17c7.22 24.57 30.16 41.81 55.8 41.81 11.16 0 20.93-2.79 29.3-8.37l244.16-139.46L199.9 237.8z',
+    'M119.553 134.916L1.06 259.061a32.14 32.14 0 0 0 47.062 19.071l133.327-75.934z',
   googlePlayYellowPath:
-    'm433.91 205.1-104.65-60-111.61 110.22 113.01 108.83 104.64-58.6c18.14-9.77 30.7-29.3 30.7-50.23-1.4-20.93-13.95-40.46-32.09-50.22z',
-  googlePlayGreenPath:
-    'M199.42 273.45 329.27 145.1 87.9 8.37C79.53 2.79 68.36 0 57.2 0 30.7 0 6.98 18.14 1.4 41.86l198.02 231.59z',
+    'M239.37 113.814L181.715 80.79l-64.898 56.95l65.162 64.28l57.216-32.67a31.345 31.345 0 0 0 0-55.537z',
   googlePlayBluePath:
-    'M1.39 41.86C0 46.04 0 51.63 0 57.2v397.64c0 5.57 0 9.76 1.4 15.34l216.27-214.86L1.39 41.86z',
+    'M1.06 23.487A30.6 30.6 0 0 0 0 31.61v219.327a32.3 32.3 0 0 0 1.06 8.124l122.555-120.966z',
+  googlePlayGreenPath:
+    'm120.436 141.274l61.278-60.483L48.564 4.503A32.85 32.85 0 0 0 32.051 0C17.644-.028 4.978 9.534 1.06 23.399z',
   googlePlayOneColorPath:
     'M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z',
   galaxyStorePlatePath:
@@ -215,11 +219,11 @@ export const BRAND_ICON_SVGS = {
     ]),
   },
   'google-play': {
-    svg: svg('-23 0 512 512', [
+    svg: svg('-13.5 0 283 283', [
       path(BRAND_ICON_PATHS.googlePlayRedPath, '#EA4335'),
       path(BRAND_ICON_PATHS.googlePlayYellowPath, '#FBBC04'),
-      path(BRAND_ICON_PATHS.googlePlayGreenPath, '#34A853'),
       path(BRAND_ICON_PATHS.googlePlayBluePath, '#4285F4'),
+      path(BRAND_ICON_PATHS.googlePlayGreenPath, '#34A853'),
     ]),
     monoSvg: svg('0 0 24 24', [
       inheritedPath(BRAND_ICON_PATHS.googlePlayOneColorPath),

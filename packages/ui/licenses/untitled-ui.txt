@@ -1,6 +1,7 @@
-Some everyday components follow the open source components of Untitled UI (https://github.com/untitleduico/react), and some company logos in
-src/brand-icon-svgs.ts are the ones drawn there. Touchmade is not affiliated with
-Untitled UI.
+Some everyday components follow the open source components of Untitled UI
+(https://github.com/untitleduico/react). The wreath in src/rating-badge.tsx and some
+company logos in src/brand-icon-svgs.ts are the ones drawn there. Touchmade is not
+affiliated with Untitled UI.
 
 ----------------------------------------------------------------------
 

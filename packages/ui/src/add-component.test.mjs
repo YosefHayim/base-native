@@ -226,6 +226,50 @@ function replacesAChangedCopyWhenAsked() {
   }
 }
 
+function keepsTheLicenseNoteInACopy() {
+  const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
+
+  try {
+    for (const name of ['flag', 'brand-icon']) {
+      copyComponentFiles({ sourceDirectory, name, destinationDirectory })
+    }
+
+    const flagCopy = readFileSync(
+      join(destinationDirectory, 'flag.tsx'),
+      'utf8',
+    )
+    const logosCopy = readFileSync(
+      join(destinationDirectory, 'brand-icon-svgs.ts'),
+      'utf8',
+    )
+
+    for (const author of ['@catamphetamine', 'Ben Darlow', 'HatScripts']) {
+      expect(flagCopy).toContain(author)
+    }
+
+    for (const author of ['Untitled UI', 'Bootstrap Authors', 'VK LLC']) {
+      expect(logosCopy).toContain(author)
+    }
+  } finally {
+    rmSync(destinationDirectory, { recursive: true })
+  }
+}
+
+function publishesTheLicenseNotes() {
+  expect(packageDetails.files).toContain('licenses')
+}
+
+describe('license notes', function describeLicenseNotes() {
+  test(
+    'a copied flag or logo still names who drew it',
+    keepsTheLicenseNoteInACopy,
+  )
+  test(
+    'the npm package brings the full license notes',
+    publishesTheLicenseNotes,
+  )
+})
+
 describe('copyComponentFiles', function describeCopyComponentFiles() {
   test(
     'copies the button into the destination',

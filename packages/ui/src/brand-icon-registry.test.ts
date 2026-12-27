@@ -35,8 +35,8 @@ const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
   'google-play': [
     'googlePlayRedPath',
     'googlePlayYellowPath',
-    'googlePlayGreenPath',
     'googlePlayBluePath',
+    'googlePlayGreenPath',
   ],
   line: ['linePath'],
   linkedin: ['linkedinPath'],
@@ -78,7 +78,7 @@ const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
   github: '0 0 24 24',
   gitlab: '0 0 24 24',
   google: '0 0 24 24',
-  'google-play': '-23 0 512 512',
+  'google-play': '-13.5 0 283 283',
   line: '0 0 24 24',
   linkedin: '0 0 24 24',
   microsoft: '0 0 24 24',
@@ -110,7 +110,7 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   github: [null],
   gitlab: ['#FC6D26'],
   google: ['#4285F4', '#34A853', '#FBBC04', '#EA4335'],
-  'google-play': ['#EA4335', '#FBBC04', '#34A853', '#4285F4'],
+  'google-play': ['#EA4335', '#FBBC04', '#4285F4', '#34A853'],
   line: ['#06C755'],
   linkedin: ['#0A66C2'],
   microsoft: ['#F25022', '#7FBA00', '#00A4EF', '#FFB900'],
@@ -124,7 +124,7 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   zoom: ['#0B5CFF'],
 }
 
-const PATH_DIGEST = '68585067'
+const PATH_DIGEST = '2f2b2ee6'
 
 function readViewBox(svg: string): string | null {
   return svg.match(/viewBox="([^"]+)"/)?.[1] ?? null

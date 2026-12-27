@@ -81,6 +81,16 @@ function usesNoIdsInTheDrawings() {
   }
 }
 
+// ISO 3166-2: IT-82 is Sicily, IT-88 is Sardinia. Only Sicily's flag has yellow.
+function givesSicilyAndSardiniaTheirOwnFlag() {
+  const yellow = '#ffda44'
+
+  for (const shape of FLAG_SHAPES) {
+    expect(readFlagArtwork('IT-82', shape)).toContain(yellow)
+    expect(readFlagArtwork('IT-88', shape)).not.toContain(yellow)
+  }
+}
+
 function returnsTheAbkhaziaCircle() {
   const artwork = readFlagArtwork('GE-AB', 'circle')
 
@@ -122,6 +132,10 @@ function describeReadFlagArtwork() {
   test('keeps every code apps already use', keepsEveryCodeAppsAlreadyUse)
   test('draws every flag in every shape', drawsEveryFlagInEveryShape)
   test('uses no ids, so many flags fit on one screen', usesNoIdsInTheDrawings)
+  test(
+    'gives Sicily and Sardinia their own flag',
+    givesSicilyAndSardiniaTheirOwnFlag,
+  )
 }
 
 function describeReadFlagBox() {
