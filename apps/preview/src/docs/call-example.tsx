@@ -1,5 +1,5 @@
-import { CallScreen, type CallStatus } from 'base-native/call-screen'
 import { useEffect, useState } from 'react'
+import { CallScreen, type CallStatus } from 'touchmade/call-screen'
 
 import copy from '@/copy/call-screen.json'
 

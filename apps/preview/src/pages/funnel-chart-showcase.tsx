@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
-import { FunnelChart } from 'base-native/funnel-chart'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { FunnelChart } from 'touchmade/funnel-chart'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/funnel-chart.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

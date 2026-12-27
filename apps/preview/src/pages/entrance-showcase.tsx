@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Entrance, type EntrancePreset } from 'base-native/entrance'
 import { useState } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Entrance, type EntrancePreset } from 'touchmade/entrance'
 
 import copy from '@/copy/entrance.json'
 import { docsColors } from '@/docs/docs-colors'

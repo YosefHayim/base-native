@@ -1,5 +1,5 @@
-import { entrancePresets } from 'base-native/entrance'
 import { StyleSheet, View } from 'react-native'
+import { entrancePresets } from 'touchmade/entrance'
 
 import copy from '@/copy/design-editor.json'
 import { EntranceTiles } from '@/docs/entrance-tiles'

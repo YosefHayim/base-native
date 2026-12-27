@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { ThinkingTrail } from 'base-native/thinking-trail'
 import { expect, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { ThinkingTrail } from 'touchmade/thinking-trail'
 
 import copy from '@/copy/thinking-trail.json'
 import { ThinkingTrailPreview } from '@/pages/thinking-trail-preview'

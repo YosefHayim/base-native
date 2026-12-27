@@ -1,4 +1,4 @@
-import { CandleTimer } from 'base-native/candle-timer'
+import { CandleTimer } from 'touchmade/candle-timer'
 
 import copy from '@/copy/candle-timer.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

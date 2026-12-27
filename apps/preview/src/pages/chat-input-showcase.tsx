@@ -1,7 +1,3 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { type ChatFile, ChatInput } from 'base-native/chat-input'
-import { design } from 'base-native/design'
-import { FileIcon } from 'base-native/file-icon'
 import { useEffect, useRef, useState } from 'react'
 import {
   ScrollView,
@@ -10,6 +6,10 @@ import {
   Text,
   View,
 } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { type ChatFile, ChatInput } from 'touchmade/chat-input'
+import { design } from 'touchmade/design'
+import { FileIcon } from 'touchmade/file-icon'
 
 import copy from '@/copy/chat-input.json'
 import { docsColors } from '@/docs/docs-colors'

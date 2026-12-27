@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { PaginationNumbered } from 'base-native/pagination'
 import { useState } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { PaginationNumbered } from 'touchmade/pagination'
 
 import copy from '@/copy/pagination.json'
 import { docsColors } from '@/docs/docs-colors'

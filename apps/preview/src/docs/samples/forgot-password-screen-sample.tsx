@@ -1,4 +1,4 @@
-import { ForgotPasswordScreen } from 'base-native/forgot-password-screen'
+import { ForgotPasswordScreen } from 'touchmade/forgot-password-screen'
 
 import { exampleApp } from '../example-app'
 import { ScreenSample } from './screen-sample'

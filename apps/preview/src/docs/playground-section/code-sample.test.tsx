@@ -49,7 +49,7 @@ const lampPlayground = createPlayground({
     { name: 'bulbs', kind: 'readonly Bulb[]', notes: '' },
     { name: 'onLightChange', kind: '(nextIsLit) => void', notes: 'Required.' },
   ],
-  importsByPath: { 'base-native/lamp': { Lamp, Knob } },
+  importsByPath: { 'touchmade/lamp': { Lamp, Knob } },
   start: (
     <Lamp isLit={false} name="Desk" onLightChange={changesSetting('isLit')}>
       <Knob onPress={changesSettingTo('isLit', true, 'handleKnobPress')} />
@@ -75,7 +75,7 @@ const doorPlayground = createPlayground({
     { name: 'open', kind: 'boolean', notes: 'Default false.' },
     { name: 'guests', kind: 'string[]', notes: '' },
   ],
-  importsByPath: { 'base-native/door': { Door } },
+  importsByPath: { 'touchmade/door': { Door } },
   dataTypes: { guests: 'string[]' },
   start: (
     <Door
@@ -100,8 +100,8 @@ function writeLampCode(changedValues: SettingValues) {
 }
 
 function showsPartsStateAndHandlers() {
-  expect(writeLampCode({})).toBe(`import { Knob, Lamp } from 'base-native/lamp'
-import { useState } from 'react'
+  expect(writeLampCode({})).toBe(`import { useState } from 'react'
+import { Knob, Lamp } from 'touchmade/lamp'
 
 export function LampSample() {
   const [isLit, setIsLit] = useState(false)
@@ -168,7 +168,7 @@ function typesWhatTheAppHolds() {
   const code = writeCodeSample(doorPlayground, doorPlayground.start)
 
   expect(code).toContain('useState<string[]>([])')
-  expect(code).toContain("import { Door } from 'base-native/door'")
+  expect(code).toContain("import { Door } from 'touchmade/door'")
 }
 
 function namesLongListsTheAppHolds() {
@@ -178,7 +178,7 @@ function namesLongListsTheAppHolds() {
   const partyPlayground = createPlayground({
     control: Door,
     apiRows: [{ name: 'guests', kind: 'string[]', notes: '' }],
-    importsByPath: { 'base-native/door': { Door } },
+    importsByPath: { 'touchmade/door': { Door } },
     dataTypes: { guests: 'string[]' },
     start: (
       <Door
@@ -209,14 +209,14 @@ function writesPartsOfAGroup() {
   const shelfPlayground = createPlayground({
     control: Shelf.Root,
     apiRows: [{ name: 'Root wide', kind: 'boolean', notes: 'Default false.' }],
-    importsByPath: { 'base-native/shelf': { Shelf } },
+    importsByPath: { 'touchmade/shelf': { Shelf } },
     start: <Shelf.Root />,
   })
 
   const drawing = drawWithSettings(shelfPlayground, { 'Root wide': true })
 
   expect(writeCodeSample(shelfPlayground, drawing)).toBe(
-    `import { Shelf } from 'base-native/shelf'
+    `import { Shelf } from 'touchmade/shelf'
 
 export function ShelfSample() {
   return <Shelf.Root wide />
@@ -234,7 +234,7 @@ function writesWhatAPressDoes() {
   const bellPlayground = createPlayground({
     control: Knob,
     apiRows: [],
-    importsByPath: { 'base-native/bell': { Knob, ringBell } },
+    importsByPath: { 'touchmade/bell': { Knob, ringBell } },
     start: (
       <Knob
         onPress={runsLine(ringTwice, {
@@ -248,7 +248,7 @@ function writesWhatAPressDoes() {
 
   const code = writeCodeSample(bellPlayground, bellPlayground.start)
 
-  expect(code).toContain("import { Knob, ringBell } from 'base-native/bell'")
+  expect(code).toContain("import { Knob, ringBell } from 'touchmade/bell'")
   expect(code).toContain(`  function handlePress() {
     ringBell('ding dong')
   }`)
@@ -266,8 +266,8 @@ function importsAChoiceOfItsOwnFile() {
     control: Lantern,
     apiRows: [{ name: 'shape', kind: 'round | six-sided', notes: 'Required.' }],
     importsByPath: {
-      'base-native/lantern': { Lantern },
-      'base-native/lantern-six-sided': { lanternShape },
+      'touchmade/lantern': { Lantern },
+      'touchmade/lantern-six-sided': { lanternShape },
     },
     importedChoices: { shape: { 'six-sided': lanternShape } },
     start: <Lantern shape="round" />,
@@ -283,7 +283,7 @@ function importsAChoiceOfItsOwnFile() {
 
   expect(
     writeLanternCode('round'),
-  ).toBe(`import { Lantern } from 'base-native/lantern'
+  ).toBe(`import { Lantern } from 'touchmade/lantern'
 
 export function LanternSample() {
   return <Lantern shape="round" />
@@ -291,8 +291,8 @@ export function LanternSample() {
 
   expect(
     writeLanternCode('six-sided'),
-  ).toBe(`import { Lantern } from 'base-native/lantern'
-import { lanternShape } from 'base-native/lantern-six-sided'
+  ).toBe(`import { Lantern } from 'touchmade/lantern'
+import { lanternShape } from 'touchmade/lantern-six-sided'
 
 export function LanternSample() {
   return <Lantern shape={lanternShape} />

@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { UndoButton } from 'base-native/undo-button'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { UndoButton } from 'touchmade/undo-button'
 
 import copy from '@/copy/undo-button.json'
 import { UndoButtonPreview } from '@/pages/undo-button-preview'

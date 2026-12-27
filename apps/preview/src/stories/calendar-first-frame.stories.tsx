@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Calendar } from 'base-native/calendar'
 import { flushSync } from 'react-dom'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, waitFor } from 'storybook/test'
+import { Calendar } from 'touchmade/calendar'
 
 const meta = {
   title: 'Calendar at its first frame',

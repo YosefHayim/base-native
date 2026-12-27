@@ -13,9 +13,9 @@
     "doneLine": "onCheck answered with nothing"
   },
   "halfCode": "482",
-  "installCommand": "npx base-native add email-code-screen",
-  "manualImport": "import { EmailCodeScreen } from 'base-native/email-code-screen'",
-  "codeSample": "import { EmailCodeScreen } from 'base-native/email-code-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function EmailCodePage({ email }: { email: string }) {\n  const insets = useSafeAreaInsets()\n\n  async function checkCode(code: string) {\n    const isRight = await account.checkCode(email, code)\n\n    if (isRight == false) {\n      return { message: \"That code isn't right\" }\n    }\n\n    router.replace('/home')\n  }\n\n  async function sendNewCode() {\n    await account.sendCode(email)\n  }\n\n  return (\n    <EmailCodeScreen\n      email={email}\n      insets={insets}\n      onBack={router.back}\n      onCheck={checkCode}\n      onResend={sendNewCode}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add email-code-screen",
+  "manualImport": "import { EmailCodeScreen } from 'touchmade/email-code-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { EmailCodeScreen } from 'touchmade/email-code-screen'\n\nexport function EmailCodePage({ email }: { email: string }) {\n  const insets = useSafeAreaInsets()\n\n  async function checkCode(code: string) {\n    const isRight = await account.checkCode(email, code)\n\n    if (isRight == false) {\n      return { message: \"That code isn't right\" }\n    }\n\n    router.replace('/home')\n  }\n\n  async function sendNewCode() {\n    await account.sendCode(email)\n  }\n\n  return (\n    <EmailCodeScreen\n      email={email}\n      insets={insets}\n      onBack={router.back}\n      onCheck={checkCode}\n      onResend={sendNewCode}\n    />\n  )\n}",
   "api": [
     {
       "name": "email",

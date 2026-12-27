@@ -1,5 +1,5 @@
-import { VideoFeed } from 'base-native/video-feed'
 import { Image } from 'react-native'
+import { VideoFeed } from 'touchmade/video-feed'
 
 import copy from '@/copy/video-feed.json'
 
@@ -29,7 +29,7 @@ export const videoFeedPlayground = createPlayground({
   control: VideoFeed,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/video-feed': { VideoFeed },
+    'touchmade/video-feed': { VideoFeed },
     'react-native': { Image },
   },
   start: (

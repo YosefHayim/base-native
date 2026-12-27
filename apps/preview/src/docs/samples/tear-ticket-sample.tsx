@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { TearTicket } from 'base-native/tear-ticket'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { TearTicket } from 'touchmade/tear-ticket'
 
 import copy from '@/copy/tear-ticket.json'
 

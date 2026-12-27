@@ -1,4 +1,5 @@
-import { design } from 'base-native/design'
+import { StyleSheet, TextInput } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Form,
   FormControl,
@@ -7,8 +8,7 @@ import {
   FormItem,
   FormLabel,
   useFormField,
-} from 'base-native/form'
-import { StyleSheet, TextInput } from 'react-native'
+} from 'touchmade/form'
 
 import copy from '@/copy/form.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

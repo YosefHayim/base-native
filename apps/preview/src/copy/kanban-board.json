@@ -104,9 +104,9 @@
     { "id": "export", "columnId": "ready", "label": "Export as PDF" },
     { "id": "invite", "columnId": "review", "label": "Invite by link" }
   ],
-  "installCommand": "npx base-native add kanban-board",
-  "manualImport": "import { KanbanBoard } from 'base-native/kanban-board'",
-  "codeSample": "import { KanbanBoard } from 'base-native/kanban-board'\nimport { useState } from 'react'\n\nconst columns = [\n  { id: 'next', label: 'Next' },\n  { id: 'week', label: 'This week', limit: 3 },\n  { id: 'done', label: 'Done' },\n]\n\nconst firstCards = [\n  { id: 'menu', columnId: 'next', label: 'Print the menu' },\n  { id: 'oven', columnId: 'week', label: 'Test the oven' },\n]\n\nexport function OpeningBoard() {\n  const [cards, setCards] = useState(firstCards)\n\n  return (\n    <KanbanBoard\n      cards={cards}\n      columns={columns}\n      label=\"Opening the café\"\n      onCardsChange={setCards}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add kanban-board",
+  "manualImport": "import { KanbanBoard } from 'touchmade/kanban-board'",
+  "codeSample": "import { useState } from 'react'\nimport { KanbanBoard } from 'touchmade/kanban-board'\n\nconst columns = [\n  { id: 'next', label: 'Next' },\n  { id: 'week', label: 'This week', limit: 3 },\n  { id: 'done', label: 'Done' },\n]\n\nconst firstCards = [\n  { id: 'menu', columnId: 'next', label: 'Print the menu' },\n  { id: 'oven', columnId: 'week', label: 'Test the oven' },\n]\n\nexport function OpeningBoard() {\n  const [cards, setCards] = useState(firstCards)\n\n  return (\n    <KanbanBoard\n      cards={cards}\n      columns={columns}\n      label=\"Opening the café\"\n      onCardsChange={setCards}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

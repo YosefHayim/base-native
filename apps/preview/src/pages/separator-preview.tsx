@@ -1,12 +1,12 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
+import type { ReactElement } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   ContentDivider,
   Separator,
   type SeparatorOrientation,
-} from 'base-native/separator'
-import type { ReactElement } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/separator'
 import copy from '@/copy/separator.json'
 import {
   SampleBoard,

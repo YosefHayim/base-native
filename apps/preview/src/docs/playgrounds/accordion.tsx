@@ -3,7 +3,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from 'base-native/accordion'
+} from 'touchmade/accordion'
 
 import copy from '@/copy/accordion.json'
 
@@ -15,7 +15,7 @@ export const accordionPlayground = createPlayground({
   control: Accordion,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/accordion': {
+    'touchmade/accordion': {
       Accordion,
       AccordionContent,
       AccordionItem,

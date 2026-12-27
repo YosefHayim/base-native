@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { MobileAppStoreButton } from 'base-native/mobile-app-store-buttons'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { MobileAppStoreButton } from 'touchmade/mobile-app-store-buttons'
 
 import copy from '@/copy/mobile-app-store-buttons.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

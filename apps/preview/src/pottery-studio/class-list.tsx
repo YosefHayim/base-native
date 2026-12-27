@@ -1,11 +1,11 @@
-import { Badge, type BadgeVariant } from 'base-native/badge'
-import { Card, CardDescription, CardHeader, CardTitle } from 'base-native/card'
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
-import { Separator } from 'base-native/separator'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'
-import { Text } from 'base-native/text'
 import { StyleSheet, View } from 'react-native'
+import { Badge, type BadgeVariant } from 'touchmade/badge'
+import { Card, CardDescription, CardHeader, CardTitle } from 'touchmade/card'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { Separator } from 'touchmade/separator'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'touchmade/tabs'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/pottery-studio.json'
 

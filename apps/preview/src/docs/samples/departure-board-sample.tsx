@@ -1,4 +1,4 @@
-import { DepartureBoard } from 'base-native/departure-board'
+import { DepartureBoard } from 'touchmade/departure-board'
 
 import copy from '@/copy/departure-board.json'
 

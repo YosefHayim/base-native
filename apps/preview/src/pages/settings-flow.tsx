@@ -1,13 +1,13 @@
-import { DeleteAccountScreen } from 'base-native/delete-account-screen'
+import { useState, useSyncExternalStore } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { DeleteAccountScreen } from 'touchmade/delete-account-screen'
 import {
   type EditedProfile,
   EditProfileScreen,
-} from 'base-native/edit-profile-screen'
-import { NewPasswordScreen } from 'base-native/new-password-screen'
-import { SignInScreen } from 'base-native/sign-in-screen'
-import type { ThemeMode } from 'base-native/theme-toggle'
-import { useState, useSyncExternalStore } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/edit-profile-screen'
+import { NewPasswordScreen } from 'touchmade/new-password-screen'
+import { SignInScreen } from 'touchmade/sign-in-screen'
+import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import deleteCopy from '@/copy/delete-account-screen.json'
 import profileCopy from '@/copy/edit-profile-screen.json'

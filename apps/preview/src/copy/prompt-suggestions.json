@@ -60,9 +60,9 @@
     { "id": "shorter", "title": "Make it shorter" },
     { "id": "cost", "title": "What will it cost?" }
   ],
-  "installCommand": "npx base-native add prompt-suggestions",
-  "manualImport": "import { PromptSuggestions } from 'base-native/prompt-suggestions'",
-  "codeSample": "import {\n  type PromptSuggestion,\n  PromptSuggestions,\n} from 'base-native/prompt-suggestions'\n\nconst suggestions: PromptSuggestion[] = [\n  { id: 'shorter', title: 'Make it shorter' },\n  { id: 'cost', title: 'What will it cost?' },\n]\n\ninterface NextQuestionsProps {\n  onAsk: (question: string) => void\n}\n\nexport function NextQuestions({ onAsk }: NextQuestionsProps) {\n  function ask(suggestion: PromptSuggestion) {\n    onAsk(suggestion.title)\n  }\n\n  return (\n    <PromptSuggestions\n      inset={16}\n      suggestions={suggestions}\n      onSuggestionPress={ask}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add prompt-suggestions",
+  "manualImport": "import { PromptSuggestions } from 'touchmade/prompt-suggestions'",
+  "codeSample": "import {\n  type PromptSuggestion,\n  PromptSuggestions,\n} from 'touchmade/prompt-suggestions'\n\nconst suggestions: PromptSuggestion[] = [\n  { id: 'shorter', title: 'Make it shorter' },\n  { id: 'cost', title: 'What will it cost?' },\n]\n\ninterface NextQuestionsProps {\n  onAsk: (question: string) => void\n}\n\nexport function NextQuestions({ onAsk }: NextQuestionsProps) {\n  function ask(suggestion: PromptSuggestion) {\n    onAsk(suggestion.title)\n  }\n\n  return (\n    <PromptSuggestions\n      inset={16}\n      suggestions={suggestions}\n      onSuggestionPress={ask}\n    />\n  )\n}",
   "api": [
     {
       "name": "suggestions",

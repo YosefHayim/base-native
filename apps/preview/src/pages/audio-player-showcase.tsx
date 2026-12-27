@@ -1,6 +1,6 @@
-import { AudioPlayer } from 'base-native/audio-player'
-import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
+import { AudioPlayer } from 'touchmade/audio-player'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/audio-player.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

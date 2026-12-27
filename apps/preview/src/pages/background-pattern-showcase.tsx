@@ -1,11 +1,11 @@
+import { useState } from 'react'
+import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
 import {
   BackgroundPattern,
   type BackgroundPatternVariant,
-} from 'base-native/background-pattern'
-import { Button, type ButtonVariant } from 'base-native/button'
-import { design } from 'base-native/design'
-import { useState } from 'react'
-import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/background-pattern'
+import { Button, type ButtonVariant } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/background-pattern.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

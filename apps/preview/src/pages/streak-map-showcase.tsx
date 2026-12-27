@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { StreakMap } from 'base-native/streak-map'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { StreakMap } from 'touchmade/streak-map'
 
 import copy from '@/copy/streak-map.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

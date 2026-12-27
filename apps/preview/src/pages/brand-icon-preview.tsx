@@ -1,10 +1,10 @@
+import { StyleSheet, View } from 'react-native'
 import {
   BrandIcon,
   type BrandIconName,
   listBrandIconNames,
-} from 'base-native/brand-icon'
-import { design } from 'base-native/design'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/brand-icon'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/brand-icon.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,4 +1,4 @@
-import { IncomingCallScreen } from 'base-native/incoming-call-screen'
+import { IncomingCallScreen } from 'touchmade/incoming-call-screen'
 
 import copy from '@/copy/incoming-call-screen.json'
 import { YouAtHome } from '@/docs/call-pictures-example'

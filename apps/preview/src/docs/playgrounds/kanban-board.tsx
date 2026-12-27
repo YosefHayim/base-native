@@ -1,4 +1,4 @@
-import { KanbanBoard } from 'base-native/kanban-board'
+import { KanbanBoard } from 'touchmade/kanban-board'
 
 import copy from '@/copy/kanban-board.json'
 
@@ -10,7 +10,7 @@ import {
 export const kanbanBoardPlayground = createPlayground({
   control: KanbanBoard,
   apiRows: copy.api,
-  importsByPath: { 'base-native/kanban-board': { KanbanBoard } },
+  importsByPath: { 'touchmade/kanban-board': { KanbanBoard } },
   start: (
     <KanbanBoard
       cards={copy.playgroundCards}

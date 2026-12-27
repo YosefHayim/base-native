@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { Glass, type GlassVariant } from 'base-native/glass'
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Glass, type GlassVariant } from 'touchmade/glass'
 
 import copy from '@/copy/glass.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

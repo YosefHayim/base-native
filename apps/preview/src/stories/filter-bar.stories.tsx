@@ -1,18 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Badge } from 'base-native/badge'
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
+import { Badge } from 'touchmade/badge'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from 'base-native/dropdown-menu'
-import { FilterBar } from 'base-native/filter-bar'
-import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+} from 'touchmade/dropdown-menu'
+import { FilterBar } from 'touchmade/filter-bar'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/filter-bar.json'
 import { FilterBarPreview, FilterSearchField } from '@/pages/filter-bar-preview'

@@ -25,9 +25,9 @@
   "verticalApi": "orientation=\"vertical\"",
   "dotsApi": "CarouselDots",
   "peekApi": "visibleCount={2}",
-  "installCommand": "npx base-native add carousel",
-  "manualImport": "import { Carousel } from 'base-native/carousel'",
-  "codeSample": "import {\n  Carousel,\n  CarouselContent,\n  CarouselItem,\n} from 'base-native/carousel'\nimport { StyleSheet, Text } from 'react-native'\n\nexport function CarouselSample() {\n  return (\n    <Carousel>\n      <CarouselContent style={looks.track}>\n        <CarouselItem>\n          <Text>Harbor</Text>\n        </CarouselItem>\n        <CarouselItem>\n          <Text>Market</Text>\n        </CarouselItem>\n      </CarouselContent>\n    </Carousel>\n  )\n}\n\nconst looks = StyleSheet.create({\n  track: { height: 160 },\n})",
+  "installCommand": "npx touchmade add carousel",
+  "manualImport": "import { Carousel } from 'touchmade/carousel'",
+  "codeSample": "import { StyleSheet, Text } from 'react-native'\nimport {\n  Carousel,\n  CarouselContent,\n  CarouselItem,\n} from 'touchmade/carousel'\n\nexport function CarouselSample() {\n  return (\n    <Carousel>\n      <CarouselContent style={looks.track}>\n        <CarouselItem>\n          <Text>Harbor</Text>\n        </CarouselItem>\n        <CarouselItem>\n          <Text>Market</Text>\n        </CarouselItem>\n      </CarouselContent>\n    </Carousel>\n  )\n}\n\nconst looks = StyleSheet.create({\n  track: { height: 160 },\n})",
   "api": [
     {
       "name": "Carousel children",

@@ -1,5 +1,5 @@
-import { StoryViewer } from 'base-native/story-viewer'
 import { StyleSheet, View } from 'react-native'
+import { StoryViewer } from 'touchmade/story-viewer'
 
 import { TableScene } from '@/pages/story-viewer-scenes'
 import { studioStories } from '@/pages/story-viewer-stories'

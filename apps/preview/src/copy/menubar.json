@@ -27,9 +27,9 @@
   "menusNote": "File holds an action, a checkbox, a label, and a submenu. View holds a radio group.",
   "menusName": "Default",
   "menusApi": "MenubarMenu\nMenubarCheckboxItem\nMenubarRadioGroup",
-  "installCommand": "npx base-native add menubar",
-  "manualImport": "import { Menubar } from 'base-native/menubar'",
-  "codeSample": "import {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarTrigger,\n} from 'base-native/menubar'\n\nexport function MenubarSample() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New tab</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  )\n}",
+  "installCommand": "npx touchmade add menubar",
+  "manualImport": "import { Menubar } from 'touchmade/menubar'",
+  "codeSample": "import {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarTrigger,\n} from 'touchmade/menubar'\n\nexport function MenubarSample() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New tab</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  )\n}",
   "api": [
     {
       "name": "Menubar children",

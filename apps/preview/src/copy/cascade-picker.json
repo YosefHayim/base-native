@@ -1,9 +1,9 @@
 {
   "title": "Cascade picker",
   "description": "Choose step by step, such as a district, then a city, then an area.",
-  "installCommand": "npx base-native add cascade-picker",
-  "manualImport": "import { CascadePicker } from 'base-native/cascade-picker'",
-  "codeSample": "import { CascadePicker } from 'base-native/cascade-picker'\n\nconst places = [\n  {\n    id: 'porto',\n    label: 'Porto',\n    children: [\n      { id: 'matosinhos', label: 'Matosinhos' },\n      { id: 'maia', label: 'Maia' },\n    ],\n  },\n]\n\nexport function CascadePickerSample() {\n  return <CascadePicker options={places} search />\n}",
+  "installCommand": "npx touchmade add cascade-picker",
+  "manualImport": "import { CascadePicker } from 'touchmade/cascade-picker'",
+  "codeSample": "import { CascadePicker } from 'touchmade/cascade-picker'\n\nconst places = [\n  {\n    id: 'porto',\n    label: 'Porto',\n    children: [\n      { id: 'matosinhos', label: 'Matosinhos' },\n      { id: 'maia', label: 'Maia' },\n    ],\n  },\n]\n\nexport function CascadePickerSample() {\n  return <CascadePicker options={places} search />\n}",
   "api": [
     {
       "name": "options",

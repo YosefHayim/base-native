@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { Icon, type IconName, listIconNames } from 'base-native/icon'
 import { View } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { Icon, type IconName, listIconNames } from 'touchmade/icon'
 
 import copy from '@/copy/icon.json'
 import { IconPreview } from '@/pages/icon-preview'

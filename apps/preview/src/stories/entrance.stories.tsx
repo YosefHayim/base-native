@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Entrance, entrancePresets } from 'base-native/entrance'
 import { Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { Entrance, entrancePresets } from 'touchmade/entrance'
 
 import copy from '@/copy/entrance.json'
 import { PlaygroundSection } from '@/docs/playground-section/playground-section'

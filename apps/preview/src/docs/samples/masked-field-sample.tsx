@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { MaskedField } from 'base-native/masked-field'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { MaskedField } from 'touchmade/masked-field'
 
 import copy from '@/copy/masked-field.json'
 

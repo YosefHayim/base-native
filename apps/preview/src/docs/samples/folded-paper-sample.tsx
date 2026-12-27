@@ -1,4 +1,4 @@
-import { FoldedPaper } from 'base-native/folded-paper'
+import { FoldedPaper } from 'touchmade/folded-paper'
 
 export function FoldedPaperSample() {
   return <FoldedPaper defaultState="thinking" showLabel={false} />

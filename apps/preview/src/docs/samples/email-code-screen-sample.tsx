@@ -1,4 +1,4 @@
-import { EmailCodeScreen } from 'base-native/email-code-screen'
+import { EmailCodeScreen } from 'touchmade/email-code-screen'
 
 import copy from '@/copy/email-code-screen.json'
 

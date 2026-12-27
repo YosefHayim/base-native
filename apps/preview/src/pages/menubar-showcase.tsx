@@ -1,4 +1,6 @@
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Menubar,
   MenubarCheckboxItem,
@@ -8,9 +10,7 @@ import {
   MenubarRadioGroup,
   MenubarRadioItem,
   MenubarTrigger,
-} from 'base-native/menubar'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/menubar'
 
 import copy from '@/copy/menubar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

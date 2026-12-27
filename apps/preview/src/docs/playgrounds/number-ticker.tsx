@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { NumberTicker } from 'base-native/number-ticker'
 import { View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { NumberTicker } from 'touchmade/number-ticker'
 
 import copy from '@/copy/number-ticker.json'
 
@@ -17,8 +17,8 @@ export const numberTickerPlayground = createPlayground({
   control: NumberTicker,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/number-ticker': { NumberTicker },
+    'touchmade/button': { Button },
+    'touchmade/number-ticker': { NumberTicker },
     'react-native': { View },
   },
   start: (

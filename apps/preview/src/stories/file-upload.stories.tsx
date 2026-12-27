@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { FileUpload, type UploadFile } from 'base-native/file-upload'
 import { useState } from 'react'
 import { expect } from 'storybook/test'
+import { FileUpload, type UploadFile } from 'touchmade/file-upload'
 
 import copy from '@/copy/file-upload.json'
 import {

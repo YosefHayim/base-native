@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { type Seat, SeatMap, type SeatRow } from 'base-native/seat-map'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { type Seat, SeatMap, type SeatRow } from 'touchmade/seat-map'
 
 import copy from '@/copy/seat-map.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

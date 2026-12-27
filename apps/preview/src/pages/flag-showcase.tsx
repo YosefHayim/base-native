@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { Flag } from 'base-native/flag'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Flag } from 'touchmade/flag'
 
 import copy from '@/copy/flag.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

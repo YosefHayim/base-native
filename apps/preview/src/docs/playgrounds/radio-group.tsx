@@ -1,4 +1,4 @@
-import { RadioGroup, RadioGroupItem } from 'base-native/radio-group'
+import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
 
 import copy from '@/copy/radio-group.json'
 
@@ -11,7 +11,7 @@ export const radioGroupPlayground = createPlayground({
   control: RadioGroup,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/radio-group': { RadioGroup, RadioGroupItem },
+    'touchmade/radio-group': { RadioGroup, RadioGroupItem },
   },
   start: (
     <RadioGroup

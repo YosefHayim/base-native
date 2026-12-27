@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { WelcomeScreen } from 'base-native/welcome-screen'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
+import { WelcomeScreen } from 'touchmade/welcome-screen'
 
 import copy from '@/copy/welcome-screen.json'
 import { welcomePages } from '@/docs/welcome-pictures-example'

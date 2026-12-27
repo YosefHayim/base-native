@@ -1,4 +1,4 @@
-import { RadioTuner } from 'base-native/radio-tuner'
+import { RadioTuner } from 'touchmade/radio-tuner'
 
 import copy from '@/copy/radio-tuner.json'
 
@@ -13,7 +13,7 @@ export const radioTunerPlayground = createPlayground({
   control: RadioTuner,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/radio-tuner': { RadioTuner },
+    'touchmade/radio-tuner': { RadioTuner },
   },
   start: (
     <RadioTuner

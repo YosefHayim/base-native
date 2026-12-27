@@ -1,10 +1,10 @@
+import { useEffect } from 'react'
 import {
   type WheelChoice,
   type WheelColumn,
   WheelPicker,
   type WheelPickerLabels,
-} from 'base-native/wheel-picker'
-import { useEffect } from 'react'
+} from 'touchmade/wheel-picker'
 import copy from '@/copy/wheel-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { installThemeColors } from '@/docs/theme-document'

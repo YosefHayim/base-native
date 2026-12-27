@@ -1,10 +1,10 @@
-import { design } from 'base-native/design'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from 'base-native/hover-card'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/hover-card'
 
 import copy from '@/copy/hover-card.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

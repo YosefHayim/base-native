@@ -1,4 +1,4 @@
-import { Mercury } from 'base-native/mercury'
+import { Mercury } from 'touchmade/mercury'
 
 import copy from '@/copy/mercury.json'
 
@@ -11,7 +11,7 @@ export const mercuryPlayground = createPlayground({
   control: Mercury,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/mercury': { Mercury },
+    'touchmade/mercury': { Mercury },
   },
   start: (
     <Mercury

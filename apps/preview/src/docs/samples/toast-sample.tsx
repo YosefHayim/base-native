@@ -1,11 +1,6 @@
-import { design } from 'base-native/design'
-import {
-  Toast,
-  ToastDescription,
-  ToastIcon,
-  ToastTitle,
-} from 'base-native/toast'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Toast, ToastDescription, ToastIcon, ToastTitle } from 'touchmade/toast'
 
 import copy from '@/copy/toast.json'
 

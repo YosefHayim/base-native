@@ -1,9 +1,9 @@
-import { BrandMark } from 'base-native/brand-mark'
-import { design } from 'base-native/design'
-import { Icon } from 'base-native/icon'
 import { type Href, usePathname } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { BrandWord } from 'touchmade/brand-mark'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 
 import en from '../en.json'
 import { ActionLink } from './action-link'
@@ -50,8 +50,7 @@ export function DocsTopBar({
       windowLooks={barLooks}
     >
       <HoverLink href="/" hoveredStyle={null} style={looks.brand}>
-        <BrandMark />
-        <Text style={looks.brandName}>{en.productName}</Text>
+        <BrandWord label={en.productName} />
       </HoverLink>
 
       <WindowBox
@@ -263,12 +262,6 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-  },
-  brandName: {
-    color: design.foreground,
-    fontSize: 16,
-    fontWeight: '600',
-    letterSpacing: -0.16,
   },
   links: {
     flexDirection: 'row',

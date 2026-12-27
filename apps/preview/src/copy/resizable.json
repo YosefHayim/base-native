@@ -7,9 +7,9 @@
   "panelsNote": "Drag the grip. Each panel stays at or above its minimum size.",
   "splitName": "Horizontal",
   "splitApi": "orientation=\"horizontal\"\nwithHandle",
-  "installCommand": "npx base-native add resizable",
-  "manualImport": "import { ResizablePanelGroup } from 'base-native/resizable'",
-  "codeSample": "import {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n} from 'base-native/resizable'\nimport { StyleSheet, Text } from 'react-native'\n\nexport function ResizableSample() {\n  return (\n    <ResizablePanelGroup style={looks.group}>\n      <ResizablePanel defaultSize={40}>\n        <Text>One</Text>\n      </ResizablePanel>\n      <ResizableHandle withHandle />\n      <ResizablePanel defaultSize={60}>\n        <Text>Two</Text>\n      </ResizablePanel>\n    </ResizablePanelGroup>\n  )\n}\n\nconst looks = StyleSheet.create({\n  group: { height: 200 },\n})",
+  "installCommand": "npx touchmade add resizable",
+  "manualImport": "import { ResizablePanelGroup } from 'touchmade/resizable'",
+  "codeSample": "import { StyleSheet, Text } from 'react-native'\nimport {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n} from 'touchmade/resizable'\n\nexport function ResizableSample() {\n  return (\n    <ResizablePanelGroup style={looks.group}>\n      <ResizablePanel defaultSize={40}>\n        <Text>One</Text>\n      </ResizablePanel>\n      <ResizableHandle withHandle />\n      <ResizablePanel defaultSize={60}>\n        <Text>Two</Text>\n      </ResizablePanel>\n    </ResizablePanelGroup>\n  )\n}\n\nconst looks = StyleSheet.create({\n  group: { height: 200 },\n})",
   "api": [
     {
       "name": "ResizablePanelGroup children",

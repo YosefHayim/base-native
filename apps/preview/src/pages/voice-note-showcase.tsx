@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { VoiceNote, type VoiceNoteTrim } from 'base-native/voice-note'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { VoiceNote, type VoiceNoteTrim } from 'touchmade/voice-note'
 
 import copy from '@/copy/voice-note.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

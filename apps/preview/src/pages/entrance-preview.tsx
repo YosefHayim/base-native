@@ -1,7 +1,3 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { DirectionProvider } from 'base-native/direction'
-import { Entrance, type EntrancePreset } from 'base-native/entrance'
 import { type ReactNode, useState } from 'react'
 import {
   type StyleProp,
@@ -10,6 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
+import { Entrance, type EntrancePreset } from 'touchmade/entrance'
 
 import copy from '@/copy/entrance.json'
 import { docsColors } from '@/docs/docs-colors'

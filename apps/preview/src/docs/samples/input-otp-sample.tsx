@@ -1,12 +1,12 @@
-import { design } from 'base-native/design'
+import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
-} from 'base-native/input-otp'
-import { Label } from 'base-native/label'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/input-otp'
+import { Label } from 'touchmade/label'
 
 import copy from '@/copy/input-otp.json'
 

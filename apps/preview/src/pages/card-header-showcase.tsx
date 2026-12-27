@@ -1,8 +1,8 @@
-import { CardHeader } from 'base-native/card-header'
-import { CrossFade } from 'base-native/cross-fade'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { CardHeader } from 'touchmade/card-header'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/card-header.json'
 

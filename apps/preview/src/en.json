@@ -1,5 +1,5 @@
 {
-  "productName": "base-native",
+  "productName": "Touchmade",
   "startGroup": "Start",
   "overviewLink": "Overview",
   "gettingStartedLink": "Getting started",
@@ -58,9 +58,9 @@
   "themeLight": "Light theme",
   "themeDark": "Dark theme",
   "footerLine": "React Native controls drawn with StyleSheet.",
-  "buttonInstallCommand": "npx base-native add button",
-  "buttonManualImport": "import { Button } from 'base-native/button'",
-  "buttonCodeSample": "import { Button } from 'base-native/button'\n\nexport function SaveBar() {\n  return <Button label=\"Save\" onPress={saveOrder} />\n}",
+  "buttonInstallCommand": "npx touchmade add button",
+  "buttonManualImport": "import { Button } from 'touchmade/button'",
+  "buttonCodeSample": "import { Button } from 'touchmade/button'\n\nexport function SaveBar() {\n  return <Button label=\"Save\" onPress={saveOrder} />\n}",
   "buttonApi": [
     {
       "name": "label",
@@ -180,9 +180,9 @@
   "dialogClose": "Close",
   "dialogCancel": "Cancel",
   "dialogSave": "Save",
-  "dialogInstallCommand": "npx base-native add dialog",
-  "dialogManualImport": "import { Dialog } from 'base-native/dialog'",
-  "dialogCodeSample": "import { Dialog } from 'base-native/dialog'\n\nfunction handleOpenChange() {}\n\nexport function DialogSample() {\n  return (\n    <Dialog\n      open={true}\n      title=\"Title\"\n      description=\"Message\"\n      closeLabel=\"Label\"\n      onOpenChange={handleOpenChange}\n    >\n      Label\n    </Dialog>\n  )\n}",
+  "dialogInstallCommand": "npx touchmade add dialog",
+  "dialogManualImport": "import { Dialog } from 'touchmade/dialog'",
+  "dialogCodeSample": "import { Dialog } from 'touchmade/dialog'\n\nfunction handleOpenChange() {}\n\nexport function DialogSample() {\n  return (\n    <Dialog\n      open={true}\n      title=\"Title\"\n      description=\"Message\"\n      closeLabel=\"Label\"\n      onOpenChange={handleOpenChange}\n    >\n      Label\n    </Dialog>\n  )\n}",
   "dialogApi": [
     {
       "name": "open",
@@ -235,9 +235,9 @@
       "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ],
-  "switchInstallCommand": "npx base-native add switch",
-  "switchManualImport": "import { Switch } from 'base-native/switch'",
-  "switchCodeSample": "import { Switch } from 'base-native/switch'\n\nfunction handleToggle() {}\n\nexport function SwitchSample() {\n  return (\n    <Switch\n      label=\"Airplane mode\"\n      checked={true}\n      onCheckedChange={handleToggle}\n    />\n  )\n}",
+  "switchInstallCommand": "npx touchmade add switch",
+  "switchManualImport": "import { Switch } from 'touchmade/switch'",
+  "switchCodeSample": "import { Switch } from 'touchmade/switch'\n\nfunction handleToggle() {}\n\nexport function SwitchSample() {\n  return (\n    <Switch\n      label=\"Airplane mode\"\n      checked={true}\n      onCheckedChange={handleToggle}\n    />\n  )\n}",
   "switchApi": [
     {
       "name": "label",
@@ -275,9 +275,9 @@
       "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ],
-  "textFieldInstallCommand": "npx base-native add text-field",
-  "textFieldManualImport": "import { TextField } from 'base-native/text-field'",
-  "textFieldCodeSample": "import { TextField } from 'base-native/text-field'\n\nfunction handleType() {}\n\nexport function TextFieldSample() {\n  return (\n    <TextField\n      label=\"Name\"\n      value=\"Priya Raman\"\n      placeholder=\"Full name\"\n      onChangeText={handleType}\n    />\n  )\n}",
+  "textFieldInstallCommand": "npx touchmade add text-field",
+  "textFieldManualImport": "import { TextField } from 'touchmade/text-field'",
+  "textFieldCodeSample": "import { TextField } from 'touchmade/text-field'\n\nfunction handleType() {}\n\nexport function TextFieldSample() {\n  return (\n    <TextField\n      label=\"Name\"\n      value=\"Priya Raman\"\n      placeholder=\"Full name\"\n      onChangeText={handleType}\n    />\n  )\n}",
   "textFieldApi": [
     {
       "name": "label",

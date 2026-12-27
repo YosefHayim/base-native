@@ -1,4 +1,4 @@
-import { Dot, type DotSize, type Presence } from 'base-native/dot'
+import { Dot, type DotSize, type Presence } from 'touchmade/dot'
 import copy from '@/copy/dot.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

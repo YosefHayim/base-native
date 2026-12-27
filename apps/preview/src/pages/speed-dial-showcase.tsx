@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { SpeedDial, type SpeedDialButton } from 'base-native/speed-dial'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { SpeedDial, type SpeedDialButton } from 'touchmade/speed-dial'
 
 import copy from '@/copy/speed-dial.json'
 import { docsColors } from '@/docs/docs-colors'

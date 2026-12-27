@@ -1,7 +1,7 @@
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
-import { readSoftShare } from 'base-native/illustration-motion'
 import { StyleSheet, Text, View } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { readSoftShare } from 'touchmade/illustration-motion'
 
 import copy from '@/copy/home.json'
 import { docsColors, pickCodeFont } from '@/docs/docs-colors'

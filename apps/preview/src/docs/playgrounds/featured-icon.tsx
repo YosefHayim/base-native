@@ -1,5 +1,5 @@
-import { FeaturedIcon } from 'base-native/featured-icon'
-import { Icon } from 'base-native/icon'
+import { FeaturedIcon } from 'touchmade/featured-icon'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/featured-icon.json'
 
@@ -9,8 +9,8 @@ export const featuredIconPlayground = createPlayground({
   control: FeaturedIcon,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/featured-icon': { FeaturedIcon },
-    'base-native/icon': { Icon },
+    'touchmade/featured-icon': { FeaturedIcon },
+    'touchmade/icon': { Icon },
   },
   start: (
     <FeaturedIcon>

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { type ThemeMode, ThemeToggle } from 'base-native/theme-toggle'
 import { useState } from 'react'
 import { AccessibilityInfo, Text, View } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
+import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
 
 const settingArrivesWithin = 100
 

@@ -1,4 +1,4 @@
-import { SavedCards } from 'base-native/saved-cards'
+import { SavedCards } from 'touchmade/saved-cards'
 
 import copy from '@/copy/saved-cards.json'
 import {

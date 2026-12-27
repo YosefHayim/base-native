@@ -1,4 +1,6 @@
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Table,
   TableBody,
@@ -7,9 +9,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'base-native/table'
-import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/table'
 
 import copy from '@/copy/table.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -2,7 +2,7 @@ import {
   NativeSelect,
   NativeSelectOptGroup,
   NativeSelectOption,
-} from 'base-native/native-select'
+} from 'touchmade/native-select'
 
 import copy from '@/copy/native-select.json'
 

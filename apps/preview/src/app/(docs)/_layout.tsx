@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
 import { Slot } from 'expo-router'
 import { useEffect } from 'react'
 import { StyleSheet } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { design } from 'touchmade/design'
 
 import { DocsShell } from '@/docs/docs-shell'
 import { installDocsDocument } from '@/docs/theme-document'

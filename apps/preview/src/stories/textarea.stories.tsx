@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Textarea } from 'base-native/textarea'
 import { expect } from 'storybook/test'
+import { Textarea } from 'touchmade/textarea'
 
 import copy from '@/copy/textarea.json'
 

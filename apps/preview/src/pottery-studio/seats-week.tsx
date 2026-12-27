@@ -1,9 +1,9 @@
-import { Card, CardTitle } from 'base-native/card'
-import { ChartBars } from 'base-native/chart'
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
-import { Text } from 'base-native/text'
 import { StyleSheet, View } from 'react-native'
+import { Card, CardTitle } from 'touchmade/card'
+import { ChartBars } from 'touchmade/chart'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/pottery-studio.json'
 

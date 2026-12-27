@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { Icon } from 'base-native/icon'
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/home.json'
 import { readDeviceColor } from '@/docs/docs-colors'

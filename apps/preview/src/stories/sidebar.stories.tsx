@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+import { expect } from 'storybook/test'
+import { design } from 'touchmade/design'
 import {
   Sidebar,
   SidebarContent,
@@ -15,10 +18,7 @@ import {
   SidebarProvider,
   SidebarSeparator,
   SidebarTrigger,
-} from 'base-native/sidebar'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
-import { expect } from 'storybook/test'
+} from 'touchmade/sidebar'
 
 import copy from '@/copy/sidebar.json'
 

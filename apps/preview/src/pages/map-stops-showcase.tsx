@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { MapStops } from 'base-native/map-stops'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { MapStops } from 'touchmade/map-stops'
 
 import copy from '@/copy/map-stops.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

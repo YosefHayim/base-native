@@ -3,7 +3,7 @@ import {
   ActivityGauge,
   type ActivityGaugeRing,
   type ActivityGaugeSize,
-} from 'base-native/activity-gauge'
+} from 'touchmade/activity-gauge'
 
 import copy from '@/copy/activity-gauge.json'
 

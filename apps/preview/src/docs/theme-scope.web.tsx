@@ -1,5 +1,5 @@
-import type { ThemeMode } from 'base-native/theme-toggle'
 import { createElement, type ReactNode } from 'react'
+import type { ThemeMode } from 'touchmade/theme-toggle'
 
 interface ThemeScopeProps {
   themeMode: ThemeMode

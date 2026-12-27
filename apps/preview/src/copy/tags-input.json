@@ -41,9 +41,9 @@
   "languageTags": ["עגבניות", "בזיליקום", "שמן זית"],
   "languageDouble": "כבר ברשימה:",
   "languageRemove": "הסרת",
-  "installCommand": "npx base-native add tags-input",
-  "manualImport": "import { TagsInput } from 'base-native/tags-input'",
-  "codeSample": "import { TagsInput } from 'base-native/tags-input'\nimport { useState } from 'react'\n\nconst startWords: readonly string[] = ['walnut', 'kitchen']\n\nexport function SearchWords() {\n  const [words, setWords] = useState(startWords)\n\n  return (\n    <TagsInput\n      label=\"Search words\"\n      maxTags={6}\n      placeholder=\"oak, wedding gift\"\n      value={words}\n      onValueChange={setWords}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add tags-input",
+  "manualImport": "import { TagsInput } from 'touchmade/tags-input'",
+  "codeSample": "import { useState } from 'react'\nimport { TagsInput } from 'touchmade/tags-input'\n\nconst startWords: readonly string[] = ['walnut', 'kitchen']\n\nexport function SearchWords() {\n  const [words, setWords] = useState(startWords)\n\n  return (\n    <TagsInput\n      label=\"Search words\"\n      maxTags={6}\n      placeholder=\"oak, wedding gift\"\n      value={words}\n      onValueChange={setWords}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

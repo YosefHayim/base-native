@@ -6,7 +6,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'base-native/table'
+} from 'touchmade/table'
 
 import copy from '@/copy/table.json'
 
@@ -16,7 +16,7 @@ export const tablePlayground = createPlayground({
   control: Table,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/table': {
+    'touchmade/table': {
       Table,
       TableBody,
       TableCaption,

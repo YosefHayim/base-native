@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import type { VoiceOrb, VoiceOrbState } from 'base-native/voice-orb'
 import { useEffect, useMemo, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import type { VoiceOrb, VoiceOrbState } from 'touchmade/voice-orb'
 
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 

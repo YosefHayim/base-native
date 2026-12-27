@@ -1,4 +1,4 @@
-import { EditableText } from 'base-native/editable-text'
+import { EditableText } from 'touchmade/editable-text'
 
 import copy from '@/copy/editable-text.json'
 
@@ -14,7 +14,7 @@ export const editableTextPlayground = createPlayground({
   control: EditableText,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/editable-text': { EditableText },
+    'touchmade/editable-text': { EditableText },
   },
   start: (
     <EditableText

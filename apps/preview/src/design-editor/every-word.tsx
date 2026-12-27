@@ -1,8 +1,8 @@
-import { CopyButton } from 'base-native/copy-button'
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
 import { useEffect, useState } from 'react'
 import { Platform, StyleSheet, Text, View } from 'react-native'
+import { CopyButton } from 'touchmade/copy-button'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
 import copy from '@/copy/design-editor.json'
 import { githubUrl } from '@/docs/docs-urls'

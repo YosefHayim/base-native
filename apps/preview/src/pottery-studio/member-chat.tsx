@@ -1,11 +1,11 @@
-import { Avatar, AvatarBadge, AvatarFallback } from 'base-native/avatar'
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { Card } from 'base-native/card'
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
-import { MessageComposer } from 'base-native/message'
-import { Text } from 'base-native/text'
 import { StyleSheet, View } from 'react-native'
+import { Avatar, AvatarBadge, AvatarFallback } from 'touchmade/avatar'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { Card } from 'touchmade/card'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { MessageComposer } from 'touchmade/message'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/pottery-studio.json'
 

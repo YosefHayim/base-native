@@ -1,5 +1,5 @@
-import { PasswordField } from 'base-native/password-field'
 import { StyleSheet } from 'react-native'
+import { PasswordField } from 'touchmade/password-field'
 
 import copy from '@/copy/password-field.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

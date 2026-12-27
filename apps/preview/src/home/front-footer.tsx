@@ -1,7 +1,7 @@
-import { BrandMark } from 'base-native/brand-mark'
-import { design } from 'base-native/design'
 import type { Href } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
+import { BrandWord } from 'touchmade/brand-mark'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/home.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -58,8 +58,7 @@ export function FrontFooter() {
         style={looks.brand}
         windowLooks={brandLooks}
       >
-        <BrandMark />
-        <Text style={looks.brandName}>{en.productName}</Text>
+        <BrandWord label={en.productName} />
       </WindowBox>
 
       {footerColumns.map(function showColumn(column) {
@@ -110,11 +109,6 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     gap: 10,
-  },
-  brandName: {
-    color: design.foreground,
-    fontSize: 16,
-    fontWeight: '600',
   },
   column: {
     width: 140,

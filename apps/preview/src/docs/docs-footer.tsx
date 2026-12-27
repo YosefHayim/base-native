@@ -1,7 +1,7 @@
-import { BrandMark } from 'base-native/brand-mark'
-import { design } from 'base-native/design'
 import type { Href } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
+import { BrandMark } from 'touchmade/brand-mark'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { docsColors } from './docs-colors'

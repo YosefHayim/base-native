@@ -1,4 +1,4 @@
-import { type Question, QuestionsScreen } from 'base-native/questions-screen'
+import { type Question, QuestionsScreen } from 'touchmade/questions-screen'
 
 import copy from '@/copy/questions-screen.json'
 import en from '@/en.json'
@@ -37,7 +37,7 @@ const questions: Question[] = [
 export const questionsScreenPlayground = createPlayground({
   control: QuestionsScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/questions-screen': { QuestionsScreen } },
+  importsByPath: { 'touchmade/questions-screen': { QuestionsScreen } },
   isScreen: true,
   start: <QuestionsScreen questions={questions} onDone={exampleApp.saysYes} />,
   leavesOut: ['autoFocus'],

@@ -1,6 +1,6 @@
-import { AspectRatio } from 'base-native/aspect-ratio'
-import { design } from 'base-native/design'
 import { StyleSheet } from 'react-native'
+import { AspectRatio } from 'touchmade/aspect-ratio'
+import { design } from 'touchmade/design'
 import copy from '@/copy/aspect-ratio.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

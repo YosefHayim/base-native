@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { AccessibilityInfo } from 'react-native'
+import { expect, screen, spyOn, waitFor } from 'storybook/test'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from 'base-native/dropdown-menu'
-import { Switch } from 'base-native/switch'
-import { useState } from 'react'
-import { AccessibilityInfo } from 'react-native'
-import { expect, screen, spyOn, waitFor } from 'storybook/test'
+} from 'touchmade/dropdown-menu'
+import { Switch } from 'touchmade/switch'
 
 const settingArrivesWithin = 100
 

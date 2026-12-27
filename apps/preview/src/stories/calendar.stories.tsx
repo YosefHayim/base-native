@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Calendar, isSameCalendarDay } from 'base-native/calendar'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { Calendar, isSameCalendarDay } from 'touchmade/calendar'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/calendar.json'
 import { CalendarPreview } from '@/pages/calendar-preview'

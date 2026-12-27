@@ -40,9 +40,9 @@
     "deleted": "Deleted",
     "deletedLine": "Until goneOn, signing in brings it back"
   },
-  "installCommand": "npx base-native add delete-account-screen",
-  "manualImport": "import { DeleteAccountScreen } from 'base-native/delete-account-screen'",
-  "codeSample": "import { DeleteAccountScreen } from 'base-native/delete-account-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function DeleteAccountPage({ account }: { account: Account }) {\n  const insets = useSafeAreaInsets()\n\n  const losses = [\n    { id: 'photos', count: account.photoCount, label: 'photos' },\n    { id: 'albums', count: account.albumCount, label: 'shared albums' },\n  ]\n\n  async function deleteAccount() {\n    await api.deleteAccount(account.id)\n  }\n\n  return (\n    <DeleteAccountScreen\n      goneOn={account.goneOn}\n      insets={insets}\n      losses={losses}\n      onBack={router.back}\n      onDelete={deleteAccount}\n      onDone={openWelcome}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add delete-account-screen",
+  "manualImport": "import { DeleteAccountScreen } from 'touchmade/delete-account-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { DeleteAccountScreen } from 'touchmade/delete-account-screen'\n\nexport function DeleteAccountPage({ account }: { account: Account }) {\n  const insets = useSafeAreaInsets()\n\n  const losses = [\n    { id: 'photos', count: account.photoCount, label: 'photos' },\n    { id: 'albums', count: account.albumCount, label: 'shared albums' },\n  ]\n\n  async function deleteAccount() {\n    await api.deleteAccount(account.id)\n  }\n\n  return (\n    <DeleteAccountScreen\n      goneOn={account.goneOn}\n      insets={insets}\n      losses={losses}\n      onBack={router.back}\n      onDelete={deleteAccount}\n      onDone={openWelcome}\n    />\n  )\n}",
   "api": [
     {
       "name": "losses",

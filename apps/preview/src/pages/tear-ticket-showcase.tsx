@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { TearTicket } from 'base-native/tear-ticket'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { TearTicket } from 'touchmade/tear-ticket'
 
 import copy from '@/copy/tear-ticket.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

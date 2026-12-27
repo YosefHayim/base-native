@@ -1,10 +1,10 @@
-import { Avatar } from 'base-native/avatar'
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
-import { Entrance } from 'base-native/entrance'
-import { Icon } from 'base-native/icon'
-import type { Question, QuestionAnswers } from 'base-native/questions-screen'
 import { StyleSheet, Text, View } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { Entrance } from 'touchmade/entrance'
+import { Icon } from 'touchmade/icon'
+import type { Question, QuestionAnswers } from 'touchmade/questions-screen'
 
 import copy from '@/copy/team-board.json'
 

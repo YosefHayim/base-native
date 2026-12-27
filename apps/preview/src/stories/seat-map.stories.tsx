@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { SeatMap, type SeatRow, type SeatState } from 'base-native/seat-map'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { SeatMap, type SeatRow, type SeatState } from 'touchmade/seat-map'
 
 import { SeatMapShowcase } from '@/pages/seat-map-showcase'
 

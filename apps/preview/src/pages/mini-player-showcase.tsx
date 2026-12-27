@@ -1,8 +1,3 @@
-import { AudioPlayer } from 'base-native/audio-player'
-import { design } from 'base-native/design'
-import { Lyrics } from 'base-native/lyrics'
-import { MiniPlayer } from 'base-native/mini-player'
-import { TabBar, type TabBarTab } from 'base-native/tab-bar'
 import { useState } from 'react'
 import {
   type LayoutChangeEvent,
@@ -11,6 +6,11 @@ import {
   Text,
   View,
 } from 'react-native'
+import { AudioPlayer } from 'touchmade/audio-player'
+import { design } from 'touchmade/design'
+import { Lyrics } from 'touchmade/lyrics'
+import { MiniPlayer } from 'touchmade/mini-player'
+import { TabBar, type TabBarTab } from 'touchmade/tab-bar'
 
 import lyricsCopy from '@/copy/lyrics.json'
 import copy from '@/copy/mini-player.json'

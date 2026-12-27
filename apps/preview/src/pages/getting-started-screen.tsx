@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
 import { useRouter } from 'expo-router'
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/getting-started.json'
 import { CodeBox } from '@/docs/code-box'

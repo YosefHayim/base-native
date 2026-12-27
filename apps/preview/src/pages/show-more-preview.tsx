@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { ShowMore } from 'base-native/show-more'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ShowMore } from 'touchmade/show-more'
 
 import copy from '@/copy/show-more.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

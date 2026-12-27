@@ -1,5 +1,5 @@
-import { TapeMeasure } from 'base-native/tape-measure'
 import { StyleSheet } from 'react-native'
+import { TapeMeasure } from 'touchmade/tape-measure'
 
 export function TapeMeasureSample() {
   return (

@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ActivityGauge } from 'base-native/activity-gauge'
-import { Countdown } from 'base-native/countdown'
-import { PageHeader } from 'base-native/page-header'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, fn } from 'storybook/test'
+import { ActivityGauge } from 'touchmade/activity-gauge'
+import { Countdown } from 'touchmade/countdown'
+import { PageHeader } from 'touchmade/page-header'
 import {
   PaginationButtonGroup,
   PaginationMinimal,
   PaginationNumbered,
-} from 'base-native/pagination'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, fn } from 'storybook/test'
+} from 'touchmade/pagination'
 
 const PLACE_WIDTH = 200
 const IN_TWO_DAYS = Date.now() + 2 * 24 * 60 * 60 * 1000

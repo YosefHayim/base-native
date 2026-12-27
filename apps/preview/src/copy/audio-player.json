@@ -40,9 +40,9 @@
     { "id": "stairs", "title": "212 stairs, twice a night", "start": 180 },
     { "id": "storm", "title": "The winter storm", "start": 420 }
   ],
-  "installCommand": "npx base-native add audio-player",
-  "manualImport": "import { AudioPlayer } from 'base-native/audio-player'",
-  "codeSample": "import { AudioPlayer } from 'base-native/audio-player'\nimport { useState } from 'react'\n\n// The kit draws, your app makes the sound. With expo-audio:\n//   const sound = useAudioPlayer(require('./episode.mp3'))\n//   const status = useAudioPlayerStatus(sound)\n// Pass status.currentTime, status.duration and status.playing, and call\n// sound.play(), sound.pause(), sound.seekTo() and sound.setPlaybackRate().\n\nconst levels = [0.1, 0.4, 0.8, 0.5, 0.9, 0.3, 0.6, 0.2]\n\nexport function Episode() {\n  const [playing, setPlaying] = useState(false)\n\n  return (\n    <AudioPlayer\n      chapters={[\n        { id: 'letter', title: 'A letter', start: 0 },\n        { id: 'storm', title: 'The storm', start: 420 },\n      ]}\n      levels={levels}\n      onPlayingChange={setPlaying}\n      playing={playing}\n      seconds={960}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add audio-player",
+  "manualImport": "import { AudioPlayer } from 'touchmade/audio-player'",
+  "codeSample": "import { useState } from 'react'\nimport { AudioPlayer } from 'touchmade/audio-player'\n\n// The kit draws, your app makes the sound. With expo-audio:\n//   const sound = useAudioPlayer(require('./episode.mp3'))\n//   const status = useAudioPlayerStatus(sound)\n// Pass status.currentTime, status.duration and status.playing, and call\n// sound.play(), sound.pause(), sound.seekTo() and sound.setPlaybackRate().\n\nconst levels = [0.1, 0.4, 0.8, 0.5, 0.9, 0.3, 0.6, 0.2]\n\nexport function Episode() {\n  const [playing, setPlaying] = useState(false)\n\n  return (\n    <AudioPlayer\n      chapters={[\n        { id: 'letter', title: 'A letter', start: 0 },\n        { id: 'storm', title: 'The storm', start: 420 },\n      ]}\n      levels={levels}\n      onPlayingChange={setPlaying}\n      playing={playing}\n      seconds={960}\n    />\n  )\n}",
   "api": [
     {
       "name": "levels",

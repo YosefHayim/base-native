@@ -15,9 +15,9 @@
   "brandApi": "name=\"github\"",
   "googleApi": "name=\"google\"",
   "figmaApi": "name=\"figma\"",
-  "installCommand": "npx base-native add brand-icon",
-  "manualImport": "import { BrandIcon } from 'base-native/brand-icon'",
-  "codeSample": "import { BrandIcon } from 'base-native/brand-icon'\n\nexport function GoogleMark() {\n  return <BrandIcon name=\"google\" width={24} />\n}",
+  "installCommand": "npx touchmade add brand-icon",
+  "manualImport": "import { BrandIcon } from 'touchmade/brand-icon'",
+  "codeSample": "import { BrandIcon } from 'touchmade/brand-icon'\n\nexport function GoogleMark() {\n  return <BrandIcon name=\"google\" width={24} />\n}",
   "api": [
     {
       "name": "style",

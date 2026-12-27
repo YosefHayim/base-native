@@ -1,4 +1,4 @@
-import { CardHeader } from 'base-native/card-header'
+import { CardHeader } from 'touchmade/card-header'
 
 import copy from '@/copy/card-header.json'
 
@@ -13,7 +13,7 @@ const menuActions = [
 export const cardHeaderPlayground = createPlayground({
   control: CardHeader,
   apiRows: copy.api,
-  importsByPath: { 'base-native/card-header': { CardHeader } },
+  importsByPath: { 'touchmade/card-header': { CardHeader } },
   start: (
     <CardHeader
       badgeLabel={copy.badge}

@@ -1,8 +1,8 @@
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useSyncExternalStore } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
 import copy from '@/copy/design-editor.json'
 import {

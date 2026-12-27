@@ -1,4 +1,4 @@
-import { LegalScreen } from 'base-native/legal-screen'
+import { LegalScreen } from 'touchmade/legal-screen'
 
 import copy from '@/copy/legal-screen.json'
 import en from '@/en.json'
@@ -16,7 +16,7 @@ const opensScreen = {
 export const legalScreenPlayground = createPlayground({
   control: LegalScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/legal-screen': { LegalScreen } },
+  importsByPath: { 'touchmade/legal-screen': { LegalScreen } },
   isScreen: true,
   start: (
     <LegalScreen

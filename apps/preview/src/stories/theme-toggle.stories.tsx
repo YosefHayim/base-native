@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { type ThemeMode, ThemeToggle } from 'base-native/theme-toggle'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
 
 import copy from '@/copy/theme-toggle.json'
 import { storeThemeMode } from '@/docs/theme-document'
@@ -186,7 +186,7 @@ async function changeThePage({ canvas, userEvent }: PlayStep) {
   await waitForMovementToEnd()
 
   await expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
-  await expect(window.localStorage.getItem('base-native-theme')).toBe('dark')
+  await expect(window.localStorage.getItem('touchmade-theme')).toBe('dark')
   await expectNothingLeft()
 }
 

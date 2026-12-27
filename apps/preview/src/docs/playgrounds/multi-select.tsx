@@ -1,4 +1,4 @@
-import { MultiSelect } from 'base-native/multi-select'
+import { MultiSelect } from 'touchmade/multi-select'
 
 import copy from '@/copy/multi-select.json'
 
@@ -13,7 +13,7 @@ export const multiSelectPlayground = createPlayground({
   control: MultiSelect,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/multi-select': { MultiSelect },
+    'touchmade/multi-select': { MultiSelect },
   },
   start: (
     <MultiSelect

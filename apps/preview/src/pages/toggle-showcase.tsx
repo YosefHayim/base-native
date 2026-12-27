@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { Toggle } from 'base-native/toggle'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Toggle } from 'touchmade/toggle'
 
 import copy from '@/copy/toggle.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

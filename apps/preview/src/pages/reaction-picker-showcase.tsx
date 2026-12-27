@@ -1,7 +1,7 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { design } from 'base-native/design'
-import { ReactionPicker } from 'base-native/reaction-picker'
 import { StyleSheet, Text, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { design } from 'touchmade/design'
+import { ReactionPicker } from 'touchmade/reaction-picker'
 
 import copy from '@/copy/reaction-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

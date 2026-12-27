@@ -1,6 +1,6 @@
-import { DirectionProvider } from 'base-native/direction'
-import { WelcomeScreen } from 'base-native/welcome-screen'
 import { StyleSheet } from 'react-native'
+import { DirectionProvider } from 'touchmade/direction'
+import { WelcomeScreen } from 'touchmade/welcome-screen'
 
 import copy from '@/copy/welcome-screen.json'
 import { exampleApp } from '@/docs/example-app'

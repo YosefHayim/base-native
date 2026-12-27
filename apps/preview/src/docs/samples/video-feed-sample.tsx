@@ -1,5 +1,5 @@
-import { type FeedAction, VideoFeed } from 'base-native/video-feed'
 import { StyleSheet, View } from 'react-native'
+import { type FeedAction, VideoFeed } from 'touchmade/video-feed'
 
 import copy from '@/copy/video-feed.json'
 import { drawFilm, FILM_CLIPS } from '@/pages/video-feed-player'

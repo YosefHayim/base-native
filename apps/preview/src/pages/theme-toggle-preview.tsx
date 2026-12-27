@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { useThemeSpread } from 'base-native/use-theme-spread'
 import { View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { useThemeSpread } from 'touchmade/use-theme-spread'
 
 import copy from '@/copy/theme-toggle.json'
 import { PageThemeToggle } from '@/docs/page-theme-toggle'

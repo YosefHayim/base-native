@@ -1,6 +1,6 @@
-import { useDesign } from 'base-native/design-provider'
-import { type EntrancePreset, entrancePresets } from 'base-native/entrance'
 import { StyleSheet, View } from 'react-native'
+import { useDesign } from 'touchmade/design-provider'
+import { type EntrancePreset, entrancePresets } from 'touchmade/entrance'
 
 import { EntranceSign } from '../entrance-signs'
 

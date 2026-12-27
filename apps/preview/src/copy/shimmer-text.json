@@ -36,9 +36,9 @@
   "largeName": "Large",
   "largeApi": "size=\"lg\"",
   "largeText": "Setting up",
-  "installCommand": "npx base-native add shimmer-text",
-  "manualImport": "import { ShimmerText } from 'base-native/shimmer-text'",
-  "codeSample": "import { ShimmerText } from 'base-native/shimmer-text'\n\ninterface AnswerStatusProps {\n  isThinking: boolean\n}\n\nexport function AnswerStatus({ isThinking }: AnswerStatusProps) {\n  if (isThinking) {\n    return <ShimmerText>Thinking…</ShimmerText>\n  }\n\n  return <ShimmerText active={false}>Thought for 6 seconds</ShimmerText>\n}",
+  "installCommand": "npx touchmade add shimmer-text",
+  "manualImport": "import { ShimmerText } from 'touchmade/shimmer-text'",
+  "codeSample": "import { ShimmerText } from 'touchmade/shimmer-text'\n\ninterface AnswerStatusProps {\n  isThinking: boolean\n}\n\nexport function AnswerStatus({ isThinking }: AnswerStatusProps) {\n  if (isThinking) {\n    return <ShimmerText>Thinking…</ShimmerText>\n  }\n\n  return <ShimmerText active={false}>Thought for 6 seconds</ShimmerText>\n}",
   "api": [
     {
       "name": "children",

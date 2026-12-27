@@ -1,4 +1,4 @@
-import { Eclipse } from 'base-native/eclipse'
+import { Eclipse } from 'touchmade/eclipse'
 
 import copy from '@/copy/eclipse.json'
 
@@ -11,7 +11,7 @@ export const eclipsePlayground = createPlayground({
   control: Eclipse,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/eclipse': { Eclipse },
+    'touchmade/eclipse': { Eclipse },
   },
   start: (
     <Eclipse

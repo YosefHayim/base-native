@@ -1,6 +1,3 @@
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
-import type { Feeling } from 'base-native/vibration'
 import { type ReactNode, useState } from 'react'
 import {
   type LayoutChangeEvent,
@@ -8,6 +5,9 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import type { Feeling } from 'touchmade/vibration'
 
 import copy from '@/copy/design-editor.json'
 import { narrowestWindowWithMenu } from '@/docs/window-widths'

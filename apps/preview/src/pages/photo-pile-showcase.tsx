@@ -1,6 +1,6 @@
-import { PhotoPile } from 'base-native/photo-pile'
 import type { ReactNode } from 'react'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
+import { PhotoPile } from 'touchmade/photo-pile'
 
 import copy from '@/copy/photo-pile.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

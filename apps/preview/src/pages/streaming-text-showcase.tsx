@@ -1,8 +1,8 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { Button } from 'base-native/button'
-import { StreamingText } from 'base-native/streaming-text'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { Button } from 'touchmade/button'
+import { StreamingText } from 'touchmade/streaming-text'
 
 import copy from '@/copy/streaming-text.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

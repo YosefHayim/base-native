@@ -1,10 +1,3 @@
-import { Avatar } from 'base-native/avatar'
-import { design } from 'base-native/design'
-import {
-  MentionInput,
-  type MentionMessage,
-  MentionText,
-} from 'base-native/mention-input'
 import { useRef, useState } from 'react'
 import {
   ScrollView,
@@ -13,6 +6,13 @@ import {
   Text,
   View,
 } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import { design } from 'touchmade/design'
+import {
+  MentionInput,
+  type MentionMessage,
+  MentionText,
+} from 'touchmade/mention-input'
 
 import copy from '@/copy/mention-input.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -163,9 +163,9 @@
   "marksName": "Three marks",
   "marksApi": "<CommentMark number={1} label=\"…\" />",
   "markLabels": ["Comments 1", "Comments 2", "Comments 3, resolved"],
-  "installCommand": "npx base-native add comment-thread",
-  "manualImport": "import { CommentMark, CommentThread } from 'base-native/comment-thread'",
-  "codeSample": "import { CommentThread } from 'base-native/comment-thread'\n\nconst noa = { id: 'noa', name: 'Noa Peretz' }\nconst ines = { id: 'ines', name: 'Inês Duarte' }\n\nexport function DateThread() {\n  return (\n    <CommentThread\n      defaultComments={[\n        {\n          id: 'first',\n          author: ines,\n          text: 'Is it the 13th or the 14th?',\n          timeLabel: 'Mon 09:12',\n        },\n      ]}\n      number={1}\n      quote=\"The date\"\n      user={noa}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add comment-thread",
+  "manualImport": "import { CommentMark, CommentThread } from 'touchmade/comment-thread'",
+  "codeSample": "import { CommentThread } from 'touchmade/comment-thread'\n\nconst noa = { id: 'noa', name: 'Noa Peretz' }\nconst ines = { id: 'ines', name: 'Inês Duarte' }\n\nexport function DateThread() {\n  return (\n    <CommentThread\n      defaultComments={[\n        {\n          id: 'first',\n          author: ines,\n          text: 'Is it the 13th or the 14th?',\n          timeLabel: 'Mon 09:12',\n        },\n      ]}\n      number={1}\n      quote=\"The date\"\n      user={noa}\n    />\n  )\n}",
   "api": [
     {
       "name": "comments",

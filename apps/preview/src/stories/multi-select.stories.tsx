@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { MultiSelect } from 'base-native/multi-select'
 import { expect, screen, waitFor } from 'storybook/test'
+import { MultiSelect } from 'touchmade/multi-select'
 
 import copy from '@/copy/multi-select.json'
 import { MultiSelectShowcase } from '@/pages/multi-select-showcase'

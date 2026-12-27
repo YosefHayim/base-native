@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { expect, fn } from 'storybook/test'
 import {
   ButtonGroup,
   type ButtonGroupOrientation,
   ButtonGroupSeparator,
   ButtonGroupText,
-} from 'base-native/button-group'
-import { expect, fn } from 'storybook/test'
+} from 'touchmade/button-group'
 
 import copy from '@/copy/button-group.json'
 import { ButtonGroupWithStatus } from '@/pages/button-group-status-sample'

@@ -1,9 +1,9 @@
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
-import { canUseNativeDriver } from 'base-native/native-driver'
-import { useTimeScale } from 'base-native/use-reduced-motion'
 import { useEffect, useState } from 'react'
 import { Animated, Pressable, StyleSheet } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { canUseNativeDriver } from 'touchmade/native-driver'
+import { useTimeScale } from 'touchmade/use-reduced-motion'
 
 const SLIDE_MILLISECONDS = 180
 const TOUCH_MARGIN = 12

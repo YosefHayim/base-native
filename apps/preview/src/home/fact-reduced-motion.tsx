@@ -1,10 +1,10 @@
-import { Button } from 'base-native/button'
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
-import { type Motion, readShare } from 'base-native/illustration-motion'
-import { Switch } from 'base-native/switch'
 import type { ReactNode } from 'react'
 import { Animated, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { type Motion, readShare } from 'touchmade/illustration-motion'
+import { Switch } from 'touchmade/switch'
 
 import copy from '@/copy/home.json'
 

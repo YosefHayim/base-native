@@ -1,4 +1,4 @@
-import { Metric, type MetricChartType } from 'base-native/metric'
+import { Metric, type MetricChartType } from 'touchmade/metric'
 import copy from '@/copy/metric.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

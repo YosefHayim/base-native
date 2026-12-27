@@ -1,4 +1,4 @@
-import { EventCalendar } from 'base-native/event-calendar'
+import { EventCalendar } from 'touchmade/event-calendar'
 
 import copy from '@/copy/event-calendar.json'
 import { studioEvents } from '@/pages/event-calendar-events'
@@ -18,7 +18,7 @@ export const eventCalendarPlayground = createPlayground({
   control: EventCalendar,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/event-calendar': { EventCalendar },
+    'touchmade/event-calendar': { EventCalendar },
   },
   start: (
     <EventCalendar

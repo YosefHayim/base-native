@@ -10,9 +10,9 @@
   "startApi": "align=\"start\"",
   "endName": "End",
   "endApi": "align=\"end\"\nvariant=\"secondary\"\nBubbleReactions",
-  "installCommand": "npx base-native add bubble",
-  "manualImport": "import { Bubble } from 'base-native/bubble'",
-  "codeSample": "import { Bubble, BubbleContent } from 'base-native/bubble'\n\nexport function BubbleSample() {\n  return (\n    <Bubble>\n      <BubbleContent>See you at 9:30.</BubbleContent>\n    </Bubble>\n  )\n}",
+  "installCommand": "npx touchmade add bubble",
+  "manualImport": "import { Bubble } from 'touchmade/bubble'",
+  "codeSample": "import { Bubble, BubbleContent } from 'touchmade/bubble'\n\nexport function BubbleSample() {\n  return (\n    <Bubble>\n      <BubbleContent>See you at 9:30.</BubbleContent>\n    </Bubble>\n  )\n}",
   "api": [
     {
       "name": "BubbleGroup children",

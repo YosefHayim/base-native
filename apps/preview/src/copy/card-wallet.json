@@ -66,9 +66,9 @@
     { "id": "records", "name": "Side B Records", "kind": "35 points" },
     { "id": "bikes", "name": "Spoke Repair", "kind": "Free check" }
   ],
-  "installCommand": "npx base-native add card-wallet",
-  "manualImport": "import { CardWallet } from 'base-native/card-wallet'",
-  "codeSample": "import { CardWallet } from 'base-native/card-wallet'\nimport { StyleSheet, Text } from 'react-native'\n\nconst looks = StyleSheet.create({\n  train: { flex: 1, padding: 16, backgroundColor: '#3f6153' },\n  bank: { flex: 1, padding: 16, backgroundColor: '#1f2a3c' },\n  name: { color: '#ffffff', fontWeight: '600' },\n})\n\nconst cards = [\n  {\n    id: 'train',\n    label: 'Coast Rail season pass',\n    content: <Text style={[looks.train, looks.name]}>Coast Rail</Text>,\n  },\n  {\n    id: 'bank',\n    label: 'Harbour Bank debit card',\n    content: <Text style={[looks.bank, looks.name]}>Harbour Bank</Text>,\n  },\n]\n\nexport function EverydayWallet() {\n  return <CardWallet cards={cards} label=\"Everyday\" />\n}",
+  "installCommand": "npx touchmade add card-wallet",
+  "manualImport": "import { CardWallet } from 'touchmade/card-wallet'",
+  "codeSample": "import { StyleSheet, Text } from 'react-native'\nimport { CardWallet } from 'touchmade/card-wallet'\n\nconst looks = StyleSheet.create({\n  train: { flex: 1, padding: 16, backgroundColor: '#3f6153' },\n  bank: { flex: 1, padding: 16, backgroundColor: '#1f2a3c' },\n  name: { color: '#ffffff', fontWeight: '600' },\n})\n\nconst cards = [\n  {\n    id: 'train',\n    label: 'Coast Rail season pass',\n    content: <Text style={[looks.train, looks.name]}>Coast Rail</Text>,\n  },\n  {\n    id: 'bank',\n    label: 'Harbour Bank debit card',\n    content: <Text style={[looks.bank, looks.name]}>Harbour Bank</Text>,\n  },\n]\n\nexport function EverydayWallet() {\n  return <CardWallet cards={cards} label=\"Everyday\" />\n}",
   "api": [
     {
       "name": "cards",

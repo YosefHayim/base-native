@@ -1,4 +1,4 @@
-import { SignaturePad } from 'base-native/signature-pad'
+import { SignaturePad } from 'touchmade/signature-pad'
 
 import copy from '@/copy/signature-pad.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

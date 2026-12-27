@@ -1,6 +1,6 @@
-import { Spinner } from 'base-native/spinner'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Spinner } from 'touchmade/spinner'
 
 import en from '../en.json'
 

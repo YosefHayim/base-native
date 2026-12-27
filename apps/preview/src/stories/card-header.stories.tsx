@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { CardHeader } from 'base-native/card-header'
 import { expect, screen, waitFor } from 'storybook/test'
+import { CardHeader } from 'touchmade/card-header'
 
 import copy from '@/copy/card-header.json'
 

@@ -18,9 +18,9 @@
     "notFound": "Not found",
     "notFoundLine": "Says what happened, then the way out"
   },
-  "installCommand": "npx base-native add problem-screen",
-  "manualImport": "import { ProblemScreen } from 'base-native/problem-screen'",
-  "codeSample": "import { ProblemScreen } from 'base-native/problem-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function OfflinePage() {\n  const insets = useSafeAreaInsets()\n\n  async function checkConnection() {\n    const isOnline = await network.check()\n\n    if (isOnline == false) {\n      return { message: 'Still no connection' }\n    }\n  }\n\n  return (\n    <ProblemScreen\n      insets={insets}\n      kind=\"offline\"\n      onDone={router.back}\n      onRetry={checkConnection}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add problem-screen",
+  "manualImport": "import { ProblemScreen } from 'touchmade/problem-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { ProblemScreen } from 'touchmade/problem-screen'\n\nexport function OfflinePage() {\n  const insets = useSafeAreaInsets()\n\n  async function checkConnection() {\n    const isOnline = await network.check()\n\n    if (isOnline == false) {\n      return { message: 'Still no connection' }\n    }\n  }\n\n  return (\n    <ProblemScreen\n      insets={insets}\n      kind=\"offline\"\n      onDone={router.back}\n      onRetry={checkConnection}\n    />\n  )\n}",
   "api": [
     {
       "name": "kind",

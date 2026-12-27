@@ -55,9 +55,9 @@
   "showcaseDeclined": "No location shared. Search for a town instead.",
   "showcaseAgain": "Show it again",
   "playgroundTitle": "Weather where you are",
-  "installCommand": "npx base-native add permission-preview",
-  "manualImport": "import { PermissionPreview } from 'base-native/permission-preview'",
-  "codeSample": "import { PermissionPreview } from 'base-native/permission-preview'\n\nexport function PermissionPreviewSample() {\n  function askTheSystem() {}\n\n  return (\n    <PermissionPreview\n      kind=\"location\"\n      title=\"Weather where you are\"\n      sees={['Your town']}\n      neverSees={['Your street']}\n      onContinue={askTheSystem}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add permission-preview",
+  "manualImport": "import { PermissionPreview } from 'touchmade/permission-preview'",
+  "codeSample": "import { PermissionPreview } from 'touchmade/permission-preview'\n\nexport function PermissionPreviewSample() {\n  function askTheSystem() {}\n\n  return (\n    <PermissionPreview\n      kind=\"location\"\n      title=\"Weather where you are\"\n      sees={['Your town']}\n      neverSees={['Your street']}\n      onContinue={askTheSystem}\n    />\n  )\n}",
   "api": [
     {
       "name": "kind",

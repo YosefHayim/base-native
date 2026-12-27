@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { ShapeLoader } from 'base-native/shape-loader'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ShapeLoader } from 'touchmade/shape-loader'
 
 import copy from '@/copy/shape-loader.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

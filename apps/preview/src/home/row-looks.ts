@@ -1,5 +1,5 @@
-import { design } from 'base-native/design'
 import { StyleSheet } from 'react-native'
+import { design } from 'touchmade/design'
 
 // The rows in the team, the settings and the bank app.
 export const rowLooks = StyleSheet.create({

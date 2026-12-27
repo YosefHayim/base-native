@@ -1,4 +1,4 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
 
 import copy from '@/copy/bubble.json'
 

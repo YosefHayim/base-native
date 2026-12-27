@@ -1,7 +1,7 @@
-import { Badge } from 'base-native/badge'
-import { design } from 'base-native/design'
-import { DetailList } from 'base-native/detail-list'
 import { StyleSheet, Text, View } from 'react-native'
+import { Badge } from 'touchmade/badge'
+import { design } from 'touchmade/design'
+import { DetailList } from 'touchmade/detail-list'
 
 import copy from '@/copy/detail-list.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

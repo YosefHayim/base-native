@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
 import type { Href } from 'expo-router'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 
 import { HoverLink } from './hover-link'
 

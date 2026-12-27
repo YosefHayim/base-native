@@ -2,7 +2,7 @@ import {
   ColorPicker,
   ColorPickerField,
   ColorPickerHueSlider,
-} from 'base-native/color-picker'
+} from 'touchmade/color-picker'
 
 import copy from '@/copy/color-picker.json'
 

@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
-import { Glass } from 'base-native/glass'
-import { Icon, type IconName } from 'base-native/icon'
 import { useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Glass } from 'touchmade/glass'
+import { Icon, type IconName } from 'touchmade/icon'
 
 import copy from '@/copy/glass.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

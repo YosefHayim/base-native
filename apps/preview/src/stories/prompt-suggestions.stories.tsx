@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { PromptSuggestions } from 'base-native/prompt-suggestions'
 import { expect, fn, waitFor } from 'storybook/test'
+import { PromptSuggestions } from 'touchmade/prompt-suggestions'
 
 import copy from '@/copy/prompt-suggestions.json'
 import { quickQuestions } from '@/pages/prompt-suggestions-questions'

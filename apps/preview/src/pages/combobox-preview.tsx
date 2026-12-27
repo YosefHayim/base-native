@@ -1,3 +1,4 @@
+import { type ReactNode, useState } from 'react'
 import {
   Combobox,
   ComboboxChip,
@@ -15,8 +16,7 @@ import {
   ComboboxTrigger,
   ComboboxValue,
   useComboboxAnchor,
-} from 'base-native/combobox'
-import { type ReactNode, useState } from 'react'
+} from 'touchmade/combobox'
 import copy from '@/copy/combobox.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

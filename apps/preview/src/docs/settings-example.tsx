@@ -1,11 +1,11 @@
-import type { ScreenInsets } from 'base-native/screen-frame'
+import { useState } from 'react'
+import type { ScreenInsets } from 'touchmade/screen-frame'
 import {
   type SettingsGroup,
   type SettingsPerson,
   SettingsScreen,
   type SettingsWords,
-} from 'base-native/settings-screen'
-import { useState } from 'react'
+} from 'touchmade/settings-screen'
 
 import copy from '@/copy/settings-screen.json'
 

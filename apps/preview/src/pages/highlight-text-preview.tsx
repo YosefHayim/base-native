@@ -1,4 +1,4 @@
-import { HighlightText } from 'base-native/highlight-text'
+import { HighlightText } from 'touchmade/highlight-text'
 
 import copy from '@/copy/highlight-text.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

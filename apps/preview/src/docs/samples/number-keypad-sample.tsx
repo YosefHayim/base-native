@@ -1,5 +1,5 @@
-import { NumberKeypad } from 'base-native/number-keypad'
 import { StyleSheet } from 'react-native'
+import { NumberKeypad } from 'touchmade/number-keypad'
 
 export function NumberKeypadSample() {
   return <NumberKeypad entrance="none" size="sm" style={looks.keypad} />

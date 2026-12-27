@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { readClockLabel, VideoPlayer } from 'base-native/video-player'
 import { expect, waitFor } from 'storybook/test'
+import { readClockLabel, VideoPlayer } from 'touchmade/video-player'
 
 import copy from '@/copy/video-player.json'
 

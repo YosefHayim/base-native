@@ -1,4 +1,4 @@
-import { SectionList } from 'base-native/section-list'
+import { SectionList } from 'touchmade/section-list'
 
 import copy from '@/copy/section-list.json'
 
@@ -13,7 +13,7 @@ export const sectionListPlayground = createPlayground({
   control: SectionList,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/section-list': { SectionList },
+    'touchmade/section-list': { SectionList },
   },
   start: (
     <SectionList

@@ -57,9 +57,9 @@
   "addressName": "A photo from its address",
   "addressApi": "source={{ uri }}",
   "photoAddress": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60",
-  "installCommand": "npx base-native add image-cropper",
-  "manualImport": "import { ImageCropper } from 'base-native/image-cropper'",
-  "codeSample": "import { CroppedImage, ImageCropper } from 'base-native/image-cropper'\nimport { useState } from 'react'\nimport { View } from 'react-native'\n\nconst photo = { uri: 'https://example.com/ines.jpg' }\n\nexport function ProfilePhoto() {\n  const [crop, setCrop] = useState({\n    x: 0.25,\n    y: 0.1,\n    width: 0.5,\n    height: 0.75,\n    turn: 0,\n  })\n\n  // To cut the photo, turn it by crop.turn degrees first. The other four are\n  // shares of the turned photo: x: 0.25 starts a quarter of its width in.\n  return (\n    <View>\n      <CroppedImage\n        shape=\"circle\"\n        source={photo}\n        style={{ width: 56 }}\n        value={crop}\n      />\n      <ImageCropper\n        onValueChange={setCrop}\n        shape=\"circle\"\n        source={photo}\n        value={crop}\n      />\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add image-cropper",
+  "manualImport": "import { ImageCropper } from 'touchmade/image-cropper'",
+  "codeSample": "import { useState } from 'react'\nimport { View } from 'react-native'\nimport { CroppedImage, ImageCropper } from 'touchmade/image-cropper'\n\nconst photo = { uri: 'https://example.com/ines.jpg' }\n\nexport function ProfilePhoto() {\n  const [crop, setCrop] = useState({\n    x: 0.25,\n    y: 0.1,\n    width: 0.5,\n    height: 0.75,\n    turn: 0,\n  })\n\n  // To cut the photo, turn it by crop.turn degrees first. The other four are\n  // shares of the turned photo: x: 0.25 starts a quarter of its width in.\n  return (\n    <View>\n      <CroppedImage\n        shape=\"circle\"\n        source={photo}\n        style={{ width: 56 }}\n        value={crop}\n      />\n      <ImageCropper\n        onValueChange={setCrop}\n        shape=\"circle\"\n        source={photo}\n        value={crop}\n      />\n    </View>\n  )\n}",
   "api": [
     {
       "name": "source",

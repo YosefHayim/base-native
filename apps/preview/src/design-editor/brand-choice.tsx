@@ -1,8 +1,8 @@
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
-import { TextField } from 'base-native/text-field'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/design-editor.json'
 import { docsColors } from '@/docs/docs-colors'

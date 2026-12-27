@@ -1,4 +1,4 @@
-import { Flock } from 'base-native/flock'
+import { Flock } from 'touchmade/flock'
 
 import copy from '@/copy/flock.json'
 import { VoiceConversation } from '@/docs/voice-conversation'

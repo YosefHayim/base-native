@@ -1,8 +1,8 @@
-import { BodyMap, type BodyMapValue } from 'base-native/body-map'
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { BodyMap, type BodyMapValue } from 'touchmade/body-map'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/body-map.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

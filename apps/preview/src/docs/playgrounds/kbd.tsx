@@ -1,4 +1,4 @@
-import { Kbd, KbdGroup } from 'base-native/kbd'
+import { Kbd, KbdGroup } from 'touchmade/kbd'
 
 import copy from '@/copy/kbd.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const kbdPlayground = createPlayground({
   control: Kbd,
   apiRows: copy.api,
-  importsByPath: { 'base-native/kbd': { Kbd, KbdGroup } },
+  importsByPath: { 'touchmade/kbd': { Kbd, KbdGroup } },
   start: (
     <KbdGroup>
       <Kbd>{copy.modifier}</Kbd>

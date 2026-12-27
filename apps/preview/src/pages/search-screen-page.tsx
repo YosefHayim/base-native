@@ -1,6 +1,6 @@
-import { ScreenFrame } from 'base-native/screen-frame'
-import { SearchScreen } from 'base-native/search-screen'
 import { useState } from 'react'
+import { ScreenFrame } from 'touchmade/screen-frame'
+import { SearchScreen } from 'touchmade/search-screen'
 
 import copy from '@/copy/search-screen.json'
 import { ComponentPage } from '@/docs/component-page'

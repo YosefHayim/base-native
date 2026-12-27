@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { PasswordField, type PasswordRule } from 'base-native/password-field'
-import { TextField } from 'base-native/text-field'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { PasswordField, type PasswordRule } from 'touchmade/password-field'
+import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/password-field.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

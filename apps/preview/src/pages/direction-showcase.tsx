@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { type Direction, DirectionProvider } from 'base-native/direction'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { type Direction, DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/direction.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

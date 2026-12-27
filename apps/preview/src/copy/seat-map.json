@@ -38,9 +38,9 @@
   "togetherApi": "together={3}",
   "closedName": "Sales closed",
   "closedApi": "disabled",
-  "installCommand": "npx base-native add seat-map",
-  "manualImport": "import { SeatMap } from 'base-native/seat-map'",
-  "codeSample": "import { SeatMap, type SeatRow } from 'base-native/seat-map'\nimport { useState } from 'react'\n\nconst rows: SeatRow[] = [\n  {\n    id: 'a',\n    label: 'A',\n    seats: [\n      { id: 'A1', label: '1', state: 'free', price: 11.5 },\n      { id: 'A2', label: '2', state: 'taken', price: 11.5 },\n      { id: 'A3', label: '3', state: 'free', aisleBefore: true },\n    ],\n  },\n]\n\nexport function HallPlan() {\n  const [seatIds, setSeatIds] = useState<string[]>([])\n\n  return <SeatMap onValueChange={setSeatIds} rows={rows} value={seatIds} />\n}",
+  "installCommand": "npx touchmade add seat-map",
+  "manualImport": "import { SeatMap } from 'touchmade/seat-map'",
+  "codeSample": "import { useState } from 'react'\nimport { SeatMap, type SeatRow } from 'touchmade/seat-map'\n\nconst rows: SeatRow[] = [\n  {\n    id: 'a',\n    label: 'A',\n    seats: [\n      { id: 'A1', label: '1', state: 'free', price: 11.5 },\n      { id: 'A2', label: '2', state: 'taken', price: 11.5 },\n      { id: 'A3', label: '3', state: 'free', aisleBefore: true },\n    ],\n  },\n]\n\nexport function HallPlan() {\n  const [seatIds, setSeatIds] = useState<string[]>([])\n\n  return <SeatMap onValueChange={setSeatIds} rows={rows} value={seatIds} />\n}",
   "api": [
     {
       "name": "rows",

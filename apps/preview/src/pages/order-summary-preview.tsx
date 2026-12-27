@@ -1,5 +1,5 @@
-import { OrderSummary } from 'base-native/order-summary'
 import { StyleSheet } from 'react-native'
+import { OrderSummary } from 'touchmade/order-summary'
 
 import copy from '@/copy/order-summary.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

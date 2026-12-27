@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Marquee } from 'base-native/marquee'
-import { NoticeBar } from 'base-native/notice-bar'
-import { ShimmerText } from 'base-native/shimmer-text'
-import { Skeleton } from 'base-native/skeleton'
-import { Spinner } from 'base-native/spinner'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { Marquee } from 'touchmade/marquee'
+import { NoticeBar } from 'touchmade/notice-bar'
+import { ShimmerText } from 'touchmade/shimmer-text'
+import { Skeleton } from 'touchmade/skeleton'
+import { Spinner } from 'touchmade/spinner'
 
 const WATCHED_MILLISECONDS = 500
 const WAITING_WORDS = 'Reading the invoices'

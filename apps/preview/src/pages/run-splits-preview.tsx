@@ -1,4 +1,4 @@
-import { RunSplits } from 'base-native/run-splits'
+import { RunSplits } from 'touchmade/run-splits'
 
 import copy from '@/copy/run-splits.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

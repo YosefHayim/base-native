@@ -25,9 +25,9 @@
   "doneApi": "done",
   "finish": "Finish",
   "restart": "Start again",
-  "installCommand": "npx base-native add shape-loader",
-  "manualImport": "import { ShapeLoader } from 'base-native/shape-loader'",
-  "codeSample": "import { ShapeLoader } from 'base-native/shape-loader'\n\nexport function SavingSign() {\n  return <ShapeLoader label=\"Saving\" size=\"sm\" />\n}",
+  "installCommand": "npx touchmade add shape-loader",
+  "manualImport": "import { ShapeLoader } from 'touchmade/shape-loader'",
+  "codeSample": "import { ShapeLoader } from 'touchmade/shape-loader'\n\nexport function SavingSign() {\n  return <ShapeLoader label=\"Saving\" size=\"sm\" />\n}",
   "api": [
     {
       "name": "done",

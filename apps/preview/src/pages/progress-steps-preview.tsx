@@ -1,9 +1,9 @@
+import { StyleSheet } from 'react-native'
 import {
   type ProgressStep,
   ProgressSteps,
   type ProgressStepsLayout,
-} from 'base-native/progress-steps'
-import { StyleSheet } from 'react-native'
+} from 'touchmade/progress-steps'
 import copy from '@/copy/progress-steps.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

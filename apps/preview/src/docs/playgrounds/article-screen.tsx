@@ -1,4 +1,4 @@
-import { ArticleScreen } from 'base-native/article-screen'
+import { ArticleScreen } from 'touchmade/article-screen'
 
 import copy from '@/copy/article-screen.json'
 
@@ -8,7 +8,7 @@ import { createPlayground } from '../playground-section/playground'
 export const articleScreenPlayground = createPlayground({
   control: ArticleScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/article-screen': { ArticleScreen } },
+  importsByPath: { 'touchmade/article-screen': { ArticleScreen } },
   isScreen: true,
   start: (
     <ArticleScreen

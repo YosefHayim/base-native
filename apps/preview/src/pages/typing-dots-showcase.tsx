@@ -1,8 +1,3 @@
-import { Avatar } from 'base-native/avatar'
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { TypingDots, type TypingPerson } from 'base-native/typing-dots'
 import { useEffect, useRef, useState } from 'react'
 import {
   ScrollView,
@@ -11,6 +6,11 @@ import {
   Text,
   View,
 } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { TypingDots, type TypingPerson } from 'touchmade/typing-dots'
 
 import copy from '@/copy/typing-dots.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

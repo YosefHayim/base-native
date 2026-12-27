@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { createDesign } from 'base-native/design'
-import { DesignProvider, useDesign } from 'base-native/design-provider'
-import { useReducedMotion, useTimeScale } from 'base-native/use-reduced-motion'
 import { AccessibilityInfo, Text } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider, useDesign } from 'touchmade/design-provider'
+import { useReducedMotion, useTimeScale } from 'touchmade/use-reduced-motion'
 
 const calmDesign = createDesign({ motion: { entrance: 'pop', speed: 'calm' } })
 

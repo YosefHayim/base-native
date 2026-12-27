@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { docsColors } from './docs-colors'

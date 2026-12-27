@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { Masonry } from 'base-native/masonry'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Masonry } from 'touchmade/masonry'
 
 import copy from '@/copy/masonry.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

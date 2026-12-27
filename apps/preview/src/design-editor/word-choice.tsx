@@ -1,5 +1,3 @@
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
 import type { ReactNode } from 'react'
 import {
   Pressable,
@@ -9,6 +7,8 @@ import {
   type TextStyle,
   View,
 } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
 import { docsColors } from '@/docs/docs-colors'
 

@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
-import { design } from 'base-native/design'
-import { JourneyLine, type JourneyStop } from 'base-native/journey-line'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
+import { JourneyLine, type JourneyStop } from 'touchmade/journey-line'
 
 import copy from '@/copy/journey-line.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,4 +1,4 @@
-import { OneLine } from 'base-native/one-line'
+import { OneLine } from 'touchmade/one-line'
 
 import copy from '@/copy/one-line.json'
 import { VoiceConversation } from '@/docs/voice-conversation'

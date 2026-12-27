@@ -8,9 +8,9 @@
   "readingNote": "The line follows the direction shared with the views inside.",
   "readingName": "Direction",
   "readingApi": "direction",
-  "installCommand": "npx base-native add direction",
-  "manualImport": "import { DirectionProvider } from 'base-native/direction'",
-  "codeSample": "import { DirectionProvider } from 'base-native/direction'\nimport { Text } from 'react-native'\n\nexport function DirectionSample() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <Text>המפתחות אצל השכנה.</Text>\n    </DirectionProvider>\n  )\n}",
+  "installCommand": "npx touchmade add direction",
+  "manualImport": "import { DirectionProvider } from 'touchmade/direction'",
+  "codeSample": "import { Text } from 'react-native'\nimport { DirectionProvider } from 'touchmade/direction'\n\nexport function DirectionSample() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <Text>המפתחות אצל השכנה.</Text>\n    </DirectionProvider>\n  )\n}",
   "api": [
     {
       "name": "children",
@@ -20,7 +20,7 @@
     {
       "name": "direction",
       "kind": "ltr | rtl",
-      "notes": "Which way the text reads. Default ltr, left to right. With rtl, an English name or a number stands on the right too, when it is drawn with Text from base-native/text."
+      "notes": "Which way the text reads. Default ltr, left to right. With rtl, an English name or a number stands on the right too, when it is drawn with Text from touchmade/text."
     },
     {
       "name": "style",

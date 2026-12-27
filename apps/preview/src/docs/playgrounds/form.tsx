@@ -5,8 +5,8 @@ import {
   FormField,
   FormItem,
   FormLabel,
-} from 'base-native/form'
-import { InputGroup, InputGroupInput } from 'base-native/input-group'
+} from 'touchmade/form'
+import { InputGroup, InputGroupInput } from 'touchmade/input-group'
 
 import copy from '@/copy/form.json'
 
@@ -18,7 +18,7 @@ export const formPlayground = createPlayground({
   control: FormField,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/form': {
+    'touchmade/form': {
       Form,
       FormControl,
       FormDescription,
@@ -26,7 +26,7 @@ export const formPlayground = createPlayground({
       FormItem,
       FormLabel,
     },
-    'base-native/input-group': { InputGroup, InputGroupInput },
+    'touchmade/input-group': { InputGroup, InputGroupInput },
   },
   start: (
     <Form style={formSize}>

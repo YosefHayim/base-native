@@ -1,5 +1,5 @@
-import { EmailCodeScreen } from 'base-native/email-code-screen'
 import type { ComponentProps } from 'react'
+import { EmailCodeScreen } from 'touchmade/email-code-screen'
 
 import copy from '@/copy/email-code-screen.json'
 import { exampleApp } from '@/docs/example-app'

@@ -15,9 +15,9 @@
   "cardNote": "The card opens beside the name.",
   "defaultName": "Default",
   "defaultApi": "HoverCardTrigger\nHoverCardContent",
-  "installCommand": "npx base-native add hover-card",
-  "manualImport": "import { HoverCard } from 'base-native/hover-card'",
-  "codeSample": "import {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from 'base-native/hover-card'\nimport { Text } from 'react-native'\n\nexport function HoverCardSample() {\n  return (\n    <HoverCard>\n      <HoverCardTrigger>\n        <Text>Priya Shah</Text>\n      </HoverCardTrigger>\n      <HoverCardContent>\n        <Text>Content lead</Text>\n      </HoverCardContent>\n    </HoverCard>\n  )\n}",
+  "installCommand": "npx touchmade add hover-card",
+  "manualImport": "import { HoverCard } from 'touchmade/hover-card'",
+  "codeSample": "import { Text } from 'react-native'\nimport {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from 'touchmade/hover-card'\n\nexport function HoverCardSample() {\n  return (\n    <HoverCard>\n      <HoverCardTrigger>\n        <Text>Priya Shah</Text>\n      </HoverCardTrigger>\n      <HoverCardContent>\n        <Text>Content lead</Text>\n      </HoverCardContent>\n    </HoverCard>\n  )\n}",
   "api": [
     {
       "name": "HoverCard open",

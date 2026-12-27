@@ -1,4 +1,4 @@
-import { FileUpload, type UploadFile } from 'base-native/file-upload'
+import { FileUpload, type UploadFile } from 'touchmade/file-upload'
 
 import copy from '@/copy/file-upload.json'
 
@@ -32,7 +32,7 @@ function leaveUploadPress() {}
 export const fileUploadPlayground = createPlayground({
   control: FileUpload,
   apiRows: copy.api,
-  importsByPath: { 'base-native/file-upload': { FileUpload } },
+  importsByPath: { 'touchmade/file-upload': { FileUpload } },
   start: (
     <FileUpload
       files={files}

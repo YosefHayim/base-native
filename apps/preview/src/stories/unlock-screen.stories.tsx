@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { UnlockScreen } from 'base-native/unlock-screen'
 import { expect, fn } from 'storybook/test'
+import { UnlockScreen } from 'touchmade/unlock-screen'
 
 import copy from '@/copy/unlock-screen.json'
 

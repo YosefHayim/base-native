@@ -1,7 +1,7 @@
-import { Button, type ButtonStatus } from 'base-native/button'
-import { design } from 'base-native/design'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button, type ButtonStatus } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import buttonCopy from '@/copy/button.json'
 import copy from '@/copy/showcases.json'

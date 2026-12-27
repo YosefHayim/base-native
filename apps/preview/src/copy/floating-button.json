@@ -23,9 +23,9 @@
   "continueLabel": "Continue",
   "saveLabel": "Save",
   "dismissLabel": "Dismiss",
-  "installCommand": "npx base-native add floating-button",
-  "manualImport": "import { FloatingButton } from 'base-native/floating-button'",
-  "codeSample": "import { FloatingButton } from 'base-native/floating-button'\n\nexport function FloatingButtonSample() {\n  return (\n    <FloatingButton label=\"Continue\" secondaryLabel=\"Dismiss\" />\n  )\n}",
+  "installCommand": "npx touchmade add floating-button",
+  "manualImport": "import { FloatingButton } from 'touchmade/floating-button'",
+  "codeSample": "import { FloatingButton } from 'touchmade/floating-button'\n\nexport function FloatingButtonSample() {\n  return (\n    <FloatingButton label=\"Continue\" secondaryLabel=\"Dismiss\" />\n  )\n}",
   "api": [
     {
       "name": "label",

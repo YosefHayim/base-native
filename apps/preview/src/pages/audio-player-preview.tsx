@@ -1,7 +1,7 @@
-import { AudioPlayer } from 'base-native/audio-player'
-import { DirectionProvider } from 'base-native/direction'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { AudioPlayer } from 'touchmade/audio-player'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/audio-player.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,9 +1,9 @@
+import { useState } from 'react'
 import {
   type GardenHabit,
   HabitGarden,
   type HabitPlantKind,
-} from 'base-native/habit-garden'
-import { useState } from 'react'
+} from 'touchmade/habit-garden'
 
 import copy from '@/copy/habit-garden.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

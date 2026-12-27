@@ -1,4 +1,4 @@
-import { type SearchRequest, SearchScreen } from 'base-native/search-screen'
+import { type SearchRequest, SearchScreen } from 'touchmade/search-screen'
 
 import copy from '@/copy/search-screen.json'
 import en from '@/en.json'
@@ -50,7 +50,7 @@ runsLine(loseConnection, {
 export const searchScreenPlayground = createPlayground({
   control: SearchScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/search-screen': { SearchScreen } },
+  importsByPath: { 'touchmade/search-screen': { SearchScreen } },
   isScreen: true,
   start: (
     <SearchScreen

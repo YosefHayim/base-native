@@ -1,6 +1,6 @@
-import { AspectRatio } from 'base-native/aspect-ratio'
-import { design } from 'base-native/design'
 import { StyleSheet, Text } from 'react-native'
+import { AspectRatio } from 'touchmade/aspect-ratio'
+import { design } from 'touchmade/design'
 
 export function AspectRatioSample() {
   return (

@@ -5,7 +5,7 @@ import {
   ColorPickerFormats,
   ColorPickerHueSlider,
   ColorPickerReadout,
-} from 'base-native/color-picker'
+} from 'touchmade/color-picker'
 import copy from '@/copy/color-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

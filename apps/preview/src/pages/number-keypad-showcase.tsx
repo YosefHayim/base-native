@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { NumberKeypad } from 'base-native/number-keypad'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { NumberKeypad } from 'touchmade/number-keypad'
 
 import copy from '@/copy/number-keypad.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

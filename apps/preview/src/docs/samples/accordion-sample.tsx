@@ -3,7 +3,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from 'base-native/accordion'
+} from 'touchmade/accordion'
 
 import copy from '@/copy/accordion.json'
 

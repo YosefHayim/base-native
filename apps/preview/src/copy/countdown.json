@@ -40,9 +40,9 @@
   "codeApi": "variant=\"line\"\nunits={['minutes', 'seconds']}",
   "overName": "Over",
   "overApi": "endsAt={new Date('2024-01-01')}",
-  "installCommand": "npx base-native add countdown",
-  "manualImport": "import { Countdown } from 'base-native/countdown'",
-  "codeSample": "import { Countdown } from 'base-native/countdown'\n\nconst SALE_ENDS_AT = new Date('2027-07-03T18:00:00Z')\n\ninterface SaleCountdownProps {\n  onSaleEnd: () => void\n}\n\nexport function SaleCountdown({ onSaleEnd }: SaleCountdownProps) {\n  return <Countdown endsAt={SALE_ENDS_AT} onEnd={onSaleEnd} />\n}",
+  "installCommand": "npx touchmade add countdown",
+  "manualImport": "import { Countdown } from 'touchmade/countdown'",
+  "codeSample": "import { Countdown } from 'touchmade/countdown'\n\nconst SALE_ENDS_AT = new Date('2027-07-03T18:00:00Z')\n\ninterface SaleCountdownProps {\n  onSaleEnd: () => void\n}\n\nexport function SaleCountdown({ onSaleEnd }: SaleCountdownProps) {\n  return <Countdown endsAt={SALE_ENDS_AT} onEnd={onSaleEnd} />\n}",
   "api": [
     {
       "name": "endsAt",

@@ -70,9 +70,9 @@
   "searchNote": "A search field sits in the content slot and a chip sits in the actions slot.",
   "searchName": "Search",
   "searchApi": "FilterBar.Content\nFilterBar.Actions",
-  "installCommand": "npx base-native add filter-bar",
-  "manualImport": "import { FilterBar } from 'base-native/filter-bar'",
-  "codeSample": "import { FilterBar } from 'base-native/filter-bar'\n\nexport function FilterBarSample() {\n  return (\n    <FilterBar.Root>\n      <FilterBar.Clause\n        fieldLabel=\"Status\"\n        operatorLabel=\"is\"\n        pickedLabel=\"Open\"\n        removeLabel=\"Remove filter\"\n        onRemove={function removeFilter() {}}\n      />\n    </FilterBar.Root>\n  )\n}",
+  "installCommand": "npx touchmade add filter-bar",
+  "manualImport": "import { FilterBar } from 'touchmade/filter-bar'",
+  "codeSample": "import { FilterBar } from 'touchmade/filter-bar'\n\nexport function FilterBarSample() {\n  return (\n    <FilterBar.Root>\n      <FilterBar.Clause\n        fieldLabel=\"Status\"\n        operatorLabel=\"is\"\n        pickedLabel=\"Open\"\n        removeLabel=\"Remove filter\"\n        onRemove={function removeFilter() {}}\n      />\n    </FilterBar.Root>\n  )\n}",
   "api": [
     {
       "name": "Root children",

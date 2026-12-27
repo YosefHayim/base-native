@@ -1,4 +1,4 @@
-import { ShimmerText } from 'base-native/shimmer-text'
+import { ShimmerText } from 'touchmade/shimmer-text'
 
 import copy from '@/copy/shimmer-text.json'
 
@@ -7,6 +7,6 @@ import { createPlayground } from '../playground-section/playground'
 export const shimmerTextPlayground = createPlayground({
   control: ShimmerText,
   apiRows: copy.api,
-  importsByPath: { 'base-native/shimmer-text': { ShimmerText } },
+  importsByPath: { 'touchmade/shimmer-text': { ShimmerText } },
   start: <ShimmerText size="lg">{copy.sampleText}</ShimmerText>,
 })

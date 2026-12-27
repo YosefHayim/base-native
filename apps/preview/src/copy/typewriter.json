@@ -52,9 +52,9 @@
   "fastName": "Fast",
   "fastApi": "lettersPerSecond={70}",
   "fastLines": ["The parcel left Rotterdam at 06:40 and lands at noon."],
-  "installCommand": "npx base-native add typewriter",
-  "manualImport": "import { Typewriter } from 'base-native/typewriter'",
-  "codeSample": "import { Typewriter } from 'base-native/typewriter'\n\nexport function PackingAnswer() {\n  return (\n    <Typewriter\n      lines={[\n        'A light jacket. Evenings by the river drop to 14°.',\n        'Shoes with grip. The pavements are polished stone.',\n      ]}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add typewriter",
+  "manualImport": "import { Typewriter } from 'touchmade/typewriter'",
+  "codeSample": "import { Typewriter } from 'touchmade/typewriter'\n\nexport function PackingAnswer() {\n  return (\n    <Typewriter\n      lines={[\n        'A light jacket. Evenings by the river drop to 14°.',\n        'Shoes with grip. The pavements are polished stone.',\n      ]}\n    />\n  )\n}",
   "api": [
     {
       "name": "lines",

@@ -66,9 +66,9 @@
     { "id": "lines", "label": "Lines" },
     { "id": "test", "label": "Test", "kind": "test" }
   ],
-  "installCommand": "npx base-native add lesson-path",
-  "manualImport": "import { LessonPath } from 'base-native/lesson-path'",
-  "codeSample": "import { LessonPath, type LessonStep } from 'base-native/lesson-path'\nimport { useState } from 'react'\n\nconst steps: LessonStep[] = [\n  { id: 'lines', label: 'Five lines, four gaps', description: '4 min' },\n  { id: 'clef', label: 'The treble clef', description: '6 min' },\n  { id: 'first', label: 'First melody', kind: 'test' },\n]\n\nexport function MusicCourse() {\n  const [doneCount, setDoneCount] = useState(1)\n\n  function finishStep() {\n    setDoneCount(doneCount + 1)\n  }\n\n  return (\n    <LessonPath\n      doneCount={doneCount}\n      label=\"Reading music\"\n      steps={steps}\n      onStepPress={finishStep}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add lesson-path",
+  "manualImport": "import { LessonPath } from 'touchmade/lesson-path'",
+  "codeSample": "import { useState } from 'react'\nimport { LessonPath, type LessonStep } from 'touchmade/lesson-path'\n\nconst steps: LessonStep[] = [\n  { id: 'lines', label: 'Five lines, four gaps', description: '4 min' },\n  { id: 'clef', label: 'The treble clef', description: '6 min' },\n  { id: 'first', label: 'First melody', kind: 'test' },\n]\n\nexport function MusicCourse() {\n  const [doneCount, setDoneCount] = useState(1)\n\n  function finishStep() {\n    setDoneCount(doneCount + 1)\n  }\n\n  return (\n    <LessonPath\n      doneCount={doneCount}\n      label=\"Reading music\"\n      steps={steps}\n      onStepPress={finishStep}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

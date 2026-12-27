@@ -1,7 +1,7 @@
-import { ScreenButton } from 'base-native/screen-button'
-import { ScreenFrame } from 'base-native/screen-frame'
-import { SuccessScreen } from 'base-native/success-screen'
 import { useState } from 'react'
+import { ScreenButton } from 'touchmade/screen-button'
+import { ScreenFrame } from 'touchmade/screen-frame'
+import { SuccessScreen } from 'touchmade/success-screen'
 
 import copy from '@/copy/success-screen.json'
 import { ComponentPage } from '@/docs/component-page'

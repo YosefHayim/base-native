@@ -1,4 +1,4 @@
-import type { ThemeMode } from 'base-native/theme-toggle'
+import type { ThemeMode } from 'touchmade/theme-toggle'
 
 export interface EffectMoment {
   newTheme: ThemeMode

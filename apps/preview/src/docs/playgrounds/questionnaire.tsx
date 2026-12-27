@@ -11,7 +11,7 @@ import {
   QuestionnaireProgress,
   QuestionnaireSubmit,
   QuestionnaireTitle,
-} from 'base-native/questionnaire'
+} from 'touchmade/questionnaire'
 
 import copy from '@/copy/questionnaire.json'
 
@@ -21,7 +21,7 @@ export const questionnairePlayground = createPlayground({
   control: Questionnaire,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/questionnaire': {
+    'touchmade/questionnaire': {
       Questionnaire,
       QuestionnaireActions,
       QuestionnaireChoice,

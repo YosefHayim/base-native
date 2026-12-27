@@ -1,4 +1,4 @@
-import { JourneyLine } from 'base-native/journey-line'
+import { JourneyLine } from 'touchmade/journey-line'
 
 import copy from '@/copy/journey-line.json'
 
@@ -10,7 +10,7 @@ export const journeyLinePlayground = createPlayground({
   control: JourneyLine,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/journey-line': { JourneyLine },
+    'touchmade/journey-line': { JourneyLine },
   },
   start: (
     <JourneyLine

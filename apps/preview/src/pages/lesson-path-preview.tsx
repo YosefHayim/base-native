@@ -1,4 +1,4 @@
-import { LessonPath } from 'base-native/lesson-path'
+import { LessonPath } from 'touchmade/lesson-path'
 
 import copy from '@/copy/lesson-path.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

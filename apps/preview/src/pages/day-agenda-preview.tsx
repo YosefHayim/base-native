@@ -1,4 +1,4 @@
-import { type AgendaEvent, DayAgenda } from 'base-native/day-agenda'
+import { type AgendaEvent, DayAgenda } from 'touchmade/day-agenda'
 
 import copy from '@/copy/day-agenda.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

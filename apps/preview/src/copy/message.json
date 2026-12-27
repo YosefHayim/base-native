@@ -32,9 +32,9 @@
   "layoutsNote": "minimal is one line. Reactions sit under the note.",
   "minimalApi": "layout=\"minimal\"",
   "reactionsApi": "align=\"start\"\nMessageReaction",
-  "installCommand": "npx base-native add message",
-  "manualImport": "import { Message } from 'base-native/message'",
-  "codeSample": "import { Message, MessageContent } from 'base-native/message'\nimport { Text } from 'react-native'\n\nexport function MessageSample() {\n  return (\n    <Message>\n      <MessageContent>\n        <Text>The menu proofs are in.</Text>\n      </MessageContent>\n    </Message>\n  )\n}",
+  "installCommand": "npx touchmade add message",
+  "manualImport": "import { Message } from 'touchmade/message'",
+  "codeSample": "import { Text } from 'react-native'\nimport { Message, MessageContent } from 'touchmade/message'\n\nexport function MessageSample() {\n  return (\n    <Message>\n      <MessageContent>\n        <Text>The menu proofs are in.</Text>\n      </MessageContent>\n    </Message>\n  )\n}",
   "api": [
     {
       "name": "MessageGroup children",

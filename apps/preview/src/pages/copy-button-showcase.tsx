@@ -1,7 +1,7 @@
-import { CopyButton } from 'base-native/copy-button'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { CopyButton } from 'touchmade/copy-button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/copy-button.json'
 import { copyOnDevice } from '@/docs/copy-on-device'

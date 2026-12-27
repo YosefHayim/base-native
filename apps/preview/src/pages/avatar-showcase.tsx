@@ -1,8 +1,8 @@
-import { Avatar, type AvatarDrawingFamily } from 'base-native/avatar'
-import { design } from 'base-native/design'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Avatar, type AvatarDrawingFamily } from 'touchmade/avatar'
+import { design } from 'touchmade/design'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/avatar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

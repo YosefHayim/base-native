@@ -1,4 +1,4 @@
-import { VoiceNote } from 'base-native/voice-note'
+import { VoiceNote } from 'touchmade/voice-note'
 
 import copy from '@/copy/voice-note.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

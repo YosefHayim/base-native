@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { NoticeBar } from 'base-native/notice-bar'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { NoticeBar } from 'touchmade/notice-bar'
 
 import copy from '@/copy/notice-bar.json'
 

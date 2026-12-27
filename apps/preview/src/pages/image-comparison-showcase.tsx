@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
-import { ImageComparison } from 'base-native/image-comparison'
-import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
 import { useState } from 'react'
 import { Image, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ImageComparison } from 'touchmade/image-comparison'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/image-comparison.json'
 

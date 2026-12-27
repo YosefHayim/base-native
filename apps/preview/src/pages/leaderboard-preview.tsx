@@ -1,4 +1,4 @@
-import { Leaderboard } from 'base-native/leaderboard'
+import { Leaderboard } from 'touchmade/leaderboard'
 
 import copy from '@/copy/leaderboard.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

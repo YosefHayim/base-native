@@ -25,9 +25,9 @@
     "sent": "Sent",
     "sentLine": "onSend answered with nothing"
   },
-  "installCommand": "npx base-native add feedback-screen",
-  "manualImport": "import { FeedbackScreen } from 'base-native/feedback-screen'",
-  "codeSample": "import { FeedbackScreen } from 'base-native/feedback-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\ninterface Feedback {\n  mood: number | null\n  message: string\n}\n\nexport function FeedbackPage() {\n  const insets = useSafeAreaInsets()\n\n  async function sendToTeam({ mood, message }: Feedback) {\n    await support.sendFeedback({ mood, message })\n  }\n\n  return (\n    <FeedbackScreen\n      insets={insets}\n      onClose={router.back}\n      onDone={router.back}\n      onSend={sendToTeam}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add feedback-screen",
+  "manualImport": "import { FeedbackScreen } from 'touchmade/feedback-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { FeedbackScreen } from 'touchmade/feedback-screen'\n\ninterface Feedback {\n  mood: number | null\n  message: string\n}\n\nexport function FeedbackPage() {\n  const insets = useSafeAreaInsets()\n\n  async function sendToTeam({ mood, message }: Feedback) {\n    await support.sendFeedback({ mood, message })\n  }\n\n  return (\n    <FeedbackScreen\n      insets={insets}\n      onClose={router.back}\n      onDone={router.back}\n      onSend={sendToTeam}\n    />\n  )\n}",
   "api": [
     {
       "name": "onSend",

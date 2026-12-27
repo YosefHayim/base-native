@@ -1,4 +1,4 @@
-import { Masonry } from 'base-native/masonry'
+import { Masonry } from 'touchmade/masonry'
 
 import copy from '@/copy/masonry.json'
 
@@ -10,7 +10,7 @@ export const masonryPlayground = createPlayground({
   control: Masonry,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/masonry': { Masonry },
+    'touchmade/masonry': { Masonry },
   },
   start: (
     <Masonry

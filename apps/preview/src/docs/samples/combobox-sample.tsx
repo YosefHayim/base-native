@@ -1,5 +1,5 @@
-import { Combobox, ComboboxTrigger, ComboboxValue } from 'base-native/combobox'
 import { StyleSheet, View } from 'react-native'
+import { Combobox, ComboboxTrigger, ComboboxValue } from 'touchmade/combobox'
 
 import copy from '@/copy/combobox.json'
 

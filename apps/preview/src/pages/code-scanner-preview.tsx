@@ -1,6 +1,6 @@
-import { CodeScanner } from 'base-native/code-scanner'
 import { useEffect, useState } from 'react'
 import { StyleSheet } from 'react-native'
+import { CodeScanner } from 'touchmade/code-scanner'
 
 import copy from '@/copy/code-scanner.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,6 +1,6 @@
-import type { AppDesign } from 'base-native/design'
-import { DesignProvider } from 'base-native/design-provider'
 import type { ReactNode } from 'react'
+import type { AppDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
 
 interface ShownDesignProps {
   design: AppDesign

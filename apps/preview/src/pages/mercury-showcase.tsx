@@ -1,4 +1,4 @@
-import { Mercury } from 'base-native/mercury'
+import { Mercury } from 'touchmade/mercury'
 
 import copy from '@/copy/mercury.json'
 import { VoiceConversation } from '@/docs/voice-conversation'

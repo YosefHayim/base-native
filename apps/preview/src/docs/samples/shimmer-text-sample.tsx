@@ -1,5 +1,5 @@
-import { ShimmerText } from 'base-native/shimmer-text'
 import { View } from 'react-native'
+import { ShimmerText } from 'touchmade/shimmer-text'
 
 import copy from '@/copy/shimmer-text.json'
 

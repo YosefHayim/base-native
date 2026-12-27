@@ -1,7 +1,7 @@
-import { CrossFade } from 'base-native/cross-fade'
-import { design } from 'base-native/design'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
 
 import { docsColors } from './docs-colors'
 import { WindowBox } from './window-box'

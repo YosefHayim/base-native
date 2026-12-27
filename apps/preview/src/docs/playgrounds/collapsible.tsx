@@ -1,10 +1,10 @@
-import { CardDescription } from 'base-native/card'
+import { CardDescription } from 'touchmade/card'
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from 'base-native/collapsible'
-import { Label } from 'base-native/label'
+} from 'touchmade/collapsible'
+import { Label } from 'touchmade/label'
 
 import copy from '@/copy/collapsible.json'
 
@@ -16,13 +16,13 @@ export const collapsiblePlayground = createPlayground({
   control: Collapsible,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/card': { CardDescription },
-    'base-native/collapsible': {
+    'touchmade/card': { CardDescription },
+    'touchmade/collapsible': {
       Collapsible,
       CollapsibleContent,
       CollapsibleTrigger,
     },
-    'base-native/label': { Label },
+    'touchmade/label': { Label },
   },
   start: (
     <Collapsible style={listWidth}>

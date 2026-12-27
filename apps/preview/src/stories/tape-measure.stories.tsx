@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { TapeMeasure } from 'base-native/tape-measure'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, fireEvent, fn, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { TapeMeasure } from 'touchmade/tape-measure'
 
 import copy from '@/copy/tape-measure.json'
 import { TapeMeasureShowcase } from '@/pages/tape-measure-showcase'

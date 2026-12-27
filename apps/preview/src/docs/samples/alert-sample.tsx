@@ -1,5 +1,5 @@
-import { Alert, AlertDescription, AlertTitle } from 'base-native/alert'
 import { StyleSheet, View } from 'react-native'
+import { Alert, AlertDescription, AlertTitle } from 'touchmade/alert'
 
 import copy from '@/copy/alert.json'
 

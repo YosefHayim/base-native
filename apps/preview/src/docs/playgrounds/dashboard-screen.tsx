@@ -1,4 +1,4 @@
-import { DashboardScreen } from 'base-native/dashboard-screen'
+import { DashboardScreen } from 'touchmade/dashboard-screen'
 
 import copy from '@/copy/dashboard-screen.json'
 import en from '@/en.json'
@@ -14,7 +14,7 @@ const opensScreen = {
 export const dashboardScreenPlayground = createPlayground({
   control: DashboardScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/dashboard-screen': { DashboardScreen } },
+  importsByPath: { 'touchmade/dashboard-screen': { DashboardScreen } },
   isScreen: true,
   start: (
     <DashboardScreen

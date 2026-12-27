@@ -1,4 +1,4 @@
-import { PageHeader } from 'base-native/page-header'
+import { PageHeader } from 'touchmade/page-header'
 
 import copy from '@/copy/page-header.json'
 
@@ -19,7 +19,7 @@ const picture = {
 export const pageHeaderPlayground = createPlayground({
   control: PageHeader,
   apiRows: copy.api,
-  importsByPath: { 'base-native/page-header': { PageHeader } },
+  importsByPath: { 'touchmade/page-header': { PageHeader } },
   start: (
     <PageHeader
       crumbs={crumbs}

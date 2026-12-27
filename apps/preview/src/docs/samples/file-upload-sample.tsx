@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { readFileIconSide } from 'base-native/file-icon'
-import { FileUpload, type UploadFile } from 'base-native/file-upload'
+import { design } from 'touchmade/design'
+import { readFileIconSide } from 'touchmade/file-icon'
+import { FileUpload, type UploadFile } from 'touchmade/file-upload'
 
 import copy from '@/copy/file-upload.json'
 

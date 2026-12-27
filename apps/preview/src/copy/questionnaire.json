@@ -54,9 +54,9 @@
   "showcaseSentTitle": "Maya has your notes",
   "showcaseSentLine": "First walk: Tuesday 16 March 2027 at 12:30.",
   "showcaseRestart": "Answer again",
-  "installCommand": "npx base-native add questionnaire",
-  "manualImport": "import { Questionnaire } from 'base-native/questionnaire'",
-  "codeSample": "import {\n  Questionnaire,\n  QuestionnaireActions,\n  QuestionnaireChoice,\n  QuestionnaireChoices,\n  QuestionnaireItem,\n  QuestionnaireProgress,\n  QuestionnaireSubmit,\n  QuestionnaireTitle,\n} from 'base-native/questionnaire'\n\nexport function QuestionnaireSample() {\n  return (\n    <Questionnaire>\n      <QuestionnaireProgress />\n      <QuestionnaireItem>\n        <QuestionnaireTitle>How often should this run?</QuestionnaireTitle>\n        <QuestionnaireChoices>\n          <QuestionnaireChoice value=\"weekly\">Weekly</QuestionnaireChoice>\n          <QuestionnaireChoice value=\"monthly\">Monthly</QuestionnaireChoice>\n        </QuestionnaireChoices>\n      </QuestionnaireItem>\n      <QuestionnaireActions>\n        <QuestionnaireSubmit>Submit</QuestionnaireSubmit>\n      </QuestionnaireActions>\n    </Questionnaire>\n  )\n}",
+  "installCommand": "npx touchmade add questionnaire",
+  "manualImport": "import { Questionnaire } from 'touchmade/questionnaire'",
+  "codeSample": "import {\n  Questionnaire,\n  QuestionnaireActions,\n  QuestionnaireChoice,\n  QuestionnaireChoices,\n  QuestionnaireItem,\n  QuestionnaireProgress,\n  QuestionnaireSubmit,\n  QuestionnaireTitle,\n} from 'touchmade/questionnaire'\n\nexport function QuestionnaireSample() {\n  return (\n    <Questionnaire>\n      <QuestionnaireProgress />\n      <QuestionnaireItem>\n        <QuestionnaireTitle>How often should this run?</QuestionnaireTitle>\n        <QuestionnaireChoices>\n          <QuestionnaireChoice value=\"weekly\">Weekly</QuestionnaireChoice>\n          <QuestionnaireChoice value=\"monthly\">Monthly</QuestionnaireChoice>\n        </QuestionnaireChoices>\n      </QuestionnaireItem>\n      <QuestionnaireActions>\n        <QuestionnaireSubmit>Submit</QuestionnaireSubmit>\n      </QuestionnaireActions>\n    </Questionnaire>\n  )\n}",
   "api": [
     {
       "name": "Questionnaire children",

@@ -1,5 +1,5 @@
-import { Item, ItemGroup, ItemTitle } from 'base-native/item'
-import { PullToRefresh } from 'base-native/pull-to-refresh'
+import { Item, ItemGroup, ItemTitle } from 'touchmade/item'
+import { PullToRefresh } from 'touchmade/pull-to-refresh'
 
 import copy from '@/copy/pull-to-refresh.json'
 
@@ -16,8 +16,8 @@ export const pullToRefreshPlayground = createPlayground({
   control: PullToRefresh,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/item': { Item, ItemGroup, ItemTitle },
-    'base-native/pull-to-refresh': { PullToRefresh },
+    'touchmade/item': { Item, ItemGroup, ItemTitle },
+    'touchmade/pull-to-refresh': { PullToRefresh },
   },
   start: (
     <PullToRefresh cues={cues}>

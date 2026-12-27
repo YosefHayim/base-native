@@ -35,9 +35,9 @@
   "simpleApi": "layout=\"simple\"",
   "dualName": "Dual tier",
   "dualApi": "layout=\"dualTier\"\nrailMarks\nselectedRailName",
-  "installCommand": "npx base-native add sidebar",
-  "manualImport": "import { Sidebar } from 'base-native/sidebar'",
-  "codeSample": "import {\n  Sidebar,\n  SidebarContent,\n  SidebarInset,\n  SidebarMenu,\n  SidebarMenuButton,\n  SidebarMenuItem,\n  SidebarProvider,\n  SidebarTrigger,\n} from 'base-native/sidebar'\n\nexport function SidebarSample() {\n  return (\n    <SidebarProvider>\n      <Sidebar>\n        <SidebarContent>\n          <SidebarMenu>\n            <SidebarMenuItem>\n              <SidebarMenuButton active>Recipes</SidebarMenuButton>\n            </SidebarMenuItem>\n          </SidebarMenu>\n        </SidebarContent>\n      </Sidebar>\n\n      <SidebarInset>\n        <SidebarTrigger>Folders</SidebarTrigger>\n      </SidebarInset>\n    </SidebarProvider>\n  )\n}",
+  "installCommand": "npx touchmade add sidebar",
+  "manualImport": "import { Sidebar } from 'touchmade/sidebar'",
+  "codeSample": "import {\n  Sidebar,\n  SidebarContent,\n  SidebarInset,\n  SidebarMenu,\n  SidebarMenuButton,\n  SidebarMenuItem,\n  SidebarProvider,\n  SidebarTrigger,\n} from 'touchmade/sidebar'\n\nexport function SidebarSample() {\n  return (\n    <SidebarProvider>\n      <Sidebar>\n        <SidebarContent>\n          <SidebarMenu>\n            <SidebarMenuItem>\n              <SidebarMenuButton active>Recipes</SidebarMenuButton>\n            </SidebarMenuItem>\n          </SidebarMenu>\n        </SidebarContent>\n      </Sidebar>\n\n      <SidebarInset>\n        <SidebarTrigger>Folders</SidebarTrigger>\n      </SidebarInset>\n    </SidebarProvider>\n  )\n}",
   "api": [
     {
       "name": "SidebarProvider children",

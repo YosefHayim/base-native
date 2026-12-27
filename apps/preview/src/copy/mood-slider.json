@@ -37,9 +37,9 @@
   "largeName": "Large",
   "largeApi": "size=\"lg\"",
   "largeLabel": "How was your first week?",
-  "installCommand": "npx base-native add mood-slider",
-  "manualImport": "import { MoodSlider } from 'base-native/mood-slider'",
-  "codeSample": "import { MoodSlider } from 'base-native/mood-slider'\nimport { useState } from 'react'\n\nexport function RideRating() {\n  const [mood, setMood] = useState(50)\n\n  return (\n    <MoodSlider\n      label=\"How was your ride?\"\n      onValueChange={setMood}\n      value={mood}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add mood-slider",
+  "manualImport": "import { MoodSlider } from 'touchmade/mood-slider'",
+  "codeSample": "import { useState } from 'react'\nimport { MoodSlider } from 'touchmade/mood-slider'\n\nexport function RideRating() {\n  const [mood, setMood] = useState(50)\n\n  return (\n    <MoodSlider\n      label=\"How was your ride?\"\n      onValueChange={setMood}\n      value={mood}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

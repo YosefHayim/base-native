@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import {
-  type PermissionKind,
-  PermissionPreview,
-} from 'base-native/permission-preview'
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
+import {
+  type PermissionKind,
+  PermissionPreview,
+} from 'touchmade/permission-preview'
 
 const FRIENDS = [{ id: 'fox', name: '🦊 Fox', use: 'At dinner' }]
 

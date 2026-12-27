@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/thumb-menu.json'
 

@@ -1,4 +1,4 @@
-import type { ScreenProblem } from 'base-native/use-screen-send'
+import type { ScreenProblem } from 'touchmade/use-screen-send'
 
 import en from '@/en.json'
 

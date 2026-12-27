@@ -1,4 +1,4 @@
-import { PieChart } from 'base-native/pie-chart'
+import { PieChart } from 'touchmade/pie-chart'
 
 import copy from '@/copy/pie-chart.json'
 
@@ -14,6 +14,6 @@ const slices = [
 export const pieChartPlayground = createPlayground({
   control: PieChart,
   apiRows: copy.api,
-  importsByPath: { 'base-native/pie-chart': { PieChart } },
+  importsByPath: { 'touchmade/pie-chart': { PieChart } },
   start: <PieChart slices={slices} layout="legend" />,
 })

@@ -1,14 +1,14 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
   InputGroupText,
-} from 'base-native/input-group'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/input-group'
 
 import copy from '@/copy/input-group.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

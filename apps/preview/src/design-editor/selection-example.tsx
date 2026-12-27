@@ -1,6 +1,3 @@
-import type { Design, SelectionMotion } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
-import { useTimeScale } from 'base-native/use-reduced-motion'
 import { useState } from 'react'
 import {
   Animated,
@@ -10,6 +7,9 @@ import {
   Text,
   View,
 } from 'react-native'
+import type { Design, SelectionMotion } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { useTimeScale } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/design-editor.json'
 

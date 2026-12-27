@@ -1,5 +1,5 @@
-import { LinkPreview } from 'base-native/link-preview'
 import { StyleSheet } from 'react-native'
+import { LinkPreview } from 'touchmade/link-preview'
 
 import copy from '@/copy/link-preview.json'
 import { MadeiraPicture } from '@/pages/expanding-card-pictures'

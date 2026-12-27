@@ -1,4 +1,4 @@
-import { ProjectTimeline } from 'base-native/project-timeline'
+import { ProjectTimeline } from 'touchmade/project-timeline'
 
 import copy from '@/copy/project-timeline.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

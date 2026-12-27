@@ -1,4 +1,4 @@
-import { OfflineOutbox, type OutboxItem } from 'base-native/offline-outbox'
+import { OfflineOutbox, type OutboxItem } from 'touchmade/offline-outbox'
 
 import copy from '@/copy/offline-outbox.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

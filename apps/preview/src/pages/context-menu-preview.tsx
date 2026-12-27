@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -6,10 +8,8 @@ import {
   ContextMenuLabel,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from 'base-native/context-menu'
-import { design } from 'base-native/design'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/context-menu'
+import { design } from 'touchmade/design'
 import copy from '@/copy/context-menu.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

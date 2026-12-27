@@ -1,13 +1,13 @@
-import { Avatar } from 'base-native/avatar'
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Icon } from 'base-native/icon'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 import {
   NotificationStack,
   type StackedNotification,
-} from 'base-native/notification-stack'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/notification-stack'
 
 import copy from '@/copy/notification-stack.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

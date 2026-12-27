@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ReorderList } from 'base-native/reorder-list'
 import { useState } from 'react'
 import { Button, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor, within } from 'storybook/test'
+import { ReorderList } from 'touchmade/reorder-list'
 
 import copy from '@/copy/reorder-list.json'
 import { ReorderListPreview } from '@/pages/reorder-list-preview'

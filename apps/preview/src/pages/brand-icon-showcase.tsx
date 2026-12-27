@@ -1,8 +1,8 @@
-import { BrandIcon, type BrandIconName } from 'base-native/brand-icon'
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { BrandIcon, type BrandIconName } from 'touchmade/brand-icon'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/brand-icon.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

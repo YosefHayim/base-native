@@ -1,4 +1,4 @@
-import { Tag } from 'base-native/tag'
+import { Tag } from 'touchmade/tag'
 
 import copy from '@/copy/tag.json'
 

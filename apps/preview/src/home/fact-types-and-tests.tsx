@@ -1,9 +1,9 @@
-import { Checkbox } from 'base-native/checkbox'
-import type { Design } from 'base-native/design'
-import { prepareLooks, useDesign, useLooks } from 'base-native/design-provider'
-import { readVisit } from 'base-native/illustration-motion'
 import { Animated, StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import { Checkbox } from 'touchmade/checkbox'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { readVisit } from 'touchmade/illustration-motion'
 
 import copy from '@/copy/home.json'
 import { docsColors, pickCodeFont, readDeviceColor } from '@/docs/docs-colors'

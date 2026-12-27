@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { BreathPacer } from 'base-native/breath-pacer'
 import { expect, fn, waitFor } from 'storybook/test'
+import { BreathPacer } from 'touchmade/breath-pacer'
 
 import copy from '@/copy/breath-pacer.json'
 import { BreathPacerPreview } from '@/pages/breath-pacer-preview'

@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
-import { KeyboardForm, type KeyboardFormBar } from 'base-native/keyboard-form'
-import { TextField } from 'base-native/text-field'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { KeyboardForm, type KeyboardFormBar } from 'touchmade/keyboard-form'
+import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/keyboard-form.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

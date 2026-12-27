@@ -1,4 +1,4 @@
-import { SettingsScreen } from 'base-native/settings-screen'
+import { SettingsScreen } from 'touchmade/settings-screen'
 
 import copy from '@/copy/settings-screen.json'
 import en from '@/en.json'
@@ -10,7 +10,7 @@ import { createPlayground } from '../playground-section/playground'
 export const settingsScreenPlayground = createPlayground({
   control: SettingsScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/settings-screen': { SettingsScreen } },
+  importsByPath: { 'touchmade/settings-screen': { SettingsScreen } },
   isScreen: true,
   start: (
     <SettingsScreen

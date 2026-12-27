@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { StoryViewer } from 'base-native/story-viewer'
 import { expect, fn, screen, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { StoryViewer } from 'touchmade/story-viewer'
 
 import copy from '@/copy/story-viewer.json'
 import { StoryViewerPreview } from '@/pages/story-viewer-preview'

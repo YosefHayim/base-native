@@ -32,9 +32,9 @@
   "originApi": "origin={{ across: 0.5,\n  down: 1 }}",
   "originLabel": "Done for today",
   "sampleLabel": "Fire",
-  "installCommand": "npx base-native add confetti",
-  "manualImport": "import { Confetti } from 'base-native/confetti'",
-  "codeSample": "import { Button } from 'base-native/button'\nimport { Confetti, type ConfettiHandle } from 'base-native/confetti'\nimport { useRef } from 'react'\nimport { View } from 'react-native'\n\nexport function ConfettiSample() {\n  const confetti = useRef<ConfettiHandle>(null)\n\n  function celebrate() {\n    confetti.current?.fire()\n  }\n\n  return (\n    <View style={{ height: 400, justifyContent: 'center' }}>\n      <Button label=\"Finish\" onPress={celebrate} />\n      <Confetti ref={confetti} />\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add confetti",
+  "manualImport": "import { Confetti } from 'touchmade/confetti'",
+  "codeSample": "import { useRef } from 'react'\nimport { View } from 'react-native'\nimport { Button } from 'touchmade/button'\nimport { Confetti, type ConfettiHandle } from 'touchmade/confetti'\n\nexport function ConfettiSample() {\n  const confetti = useRef<ConfettiHandle>(null)\n\n  function celebrate() {\n    confetti.current?.fire()\n  }\n\n  return (\n    <View style={{ height: 400, justifyContent: 'center' }}>\n      <Button label=\"Finish\" onPress={celebrate} />\n      <Confetti ref={confetti} />\n    </View>\n  )\n}",
   "api": [
     {
       "name": "ref",

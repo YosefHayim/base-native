@@ -1,7 +1,7 @@
-import { ActivityGauge } from 'base-native/activity-gauge'
-import { Button } from 'base-native/button'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { ActivityGauge } from 'touchmade/activity-gauge'
+import { Button } from 'touchmade/button'
 
 import copy from '@/copy/activity-gauge.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

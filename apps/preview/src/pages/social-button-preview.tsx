@@ -1,11 +1,11 @@
-import { design } from 'base-native/design'
+import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   listSocialPlatforms,
   SocialButton,
   type SocialButtonVariant,
   type SocialPlatform,
-} from 'base-native/social-button'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/social-button'
 import copy from '@/copy/social-button.json'
 import {
   SampleBoard,

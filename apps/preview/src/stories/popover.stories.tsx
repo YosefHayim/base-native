@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
+import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { expect, screen, waitFor } from 'storybook/test'
+import { design } from 'touchmade/design'
 import {
   Popover,
   PopoverAnchor,
@@ -8,9 +10,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from 'base-native/popover'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
-import { expect, screen, waitFor } from 'storybook/test'
+} from 'touchmade/popover'
 
 import copy from '@/copy/popover.json'
 

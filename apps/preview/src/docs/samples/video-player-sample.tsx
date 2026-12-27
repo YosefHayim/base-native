@@ -1,4 +1,4 @@
-import { VideoPlayer } from 'base-native/video-player'
+import { VideoPlayer } from 'touchmade/video-player'
 
 import copy from '@/copy/video-player.json'
 

@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Entrance } from 'base-native/entrance'
-import { type ThinkingStep, ThinkingTrail } from 'base-native/thinking-trail'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Entrance } from 'touchmade/entrance'
+import { type ThinkingStep, ThinkingTrail } from 'touchmade/thinking-trail'
 
 import copy from '@/copy/thinking-trail.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

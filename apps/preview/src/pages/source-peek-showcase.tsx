@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { type PeekSource, SourcePeek } from 'base-native/source-peek'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { type PeekSource, SourcePeek } from 'touchmade/source-peek'
 
 import copy from '@/copy/source-peek.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
 import { Link } from 'expo-router'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { type ApiPart, type ApiRow, groupApiRows } from './api-parts'

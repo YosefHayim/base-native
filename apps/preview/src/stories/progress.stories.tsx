@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
-import { Progress } from 'base-native/progress'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Progress } from 'touchmade/progress'
 
 import copy from '@/copy/progress.json'
 

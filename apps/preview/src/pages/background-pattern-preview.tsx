@@ -1,7 +1,7 @@
 import {
   BackgroundPattern,
   type BackgroundPatternVariant,
-} from 'base-native/background-pattern'
+} from 'touchmade/background-pattern'
 import copy from '@/copy/background-pattern.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

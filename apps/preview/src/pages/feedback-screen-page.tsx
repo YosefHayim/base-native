@@ -1,5 +1,5 @@
-import { FeedbackScreen } from 'base-native/feedback-screen'
 import { useState } from 'react'
+import { FeedbackScreen } from 'touchmade/feedback-screen'
 
 import copy from '@/copy/feedback-screen.json'
 import { ComponentPage } from '@/docs/component-page'

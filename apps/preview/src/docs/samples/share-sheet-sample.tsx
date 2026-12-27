@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { SharePanel } from 'base-native/share-sheet'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { SharePanel } from 'touchmade/share-sheet'
 
 import copy from '@/copy/share-sheet.json'
 

@@ -1,6 +1,8 @@
-import { CheckMark } from 'base-native/check-mark'
-import { Checkbox } from 'base-native/checkbox'
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { CheckMark } from 'touchmade/check-mark'
+import { Checkbox } from 'touchmade/checkbox'
+import { design } from 'touchmade/design'
 import {
   Table,
   TableBody,
@@ -8,9 +10,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'base-native/table'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/table'
 import copy from '@/copy/table.json'
 import {
   SampleBoard,

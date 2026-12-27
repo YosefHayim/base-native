@@ -1,4 +1,4 @@
-import { CandleTimer } from 'base-native/candle-timer'
+import { CandleTimer } from 'touchmade/candle-timer'
 
 import copy from '@/copy/candle-timer.json'
 
@@ -11,7 +11,7 @@ export const candleTimerPlayground = createPlayground({
   control: CandleTimer,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/candle-timer': { CandleTimer },
+    'touchmade/candle-timer': { CandleTimer },
   },
   start: (
     <CandleTimer

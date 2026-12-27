@@ -1,4 +1,4 @@
-import { Eclipse } from 'base-native/eclipse'
+import { Eclipse } from 'touchmade/eclipse'
 
 import copy from '@/copy/eclipse.json'
 import { VoiceConversation } from '@/docs/voice-conversation'

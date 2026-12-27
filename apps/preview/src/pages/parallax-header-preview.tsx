@@ -1,9 +1,3 @@
-import { design } from 'base-native/design'
-import {
-  ParallaxHeader,
-  ParallaxHeaderPicture,
-  useParallax,
-} from 'base-native/parallax-header'
 import {
   FlatList,
   type ListRenderItemInfo,
@@ -11,6 +5,12 @@ import {
   Text,
   View,
 } from 'react-native'
+import { design } from 'touchmade/design'
+import {
+  ParallaxHeader,
+  ParallaxHeaderPicture,
+  useParallax,
+} from 'touchmade/parallax-header'
 
 import copy from '@/copy/parallax-header.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

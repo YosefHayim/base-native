@@ -3,7 +3,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from 'base-native/input-group'
+} from 'touchmade/input-group'
 
 import copy from '@/copy/input-group.json'
 
@@ -15,7 +15,7 @@ export const inputGroupPlayground = createPlayground({
   control: InputGroup,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/input-group': {
+    'touchmade/input-group': {
       InputGroup,
       InputGroupAddon,
       InputGroupInput,

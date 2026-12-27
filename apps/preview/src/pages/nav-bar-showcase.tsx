@@ -1,8 +1,8 @@
-import { CrossFade } from 'base-native/cross-fade'
-import { design } from 'base-native/design'
-import { NavBar } from 'base-native/nav-bar'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
+import { NavBar } from 'touchmade/nav-bar'
 
 import copy from '@/copy/nav-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

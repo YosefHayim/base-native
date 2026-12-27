@@ -495,7 +495,7 @@ function nameWebColors(): DesignColors {
   const webColors = { ...lightColors }
 
   for (const token of COLOR_TOKENS) {
-    webColors[token] = `var(--bn-${token})`
+    webColors[token] = `var(--tm-${token})`
   }
 
   return webColors
@@ -503,7 +503,7 @@ function nameWebColors(): DesignColors {
 
 function writeColorBlock(colors: DesignColors): string {
   function writeToken(token: ColorToken) {
-    return `--bn-${token}:${colors[token]}`
+    return `--tm-${token}:${colors[token]}`
   }
 
   const lines = COLOR_TOKENS.map(writeToken)

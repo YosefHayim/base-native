@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { PhotoPile } from 'base-native/photo-pile'
 import { useState } from 'react'
 import { View } from 'react-native'
 import { expect, waitFor, within } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { PhotoPile } from 'touchmade/photo-pile'
 
 import copy from '@/copy/photo-pile.json'
 import { PhotoPileShowcase } from '@/pages/photo-pile-showcase'

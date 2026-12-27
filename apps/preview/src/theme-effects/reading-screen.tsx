@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
-import { drawSunAndMoon } from 'base-native/sun-and-moon'
-import type { ThemeMode } from 'base-native/theme-toggle'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
+import { design } from 'touchmade/design'
+import { drawSunAndMoon } from 'touchmade/sun-and-moon'
+import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import copy from '@/copy/theme-toggle.json'
 

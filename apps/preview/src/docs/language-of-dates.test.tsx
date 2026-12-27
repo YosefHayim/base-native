@@ -1,8 +1,8 @@
-import { Calendar } from 'base-native/calendar'
-import { DesignProvider } from 'base-native/design-provider'
-import { createLanguage } from 'base-native/language'
-import { WeekStrip } from 'base-native/week-strip'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { Calendar } from 'touchmade/calendar'
+import { DesignProvider } from 'touchmade/design-provider'
+import { createLanguage } from 'touchmade/language'
+import { WeekStrip } from 'touchmade/week-strip'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 const english = createLanguage({ locale: 'en-US' })

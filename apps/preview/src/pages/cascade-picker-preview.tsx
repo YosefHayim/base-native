@@ -1,4 +1,4 @@
-import { type CascadeOption, CascadePicker } from 'base-native/cascade-picker'
+import { type CascadeOption, CascadePicker } from 'touchmade/cascade-picker'
 
 import copy from '@/copy/cascade-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

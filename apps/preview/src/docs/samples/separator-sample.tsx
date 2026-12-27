@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { Separator } from 'base-native/separator'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Separator } from 'touchmade/separator'
 
 export function SeparatorSample() {
   return (

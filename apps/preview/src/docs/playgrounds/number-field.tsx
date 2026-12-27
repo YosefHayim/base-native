@@ -1,4 +1,4 @@
-import { NumberField } from 'base-native/number-field'
+import { NumberField } from 'touchmade/number-field'
 
 import copy from '@/copy/number-field.json'
 
@@ -10,7 +10,7 @@ export const numberFieldPlayground = createPlayground({
   control: NumberField,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/number-field': { NumberField },
+    'touchmade/number-field': { NumberField },
   },
   start: (
     <NumberField

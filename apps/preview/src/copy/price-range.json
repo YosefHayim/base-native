@@ -41,9 +41,9 @@
   "disabledApi": "disabled",
   "disabledLabel": "Delivery",
   "disabledCounts": [2, 4, 7, 6, 8, 5, 3, 3, 2, 1],
-  "installCommand": "npx base-native add price-range",
-  "manualImport": "import { PriceRange } from 'base-native/price-range'",
-  "codeSample": "import { PriceRange, type PriceRangeValue } from 'base-native/price-range'\nimport { useState } from 'react'\n\nconst staysPerPrice = [2, 6, 14, 23, 19, 12, 8, 5, 3, 1]\n\nfunction writePrice(price: number) {\n  return `€${price}`\n}\n\nexport function StayPrices() {\n  const [prices, setPrices] = useState<PriceRangeValue>([80, 200])\n\n  return (\n    <PriceRange\n      countLabel=\"stays\"\n      counts={staysPerPrice}\n      formatValue={writePrice}\n      label=\"Price per night\"\n      max={240}\n      min={40}\n      onValueChange={setPrices}\n      openEnded\n      step={10}\n      value={prices}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add price-range",
+  "manualImport": "import { PriceRange } from 'touchmade/price-range'",
+  "codeSample": "import { useState } from 'react'\nimport { PriceRange, type PriceRangeValue } from 'touchmade/price-range'\n\nconst staysPerPrice = [2, 6, 14, 23, 19, 12, 8, 5, 3, 1]\n\nfunction writePrice(price: number) {\n  return `€${price}`\n}\n\nexport function StayPrices() {\n  const [prices, setPrices] = useState<PriceRangeValue>([80, 200])\n\n  return (\n    <PriceRange\n      countLabel=\"stays\"\n      counts={staysPerPrice}\n      formatValue={writePrice}\n      label=\"Price per night\"\n      max={240}\n      min={40}\n      onValueChange={setPrices}\n      openEnded\n      step={10}\n      value={prices}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

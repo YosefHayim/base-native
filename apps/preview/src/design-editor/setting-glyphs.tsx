@@ -1,7 +1,7 @@
-import type { ColorMode, Corners, Density, Design } from 'base-native/design'
-import { prepareLooks, useDesign, useLooks } from 'base-native/design-provider'
 import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
+import type { ColorMode, Corners, Density, Design } from 'touchmade/design'
+import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
 
 const GLYPH_SIDE = 18
 const GLYPH_STROKE = 1.5

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
 import { StyleSheet, View } from 'react-native'
 import { expect, spyOn, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/theme-toggle.json'
 import { storeThemeMode } from '@/docs/theme-document'

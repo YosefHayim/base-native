@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { type BrowserEntry, FileBrowser } from 'base-native/file-browser'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { type BrowserEntry, FileBrowser } from 'touchmade/file-browser'
 
 import copy from '@/copy/file-browser.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

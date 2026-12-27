@@ -1,4 +1,6 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
 import {
   Combobox,
   ComboboxContent,
@@ -6,10 +8,8 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from 'base-native/combobox'
-import { design } from 'base-native/design'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/combobox'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/combobox.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

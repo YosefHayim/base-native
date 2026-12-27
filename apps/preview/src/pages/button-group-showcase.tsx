@@ -1,13 +1,13 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import Svg, { Circle, Path, Rect } from 'react-native-svg'
+import { Button } from 'touchmade/button'
 import {
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText,
-} from 'base-native/button-group'
-import { design } from 'base-native/design'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import Svg, { Circle, Path, Rect } from 'react-native-svg'
+} from 'touchmade/button-group'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/button-group.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

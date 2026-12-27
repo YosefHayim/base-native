@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { SearchBar, type SearchBarSize } from 'base-native/search-bar'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { SearchBar, type SearchBarSize } from 'touchmade/search-bar'
 
 import copy from '@/copy/search-bar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

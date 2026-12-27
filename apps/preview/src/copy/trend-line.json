@@ -63,9 +63,9 @@
   "flatApi": "amounts={[5, 7, 4, 6, 5]}",
   "flatLabel": "Members",
   "flatAmounts": [5, 7, 4, 6, 5],
-  "installCommand": "npx base-native add trend-line",
-  "manualImport": "import { TrendLine } from 'base-native/trend-line'",
-  "codeSample": "import { TrendLine } from 'base-native/trend-line'\nimport { Text, View } from 'react-native'\n\nconst ordersPerDay = [142, 138, 151, 149, 178, 214, 196]\n\nexport function OrdersRow() {\n  return (\n    <View>\n      <Text>Orders</Text>\n      <TrendLine amounts={ordersPerDay} label=\"Orders\" />\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add trend-line",
+  "manualImport": "import { TrendLine } from 'touchmade/trend-line'",
+  "codeSample": "import { Text, View } from 'react-native'\nimport { TrendLine } from 'touchmade/trend-line'\n\nconst ordersPerDay = [142, 138, 151, 149, 178, 214, 196]\n\nexport function OrdersRow() {\n  return (\n    <View>\n      <Text>Orders</Text>\n      <TrendLine amounts={ordersPerDay} label=\"Orders\" />\n    </View>\n  )\n}",
   "api": [
     {
       "name": "amounts",

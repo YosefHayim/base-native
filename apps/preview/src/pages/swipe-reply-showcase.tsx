@@ -1,11 +1,3 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { ChatInput } from 'base-native/chat-input'
-import { design } from 'base-native/design'
-import {
-  type QuotedMessage,
-  ReplyQuote,
-  SwipeReply,
-} from 'base-native/swipe-reply'
 import { useRef, useState } from 'react'
 import {
   ScrollView,
@@ -14,6 +6,14 @@ import {
   Text,
   View,
 } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { ChatInput } from 'touchmade/chat-input'
+import { design } from 'touchmade/design'
+import {
+  type QuotedMessage,
+  ReplyQuote,
+  SwipeReply,
+} from 'touchmade/swipe-reply'
 
 import copy from '@/copy/swipe-reply.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

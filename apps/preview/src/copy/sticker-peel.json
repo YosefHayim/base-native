@@ -43,9 +43,9 @@
   "largeApi": "size=\"lg\"",
   "largeWords": "Suitcase",
   "playgroundWords": "Trip to Lisbon",
-  "installCommand": "npx base-native add sticker-peel",
-  "manualImport": "import { StickerPeel } from 'base-native/sticker-peel'",
-  "codeSample": "import { Flag } from 'base-native/flag'\nimport { Icon } from 'base-native/icon'\nimport { StickerPeel } from 'base-native/sticker-peel'\nimport { StyleSheet, View } from 'react-native'\n\nconst stickers = [\n  {\n    id: 'flag',\n    label: 'Portugal',\n    outline: 'circle',\n    content: <Flag code=\"PT\" height={56} shape=\"circle\" width={56} />,\n  },\n  {\n    id: 'train',\n    label: 'Train',\n    content: <Icon color=\"#1d2f4a\" height={40} name=\"train\" width={40} />,\n  },\n]\n\nexport function StickerPeelSample() {\n  return (\n    <StickerPeel stickers={stickers}>\n      <View style={looks.page} />\n    </StickerPeel>\n  )\n}\n\nconst looks = StyleSheet.create({\n  page: {\n    height: 240,\n    borderRadius: 16,\n    backgroundColor: '#f7eedb',\n  },\n})",
+  "installCommand": "npx touchmade add sticker-peel",
+  "manualImport": "import { StickerPeel } from 'touchmade/sticker-peel'",
+  "codeSample": "import { StyleSheet, View } from 'react-native'\nimport { Flag } from 'touchmade/flag'\nimport { Icon } from 'touchmade/icon'\nimport { StickerPeel } from 'touchmade/sticker-peel'\n\nconst stickers = [\n  {\n    id: 'flag',\n    label: 'Portugal',\n    outline: 'circle',\n    content: <Flag code=\"PT\" height={56} shape=\"circle\" width={56} />,\n  },\n  {\n    id: 'train',\n    label: 'Train',\n    content: <Icon color=\"#1d2f4a\" height={40} name=\"train\" width={40} />,\n  },\n]\n\nexport function StickerPeelSample() {\n  return (\n    <StickerPeel stickers={stickers}>\n      <View style={looks.page} />\n    </StickerPeel>\n  )\n}\n\nconst looks = StyleSheet.create({\n  page: {\n    height: 240,\n    borderRadius: 16,\n    backgroundColor: '#f7eedb',\n  },\n})",
   "api": [
     {
       "name": "stickers",

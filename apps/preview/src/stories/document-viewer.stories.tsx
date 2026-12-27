@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { DocumentViewer } from 'base-native/document-viewer'
 import { useState } from 'react'
 import { View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { DocumentViewer } from 'touchmade/document-viewer'
 
 import copy from '@/copy/document-viewer.json'
 import { DocumentViewerPreview } from '@/pages/document-viewer-preview'

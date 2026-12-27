@@ -1,4 +1,4 @@
-import { CardWallet } from 'base-native/card-wallet'
+import { CardWallet } from 'touchmade/card-wallet'
 
 import copy from '@/copy/card-wallet.json'
 import { everydayCards } from '@/pages/card-wallet-showcase'

@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { ScratchCard } from 'base-native/scratch-card'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ScratchCard } from 'touchmade/scratch-card'
 
 import copy from '@/copy/scratch-card.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

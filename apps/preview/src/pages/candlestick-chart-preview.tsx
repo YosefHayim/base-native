@@ -1,4 +1,4 @@
-import { CandlestickChart } from 'base-native/candlestick-chart'
+import { CandlestickChart } from 'touchmade/candlestick-chart'
 
 import copy from '@/copy/candlestick-chart.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

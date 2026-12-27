@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { FeatureTour } from 'base-native/feature-tour'
 import { type RefObject, useRef, useState } from 'react'
 import { StyleSheet, Text, View, type ViewInstance } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { FeatureTour } from 'touchmade/feature-tour'
 
 import copy from '@/copy/feature-tour.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

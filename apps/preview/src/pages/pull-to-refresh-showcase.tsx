@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { PullToRefresh } from 'base-native/pull-to-refresh'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { PullToRefresh } from 'touchmade/pull-to-refresh'
 
 import copy from '@/copy/pull-to-refresh.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

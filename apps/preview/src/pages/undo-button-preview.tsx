@@ -1,7 +1,7 @@
-import { TextField } from 'base-native/text-field'
-import { UndoButton } from 'base-native/undo-button'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { TextField } from 'touchmade/text-field'
+import { UndoButton } from 'touchmade/undo-button'
 
 import copy from '@/copy/undo-button.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

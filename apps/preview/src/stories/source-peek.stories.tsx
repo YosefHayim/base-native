@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { SourcePeek } from 'base-native/source-peek'
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { SourcePeek } from 'touchmade/source-peek'
 
 import copy from '@/copy/source-peek.json'
 import { SourcePeekShowcase } from '@/pages/source-peek-showcase'

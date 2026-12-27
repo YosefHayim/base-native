@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { SectionList } from 'base-native/section-list'
 import { StyleSheet } from 'react-native'
+import { design } from 'touchmade/design'
+import { SectionList } from 'touchmade/section-list'
 
 import copy from '@/copy/section-list.json'
 

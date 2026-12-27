@@ -1,4 +1,4 @@
-import { Slider } from 'base-native/slider'
+import { Slider } from 'touchmade/slider'
 
 import copy from '@/copy/slider.json'
 
@@ -11,7 +11,7 @@ const looks = {
 export const sliderPlayground = createPlayground({
   control: Slider,
   apiRows: copy.api,
-  importsByPath: { 'base-native/slider': { Slider } },
+  importsByPath: { 'touchmade/slider': { Slider } },
   start: (
     <Slider
       defaultValue={[40]}

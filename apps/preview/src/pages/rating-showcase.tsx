@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { RatingStars } from 'base-native/rating-stars'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { RatingStars } from 'touchmade/rating-stars'
 
 import copy from '@/copy/rating.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

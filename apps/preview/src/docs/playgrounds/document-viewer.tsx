@@ -1,4 +1,4 @@
-import { DocumentViewer } from 'base-native/document-viewer'
+import { DocumentViewer } from 'touchmade/document-viewer'
 
 import copy from '@/copy/document-viewer.json'
 
@@ -13,7 +13,7 @@ export const documentViewerPlayground = createPlayground({
   control: DocumentViewer,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/document-viewer': { DocumentViewer },
+    'touchmade/document-viewer': { DocumentViewer },
   },
   start: (
     <DocumentViewer

@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
-import { Illustration } from 'base-native/illustration'
-import { SearchBar } from 'base-native/search-bar'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Illustration } from 'touchmade/illustration'
+import { SearchBar } from 'touchmade/search-bar'
 
 import copy from '@/copy/illustrations.json'
 import {

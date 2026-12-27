@@ -1,5 +1,5 @@
-import { SunPath } from 'base-native/sun-path'
 import { StyleSheet } from 'react-native'
+import { SunPath } from 'touchmade/sun-path'
 
 import copy from '@/copy/sun-path.json'
 

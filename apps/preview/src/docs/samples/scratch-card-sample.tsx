@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { ScratchCard } from 'base-native/scratch-card'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { ScratchCard } from 'touchmade/scratch-card'
 
 import copy from '@/copy/scratch-card.json'
 

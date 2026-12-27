@@ -1,8 +1,8 @@
-import { Avatar, AvatarGroup } from 'base-native/avatar'
-import { Badge } from 'base-native/badge'
-import { Illustration } from 'base-native/illustration'
-import { Table, TableBody, TableCell, TableRow } from 'base-native/table'
-import { type WelcomePage, WelcomeScreen } from 'base-native/welcome-screen'
+import { Avatar, AvatarGroup } from 'touchmade/avatar'
+import { Badge } from 'touchmade/badge'
+import { Illustration } from 'touchmade/illustration'
+import { Table, TableBody, TableCell, TableRow } from 'touchmade/table'
+import { type WelcomePage, WelcomeScreen } from 'touchmade/welcome-screen'
 
 import copy from '@/copy/welcome-screen.json'
 import en from '@/en.json'
@@ -66,11 +66,11 @@ export const welcomeScreenPlayground = createPlayground({
   control: WelcomeScreen,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/avatar': { Avatar, AvatarGroup },
-    'base-native/badge': { Badge },
-    'base-native/illustration': { Illustration },
-    'base-native/table': { Table, TableBody, TableCell, TableRow },
-    'base-native/welcome-screen': { WelcomeScreen },
+    'touchmade/avatar': { Avatar, AvatarGroup },
+    'touchmade/badge': { Badge },
+    'touchmade/illustration': { Illustration },
+    'touchmade/table': { Table, TableBody, TableCell, TableRow },
+    'touchmade/welcome-screen': { WelcomeScreen },
   },
   isScreen: true,
   start: (

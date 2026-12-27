@@ -1,3 +1,5 @@
+import { type ReactElement, type ReactNode, useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import {
   Command,
   CommandDialog,
@@ -8,10 +10,8 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from 'base-native/command'
-import { design } from 'base-native/design'
-import { type ReactElement, type ReactNode, useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/command'
+import { design } from 'touchmade/design'
 import copy from '@/copy/command.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

@@ -1,11 +1,11 @@
+import { StyleSheet, Text, View } from 'react-native'
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from 'base-native/accordion'
-import { design } from 'base-native/design'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/accordion'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/accordion.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { MultiSelect } from 'base-native/multi-select'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { MultiSelect } from 'touchmade/multi-select'
 
 import copy from '@/copy/multi-select.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

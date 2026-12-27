@@ -41,9 +41,9 @@
   "sentApi": "state: 'sent'",
   "sampleTitle": "Order 2041",
   "sampleSecond": "Delivery note",
-  "installCommand": "npx base-native add offline-outbox",
-  "manualImport": "import { OfflineOutbox } from 'base-native/offline-outbox'",
-  "codeSample": "import { OfflineOutbox } from 'base-native/offline-outbox'\n\nexport function Outbox() {\n  return (\n    <OfflineOutbox\n      items={[{ id: 'note', title: 'Delivery note', state: 'waiting' }]}\n      online={false}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add offline-outbox",
+  "manualImport": "import { OfflineOutbox } from 'touchmade/offline-outbox'",
+  "codeSample": "import { OfflineOutbox } from 'touchmade/offline-outbox'\n\nexport function Outbox() {\n  return (\n    <OfflineOutbox\n      items={[{ id: 'note', title: 'Delivery note', state: 'waiting' }]}\n      online={false}\n    />\n  )\n}",
   "api": [
     {
       "name": "items",

@@ -1,19 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import type { SelectionMotion } from 'base-native/design'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from 'base-native/dropdown-menu'
-import { Popover, PopoverContent, PopoverTrigger } from 'base-native/popover'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from 'base-native/select'
 import {
   type StyleProp,
   StyleSheet,
@@ -22,6 +7,21 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
+import type { SelectionMotion } from 'touchmade/design'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from 'touchmade/dropdown-menu'
+import { Popover, PopoverContent, PopoverTrigger } from 'touchmade/popover'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from 'touchmade/select'
 
 import { AppWithMotion } from './app-with-motion'
 

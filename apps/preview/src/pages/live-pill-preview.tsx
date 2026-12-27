@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Icon } from 'base-native/icon'
-import { LivePill } from 'base-native/live-pill'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
+import { LivePill } from 'touchmade/live-pill'
 
 import copy from '@/copy/live-pill.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

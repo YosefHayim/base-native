@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Timeline, type TimelineStatus } from 'base-native/timeline'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Timeline, type TimelineStatus } from 'touchmade/timeline'
 
 import copy from '@/copy/timeline.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,4 +1,5 @@
-import { design } from 'base-native/design'
+import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Sidebar,
   SidebarContent,
@@ -7,8 +8,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-} from 'base-native/sidebar'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/sidebar'
 
 import copy from '@/copy/sidebar.json'
 

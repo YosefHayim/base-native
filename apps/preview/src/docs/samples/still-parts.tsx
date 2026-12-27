@@ -1,4 +1,3 @@
-import { design } from 'base-native/design'
 import type { ReactNode } from 'react'
 import {
   type StyleProp,
@@ -8,6 +7,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { design } from 'touchmade/design'
 
 interface StillPartProps {
   children: ReactNode

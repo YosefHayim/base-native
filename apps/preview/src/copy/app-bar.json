@@ -25,9 +25,9 @@
   "topApi": "side=\"top\"",
   "bottomName": "Bottom",
   "bottomApi": "side=\"bottom\"",
-  "installCommand": "npx base-native add app-bar",
-  "manualImport": "import { AppBar } from 'base-native/app-bar'",
-  "codeSample": "import { AppBar } from 'base-native/app-bar'\n\nexport function AppBarSample() {\n  return (\n    <AppBar\n      commands={[\n        {\n          icon: \"search\",\n          disabled: false,\n          label: \"Search\",\n          name: \"search\",\n          onPress: null,\n        },\n      ]}\n      side=\"top\"\n      title=\"Inbox\"\n    />\n  )\n}",
+  "installCommand": "npx touchmade add app-bar",
+  "manualImport": "import { AppBar } from 'touchmade/app-bar'",
+  "codeSample": "import { AppBar } from 'touchmade/app-bar'\n\nexport function AppBarSample() {\n  return (\n    <AppBar\n      commands={[\n        {\n          icon: \"search\",\n          disabled: false,\n          label: \"Search\",\n          name: \"search\",\n          onPress: null,\n        },\n      ]}\n      side=\"top\"\n      title=\"Inbox\"\n    />\n  )\n}",
   "api": [
     {
       "name": "title",

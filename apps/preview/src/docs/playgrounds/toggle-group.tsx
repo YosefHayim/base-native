@@ -1,4 +1,4 @@
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/toggle-group.json'
 
@@ -11,7 +11,7 @@ export const toggleGroupPlayground = createPlayground({
   control: ToggleGroup,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/toggle-group': { ToggleGroup, ToggleGroupItem },
+    'touchmade/toggle-group': { ToggleGroup, ToggleGroupItem },
   },
   start: (
     <ToggleGroup

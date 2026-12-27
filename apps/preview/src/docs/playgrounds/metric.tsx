@@ -1,4 +1,4 @@
-import { Metric } from 'base-native/metric'
+import { Metric } from 'touchmade/metric'
 
 import copy from '@/copy/metric.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const metricPlayground = createPlayground({
   control: Metric,
   apiRows: copy.api,
-  importsByPath: { 'base-native/metric': { Metric } },
+  importsByPath: { 'touchmade/metric': { Metric } },
   start: (
     <Metric
       change={null}

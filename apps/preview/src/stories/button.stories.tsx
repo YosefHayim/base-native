@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
 
 import copy from '@/copy/button.json'
 import en from '../en.json'

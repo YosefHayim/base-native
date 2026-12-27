@@ -1,4 +1,4 @@
-import { BillSplitter } from 'base-native/bill-splitter'
+import { BillSplitter } from 'touchmade/bill-splitter'
 
 import copy from '@/copy/bill-splitter.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

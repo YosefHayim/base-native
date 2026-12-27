@@ -1,4 +1,4 @@
-import { HabitGarden } from 'base-native/habit-garden'
+import { HabitGarden } from 'touchmade/habit-garden'
 
 import copy from '@/copy/habit-garden.json'
 

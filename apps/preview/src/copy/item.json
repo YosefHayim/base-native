@@ -9,9 +9,9 @@
   "partsNote": "The caller nests the media, the title, the description, and the action.",
   "outlineName": "Outline",
   "outlineApi": "variant=\"outline\"\nItemMedia variant=\"icon\"\nItemContent\nItemActions",
-  "installCommand": "npx base-native add item",
-  "manualImport": "import { Item } from 'base-native/item'",
-  "codeSample": "import { Item, ItemContent, ItemTitle } from 'base-native/item'\n\nexport function ItemSample() {\n  return (\n    <Item variant=\"outline\">\n      <ItemContent>\n        <ItemTitle>Project notes</ItemTitle>\n      </ItemContent>\n    </Item>\n  )\n}",
+  "installCommand": "npx touchmade add item",
+  "manualImport": "import { Item } from 'touchmade/item'",
+  "codeSample": "import { Item, ItemContent, ItemTitle } from 'touchmade/item'\n\nexport function ItemSample() {\n  return (\n    <Item variant=\"outline\">\n      <ItemContent>\n        <ItemTitle>Project notes</ItemTitle>\n      </ItemContent>\n    </Item>\n  )\n}",
   "api": [
     {
       "name": "ItemGroup children",

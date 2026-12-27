@@ -1,7 +1,7 @@
-import { type ArticlePart, ArticleScreen } from 'base-native/article-screen'
-import { Avatar } from 'base-native/avatar'
 import type { ComponentProps } from 'react'
 import { Image, StyleSheet } from 'react-native'
+import { type ArticlePart, ArticleScreen } from 'touchmade/article-screen'
+import { Avatar } from 'touchmade/avatar'
 
 import copy from '@/copy/article-screen.json'
 import { exampleApp } from '@/docs/example-app'

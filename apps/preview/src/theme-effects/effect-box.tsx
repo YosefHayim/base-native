@@ -1,9 +1,9 @@
-import { design } from 'base-native/design'
-import { Icon } from 'base-native/icon'
-import type { ThemeSpread } from 'base-native/theme-toggle'
-import { useThemeSpread } from 'base-native/use-theme-spread'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
+import type { ThemeSpread } from 'touchmade/theme-toggle'
+import { useThemeSpread } from 'touchmade/use-theme-spread'
 
 import copy from '@/copy/theme-toggle.json'
 import { writeClipboardSample } from '@/docs/copy-code-button'

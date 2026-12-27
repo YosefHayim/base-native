@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { expect } from 'storybook/test'
+import { design } from 'touchmade/design'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/toggle-group.json'
 import { ToggleGroupPreview } from '@/pages/toggle-group-preview'

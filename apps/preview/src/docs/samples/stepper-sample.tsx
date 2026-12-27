@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { Stepper } from 'base-native/stepper'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Stepper } from 'touchmade/stepper'
 
 export function StepperSample() {
   return (

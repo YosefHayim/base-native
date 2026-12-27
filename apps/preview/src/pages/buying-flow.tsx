@@ -1,23 +1,23 @@
+import { useState } from 'react'
+import { View } from 'react-native'
 import {
   type CartItem,
   CartScreen,
   type CheckedOutCart,
-} from 'base-native/cart-screen'
+} from 'touchmade/cart-screen'
 import {
   type CheckoutPayment,
   CheckoutScreen,
   type OrderAmounts,
-} from 'base-native/checkout-screen'
+} from 'touchmade/checkout-screen'
 import {
   type DeliveryProof,
   type OrderCourier,
   OrderTrackingScreen,
-} from 'base-native/order-tracking-screen'
-import { ScreenButton } from 'base-native/screen-button'
-import { ScreenFrame } from 'base-native/screen-frame'
-import { ScreenRow, ScreenRowGroup } from 'base-native/screen-row'
-import { useState } from 'react'
-import { View } from 'react-native'
+} from 'touchmade/order-tracking-screen'
+import { ScreenButton } from 'touchmade/screen-button'
+import { ScreenFrame } from 'touchmade/screen-frame'
+import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 
 import copy from '@/copy/buying-flow.json'
 import { waitLikeANetwork } from '@/docs/example-app'

@@ -102,9 +102,9 @@
     { "id": "cello", "label": "Cello", "days": 20 },
     { "id": "swim", "label": "Swim", "days": 7, "missedDays": 1 }
   ],
-  "installCommand": "npx base-native add habit-garden",
-  "manualImport": "import { HabitGarden } from 'base-native/habit-garden'",
-  "codeSample": "import { HabitGarden } from 'base-native/habit-garden'\n\nconst habits = [\n  { id: 'read', label: 'Read', days: 12 },\n  { id: 'cello', label: 'Cello', days: 17 },\n  { id: 'swim', label: 'Swim', days: 6, missedDays: 1 },\n]\n\nexport function MarchGarden() {\n  return <HabitGarden habits={habits} />\n}",
+  "installCommand": "npx touchmade add habit-garden",
+  "manualImport": "import { HabitGarden } from 'touchmade/habit-garden'",
+  "codeSample": "import { HabitGarden } from 'touchmade/habit-garden'\n\nconst habits = [\n  { id: 'read', label: 'Read', days: 12 },\n  { id: 'cello', label: 'Cello', days: 17 },\n  { id: 'swim', label: 'Swim', days: 6, missedDays: 1 },\n]\n\nexport function MarchGarden() {\n  return <HabitGarden habits={habits} />\n}",
   "api": [
     {
       "name": "habits",

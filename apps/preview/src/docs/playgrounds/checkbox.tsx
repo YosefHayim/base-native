@@ -1,6 +1,6 @@
-import { Checkbox } from 'base-native/checkbox'
-import { Label } from 'base-native/label'
 import { View, type ViewStyle } from 'react-native'
+import { Checkbox } from 'touchmade/checkbox'
+import { Label } from 'touchmade/label'
 
 import copy from '@/copy/checkbox.json'
 
@@ -15,8 +15,8 @@ export const checkboxPlayground = createPlayground({
   control: Checkbox,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/checkbox': { Checkbox },
-    'base-native/label': { Label },
+    'touchmade/checkbox': { Checkbox },
+    'touchmade/label': { Label },
     'react-native': { View },
   },
   start: (

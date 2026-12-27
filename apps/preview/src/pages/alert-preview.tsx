@@ -1,6 +1,6 @@
-import { Alert, AlertDescription, AlertTitle } from 'base-native/alert'
 import { useState } from 'react'
 import { StyleSheet } from 'react-native'
+import { Alert, AlertDescription, AlertTitle } from 'touchmade/alert'
 import copy from '@/copy/alert.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

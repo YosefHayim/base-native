@@ -1,4 +1,5 @@
-import { design } from 'base-native/design'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Item,
   ItemActions,
@@ -6,8 +7,7 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from 'base-native/item'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/item'
 
 import copy from '@/copy/item.json'
 

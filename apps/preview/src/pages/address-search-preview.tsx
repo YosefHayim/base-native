@@ -1,4 +1,4 @@
-import { type AddressField, AddressSearch } from 'base-native/address-search'
+import { type AddressField, AddressSearch } from 'touchmade/address-search'
 
 import copy from '@/copy/address-search.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

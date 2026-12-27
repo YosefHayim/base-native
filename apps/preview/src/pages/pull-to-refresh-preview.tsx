@@ -1,11 +1,11 @@
-import { design } from 'base-native/design'
+import { useEffect } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   type PullCues,
   type PullStatus,
   PullToRefresh,
-} from 'base-native/pull-to-refresh'
-import { useEffect } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/pull-to-refresh'
 import copy from '@/copy/pull-to-refresh.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { installThemeColors } from '@/docs/theme-document'

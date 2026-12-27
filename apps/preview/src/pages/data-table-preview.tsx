@@ -1,14 +1,14 @@
+import { useEffect, useRef, useState } from 'react'
+import { StyleSheet, View } from 'react-native'
 import {
   DataTable,
   type DataTableColumn,
   type DataTableQuestion,
   type DataTableSort,
   type DataTableStatus,
-} from 'base-native/data-table'
-import { DirectionProvider } from 'base-native/direction'
-import type { ListFooterStatus } from 'base-native/list-footer'
-import { useEffect, useRef, useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/data-table'
+import { DirectionProvider } from 'touchmade/direction'
+import type { ListFooterStatus } from 'touchmade/list-footer'
 
 import copy from '@/copy/data-table.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

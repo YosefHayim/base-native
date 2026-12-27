@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
 import { usePathname } from 'expo-router'
 import { useEffect } from 'react'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 
 import type { DocsLink } from './docs-groups'
 import { HoverLink } from './hover-link'

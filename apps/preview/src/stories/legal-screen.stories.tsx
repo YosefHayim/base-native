@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { LegalScreen } from 'base-native/legal-screen'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import { LegalScreen } from 'touchmade/legal-screen'
 
 import copy from '@/copy/legal-screen.json'
 

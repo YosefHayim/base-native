@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { StickerPeel } from 'base-native/sticker-peel'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { StickerPeel } from 'touchmade/sticker-peel'
 
 import { portoStickers } from '@/pages/sticker-peel-art'
 

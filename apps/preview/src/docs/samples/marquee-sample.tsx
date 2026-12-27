@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { Marquee } from 'base-native/marquee'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { Marquee } from 'touchmade/marquee'
 
 import copy from '@/copy/marquee.json'
 

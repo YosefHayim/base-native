@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { Label } from 'base-native/label'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Label } from 'touchmade/label'
 
 import copy from '@/copy/label.json'
 

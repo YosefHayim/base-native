@@ -17,9 +17,9 @@
   "messageNote": "placeholder is the hint inside the field.",
   "defaultName": "Default",
   "defaultApi": "placeholder",
-  "installCommand": "npx base-native add textarea",
-  "manualImport": "import { Textarea } from 'base-native/textarea'",
-  "codeSample": "import { Textarea } from 'base-native/textarea'\n\nexport function TextareaSample() {\n  return <Textarea />\n}",
+  "installCommand": "npx touchmade add textarea",
+  "manualImport": "import { Textarea } from 'touchmade/textarea'",
+  "codeSample": "import { Textarea } from 'touchmade/textarea'\n\nexport function TextareaSample() {\n  return <Textarea />\n}",
   "api": [
     {
       "name": "label",

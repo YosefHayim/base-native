@@ -1,4 +1,4 @@
-import { EmailCodeScreen } from 'base-native/email-code-screen'
+import { EmailCodeScreen } from 'touchmade/email-code-screen'
 
 import copy from '@/copy/email-code-screen.json'
 
@@ -10,7 +10,7 @@ const refuseCode = exampleApp.saysNo({ message: copy.wrongCode })
 export const emailCodeScreenPlayground = createPlayground({
   control: EmailCodeScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/email-code-screen': { EmailCodeScreen } },
+  importsByPath: { 'touchmade/email-code-screen': { EmailCodeScreen } },
   isScreen: true,
   start: (
     <EmailCodeScreen

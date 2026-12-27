@@ -1,4 +1,4 @@
-import { OfflineOutbox } from 'base-native/offline-outbox'
+import { OfflineOutbox } from 'touchmade/offline-outbox'
 
 import copy from '@/copy/offline-outbox.json'
 
@@ -11,7 +11,7 @@ export const offlineOutboxPlayground = createPlayground({
   apiRows: copy.api,
   dataTypes: { items: 'OutboxItem[]' },
   importsByPath: {
-    'base-native/offline-outbox': { OfflineOutbox },
+    'touchmade/offline-outbox': { OfflineOutbox },
   },
   start: (
     <OfflineOutbox

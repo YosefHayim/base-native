@@ -1,4 +1,4 @@
-import { Button } from 'base-native/button'
+import { Button } from 'touchmade/button'
 import {
   Card,
   CardContent,
@@ -6,7 +6,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from 'base-native/card'
+} from 'touchmade/card'
 
 import copy from '@/copy/card.json'
 
@@ -18,8 +18,8 @@ export const cardPlayground = createPlayground({
   control: Card,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/card': {
+    'touchmade/button': { Button },
+    'touchmade/card': {
       Card,
       CardContent,
       CardDescription,

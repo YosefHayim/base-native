@@ -1,5 +1,5 @@
-import type { ThemeSpread } from 'base-native/theme-toggle'
 import { StyleSheet, View } from 'react-native'
+import type { ThemeSpread } from 'touchmade/theme-toggle'
 
 import { ThemeSpreadSign } from '@/docs/theme-spread-sign'
 

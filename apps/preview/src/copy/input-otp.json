@@ -21,9 +21,9 @@
   "requiredName": "Required",
   "requiredApi": "required",
   "letterCode": "AB12",
-  "installCommand": "npx base-native add input-otp",
-  "manualImport": "import { InputOTP } from 'base-native/input-otp'",
-  "codeSample": "import {\n  InputOTP,\n  InputOTPGroup,\n  InputOTPSlot,\n} from 'base-native/input-otp'\n\nexport function InputOTPSample() {\n  return (\n    <InputOTP maxLength={4}>\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n        <InputOTPSlot index={3} />\n      </InputOTPGroup>\n    </InputOTP>\n  )\n}",
+  "installCommand": "npx touchmade add input-otp",
+  "manualImport": "import { InputOTP } from 'touchmade/input-otp'",
+  "codeSample": "import {\n  InputOTP,\n  InputOTPGroup,\n  InputOTPSlot,\n} from 'touchmade/input-otp'\n\nexport function InputOTPSample() {\n  return (\n    <InputOTP maxLength={4}>\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n        <InputOTPSlot index={3} />\n      </InputOTPGroup>\n    </InputOTP>\n  )\n}",
   "api": [
     {
       "name": "InputOTP label",

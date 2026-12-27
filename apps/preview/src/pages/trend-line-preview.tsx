@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { TrendLine } from 'base-native/trend-line'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { TrendLine } from 'touchmade/trend-line'
 
 import copy from '@/copy/trend-line.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

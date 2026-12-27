@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import {
-  DevelopingPhoto,
-  type DevelopingPhotoState,
-} from 'base-native/developing-photo'
 import { useEffect, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import {
+  DevelopingPhoto,
+  type DevelopingPhotoState,
+} from 'touchmade/developing-photo'
 
 import copy from '@/copy/developing-photo.json'
 import { LighthousePicture } from '@/pages/developing-photo-lighthouse'

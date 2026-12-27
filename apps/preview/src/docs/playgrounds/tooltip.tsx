@@ -1,4 +1,4 @@
-import { Tooltip, TooltipContent, TooltipTrigger } from 'base-native/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from 'touchmade/tooltip'
 
 import copy from '@/copy/tooltip.json'
 
@@ -8,7 +8,7 @@ export const tooltipPlayground = createPlayground({
   control: Tooltip,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/tooltip': { Tooltip, TooltipContent, TooltipTrigger },
+    'touchmade/tooltip': { Tooltip, TooltipContent, TooltipTrigger },
   },
   start: (
     <Tooltip>

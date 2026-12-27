@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { CheckEmailScreen } from 'base-native/check-email-screen'
 import { expect, fn } from 'storybook/test'
+import { CheckEmailScreen } from 'touchmade/check-email-screen'
 
 import copy from '@/copy/check-email-screen.json'
 

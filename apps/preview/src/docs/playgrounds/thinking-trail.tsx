@@ -1,4 +1,4 @@
-import { type ThinkingStep, ThinkingTrail } from 'base-native/thinking-trail'
+import { type ThinkingStep, ThinkingTrail } from 'touchmade/thinking-trail'
 
 import copy from '@/copy/thinking-trail.json'
 
@@ -39,7 +39,7 @@ export const thinkingTrailPlayground = createPlayground({
   control: ThinkingTrail,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/thinking-trail': { ThinkingTrail },
+    'touchmade/thinking-trail': { ThinkingTrail },
   },
   start: (
     <ThinkingTrail

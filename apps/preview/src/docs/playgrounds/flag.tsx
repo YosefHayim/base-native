@@ -1,4 +1,4 @@
-import { Flag } from 'base-native/flag'
+import { Flag } from 'touchmade/flag'
 
 import copy from '@/copy/flag.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const flagPlayground = createPlayground({
   control: Flag,
   apiRows: copy.api,
-  importsByPath: { 'base-native/flag': { Flag } },
+  importsByPath: { 'touchmade/flag': { Flag } },
   start: <Flag code="JP" size="xl" />,
   leavesOut: ['width', 'height'],
   kinds: {

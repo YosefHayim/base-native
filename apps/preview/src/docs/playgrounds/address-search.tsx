@@ -1,4 +1,4 @@
-import { AddressSearch } from 'base-native/address-search'
+import { AddressSearch } from 'touchmade/address-search'
 
 import copy from '@/copy/address-search.json'
 import { failToSearch, findNoAddresses } from '@/pages/address-search-service'
@@ -38,7 +38,7 @@ export const addressSearchPlayground = createPlayground({
   control: AddressSearch,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/address-search': { AddressSearch },
+    'touchmade/address-search': { AddressSearch },
   },
   start: (
     <AddressSearch

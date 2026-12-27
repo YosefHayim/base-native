@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
-import { HeatMap } from 'base-native/heat-map'
-import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { HeatMap } from 'touchmade/heat-map'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/heat-map.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,8 +1,8 @@
-import { AspectRatio } from 'base-native/aspect-ratio'
-import { Button, type ButtonVariant } from 'base-native/button'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { Image, StyleSheet, Text, View } from 'react-native'
+import { AspectRatio } from 'touchmade/aspect-ratio'
+import { Button, type ButtonVariant } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/aspect-ratio.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

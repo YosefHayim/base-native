@@ -44,9 +44,9 @@
   "railApi": "layout=\"rail\"\nletters={alphabet}",
   "railLetters": "ABCDEFGHIJKLM",
   "railWords": "Slide over the letters. The pale ones have nobody.",
-  "installCommand": "npx base-native add index-bar",
-  "manualImport": "import { IndexBar } from 'base-native/index-bar'",
-  "codeSample": "import { IndexBar } from 'base-native/index-bar'\n\nexport function IndexBarSample() {\n  return (\n    <IndexBar\n      groups={[{ letter: 'A', names: ['Amber'] }]}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add index-bar",
+  "manualImport": "import { IndexBar } from 'touchmade/index-bar'",
+  "codeSample": "import { IndexBar } from 'touchmade/index-bar'\n\nexport function IndexBarSample() {\n  return (\n    <IndexBar\n      groups={[{ letter: 'A', names: ['Amber'] }]}\n    />\n  )\n}",
   "api": [
     {
       "name": "groups",

@@ -1,13 +1,13 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { SvgXml } from 'react-native-svg'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   SignaturePad,
   type SignatureStroke,
   writeSignatureSvg,
-} from 'base-native/signature-pad'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { SvgXml } from 'react-native-svg'
+} from 'touchmade/signature-pad'
 
 import copy from '@/copy/signature-pad.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

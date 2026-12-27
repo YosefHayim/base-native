@@ -1,4 +1,4 @@
-import { LivePill } from 'base-native/live-pill'
+import { LivePill } from 'touchmade/live-pill'
 
 import copy from '@/copy/live-pill.json'
 import { DELIVERY_GREEN, StepMark } from '@/pages/live-pill-showcase'

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { DirectionProvider } from 'base-native/direction'
-import { PriceTug } from 'base-native/price-tug'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, within } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { DirectionProvider } from 'touchmade/direction'
+import { PriceTug } from 'touchmade/price-tug'
 
 import copy from '@/copy/price-tug.json'
 import { PriceTugPreview } from '@/pages/price-tug-preview'

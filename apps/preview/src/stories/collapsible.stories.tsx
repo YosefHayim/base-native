@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet, Text } from 'react-native'
+import { expect } from 'storybook/test'
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from 'base-native/collapsible'
-import { design } from 'base-native/design'
-import { StyleSheet, Text } from 'react-native'
-import { expect } from 'storybook/test'
+} from 'touchmade/collapsible'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/collapsible.json'
 

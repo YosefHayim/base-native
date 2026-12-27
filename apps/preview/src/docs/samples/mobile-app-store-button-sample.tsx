@@ -1,4 +1,4 @@
-import { MobileAppStoreButton } from 'base-native/mobile-app-store-buttons'
+import { MobileAppStoreButton } from 'touchmade/mobile-app-store-buttons'
 
 export function MobileAppStoreButtonSample() {
   return (

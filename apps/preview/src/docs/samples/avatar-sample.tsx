@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup } from 'base-native/avatar'
+import { Avatar, AvatarGroup } from 'touchmade/avatar'
 
 import copy from '@/copy/avatar.json'
 

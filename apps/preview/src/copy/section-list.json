@@ -93,9 +93,9 @@
       ]
     }
   ],
-  "installCommand": "npx base-native add section-list",
-  "manualImport": "import { SectionList } from 'base-native/section-list'",
-  "codeSample": "import { type ListSection, SectionList } from 'base-native/section-list'\nimport { StyleSheet } from 'react-native'\n\nconst alphabet = Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ')\n\nconst singers: readonly ListSection[] = [\n  {\n    id: 'a',\n    title: 'A',\n    rows: [\n      { id: 'amara', title: 'Amara Okafor', description: 'Alto' },\n      { id: 'aron', title: 'Aron Feld', description: 'Tenor' },\n    ],\n  },\n  {\n    id: 'h',\n    title: 'H',\n    rows: [{ id: 'hana', title: 'Hana Sato', description: 'Soprano' }],\n  },\n]\n\nexport function Singers() {\n  return (\n    <SectionList\n      indexLetters={alphabet}\n      sections={singers}\n      style={looks.list}\n    />\n  )\n}\n\nconst looks = StyleSheet.create({\n  list: {\n    height: 400,\n  },\n})",
+  "installCommand": "npx touchmade add section-list",
+  "manualImport": "import { SectionList } from 'touchmade/section-list'",
+  "codeSample": "import { StyleSheet } from 'react-native'\nimport { type ListSection, SectionList } from 'touchmade/section-list'\n\nconst alphabet = Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ')\n\nconst singers: readonly ListSection[] = [\n  {\n    id: 'a',\n    title: 'A',\n    rows: [\n      { id: 'amara', title: 'Amara Okafor', description: 'Alto' },\n      { id: 'aron', title: 'Aron Feld', description: 'Tenor' },\n    ],\n  },\n  {\n    id: 'h',\n    title: 'H',\n    rows: [{ id: 'hana', title: 'Hana Sato', description: 'Soprano' }],\n  },\n]\n\nexport function Singers() {\n  return (\n    <SectionList\n      indexLetters={alphabet}\n      sections={singers}\n      style={looks.list}\n    />\n  )\n}\n\nconst looks = StyleSheet.create({\n  list: {\n    height: 400,\n  },\n})",
   "api": [
     {
       "name": "sections",

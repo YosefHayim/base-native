@@ -1,4 +1,5 @@
-import { design } from 'base-native/design'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Message,
   MessageAvatar,
@@ -6,8 +7,7 @@ import {
   MessageContent,
   MessageHeader,
   MessageReaction,
-} from 'base-native/message'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/message'
 
 import copy from '@/copy/message.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

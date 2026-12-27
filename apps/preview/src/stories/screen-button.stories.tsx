@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ScreenButton } from 'base-native/screen-button'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
+import { ScreenButton } from 'touchmade/screen-button'
 
 import copy from '@/copy/help-screen.json'
 

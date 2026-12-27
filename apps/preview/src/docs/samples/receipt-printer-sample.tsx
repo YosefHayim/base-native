@@ -1,5 +1,5 @@
-import { ReceiptPrinter } from 'base-native/receipt-printer'
 import { StyleSheet } from 'react-native'
+import { ReceiptPrinter } from 'touchmade/receipt-printer'
 
 import copy from '@/copy/receipt-printer.json'
 import { readReceiptLines } from '@/pages/receipt-printer-showcase'

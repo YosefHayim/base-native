@@ -1,4 +1,4 @@
-import type { AddressSuggestion } from 'base-native/address-search'
+import type { AddressSuggestion } from 'touchmade/address-search'
 
 import copy from '@/copy/address-search.json'
 import { waitLikeANetwork } from '@/docs/example-app'

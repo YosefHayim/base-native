@@ -1,4 +1,4 @@
-import { THEME_SPREADS } from 'base-native/theme-toggle'
+import { THEME_SPREADS } from 'touchmade/theme-toggle'
 import { describe, expect, test } from 'vitest'
 
 import { readEffectMoment } from './loop'

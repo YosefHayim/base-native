@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { AspectRatio } from 'base-native/aspect-ratio'
-import { design } from 'base-native/design'
 import { StyleSheet } from 'react-native'
+import { AspectRatio } from 'touchmade/aspect-ratio'
+import { design } from 'touchmade/design'
 
 const frameWidth = 240
 

@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, fn } from 'storybook/test'
+import { design } from 'touchmade/design'
 import {
   Message,
   MessageAvatar,
@@ -10,9 +12,7 @@ import {
   MessageHeader,
   MessageReaction,
   MessageStatus,
-} from 'base-native/message'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, fn } from 'storybook/test'
+} from 'touchmade/message'
 
 import copy from '@/copy/message.json'
 

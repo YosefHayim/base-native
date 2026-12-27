@@ -1,11 +1,11 @@
-import { Button } from 'base-native/button'
+import { Button } from 'touchmade/button'
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemSeparator,
   ItemTitle,
-} from 'base-native/item'
+} from 'touchmade/item'
 import {
   Sheet,
   SheetBody,
@@ -13,7 +13,7 @@ import {
   SheetFooter,
   SheetHeader,
   SheetTitle,
-} from 'base-native/sheet'
+} from 'touchmade/sheet'
 
 import copy from '@/copy/sheet.json'
 
@@ -33,15 +33,15 @@ export const sheetPlayground = createPlayground({
   control: Sheet,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/item': {
+    'touchmade/button': { Button },
+    'touchmade/item': {
       Item,
       ItemContent,
       ItemDescription,
       ItemSeparator,
       ItemTitle,
     },
-    'base-native/sheet': {
+    'touchmade/sheet': {
       Sheet,
       SheetBody,
       SheetContent,

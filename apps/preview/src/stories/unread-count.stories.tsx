@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { DirectionProvider } from 'base-native/direction'
-import { TabBar, type TabBarTab } from 'base-native/tab-bar'
 import { StyleSheet, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { DirectionProvider } from 'touchmade/direction'
+import { TabBar, type TabBarTab } from 'touchmade/tab-bar'
 
 type Direction = 'ltr' | 'rtl'
 

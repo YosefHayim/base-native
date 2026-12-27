@@ -1,6 +1,6 @@
-import { type AppDesign, design } from 'base-native/design'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { type AppDesign, design } from 'touchmade/design'
 
 import copy from '@/copy/home.json'
 import {

@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Typewriter } from 'base-native/typewriter'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Typewriter } from 'touchmade/typewriter'
 
 import copy from '@/copy/typewriter.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

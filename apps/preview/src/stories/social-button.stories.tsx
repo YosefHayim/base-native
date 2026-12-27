@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { type Direction, DirectionProvider } from 'base-native/direction'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, waitFor, within } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { type Direction, DirectionProvider } from 'touchmade/direction'
 import {
   listSocialPlatforms,
   SocialButton,
   type SocialButtonStatus,
-} from 'base-native/social-button'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, waitFor, within } from 'storybook/test'
+} from 'touchmade/social-button'
 
 import copy from '@/copy/social-button.json'
 import { ThemeScope } from '@/docs/theme-scope'

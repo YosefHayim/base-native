@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
-import { GroupedBars, type GroupedBarsLayout } from 'base-native/grouped-bars'
-import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { GroupedBars, type GroupedBarsLayout } from 'touchmade/grouped-bars'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/grouped-bars.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

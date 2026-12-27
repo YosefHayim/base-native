@@ -42,9 +42,9 @@
   "variantsApi": "variant=\"primary\"\nvariant=\"destructive\"\nvariant=\"outline\"\nvariant=\"secondary\"\nvariant=\"ghost\"\nvariant=\"link\"",
   "disabledApi": "disabled",
   "invalidApi": "invalid",
-  "installCommand": "npx base-native add input-group",
-  "manualImport": "import { InputGroup } from 'base-native/input-group'",
-  "codeSample": "import {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupInput,\n  InputGroupText,\n} from 'base-native/input-group'\n\nexport function InputGroupSample() {\n  return (\n    <InputGroup>\n      <InputGroupAddon>\n        <InputGroupText>https://</InputGroupText>\n      </InputGroupAddon>\n      <InputGroupInput placeholder=\"example.com\" />\n    </InputGroup>\n  )\n}",
+  "installCommand": "npx touchmade add input-group",
+  "manualImport": "import { InputGroup } from 'touchmade/input-group'",
+  "codeSample": "import {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupInput,\n  InputGroupText,\n} from 'touchmade/input-group'\n\nexport function InputGroupSample() {\n  return (\n    <InputGroup>\n      <InputGroupAddon>\n        <InputGroupText>https://</InputGroupText>\n      </InputGroupAddon>\n      <InputGroupInput placeholder=\"example.com\" />\n    </InputGroup>\n  )\n}",
   "api": [
     {
       "name": "InputGroup children",

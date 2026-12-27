@@ -1,6 +1,6 @@
-import { LegalScreen } from 'base-native/legal-screen'
-import { SuccessScreen } from 'base-native/success-screen'
 import { useState } from 'react'
+import { LegalScreen } from 'touchmade/legal-screen'
+import { SuccessScreen } from 'touchmade/success-screen'
 
 import legalCopy from '@/copy/legal-screen.json'
 import copy from '@/copy/paywall-screen.json'

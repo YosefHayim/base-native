@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
-import { Switch, type SwitchSize } from 'base-native/switch'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { design } from 'touchmade/design'
+import { Switch, type SwitchSize } from 'touchmade/switch'
 
 import en from '../en.json'
 

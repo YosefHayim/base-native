@@ -1,4 +1,4 @@
-import { ProfileScreen } from 'base-native/profile-screen'
+import { ProfileScreen } from 'touchmade/profile-screen'
 
 import copy from '@/copy/profile-screen.json'
 import { exampleApp } from '@/docs/example-app'

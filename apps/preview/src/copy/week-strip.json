@@ -85,9 +85,9 @@
       "teacher": "Amara Okafor"
     }
   ],
-  "installCommand": "npx base-native add week-strip",
-  "manualImport": "import { WeekStrip } from 'base-native/week-strip'",
-  "codeSample": "import { WeekStrip } from 'base-native/week-strip'\nimport { useState } from 'react'\n\nexport function WeekStripSample() {\n  const [day, setDay] = useState(new Date(2027, 2, 9))\n\n  return <WeekStrip value={day} onValueChange={setDay} />\n}",
+  "installCommand": "npx touchmade add week-strip",
+  "manualImport": "import { WeekStrip } from 'touchmade/week-strip'",
+  "codeSample": "import { useState } from 'react'\nimport { WeekStrip } from 'touchmade/week-strip'\n\nexport function WeekStripSample() {\n  const [day, setDay] = useState(new Date(2027, 2, 9))\n\n  return <WeekStrip value={day} onValueChange={setDay} />\n}",
   "api": [
     {
       "name": "value",

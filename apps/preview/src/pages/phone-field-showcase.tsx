@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { PhoneField } from 'base-native/phone-field'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { PhoneField } from 'touchmade/phone-field'
 
 import copy from '@/copy/phone-field.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

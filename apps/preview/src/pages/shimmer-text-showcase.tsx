@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { ShimmerText } from 'base-native/shimmer-text'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ShimmerText } from 'touchmade/shimmer-text'
 
 import copy from '@/copy/shimmer-text.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

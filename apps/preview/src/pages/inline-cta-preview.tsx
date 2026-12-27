@@ -1,4 +1,4 @@
-import { InlineCta, type InlineCtaProps } from 'base-native/inline-cta'
+import { InlineCta, type InlineCtaProps } from 'touchmade/inline-cta'
 import copy from '@/copy/inline-cta.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

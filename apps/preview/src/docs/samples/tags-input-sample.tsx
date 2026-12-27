@@ -1,4 +1,4 @@
-import { TagsInput } from 'base-native/tags-input'
+import { TagsInput } from 'touchmade/tags-input'
 
 import copy from '@/copy/tags-input.json'
 

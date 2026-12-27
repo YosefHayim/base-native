@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { View } from 'react-native'
+import { expect, fn, waitFor, within } from 'storybook/test'
+import { Button } from 'touchmade/button'
 import {
   type CommentChange,
   CommentThread,
   type ThreadComment,
-} from 'base-native/comment-thread'
-import { useState } from 'react'
-import { View } from 'react-native'
-import { expect, fn, waitFor, within } from 'storybook/test'
+} from 'touchmade/comment-thread'
 
 import copy from '@/copy/comment-thread.json'
 import { CommentThreadPreview } from '@/pages/comment-thread-preview'

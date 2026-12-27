@@ -1,4 +1,4 @@
-import type { RunPoint } from 'base-native/run-splits'
+import type { RunPoint } from 'touchmade/run-splits'
 
 interface RunSpot {
   east: number

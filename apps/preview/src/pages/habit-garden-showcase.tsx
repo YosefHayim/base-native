@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { CheckMark } from 'base-native/check-mark'
-import { design } from 'base-native/design'
-import { HabitGarden } from 'base-native/habit-garden'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CheckMark } from 'touchmade/check-mark'
+import { design } from 'touchmade/design'
+import { HabitGarden } from 'touchmade/habit-garden'
 
 import copy from '@/copy/habit-garden.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

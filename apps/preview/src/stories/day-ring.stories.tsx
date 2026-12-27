@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { DayRing } from 'base-native/day-ring'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { DayRing } from 'touchmade/day-ring'
 
 import copy from '@/copy/day-ring.json'
 import { DayRingShowcase } from '@/pages/day-ring-showcase'

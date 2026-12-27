@@ -1,4 +1,6 @@
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -6,9 +8,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from 'base-native/navigation-menu'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/navigation-menu'
 
 import copy from '@/copy/navigation-menu.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { MoodSlider } from 'base-native/mood-slider'
 import { expect, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { MoodSlider } from 'touchmade/mood-slider'
 
 import copy from '@/copy/mood-slider.json'
 import { MoodSliderShowcase } from '@/pages/mood-slider-showcase'

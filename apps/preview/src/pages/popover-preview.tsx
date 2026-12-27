@@ -1,4 +1,5 @@
-import { design } from 'base-native/design'
+import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Popover,
   PopoverAnchor,
@@ -7,8 +8,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from 'base-native/popover'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/popover'
 
 import copy from '@/copy/popover.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

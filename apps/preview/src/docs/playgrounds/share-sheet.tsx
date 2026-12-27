@@ -1,5 +1,5 @@
-import { Button } from 'base-native/button'
-import { ShareSheet } from 'base-native/share-sheet'
+import { Button } from 'touchmade/button'
+import { ShareSheet } from 'touchmade/share-sheet'
 
 import copy from '@/copy/share-sheet.json'
 
@@ -13,8 +13,8 @@ export const shareSheetPlayground = createPlayground({
   control: ShareSheet,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/share-sheet': { ShareSheet },
+    'touchmade/button': { Button },
+    'touchmade/share-sheet': { ShareSheet },
   },
   dataTypes: { targets: 'ShareTarget[]' },
   start: (

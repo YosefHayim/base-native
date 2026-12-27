@@ -1,4 +1,4 @@
-import { SignUpScreen } from 'base-native/sign-up-screen'
+import { SignUpScreen } from 'touchmade/sign-up-screen'
 
 import { exampleApp } from '../example-app'
 import { ScreenSample } from './screen-sample'

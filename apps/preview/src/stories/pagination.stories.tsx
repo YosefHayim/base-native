@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
+import { design } from 'touchmade/design'
 import {
   Pagination,
   PaginationAdvanced,
@@ -14,10 +17,7 @@ import {
   PaginationNext,
   PaginationNumbered,
   PaginationPrevious,
-} from 'base-native/pagination'
-import { useState } from 'react'
-import { StyleSheet } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+} from 'touchmade/pagination'
 
 import copy from '@/copy/pagination.json'
 

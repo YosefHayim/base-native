@@ -1,4 +1,4 @@
-import { CardWallet, type CardWalletCard } from 'base-native/card-wallet'
+import { CardWallet, type CardWalletCard } from 'touchmade/card-wallet'
 
 import copy from '@/copy/card-wallet.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

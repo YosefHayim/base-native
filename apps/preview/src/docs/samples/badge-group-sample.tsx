@@ -1,4 +1,4 @@
-import { BadgeGroup } from 'base-native/badge-group'
+import { BadgeGroup } from 'touchmade/badge-group'
 
 import copy from '@/copy/badge-group.json'
 

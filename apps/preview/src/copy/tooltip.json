@@ -27,9 +27,9 @@
   "tipNote": "The note appears beside the trigger after a hover or a press.",
   "tipName": "Default",
   "tipApi": "TooltipContent",
-  "installCommand": "npx base-native add tooltip",
-  "manualImport": "import { Tooltip } from 'base-native/tooltip'",
-  "codeSample": "import {\n  Tooltip,\n  TooltipContent,\n  TooltipProvider,\n  TooltipTrigger,\n} from 'base-native/tooltip'\n\nexport function TooltipSample() {\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger>MRR</TooltipTrigger>\n        <TooltipContent>Monthly revenue</TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}",
+  "installCommand": "npx touchmade add tooltip",
+  "manualImport": "import { Tooltip } from 'touchmade/tooltip'",
+  "codeSample": "import {\n  Tooltip,\n  TooltipContent,\n  TooltipProvider,\n  TooltipTrigger,\n} from 'touchmade/tooltip'\n\nexport function TooltipSample() {\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger>MRR</TooltipTrigger>\n        <TooltipContent>Monthly revenue</TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}",
   "api": [
     {
       "name": "TooltipProvider delayDuration",

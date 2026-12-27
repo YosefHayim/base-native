@@ -1,5 +1,5 @@
-import { type ThemeMode, ThemeToggle } from 'base-native/theme-toggle'
 import type { ComponentProps } from 'react'
+import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
 
 import { storeThemeMode } from './theme-document'
 import { usePageTheme } from './use-page-theme'

@@ -1,11 +1,11 @@
-import { design } from 'base-native/design'
-import { DirectionProvider } from 'base-native/direction'
+import { Linking, StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
 import {
   type MobileAppStore,
   MobileAppStoreButton,
   type MobileAppStoreVariant,
-} from 'base-native/mobile-app-store-buttons'
-import { Linking, StyleSheet, View } from 'react-native'
+} from 'touchmade/mobile-app-store-buttons'
 
 import copy from '@/copy/mobile-app-store-buttons.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

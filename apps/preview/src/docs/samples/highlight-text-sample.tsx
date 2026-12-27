@@ -1,5 +1,5 @@
-import { HighlightText } from 'base-native/highlight-text'
 import { StyleSheet } from 'react-native'
+import { HighlightText } from 'touchmade/highlight-text'
 
 import copy from '@/copy/highlight-text.json'
 

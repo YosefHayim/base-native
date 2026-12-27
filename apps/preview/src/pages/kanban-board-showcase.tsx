@@ -1,9 +1,9 @@
-import { Avatar } from 'base-native/avatar'
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { KanbanBoard } from 'base-native/kanban-board'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { KanbanBoard } from 'touchmade/kanban-board'
 
 import copy from '@/copy/kanban-board.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

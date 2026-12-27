@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { CouponField } from 'base-native/coupon-field'
-import { ScreenField } from 'base-native/screen-field'
 import { useState } from 'react'
 import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native'
 import { expect, spyOn, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { CouponField } from 'touchmade/coupon-field'
+import { ScreenField } from 'touchmade/screen-field'
 
 import copy from '@/copy/coupon-field.json'
 import { CouponFieldPreview } from '@/pages/coupon-field-preview'

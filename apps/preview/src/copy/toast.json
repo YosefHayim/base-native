@@ -72,9 +72,9 @@
   "personInitials": "ME",
   "sentTime": "Just now",
   "avatarMessage": "Replied to your note.",
-  "installCommand": "npx base-native add toast",
-  "manualImport": "import { Toaster, toast } from 'base-native/toast'",
-  "codeSample": "import { Button } from 'base-native/button'\nimport { Toaster, toast } from 'base-native/toast'\nimport { StyleSheet, View } from 'react-native'\n\nexport function App() {\n  function publishRota() {\n    toast.success('Rota published', {\n      description: '6 people can see it now.',\n    })\n  }\n\n  return (\n    <View style={looks.app}>\n      <Button label=\"Publish rota\" onPress={publishRota} />\n      <Toaster />\n    </View>\n  )\n}\n\nconst looks = StyleSheet.create({\n  app: {\n    flex: 1,\n  },\n})",
+  "installCommand": "npx touchmade add toast",
+  "manualImport": "import { Toaster, toast } from 'touchmade/toast'",
+  "codeSample": "import { StyleSheet, View } from 'react-native'\nimport { Button } from 'touchmade/button'\nimport { Toaster, toast } from 'touchmade/toast'\n\nexport function App() {\n  function publishRota() {\n    toast.success('Rota published', {\n      description: '6 people can see it now.',\n    })\n  }\n\n  return (\n    <View style={looks.app}>\n      <Button label=\"Publish rota\" onPress={publishRota} />\n      <Toaster />\n    </View>\n  )\n}\n\nconst looks = StyleSheet.create({\n  app: {\n    flex: 1,\n  },\n})",
   "api": [
     {
       "name": "Toaster position",

@@ -1,6 +1,6 @@
-import { DayRing } from 'base-native/day-ring'
-import { design } from 'base-native/design'
 import { StyleSheet, Text } from 'react-native'
+import { DayRing } from 'touchmade/day-ring'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/day-ring.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

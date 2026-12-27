@@ -1,6 +1,6 @@
-import { DoubleTapLike } from 'base-native/double-tap-like'
-import { HeartPicture } from 'base-native/double-tap-like-heart'
 import { StyleSheet, View } from 'react-native'
+import { DoubleTapLike } from 'touchmade/double-tap-like'
+import { HeartPicture } from 'touchmade/double-tap-like-heart'
 
 import copy from '@/copy/double-tap-like.json'
 import { MadeiraPicture } from '@/pages/expanding-card-pictures'

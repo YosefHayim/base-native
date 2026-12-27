@@ -53,7 +53,7 @@ export function mixPaperTones(design: PaperDesign): PaperTone[] {
   return [...front, ...back]
 }
 
-// On a web page a design color is only a name, var(--bn-foreground), so the
+// On a web page a design color is only a name, var(--tm-foreground), so the
 // browser has to do the mixing there.
 function mixColors({ from, to, share }: MixedColors): string {
   if (Platform.OS == 'web') {

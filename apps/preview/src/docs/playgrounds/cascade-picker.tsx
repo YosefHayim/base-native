@@ -1,4 +1,4 @@
-import { CascadePicker } from 'base-native/cascade-picker'
+import { CascadePicker } from 'touchmade/cascade-picker'
 
 import copy from '@/copy/cascade-picker.json'
 
@@ -13,7 +13,7 @@ export const cascadePickerPlayground = createPlayground({
   control: CascadePicker,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/cascade-picker': { CascadePicker },
+    'touchmade/cascade-picker': { CascadePicker },
   },
   start: (
     <CascadePicker

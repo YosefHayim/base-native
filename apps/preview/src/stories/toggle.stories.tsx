@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Toggle } from 'base-native/toggle'
 import { expect } from 'storybook/test'
+import { Toggle } from 'touchmade/toggle'
 
 import copy from '@/copy/toggle.json'
 

@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, screen, waitFor } from 'storybook/test'
+import { design } from 'touchmade/design'
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from 'base-native/hover-card'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, screen, waitFor } from 'storybook/test'
+} from 'touchmade/hover-card'
 
 import copy from '@/copy/hover-card.json'
 

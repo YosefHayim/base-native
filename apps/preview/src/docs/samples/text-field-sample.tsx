@@ -1,5 +1,5 @@
-import { TextField } from 'base-native/text-field'
 import { StyleSheet, View } from 'react-native'
+import { TextField } from 'touchmade/text-field'
 
 import en from '@/en.json'
 

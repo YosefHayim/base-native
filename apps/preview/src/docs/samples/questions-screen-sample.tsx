@@ -1,7 +1,7 @@
 import {
   type QuestionAnswers,
   QuestionsScreen,
-} from 'base-native/questions-screen'
+} from 'touchmade/questions-screen'
 
 import copy from '@/copy/questions-screen.json'
 import boardCopy from '@/copy/team-board.json'

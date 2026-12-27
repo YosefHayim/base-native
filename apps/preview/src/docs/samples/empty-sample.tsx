@@ -1,5 +1,6 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
+import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   Empty,
   EmptyContent,
@@ -7,9 +8,8 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from 'base-native/empty'
-import { PlusMark } from 'base-native/marks'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/empty'
+import { PlusMark } from 'touchmade/marks'
 
 import copy from '@/copy/empty.json'
 

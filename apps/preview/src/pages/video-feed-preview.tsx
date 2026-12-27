@@ -1,4 +1,4 @@
-import { VideoFeed } from 'base-native/video-feed'
+import { VideoFeed } from 'touchmade/video-feed'
 
 import copy from '@/copy/video-feed.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

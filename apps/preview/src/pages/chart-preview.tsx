@@ -1,3 +1,11 @@
+import { useState } from 'react'
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
 import {
   Chart,
   ChartBars,
@@ -11,16 +19,8 @@ import {
   ChartStyle,
   ChartTooltip,
   ChartTooltipContent,
-} from 'base-native/chart'
-import { design } from 'base-native/design'
-import { useState } from 'react'
-import {
-  Pressable,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from 'react-native'
+} from 'touchmade/chart'
+import { design } from 'touchmade/design'
 import copy from '@/copy/chart.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

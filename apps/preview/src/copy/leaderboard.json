@@ -40,9 +40,9 @@
     { "id": "paulo", "name": "Paulo Reis", "points": 25, "moved": 2 }
   ],
   "sampleLabel": "Quiz",
-  "installCommand": "npx base-native add leaderboard",
-  "manualImport": "import { Leaderboard } from 'base-native/leaderboard'",
-  "codeSample": "import { Leaderboard } from 'base-native/leaderboard'\n\nconst riders = [\n  { id: 'ines', name: 'Ines Duarte', points: 148 },\n  { id: 'tomas', name: 'Tomas Berg', points: 131, moved: 1 },\n  { id: 'aya', name: 'Aya Mori', points: 119, moved: -1 },\n  { id: 'dana', name: 'Dana Lind', points: 70, moved: 3 },\n]\n\nexport function RideBoard() {\n  return (\n    <Leaderboard\n      label=\"Bike to work\"\n      maxHeight={280}\n      ownId=\"dana\"\n      players={riders}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add leaderboard",
+  "manualImport": "import { Leaderboard } from 'touchmade/leaderboard'",
+  "codeSample": "import { Leaderboard } from 'touchmade/leaderboard'\n\nconst riders = [\n  { id: 'ines', name: 'Ines Duarte', points: 148 },\n  { id: 'tomas', name: 'Tomas Berg', points: 131, moved: 1 },\n  { id: 'aya', name: 'Aya Mori', points: 119, moved: -1 },\n  { id: 'dana', name: 'Dana Lind', points: 70, moved: 3 },\n]\n\nexport function RideBoard() {\n  return (\n    <Leaderboard\n      label=\"Bike to work\"\n      maxHeight={280}\n      ownId=\"dana\"\n      players={riders}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

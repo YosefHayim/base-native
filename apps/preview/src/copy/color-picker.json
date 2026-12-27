@@ -545,9 +545,9 @@
       "alpha": 1
     }
   ],
-  "installCommand": "npx base-native add color-picker",
-  "manualImport": "import { ColorPicker } from 'base-native/color-picker'",
-  "codeSample": "import {\n  ColorPicker,\n  ColorPickerField,\n  ColorPickerHueSlider,\n  ColorPickerReadout,\n} from 'base-native/color-picker'\n\nconst pine = {\n  name: 'Pine',\n  hex: '#1F6F5C',\n  red: 31,\n  green: 111,\n  blue: 92,\n  hue: 166,\n  saturation: 56,\n  lightness: 28,\n  alpha: 1,\n}\n\nexport function ColorPickerSample() {\n  return (\n    <ColorPicker defaultValue=\"Pine\" swatches={[pine]}>\n      <ColorPickerField />\n      <ColorPickerHueSlider label=\"Hue\" />\n      <ColorPickerReadout label=\"Chosen color\" />\n    </ColorPicker>\n  )\n}",
+  "installCommand": "npx touchmade add color-picker",
+  "manualImport": "import { ColorPicker } from 'touchmade/color-picker'",
+  "codeSample": "import {\n  ColorPicker,\n  ColorPickerField,\n  ColorPickerHueSlider,\n  ColorPickerReadout,\n} from 'touchmade/color-picker'\n\nconst pine = {\n  name: 'Pine',\n  hex: '#1F6F5C',\n  red: 31,\n  green: 111,\n  blue: 92,\n  hue: 166,\n  saturation: 56,\n  lightness: 28,\n  alpha: 1,\n}\n\nexport function ColorPickerSample() {\n  return (\n    <ColorPicker defaultValue=\"Pine\" swatches={[pine]}>\n      <ColorPickerField />\n      <ColorPickerHueSlider label=\"Hue\" />\n      <ColorPickerReadout label=\"Chosen color\" />\n    </ColorPicker>\n  )\n}",
   "api": [
     {
       "name": "ColorPicker children",

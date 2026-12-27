@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { RunSplits } from 'base-native/run-splits'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { RunSplits } from 'touchmade/run-splits'
 
 import copy from '@/copy/run-splits.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

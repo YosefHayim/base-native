@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { LoadingCover } from 'base-native/loading-cover'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { LoadingCover } from 'touchmade/loading-cover'
 
 import copy from '@/copy/loading-cover.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

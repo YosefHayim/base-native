@@ -7,7 +7,7 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from 'base-native/trace'
+} from 'touchmade/trace'
 
 import copy from '@/copy/trace.json'
 
@@ -19,7 +19,7 @@ export const tracePlayground = createPlayground({
   control: Trace,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/trace': {
+    'touchmade/trace': {
       Trace,
       TraceCollapsible,
       TraceCollapsibleContent,

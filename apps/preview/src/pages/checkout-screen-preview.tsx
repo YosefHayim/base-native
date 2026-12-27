@@ -1,4 +1,4 @@
-import { CheckoutScreen } from 'base-native/checkout-screen'
+import { CheckoutScreen } from 'touchmade/checkout-screen'
 
 import copy from '@/copy/checkout-screen.json'
 import { exampleApp } from '@/docs/example-app'

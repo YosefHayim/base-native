@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { TabBar, type TabBarTab } from 'base-native/tab-bar'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { TabBar, type TabBarTab } from 'touchmade/tab-bar'
 
 import copy from '@/copy/tab-bar.json'
 

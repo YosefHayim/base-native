@@ -1,4 +1,4 @@
-import { ChatInput } from 'base-native/chat-input'
+import { ChatInput } from 'touchmade/chat-input'
 
 import copy from '@/copy/chat-input.json'
 
@@ -11,7 +11,7 @@ import {
 export const chatInputPlayground = createPlayground({
   control: ChatInput,
   apiRows: copy.api,
-  importsByPath: { 'base-native/chat-input': { ChatInput } },
+  importsByPath: { 'touchmade/chat-input': { ChatInput } },
   start: (
     <ChatInput
       value={copy.sampleMessage}

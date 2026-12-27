@@ -1,7 +1,7 @@
-import { type Corners, design } from 'base-native/design'
-import type { ThemeMode } from 'base-native/theme-toggle'
 import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { type Corners, design } from 'touchmade/design'
+import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import copy from '@/copy/home.json'
 import { docsColors } from '@/docs/docs-colors'

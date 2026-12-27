@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from 'base-native/field'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/field'
 
 import copy from '@/copy/field.json'
 

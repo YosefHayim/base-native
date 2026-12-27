@@ -21,7 +21,7 @@ export default defineConfig({
             { find: 'react-native', replacement: 'react-native-web' },
             { find: 'react-native-svg', replacement: svgStub },
             { find: '@', replacement: sourceFolder },
-            { find: 'base-native', replacement: controlsFolder },
+            { find: 'touchmade', replacement: controlsFolder },
           ],
         },
         test: {

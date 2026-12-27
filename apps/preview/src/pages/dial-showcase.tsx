@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Dial } from 'base-native/dial'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Dial } from 'touchmade/dial'
 
 import copy from '@/copy/dial.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

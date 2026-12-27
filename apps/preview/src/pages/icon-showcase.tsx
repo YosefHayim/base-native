@@ -1,12 +1,3 @@
-import { design } from 'base-native/design'
-import {
-  Icon,
-  type IconGroup,
-  type IconName,
-  listIconGroups,
-} from 'base-native/icon'
-import { SearchBar } from 'base-native/search-bar'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useEffect, useState } from 'react'
 import {
   Platform,
@@ -16,6 +7,15 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
+import { design } from 'touchmade/design'
+import {
+  Icon,
+  type IconGroup,
+  type IconName,
+  listIconGroups,
+} from 'touchmade/icon'
+import { SearchBar } from 'touchmade/search-bar'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/icon.json'
 import { writeClipboardSample } from '@/docs/copy-code-button'

@@ -66,9 +66,9 @@
   "plateApi": "edgeColor={design.primary}\npauseOnHover={false}",
   "rightToLeftName": "Right to left",
   "rightToLeftApi": "<DirectionProvider direction=\"rtl\">",
-  "installCommand": "npx base-native add marquee",
-  "manualImport": "import { Marquee } from 'base-native/marquee'",
-  "codeSample": "import { Marquee } from 'base-native/marquee'\nimport { Text } from 'react-native'\n\nexport function PartnerRow() {\n  return (\n    <Marquee gap={40} label=\"Partners\">\n      <Text>Northlight</Text>\n      <Text>Osprey Rail</Text>\n      <Text>Fjordbank</Text>\n    </Marquee>\n  )\n}",
+  "installCommand": "npx touchmade add marquee",
+  "manualImport": "import { Marquee } from 'touchmade/marquee'",
+  "codeSample": "import { Text } from 'react-native'\nimport { Marquee } from 'touchmade/marquee'\n\nexport function PartnerRow() {\n  return (\n    <Marquee gap={40} label=\"Partners\">\n      <Text>Northlight</Text>\n      <Text>Osprey Rail</Text>\n      <Text>Fjordbank</Text>\n    </Marquee>\n  )\n}",
   "api": [
     {
       "name": "children",

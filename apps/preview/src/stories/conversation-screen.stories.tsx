@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ConversationScreen } from 'base-native/conversation-screen'
-import { DirectionProvider } from 'base-native/direction'
 import { type ComponentProps, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import { ConversationScreen } from 'touchmade/conversation-screen'
+import { DirectionProvider } from 'touchmade/direction'
 
 import {
   ConversationExample,

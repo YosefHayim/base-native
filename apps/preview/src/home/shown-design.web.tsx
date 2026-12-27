@@ -1,6 +1,6 @@
-import type { AppDesign, Design } from 'base-native/design'
-import { DesignProvider } from 'base-native/design-provider'
 import { createElement, type ReactNode } from 'react'
+import type { AppDesign, Design } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
 
 interface ShownDesignProps {
   design: AppDesign
@@ -40,7 +40,7 @@ function writeColors(design: Design): string {
   })
 
   const lines = colors.map(function writeColor([colorName, color]) {
-    return `--bn-${colorName}:${color}`
+    return `--tm-${colorName}:${color}`
   })
 
   return lines.join(';')

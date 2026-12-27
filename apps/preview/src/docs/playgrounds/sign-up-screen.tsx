@@ -1,4 +1,4 @@
-import { SignUpScreen } from 'base-native/sign-up-screen'
+import { SignUpScreen } from 'touchmade/sign-up-screen'
 
 import copy from '@/copy/sign-up-screen.json'
 
@@ -18,7 +18,7 @@ const opensScreen = {
 export const signUpScreenPlayground = createPlayground({
   control: SignUpScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/sign-up-screen': { SignUpScreen } },
+  importsByPath: { 'touchmade/sign-up-screen': { SignUpScreen } },
   isScreen: true,
   start: (
     <SignUpScreen

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { TabBar } from 'base-native/tab-bar'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { TabBar } from 'touchmade/tab-bar'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 const PLACES = ['Home', 'Search', 'Profile'] as const
 const TURN = 'Turn around'

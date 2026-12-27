@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
 import { Link, usePathname } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { pickComponentNeighbors } from './component-neighbors'

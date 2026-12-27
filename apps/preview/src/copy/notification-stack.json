@@ -94,9 +94,9 @@
       "time": "9:20"
     }
   ],
-  "installCommand": "npx base-native add notification-stack",
-  "manualImport": "import { NotificationStack } from 'base-native/notification-stack'",
-  "codeSample": "import {\n  NotificationStack,\n  type StackedNotification,\n} from 'base-native/notification-stack'\nimport { useState } from 'react'\n\nconst morningMessages: StackedNotification[] = [\n  { name: '1', title: 'Noa', description: 'Two tickets for Friday!' },\n  { name: '2', title: 'Mateus', description: 'The key is upstairs.' },\n]\n\nexport function Messages() {\n  const [messages, setMessages] = useState(morningMessages)\n\n  function remove(names: readonly string[]) {\n    const keptMessages = messages.filter(function isKept(message) {\n      return names.includes(message.name) == false\n    })\n\n    setMessages(keptMessages)\n  }\n\n  return (\n    <NotificationStack\n      label=\"Messages\"\n      notifications={messages}\n      onRemove={remove}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add notification-stack",
+  "manualImport": "import { NotificationStack } from 'touchmade/notification-stack'",
+  "codeSample": "import { useState } from 'react'\nimport {\n  NotificationStack,\n  type StackedNotification,\n} from 'touchmade/notification-stack'\n\nconst morningMessages: StackedNotification[] = [\n  { name: '1', title: 'Noa', description: 'Two tickets for Friday!' },\n  { name: '2', title: 'Mateus', description: 'The key is upstairs.' },\n]\n\nexport function Messages() {\n  const [messages, setMessages] = useState(morningMessages)\n\n  function remove(names: readonly string[]) {\n    const keptMessages = messages.filter(function isKept(message) {\n      return names.includes(message.name) == false\n    })\n\n    setMessages(keptMessages)\n  }\n\n  return (\n    <NotificationStack\n      label=\"Messages\"\n      notifications={messages}\n      onRemove={remove}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
 import { useEffect, useState } from 'react'
 import { Animated, Platform, Pressable, StyleSheet } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
+import { design } from 'touchmade/design'
 
 // Big enough for a finger. The margin gives back the room it takes, so the box
 // around it stays as small as its text.

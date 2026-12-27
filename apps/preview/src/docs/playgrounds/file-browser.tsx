@@ -1,4 +1,4 @@
-import { FileBrowser } from 'base-native/file-browser'
+import { FileBrowser } from 'touchmade/file-browser'
 
 import copy from '@/copy/file-browser.json'
 
@@ -13,7 +13,7 @@ export const fileBrowserPlayground = createPlayground({
   control: FileBrowser,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/file-browser': { FileBrowser },
+    'touchmade/file-browser': { FileBrowser },
   },
   start: (
     <FileBrowser

@@ -1,4 +1,4 @@
-import type { PhotoGridPhoto } from 'base-native/photo-grid'
+import type { PhotoGridPhoto } from 'touchmade/photo-grid'
 
 import copy from '@/copy/photo-grid.json'
 

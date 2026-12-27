@@ -1,4 +1,4 @@
-import { Button } from 'base-native/button'
+import { Button } from 'touchmade/button'
 import {
   Item,
   ItemActions,
@@ -6,8 +6,8 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from 'base-native/item'
-import { Label } from 'base-native/label'
+} from 'touchmade/item'
+import { Label } from 'touchmade/label'
 
 import copy from '@/copy/item.json'
 
@@ -19,9 +19,9 @@ export const itemPlayground = createPlayground({
   control: Item,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/label': { Label },
-    'base-native/item': {
+    'touchmade/button': { Button },
+    'touchmade/label': { Label },
+    'touchmade/item': {
       Item,
       ItemActions,
       ItemContent,

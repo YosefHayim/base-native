@@ -1,4 +1,4 @@
-import { SandPlate } from 'base-native/sand-plate'
+import { SandPlate } from 'touchmade/sand-plate'
 
 import copy from '@/copy/sand-plate.json'
 
@@ -11,7 +11,7 @@ export const sandPlatePlayground = createPlayground({
   control: SandPlate,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/sand-plate': { SandPlate },
+    'touchmade/sand-plate': { SandPlate },
   },
   start: (
     <SandPlate

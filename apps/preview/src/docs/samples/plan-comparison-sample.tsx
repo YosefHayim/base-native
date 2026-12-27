@@ -1,4 +1,4 @@
-import { PlanComparison } from 'base-native/plan-comparison'
+import { PlanComparison } from 'touchmade/plan-comparison'
 
 import copy from '@/copy/plan-comparison.json'
 

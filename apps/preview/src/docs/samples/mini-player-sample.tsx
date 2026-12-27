@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { MiniPlayer } from 'base-native/mini-player'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { MiniPlayer } from 'touchmade/mini-player'
 
 import copy from '@/copy/mini-player.json'
 import { Cover } from '@/pages/mini-player-covers'

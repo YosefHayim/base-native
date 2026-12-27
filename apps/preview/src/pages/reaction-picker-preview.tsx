@@ -1,5 +1,5 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { ReactionPicker } from 'base-native/reaction-picker'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { ReactionPicker } from 'touchmade/reaction-picker'
 
 import copy from '@/copy/reaction-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

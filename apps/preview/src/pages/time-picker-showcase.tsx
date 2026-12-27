@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { TimePicker } from 'base-native/time-picker'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { TimePicker } from 'touchmade/time-picker'
 
 import copy from '@/copy/time-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

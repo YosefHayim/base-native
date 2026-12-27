@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
+import { design } from 'touchmade/design'
 
 interface PotteryPictureProps {
   form: string

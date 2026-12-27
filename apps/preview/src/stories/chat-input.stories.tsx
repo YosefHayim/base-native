@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { type ChatFile, ChatInput } from 'base-native/chat-input'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { type ChatFile, ChatInput } from 'touchmade/chat-input'
 
 import copy from '@/copy/chat-input.json'
 import { ChatInputShowcase } from '@/pages/chat-input-showcase'

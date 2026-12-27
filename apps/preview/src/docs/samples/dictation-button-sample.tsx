@@ -1,5 +1,5 @@
-import { DictationButton } from 'base-native/dictation-button'
 import { StyleSheet } from 'react-native'
+import { DictationButton } from 'touchmade/dictation-button'
 
 export function DictationButtonSample() {
   return (

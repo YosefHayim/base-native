@@ -1,4 +1,4 @@
-import { SplitButton } from 'base-native/split-button'
+import { SplitButton } from 'touchmade/split-button'
 
 import copy from '@/copy/split-button.json'
 
@@ -11,7 +11,7 @@ import {
 export const splitButtonPlayground = createPlayground({
   control: SplitButton,
   apiRows: copy.api,
-  importsByPath: { 'base-native/split-button': { SplitButton } },
+  importsByPath: { 'touchmade/split-button': { SplitButton } },
   start: (
     <SplitButton
       actions={[

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { expect } from 'storybook/test'
 import {
   ColorPicker,
   ColorPickerAlphaSlider,
@@ -6,8 +7,7 @@ import {
   ColorPickerReadout,
   ColorPickerSwatches,
   type ColorSwatch,
-} from 'base-native/color-picker'
-import { expect } from 'storybook/test'
+} from 'touchmade/color-picker'
 
 import copy from '@/copy/color-picker.json'
 import { ColorPickerPreview } from '@/pages/color-picker-preview'

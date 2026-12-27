@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import {
   Command,
   CommandEmpty,
@@ -7,10 +9,8 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from 'base-native/command'
-import { design } from 'base-native/design'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/command'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/command.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,22 +1,22 @@
-import { Button } from 'base-native/button'
-import { Calendar } from 'base-native/calendar'
-import { createDesign, type Design, joinDesigns } from 'base-native/design'
+import type { ReactNode } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import type { TextStyle } from 'react-native'
+import { Button } from 'touchmade/button'
+import { Calendar } from 'touchmade/calendar'
+import { createDesign, type Design, joinDesigns } from 'touchmade/design'
 import {
   DesignProvider,
   prepareDesign,
   prepareLooks,
   useDesign,
   useLooks,
-} from 'base-native/design-provider'
-import { createLanguage } from 'base-native/language'
-import { Leaderboard } from 'base-native/leaderboard'
-import { Metric } from 'base-native/metric'
-import { PriceTug } from 'base-native/price-tug'
-import { SavingsJar } from 'base-native/savings-jar'
-import { Text, TextInput } from 'base-native/text'
-import type { ReactNode } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
-import type { TextStyle } from 'react-native'
+} from 'touchmade/design-provider'
+import { createLanguage } from 'touchmade/language'
+import { Leaderboard } from 'touchmade/leaderboard'
+import { Metric } from 'touchmade/metric'
+import { PriceTug } from 'touchmade/price-tug'
+import { SavingsJar } from 'touchmade/savings-jar'
+import { Text, TextInput } from 'touchmade/text'
 import { describe, expect, test, vi } from 'vitest'
 
 const popDesign = createDesign({ motion: { entrance: 'pop' } })
@@ -194,7 +194,7 @@ function keepsTheNamedColors() {
     </DesignProvider>,
   )
 
-  expect(inside).toContain('var(--bn-foreground)')
+  expect(inside).toContain('var(--tm-foreground)')
 }
 
 function PageColor() {

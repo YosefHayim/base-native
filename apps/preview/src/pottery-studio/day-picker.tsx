@@ -1,9 +1,9 @@
-import { Calendar } from 'base-native/calendar'
-import { Card } from 'base-native/card'
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
 import { useState } from 'react'
 import { StyleSheet } from 'react-native'
+import { Calendar } from 'touchmade/calendar'
+import { Card } from 'touchmade/card'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
 const studioDay = new Date(2027, 3, 6)
 

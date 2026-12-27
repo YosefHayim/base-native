@@ -24,9 +24,9 @@
   "faceNote": "The face shows the holder, the last digits, and the expiry.",
   "faceName": "Face",
   "faceApi": "company\nholder\nlastDigits\nexpiry",
-  "installCommand": "npx base-native add credit-card",
-  "manualImport": "import { CreditCard } from 'base-native/credit-card'",
-  "codeSample": "import { CreditCard } from 'base-native/credit-card'\n\nexport function CreditCardSample() {\n  return (\n    <CreditCard\n      company=\"Northwind\"\n      holder=\"Ada Lovelace\"\n      lastDigits=\"•••• 4242\"\n      expiry=\"08 / 29\"\n    />\n  )\n}",
+  "installCommand": "npx touchmade add credit-card",
+  "manualImport": "import { CreditCard } from 'touchmade/credit-card'",
+  "codeSample": "import { CreditCard } from 'touchmade/credit-card'\n\nexport function CreditCardSample() {\n  return (\n    <CreditCard\n      company=\"Northwind\"\n      holder=\"Ada Lovelace\"\n      lastDigits=\"•••• 4242\"\n      expiry=\"08 / 29\"\n    />\n  )\n}",
   "api": [
     {
       "name": "company",

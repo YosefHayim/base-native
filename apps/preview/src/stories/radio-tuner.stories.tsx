@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { RadioTuner } from 'base-native/radio-tuner'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, fireEvent, fn, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { RadioTuner } from 'touchmade/radio-tuner'
 
 import copy from '@/copy/radio-tuner.json'
 import { RadioTunerShowcase } from '@/pages/radio-tuner-showcase'

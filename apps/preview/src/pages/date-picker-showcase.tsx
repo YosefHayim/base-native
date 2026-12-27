@@ -1,6 +1,6 @@
-import { DatePicker } from 'base-native/date-picker'
-import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
+import { DatePicker } from 'touchmade/date-picker'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/date-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

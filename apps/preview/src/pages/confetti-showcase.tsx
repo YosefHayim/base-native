@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { Confetti, type ConfettiHandle } from 'base-native/confetti'
-import { design } from 'base-native/design'
-import { Progress } from 'base-native/progress'
 import { useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { Confetti, type ConfettiHandle } from 'touchmade/confetti'
+import { design } from 'touchmade/design'
+import { Progress } from 'touchmade/progress'
 
 import copy from '@/copy/confetti.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

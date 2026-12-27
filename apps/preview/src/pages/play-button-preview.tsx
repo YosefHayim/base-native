@@ -1,11 +1,11 @@
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   PlayButton,
   type PlayButtonSize,
   type PlayMarkKind,
-} from 'base-native/play-button'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/play-button'
 
 import copy from '@/copy/play-button.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

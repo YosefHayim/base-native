@@ -1,4 +1,4 @@
-import { type PillDose, PillPack } from 'base-native/pill-pack'
+import { type PillDose, PillPack } from 'touchmade/pill-pack'
 
 import copy from '@/copy/pill-pack.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

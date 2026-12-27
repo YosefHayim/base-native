@@ -1,4 +1,4 @@
-import { DeleteAccountScreen } from 'base-native/delete-account-screen'
+import { DeleteAccountScreen } from 'touchmade/delete-account-screen'
 
 import copy from '@/copy/delete-account-screen.json'
 

@@ -23,9 +23,9 @@
   "layoutNote": "invalid shows the error. orientation is vertical.",
   "invalidName": "Invalid",
   "invalidApi": "invalid\norientation=\"vertical\"",
-  "installCommand": "npx base-native add field",
-  "manualImport": "import { Field } from 'base-native/field'",
-  "codeSample": "import { Field, FieldDescription, FieldLabel } from 'base-native/field'\n\nexport function FieldSample() {\n  return (\n    <Field>\n      <FieldLabel>Email</FieldLabel>\n      <FieldDescription>Used to send the receipt.</FieldDescription>\n    </Field>\n  )\n}",
+  "installCommand": "npx touchmade add field",
+  "manualImport": "import { Field } from 'touchmade/field'",
+  "codeSample": "import { Field, FieldDescription, FieldLabel } from 'touchmade/field'\n\nexport function FieldSample() {\n  return (\n    <Field>\n      <FieldLabel>Email</FieldLabel>\n      <FieldDescription>Used to send the receipt.</FieldDescription>\n    </Field>\n  )\n}",
   "api": [
     {
       "name": "FieldSet children",

@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Skeleton } from 'base-native/skeleton'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Skeleton } from 'touchmade/skeleton'
 
 import copy from '@/copy/skeleton.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

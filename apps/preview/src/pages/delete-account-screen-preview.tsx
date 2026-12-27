@@ -1,5 +1,5 @@
-import { DeleteAccountScreen } from 'base-native/delete-account-screen'
 import type { ComponentProps } from 'react'
+import { DeleteAccountScreen } from 'touchmade/delete-account-screen'
 
 import copy from '@/copy/delete-account-screen.json'
 import { exampleApp } from '@/docs/example-app'

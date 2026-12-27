@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { UndoButton } from 'base-native/undo-button'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import { design } from 'touchmade/design'
+import { UndoButton } from 'touchmade/undo-button'
 
 import copy from '@/copy/undo-button.json'
 

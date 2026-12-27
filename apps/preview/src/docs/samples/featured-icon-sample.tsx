@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { FeaturedIcon } from 'base-native/featured-icon'
-import { PlusMark } from 'base-native/marks'
+import { design } from 'touchmade/design'
+import { FeaturedIcon } from 'touchmade/featured-icon'
+import { PlusMark } from 'touchmade/marks'
 
 export function FeaturedIconSample() {
   return (

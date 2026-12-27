@@ -1,5 +1,5 @@
-import { Icon, type IconName } from 'base-native/icon'
 import { StyleSheet, View } from 'react-native'
+import { Icon, type IconName } from 'touchmade/icon'
 
 const sampleNames: readonly IconName[] = [
   'home',

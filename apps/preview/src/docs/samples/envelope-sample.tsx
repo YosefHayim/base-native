@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { Envelope } from 'base-native/envelope'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { Envelope } from 'touchmade/envelope'
 
 import copy from '@/copy/envelope.json'
 

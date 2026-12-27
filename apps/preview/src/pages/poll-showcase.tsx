@@ -1,7 +1,7 @@
-import { Avatar } from 'base-native/avatar'
-import { design } from 'base-native/design'
-import { Poll } from 'base-native/poll'
 import { StyleSheet, Text, View } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import { design } from 'touchmade/design'
+import { Poll } from 'touchmade/poll'
 
 import copy from '@/copy/poll.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

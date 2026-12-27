@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { SectionFooter } from 'base-native/section-footer'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { SectionFooter } from 'touchmade/section-footer'
 
 import copy from '@/copy/section-footer.json'
 

@@ -1,5 +1,5 @@
-import { Item, ItemContent, ItemTitle } from 'base-native/item'
-import { SortDeck } from 'base-native/sort-deck'
+import { Item, ItemContent, ItemTitle } from 'touchmade/item'
+import { SortDeck } from 'touchmade/sort-deck'
 
 import copy from '@/copy/sort-deck.json'
 
@@ -11,8 +11,8 @@ export const sortDeckPlayground = createPlayground({
   control: SortDeck,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/sort-deck': { SortDeck },
-    'base-native/item': { Item, ItemContent, ItemTitle },
+    'touchmade/sort-deck': { SortDeck },
+    'touchmade/item': { Item, ItemContent, ItemTitle },
   },
   start: (
     <SortDeck

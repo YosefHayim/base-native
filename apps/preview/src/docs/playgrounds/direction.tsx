@@ -1,5 +1,5 @@
-import { DirectionProvider } from 'base-native/direction'
-import { Item, ItemContent, ItemDescription, ItemTitle } from 'base-native/item'
+import { DirectionProvider } from 'touchmade/direction'
+import { Item, ItemContent, ItemDescription, ItemTitle } from 'touchmade/item'
 
 import copy from '@/copy/direction.json'
 
@@ -11,8 +11,8 @@ export const directionPlayground = createPlayground({
   control: DirectionProvider,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/direction': { DirectionProvider },
-    'base-native/item': { Item, ItemContent, ItemDescription, ItemTitle },
+    'touchmade/direction': { DirectionProvider },
+    'touchmade/item': { Item, ItemContent, ItemDescription, ItemTitle },
   },
   start: (
     <DirectionProvider style={messageWidth}>

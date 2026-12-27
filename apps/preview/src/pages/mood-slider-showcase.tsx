@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { MoodSlider } from 'base-native/mood-slider'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { MoodSlider } from 'touchmade/mood-slider'
 
 import copy from '@/copy/mood-slider.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

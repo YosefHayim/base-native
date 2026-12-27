@@ -18,9 +18,9 @@
   "shownApi": "open={true}",
   "hiddenName": "Hidden",
   "hiddenApi": "open={false}",
-  "installCommand": "npx base-native add hint",
-  "manualImport": "import { Hint } from 'base-native/hint'",
-  "codeSample": "import { Button } from 'base-native/button'\nimport { Hint } from 'base-native/hint'\n\nexport function HintSample() {\n  return (\n    <Hint message=\"Save this before you leave.\">\n      <Button label=\"Save\" />\n    </Hint>\n  )\n}",
+  "installCommand": "npx touchmade add hint",
+  "manualImport": "import { Hint } from 'touchmade/hint'",
+  "codeSample": "import { Button } from 'touchmade/button'\nimport { Hint } from 'touchmade/hint'\n\nexport function HintSample() {\n  return (\n    <Hint message=\"Save this before you leave.\">\n      <Button label=\"Save\" />\n    </Hint>\n  )\n}",
   "api": [
     {
       "name": "message",

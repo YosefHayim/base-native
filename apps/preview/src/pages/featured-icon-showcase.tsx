@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { FeaturedIcon } from 'base-native/featured-icon'
-import { Icon } from 'base-native/icon'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { FeaturedIcon } from 'touchmade/featured-icon'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/featured-icon.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

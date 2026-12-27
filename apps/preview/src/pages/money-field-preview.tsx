@@ -1,4 +1,4 @@
-import { MoneyField } from 'base-native/money-field'
+import { MoneyField } from 'touchmade/money-field'
 
 import copy from '@/copy/money-field.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -15,9 +15,9 @@
   "frameNote": "The lines scroll when they are taller than the frame.",
   "frameName": "Vertical",
   "frameApi": "ScrollArea",
-  "installCommand": "npx base-native add scroll-area",
-  "manualImport": "import { ScrollArea } from 'base-native/scroll-area'",
-  "codeSample": "import { ScrollArea } from 'base-native/scroll-area'\nimport { StyleSheet, Text } from 'react-native'\n\nexport function ScrollAreaSample() {\n  return (\n    <ScrollArea style={looks.frame}>\n      <Text>The first note stays at the top.</Text>\n    </ScrollArea>\n  )\n}\n\nconst looks = StyleSheet.create({\n  frame: { height: 160 },\n})",
+  "installCommand": "npx touchmade add scroll-area",
+  "manualImport": "import { ScrollArea } from 'touchmade/scroll-area'",
+  "codeSample": "import { StyleSheet, Text } from 'react-native'\nimport { ScrollArea } from 'touchmade/scroll-area'\n\nexport function ScrollAreaSample() {\n  return (\n    <ScrollArea style={looks.frame}>\n      <Text>The first note stays at the top.</Text>\n    </ScrollArea>\n  )\n}\n\nconst looks = StyleSheet.create({\n  frame: { height: 160 },\n})",
   "api": [
     {
       "name": "ScrollArea children",

@@ -1,3 +1,4 @@
+import { StyleSheet, Text, View } from 'react-native'
 import {
   Carousel,
   CarouselContent,
@@ -5,9 +6,8 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from 'base-native/carousel'
-import { design } from 'base-native/design'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/carousel'
+import { design } from 'touchmade/design'
 import copy from '@/copy/carousel.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

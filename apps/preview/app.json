@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "base-native",
-    "slug": "base-native",
-    "scheme": "base-native",
+    "name": "Touchmade",
+    "slug": "touchmade",
+    "scheme": "touchmade",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "web": {
@@ -10,14 +10,19 @@
       "output": "static"
     },
     "experiments": {
-      "baseUrl": "/base-native"
+      "baseUrl": "/touchmade"
     },
     "plugins": ["expo-router"],
     "ios": {
-      "bundleIdentifier": "com.yosefisabag.base-native"
+      "bundleIdentifier": "com.yosefisabag.touchmade",
+      "icon": {
+        "light": "./assets/app-icon-light.png",
+        "dark": "./assets/app-icon-dark.png"
+      }
     },
     "android": {
-      "package": "com.yosefisabag.basenative"
-    }
+      "package": "com.yosefisabag.touchmade"
+    },
+    "icon": "./assets/app-icon-light.png"
   }
 }

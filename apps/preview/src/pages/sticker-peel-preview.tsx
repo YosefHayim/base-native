@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { StickerPeel } from 'base-native/sticker-peel'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { StickerPeel } from 'touchmade/sticker-peel'
 
 import copy from '@/copy/sticker-peel.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

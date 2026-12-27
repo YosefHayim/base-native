@@ -1,4 +1,4 @@
-import { BillSplitter } from 'base-native/bill-splitter'
+import { BillSplitter } from 'touchmade/bill-splitter'
 
 import copy from '@/copy/bill-splitter.json'
 
@@ -13,7 +13,7 @@ export const billSplitterPlayground = createPlayground({
   control: BillSplitter,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/bill-splitter': { BillSplitter },
+    'touchmade/bill-splitter': { BillSplitter },
   },
   start: (
     <BillSplitter

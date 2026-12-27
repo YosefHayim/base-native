@@ -100,9 +100,9 @@
   "allApi": "defaultAllPaused",
   "emptyName": "Nothing yet",
   "emptyApi": "defaultValue={[]}",
-  "installCommand": "npx base-native add memory-shelf",
-  "manualImport": "import { MemoryShelf } from 'base-native/memory-shelf'",
-  "codeSample": "import { MemoryShelf } from 'base-native/memory-shelf'\n\nconst memories = [\n  {\n    id: 'diet',\n    text: 'Vegetarian',\n    topic: 'Food',\n    source: 'You said it on 3 March',\n  },\n]\n\nexport function AssistantMemory() {\n  return <MemoryShelf defaultValue={memories} title=\"What I know about you\" />\n}",
+  "installCommand": "npx touchmade add memory-shelf",
+  "manualImport": "import { MemoryShelf } from 'touchmade/memory-shelf'",
+  "codeSample": "import { MemoryShelf } from 'touchmade/memory-shelf'\n\nconst memories = [\n  {\n    id: 'diet',\n    text: 'Vegetarian',\n    topic: 'Food',\n    source: 'You said it on 3 March',\n  },\n]\n\nexport function AssistantMemory() {\n  return <MemoryShelf defaultValue={memories} title=\"What I know about you\" />\n}",
   "api": [
     {
       "name": "value",

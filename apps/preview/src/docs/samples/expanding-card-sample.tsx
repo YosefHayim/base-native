@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { ExpandingCard } from 'base-native/expanding-card'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { ExpandingCard } from 'touchmade/expanding-card'
 
 import copy from '@/copy/expanding-card.json'
 import { MadeiraPicture } from '@/pages/expanding-card-pictures'

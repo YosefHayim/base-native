@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
-import { HighlightText } from 'base-native/highlight-text'
-import { TextField } from 'base-native/text-field'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { HighlightText } from 'touchmade/highlight-text'
+import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/highlight-text.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

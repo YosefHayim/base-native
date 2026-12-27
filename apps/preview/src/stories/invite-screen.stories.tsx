@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { InviteScreen } from 'base-native/invite-screen'
 import { expect, fn } from 'storybook/test'
+import { InviteScreen } from 'touchmade/invite-screen'
 
 import copy from '@/copy/invite-screen.json'
 

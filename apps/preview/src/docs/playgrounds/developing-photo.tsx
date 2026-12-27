@@ -1,4 +1,4 @@
-import { DevelopingPhoto } from 'base-native/developing-photo'
+import { DevelopingPhoto } from 'touchmade/developing-photo'
 
 import copy from '@/copy/developing-photo.json'
 
@@ -12,7 +12,7 @@ export const developingPhotoPlayground = createPlayground({
   control: DevelopingPhoto,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/developing-photo': { DevelopingPhoto },
+    'touchmade/developing-photo': { DevelopingPhoto },
   },
   start: (
     <DevelopingPhoto

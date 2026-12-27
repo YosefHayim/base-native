@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
 import { useState } from 'react'
 import { StyleSheet, Text, TextInput, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
 
 import { FormAndThanks } from '@/pages/cross-fade-preview'
 

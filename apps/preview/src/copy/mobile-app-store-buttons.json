@@ -26,9 +26,9 @@
   "galaxyStoreName": "Galaxy Store",
   "appGalleryEyebrow": "Explore it on",
   "appGalleryName": "AppGallery",
-  "installCommand": "npx base-native add mobile-app-store-buttons",
-  "manualImport": "import { MobileAppStoreButton } from 'base-native/mobile-app-store-buttons'",
-  "codeSample": "import { MobileAppStoreButton } from 'base-native/mobile-app-store-buttons'\nimport { Linking } from 'react-native'\n\nconst APP_STORE_PAGE = 'https://apps.apple.com/app/id000000000'\n\nexport function StoreButtonSample() {\n  function openAppStore() {\n    Linking.openURL(APP_STORE_PAGE)\n  }\n\n  return (\n    <MobileAppStoreButton\n      store=\"apple-app-store\"\n      eyebrow=\"Download on the\"\n      storeName=\"App Store\"\n      onPress={openAppStore}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add mobile-app-store-buttons",
+  "manualImport": "import { MobileAppStoreButton } from 'touchmade/mobile-app-store-buttons'",
+  "codeSample": "import { Linking } from 'react-native'\nimport { MobileAppStoreButton } from 'touchmade/mobile-app-store-buttons'\n\nconst APP_STORE_PAGE = 'https://apps.apple.com/app/id000000000'\n\nexport function StoreButtonSample() {\n  function openAppStore() {\n    Linking.openURL(APP_STORE_PAGE)\n  }\n\n  return (\n    <MobileAppStoreButton\n      store=\"apple-app-store\"\n      eyebrow=\"Download on the\"\n      storeName=\"App Store\"\n      onPress={openAppStore}\n    />\n  )\n}",
   "api": [
     {
       "name": "store",

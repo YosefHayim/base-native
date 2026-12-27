@@ -1,4 +1,4 @@
-import { Tag } from 'base-native/tag'
+import { Tag } from 'touchmade/tag'
 
 import copy from '@/copy/tag.json'
 
@@ -9,6 +9,6 @@ function handleClose() {}
 export const tagPlayground = createPlayground({
   control: Tag,
   apiRows: copy.api,
-  importsByPath: { 'base-native/tag': { Tag } },
+  importsByPath: { 'touchmade/tag': { Tag } },
   start: <Tag label={copy.design} onClose={handleClose} />,
 })

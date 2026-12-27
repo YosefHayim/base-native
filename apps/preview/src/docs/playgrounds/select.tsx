@@ -4,7 +4,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from 'base-native/select'
+} from 'touchmade/select'
 
 import copy from '@/copy/select.json'
 
@@ -21,7 +21,7 @@ export const selectPlayground = createPlayground({
   control: Select,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/select': {
+    'touchmade/select': {
       Select,
       SelectContent,
       SelectItem,

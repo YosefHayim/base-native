@@ -1,11 +1,8 @@
-import {
-  type DashboardPart,
-  DashboardScreen,
-} from 'base-native/dashboard-screen'
-import { ScreenPicture } from 'base-native/screen-picture'
-import { ScreenRow } from 'base-native/screen-row'
 import type { ComponentProps } from 'react'
 import { Pressable, StyleSheet } from 'react-native'
+import { type DashboardPart, DashboardScreen } from 'touchmade/dashboard-screen'
+import { ScreenPicture } from 'touchmade/screen-picture'
+import { ScreenRow } from 'touchmade/screen-row'
 
 import copy from '@/copy/dashboard-screen.json'
 import { exampleApp } from '@/docs/example-app'

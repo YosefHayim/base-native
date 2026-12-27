@@ -29,9 +29,9 @@
     "missed": "Not recognized",
     "missedLine": "The password moves up, it surely works"
   },
-  "installCommand": "npx base-native add unlock-screen",
-  "manualImport": "import { UnlockScreen } from 'base-native/unlock-screen'",
-  "codeSample": "import { UnlockScreen } from 'base-native/unlock-screen'\nimport * as LocalAuthentication from 'expo-local-authentication'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function UnlockPage({ name }: { name: string }) {\n  const insets = useSafeAreaInsets()\n\n  async function askForFace() {\n    const { success } = await LocalAuthentication.authenticateAsync()\n\n    if (success == false) {\n      return { message: \"That didn't look like you\" }\n    }\n\n    router.replace('/home')\n  }\n\n  return (\n    <UnlockScreen\n      insets={insets}\n      kind=\"face\"\n      person={{ name }}\n      onUnlock={askForFace}\n      onUsePassword={openSignIn}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add unlock-screen",
+  "manualImport": "import { UnlockScreen } from 'touchmade/unlock-screen'",
+  "codeSample": "import * as LocalAuthentication from 'expo-local-authentication'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { UnlockScreen } from 'touchmade/unlock-screen'\n\nexport function UnlockPage({ name }: { name: string }) {\n  const insets = useSafeAreaInsets()\n\n  async function askForFace() {\n    const { success } = await LocalAuthentication.authenticateAsync()\n\n    if (success == false) {\n      return { message: \"That didn't look like you\" }\n    }\n\n    router.replace('/home')\n  }\n\n  return (\n    <UnlockScreen\n      insets={insets}\n      kind=\"face\"\n      person={{ name }}\n      onUnlock={askForFace}\n      onUsePassword={openSignIn}\n    />\n  )\n}",
   "api": [
     {
       "name": "person",

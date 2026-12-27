@@ -1,5 +1,5 @@
-import { LessonPath } from 'base-native/lesson-path'
 import { StyleSheet } from 'react-native'
+import { LessonPath } from 'touchmade/lesson-path'
 
 import copy from '@/copy/lesson-path.json'
 import { sampleSteps } from '@/pages/lesson-path-steps'

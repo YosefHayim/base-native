@@ -1,21 +1,21 @@
-import { Button } from 'base-native/button'
-import { Card, CardDescription, CardHeader, CardTitle } from 'base-native/card'
-import { CheckMark } from 'base-native/check-mark'
-import { Checkbox } from 'base-native/checkbox'
-import { useDesign } from 'base-native/design-provider'
-import { Dialog } from 'base-native/dialog'
-import { RadioGroup, RadioGroupItem } from 'base-native/radio-group'
+import { useState } from 'react'
+import { View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { Card, CardDescription, CardHeader, CardTitle } from 'touchmade/card'
+import { CheckMark } from 'touchmade/check-mark'
+import { Checkbox } from 'touchmade/checkbox'
+import { useDesign } from 'touchmade/design-provider'
+import { Dialog } from 'touchmade/dialog'
+import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from 'base-native/select'
-import { Stepper } from 'base-native/stepper'
-import { TextField } from 'base-native/text-field'
-import { useState } from 'react'
-import { View } from 'react-native'
+} from 'touchmade/select'
+import { Stepper } from 'touchmade/stepper'
+import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/pottery-studio.json'
 

@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { PhotoGrid, type PhotoGridPhoto } from 'base-native/photo-grid'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { PhotoGrid, type PhotoGridPhoto } from 'touchmade/photo-grid'
 
 import copy from '@/copy/photo-grid.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

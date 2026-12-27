@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { IncomingCallScreen } from 'base-native/incoming-call-screen'
 import { type ComponentProps, useState } from 'react'
 import { Pressable, Text } from 'react-native'
 import { expect, fn } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { IncomingCallScreen } from 'touchmade/incoming-call-screen'
 
 import copy from '@/copy/incoming-call-screen.json'
 import { YouAtHome } from '@/docs/call-pictures-example'

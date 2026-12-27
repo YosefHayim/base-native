@@ -1,3 +1,4 @@
+import { StyleSheet, Text } from 'react-native'
 import {
   Card,
   CardAction,
@@ -6,9 +7,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from 'base-native/card'
-import { design } from 'base-native/design'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/card'
+import { design } from 'touchmade/design'
 import copy from '@/copy/card.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

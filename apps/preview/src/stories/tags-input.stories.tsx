@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { TagsInput } from 'base-native/tags-input'
 import { expect } from 'storybook/test'
+import { TagsInput } from 'touchmade/tags-input'
 
 import { TagsInputPreview } from '@/pages/tags-input-preview'
 

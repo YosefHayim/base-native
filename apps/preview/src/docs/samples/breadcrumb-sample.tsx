@@ -5,7 +5,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from 'base-native/breadcrumb'
+} from 'touchmade/breadcrumb'
 
 import copy from '@/copy/breadcrumb.json'
 

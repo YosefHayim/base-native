@@ -1,5 +1,5 @@
-import { UnlockScreen } from 'base-native/unlock-screen'
 import type { ComponentProps } from 'react'
+import { UnlockScreen } from 'touchmade/unlock-screen'
 
 import copy from '@/copy/unlock-screen.json'
 import { exampleApp } from '@/docs/example-app'

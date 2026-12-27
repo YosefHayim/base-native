@@ -21,9 +21,9 @@
     "failed": "No connection",
     "failedLine": "onAccept threw an error"
   },
-  "installCommand": "npx base-native add legal-screen",
-  "manualImport": "import { LegalScreen } from 'base-native/legal-screen'",
-  "codeSample": "import { LegalScreen } from 'base-native/legal-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function TermsPage() {\n  const insets = useSafeAreaInsets()\n\n  async function acceptTerms() {\n    await account.acceptTerms('2026-12-03')\n    router.replace('/home')\n  }\n\n  return (\n    <LegalScreen\n      insets={insets}\n      sections={[\n        {\n          id: 'account',\n          title: 'Your account',\n          short: 'One account per person, and you need to be 16 or older.',\n          paragraphs: [termsText.account],\n        },\n        {\n          id: 'payment',\n          title: 'Paying',\n          short: 'Your membership renews every month until you stop it.',\n          paragraphs: [termsText.payment, termsText.stopping],\n          changed: true,\n        },\n      ]}\n      title=\"Terms of use\"\n      updatedOn=\"3 December 2026\"\n      onAccept={acceptTerms}\n      onBack={router.back}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add legal-screen",
+  "manualImport": "import { LegalScreen } from 'touchmade/legal-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { LegalScreen } from 'touchmade/legal-screen'\n\nexport function TermsPage() {\n  const insets = useSafeAreaInsets()\n\n  async function acceptTerms() {\n    await account.acceptTerms('2026-12-03')\n    router.replace('/home')\n  }\n\n  return (\n    <LegalScreen\n      insets={insets}\n      sections={[\n        {\n          id: 'account',\n          title: 'Your account',\n          short: 'One account per person, and you need to be 16 or older.',\n          paragraphs: [termsText.account],\n        },\n        {\n          id: 'payment',\n          title: 'Paying',\n          short: 'Your membership renews every month until you stop it.',\n          paragraphs: [termsText.payment, termsText.stopping],\n          changed: true,\n        },\n      ]}\n      title=\"Terms of use\"\n      updatedOn=\"3 December 2026\"\n      onAccept={acceptTerms}\n      onBack={router.back}\n    />\n  )\n}",
   "api": [
     {
       "name": "title",

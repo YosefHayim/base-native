@@ -1,7 +1,7 @@
-import type { Design } from 'base-native/design'
-import { prepareLooks, useDesign, useLooks } from 'base-native/design-provider'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
 
 import en from '@/en.json'
 

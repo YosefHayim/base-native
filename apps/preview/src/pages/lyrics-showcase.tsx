@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { Icon, type IconName } from 'base-native/icon'
-import { Lyrics } from 'base-native/lyrics'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon, type IconName } from 'touchmade/icon'
+import { Lyrics } from 'touchmade/lyrics'
 
 import copy from '@/copy/lyrics.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

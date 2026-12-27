@@ -1,9 +1,9 @@
-import { ScreenPicture } from 'base-native/screen-picture'
+import { ScreenPicture } from 'touchmade/screen-picture'
 import type {
   SearchAnswer,
   SearchRequest,
   SearchResult,
-} from 'base-native/search-screen'
+} from 'touchmade/search-screen'
 
 import copy from '@/copy/search-screen.json'
 

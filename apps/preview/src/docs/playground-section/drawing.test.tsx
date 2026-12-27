@@ -25,7 +25,7 @@ const apiRows = [
   { name: 'BoxLid size', kind: 'sm | md', notes: 'Default md.' },
 ]
 
-const importsByPath = { 'base-native/box': { Box, BoxLid } }
+const importsByPath = { 'touchmade/box': { Box, BoxLid } }
 
 function namesThePartOfASetting() {
   const settings = listPanelSettings(

@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Peek } from 'base-native/peek'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Peek } from 'touchmade/peek'
 
 import copy from '@/copy/peek.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

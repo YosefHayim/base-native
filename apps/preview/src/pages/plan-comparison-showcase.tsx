@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { PlanComparison } from 'base-native/plan-comparison'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { PlanComparison } from 'touchmade/plan-comparison'
 
 import copy from '@/copy/plan-comparison.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

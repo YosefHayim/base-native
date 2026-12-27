@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { StreakMap } from 'base-native/streak-map'
 import { StyleSheet, View } from 'react-native'
 import { expect, fireEvent } from 'storybook/test'
+import { StreakMap } from 'touchmade/streak-map'
 
 import { StreakMapShowcase } from '@/pages/streak-map-showcase'
 

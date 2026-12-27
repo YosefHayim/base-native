@@ -8,9 +8,9 @@ import {
   type MotionSpeed,
   type SelectionMotion,
   type Shadows,
-} from 'base-native/design'
-import type { EntrancePreset } from 'base-native/entrance'
-import type { NumberEffect } from 'base-native/moving-number'
+} from 'touchmade/design'
+import type { EntrancePreset } from 'touchmade/entrance'
+import type { NumberEffect } from 'touchmade/moving-number'
 
 import type { EditorLanguage } from './languages'
 

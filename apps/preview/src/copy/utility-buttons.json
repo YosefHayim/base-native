@@ -45,9 +45,9 @@
   "disabledTertiaryApi": "variant=\"ghost\"\ndisabled",
   "lightCloseApi": "variant=\"light\"",
   "darkCloseApi": "variant=\"dark\"",
-  "installCommand": "npx base-native add utility-buttons",
-  "manualImport": "import { UtilityButton } from 'base-native/utility-buttons'",
-  "codeSample": "import { UtilityButton, UtilityCloseButton } from 'base-native/utility-buttons'\n\nexport function UtilityButtonsSample() {\n  return (\n    <>\n      <UtilityButton action=\"copy\" label=\"Copy\" />\n      <UtilityCloseButton variant=\"dark\" label=\"Close\" />\n    </>\n  )\n}",
+  "installCommand": "npx touchmade add utility-buttons",
+  "manualImport": "import { UtilityButton } from 'touchmade/utility-buttons'",
+  "codeSample": "import { UtilityButton, UtilityCloseButton } from 'touchmade/utility-buttons'\n\nexport function UtilityButtonsSample() {\n  return (\n    <>\n      <UtilityButton action=\"copy\" label=\"Copy\" />\n      <UtilityCloseButton variant=\"dark\" label=\"Close\" />\n    </>\n  )\n}",
   "api": [
     {
       "name": "action",

@@ -1,4 +1,4 @@
-import { CheckEmailScreen } from 'base-native/check-email-screen'
+import { CheckEmailScreen } from 'touchmade/check-email-screen'
 
 import copy from '@/copy/check-email-screen.json'
 import en from '@/en.json'
@@ -16,7 +16,7 @@ const opensScreen = {
 export const checkEmailScreenPlayground = createPlayground({
   control: CheckEmailScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/check-email-screen': { CheckEmailScreen } },
+  importsByPath: { 'touchmade/check-email-screen': { CheckEmailScreen } },
   isScreen: true,
   start: (
     <CheckEmailScreen

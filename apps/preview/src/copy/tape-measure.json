@@ -18,9 +18,9 @@
   "offName": "Disabled",
   "offApi": "disabled",
   "offLabel": "Shelf width",
-  "installCommand": "npx base-native add tape-measure",
-  "manualImport": "import { TapeMeasure } from 'base-native/tape-measure'",
-  "codeSample": "import { TapeMeasure } from 'base-native/tape-measure'\nimport { useState } from 'react'\n\nexport function HeightField() {\n  const [height, setHeight] = useState(172)\n\n  return (\n    <TapeMeasure\n      label=\"Your height\"\n      max={230}\n      min={100}\n      onValueChange={setHeight}\n      unitLabel=\"cm\"\n      value={height}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add tape-measure",
+  "manualImport": "import { TapeMeasure } from 'touchmade/tape-measure'",
+  "codeSample": "import { useState } from 'react'\nimport { TapeMeasure } from 'touchmade/tape-measure'\n\nexport function HeightField() {\n  const [height, setHeight] = useState(172)\n\n  return (\n    <TapeMeasure\n      label=\"Your height\"\n      max={230}\n      min={100}\n      onValueChange={setHeight}\n      unitLabel=\"cm\"\n      value={height}\n    />\n  )\n}",
   "api": [
     {
       "name": "value",

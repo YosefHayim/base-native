@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { CopyCodeButton } from './copy-code-button'

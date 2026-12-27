@@ -1,5 +1,5 @@
-import { Calendar } from 'base-native/calendar'
-import { design } from 'base-native/design'
+import { Calendar } from 'touchmade/calendar'
+import { design } from 'touchmade/design'
 
 import { FittedSample } from './sample-frame'
 

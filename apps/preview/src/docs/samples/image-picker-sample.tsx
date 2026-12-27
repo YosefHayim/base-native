@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { ImagePicker } from 'base-native/image-picker'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ImagePicker } from 'touchmade/image-picker'
 
 import copy from '@/copy/image-picker.json'
 

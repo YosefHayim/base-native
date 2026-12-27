@@ -1,5 +1,5 @@
-import { type ThinkingStep, ThinkingTrail } from 'base-native/thinking-trail'
 import { StyleSheet } from 'react-native'
+import { type ThinkingStep, ThinkingTrail } from 'touchmade/thinking-trail'
 
 import copy from '@/copy/thinking-trail.json'
 

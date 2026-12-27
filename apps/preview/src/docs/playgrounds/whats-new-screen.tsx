@@ -1,7 +1,4 @@
-import {
-  type WhatsNewChange,
-  WhatsNewScreen,
-} from 'base-native/whats-new-screen'
+import { type WhatsNewChange, WhatsNewScreen } from 'touchmade/whats-new-screen'
 
 import copy from '@/copy/whats-new-screen.json'
 import en from '@/en.json'
@@ -20,7 +17,7 @@ const changes: WhatsNewChange[] = [
 export const whatsNewScreenPlayground = createPlayground({
   control: WhatsNewScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/whats-new-screen': { WhatsNewScreen } },
+  importsByPath: { 'touchmade/whats-new-screen': { WhatsNewScreen } },
   isScreen: true,
   start: (
     <WhatsNewScreen

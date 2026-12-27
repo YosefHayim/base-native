@@ -1,4 +1,4 @@
-import { ConfirmSlider } from 'base-native/confirm-slider'
+import { ConfirmSlider } from 'touchmade/confirm-slider'
 
 import copy from '@/copy/confirm-slider.json'
 
@@ -12,7 +12,7 @@ const sliderWidth = { width: 300, maxWidth: '100%' } as const
 export const confirmSliderPlayground = createPlayground({
   control: ConfirmSlider,
   apiRows: copy.api,
-  importsByPath: { 'base-native/confirm-slider': { ConfirmSlider } },
+  importsByPath: { 'touchmade/confirm-slider': { ConfirmSlider } },
   start: (
     <ConfirmSlider
       confirmed={false}

@@ -1,4 +1,4 @@
-import { DayRing } from 'base-native/day-ring'
+import { DayRing } from 'touchmade/day-ring'
 
 const SLEEP = { start: 1395, end: 420 }
 

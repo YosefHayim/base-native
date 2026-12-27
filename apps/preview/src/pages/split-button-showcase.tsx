@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
-import type { IconName } from 'base-native/icon'
-import { SplitButton } from 'base-native/split-button'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import type { IconName } from 'touchmade/icon'
+import { SplitButton } from 'touchmade/split-button'
 
 import copy from '@/copy/split-button.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet } from 'react-native'
+import { expect } from 'storybook/test'
 import {
   ActivityFeed,
   ActivityFeedItem,
   type ActivityFeedLayout,
-} from 'base-native/activity-feed'
-import { design } from 'base-native/design'
-import { StyleSheet } from 'react-native'
-import { expect } from 'storybook/test'
+} from 'touchmade/activity-feed'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/activity-feed.json'
 

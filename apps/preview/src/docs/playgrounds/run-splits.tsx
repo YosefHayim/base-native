@@ -1,4 +1,4 @@
-import { RunSplits } from 'base-native/run-splits'
+import { RunSplits } from 'touchmade/run-splits'
 
 import copy from '@/copy/run-splits.json'
 
@@ -12,7 +12,7 @@ const runWidth = { width: 300, maxWidth: '100%' } as const
 export const runSplitsPlayground = createPlayground({
   control: RunSplits,
   apiRows: copy.api,
-  importsByPath: { 'base-native/run-splits': { RunSplits } },
+  importsByPath: { 'touchmade/run-splits': { RunSplits } },
   start: (
     <RunSplits
       metersPerSplit={1000}

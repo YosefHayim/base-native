@@ -1,8 +1,8 @@
-import { CrossFade } from 'base-native/cross-fade'
-import { design } from 'base-native/design'
-import { ImageViewer, type ViewerPicture } from 'base-native/image-viewer'
 import { useState } from 'react'
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
+import { ImageViewer, type ViewerPicture } from 'touchmade/image-viewer'
 
 import copy from '@/copy/image-viewer.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

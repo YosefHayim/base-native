@@ -1,5 +1,5 @@
-import { NewPasswordScreen } from 'base-native/new-password-screen'
 import type { ComponentProps } from 'react'
+import { NewPasswordScreen } from 'touchmade/new-password-screen'
 
 import copy from '@/copy/new-password-screen.json'
 import { exampleApp } from '@/docs/example-app'

@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { FileIcon } from 'base-native/file-icon'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { FileIcon } from 'touchmade/file-icon'
 
 import copy from '@/copy/file-icon.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

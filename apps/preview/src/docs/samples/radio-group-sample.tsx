@@ -1,4 +1,4 @@
-import { RadioGroup, RadioGroupItem } from 'base-native/radio-group'
+import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
 
 import copy from '@/copy/radio-group.json'
 

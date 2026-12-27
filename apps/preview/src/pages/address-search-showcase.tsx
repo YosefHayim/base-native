@@ -1,13 +1,13 @@
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
 import {
   type Address,
   AddressSearch,
   AMERICAN_ADDRESS_FIELDS,
   listMissingParts,
-} from 'base-native/address-search'
-import { Button, type ButtonStatus } from 'base-native/button'
-import { design } from 'base-native/design'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/address-search'
+import { Button, type ButtonStatus } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/address-search.json'
 import { waitLikeANetwork } from '@/docs/example-app'

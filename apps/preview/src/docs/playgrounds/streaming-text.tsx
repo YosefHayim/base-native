@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { ButtonGroup } from 'base-native/button-group'
-import { StreamingText } from 'base-native/streaming-text'
+import { Button } from 'touchmade/button'
+import { ButtonGroup } from 'touchmade/button-group'
+import { StreamingText } from 'touchmade/streaming-text'
 
 import copy from '@/copy/streaming-text.json'
 
@@ -13,9 +13,9 @@ export const streamingTextPlayground = createPlayground({
   control: StreamingText,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/button-group': { ButtonGroup },
-    'base-native/streaming-text': { StreamingText },
+    'touchmade/button': { Button },
+    'touchmade/button-group': { ButtonGroup },
+    'touchmade/streaming-text': { StreamingText },
   },
   dataTypes: { status: 'StreamingTextStatus' },
   start: (

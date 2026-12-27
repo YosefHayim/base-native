@@ -1,4 +1,4 @@
-import { MaskedField } from 'base-native/masked-field'
+import { MaskedField } from 'touchmade/masked-field'
 
 import copy from '@/copy/masked-field.json'
 
@@ -10,7 +10,7 @@ import {
 export const maskedFieldPlayground = createPlayground({
   control: MaskedField,
   apiRows: copy.api,
-  importsByPath: { 'base-native/masked-field': { MaskedField } },
+  importsByPath: { 'touchmade/masked-field': { MaskedField } },
   start: (
     <MaskedField
       kind="phone"

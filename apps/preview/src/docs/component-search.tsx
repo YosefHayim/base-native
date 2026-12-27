@@ -1,5 +1,3 @@
-import { design } from 'base-native/design'
-import { Icon } from 'base-native/icon'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import {
@@ -12,6 +10,8 @@ import {
   type TextInputKeyPressEvent,
   View,
 } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 
 import en from '../en.json'
 import { writeWithComponentCount } from './catalogue'

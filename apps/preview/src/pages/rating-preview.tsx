@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
-import { RatingBadge } from 'base-native/rating-badge'
-import { RatingStars } from 'base-native/rating-stars'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { RatingBadge } from 'touchmade/rating-badge'
+import { RatingStars } from 'touchmade/rating-stars'
 import copy from '@/copy/rating.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { SwipeAction, type SwipeButton } from 'base-native/swipe-action'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { SwipeAction, type SwipeButton } from 'touchmade/swipe-action'
 
 import copy from '@/copy/swipe-action.json'
 

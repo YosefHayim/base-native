@@ -1,8 +1,8 @@
-import { Chart, type ChartType } from 'base-native/chart'
-import { design } from 'base-native/design'
-import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Chart, type ChartType } from 'touchmade/chart'
+import { design } from 'touchmade/design'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/chart.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

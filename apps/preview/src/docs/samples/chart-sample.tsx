@@ -1,8 +1,4 @@
-import {
-  ChartLine,
-  type ChartReading,
-  type ChartSeries,
-} from 'base-native/chart'
+import { ChartLine, type ChartReading, type ChartSeries } from 'touchmade/chart'
 
 import copy from '@/copy/chart.json'
 

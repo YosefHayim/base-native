@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Markdown } from 'base-native/markdown'
-import { StreamingText } from 'base-native/streaming-text'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Markdown } from 'touchmade/markdown'
+import { StreamingText } from 'touchmade/streaming-text'
 
 import copy from '@/copy/streaming-text.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

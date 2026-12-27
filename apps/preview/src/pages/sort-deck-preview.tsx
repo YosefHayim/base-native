@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { Item, ItemContent, ItemTitle } from 'base-native/item'
-import { SortDeck } from 'base-native/sort-deck'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Item, ItemContent, ItemTitle } from 'touchmade/item'
+import { SortDeck } from 'touchmade/sort-deck'
 
 import copy from '@/copy/sort-deck.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

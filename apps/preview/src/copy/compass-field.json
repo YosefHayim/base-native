@@ -52,9 +52,9 @@
   "loudnessApi": "level={loudness}",
   "sizesName": "Three sizes",
   "sizesApi": "size=\"sm\" | \"md\" | \"lg\"",
-  "installCommand": "npx base-native add compass-field",
-  "manualImport": "import { CompassField, type VoiceOrbState } from 'base-native/compass-field'",
-  "codeSample": "import { CompassField, type VoiceOrbState } from 'base-native/compass-field'\nimport { useState } from 'react'\n\ninterface AssistantProps {\n  microphoneLevel: number\n}\n\nexport function Assistant({ microphoneLevel }: AssistantProps) {\n  const [state, setState] = useState<VoiceOrbState>('idle')\n\n  return (\n    <CompassField\n      level={microphoneLevel}\n      onStateChange={setState}\n      size=\"lg\"\n      state={state}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add compass-field",
+  "manualImport": "import { CompassField, type VoiceOrbState } from 'touchmade/compass-field'",
+  "codeSample": "import { useState } from 'react'\nimport { CompassField, type VoiceOrbState } from 'touchmade/compass-field'\n\ninterface AssistantProps {\n  microphoneLevel: number\n}\n\nexport function Assistant({ microphoneLevel }: AssistantProps) {\n  const [state, setState] = useState<VoiceOrbState>('idle')\n\n  return (\n    <CompassField\n      level={microphoneLevel}\n      onStateChange={setState}\n      size=\"lg\"\n      state={state}\n    />\n  )\n}",
   "api": [
     {
       "name": "state",

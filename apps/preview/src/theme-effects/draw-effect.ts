@@ -1,13 +1,10 @@
-import {
-  describeNewPage,
-  describeOldPage,
-} from 'base-native/theme-spread-looks'
+import { describeNewPage, describeOldPage } from 'touchmade/theme-spread-looks'
 import {
   drawThemeSpread,
   type SpreadMoment,
   type SpreadPicture,
-} from 'base-native/theme-spreads'
-import type { ThemeSpread } from 'base-native/theme-toggle'
+} from 'touchmade/theme-spreads'
+import type { ThemeSpread } from 'touchmade/theme-toggle'
 
 import type { EffectMoment } from './loop'
 import { placeToggle, READING_SCREEN } from './reading-screen-size'

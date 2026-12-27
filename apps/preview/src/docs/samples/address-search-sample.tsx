@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { HighlightText } from 'base-native/highlight-text'
-import { Icon } from 'base-native/icon'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { HighlightText } from 'touchmade/highlight-text'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/address-search.json'
 

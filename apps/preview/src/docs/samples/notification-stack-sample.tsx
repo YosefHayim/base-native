@@ -1,4 +1,4 @@
-import { NotificationStack } from 'base-native/notification-stack'
+import { NotificationStack } from 'touchmade/notification-stack'
 
 import copy from '@/copy/notification-stack.json'
 

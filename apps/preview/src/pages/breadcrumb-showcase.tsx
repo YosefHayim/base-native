@@ -1,3 +1,5 @@
+import { Fragment, useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -5,10 +7,8 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from 'base-native/breadcrumb'
-import { design } from 'base-native/design'
-import { Fragment, useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/breadcrumb'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/breadcrumb.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

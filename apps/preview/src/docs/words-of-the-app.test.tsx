@@ -1,10 +1,10 @@
-import { Calendar } from 'base-native/calendar'
-import { CopyButton } from 'base-native/copy-button'
-import { DesignProvider } from 'base-native/design-provider'
-import { createLanguage, type Language } from 'base-native/language'
-import { MultiSelect } from 'base-native/multi-select'
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { Calendar } from 'touchmade/calendar'
+import { CopyButton } from 'touchmade/copy-button'
+import { DesignProvider } from 'touchmade/design-provider'
+import { createLanguage, type Language } from 'touchmade/language'
+import { MultiSelect } from 'touchmade/multi-select'
 import { describe, expect, test } from 'vitest'
 
 const german = createLanguage({

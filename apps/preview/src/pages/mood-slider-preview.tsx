@@ -1,5 +1,5 @@
-import { DirectionProvider } from 'base-native/direction'
-import { MoodSlider } from 'base-native/mood-slider'
+import { DirectionProvider } from 'touchmade/direction'
+import { MoodSlider } from 'touchmade/mood-slider'
 
 import copy from '@/copy/mood-slider.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

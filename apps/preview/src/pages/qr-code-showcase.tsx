@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { QrCode } from 'base-native/qr-code'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { QrCode } from 'touchmade/qr-code'
 
 import copy from '@/copy/qr-code.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,4 +1,4 @@
-import { NumberField } from 'base-native/number-field'
+import { NumberField } from 'touchmade/number-field'
 
 import copy from '@/copy/number-field.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

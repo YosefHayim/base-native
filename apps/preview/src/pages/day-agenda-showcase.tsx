@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { type AgendaEvent, DayAgenda } from 'base-native/day-agenda'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { type AgendaEvent, DayAgenda } from 'touchmade/day-agenda'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/day-agenda.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

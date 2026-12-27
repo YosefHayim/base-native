@@ -1,4 +1,4 @@
-import type { BrowserEntry } from 'base-native/file-browser'
+import type { BrowserEntry } from 'touchmade/file-browser'
 
 import { PotteryPhoto } from '@/pages/file-browser-photo'
 

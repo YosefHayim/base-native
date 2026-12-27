@@ -1,5 +1,5 @@
-import { AudioPlayer } from 'base-native/audio-player'
 import { StyleSheet, View } from 'react-native'
+import { AudioPlayer } from 'touchmade/audio-player'
 
 import copy from '@/copy/audio-player.json'
 import { drawSpeechLevels } from '@/pages/audio-player-levels'

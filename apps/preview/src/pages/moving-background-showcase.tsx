@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { MovingBackground } from 'base-native/moving-background'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { MovingBackground } from 'touchmade/moving-background'
 
 import copy from '@/copy/moving-background.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,7 +1,7 @@
-import { type DayRange, DayRing } from 'base-native/day-ring'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { type DayRange, DayRing } from 'touchmade/day-ring'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/day-ring.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

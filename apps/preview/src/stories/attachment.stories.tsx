@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet, View } from 'react-native'
 import {
   Attachment,
   AttachmentContent,
   AttachmentDescription,
   AttachmentTitle,
-} from 'base-native/attachment'
-import { design } from 'base-native/design'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/attachment'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/attachment.json'
 

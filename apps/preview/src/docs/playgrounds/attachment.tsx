@@ -4,8 +4,8 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from 'base-native/attachment'
-import { FileIcon } from 'base-native/file-icon'
+} from 'touchmade/attachment'
+import { FileIcon } from 'touchmade/file-icon'
 
 import copy from '@/copy/attachment.json'
 
@@ -17,14 +17,14 @@ export const attachmentPlayground = createPlayground({
   control: Attachment,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/attachment': {
+    'touchmade/attachment': {
       Attachment,
       AttachmentContent,
       AttachmentDescription,
       AttachmentMedia,
       AttachmentTitle,
     },
-    'base-native/file-icon': { FileIcon },
+    'touchmade/file-icon': { FileIcon },
   },
   start: (
     <Attachment style={wideFrame}>

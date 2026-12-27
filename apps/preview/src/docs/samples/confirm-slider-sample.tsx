@@ -1,4 +1,4 @@
-import { ConfirmSlider } from 'base-native/confirm-slider'
+import { ConfirmSlider } from 'touchmade/confirm-slider'
 
 import copy from '@/copy/confirm-slider.json'
 

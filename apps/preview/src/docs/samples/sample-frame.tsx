@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 interface SampleFrameProps {
   children: ReactNode

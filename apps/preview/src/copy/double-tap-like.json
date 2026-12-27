@@ -35,9 +35,9 @@
   "color": "#e08a1e",
   "playgroundPhotoAddress": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60",
   "playgroundLabel": "Sunlight over a green valley",
-  "installCommand": "npx base-native add double-tap-like",
-  "manualImport": "import { DoubleTapLike } from 'base-native/double-tap-like'",
-  "codeSample": "import { DoubleTapLike } from 'base-native/double-tap-like'\nimport { useState } from 'react'\nimport { Image, StyleSheet } from 'react-native'\n\ninterface PostPictureProps {\n  address: string\n  onOpen: () => void\n}\n\nexport function PostPicture({ address, onOpen }: PostPictureProps) {\n  const [isLiked, setIsLiked] = useState(false)\n\n  return (\n    <DoubleTapLike\n      label=\"Peaks above the clouds\"\n      liked={isLiked}\n      onLikedChange={setIsLiked}\n      onPress={onOpen}\n    >\n      <Image source={{ uri: address }} style={looks.picture} />\n    </DoubleTapLike>\n  )\n}\n\nconst looks = StyleSheet.create({\n  picture: { aspectRatio: 1 },\n})",
+  "installCommand": "npx touchmade add double-tap-like",
+  "manualImport": "import { DoubleTapLike } from 'touchmade/double-tap-like'",
+  "codeSample": "import { useState } from 'react'\nimport { Image, StyleSheet } from 'react-native'\nimport { DoubleTapLike } from 'touchmade/double-tap-like'\n\ninterface PostPictureProps {\n  address: string\n  onOpen: () => void\n}\n\nexport function PostPicture({ address, onOpen }: PostPictureProps) {\n  const [isLiked, setIsLiked] = useState(false)\n\n  return (\n    <DoubleTapLike\n      label=\"Peaks above the clouds\"\n      liked={isLiked}\n      onLikedChange={setIsLiked}\n      onPress={onOpen}\n    >\n      <Image source={{ uri: address }} style={looks.picture} />\n    </DoubleTapLike>\n  )\n}\n\nconst looks = StyleSheet.create({\n  picture: { aspectRatio: 1 },\n})",
   "api": [
     {
       "name": "children",

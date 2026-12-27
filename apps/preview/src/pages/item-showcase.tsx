@@ -1,6 +1,8 @@
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
-import { design } from 'base-native/design'
+import { Fragment, useState } from 'react'
+import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
 import {
   Item,
   ItemActions,
@@ -10,9 +12,7 @@ import {
   ItemMedia,
   ItemSeparator,
   ItemTitle,
-} from 'base-native/item'
-import { Fragment, useState } from 'react'
-import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/item'
 
 import copy from '@/copy/item.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

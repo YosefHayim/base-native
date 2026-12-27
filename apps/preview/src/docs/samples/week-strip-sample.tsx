@@ -1,5 +1,5 @@
-import { WeekStrip } from 'base-native/week-strip'
 import { StyleSheet, View } from 'react-native'
+import { WeekStrip } from 'touchmade/week-strip'
 
 const chosenDay = new Date(2027, 2, 10)
 

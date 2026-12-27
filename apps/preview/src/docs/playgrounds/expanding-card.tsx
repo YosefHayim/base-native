@@ -1,6 +1,6 @@
-import { CardDescription } from 'base-native/card'
-import { ExpandingCard } from 'base-native/expanding-card'
 import { Image } from 'react-native'
+import { CardDescription } from 'touchmade/card'
+import { ExpandingCard } from 'touchmade/expanding-card'
 
 import copy from '@/copy/expanding-card.json'
 
@@ -16,8 +16,8 @@ export const expandingCardPlayground = createPlayground({
   control: ExpandingCard,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/card': { CardDescription },
-    'base-native/expanding-card': { ExpandingCard },
+    'touchmade/card': { CardDescription },
+    'touchmade/expanding-card': { ExpandingCard },
     'react-native': { Image },
   },
   start: (

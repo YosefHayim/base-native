@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/alert-dialog.json'
 

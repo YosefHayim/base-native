@@ -1,4 +1,4 @@
-import { NumberKeypad } from 'base-native/number-keypad'
+import { NumberKeypad } from 'touchmade/number-keypad'
 
 import copy from '@/copy/number-keypad.json'
 
@@ -12,7 +12,7 @@ const keypadWidth = { width: 300, maxWidth: '100%' } as const
 export const numberKeypadPlayground = createPlayground({
   control: NumberKeypad,
   apiRows: copy.api,
-  importsByPath: { 'base-native/number-keypad': { NumberKeypad } },
+  importsByPath: { 'touchmade/number-keypad': { NumberKeypad } },
   start: (
     <NumberKeypad
       value=""

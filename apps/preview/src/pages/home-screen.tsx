@@ -1,6 +1,6 @@
-import { createDesign } from 'base-native/design'
 import { useMemo, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { createDesign } from 'touchmade/design'
 
 import { ComponentWall } from '@/home/component-wall'
 import { DesignBar, firstDesignChoices } from '@/home/design-bar'

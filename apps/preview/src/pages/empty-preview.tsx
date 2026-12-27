@@ -1,17 +1,3 @@
-import { Avatar, AvatarFallback } from 'base-native/avatar'
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from 'base-native/empty'
-import { FileIcon } from 'base-native/file-icon'
-import { Illustration } from 'base-native/illustration'
-import { PlusMark } from 'base-native/marks'
 import { useState } from 'react'
 import {
   type StyleProp,
@@ -20,6 +6,20 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { Avatar, AvatarFallback } from 'touchmade/avatar'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from 'touchmade/empty'
+import { FileIcon } from 'touchmade/file-icon'
+import { Illustration } from 'touchmade/illustration'
+import { PlusMark } from 'touchmade/marks'
 
 import copy from '@/copy/empty.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

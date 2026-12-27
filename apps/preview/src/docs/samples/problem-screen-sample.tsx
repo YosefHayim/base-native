@@ -1,4 +1,4 @@
-import { ProblemScreen } from 'base-native/problem-screen'
+import { ProblemScreen } from 'touchmade/problem-screen'
 
 import { exampleApp } from '../example-app'
 import { ScreenSample } from './screen-sample'

@@ -1,9 +1,9 @@
-import { DesignProvider } from 'base-native/design-provider'
-import { DirectionProvider } from 'base-native/direction'
-import { createLanguage } from 'base-native/language'
-import type { Feeling } from 'base-native/vibration'
 import { type ReactNode, useMemo, useSyncExternalStore } from 'react'
 import { Platform, Vibration } from 'react-native'
+import { DesignProvider } from 'touchmade/design-provider'
+import { DirectionProvider } from 'touchmade/direction'
+import { createLanguage } from 'touchmade/language'
+import type { Feeling } from 'touchmade/vibration'
 
 import {
   readBuiltPageTheme,

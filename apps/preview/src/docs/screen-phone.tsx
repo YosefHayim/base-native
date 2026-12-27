@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { type ReactNode, useState } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import en from '@/en.json'
 

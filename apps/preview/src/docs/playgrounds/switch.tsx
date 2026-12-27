@@ -1,4 +1,4 @@
-import { Switch } from 'base-native/switch'
+import { Switch } from 'touchmade/switch'
 
 import en from '@/en.json'
 
@@ -10,7 +10,7 @@ import {
 export const switchPlayground = createPlayground({
   control: Switch,
   apiRows: en.switchApi,
-  importsByPath: { 'base-native/switch': { Switch } },
+  importsByPath: { 'touchmade/switch': { Switch } },
   start: (
     <Switch
       checked={true}

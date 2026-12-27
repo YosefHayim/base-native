@@ -37,9 +37,9 @@
   "formApi": "side=\"bottom\"",
   "disabledName": "Disabled",
   "disabledApi": "disabled",
-  "installCommand": "npx base-native add mention-input",
-  "manualImport": "import { MentionInput, MentionText } from 'base-native/mention-input'",
-  "codeSample": "import {\n  MentionInput,\n  type MentionMessage,\n  MentionText,\n} from 'base-native/mention-input'\nimport { useState } from 'react'\nimport { View } from 'react-native'\n\nconst people = [\n  { id: 'noa', name: 'Noa Levi', note: 'Design' },\n  { id: 'daan', name: 'Daan de Wit', note: 'Site manager' },\n]\n\nexport function Comments() {\n  const [sent, setSent] = useState<MentionMessage | null>(null)\n\n  return (\n    <View>\n      {sent != null && <MentionText message={sent} />}\n      <MentionInput people={people} onSend={setSent} />\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add mention-input",
+  "manualImport": "import { MentionInput, MentionText } from 'touchmade/mention-input'",
+  "codeSample": "import { useState } from 'react'\nimport { View } from 'react-native'\nimport {\n  MentionInput,\n  type MentionMessage,\n  MentionText,\n} from 'touchmade/mention-input'\n\nconst people = [\n  { id: 'noa', name: 'Noa Levi', note: 'Design' },\n  { id: 'daan', name: 'Daan de Wit', note: 'Site manager' },\n]\n\nexport function Comments() {\n  const [sent, setSent] = useState<MentionMessage | null>(null)\n\n  return (\n    <View>\n      {sent != null && <MentionText message={sent} />}\n      <MentionInput people={people} onSend={setSent} />\n    </View>\n  )\n}",
   "api": [
     {
       "name": "people",

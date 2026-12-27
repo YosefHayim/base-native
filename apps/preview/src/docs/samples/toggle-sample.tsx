@@ -1,4 +1,4 @@
-import { Toggle } from 'base-native/toggle'
+import { Toggle } from 'touchmade/toggle'
 
 import copy from '@/copy/toggle.json'
 

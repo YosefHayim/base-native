@@ -1,11 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import {
-  ProjectTimeline,
-  type TimelineTask,
-} from 'base-native/project-timeline'
 import { useState } from 'react'
 import { Button, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { ProjectTimeline, type TimelineTask } from 'touchmade/project-timeline'
 
 import { ProjectTimelineShowcase } from '@/pages/project-timeline-showcase'
 import {

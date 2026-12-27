@@ -1,5 +1,5 @@
-import { type PillDose, PillPack } from 'base-native/pill-pack'
 import { StyleSheet } from 'react-native'
+import { type PillDose, PillPack } from 'touchmade/pill-pack'
 
 import copy from '@/copy/pill-pack.json'
 

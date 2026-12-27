@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
-import { design } from 'base-native/design'
-import { Hint } from 'base-native/hint'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
+import { Hint } from 'touchmade/hint'
 
 import copy from '@/copy/hint.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

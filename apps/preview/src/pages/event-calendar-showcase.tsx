@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { EventCalendar } from 'base-native/event-calendar'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { EventCalendar } from 'touchmade/event-calendar'
 
 import copy from '@/copy/event-calendar.json'
 import { docsColors } from '@/docs/docs-colors'

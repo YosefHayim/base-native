@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { FeatureTour } from 'base-native/feature-tour'
 import { useRef } from 'react'
 import { Text, View, type ViewInstance } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
+import { FeatureTour } from 'touchmade/feature-tour'
 
 import copy from '@/copy/feature-tour.json'
 import { FeatureTourShowcase } from '@/pages/feature-tour-showcase'

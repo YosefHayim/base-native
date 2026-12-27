@@ -1,15 +1,15 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   type FloorDoor,
   type FloorLights,
   type FloorOpening,
   FloorPlan,
   type FloorRoom,
-} from 'base-native/floor-plan'
-import { Slider } from 'base-native/slider'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/floor-plan'
+import { Slider } from 'touchmade/slider'
 
 import copy from '@/copy/floor-plan.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

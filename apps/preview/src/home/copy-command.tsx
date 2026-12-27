@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { Icon } from 'base-native/icon'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/home.json'
 import { writeClipboardSample } from '@/docs/copy-code-button'

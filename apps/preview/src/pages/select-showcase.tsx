@@ -1,14 +1,14 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from 'base-native/select'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/select'
 
 import copy from '@/copy/select.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

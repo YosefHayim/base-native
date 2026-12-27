@@ -1,4 +1,4 @@
-import type { SettingsGroup } from 'base-native/settings-screen'
+import type { SettingsGroup } from 'touchmade/settings-screen'
 
 // Rows that only show something, so the code under the playground can write them.
 export const kilnFacts: SettingsGroup[] = [

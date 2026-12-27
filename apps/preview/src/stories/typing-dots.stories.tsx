@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { TypingDots } from 'base-native/typing-dots'
 import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { TypingDots } from 'touchmade/typing-dots'
 
 import copy from '@/copy/typing-dots.json'
 import { TypingDotsPreview } from '@/pages/typing-dots-preview'

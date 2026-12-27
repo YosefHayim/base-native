@@ -1,7 +1,7 @@
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
 import { useState } from 'react'
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
 import en from '@/en.json'
 

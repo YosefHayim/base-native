@@ -1,6 +1,6 @@
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
 import { StyleSheet, View } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
 
 import copy from '@/copy/design-editor.json'
 import { ComponentWall } from '@/home/component-wall'

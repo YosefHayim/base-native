@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
+import { design } from 'touchmade/design'
 import {
   SectionHeader,
   type SectionHeaderAction,
   type SectionHeaderLayout,
   type SectionHeaderSearch,
   type SectionHeaderTab,
-} from 'base-native/section-header'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+} from 'touchmade/section-header'
 
 import copy from '@/copy/section-header.json'
 

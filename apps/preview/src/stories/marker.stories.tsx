@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
+import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Marker,
   MarkerContent,
   MarkerIcon,
   type MarkerVariant,
-} from 'base-native/marker'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/marker'
 
 import copy from '@/copy/marker.json'
 

@@ -49,9 +49,9 @@
   "submitCancel": "Done",
   "recentTitle": "Recent",
   "recentSearches": ["Night drive", "Bossa nova"],
-  "installCommand": "npx base-native add search-bar",
-  "manualImport": "import { SearchBar } from 'base-native/search-bar'",
-  "codeSample": "import { SearchBar } from 'base-native/search-bar'\nimport { useState } from 'react'\nimport { Text, View } from 'react-native'\n\nconst recipes = ['Lentil curry', 'Mushroom risotto', 'Black bean tacos']\n\nexport function RecipeSearch() {\n  const [typedWords, setTypedWords] = useState('')\n\n  const matchingRecipes = recipes.filter(function isMatch(recipe) {\n    return recipe.toLowerCase().includes(typedWords.toLowerCase())\n  })\n\n  return (\n    <View>\n      <SearchBar\n        placeholder=\"Search recipes\"\n        value={typedWords}\n        onChangeText={setTypedWords}\n      />\n\n      {matchingRecipes.map(function showRecipe(recipe) {\n        return <Text key={recipe}>{recipe}</Text>\n      })}\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add search-bar",
+  "manualImport": "import { SearchBar } from 'touchmade/search-bar'",
+  "codeSample": "import { useState } from 'react'\nimport { Text, View } from 'react-native'\nimport { SearchBar } from 'touchmade/search-bar'\n\nconst recipes = ['Lentil curry', 'Mushroom risotto', 'Black bean tacos']\n\nexport function RecipeSearch() {\n  const [typedWords, setTypedWords] = useState('')\n\n  const matchingRecipes = recipes.filter(function isMatch(recipe) {\n    return recipe.toLowerCase().includes(typedWords.toLowerCase())\n  })\n\n  return (\n    <View>\n      <SearchBar\n        placeholder=\"Search recipes\"\n        value={typedWords}\n        onChangeText={setTypedWords}\n      />\n\n      {matchingRecipes.map(function showRecipe(recipe) {\n        return <Text key={recipe}>{recipe}</Text>\n      })}\n    </View>\n  )\n}",
   "api": [
     {
       "name": "value",

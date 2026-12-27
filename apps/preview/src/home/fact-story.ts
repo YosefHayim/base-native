@@ -1,6 +1,6 @@
-import { type Motion, sampleMotion } from 'base-native/illustration-motion'
 import { type ReactElement, useEffect, useMemo, useState } from 'react'
 import type { Animated } from 'react-native'
+import { type Motion, sampleMotion } from 'touchmade/illustration-motion'
 
 import type { DesignChoices } from './design-bar'
 

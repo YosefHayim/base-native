@@ -1,11 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import {
-  SocialButton,
-  type SocialButtonStatus,
-} from 'base-native/social-button'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { SocialButton, type SocialButtonStatus } from 'touchmade/social-button'
 
 import copy from '@/copy/social-button.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

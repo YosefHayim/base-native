@@ -1,5 +1,5 @@
-import { design } from 'base-native/design'
-import { RatingBadge } from 'base-native/rating-badge'
+import { design } from 'touchmade/design'
+import { RatingBadge } from 'touchmade/rating-badge'
 
 import copy from '@/copy/rating.json'
 

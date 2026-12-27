@@ -1,4 +1,4 @@
-import { Bubble, BubbleContent, BubbleReactions } from 'base-native/bubble'
+import { Bubble, BubbleContent, BubbleReactions } from 'touchmade/bubble'
 import copy from '@/copy/bubble.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

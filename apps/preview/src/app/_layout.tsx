@@ -1,11 +1,11 @@
 import 'react-native-gesture-handler'
 
-import { type ColorMode, design } from 'base-native/design'
-import { DesignProvider } from 'base-native/design-provider'
-import { createLanguage } from 'base-native/language'
 import { Stack } from 'expo-router'
 import { Platform, StyleSheet } from 'react-native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { type ColorMode, design } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
+import { createLanguage } from 'touchmade/language'
 
 const docsLanguage = createLanguage({ locale: 'en-US' })
 

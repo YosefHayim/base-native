@@ -1,6 +1,6 @@
-import { Icon } from 'base-native/icon'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import { Icon } from 'touchmade/icon'
 
 import { docsColors } from '@/docs/docs-colors'
 

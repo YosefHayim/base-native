@@ -1,35 +1,35 @@
 import type {
   IllustrationScene,
   IllustrationSubject,
-} from 'base-native/illustration'
-import { batteryScene } from 'base-native/illustration-battery'
-import { bookScene } from 'base-native/illustration-book'
-import { cameraScene } from 'base-native/illustration-camera'
-import { cartScene } from 'base-native/illustration-cart'
-import { coffeeScene } from 'base-native/illustration-coffee'
-import { downloadScene } from 'base-native/illustration-download'
-import { favoritesScene } from 'base-native/illustration-favorites'
-import { giftScene } from 'base-native/illustration-gift'
-import { hourglassScene } from 'base-native/illustration-hourglass'
-import { keyScene } from 'base-native/illustration-key'
-import { microphoneScene } from 'base-native/illustration-microphone'
-import { musicScene } from 'base-native/illustration-music'
-import { parcelScene } from 'base-native/illustration-parcel'
-import { phoneUpdateScene } from 'base-native/illustration-phone-update'
-import { photosScene } from 'base-native/illustration-photos'
-import { plantScene } from 'base-native/illustration-plant'
-import { receiptScene } from 'base-native/illustration-receipt'
-import { rocketScene } from 'base-native/illustration-rocket'
-import { shieldScene } from 'base-native/illustration-shield'
-import { shopScene } from 'base-native/illustration-shop'
-import { targetScene } from 'base-native/illustration-target'
-import { teamScene } from 'base-native/illustration-team'
-import { ticketScene } from 'base-native/illustration-ticket'
-import { toolsScene } from 'base-native/illustration-tools'
-import { trashScene } from 'base-native/illustration-trash'
-import { trophyScene } from 'base-native/illustration-trophy'
-import { videoScene } from 'base-native/illustration-video'
-import { walletScene } from 'base-native/illustration-wallet'
+} from 'touchmade/illustration'
+import { batteryScene } from 'touchmade/illustration-battery'
+import { bookScene } from 'touchmade/illustration-book'
+import { cameraScene } from 'touchmade/illustration-camera'
+import { cartScene } from 'touchmade/illustration-cart'
+import { coffeeScene } from 'touchmade/illustration-coffee'
+import { downloadScene } from 'touchmade/illustration-download'
+import { favoritesScene } from 'touchmade/illustration-favorites'
+import { giftScene } from 'touchmade/illustration-gift'
+import { hourglassScene } from 'touchmade/illustration-hourglass'
+import { keyScene } from 'touchmade/illustration-key'
+import { microphoneScene } from 'touchmade/illustration-microphone'
+import { musicScene } from 'touchmade/illustration-music'
+import { parcelScene } from 'touchmade/illustration-parcel'
+import { phoneUpdateScene } from 'touchmade/illustration-phone-update'
+import { photosScene } from 'touchmade/illustration-photos'
+import { plantScene } from 'touchmade/illustration-plant'
+import { receiptScene } from 'touchmade/illustration-receipt'
+import { rocketScene } from 'touchmade/illustration-rocket'
+import { shieldScene } from 'touchmade/illustration-shield'
+import { shopScene } from 'touchmade/illustration-shop'
+import { targetScene } from 'touchmade/illustration-target'
+import { teamScene } from 'touchmade/illustration-team'
+import { ticketScene } from 'touchmade/illustration-ticket'
+import { toolsScene } from 'touchmade/illustration-tools'
+import { trashScene } from 'touchmade/illustration-trash'
+import { trophyScene } from 'touchmade/illustration-trophy'
+import { videoScene } from 'touchmade/illustration-video'
+import { walletScene } from 'touchmade/illustration-wallet'
 
 import copy from '@/copy/illustrations.json'
 
@@ -153,13 +153,11 @@ export function writeSceneSubject({ name, importedAs }: SceneListing) {
 }
 
 export function writeSceneImportPath(scene: SceneListing) {
-  return `base-native/illustration-${scene.name}`
+  return `touchmade/illustration-${scene.name}`
 }
 
 export function writeSceneCode(scene: SceneListing) {
-  const importLines = [
-    "import { Illustration } from 'base-native/illustration'",
-  ]
+  const importLines = ["import { Illustration } from 'touchmade/illustration'"]
 
   if (scene.importedAs != null) {
     const importPath = writeSceneImportPath(scene)

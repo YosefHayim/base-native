@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { ParallaxHeader } from 'base-native/parallax-header'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ParallaxHeader } from 'touchmade/parallax-header'
 
 import copy from '@/copy/parallax-header.json'
 import { MadeiraPicture } from '@/pages/expanding-card-pictures'

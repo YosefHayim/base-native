@@ -9,9 +9,9 @@
   "verticalApi": "orientation=\"vertical\"",
   "horizontalName": "Horizontal",
   "horizontalApi": "orientation=\"horizontal\"",
-  "installCommand": "npx base-native add radio-group",
-  "manualImport": "import { RadioGroup } from 'base-native/radio-group'",
-  "codeSample": "import { RadioGroup, RadioGroupItem } from 'base-native/radio-group'\n\nexport function RadioGroupSample() {\n  return (\n    <RadioGroup defaultValue=\"comfortable\">\n      <RadioGroupItem value=\"comfortable\">Comfortable</RadioGroupItem>\n      <RadioGroupItem value=\"compact\">Compact</RadioGroupItem>\n    </RadioGroup>\n  )\n}",
+  "installCommand": "npx touchmade add radio-group",
+  "manualImport": "import { RadioGroup } from 'touchmade/radio-group'",
+  "codeSample": "import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'\n\nexport function RadioGroupSample() {\n  return (\n    <RadioGroup defaultValue=\"comfortable\">\n      <RadioGroupItem value=\"comfortable\">Comfortable</RadioGroupItem>\n      <RadioGroupItem value=\"compact\">Compact</RadioGroupItem>\n    </RadioGroup>\n  )\n}",
   "showcaseTitle": "How should we send it?",
   "showcaseTotal": "Order total",
   "showcaseShipping": [

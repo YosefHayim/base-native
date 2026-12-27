@@ -1,9 +1,3 @@
-import { design } from 'base-native/design'
-import {
-  type Direction,
-  DirectionProvider,
-  useDirection,
-} from 'base-native/direction'
 import { useState } from 'react'
 import {
   Pressable,
@@ -13,6 +7,12 @@ import {
   type TextStyle,
   View,
 } from 'react-native'
+import { design } from 'touchmade/design'
+import {
+  type Direction,
+  DirectionProvider,
+  useDirection,
+} from 'touchmade/direction'
 import copy from '@/copy/direction.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

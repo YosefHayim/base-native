@@ -1,4 +1,4 @@
-import { LessonPath } from 'base-native/lesson-path'
+import { LessonPath } from 'touchmade/lesson-path'
 
 import copy from '@/copy/lesson-path.json'
 import { firstAidSteps } from '@/pages/lesson-path-steps'
@@ -13,7 +13,7 @@ const stageWidth = { width: 280 }
 export const lessonPathPlayground = createPlayground({
   control: LessonPath,
   apiRows: copy.api,
-  importsByPath: { 'base-native/lesson-path': { LessonPath } },
+  importsByPath: { 'touchmade/lesson-path': { LessonPath } },
   start: (
     <LessonPath
       doneCount={1}

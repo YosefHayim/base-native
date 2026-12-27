@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { VideoPlayer } from 'base-native/video-player'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { VideoPlayer } from 'touchmade/video-player'
 
 import copy from '@/copy/video-player.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

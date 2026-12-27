@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ForgotPasswordScreen } from 'base-native/forgot-password-screen'
 import { expect, fn } from 'storybook/test'
+import { ForgotPasswordScreen } from 'touchmade/forgot-password-screen'
 
 import copy from '@/copy/forgot-password-screen.json'
 

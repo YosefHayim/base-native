@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
 import { useEffect } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { design } from 'touchmade/design'
 
 import {
   type CatalogueLiveEntry,

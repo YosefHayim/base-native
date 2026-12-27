@@ -1,4 +1,4 @@
-import { ProjectTimeline } from 'base-native/project-timeline'
+import { ProjectTimeline } from 'touchmade/project-timeline'
 
 import copy from '@/copy/project-timeline.json'
 import { shopTasks, shopToday } from '@/pages/project-timeline-tasks'
@@ -17,7 +17,7 @@ export const projectTimelinePlayground = createPlayground({
   control: ProjectTimeline,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/project-timeline': { ProjectTimeline },
+    'touchmade/project-timeline': { ProjectTimeline },
   },
   start: (
     <ProjectTimeline

@@ -1,9 +1,9 @@
-import { type Coupon, CouponField } from 'base-native/coupon-field'
-import { design } from 'base-native/design'
-import { MovingNumber } from 'base-native/moving-number'
-import { writeMoney } from 'base-native/order-summary'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { type Coupon, CouponField } from 'touchmade/coupon-field'
+import { design } from 'touchmade/design'
+import { MovingNumber } from 'touchmade/moving-number'
+import { writeMoney } from 'touchmade/order-summary'
 
 import copy from '@/copy/coupon-field.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Alert, AlertDescription, AlertTitle } from 'base-native/alert'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { Alert, AlertDescription, AlertTitle } from 'touchmade/alert'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/alert.json'
 

@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { PhotoGrid } from 'base-native/photo-grid'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { PhotoGrid } from 'touchmade/photo-grid'
 
 import copy from '@/copy/photo-grid.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

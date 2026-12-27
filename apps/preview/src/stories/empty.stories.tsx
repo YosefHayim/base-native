@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
+import { StyleSheet, Text } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   Empty,
   EmptyContent,
@@ -8,9 +10,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from 'base-native/empty'
-import { StyleSheet, Text } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+} from 'touchmade/empty'
 
 import copy from '@/copy/empty.json'
 import {

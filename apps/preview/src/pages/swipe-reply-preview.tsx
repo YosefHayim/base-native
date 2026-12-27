@@ -1,8 +1,8 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { design } from 'base-native/design'
-import { ReplyQuote, SwipeReply } from 'base-native/swipe-reply'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { design } from 'touchmade/design'
+import { ReplyQuote, SwipeReply } from 'touchmade/swipe-reply'
 
 import copy from '@/copy/swipe-reply.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

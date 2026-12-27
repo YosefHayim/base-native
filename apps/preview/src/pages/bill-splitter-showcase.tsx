@@ -1,9 +1,9 @@
-import { type BillShares, BillSplitter } from 'base-native/bill-splitter'
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { type BillShares, BillSplitter } from 'touchmade/bill-splitter'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/bill-splitter.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

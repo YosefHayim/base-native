@@ -1,8 +1,8 @@
+import { useState } from 'react'
 import {
   NotificationStack,
   type StackedNotification,
-} from 'base-native/notification-stack'
-import { useState } from 'react'
+} from 'touchmade/notification-stack'
 
 import copy from '@/copy/notification-stack.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

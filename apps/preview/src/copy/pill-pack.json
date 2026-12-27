@@ -40,9 +40,9 @@
   "disabledName": "To look at",
   "disabledApi": "disabled",
   "disabledLabel": "Last week, Noa",
-  "installCommand": "npx base-native add pill-pack",
-  "manualImport": "import { PillPack } from 'base-native/pill-pack'",
-  "codeSample": "import { PillPack, type PillDose } from 'base-native/pill-pack'\nimport { useState } from 'react'\n\nconst doses: PillDose[] = [\n  { id: 'mon', label: 'Mon', spokenLabel: 'Monday', state: 'missed' },\n  { id: 'tue', label: 'Tue', spokenLabel: 'Tuesday', state: 'due' },\n  { id: 'wed', label: 'Wed', spokenLabel: 'Wednesday' },\n]\n\nexport function VitaminPack() {\n  const [takenIds, setTakenIds] = useState<string[]>([])\n\n  return (\n    <PillPack\n      columns={3}\n      doses={doses}\n      label=\"Vitamin D3\"\n      onValueChange={setTakenIds}\n      value={takenIds}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add pill-pack",
+  "manualImport": "import { PillPack } from 'touchmade/pill-pack'",
+  "codeSample": "import { useState } from 'react'\nimport { PillPack, type PillDose } from 'touchmade/pill-pack'\n\nconst doses: PillDose[] = [\n  { id: 'mon', label: 'Mon', spokenLabel: 'Monday', state: 'missed' },\n  { id: 'tue', label: 'Tue', spokenLabel: 'Tuesday', state: 'due' },\n  { id: 'wed', label: 'Wed', spokenLabel: 'Wednesday' },\n]\n\nexport function VitaminPack() {\n  const [takenIds, setTakenIds] = useState<string[]>([])\n\n  return (\n    <PillPack\n      columns={3}\n      doses={doses}\n      label=\"Vitamin D3\"\n      onValueChange={setTakenIds}\n      value={takenIds}\n    />\n  )\n}",
   "api": [
     {
       "name": "doses",

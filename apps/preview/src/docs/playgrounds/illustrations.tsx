@@ -1,4 +1,4 @@
-import { Illustration } from 'base-native/illustration'
+import { Illustration } from 'touchmade/illustration'
 
 import copy from '@/copy/illustrations.json'
 
@@ -6,7 +6,7 @@ import { allScenes, writeSceneImportPath } from '../illustration-scenes'
 import { createPlayground } from '../playground-section/playground'
 
 const importsByPath: Record<string, object> = {
-  'base-native/illustration': { Illustration },
+  'touchmade/illustration': { Illustration },
 }
 
 const scenesWithTheirOwnFile: Record<string, unknown> = {}

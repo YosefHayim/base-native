@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { RadioGroup, RadioGroupItem } from 'base-native/radio-group'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
 
 import copy from '@/copy/radio-group.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

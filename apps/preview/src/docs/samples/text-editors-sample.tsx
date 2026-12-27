@@ -1,9 +1,9 @@
+import { StyleSheet, View } from 'react-native'
 import {
   TextEditor,
   TextEditorSurface,
   TextEditorToolbar,
-} from 'base-native/text-editors'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/text-editors'
 
 import copy from '@/copy/text-editors.json'
 

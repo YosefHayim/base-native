@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { Peek } from 'base-native/peek'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Peek } from 'touchmade/peek'
 
 import copy from '@/copy/peek.json'
 

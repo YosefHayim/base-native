@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { writeWithCommas } from 'base-native/number-ticker'
-import { SavingsJar } from 'base-native/savings-jar'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { writeWithCommas } from 'touchmade/number-ticker'
+import { SavingsJar } from 'touchmade/savings-jar'
 
 import copy from '@/copy/savings-jar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

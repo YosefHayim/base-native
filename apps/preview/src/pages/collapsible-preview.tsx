@@ -1,10 +1,10 @@
+import { StyleSheet, Text } from 'react-native'
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from 'base-native/collapsible'
-import { design } from 'base-native/design'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/collapsible'
+import { design } from 'touchmade/design'
 import copy from '@/copy/collapsible.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

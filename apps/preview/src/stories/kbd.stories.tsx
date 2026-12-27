@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Kbd, KbdGroup } from 'base-native/kbd'
+import { Kbd, KbdGroup } from 'touchmade/kbd'
 
 import copy from '@/copy/kbd.json'
 

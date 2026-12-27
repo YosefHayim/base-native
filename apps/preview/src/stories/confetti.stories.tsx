@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { Confetti, type ConfettiHandle } from 'base-native/confetti'
 import { useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { Confetti, type ConfettiHandle } from 'touchmade/confetti'
 
 import copy from '@/copy/confetti.json'
 import { ConfettiShowcase } from '@/pages/confetti-showcase'

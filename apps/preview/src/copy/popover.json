@@ -15,9 +15,9 @@
   "cardNote": "Press the button to open the card. Press outside to close it.",
   "cardName": "Default",
   "cardApi": "PopoverTrigger\nPopoverContent",
-  "installCommand": "npx base-native add popover",
-  "manualImport": "import { Popover } from 'base-native/popover'",
-  "codeSample": "import {\n  Popover,\n  PopoverContent,\n  PopoverTitle,\n  PopoverTrigger,\n} from 'base-native/popover'\nimport { Text } from 'react-native'\n\nexport function PopoverSample() {\n  return (\n    <Popover>\n      <PopoverTrigger>\n        <Text>Split the bill</Text>\n      </PopoverTrigger>\n      <PopoverContent align=\"start\">\n        <PopoverTitle>Split between</PopoverTitle>\n      </PopoverContent>\n    </Popover>\n  )\n}",
+  "installCommand": "npx touchmade add popover",
+  "manualImport": "import { Popover } from 'touchmade/popover'",
+  "codeSample": "import { Text } from 'react-native'\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTitle,\n  PopoverTrigger,\n} from 'touchmade/popover'\n\nexport function PopoverSample() {\n  return (\n    <Popover>\n      <PopoverTrigger>\n        <Text>Split the bill</Text>\n      </PopoverTrigger>\n      <PopoverContent align=\"start\">\n        <PopoverTitle>Split between</PopoverTitle>\n      </PopoverContent>\n    </Popover>\n  )\n}",
   "api": [
     {
       "name": "Popover open",

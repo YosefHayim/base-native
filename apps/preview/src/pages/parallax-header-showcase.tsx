@@ -1,9 +1,9 @@
-import { design } from 'base-native/design'
-import { Glass } from 'base-native/glass'
-import { Icon, type IconName } from 'base-native/icon'
-import { ParallaxHeader } from 'base-native/parallax-header'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Glass } from 'touchmade/glass'
+import { Icon, type IconName } from 'touchmade/icon'
+import { ParallaxHeader } from 'touchmade/parallax-header'
 
 import copy from '@/copy/parallax-header.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

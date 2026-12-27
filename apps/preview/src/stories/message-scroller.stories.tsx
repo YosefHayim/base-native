@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
+import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -7,8 +8,7 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from 'base-native/message-scroller'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/message-scroller'
 
 import copy from '@/copy/message-scroller.json'
 

@@ -1,6 +1,6 @@
-import { Badge } from 'base-native/badge'
-import { type Detail, DetailList } from 'base-native/detail-list'
 import { StyleSheet } from 'react-native'
+import { Badge } from 'touchmade/badge'
+import { type Detail, DetailList } from 'touchmade/detail-list'
 
 import copy from '@/copy/detail-list.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

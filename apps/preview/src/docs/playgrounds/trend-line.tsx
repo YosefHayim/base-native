@@ -1,4 +1,4 @@
-import { TrendLine } from 'base-native/trend-line'
+import { TrendLine } from 'touchmade/trend-line'
 
 import copy from '@/copy/trend-line.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const trendLinePlayground = createPlayground({
   control: TrendLine,
   apiRows: copy.api,
-  importsByPath: { 'base-native/trend-line': { TrendLine } },
+  importsByPath: { 'touchmade/trend-line': { TrendLine } },
   start: (
     <TrendLine
       amounts={copy.sampleAmounts}

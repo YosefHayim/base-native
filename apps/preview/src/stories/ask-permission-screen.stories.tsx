@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { AskPermissionScreen } from 'base-native/ask-permission-screen'
-import { Icon } from 'base-native/icon'
-import { NotificationWeek } from 'base-native/notification-week'
 import { expect, fn } from 'storybook/test'
+import { AskPermissionScreen } from 'touchmade/ask-permission-screen'
+import { Icon } from 'touchmade/icon'
+import { NotificationWeek } from 'touchmade/notification-week'
 
 import copy from '@/copy/ask-permission-screen.json'
 

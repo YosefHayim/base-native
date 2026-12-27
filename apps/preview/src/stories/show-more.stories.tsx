@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ShowMore } from 'base-native/show-more'
 import { StyleSheet } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { ShowMore } from 'touchmade/show-more'
 
 import copy from '@/copy/show-more.json'
 import { ShowMorePreview } from '@/pages/show-more-preview'

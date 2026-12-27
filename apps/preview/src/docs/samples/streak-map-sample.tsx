@@ -1,5 +1,5 @@
-import { StreakMap } from 'base-native/streak-map'
 import { StyleSheet, View } from 'react-native'
+import { StreakMap } from 'touchmade/streak-map'
 
 const amounts = inventAmounts()
 

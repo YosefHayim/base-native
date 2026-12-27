@@ -1,5 +1,5 @@
-import { CommentThread } from 'base-native/comment-thread'
 import { StyleSheet } from 'react-native'
+import { CommentThread } from 'touchmade/comment-thread'
 
 import copy from '@/copy/comment-thread.json'
 

@@ -1,5 +1,5 @@
-import { type SearchAnswer, SearchScreen } from 'base-native/search-screen'
 import type { ComponentProps } from 'react'
+import { type SearchAnswer, SearchScreen } from 'touchmade/search-screen'
 
 import copy from '@/copy/search-screen.json'
 import { exampleApp } from '@/docs/example-app'

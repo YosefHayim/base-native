@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { SuccessScreen } from 'base-native/success-screen'
 import { expect, fn } from 'storybook/test'
+import { SuccessScreen } from 'touchmade/success-screen'
 
 import copy from '@/copy/success-screen.json'
 

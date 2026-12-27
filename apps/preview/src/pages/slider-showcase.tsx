@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { Slider } from 'base-native/slider'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Slider } from 'touchmade/slider'
 
 import copy from '@/copy/slider.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

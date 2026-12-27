@@ -1,5 +1,5 @@
-import { FloatingButton } from 'base-native/floating-button'
 import { View } from 'react-native'
+import { FloatingButton } from 'touchmade/floating-button'
 
 import copy from '@/copy/floating-button.json'
 
@@ -11,7 +11,7 @@ export const floatingButtonPlayground = createPlayground({
   control: FloatingButton,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/floating-button': { FloatingButton },
+    'touchmade/floating-button': { FloatingButton },
     'react-native': { View },
   },
   start: (

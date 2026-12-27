@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { DirectionProvider } from 'base-native/direction'
-import { SourcePeek } from 'base-native/source-peek'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
+import { SourcePeek } from 'touchmade/source-peek'
 
 import copy from '@/copy/source-peek.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

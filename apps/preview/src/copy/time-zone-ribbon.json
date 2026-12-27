@@ -49,9 +49,9 @@
     { "name": "Bakery, Porto", "offset": 0, "workStart": 300, "workEnd": 780 },
     { "name": "Office, Berlin", "offset": 60 }
   ],
-  "installCommand": "npx base-native add time-zone-ribbon",
-  "manualImport": "import { TimeZoneRibbon } from 'base-native/time-zone-ribbon'",
-  "codeSample": "import {\n  listCitiesOffWork,\n  TimeZoneRibbon,\n} from 'base-native/time-zone-ribbon'\nimport { useState } from 'react'\nimport { Text, View } from 'react-native'\n\nconst cities = [\n  { name: 'Tel Aviv', offset: 120 },\n  { name: 'Lisbon', offset: 0 },\n  { name: 'Mumbai', offset: 330, workStart: 600, workEnd: 1140 },\n]\n\nexport function CallTime() {\n  const [minutes, setMinutes] = useState(870)\n  const citiesOffWork = listCitiesOffWork(cities, minutes)\n\n  return (\n    <View>\n      <TimeZoneRibbon\n        cities={cities}\n        label=\"Time of the call\"\n        value={minutes}\n        onValueChange={setMinutes}\n      />\n      {citiesOffWork.length == 0 && <Text>This suits everyone</Text>}\n    </View>\n  )\n}",
+  "installCommand": "npx touchmade add time-zone-ribbon",
+  "manualImport": "import { TimeZoneRibbon } from 'touchmade/time-zone-ribbon'",
+  "codeSample": "import { useState } from 'react'\nimport { Text, View } from 'react-native'\nimport {\n  listCitiesOffWork,\n  TimeZoneRibbon,\n} from 'touchmade/time-zone-ribbon'\n\nconst cities = [\n  { name: 'Tel Aviv', offset: 120 },\n  { name: 'Lisbon', offset: 0 },\n  { name: 'Mumbai', offset: 330, workStart: 600, workEnd: 1140 },\n]\n\nexport function CallTime() {\n  const [minutes, setMinutes] = useState(870)\n  const citiesOffWork = listCitiesOffWork(cities, minutes)\n\n  return (\n    <View>\n      <TimeZoneRibbon\n        cities={cities}\n        label=\"Time of the call\"\n        value={minutes}\n        onValueChange={setMinutes}\n      />\n      {citiesOffWork.length == 0 && <Text>This suits everyone</Text>}\n    </View>\n  )\n}",
   "api": [
     {
       "name": "cities",

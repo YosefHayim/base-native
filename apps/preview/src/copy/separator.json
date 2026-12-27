@@ -17,9 +17,9 @@
   "dividersNote": "variant is singleLine or backgroundFill.",
   "singleLineApi": "variant=\"singleLine\"",
   "filledApi": "variant=\"backgroundFill\"",
-  "installCommand": "npx base-native add separator",
-  "manualImport": "import { Separator } from 'base-native/separator'",
-  "codeSample": "import { Separator } from 'base-native/separator'\n\nexport function SeparatorSample() {\n  return <Separator />\n}",
+  "installCommand": "npx touchmade add separator",
+  "manualImport": "import { Separator } from 'touchmade/separator'",
+  "codeSample": "import { Separator } from 'touchmade/separator'\n\nexport function SeparatorSample() {\n  return <Separator />\n}",
   "api": [
     {
       "name": "Separator orientation",

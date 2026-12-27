@@ -1,7 +1,7 @@
-import { Button, type ButtonSize, type ButtonVariant } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Icon } from 'base-native/icon'
 import { StyleSheet, View } from 'react-native'
+import { Button, type ButtonSize, type ButtonVariant } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/button.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

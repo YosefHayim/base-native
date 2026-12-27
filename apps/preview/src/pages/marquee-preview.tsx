@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { DirectionProvider } from 'base-native/direction'
-import { Marquee } from 'base-native/marquee'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
+import { Marquee } from 'touchmade/marquee'
 
 import copy from '@/copy/marquee.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

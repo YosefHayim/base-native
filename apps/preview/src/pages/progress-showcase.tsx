@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Progress } from 'base-native/progress'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Progress } from 'touchmade/progress'
 
 import copy from '@/copy/progress.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

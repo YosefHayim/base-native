@@ -1,13 +1,13 @@
-import { Button } from 'base-native/button'
+import { useEffect, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
 import {
   ConfirmSlider,
   type ConfirmSliderGesture,
   type ConfirmSliderVariant,
-} from 'base-native/confirm-slider'
-import { design } from 'base-native/design'
-import { DirectionProvider } from 'base-native/direction'
-import { useEffect, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/confirm-slider'
+import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/confirm-slider.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

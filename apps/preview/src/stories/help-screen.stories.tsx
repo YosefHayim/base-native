@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { HelpScreen } from 'base-native/help-screen'
 import { expect, fn } from 'storybook/test'
+import { HelpScreen } from 'touchmade/help-screen'
 
 import copy from '@/copy/help-screen.json'
 

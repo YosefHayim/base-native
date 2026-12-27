@@ -1,8 +1,5 @@
-import {
-  ActivityGauge,
-  type ActivityGaugeRing,
-} from 'base-native/activity-gauge'
-import { design } from 'base-native/design'
+import { ActivityGauge, type ActivityGaugeRing } from 'touchmade/activity-gauge'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/activity-gauge.json'
 

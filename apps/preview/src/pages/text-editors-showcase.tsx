@@ -1,14 +1,14 @@
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
-import { design } from 'base-native/design'
+import { type ReactNode, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
 import {
   TextEditor,
   TextEditorReading,
   TextEditorSurface,
   TextEditorToolbar,
-} from 'base-native/text-editors'
-import { type ReactNode, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/text-editors'
 
 import copy from '@/copy/text-editors.json'
 import { docsColors } from '@/docs/docs-colors'

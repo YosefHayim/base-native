@@ -1,6 +1,6 @@
-import { CopyButton, type CopyButtonSize } from 'base-native/copy-button'
-import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
+import { CopyButton, type CopyButtonSize } from 'touchmade/copy-button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/copy-button.json'
 import { copyOnDevice } from '@/docs/copy-on-device'

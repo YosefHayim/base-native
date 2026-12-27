@@ -1,4 +1,4 @@
-import { BreathPacer } from 'base-native/breath-pacer'
+import { BreathPacer } from 'touchmade/breath-pacer'
 
 export function BreathPacerSample() {
   return <BreathPacer size="sm" />

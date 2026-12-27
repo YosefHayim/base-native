@@ -1,4 +1,4 @@
-import { WelcomeScreen } from 'base-native/welcome-screen'
+import { WelcomeScreen } from 'touchmade/welcome-screen'
 
 import { exampleApp } from '../example-app'
 import { welcomePages } from '../welcome-pictures-example'

@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { SearchBar } from 'base-native/search-bar'
 import { useState } from 'react'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { SearchBar } from 'touchmade/search-bar'
 
 import copy from '@/copy/search-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

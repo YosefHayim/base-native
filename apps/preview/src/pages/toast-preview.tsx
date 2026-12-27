@@ -1,6 +1,8 @@
-import { Avatar, AvatarFallback } from 'base-native/avatar'
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
+import { useRef } from 'react'
+import { Image, StyleSheet, Text, View } from 'react-native'
+import { Avatar, AvatarFallback } from 'touchmade/avatar'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   Toast,
   ToastAction,
@@ -11,9 +13,7 @@ import {
   ToastTitle,
   type ToastVariant,
   toast,
-} from 'base-native/toast'
-import { useRef } from 'react'
-import { Image, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/toast'
 
 import copy from '@/copy/toast.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

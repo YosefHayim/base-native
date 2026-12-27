@@ -2,7 +2,7 @@ import {
   SectionHeader,
   type SectionHeaderAction,
   type SectionHeaderLayout,
-} from 'base-native/section-header'
+} from 'touchmade/section-header'
 import copy from '@/copy/section-header.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

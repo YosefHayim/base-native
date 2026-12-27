@@ -1,11 +1,11 @@
-import { design } from 'base-native/design'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from 'base-native/tooltip'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/tooltip'
 
 import copy from '@/copy/tooltip.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

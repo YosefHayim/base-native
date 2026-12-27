@@ -1,9 +1,9 @@
-import { design } from 'base-native/design'
-import { Icon } from 'base-native/icon'
-import { THEME_SPREADS } from 'base-native/theme-toggle'
-import { useReducedMotion } from 'base-native/use-reduced-motion'
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
+import { THEME_SPREADS } from 'touchmade/theme-toggle'
+import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/theme-toggle.json'
 import { docsColors } from '@/docs/docs-colors'

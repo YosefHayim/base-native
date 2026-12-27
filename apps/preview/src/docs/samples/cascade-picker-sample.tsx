@@ -1,5 +1,5 @@
-import { CascadePicker } from 'base-native/cascade-picker'
 import { StyleSheet } from 'react-native'
+import { CascadePicker } from 'touchmade/cascade-picker'
 
 import copy from '@/copy/cascade-picker.json'
 

@@ -1,5 +1,5 @@
-import { PermissionPreview } from 'base-native/permission-preview'
 import { StyleSheet, View } from 'react-native'
+import { PermissionPreview } from 'touchmade/permission-preview'
 
 export function PermissionPreviewSample() {
   return (

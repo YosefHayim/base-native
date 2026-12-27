@@ -1,9 +1,9 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { ChatInput } from 'base-native/chat-input'
-import { design } from 'base-native/design'
-import { LinkPreview } from 'base-native/link-preview'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { ChatInput } from 'touchmade/chat-input'
+import { design } from 'touchmade/design'
+import { LinkPreview } from 'touchmade/link-preview'
 
 import copy from '@/copy/link-preview.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

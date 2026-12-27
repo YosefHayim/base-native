@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { AddressSearch } from 'base-native/address-search'
-import { DirectionProvider } from 'base-native/direction'
 import { expect, fn } from 'storybook/test'
+import { AddressSearch } from 'touchmade/address-search'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/address-search.json'
 import {

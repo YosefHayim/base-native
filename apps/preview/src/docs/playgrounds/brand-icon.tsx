@@ -1,4 +1,4 @@
-import { BrandIcon } from 'base-native/brand-icon'
+import { BrandIcon } from 'touchmade/brand-icon'
 
 import copy from '@/copy/brand-icon.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const brandIconPlayground = createPlayground({
   control: BrandIcon,
   apiRows: copy.api,
-  importsByPath: { 'base-native/brand-icon': { BrandIcon } },
+  importsByPath: { 'touchmade/brand-icon': { BrandIcon } },
   start: <BrandIcon name="google" width={48} height={48} />,
   kinds: {
     name: {

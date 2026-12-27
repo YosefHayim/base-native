@@ -120,9 +120,9 @@
       ]
     }
   ],
-  "installCommand": "npx base-native add nav-bar",
-  "manualImport": "import { NavBar } from 'base-native/nav-bar'",
-  "codeSample": "import { NavBar } from 'base-native/nav-bar'\n\nexport function NavBarSample() {\n  return (\n    <NavBar\n      backLabel=\"Back\"\n      title=\"Thread\"\n      trailingLabel=\"Edit\"\n    />\n  )\n}",
+  "installCommand": "npx touchmade add nav-bar",
+  "manualImport": "import { NavBar } from 'touchmade/nav-bar'",
+  "codeSample": "import { NavBar } from 'touchmade/nav-bar'\n\nexport function NavBarSample() {\n  return (\n    <NavBar\n      backLabel=\"Back\"\n      title=\"Thread\"\n      trailingLabel=\"Edit\"\n    />\n  )\n}",
   "api": [
     {
       "name": "title",

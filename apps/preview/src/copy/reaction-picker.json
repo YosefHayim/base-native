@@ -49,9 +49,9 @@
   ],
   "endCounts": [{ "emoji": "❤️", "count": 1 }],
   "ownCounts": [{ "emoji": "👀", "count": 2 }],
-  "installCommand": "npx base-native add reaction-picker",
-  "manualImport": "import { ReactionPicker } from 'base-native/reaction-picker'",
-  "codeSample": "import { Bubble, BubbleContent } from 'base-native/bubble'\nimport {\n  ReactionPicker,\n  type ReactionCount,\n} from 'base-native/reaction-picker'\nimport { useState } from 'react'\n\nconst firstCounts: ReactionCount[] = [{ emoji: '👍', count: 4 }]\n\nexport function PitchMessage() {\n  const [counts, setCounts] = useState(firstCounts)\n\n  return (\n    <ReactionPicker\n      label=\"Daan: We have the pitch\"\n      onValueChange={setCounts}\n      value={counts}\n    >\n      <Bubble entrance=\"none\" variant=\"muted\">\n        <BubbleContent>We have the pitch</BubbleContent>\n      </Bubble>\n    </ReactionPicker>\n  )\n}",
+  "installCommand": "npx touchmade add reaction-picker",
+  "manualImport": "import { ReactionPicker } from 'touchmade/reaction-picker'",
+  "codeSample": "import { useState } from 'react'\nimport { Bubble, BubbleContent } from 'touchmade/bubble'\nimport {\n  ReactionPicker,\n  type ReactionCount,\n} from 'touchmade/reaction-picker'\n\nconst firstCounts: ReactionCount[] = [{ emoji: '👍', count: 4 }]\n\nexport function PitchMessage() {\n  const [counts, setCounts] = useState(firstCounts)\n\n  return (\n    <ReactionPicker\n      label=\"Daan: We have the pitch\"\n      onValueChange={setCounts}\n      value={counts}\n    >\n      <Bubble entrance=\"none\" variant=\"muted\">\n        <BubbleContent>We have the pitch</BubbleContent>\n      </Bubble>\n    </ReactionPicker>\n  )\n}",
   "api": [
     {
       "name": "children",

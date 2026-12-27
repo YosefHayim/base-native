@@ -1,5 +1,5 @@
-import { ItemTitle } from 'base-native/item'
-import { MovingBackground } from 'base-native/moving-background'
+import { ItemTitle } from 'touchmade/item'
+import { MovingBackground } from 'touchmade/moving-background'
 
 import copy from '@/copy/moving-background.json'
 
@@ -11,8 +11,8 @@ export const movingBackgroundPlayground = createPlayground({
   control: MovingBackground,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/item': { ItemTitle },
-    'base-native/moving-background': { MovingBackground },
+    'touchmade/item': { ItemTitle },
+    'touchmade/moving-background': { MovingBackground },
   },
   start: (
     <MovingBackground color="#5b5bd6" style={screenSize} variant="glow">

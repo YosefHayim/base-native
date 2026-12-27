@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from 'base-native/field'
-import { InputGroup, InputGroupInput } from 'base-native/input-group'
+import { Field, FieldDescription, FieldLabel } from 'touchmade/field'
+import { InputGroup, InputGroupInput } from 'touchmade/input-group'
 
 import copy from '@/copy/field.json'
 
@@ -11,8 +11,8 @@ export const fieldPlayground = createPlayground({
   control: Field,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/field': { Field, FieldDescription, FieldLabel },
-    'base-native/input-group': { InputGroup, InputGroupInput },
+    'touchmade/field': { Field, FieldDescription, FieldLabel },
+    'touchmade/input-group': { InputGroup, InputGroupInput },
   },
   start: (
     <Field style={fieldWidth}>

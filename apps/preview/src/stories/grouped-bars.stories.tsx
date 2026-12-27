@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { GroupedBars } from 'base-native/grouped-bars'
 import { expect, fireEvent, waitFor } from 'storybook/test'
+import { GroupedBars } from 'touchmade/grouped-bars'
 
 import copy from '@/copy/grouped-bars.json'
 import { GroupedBarsPreview } from '@/pages/grouped-bars-preview'

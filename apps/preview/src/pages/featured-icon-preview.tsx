@@ -1,10 +1,10 @@
-import { design } from 'base-native/design'
+import { design } from 'touchmade/design'
 import {
   FeaturedIcon,
   type FeaturedIconSize,
   type FeaturedIconVariant,
-} from 'base-native/featured-icon'
-import { PlusMark } from 'base-native/marks'
+} from 'touchmade/featured-icon'
+import { PlusMark } from 'touchmade/marks'
 
 import copy from '@/copy/featured-icon.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

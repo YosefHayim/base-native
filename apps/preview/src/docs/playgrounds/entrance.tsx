@@ -1,12 +1,12 @@
-import { Button } from 'base-native/button'
+import { Button } from 'touchmade/button'
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from 'base-native/card'
-import { Entrance } from 'base-native/entrance'
+} from 'touchmade/card'
+import { Entrance } from 'touchmade/entrance'
 
 import copy from '@/copy/entrance.json'
 
@@ -18,15 +18,15 @@ export const entrancePlayground = createPlayground({
   control: Entrance,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/card': {
+    'touchmade/button': { Button },
+    'touchmade/card': {
       Card,
       CardContent,
       CardDescription,
       CardHeader,
       CardTitle,
     },
-    'base-native/entrance': { Entrance },
+    'touchmade/entrance': { Entrance },
   },
   start: (
     <Entrance preset="slide-start" style={cardWidth}>

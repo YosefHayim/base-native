@@ -1,5 +1,5 @@
-import { Calendar } from 'base-native/calendar'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { Calendar } from 'touchmade/calendar'
 import { describe, expect, test } from 'vitest'
 
 const yesterday = new Date(Date.now() - 86_400_000)

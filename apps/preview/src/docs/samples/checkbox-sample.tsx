@@ -1,7 +1,7 @@
-import { CheckMark } from 'base-native/check-mark'
-import { Checkbox } from 'base-native/checkbox'
-import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
+import { CheckMark } from 'touchmade/check-mark'
+import { Checkbox } from 'touchmade/checkbox'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/checkbox.json'
 

@@ -39,9 +39,9 @@
   "outlineApi": "variant=\"outline\"",
   "ghostApi": "variant=\"ghost\"",
   "linkApi": "variant=\"link\"",
-  "installCommand": "npx base-native add badge",
-  "manualImport": "import { Badge } from 'base-native/badge'",
-  "codeSample": "import { Badge } from 'base-native/badge'\n\nexport function BadgeSample() {\n  return <Badge>Label</Badge>\n}",
+  "installCommand": "npx touchmade add badge",
+  "manualImport": "import { Badge } from 'touchmade/badge'",
+  "codeSample": "import { Badge } from 'touchmade/badge'\n\nexport function BadgeSample() {\n  return <Badge>Label</Badge>\n}",
   "api": [
     {
       "name": "children",

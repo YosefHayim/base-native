@@ -5,7 +5,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from 'base-native/breadcrumb'
+} from 'touchmade/breadcrumb'
 
 import copy from '@/copy/breadcrumb.json'
 
@@ -15,7 +15,7 @@ export const breadcrumbPlayground = createPlayground({
   control: Breadcrumb,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/breadcrumb': {
+    'touchmade/breadcrumb': {
       Breadcrumb,
       BreadcrumbItem,
       BreadcrumbLink,

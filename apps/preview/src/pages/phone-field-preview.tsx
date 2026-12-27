@@ -1,4 +1,4 @@
-import { PhoneField } from 'base-native/phone-field'
+import { PhoneField } from 'touchmade/phone-field'
 
 import copy from '@/copy/phone-field.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,4 +1,4 @@
-import { type Memory, MemoryShelf } from 'base-native/memory-shelf'
+import { type Memory, MemoryShelf } from 'touchmade/memory-shelf'
 
 import copy from '@/copy/memory-shelf.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

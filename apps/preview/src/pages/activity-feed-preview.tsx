@@ -1,6 +1,6 @@
-import { ActivityFeed, ActivityFeedItem } from 'base-native/activity-feed'
-import { design } from 'base-native/design'
 import { StyleSheet } from 'react-native'
+import { ActivityFeed, ActivityFeedItem } from 'touchmade/activity-feed'
+import { design } from 'touchmade/design'
 import copy from '@/copy/activity-feed.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

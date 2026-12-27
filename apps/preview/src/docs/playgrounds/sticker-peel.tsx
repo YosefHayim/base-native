@@ -1,7 +1,7 @@
-import { Card, CardHeader, CardTitle } from 'base-native/card'
-import { Flag } from 'base-native/flag'
-import { Icon } from 'base-native/icon'
-import { StickerPeel } from 'base-native/sticker-peel'
+import { Card, CardHeader, CardTitle } from 'touchmade/card'
+import { Flag } from 'touchmade/flag'
+import { Icon } from 'touchmade/icon'
+import { StickerPeel } from 'touchmade/sticker-peel'
 
 import copy from '@/copy/sticker-peel.json'
 
@@ -17,10 +17,10 @@ export const stickerPeelPlayground = createPlayground({
   control: StickerPeel,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/card': { Card, CardHeader, CardTitle },
-    'base-native/flag': { Flag },
-    'base-native/icon': { Icon },
-    'base-native/sticker-peel': { StickerPeel },
+    'touchmade/card': { Card, CardHeader, CardTitle },
+    'touchmade/flag': { Flag },
+    'touchmade/icon': { Icon },
+    'touchmade/sticker-peel': { StickerPeel },
   },
   start: (
     <StickerPeel

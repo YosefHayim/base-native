@@ -19,9 +19,9 @@
   "separatorApi": "variant=\"separator\"",
   "borderName": "Border",
   "borderApi": "variant=\"border\"",
-  "installCommand": "npx base-native add marker",
-  "manualImport": "import { Marker } from 'base-native/marker'",
-  "codeSample": "import { Marker } from 'base-native/marker'\n\nexport function MarkerSample() {\n  return <Marker>Label</Marker>\n}",
+  "installCommand": "npx touchmade add marker",
+  "manualImport": "import { Marker } from 'touchmade/marker'",
+  "codeSample": "import { Marker } from 'touchmade/marker'\n\nexport function MarkerSample() {\n  return <Marker>Label</Marker>\n}",
   "api": [
     {
       "name": "Marker children",

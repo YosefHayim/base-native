@@ -1,6 +1,6 @@
-import { ChoiceCardGroup } from 'base-native/choice-card'
-import { Icon } from 'base-native/icon'
 import { StyleSheet } from 'react-native'
+import { ChoiceCardGroup } from 'touchmade/choice-card'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/choice-card.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

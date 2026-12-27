@@ -19,9 +19,9 @@
   "minimumApi": "defaultValue={0}",
   "maximumApi": "defaultValue={10}",
   "disabledApi": "disabled",
-  "installCommand": "npx base-native add stepper",
-  "manualImport": "import { Stepper } from 'base-native/stepper'",
-  "codeSample": "import { Stepper } from 'base-native/stepper'\n\nexport function StepperSample() {\n  return <Stepper />\n}",
+  "installCommand": "npx touchmade add stepper",
+  "manualImport": "import { Stepper } from 'touchmade/stepper'",
+  "codeSample": "import { Stepper } from 'touchmade/stepper'\n\nexport function StepperSample() {\n  return <Stepper />\n}",
   "api": [
     {
       "name": "value",

@@ -20,9 +20,9 @@
   "placeholder": "Add a note",
   "multilineName": "Several lines",
   "multilineApi": "multiline",
-  "installCommand": "npx base-native add editable-text",
-  "manualImport": "import { EditableText } from 'base-native/editable-text'",
-  "codeSample": "import { EditableText } from 'base-native/editable-text'\n\nasync function saveName(name: string) {\n  await fetch('https://example.com/projects/14', {\n    method: 'PATCH',\n    body: JSON.stringify({ name }),\n  })\n}\n\nexport function ProjectName() {\n  return (\n    <EditableText\n      defaultValue=\"Kitchen renovation\"\n      label=\"Project name\"\n      onSave={saveName}\n      required\n    />\n  )\n}",
+  "installCommand": "npx touchmade add editable-text",
+  "manualImport": "import { EditableText } from 'touchmade/editable-text'",
+  "codeSample": "import { EditableText } from 'touchmade/editable-text'\n\nasync function saveName(name: string) {\n  await fetch('https://example.com/projects/14', {\n    method: 'PATCH',\n    body: JSON.stringify({ name }),\n  })\n}\n\nexport function ProjectName() {\n  return (\n    <EditableText\n      defaultValue=\"Kitchen renovation\"\n      label=\"Project name\"\n      onSave={saveName}\n      required\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { WheelPicker } from 'base-native/wheel-picker'
 import { View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { WheelPicker } from 'touchmade/wheel-picker'
 
 import copy from '@/copy/wheel-picker.json'
 
@@ -24,8 +24,8 @@ export const wheelPickerPlayground = createPlayground({
   control: WheelPicker,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/wheel-picker': { WheelPicker },
+    'touchmade/button': { Button },
+    'touchmade/wheel-picker': { WheelPicker },
     'react-native': { View },
   },
   start: (

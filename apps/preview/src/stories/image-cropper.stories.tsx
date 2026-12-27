@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ImageCropper } from 'base-native/image-cropper'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { ImageCropper } from 'touchmade/image-cropper'
 
 import copy from '@/copy/image-cropper.json'
 import { RIDGE_PHOTO_RATIO, RidgePhoto } from '@/pages/image-cropper-photo'

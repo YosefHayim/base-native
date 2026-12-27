@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { createDesign } from 'base-native/design'
 import { expect, spyOn, waitFor, within } from 'storybook/test'
+import { createDesign } from 'touchmade/design'
 
 import copy from '@/copy/home.json'
 import { firstDesignChoices } from '@/home/design-bar'

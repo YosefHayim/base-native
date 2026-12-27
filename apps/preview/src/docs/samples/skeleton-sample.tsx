@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { Skeleton } from 'base-native/skeleton'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import { design } from 'touchmade/design'
+import { Skeleton } from 'touchmade/skeleton'
 
 interface SkeletonBar {
   barKey: string

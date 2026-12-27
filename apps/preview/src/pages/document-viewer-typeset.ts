@@ -1,4 +1,4 @@
-import type { DocumentHit, DocumentPage } from 'base-native/document-viewer'
+import type { DocumentHit, DocumentPage } from 'touchmade/document-viewer'
 
 import { type LeasePart, leaseParts } from '@/pages/document-viewer-lease'
 

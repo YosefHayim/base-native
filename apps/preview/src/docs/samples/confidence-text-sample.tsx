@@ -1,8 +1,5 @@
-import {
-  type ConfidencePart,
-  ConfidenceText,
-} from 'base-native/confidence-text'
 import { StyleSheet } from 'react-native'
+import { type ConfidencePart, ConfidenceText } from 'touchmade/confidence-text'
 
 import copy from '@/copy/confidence-text.json'
 

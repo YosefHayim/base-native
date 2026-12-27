@@ -1,4 +1,4 @@
-import { PlayButton } from 'base-native/play-button'
+import { PlayButton } from 'touchmade/play-button'
 
 export function PlayButtonSample() {
   return <PlayButton entrance="none" />

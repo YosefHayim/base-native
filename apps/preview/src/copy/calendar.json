@@ -21,9 +21,9 @@
   "pairNote": "Two calendars hold one range. Each title moves its own month, and the first always stays before the second.",
   "pairName": "Side by side",
   "pairApi": "month, onMonthChange",
-  "installCommand": "npx base-native add calendar",
-  "manualImport": "import { Calendar } from 'base-native/calendar'",
-  "codeSample": "import { Calendar } from 'base-native/calendar'\nimport { useState } from 'react'\n\nconst firstBookingDay = new Date(2027, 4, 10)\nconst lastBookingDay = new Date(2027, 8, 20)\n\nexport function CalendarSample() {\n  const [day, setDay] = useState(firstBookingDay)\n\n  return (\n    <Calendar\n      captionLayout=\"dropdown\"\n      maxDate={lastBookingDay}\n      minDate={firstBookingDay}\n      value={day}\n      onValueChange={setDay}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add calendar",
+  "manualImport": "import { Calendar } from 'touchmade/calendar'",
+  "codeSample": "import { useState } from 'react'\nimport { Calendar } from 'touchmade/calendar'\n\nconst firstBookingDay = new Date(2027, 4, 10)\nconst lastBookingDay = new Date(2027, 8, 20)\n\nexport function CalendarSample() {\n  const [day, setDay] = useState(firstBookingDay)\n\n  return (\n    <Calendar\n      captionLayout=\"dropdown\"\n      maxDate={lastBookingDay}\n      minDate={firstBookingDay}\n      value={day}\n      onValueChange={setDay}\n    />\n  )\n}",
   "api": [
     {
       "name": "CalendarDayButton day",

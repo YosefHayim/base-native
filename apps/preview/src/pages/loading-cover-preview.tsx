@@ -1,9 +1,9 @@
-import { Avatar } from 'base-native/avatar'
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { LoadingCover } from 'base-native/loading-cover'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Avatar } from 'touchmade/avatar'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { LoadingCover } from 'touchmade/loading-cover'
 
 import copy from '@/copy/loading-cover.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

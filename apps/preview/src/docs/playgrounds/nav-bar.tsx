@@ -1,4 +1,4 @@
-import { NavBar } from 'base-native/nav-bar'
+import { NavBar } from 'touchmade/nav-bar'
 
 import copy from '@/copy/nav-bar.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const navBarPlayground = createPlayground({
   control: NavBar,
   apiRows: copy.api,
-  importsByPath: { 'base-native/nav-bar': { NavBar } },
+  importsByPath: { 'touchmade/nav-bar': { NavBar } },
   start: (
     <NavBar
       backLabel={copy.back}

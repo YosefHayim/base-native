@@ -1,6 +1,8 @@
-import { Button } from 'base-native/button'
-import { CheckMark } from 'base-native/check-mark'
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CheckMark } from 'touchmade/check-mark'
+import { design } from 'touchmade/design'
 import {
   Sheet,
   SheetBody,
@@ -11,9 +13,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from 'base-native/sheet'
-import { useState } from 'react'
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/sheet'
 
 import copy from '@/copy/sheet.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

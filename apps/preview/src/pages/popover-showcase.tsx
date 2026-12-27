@@ -1,5 +1,7 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   Popover,
   PopoverContent,
@@ -7,9 +9,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from 'base-native/popover'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/popover'
 
 import copy from '@/copy/popover.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

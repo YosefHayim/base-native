@@ -1,6 +1,6 @@
-import { Field, FieldDescription, FieldLabel } from 'base-native/field'
-import { InputGroup, InputGroupInput } from 'base-native/input-group'
 import { StyleSheet, View } from 'react-native'
+import { Field, FieldDescription, FieldLabel } from 'touchmade/field'
+import { InputGroup, InputGroupInput } from 'touchmade/input-group'
 
 import copy from '@/copy/field.json'
 

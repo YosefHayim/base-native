@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { type PillDose, PillPack } from 'base-native/pill-pack'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { type PillDose, PillPack } from 'touchmade/pill-pack'
 
 import copy from '@/copy/pill-pack.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

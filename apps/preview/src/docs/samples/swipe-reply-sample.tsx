@@ -1,8 +1,8 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { design } from 'base-native/design'
-import { Icon } from 'base-native/icon'
-import { ReplyQuote } from 'base-native/swipe-reply'
 import { StyleSheet, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
+import { ReplyQuote } from 'touchmade/swipe-reply'
 
 import copy from '@/copy/swipe-reply.json'
 

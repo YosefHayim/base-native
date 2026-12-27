@@ -1,4 +1,4 @@
-import { SunPath } from 'base-native/sun-path'
+import { SunPath } from 'touchmade/sun-path'
 
 import copy from '@/copy/sun-path.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,6 +1,6 @@
-import type { AppDesign } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, useWindowDimensions, View } from 'react-native'
+import type { AppDesign } from 'touchmade/design'
 
 import copy from '@/copy/home.json'
 import { WindowBox } from '@/docs/window-box'

@@ -1,9 +1,9 @@
-import { Button, type ButtonVariant } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Masonry } from 'base-native/masonry'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg'
+import { Button, type ButtonVariant } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Masonry } from 'touchmade/masonry'
 
 import copy from '@/copy/masonry.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,12 +1,12 @@
+import { useState } from 'react'
+import { StyleSheet, useWindowDimensions } from 'react-native'
 import {
   PaginationAdvanced,
   PaginationButtonGroup,
   PaginationDots,
   PaginationMinimal,
   PaginationNumbered,
-} from 'base-native/pagination'
-import { useState } from 'react'
-import { StyleSheet, useWindowDimensions } from 'react-native'
+} from 'touchmade/pagination'
 
 import copy from '@/copy/pagination.json'
 import {

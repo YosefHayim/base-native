@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { EditableText } from 'base-native/editable-text'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { EditableText } from 'touchmade/editable-text'
 
 import copy from '@/copy/editable-text.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

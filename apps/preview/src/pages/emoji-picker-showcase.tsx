@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { EmojiPicker } from 'base-native/emoji-picker'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { EmojiPicker } from 'touchmade/emoji-picker'
 
 import copy from '@/copy/emoji-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

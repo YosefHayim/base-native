@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { NativeSelect, NativeSelectOption } from 'base-native/native-select'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { NativeSelect, NativeSelectOption } from 'touchmade/native-select'
 
 import copy from '@/copy/native-select.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

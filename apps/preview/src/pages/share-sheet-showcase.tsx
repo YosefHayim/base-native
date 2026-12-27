@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { ShareSheet } from 'base-native/share-sheet'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ShareSheet } from 'touchmade/share-sheet'
 
 import copy from '@/copy/share-sheet.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

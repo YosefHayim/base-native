@@ -57,9 +57,9 @@
     { "name": "Practised", "amount": 187 },
     { "name": "Finished", "amount": 181 }
   ],
-  "installCommand": "npx base-native add funnel-chart",
-  "manualImport": "import { FunnelChart } from 'base-native/funnel-chart'",
-  "codeSample": "import { FunnelChart } from 'base-native/funnel-chart'\n\nconst checkoutSteps = [\n  { name: 'Bag opened', amount: 8420 },\n  { name: 'Address', amount: 5136 },\n  { name: 'Payment', amount: 4207 },\n  { name: 'Paid', amount: 1893 },\n]\n\nfunction writeAmount(amount: number) {\n  return amount.toLocaleString('en')\n}\n\nexport function Checkout() {\n  return (\n    <FunnelChart\n      formatValue={writeAmount}\n      label=\"Checkout\"\n      steps={checkoutSteps}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add funnel-chart",
+  "manualImport": "import { FunnelChart } from 'touchmade/funnel-chart'",
+  "codeSample": "import { FunnelChart } from 'touchmade/funnel-chart'\n\nconst checkoutSteps = [\n  { name: 'Bag opened', amount: 8420 },\n  { name: 'Address', amount: 5136 },\n  { name: 'Payment', amount: 4207 },\n  { name: 'Paid', amount: 1893 },\n]\n\nfunction writeAmount(amount: number) {\n  return amount.toLocaleString('en')\n}\n\nexport function Checkout() {\n  return (\n    <FunnelChart\n      formatValue={writeAmount}\n      label=\"Checkout\"\n      steps={checkoutSteps}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

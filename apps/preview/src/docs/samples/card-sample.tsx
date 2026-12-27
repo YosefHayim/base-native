@@ -1,12 +1,12 @@
+import { StyleSheet, Text, View } from 'react-native'
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from 'base-native/card'
-import { design } from 'base-native/design'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/card'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/card.json'
 

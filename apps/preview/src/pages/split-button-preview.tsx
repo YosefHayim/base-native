@@ -1,4 +1,4 @@
-import { SplitButton } from 'base-native/split-button'
+import { SplitButton } from 'touchmade/split-button'
 
 import copy from '@/copy/split-button.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

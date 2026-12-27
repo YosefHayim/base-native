@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { Dialog } from 'base-native/dialog'
 import { useState } from 'react'
 import { expect, screen, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { Dialog } from 'touchmade/dialog'
 
 import copy from '@/copy/dialog.json'
 

@@ -1,7 +1,7 @@
-import { Countdown } from 'base-native/countdown'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Countdown } from 'touchmade/countdown'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/countdown.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

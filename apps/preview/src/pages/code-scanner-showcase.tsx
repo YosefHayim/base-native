@@ -1,12 +1,12 @@
-import { Button } from 'base-native/button'
+import { useEffect, useState } from 'react'
+import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
 import {
   CodeScanner,
   type CodeScannerStatus,
   type ScannedCode,
-} from 'base-native/code-scanner'
-import { design } from 'base-native/design'
-import { useEffect, useState } from 'react'
-import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/code-scanner'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/code-scanner.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

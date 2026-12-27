@@ -1,4 +1,4 @@
-import { PasswordField } from 'base-native/password-field'
+import { PasswordField } from 'touchmade/password-field'
 
 import copy from '@/copy/password-field.json'
 
@@ -13,7 +13,7 @@ export const passwordFieldPlayground = createPlayground({
   control: PasswordField,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/password-field': { PasswordField },
+    'touchmade/password-field': { PasswordField },
   },
   start: (
     <PasswordField

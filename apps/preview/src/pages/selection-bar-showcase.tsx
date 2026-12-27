@@ -1,12 +1,9 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Icon } from 'base-native/icon'
-import {
-  SelectionBar,
-  type SelectionBarAction,
-} from 'base-native/selection-bar'
 import { useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
+import { SelectionBar, type SelectionBarAction } from 'touchmade/selection-bar'
 
 import copy from '@/copy/selection-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

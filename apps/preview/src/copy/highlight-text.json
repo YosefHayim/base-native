@@ -36,9 +36,9 @@
   "phraseSearch": ["new york"],
   "quietName": "Quiet",
   "quietApi": "variant=\"quiet\"",
-  "installCommand": "npx base-native add highlight-text",
-  "manualImport": "import { HighlightText } from 'base-native/highlight-text'",
-  "codeSample": "import { HighlightText } from 'base-native/highlight-text'\n\nexport function FoundDish() {\n  return <HighlightText search=\"creme\" text=\"Crème brûlée\" />\n}",
+  "installCommand": "npx touchmade add highlight-text",
+  "manualImport": "import { HighlightText } from 'touchmade/highlight-text'",
+  "codeSample": "import { HighlightText } from 'touchmade/highlight-text'\n\nexport function FoundDish() {\n  return <HighlightText search=\"creme\" text=\"Crème brûlée\" />\n}",
   "api": [
     {
       "name": "text",

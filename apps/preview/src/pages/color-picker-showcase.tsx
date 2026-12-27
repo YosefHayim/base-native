@@ -1,3 +1,4 @@
+import { StyleSheet, Text, View } from 'react-native'
 import {
   ColorPicker,
   ColorPickerField,
@@ -5,9 +6,8 @@ import {
   ColorPickerHueSlider,
   ColorPickerReadout,
   ColorPickerSwatches,
-} from 'base-native/color-picker'
-import { design } from 'base-native/design'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/color-picker'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/color-picker.json'
 

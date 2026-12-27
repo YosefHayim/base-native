@@ -1,5 +1,5 @@
-import { InlineCta } from 'base-native/inline-cta'
 import { StyleSheet, View } from 'react-native'
+import { InlineCta } from 'touchmade/inline-cta'
 
 import { FittedSample } from './sample-frame'
 

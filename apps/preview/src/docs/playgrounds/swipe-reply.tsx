@@ -1,5 +1,5 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { SwipeReply } from 'base-native/swipe-reply'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { SwipeReply } from 'touchmade/swipe-reply'
 
 import copy from '@/copy/swipe-reply.json'
 
@@ -11,8 +11,8 @@ export const swipeReplyPlayground = createPlayground({
   control: SwipeReply,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/bubble': { Bubble, BubbleContent },
-    'base-native/swipe-reply': { SwipeReply },
+    'touchmade/bubble': { Bubble, BubbleContent },
+    'touchmade/swipe-reply': { SwipeReply },
   },
   start: (
     <SwipeReply

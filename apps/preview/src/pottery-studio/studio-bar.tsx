@@ -1,6 +1,8 @@
-import { Avatar, AvatarFallback, AvatarGroup } from 'base-native/avatar'
-import type { Design } from 'base-native/design'
-import { prepareLooks, useLooks } from 'base-native/design-provider'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { Avatar, AvatarFallback, AvatarGroup } from 'touchmade/avatar'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useLooks } from 'touchmade/design-provider'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -9,11 +11,9 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from 'base-native/dropdown-menu'
-import { Icon } from 'base-native/icon'
-import { Text } from 'base-native/text'
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/dropdown-menu'
+import { Icon } from 'touchmade/icon'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/pottery-studio.json'
 

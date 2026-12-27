@@ -1,10 +1,10 @@
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
 import {
   CommentMark,
   CommentThread,
   type ThreadComment,
-} from 'base-native/comment-thread'
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/comment-thread'
 
 import copy from '@/copy/comment-thread.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

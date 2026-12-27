@@ -1,6 +1,6 @@
-import { useDesign } from 'base-native/design-provider'
-import type { ThemeSpread } from 'base-native/theme-toggle'
 import Svg, { Path } from 'react-native-svg'
+import { useDesign } from 'touchmade/design-provider'
+import type { ThemeSpread } from 'touchmade/theme-toggle'
 
 interface SpreadSign {
   faint?: string

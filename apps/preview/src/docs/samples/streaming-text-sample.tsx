@@ -1,5 +1,5 @@
-import { design } from 'base-native/design'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/streaming-text.json'
 

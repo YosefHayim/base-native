@@ -38,9 +38,9 @@
   "firstLine": "Morning notes",
   "secondLine": "Two new replies",
   "thirdLine": "Calendar is clear",
-  "installCommand": "npx base-native add pull-to-refresh",
-  "manualImport": "import { PullToRefresh } from 'base-native/pull-to-refresh'",
-  "codeSample": "import { Text } from 'react-native'\nimport { PullToRefresh } from 'base-native/pull-to-refresh'\n\nexport function PullToRefreshSample() {\n  return (\n    <PullToRefresh\n      cues={{\n        pullingCue: 'Pull to refresh',\n        readyCue: 'Release to refresh',\n        refreshingCue: 'Refreshing',\n        doneCue: 'Updated',\n      }}\n      onRefresh={function reloadNotes() {\n        return Promise.resolve()\n      }}\n    >\n      <Text>Morning notes</Text>\n    </PullToRefresh>\n  )\n}",
+  "installCommand": "npx touchmade add pull-to-refresh",
+  "manualImport": "import { PullToRefresh } from 'touchmade/pull-to-refresh'",
+  "codeSample": "import { Text } from 'react-native'\nimport { PullToRefresh } from 'touchmade/pull-to-refresh'\n\nexport function PullToRefreshSample() {\n  return (\n    <PullToRefresh\n      cues={{\n        pullingCue: 'Pull to refresh',\n        readyCue: 'Release to refresh',\n        refreshingCue: 'Refreshing',\n        doneCue: 'Updated',\n      }}\n      onRefresh={function reloadNotes() {\n        return Promise.resolve()\n      }}\n    >\n      <Text>Morning notes</Text>\n    </PullToRefresh>\n  )\n}",
   "api": [
     {
       "name": "children",

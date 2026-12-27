@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { createDesign } from 'base-native/design'
-import { DesignProvider } from 'base-native/design-provider'
 import { expect, screen } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
 
 import copy from '@/copy/design-board.json'
 import { DesignBoard } from '@/pages/design-board'

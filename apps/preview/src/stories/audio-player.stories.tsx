@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { AudioPlayer } from 'base-native/audio-player'
-import { DirectionProvider } from 'base-native/direction'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
+import { AudioPlayer } from 'touchmade/audio-player'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/audio-player.json'
 import { AudioPlayerShowcase } from '@/pages/audio-player-showcase'

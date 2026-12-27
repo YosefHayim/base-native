@@ -1,6 +1,6 @@
-import { type FieldKind, TextField } from 'base-native/text-field'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { type FieldKind, TextField } from 'touchmade/text-field'
 import copy from '@/copy/text-field.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import en from '../en.json'

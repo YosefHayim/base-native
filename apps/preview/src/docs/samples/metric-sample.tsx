@@ -1,5 +1,5 @@
-import { Metric } from 'base-native/metric'
 import { StyleSheet, View } from 'react-native'
+import { Metric } from 'touchmade/metric'
 
 import copy from '@/copy/metric.json'
 

@@ -8,17 +8,17 @@ interface InstallCommandCase {
 }
 
 const cases: InstallCommandCase[] = [
-  { packageManager: 'npm', command: 'npx base-native add button' },
-  { packageManager: 'pnpm', command: 'pnpm dlx base-native add button' },
-  { packageManager: 'yarn', command: 'yarn dlx base-native add button' },
-  { packageManager: 'bun', command: 'bunx base-native add button' },
+  { packageManager: 'npm', command: 'npx touchmade add button' },
+  { packageManager: 'pnpm', command: 'pnpm dlx touchmade add button' },
+  { packageManager: 'yarn', command: 'yarn dlx touchmade add button' },
+  { packageManager: 'bun', command: 'bunx touchmade add button' },
 ]
 
 test.each(cases)(
   'adds a control with $packageManager',
   function addsAControl({ packageManager, command }) {
     const written = writeInstallCommand(
-      'npx base-native add button',
+      'npx touchmade add button',
       packageManager,
     )
 

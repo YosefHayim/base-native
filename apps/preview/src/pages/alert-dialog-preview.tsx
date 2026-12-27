@@ -1,3 +1,4 @@
+import { StyleSheet, Text } from 'react-native'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -9,9 +10,8 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from 'base-native/alert-dialog'
-import { design } from 'base-native/design'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/alert-dialog'
+import { design } from 'touchmade/design'
 import copy from '@/copy/alert-dialog.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

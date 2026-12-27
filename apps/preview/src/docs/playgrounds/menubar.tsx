@@ -5,7 +5,7 @@ import {
   MenubarMenu,
   MenubarShortcut,
   MenubarTrigger,
-} from 'base-native/menubar'
+} from 'touchmade/menubar'
 
 import copy from '@/copy/menubar.json'
 
@@ -15,7 +15,7 @@ export const menubarPlayground = createPlayground({
   control: Menubar,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/menubar': {
+    'touchmade/menubar': {
       Menubar,
       MenubarContent,
       MenubarItem,

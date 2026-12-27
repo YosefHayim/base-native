@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { GradientPicker } from 'base-native/gradient-picker'
 import { expect } from 'storybook/test'
+import { GradientPicker } from 'touchmade/gradient-picker'
 
 import copy from '@/copy/gradient-picker.json'
 

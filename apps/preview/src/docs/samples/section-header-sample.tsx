@@ -1,8 +1,8 @@
+import { StyleSheet, View } from 'react-native'
 import {
   SectionHeader,
   type SectionHeaderAction,
-} from 'base-native/section-header'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/section-header'
 
 import copy from '@/copy/section-header.json'
 

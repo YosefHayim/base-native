@@ -41,14 +41,14 @@ test('the copied code imports the scene only when it has its own file', function
 
   expect(
     writeSceneCode(documents),
-  ).toBe(`import { Illustration } from 'base-native/illustration'
+  ).toBe(`import { Illustration } from 'touchmade/illustration'
 
 <Illustration subject="documents" />`)
 
   expect(
     writeSceneCode(phoneUpdate),
-  ).toBe(`import { Illustration } from 'base-native/illustration'
-import { phoneUpdateScene } from 'base-native/illustration-phone-update'
+  ).toBe(`import { Illustration } from 'touchmade/illustration'
+import { phoneUpdateScene } from 'touchmade/illustration-phone-update'
 
 <Illustration subject={phoneUpdateScene} />`)
 })

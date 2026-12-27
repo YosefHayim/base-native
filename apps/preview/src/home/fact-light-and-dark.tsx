@@ -1,9 +1,9 @@
-import { type AppDesign, createDesign } from 'base-native/design'
-import { DesignProvider } from 'base-native/design-provider'
-import { readSoftShare } from 'base-native/illustration-motion'
 import { useMemo } from 'react'
 import { Animated, StyleSheet, Text, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import { type AppDesign, createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
+import { readSoftShare } from 'touchmade/illustration-motion'
 
 import { docsColors, pickCodeFont, readDeviceColor } from '@/docs/docs-colors'
 

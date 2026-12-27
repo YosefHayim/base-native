@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/toggle-group.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

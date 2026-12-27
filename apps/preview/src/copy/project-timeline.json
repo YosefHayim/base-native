@@ -116,9 +116,9 @@
       "waitsFor": ["glaze"]
     }
   ],
-  "installCommand": "npx base-native add project-timeline",
-  "manualImport": "import { ProjectTimeline } from 'base-native/project-timeline'",
-  "codeSample": "import { ProjectTimeline, type TimelineTask } from 'base-native/project-timeline'\nimport { useState } from 'react'\n\nconst firstTasks: readonly TimelineTask[] = [\n  {\n    id: 'floor',\n    title: 'New floor',\n    person: 'Otto Berg',\n    from: new Date(2027, 2, 8),\n    to: new Date(2027, 2, 13),\n    progress: 0.4,\n  },\n  {\n    id: 'paint',\n    title: 'Paint the walls',\n    from: new Date(2027, 2, 15),\n    to: new Date(2027, 2, 19),\n    waitsFor: ['floor'],\n  },\n  {\n    id: 'opening',\n    title: 'Opening day',\n    from: new Date(2027, 3, 10),\n    milestone: true,\n    waitsFor: ['paint'],\n  },\n]\n\nexport function ShopPlan() {\n  const [tasks, setTasks] = useState(firstTasks)\n\n  return (\n    <ProjectTimeline\n      now={new Date(2027, 2, 9)}\n      onTasksChange={setTasks}\n      tasks={tasks}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add project-timeline",
+  "manualImport": "import { ProjectTimeline } from 'touchmade/project-timeline'",
+  "codeSample": "import { useState } from 'react'\nimport { ProjectTimeline, type TimelineTask } from 'touchmade/project-timeline'\n\nconst firstTasks: readonly TimelineTask[] = [\n  {\n    id: 'floor',\n    title: 'New floor',\n    person: 'Otto Berg',\n    from: new Date(2027, 2, 8),\n    to: new Date(2027, 2, 13),\n    progress: 0.4,\n  },\n  {\n    id: 'paint',\n    title: 'Paint the walls',\n    from: new Date(2027, 2, 15),\n    to: new Date(2027, 2, 19),\n    waitsFor: ['floor'],\n  },\n  {\n    id: 'opening',\n    title: 'Opening day',\n    from: new Date(2027, 3, 10),\n    milestone: true,\n    waitsFor: ['paint'],\n  },\n]\n\nexport function ShopPlan() {\n  const [tasks, setTasks] = useState(firstTasks)\n\n  return (\n    <ProjectTimeline\n      now={new Date(2027, 2, 9)}\n      onTasksChange={setTasks}\n      tasks={tasks}\n    />\n  )\n}",
   "api": [
     {
       "name": "tasks",

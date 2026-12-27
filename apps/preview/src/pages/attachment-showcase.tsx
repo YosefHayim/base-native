@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { StyleSheet } from 'react-native'
 import {
   Attachment,
   AttachmentAction,
@@ -6,13 +8,11 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from 'base-native/attachment'
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { Button } from 'base-native/button'
-import { FileIcon } from 'base-native/file-icon'
-import { Icon } from 'base-native/icon'
-import { useState } from 'react'
-import { StyleSheet } from 'react-native'
+} from 'touchmade/attachment'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { Button } from 'touchmade/button'
+import { FileIcon } from 'touchmade/file-icon'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/attachment.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

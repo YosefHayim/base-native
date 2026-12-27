@@ -1,5 +1,5 @@
-import { SignInScreen } from 'base-native/sign-in-screen'
 import type { ComponentProps } from 'react'
+import { SignInScreen } from 'touchmade/sign-in-screen'
 
 import copy from '@/copy/sign-in-screen.json'
 import { exampleApp } from '@/docs/example-app'

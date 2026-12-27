@@ -1,4 +1,6 @@
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Questionnaire,
   QuestionnaireActions,
@@ -15,9 +17,7 @@ import {
   QuestionnaireSkip,
   QuestionnaireSubmit,
   QuestionnaireTitle,
-} from 'base-native/questionnaire'
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/questionnaire'
 import copy from '@/copy/questionnaire.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

@@ -33,9 +33,9 @@
   "wordsFront": "Ver a frente",
   "wordsLeft": "E",
   "wordsRight": "D",
-  "installCommand": "npx base-native add body-map",
-  "manualImport": "import { BodyMap } from 'base-native/body-map'",
-  "codeSample": "import { BodyMap, type BodyMapValue } from 'base-native/body-map'\nimport { useState } from 'react'\n\nexport function PainMap() {\n  const [pain, setPain] = useState<BodyMapValue>({ 'right-knee': 3 })\n\n  return (\n    <BodyMap\n      label=\"Where does it hurt?\"\n      onValueChange={setPain}\n      value={pain}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add body-map",
+  "manualImport": "import { BodyMap } from 'touchmade/body-map'",
+  "codeSample": "import { useState } from 'react'\nimport { BodyMap, type BodyMapValue } from 'touchmade/body-map'\n\nexport function PainMap() {\n  const [pain, setPain] = useState<BodyMapValue>({ 'right-knee': 3 })\n\n  return (\n    <BodyMap\n      label=\"Where does it hurt?\"\n      onValueChange={setPain}\n      value={pain}\n    />\n  )\n}",
   "api": [
     {
       "name": "value",

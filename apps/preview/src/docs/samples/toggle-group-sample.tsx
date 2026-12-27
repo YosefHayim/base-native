@@ -1,4 +1,4 @@
-import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
+import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/toggle-group.json'
 

@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { LessonPath } from 'base-native/lesson-path'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { LessonPath } from 'touchmade/lesson-path'
 
 import copy from '@/copy/lesson-path.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

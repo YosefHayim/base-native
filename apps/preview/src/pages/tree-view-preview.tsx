@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { type TreeBranch, TreeView } from 'base-native/tree-view'
 import { StyleSheet } from 'react-native'
+import { design } from 'touchmade/design'
+import { type TreeBranch, TreeView } from 'touchmade/tree-view'
 import copy from '@/copy/tree-view.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

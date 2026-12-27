@@ -1,4 +1,4 @@
-import { LegalScreen } from 'base-native/legal-screen'
+import { LegalScreen } from 'touchmade/legal-screen'
 
 import copy from '@/copy/legal-screen.json'
 

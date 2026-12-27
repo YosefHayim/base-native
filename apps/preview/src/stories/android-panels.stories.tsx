@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { BackHandler, Platform, StyleSheet, Text, View } from 'react-native'
+import { expect, fireEvent, spyOn, waitFor } from 'storybook/test'
 import {
   Combobox,
   ComboboxContent,
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from 'base-native/combobox'
-import { BackHandler, Platform, StyleSheet, Text, View } from 'react-native'
-import { expect, fireEvent, spyOn, waitFor } from 'storybook/test'
+} from 'touchmade/combobox'
 
 const CITIES = ['Haifa', 'Jaffa', 'Eilat']
 

@@ -1,4 +1,4 @@
-import { FeedbackScreen } from 'base-native/feedback-screen'
+import { FeedbackScreen } from 'touchmade/feedback-screen'
 
 import copy from '@/copy/feedback-screen.json'
 import en from '@/en.json'
@@ -19,7 +19,7 @@ const opensScreen = {
 export const feedbackScreenPlayground = createPlayground({
   control: FeedbackScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/feedback-screen': { FeedbackScreen } },
+  importsByPath: { 'touchmade/feedback-screen': { FeedbackScreen } },
   isScreen: true,
   start: (
     <FeedbackScreen

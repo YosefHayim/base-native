@@ -1,6 +1,3 @@
-import type { ScannedCode } from 'base-native/code-scanner'
-import { readQrModules } from 'base-native/qr-code'
-import { useReducedMotion } from 'base-native/use-reduced-motion'
 import { useEffect, useId, useState } from 'react'
 import {
   Animated,
@@ -21,6 +18,9 @@ import Svg, {
   Stop,
   Text as SvgText,
 } from 'react-native-svg'
+import type { ScannedCode } from 'touchmade/code-scanner'
+import { readQrModules } from 'touchmade/qr-code'
+import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/code-scanner.json'
 

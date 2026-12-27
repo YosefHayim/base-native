@@ -1,11 +1,11 @@
-import { design } from 'base-native/design'
+import type { ReactElement } from 'react'
+import { StyleSheet, Text, type ViewStyle } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from 'base-native/resizable'
-import type { ReactElement } from 'react'
-import { StyleSheet, Text, type ViewStyle } from 'react-native'
+} from 'touchmade/resizable'
 import copy from '@/copy/resizable.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

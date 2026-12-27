@@ -1,9 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import {
-  type ConfidencePart,
-  ConfidenceText,
-} from 'base-native/confidence-text'
 import { expect, waitFor } from 'storybook/test'
+import { type ConfidencePart, ConfidenceText } from 'touchmade/confidence-text'
 
 import copy from '@/copy/confidence-text.json'
 import { ConfidenceTextPreview } from '@/pages/confidence-text-preview'

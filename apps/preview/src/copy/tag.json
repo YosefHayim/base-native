@@ -14,9 +14,9 @@
   "closableApi": "onClose",
   "plainName": "Plain",
   "plainApi": "label",
-  "installCommand": "npx base-native add tag",
-  "manualImport": "import { Tag } from 'base-native/tag'",
-  "codeSample": "import { Tag } from 'base-native/tag'\n\nexport function TagSample() {\n  return <Tag label=\"Name\" />\n}",
+  "installCommand": "npx touchmade add tag",
+  "manualImport": "import { Tag } from 'touchmade/tag'",
+  "codeSample": "import { Tag } from 'touchmade/tag'\n\nexport function TagSample() {\n  return <Tag label=\"Name\" />\n}",
   "api": [
     {
       "name": "label",

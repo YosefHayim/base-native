@@ -40,9 +40,9 @@
   "emptyTitle": "No invoices yet",
   "emptyDescription": "The first one you send appears here.",
   "noMatchName": "No match",
-  "installCommand": "npx base-native add data-table",
-  "manualImport": "import { DataTable } from 'base-native/data-table'",
-  "codeSample": "import { DataTable, type DataTableColumn } from 'base-native/data-table'\n\ninterface Invoice {\n  id: string\n  customer: string\n  status: string\n  amount: number\n}\n\nconst invoices: Invoice[] = [\n  { id: 'INV-4001', customer: 'Alder & Finch', status: 'Paid', amount: 1240 },\n  { id: 'INV-4002', customer: 'Casa Moreno', status: 'Open', amount: 86.5 },\n]\n\nfunction writeEuros(amount: string | number) {\n  return `€${Number(amount).toFixed(2)}`\n}\n\nconst columns: DataTableColumn<Invoice>[] = [\n  { id: 'customer', heading: 'Customer', pinned: true },\n  { id: 'status', heading: 'Status', kind: 'choice' },\n  {\n    id: 'amount',\n    heading: 'Amount',\n    kind: 'number',\n    formatValue: writeEuros,\n  },\n]\n\nexport function InvoiceTable() {\n  return (\n    <DataTable\n      columns={columns}\n      label=\"Invoices\"\n      pageSize={20}\n      rows={invoices}\n      selectable\n    />\n  )\n}",
+  "installCommand": "npx touchmade add data-table",
+  "manualImport": "import { DataTable } from 'touchmade/data-table'",
+  "codeSample": "import { DataTable, type DataTableColumn } from 'touchmade/data-table'\n\ninterface Invoice {\n  id: string\n  customer: string\n  status: string\n  amount: number\n}\n\nconst invoices: Invoice[] = [\n  { id: 'INV-4001', customer: 'Alder & Finch', status: 'Paid', amount: 1240 },\n  { id: 'INV-4002', customer: 'Casa Moreno', status: 'Open', amount: 86.5 },\n]\n\nfunction writeEuros(amount: string | number) {\n  return `€${Number(amount).toFixed(2)}`\n}\n\nconst columns: DataTableColumn<Invoice>[] = [\n  { id: 'customer', heading: 'Customer', pinned: true },\n  { id: 'status', heading: 'Status', kind: 'choice' },\n  {\n    id: 'amount',\n    heading: 'Amount',\n    kind: 'number',\n    formatValue: writeEuros,\n  },\n]\n\nexport function InvoiceTable() {\n  return (\n    <DataTable\n      columns={columns}\n      label=\"Invoices\"\n      pageSize={20}\n      rows={invoices}\n      selectable\n    />\n  )\n}",
   "api": [
     {
       "name": "DataTable label",

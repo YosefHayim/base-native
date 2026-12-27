@@ -1,4 +1,4 @@
-import { GradientPicker } from 'base-native/gradient-picker'
+import { GradientPicker } from 'touchmade/gradient-picker'
 
 import copy from '@/copy/gradient-picker.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const gradientPickerPlayground = createPlayground({
   control: GradientPicker,
   apiRows: copy.api,
-  importsByPath: { 'base-native/gradient-picker': { GradientPicker } },
+  importsByPath: { 'touchmade/gradient-picker': { GradientPicker } },
   start: (
     <GradientPicker
       copy={{

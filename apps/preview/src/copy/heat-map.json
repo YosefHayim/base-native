@@ -85,9 +85,9 @@
   "quietRows": ["Mon", "Tue"],
   "quietColumns": ["Morning", "Midday", "Evening"],
   "quietValues": [[0, 0, 0], [0, 1, 0]],
-  "installCommand": "npx base-native add heat-map",
-  "manualImport": "import { HeatMap } from 'base-native/heat-map'",
-  "codeSample": "import { HeatMap } from 'base-native/heat-map'\n\nconst rows = ['Mon', 'Tue', 'Wed']\nconst columns = ['8:00', '12:00', '16:00', '20:00']\nconst visits = [\n  [12, 40, 32, 8],\n  [9, 44, 38, 12],\n  [15, 52, null, 20],\n]\n\nexport function HeatMapSample() {\n  return (\n    <HeatMap\n      columns={columns}\n      label=\"Visits by weekday and hour\"\n      rows={rows}\n      values={visits}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add heat-map",
+  "manualImport": "import { HeatMap } from 'touchmade/heat-map'",
+  "codeSample": "import { HeatMap } from 'touchmade/heat-map'\n\nconst rows = ['Mon', 'Tue', 'Wed']\nconst columns = ['8:00', '12:00', '16:00', '20:00']\nconst visits = [\n  [12, 40, 32, 8],\n  [9, 44, 38, 12],\n  [15, 52, null, 20],\n]\n\nexport function HeatMapSample() {\n  return (\n    <HeatMap\n      columns={columns}\n      label=\"Visits by weekday and hour\"\n      rows={rows}\n      values={visits}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

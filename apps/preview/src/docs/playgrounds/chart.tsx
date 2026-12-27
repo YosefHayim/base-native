@@ -1,4 +1,4 @@
-import { Chart } from 'base-native/chart'
+import { Chart } from 'touchmade/chart'
 
 import copy from '@/copy/chart.json'
 
@@ -26,6 +26,6 @@ const series = [
 export const chartPlayground = createPlayground({
   control: Chart,
   apiRows: copy.api,
-  importsByPath: { 'base-native/chart': { Chart } },
+  importsByPath: { 'touchmade/chart': { Chart } },
   start: <Chart series={series} type="area" />,
 })

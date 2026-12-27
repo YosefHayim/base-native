@@ -1,8 +1,8 @@
-import { Illustration } from 'base-native/illustration'
-import { cameraScene } from 'base-native/illustration-camera'
-import { cartScene } from 'base-native/illustration-cart'
-import { trophyScene } from 'base-native/illustration-trophy'
 import { StyleSheet, View } from 'react-native'
+import { Illustration } from 'touchmade/illustration'
+import { cameraScene } from 'touchmade/illustration-camera'
+import { cartScene } from 'touchmade/illustration-cart'
+import { trophyScene } from 'touchmade/illustration-trophy'
 
 export function IllustrationSample() {
   return (

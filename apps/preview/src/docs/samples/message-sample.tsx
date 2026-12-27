@@ -1,12 +1,12 @@
-import { design } from 'base-native/design'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Message,
   MessageAvatar,
   MessageContent,
   MessageFooter,
   MessageHeader,
-} from 'base-native/message'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/message'
 
 import copy from '@/copy/message.json'
 

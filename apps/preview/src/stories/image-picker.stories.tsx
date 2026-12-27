@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ImagePicker } from 'base-native/image-picker'
 import { expect } from 'storybook/test'
+import { ImagePicker } from 'touchmade/image-picker'
 
 import copy from '@/copy/image-picker.json'
 

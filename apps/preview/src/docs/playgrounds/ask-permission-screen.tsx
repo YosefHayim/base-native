@@ -1,6 +1,6 @@
-import { AskPermissionScreen } from 'base-native/ask-permission-screen'
-import { Icon } from 'base-native/icon'
-import { NotificationWeek } from 'base-native/notification-week'
+import { AskPermissionScreen } from 'touchmade/ask-permission-screen'
+import { Icon } from 'touchmade/icon'
+import { NotificationWeek } from 'touchmade/notification-week'
 
 import copy from '@/copy/ask-permission-screen.json'
 import en from '@/en.json'
@@ -19,9 +19,9 @@ export const askPermissionScreenPlayground = createPlayground({
   control: AskPermissionScreen,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/ask-permission-screen': { AskPermissionScreen },
-    'base-native/icon': { Icon },
-    'base-native/notification-week': { NotificationWeek },
+    'touchmade/ask-permission-screen': { AskPermissionScreen },
+    'touchmade/icon': { Icon },
+    'touchmade/notification-week': { NotificationWeek },
   },
   isScreen: true,
   // The other permissions don't take onLater and onBack.

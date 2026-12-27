@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { DirectionProvider } from 'base-native/direction'
-import { ShimmerText } from 'base-native/shimmer-text'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { DirectionProvider } from 'touchmade/direction'
+import { ShimmerText } from 'touchmade/shimmer-text'
 
 import copy from '@/copy/shimmer-text.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

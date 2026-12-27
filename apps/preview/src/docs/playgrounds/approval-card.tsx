@@ -1,4 +1,4 @@
-import { ApprovalCard } from 'base-native/approval-card'
+import { ApprovalCard } from 'touchmade/approval-card'
 
 import copy from '@/copy/approval-card.json'
 
@@ -13,7 +13,7 @@ export const approvalCardPlayground = createPlayground({
   control: ApprovalCard,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/approval-card': { ApprovalCard },
+    'touchmade/approval-card': { ApprovalCard },
   },
   start: (
     <ApprovalCard

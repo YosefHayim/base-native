@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { type BillShares, BillSplitter } from 'base-native/bill-splitter'
-import { Button } from 'base-native/button'
-import { DirectionProvider } from 'base-native/direction'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
+import { type BillShares, BillSplitter } from 'touchmade/bill-splitter'
+import { Button } from 'touchmade/button'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/bill-splitter.json'
 import { BillSplitterShowcase } from '@/pages/bill-splitter-showcase'

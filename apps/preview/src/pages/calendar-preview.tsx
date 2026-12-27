@@ -1,5 +1,5 @@
-import { Calendar } from 'base-native/calendar'
 import { useState } from 'react'
+import { Calendar } from 'touchmade/calendar'
 import copy from '@/copy/calendar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { CalendarPair } from '@/pages/calendar-pair'

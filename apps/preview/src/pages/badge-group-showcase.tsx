@@ -1,8 +1,8 @@
-import { BadgeGroup } from 'base-native/badge-group'
-import { CrossFade } from 'base-native/cross-fade'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { BadgeGroup } from 'touchmade/badge-group'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/badge-group.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

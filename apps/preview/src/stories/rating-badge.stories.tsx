@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { RatingBadge } from 'base-native/rating-badge'
+import { RatingBadge } from 'touchmade/rating-badge'
 
 import copy from '@/copy/rating.json'
 

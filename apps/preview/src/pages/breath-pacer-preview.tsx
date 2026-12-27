@@ -1,9 +1,9 @@
-import { BreathPacer } from 'base-native/breath-pacer'
-import { Button } from 'base-native/button'
-import { createDesign } from 'base-native/design'
-import { DesignProvider } from 'base-native/design-provider'
 import { useState, useSyncExternalStore } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { BreathPacer } from 'touchmade/breath-pacer'
+import { Button } from 'touchmade/button'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
 
 import copy from '@/copy/breath-pacer.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

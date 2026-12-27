@@ -1,4 +1,4 @@
-import { FileIcon } from 'base-native/file-icon'
+import { FileIcon } from 'touchmade/file-icon'
 
 import copy from '@/copy/file-icon.json'
 
@@ -7,7 +7,7 @@ import { createPlayground } from '../playground-section/playground'
 export const fileIconPlayground = createPlayground({
   control: FileIcon,
   apiRows: copy.api,
-  importsByPath: { 'base-native/file-icon': { FileIcon } },
+  importsByPath: { 'touchmade/file-icon': { FileIcon } },
   start: <FileIcon kind="pdf" size="xl" />,
   leavesOut: ['width', 'height'],
   kinds: {

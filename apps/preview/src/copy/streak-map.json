@@ -16,9 +16,9 @@
   "showcaseDays": "days",
   "showcasePages": "pages on",
   "showcaseNoRecord": "No record on",
-  "installCommand": "npx base-native add streak-map",
-  "manualImport": "import { StreakMap } from 'base-native/streak-map'",
-  "codeSample": "import { StreakMap } from 'base-native/streak-map'\n\nconst workouts = { '2027-03-10': 1, '2027-03-11': 0, '2027-03-12': 3 }\n\nexport function StreakMapSample() {\n  return <StreakMap days={workouts} />\n}",
+  "installCommand": "npx touchmade add streak-map",
+  "manualImport": "import { StreakMap } from 'touchmade/streak-map'",
+  "codeSample": "import { StreakMap } from 'touchmade/streak-map'\n\nconst workouts = { '2027-03-10': 1, '2027-03-11': 0, '2027-03-12': 3 }\n\nexport function StreakMapSample() {\n  return <StreakMap days={workouts} />\n}",
   "api": [
     {
       "name": "days",

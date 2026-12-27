@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { ReorderList, type ReorderPlace } from 'base-native/reorder-list'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ReorderList, type ReorderPlace } from 'touchmade/reorder-list'
 
 import copy from '@/copy/reorder-list.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

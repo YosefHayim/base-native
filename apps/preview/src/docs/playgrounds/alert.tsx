@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle } from 'base-native/alert'
+import { Alert, AlertDescription, AlertTitle } from 'touchmade/alert'
 
 import copy from '@/copy/alert.json'
 
@@ -8,7 +8,7 @@ export const alertPlayground = createPlayground({
   control: Alert,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/alert': { Alert, AlertDescription, AlertTitle },
+    'touchmade/alert': { Alert, AlertDescription, AlertTitle },
   },
   start: (
     <Alert

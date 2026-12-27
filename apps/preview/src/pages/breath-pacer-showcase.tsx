@@ -1,7 +1,7 @@
-import { BreathPacer } from 'base-native/breath-pacer'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { BreathPacer } from 'touchmade/breath-pacer'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/breath-pacer.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

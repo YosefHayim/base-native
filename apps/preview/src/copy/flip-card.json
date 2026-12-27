@@ -56,9 +56,9 @@
   "appBack": "Under the name Noa, by the window",
   "appShow": "Details",
   "appHide": "Done",
-  "installCommand": "npx base-native add flip-card",
-  "manualImport": "import { FlipCard } from 'base-native/flip-card'",
-  "codeSample": "import { FlipCard } from 'base-native/flip-card'\nimport { Text } from 'react-native'\n\nexport function WordCard() {\n  return (\n    <FlipCard\n      back={<Text>the window</Text>}\n      front={<Text>a janela</Text>}\n      turnLabel=\"Show the meaning\"\n      turnBackLabel=\"Show the word\"\n    />\n  )\n}",
+  "installCommand": "npx touchmade add flip-card",
+  "manualImport": "import { FlipCard } from 'touchmade/flip-card'",
+  "codeSample": "import { Text } from 'react-native'\nimport { FlipCard } from 'touchmade/flip-card'\n\nexport function WordCard() {\n  return (\n    <FlipCard\n      back={<Text>the window</Text>}\n      front={<Text>a janela</Text>}\n      turnLabel=\"Show the meaning\"\n      turnBackLabel=\"Show the word\"\n    />\n  )\n}",
   "api": [
     {
       "name": "front",

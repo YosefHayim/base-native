@@ -1,4 +1,4 @@
-import { OrderSummary } from 'base-native/order-summary'
+import { OrderSummary } from 'touchmade/order-summary'
 
 import copy from '@/copy/order-summary.json'
 
@@ -10,7 +10,7 @@ export const orderSummaryPlayground = createPlayground({
   control: OrderSummary,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/order-summary': { OrderSummary },
+    'touchmade/order-summary': { OrderSummary },
   },
   start: (
     <OrderSummary

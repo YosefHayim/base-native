@@ -41,9 +41,9 @@
     "failed": "Cannot share",
     "failedLine": "onShare answered with a problem"
   },
-  "installCommand": "npx base-native add invite-screen",
-  "manualImport": "import { InviteScreen } from 'base-native/invite-screen'",
-  "codeSample": "import { InviteScreen } from 'base-native/invite-screen'\nimport { setStringAsync } from 'expo-clipboard'\nimport { Share } from 'react-native'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function InvitePage({ invitation }: { invitation: Invitation }) {\n  const insets = useSafeAreaInsets()\n\n  async function shareLink() {\n    await Share.share({ message: invitation.link })\n  }\n\n  async function copy(text: string) {\n    await setStringAsync(text)\n  }\n\n  return (\n    <InviteScreen\n      code={invitation.code}\n      friends={invitation.friends}\n      insets={insets}\n      link={invitation.link}\n      person={invitation.person}\n      onBack={router.back}\n      onCopy={copy}\n      onShare={shareLink}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add invite-screen",
+  "manualImport": "import { InviteScreen } from 'touchmade/invite-screen'",
+  "codeSample": "import { setStringAsync } from 'expo-clipboard'\nimport { Share } from 'react-native'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { InviteScreen } from 'touchmade/invite-screen'\n\nexport function InvitePage({ invitation }: { invitation: Invitation }) {\n  const insets = useSafeAreaInsets()\n\n  async function shareLink() {\n    await Share.share({ message: invitation.link })\n  }\n\n  async function copy(text: string) {\n    await setStringAsync(text)\n  }\n\n  return (\n    <InviteScreen\n      code={invitation.code}\n      friends={invitation.friends}\n      insets={insets}\n      link={invitation.link}\n      person={invitation.person}\n      onBack={router.back}\n      onCopy={copy}\n      onShare={shareLink}\n    />\n  )\n}",
   "api": [
     {
       "name": "person",

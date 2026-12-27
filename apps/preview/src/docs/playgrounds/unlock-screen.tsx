@@ -1,4 +1,4 @@
-import { UnlockScreen } from 'base-native/unlock-screen'
+import { UnlockScreen } from 'touchmade/unlock-screen'
 
 import copy from '@/copy/unlock-screen.json'
 import en from '@/en.json'
@@ -16,7 +16,7 @@ const opensScreen = {
 export const unlockScreenPlayground = createPlayground({
   control: UnlockScreen,
   apiRows: copy.api,
-  importsByPath: { 'base-native/unlock-screen': { UnlockScreen } },
+  importsByPath: { 'touchmade/unlock-screen': { UnlockScreen } },
   isScreen: true,
   start: (
     <UnlockScreen

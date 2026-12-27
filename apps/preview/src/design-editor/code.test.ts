@@ -1,6 +1,6 @@
-import { createDesign } from 'base-native/design'
-import { entrancePresets } from 'base-native/entrance'
-import { createLanguage } from 'base-native/language'
+import { createDesign } from 'touchmade/design'
+import { entrancePresets } from 'touchmade/entrance'
+import { createLanguage } from 'touchmade/language'
 import { describe, expect, test } from 'vitest'
 
 import { writeDesignCode } from './code'

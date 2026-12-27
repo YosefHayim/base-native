@@ -1,13 +1,13 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { ListFooter } from 'base-native/list-footer'
+import { useEffect, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ListFooter } from 'touchmade/list-footer'
 import {
   type ListRow,
   type ListSection,
   SectionList,
-} from 'base-native/section-list'
-import { useEffect, useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/section-list'
 
 import copy from '@/copy/section-list.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

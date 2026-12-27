@@ -1,4 +1,4 @@
-import { SelectionBar } from 'base-native/selection-bar'
+import { SelectionBar } from 'touchmade/selection-bar'
 
 import copy from '@/copy/selection-bar.json'
 
@@ -11,7 +11,7 @@ export const selectionBarPlayground = createPlayground({
   control: SelectionBar,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/selection-bar': { SelectionBar },
+    'touchmade/selection-bar': { SelectionBar },
   },
   kinds: {
     count: { type: 'number', least: 0, most: 20, step: 1 },

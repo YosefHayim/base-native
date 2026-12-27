@@ -1,8 +1,8 @@
-import { CardWallet, type CardWalletCard } from 'base-native/card-wallet'
-import { design } from 'base-native/design'
 import { type ReactNode, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
+import { CardWallet, type CardWalletCard } from 'touchmade/card-wallet'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/card-wallet.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,4 +1,4 @@
-import { MemoryShelf } from 'base-native/memory-shelf'
+import { MemoryShelf } from 'touchmade/memory-shelf'
 
 import copy from '@/copy/memory-shelf.json'
 
@@ -13,7 +13,7 @@ export const memoryShelfPlayground = createPlayground({
   control: MemoryShelf,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/memory-shelf': { MemoryShelf },
+    'touchmade/memory-shelf': { MemoryShelf },
   },
   dataTypes: { value: 'Memory[]' },
   start: (

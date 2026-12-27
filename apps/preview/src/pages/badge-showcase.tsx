@@ -1,8 +1,8 @@
-import { Badge, type BadgeVariant } from 'base-native/badge'
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Badge, type BadgeVariant } from 'touchmade/badge'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/badge.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

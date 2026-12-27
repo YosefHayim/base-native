@@ -34,9 +34,9 @@
   "chevronApi": "divider=\"chevron\"\nDropdownMenu",
   "slashName": "Slash",
   "slashApi": "divider=\"slash\"\nDropdownMenu",
-  "installCommand": "npx base-native add breadcrumb",
-  "manualImport": "import { Breadcrumb } from 'base-native/breadcrumb'",
-  "codeSample": "import {\n  Breadcrumb,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from 'base-native/breadcrumb'\n\nexport function BreadcrumbSample() {\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink>Drive</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbPage>Design</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  )\n}",
+  "installCommand": "npx touchmade add breadcrumb",
+  "manualImport": "import { Breadcrumb } from 'touchmade/breadcrumb'",
+  "codeSample": "import {\n  Breadcrumb,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from 'touchmade/breadcrumb'\n\nexport function BreadcrumbSample() {\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink>Drive</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbPage>Design</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  )\n}",
   "api": [
     {
       "name": "Breadcrumb children",

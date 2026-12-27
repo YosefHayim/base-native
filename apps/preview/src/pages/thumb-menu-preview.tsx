@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { ThumbMenu } from 'base-native/thumb-menu'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ThumbMenu } from 'touchmade/thumb-menu'
 
 import copy from '@/copy/thumb-menu.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

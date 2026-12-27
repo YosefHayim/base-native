@@ -24,9 +24,9 @@
     "missed": "Missed",
     "missedLine": "One press to call back"
   },
-  "installCommand": "npx base-native add incoming-call-screen",
-  "manualImport": "import { IncomingCallScreen } from 'base-native/incoming-call-screen'",
-  "codeSample": "import {\n  type CallKind,\n  IncomingCallScreen,\n} from 'base-native/incoming-call-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\n// While the app is closed, the phone shows its own screen: use CallKit on an\n// iPhone and a full-screen notification on Android. This one is for the app.\nexport function IncomingCallPage() {\n  const insets = useSafeAreaInsets()\n\n  async function accept(answered: CallKind) {\n    await room.connect(call.url, call.token)\n    await room.localParticipant.setCameraEnabled(answered == 'video')\n    router.replace('/call')\n  }\n\n  return (\n    <IncomingCallScreen\n      callId={call.id}\n      insets={insets}\n      kind=\"video\"\n      note=\"Second call today\"\n      person={{ name: 'Noa Levi' }}\n      onAccept={accept}\n      onDecline={calls.decline}\n      onReply={calls.declineWithMessage}\n      onSilence={ringtone.stop}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add incoming-call-screen",
+  "manualImport": "import { IncomingCallScreen } from 'touchmade/incoming-call-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport {\n  type CallKind,\n  IncomingCallScreen,\n} from 'touchmade/incoming-call-screen'\n\n// While the app is closed, the phone shows its own screen: use CallKit on an\n// iPhone and a full-screen notification on Android. This one is for the app.\nexport function IncomingCallPage() {\n  const insets = useSafeAreaInsets()\n\n  async function accept(answered: CallKind) {\n    await room.connect(call.url, call.token)\n    await room.localParticipant.setCameraEnabled(answered == 'video')\n    router.replace('/call')\n  }\n\n  return (\n    <IncomingCallScreen\n      callId={call.id}\n      insets={insets}\n      kind=\"video\"\n      note=\"Second call today\"\n      person={{ name: 'Noa Levi' }}\n      onAccept={accept}\n      onDecline={calls.decline}\n      onReply={calls.declineWithMessage}\n      onSilence={ringtone.stop}\n    />\n  )\n}",
   "api": [
     {
       "name": "callId",

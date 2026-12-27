@@ -1,12 +1,12 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
+import { useEffect, useState } from 'react'
+import { FlatList, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   ListFooter,
   type ListFooterStatus,
   useNextPage,
-} from 'base-native/list-footer'
-import { useEffect, useState } from 'react'
-import { FlatList, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/list-footer'
 
 import copy from '@/copy/list-footer.json'
 import { docsColors } from '@/docs/docs-colors'

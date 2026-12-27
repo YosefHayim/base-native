@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { DirectionProvider } from 'base-native/direction'
-import { ImageComparison } from 'base-native/image-comparison'
 import { expect } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { ImageComparison } from 'touchmade/image-comparison'
 
 import copy from '@/copy/image-comparison.json'
 import { RoomDrawing } from '@/pages/room-drawing'

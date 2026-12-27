@@ -1,5 +1,5 @@
-import { AskPermissionScreen } from 'base-native/ask-permission-screen'
 import { useState } from 'react'
+import { AskPermissionScreen } from 'touchmade/ask-permission-screen'
 
 import copy from '@/copy/ask-permission-screen.json'
 import { ComponentPage } from '@/docs/component-page'

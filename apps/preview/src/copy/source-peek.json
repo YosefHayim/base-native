@@ -77,9 +77,9 @@
   "sampleQuoteStart": "They slept ",
   "sampleQuoteMarked": "41 minutes",
   "sampleQuoteEnd": " less and felt fine.",
-  "installCommand": "npx base-native add source-peek",
-  "manualImport": "import { SourcePeek } from 'base-native/source-peek'",
-  "codeSample": "import { SourcePeek } from 'base-native/source-peek'\nimport { Text } from 'react-native'\n\nconst sources = [\n  {\n    id: 'six-hour-cup',\n    site: 'Nightdesk',\n    title: 'The six-hour cup',\n    quote: 'Those who drank coffee six hours before bed slept 41 minutes less.',\n    markedWords: 'slept 41 minutes less',\n    date: '14 March 2027',\n    url: 'https://example.com/six-hour-cup',\n  },\n]\n\nexport function Answer() {\n  return (\n    <Text>\n      A late cup costs about forty minutes of sleep.\n      <SourcePeek label=\"1\" sources={sources} />\n    </Text>\n  )\n}",
+  "installCommand": "npx touchmade add source-peek",
+  "manualImport": "import { SourcePeek } from 'touchmade/source-peek'",
+  "codeSample": "import { Text } from 'react-native'\nimport { SourcePeek } from 'touchmade/source-peek'\n\nconst sources = [\n  {\n    id: 'six-hour-cup',\n    site: 'Nightdesk',\n    title: 'The six-hour cup',\n    quote: 'Those who drank coffee six hours before bed slept 41 minutes less.',\n    markedWords: 'slept 41 minutes less',\n    date: '14 March 2027',\n    url: 'https://example.com/six-hour-cup',\n  },\n]\n\nexport function Answer() {\n  return (\n    <Text>\n      A late cup costs about forty minutes of sleep.\n      <SourcePeek label=\"1\" sources={sources} />\n    </Text>\n  )\n}",
   "api": [
     {
       "name": "label",

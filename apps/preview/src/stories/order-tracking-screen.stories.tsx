@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { OrderTrackingScreen } from 'base-native/order-tracking-screen'
 import { expect, fn } from 'storybook/test'
+import { OrderTrackingScreen } from 'touchmade/order-tracking-screen'
 
 import shop from '@/copy/buying-flow.json'
 

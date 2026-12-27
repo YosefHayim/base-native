@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { WheelPicker } from 'base-native/wheel-picker'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { WheelPicker } from 'touchmade/wheel-picker'
 
 import copy from '@/copy/wheel-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

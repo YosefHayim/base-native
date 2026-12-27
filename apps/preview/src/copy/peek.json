@@ -40,9 +40,9 @@
   "appLabel": "Salary, March 2027",
   "appWords": "€4,315.00",
   "playgroundWords": "€12,480.50",
-  "installCommand": "npx base-native add peek",
-  "manualImport": "import { Peek } from 'base-native/peek'",
-  "codeSample": "import { Peek } from 'base-native/peek'\n\nconst large = { fontSize: 32 }\n\nexport function Balance() {\n  return (\n    <Peek label=\"Balance\" textStyle={large}>\n      €12,480.50\n    </Peek>\n  )\n}",
+  "installCommand": "npx touchmade add peek",
+  "manualImport": "import { Peek } from 'touchmade/peek'",
+  "codeSample": "import { Peek } from 'touchmade/peek'\n\nconst large = { fontSize: 32 }\n\nexport function Balance() {\n  return (\n    <Peek label=\"Balance\" textStyle={large}>\n      €12,480.50\n    </Peek>\n  )\n}",
   "api": [
     {
       "name": "label",

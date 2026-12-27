@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { Icon } from 'base-native/icon'
-import { Illustration } from 'base-native/illustration'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
+import { Illustration } from 'touchmade/illustration'
 
 import copy from '@/copy/illustrations.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

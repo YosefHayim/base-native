@@ -1,5 +1,5 @@
-import { ImageComparison } from 'base-native/image-comparison'
 import { Image } from 'react-native'
+import { ImageComparison } from 'touchmade/image-comparison'
 
 import copy from '@/copy/image-comparison.json'
 
@@ -15,7 +15,7 @@ export const imageComparisonPlayground = createPlayground({
   control: ImageComparison,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/image-comparison': { ImageComparison },
+    'touchmade/image-comparison': { ImageComparison },
     'react-native': { Image },
   },
   start: (

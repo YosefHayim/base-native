@@ -104,9 +104,9 @@
   ],
   "offName": "Switched off",
   "offApi": "disabled",
-  "installCommand": "npx base-native add radio-tuner",
-  "manualImport": "import { RadioTuner } from 'base-native/radio-tuner'",
-  "codeSample": "import { RadioTuner } from 'base-native/radio-tuner'\nimport { useState } from 'react'\n\nconst stations = [\n  { id: 'meridian', label: 'Café Meridian', position: 91.3 },\n  { id: 'tundra', label: 'Radio Tundra', position: 94.8 },\n  { id: 'lumen', label: 'Lumen', position: 98.4 },\n]\n\nexport function NightRadio() {\n  const [stationId, setStationId] = useState('lumen')\n\n  return (\n    <RadioTuner\n      label=\"Station\"\n      max={108}\n      min={87}\n      onValueChange={setStationId}\n      options={stations}\n      step={0.1}\n      unitLabel=\"MHz\"\n      value={stationId}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add radio-tuner",
+  "manualImport": "import { RadioTuner } from 'touchmade/radio-tuner'",
+  "codeSample": "import { useState } from 'react'\nimport { RadioTuner } from 'touchmade/radio-tuner'\n\nconst stations = [\n  { id: 'meridian', label: 'Café Meridian', position: 91.3 },\n  { id: 'tundra', label: 'Radio Tundra', position: 94.8 },\n  { id: 'lumen', label: 'Lumen', position: 98.4 },\n]\n\nexport function NightRadio() {\n  const [stationId, setStationId] = useState('lumen')\n\n  return (\n    <RadioTuner\n      label=\"Station\"\n      max={108}\n      min={87}\n      onValueChange={setStationId}\n      options={stations}\n      step={0.1}\n      unitLabel=\"MHz\"\n      value={stationId}\n    />\n  )\n}",
   "api": [
     {
       "name": "label",

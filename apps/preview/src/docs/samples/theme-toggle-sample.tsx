@@ -1,5 +1,5 @@
-import { type Design, defaultDesign } from 'base-native/design'
 import Svg, { Circle, ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
+import { type Design, defaultDesign } from 'touchmade/design'
 
 interface TinyScreenProps {
   colors: Design

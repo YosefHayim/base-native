@@ -114,9 +114,9 @@
       "readings": [{ "label": "7 Jun", "amount": 38 }]
     }
   ],
-  "installCommand": "npx base-native add grouped-bars",
-  "manualImport": "import { GroupedBars } from 'base-native/grouped-bars'",
-  "codeSample": "import { GroupedBars } from 'base-native/grouped-bars'\n\nconst tickets = [\n  {\n    name: 'Adults',\n    readings: [\n      { label: '7 Jun', amount: 573 },\n      { label: '14 Jun', amount: 671 },\n      { label: '21 Jun', amount: 710 },\n    ],\n  },\n  {\n    name: 'Children',\n    readings: [\n      { label: '7 Jun', amount: 258 },\n      { label: '14 Jun', amount: 215 },\n      { label: '21 Jun', amount: 247 },\n    ],\n  },\n]\n\nexport function GroupedBarsSample() {\n  return <GroupedBars label=\"Tickets per week\" series={tickets} />\n}",
+  "installCommand": "npx touchmade add grouped-bars",
+  "manualImport": "import { GroupedBars } from 'touchmade/grouped-bars'",
+  "codeSample": "import { GroupedBars } from 'touchmade/grouped-bars'\n\nconst tickets = [\n  {\n    name: 'Adults',\n    readings: [\n      { label: '7 Jun', amount: 573 },\n      { label: '14 Jun', amount: 671 },\n      { label: '21 Jun', amount: 710 },\n    ],\n  },\n  {\n    name: 'Children',\n    readings: [\n      { label: '7 Jun', amount: 258 },\n      { label: '14 Jun', amount: 215 },\n      { label: '21 Jun', amount: 247 },\n    ],\n  },\n]\n\nexport function GroupedBarsSample() {\n  return <GroupedBars label=\"Tickets per week\" series={tickets} />\n}",
   "api": [
     {
       "name": "label",

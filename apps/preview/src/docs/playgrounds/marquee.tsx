@@ -1,5 +1,5 @@
-import { Badge } from 'base-native/badge'
-import { Marquee } from 'base-native/marquee'
+import { Badge } from 'touchmade/badge'
+import { Marquee } from 'touchmade/marquee'
 
 import copy from '@/copy/marquee.json'
 
@@ -9,8 +9,8 @@ export const marqueePlayground = createPlayground({
   control: Marquee,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/badge': { Badge },
-    'base-native/marquee': { Marquee },
+    'touchmade/badge': { Badge },
+    'touchmade/marquee': { Marquee },
   },
   start: (
     <Marquee gap={24} label={copy.noticesLabel} speed={40}>

@@ -41,9 +41,9 @@
   "awayApi": "presence=\"away\"",
   "offline": "Offline",
   "offlineApi": "presence=\"offline\"",
-  "installCommand": "npx base-native add dot",
-  "manualImport": "import { Dot } from 'base-native/dot'",
-  "codeSample": "import { Dot } from 'base-native/dot'\n\nexport function DotSample() {\n  return <Dot />\n}",
+  "installCommand": "npx touchmade add dot",
+  "manualImport": "import { Dot } from 'touchmade/dot'",
+  "codeSample": "import { Dot } from 'touchmade/dot'\n\nexport function DotSample() {\n  return <Dot />\n}",
   "api": [
     {
       "name": "size",

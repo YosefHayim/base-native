@@ -1,5 +1,7 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { Button } from 'touchmade/button'
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -7,9 +9,7 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from 'base-native/message-scroller'
-import { useState } from 'react'
-import { StyleSheet } from 'react-native'
+} from 'touchmade/message-scroller'
 
 import copy from '@/copy/message-scroller.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

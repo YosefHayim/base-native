@@ -33,9 +33,9 @@
   "playgroundText": "The night train leaves Vienna at 21:42. It reaches Venice at 08:24, just in time for the first boat. Couchettes sell out about five weeks ahead, so book them before the seats.",
   "playgroundMore": "Send the rest",
   "playgroundBack": "Start over",
-  "installCommand": "npx base-native add streaming-text",
-  "manualImport": "import { StreamingText } from 'base-native/streaming-text'",
-  "codeSample": "import {\n  StreamingText,\n  type StreamingTextStatus,\n} from 'base-native/streaming-text'\n\ninterface AnswerProps {\n  text: string\n  status: StreamingTextStatus\n  onEnd: (shownText: string) => void\n}\n\nexport function Answer({ text, status, onEnd }: AnswerProps) {\n  return <StreamingText status={status} text={text} onEnd={onEnd} />\n}",
+  "installCommand": "npx touchmade add streaming-text",
+  "manualImport": "import { StreamingText } from 'touchmade/streaming-text'",
+  "codeSample": "import {\n  StreamingText,\n  type StreamingTextStatus,\n} from 'touchmade/streaming-text'\n\ninterface AnswerProps {\n  text: string\n  status: StreamingTextStatus\n  onEnd: (shownText: string) => void\n}\n\nexport function Answer({ text, status, onEnd }: AnswerProps) {\n  return <StreamingText status={status} text={text} onEnd={onEnd} />\n}",
   "api": [
     {
       "name": "text",

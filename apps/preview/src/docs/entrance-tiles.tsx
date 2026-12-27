@@ -1,6 +1,3 @@
-import type { Design } from 'base-native/design'
-import { prepareLooks, useDesign, useLooks } from 'base-native/design-provider'
-import { type EntrancePreset, entrancePresets } from 'base-native/entrance'
 import { type Ref, useRef, useState } from 'react'
 import {
   type KeyDownEvent,
@@ -10,6 +7,9 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { type EntrancePreset, entrancePresets } from 'touchmade/entrance'
 
 import { docsColors } from './docs-colors'
 import { EntranceSign } from './entrance-signs'

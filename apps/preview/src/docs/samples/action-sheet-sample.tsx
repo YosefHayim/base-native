@@ -1,11 +1,11 @@
+import { StyleSheet, View } from 'react-native'
 import {
   ActionSheet,
   ActionSheetCancel,
   ActionSheetChoice,
   ActionSheetGroup,
-} from 'base-native/action-sheet'
-import { design } from 'base-native/design'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/action-sheet'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/action-sheet.json'
 

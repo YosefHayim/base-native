@@ -1,6 +1,6 @@
-import { AppBar, type AppBarCommand } from 'base-native/app-bar'
-import { design } from 'base-native/design'
 import { StyleSheet, View } from 'react-native'
+import { AppBar, type AppBarCommand } from 'touchmade/app-bar'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/app-bar.json'
 

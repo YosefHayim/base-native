@@ -1,7 +1,7 @@
-import { DataTable, type DataTableAction } from 'base-native/data-table'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { DataTable, type DataTableAction } from 'touchmade/data-table'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/data-table.json'
 import { docsColors } from '@/docs/docs-colors'

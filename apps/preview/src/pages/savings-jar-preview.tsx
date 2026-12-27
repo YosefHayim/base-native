@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { createDesign } from 'base-native/design'
-import { DesignProvider } from 'base-native/design-provider'
-import { SavingsJar } from 'base-native/savings-jar'
 import { useState, useSyncExternalStore } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
+import { SavingsJar } from 'touchmade/savings-jar'
 
 import copy from '@/copy/savings-jar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

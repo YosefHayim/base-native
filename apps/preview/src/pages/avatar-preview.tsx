@@ -1,3 +1,4 @@
+import { StyleSheet, View } from 'react-native'
 import {
   Avatar,
   AvatarBadge,
@@ -7,8 +8,7 @@ import {
   AvatarGroupCount,
   AvatarImage,
   type Presence,
-} from 'base-native/avatar'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/avatar'
 
 import copy from '@/copy/avatar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

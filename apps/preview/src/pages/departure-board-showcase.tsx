@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { DepartureBoard } from 'base-native/departure-board'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { DepartureBoard } from 'touchmade/departure-board'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/departure-board.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

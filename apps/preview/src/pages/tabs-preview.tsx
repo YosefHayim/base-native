@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'
 import { useState } from 'react'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from 'touchmade/tabs'
 import copy from '@/copy/tabs.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

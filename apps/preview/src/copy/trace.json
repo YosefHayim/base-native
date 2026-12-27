@@ -11,9 +11,9 @@
   "stepsNote": "One line stays put. Another folds a note under a chevron.",
   "stepsName": "Steps",
   "stepsApi": "status=\"running\"\nTraceCollapsible",
-  "installCommand": "npx base-native add trace",
-  "manualImport": "import { Trace } from 'base-native/trace'",
-  "codeSample": "import { Trace, TraceLine } from 'base-native/trace'\n\nexport function TraceSample() {\n  return (\n    <Trace>\n      <TraceLine status=\"running\">Reading the quote</TraceLine>\n    </Trace>\n  )\n}",
+  "installCommand": "npx touchmade add trace",
+  "manualImport": "import { Trace } from 'touchmade/trace'",
+  "codeSample": "import { Trace, TraceLine } from 'touchmade/trace'\n\nexport function TraceSample() {\n  return (\n    <Trace>\n      <TraceLine status=\"running\">Reading the quote</TraceLine>\n    </Trace>\n  )\n}",
   "api": [
     {
       "name": "Trace children",

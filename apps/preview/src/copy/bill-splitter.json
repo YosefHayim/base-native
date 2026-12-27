@@ -97,9 +97,9 @@
     "iris": 1500
   },
   "manyTotal": 10000,
-  "installCommand": "npx base-native add bill-splitter",
-  "manualImport": "import { BillSplitter } from 'base-native/bill-splitter'",
-  "codeSample": "import { type BillShares, BillSplitter } from 'base-native/bill-splitter'\nimport { useState } from 'react'\n\nconst friends = [\n  { id: 'noa', name: 'Noa' },\n  { id: 'ben', name: 'Ben' },\n  { id: 'ida', name: 'Ida' },\n]\n\nexport function DinnerSplit() {\n  const [shares, setShares] = useState<BillShares>({\n    noa: 3600,\n    ben: 2700,\n    ida: 2700,\n  })\n\n  return (\n    <BillSplitter\n      onValueChange={setShares}\n      people={friends}\n      total={9000}\n      value={shares}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add bill-splitter",
+  "manualImport": "import { BillSplitter } from 'touchmade/bill-splitter'",
+  "codeSample": "import { useState } from 'react'\nimport { type BillShares, BillSplitter } from 'touchmade/bill-splitter'\n\nconst friends = [\n  { id: 'noa', name: 'Noa' },\n  { id: 'ben', name: 'Ben' },\n  { id: 'ida', name: 'Ida' },\n]\n\nexport function DinnerSplit() {\n  const [shares, setShares] = useState<BillShares>({\n    noa: 3600,\n    ben: 2700,\n    ida: 2700,\n  })\n\n  return (\n    <BillSplitter\n      onValueChange={setShares}\n      people={friends}\n      total={9000}\n      value={shares}\n    />\n  )\n}",
   "api": [
     {
       "name": "people",

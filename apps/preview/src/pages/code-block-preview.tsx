@@ -1,3 +1,4 @@
+import { StyleSheet, Text } from 'react-native'
 import {
   CodeBlock,
   CodeBlockActions,
@@ -7,9 +8,8 @@ import {
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockTitle,
-} from 'base-native/code-block'
-import { design } from 'base-native/design'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/code-block'
+import { design } from 'touchmade/design'
 import copy from '@/copy/code-block.json'
 import { copyOnDevice } from '@/docs/copy-on-device'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

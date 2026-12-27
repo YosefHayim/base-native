@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Command, CommandInput } from 'base-native/command'
 import { StyleSheet, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
+import { Command, CommandInput } from 'touchmade/command'
 
 import copy from '@/copy/command.json'
 import {

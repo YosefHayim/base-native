@@ -289,9 +289,9 @@
   "signupApril": 40,
   "signupMay": 33,
   "signupJune": 58,
-  "installCommand": "npx base-native add chart",
-  "manualImport": "import { Chart } from 'base-native/chart'",
-  "codeSample": "import { Chart } from 'base-native/chart'\n\nconst series = [\n  {\n    name: 'Loaves',\n    readings: [\n      { label: '6 Mar', amount: 280 },\n      { label: '13 Mar', amount: 320 },\n      { label: '20 Mar', amount: 300 },\n      { label: '27 Mar', amount: 400 },\n    ],\n  },\n]\n\nexport function ChartSample() {\n  return <Chart series={series} type=\"area\" />\n}",
+  "installCommand": "npx touchmade add chart",
+  "manualImport": "import { Chart } from 'touchmade/chart'",
+  "codeSample": "import { Chart } from 'touchmade/chart'\n\nconst series = [\n  {\n    name: 'Loaves',\n    readings: [\n      { label: '6 Mar', amount: 280 },\n      { label: '13 Mar', amount: 320 },\n      { label: '20 Mar', amount: 300 },\n      { label: '27 Mar', amount: 400 },\n    ],\n  },\n]\n\nexport function ChartSample() {\n  return <Chart series={series} type=\"area\" />\n}",
   "api": [
     {
       "name": "Chart series",

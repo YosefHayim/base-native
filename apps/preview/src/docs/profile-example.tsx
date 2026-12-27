@@ -1,12 +1,12 @@
-import { Icon } from 'base-native/icon'
+import { Icon } from 'touchmade/icon'
 import {
   type ProfilePerson,
   ProfileScreen,
   type ProfileWords,
-} from 'base-native/profile-screen'
-import type { ScreenInsets } from 'base-native/screen-frame'
-import { ScreenRow, ScreenRowGroup } from 'base-native/screen-row'
-import { StreakMap } from 'base-native/streak-map'
+} from 'touchmade/profile-screen'
+import type { ScreenInsets } from 'touchmade/screen-frame'
+import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
+import { StreakMap } from 'touchmade/streak-map'
 
 import copy from '@/copy/profile-screen.json'
 

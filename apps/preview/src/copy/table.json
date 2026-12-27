@@ -64,9 +64,9 @@
   "refresh": "Refresh",
   "inviteAction": "Invite someone",
   "inviteConfirmation": "The invite is ready to send.",
-  "installCommand": "npx base-native add table",
-  "manualImport": "import { Table } from 'base-native/table'",
-  "codeSample": "import { Table, TableBody, TableCell, TableRow } from 'base-native/table'\n\nexport function TableSample() {\n  return (\n    <Table>\n      <TableBody>\n        <TableRow>\n          <TableCell>Bread flour</TableCell>\n          <TableCell>6 sacks</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  )\n}",
+  "installCommand": "npx touchmade add table",
+  "manualImport": "import { Table } from 'touchmade/table'",
+  "codeSample": "import { Table, TableBody, TableCell, TableRow } from 'touchmade/table'\n\nexport function TableSample() {\n  return (\n    <Table>\n      <TableBody>\n        <TableRow>\n          <TableCell>Bread flour</TableCell>\n          <TableCell>6 sacks</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  )\n}",
   "api": [
     {
       "name": "Table children",

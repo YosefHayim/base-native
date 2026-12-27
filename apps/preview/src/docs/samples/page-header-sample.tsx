@@ -1,5 +1,5 @@
-import { PageHeader } from 'base-native/page-header'
 import { StyleSheet, View } from 'react-native'
+import { PageHeader } from 'touchmade/page-header'
 
 import copy from '@/copy/page-header.json'
 

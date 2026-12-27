@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { FlipCard } from 'base-native/flip-card'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { FlipCard } from 'touchmade/flip-card'
 
 import copy from '@/copy/flip-card.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

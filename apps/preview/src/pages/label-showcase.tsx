@@ -1,9 +1,9 @@
-import { CheckMark } from 'base-native/check-mark'
-import { Checkbox } from 'base-native/checkbox'
-import { design } from 'base-native/design'
-import { Label } from 'base-native/label'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { CheckMark } from 'touchmade/check-mark'
+import { Checkbox } from 'touchmade/checkbox'
+import { design } from 'touchmade/design'
+import { Label } from 'touchmade/label'
 
 import copy from '@/copy/label.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { SortDeck } from 'base-native/sort-deck'
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { expect, fireEvent } from 'storybook/test'
+import { SortDeck } from 'touchmade/sort-deck'
 
 const taxi = { id: 'taxi', label: 'Taxi', content: <Text>Taxi card</Text> }
 const hotel = { id: 'hotel', label: 'Hotel', content: <Text>Hotel card</Text> }

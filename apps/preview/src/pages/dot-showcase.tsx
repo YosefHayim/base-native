@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Dot } from 'base-native/dot'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Dot } from 'touchmade/dot'
 
 import copy from '@/copy/dot.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

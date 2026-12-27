@@ -2,7 +2,7 @@ import {
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText,
-} from 'base-native/button-group'
+} from 'touchmade/button-group'
 import copy from '@/copy/button-group.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { ButtonGroupWithStatus } from '@/pages/button-group-status-sample'

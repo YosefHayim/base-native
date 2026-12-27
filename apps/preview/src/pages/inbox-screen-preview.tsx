@@ -1,4 +1,4 @@
-import { InboxScreen } from 'base-native/inbox-screen'
+import { InboxScreen } from 'touchmade/inbox-screen'
 
 import copy from '@/copy/inbox-screen.json'
 import { exampleApp } from '@/docs/example-app'

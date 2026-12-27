@@ -1,8 +1,5 @@
-import {
-  type ConfidencePart,
-  ConfidenceText,
-} from 'base-native/confidence-text'
 import { useState } from 'react'
+import { type ConfidencePart, ConfidenceText } from 'touchmade/confidence-text'
 
 import copy from '@/copy/confidence-text.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

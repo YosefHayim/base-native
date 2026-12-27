@@ -1,6 +1,6 @@
-import { DirectionProvider } from 'base-native/direction'
-import { SavedCards } from 'base-native/saved-cards'
 import { StyleSheet, View } from 'react-native'
+import { DirectionProvider } from 'touchmade/direction'
+import { SavedCards } from 'touchmade/saved-cards'
 
 import copy from '@/copy/saved-cards.json'
 import { exampleApp } from '@/docs/example-app'

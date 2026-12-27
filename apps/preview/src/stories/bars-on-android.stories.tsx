@@ -1,19 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ButtonGroup, ButtonGroupText } from 'base-native/button-group'
-import { ExpandingCard } from 'base-native/expanding-card'
-import { FeatureTour } from 'base-native/feature-tour'
-import { Sheet, SheetContent } from 'base-native/sheet'
-import { SourcePeek } from 'base-native/source-peek'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from 'base-native/table'
-import { type ThemeMode, ThemeToggle } from 'base-native/theme-toggle'
-import { ThumbMenu } from 'base-native/thumb-menu'
 import { useRef, useState } from 'react'
 import {
   Animated,
@@ -27,6 +12,21 @@ import {
   type ViewInstance,
 } from 'react-native'
 import { expect, fireEvent, screen, spyOn, waitFor } from 'storybook/test'
+import { ButtonGroup, ButtonGroupText } from 'touchmade/button-group'
+import { ExpandingCard } from 'touchmade/expanding-card'
+import { FeatureTour } from 'touchmade/feature-tour'
+import { Sheet, SheetContent } from 'touchmade/sheet'
+import { SourcePeek } from 'touchmade/source-peek'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from 'touchmade/table'
+import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
+import { ThumbMenu } from 'touchmade/thumb-menu'
 
 import { rememberBrowser, removeViewTransitions } from './old-browser'
 

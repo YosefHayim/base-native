@@ -1,4 +1,4 @@
-import { TypingDots } from 'base-native/typing-dots'
+import { TypingDots } from 'touchmade/typing-dots'
 
 import copy from '@/copy/typing-dots.json'
 
@@ -9,7 +9,7 @@ const writers = [{ name: 'Noa' }, { name: 'Daan' }]
 export const typingDotsPlayground = createPlayground({
   control: TypingDots,
   apiRows: copy.api,
-  importsByPath: { 'base-native/typing-dots': { TypingDots } },
+  importsByPath: { 'touchmade/typing-dots': { TypingDots } },
   start: <TypingDots layout="bubble" people={writers} />,
   leavesOut: ['describe'],
 })

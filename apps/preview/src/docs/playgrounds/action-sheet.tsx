@@ -5,8 +5,8 @@ import {
   ActionSheetGroup,
   ActionSheetPanel,
   ActionSheetTrigger,
-} from 'base-native/action-sheet'
-import { Item, ItemContent, ItemTitle } from 'base-native/item'
+} from 'touchmade/action-sheet'
+import { Item, ItemContent, ItemTitle } from 'touchmade/item'
 
 import copy from '@/copy/action-sheet.json'
 
@@ -16,7 +16,7 @@ export const actionSheetPlayground = createPlayground({
   control: ActionSheet,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/action-sheet': {
+    'touchmade/action-sheet': {
       ActionSheet,
       ActionSheetCancel,
       ActionSheetChoice,
@@ -24,7 +24,7 @@ export const actionSheetPlayground = createPlayground({
       ActionSheetPanel,
       ActionSheetTrigger,
     },
-    'base-native/item': { Item, ItemContent, ItemTitle },
+    'touchmade/item': { Item, ItemContent, ItemTitle },
   },
   start: (
     <ActionSheet>

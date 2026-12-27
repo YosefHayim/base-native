@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { design } from 'base-native/design'
+import { StyleSheet, View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
+import { design } from 'touchmade/design'
 import {
   Trace,
   TraceCollapsible,
@@ -9,9 +11,7 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from 'base-native/trace'
-import { StyleSheet, View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+} from 'touchmade/trace'
 
 import copy from '@/copy/trace.json'
 

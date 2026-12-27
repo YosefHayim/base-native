@@ -36,9 +36,9 @@
   "pillName": "Pill",
   "pillApi": "layout=\"pill\"",
   "pillWords": "Back to the trail",
-  "installCommand": "npx base-native add glass",
-  "manualImport": "import { Glass } from 'base-native/glass'",
-  "codeSample": "import { Glass } from 'base-native/glass'\nimport { BlurView } from 'expo-blur'\nimport { StyleSheet, Text } from 'react-native'\n\n// On an iPhone with iOS 26: <GlassView style={StyleSheet.absoluteFill} />\n// from expo-glass-effect, together with variant=\"clear\".\nexport function TripCard() {\n  return (\n    <Glass\n      blur={<BlurView intensity={60} style={StyleSheet.absoluteFill} />}\n    >\n      <Text>Pico Ruivo, 1,862 m</Text>\n    </Glass>\n  )\n}",
+  "installCommand": "npx touchmade add glass",
+  "manualImport": "import { Glass } from 'touchmade/glass'",
+  "codeSample": "import { BlurView } from 'expo-blur'\nimport { StyleSheet, Text } from 'react-native'\nimport { Glass } from 'touchmade/glass'\n\n// On an iPhone with iOS 26: <GlassView style={StyleSheet.absoluteFill} />\n// from expo-glass-effect, together with variant=\"clear\".\nexport function TripCard() {\n  return (\n    <Glass\n      blur={<BlurView intensity={60} style={StyleSheet.absoluteFill} />}\n    >\n      <Text>Pico Ruivo, 1,862 m</Text>\n    </Glass>\n  )\n}",
   "api": [
     {
       "name": "children",

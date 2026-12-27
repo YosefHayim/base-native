@@ -1,8 +1,8 @@
-import { design } from 'base-native/design'
-import { Peek } from 'base-native/peek'
-import { Switch } from 'base-native/switch'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Peek } from 'touchmade/peek'
+import { Switch } from 'touchmade/switch'
 
 import copy from '@/copy/peek.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

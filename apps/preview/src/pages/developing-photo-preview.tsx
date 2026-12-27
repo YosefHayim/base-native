@@ -1,11 +1,11 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
 import {
   DevelopingPhoto,
   type DevelopingPhotoState,
-} from 'base-native/developing-photo'
-import { Slider } from 'base-native/slider'
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+} from 'touchmade/developing-photo'
+import { Slider } from 'touchmade/slider'
 
 import copy from '@/copy/developing-photo.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

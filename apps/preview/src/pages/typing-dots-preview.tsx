@@ -1,8 +1,8 @@
-import { Bubble, BubbleContent } from 'base-native/bubble'
-import { Toggle } from 'base-native/toggle'
-import { TypingDots } from 'base-native/typing-dots'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { Toggle } from 'touchmade/toggle'
+import { TypingDots } from 'touchmade/typing-dots'
 
 import copy from '@/copy/typing-dots.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

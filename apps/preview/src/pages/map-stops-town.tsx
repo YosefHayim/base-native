@@ -1,7 +1,3 @@
-import { design } from 'base-native/design'
-import type { MapStop, MapStopsView } from 'base-native/map-stops'
-import { MapStopPin } from 'base-native/map-stops'
-import { useReducedMotion } from 'base-native/use-reduced-motion'
 import { useEffect, useState } from 'react'
 import {
   Animated,
@@ -13,6 +9,10 @@ import {
   View,
 } from 'react-native'
 import Svg, { G, Path, Rect, Text as SvgText } from 'react-native-svg'
+import { design } from 'touchmade/design'
+import type { MapStop, MapStopsView } from 'touchmade/map-stops'
+import { MapStopPin } from 'touchmade/map-stops'
+import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/map-stops.json'
 

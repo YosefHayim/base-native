@@ -12,9 +12,9 @@
     "failed": "No connection",
     "failedLine": "onSignUp threw an error"
   },
-  "installCommand": "npx base-native add sign-up-screen",
-  "manualImport": "import { SignUpScreen } from 'base-native/sign-up-screen'",
-  "codeSample": "import { SignUpScreen } from 'base-native/sign-up-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\ninterface NewAccount {\n  name: string\n  email: string\n  password: string\n}\n\nexport function SignUpPage() {\n  const insets = useSafeAreaInsets()\n\n  async function signUp(newAccount: NewAccount) {\n    const isNew = await account.create(newAccount)\n\n    if (isNew == false) {\n      return { field: 'email', message: 'This email already has an account' }\n    }\n\n    router.replace('/check-email')\n  }\n\n  return (\n    <SignUpScreen\n      insets={insets}\n      onPrivacy={openPrivacy}\n      onSignIn={openSignIn}\n      onSignUp={signUp}\n      onTerms={openTerms}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add sign-up-screen",
+  "manualImport": "import { SignUpScreen } from 'touchmade/sign-up-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { SignUpScreen } from 'touchmade/sign-up-screen'\n\ninterface NewAccount {\n  name: string\n  email: string\n  password: string\n}\n\nexport function SignUpPage() {\n  const insets = useSafeAreaInsets()\n\n  async function signUp(newAccount: NewAccount) {\n    const isNew = await account.create(newAccount)\n\n    if (isNew == false) {\n      return { field: 'email', message: 'This email already has an account' }\n    }\n\n    router.replace('/check-email')\n  }\n\n  return (\n    <SignUpScreen\n      insets={insets}\n      onPrivacy={openPrivacy}\n      onSignIn={openSignIn}\n      onSignUp={signUp}\n      onTerms={openTerms}\n    />\n  )\n}",
   "api": [
     {
       "name": "onSignUp",

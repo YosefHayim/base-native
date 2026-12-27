@@ -1,4 +1,3 @@
-import type { Sticker } from 'base-native/sticker-peel'
 import type { ReactNode } from 'react'
 import Svg, {
   Circle,
@@ -9,6 +8,7 @@ import Svg, {
   Path,
   Rect,
 } from 'react-native-svg'
+import type { Sticker } from 'touchmade/sticker-peel'
 
 import copy from '@/copy/sticker-peel.json'
 

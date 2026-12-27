@@ -1,6 +1,6 @@
-import { Button } from 'base-native/button'
-import { Hint } from 'base-native/hint'
 import { View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { Hint } from 'touchmade/hint'
 
 import copy from '@/copy/hint.json'
 

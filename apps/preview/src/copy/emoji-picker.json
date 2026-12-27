@@ -1,9 +1,9 @@
 {
   "title": "Emoji picker",
   "description": "Find an emoji by group or by word. The ones you used last come first.",
-  "installCommand": "npx base-native add emoji-picker",
-  "manualImport": "import { EmojiPicker } from 'base-native/emoji-picker'",
-  "codeSample": "import { EmojiPicker } from 'base-native/emoji-picker'\n\nexport function EmojiPickerSample() {\n  function addReaction(emoji: string) {\n    console.log(emoji)\n  }\n\n  return <EmojiPicker onValueChange={addReaction} />\n}",
+  "installCommand": "npx touchmade add emoji-picker",
+  "manualImport": "import { EmojiPicker } from 'touchmade/emoji-picker'",
+  "codeSample": "import { EmojiPicker } from 'touchmade/emoji-picker'\n\nexport function EmojiPickerSample() {\n  function addReaction(emoji: string) {\n    console.log(emoji)\n  }\n\n  return <EmojiPicker onValueChange={addReaction} />\n}",
   "api": [
     {
       "name": "onValueChange",

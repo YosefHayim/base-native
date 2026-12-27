@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-const SITE_FOLDER = '/base-native'
+const SITE_FOLDER = '/touchmade'
 const builtSite = fileURLToPath(new URL('../dist', import.meta.url))
 
 const contentTypes = {

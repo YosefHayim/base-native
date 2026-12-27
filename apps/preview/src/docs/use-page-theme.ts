@@ -1,5 +1,5 @@
-import type { ThemeMode } from 'base-native/theme-toggle'
 import { useSyncExternalStore } from 'react'
+import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import {
   readBuiltPageTheme,

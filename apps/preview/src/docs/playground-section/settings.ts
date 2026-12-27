@@ -1,4 +1,4 @@
-import { entrancePresets } from 'base-native/entrance'
+import { entrancePresets } from 'touchmade/entrance'
 
 import type { ApiRow } from '../api-parts'
 

@@ -70,9 +70,9 @@
       "mark": "F"
     }
   ],
-  "installCommand": "npx base-native add progress-steps",
-  "manualImport": "import { ProgressSteps } from 'base-native/progress-steps'",
-  "codeSample": "import { ProgressSteps } from 'base-native/progress-steps'\n\nconst steps = [\n  { id: 'draft', mark: 'D', name: 'Draft', description: 'Write the note' },\n  { id: 'send', mark: 'S', name: 'Send', description: 'Share it' },\n]\n\nexport function ProgressStepsSample() {\n  return (\n    <ProgressSteps\n      currentLead=\"Current step\"\n      layout=\"horizontal\"\n      defaultValue=\"draft\"\n      steps={steps}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add progress-steps",
+  "manualImport": "import { ProgressSteps } from 'touchmade/progress-steps'",
+  "codeSample": "import { ProgressSteps } from 'touchmade/progress-steps'\n\nconst steps = [\n  { id: 'draft', mark: 'D', name: 'Draft', description: 'Write the note' },\n  { id: 'send', mark: 'S', name: 'Send', description: 'Share it' },\n]\n\nexport function ProgressStepsSample() {\n  return (\n    <ProgressSteps\n      currentLead=\"Current step\"\n      layout=\"horizontal\"\n      defaultValue=\"draft\"\n      steps={steps}\n    />\n  )\n}",
   "api": [
     {
       "name": "currentLead",

@@ -1,11 +1,11 @@
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from 'base-native/collapsible'
-import { design } from 'base-native/design'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/collapsible'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/collapsible.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

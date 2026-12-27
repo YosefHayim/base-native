@@ -1,4 +1,4 @@
-import type { ThemeMode } from 'base-native/theme-toggle'
+import type { ThemeMode } from 'touchmade/theme-toggle'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { effectClock, LONGEST_STEP_MILLISECONDS } from './clock'

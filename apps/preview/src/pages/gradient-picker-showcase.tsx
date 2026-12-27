@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { GradientPicker } from 'base-native/gradient-picker'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { GradientPicker } from 'touchmade/gradient-picker'
 
 import copy from '@/copy/gradient-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

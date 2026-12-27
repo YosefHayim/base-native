@@ -1,4 +1,4 @@
-import { MoneyField } from 'base-native/money-field'
+import { MoneyField } from 'touchmade/money-field'
 
 import copy from '@/copy/money-field.json'
 
@@ -10,7 +10,7 @@ export const moneyFieldPlayground = createPlayground({
   control: MoneyField,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/money-field': { MoneyField },
+    'touchmade/money-field': { MoneyField },
   },
   start: (
     <MoneyField

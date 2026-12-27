@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Badge } from 'base-native/badge'
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Progress as PortionTrack } from 'base-native/progress'
+import { type ReactNode, useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { expect } from 'storybook/test'
+import { Badge } from 'touchmade/badge'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Progress as PortionTrack } from 'touchmade/progress'
 import {
   Table,
   TableBody,
@@ -11,10 +14,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'base-native/table'
-import { type ReactNode, useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { expect } from 'storybook/test'
+} from 'touchmade/table'
 
 import copy from '@/copy/table.json'
 import { TableEmptyPreview, TableSelectionPreview } from '@/pages/table-preview'

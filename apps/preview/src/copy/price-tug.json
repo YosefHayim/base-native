@@ -28,9 +28,9 @@
   "formatApi": "formatPrice={writeRate}\ndefaultValue={3.5}\nstep={0.5}",
   "formatYours": "Your rate",
   "formatTheirs": "Their rate",
-  "installCommand": "npx base-native add price-tug",
-  "manualImport": "import { PriceTug } from 'base-native/price-tug'",
-  "codeSample": "import { PriceTug } from 'base-native/price-tug'\nimport { useState } from 'react'\n\nexport function BikeOffer() {\n  const [price, setPrice] = useState(385)\n\n  return (\n    <PriceTug\n      currency=\"€\"\n      label=\"Your new offer\"\n      likelyFrom={375}\n      likelyTo={395}\n      onValueChange={setPrice}\n      theirPrice={420}\n      value={price}\n      yourPrice={340}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add price-tug",
+  "manualImport": "import { PriceTug } from 'touchmade/price-tug'",
+  "codeSample": "import { useState } from 'react'\nimport { PriceTug } from 'touchmade/price-tug'\n\nexport function BikeOffer() {\n  const [price, setPrice] = useState(385)\n\n  return (\n    <PriceTug\n      currency=\"€\"\n      label=\"Your new offer\"\n      likelyFrom={375}\n      likelyTo={395}\n      onValueChange={setPrice}\n      theirPrice={420}\n      value={price}\n      yourPrice={340}\n    />\n  )\n}",
   "api": [
     {
       "name": "yourPrice",

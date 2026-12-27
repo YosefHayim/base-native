@@ -1,5 +1,5 @@
-import { design } from 'base-native/design'
-import { ProgressSteps } from 'base-native/progress-steps'
+import { design } from 'touchmade/design'
+import { ProgressSteps } from 'touchmade/progress-steps'
 
 import copy from '@/copy/progress-steps.json'
 

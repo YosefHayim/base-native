@@ -1,5 +1,5 @@
-import { EmojiPicker } from 'base-native/emoji-picker'
 import { StyleSheet } from 'react-native'
+import { EmojiPicker } from 'touchmade/emoji-picker'
 
 export function EmojiPickerSample() {
   return <EmojiPicker style={looks.card} />

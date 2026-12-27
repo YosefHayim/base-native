@@ -1,11 +1,11 @@
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from 'base-native/resizable'
-import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/resizable'
 
 import copy from '@/copy/resizable.json'
 import { docsColors } from '@/docs/docs-colors'

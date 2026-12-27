@@ -1,9 +1,9 @@
-import { design } from 'base-native/design'
-import { canUseNativeDriver } from 'base-native/native-driver'
-import { useReducedMotion } from 'base-native/use-reduced-motion'
 import { type ReactNode, useEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg'
+import { design } from 'touchmade/design'
+import { canUseNativeDriver } from 'touchmade/native-driver'
+import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/home.json'
 

@@ -12,9 +12,9 @@
     "rightToLeft": "Right to left",
     "rightToLeftLine": "The pages and the line turn around"
   },
-  "installCommand": "npx base-native add welcome-screen",
-  "manualImport": "import { WelcomeScreen } from 'base-native/welcome-screen'",
-  "codeSample": "import { type WelcomePage, WelcomeScreen } from 'base-native/welcome-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nconst pages: WelcomePage[] = [\n  {\n    title: 'One board for the whole studio',\n    line: 'Orders, people and dates, set up the way you work',\n    picture: <BoardPicture />,\n  },\n  {\n    title: 'Works without a signal',\n    line: 'It sends itself when you come back up',\n    picture: <OfflinePicture />,\n  },\n]\n\nexport function WelcomePageRoute() {\n  const insets = useSafeAreaInsets()\n\n  return (\n    <WelcomeScreen\n      insets={insets}\n      pages={pages}\n      onSignIn={openSignIn}\n      onStart={openQuestions}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add welcome-screen",
+  "manualImport": "import { WelcomeScreen } from 'touchmade/welcome-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { type WelcomePage, WelcomeScreen } from 'touchmade/welcome-screen'\n\nconst pages: WelcomePage[] = [\n  {\n    title: 'One board for the whole studio',\n    line: 'Orders, people and dates, set up the way you work',\n    picture: <BoardPicture />,\n  },\n  {\n    title: 'Works without a signal',\n    line: 'It sends itself when you come back up',\n    picture: <OfflinePicture />,\n  },\n]\n\nexport function WelcomePageRoute() {\n  const insets = useSafeAreaInsets()\n\n  return (\n    <WelcomeScreen\n      insets={insets}\n      pages={pages}\n      onSignIn={openSignIn}\n      onStart={openQuestions}\n    />\n  )\n}",
   "api": [
     {
       "name": "pages",

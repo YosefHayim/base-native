@@ -1,4 +1,3 @@
-import { design } from 'base-native/design'
 import { usePathname } from 'expo-router'
 import { type ReactNode, useState } from 'react'
 import {
@@ -8,6 +7,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
 import { docsColors } from './docs-colors'

@@ -50,9 +50,9 @@
   "wordsNote": "Every word and time comes from your app when you need it.",
   "hourName": "12-hour clock",
   "hourApi": "formatTime={formatTime}",
-  "installCommand": "npx base-native add map-stops",
-  "manualImport": "import { MapStops } from 'base-native/map-stops'",
-  "codeSample": "import { MapStops } from 'base-native/map-stops'\nimport { AppleMaps } from 'expo-maps'\nimport { StyleSheet } from 'react-native'\n\nimport { places, readWalkingMinutes } from './my-trip'\n\nexport function TripMap() {\n  return (\n    <MapStops\n      defaultStops={places}\n      readTravelMinutes={readWalkingMinutes}\n      startsAt={570}\n    >\n      {({ stops, onValueChange }) => (\n        <AppleMaps.View\n          markers={stops.map(({ stop, position }) => ({\n            id: stop.id,\n            title: stop.label,\n            monogram: String(position),\n            coordinates: places.find(({ id }) => id == stop.id)?.coordinates,\n          }))}\n          onMarkerClick={({ id }) => onValueChange(id ?? null)}\n          style={StyleSheet.absoluteFill}\n        />\n      )}\n    </MapStops>\n  )\n}",
+  "installCommand": "npx touchmade add map-stops",
+  "manualImport": "import { MapStops } from 'touchmade/map-stops'",
+  "codeSample": "import { AppleMaps } from 'expo-maps'\nimport { StyleSheet } from 'react-native'\nimport { MapStops } from 'touchmade/map-stops'\n\nimport { places, readWalkingMinutes } from './my-trip'\n\nexport function TripMap() {\n  return (\n    <MapStops\n      defaultStops={places}\n      readTravelMinutes={readWalkingMinutes}\n      startsAt={570}\n    >\n      {({ stops, onValueChange }) => (\n        <AppleMaps.View\n          markers={stops.map(({ stop, position }) => ({\n            id: stop.id,\n            title: stop.label,\n            monogram: String(position),\n            coordinates: places.find(({ id }) => id == stop.id)?.coordinates,\n          }))}\n          onMarkerClick={({ id }) => onValueChange(id ?? null)}\n          style={StyleSheet.absoluteFill}\n        />\n      )}\n    </MapStops>\n  )\n}",
   "api": [
     {
       "name": "children",

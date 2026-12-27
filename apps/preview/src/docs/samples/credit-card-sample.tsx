@@ -1,4 +1,4 @@
-import { CreditCard } from 'base-native/credit-card'
+import { CreditCard } from 'touchmade/credit-card'
 
 import copy from '@/copy/credit-card.json'
 

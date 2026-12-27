@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { ProjectTimeline } from 'base-native/project-timeline'
-import { Text } from 'base-native/text'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ProjectTimeline } from 'touchmade/project-timeline'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/project-timeline.json'
 import { docsColors } from '@/docs/docs-colors'

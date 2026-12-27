@@ -41,9 +41,9 @@
   "mediumApi": "code=\"IL\"\nsize=\"md\"",
   "largeApi": "code=\"IL\"\nsize=\"lg\"",
   "extraLargeApi": "code=\"IL\"\nsize=\"xl\"",
-  "installCommand": "npx base-native add flag",
-  "manualImport": "import { Flag } from 'base-native/flag'",
-  "codeSample": "import { Flag } from 'base-native/flag'\n\nexport function FlagSample() {\n  return <Flag code=\"JP\" />\n}",
+  "installCommand": "npx touchmade add flag",
+  "manualImport": "import { Flag } from 'touchmade/flag'",
+  "codeSample": "import { Flag } from 'touchmade/flag'\n\nexport function FlagSample() {\n  return <Flag code=\"JP\" />\n}",
   "api": [
     {
       "name": "code",

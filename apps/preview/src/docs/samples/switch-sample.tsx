@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { Switch } from 'base-native/switch'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Switch } from 'touchmade/switch'
 
 import en from '@/en.json'
 

@@ -1,7 +1,7 @@
-import { CommentMark, CommentThread } from 'base-native/comment-thread'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { CommentMark, CommentThread } from 'touchmade/comment-thread'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/comment-thread.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Listener } from 'base-native/listener'
 import { StyleSheet } from 'react-native'
 import { expect, fireEvent, waitFor } from 'storybook/test'
+import { Listener } from 'touchmade/listener'
 
 import copy from '@/copy/listener.json'
 import { ListenerPreview } from '@/pages/listener-preview'

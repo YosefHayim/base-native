@@ -1,6 +1,6 @@
-import { createDesign, type SelectionMotion } from 'base-native/design'
-import { DesignProvider } from 'base-native/design-provider'
 import type { ReactNode } from 'react'
+import { createDesign, type SelectionMotion } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
 
 interface AppWithMotionProps {
   children: ReactNode

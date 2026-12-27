@@ -37,9 +37,9 @@
   "checkWrong": "Wrong code",
   "checkEnded": "Ended",
   "checkSmall": "Order too small",
-  "installCommand": "npx base-native add coupon-field",
-  "manualImport": "import { CouponField } from 'base-native/coupon-field'",
-  "codeSample": "import { type CouponAnswer, CouponField } from 'base-native/coupon-field'\n\n// Your server decides. The app only shows what it answers.\nasync function checkCode(code: string): Promise<CouponAnswer> {\n  const response = await fetch(`https://example.com/coupons/${code}`)\n\n  return response.json()\n}\n\nexport function OrderCoupon() {\n  return <CouponField currency=\"USD\" onCheck={checkCode} />\n}",
+  "installCommand": "npx touchmade add coupon-field",
+  "manualImport": "import { CouponField } from 'touchmade/coupon-field'",
+  "codeSample": "import { type CouponAnswer, CouponField } from 'touchmade/coupon-field'\n\n// Your server decides. The app only shows what it answers.\nasync function checkCode(code: string): Promise<CouponAnswer> {\n  const response = await fetch(`https://example.com/coupons/${code}`)\n\n  return response.json()\n}\n\nexport function OrderCoupon() {\n  return <CouponField currency=\"USD\" onCheck={checkCode} />\n}",
   "api": [
     {
       "name": "currency",

@@ -1,5 +1,5 @@
-import { EventCalendar } from 'base-native/event-calendar'
 import { StyleSheet } from 'react-native'
+import { EventCalendar } from 'touchmade/event-calendar'
 
 import copy from '@/copy/event-calendar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

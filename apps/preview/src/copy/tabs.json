@@ -96,9 +96,9 @@
       ]
     }
   ],
-  "installCommand": "npx base-native add tabs",
-  "manualImport": "import { Tabs } from 'base-native/tabs'",
-  "codeSample": "import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'\nimport { Text } from 'react-native'\n\nexport function TabsSample() {\n  return (\n    <Tabs defaultValue=\"method\">\n      <TabsList>\n        <TabsTrigger value=\"method\">Method</TabsTrigger>\n        <TabsTrigger value=\"notes\">Notes</TabsTrigger>\n      </TabsList>\n\n      <TabsContent value=\"method\">\n        <Text>Whisk eggs and sugar.</Text>\n      </TabsContent>\n      <TabsContent value=\"notes\">\n        <Text>Keeps for three days.</Text>\n      </TabsContent>\n    </Tabs>\n  )\n}",
+  "installCommand": "npx touchmade add tabs",
+  "manualImport": "import { Tabs } from 'touchmade/tabs'",
+  "codeSample": "import { Text } from 'react-native'\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from 'touchmade/tabs'\n\nexport function TabsSample() {\n  return (\n    <Tabs defaultValue=\"method\">\n      <TabsList>\n        <TabsTrigger value=\"method\">Method</TabsTrigger>\n        <TabsTrigger value=\"notes\">Notes</TabsTrigger>\n      </TabsList>\n\n      <TabsContent value=\"method\">\n        <Text>Whisk eggs and sugar.</Text>\n      </TabsContent>\n      <TabsContent value=\"notes\">\n        <Text>Keeps for three days.</Text>\n      </TabsContent>\n    </Tabs>\n  )\n}",
   "api": [
     {
       "name": "Tabs children",

@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { MoneyField } from 'base-native/money-field'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { MoneyField } from 'touchmade/money-field'
 
 import copy from '@/copy/money-field.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

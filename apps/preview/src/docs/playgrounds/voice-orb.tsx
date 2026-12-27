@@ -1,4 +1,4 @@
-import { VoiceOrb } from 'base-native/voice-orb'
+import { VoiceOrb } from 'touchmade/voice-orb'
 
 import copy from '@/copy/voice-orb.json'
 
@@ -11,7 +11,7 @@ export const voiceOrbPlayground = createPlayground({
   control: VoiceOrb,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/voice-orb': { VoiceOrb },
+    'touchmade/voice-orb': { VoiceOrb },
   },
   start: (
     <VoiceOrb

@@ -1,12 +1,12 @@
-import { design } from 'base-native/design'
+import { StyleSheet } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from 'base-native/field'
-import { InputGroup, InputGroupInput } from 'base-native/input-group'
-import { StyleSheet } from 'react-native'
+} from 'touchmade/field'
+import { InputGroup, InputGroupInput } from 'touchmade/input-group'
 
 import copy from '@/copy/field.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'

@@ -1,5 +1,5 @@
-import { TrendLine } from 'base-native/trend-line'
 import { StyleSheet } from 'react-native'
+import { TrendLine } from 'touchmade/trend-line'
 
 import copy from '@/copy/trend-line.json'
 

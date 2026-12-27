@@ -1,15 +1,15 @@
-import { Button } from 'base-native/button'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
 import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from 'base-native/context-menu'
-import { CrossFade } from 'base-native/cross-fade'
-import { design } from 'base-native/design'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/context-menu'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/context-menu.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

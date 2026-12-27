@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Label } from 'base-native/label'
+import { Label } from 'touchmade/label'
 
 import copy from '@/copy/label.json'
 

@@ -43,7 +43,7 @@
   "bookingLine": "Booking KS-2041",
   "bookingNumber": "KS-2041",
   "vibrationLine": "Install it with npx expo install expo-haptics. A switch, a choice, a drag that locks, a success and a failure are felt. A plain button never is. On an iPhone nothing is felt in Low Power Mode.",
-  "staticLine": "Are your web pages built ahead of time? Also call prepareDesign(design) from base-native/design-provider, right after createDesign.",
+  "staticLine": "Are your web pages built ahead of time? Also call prepareDesign(design) from touchmade/design-provider, right after createDesign.",
   "corners": {
     "square": "Square",
     "soft": "Soft",

@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { IndexBar } from 'base-native/index-bar'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { IndexBar } from 'touchmade/index-bar'
 
 import copy from '@/copy/index-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

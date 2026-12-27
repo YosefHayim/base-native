@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { StreamingText } from 'base-native/streaming-text'
 import { expect, fn, waitFor } from 'storybook/test'
+import { StreamingText } from 'touchmade/streaming-text'
 
 import copy from '@/copy/streaming-text.json'
 import { StreamingTextShowcase } from '@/pages/streaming-text-showcase'

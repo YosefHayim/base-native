@@ -1,4 +1,4 @@
-import { Stepper } from 'base-native/stepper'
+import { Stepper } from 'touchmade/stepper'
 
 import copy from '@/copy/stepper.json'
 
@@ -10,7 +10,7 @@ import {
 export const stepperPlayground = createPlayground({
   control: Stepper,
   apiRows: copy.api,
-  importsByPath: { 'base-native/stepper': { Stepper } },
+  importsByPath: { 'touchmade/stepper': { Stepper } },
   start: (
     <Stepper
       value={2}

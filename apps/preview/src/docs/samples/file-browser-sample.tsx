@@ -1,5 +1,5 @@
-import { FileBrowser } from 'base-native/file-browser'
 import { StyleSheet } from 'react-native'
+import { FileBrowser } from 'touchmade/file-browser'
 
 import { studioFiles } from '@/pages/file-browser-files'
 

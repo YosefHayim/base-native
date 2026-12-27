@@ -1,9 +1,9 @@
-import { Button } from 'base-native/button'
-import { CrossFade } from 'base-native/cross-fade'
-import { design } from 'base-native/design'
-import { FeatureTour } from 'base-native/feature-tour'
 import { useRef, useState } from 'react'
 import { StyleSheet, Text, View, type ViewInstance } from 'react-native'
+import { Button } from 'touchmade/button'
+import { CrossFade } from 'touchmade/cross-fade'
+import { design } from 'touchmade/design'
+import { FeatureTour } from 'touchmade/feature-tour'
 
 import copy from '@/copy/feature-tour.json'
 import { docsColors } from '@/docs/docs-colors'

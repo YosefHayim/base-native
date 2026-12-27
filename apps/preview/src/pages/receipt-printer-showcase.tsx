@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { type ReceiptLine, ReceiptPrinter } from 'base-native/receipt-printer'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { type ReceiptLine, ReceiptPrinter } from 'touchmade/receipt-printer'
 
 import copy from '@/copy/receipt-printer.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

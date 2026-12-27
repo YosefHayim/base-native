@@ -12,9 +12,9 @@
   "fillNote": "value is the filled amount, from empty to full.",
   "fillName": "Default",
   "fillApi": "value={40}",
-  "installCommand": "npx base-native add progress",
-  "manualImport": "import { Progress } from 'base-native/progress'",
-  "codeSample": "import { Progress } from 'base-native/progress'\n\nexport function ProgressSample() {\n  return <Progress value={40} />\n}",
+  "installCommand": "npx touchmade add progress",
+  "manualImport": "import { Progress } from 'touchmade/progress'",
+  "codeSample": "import { Progress } from 'touchmade/progress'\n\nexport function ProgressSample() {\n  return <Progress value={40} />\n}",
   "api": [
     {
       "name": "value",

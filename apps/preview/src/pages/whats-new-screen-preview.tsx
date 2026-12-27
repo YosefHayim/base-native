@@ -1,5 +1,5 @@
-import { Dial } from 'base-native/dial'
-import { WhatsNewScreen } from 'base-native/whats-new-screen'
+import { Dial } from 'touchmade/dial'
+import { WhatsNewScreen } from 'touchmade/whats-new-screen'
 
 import copy from '@/copy/whats-new-screen.json'
 import { exampleApp } from '@/docs/example-app'

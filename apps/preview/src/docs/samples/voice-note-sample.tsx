@@ -1,5 +1,5 @@
-import { VoiceNote } from 'base-native/voice-note'
 import { StyleSheet, View } from 'react-native'
+import { VoiceNote } from 'touchmade/voice-note'
 
 import copy from '@/copy/voice-note.json'
 

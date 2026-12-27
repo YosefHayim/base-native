@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { SectionHeader } from 'base-native/section-header'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { SectionHeader } from 'touchmade/section-header'
 
 import copy from '@/copy/section-header.json'
 import { docsColors } from '@/docs/docs-colors'

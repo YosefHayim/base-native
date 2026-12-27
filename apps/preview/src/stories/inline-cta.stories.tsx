@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { InlineCta } from 'base-native/inline-cta'
 import { expect, waitFor } from 'storybook/test'
+import { InlineCta } from 'touchmade/inline-cta'
 
 import copy from '@/copy/inline-cta.json'
 

@@ -9,7 +9,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from 'base-native/sidebar'
+} from 'touchmade/sidebar'
 
 import copy from '@/copy/sidebar.json'
 
@@ -26,7 +26,7 @@ export const sidebarPlayground = createPlayground({
   control: Sidebar,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/sidebar': {
+    'touchmade/sidebar': {
       Sidebar,
       SidebarContent,
       SidebarGroupLabel,

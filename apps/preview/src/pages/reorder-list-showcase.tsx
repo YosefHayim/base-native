@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { ReorderList, type ReorderPlace } from 'base-native/reorder-list'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { ReorderList, type ReorderPlace } from 'touchmade/reorder-list'
 
 import copy from '@/copy/reorder-list.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

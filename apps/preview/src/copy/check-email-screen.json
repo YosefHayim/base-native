@@ -25,9 +25,9 @@
     "bare": "Only the address",
     "bareLine": "Without mail and onOpenMail"
   },
-  "installCommand": "npx base-native add check-email-screen",
-  "manualImport": "import { CheckEmailScreen } from 'base-native/check-email-screen'",
-  "codeSample": "import { CheckEmailScreen } from 'base-native/check-email-screen'\nimport { Linking } from 'react-native'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nconst mail = { sender: 'Common Table', subject: 'Your link to sign in' }\n\nexport function CheckEmailPage({ email }: { email: string }) {\n  const insets = useSafeAreaInsets()\n\n  function openMail() {\n    Linking.openURL('message://')\n  }\n\n  async function sendAgain() {\n    await account.sendLink(email)\n  }\n\n  return (\n    <CheckEmailScreen\n      email={email}\n      insets={insets}\n      mail={mail}\n      onBack={router.back}\n      onOpenMail={openMail}\n      onResend={sendAgain}\n    />\n  )\n}",
+  "installCommand": "npx touchmade add check-email-screen",
+  "manualImport": "import { CheckEmailScreen } from 'touchmade/check-email-screen'",
+  "codeSample": "import { Linking } from 'react-native'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { CheckEmailScreen } from 'touchmade/check-email-screen'\n\nconst mail = { sender: 'Common Table', subject: 'Your link to sign in' }\n\nexport function CheckEmailPage({ email }: { email: string }) {\n  const insets = useSafeAreaInsets()\n\n  function openMail() {\n    Linking.openURL('message://')\n  }\n\n  async function sendAgain() {\n    await account.sendLink(email)\n  }\n\n  return (\n    <CheckEmailScreen\n      email={email}\n      insets={insets}\n      mail={mail}\n      onBack={router.back}\n      onOpenMail={openMail}\n      onResend={sendAgain}\n    />\n  )\n}",
   "api": [
     {
       "name": "email",

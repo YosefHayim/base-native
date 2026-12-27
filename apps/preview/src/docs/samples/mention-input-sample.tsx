@@ -1,5 +1,5 @@
-import { MentionInput } from 'base-native/mention-input'
 import { StyleSheet } from 'react-native'
+import { MentionInput } from 'touchmade/mention-input'
 
 import copy from '@/copy/mention-input.json'
 

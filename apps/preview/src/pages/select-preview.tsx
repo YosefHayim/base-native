@@ -1,4 +1,6 @@
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Select,
   SelectContent,
@@ -12,9 +14,7 @@ import {
   SelectTrigger,
   type SelectTriggerSize,
   SelectValue,
-} from 'base-native/select'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/select'
 import copy from '@/copy/select.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

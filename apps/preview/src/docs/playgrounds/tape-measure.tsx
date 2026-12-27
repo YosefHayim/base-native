@@ -1,4 +1,4 @@
-import { TapeMeasure } from 'base-native/tape-measure'
+import { TapeMeasure } from 'touchmade/tape-measure'
 
 import copy from '@/copy/tape-measure.json'
 
@@ -13,7 +13,7 @@ export const tapeMeasurePlayground = createPlayground({
   control: TapeMeasure,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/tape-measure': { TapeMeasure },
+    'touchmade/tape-measure': { TapeMeasure },
   },
   start: (
     <TapeMeasure

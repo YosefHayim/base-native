@@ -1,7 +1,7 @@
-import { ChoiceCardGroup } from 'base-native/choice-card'
-import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { ChoiceCardGroup } from 'touchmade/choice-card'
+import { design } from 'touchmade/design'
 
 import copy from '@/copy/choice-card.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

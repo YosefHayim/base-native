@@ -1,5 +1,5 @@
-import { Markdown } from 'base-native/markdown'
-import { ReplyActions } from 'base-native/reply-actions'
+import { Markdown } from 'touchmade/markdown'
+import { ReplyActions } from 'touchmade/reply-actions'
 
 import copy from '@/copy/reply-actions.json'
 

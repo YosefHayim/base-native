@@ -14,9 +14,9 @@
   "singleApi": "type=\"single\"\ncollapsible",
   "multipleName": "Several sections",
   "multipleApi": "type=\"multiple\"",
-  "installCommand": "npx base-native add accordion",
-  "manualImport": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from 'base-native/accordion'",
-  "codeSample": "import {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from 'base-native/accordion'\n\nexport function ShippingNotes() {\n  return (\n    <Accordion collapsible defaultValue=\"shipping\" type=\"single\">\n      <AccordionItem value=\"shipping\">\n        <AccordionTrigger>Shipping</AccordionTrigger>\n        <AccordionContent>\n          Orders leave the warehouse within two business days.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  )\n}",
+  "installCommand": "npx touchmade add accordion",
+  "manualImport": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from 'touchmade/accordion'",
+  "codeSample": "import {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from 'touchmade/accordion'\n\nexport function ShippingNotes() {\n  return (\n    <Accordion collapsible defaultValue=\"shipping\" type=\"single\">\n      <AccordionItem value=\"shipping\">\n        <AccordionTrigger>Shipping</AccordionTrigger>\n        <AccordionContent>\n          Orders leave the warehouse within two business days.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  )\n}",
   "api": [
     {
       "name": "type",

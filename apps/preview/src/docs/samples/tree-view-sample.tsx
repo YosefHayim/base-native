@@ -1,5 +1,5 @@
-import { type TreeBranch, TreeView } from 'base-native/tree-view'
 import { StyleSheet, View } from 'react-native'
+import { type TreeBranch, TreeView } from 'touchmade/tree-view'
 
 import copy from '@/copy/tree-view.json'
 

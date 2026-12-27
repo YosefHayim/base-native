@@ -84,13 +84,13 @@ function writeWord(word: string) {
   return `'${word}'`
 }
 
-const DESIGN_IMPORT = "import { createDesign } from 'base-native/design'"
+const DESIGN_IMPORT = "import { createDesign } from 'touchmade/design'"
 const PROVIDER_IMPORT =
-  "import { DesignProvider } from 'base-native/design-provider'"
+  "import { DesignProvider } from 'touchmade/design-provider'"
 const DIRECTION_IMPORT =
-  "import { DirectionProvider } from 'base-native/direction'"
-const LANGUAGE_IMPORT = "import { createLanguage } from 'base-native/language'"
-const FEELING_IMPORT = "import type { Feeling } from 'base-native/vibration'"
+  "import { DirectionProvider } from 'touchmade/direction'"
+const LANGUAGE_IMPORT = "import { createLanguage } from 'touchmade/language'"
+const FEELING_IMPORT = "import type { Feeling } from 'touchmade/vibration'"
 const HAPTICS_IMPORT = "import * as Haptics from 'expo-haptics'"
 
 const VIBRATE_FUNCTION = `function vibrate(feeling: Feeling) {

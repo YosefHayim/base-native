@@ -1,5 +1,5 @@
-import { Timeline, type TimelineMoment } from 'base-native/timeline'
 import { StyleSheet, View } from 'react-native'
+import { Timeline, type TimelineMoment } from 'touchmade/timeline'
 
 import copy from '@/copy/timeline.json'
 

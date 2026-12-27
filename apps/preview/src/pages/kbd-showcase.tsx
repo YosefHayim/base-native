@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { Kbd, KbdGroup } from 'base-native/kbd'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Kbd, KbdGroup } from 'touchmade/kbd'
 
 import copy from '@/copy/kbd.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

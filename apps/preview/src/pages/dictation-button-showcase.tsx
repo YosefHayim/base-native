@@ -1,9 +1,9 @@
-import { ChatInput } from 'base-native/chat-input'
-import { design } from 'base-native/design'
-import { DictationButton } from 'base-native/dictation-button'
-import { Entrance } from 'base-native/entrance'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { ChatInput } from 'touchmade/chat-input'
+import { design } from 'touchmade/design'
+import { DictationButton } from 'touchmade/dictation-button'
+import { Entrance } from 'touchmade/entrance'
 
 import copy from '@/copy/dictation-button.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

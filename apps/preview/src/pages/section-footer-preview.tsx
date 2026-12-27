@@ -1,5 +1,5 @@
-import { Button, type ButtonVariant } from 'base-native/button'
-import { SectionFooter } from 'base-native/section-footer'
+import { Button, type ButtonVariant } from 'touchmade/button'
+import { SectionFooter } from 'touchmade/section-footer'
 import copy from '@/copy/section-footer.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

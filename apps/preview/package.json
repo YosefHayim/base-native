@@ -2,7 +2,7 @@
   "name": "preview",
   "version": "0.0.0",
   "private": true,
-  "description": "Local gallery and Storybook for the base-native components.",
+  "description": "Local gallery and Storybook for the Touchmade components.",
   "keywords": [
     "react-native",
     "expo",
@@ -11,13 +11,13 @@
     "stylesheet",
     "react"
   ],
-  "homepage": "https://github.com/YosefHayim/base-native",
+  "homepage": "https://github.com/YosefHayim/touchmade",
   "bugs": {
-    "url": "https://github.com/YosefHayim/base-native/issues"
+    "url": "https://github.com/YosefHayim/touchmade/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YosefHayim/base-native.git"
+    "url": "git+https://github.com/YosefHayim/touchmade.git"
   },
   "license": "MIT",
   "author": "YosefHayim",
@@ -34,7 +34,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "base-native": "workspace:*",
     "expo": "59.0.5",
     "expo-constants": "59.0.1",
     "expo-linking": "59.0.1",
@@ -46,7 +45,8 @@
     "react-native-safe-area-context": "5.11.1",
     "react-native-screens": "4.31.0",
     "react-native-svg": "15.16.2",
-    "react-native-web": "0.22.0"
+    "react-native-web": "0.22.0",
+    "touchmade": "workspace:*"
   },
   "devDependencies": {
     "@storybook/addon-ondevice-actions": "11.0.1",

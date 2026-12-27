@@ -1,5 +1,5 @@
-import { VideoPlayer } from 'base-native/video-player'
 import { StyleSheet, View } from 'react-native'
+import { VideoPlayer } from 'touchmade/video-player'
 import copy from '@/copy/video-player.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

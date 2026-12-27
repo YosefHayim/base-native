@@ -1,9 +1,9 @@
-import { Card } from 'base-native/card'
-import type { Design } from 'base-native/design'
-import { prepareLooks, useDesign, useLooks } from 'base-native/design-provider'
-import { RatingStars } from 'base-native/rating-stars'
-import { Text } from 'base-native/text'
 import { StyleSheet } from 'react-native'
+import { Card } from 'touchmade/card'
+import type { Design } from 'touchmade/design'
+import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
+import { RatingStars } from 'touchmade/rating-stars'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/pottery-studio.json'
 

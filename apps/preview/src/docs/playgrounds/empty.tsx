@@ -1,4 +1,4 @@
-import { Button } from 'base-native/button'
+import { Button } from 'touchmade/button'
 import {
   Empty,
   EmptyContent,
@@ -6,8 +6,8 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from 'base-native/empty'
-import { Icon } from 'base-native/icon'
+} from 'touchmade/empty'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/empty.json'
 
@@ -17,8 +17,8 @@ export const emptyPlayground = createPlayground({
   control: Empty,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/button': { Button },
-    'base-native/empty': {
+    'touchmade/button': { Button },
+    'touchmade/empty': {
       Empty,
       EmptyContent,
       EmptyDescription,
@@ -26,7 +26,7 @@ export const emptyPlayground = createPlayground({
       EmptyMedia,
       EmptyTitle,
     },
-    'base-native/icon': { Icon },
+    'touchmade/icon': { Icon },
   },
   start: (
     <Empty>

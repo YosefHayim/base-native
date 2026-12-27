@@ -1,4 +1,6 @@
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -7,9 +9,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from 'base-native/dropdown-menu'
-import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
+} from 'touchmade/dropdown-menu'
 import copy from '@/copy/dropdown-menu.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

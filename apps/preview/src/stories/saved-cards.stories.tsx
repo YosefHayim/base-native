@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Button } from 'base-native/button'
-import { SavedCards } from 'base-native/saved-cards'
 import { type ComponentProps, useState } from 'react'
 import { AccessibilityInfo, Platform, View } from 'react-native'
 import { expect, fireEvent, fn, spyOn, waitFor } from 'storybook/test'
+import { Button } from 'touchmade/button'
+import { SavedCards } from 'touchmade/saved-cards'
 
 import copy from '@/copy/saved-cards.json'
 import {

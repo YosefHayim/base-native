@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { NoticeBar } from 'base-native/notice-bar'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { NoticeBar } from 'touchmade/notice-bar'
 
 import copy from '@/copy/notice-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

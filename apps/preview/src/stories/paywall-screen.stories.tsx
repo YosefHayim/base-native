@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { PaywallScreen } from 'base-native/paywall-screen'
 import { expect, fn } from 'storybook/test'
+import { PaywallScreen } from 'touchmade/paywall-screen'
 
 import copy from '@/copy/paywall-screen.json'
 

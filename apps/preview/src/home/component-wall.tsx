@@ -1,7 +1,7 @@
-import { design } from 'base-native/design'
-import { Text } from 'base-native/text'
 import { type ComponentType, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { Text } from 'touchmade/text'
 
 import type { CatalogueHref } from '@/docs/catalogue'
 import { HoverLink } from '@/docs/hover-link'

@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { ScrollArea } from 'base-native/scroll-area'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { ScrollArea } from 'touchmade/scroll-area'
 import copy from '@/copy/scroll-area.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 

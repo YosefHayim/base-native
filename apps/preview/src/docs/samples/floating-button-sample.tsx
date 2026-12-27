@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { FloatingButton } from 'base-native/floating-button'
 import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { FloatingButton } from 'touchmade/floating-button'
 
 import copy from '@/copy/floating-button.json'
 

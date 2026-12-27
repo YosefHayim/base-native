@@ -1,4 +1,4 @@
-import { VoiceOrb } from 'base-native/voice-orb'
+import { VoiceOrb } from 'touchmade/voice-orb'
 
 import copy from '@/copy/voice-orb.json'
 import { VoiceConversation } from '@/docs/voice-conversation'

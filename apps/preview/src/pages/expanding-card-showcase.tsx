@@ -1,11 +1,11 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 import {
   ExpandingCard,
   type ExpandingCardLayout,
-} from 'base-native/expanding-card'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/expanding-card'
 
 import copy from '@/copy/expanding-card.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

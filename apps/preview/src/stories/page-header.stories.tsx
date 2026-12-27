@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { PageHeader, type PageHeaderLayout } from 'base-native/page-header'
+import { PageHeader, type PageHeaderLayout } from 'touchmade/page-header'
 
 import copy from '@/copy/page-header.json'
 

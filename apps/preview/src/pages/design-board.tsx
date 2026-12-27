@@ -1,18 +1,18 @@
-import { Button } from 'base-native/button'
+import { useMemo, useState } from 'react'
+import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
 import {
   type ColorMode,
   type Corners,
   createDesign,
   type Density,
   type Design,
-} from 'base-native/design'
+} from 'touchmade/design'
 import {
   DesignProvider,
   prepareLooks,
   useLooks,
-} from 'base-native/design-provider'
-import { useMemo, useState } from 'react'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/design-provider'
 
 import copy from '@/copy/design-board.json'
 import { DeliveryForm } from '@/pages/delivery-form'

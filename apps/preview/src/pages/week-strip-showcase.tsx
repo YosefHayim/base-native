@@ -1,8 +1,8 @@
-import { Button, type ButtonVariant } from 'base-native/button'
-import { design } from 'base-native/design'
-import { WeekStrip } from 'base-native/week-strip'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button, type ButtonVariant } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { WeekStrip } from 'touchmade/week-strip'
 
 import copy from '@/copy/week-strip.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

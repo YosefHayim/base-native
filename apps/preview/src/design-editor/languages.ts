@@ -1,5 +1,5 @@
-import type { Direction } from 'base-native/direction'
-import type { LanguageChoices } from 'base-native/language'
+import type { Direction } from 'touchmade/direction'
+import type { LanguageChoices } from 'touchmade/language'
 
 export type EditorLanguage = 'english' | 'german' | 'french' | 'hebrew'
 

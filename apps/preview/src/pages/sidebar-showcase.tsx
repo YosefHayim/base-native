@@ -1,4 +1,6 @@
-import { design } from 'base-native/design'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import {
   Sidebar,
   SidebarContent,
@@ -11,9 +13,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from 'base-native/sidebar'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+} from 'touchmade/sidebar'
 
 import copy from '@/copy/sidebar.json'
 import { docsColors } from '@/docs/docs-colors'

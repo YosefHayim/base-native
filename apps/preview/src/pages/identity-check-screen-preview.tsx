@@ -1,4 +1,4 @@
-import type { IdentityReview } from 'base-native/identity-check-screen'
+import type { IdentityReview } from 'touchmade/identity-check-screen'
 
 import copy from '@/copy/identity-check-screen.json'
 import { exampleApp } from '@/docs/example-app'

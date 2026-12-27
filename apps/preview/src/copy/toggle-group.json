@@ -43,9 +43,9 @@
   "choiceNote": "One choice stays pressed. Press the pressed choice again to clear it.",
   "singleName": "Single",
   "singleApi": "type=\"single\"\nonValueChange",
-  "installCommand": "npx base-native add toggle-group",
-  "manualImport": "import { ToggleGroup } from 'base-native/toggle-group'",
-  "codeSample": "import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'\n\nexport function ToggleGroupSample() {\n  return (\n    <ToggleGroup label=\"Text side\" type=\"single\" defaultValue=\"left\">\n      <ToggleGroupItem value=\"left\">Left</ToggleGroupItem>\n      <ToggleGroupItem value=\"right\">Right</ToggleGroupItem>\n    </ToggleGroup>\n  )\n}",
+  "installCommand": "npx touchmade add toggle-group",
+  "manualImport": "import { ToggleGroup } from 'touchmade/toggle-group'",
+  "codeSample": "import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'\n\nexport function ToggleGroupSample() {\n  return (\n    <ToggleGroup label=\"Text side\" type=\"single\" defaultValue=\"left\">\n      <ToggleGroupItem value=\"left\">Left</ToggleGroupItem>\n      <ToggleGroupItem value=\"right\">Right</ToggleGroupItem>\n    </ToggleGroup>\n  )\n}",
   "api": [
     {
       "name": "ToggleGroup label",

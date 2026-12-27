@@ -1,5 +1,5 @@
-import { TypingDots } from 'base-native/typing-dots'
 import { StyleSheet } from 'react-native'
+import { TypingDots } from 'touchmade/typing-dots'
 
 const WRITERS = [{ name: 'Noa' }, { name: 'Daan' }]
 

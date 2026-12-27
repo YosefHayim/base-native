@@ -1,8 +1,8 @@
-import { Button } from 'base-native/button'
-import { design } from 'base-native/design'
-import { Envelope } from 'base-native/envelope'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { Envelope } from 'touchmade/envelope'
 
 import copy from '@/copy/envelope.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'

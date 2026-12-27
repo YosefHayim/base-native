@@ -1,5 +1,5 @@
-import { IndexBar, type IndexBarGroup } from 'base-native/index-bar'
 import { StyleSheet, View } from 'react-native'
+import { IndexBar, type IndexBarGroup } from 'touchmade/index-bar'
 
 import copy from '@/copy/index-bar.json'
 

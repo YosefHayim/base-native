@@ -1,5 +1,5 @@
-import { DoubleTapLike } from 'base-native/double-tap-like'
 import { Image } from 'react-native'
+import { DoubleTapLike } from 'touchmade/double-tap-like'
 
 import copy from '@/copy/double-tap-like.json'
 
@@ -15,7 +15,7 @@ export const doubleTapLikePlayground = createPlayground({
   control: DoubleTapLike,
   apiRows: copy.api,
   importsByPath: {
-    'base-native/double-tap-like': { DoubleTapLike },
+    'touchmade/double-tap-like': { DoubleTapLike },
     'react-native': { Image },
   },
   start: (

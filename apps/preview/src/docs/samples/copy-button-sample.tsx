@@ -1,4 +1,4 @@
-import { CopyButton } from 'base-native/copy-button'
+import { CopyButton } from 'touchmade/copy-button'
 
 import copy from '@/copy/copy-button.json'
 

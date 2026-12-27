@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { SignUpScreen } from 'base-native/sign-up-screen'
 import { expect, fn } from 'storybook/test'
+import { SignUpScreen } from 'touchmade/sign-up-screen'
 
 import copy from '@/copy/sign-up-screen.json'
 

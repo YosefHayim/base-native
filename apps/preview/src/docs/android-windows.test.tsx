@@ -1,13 +1,13 @@
+import type { ReactNode } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { Text } from 'react-native'
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from 'base-native/hover-card'
-import { Popover, PopoverContent, PopoverTrigger } from 'base-native/popover'
-import { Tooltip, TooltipContent, TooltipTrigger } from 'base-native/tooltip'
-import type { ReactNode } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
-import { Text } from 'react-native'
+} from 'touchmade/hover-card'
+import { Popover, PopoverContent, PopoverTrigger } from 'touchmade/popover'
+import { Tooltip, TooltipContent, TooltipTrigger } from 'touchmade/tooltip'
 import { expect, test, vi } from 'vitest'
 
 interface WindowProps {

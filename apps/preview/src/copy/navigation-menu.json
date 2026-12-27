@@ -23,9 +23,9 @@
   "panelsNote": "The shared panel sits under the row. viewport false keeps each panel on its trigger.",
   "sharedApi": "NavigationMenu",
   "triggerApi": "viewport={false}",
-  "installCommand": "npx base-native add navigation-menu",
-  "manualImport": "import { NavigationMenu } from 'base-native/navigation-menu'",
-  "codeSample": "import {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n} from 'base-native/navigation-menu'\n\nexport function NavigationMenuSample() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem value=\"visit\">\n          <NavigationMenuTrigger>Visit</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <NavigationMenuLink>Opening hours</NavigationMenuLink>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  )\n}",
+  "installCommand": "npx touchmade add navigation-menu",
+  "manualImport": "import { NavigationMenu } from 'touchmade/navigation-menu'",
+  "codeSample": "import {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n} from 'touchmade/navigation-menu'\n\nexport function NavigationMenuSample() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem value=\"visit\">\n          <NavigationMenuTrigger>Visit</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <NavigationMenuLink>Opening hours</NavigationMenuLink>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  )\n}",
   "api": [
     {
       "name": "NavigationMenu children",

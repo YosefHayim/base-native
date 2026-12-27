@@ -40,9 +40,9 @@
   "picked": "Picked:",
   "pickNone": "Hold or right click",
   "sampleName": "Keep",
-  "installCommand": "npx base-native add thumb-menu",
-  "manualImport": "import { ThumbMenu } from 'base-native/thumb-menu'",
-  "codeSample": "import { ThumbMenu } from 'base-native/thumb-menu'\nimport { Text } from 'react-native'\n\nconst actions = [\n  { id: 'reply', label: 'Reply' },\n  { id: 'copy', label: 'Copy' },\n  { id: 'delete', label: 'Delete', destructive: true },\n]\n\nexport function Message() {\n  function runAction(id: string) {\n    console.log(id)\n  }\n\n  return (\n    <ThumbMenu actions={actions} label=\"Message from Noa\" onAction={runAction}>\n      <Text>Dinner is at 20:00</Text>\n    </ThumbMenu>\n  )\n}",
+  "installCommand": "npx touchmade add thumb-menu",
+  "manualImport": "import { ThumbMenu } from 'touchmade/thumb-menu'",
+  "codeSample": "import { Text } from 'react-native'\nimport { ThumbMenu } from 'touchmade/thumb-menu'\n\nconst actions = [\n  { id: 'reply', label: 'Reply' },\n  { id: 'copy', label: 'Copy' },\n  { id: 'delete', label: 'Delete', destructive: true },\n]\n\nexport function Message() {\n  function runAction(id: string) {\n    console.log(id)\n  }\n\n  return (\n    <ThumbMenu actions={actions} label=\"Message from Noa\" onAction={runAction}>\n      <Text>Dinner is at 20:00</Text>\n    </ThumbMenu>\n  )\n}",
   "api": [
     {
       "name": "children",

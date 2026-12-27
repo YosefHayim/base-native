@@ -1,6 +1,6 @@
-import { design } from 'base-native/design'
-import { FlipCard } from 'base-native/flip-card'
 import { StyleSheet, Text } from 'react-native'
+import { design } from 'touchmade/design'
+import { FlipCard } from 'touchmade/flip-card'
 
 import copy from '@/copy/flip-card.json'
 
