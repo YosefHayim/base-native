@@ -1,5 +1,6 @@
 import { Children, isValidElement, type ReactNode, useContext } from 'react'
 import {
+  Platform,
   type StyleProp,
   StyleSheet,
   Text,
@@ -192,6 +193,12 @@ function pickJoinedText(
   const joinedLook = readJoinedLook(joint, theme)
 
   const partSize = { minHeight: joint.partHeight }
+
+  // In a column nothing says how high a part may grow, and a phone lets it grow
+  // over the whole screen.
+  if (joint.orientation == 'vertical' && Platform.OS != 'web') {
+    return [partSize, joinedLook]
+  }
 
   return [looks.joinedRow, partSize, joinedLook]
 }

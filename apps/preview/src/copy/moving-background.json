@@ -1,0 +1,51 @@
+{
+  "title": "Moving background",
+  "description": "Slow light, drifting lines, soft grain or lit dots behind a screen. It rests while nobody sees it.",
+  "showcaseTime": "22:40",
+  "showcaseTitle": "Evening rest",
+  "showcaseLine": "8 minutes, no voice",
+  "showcaseRunning": "Breathe out slowly",
+  "showcaseBegin": "Begin",
+  "showcasePause": "Pause",
+  "variantTitle": "Variant",
+  "variantNote": "variant is glow, lines, grain or dots. Each takes your brand color, or the one in color.",
+  "glowName": "Glow, slow light",
+  "glowApi": "variant=\"glow\"",
+  "linesName": "Lines that weave like silk",
+  "linesApi": "variant=\"lines\"",
+  "grainName": "Grain, soft noise",
+  "grainApi": "variant=\"grain\"",
+  "dotsName": "Dots, lit from behind",
+  "dotsApi": "variant=\"dots\"",
+  "sampleWords": "Good evening",
+  "installCommand": "npx base-native add moving-background",
+  "manualImport": "import { MovingBackground } from 'base-native/moving-background'",
+  "codeSample": "import { MovingBackground } from 'base-native/moving-background'\nimport { Text } from 'react-native'\n\nconst wholeScreen = { flex: 1, padding: 24 }\n\nexport function WelcomeScreen() {\n  return (\n    <MovingBackground style={wholeScreen} variant=\"glow\">\n      <Text>Good evening</Text>\n    </MovingBackground>\n  )\n}",
+  "api": [
+    {
+      "name": "variant",
+      "kind": "glow | lines | grain | dots",
+      "notes": "What moves. Default glow."
+    },
+    {
+      "name": "color",
+      "kind": "string",
+      "notes": "The color of the light, the lines or the dots. Default the theme's primary color."
+    },
+    {
+      "name": "paused",
+      "kind": "boolean",
+      "notes": "Stands still where it is, and goes on from there. Off by default."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What lies in front of it."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as flex or a height."
+    }
+  ]
+}

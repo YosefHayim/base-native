@@ -7,7 +7,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const keypadWidth = { width: 300 }
+const keypadWidth = { width: 300, maxWidth: '100%' } as const
 
 export const numberKeypadPlayground = createPlayground({
   control: NumberKeypad,

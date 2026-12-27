@@ -17,7 +17,7 @@ const parts: ConfidencePart[] = [
   { text: copy.end },
 ]
 
-const answerWidth = { width: 280 }
+const answerWidth = { width: 280, maxWidth: '100%' } as const
 
 export const confidenceTextPlayground = createPlayground({
   control: ConfidenceText,

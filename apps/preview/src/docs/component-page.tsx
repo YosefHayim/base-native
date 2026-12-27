@@ -1,7 +1,7 @@
 import { theme } from 'base-native/theme'
 import { usePathname } from 'expo-router'
 import type { ReactNode } from 'react'
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 
 import en from '../en.json'
 import type { ApiRow } from './api-parts'
@@ -19,8 +19,13 @@ import { OnThisPage, type PageSection } from './on-this-page'
 import { PageLinksColumn } from './page-links-column'
 import { PageTitle } from './page-title'
 import { PlaygroundSection } from './playground-section/playground-section'
+import { WindowBox } from './window-box'
+import type { WindowLook } from './window-look'
+import { narrowestTablet } from './window-widths'
 
-const windowWidthWithPageLinks = 1240
+const showcaseLooks: WindowLook[] = [
+  { below: narrowestTablet, look: { paddingInline: 12 } },
+]
 
 export interface ComponentReference {
   apiRows: readonly ApiRow[]
@@ -73,14 +78,12 @@ export function ComponentPage({
   showcase,
   children,
 }: ComponentPageProps) {
-  const viewport = useWindowDimensions()
-  const hasPageLinks = viewport.width >= windowWidthWithPageLinks
   const sourceFileName = reference.installCommand.split(' ').at(-1)
   const entry = useShownEntry()
   const playground = entry && cataloguePlaygrounds[entry.href]
 
   return (
-    <View style={looks.columns}>
+    <View id="component-page" style={looks.columns}>
       <PageTitle title={title} />
 
       <View style={looks.page}>
@@ -99,9 +102,13 @@ export function ComponentPage({
           </HoverLink>
         </View>
 
-        <View id={previewSection.id} style={looks.showcase}>
+        <WindowBox
+          id={previewSection.id}
+          style={looks.showcase}
+          windowLooks={showcaseLooks}
+        >
           {showcase ?? <GallerySample />}
-        </View>
+        </WindowBox>
 
         <PageSectionBlock section={installSection}>
           <InstallSection
@@ -132,14 +139,12 @@ export function ComponentPage({
         <ComponentNeighbors />
       </View>
 
-      {hasPageLinks && (
-        <PageLinksColumn>
-          {playground == null && <OnThisPage sections={pageSections} />}
-          {playground != null && (
-            <OnThisPage sections={pageSectionsWithPlayground} />
-          )}
-        </PageLinksColumn>
-      )}
+      <PageLinksColumn>
+        {playground == null && <OnThisPage sections={pageSections} />}
+        {playground != null && (
+          <OnThisPage sections={pageSectionsWithPlayground} />
+        )}
+      </PageLinksColumn>
     </View>
   )
 }
@@ -211,9 +216,11 @@ const looks = StyleSheet.create({
     lineHeight: 27,
   },
   sourceLink: {
+    minHeight: 44,
+    justifyContent: 'center',
     marginStart: -10,
+    marginVertical: -8,
     paddingHorizontal: 10,
-    paddingVertical: 5,
     borderRadius: theme.radiusMedium,
   },
   hoveredSourceLink: {

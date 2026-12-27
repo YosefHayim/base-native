@@ -123,11 +123,12 @@ function describeLooks(theme: Theme) {
       fontWeight: '600',
     },
     resetButton: {
-      height: 28,
+      height: 44,
       flexDirection: 'row',
       alignItems: 'center',
       gap: 6,
       marginEnd: -8,
+      marginVertical: -8,
       paddingHorizontal: 8,
       borderRadius: theme.radiusMedium,
     },

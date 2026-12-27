@@ -4,7 +4,7 @@ import copy from '@/copy/day-agenda.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const agendaWidth = { width: 300 }
+const agendaWidth = { width: 300, maxWidth: '100%' } as const
 
 export const dayAgendaPlayground = createPlayground({
   control: DayAgenda,

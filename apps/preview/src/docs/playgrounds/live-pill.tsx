@@ -10,7 +10,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const pillPlace = { width: 280 }
+const pillPlace = { width: 280, maxWidth: '100%' } as const
 
 export const livePillPlayground = createPlayground({
   control: LivePill,

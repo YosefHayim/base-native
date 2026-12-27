@@ -111,6 +111,7 @@ const looks = StyleSheet.create({
   },
   gifts: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: 8,
   },

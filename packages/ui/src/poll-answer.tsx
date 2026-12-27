@@ -1,0 +1,398 @@
+import { useEffect, useState } from 'react'
+import {
+  Animated,
+  Easing,
+  type LayoutChangeEvent,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
+
+import { Avatar } from './avatar'
+import { useIsRightToLeft } from './chart-axis'
+import { CheckMark } from './check-mark'
+import { MovingNumber } from './moving-number'
+import { canUseNativeDriver } from './native-driver'
+import type { PollCount, PollOption } from './poll-rules'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+
+interface PollAnswerProps {
+  option: PollOption
+  count: PollCount
+  chosen: boolean
+  multiple: boolean
+  resultsShown: boolean
+  final: boolean
+  disabled: boolean
+  spokenLabel: string
+  onPress: () => void
+}
+
+interface AnswerWordsProps {
+  option: PollOption
+  percent: number
+  chosen: boolean
+  multiple: boolean
+  resultsShown: boolean
+  final: boolean
+  ink: string
+  checkInk: string
+}
+
+interface MarkerProps {
+  chosen: boolean
+  multiple: boolean
+  ink: string
+  checkInk: string
+}
+
+// The own answer is drawn twice: dark words on the row, light words on the bar.
+// Both lie in the same place, so a letter changes exactly where the bar ends.
+export function PollAnswer({
+  option,
+  count,
+  chosen,
+  multiple,
+  resultsShown,
+  final,
+  disabled,
+  spokenLabel,
+  onPress,
+}: PollAnswerProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const isRightToLeft = useIsRightToLeft()
+  const [rowWidth, setRowWidth] = useState(0)
+
+  let shownShare = 0
+
+  if (resultsShown) {
+    shownShare = count.percent / 100
+  }
+
+  const filled = useMovingAmount(shownShare, FILL_MILLISECONDS)
+
+  // Quick, because words in the middle of two colors are hard to read.
+  const owned = useMovingAmount(
+    Number(chosen && resultsShown),
+    COLOR_MILLISECONDS,
+  )
+
+  let hiddenShift = -rowWidth
+
+  if (isRightToLeft) {
+    hiddenShift = rowWidth
+  }
+
+  const barShift = filled.interpolate({
+    inputRange: [0, 1],
+    outputRange: [hiddenShift, 0],
+  })
+
+  const wordsShift = filled.interpolate({
+    inputRange: [0, 1],
+    outputRange: [-hiddenShift, 0],
+  })
+
+  function measureWidth(event: LayoutChangeEvent) {
+    setRowWidth(event.nativeEvent.layout.width)
+  }
+
+  const words = {
+    option,
+    percent: count.percent,
+    chosen,
+    multiple,
+    resultsShown,
+    final,
+  }
+
+  let role: 'radio' | 'checkbox' = 'radio'
+
+  if (multiple) {
+    role = 'checkbox'
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={spokenLabel}
+      accessibilityRole={role}
+      accessibilityState={{ checked: chosen, disabled }}
+      disabled={disabled}
+      onLayout={measureWidth}
+      onPress={onPress}
+      style={function pickRowLook({ pressed }) {
+        return [looks.row, pressed && looks.pressedRow]
+      }}
+    >
+      {rowWidth > 0 && (
+        <Animated.View
+          style={[
+            looks.bar,
+            looks.othersBar,
+            { transform: [{ translateX: barShift }] },
+          ]}
+        />
+      )}
+
+      <AnswerWords
+        {...words}
+        checkInk={theme.primaryForeground}
+        ink={theme.foreground}
+      />
+
+      {rowWidth > 0 && (
+        <Animated.View
+          aria-hidden
+          importantForAccessibility="no-hide-descendants"
+          style={[
+            looks.bar,
+            looks.ownBar,
+            { opacity: owned, transform: [{ translateX: barShift }] },
+          ]}
+        >
+          <Animated.View
+            style={[
+              looks.ownWords,
+              { transform: [{ translateX: wordsShift }] },
+            ]}
+          >
+            <AnswerWords
+              {...words}
+              checkInk={theme.primary}
+              ink={theme.primaryForeground}
+            />
+          </Animated.View>
+        </Animated.View>
+      )}
+    </Pressable>
+  )
+}
+
+function AnswerWords({
+  option,
+  percent,
+  chosen,
+  multiple,
+  resultsShown,
+  final,
+  ink,
+  checkInk,
+}: AnswerWordsProps) {
+  const looks = useLooks(describeLooks)
+  const shown = useMovingAmount(Number(resultsShown), FILL_MILLISECONDS)
+  const voters = option.voters ?? []
+  const shownVoters = voters.slice(0, MOST_FACES)
+
+  const arrival = shown.interpolate({
+    inputRange: [0, 1],
+    outputRange: [6, 0],
+  })
+
+  let percentText = '0%'
+
+  if (resultsShown) {
+    percentText = `${percent}%`
+  }
+
+  return (
+    <View style={looks.words}>
+      {final == false && (
+        <Marker
+          checkInk={checkInk}
+          chosen={chosen}
+          ink={ink}
+          multiple={multiple}
+        />
+      )}
+
+      <View style={looks.labelLine}>
+        <Text style={[looks.label, { color: ink }]}>{option.label}</Text>
+        {final && chosen && <CheckMark color={ink} />}
+      </View>
+
+      <Animated.View
+        style={[
+          looks.outcome,
+          { opacity: shown, transform: [{ translateY: arrival }] },
+        ]}
+      >
+        {shownVoters.length > 0 && (
+          <View style={looks.faces}>
+            {shownVoters.map(function drawFace(voter) {
+              return (
+                <View key={voter} style={looks.face}>
+                  <Avatar entrance="none" name={voter} size="sm" />
+                </View>
+              )
+            })}
+          </View>
+        )}
+
+        <MovingNumber
+          effect="count"
+          frameStyle={looks.percentPlace}
+          style={[looks.percent, { color: ink }]}
+        >
+          {percentText}
+        </MovingNumber>
+      </Animated.View>
+    </View>
+  )
+}
+
+function Marker({ chosen, multiple, ink, checkInk }: MarkerProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View
+      style={[
+        looks.marker,
+        multiple && looks.squareMarker,
+        chosen && { borderColor: ink, backgroundColor: ink },
+      ]}
+    >
+      {chosen && (
+        <View style={looks.markerCheck}>
+          <CheckMark color={checkInk} />
+        </View>
+      )}
+    </View>
+  )
+}
+
+const FILL_MILLISECONDS = 700
+const COLOR_MILLISECONDS = 90
+const MOST_FACES = 3
+
+function useMovingAmount(amount: number, milliseconds: number): Animated.Value {
+  const isMotionReduced = useReducedMotion()
+  const [moving] = useState(function createMoving() {
+    return new Animated.Value(amount)
+  })
+
+  useEffect(
+    function moveToAmount() {
+      const move = Animated.timing(moving, {
+        toValue: amount,
+        duration: pickMotionMilliseconds(isMotionReduced, milliseconds),
+        easing: Easing.bezier(0.22, 1, 0.36, 1),
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      move.start()
+
+      return function stopMoving() {
+        move.stop()
+      }
+    },
+    [amount, isMotionReduced, milliseconds, moving],
+  )
+
+  return moving
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    row: {
+      minHeight: theme.controlHeightLarge + 8,
+      overflow: 'hidden',
+      justifyContent: 'center',
+      borderRadius: theme.radiusNotice,
+      borderCurve: 'continuous',
+      backgroundColor: theme.secondary,
+    },
+    pressedRow: {
+      backgroundColor: theme.secondaryPressed,
+    },
+    bar: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      overflow: 'hidden',
+      borderRadius: theme.radiusNotice,
+      borderCurve: 'continuous',
+    },
+    othersBar: {
+      opacity: 0.65,
+      backgroundColor: theme.switchTrack,
+    },
+    ownBar: {
+      backgroundColor: theme.primary,
+    },
+    ownWords: {
+      flex: 1,
+      justifyContent: 'center',
+    },
+    words: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      paddingVertical: 12,
+      paddingHorizontal: 14,
+    },
+    marker: {
+      width: 20,
+      height: 20,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 1.5,
+      borderColor: theme.mutedForeground,
+      borderRadius: 10,
+    },
+    squareMarker: {
+      borderRadius: 6,
+      borderCurve: 'continuous',
+    },
+    markerCheck: {
+      transform: [{ scale: 0.8 }],
+    },
+    labelLine: {
+      flex: 1,
+      minWidth: 0,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+    },
+    label: {
+      flexShrink: 1,
+      fontSize: theme.bodySize - 1,
+      fontWeight: '500',
+      letterSpacing: -0.2,
+      lineHeight: 20,
+    },
+    outcome: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+    },
+    faces: {
+      flexDirection: 'row',
+      paddingStart: 8,
+    },
+    face: {
+      marginStart: -8,
+    },
+    percentPlace: {
+      minWidth: 38,
+      alignItems: 'flex-end',
+    },
+    percent: {
+      minWidth: 38,
+      fontSize: theme.labelSize,
+      fontVariant: ['tabular-nums'],
+      fontWeight: '600',
+      lineHeight: 20,
+      textAlign: 'right',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

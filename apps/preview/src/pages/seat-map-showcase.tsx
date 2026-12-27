@@ -150,6 +150,7 @@ const looks = StyleSheet.create({
   },
   checkout: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: 16,
   },
@@ -161,7 +162,8 @@ const looks = StyleSheet.create({
     letterSpacing: -0.6,
   },
   book: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 146,
   },
   booked: {
     flex: 1,

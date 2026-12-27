@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native'
 
 interface DocsPageBodyProps {
   children: ReactNode
+  isPageLoading: boolean
 }
 
 export function DocsPageBody({ children }: DocsPageBodyProps) {

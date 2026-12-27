@@ -1,0 +1,81 @@
+{
+  "title": "Streaming text",
+  "description": "Words arrive softly at an even pace, however unevenly the model sends them. Press the text to see all of it at once.",
+  "showcaseQuestion": "Why does bread go stale faster in the fridge?",
+  "showcaseAnswer": "Because cold makes starch harden. While bread bakes, its starch takes in water and turns soft. As it cools, the starch slowly pulls itself back into tight crystals and pushes that water out.\n\nThis happens fastest just above freezing, which is exactly where a fridge is. On the counter it takes three to four days. In the freezer it almost stops, so freeze what you won't eat by tomorrow and toast it straight from there.",
+  "showcaseStop": "Stop",
+  "showcaseShowAll": "Show all",
+  "showcaseAgain": "Ask again",
+  "showcaseStopped": "Stopped",
+  "paceTitle": "Pace",
+  "paceNote": "Both tiles get the same answer in the same uneven pieces.",
+  "paceAnswer": "The night train leaves Vienna at 21:42 and reaches Venice at 08:24. Couchettes sell out first, about five weeks ahead. Take the last car: it stops closest to the way out, and in the morning you walk straight to the first boat.",
+  "rawName": "As it comes in",
+  "rawApi": "<Text>{text}</Text>",
+  "evenName": "Even and soft",
+  "evenApi": "<StreamingText status={status} text={text} />",
+  "paceAgain": "Send it again",
+  "togetherTitle": "With Markdown",
+  "togetherNote": "renderText gets the words that are out, so another control can draw them.",
+  "togetherName": "A formatted answer",
+  "togetherApi": "renderText={showMarkdown}",
+  "togetherAnswer": "### Before you leave\n\n1. Turn **the water** off, under the sink\n2. Empty the *fridge*:\n   - milk\n   - herbs\n3. Give Mia the spare key\n\n| Who | When |\n|:----|-----:|\n| Mia | 14:00 |\n| Taxi | 16:30 |\n",
+  "sizeTitle": "Size",
+  "sizeNote": "size is sm, md or lg.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "sizeText": "Bring the lentils to a boil once, then keep them quiet.",
+  "sampleText": "The night train leaves at 21:42. Take the last car, it stops closest to",
+  "sampleWaiting": " the way out.",
+  "playgroundStart": "The night train leaves Vienna at 21:42. ",
+  "playgroundText": "The night train leaves Vienna at 21:42. It reaches Venice at 08:24, just in time for the first boat. Couchettes sell out about five weeks ahead, so book them before the seats.",
+  "playgroundMore": "Send the rest",
+  "playgroundBack": "Start over",
+  "installCommand": "npx base-native add streaming-text",
+  "manualImport": "import { StreamingText } from 'base-native/streaming-text'",
+  "codeSample": "import {\n  StreamingText,\n  type StreamingTextStatus,\n} from 'base-native/streaming-text'\n\ninterface AnswerProps {\n  text: string\n  status: StreamingTextStatus\n  onEnd: (shownText: string) => void\n}\n\nexport function Answer({ text, status, onEnd }: AnswerProps) {\n  return <StreamingText status={status} text={text} onEnd={onEnd} />\n}",
+  "api": [
+    {
+      "name": "text",
+      "kind": "string",
+      "notes": "Everything that has come in so far. Another text, as after a second try, starts from the first word. Required."
+    },
+    {
+      "name": "status",
+      "kind": "streaming | done | stopped",
+      "notes": "Whether more is coming, all of it is here, or the person stopped it. A stop keeps exactly the words on the screen. Default done."
+    },
+    {
+      "name": "instant",
+      "kind": "boolean",
+      "notes": "Shows everything that is here at once. A press on the text does the same. Off by default."
+    },
+    {
+      "name": "wordsPerSecond",
+      "kind": "number",
+      "notes": "The usual pace. It speeds up by itself when many words are waiting. Default 14."
+    },
+    {
+      "name": "onEnd",
+      "kind": "(shownText: string) => void",
+      "notes": "Runs when the last word is out or the text was stopped, with the words that are shown."
+    },
+    {
+      "name": "renderText",
+      "kind": "(shownText: string, isArriving: boolean) => ReactNode",
+      "notes": "Draws the words that are out in your own way, for example with Markdown."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "The size of the letters. Default md."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

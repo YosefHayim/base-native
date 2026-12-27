@@ -52,7 +52,7 @@ const cards: readonly CardWalletCard[] = [
   },
 ]
 
-const stageWidth = { width: 290 }
+const stageWidth = { width: 290, maxWidth: '100%' } as const
 
 export const cardWalletPlayground = createPlayground({
   control: CardWallet,

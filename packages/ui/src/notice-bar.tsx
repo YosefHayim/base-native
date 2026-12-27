@@ -1,9 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
-  Animated,
-  Easing,
   type LayoutChangeEvent,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -13,6 +10,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { EndlessMove } from './endless-move'
+import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { CloseMark } from './marks'
@@ -91,7 +90,6 @@ export function NoticeBar({
   const [isNoticeShown, setIsNoticeShown] = useState(true)
   const [laneWidth, setLaneWidth] = useState(0)
   const [messageWidth, setMessageWidth] = useState(0)
-  const [shift] = useState(createNoticeShift)
   const chosenLook = pickNoticeLook(variant, looks)
   const inkColor = readNoticeInkColor(variant, theme)
   const noticeTravel = pickNoticeTravel(
@@ -137,46 +135,22 @@ export function NoticeBar({
     onClose()
   }
 
-  useEffect(
-    function playNoticeScroll() {
-      const isHidden = isNoticeShown == false
-
-      if (isHidden) {
-        shift.setValue(0)
-        return
+  const noticeStops = useMemo(
+    function planTravel(): MoveStop[] {
+      if (isTraveling == false) {
+        return [{ translateX: 0 }]
       }
 
-      const isStill = isTraveling == false
-
-      if (isStill) {
-        shift.setValue(0)
-        return
-      }
-
-      shift.setValue(0)
-
-      const isWeb = Platform.OS == 'web'
-      const travel = Animated.timing(shift, {
-        toValue: -travelDistance,
-        duration: readNoticeScrollDuration(travelDistance),
-        easing: Easing.linear,
-        useNativeDriver: isWeb == false,
-      })
-      const openingThenTravel = Animated.sequence([
-        Animated.delay(NOTICE_OPENING_HOLD_MILLISECONDS),
-        travel,
-      ])
-      const noticeLoop = Animated.loop(openingThenTravel)
-
-      noticeLoop.start()
-
-      function stopNoticeScroll() {
-        noticeLoop.stop()
-      }
-
-      return stopNoticeScroll
+      return [
+        { translateX: 0 },
+        { translateX: 0, milliseconds: NOTICE_OPENING_HOLD_MILLISECONDS },
+        {
+          translateX: -travelDistance,
+          milliseconds: readNoticeScrollDuration(travelDistance),
+        },
+      ]
     },
-    [isNoticeShown, isTraveling, shift, travelDistance],
+    [isTraveling, travelDistance],
   )
 
   const isNoticeHidden = isNoticeShown == false
@@ -185,17 +159,14 @@ export function NoticeBar({
     return null
   }
 
-  const shiftLook = {
-    transform: [{ translateX: shift }],
-  }
-
   return (
     <Entrance preset={entrance} style={[looks.shell, style]}>
       <View accessibilityRole="alert" style={[looks.plate, chosenLook.plate]}>
         <NoticeMark icon={icon} inkColor={inkColor} />
         <View onLayout={handleLaneLayout} style={looks.lane}>
-          <Animated.View
-            style={[looks.track, messageRoom.shrinkLook, shiftLook]}
+          <EndlessMove
+            stops={noticeStops}
+            style={[looks.track, messageRoom.shrinkLook]}
           >
             <Text
               numberOfLines={messageRoom.lineCount}
@@ -209,7 +180,7 @@ export function NoticeBar({
               message={message}
               scrolls={isTraveling}
             />
-          </Animated.View>
+          </EndlessMove>
         </View>
         <NoticeCloseSlot
           closeLabel={closeLabel}
@@ -507,10 +478,6 @@ function readNoticeScrollDuration(distance: number): number {
   }
 
   return duration
-}
-
-function createNoticeShift() {
-  return new Animated.Value(0)
 }
 
 prepareLooks(describeLooks)

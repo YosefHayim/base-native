@@ -1,0 +1,120 @@
+{
+  "title": "Funnel chart",
+  "description": "How many people are left at each step, as one body that gets thinner. It opens on the step where the most give up.",
+  "showcaseTitle": "From bag to paid",
+  "showcaseLine": "Shop visits in April 2027",
+  "showcaseLabel": "Checkout, April 2027",
+  "showcaseStart": "Phone",
+  "showcaseDevices": [
+    {
+      "name": "Phone",
+      "steps": [
+        { "name": "Bag", "amount": 8420 },
+        { "name": "Address", "amount": 5136 },
+        { "name": "Delivery", "amount": 4622 },
+        { "name": "Payment", "amount": 4207 },
+        { "name": "Paid", "amount": 1893 }
+      ]
+    },
+    {
+      "name": "Computer",
+      "steps": [
+        { "name": "Bag", "amount": 3260 },
+        { "name": "Address", "amount": 1467 },
+        { "name": "Delivery", "amount": 1361 },
+        { "name": "Payment", "amount": 1298 },
+        { "name": "Paid", "amount": 1129 }
+      ]
+    }
+  ],
+  "ofBeforeWords": "of the step before",
+  "sampleLabel": "Bookings",
+  "sampleSteps": [
+    { "name": "Looked", "amount": 940 },
+    { "name": "Chose", "amount": 610 },
+    { "name": "Booked", "amount": 214 }
+  ],
+  "shapeTitle": "Shapes",
+  "shapeNote": "Few steps or many, a hard fall or hardly one. A step nobody reached stays visible as a thin line.",
+  "fallName": "A hard fall",
+  "fallApi": "value=\"Interview\"",
+  "fallLabel": "Applications for the design job",
+  "fallOpen": "Interview",
+  "fallSteps": [
+    { "name": "Applied", "amount": 640 },
+    { "name": "Interview", "amount": 48 },
+    { "name": "Offer", "amount": 3 },
+    { "name": "Started", "amount": 0 }
+  ],
+  "keepName": "Hardly a fall",
+  "keepApi": "lostLabel=\"stopped here\"",
+  "keepLabel": "First lesson",
+  "keepLost": "stopped here",
+  "keepOfFirst": "of all pupils",
+  "keepSteps": [
+    { "name": "Opened", "amount": 212 },
+    { "name": "Listened", "amount": 208 },
+    { "name": "Practised", "amount": 187 },
+    { "name": "Finished", "amount": 181 }
+  ],
+  "installCommand": "npx base-native add funnel-chart",
+  "manualImport": "import { FunnelChart } from 'base-native/funnel-chart'",
+  "codeSample": "import { FunnelChart } from 'base-native/funnel-chart'\n\nconst checkoutSteps = [\n  { name: 'Bag opened', amount: 8420 },\n  { name: 'Address', amount: 5136 },\n  { name: 'Payment', amount: 4207 },\n  { name: 'Paid', amount: 1893 },\n]\n\nfunction writeAmount(amount: number) {\n  return amount.toLocaleString('en')\n}\n\nexport function Checkout() {\n  return (\n    <FunnelChart\n      formatValue={writeAmount}\n      label=\"Checkout\"\n      steps={checkoutSteps}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the chart. Required."
+    },
+    {
+      "name": "steps",
+      "kind": "readonly FunnelStep[]",
+      "notes": "The steps in order, each with a name and an amount. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "notes": "Name of the step whose details are open, when your app decides."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string",
+      "notes": "Name of the step that is open at the start. Default is the biggest drop."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(stepName: string) => void",
+      "notes": "Runs with the name of the step somebody presses."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes an amount. Default is the plain number."
+    },
+    {
+      "name": "ofFirstLabel",
+      "kind": "string",
+      "notes": "Below the share of the first step. Default of everyone."
+    },
+    {
+      "name": "ofBeforeLabel",
+      "kind": "string",
+      "notes": "Below the share of the step before. Default of the step before."
+    },
+    {
+      "name": "lostLabel",
+      "kind": "string",
+      "notes": "Below how many did not come this far. Default left before this."
+    },
+    {
+      "name": "biggestDropLabel",
+      "kind": "string",
+      "notes": "Marks the step that keeps the smallest share. Default Biggest drop."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

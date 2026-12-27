@@ -1,14 +1,17 @@
 import { useId, useState } from 'react'
 import {
   type KeyboardTypeOptions,
+  Platform,
   type StyleProp,
   StyleSheet,
   Text,
   TextInput,
+  type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
 
+import { splitFieldLook } from './android-field-look'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -90,29 +93,49 @@ export function TextField({
   const invalidLook = pickInvalidLook()
   const shellLook = pickShellLook()
 
+  function showField(fieldLook: StyleProp<TextStyle>) {
+    return (
+      <TextInput
+        accessibilityLabel={label}
+        accessibilityLabelledBy={labelId}
+        accessibilityState={{ disabled: isDisabled }}
+        aria-invalid={isInvalid}
+        autoCapitalize={autoCapitalize}
+        editable={isFieldEditable}
+        keyboardType={keyboardType}
+        placeholder={placeholder}
+        placeholderTextColor={theme.mutedForeground}
+        secureTextEntry={isPassword}
+        style={fieldLook}
+        value={value}
+        onBlur={handleBlur}
+        onChangeText={handleType}
+        onFocus={handleFocus}
+      />
+    )
+  }
+
+  const wholeLook = [looks.field, ringLook, invalidLook]
+  let field = showField(wholeLook)
+
+  if (Platform.OS == 'android') {
+    const { frameLook, wordsLook } = splitFieldLook(wholeLook)
+
+    // Android's own padding would push the words up.
+    field = (
+      <View style={frameLook}>
+        {showField([wordsLook, { paddingVertical: 0 }])}
+      </View>
+    )
+  }
+
   return (
     <Entrance preset={entrance} style={style}>
       <View style={shellLook}>
         <Text nativeID={labelId} style={looks.caption}>
           {label}
         </Text>
-        <TextInput
-          accessibilityLabel={label}
-          accessibilityLabelledBy={labelId}
-          accessibilityState={{ disabled: isDisabled }}
-          aria-invalid={isInvalid}
-          autoCapitalize={autoCapitalize}
-          editable={isFieldEditable}
-          keyboardType={keyboardType}
-          placeholder={placeholder}
-          placeholderTextColor={theme.mutedForeground}
-          secureTextEntry={isPassword}
-          style={[looks.field, ringLook, invalidLook]}
-          value={value}
-          onBlur={handleBlur}
-          onChangeText={handleType}
-          onFocus={handleFocus}
-        />
+        {field}
       </View>
     </Entrance>
   )

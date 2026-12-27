@@ -1,0 +1,146 @@
+export interface PollOption {
+  id: string
+  label: string
+  // Everybody's votes except the one of the person who holds the phone.
+  votes: number
+  // Names of a few people the person knows, shown as small faces.
+  voters?: readonly string[]
+}
+
+export interface PollCount {
+  id: string
+  votes: number
+  percent: number
+}
+
+interface PollVotes {
+  options: readonly PollOption[]
+  answer: readonly string[]
+}
+
+interface PollPress {
+  chosenIds: readonly string[]
+  pressedId: string
+  multiple: boolean
+}
+
+interface UnroundedShare {
+  id: string
+  wholePercent: number
+  leftover: number
+}
+
+const MINUTE = 60
+const HOUR = 60 * MINUTE
+const DAY = 24 * HOUR
+
+export function chooseOption({
+  chosenIds,
+  pressedId,
+  multiple,
+}: PollPress): string[] {
+  if (chosenIds.includes(pressedId)) {
+    return chosenIds.filter(function isKept(chosenId) {
+      return chosenId != pressedId
+    })
+  }
+
+  if (multiple) {
+    return [...chosenIds, pressedId]
+  }
+
+  return [pressedId]
+}
+
+export function countVotes({ options, answer }: PollVotes): PollCount[] {
+  const votesById = new Map<string, number>()
+
+  for (const option of options) {
+    let votes = option.votes
+
+    if (answer.includes(option.id)) {
+      votes += 1
+    }
+
+    votesById.set(option.id, votes)
+  }
+
+  const percents = sharePercents(votesById)
+
+  return options.map(function countOption(option) {
+    return {
+      id: option.id,
+      votes: votesById.get(option.id) ?? 0,
+      percent: percents.get(option.id) ?? 0,
+    }
+  })
+}
+
+export function sumVotes(counts: readonly PollCount[]): number {
+  let totalVotes = 0
+
+  for (const count of counts) {
+    totalVotes += count.votes
+  }
+
+  return totalVotes
+}
+
+// Rounded one by one, three equal answers would add up to 99. So the answers
+// that lost the most by rounding down get the missing points.
+function sharePercents(
+  votesById: ReadonlyMap<string, number>,
+): Map<string, number> {
+  const percents = new Map<string, number>()
+  const shares: UnroundedShare[] = []
+  let totalVotes = 0
+
+  for (const votes of votesById.values()) {
+    totalVotes += votes
+  }
+
+  if (totalVotes == 0) {
+    return percents
+  }
+
+  let missingPercent = 100
+
+  for (const [id, votes] of votesById) {
+    const exactPercent = (votes / totalVotes) * 100
+    const wholePercent = Math.floor(exactPercent)
+
+    missingPercent -= wholePercent
+    shares.push({ id, wholePercent, leftover: exactPercent - wholePercent })
+  }
+
+  shares.sort(function byLargestLeftover(first, second) {
+    return second.leftover - first.leftover
+  })
+
+  for (const [place, share] of shares.entries()) {
+    if (place < missingPercent) {
+      percents.set(share.id, share.wholePercent + 1)
+      continue
+    }
+
+    percents.set(share.id, share.wholePercent)
+  }
+
+  return percents
+}
+
+export function formatTimeLeft(secondsLeft: number): string {
+  if (secondsLeft >= 2 * DAY) {
+    return `${Math.floor(secondsLeft / DAY)} days left`
+  }
+
+  if (secondsLeft >= HOUR) {
+    return `${Math.floor(secondsLeft / HOUR)} h left`
+  }
+
+  if (secondsLeft >= MINUTE) {
+    return `${Math.floor(secondsLeft / MINUTE)} min left`
+  }
+
+  return `${Math.ceil(secondsLeft)} s left`
+}

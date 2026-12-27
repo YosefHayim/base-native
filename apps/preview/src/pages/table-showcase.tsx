@@ -163,9 +163,10 @@ const looks = StyleSheet.create({
   },
   nameColumn: {
     flex: 1,
+    minWidth: 76,
   },
   countColumn: {
-    width: 116,
+    width: 104,
   },
   costColumn: {
     width: 64,

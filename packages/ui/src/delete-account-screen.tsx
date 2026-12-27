@@ -12,6 +12,7 @@ import {
 import { Announcement } from './announcement'
 import { DeleteHoldButton, type DeleteHoldWords } from './delete-account-hold'
 import { Icon } from './icon'
+import { useLocale } from './locale'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
@@ -98,13 +99,14 @@ export function DeleteAccountScreen({
   onExport,
   onDone,
   onBack,
-  locale,
+  locale: ownLocale,
   picture,
   insets = NO_INSETS,
   words: ownWords,
   style,
 }: DeleteAccountScreenProps) {
   const words = { ...englishWords, ...ownWords }
+  const locale = useLocale(ownLocale)
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const [reasonId, setReasonId] = useState<string | null>(null)

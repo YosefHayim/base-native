@@ -1,0 +1,115 @@
+import { ChatInput } from 'base-native/chat-input'
+import { DictationButton } from 'base-native/dictation-button'
+import { Entrance } from 'base-native/entrance'
+import { theme } from 'base-native/theme'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/dictation-button.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+import { usePlayedVoice } from './dictation-button-voice'
+
+export function DictationButtonShowcase() {
+  const [text, setText] = useState(copy.showcaseTyped)
+  const [savedNote, setSavedNote] = useState<string | null>(null)
+  const voice = usePlayedVoice(copy.showcaseWords)
+
+  function saveNote(note: string) {
+    voice.changeListening(false)
+    setSavedNote(note)
+    setText('')
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.heading}>
+        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <Text style={looks.hint}>{copy.showcaseHint}</Text>
+      </View>
+
+      <View style={looks.notes}>
+        <Note text={copy.showcaseFirstNote} time={copy.showcaseFirstTime} />
+
+        {savedNote != null && (
+          <Entrance key={savedNote} preset="rise">
+            <Note text={savedNote} time={copy.showcaseNextTime} />
+          </Entrance>
+        )}
+      </View>
+
+      <ChatInput
+        actions={
+          <DictationButton
+            entrance="none"
+            heardWords={voice.heardWords}
+            hidesWhileTyping
+            label={copy.label}
+            level={voice.level}
+            listening={voice.isListening}
+            onChangeText={setText}
+            onListeningChange={voice.changeListening}
+            stopLabel={copy.stopLabel}
+            text={text}
+          />
+        }
+        entrance="none"
+        onChangeText={setText}
+        onSend={saveNote}
+        value={text}
+      />
+    </ShowcaseSheet>
+  )
+}
+
+interface NoteProps {
+  text: string
+  time: string
+}
+
+function Note({ text, time }: NoteProps) {
+  return (
+    <View style={looks.note}>
+      <Text style={looks.time}>{time}</Text>
+      <Text style={looks.noteText}>{text}</Text>
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  heading: {
+    gap: 4,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.4,
+  },
+  hint: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  notes: {
+    minHeight: 132,
+    gap: 14,
+  },
+  note: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  time: {
+    width: 38,
+    color: theme.mutedForeground,
+    fontSize: 13,
+    fontVariant: ['tabular-nums'],
+    lineHeight: 21,
+  },
+  noteText: {
+    flex: 1,
+    color: theme.foreground,
+    fontSize: 14,
+    lineHeight: 21,
+  },
+})

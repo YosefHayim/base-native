@@ -1,0 +1,251 @@
+{
+  "title": "Lyrics",
+  "description": "The line being sung stands in the middle and fills word by word. Tap a line to jump there, or scroll to read on your own and come back when you like.",
+  "sampleLabel": "Words of Eleven Small Windows",
+  "showcaseSong": "Eleven Small Windows",
+  "showcaseBand": "Juniper Static",
+  "showcaseCover": "Cover of Eleven Small Windows",
+  "showcaseSeconds": 192,
+  "showcaseLines": [
+    {
+      "id": "across",
+      "text": "Eleven small windows across from my own",
+      "start": 8,
+      "end": 12.6
+    },
+    {
+      "id": "lamp",
+      "text": "each with a lamp and a life of its own",
+      "start": 13,
+      "end": 17.4
+    },
+    {
+      "id": "dancing",
+      "text": "Somebody’s dancing with nobody there",
+      "start": 18,
+      "end": 22.4
+    },
+    {
+      "id": "hair",
+      "text": "somebody’s cutting her grandmother’s hair",
+      "start": 23,
+      "end": 27.4
+    },
+    {
+      "id": "kettle",
+      "text": "I put the kettle on, I stay up late",
+      "start": 28,
+      "end": 32.6
+    },
+    {
+      "id": "keep",
+      "text": "Keep a light on, keep a light on",
+      "start": 39,
+      "end": 43.6,
+      "wordStarts": [39, 39.3, 39.5, 40.1, 41.2, 41.5, 41.7, 42.3]
+    },
+    {
+      "id": "street",
+      "text": "I can read the whole street by the glow",
+      "start": 44,
+      "end": 48.6
+    },
+    {
+      "id": "stairs",
+      "text": "If you ever get home and the stairs are too long",
+      "start": 49,
+      "end": 54.4
+    },
+    {
+      "id": "know",
+      "text": "there are eleven small windows that know",
+      "start": 55,
+      "end": 60.6
+    },
+    {
+      "id": "baker",
+      "text": "The baker goes out when the others come in",
+      "start": 72,
+      "end": 76.6
+    },
+    {
+      "id": "violin",
+      "text": "The boy on the third floor is learning violin",
+      "start": 77,
+      "end": 81.6
+    },
+    {
+      "id": "note",
+      "text": "One note, then another, then one he forgot",
+      "start": 82,
+      "end": 86.6
+    },
+    {
+      "id": "listen",
+      "text": "and all of us listen, and none of us stop",
+      "start": 87,
+      "end": 91.6
+    },
+    {
+      "id": "rain",
+      "text": "The rain writes its letters on everyone’s glass",
+      "start": 92,
+      "end": 96.6
+    },
+    {
+      "id": "strangers",
+      "text": "We’re strangers, but not the kind that pass",
+      "start": 97,
+      "end": 102
+    },
+    {
+      "id": "keep-again",
+      "text": "Keep a light on, keep a light on",
+      "start": 110,
+      "end": 114.6,
+      "wordStarts": [110, 110.3, 110.5, 111.1, 112.2, 112.5, 112.7, 113.3]
+    },
+    {
+      "id": "street-again",
+      "text": "I can read the whole street by the glow",
+      "start": 115,
+      "end": 119.6
+    },
+    {
+      "id": "know-again",
+      "text": "There are eleven small windows that know",
+      "start": 120,
+      "end": 126
+    },
+    {
+      "id": "nine",
+      "text": "Ten little windows, and then there are nine",
+      "start": 146,
+      "end": 151
+    },
+    {
+      "id": "morning",
+      "text": "Somebody’s morning is starting on time",
+      "start": 152,
+      "end": 157
+    },
+    {
+      "id": "burning",
+      "text": "I leave mine burning, I’m not going to bed",
+      "start": 158,
+      "end": 163
+    },
+    {
+      "id": "counting",
+      "text": "in case you are counting them too instead",
+      "start": 164,
+      "end": 170
+    }
+  ],
+  "exampleTitle": "Examples",
+  "exampleNote": "Big for singing along, small beside other things, and from right to left.",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "smallName": "Small, only to read",
+  "smallApi": "size=\"sm\"\nposition={position}",
+  "hebrewName": "Right to left",
+  "hebrewApi": "<DirectionProvider direction=\"rtl\">",
+  "hebrewLabel": "מילות השיר",
+  "hebrewFollow": "חזרה לשיר",
+  "hebrewBreak": "נגינה בלי מילים",
+  "hebrewLines": [
+    { "id": "window", "text": "חלון קטן נשאר דולק", "start": 0, "end": 4 },
+    { "id": "street", "text": "מעל רחוב שכבר שותק", "start": 4.5, "end": 8.5 },
+    { "id": "rain", "text": "והגשם כותב על הזכוכית", "start": 9, "end": 13 },
+    { "id": "home", "text": "שמישהו חוזר הביתה", "start": 13.5, "end": 18 }
+  ],
+  "exampleLines": [
+    {
+      "id": "umbrella",
+      "text": "You left your umbrella",
+      "start": 0,
+      "end": 3
+    },
+    { "id": "hook", "text": "It hangs by the door", "start": 3.5, "end": 6.5 },
+    {
+      "id": "weather",
+      "text": "I borrow the weather",
+      "start": 7,
+      "end": 10
+    },
+    { "id": "yours", "text": "to call it yours", "start": 10.5, "end": 14 }
+  ],
+  "playgroundLines": [
+    { "id": "window", "text": "One window is still lit", "start": 0, "end": 4 },
+    {
+      "id": "street",
+      "text": "and the street has gone quiet",
+      "start": 5,
+      "end": 9
+    },
+    {
+      "id": "rain",
+      "text": "The rain writes a letter",
+      "start": 10,
+      "end": 14
+    },
+    { "id": "home", "text": "to whoever gets home", "start": 15, "end": 20 }
+  ],
+  "playLabel": "Play the song",
+  "pauseLabel": "Pause the song",
+  "installCommand": "npx base-native add lyrics",
+  "manualImport": "import { Lyrics } from 'base-native/lyrics'",
+  "codeSample": "import { Lyrics } from 'base-native/lyrics'\nimport { useState } from 'react'\n\nconst lines = [\n  { id: 'window', text: 'One window is still lit', start: 0, end: 4 },\n  { id: 'street', text: 'and the street has gone quiet', start: 5, end: 9 },\n]\n\nexport function SongWords() {\n  // With expo-audio, pass status.currentTime and status.playing,\n  // and call sound.seekTo(seconds) in onSeek.\n  const [position, setPosition] = useState(0)\n\n  return (\n    <Lyrics lines={lines} onSeek={setPosition} playing position={position} />\n  )\n}",
+  "api": [
+    {
+      "name": "lines",
+      "kind": "LyricsLine[]",
+      "notes": "Each line has an id, its text and its start in seconds. With an end, long gaps show three dots that fill until the singing goes on. With wordStarts, every word follows its own time. Required."
+    },
+    {
+      "name": "position",
+      "kind": "number",
+      "notes": "Where the song is, in seconds. Two reports a second are enough: in between the words move on by themselves. Required."
+    },
+    {
+      "name": "playing",
+      "kind": "boolean",
+      "notes": "Whether the song plays, so the words know when to move on. Off by default."
+    },
+    {
+      "name": "speed",
+      "kind": "number",
+      "notes": "How fast the song plays. Default 1."
+    },
+    {
+      "name": "onSeek",
+      "kind": "(seconds: number) => void",
+      "notes": "Runs with the start of a line when it is pressed. Without it lines can't be pressed."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the words are. Default md."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "Name of the words for a screen reader. Default Lyrics."
+    },
+    {
+      "name": "followLabel",
+      "kind": "string",
+      "notes": "On the button that returns to the line being sung. Default Back to the song."
+    },
+    {
+      "name": "breakLabel",
+      "kind": "string",
+      "notes": "Name of the three dots for a screen reader. Default Music without words."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside. The height is 320 until you set another one."
+    }
+  ]
+}

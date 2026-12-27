@@ -4,7 +4,7 @@ import copy from '@/copy/activity-feed.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const wideFrame = { width: 316 }
+const wideFrame = { width: 316, maxWidth: '100%' } as const
 
 export const activityFeedPlayground = createPlayground({
   control: ActivityFeed,

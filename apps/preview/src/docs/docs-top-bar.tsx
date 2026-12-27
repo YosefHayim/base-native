@@ -161,25 +161,27 @@ function SearchButton() {
       <Pressable
         accessibilityLabel={en.searchButton}
         accessibilityRole="button"
-        style={looks.search}
+        style={looks.pressArea}
         onPress={handleOpen}
       >
-        <Icon
-          color="mutedForeground"
-          height={iconSide}
-          name="search"
-          width={iconSide}
-        />
-        <WindowBox
-          id="docs-search-words"
-          style={looks.searchWords}
-          windowLooks={onlyWideLooks}
-        >
-          <Text style={looks.searchLabel}>{en.topSearch}</Text>
-          <View style={looks.shortcut}>
-            <Text style={looks.shortcutLabel}>{en.searchShortcut}</Text>
-          </View>
-        </WindowBox>
+        <View style={[looks.plate, looks.search]}>
+          <Icon
+            color="mutedForeground"
+            height={iconSide}
+            name="search"
+            width={iconSide}
+          />
+          <WindowBox
+            id="docs-search-words"
+            style={looks.searchWords}
+            windowLooks={onlyWideLooks}
+          >
+            <Text style={looks.searchLabel}>{en.topSearch}</Text>
+            <View style={looks.shortcut}>
+              <Text style={looks.shortcutLabel}>{en.searchShortcut}</Text>
+            </View>
+          </WindowBox>
+        </View>
       </Pressable>
 
       {isSearchOpen && <ComponentSearch onClose={handleClose} />}
@@ -191,7 +193,12 @@ function ThemeSwitcher() {
   const pageTheme = usePageTheme()
   const labels = { light: en.themeDark, dark: en.themeLight }
 
-  return <PageThemeToggle label={labels[pageTheme]} style={looks.themeToggle} />
+  return (
+    <View style={looks.pressArea}>
+      <View style={looks.plate} />
+      <PageThemeToggle label={labels[pageTheme]} style={looks.themeToggle} />
+    </View>
+  )
 }
 
 interface MenuButtonProps {
@@ -206,10 +213,12 @@ function MenuButton({ isMenuOpen, onMenuToggle }: MenuButtonProps) {
         accessibilityLabel={en.closeMenu}
         accessibilityRole="button"
         aria-expanded={true}
-        style={looks.squareButton}
+        style={looks.pressArea}
         onPress={onMenuToggle}
       >
-        <Icon height={iconSide} name="close" width={iconSide} />
+        <View style={looks.plate}>
+          <Icon height={iconSide} name="close" width={iconSide} />
+        </View>
       </Pressable>
     )
   }
@@ -219,10 +228,12 @@ function MenuButton({ isMenuOpen, onMenuToggle }: MenuButtonProps) {
       accessibilityLabel={en.openMenu}
       accessibilityRole="button"
       aria-expanded={false}
-      style={looks.squareButton}
+      style={looks.pressArea}
       onPress={onMenuToggle}
     >
-      <Icon height={iconSide} name="menu" width={iconSide} />
+      <View style={looks.plate}>
+        <Icon height={iconSide} name="menu" width={iconSide} />
+      </View>
     </Pressable>
   )
 }
@@ -248,6 +259,7 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.seeThroughPage,
   },
   brand: {
+    height: 44,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
@@ -281,18 +293,27 @@ const looks = StyleSheet.create({
   tools: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
     marginStart: 'auto',
   },
-  search: {
+  // What a finger can press is larger than the plate it sees.
+  pressArea: {
+    minWidth: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  plate: {
     minWidth: 36,
+    marginHorizontal: 4,
     height: 36,
-    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 10,
-    paddingHorizontal: 10,
     backgroundColor: docsColors.fill,
+  },
+  search: {
+    flexDirection: 'row',
+    paddingHorizontal: 10,
   },
   searchWords: {
     flexDirection: 'row',
@@ -317,30 +338,24 @@ const looks = StyleSheet.create({
     fontWeight: '500',
   },
   themeToggle: {
-    width: 36,
-    height: 36,
+    position: 'absolute',
+    width: 44,
+    height: 44,
     borderWidth: 0,
-    borderRadius: 10,
-    backgroundColor: docsColors.fill,
+    backgroundColor: theme.transparent,
   },
   startLink: {
     flexDirection: 'row',
+    marginStart: 4,
   },
   menuButton: {
     display: 'none',
-  },
-  squareButton: {
-    width: 36,
-    height: 36,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 10,
-    backgroundColor: docsColors.fill,
+    marginEnd: -4,
   },
 })
 
 const barLooks: WindowLook[] = [
-  { below: narrowestWindowWithMenu, look: { paddingInline: 16 } },
+  { below: narrowestWindowWithMenu, look: { gap: 12, paddingInline: 16 } },
 ]
 
 const onlyWideLooks: WindowLook[] = [

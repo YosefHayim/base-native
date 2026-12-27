@@ -10,7 +10,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const peelWidth = { width: 300 }
+const peelWidth = { width: 300, maxWidth: '100%' } as const
 const pageHeight = { height: 220 }
 
 export const stickerPeelPlayground = createPlayground({

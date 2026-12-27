@@ -46,6 +46,41 @@ export type CatalogueHref =
   | '/components/file-upload'
   | '/components/flag'
   | '/components/flip-card'
+  | '/components/markdown'
+  | '/components/streaming-text'
+  | '/components/prompt-suggestions'
+  | '/components/reply-actions'
+  | '/components/typing-dots'
+  | '/components/reaction-picker'
+  | '/components/swipe-reply'
+  | '/components/mention-input'
+  | '/components/dictation-button'
+  | '/components/link-preview'
+  | '/components/mini-player'
+  | '/components/audio-player'
+  | '/components/lyrics'
+  | '/components/video-feed'
+  | '/components/double-tap-like'
+  | '/components/photo-grid'
+  | '/components/code-scanner'
+  | '/components/camera-capture'
+  | '/components/map-stops'
+  | '/components/run-splits'
+  | '/components/poll'
+  | '/components/leaderboard'
+  | '/components/kanban-board'
+  | '/components/lesson-path'
+  | '/components/price-range'
+  | '/components/trend-line'
+  | '/components/funnel-chart'
+  | '/components/plan-comparison'
+  | '/components/notification-stack'
+  | '/components/glass'
+  | '/components/parallax-header'
+  | '/components/moving-background'
+  | '/components/wave-progress'
+  | '/components/shape-loader'
+  | '/components/split-button'
   | '/components/keyboard-form'
   | '/components/number-field'
   | '/components/money-field'
@@ -349,6 +384,41 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('File upload', '/components/file-upload'),
   createLiveCard('Flag', '/components/flag'),
   createLiveCard('Flip card', '/components/flip-card'),
+  createLiveCard('Markdown', '/components/markdown'),
+  createLiveCard('Streaming text', '/components/streaming-text'),
+  createLiveCard('Prompt suggestions', '/components/prompt-suggestions'),
+  createLiveCard('Reply actions', '/components/reply-actions'),
+  createLiveCard('Typing dots', '/components/typing-dots'),
+  createLiveCard('Reaction picker', '/components/reaction-picker'),
+  createLiveCard('Swipe reply', '/components/swipe-reply'),
+  createLiveCard('Mention input', '/components/mention-input'),
+  createLiveCard('Dictation button', '/components/dictation-button'),
+  createLiveCard('Link preview', '/components/link-preview'),
+  createLiveCard('Mini player', '/components/mini-player'),
+  createLiveCard('Audio player', '/components/audio-player'),
+  createLiveCard('Lyrics', '/components/lyrics'),
+  createLiveCard('Video feed', '/components/video-feed'),
+  createLiveCard('Double tap like', '/components/double-tap-like'),
+  createLiveCard('Photo grid', '/components/photo-grid'),
+  createLiveCard('Code scanner', '/components/code-scanner'),
+  createLiveCard('Camera capture', '/components/camera-capture'),
+  createLiveCard('Map stops', '/components/map-stops'),
+  createLiveCard('Run splits', '/components/run-splits'),
+  createLiveCard('Poll', '/components/poll'),
+  createLiveCard('Leaderboard', '/components/leaderboard'),
+  createLiveCard('Kanban board', '/components/kanban-board'),
+  createLiveCard('Lesson path', '/components/lesson-path'),
+  createLiveCard('Price range', '/components/price-range'),
+  createLiveCard('Trend line', '/components/trend-line'),
+  createLiveCard('Funnel chart', '/components/funnel-chart'),
+  createLiveCard('Plan comparison', '/components/plan-comparison'),
+  createLiveCard('Notification stack', '/components/notification-stack'),
+  createLiveCard('Glass', '/components/glass'),
+  createLiveCard('Parallax header', '/components/parallax-header'),
+  createLiveCard('Moving background', '/components/moving-background'),
+  createLiveCard('Wave progress', '/components/wave-progress'),
+  createLiveCard('Shape loader', '/components/shape-loader'),
+  createLiveCard('Split button', '/components/split-button'),
   createLiveCard('Keyboard form', '/components/keyboard-form'),
   createLiveCard('Number field', '/components/number-field'),
   createLiveCard('Money field', '/components/money-field'),

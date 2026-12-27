@@ -188,7 +188,7 @@ export function ActivityGauge({
 
   const drawnRings = rings.map(drawRing)
 
-  const frameLook = { width: side }
+  const frameLook = { width: side, maxWidth: '100%' } as const
   const titleLook = { fontSize: titleSize, maxWidth: centerWidth }
   const subtitleLook = { maxWidth: centerWidth }
 
@@ -200,7 +200,7 @@ export function ActivityGauge({
         style={[looks.gauge, frameLook, style]}
       >
         <View style={looks.ringBox}>
-          <Svg height={side} width={side}>
+          <Svg height="100%" viewBox={`0 0 ${side} ${side}`} width="100%">
             {drawnRings.map(function showTrack(ring) {
               return (
                 <Circle
@@ -247,6 +247,7 @@ function describeLooks(theme: Theme) {
       gap: theme.dialogGap,
     },
     ringBox: {
+      aspectRatio: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },

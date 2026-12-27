@@ -21,9 +21,11 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { MenuMark } from './marks'
+import { pickBarsLook, useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
+import { WindowTop } from './window-top'
 
 type SidebarOpenness = 'expanded' | 'collapsed'
 
@@ -356,6 +358,8 @@ function SidebarPhone({ children, side, variant, style }: SidebarPhoneProps) {
   const sidebar = useSidebar()
   const sideLook = pickPhoneSideLook(side, looks)
   const variantLook = pickSidebarVariantLook(variant, looks)
+  const room = useModalRoom()
+  const barsLook = pickBarsLook(side, room)
 
   function handleClosePress() {
     sidebar.setOpenMobile(false)
@@ -364,11 +368,13 @@ function SidebarPhone({ children, side, variant, style }: SidebarPhoneProps) {
   return (
     <Modal
       animationType="fade"
+      navigationBarTranslucent={room.coversBars}
       onRequestClose={handleClosePress}
+      statusBarTranslucent={room.coversBars}
       transparent
       visible={sidebar.openMobile}
     >
-      <View style={looks.phoneFrame}>
+      <View style={[looks.phoneFrame, { bottom: room.keyboard }]}>
         <Pressable
           accessibilityLabel="Close"
           accessibilityRole="button"
@@ -376,8 +382,10 @@ function SidebarPhone({ children, side, variant, style }: SidebarPhoneProps) {
           style={looks.scrim}
         />
 
-        <View style={[looks.phoneColumn, sideLook, variantLook, style]}>
-          {children}
+        <View
+          style={[looks.phoneColumn, sideLook, variantLook, barsLook, style]}
+        >
+          <WindowTop coversBars={room.coversBars}>{children}</WindowTop>
         </View>
       </View>
     </Modal>

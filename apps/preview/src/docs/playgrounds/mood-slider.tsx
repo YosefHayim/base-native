@@ -7,7 +7,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const sliderWidth = { width: 280 }
+const sliderWidth = { width: 280, maxWidth: '100%' } as const
 
 export const moodSliderPlayground = createPlayground({
   control: MoodSlider,

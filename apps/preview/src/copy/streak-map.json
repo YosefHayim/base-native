@@ -73,7 +73,7 @@
     {
       "name": "locale",
       "kind": "string",
-      "notes": "Language of the month and day names. The device's by default."
+      "notes": "Language of the month and day names. The app's language by default, or else the device's."
     },
     {
       "name": "size",

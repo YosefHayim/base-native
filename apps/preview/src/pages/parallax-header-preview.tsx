@@ -1,0 +1,161 @@
+import {
+  ParallaxHeader,
+  ParallaxHeaderPicture,
+  useParallax,
+} from 'base-native/parallax-header'
+import { theme } from 'base-native/theme'
+import {
+  FlatList,
+  type ListRenderItemInfo,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
+
+import copy from '@/copy/parallax-header.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+import { MadeiraPicture } from './expanding-card-pictures'
+import { BarButton } from './parallax-header-showcase'
+
+export function ParallaxHeaderPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.contentNote} title={copy.contentTitle}>
+        <SampleCase api={copy.wholeApi} name={copy.wholeName} span="half">
+          <View style={looks.screen}>
+            <ParallaxHeader
+              description={copy.sampleLine}
+              height={230}
+              leading={
+                <BarButton
+                  icon="chevron-left"
+                  label={copy.back}
+                  onPress={stay}
+                />
+              }
+              picture={<MadeiraPicture place="peaks" />}
+              title={copy.sampleTitle}
+            >
+              <Paragraphs words={[copy.sampleWords, ...copy.lowWords]} />
+            </ParallaxHeader>
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.lowApi} name={copy.lowName} span="half">
+          <View style={looks.screen}>
+            <ParallaxHeader
+              height={180}
+              picture={<MadeiraPicture place="headland" />}
+              title={copy.lowTitle}
+            >
+              <Paragraphs words={[...copy.lowWords, copy.sampleWords]} />
+            </ParallaxHeader>
+          </View>
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.listNote} title={copy.listTitle}>
+        <SampleCase api={copy.listApi} name={copy.listName} span="full">
+          <LongWalkList />
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
+const WALK_COUNT = 120
+
+function LongWalkList() {
+  const parallax = useParallax()
+  const walkNumbers = Array.from({ length: WALK_COUNT }, countFromOne)
+
+  return (
+    <View style={looks.screen}>
+      <ParallaxHeader
+        description={copy.listLine}
+        height={210}
+        parallax={parallax}
+        picture={<MadeiraPicture place="waterfall" />}
+        title={copy.listHeader}
+      >
+        <FlatList
+          data={walkNumbers}
+          keyExtractor={String}
+          ListHeaderComponent={ParallaxHeaderPicture}
+          onScroll={parallax.onScroll}
+          renderItem={showWalkRow}
+          scrollEventThrottle={16}
+        />
+      </ParallaxHeader>
+    </View>
+  )
+}
+
+function countFromOne(_: unknown, position: number): number {
+  return position + 1
+}
+
+function showWalkRow({ item: walkNumber }: ListRenderItemInfo<number>) {
+  return (
+    <View style={looks.row}>
+      <Text style={looks.words}>{`${copy.listWalk} ${walkNumber}`}</Text>
+      <Text style={looks.length}>{`${walkNumber + 2} km`}</Text>
+    </View>
+  )
+}
+
+function stay() {}
+
+interface ParagraphsProps {
+  words: readonly string[]
+}
+
+function Paragraphs({ words }: ParagraphsProps) {
+  return (
+    <View style={looks.page}>
+      {words.map(function showParagraph(paragraph) {
+        return (
+          <Text key={paragraph} style={looks.words}>
+            {paragraph}
+          </Text>
+        )
+      })}
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  screen: {
+    width: '100%',
+    height: 340,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 14,
+    borderCurve: 'continuous',
+  },
+  page: {
+    gap: 14,
+    padding: 20,
+    paddingBottom: 40,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginHorizontal: 20,
+    paddingVertical: 13,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.border,
+  },
+  length: {
+    color: theme.mutedForeground,
+    fontSize: 14,
+    lineHeight: 22,
+  },
+  words: {
+    color: theme.foreground,
+    fontSize: 15,
+    lineHeight: 22,
+  },
+})

@@ -28,6 +28,7 @@ import { countDaysBetween } from './event-calendar-times'
 import { pickWeekStart } from './event-calendar-week'
 import { type Carry, type CarryScroller, useCarry } from './event-carry'
 import type { WeekStart } from './language'
+import { useLocale } from './locale'
 import {
   BAR_HEIGHT,
   type BarPlace,
@@ -145,6 +146,7 @@ export function ProjectTimeline({
 }: ProjectTimelineProps) {
   const looks = useLooks(describeLooks)
   const language = useLanguage()
+  const locale = useLocale()
   const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
@@ -169,7 +171,7 @@ export function ProjectTimeline({
 
   const shownZoom = zoom ?? ownZoom
   const allLabels = { ...englishTimelineLabels, ...labels }
-  const writer = createTimelineWriter(language.locale)
+  const writer = createTimelineWriter(locale)
   const isNarrow = width < LEAST_WIDE_WIDTH
   const weekStart = pickWeekStart(language, weekStartsOn)
   const liveRange = readRange(allTasks)

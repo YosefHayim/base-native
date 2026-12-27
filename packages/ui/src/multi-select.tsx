@@ -145,9 +145,12 @@ export function MultiSelect({
         />
 
         {chosenOptions.length == 0 && (
-          <Text numberOfLines={1} pointerEvents="none" style={looks.hint}>
-            {placeholder}
-          </Text>
+          // On Android only a View lets a press through to the button below.
+          <View pointerEvents="none" style={looks.hintPlace}>
+            <Text numberOfLines={1} style={looks.hint}>
+              {placeholder}
+            </Text>
+          </View>
         )}
 
         {chosenOptions.length > 0 && (
@@ -271,10 +274,12 @@ function describeLooks(theme: Theme) {
       ...StyleSheet.absoluteFill,
       borderRadius: theme.radiusMedium,
     },
-    hint: {
+    hintPlace: {
       flexGrow: 1,
       flexShrink: 1,
       paddingStart: theme.fieldPaddingHorizontal - FIELD_INSET,
+    },
+    hint: {
       color: theme.mutedForeground,
       fontSize: theme.labelSize,
     },

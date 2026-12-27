@@ -92,12 +92,14 @@ function PackageManagerTab({
       accessibilityRole="tab"
       accessibilityState={{ selected: isChosen }}
       aria-selected={isChosen}
-      style={[looks.tab, isChosen && looks.chosenTab]}
+      style={looks.pressArea}
       onPress={handlePress}
     >
-      <Text style={[looks.tabLabel, isChosen && looks.chosenTabLabel]}>
-        {packageManager}
-      </Text>
+      <View style={[looks.tab, isChosen && looks.chosenTab]}>
+        <Text style={[looks.tabLabel, isChosen && looks.chosenTabLabel]}>
+          {packageManager}
+        </Text>
+      </View>
     </Pressable>
   )
 }
@@ -109,6 +111,12 @@ const looks = StyleSheet.create({
   tabs: {
     flexDirection: 'row',
     gap: 4,
+    marginVertical: -8,
+  },
+  pressArea: {
+    minWidth: 44,
+    height: 44,
+    justifyContent: 'center',
   },
   tab: {
     paddingHorizontal: 12,

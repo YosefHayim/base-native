@@ -7,7 +7,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const cardWidth = { width: 300 }
+const cardWidth = { width: 300, maxWidth: '100%' } as const
 
 export const approvalCardPlayground = createPlayground({
   control: ApprovalCard,

@@ -9,6 +9,7 @@ import {
 import { I18nManager, Platform, type ViewInstance } from 'react-native'
 
 import { useDirection } from './direction'
+import { readStatusBarHeight } from './status-bar-height'
 import { canSpreadOverPage, spreadOverPage } from './theme-page-spread'
 import { useAppTheme } from './theme-provider'
 import { ThemeSpreadLayer } from './theme-spread-layer'
@@ -101,7 +102,7 @@ export function useThemeSpread({
 
       const start = {
         buttonX: left + width / 2,
-        buttonY: top + height / 2,
+        buttonY: top + readStatusBarHeight() + height / 2,
         isRightToLeft,
         isGettingDark: press.newMode == 'dark',
       }

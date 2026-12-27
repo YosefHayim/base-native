@@ -5,7 +5,7 @@ import copy from '@/copy/scroll-area.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const frameSize = { width: 280, height: 140 }
+const frameSize = { width: 280, height: 140, maxWidth: '100%' } as const
 
 export const scrollAreaPlayground = createPlayground({
   control: ScrollArea,

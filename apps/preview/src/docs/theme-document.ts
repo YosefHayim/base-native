@@ -111,8 +111,10 @@ export function createPageStyleSheet(): string {
 }
 
 // Runs inside the built page before its first drawing, so a reader who chose
-// dark never sees the light page.
+// dark never sees the light page, and one on a dark device sees no dark one.
 export const applyStoredThemeEarly = `
+document.documentElement.setAttribute('data-theme', 'light')
+
 try {
   if (localStorage.getItem('base-native-theme') == 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark')

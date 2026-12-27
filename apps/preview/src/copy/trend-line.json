@@ -1,0 +1,121 @@
+{
+  "title": "Trend line",
+  "description": "A tiny line for a row of a list or a sentence. The dots show where it began, the arrow and the number say how far it came.",
+  "sampleLabel": "Orders",
+  "sampleAmounts": [31, 34, 30, 38, 41, 39, 47],
+  "showcaseTitle": "The bakery this week",
+  "showcaseLine": "Against Monday",
+  "showcaseAdd": "Close the day",
+  "showcaseRestart": "Start the week again",
+  "showcaseDays": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+  "showcaseRows": [
+    {
+      "name": "Orders",
+      "goodDirection": "up",
+      "amounts": [142, 138, 151, 149, 178, 214, 196]
+    },
+    {
+      "name": "Leftovers",
+      "goodDirection": "down",
+      "amounts": [26, 22, 23, 19, 17, 12, 14]
+    },
+    {
+      "name": "Wait, min",
+      "goodDirection": "down",
+      "amounts": [4, 4, 5, 5, 6, 9, 7]
+    },
+    {
+      "name": "Regulars",
+      "goodDirection": "up",
+      "amounts": [8, 6, 7, 9, 11, 15, 16]
+    }
+  ],
+  "placeTitle": "Where it stands",
+  "placeNote": "It is as high as a line of text, and speaks for itself in a list.",
+  "sentenceName": "In a sentence",
+  "sentenceApi": "size=\"sm\"",
+  "sentenceStart": "Bookings are ",
+  "sentenceEnd": " since the new menu came out in April.",
+  "sentenceLabel": "Bookings",
+  "sentenceAmounts": [40, 42, 39, 44, 47, 46, 52, 55],
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "largeLabel": "Heart rate at rest",
+  "largeAmounts": [
+    64, 63, 65, 62, 63, 61, 60, 61, 59, 58, 60, 58, 57, 56, 57, 55
+  ],
+  "tellTitle": "What it tells",
+  "tellNote": "Only bad news has a color, and the arrow always says the same.",
+  "goodName": "Less is better",
+  "goodApi": "goodDirection=\"down\"",
+  "goodLabel": "Open mails",
+  "goodAmounts": [18, 17, 19, 14, 12, 9, 7],
+  "badName": "Bad news",
+  "badApi": "goodDirection=\"up\"",
+  "badLabel": "Savings",
+  "badAmounts": [820, 860, 840, 790, 700, 720, 610],
+  "wordsName": "Your own words",
+  "wordsApi": "change=\"3 more\"",
+  "wordsLabel": "Seats sold",
+  "wordsChange": "3 more",
+  "wordsAmounts": [12, 12, 13, 13, 15],
+  "flatName": "Back where it began",
+  "flatApi": "amounts={[5, 7, 4, 6, 5]}",
+  "flatLabel": "Members",
+  "flatAmounts": [5, 7, 4, 6, 5],
+  "installCommand": "npx base-native add trend-line",
+  "manualImport": "import { TrendLine } from 'base-native/trend-line'",
+  "codeSample": "import { TrendLine } from 'base-native/trend-line'\nimport { Text, View } from 'react-native'\n\nconst ordersPerDay = [142, 138, 151, 149, 178, 214, 196]\n\nexport function OrdersRow() {\n  return (\n    <View>\n      <Text>Orders</Text>\n      <TrendLine amounts={ordersPerDay} label=\"Orders\" />\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "amounts",
+      "kind": "readonly number[]",
+      "notes": "The amounts from old to new. The change is the last against the first. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What is measured. A screen reader says it before the change. Required."
+    },
+    {
+      "name": "change",
+      "kind": "string",
+      "notes": "Your own words beside the arrow instead of the percentage."
+    },
+    {
+      "name": "showChange",
+      "kind": "boolean",
+      "notes": "Whether the arrow and the number stand beside the line. On by default."
+    },
+    {
+      "name": "goodDirection",
+      "kind": "up | down",
+      "notes": "Which way is good news. The other way gets the warning color. Default up."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "sm fits a line of text, md a row, lg a card. Default md."
+    },
+    {
+      "name": "upLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for a rise. Default up."
+    },
+    {
+      "name": "downLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for a fall. Default down."
+    },
+    {
+      "name": "flatLabel",
+      "kind": "string",
+      "notes": "What a screen reader says when nothing changed. Default unchanged."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}

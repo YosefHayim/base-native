@@ -1,0 +1,114 @@
+{
+  "title": "Dictation button",
+  "description": "Speak, and the words arrive in the field. Tap to start and stop, or hold it like a radio. The microphone fills with your voice.",
+  "showcaseTitle": "Note for the next shift",
+  "showcaseHint": "This page has no microphone, so it plays a voice for you.",
+  "showcaseTyped": "Room 12.",
+  "showcaseWords": [
+    "she",
+    "slept",
+    "well",
+    "and",
+    "asked",
+    "for",
+    "tea",
+    "at",
+    "seven,",
+    "please",
+    "call",
+    "her",
+    "daughter",
+    "before",
+    "lunch."
+  ],
+  "showcaseFirstNote": "Room 9. New bandage at 21:30, no pain.",
+  "showcaseFirstTime": "21:40",
+  "showcaseNextTime": "22:05",
+  "label": "Dictate",
+  "stopLabel": "Stop dictating",
+  "statesTitle": "How it looks",
+  "statesNote": "level is how loud it is now, from 0 to 1.",
+  "quietName": "Quiet",
+  "quietApi": "listening={false}",
+  "softName": "A soft voice",
+  "softApi": "listening level={0.35}",
+  "loudName": "A clear voice",
+  "loudApi": "listening level={0.9}",
+  "fieldTitle": "Beside any field",
+  "fieldNote": "It writes behind what is already there, with a space and a capital where they belong.",
+  "searchName": "In a text area",
+  "searchApi": "text={text} onChangeText={setText}",
+  "areaLabel": "Remarks",
+  "areaText": "Bring the blue folder.",
+  "areaWords": ["and", "the", "keys", "of", "the", "archive"],
+  "installCommand": "npx base-native add dictation-button",
+  "manualImport": "import { DictationButton } from 'base-native/dictation-button'",
+  "codeSample": "import { ChatInput } from 'base-native/chat-input'\nimport { DictationButton } from 'base-native/dictation-button'\nimport { useState } from 'react'\n\nexport function SpokenMessage() {\n  const [text, setText] = useState('')\n  const [heardWords, setHeardWords] = useState('')\n  const [level, setLevel] = useState(0)\n\n  // With expo-speech-recognition: start or stop the module here, call\n  // setHeardWords with the transcript of its \"result\" event and setLevel with\n  // the value of its \"volumechange\" event, brought to 0 to 1.\n  function changeListening(isListening: boolean) {\n    if (isListening) {\n      setHeardWords('')\n    }\n\n    setLevel(0)\n  }\n\n  return (\n    <ChatInput\n      actions={\n        <DictationButton\n          heardWords={heardWords}\n          hidesWhileTyping\n          level={level}\n          onChangeText={setText}\n          onListeningChange={changeListening}\n          text={text}\n        />\n      }\n      onChangeText={setText}\n      onSend={setText}\n      value={text}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "text",
+      "kind": "string",
+      "notes": "What the field holds now. Required."
+    },
+    {
+      "name": "onChangeText",
+      "kind": "(text: string) => void",
+      "notes": "Gets the text with the heard words behind it. Escape gives back the text from before. Required."
+    },
+    {
+      "name": "heardWords",
+      "kind": "string",
+      "notes": "Everything heard since it started listening. The words may still change. Required."
+    },
+    {
+      "name": "level",
+      "kind": "number",
+      "notes": "How loud the voice is now, from 0 to 1. Required."
+    },
+    {
+      "name": "listening",
+      "kind": "boolean",
+      "notes": "Whether it listens, when your app decides."
+    },
+    {
+      "name": "onListeningChange",
+      "kind": "(isListening: boolean) => void",
+      "notes": "Runs when it starts and stops. Start and stop your speech recognition here."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says before it listens. Default Dictate."
+    },
+    {
+      "name": "stopLabel",
+      "kind": "string",
+      "notes": "The same while it listens. Default Stop dictating."
+    },
+    {
+      "name": "listeningLabel",
+      "kind": "string",
+      "notes": "Said aloud when it starts. Default Listening."
+    },
+    {
+      "name": "hidesWhileTyping",
+      "kind": "boolean",
+      "notes": "For a message field: stands closer to the text, and gives its room away while somebody types by hand. Back when the field is empty. Off by default."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether it can’t be used, for example without permission. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it comes in. Default rise."
+    }
+  ]
+}
