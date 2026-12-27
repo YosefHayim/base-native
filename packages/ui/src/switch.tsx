@@ -22,6 +22,8 @@ import { useMarkerDrag } from './use-marker-drag'
 export type SwitchSize = 'md' | 'sm'
 
 interface SwitchProps {
+  // What a screen reader says. Nothing is shown.
+  label?: string
   checked: boolean
   onCheckedChange: (nextIsOn: boolean) => void
   disabled?: boolean
@@ -31,6 +33,7 @@ interface SwitchProps {
 }
 
 export function Switch({
+  label,
   checked: isOn,
   onCheckedChange,
   disabled: isDisabled = false,
@@ -114,6 +117,7 @@ export function Switch({
     <Entrance preset={entrance} style={[track, style]}>
       <View {...touches}>
         <Pressable
+          accessibilityLabel={label}
           accessibilityRole="switch"
           accessibilityState={{ checked: isOn, disabled: isDisabled }}
           aria-checked={isOn}

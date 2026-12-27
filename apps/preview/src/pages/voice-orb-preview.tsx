@@ -81,6 +81,7 @@ function LoudnessCase() {
     <View style={looks.loudness}>
       <VoiceOrb defaultState="listening" level={loudness} size="lg" />
       <Slider
+        label={copy.loudness}
         max={1}
         min={0}
         onValueChange={setThumbs}

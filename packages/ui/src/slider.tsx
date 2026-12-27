@@ -1,8 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import {
+  type AccessibilityActionEvent,
+  type AccessibilityValue,
   type GestureResponderEvent,
+  type KeyDownEvent,
   type LayoutChangeEvent,
   PanResponder,
+  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -23,7 +27,36 @@ import { useMarkerStrength, useSelectionMotion } from './use-selection-motion'
 
 type SliderOrientation = 'horizontal' | 'vertical'
 
+// A slider with more than one thumb takes a name for each of them.
+type SliderLabel = string | readonly string[]
+
+interface ThumbScale {
+  min: number
+  max: number
+  step: number
+}
+
+interface ThumbKeyPress extends ThumbScale {
+  key: string
+  thumb: number
+  isRightToLeft: boolean
+}
+
+interface ThumbMove extends ThumbScale {
+  thumb: number
+  by: 1 | -1
+}
+
+interface SpokenThumb {
+  thumb: number
+  min: number
+  max: number
+  describeValue: ((value: number) => string) | undefined
+}
+
 interface SliderProps {
+  label?: SliderLabel
+  describeValue?: (value: number) => string
   value?: readonly number[]
   defaultValue?: readonly number[]
   onValueChange?: (nextThumbs: readonly number[]) => void
@@ -126,6 +159,8 @@ interface NearestThumb {
 }
 
 export function Slider({
+  label,
+  describeValue,
   value,
   defaultValue,
   onValueChange,
@@ -306,11 +341,64 @@ export function Slider({
     const thumbEdge = pickThumbEdge(orientation, looks)
     const thumbAlong = placeThumbAlong(spot.percent, orientation)
 
+    function changeThumb(nextThumb: number) {
+      if (disabled || nextThumb == spot.thumb || session.current == null) {
+        return
+      }
+
+      const nextThumbs = replaceThumb(shownThumbs, thumbPlace, nextThumb)
+
+      publishThumbs(session.current, nextThumbs)
+    }
+
+    function handleKeyDown(event: KeyDownEvent) {
+      const nextThumb = readThumbAfterKey({
+        key: event.nativeEvent.key,
+        thumb: spot.thumb,
+        isRightToLeft,
+        min,
+        max,
+        step,
+      })
+
+      if (nextThumb == null) {
+        return
+      }
+
+      // These keys would also scroll the page.
+      event.preventDefault()
+      changeThumb(nextThumb)
+    }
+
+    function handleAccessibilityAction(event: AccessibilityActionEvent) {
+      const move = { thumb: spot.thumb, min, max, step }
+
+      switch (event.nativeEvent.actionName) {
+        case 'increment':
+          changeThumb(moveThumb({ ...move, by: 1 }))
+          return
+
+        case 'decrement':
+          changeThumb(moveThumb({ ...move, by: -1 }))
+      }
+    }
+
     const thumb = {
+      accessibilityActions: ADJUST_ACTIONS,
+      accessibilityLabel: readThumbName(label, thumbPlace),
       accessibilityRole: 'adjustable',
       accessibilityState: { disabled },
-      accessibilityValue: { min, max, now: spot.thumb },
+      accessibilityValue: describeThumb({
+        thumb: spot.thumb,
+        min,
+        max,
+        describeValue,
+      }),
+      accessible: true,
+      onAccessibilityAction: handleAccessibilityAction,
+      onKeyDown: handleKeyDown,
       pointerEvents: 'none',
+      tabIndex: pickTabIndex(disabled),
       style: [looks.thumb, thumbEdge, thumbAlong],
     } satisfies ViewProps
 
@@ -447,6 +535,8 @@ function SlidingRange({
   return <View style={[style, { start, width: length }]} />
 }
 
+const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
+
 const TRACK_THICKNESS = 6
 const VERTICAL_TRACK_MIN_HEIGHT = 176
 const FULL_STRETCH = '100%' as const
@@ -582,6 +672,98 @@ export function clampThumb(
   }
 
   return snapped
+}
+
+// The sideways arrows follow what is seen: from right to left the value grows
+// to the left.
+export function readThumbAfterKey({
+  key,
+  thumb,
+  isRightToLeft,
+  ...scale
+}: ThumbKeyPress): number | null {
+  let keyThatAdds = 'ArrowRight'
+  let keyThatTakes = 'ArrowLeft'
+
+  if (isRightToLeft) {
+    keyThatAdds = 'ArrowLeft'
+    keyThatTakes = 'ArrowRight'
+  }
+
+  switch (key) {
+    case 'ArrowUp':
+    case keyThatAdds:
+      return moveThumb({ ...scale, thumb, by: 1 })
+
+    case 'ArrowDown':
+    case keyThatTakes:
+      return moveThumb({ ...scale, thumb, by: -1 })
+
+    case 'Home':
+      return scale.min
+
+    case 'End':
+      return scale.max
+
+    default:
+      return null
+  }
+}
+
+function moveThumb({ thumb, by, min, max, step }: ThumbMove): number {
+  // A slider without steps still needs a small move.
+  if (step == 0) {
+    const hundredth = (max - min) / 100
+
+    return clampThumb(thumb + by * hundredth, min, max, step)
+  }
+
+  return clampThumb(thumb + by * step, min, max, step)
+}
+
+function readThumbName(
+  label: SliderLabel | undefined,
+  thumbPlace: number,
+): string | undefined {
+  if (label == null || typeof label == 'string') {
+    return label
+  }
+
+  return label[thumbPlace]
+}
+
+// A phone takes only whole numbers here, so a fraction is said as words.
+function describeThumb({
+  thumb,
+  min,
+  max,
+  describeValue,
+}: SpokenThumb): AccessibilityValue {
+  const text = describeValue?.(thumb)
+
+  if (Platform.OS == 'web') {
+    return { min, max, now: thumb, text }
+  }
+
+  if (text != null) {
+    return { text }
+  }
+
+  const isWhole = [thumb, min, max].every(Number.isInteger)
+
+  if (isWhole) {
+    return { min, max, now: thumb }
+  }
+
+  return { text: String(Number(thumb.toFixed(4))) }
+}
+
+function pickTabIndex(disabled: boolean) {
+  if (disabled) {
+    return -1
+  }
+
+  return 0
 }
 
 function readThumbGoal({

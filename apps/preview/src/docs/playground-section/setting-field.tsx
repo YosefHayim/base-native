@@ -106,6 +106,7 @@ export function SettingField({
           <Switch
             checked={shownValue == true}
             entrance="none"
+            label={label}
             onCheckedChange={onChange}
           />
         </FieldRow>
@@ -260,6 +261,7 @@ function NumberField({
       </View>
       <Slider
         entrance="none"
+        label={name}
         max={most}
         min={least}
         step={step}

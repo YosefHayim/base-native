@@ -92,6 +92,7 @@ export function CreditCardShowcase() {
         </View>
         <Switch
           entrance="none"
+          label={copy.showcaseFreeze}
           checked={isFrozen}
           onCheckedChange={toggleFreeze}
         />

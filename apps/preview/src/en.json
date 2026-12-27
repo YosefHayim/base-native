@@ -226,8 +226,13 @@
   ],
   "switchInstallCommand": "npx base-native add switch",
   "switchManualImport": "import { Switch } from 'base-native/switch'",
-  "switchCodeSample": "import { Switch } from 'base-native/switch'\n\nfunction handleToggle() {}\n\nexport function SwitchSample() {\n  return <Switch checked={true} onCheckedChange={handleToggle} />\n}",
+  "switchCodeSample": "import { Switch } from 'base-native/switch'\n\nfunction handleToggle() {}\n\nexport function SwitchSample() {\n  return (\n    <Switch\n      label=\"Airplane mode\"\n      checked={true}\n      onCheckedChange={handleToggle}\n    />\n  )\n}",
   "switchApi": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says for the switch. Nothing is shown."
+    },
     {
       "name": "checked",
       "kind": "boolean",

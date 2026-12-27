@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { clampThumb, readSliderThumbs } from './slider'
+import { clampThumb, readSliderThumbs, readThumbAfterKey } from './slider'
 
 function returnsThePassedThumbs() {
   const thumbs = readSliderThumbs([25], [0, 100], 0, 100)
@@ -79,3 +79,43 @@ function describeClampThumb() {
 }
 
 describe('clampThumb', describeClampThumb)
+
+describe('the slider with a keyboard', function describeKeys() {
+  const volume = { thumb: 60, min: 0, max: 100, step: 5, isRightToLeft: false }
+
+  function press(key: string, slider = volume) {
+    return readThumbAfterKey({ ...slider, key })
+  }
+
+  test('an arrow moves the value one step', function movesOneStep() {
+    expect(press('ArrowRight')).toBe(65)
+    expect(press('ArrowUp')).toBe(65)
+    expect(press('ArrowLeft')).toBe(55)
+    expect(press('ArrowDown')).toBe(55)
+  })
+
+  test('from right to left the value grows to the left', function followsTheEye() {
+    const turned = { ...volume, isRightToLeft: true }
+
+    expect(press('ArrowLeft', turned)).toBe(65)
+    expect(press('ArrowRight', turned)).toBe(55)
+    expect(press('ArrowUp', turned)).toBe(65)
+  })
+
+  test('Home and End go to the ends', function goesToTheEnds() {
+    expect(press('Home')).toBe(0)
+    expect(press('End')).toBe(100)
+  })
+
+  test('the value never leaves the slider', function staysInside() {
+    expect(press('ArrowRight', { ...volume, thumb: 100 })).toBe(100)
+  })
+
+  test('a slider without steps still moves', function movesWithoutSteps() {
+    expect(press('ArrowRight', { ...volume, step: 0 })).toBe(61)
+  })
+
+  test('another key is left to the page', function leavesOtherKeys() {
+    expect(press('Tab')).toBeNull()
+  })
+})
