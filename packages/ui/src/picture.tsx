@@ -156,6 +156,11 @@ export function Picture({
             <View style={[looks.whole, { backgroundColor: previewColor }]} />
           )}
 
+          {/* A gray plate, also before the height of the pulse is known. */}
+          {showsPulse && box == null && (
+            <View style={[looks.whole, looks.firstPlate]} />
+          )}
+
           {showsPulse && box != null && (
             <Skeleton
               entrance="none"
@@ -216,6 +221,9 @@ function describeLooks(design: Design) {
       bottom: 0,
       start: 0,
       end: 0,
+    },
+    firstPlate: {
+      backgroundColor: design.secondary,
     },
     pulse: {
       borderRadius: 0,

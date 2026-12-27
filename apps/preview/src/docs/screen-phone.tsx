@@ -1,11 +1,11 @@
 import { type ReactNode, useState } from 'react'
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import en from '@/en.json'
 
-import { FULL_PHONE_WIDTH, type PhoneKind, PhoneStage } from './phone-stage'
+import { type PhoneKind, PhoneStage } from './phone-stage'
 
 interface ScreenPhoneProps {
   // What to try on it, such as the password that works.
@@ -15,10 +15,6 @@ interface ScreenPhoneProps {
   children: ReactNode
 }
 
-// The edges of the page and of the stage around the phone.
-const ROOM_BESIDE_PHONE = 84
-const NARROWEST_PHONE = 220
-
 // One whole screen on a phone that people can use, and change for the other one.
 export function ScreenPhone({
   hint,
@@ -27,11 +23,6 @@ export function ScreenPhone({
   children,
 }: ScreenPhoneProps) {
   const [device, setDevice] = useState<PhoneKind>('iphone')
-
-  const viewport = useWindowDimensions()
-  const roomForPhone = viewport.width - ROOM_BESIDE_PHONE
-  const widestThatFits = Math.min(FULL_PHONE_WIDTH, roomForPhone)
-  const phoneWidth = Math.max(NARROWEST_PHONE, widestThatFits)
 
   function chooseDevice(nextDevice: string) {
     if (nextDevice == 'iphone' || nextDevice == 'android') {
@@ -53,12 +44,7 @@ export function ScreenPhone({
         <ToggleGroupItem value="android">{en.screenAndroid}</ToggleGroupItem>
       </ToggleGroup>
 
-      <PhoneStage
-        device={device}
-        hasLightSigns={hasLightSigns}
-        isFull={isFull}
-        width={phoneWidth}
-      >
+      <PhoneStage device={device} hasLightSigns={hasLightSigns} isFull={isFull}>
         {children}
       </PhoneStage>
 

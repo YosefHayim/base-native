@@ -188,6 +188,7 @@ export function FloatingToolbarShowcase() {
         </ScrollView>
 
         <FloatingToolbar
+          entrance="none"
           groups={groups}
           label={words.toolbar}
           moreTools={moreTools}

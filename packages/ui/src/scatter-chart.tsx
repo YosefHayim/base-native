@@ -16,7 +16,7 @@ import {
 } from './chart-axis'
 import { mixRangeScales, type RangeScale, writeRangeTick } from './chart-range'
 import type { FormatValue } from './chart-reading'
-import { type PlotSize, readAmountX } from './chart-scale'
+import { type PlotSize, readShare } from './chart-scale'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -32,6 +32,7 @@ import {
   findNearestMark,
   type PlacedPoint,
   placeScatterPoints,
+  SCATTER_PAD,
   type ScatterGroup,
   type ScatterScales,
   sortForReading,
@@ -105,6 +106,9 @@ interface ChosenPointProps {
 }
 
 const SCATTER_HEIGHT = 220
+// Before the width is known. The plot is drawn this wide and stretched to its
+// place, so it is never empty.
+const FIRST_WIDTH = 320
 // Wide enough for a price such as €1,500.
 const UP_COLUMN_WIDTH = 56
 // Half a number stands beyond the last line.
@@ -182,7 +186,14 @@ function ScatterFrame({
     return name == pressedName
   })
   const focusedName = focusedGroup?.name ?? null
-  const plotWidth = width - UP_COLUMN_WIDTH - END_ROOM
+  const isMeasured = width > 0
+  let shownWidth = width
+
+  if (isMeasured == false) {
+    shownWidth = FIRST_WIDTH
+  }
+
+  const plotWidth = shownWidth - UP_COLUMN_WIDTH - END_ROOM
   const targetScales = describeScatterScales(groups)
   const scales = useGlide({
     start: targetScales,
@@ -296,7 +307,6 @@ function ScatterFrame({
     trendGroups = [focusedGroup]
   }
 
-  const isMeasured = plotWidth > 0
   const plotBox = {
     plotWidth,
     plotHeight: SCATTER_HEIGHT,
@@ -346,20 +356,18 @@ function ScatterFrame({
             <LevelLines scale={scales.up} size={upSize} />
             <UprightLines scale={scales.across} size={acrossSize} />
 
-            {isMeasured && hasTrend && (
+            {hasTrend && (
               <ScatterTrend groups={trendGroups} scales={scales} {...plotBox} />
             )}
 
-            {isMeasured && (
-              <ScatterMarks
-                focusedName={focusedName}
-                groups={groups}
-                scales={scales}
-                {...plotBox}
-              />
-            )}
+            <ScatterMarks
+              focusedName={focusedName}
+              groups={groups}
+              scales={scales}
+              {...plotBox}
+            />
 
-            {isMeasured && chosenMark != null && (
+            {chosenMark != null && (
               <ChosenRing mark={chosenMark} {...plotBox} />
             )}
 
@@ -372,21 +380,19 @@ function ScatterFrame({
               />
             )}
 
-            {isMeasured && (
-              <View
-                style={[
-                  StyleSheet.absoluteFill,
-                  looks.chosen,
-                  chosenMark != null && looks.steppedBack,
-                ]}
-              >
-                <AcrossTicks
-                  scale={scales.across}
-                  size={acrossSize}
-                  writeAmount={writeAcrossTick}
-                />
-              </View>
-            )}
+            <View
+              style={[
+                StyleSheet.absoluteFill,
+                looks.chosen,
+                chosenMark != null && looks.steppedBack,
+              ]}
+            >
+              <AcrossTicks
+                scale={scales.across}
+                size={acrossSize}
+                writeAmount={writeAcrossTick}
+              />
+            </View>
 
             {chosenMark != null && chosenGroup != null && (
               <ChosenPoint
@@ -472,8 +478,9 @@ function AcrossTicks({ scale, size, writeAmount }: AcrossTicksProps) {
   return (
     <View aria-hidden={true} style={looks.acrossTicks}>
       {scale.ticks.map(function showTick({ amount, strength }) {
-        const place = {
-          start: readAmountX(amount, size) - TICK_WIDTH / 2,
+        const share = readShare(amount, size)
+        const place: ViewStyle = {
+          start: `${share * 100}%`,
           opacity: strength,
         }
 
@@ -645,14 +652,15 @@ function describeLooks(design: Design) {
     acrossTicks: {
       position: 'absolute',
       top: SCATTER_HEIGHT + design.captionGap,
-      start: 0,
-      end: 0,
+      start: SCATTER_PAD,
+      end: SCATTER_PAD,
       height: LABEL_LINE_HEIGHT,
     },
     acrossTick: {
       position: 'absolute',
       top: 0,
       width: TICK_WIDTH,
+      marginStart: -TICK_WIDTH / 2,
       fontVariant: ['tabular-nums'],
       textAlign: 'center',
     },

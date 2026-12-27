@@ -8,11 +8,14 @@ import {
   PHONE_WIDTH,
 } from '@/home/phone-device'
 
+import { WindowPhone } from './window-phone'
+
 export type PhoneKind = 'iphone' | 'android'
 
 interface PhoneStageProps {
   device: PhoneKind
-  // How wide the whole phone is on the page. Its height follows.
+  // How wide the whole phone is on the page. Its height follows. Without it the
+  // phone is as large as the window has room for.
   width?: number
   // The app draws under the status bar and the home line too, as on a phone.
   // Give its screens FULL_PHONE_INSETS then.
@@ -25,8 +28,6 @@ interface PhoneStageProps {
 // A real phone is this wide. The screen is laid out at that size and then made
 // smaller, so it breaks its lines where a real phone does.
 const REAL_WIDTH = 390
-
-export const FULL_PHONE_WIDTH = PHONE_WIDTH * 1.25
 
 // What the status bar and the home line of either phone cover.
 export const FULL_PHONE_INSETS = { top: 72, bottom: 26 }
@@ -50,14 +51,13 @@ const stages = {
 // A whole app screen on the phones of the front page. Everything on it works.
 export function PhoneStage({
   device,
-  width = FULL_PHONE_WIDTH,
+  width,
   isFull = false,
   hasLightSigns = false,
   children,
 }: PhoneStageProps) {
   const { Device, roomWidth, roomHeight, fullHeight } = stages[device]
   const screenScale = roomWidth / REAL_WIDTH
-  const deviceScale = width / PHONE_WIDTH
   let screenHeight = roomHeight
 
   if (isFull) {
@@ -70,14 +70,24 @@ export function PhoneStage({
     transform: [{ scale: screenScale }],
   }
 
+  const phone = (
+    <Device hasLightSigns={hasLightSigns} isFull={isFull} isStraight={true}>
+      <View style={looks.room}>
+        <View style={[looks.screen, screenLook]}>{children}</View>
+      </View>
+    </Device>
+  )
+
+  if (width == null) {
+    return <WindowPhone>{phone}</WindowPhone>
+  }
+
+  const deviceScale = width / PHONE_WIDTH
+
   return (
     <View style={{ width, height: PHONE_HEIGHT * deviceScale }}>
       <View style={[looks.device, { transform: [{ scale: deviceScale }] }]}>
-        <Device hasLightSigns={hasLightSigns} isFull={isFull} isStraight={true}>
-          <View style={looks.room}>
-            <View style={[looks.screen, screenLook]}>{children}</View>
-          </View>
-        </Device>
+        {phone}
       </View>
     </View>
   )

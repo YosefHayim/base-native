@@ -60,6 +60,7 @@ export function VideoTrimmerShowcase() {
       <VideoTrimmer
         disabled={isSaved}
         duration={FILM_SECONDS}
+        entrance="none"
         frameRate={24}
         label={copy.sampleLabel}
         maxLength={15}

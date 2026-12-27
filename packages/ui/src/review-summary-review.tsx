@@ -31,6 +31,9 @@ interface HelpfulReviewProps {
   writeDate: (date: string) => string
 }
 
+// In a card on a phone.
+const LETTERS_IN_FIVE_LINES = 180
+
 export function HelpfulReview({
   heading,
   review,
@@ -74,7 +77,12 @@ export function HelpfulReview({
             text={review.title}
           />
         )}
-        <ShowMore entrance="none" fadeColor={design.background} lines={5}>
+        <ShowMore
+          entrance="none"
+          fadeColor={design.background}
+          lines={5}
+          seemsLong={review.text.length > LETTERS_IN_FIVE_LINES}
+        >
           <HighlightText
             search={search}
             style={looks.text}

@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useId, useRef, useState } from 'react'
 import {
   type KeyDownEvent,
   type LayoutChangeEvent,
@@ -15,6 +15,7 @@ import { CalendarCell } from './calendar-cell'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import type { Direction } from './direction'
+import { FirstFrameRules } from './first-frame-rules'
 import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { MovingMarker } from './moving-marker'
@@ -27,6 +28,7 @@ import {
   type PlacedSlot,
   readDayRooms,
   readDayStep,
+  writeDayStepRules,
 } from './time-slots-rules'
 import type { TimeSlotsWords } from './time-slots-words'
 import { useReducedMotion } from './use-reduced-motion'
@@ -69,6 +71,15 @@ export function TimeSlotsDays({
   const [offset, setOffset] = useState(0)
   const [focusedKey, setFocusedKey] = useState('')
   const [dayHeight, setDayHeight] = useState(0)
+
+  const rowName = `days-${useId().replaceAll(':', '')}`
+  const ids = {
+    frameId: `${rowName}-frame`,
+    rowId: rowName,
+    arrowsId: `${rowName}-arrows`,
+  }
+  // A page that was built ahead of time doesn't know its width yet.
+  const needsRules = rowWidth == 0 && Platform.OS == 'web'
 
   const dayStep = readDayStep(rowWidth, days.length)
   const dayWidth = dayStep - DAY_GAP
@@ -246,7 +257,7 @@ export function TimeSlotsDays({
   let backColor = design.foreground
   let onColor = design.foreground
   const canGoBack = offset > MARK_ROOM
-  const canGoOn = offset < lastOffset - MARK_ROOM
+  const canGoOn = needsRules || offset < lastOffset - MARK_ROOM
 
   if (canGoBack == false) {
     backColor = design.mutedForeground
@@ -257,14 +268,18 @@ export function TimeSlotsDays({
   }
 
   return (
-    <View style={looks.frame}>
+    <View id={ids.frameId} style={looks.frame}>
+      {needsRules && (
+        <FirstFrameRules rules={writeDayStepRules(ids, days.length)} />
+      )}
+
       <View style={looks.header}>
         <Text accessibilityRole="header" numberOfLines={1} style={looks.month}>
           {captionDay != null && monthName.format(captionDay)}
         </Text>
 
-        {lastOffset > 0 && (
-          <View style={looks.arrows}>
+        {(needsRules || lastOffset > 0) && (
+          <View id={ids.arrowsId} style={looks.arrows}>
             <Pressable
               accessibilityLabel={words.previousDays}
               accessibilityRole="button"
@@ -309,6 +324,7 @@ export function TimeSlotsDays({
         <View
           accessibilityLabel={words.days}
           dir={pickDirection(isRightToLeft)}
+          id={ids.rowId}
           key={pickDirection(isRightToLeft)}
           onLayout={measureDays}
           role="group"

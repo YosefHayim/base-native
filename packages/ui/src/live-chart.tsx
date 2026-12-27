@@ -29,6 +29,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import { LiveFirstPlot } from './live-chart-first-plot'
 import {
   countLaterPoints,
   keepCalmScale,
@@ -348,6 +349,18 @@ export function LiveChart({
               <View style={[StyleSheet.absoluteFill, looks.empty]}>
                 <Text style={looks.quiet}>{shownWords.empty}</Text>
               </View>
+            )}
+
+            {isMeasured == false && isEmpty == false && (
+              <LiveFirstPlot
+                color={lineColor}
+                dotSize={DOT_SIZE}
+                endTime={endTime}
+                isMirrored={isRightToLeft}
+                points={shownPoints}
+                ruler={ruler}
+                size={size}
+              />
             )}
 
             {isMeasured && (

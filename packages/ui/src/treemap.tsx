@@ -28,6 +28,7 @@ import {
   listDrawnTiles,
   mixViews,
   NAME_PADDING,
+  PHONE_MAP_WIDTH,
   type PlacedPart,
   placeParts,
   readPartAmount,
@@ -87,6 +88,7 @@ interface PartButtonProps
     'words' | 'formatValue' | 'onChoose' | 'onPartPress' | 'isMoving'
   > {
   placedPart: PlacedPart
+  roomWidth: number
   color: string
   isChosen: boolean
 }
@@ -132,9 +134,16 @@ export function Treemap({
   const openParts = findOpenParts(parts, path ?? ownPath)
   const openPart = openParts.at(-1)
   const levelParts = openPart?.parts ?? parts
-  const room = { left: 0, top: 0, width, height: MAP_HEIGHT }
-  const placedParts = placeParts(levelParts, room)
   const isMeasured = width > 0
+  const room = { left: 0, top: 0, width, height: MAP_HEIGHT }
+
+  // Before the width is known the map is drawn as on a phone and stretched to its
+  // place, so nothing has to appear or push the page down later.
+  if (isMeasured == false) {
+    room.width = PHONE_MAP_WIDTH
+  }
+
+  const placedParts = placeParts(levelParts, room)
 
   const targetView = describeOpenView(parts, openParts, room)
   const view = useGlide({
@@ -241,7 +250,7 @@ export function Treemap({
           <Text style={looks.quiet}>{shownWords.empty}</Text>
         )}
 
-        {isMeasured && placedParts.length > 0 && (
+        {placedParts.length > 0 && (
           <TreemapMap
             chosenName={chosenName}
             parts={parts}
@@ -253,8 +262,8 @@ export function Treemap({
         )}
       </View>
 
-      <CrossFade name={`${isMeasured} ${openName}`}>
-        {isMeasured && smallParts.length > 0 && (
+      <CrossFade name={openName}>
+        {smallParts.length > 0 && (
           <View style={looks.small}>
             <Text style={looks.quiet}>{shownWords.tooSmall}</Text>
 
@@ -357,7 +366,12 @@ function TreemapMap({
   return (
     <>
       <View aria-hidden={true} style={isRightToLeft && looks.mirrored}>
-        <Svg height={room.height} width={room.width}>
+        <Svg
+          height={room.height}
+          preserveAspectRatio="none"
+          viewBox={`0 0 ${room.width} ${room.height}`}
+          width="100%"
+        >
           {tiles.map(function drawTile(tile) {
             const isChosen = tile.depthBelowView == 1 && tile.name == chosenName
             const isInside = tile.depthBelowView > 1
@@ -395,6 +409,7 @@ function TreemapMap({
             isChosen={name == chosenName}
             key={name}
             placedPart={placedPart}
+            roomWidth={room.width}
             {...partButtons}
           />
         )
@@ -428,6 +443,7 @@ function pickWash({ isAccent, isChosen }: Wash): number {
 
 function PartButton({
   placedPart,
+  roomWidth,
   color,
   isChosen,
   isMoving,
@@ -468,9 +484,9 @@ function PartButton({
       style={[
         looks.part,
         {
-          start: box.left,
+          start: `${(box.left / roomWidth) * 100}%`,
           top: box.top,
-          width: box.width,
+          width: `${(box.width / roomWidth) * 100}%`,
           height: box.height,
         },
         isMoving && looks.unseen,

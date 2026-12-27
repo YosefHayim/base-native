@@ -170,12 +170,13 @@ function PlotLayer({
   return (
     <View
       aria-hidden={true}
-      style={[looks.layer, { width, height }, isMirrored && looks.mirrored]}
+      style={[looks.layer, { height }, isMirrored && looks.mirrored]}
     >
       <Svg
         height={height}
+        preserveAspectRatio="none"
         viewBox={`${-OVERHANG} ${-OVERHANG} ${width} ${height}`}
-        width={width}
+        width="100%"
       >
         {children}
       </Svg>
@@ -287,6 +288,7 @@ const looks = StyleSheet.create({
     position: 'absolute',
     top: -OVERHANG,
     start: -OVERHANG,
+    end: -OVERHANG,
     pointerEvents: 'none',
   },
   mirrored: {

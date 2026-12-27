@@ -17,6 +17,8 @@ import {
 } from './scroll-progress-rules'
 
 export interface ReadingNow {
+  // False until the text is on the screen. No sections means nothing yet.
+  isMeasured: boolean
   sections: readonly ReadSection[]
   // The section someone reads now.
   sectionId: string | null
@@ -42,6 +44,7 @@ export type ScrollProgressTrack = ReturnType<typeof createScrollProgressTrack>
 const JUMP_GAP = 8
 
 const NOTHING_READ: ReadingNow = {
+  isMeasured: false,
   sections: [],
   sectionId: null,
   percent: 0,
@@ -108,7 +111,12 @@ export function createScrollProgressTrack() {
       sections = measured
     }
 
+    // Where sections were announced, their places come a moment after the text.
+    const isMeasured =
+      contentLength > 0 && sectionPlaces.size >= sectionViews.size
+
     const next: ReadingNow = {
+      isMeasured,
       sections,
       sectionId: chosen?.id ?? findSectionAt(sections, readShare),
       percent: Math.round(readShare * 100),
@@ -122,6 +130,7 @@ export function createScrollProgressTrack() {
     share.setValue(readShare)
 
     const isSame =
+      next.isMeasured == now.isMeasured &&
       next.sections == now.sections &&
       next.sectionId == now.sectionId &&
       next.percent == now.percent &&

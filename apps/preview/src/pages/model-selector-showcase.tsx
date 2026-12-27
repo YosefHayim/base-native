@@ -9,6 +9,7 @@ import {
 import { Bubble, BubbleContent } from 'touchmade/bubble'
 import { ChatInput } from 'touchmade/chat-input'
 import { design } from 'touchmade/design'
+import type { EntrancePreset } from 'touchmade/entrance'
 import { type ModelChoice, ModelSelector } from 'touchmade/model-selector'
 
 import copy from '@/copy/model-selector.json'
@@ -119,8 +120,15 @@ export function ModelSelectorShowcase() {
 
 function showLine({ id, text, modelName }: ChatLine) {
   if (modelName == null) {
+    let arrival: EntrancePreset = 'fade'
+
+    // The first question is there from the start, only new ones come in.
+    if (id == FIRST_LINES[0]?.id) {
+      arrival = 'none'
+    }
+
     return (
-      <Bubble align="end" entrance="fade" key={id}>
+      <Bubble align="end" entrance={arrival} key={id}>
         <BubbleContent>{text}</BubbleContent>
       </Bubble>
     )
