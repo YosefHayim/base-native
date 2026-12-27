@@ -208,7 +208,6 @@ function describeLooks(design: Design) {
     note: {
       paddingHorizontal: 6,
       paddingVertical: 3,
-      borderRadius: Math.min(design.radiusMedium, 8),
       backgroundColor: design.background,
     },
     words: {

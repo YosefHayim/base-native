@@ -429,6 +429,26 @@ async function askWhyItIsLocked({ args, canvas, userEvent }: PlayStep) {
   })
 }
 
+// Round corners would leave the edge of a covered letter beside the reason.
+async function coverTheWordsUnderTheReason({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.shareLabel }))
+  await waitFor(async function coversUpToTheCorners() {
+    const [reason] = findSeenWords(canvas, copy.lockedReason)
+    const paper = reason?.parentElement
+
+    if (paper == null) {
+      throw new Error('The reason is not there yet')
+    }
+
+    await expect(getComputedStyle(paper).borderRadius).toBe('0px')
+  })
+}
+
+export const ReasonCoversTheWordsUnderItWhole: Story = {
+  render: showInATightCard,
+  play: coverTheWordsUnderTheReason,
+}
+
 export const DisabledButtonSaysWhy: Story = {
   args: {
     disabled: true,
