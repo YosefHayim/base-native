@@ -122,6 +122,7 @@ export const WIDEST_COLUMN = 640
 // Rows drawn above and below the ones in sight, so a quick scroll shows no gap.
 const SPARE_ROWS = 8
 const WRITTEN_DAY_LENGTH = '2027-05-01'.length
+const TIME_SIGNS = '0123456789:.+-Z'
 
 // One fixed language, so that a page built ahead of time has the same order.
 const words = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
@@ -304,13 +305,9 @@ function isBetweenDays(
   value: DataTableValue,
   { earliest, latest }: DataTableDateFilter,
 ): boolean {
-  if (typeof value != 'string') {
-    return false
-  }
+  const day = findWrittenDay(value)
 
-  const day = value.slice(0, WRITTEN_DAY_LENGTH)
-
-  if (day == '' || (earliest != null && day < earliest)) {
+  if (day == null || (earliest != null && day < earliest)) {
     return false
   }
 
@@ -335,18 +332,69 @@ export function readDay(writtenDay: string): Date {
   return new Date(year, month - 1, day)
 }
 
-// What isn't a day, such as "Not planned", stays as the app wrote it.
-export function writeDayInWords(
-  writtenDay: string,
-  days: Intl.DateTimeFormat,
-): string {
-  const day = readDay(writtenDay)
-
-  if (Number.isNaN(day.getTime())) {
-    return writtenDay
+// The day in 2027-05-01 or 2027-05-01T22:15:00Z. Null for anything else, such as
+// "-", "2027" or "2027-05-01 (est.)".
+export function findWrittenDay(value: DataTableValue): string | null {
+  if (typeof value != 'string') {
+    return null
   }
 
-  return days.format(day)
+  const day = value.slice(0, WRITTEN_DAY_LENGTH)
+  const time = value.slice(WRITTEN_DAY_LENGTH)
+  const dayOnTheCalendar = writeDay(readDay(day))
+
+  // 2027-02-31 comes back as 2027-03-03.
+  if (day != dayOnTheCalendar) {
+    return null
+  }
+
+  if (time != '' && isWrittenTime(time) == false) {
+    return null
+  }
+
+  return day
+}
+
+// T22:15, or with a space for the T. Seconds and a time zone may follow.
+function isWrittenTime(time: string): boolean {
+  const start = time.slice(0, 1)
+  const hour = time.slice(1, 3)
+  const colon = time.slice(3, 4)
+  const minute = time.slice(4, 6)
+  const rest = time.slice(6)
+
+  const hasOnlyTimeSigns = [...rest].every(function isTimeSign(sign) {
+    return TIME_SIGNS.includes(sign)
+  })
+
+  return (
+    (start == 'T' || start == ' ') &&
+    colon == ':' &&
+    isTwoDigitsUpTo(hour, 23) &&
+    isTwoDigitsUpTo(minute, 59) &&
+    hasOnlyTimeSigns
+  )
+}
+
+function isTwoDigitsUpTo(written: string, highest: number): boolean {
+  const number = Number(written)
+  const hasTwoDigits = String(number).padStart(2, '0') == written
+
+  return hasTwoDigits && number >= 0 && number <= highest
+}
+
+// What isn't a day stays as the app wrote it.
+export function writeDayInWords(
+  written: string,
+  days: Intl.DateTimeFormat,
+): string {
+  const day = findWrittenDay(written)
+
+  if (day == null) {
+    return written
+  }
+
+  return days.format(readDay(day))
 }
 
 export function isFilterEmpty(filter: DataTableFilter): boolean {

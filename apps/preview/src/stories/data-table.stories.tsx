@@ -11,7 +11,7 @@ import type { ListFooterStatus } from 'base-native/list-footer'
 import { ThemeProvider } from 'base-native/theme-provider'
 import { useState } from 'react'
 import { View } from 'react-native'
-import { expect, fn, waitFor, within } from 'storybook/test'
+import { expect, fn, screen, waitFor, within } from 'storybook/test'
 
 import { INVOICE_COLUMNS, INVOICES } from '@/pages/data-table-invoices'
 import { DataTablePreview } from '@/pages/data-table-preview'
@@ -542,9 +542,10 @@ const SHIFT_COLUMNS: readonly DataTableColumn<Shift>[] = [
 ]
 
 const SHIFTS: readonly Shift[] = [
+  { id: 'jonas', person: 'Jonas Weber', starts: 'Not planned' },
+  { id: 'leah', person: 'Leah Okonkwo', starts: '-' },
   { id: 'noa', person: 'Noa Berg', starts: '2027-05-01' },
   { id: 'ada', person: 'Ada Costa', starts: '2027-05-02T22:15:00Z' },
-  { id: 'jonas', person: 'Jonas Weber', starts: 'Not planned' },
 ]
 
 const german = createLanguage({ locale: 'de-DE' })
@@ -588,6 +589,18 @@ async function writesDatesInTheLanguageOfTheApp({ canvas }: PlayStep) {
   await expect(grid.getByText('01.05.2027')).toBeVisible()
   await expect(grid.getByText('02.05.2027')).toBeVisible()
   await expect(grid.getByText('Not planned')).toBeVisible()
+}
+
+async function opensTheCalendarAtTheFirstRealDay({
+  canvas,
+  userEvent,
+}: PlayStep) {
+  await userEvent.click(await canvas.findByRole('button', { name: 'Filter' }))
+
+  const filterPanel = within(await screen.findByRole('dialog'))
+
+  await userEvent.click(filterPanel.getByText('Starts'))
+  await expect(await screen.findByText('Mai 2027')).toBeInTheDocument()
 }
 
 async function writesCellAndFilterAlike({ canvas }: PlayStep) {
@@ -667,6 +680,13 @@ export const DatesInTheLanguageOfTheApp: Story = {
     return <ShiftTable />
   },
   play: writesDatesInTheLanguageOfTheApp,
+}
+
+export const CalendarOpensAtTheRows: Story = {
+  render: function showShifts() {
+    return <ShiftTable />
+  },
+  play: opensTheCalendarAtTheFirstRealDay,
 }
 
 export const FilteredDate: Story = {
