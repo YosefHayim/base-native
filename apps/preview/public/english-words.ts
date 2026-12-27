@@ -267,6 +267,8 @@ export const language = createLanguage({
         return `${state}, step ${step} of ${stepCount}`
       },
       moreActions: 'More actions',
+      // On the screen, when the app couldn't change the state.
+      notChanged: 'Not changed, please try again',
     },
     cardWallet: {
       putBack: 'Put back',

@@ -37,8 +37,8 @@
     },
     {
       "name": "onValueChange",
-      "kind": "(stateId: string) => void",
-      "notes": "Called when the button or the list changes the state."
+      "kind": "(stateId: string) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Called when the button or the list changes the state. Return a promise and the button waits. If it fails, the state stays and the card says so."
     },
     {
       "name": "actions",

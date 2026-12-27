@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { Text, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
+import { CardHeader } from 'touchmade/card-header'
 
 import copy from '@/copy/card-header.json'
 import { CardHeaderShowcase } from '@/pages/card-header-showcase'
@@ -22,6 +25,7 @@ async function bakeAndHandOver({ canvas, userEvent }: PlayStep) {
 
   for (const label of ['Start baking', 'Mark as ready', 'Hand over']) {
     await userEvent.click(canvas.getByRole('button', { name: label }))
+    await readTheNewButton()
   }
 
   await expect(
@@ -51,6 +55,87 @@ async function printTheSlip({ canvas, userEvent }: PlayStep) {
     await screen.findByRole('menuitem', { name: copy.print }),
   )
   await expect(await canvas.findByText(copy.printNote)).toBeVisible()
+}
+
+const ORDER_STATES = [
+  { id: 'new', label: 'New', nextLabel: 'Start baking' },
+  { id: 'baking', label: 'Baking', nextLabel: 'Mark as ready' },
+  { id: 'ready', label: 'Ready' },
+]
+
+// The bakery's server is gone the first time.
+function OrderOnSlowServer() {
+  const [callCount, setCallCount] = useState(0)
+
+  async function tellTheBakery() {
+    setCallCount(callCount + 1)
+
+    await new Promise(function answerLater(resolve) {
+      setTimeout(resolve, 300)
+    })
+
+    if (callCount == 0) {
+      throw new Error('The bakery did not answer')
+    }
+  }
+
+  return (
+    <View>
+      <CardHeader
+        defaultValue="new"
+        onValueChange={tellTheBakery}
+        states={ORDER_STATES}
+        title="Maya Stein"
+      />
+      <Text>{`Calls: ${callCount}`}</Text>
+    </View>
+  )
+}
+
+async function pressTwice({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Start baking' }))
+  // The second press lands on the button that has just come to the same place.
+  await userEvent.click(canvas.getByRole('button', { name: 'Mark as ready' }))
+  await expect(canvas.getByRole('button', { name: STATE.baking })).toBeVisible()
+
+  await readTheNewButton()
+  await userEvent.click(canvas.getByRole('button', { name: 'Mark as ready' }))
+  await expect(
+    canvas.getByRole('button', { name: 'Ready, step 3 of 4' }),
+  ).toBeVisible()
+}
+
+function readTheNewButton() {
+  return new Promise(function continueLater(resolve) {
+    setTimeout(resolve, 500)
+  })
+}
+
+async function failAndTryAgain({ canvas, userEvent }: PlayStep) {
+  await userEvent.dblClick(canvas.getByRole('button', { name: 'Start baking' }))
+
+  // Once on the screen, and once for a screen reader.
+  const problems = await canvas.findAllByText('Not changed, please try again')
+  await expect(problems[0]).toBeVisible()
+  await expect(canvas.getByText('Calls: 1')).toBeVisible()
+  await expect(
+    canvas.getByRole('button', { name: 'New, step 1 of 3' }),
+  ).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Start baking' }))
+  await expect(
+    await canvas.findByRole('button', { name: 'Baking, step 2 of 3' }),
+  ).toBeVisible()
+  await expect(canvas.queryByText('Not changed, please try again')).toBeNull()
+}
+
+export const TwoPressesMoveOneStep: Story = {
+  play: pressTwice,
+}
+
+export const FailsAndTriesAgain: Story = {
+  render: OrderOnSlowServer,
+  play: failAndTryAgain,
 }
 
 export const FromNewToCollected: Story = {

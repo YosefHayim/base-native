@@ -28,7 +28,7 @@
     {
       "name": "searchText",
       "kind": "string",
-      "notes": "What is typed. Without it the header remembers it by itself."
+      "notes": "What is typed. Without it the header remembers it by itself. While there is a text, the search is open."
     },
     {
       "name": "onSearchTextChange",

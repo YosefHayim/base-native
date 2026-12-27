@@ -2,11 +2,16 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
 
 import copy from '@/copy/color-picker.json'
+import { ColorPickerShowcase } from '@/pages/color-picker-showcase'
 import {
   CalendarColor,
   LampColor,
   MarkerColor,
 } from '@/pages/color-picker-uses'
+
+function showAccent() {
+  return <ColorPickerShowcase />
+}
 
 function showCalendar() {
   return <CalendarColor />
@@ -79,6 +84,17 @@ async function readTheColorOfTheLamp({ canvas, userEvent }: PlayStep) {
   await userEvent.keyboard('{Home}')
 
   await expect(canvas.getByText('rgb(255, 71, 71)')).toBeVisible()
+}
+
+async function readThePressedSwatch({ canvas, userEvent }: PlayStep) {
+  await expect(canvas.getByText('#1F6F5C')).toBeVisible()
+  await userEvent.click(canvas.getByRole('button', { name: 'Harbour' }))
+  await expect(canvas.getByText('#24527A')).toBeVisible()
+}
+
+export const PressedSwatchIsWritten: Story = {
+  render: showAccent,
+  play: readThePressedSwatch,
 }
 
 export const CalendarOfAChoir: Story = {

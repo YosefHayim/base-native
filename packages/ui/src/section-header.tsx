@@ -112,13 +112,18 @@ export function SectionHeader({
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
-  const { isOpen, changeOpen } = useControlledOpen(
+  const { isOpen: isHeldOpen, changeOpen } = useControlledOpen(
     searchOpen,
     defaultSearchOpen,
     onSearchOpenChange,
   )
 
   const [ownText, setOwnText] = useState('')
+  const text = searchText ?? ownText
+  const hasSearch = onSearchTextChange != null
+  // A search that hides part of the list never hides itself, also when the app
+  // brings it back from the last visit.
+  const isOpen = isHeldOpen || (hasSearch && text != '')
   const [row, setRow] = useState({ width: 0, height: 0 })
   // Only sizes are measured: a browser doesn't tell when something just moves.
   const [wordsHeight, setWordsHeight] = useState(0)
@@ -134,7 +139,6 @@ export function SectionHeader({
   const foldShare = useShare(folded == true && isOpen == false, 'back')
   const plateShare = useShare(folded == true, 'back')
 
-  const text = searchText ?? ownText
   const fieldHeight = readButtonHeight(design)
   const foldedHeight = fieldHeight + FOLDED_ROOM
   const isMeasured = row.width > 0
@@ -188,6 +192,15 @@ export function SectionHeader({
     onSearchTextChange?.(nextText)
   }
 
+  // Emptied by hand, the field stays for the next word.
+  function typeText(nextText: string) {
+    if (isHeldOpen == false) {
+      changeOpen(true)
+    }
+
+    changeText(nextText)
+  }
+
   function openSearch() {
     setStartsFocused(true)
     givesFocusBack.current = true
@@ -199,6 +212,7 @@ export function SectionHeader({
       changeText('')
     }
 
+    setStartsFocused(false)
     changeOpen(false)
   }
 
@@ -266,7 +280,6 @@ export function SectionHeader({
   }
 
   const countWords = readCountWords()
-  const hasSearch = onSearchTextChange != null
   const toolsMove = {
     transform: [{ translateY: (foldedHeight - row.height) * 0.5 * foldShare }],
   }
@@ -397,7 +410,7 @@ export function SectionHeader({
           {isOpen && isMeasured && (
             <SearchField
               hint={words.search}
-              onChangeText={changeText}
+              onChangeText={typeText}
               onClose={closeSearch}
               onLeaveEmpty={leaveEmptySearch}
               opacity={fadeLate(openBack)}

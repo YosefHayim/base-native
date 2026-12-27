@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { StyleSheet, View } from 'react-native'
+import { useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { SectionHeader } from 'touchmade/section-header'
 
 import copy from '@/copy/section-header.json'
 import { SectionHeaderShowcase } from '@/pages/section-header-showcase'
@@ -60,6 +62,81 @@ function OnNarrowPhone() {
       <SectionHeaderShowcase />
     </View>
   )
+}
+
+// The app remembers the search, and gives it back a moment after the start.
+function RestoredSearch({ isLate }: { isLate: boolean }) {
+  const [searchText, setSearchText] = useState('')
+  const [firstText, setFirstText] = useState('rye')
+
+  function restoreSearch() {
+    setSearchText('rye')
+  }
+
+  if (isLate) {
+    return (
+      <View>
+        <Pressable accessibilityRole="button" onPress={restoreSearch}>
+          <Text>Restore</Text>
+        </Pressable>
+        <SectionHeader
+          onSearchTextChange={setSearchText}
+          searchHint={copy.searchHint}
+          searchText={searchText}
+          title="Breads"
+        />
+      </View>
+    )
+  }
+
+  return (
+    <SectionHeader
+      onSearchTextChange={setFirstText}
+      searchHint={copy.searchHint}
+      searchText={firstText}
+      title="Breads"
+    />
+  )
+}
+
+function SearchFromTheStart() {
+  return <RestoredSearch isLate={false} />
+}
+
+function SearchGivenBackLater() {
+  return <RestoredSearch isLate={true} />
+}
+
+async function seeActiveSearch({ canvas, userEvent }: PlayStep) {
+  const field = await canvas.findByRole('searchbox')
+
+  await expect(field).toHaveValue('rye')
+  await expect(field).not.toHaveFocus()
+
+  // Emptied by hand it stays open for the next word.
+  await userEvent.clear(field)
+  await expect(canvas.getByRole('searchbox')).toHaveValue('')
+}
+
+async function seeSearchGivenBack({ canvas, userEvent }: PlayStep) {
+  await expect(canvas.queryByRole('searchbox')).toBeNull()
+  await userEvent.click(canvas.getByRole('button', { name: 'Restore' }))
+  await expect(await canvas.findByRole('searchbox')).toHaveValue('rye')
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Close search' }))
+  await waitFor(function searchIsGone() {
+    expect(canvas.queryByRole('searchbox')).toBeNull()
+  })
+}
+
+export const ActiveSearchIsOpenFromTheStart: Story = {
+  render: SearchFromTheStart,
+  play: seeActiveSearch,
+}
+
+export const ActiveSearchOpensWhenGivenBack: Story = {
+  render: SearchGivenBackLater,
+  play: seeSearchGivenBack,
 }
 
 export const FindingBread: Story = {

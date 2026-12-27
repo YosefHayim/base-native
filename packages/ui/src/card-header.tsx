@@ -1,7 +1,7 @@
-import { type ReactNode, useContext, useState } from 'react'
+import { type ReactNode, useContext, useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
-import { Button } from './button'
+import { Button, type ButtonStatus } from './button'
 import {
   type CardHeaderState,
   findNextState,
@@ -24,6 +24,7 @@ import { Icon, type IconName } from './icon'
 import { sharedCloseMenu } from './panel-menu'
 import { PanelRow } from './panel-row'
 import { Text } from './text'
+import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useSpring } from './use-spring'
 import { useWords } from './use-words'
 
@@ -32,6 +33,7 @@ export type { CardHeaderState } from './card-header-states'
 interface CardHeaderWords {
   stateAt: (state: string, step: number, stepCount: number) => string
   moreActions: string
+  notChanged: string
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -47,6 +49,8 @@ export const englishWords = {
     return `${state}, step ${step} of ${stepCount}`
   },
   moreActions: 'More actions',
+  // On the screen, when the app couldn't change the state.
+  notChanged: 'Not changed, please try again',
 }
 
 export interface CardHeaderAction {
@@ -65,7 +69,8 @@ interface CardHeaderProps {
   states?: readonly CardHeaderState[]
   value?: string
   defaultValue?: string
-  onValueChange?: (stateId: string) => void
+  // The card stays in its state until the app agreed.
+  onValueChange?: (stateId: string) => ScreenAnswer | Promise<ScreenAnswer>
   actions?: readonly CardHeaderAction[]
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -117,6 +122,9 @@ export function CardHeader({
   const looks = useLooks(describeLooks)
   const [ownState, setOwnState] = useState(defaultValue)
   const [hasMoved, setHasMoved] = useState(false)
+  const [hasToWait, setHasToWait] = useState(false)
+  const movedAt = useRef(0)
+  const { isSending, problem, send } = useScreenSend(words.notChanged)
 
   const place = findStatePlace(states, value ?? ownState)
   const state = states[place]
@@ -129,22 +137,50 @@ export function CardHeader({
       {detail}
     </Text>
   )
-  let spokenState = ''
+  let spokenWords = ''
+  let nextStatus: ButtonStatus = 'idle'
 
   if (hasMoved && state != null) {
-    spokenState = words.stateAt(state.label, place + 1, states.length)
+    spokenWords = words.stateAt(state.label, place + 1, states.length)
+  }
+
+  if (problem != null) {
+    spokenWords = problem.message
+  }
+
+  if (isSending && hasToWait) {
+    nextStatus = 'loading'
   }
 
   function changeState(stateId: string) {
-    setHasMoved(true)
-    setOwnState(stateId)
-    onValueChange?.(stateId)
+    async function askAppToChange() {
+      const answer = onValueChange?.(stateId)
+
+      setHasToWait(answer instanceof Promise)
+
+      const foundProblem = await answer
+
+      if (foundProblem == null) {
+        movedAt.current = Date.now()
+        setHasMoved(true)
+        setOwnState(stateId)
+      }
+
+      return foundProblem
+    }
+
+    void send(askAppToChange)
   }
 
+  // The next button comes to the same place, and a double press would hit it too.
   function moveOn() {
-    if (nextState != null) {
-      changeState(nextState.id)
+    const isDoublePress = Date.now() - movedAt.current < DOUBLE_PRESS_WITHIN
+
+    if (nextState == null || isDoublePress) {
+      return
     }
+
+    changeState(nextState.id)
   }
 
   return (
@@ -183,6 +219,7 @@ export function CardHeader({
                   entrance="none"
                   label={state?.nextLabel ?? ''}
                   onPress={moveOn}
+                  status={nextStatus}
                 />
               )}
             </NextStep>
@@ -195,7 +232,11 @@ export function CardHeader({
           )}
         </View>
 
-        <Announcement words={spokenState} />
+        {problem != null && (
+          <Text style={looks.problem}>{problem.message}</Text>
+        )}
+
+        <Announcement words={spokenWords} />
       </View>
     </Entrance>
   )
@@ -383,6 +424,7 @@ const NO_ACTIONS: readonly CardHeaderAction[] = []
 const TRACK = { stepWidth: 11, gap: 3 }
 const TRACK_THICKNESS = 4
 const TOUCH_HEIGHT = 44
+const DOUBLE_PRESS_WITHIN = 400
 // With less room than this, the button moves below the title.
 const WORDS_COMFORT_WIDTH = 124
 const PANEL_WIDTH = 248
@@ -475,6 +517,11 @@ function describeLooks(design: Design) {
     },
     description: {
       color: design.mutedForeground,
+      fontSize: design.labelSize,
+      lineHeight: design.labelSize + 6,
+    },
+    problem: {
+      color: design.destructive,
       fontSize: design.labelSize,
       lineHeight: design.labelSize + 6,
     },

@@ -87,6 +87,7 @@ interface ChangeProps {
 }
 
 interface ChangeRowProps extends ChangeProps {
+  isSaving: boolean
   onUndo: (changeId: string) => void
 }
 
@@ -232,6 +233,7 @@ export function SectionFooter({
                         return (
                           <ChangeRow
                             change={change}
+                            isSaving={isSending}
                             key={change.id}
                             onUndo={undoOne}
                           />
@@ -340,7 +342,7 @@ function Summary({ changes, isListOpen, onToggleList }: SummaryProps) {
   )
 }
 
-function ChangeRow({ change, onUndo }: ChangeRowProps) {
+function ChangeRow({ change, isSaving, onUndo }: ChangeRowProps) {
   const words = useWords('sectionFooter', englishWords)
   const looks = useLooks(describeLooks)
 
@@ -358,6 +360,7 @@ function ChangeRow({ change, onUndo }: ChangeRowProps) {
       </View>
 
       <Button
+        disabled={isSaving}
         entrance="none"
         icon={<Icon height={18} name="undo" width={18} />}
         label={words.undoChange(change.label)}

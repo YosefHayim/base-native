@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
 import { expect, waitFor } from 'storybook/test'
+import { SectionFooter } from 'touchmade/section-footer'
 
 import copy from '@/copy/section-footer.json'
 import { SectionFooterPreview } from '@/pages/section-footer-preview'
@@ -77,6 +79,51 @@ async function saveAgainAfterProblem({ canvas, userEvent }: PlayStep) {
     },
     { timeout: 4000 },
   )
+}
+
+const TWO_CHANGES = [
+  { id: 'price', label: 'Price', from: '€6.40', to: '€6.90' },
+  { id: 'weight', label: 'Weight', from: '1 kg', to: '1.2 kg' },
+]
+
+function PriceListOnSlowServer() {
+  const [changes, setChanges] = useState(TWO_CHANGES)
+
+  function undo(changeIds: readonly string[]) {
+    const keptChanges = changes.filter(function isKept({ id }) {
+      return changeIds.includes(id) == false
+    })
+
+    setChanges(keptChanges)
+  }
+
+  function saveSlowly() {
+    return new Promise<void>(function answerLater(resolve) {
+      setTimeout(resolve, 1500)
+    })
+  }
+
+  return <SectionFooter changes={changes} onSave={saveSlowly} onUndo={undo} />
+}
+
+async function undoWhileSaving({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(
+    await canvas.findByRole('button', { name: /2 changes/ }),
+  )
+
+  const undoPrice = await canvas.findByRole('button', { name: 'Undo Price' })
+  await expect(undoPrice).toBeEnabled()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Save' }))
+  await expect(undoPrice).toBeDisabled()
+  await expect(
+    canvas.getByRole('button', { name: 'Undo all changes' }),
+  ).toBeDisabled()
+}
+
+export const NothingIsUndoneWhileSaving: Story = {
+  render: PriceListOnSlowServer,
+  play: undoWhileSaving,
 }
 
 export const UndoingOneOfTwo: Story = {
