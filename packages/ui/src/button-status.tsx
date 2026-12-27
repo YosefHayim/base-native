@@ -33,11 +33,17 @@ interface FollowedStatus {
   hasTurnedBack: boolean
 }
 
+interface ShownStatusOptions {
+  onStatusChange: ((nextStatus: ButtonStatus) => void) | undefined
+  // A reason takes time to read, so it stays until the next try.
+  staysFailed: boolean
+}
+
 // Done and failed show for a moment, then the button is itself again, even when
 // the app never sets the status back.
 export function useShownStatus(
   status: ButtonStatus,
-  onStatusChange?: (nextStatus: ButtonStatus) => void,
+  { onStatusChange, staysFailed }: ShownStatusOptions,
 ): ButtonStatus {
   const [followed, setFollowed] = useState<FollowedStatus>({
     status,
@@ -59,6 +65,10 @@ export function useShownStatus(
         return
       }
 
+      if (status == 'failed' && staysFailed) {
+        return
+      }
+
       const restTimer = setTimeout(function rest() {
         turnBack()
       }, ENDING_MILLISECONDS)
@@ -67,7 +77,7 @@ export function useShownStatus(
         clearTimeout(restTimer)
       }
     },
-    [status],
+    [status, staysFailed],
   )
 
   if (followed.hasTurnedBack && followed.status == status) {
