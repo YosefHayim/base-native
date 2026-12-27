@@ -234,7 +234,7 @@ export function Dialog({
         visible={isMounted}
         onRequestClose={handleRequestClose}
       >
-        <View accessibilityViewIsModal style={looks.fill}>
+        <View style={looks.fill}>
           <Animated.View style={[looks.scrim, { opacity: fade }]}>
             <Pressable
               accessible={false}
