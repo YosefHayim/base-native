@@ -8,8 +8,15 @@ import { Mercury } from 'base-native/mercury'
 import { OneLine } from 'base-native/one-line'
 import { SandPlate } from 'base-native/sand-plate'
 import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+import {
+  AccessibilityInfo,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
+import { expect, spyOn, waitFor } from 'storybook/test'
 
 const meta = {
   title: 'Voice drawing',
@@ -49,6 +56,10 @@ function AllDrawingsTwice() {
       })}
     </View>
   )
+}
+
+function showOneDrawing() {
+  return <OneLine showLabel={false} />
 }
 
 function LineUnderALongPage() {
@@ -147,15 +158,47 @@ async function scrollAwayAndBack({ canvas, canvasElement }: PlayStep) {
   await expectMoving(canvasElement)
 }
 
-async function drawAfterARepair({
+// A voice weaves the line, and every place where it goes under itself parts it.
+function countLinePieces(canvasElement: HTMLElement): number {
+  return readLine(canvasElement).split('M').length - 1
+}
+
+async function weaveAfterARepair({
   canvas,
   canvasElement,
   userEvent,
 }: PlayStep) {
-  await expectMoving(canvasElement)
+  // The first picture shows a voice. That leaves the line within a second.
+  await waitFor(
+    async function restsInSilence() {
+      await expect(countLinePieces(canvasElement)).toBe(1)
+    },
+    { timeout: 3000 },
+  )
+
   await userEvent.click(canvas.getByRole('button', { name: 'Repair' }))
-  await expectMoving(canvasElement)
-  await expect(readLine(canvasElement)).not.toContain('NaN')
+
+  await waitFor(
+    async function weavesTheVoice() {
+      await expect(countLinePieces(canvasElement)).toBeGreaterThan(20)
+    },
+    { timeout: 3000 },
+  )
+}
+
+async function speakOnAnIphone({ canvas, userEvent }: PlayStep) {
+  const announce = spyOn(AccessibilityInfo, 'announceForAccessibility')
+  const system = Platform.OS
+
+  Object.assign(Platform, { OS: 'ios' })
+
+  try {
+    await userEvent.click(canvas.getByRole('button', { name: 'Tap to talk' }))
+    await expect(announce).toHaveBeenLastCalledWith('Listening')
+    await expect(announce).toHaveBeenCalledTimes(1)
+  } finally {
+    Object.assign(Platform, { OS: system })
+  }
 }
 
 async function keepTheirOwnPaint({ canvasElement }: PlayStep) {
@@ -183,7 +226,12 @@ export const RestsWhenScrolledAway: Story = {
   play: scrollAwayAndBack,
 }
 
-export const DrawsAfterABrokenMicrophone: Story = {
+export const SpeaksItsStateOnAnIphone: Story = {
+  render: showOneDrawing,
+  play: speakOnAnIphone,
+}
+
+export const WeavesTheVoiceAfterABrokenMicrophone: Story = {
   render: LineWithBrokenMicrophone,
-  play: drawAfterARepair,
+  play: weaveAfterARepair,
 }
