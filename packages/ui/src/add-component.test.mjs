@@ -8,10 +8,11 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, test } from 'vitest'
 
+import packageDetails from '../package.json'
 import {
   copyComponentFiles,
   listComponentFiles,
@@ -98,7 +99,46 @@ describe('pickComponentFile', function describePickComponentFile() {
   test('finds the button file', findsTheButtonFile)
 })
 
+const scenesWithTheirOwnFile = Object.keys(packageDetails.exports)
+  .map(function readControlName(publishedPath) {
+    return basename(publishedPath)
+  })
+  .filter(function isScene(controlName) {
+    return controlName.startsWith('illustration-')
+  })
+
+function listCopiedScenes(controlName) {
+  const files = listComponentFiles(sourceDirectory, controlName)
+
+  return scenesWithTheirOwnFile.filter(function isCopied(sceneName) {
+    return files.includes(join(sourceDirectory, `${sceneName}.tsx`))
+  })
+}
+
+function bringsNoOtherScene() {
+  expect(scenesWithTheirOwnFile).toHaveLength(28)
+
+  for (const sceneName of scenesWithTheirOwnFile) {
+    const files = listComponentFiles(sourceDirectory, sceneName)
+
+    expect(listCopiedScenes(sceneName)).toEqual([sceneName])
+    expect(files).not.toContain(join(sourceDirectory, 'illustration.tsx'))
+  }
+}
+
+function bringsOnlyTheTwelve() {
+  const files = listComponentFiles(sourceDirectory, 'illustration')
+
+  expect(files).toContain(join(sourceDirectory, 'illustration-box.tsx'))
+  expect(listCopiedScenes('illustration')).toEqual([])
+}
+
 describe('listComponentFiles', function describeListComponentFiles() {
+  test('a scene brings no other scene with it', bringsNoOtherScene)
+  test(
+    'Illustration brings none of the scenes with a file of their own',
+    bringsOnlyTheTwelve,
+  )
   test(
     'lists the button and its local imports',
     listsTheButtonAndItsLocalImports,

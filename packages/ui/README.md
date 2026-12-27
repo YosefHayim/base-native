@@ -59,6 +59,8 @@ Both files came with your first control. Try your own color on the [theme page](
 
 More than 200 controls. Each has a page with a working example, a playground and its code.
 
+And 40 [moving illustrations](https://yosefhayim.github.io/base-native/components/illustrations) for screens that are empty, broken or finished. 28 of them are files of their own, so your app only carries the ones it shows.
+
 <details>
 <summary><b>See every name</b></summary>
 

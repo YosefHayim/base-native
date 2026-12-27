@@ -53,6 +53,7 @@ export {
   type IllustrationSize,
   readIllustrationDesign,
 } from './illustration-registry'
+export type { IllustrationScene } from './illustration-stage'
 
 export const illustrationScenes: Record<
   IllustrationSubject,
@@ -73,7 +74,9 @@ export const illustrationScenes: Record<
 }
 
 export interface IllustrationProps {
-  subject: IllustrationSubject
+  // One of the names above, or a scene of its own file. Only the names travel
+  // with this file.
+  subject: IllustrationSubject | IllustrationScene
   size?: IllustrationSize
   status?: IllustrationStatus
   children?: ReactNode
@@ -84,7 +87,7 @@ export interface IllustrationProps {
 }
 
 export interface IllustrationIconProps {
-  subject: IllustrationSubject
+  subject: IllustrationSubject | IllustrationScene
   size?: IllustrationSize
   status?: IllustrationStatus
 }
@@ -104,7 +107,7 @@ export function Illustration({
   const sceneFrame = useRef<ViewInstance>(null)
   const isOnScreen = useIsOnScreen(sceneFrame)
   const { canvas, height, isDetailed } = readIllustrationDesign(size)
-  const { Picture, roundSeconds } = illustrationScenes[subject]
+  const { Picture, roundSeconds } = pickScene(subject)
   const hasOwnContent = children != null
   const shownRoundSeconds = pickRoundSeconds(hasOwnContent, roundSeconds)
 
@@ -168,7 +171,7 @@ export function IllustrationIcon({
 }: IllustrationIconProps) {
   const theme = useTheme()
   const { mark } = readIllustrationDesign(size)
-  const { Picture, roundSeconds } = illustrationScenes[subject]
+  const { Picture, roundSeconds } = pickScene(subject)
   const { story, answer } = useSceneClock({
     isMoving: false,
     isOnScreen: true,
@@ -193,6 +196,14 @@ export function IllustrationIcon({
       </StageProvider>
     </View>
   )
+}
+
+function pickScene(subject: IllustrationSubject | IllustrationScene) {
+  if (typeof subject == 'string') {
+    return illustrationScenes[subject]
+  }
+
+  return subject
 }
 
 function pickAccent(status: IllustrationStatus, theme: Theme) {

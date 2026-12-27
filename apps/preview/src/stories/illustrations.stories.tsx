@@ -1,13 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { DirectionProvider } from 'base-native/direction'
-import {
-  Illustration,
-  type IllustrationSubject,
-} from 'base-native/illustration'
+import { Illustration } from 'base-native/illustration'
+import { Fragment } from 'react'
 import { Pressable, Text } from 'react-native'
 import { expect, fn, isInaccessible } from 'storybook/test'
 
 import copy from '@/copy/illustrations.json'
+import { allScenes, readSceneTitle } from '@/docs/illustration-scenes'
 import { IllustrationsPreview } from '@/pages/illustrations-preview'
 import { IllustrationsShowcase } from '@/pages/illustrations-showcase'
 
@@ -64,53 +63,47 @@ async function staysOutOfTheWay({ canvas, userEvent }: PlayStep) {
 
 // The picture sees the touch, but the card it lies on is what opens.
 async function letsThePressThrough({ args, canvas, userEvent }: PlayStep) {
-  await userEvent.click(canvas.getByRole('img', { name: copy.boxName }))
+  await userEvent.click(
+    canvas.getByRole('img', { name: copy.scenes.box.title }),
+  )
 
   await expect(args.onOpen).toHaveBeenCalledOnce()
 }
 
 async function namesEveryScene({ canvas }: PlayStep) {
-  for (const name of [
-    copy.documentsName,
-    copy.boxName,
-    copy.cloudName,
-    copy.cardName,
-    copy.searchName,
-    copy.inboxName,
-    copy.bellName,
-    copy.calendarName,
-    copy.chatName,
-    copy.mapName,
-    copy.lockName,
-    copy.doneName,
-  ]) {
+  for (const scene of allScenes) {
+    const name = readSceneTitle(scene)
+
     await expect(canvas.getByRole('img', { name })).toBeVisible()
   }
 }
 
-const SUBJECTS: readonly IllustrationSubject[] = [
-  'bell',
-  'box',
-  'calendar',
-  'chat',
-  'cloud',
-  'credit-card',
-  'documents',
-  'done',
-  'inbox',
-  'lock',
-  'map',
-  'search',
-]
+async function findsASceneByItsMeaning({ canvas, userEvent }: PlayStep) {
+  const search = canvas.getByRole('searchbox', { name: copy.searchLabel })
+
+  await userEvent.type(search, 'basket')
+
+  await expect(
+    canvas.getByRole('img', { name: copy.scenes.cart.title }),
+  ).toBeVisible()
+  await expect(
+    canvas.queryByRole('img', { name: copy.scenes.documents.title }),
+  ).toBeNull()
+
+  await userEvent.clear(search)
+  await userEvent.type(search, 'unicorn')
+
+  await expect(canvas.getByText(copy.nothingFoundLine)).toBeVisible()
+}
 
 function showEveryError() {
   return (
     <>
-      {SUBJECTS.map(function insertError(subject) {
+      {allScenes.map(function insertError({ name, subject }) {
         return (
           <Illustration
-            key={subject}
-            label={subject}
+            key={name}
+            label={name}
             status="error"
             subject={subject}
           />
@@ -137,8 +130,8 @@ function isPaintedInColor(paint: string) {
 
 // An error colors one part of the picture. All the rest stays grey.
 async function colorsOnePart({ canvas }: PlayStep) {
-  for (const subject of SUBJECTS) {
-    const picture = canvas.getByRole('img', { name: subject })
+  for (const { name } of allScenes) {
+    const picture = canvas.getByRole('img', { name })
 
     const paints = [...picture.querySelectorAll('path')].flatMap(
       function readPaints(path) {
@@ -150,19 +143,21 @@ async function colorsOnePart({ canvas }: PlayStep) {
 
     const colors = new Set(paints.filter(isPaintedInColor))
 
-    await expect([subject, colors.size]).toEqual([subject, 1])
+    await expect([name, colors.size]).toEqual([name, 1])
   }
 }
 
-function showTheSameTwice() {
+function showEverySceneTwice() {
   return (
     <>
-      <Illustration label={copy.cloudName} subject="cloud" />
-      <Illustration
-        label={copy.errorCloudName}
-        status="error"
-        subject="cloud"
-      />
+      {allScenes.map(function insertBoth({ name, subject }) {
+        return (
+          <Fragment key={name}>
+            <Illustration subject={subject} />
+            <Illustration status="error" subject={subject} />
+          </Fragment>
+        )
+      })}
     </>
   )
 }
@@ -199,7 +194,7 @@ function showRightToLeft() {
       <Illustration
         animated={false}
         entrance="none"
-        label={copy.boxName}
+        label={copy.scenes.box.title}
         subject="box"
       />
     </DirectionProvider>
@@ -207,7 +202,7 @@ function showRightToLeft() {
 }
 
 async function staysInItsFrame({ canvas }: PlayStep) {
-  const picture = canvas.getByRole('img', { name: copy.boxName })
+  const picture = canvas.getByRole('img', { name: copy.scenes.box.title })
   const frameLeft = picture.getBoundingClientRect().left
 
   for (const drawing of picture.querySelectorAll('svg')) {
@@ -224,13 +219,13 @@ function showPreview() {
 function showCardWithPicture({ onOpen }: StoryProps) {
   return (
     <Pressable onPress={onOpen}>
-      <Illustration label={copy.boxName} subject="box" />
+      <Illustration label={copy.scenes.box.title} subject="box" />
     </Pressable>
   )
 }
 
 export const TwoOnOnePage: Story = {
-  render: showTheSameTwice,
+  render: showEverySceneTwice,
   play: keepsPaintsApart,
 }
 
@@ -255,6 +250,11 @@ export const NoStopForReaderOrKeyboard: Story = {
 export const AllScenes: Story = {
   render: showPreview,
   play: namesEveryScene,
+}
+
+export const SearchInTheGallery: Story = {
+  render: showPreview,
+  play: findsASceneByItsMeaning,
 }
 
 export const OneColoredPart: Story = {
