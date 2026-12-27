@@ -20,6 +20,8 @@ import { useTimeScale } from './use-reduced-motion'
 export interface CallPerson {
   name: string
   photo?: string | undefined
+  // Your own picture in the circle instead of a photo, such as PersonDrawing.
+  portrait?: ReactNode
 }
 
 interface ShrinkingRoomProps {
@@ -155,11 +157,17 @@ export function SpeakingFace({ person, isCalling, level }: SpeakingFaceProps) {
         <Animated.View style={[looks.voiceRing, { transform: [{ scale }] }]} />
       )}
 
-      <View style={looks.face}>
-        <Avatar entrance="none" name={person.name} size="xl">
-          {person.photo != null && <AvatarImage src={person.photo} />}
-        </Avatar>
-      </View>
+      {person.portrait != null && (
+        <View style={looks.portrait}>{person.portrait}</View>
+      )}
+
+      {person.portrait == null && (
+        <View style={looks.face}>
+          <Avatar entrance="none" name={person.name} size="xl">
+            {person.photo != null && <AvatarImage src={person.photo} />}
+          </Avatar>
+        </View>
+      )}
     </View>
   )
 }
@@ -324,9 +332,15 @@ export function SmallCall({
 
   return (
     <View style={looks.smallVoice}>
-      <Avatar blinks={false} entrance="none" name={person.name} size="lg">
-        {person.photo != null && <AvatarImage src={person.photo} />}
-      </Avatar>
+      {person.portrait != null && (
+        <View style={looks.smallPortrait}>{person.portrait}</View>
+      )}
+
+      {person.portrait == null && (
+        <Avatar blinks={false} entrance="none" name={person.name} size="lg">
+          {person.photo != null && <AvatarImage src={person.photo} />}
+        </Avatar>
+      )}
       <View style={looks.smallWords}>
         <Text numberOfLines={1} style={looks.smallName}>
           {person.name}
@@ -370,6 +384,18 @@ function describeLooks(design: Design) {
       minHeight: FACE_SIDE + 40,
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    portrait: {
+      width: FACE_SIDE,
+      height: FACE_SIDE,
+      overflow: 'hidden',
+      borderRadius: FACE_SIDE / 2,
+    },
+    smallPortrait: {
+      width: pickAvatarSize('lg', design),
+      height: pickAvatarSize('lg', design),
+      overflow: 'hidden',
+      borderRadius: pickAvatarSize('lg', design) / 2,
     },
     face: {
       transform: [{ scale: FACE_SIDE / pickAvatarSize('xl', design) }],

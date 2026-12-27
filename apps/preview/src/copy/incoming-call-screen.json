@@ -36,7 +36,7 @@
     {
       "name": "person",
       "kind": "CallPerson",
-      "notes": "{ name, photo? }: who calls. Required."
+      "notes": "{ name, photo?, portrait? }: who calls. portrait is your own picture, such as PersonDrawing. Required."
     },
     {
       "name": "onAccept",

@@ -513,7 +513,7 @@ function ConversationBar({
   const isRightToLeft = useRightToLeft()
   const { name, photo } = person
   let { line, presence } = person
-  let drawing: AvatarDrawingFamily = 'characters'
+  let drawing: AvatarDrawingFamily = 'people'
   let backArrow: IconName = 'chevron-left'
 
   if (typingNames.length > 0) {

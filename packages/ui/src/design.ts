@@ -3,6 +3,7 @@ import { Platform } from 'react-native'
 import { pickBrandColors } from './brand-colors'
 import type { EntrancePreset } from './entrance'
 import type { NumberEffect } from './moving-number-piece'
+import type { PeopleLook } from './people-look'
 
 interface DesignColors {
   background: string
@@ -314,6 +315,8 @@ export type Design = DesignColors &
     // Null is the font of the phone.
     font: DesignFont | null
     motion: DesignMotion
+    // Null until the app chooses: people-default then says which look it is.
+    people: PeopleLook | null
   }
 
 export interface DesignChoices {
@@ -323,6 +326,8 @@ export interface DesignChoices {
   font?: DesignFont
   shadows?: Shadows
   motion?: Partial<DesignMotion>
+  // How people without a photo are drawn, such as softPeople from people-soft.
+  people?: PeopleLook
   light?: Partial<DesignColors>
   dark?: Partial<DesignColors>
 }
@@ -346,6 +351,7 @@ export function createDesign(choices: DesignChoices = {}): AppDesign {
     font = null,
     shadows = 'soft',
     motion = {},
+    people = null,
     light,
     dark,
   } = choices
@@ -356,6 +362,7 @@ export function createDesign(choices: DesignChoices = {}): AppDesign {
     ...pickShadows(shadows),
     ...fixedSizes,
     font,
+    people,
     motion: {
       entrance: motion.entrance ?? usualMotion.entrance,
       numbers: motion.numbers ?? usualMotion.numbers,

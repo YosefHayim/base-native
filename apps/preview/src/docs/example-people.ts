@@ -1,0 +1,222 @@
+import type { DrawnPerson } from 'touchmade/people-description'
+
+// The people on the website. Every look draws them from these words, so Noa is
+// Noa in all of them.
+export const noa: Partial<DrawnPerson> = {
+  skin: 'fair',
+  faceShape: 'oval',
+  eyeShape: 'open',
+  eyeColor: 'brown',
+  brows: 'soft',
+  nose: 'straight',
+  expression: 'smile',
+  hair: 'bun',
+  hairColor: 'darkBrown',
+  glasses: 'none',
+  clothes: 'apron',
+  clothesColor: 'slate',
+  background: 'stone',
+  hasEarrings: true,
+  hasFreckles: true,
+  hasMakeup: true,
+  lean: -2,
+}
+
+// The one who holds the phone.
+export const you: Partial<DrawnPerson> = {
+  skin: 'tan',
+  faceShape: 'square',
+  eyeShape: 'calm',
+  eyeColor: 'brown',
+  brows: 'full',
+  nose: 'long',
+  expression: 'smile',
+  hair: 'sweptBack',
+  hairColor: 'black',
+  facialHair: 'stubble',
+  glasses: 'none',
+  clothes: 'roundNeck',
+  clothesColor: 'ink',
+  background: 'mist',
+  lean: 2,
+}
+
+interface ExamplePerson {
+  name: string
+  person: Partial<DrawnPerson>
+}
+
+// What an app can choose, on people who chose it.
+export const chosenPeople: readonly ExamplePerson[] = [
+  {
+    name: 'Grace Kim',
+    person: {
+      skin: 'porcelain',
+      hair: 'bob',
+      hairColor: 'black',
+      eyeShape: 'almond',
+      nose: 'round',
+      expression: 'smile',
+      hasMakeup: true,
+      clothes: 'roundNeck',
+      clothesColor: 'ink',
+    },
+  },
+  {
+    name: 'Mateo Rossi',
+    person: {
+      skin: 'tan',
+      hair: 'shortCurls',
+      hairColor: 'darkBrown',
+      brows: 'full',
+      facialHair: 'short',
+      clothes: 'roundNeck',
+      clothesColor: 'linen',
+    },
+  },
+  {
+    name: 'Layla Qadir',
+    person: {
+      skin: 'brown',
+      faceShape: 'oval',
+      headCovering: 'headscarf',
+      headCoveringColor: 'moss',
+      expression: 'laugh',
+      hasMakeup: true,
+      clothesColor: 'ink',
+    },
+  },
+  {
+    name: 'Uri Shalev',
+    person: {
+      skin: 'fair',
+      faceShape: 'round',
+      hair: 'thinning',
+      hairColor: 'white',
+      facialHair: 'moustache',
+      glasses: 'round',
+      hasAgeLines: true,
+      clothes: 'collar',
+      clothesColor: 'slate',
+    },
+  },
+  {
+    name: 'Yael Shapiro',
+    person: {
+      skin: 'porcelain',
+      hair: 'waves',
+      hairColor: 'red',
+      eyeColor: 'green',
+      eyeShape: 'open',
+      hasFreckles: true,
+      hasMakeup: true,
+      expression: 'calm',
+      clothes: 'rollNeck',
+      clothesColor: 'linen',
+    },
+  },
+  {
+    name: 'Harpreet Sohal',
+    person: {
+      skin: 'tan',
+      headCovering: 'turban',
+      headCoveringColor: 'navy',
+      facialHair: 'long',
+      hairColor: 'black',
+      brows: 'full',
+      nose: 'long',
+      expression: 'smile',
+      clothes: 'collar',
+      clothesColor: 'slate',
+    },
+  },
+  {
+    name: 'Amara Mensah',
+    person: {
+      skin: 'ebony',
+      hair: 'afro',
+      hairColor: 'black',
+      nose: 'round',
+      glasses: 'round',
+      expression: 'laugh',
+      hasEarrings: true,
+      hasMakeup: true,
+      clothesColor: 'navy',
+    },
+  },
+  {
+    name: 'Yossi Cohen',
+    person: {
+      skin: 'honey',
+      faceShape: 'long',
+      hair: 'crop',
+      hairColor: 'darkBrown',
+      headCovering: 'kippah',
+      headCoveringColor: 'navy',
+      facialHair: 'stubble',
+      nose: 'long',
+      expression: 'smile',
+      clothes: 'collar',
+      clothesColor: 'linen',
+    },
+  },
+  {
+    name: 'Ingrid Berg',
+    person: {
+      skin: 'porcelain',
+      hair: 'bun',
+      hairColor: 'white',
+      eyeColor: 'blue',
+      eyeShape: 'calm',
+      glasses: 'round',
+      hasAgeLines: true,
+      hasEarrings: true,
+      expression: 'smile',
+      clothes: 'rollNeck',
+      clothesColor: 'ink',
+    },
+  },
+  {
+    name: 'Leo Novak',
+    person: {
+      skin: 'fair',
+      hair: 'crop',
+      hairColor: 'brown',
+      headCovering: 'cap',
+      headCoveringColor: 'clay',
+      facialHair: 'moustache',
+      brows: 'straight',
+      expression: 'calm',
+      clothes: 'roundNeck',
+      clothesColor: 'moss',
+    },
+  },
+  {
+    name: 'Zola Dube',
+    person: {
+      skin: 'deep',
+      hair: 'long',
+      hairColor: 'black',
+      eyeShape: 'almond',
+      nose: 'round',
+      hasMakeup: true,
+      expression: 'smile',
+      clothes: 'rollNeck',
+      clothesColor: 'wine',
+    },
+  },
+  {
+    name: 'Daniel Costa',
+    person: {
+      skin: 'brown',
+      faceShape: 'square',
+      hair: 'none',
+      hairColor: 'black',
+      brows: 'full',
+      glasses: 'square',
+      expression: 'calm',
+      clothes: 'rollNeck',
+      clothesColor: 'moss',
+    },
+  },
+]

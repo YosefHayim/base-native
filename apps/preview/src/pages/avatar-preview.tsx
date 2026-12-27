@@ -89,12 +89,8 @@ export function AvatarPreview() {
   return (
     <SampleBoard>
       <SampleGroup note={copy.drawingsNote} title={copy.drawingsTitle}>
-        <SampleCase
-          api={copy.charactersApi}
-          name={copy.showcaseCharacters}
-          span="half"
-        >
-          <FamilySample drawing="characters" />
+        <SampleCase api={copy.peopleApi} name={copy.showcaseFaces} span="half">
+          <FamilySample drawing="people" />
         </SampleCase>
 
         <SampleCase

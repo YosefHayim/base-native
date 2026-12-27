@@ -18,10 +18,14 @@ import { AvatarDrawing, type AvatarDrawingFamily } from './avatar-drawing'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { DrawnPerson } from './people-description'
+import type { PeopleLook } from './people-look'
 import { type Presence, PresenceMark, usePresenceWords } from './presence-mark'
 import { Text } from './text'
 
 export type { AvatarDrawingFamily } from './avatar-drawing'
+export type { DrawnPerson } from './people-description'
+export type { PeopleLook } from './people-look'
 export type { Presence } from './presence-mark'
 
 type AvatarSize = 'md' | 'sm' | 'lg' | 'xl'
@@ -29,6 +33,10 @@ type AvatarSize = 'md' | 'sm' | 'lg' | 'xl'
 interface AvatarProps {
   name?: string
   drawing?: AvatarDrawingFamily
+  // How they look, such as the hair they chose. A name only gives a neutral face.
+  person?: Partial<DrawnPerson>
+  // Another look for drawn people than createDesign({ people }).
+  people?: PeopleLook
   blinks?: boolean
   children?: ReactNode
   style?: StyleProp<ViewStyle>
@@ -134,7 +142,9 @@ function LabeledPicture({
 
 export function Avatar({
   name,
-  drawing = 'characters',
+  drawing = 'people',
+  person,
+  people,
   blinks = true,
   children,
   style,
@@ -179,7 +189,10 @@ export function Avatar({
               <AvatarDrawing
                 blinks={blinks && isLargeEnoughToBlink}
                 family={drawing}
+                people={people}
+                person={person}
                 personName={name}
+                size={pickAvatarSize(size, design)}
               />
             </View>
           )}
@@ -357,8 +370,10 @@ function describeLooks(design: Design) {
       width: extraLargeAvatarPixels,
       height: extraLargeAvatarPixels,
     },
+    // Ends under the middle of the ring, so no color shows outside it.
     drawing: {
-      ...StyleSheet.absoluteFill,
+      position: 'absolute',
+      inset: design.switchInset / 2,
       overflow: 'hidden',
       borderRadius: avatarRadius,
     },

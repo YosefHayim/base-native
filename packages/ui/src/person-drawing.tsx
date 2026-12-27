@@ -1,0 +1,103 @@
+import type { ReactNode } from 'react'
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+
+import { useDesign } from './design-provider'
+import { defaultPeople } from './people-default'
+import type { DrawnPerson } from './people-description'
+import { describePerson } from './people-from-name'
+import type { CallFrame, PeopleLook } from './people-look'
+
+export type { DrawnPerson } from './people-description'
+export { describePerson } from './people-from-name'
+export type { PeopleLook } from './people-look'
+
+interface PersonDrawingProps {
+  name: string
+  // What you know about them. The rest comes from the name.
+  person?: Partial<DrawnPerson> | undefined
+  // How wide it is on the screen, in points. It decides how much is drawn.
+  size: number
+  blinks?: boolean
+  // Another look than the rest of the app.
+  people?: PeopleLook | undefined
+  style?: StyleProp<ViewStyle>
+}
+
+const LARGEST_SMALL_AVATAR = 28
+const LARGEST_AVATAR = 120
+
+// A person without a photo. It fills the room it gets and is only decoration:
+// whoever shows it says the name.
+export function PersonDrawing({
+  name,
+  person,
+  size,
+  blinks = false,
+  people,
+  style,
+}: PersonDrawingProps) {
+  const look = usePeopleLook(people)
+  const described = describePerson(name, person)
+  let Drawing = look.Portrait
+
+  if (size <= LARGEST_AVATAR) {
+    Drawing = look.Avatar
+  }
+
+  if (size <= LARGEST_SMALL_AVATAR) {
+    Drawing = look.SmallAvatar
+  }
+
+  return (
+    <View aria-hidden pointerEvents="none" style={[looks.whole, style]}>
+      <Drawing blinks={blinks} person={described} />
+    </View>
+  )
+}
+
+interface PersonOnCallProps {
+  name: string
+  person?: Partial<DrawnPerson> | undefined
+  talking?: boolean
+  // A tile is the small picture of yourself.
+  frame?: CallFrame
+  // The room behind them.
+  room?: ReactNode
+  people?: PeopleLook | undefined
+  style?: StyleProp<ViewStyle>
+}
+
+// Stands in for a camera picture, such as in CallScreen.
+export function PersonOnCall({
+  name,
+  person,
+  talking = false,
+  frame = 'screen',
+  room,
+  people,
+  style,
+}: PersonOnCallProps) {
+  const look = usePeopleLook(people)
+  const described = describePerson(name, person)
+
+  return (
+    <View aria-hidden pointerEvents="none" style={[looks.whole, style]}>
+      {room}
+      <look.OnCall frame={frame} isTalking={talking} person={described} />
+    </View>
+  )
+}
+
+function usePeopleLook(ownLook: PeopleLook | undefined): PeopleLook {
+  const design = useDesign()
+
+  return ownLook ?? design.people ?? defaultPeople
+}
+
+const looks = StyleSheet.create({
+  whole: {
+    width: '100%',
+    height: '100%',
+    overflow: 'hidden',
+  },
+})

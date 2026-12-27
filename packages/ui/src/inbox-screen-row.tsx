@@ -60,7 +60,7 @@ export const InboxRow = memo(function InboxRow({
     muted: isMuted,
   } = conversation
   const unread = isUnread(conversation)
-  let drawing: AvatarDrawingFamily = 'characters'
+  let drawing: AvatarDrawingFamily = 'people'
 
   // A group is not one face.
   if (conversation.group) {

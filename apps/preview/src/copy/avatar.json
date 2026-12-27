@@ -1,6 +1,6 @@
 {
   "title": "Avatar",
-  "showcaseCharacters": "Characters",
+  "showcaseFaces": "People",
   "showcaseAnimals": "Animals",
   "showcaseForms": "Forms",
   "showcaseWorlds": "Worlds",
@@ -38,7 +38,7 @@
   ],
   "drawingsTitle": "Drawings",
   "drawingsNote": "name is all it needs. drawing picks the family.",
-  "charactersApi": "name=\"Inês Costa\"",
+  "peopleApi": "name=\"Inês Costa\"",
   "animalsApi": "drawing=\"animals\"",
   "formsApi": "drawing=\"forms\"",
   "worldsApi": "drawing=\"worlds\"",
@@ -75,13 +75,23 @@
     },
     {
       "name": "Avatar drawing",
-      "kind": "characters | animals | forms | worlds | signals",
-      "notes": "Default characters. Which family to draw when there is a name."
+      "kind": "people | animals | forms | worlds | signals",
+      "notes": "Default people. Which family to draw when there is a name."
+    },
+    {
+      "name": "Avatar person",
+      "kind": "Partial<DrawnPerson>",
+      "notes": "How they look, such as skin, hair, glasses or a head covering. The rest comes from the name, which never guesses a beard, a head covering or an age."
+    },
+    {
+      "name": "Avatar people",
+      "kind": "PeopleLook",
+      "notes": "Default: the design, or else softPeople. How this one person is drawn."
     },
     {
       "name": "Avatar blinks",
       "kind": "boolean",
-      "notes": "Default true. Characters and animals blink now and then. They stay still at sm, and when the phone asks for less motion."
+      "notes": "Default true. People and animals blink now and then. They stay still at sm, and when the phone asks for less motion."
     },
     {
       "name": "Avatar children",
