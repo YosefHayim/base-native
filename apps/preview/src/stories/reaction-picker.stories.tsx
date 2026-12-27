@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { ReactionPicker } from 'base-native/reaction-picker'
-import { Platform, StatusBar, Text } from 'react-native'
-import { expect, fireEvent, screen, waitFor } from 'storybook/test'
+import { Dimensions, Platform, StatusBar, Text } from 'react-native'
+import { expect, fireEvent, screen, spyOn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/reaction-picker.json'
 import { ReactionPickerShowcase } from '@/pages/reaction-picker-showcase'
@@ -113,9 +113,21 @@ export const LiftedInPlaceOnAndroid: Story = {
   play: liftsTheMessageInPlace,
   beforeEach() {
     const browser = Platform.OS
+    const windowSize = Dimensions.get('window')
+    const screenSize = {
+      ...windowSize,
+      height: windowSize.height + STATUS_BAR,
+    }
 
     Platform.OS = 'android'
     StatusBar.currentHeight = STATUS_BAR
+    spyOn(Dimensions, 'get').mockImplementation(function readSize(place) {
+      if (place == 'screen') {
+        return screenSize
+      }
+
+      return windowSize
+    })
 
     return function putBrowserBack() {
       Platform.OS = browser

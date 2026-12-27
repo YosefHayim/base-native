@@ -9,7 +9,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  useWindowDimensions,
   View,
   type ViewInstance,
   type ViewProps,
@@ -37,7 +36,7 @@ import {
   SCREEN_MARGIN,
   SLOT_SIZE,
 } from './reaction-picker-rules'
-import { readStatusBarHeight } from './status-bar-height'
+import { readStatusBarHeight, useModalSize } from './status-bar-height'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
@@ -106,7 +105,7 @@ export function ReactionPicker({
 }: ReactionPickerProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const screen = useWindowDimensions()
+  const screen = useModalSize()
   const direction = useDirection()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
