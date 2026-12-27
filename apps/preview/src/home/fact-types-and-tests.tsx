@@ -51,8 +51,8 @@ const PROBLEM = {
 
 const testsPassAt = [5.5, 5.95, 6.4]
 
-// A word that the type doesn't know is refused at once. With the right one the
-// kit's own tests for this control pass.
+// A word that the type doesn't know is refused at once, in TypeScript's own
+// words. Below are three behaviors that the control's stories test.
 function TypesAndTestsPicture({ story }: FactSceneProps) {
   const looks = useLooks(describeLooks)
   const word = useBeat(story, readWord)
@@ -233,9 +233,9 @@ function describeLooks(theme: Theme) {
     problem: {
       position: 'absolute',
       top: 82,
-      left: 26,
-      width: 270,
-      paddingHorizontal: 14,
+      left: 20,
+      width: 296,
+      paddingHorizontal: 12,
       paddingVertical: 11,
       borderWidth: 1,
       borderColor: docsColors.hairline,
@@ -247,7 +247,7 @@ function describeLooks(theme: Theme) {
     problemWords: {
       color: theme.foreground,
       fontFamily: pickCodeFont(),
-      fontSize: 11.5,
+      fontSize: 11,
       lineHeight: 18,
     },
   })

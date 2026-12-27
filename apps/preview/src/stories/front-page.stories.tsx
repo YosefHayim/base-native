@@ -129,14 +129,16 @@ async function keepsScenesFromScreenReaders({ canvas, userEvent }: PlayStep) {
   await expect(facts.contains(document.activeElement)).toBe(false)
 
   await expect(within(facts).getAllByRole('listitem')).toHaveLength(6)
-  await expect(within(facts).queryAllByRole('button')).toHaveLength(0)
-  await expect(within(facts).queryAllByRole('switch')).toHaveLength(0)
 
-  for (const sceneButton of within(facts).getAllByRole('button', {
-    hidden: true,
-  })) {
-    sceneButton.focus()
-    await expect(sceneButton).not.toHaveFocus()
+  for (const role of ['slider', 'switch', 'button']) {
+    await expect(within(facts).queryAllByRole(role)).toHaveLength(0)
+
+    const sceneControls = within(facts).getAllByRole(role, { hidden: true })
+
+    for (const sceneControl of sceneControls) {
+      sceneControl.focus()
+      await expect(sceneControl).not.toHaveFocus()
+    }
   }
 }
 

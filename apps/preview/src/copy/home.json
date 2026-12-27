@@ -100,7 +100,7 @@
   "motionTable": "Table for two",
   "motionTime": "Friday, 19:30",
   "motionConfirm": "Confirm",
-  "typeProblem": "Type '\"press\"' is not assignable\nto type 'ConfirmSliderGesture'",
+  "typeProblem": "Type '\"press\"' is not assignable to\ntype 'ConfirmSliderGesture | undefined'.",
   "testNames": [
     "A short press does nothing",
     "Holding it confirms",
