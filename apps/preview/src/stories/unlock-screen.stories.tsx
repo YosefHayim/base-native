@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react-native'
+import type { Decorator, Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
 import { UnlockScreen } from 'touchmade/unlock-screen'
 
@@ -118,12 +119,29 @@ async function keepTheNameInItsPlace(step: PlayStep) {
 const LONG_WARNING =
   'That isn’t right. After two more tries this app stays locked for one hour, and only your password opens it.'
 
+const onAPhone: Decorator = function showOnAPhone(ShowStory) {
+  return (
+    <View style={looks.phone}>
+      <ShowStory />
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  phone: {
+    width: 390,
+    height: 844,
+  },
+})
+
 export const LongWarning: Story = {
+  decorators: [onAPhone],
   args: { onUnlock: fn(lockSoon) },
   play: keepTheNameInItsPlace,
 }
 
 export const LongWarningForAFace: Story = {
+  decorators: [onAPhone],
   args: { kind: 'face', asksAtOnce: false, onUnlock: fn(lockSoon) },
   play: keepTheNameInItsPlace,
 }

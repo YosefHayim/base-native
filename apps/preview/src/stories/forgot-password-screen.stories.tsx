@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
 import { ForgotPasswordScreen } from 'touchmade/forgot-password-screen'
 
@@ -151,6 +152,15 @@ const NO_CONNECTION_WORDS =
 export const AskForLink: Story = { play: askForLink }
 
 export const SendAgainTwice: Story = {
+  decorators: [
+    function onAPhone(ShowStory) {
+      return (
+        <View style={looks.phone}>
+          <ShowStory />
+        </View>
+      )
+    },
+  ],
   args: {
     defaultEmail: copy.email,
     onSend: fn(sendTwoLinks),
@@ -171,3 +181,10 @@ export const NoConnection: Story = {
   args: { defaultEmail: copy.email, onSend: fn(loseConnection) },
   play: showLostConnection,
 }
+
+const looks = StyleSheet.create({
+  phone: {
+    width: 390,
+    height: 844,
+  },
+})
