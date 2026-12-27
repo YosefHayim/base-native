@@ -15,14 +15,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { keepBetween } from './voice-note-rules'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { scrollsUpAndDown } from './web-touches'
 
 interface VoiceNoteWaveProps {
   bars: number[]
@@ -442,7 +435,7 @@ function describeLooks(design: Design) {
       minHeight: 44,
       flex: 1,
       justifyContent: 'center',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     playhead: {

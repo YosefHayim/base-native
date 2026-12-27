@@ -26,6 +26,7 @@ import {
 import { describeSpokenPlace, READING_ACTIONS } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, glideEase } from './use-glide'
 import { useTimeScale } from './use-reduced-motion'
+import { scrollsUpAndDown } from './web-touches'
 
 export interface StripWords {
   span: string
@@ -367,7 +368,7 @@ function describeLooks(design: Design) {
       height: STRIP_HEIGHT,
       justifyContent: 'center',
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     bars: {

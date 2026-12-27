@@ -27,6 +27,7 @@ import {
 import { Text } from './text'
 import { useWeekStart } from './use-week-start'
 import { useWords } from './use-words'
+import { scrollsUpAndDown } from './web-touches'
 import { addDays, DAYS_IN_WEEK, readDayKey } from './week-strip-days'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -512,7 +513,7 @@ function Square({ side, amount, levels, isChosen = false }: SquareProps) {
 
 // The page may scroll up and down, sideways the finger reads the days.
 const webTouches: ViewStyle = Platform.select({
-  web: { touchAction: 'pan-y', userSelect: 'none' },
+  web: { ...scrollsUpAndDown, userSelect: 'none' },
   default: {},
 })
 

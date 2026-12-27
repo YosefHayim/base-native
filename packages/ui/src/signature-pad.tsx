@@ -15,14 +15,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
 import { Text } from './text'
 import { useWords } from './use-words'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, where it stops the page from scrolling under the finger.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { neverScrolls } from './web-touches'
 
 export interface SignaturePoint {
   x: number
@@ -311,7 +304,7 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
       backgroundColor: design.background,
-      touchAction: 'none',
+      ...neverScrolls,
       userSelect: 'none',
     },
     padInvalid: {

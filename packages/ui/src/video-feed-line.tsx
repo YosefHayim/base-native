@@ -14,6 +14,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 import { keepShare, readScrubShare, writeClock } from './video-feed-rules'
+import { neverScrolls } from './web-touches'
 
 interface FilmLineProps {
   // From 0 to 1.
@@ -270,7 +271,7 @@ function describeLooks(design: Design) {
       height: 28,
       justifyContent: 'flex-end',
       cursor: 'pointer',
-      touchAction: 'none',
+      ...neverScrolls,
       userSelect: 'none',
     },
     quiet: {

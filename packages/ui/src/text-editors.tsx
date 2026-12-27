@@ -2,7 +2,6 @@ import { type ReactNode, useState } from 'react'
 import {
   Platform,
   Pressable,
-  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
   type TextStyle,
@@ -360,8 +359,9 @@ function EditorButton({ name }: EditorButtonProps) {
   )
 }
 
-interface ButtonState extends PressableStateCallbackType {
-  hovered?: boolean
+interface ButtonState {
+  pressed: boolean
+  hovered?: boolean | undefined
 }
 
 type ButtonShare = Pick<

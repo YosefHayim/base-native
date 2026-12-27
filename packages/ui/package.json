@@ -381,7 +381,7 @@
   "files": [
     "src",
     "!src/**/*.test.*",
-    "LICENSE-libphonenumber.txt"
+    "licenses"
   ],
   "scripts": {
     "test": "vitest run",

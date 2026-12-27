@@ -15,7 +15,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  View,
+  type View,
   type ViewStyle,
 } from 'react-native'
 import { readButtonTouch } from './button-touch'
@@ -124,6 +124,13 @@ export function Toggle({
       const fillTarget = readPressedFill(shownPressed)
       const isWeb = Platform.OS == 'web'
 
+      // A fade stops when its plate leaves the screen. Nobody sees the plate
+      // while the shared fill travels, so it is ready for when it comes back.
+      if (isFillShown == false) {
+        fill.setValue(fillTarget)
+        return
+      }
+
       const fade = Animated.timing(fill, {
         toValue: fillTarget,
         duration: fadeMilliseconds,
@@ -132,7 +139,7 @@ export function Toggle({
 
       fade.start()
     },
-    [fadeScale, fill, shownPressed],
+    [fadeScale, fill, isFillShown, shownPressed],
   )
 
   function handlePressIn(event: GestureResponderEvent) {
@@ -219,15 +226,11 @@ export function Toggle({
           />
         )}
 
-        {/* Hidden and not taken away while the shared fill travels, or its fade
-        would stop halfway and leave the color on the old choice. */}
-        {isLiquid == false && (
+        {isLiquid == false && isFillShown && (
           <Animated.View
             pointerEvents="none"
-            style={[looks.fillRoom, { opacity: fill }]}
-          >
-            <View style={[looks.fill, isFillShown == false && looks.unseen]} />
-          </Animated.View>
+            style={[looks.fill, { opacity: fill }]}
+          />
         )}
         <ToggleLabel>{children}</ToggleLabel>
       </Pressable>
@@ -283,19 +286,13 @@ function describeLooks(design: Design) {
       borderWidth: OUTLINE_BORDER_WIDTH,
       borderColor: design.border,
     },
-    fillRoom: {
+    fill: {
       position: 'absolute',
       top: 0,
       right: 0,
       bottom: 0,
       left: 0,
-    },
-    fill: {
-      flex: 1,
       backgroundColor: design.secondary,
-    },
-    unseen: {
-      opacity: 0,
     },
     label: {
       color: design.foreground,
