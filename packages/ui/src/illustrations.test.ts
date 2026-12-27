@@ -1,5 +1,7 @@
+import { createElement, isValidElement, type ReactNode } from 'react'
 import { expect, test } from 'vitest'
 
+import packageDetails from '../package.json'
 import { illustrationScenes } from './illustration'
 import { ANSWER_SECONDS } from './illustration-clock'
 import {
@@ -12,9 +14,114 @@ import {
   readVisit,
   sampleMotion,
 } from './illustration-motion'
+import { Drawing, type IllustrationScene, Moving } from './illustration-stage'
 import { type IllustrationSize, readIllustrationDesign } from './illustrations'
 
-const scenes = Object.values(illustrationScenes)
+const everyScene = await loadEveryScene()
+const scenes = Object.values(everyScene)
+
+// The twelve that Illustration knows by name, and every scene that is
+// published as a file of its own.
+async function loadEveryScene() {
+  const loadedScenes: Record<string, IllustrationScene> = {
+    ...illustrationScenes,
+  }
+
+  for (const publishedPath of Object.keys(packageDetails.exports)) {
+    if (publishedPath.startsWith('./illustration-')) {
+      const [, name = ''] = publishedPath.split('./illustration-')
+      const sceneFile = await import(`./illustration-${name}.tsx`)
+
+      loadedScenes[name] = sceneFile[nameSceneExport(name)]
+    }
+  }
+
+  return loadedScenes
+}
+
+// phone-update is exported as phoneUpdateScene.
+function nameSceneExport(name: string) {
+  const [firstWord = '', ...otherWords] = name.split('-')
+
+  const capitalWords = otherWords.map(function startWithCapital(word) {
+    return `${word.charAt(0).toUpperCase()}${word.slice(1)}`
+  })
+
+  return `${firstWord}${capitalWords.join('')}Scene`
+}
+
+interface DrawnProps {
+  children?: ReactNode
+  story?: Moves
+  answer?: Moves
+}
+
+// Every movement in the picture itself, found by drawing it piece by piece.
+function listDrawnMoves(drawing: ReactNode): Moves[] {
+  if (Array.isArray(drawing)) {
+    return drawing.flatMap(listDrawnMoves)
+  }
+
+  if (isValidElement<DrawnProps>(drawing) == false) {
+    return []
+  }
+
+  const { type, props } = drawing
+  const { children, story = {}, answer = {} } = props
+
+  if (type == Moving) {
+    const ownMoves = [story, answer].filter(function movesAtAll(moves) {
+      return Object.keys(moves).length > 0
+    })
+
+    return [...ownMoves, ...listDrawnMoves(children)]
+  }
+
+  // What is drawn on one sheet moves only with the whole sheet.
+  if (type == Drawing) {
+    return []
+  }
+
+  if (typeof type == 'function') {
+    const drawPiece = type as (props: DrawnProps) => ReactNode
+
+    return listDrawnMoves(drawPiece(props))
+  }
+
+  return listDrawnMoves(children)
+}
+
+test('there are 40 scenes, each with its own drawing', function countsScenes() {
+  const pictures = scenes.map(function readPicture(scene) {
+    return scene.Picture
+  })
+
+  expect(new Set(pictures).size).toBe(40)
+})
+
+// A movement that is missing from the lists would slip past all rules below.
+test('every movement in a picture is in its lists', function listsEveryMove() {
+  for (const [name, scene] of Object.entries(everyScene)) {
+    const { Picture, storyMoves, answerMoves } = scene
+
+    for (const isRefused of [false, true]) {
+      const drawnMoves = listDrawnMoves(
+        createElement(Picture, {
+          accent: '#000000',
+          accentInk: '#ffffff',
+          isRefused,
+          isDetailed: true,
+        }),
+      )
+
+      expect(drawnMoves.length).toBeGreaterThan(0)
+
+      for (const moves of drawnMoves) {
+        expect([...storyMoves, ...answerMoves], name).toContain(moves)
+      }
+    }
+  }
+})
 
 // The furthest a part may be from its start when it starts again. Nobody sees
 // less than this.
@@ -67,13 +174,23 @@ test('a part that starts over elsewhere does it unseen', function hidesTheJump()
 })
 
 test('a scene that stands still has every part in its place', function restsWell() {
-  for (const { storyMoves, answerMoves } of scenes) {
-    for (const moves of [...storyMoves, ...answerMoves]) {
+  for (const [name, { storyMoves, answerMoves }] of Object.entries(
+    everyScene,
+  )) {
+    // A part that nobody sees yet, such as a ball that is still to be thrown,
+    // may wait anywhere.
+    const seenMoves = [...storyMoves, ...answerMoves].filter(
+      function isSeenAtRest({ fade = rest }) {
+        return fade(0) >= UNSEEN
+      },
+    )
+
+    for (const moves of seenMoves) {
       const { moveX = stayHome, moveY = stayHome, turn = stayHome } = moves
 
-      expect(Math.abs(moveX(0))).toBeLessThan(UNSEEN)
-      expect(Math.abs(moveY(0))).toBeLessThan(UNSEEN)
-      expect(Math.abs(turn(0))).toBeLessThan(UNSEEN)
+      expect(Math.abs(moveX(0)), name).toBeLessThan(UNSEEN)
+      expect(Math.abs(moveY(0)), name).toBeLessThan(UNSEEN)
+      expect(Math.abs(turn(0)), name).toBeLessThan(UNSEEN)
     }
   }
 })

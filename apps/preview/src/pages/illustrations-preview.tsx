@@ -1,32 +1,16 @@
 import { Icon } from 'base-native/icon'
-import {
-  Illustration,
-  type IllustrationSubject,
-} from 'base-native/illustration'
+import { Illustration } from 'base-native/illustration'
 import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/illustrations.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
-
-interface SceneExample {
-  subject: IllustrationSubject
-  name: string
-  api: string
-}
+import { IllustrationsGallery } from '@/pages/illustrations-gallery'
 
 export function IllustrationsPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.scenesNote} title={copy.scenesTitle}>
-        {SCENES.map(function insertScene({ subject, name, api }) {
-          return (
-            <SampleCase key={subject} api={api} name={name} span="gallery">
-              <Illustration entrance="none" label={name} subject={subject} />
-            </SampleCase>
-          )
-        })}
-      </SampleGroup>
+      <IllustrationsGallery />
 
       <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
         <SampleCase api={copy.sizesApi} name={copy.sizesName} span="full">
@@ -92,25 +76,6 @@ export function IllustrationsPreview() {
     </SampleBoard>
   )
 }
-
-const SCENES: readonly SceneExample[] = [
-  {
-    subject: 'documents',
-    name: copy.documentsName,
-    api: copy.documentsApi,
-  },
-  { subject: 'box', name: copy.boxName, api: copy.boxApi },
-  { subject: 'cloud', name: copy.cloudName, api: copy.cloudApi },
-  { subject: 'credit-card', name: copy.cardName, api: copy.cardApi },
-  { subject: 'search', name: copy.searchName, api: copy.searchApi },
-  { subject: 'inbox', name: copy.inboxName, api: copy.inboxApi },
-  { subject: 'bell', name: copy.bellName, api: copy.bellApi },
-  { subject: 'calendar', name: copy.calendarName, api: copy.calendarApi },
-  { subject: 'chat', name: copy.chatName, api: copy.chatApi },
-  { subject: 'map', name: copy.mapName, api: copy.mapApi },
-  { subject: 'lock', name: copy.lockName, api: copy.lockApi },
-  { subject: 'done', name: copy.doneName, api: copy.doneApi },
-]
 
 const looks = StyleSheet.create({
   sizes: {
