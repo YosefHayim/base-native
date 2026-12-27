@@ -7,14 +7,13 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

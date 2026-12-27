@@ -15,12 +15,10 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-
 import { isScreenReaderClick } from './confirm-slider'
 import { Entrance, type EntrancePreset } from './entrance'
 import {
@@ -52,6 +50,7 @@ import {
   type ReorderMove,
   readDefaultHint,
 } from './reorder-list-words'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

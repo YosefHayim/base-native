@@ -8,13 +8,11 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { type Direction, useDirection } from './direction'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import {
@@ -32,6 +30,7 @@ import {
 } from './sun-path-day'
 import { pickSkyLight } from './sun-path-light'
 import { SunPathSky } from './sun-path-sky'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

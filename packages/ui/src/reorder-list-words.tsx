@@ -1,6 +1,6 @@
-import { Platform, StyleSheet, Text, View } from 'react-native'
-
+import { Platform, StyleSheet, View } from 'react-native'
 import type { ReorderListItem } from './reorder-list-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

@@ -3,13 +3,12 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type ViewStyle,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

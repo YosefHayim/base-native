@@ -1,5 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import { Button } from './button'
 import { DataTableSlot } from './data-table-scroller'
 import {
@@ -10,6 +9,7 @@ import {
 import type { DataTableLabels } from './data-table-words'
 import { Icon, type IconName } from './icon'
 import { Skeleton } from './skeleton'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

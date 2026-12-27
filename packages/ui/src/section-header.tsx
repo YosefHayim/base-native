@@ -1,15 +1,9 @@
 import { type ReactNode, useState } from 'react'
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
-
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Button, type ButtonVariant } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
+import { Text } from './text'
 import { TextField } from './text-field'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'

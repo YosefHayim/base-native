@@ -6,16 +6,15 @@ import {
   ScrollView,
   type ScrollViewInstance,
   StyleSheet,
-  Text,
   type TextInputInstance,
   View,
   type ViewInstance,
 } from 'react-native'
-
 import { Avatar, AvatarImage } from './avatar'
 import { FloatingPanel } from './floating-panel'
 import type { MentionPerson } from './mention-input-rules'
 import { describePanelLooks } from './panel-looks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

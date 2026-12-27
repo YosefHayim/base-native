@@ -10,11 +10,9 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import {
@@ -26,6 +24,7 @@ import {
   type TapeMeasureLayout,
 } from './tape-measure-drawing'
 import { readKeyTarget, resistAtEnds, settleOnStep } from './tape-measure-scale'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

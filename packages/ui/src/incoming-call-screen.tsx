@@ -7,11 +7,9 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Avatar, AvatarImage, pickAvatarSize } from './avatar'
 import { CallButton } from './call-button'
@@ -22,6 +20,7 @@ import { Entrance } from './entrance'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'

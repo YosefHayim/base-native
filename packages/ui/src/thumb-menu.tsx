@@ -7,14 +7,13 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-
 import { readStatusBarHeight, useModalSize } from './status-bar-height'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {

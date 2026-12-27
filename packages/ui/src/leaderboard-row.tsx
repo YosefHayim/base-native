@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native'
+import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Avatar } from './avatar'
 import { type RankedPlayer, ROW_HEIGHT } from './leaderboard-rules'
 import { MovingNumber } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

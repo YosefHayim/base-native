@@ -8,7 +8,6 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { SETTLE_MILLISECONDS, useBreath } from './breath-pacer-clock'
 import { BreathFlower, BreathRing } from './breath-pacer-flower'
@@ -22,6 +21,7 @@ import {
   listBreathParts,
 } from './breath-pacer-rhythm'
 import { canUseNativeDriver } from './native-driver'
+import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
@@ -167,7 +167,7 @@ export function BreathPacer({
         <View
           style={[looks.pearl, PEARLS[size], isPressed && looks.pressedPearl]}
         >
-          <Animated.Text
+          <AnimatedText
             adjustsFontSizeToFit
             numberOfLines={2}
             style={[
@@ -178,7 +178,7 @@ export function BreathPacer({
             ]}
           >
             {pickWord()}
-          </Animated.Text>
+          </AnimatedText>
         </View>
       </View>
 

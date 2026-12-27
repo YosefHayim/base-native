@@ -7,14 +7,13 @@ import {
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

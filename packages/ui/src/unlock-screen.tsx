@@ -3,18 +3,17 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import { Avatar } from './avatar'
 import { Icon } from './icon'
 import { NumberKeypad } from './number-keypad'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type UnlockMoment, UnlockRing } from './unlock-screen-ring'

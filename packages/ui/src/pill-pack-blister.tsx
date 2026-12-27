@@ -6,10 +6,8 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { isScreenReaderClick } from './confirm-slider'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -22,6 +20,7 @@ import {
   TornFoil,
 } from './pill-pack-drawing'
 import type { DoseLook, PillDose } from './pill-pack-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

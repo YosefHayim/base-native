@@ -7,12 +7,10 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-
 import { type Direction, useDirection } from './direction'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { RopeDrawing } from './price-tug-drawing'
@@ -31,6 +29,7 @@ import {
   shapeRope,
   useRopePose,
 } from './price-tug-rope'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

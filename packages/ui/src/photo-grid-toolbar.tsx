@@ -2,13 +2,12 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { Button } from './button'
 import { Icon, type IconName } from './icon'
 import type { ZoomStep } from './photo-grid-zoom'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

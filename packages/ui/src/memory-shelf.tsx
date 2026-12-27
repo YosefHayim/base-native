@@ -3,11 +3,9 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { MemoryEditor, ShelfButton } from './memory-shelf-editor'
 import {
   countNotesPerShelf,
@@ -21,6 +19,7 @@ import {
   toggleMemoryPause,
 } from './memory-shelf-list'
 import { MemoryNote } from './memory-shelf-note'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

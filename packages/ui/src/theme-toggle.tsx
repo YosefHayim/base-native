@@ -6,12 +6,11 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { drawSunAndMoon } from './sun-and-moon'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import type { ThemeSpread } from './theme-spreads'

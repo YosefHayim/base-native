@@ -4,17 +4,16 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { CloseMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

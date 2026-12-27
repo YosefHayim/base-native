@@ -4,16 +4,15 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-
 import { usePlayingPosition } from './audio-player-clock'
 import { PlayingDirection } from './audio-player-wave'
 import { Icon, type IconName } from './icon'
 import { PANEL_BUTTON_HEIGHT } from './mini-player-shape'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

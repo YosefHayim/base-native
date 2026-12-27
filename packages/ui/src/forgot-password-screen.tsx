@@ -3,18 +3,17 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextInputInstance,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { suggestEmail } from './email-typo'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenSendAgain, type ScreenSendAgainWords } from './screen-send-again'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useResendWait } from './use-resend-wait'

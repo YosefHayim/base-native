@@ -4,11 +4,9 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   describeDelay,
   formatClockTime,
@@ -19,6 +17,7 @@ import {
   readDelay,
   readRoute,
 } from './journey-line-route'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

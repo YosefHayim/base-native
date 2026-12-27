@@ -2,13 +2,12 @@ import { useRef, useState } from 'react'
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { TimeField } from './time-picker-field'

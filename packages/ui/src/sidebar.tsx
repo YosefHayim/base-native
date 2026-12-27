@@ -11,17 +11,15 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextStyle,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { MenuMark } from './marks'
 import { pickBarsLook, useModalRoom } from './modal-room'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'

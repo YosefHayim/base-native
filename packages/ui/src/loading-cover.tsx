@@ -10,16 +10,15 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { rememberFocus } from './loading-cover-focus'
 import { planCoverStep } from './loading-cover-time'
 import { canUseNativeDriver } from './native-driver'
 import { Spinner } from './spinner'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

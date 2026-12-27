@@ -14,15 +14,14 @@ import {
   type PanResponderGestureState,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark, ChevronUpMark } from './marks'
 import { Spinner } from './spinner'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

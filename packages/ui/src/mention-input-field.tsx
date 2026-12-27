@@ -3,8 +3,6 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   type TextInputKeyPressEvent,
   type TextInputProps,
@@ -12,8 +10,8 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
-
 import { listPieces, type MentionMessage } from './mention-input-rules'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

@@ -6,15 +6,14 @@ import {
   type LayoutChangeEvent,
   Platform,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import type { SocialButtonStatus } from './social-button'
 import { useFade } from './social-button-status'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

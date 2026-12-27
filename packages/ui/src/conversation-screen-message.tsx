@@ -1,6 +1,5 @@
 import { memo } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
-
+import { Pressable, StyleSheet, View } from 'react-native'
 import { Avatar, AvatarImage } from './avatar'
 import { Bubble, BubbleContent } from './bubble'
 import type { ConversationMessage, MessageLine } from './conversation-lines'
@@ -8,6 +7,7 @@ import type { ConversationWords } from './conversation-screen-words'
 import type { EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { MessageStatus } from './message'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

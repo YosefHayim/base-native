@@ -1,9 +1,9 @@
 import { useContext } from 'react'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
-
+import { ScrollView, StyleSheet, View } from 'react-native'
 import { CopyButton } from './copy-button'
 import { type CodeTone, readCodePieces } from './markdown-code'
 import { CODE_FONT, sharedReading } from './markdown-reading'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

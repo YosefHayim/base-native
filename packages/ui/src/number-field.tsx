@@ -4,13 +4,10 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputChangeEvent,
   type TextInputKeyPressEvent,
   View,
 } from 'react-native'
-
 import { Icon } from './icon'
 import {
   describeField,
@@ -29,6 +26,7 @@ import {
   stepNumber,
   typeNumber,
 } from './number-field-rules'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

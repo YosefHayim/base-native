@@ -15,12 +15,10 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Button } from './button'
 import { useDirection } from './direction'
 import {
@@ -30,6 +28,7 @@ import {
   moveReaderToCard,
 } from './feature-tour-page'
 import { readStatusBarHeight } from './status-bar-height'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'

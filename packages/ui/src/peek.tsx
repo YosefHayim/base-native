@@ -18,7 +18,6 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import { canUseNativeDriver } from './native-driver'
 import { PeekLens, pickLensDiameter, usePeekLens } from './peek-lens'
@@ -31,6 +30,7 @@ import {
   splitIntoLines,
   writeWordWithSpace,
 } from './peek-words'
+import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -435,9 +435,9 @@ function SecretWord({
 
   return (
     <View>
-      <Animated.Text style={[textLook, { opacity: wordSharpness }]}>
+      <AnimatedText style={[textLook, { opacity: wordSharpness }]}>
         {writeWordWithSpace(word)}
-      </Animated.Text>
+      </AnimatedText>
 
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: softness }]}>
         <SoftWord color={color} word={word} />

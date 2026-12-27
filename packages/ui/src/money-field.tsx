@@ -2,13 +2,10 @@ import { useId, useMemo, useRef, useState } from 'react'
 import {
   Platform,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputChangeEvent,
   type TextInputInstance,
   View,
 } from 'react-native'
-
 import {
   type CurrencyLook,
   formatCents,
@@ -24,6 +21,7 @@ import {
   useTypedCaret,
 } from './number-field-frame'
 import { readNumberSigns, typeNumber } from './number-field-rules'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

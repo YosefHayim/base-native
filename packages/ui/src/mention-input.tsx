@@ -4,7 +4,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextInputInstance,
   type TextInputKeyPressEvent,
   type TextStyle,
@@ -12,7 +11,6 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { isSendKey } from './chat-input'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -31,6 +29,7 @@ import {
   type MentionPerson,
   trimMessage,
 } from './mention-input-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

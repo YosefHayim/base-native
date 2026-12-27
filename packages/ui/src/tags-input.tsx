@@ -5,8 +5,6 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   type TextInputKeyPressEvent,
   type TextStyle,
@@ -14,9 +12,9 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

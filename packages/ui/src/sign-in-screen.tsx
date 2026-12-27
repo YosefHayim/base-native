@@ -5,18 +5,17 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextInputInstance,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { hasEmailShape } from './email-address'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { OtherWays, type OtherWaysWords } from './screen-other-ways'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'

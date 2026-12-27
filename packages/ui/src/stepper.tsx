@@ -6,14 +6,12 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { MovingNumber, type NumberEffect } from './moving-number'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

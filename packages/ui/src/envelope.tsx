@@ -6,11 +6,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   ClosedFlapDrawing,
   EnvelopeInside,
@@ -31,6 +29,7 @@ import {
   VISIBLE_POCKET_SHARE,
 } from './envelope-timeline'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

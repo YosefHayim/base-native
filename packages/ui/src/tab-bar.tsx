@@ -6,14 +6,13 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { MarkerLane, MovingMarker, useIsRightToLeft } from './moving-marker'
+import { Text } from './text'
 import type { ColorToken, Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { UnreadCount } from './unread-count'

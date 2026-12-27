@@ -18,12 +18,10 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { IndexBarRail, RAIL_WIDTH } from './index-bar-rail'
 import {
@@ -38,6 +36,7 @@ import {
   readSectionLetter,
 } from './section-list-places'
 import { Spinner } from './spinner'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

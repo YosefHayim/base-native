@@ -4,15 +4,13 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputKeyPressEvent,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-
 import { Announcement } from './announcement'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {

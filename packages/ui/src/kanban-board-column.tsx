@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import { Icon } from './icon'
 import { COLUMN_HEADING, type KanbanColumn } from './kanban-board-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

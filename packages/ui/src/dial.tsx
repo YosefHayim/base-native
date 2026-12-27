@@ -7,11 +7,9 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { DialDrawing, FACE_SHARE, KNOB_SHARE } from './dial-drawing'
 import {
   countDecimals,
@@ -26,6 +24,7 @@ import {
   readValueAtTurn,
 } from './dial-turn'
 import { MovingNumber, type NumberEffect } from './moving-number'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

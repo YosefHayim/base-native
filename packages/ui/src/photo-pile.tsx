@@ -11,11 +11,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { canUseNativeDriver } from './native-driver'
 import {
   findFanPlace,
@@ -26,6 +24,7 @@ import {
   readSpread,
 } from './photo-pile-places'
 import { type PhotoPileItem, PhotoPrint } from './photo-pile-print'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

@@ -6,12 +6,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextInputInstance,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { hasEmailShape } from './email-address'
 import { suggestEmail } from './email-typo'
 import { ScreenButton } from './screen-button'
@@ -25,6 +23,7 @@ import {
   ScreenNewPasswordField,
 } from './screen-new-password-field'
 import { OtherWays, type OtherWaysWords } from './screen-other-ways'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import {

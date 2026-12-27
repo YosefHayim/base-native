@@ -6,11 +6,9 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { CrossFade } from './cross-fade'
 import {
   ChangeLine,
@@ -50,6 +48,7 @@ import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { ScreenRowArrow } from './screen-row'
 import { Skeleton } from './skeleton'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'

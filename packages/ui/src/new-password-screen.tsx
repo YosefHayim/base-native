@@ -4,12 +4,10 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextInputInstance,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Icon } from './icon'
 import type { PasswordRule } from './password-field-strength'
 import { ScreenButton } from './screen-button'
@@ -21,6 +19,7 @@ import {
   newPasswordFieldWords,
   ScreenNewPasswordField,
 } from './screen-new-password-field'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'

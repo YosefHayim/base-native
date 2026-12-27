@@ -15,8 +15,6 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   type TextInputKeyPressEvent,
   type TextInputProps,
@@ -26,7 +24,6 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
@@ -40,6 +37,7 @@ import { opensPanel } from './panel-keys'
 import { describePanelLooks } from './panel-looks'
 import { PanelRow, PanelWords } from './panel-row'
 import { nameWithChoice } from './spoken-name'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useBackButton } from './use-back-button'

@@ -13,15 +13,14 @@ import {
   Platform,
   Pressable,
   type StyleProp,
-  Text,
   type TextStyle,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { sharedMarkedRow } from './floating-panel'
 import { nameRole } from './floating-panel-page'
 import { describePanelLooks } from './panel-looks'
+import { Text } from './text'
 import { useLooks } from './theme-provider'
 import { useRowHeight } from './use-row-height'
 

@@ -5,15 +5,14 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { ExpandingCardPage } from './expanding-card-page'
 import type { CardParts, Frame } from './expanding-card-travel'
 import { readStatusBarHeight } from './status-bar-height'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'

@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import Svg, {
   Circle,
   Defs,
@@ -9,13 +9,13 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-
 import {
   listNearLines,
   readLineValue,
   type TunerScale,
   type TunerStation,
 } from './radio-tuner-scale'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

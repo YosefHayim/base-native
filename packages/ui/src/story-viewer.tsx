@@ -20,11 +20,9 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
@@ -50,6 +48,7 @@ import {
   type StoryDrag,
   type StoryStep,
 } from './story-viewer-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'

@@ -8,13 +8,12 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import type { CameraZoomStep } from './camera-capture-zoom'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

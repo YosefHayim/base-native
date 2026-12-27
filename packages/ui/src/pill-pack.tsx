@@ -6,7 +6,6 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -22,6 +21,7 @@ import {
   readDoseLook,
   walkPack,
 } from './pill-pack-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

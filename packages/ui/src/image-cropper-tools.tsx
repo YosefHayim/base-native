@@ -8,14 +8,13 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
-
 import { Icon } from './icon'
 import { FINE_TURN_LIMIT } from './image-cropper-crop'
 import { writePercent } from './image-cropper-photo'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

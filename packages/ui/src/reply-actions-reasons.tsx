@@ -4,12 +4,11 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
 import { CloseMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { mixNumbers, useGlide } from './use-glide'

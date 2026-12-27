@@ -13,10 +13,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { MoodSliderFace } from './mood-slider-face'
 import { canUseNativeDriver } from './native-driver'
+import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
@@ -322,7 +322,7 @@ function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
   })
 
   return (
-    <Animated.Text
+    <AnimatedText
       numberOfLines={1}
       style={[
         looks.word,
@@ -331,7 +331,7 @@ function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
       ]}
     >
       {word}
-    </Animated.Text>
+    </AnimatedText>
   )
 }
 

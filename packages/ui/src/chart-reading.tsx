@@ -6,10 +6,8 @@ import {
   Platform,
   type PointerEvent,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { placeBesideLine, readRoom } from './chart-places'
 import {
   type ChartAxis,
@@ -20,6 +18,7 @@ import {
 } from './chart-scale'
 import { ChartSwatch } from './chart-swatch'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'

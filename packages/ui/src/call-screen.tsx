@@ -4,11 +4,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { CallButton } from './call-button'
 import { CallFloatingTile } from './call-floating-tile'
@@ -35,6 +33,7 @@ import { CallShade } from './call-shade'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useBackButton } from './use-back-button'

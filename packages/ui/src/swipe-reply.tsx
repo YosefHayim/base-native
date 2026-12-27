@@ -8,11 +8,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { Icon } from './icon'
 import { CloseMark } from './marks'
@@ -23,6 +21,7 @@ import {
   readPull,
   willReply,
 } from './swipe-reply-pull'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

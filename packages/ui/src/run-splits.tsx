@@ -9,12 +9,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg'
-
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
@@ -29,6 +27,7 @@ import {
   type RunSplit,
   readSplitUnderFinger,
 } from './run-splits-route'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

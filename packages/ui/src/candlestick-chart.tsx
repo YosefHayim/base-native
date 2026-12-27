@@ -3,12 +3,10 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import {
   type CandleDay,
   describePriceScale,
@@ -44,6 +42,7 @@ import { ChartWindowLabels } from './chart-window-labels'
 import { CrossFade } from './cross-fade'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useChartReader } from './use-chart-reader'

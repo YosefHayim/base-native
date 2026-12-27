@@ -4,19 +4,17 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputKeyPressEvent,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-
 import {
   type PasswordRule,
   readStrength,
   STRENGTH_PARTS,
 } from './password-field-strength'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

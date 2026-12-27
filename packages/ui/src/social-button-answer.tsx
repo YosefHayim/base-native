@@ -1,10 +1,10 @@
 import { type ReactNode, useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
-
+import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { CheckMark } from './check-mark'
 import { canUseNativeDriver } from './native-driver'
 import { SoftSpot } from './social-button-light'
 import { LIGHT_LEAVES_MILLISECONDS, useFade } from './social-button-status'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

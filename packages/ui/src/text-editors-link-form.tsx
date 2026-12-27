@@ -3,13 +3,11 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputKeyPressEvent,
   View,
 } from 'react-native'
-
 import { Icon, type IconName } from './icon'
+import { Text, TextInput } from './text'
 import { readAddress, readChosenLink } from './text-editors-changes'
 import { useEditorShare } from './text-editors-share'
 import type { Theme } from './theme'

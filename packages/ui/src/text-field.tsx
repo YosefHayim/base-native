@@ -4,15 +4,13 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { splitFieldLook } from './android-field-look'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

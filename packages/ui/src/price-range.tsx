@@ -8,11 +8,9 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useIsRightToLeft } from './chart-axis'
 import type { FormatValue } from './chart-reading'
 import type { PlotSize } from './chart-scale'
@@ -32,6 +30,7 @@ import {
   readPriceShare,
   settleRange,
 } from './price-range-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'

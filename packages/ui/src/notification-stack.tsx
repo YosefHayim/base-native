@@ -16,12 +16,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useIsRightToLeft } from './chart-axis'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark } from './marks'
@@ -37,6 +35,7 @@ import {
   flyAway,
   useCardSwipe,
 } from './notification-stack-swipe'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'

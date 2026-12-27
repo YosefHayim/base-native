@@ -16,14 +16,12 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

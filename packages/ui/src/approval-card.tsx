@@ -5,12 +5,10 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import { ApprovalAnswer } from './approval-card-answer'
 import { ChangeRow, HoldLine } from './approval-card-change-row'
@@ -26,6 +24,7 @@ import {
 } from './approval-card-rules'
 import { Button } from './button'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

@@ -5,12 +5,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import {
@@ -30,6 +28,7 @@ import {
   pickPlantKind,
 } from './habit-garden-plants'
 import { MovingNumber, type NumberEffect } from './moving-number'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

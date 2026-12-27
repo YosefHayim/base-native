@@ -4,7 +4,6 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
 } from 'react-native'
@@ -15,7 +14,6 @@ import Svg, {
   RadialGradient,
   Stop,
 } from 'react-native-svg'
-
 import { canUseNativeDriver } from './native-driver'
 import {
   type PeekBlockSize,
@@ -24,6 +22,7 @@ import {
   readLensFocus,
   writeWordWithSpace,
 } from './peek-words'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

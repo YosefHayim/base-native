@@ -5,11 +5,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import type { Direction } from './direction'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { isFlippedByPhone, SortDeckCard } from './sort-deck-card'
@@ -20,6 +18,7 @@ import {
   type SortDeckSide,
   type SortDeckSides,
 } from './sort-deck-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

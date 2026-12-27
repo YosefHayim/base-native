@@ -9,9 +9,9 @@ import {
   View,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
-
 import { keepProgressInRange } from './live-pill-size'
 import { MovingNumber, type NumberEffect } from './moving-number'
+import { AnimatedText } from './text'
 import { type ColorToken, readThemeColor, type Theme } from './theme'
 import { useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
@@ -90,7 +90,7 @@ export function ChangingWords({
   })
 
   return (
-    <Animated.Text
+    <AnimatedText
       numberOfLines={1}
       onLayout={rememberWidth}
       style={[
@@ -100,7 +100,7 @@ export function ChangingWords({
       ]}
     >
       {shownWords}
-    </Animated.Text>
+    </AnimatedText>
   )
 }
 

@@ -9,19 +9,17 @@ import {
   type PressableInstance,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   type TextInputKeyPressEvent,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { splitFieldLook } from './android-field-look'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { SearchMark } from './marks'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

@@ -7,10 +7,8 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Icon, type IconName } from './icon'
 import { CameraFrame } from './identity-check-frame'
@@ -37,6 +35,7 @@ import {
 import { canUseNativeDriver } from './native-driver'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import {
   prepareLooks,

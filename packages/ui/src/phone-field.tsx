@@ -2,14 +2,11 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   Pressable,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputChangeEvent,
   type TextInputInstance,
   View,
   type ViewInstance,
 } from 'react-native'
-
 import { ChevronDownMark } from './marks'
 import {
   describeField,
@@ -29,6 +26,7 @@ import {
   typePhone,
   writePhoneValue,
 } from './phone-field-rules'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

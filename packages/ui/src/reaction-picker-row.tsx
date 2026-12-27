@@ -4,11 +4,9 @@ import {
   Easing,
   Pressable,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { PlusMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
@@ -18,6 +16,7 @@ import {
   type RowPlace,
   SLOT_SIZE,
 } from './reaction-picker-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

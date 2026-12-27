@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import { SIDE_COLUMN_WIDTH } from './chart-axis'
 import type { FormatValue } from './chart-reading'
 import type { ChartSeries } from './chart-scale'
 import { ChartSwatch } from './chart-swatch'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

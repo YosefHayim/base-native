@@ -2,19 +2,18 @@ import { useState } from 'react'
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { DigitReel } from './digit-reel'
 import {
   MovingNumber,
   type NumberEffect,
   pickPhoneDirection,
 } from './moving-number'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

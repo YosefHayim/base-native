@@ -12,11 +12,9 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark } from './marks'
@@ -27,6 +25,7 @@ import {
   SuggestionButton,
 } from './prompt-suggestions-button'
 import { hasMoreToShow, pickNextOffset } from './prompt-suggestions-scroll'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

@@ -1,6 +1,5 @@
 import { memo, useContext } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
-
+import { Pressable, StyleSheet, View } from 'react-native'
 import { CheckMark } from './check-mark'
 import type { ListBlock, ListItem, MarkdownBlock } from './markdown-blocks'
 import { MarkdownCode } from './markdown-code-box'
@@ -12,6 +11,7 @@ import {
 } from './markdown-reading'
 import { MarkdownTable } from './markdown-table'
 import { readPhrases } from './markdown-words'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

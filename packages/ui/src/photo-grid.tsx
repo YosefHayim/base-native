@@ -21,11 +21,9 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useWheel } from './image-cropper-wheel'
@@ -43,6 +41,7 @@ import { useGridPinch } from './photo-grid-pinch'
 import { PhotoGridToolbar } from './photo-grid-toolbar'
 import { pickNextColumns } from './photo-grid-zoom'
 import { readFingerOnScreen, useStillPage } from './reorder-list-page'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

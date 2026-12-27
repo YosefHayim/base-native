@@ -6,16 +6,15 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Icon, type IconName } from './icon'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import type { ScreenInsets } from './screen-frame'
 import { ScreenPicture } from './screen-picture'
+import { AnimatedText, Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
@@ -187,7 +186,7 @@ export function ProfileScreen({
         )}
 
         <View aria-hidden style={looks.barMiddle}>
-          <Animated.Text
+          <AnimatedText
             numberOfLines={1}
             style={[
               looks.smallName,
@@ -199,7 +198,7 @@ export function ProfileScreen({
             ]}
           >
             {person.name}
-          </Animated.Text>
+          </AnimatedText>
         </View>
 
         {onShare != null && (

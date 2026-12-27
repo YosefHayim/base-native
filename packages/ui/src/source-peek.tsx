@@ -8,11 +8,9 @@ import {
   type PressableInstance,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
 } from 'react-native'
-
 import { followPageMoves } from './feature-tour-page'
 import { type PeekSource, SourcePeekCard } from './source-peek-card'
 import {
@@ -21,6 +19,7 @@ import {
   type ScreenSize,
 } from './source-peek-rules'
 import { readStatusBarHeight, useModalSize } from './status-bar-height'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'

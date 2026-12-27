@@ -1,8 +1,8 @@
 import { useId } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-
 import type { Direction } from './direction'
+import { Text } from './text'
 import {
   type HourCycle,
   MINUTES_IN_DAY,

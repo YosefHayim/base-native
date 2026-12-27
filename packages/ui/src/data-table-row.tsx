@@ -13,17 +13,16 @@ import {
   Pressable,
   type PressableInstance,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewProps,
 } from 'react-native'
-
 import { CheckMark } from './check-mark'
 import type { DataTableLine, HeaderCheck } from './data-table-rules'
 import { DataTableSlot, useIsScrolledSideways } from './data-table-scroller'
 import { CHECK_COLUMN_WIDTH, type ShownColumn } from './data-table-state'
 import { Icon } from './icon'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

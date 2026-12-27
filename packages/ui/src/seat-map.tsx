@@ -7,12 +7,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
-
 import {
   chooseSeat,
   keepFreeIds,
@@ -28,6 +26,7 @@ import {
   walkSeats,
 } from './seat-map-rules'
 import { SeatButton, type SeatLook, SeatMark } from './seat-map-seat'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

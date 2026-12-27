@@ -1,14 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
-
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Entrance, type EntrancePreset } from './entrance'
 import { MovingNumber, type NumberEffect } from './moving-number'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

@@ -6,12 +6,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextLayoutEvent,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { Phrase } from './confidence-text-phrase'
@@ -24,6 +22,7 @@ import {
   useMovingNumber,
 } from './confidence-text-threads'
 import type { Direction } from './direction'
+import { AnimatedText, Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -168,9 +167,9 @@ export function ConfidenceText({
 
     if (confidence == 'sure') {
       return (
-        <Animated.Text key={partIndex} style={{ opacity: sureOpacity }}>
+        <AnimatedText key={partIndex} style={{ opacity: sureOpacity }}>
           {part.text}
-        </Animated.Text>
+        </AnimatedText>
       )
     }
 

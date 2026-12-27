@@ -7,10 +7,8 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { Icon, type IconName } from './icon'
 import {
   isPulledToTheEnd,
@@ -20,6 +18,7 @@ import {
   START_ACTION_DISTANCE,
 } from './inbox-swipe'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

@@ -8,12 +8,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { BeadFace, OutboxLine } from './offline-outbox-line'
 import {
   type OutboxItem,
@@ -21,6 +19,7 @@ import {
   readOverview,
   readShownState,
 } from './offline-outbox-state'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

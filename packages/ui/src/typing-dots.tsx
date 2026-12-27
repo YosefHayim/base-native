@@ -4,15 +4,14 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Avatar, AvatarGroup, AvatarImage } from './avatar'
 import { canUseNativeDriver } from './native-driver'
 import { Fold } from './swipe-reply-fold'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { describeWriters, listDotMoments } from './typing-dots-words'

@@ -1,8 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import { BrandIcon } from './brand-icon'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

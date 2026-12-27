@@ -9,12 +9,10 @@ import {
   Animated,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   Collapsible,
   CollapsibleContent,
@@ -22,6 +20,7 @@ import {
 } from './collapsible'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

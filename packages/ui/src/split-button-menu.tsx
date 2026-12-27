@@ -1,11 +1,11 @@
 import type { RefObject } from 'react'
-import { StyleSheet, Text, View, type ViewInstance } from 'react-native'
-
+import { StyleSheet, View, type ViewInstance } from 'react-native'
 import { CheckMark } from './check-mark'
 import { FloatingPanel } from './floating-panel'
 import { Icon, type IconName } from './icon'
 import { describePanelLooks } from './panel-looks'
 import { PanelRow, type PanelRowRole } from './panel-row'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

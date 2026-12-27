@@ -9,15 +9,12 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputKeyPressEvent,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import {
   type CascadeOption,
   findOpenStep,
@@ -31,6 +28,7 @@ import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { describePanelLooks } from './panel-looks'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from './sheet'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

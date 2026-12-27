@@ -18,12 +18,10 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-
 import { useIsRightToLeft } from './chart-axis'
 import { isScreenReaderClick } from './confirm-slider'
 import {
@@ -68,6 +66,7 @@ import {
   useStillPage,
 } from './reorder-list-page'
 import { useListScroll } from './reorder-list-scroll'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

@@ -1,4 +1,4 @@
-import { Text } from 'react-native'
+import { Text } from './text'
 
 export interface PhraseProps {
   text: string

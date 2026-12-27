@@ -11,15 +11,12 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   type TextInputKeyPressEvent,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { EMOJI_LISTS, type EmojiGroup } from './emoji-picker-data'
 import {
@@ -41,6 +38,7 @@ import {
   takesSkinTone,
 } from './emoji-picker-grid'
 import { canUseNativeDriver } from './native-driver'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

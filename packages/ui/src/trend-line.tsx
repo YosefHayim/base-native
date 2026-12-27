@@ -4,18 +4,17 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Line, Path } from 'react-native-svg'
-
 import { useIsRightToLeft } from './chart-axis'
 import { type PlotSize, readAmountY } from './chart-scale'
 import { ChartShape } from './chart-shape'
 import { Entrance, type EntrancePreset } from './entrance'
 import { readShares } from './metric-drawing'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {

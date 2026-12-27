@@ -16,12 +16,10 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -30,6 +28,7 @@ import {
   readMeltDistance,
   resistHeaderPull,
 } from './parallax-header-moves'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

@@ -15,12 +15,10 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
-
 import {
   BORDER_WIDTH,
   type PlacedFlag,
@@ -48,6 +46,7 @@ import {
 import { Button } from './button'
 import { useDirection } from './direction'
 import { MovingNumber, type NumberEffect } from './moving-number'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

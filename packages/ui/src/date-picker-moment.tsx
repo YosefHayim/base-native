@@ -1,12 +1,5 @@
 import { useRef, useState } from 'react'
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type ViewInstance,
-} from 'react-native'
-
+import { Pressable, StyleSheet, View, type ViewInstance } from 'react-native'
 import { Calendar, type CalendarLabels } from './calendar'
 import { FloatingCalendar } from './date-picker-floating-calendar'
 import {
@@ -15,6 +8,7 @@ import {
   readTimeOfDay,
 } from './date-picker-rules'
 import { ChevronDownMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { TimeField } from './time-picker-field'

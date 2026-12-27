@@ -7,14 +7,13 @@ import {
   type KeyDownEvent,
   Platform,
   StyleSheet,
-  Text,
   useAnimatedValue,
   View,
   type ViewProps,
 } from 'react-native'
-
 import type { EventHandle } from './day-agenda-drag'
 import type { AgendaEvent, AgendaGrip } from './day-agenda-places'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

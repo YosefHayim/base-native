@@ -11,11 +11,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { Icon, type IconName } from './icon'
 import { Illustration } from './illustration'
@@ -36,6 +34,7 @@ import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { SearchBar } from './search-bar'
 import { Skeleton } from './skeleton'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'

@@ -8,17 +8,16 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { CopyButton } from './copy-button'
 import { Icon, type IconName } from './icon'
 import { pickTileWidth, readInitials, TILE_WIDTH } from './share-sheet-rules'
 import { Sheet, SheetContent } from './sheet'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'

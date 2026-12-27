@@ -3,14 +3,12 @@ import {
   AccessibilityInfo,
   Platform,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   type TextInputProps,
   View,
 } from 'react-native'
-
 import { Icon } from './icon'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

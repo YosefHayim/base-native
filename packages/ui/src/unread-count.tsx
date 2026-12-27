@@ -6,8 +6,8 @@ import {
   StyleSheet,
   type ViewStyle,
 } from 'react-native'
-
 import { canUseNativeDriver } from './native-driver'
+import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
@@ -185,9 +185,9 @@ function MovingCount({ count, variant }: MovingCountProps) {
   // 120 and 121 are both written 99+, so nothing has to move.
   if (countBefore == null || writeUnreadCount(countBefore) == text) {
     return (
-      <Animated.Text allowFontScaling={false} style={labelLook}>
+      <AnimatedText allowFontScaling={false} style={labelLook}>
         {text}
-      </Animated.Text>
+      </AnimatedText>
     )
   }
 
@@ -208,13 +208,13 @@ function MovingCount({ count, variant }: MovingCountProps) {
 
   return (
     <>
-      <Animated.Text
+      <AnimatedText
         allowFontScaling={false}
         style={[labelLook, { transform: [{ translateY: arriving }] }]}
       >
         {text}
-      </Animated.Text>
-      <Animated.Text
+      </AnimatedText>
+      <AnimatedText
         allowFontScaling={false}
         numberOfLines={1}
         style={[
@@ -224,7 +224,7 @@ function MovingCount({ count, variant }: MovingCountProps) {
         ]}
       >
         {writeUnreadCount(countBefore)}
-      </Animated.Text>
+      </AnimatedText>
     </>
   )
 }

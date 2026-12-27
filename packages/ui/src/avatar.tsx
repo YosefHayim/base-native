@@ -10,12 +10,10 @@ import {
   type ImageStyle,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { AvatarDrawing, type AvatarDrawingFamily } from './avatar-drawing'
 import { Entrance, type EntrancePreset } from './entrance'
 import {
@@ -23,6 +21,7 @@ import {
   type Presence,
   PresenceMark,
 } from './presence-mark'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

@@ -1,5 +1,4 @@
-import { I18nManager, Platform, StyleSheet, Text, View } from 'react-native'
-
+import { I18nManager, Platform, StyleSheet, View } from 'react-native'
 import {
   type ChartScale,
   type ChartSeries,
@@ -13,6 +12,7 @@ import {
 import { ChartSwatch } from './chart-swatch'
 import { CrossFade } from './cross-fade'
 import { useDirection } from './direction'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { CHANGE_MILLISECONDS } from './use-glide'

@@ -4,11 +4,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { SightColumn } from './permission-preview-lines'
 import {
   CameraPicture,
@@ -19,6 +17,7 @@ import {
   type PreviewContact,
   type PreviewMessage,
 } from './permission-preview-picture'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

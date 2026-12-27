@@ -7,12 +7,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
-
 import { canUseNativeDriver } from './native-driver'
 import {
   drawTear,
@@ -22,6 +20,7 @@ import {
   type ReceiptLine,
   writeReceiptText,
 } from './receipt-printer-paper'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

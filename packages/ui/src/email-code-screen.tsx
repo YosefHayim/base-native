@@ -2,17 +2,16 @@ import { type ReactNode, useRef, useState } from 'react'
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   type TextInputInstance,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { keepCodeDigits } from './email-code-digits'
 import { EmailCodeField } from './email-code-field'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenSendAgain, type ScreenSendAgainWords } from './screen-send-again'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useResendWait } from './use-resend-wait'

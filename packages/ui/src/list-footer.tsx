@@ -1,17 +1,11 @@
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
-
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { ListFooterStatus } from './list-footer-next-page'
 import { WarningMark } from './marks'
 import { Spinner } from './spinner'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

@@ -4,13 +4,10 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance } from './entrance'
 import {
   findQuestions,
@@ -22,6 +19,7 @@ import {
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

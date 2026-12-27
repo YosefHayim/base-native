@@ -15,12 +15,10 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useIsRightToLeft } from './chart-axis'
 import { CheckMark } from './check-mark'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -32,6 +30,7 @@ import {
   type PlanValue,
   scrollToColumn,
 } from './plan-comparison-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { Toggle } from './toggle'

@@ -9,12 +9,10 @@ import {
   Platform,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
-
 import { isScreenReaderClick } from './confirm-slider'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
@@ -36,6 +34,7 @@ import {
   writeHoles,
   writePath,
 } from './tear-ticket-paper'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

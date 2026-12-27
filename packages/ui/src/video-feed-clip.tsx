@@ -8,15 +8,14 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
-
 import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'
 import { useTappedHearts } from './double-tap-like-touches'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

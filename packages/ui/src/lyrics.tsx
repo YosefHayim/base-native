@@ -11,11 +11,9 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { usePlayingPosition } from './audio-player-clock'
 import { Entrance } from './entrance'
 import { Icon, type IconName } from './icon'
@@ -27,6 +25,7 @@ import {
   pickRowLight,
 } from './lyrics-lines'
 import { LyricsRowView, type LyricsSize } from './lyrics-row'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

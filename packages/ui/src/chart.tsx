@@ -2,12 +2,10 @@ import { createContext, type ReactNode, useContext } from 'react'
 import {
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { ChartFrame, WIDEST_CHART } from './chart-frame'
 import type { FormatValue } from './chart-reading'
 import {
@@ -18,6 +16,7 @@ import {
 } from './chart-scale'
 import { ChartSwatch } from './chart-swatch'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

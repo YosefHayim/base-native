@@ -6,15 +6,14 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark } from './marks'
 import { describeTitleInBar, type LargeTitle } from './nav-bar-large-title'
+import { AnimatedText, Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
@@ -159,7 +158,7 @@ function ShrinkingTitle({ title, largeTitle, style }: ShrinkingTitleProps) {
 
   return (
     <>
-      <Animated.Text
+      <AnimatedText
         accessibilityElementsHidden={isHidden}
         accessibilityRole="header"
         aria-hidden={isHidden}
@@ -168,7 +167,7 @@ function ShrinkingTitle({ title, largeTitle, style }: ShrinkingTitleProps) {
         style={[style, motion]}
       >
         {title}
-      </Animated.Text>
+      </AnimatedText>
       <Animated.View
         pointerEvents="none"
         style={[looks.line, { opacity: motion.opacity }]}

@@ -10,11 +10,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { copyText } from './copy-text'
 import { Icon } from './icon'
 import { Illustration, type IllustrationSubject } from './illustration'
@@ -25,6 +23,7 @@ import {
 } from './problem-screen-waits'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useIsInBuiltPage } from './use-is-in-built-page'

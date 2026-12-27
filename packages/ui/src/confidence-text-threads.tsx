@@ -5,14 +5,13 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextStyle,
   View,
 } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
-
 import type { Confidence, ConfidencePart } from './confidence-text'
 import type { Direction } from './direction'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

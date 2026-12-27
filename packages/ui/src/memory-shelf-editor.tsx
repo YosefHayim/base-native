@@ -5,14 +5,12 @@ import {
   type KeyDownEvent,
   Pressable,
   StyleSheet,
-  Text,
-  TextInput,
   View,
 } from 'react-native'
-
 import type { Memory } from './memory-shelf-list'
 import { PaperLight } from './memory-shelf-note'
 import { canUseNativeDriver } from './native-driver'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

@@ -8,11 +8,9 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { markFoundWords } from './help-search'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
@@ -33,6 +31,7 @@ import {
   type SearchFilter,
 } from './search-screen-rules'
 import { Skeleton } from './skeleton'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {

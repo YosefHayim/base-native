@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { StyleSheet, Text, TextInput, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import { type PriceHandle, readTypedPrice } from './price-range-rules'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

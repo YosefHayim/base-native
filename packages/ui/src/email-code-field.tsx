@@ -3,14 +3,12 @@ import {
   Animated,
   Platform,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { canUseNativeDriver } from './native-driver'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

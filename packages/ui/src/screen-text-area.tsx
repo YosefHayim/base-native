@@ -1,11 +1,6 @@
 import { type Ref, useState } from 'react'
-import {
-  StyleSheet,
-  Text,
-  TextInput,
-  type TextInputInstance,
-  View,
-} from 'react-native'
+import { StyleSheet, type TextInputInstance, View } from 'react-native'
+import { Text, TextInput } from './text'
 
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'

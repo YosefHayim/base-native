@@ -17,11 +17,9 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { MarkerLane, useIsRightToLeft } from './moving-marker'
 import {
@@ -31,6 +29,7 @@ import {
 } from './moving-marker-shape'
 import { SwipedTabsMarker, TabsMarker } from './tabs-marker'
 import { type TabPage, TabsPages } from './tabs-pages'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { UnreadCount } from './unread-count'

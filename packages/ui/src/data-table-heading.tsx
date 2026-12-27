@@ -8,10 +8,8 @@ import {
   type PressableInstance,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { ColumnFilter, findFilter } from './data-table-column-filter'
 import { PanelLine, TablePanel } from './data-table-panel'
 import { describeOnWeb, pickTabIndex, useCellFocus } from './data-table-row'
@@ -19,6 +17,7 @@ import type { SortDirection } from './data-table-rules'
 import { DataTableSlot, useIsScrolledSideways } from './data-table-scroller'
 import { type ShownColumn, useDataTable } from './data-table-state'
 import { Icon } from './icon'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'

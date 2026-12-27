@@ -6,11 +6,9 @@ import {
   I18nManager,
   Platform,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import type { Direction } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -18,6 +16,7 @@ import {
   type SortDeckSide,
   type SortDeckSides,
 } from './sort-deck-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

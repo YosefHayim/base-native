@@ -8,10 +8,8 @@ import {
   type LayoutChangeEvent,
   Platform,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import {
   type ApprovalLabels,
   type ApprovalRisk,
@@ -21,6 +19,7 @@ import {
 import { isScreenReaderClick } from './confirm-slider'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

@@ -8,12 +8,10 @@ import {
   type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import {
   type FormElement,
@@ -23,6 +21,7 @@ import {
 } from './keyboard-form-fields'
 import { readFocusedField, useKeyboardTop } from './keyboard-form-top'
 import { ChevronDownMark, ChevronUpMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

@@ -13,11 +13,9 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   isNearWindow,
   type MasonryColumns,
@@ -25,6 +23,7 @@ import {
   placeBlocks,
   readColumnCount,
 } from './masonry-layout'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

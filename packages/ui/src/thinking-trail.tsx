@@ -5,13 +5,12 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { ChevronDownMark } from './marks'
 import { ShimmerText } from './shimmer-text'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useMovingNumber } from './thinking-trail-sign'

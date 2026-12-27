@@ -15,7 +15,6 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
-
 import { type Direction, useDirection } from './direction'
 import {
   type CardParts,
@@ -25,6 +24,7 @@ import {
   type Travel,
 } from './expanding-card-travel'
 import { CloseMark } from './marks'
+import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
@@ -470,7 +470,7 @@ export function ExpandingCardPage({
                     {picture}
                   </Animated.View>
 
-                  <Animated.Text
+                  <AnimatedText
                     accessibilityRole="header"
                     style={[
                       looks.title,
@@ -479,10 +479,10 @@ export function ExpandingCardPage({
                     ]}
                   >
                     {title}
-                  </Animated.Text>
+                  </AnimatedText>
 
                   {description != null && (
-                    <Animated.Text
+                    <AnimatedText
                       style={[
                         looks.description,
                         describeDescriptionSize(
@@ -493,7 +493,7 @@ export function ExpandingCardPage({
                       ]}
                     >
                       {description}
-                    </Animated.Text>
+                    </AnimatedText>
                   )}
 
                   <Animated.View

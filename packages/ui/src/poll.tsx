@@ -1,12 +1,5 @@
 import { useState } from 'react'
-import {
-  type StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
-} from 'react-native'
-
+import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Button } from './button'
 import { MovingNumber } from './moving-number'
 import { PollAnswer } from './poll-answer'
@@ -19,6 +12,7 @@ import {
   type PollOption,
   sumVotes,
 } from './poll-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

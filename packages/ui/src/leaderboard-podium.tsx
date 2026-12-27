@@ -4,11 +4,9 @@ import {
   type LayoutChangeEvent,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Avatar } from './avatar'
 import { useIsRightToLeft } from './chart-axis'
 import { createGlide } from './leaderboard-row'
@@ -19,6 +17,7 @@ import {
 } from './leaderboard-rules'
 import { MovingNumber } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

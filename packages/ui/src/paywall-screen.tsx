@@ -5,12 +5,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Icon } from './icon'
 import type { PaywallPeriod } from './paywall-dates'
 import {
@@ -20,6 +18,7 @@ import {
 import { PaywallPlanChoice } from './paywall-plan-choice'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'

@@ -3,11 +3,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import {
   type CandleMark,
@@ -25,6 +23,7 @@ import {
 } from './candle-timer-drawing'
 import { CandleMarkLabels } from './candle-timer-mark-labels'
 import { CandlePicture } from './candle-timer-picture'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

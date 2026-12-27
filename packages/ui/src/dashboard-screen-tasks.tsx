@@ -3,10 +3,8 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import {
   type DashboardTask,
   type DoneTasks,
@@ -17,6 +15,7 @@ import {
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import { ScreenRowArrow } from './screen-row'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

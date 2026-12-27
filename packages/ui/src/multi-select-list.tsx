@@ -6,13 +6,10 @@ import {
   type PressableStateCallbackType,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   View,
   type ViewInstance,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
 import { HighlightText } from './highlight-text'
@@ -25,6 +22,7 @@ import {
   toggleEveryOption,
   toggleOption,
 } from './multi-select-rules'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRowHeight } from './use-row-height'

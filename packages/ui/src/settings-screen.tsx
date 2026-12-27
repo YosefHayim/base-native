@@ -4,12 +4,9 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
-  TextInput,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Icon } from './icon'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenPicture } from './screen-picture'
@@ -20,6 +17,7 @@ import {
   type SettingsGroup,
 } from './settings-rows'
 import { SettingsScreenRow } from './settings-screen-row'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'

@@ -7,11 +7,9 @@ import {
   type PointerEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Announcement } from './announcement'
 import {
   AgendaBlock,
@@ -36,6 +34,7 @@ import {
   readSlotEnd,
   writeTime,
 } from './day-agenda-places'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

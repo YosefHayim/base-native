@@ -6,15 +6,14 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { AspectRatio } from './aspect-ratio'
 import { Entrance, type EntrancePreset } from './entrance'
 import { PlayButton, type PlayMarkKind } from './play-button'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {

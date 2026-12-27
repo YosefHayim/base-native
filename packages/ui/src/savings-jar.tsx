@@ -3,11 +3,9 @@ import {
   Animated,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import type { NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { NumberTicker, writeWithCommas } from './number-ticker'
@@ -20,6 +18,7 @@ import {
   SHEET_WIDTH,
 } from './savings-jar-level'
 import { JarLiquid, useLiquidMotion } from './savings-jar-liquid'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

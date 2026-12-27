@@ -9,12 +9,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { PlayPauseMark, TrackMark } from './audio-player-marks'
 import { PlayingDirection, useIsRightToLeft } from './audio-player-wave'
 import {
@@ -33,6 +31,7 @@ import {
   type StageSize,
   shouldBeOpen,
 } from './mini-player-shape'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'

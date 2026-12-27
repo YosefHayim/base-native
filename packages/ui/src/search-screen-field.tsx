@@ -5,14 +5,12 @@ import {
   type PressableStateCallbackType,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   type TextInputInstance,
   View,
 } from 'react-native'
-
 import { Icon } from './icon'
 import type { SearchFilter } from './search-screen-rules'
+import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

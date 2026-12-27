@@ -1,5 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native'
-
+import { StyleSheet, View } from 'react-native'
 import {
   type CandleMark,
   measureShareLeft,
@@ -11,6 +10,7 @@ import {
   STAGE_WIDTH,
   WAX_RADIUS,
 } from './candle-timer-drawing'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

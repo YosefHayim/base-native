@@ -4,18 +4,17 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
 import { copyText } from './copy-text'
 import { splitIntoColumns } from './detail-list-columns'
 import { Entrance, type EntrancePreset } from './entrance'
 import { readTextDirection } from './moving-number-text'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

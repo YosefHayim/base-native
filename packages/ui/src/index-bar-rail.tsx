@@ -6,17 +6,16 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import {
   findNeighborLetter,
   findUsedLetter,
   readLetterPlace,
   readLetterStep,
 } from './index-bar-letters'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

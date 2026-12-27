@@ -7,18 +7,17 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance } from './entrance'
 import { Icon } from './icon'
 import { countMinutesLeft, countWords } from './reading-time'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { ScreenReadingFrame } from './screen-reading-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReadingPlace } from './use-reading-place'

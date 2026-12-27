@@ -1,11 +1,10 @@
-import { createContext, useContext } from 'react'
+import { type ComponentProps, createContext, useContext } from 'react'
 import {
+  Animated,
   Text as PhoneText,
   TextInput as PhoneTextInput,
   type StyleProp,
   StyleSheet,
-  type TextInputProps,
-  type TextProps,
   type TextStyle,
 } from 'react-native'
 
@@ -15,7 +14,11 @@ import { useTheme } from './theme-provider'
 const sharedIsInsideText = createContext(false)
 
 // React Native's Text in the font of the theme. Every text of the kit is one.
-export function Text({ style, children, ...textProps }: TextProps) {
+export function Text({
+  style,
+  children,
+  ...textProps
+}: ComponentProps<typeof PhoneText>) {
   const { font } = useTheme()
   const isInsideText = useContext(sharedIsInsideText)
 
@@ -36,8 +39,14 @@ export function Text({ style, children, ...textProps }: TextProps) {
   )
 }
 
+// For words that move or fade.
+export const AnimatedText = Animated.createAnimatedComponent(Text)
+
 // The same for a field to type in.
-export function TextInput({ style, ...fieldProps }: TextInputProps) {
+export function TextInput({
+  style,
+  ...fieldProps
+}: ComponentProps<typeof PhoneTextInput>) {
   const { font } = useTheme()
 
   if (font == null) {

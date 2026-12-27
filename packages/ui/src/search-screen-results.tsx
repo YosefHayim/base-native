@@ -3,10 +3,8 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
 } from 'react-native'
-
 import { markFoundWords } from './help-search'
 import { Icon } from './icon'
 import { ScreenRowArrow } from './screen-row'
@@ -15,6 +13,7 @@ import type {
   SearchGroup,
   SearchResult,
 } from './search-screen-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

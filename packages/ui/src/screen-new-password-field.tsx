@@ -3,11 +3,9 @@ import {
   Animated,
   Pressable,
   StyleSheet,
-  Text,
   type TextInputInstance,
   View,
 } from 'react-native'
-
 import { Icon } from './icon'
 import {
   type PasswordRule,
@@ -15,6 +13,7 @@ import {
   STRENGTH_PARTS,
 } from './password-field-strength'
 import { ScreenField } from './screen-field'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

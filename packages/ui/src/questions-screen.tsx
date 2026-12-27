@@ -10,13 +10,11 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   type TextInputInstance,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance } from './entrance'
 import { ManyChoices, OneChoice, ScaleChoice } from './questions-screen-choices'
 import {
@@ -34,6 +32,7 @@ import {
 import { NumberAnswer, TextAnswer } from './questions-screen-typed'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

@@ -8,11 +8,9 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { useDirection } from './direction'
 import { useLocale } from './locale'
 import {
@@ -24,6 +22,7 @@ import {
   readDayUnderFinger,
   spreadLevels,
 } from './streak-map-weeks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { addDays, DAYS_IN_WEEK, readDayKey } from './week-strip-days'

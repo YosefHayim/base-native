@@ -5,12 +5,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { G, Path, Rect } from 'react-native-svg'
-
 import { Badge } from './badge'
 import type { FormatValue } from './chart-reading'
 import { CrossFade } from './cross-fade'
@@ -24,6 +22,7 @@ import {
   writeShare,
 } from './funnel-chart-steps'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { glideEase, listZeros, mixAmounts, useGlide } from './use-glide'

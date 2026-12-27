@@ -5,12 +5,10 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { AudioPlayerChapters } from './audio-player-chapters'
 import { usePlayingPosition } from './audio-player-clock'
 import { PlayPauseMark, SkipMark, TrackMark } from './audio-player-marks'
@@ -35,6 +33,7 @@ import {
 } from './audio-player-wave'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

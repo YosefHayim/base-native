@@ -5,12 +5,10 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg from 'react-native-svg'
-
 import {
   LABEL_LINE_HEIGHT,
   SIDE_COLUMN_WIDTH,
@@ -37,6 +35,7 @@ import {
   readHeat,
   stepThroughCells,
 } from './heat-map-scale'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { describeSpokenPlace, READING_ACTIONS } from './use-chart-reader'

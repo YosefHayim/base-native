@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
-
+import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { type ApprovalValue, RAIL_GAP, RAIL_WIDTH } from './approval-card-rules'
 import { CheckMark } from './check-mark'
 import { CloseMark } from './marks'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'

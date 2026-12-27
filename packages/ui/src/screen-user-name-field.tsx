@@ -6,13 +6,12 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   type TextInputInstance,
   View,
 } from 'react-native'
-
 import { Icon } from './icon'
 import { ScreenField } from './screen-field'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

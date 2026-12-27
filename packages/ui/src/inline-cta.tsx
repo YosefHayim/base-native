@@ -3,13 +3,12 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
-
 import { Button } from './button'
 import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import { TextField } from './text-field'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'

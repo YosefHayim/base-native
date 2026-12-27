@@ -4,18 +4,17 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
 import { ChevronDownMark } from './marks'
 import { ChosenChips } from './multi-select-chips'
 import { type MultiSelectLabels, OptionList } from './multi-select-list'
 import type { MultiSelectOption } from './multi-select-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

@@ -11,11 +11,9 @@ import {
   Easing,
   type LayoutChangeEvent,
   StyleSheet,
-  Text,
   View,
   type ViewProps,
 } from 'react-native'
-
 import {
   CARD_GAP,
   type CardHeights,
@@ -25,6 +23,7 @@ import {
   type KanbanCard,
 } from './kanban-board-rules'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

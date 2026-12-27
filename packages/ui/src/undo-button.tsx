@@ -7,12 +7,10 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
 import { readTickDelay, readTimeLeft } from './countdown'
@@ -20,6 +18,7 @@ import { useDirection } from './direction'
 import { Entrance } from './entrance'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { UndoButtonLine } from './undo-button-line'

@@ -4,18 +4,17 @@ import {
   ScrollView,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
-
 import { StoryAvatar } from './story-viewer-face'
 import {
   isStorySeen,
   listStoriesWithSlides,
   type Story,
 } from './story-viewer-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native'
-
+import { Pressable, StyleSheet, View } from 'react-native'
 import { type AudioChapter, formatPlayTime } from './audio-player-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

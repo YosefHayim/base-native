@@ -1,13 +1,5 @@
 import { type ReactNode, useEffect, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native'
-
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
 import { Avatar, AvatarImage, pickAvatarSize } from './avatar'
 import { CallRings } from './call-rings'
 import {
@@ -20,6 +12,7 @@ import type { CallWords } from './call-screen-words'
 import { Entrance } from './entrance'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'

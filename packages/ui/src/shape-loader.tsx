@@ -4,13 +4,11 @@ import {
   Easing,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
 import { Entrance, type EntrancePreset } from './entrance'
 import { useIsOnScreen } from './illustration-on-screen'
 import {
@@ -20,6 +18,7 @@ import {
   readLoaderMoment,
   readOutline,
 } from './shape-loader-outlines'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { mixNumbers, useGlide } from './use-glide'

@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native'
-
+import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import { Icon } from './icon'
 import { PhotoCell } from './photo-grid-cell'
 import { isWholeDayChosen } from './photo-grid-choice'
@@ -13,6 +12,7 @@ import {
   type PlacedDay,
 } from './photo-grid-layout'
 import type { GridZoom, LayerMove } from './photo-grid-zoom'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 

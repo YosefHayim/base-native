@@ -3,13 +3,12 @@ import {
   Pressable,
   type PressableStateCallbackType,
   StyleSheet,
-  Text,
   View,
   type ViewInstance,
 } from 'react-native'
-
 import { Entrance } from './entrance'
 import type { ReactionCount } from './reaction-picker-rules'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 

@@ -3,12 +3,10 @@ import {
   type LayoutChangeEvent,
   type StyleProp,
   StyleSheet,
-  Text,
   View,
   type ViewStyle,
 } from 'react-native'
 import Svg from 'react-native-svg'
-
 import {
   LABEL_LINE_HEIGHT,
   LevelLines,
@@ -59,6 +57,7 @@ import {
 } from './grouped-bars-places'
 import { type BarsSpan, keepSpan, toWindow } from './grouped-bars-span'
 import { GroupedBarsStrip, type StripWords } from './grouped-bars-strip'
+import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useChartReader } from './use-chart-reader'
