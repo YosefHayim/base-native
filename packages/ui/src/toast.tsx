@@ -31,6 +31,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Spinner } from './spinner'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { pickToastPlace } from './toast-place'
 import {
   pickStayMilliseconds,
   type ShownToast,
@@ -38,6 +39,12 @@ import {
   toast,
   toastShelf,
 } from './toast-shelf'
+import {
+  MovedToaster,
+  useDialogPlaces,
+  useFooterHeight,
+  useIsInsideDialogCard,
+} from './toast-window'
 import { useTimeScale } from './use-reduced-motion'
 import {
   swipePlateLook,
@@ -125,7 +132,21 @@ interface SharedToast {
 }
 
 // One in the app is enough. It shows what toast() is called with, from anywhere.
-export function Toaster({
+export function Toaster(toaster: ToasterProps) {
+  const isInsideDialogCard = useIsInsideDialogCard()
+
+  if (isInsideDialogCard) {
+    return (
+      <MovedToaster>
+        <PlacedToaster {...toaster} />
+      </MovedToaster>
+    )
+  }
+
+  return <PlacedToaster {...toaster} />
+}
+
+function PlacedToaster({
   position = 'bottom-center',
   duration = USUAL_STAY_MILLISECONDS,
   showCloseButton = true,
@@ -140,6 +161,9 @@ export function Toaster({
   const theme = useTheme()
   const key = useId()
   const shownToasts = useShownToasts()
+  const dialog = useDialogPlaces()
+  const footerHeight = useFooterHeight()
+  const [toastsHeight, setToastsHeight] = useState(0)
 
   const isNewest = useSyncExternalStore(
     toastShelf.subscribe,
@@ -164,30 +188,65 @@ export function Toaster({
     return shownToast.toasterId == toasterId
   })
 
-  const insetLook = {
-    paddingTop: theme.dialogGap + topInset,
-    paddingBottom: theme.dialogGap + bottomInset,
+  function measureToasts(event: LayoutChangeEvent) {
+    setToastsHeight(event.nativeEvent.layout.height)
   }
+
+  function pickPlace() {
+    const wantedEdge = readEdge(position)
+
+    if (dialog == null) {
+      return {
+        edge: wantedEdge,
+        look: {
+          paddingTop: theme.dialogGap + topInset,
+          paddingBottom: theme.dialogGap + Math.max(bottomInset, footerHeight),
+        },
+      }
+    }
+
+    const { edge, distance } = pickToastPlace({
+      dialog,
+      wantedEdge,
+      toastsHeight,
+      gap: theme.dialogGap,
+      topInset,
+      bottomInset,
+    })
+
+    return { edge, look: { [edge]: distance } }
+  }
+
+  const { edge, look } = pickPlace()
+  const alignLook = pickAlignLook(position, looks)
+  // Where they fit is only known once they are drawn.
+  const isWaitingForSize = dialog != null && toastsHeight == 0
 
   return (
     <Entrance
       pointerEvents="box-none"
       preset={entrance}
-      style={[looks.viewport, pickPlaceLook(position, looks), insetLook, style]}
+      style={[looks.viewport, pickEdgeLook(edge, looks), look, style]}
     >
-      <sharedEdge.Provider value={readEdge(position)}>
-        {ownToasts.map(function showToastCard(shownToast) {
-          return (
-            <ToastCard
-              closeLabel={closeLabel}
-              key={shownToast.id}
-              shownToast={shownToast}
-              showCloseButton={showCloseButton}
-              usualDuration={duration}
-            />
-          )
-        })}
-      </sharedEdge.Provider>
+      <View
+        pointerEvents="box-none"
+        style={[looks.toasts, alignLook, isWaitingForSize && looks.unseen]}
+        onLayout={measureToasts}
+      >
+        <sharedEdge.Provider value={edge}>
+          {ownToasts.map(function showToastCard(shownToast) {
+            return (
+              <ToastCard
+                closeLabel={closeLabel}
+                key={shownToast.id}
+                shownToast={shownToast}
+                showCloseButton={showCloseButton}
+                usualDuration={duration}
+              />
+            )
+          })}
+        </sharedEdge.Provider>
+      </View>
     </Entrance>
   )
 }
@@ -314,6 +373,7 @@ export function ToastViewport({
 }: ToastViewportProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const edge = readEdge(position)
 
   const insetLook = {
     paddingTop: theme.dialogGap + topInset,
@@ -323,11 +383,16 @@ export function ToastViewport({
   return (
     <View
       pointerEvents="box-none"
-      style={[looks.viewport, pickPlaceLook(position, looks), insetLook, style]}
+      style={[
+        looks.viewport,
+        looks.toasts,
+        pickEdgeLook(edge, looks),
+        pickAlignLook(position, looks),
+        insetLook,
+        style,
+      ]}
     >
-      <sharedEdge.Provider value={readEdge(position)}>
-        {children}
-      </sharedEdge.Provider>
+      <sharedEdge.Provider value={edge}>{children}</sharedEdge.Provider>
     </View>
   )
 }
@@ -705,8 +770,13 @@ function describeLooks(theme: Theme) {
       zIndex: 1,
       start: 0,
       end: 0,
-      gap: theme.actionGap,
       paddingHorizontal: theme.dialogGap,
+    },
+    toasts: {
+      gap: theme.actionGap,
+    },
+    unseen: {
+      opacity: 0,
     },
     atTop: {
       top: 0,
@@ -895,25 +965,27 @@ function pickSlideStart(edge: ToastEdge): number {
   return SLIDE_DISTANCE
 }
 
-function pickPlaceLook(position: ToastPosition, looks: Looks) {
+function pickEdgeLook(edge: ToastEdge, looks: Looks) {
+  if (edge == 'top') {
+    return looks.atTop
+  }
+
+  return looks.atBottom
+}
+
+function pickAlignLook(position: ToastPosition, looks: Looks) {
   switch (position) {
     case 'top-left':
-      return [looks.atTop, looks.atStart]
+    case 'bottom-left':
+      return looks.atStart
 
     case 'top-center':
-      return [looks.atTop, looks.atCenter]
+    case 'bottom-center':
+      return looks.atCenter
 
     case 'top-right':
-      return [looks.atTop, looks.atEnd]
-
-    case 'bottom-left':
-      return [looks.atBottom, looks.atStart]
-
-    case 'bottom-center':
-      return [looks.atBottom, looks.atCenter]
-
     case 'bottom-right':
-      return [looks.atBottom, looks.atEnd]
+      return looks.atEnd
   }
 }
 

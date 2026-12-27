@@ -111,7 +111,7 @@
     {
       "name": "Sheet style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra style on the panel that opens."
+      "notes": "Extra style on the panel that opens. For the trigger use SheetTrigger style."
     },
     {
       "name": "Sheet entrance",
@@ -136,7 +136,7 @@
     {
       "name": "SheetContent side",
       "kind": "top | right | bottom | left",
-      "notes": "Default bottom. The edge it comes from. Left and right change places in a right-to-left app."
+      "notes": "Default bottom. The edge it comes from. Left and right are as tall as the screen, and change places in a right-to-left app."
     },
     {
       "name": "SheetContent size",
@@ -171,7 +171,7 @@
     {
       "name": "SheetContent showCloseButton",
       "kind": "boolean",
-      "notes": "Default true. A cross in the corner."
+      "notes": "Default true. A cross in the corner. Pass false for a sheet that has its own button, or that used to be a Drawer."
     },
     {
       "name": "SheetContent closeLabel",
@@ -181,7 +181,7 @@
     {
       "name": "SheetContent label",
       "kind": "string",
-      "notes": "Default the words of SheetTitle. The name a screen reader says when it opens."
+      "notes": "Default the words of SheetTitle. The name a screen reader says when it opens. Write it when there is no SheetTitle, or when the title is more than plain words."
     },
     {
       "name": "SheetContent topInset",
@@ -211,7 +211,7 @@
     {
       "name": "SheetTitle children",
       "kind": "ReactNode",
-      "notes": "The heading. Plain words are also the name a screen reader says."
+      "notes": "The heading, at most two lines. Plain words are also the name a screen reader says. Anything else needs a label on SheetContent."
     },
     {
       "name": "SheetTitle style",

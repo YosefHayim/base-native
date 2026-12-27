@@ -102,6 +102,32 @@ test('a field taller than the visible part shows its top', function showsFieldTo
   expect(nextScroll).toBe(100)
 })
 
+test('the focused field stays above the keyboard at every stop', function keepsFieldAboveKeyboard() {
+  const screenHeight = 844
+  const keyboardTop = 508
+  const headerHeight = 80
+  const footerHeight = 70
+  const lastField = { fieldTop: 900, fieldHeight: 44 }
+  const coveredShare = pickCoveredShare(screenHeight, keyboardTop)
+
+  for (const stop of STOPS) {
+    const sheetTop = screenHeight * (1 - pickRaisedStop(stop, coveredShare))
+    const bodyTop = sheetTop + headerHeight
+    const bodyHeight = keyboardTop - footerHeight - bodyTop
+    const scrolledBy = pickFieldScroll({
+      ...lastField,
+      bodyHeight,
+      scrolledBy: 0,
+    })
+    const fieldTop = bodyTop + lastField.fieldTop - scrolledBy
+
+    expect(fieldTop).toBeGreaterThanOrEqual(bodyTop)
+    expect(fieldTop + lastField.fieldHeight).toBeLessThanOrEqual(
+      keyboardTop - footerHeight,
+    )
+  }
+})
+
 test('a sheet the keyboard lifted above its stops does not jump when it is dragged', function dragsLiftedSheet() {
   const draggedShare = pickDraggedShare({
     startShare: 0.8,

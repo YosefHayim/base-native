@@ -22,6 +22,7 @@ interface SharedSheetPanel {
   nameSheet: (title: string | null) => void
   tellHasBody: (hasBody: boolean) => void
   tellHasFooter: (hasFooter: boolean) => void
+  tellFooterHeight: (footerHeight: number) => void
 }
 
 export const sharedSheet = createContext<SharedSheet | null>(null)

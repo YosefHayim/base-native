@@ -25,6 +25,7 @@ import {
 import { sharedSheetPanel, useSheet } from './sheet-shared'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { ToastFloor } from './toast-window'
 import { useRightToLeft } from './use-right-to-left'
 
 type SheetSize = 'md' | 'sm'
@@ -84,6 +85,7 @@ export function SheetContent({
   const [titleWords, setTitleWords] = useState<string | null>(null)
   const [hasBody, setHasBody] = useState(false)
   const [hasFooter, setHasFooter] = useState(false)
+  const [footerHeight, setFooterHeight] = useState(0)
 
   const isAtBottom = side == 'bottom'
   const edge = pickScreenEdge(side, isRightToLeft)
@@ -189,7 +191,7 @@ export function SheetContent({
     return { transform: [{ translateY: slide }] }
   }
 
-  function readRoomLook(): ViewStyle {
+  function readRoomLook() {
     let paddingTop = theme.dialogPadding + topInset
     let paddingBottom = theme.dialogPadding + shownInset
 
@@ -221,6 +223,13 @@ export function SheetContent({
     nameSheet: setTitleWords,
     tellHasBody: setHasBody,
     tellHasFooter: setHasFooter,
+    tellFooterHeight: setFooterHeight,
+  }
+
+  let coveredByFooter = 0
+
+  if (hasFooter) {
+    coveredByFooter = footerHeight + roomLook.paddingBottom
   }
 
   return (
@@ -265,7 +274,7 @@ export function SheetContent({
           )}
 
           <sharedSheetPanel.Provider value={panel}>
-            {children}
+            <ToastFloor footerHeight={coveredByFooter}>{children}</ToastFloor>
           </sharedSheetPanel.Provider>
 
           {showCloseButton && (

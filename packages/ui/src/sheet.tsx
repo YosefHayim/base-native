@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useLayoutEffect } from 'react'
 import {
+  type LayoutChangeEvent,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -113,7 +114,7 @@ export function SheetHeader({ children, style }: SheetPartProps) {
 
 export function SheetFooter({ children, style }: SheetPartProps) {
   const looks = useLooks(describeLooks)
-  const { hasBody, tellHasFooter } = useSheetPanel()
+  const { hasBody, tellHasFooter, tellFooterHeight } = useSheetPanel()
 
   useLayoutEffect(
     function tellPanel() {
@@ -126,8 +127,15 @@ export function SheetFooter({ children, style }: SheetPartProps) {
     [tellHasFooter],
   )
 
+  function measureFooter(event: LayoutChangeEvent) {
+    tellFooterHeight(event.nativeEvent.layout.height)
+  }
+
   return (
-    <View style={[looks.footer, hasBody && looks.footerUnderBody, style]}>
+    <View
+      style={[looks.footer, hasBody && looks.footerUnderBody, style]}
+      onLayout={measureFooter}
+    >
       {children}
     </View>
   )
@@ -153,7 +161,11 @@ export function SheetTitle({ children, style }: SheetWordsProps) {
   )
 
   return (
-    <Text accessibilityRole="header" style={[looks.title, style]}>
+    <Text
+      accessibilityRole="header"
+      numberOfLines={MOST_TITLE_LINES}
+      style={[looks.title, style]}
+    >
       {children}
     </Text>
   )
@@ -166,6 +178,8 @@ export function SheetDescription({ children, style }: SheetWordsProps) {
 }
 
 const TITLE_LINE_HEIGHT = 24
+// A long title never pushes the fields away. A screen reader still says it all.
+const MOST_TITLE_LINES = 2
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({

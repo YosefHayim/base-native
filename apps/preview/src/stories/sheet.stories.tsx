@@ -1,7 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
 import { DirectionProvider } from 'base-native/direction'
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from 'base-native/sheet'
+import {
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from 'base-native/sheet'
 import { Toaster, toast } from 'base-native/toast'
 import { useState } from 'react'
 import { Text } from 'react-native'
@@ -327,6 +334,137 @@ async function showsToastAboveIt({ userEvent }: PlayStep) {
   await expect(screen.getByText(SAVED_MESSAGE)).toBeVisible()
 
   toast.dismiss()
+}
+
+const LONG_TITLE = `${copy.topTitle}. `.repeat(12)
+const LONG_CHOICE = 'Send the order to the kitchen now'
+const OTHER_LONG_CHOICE = 'Keep the order as a draft for later'
+
+function SheetWithLongWords() {
+  function sendOrder() {
+    toast.success(SAVED_MESSAGE)
+  }
+
+  return (
+    <Sheet defaultOpen>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>{LONG_TITLE}</SheetTitle>
+        </SheetHeader>
+        <SheetBody>
+          <Text>{copy.topLine}</Text>
+        </SheetBody>
+        <SheetFooter>
+          <Button entrance="none" label={LONG_CHOICE} onPress={sendOrder} />
+          <Button
+            entrance="none"
+            label={OTHER_LONG_CHOICE}
+            onPress={sendOrder}
+          />
+        </SheetFooter>
+        <Toaster />
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+async function readRestingPlaces() {
+  const sheet = within(await screen.findByRole('dialog'))
+  const sendButton = sheet.getByRole('button', { name: LONG_CHOICE })
+  const keepButton = sheet.getByRole('button', { name: OTHER_LONG_CHOICE })
+
+  await wait(PAUSE_MILLISECONDS * 3)
+
+  return {
+    sheet,
+    sendButton,
+    send: sendButton.getBoundingClientRect(),
+    keep: keepButton.getBoundingClientRect(),
+  }
+}
+
+async function keepsLongTitleShort() {
+  const { sheet, send } = await readRestingPlaces()
+  const title = sheet.getByRole('heading')
+  const lineHeight = Number.parseFloat(getComputedStyle(title).lineHeight)
+
+  await expect(title.getBoundingClientRect().height).toBeCloseTo(
+    lineHeight * 2,
+    0,
+  )
+  await expect(title).toHaveTextContent(LONG_TITLE.trim())
+  await expect(send.bottom).toBeLessThan(window.innerHeight)
+}
+
+async function keepsFooterButtonsWhole() {
+  await expect(window.innerWidth).toBe(320)
+
+  const { send, keep } = await readRestingPlaces()
+
+  await expect(keep.top).toBeGreaterThan(send.bottom)
+
+  for (const button of [send, keep]) {
+    await expect(button.left).toBeGreaterThanOrEqual(0)
+    await expect(button.right).toBeLessThanOrEqual(320)
+    await expect(button.bottom).toBeLessThanOrEqual(window.innerHeight)
+  }
+}
+
+async function keepsFooterFreeOfToasts({ userEvent }: PlayStep) {
+  const { sheet, sendButton, send } = await readRestingPlaces()
+
+  await userEvent.click(sendButton)
+
+  await waitFor(async function standsAboveTheFooter() {
+    const shownToast = sheet.getByRole('alert')
+
+    await expect(shownToast).toBeVisible()
+    await expect(shownToast.getBoundingClientRect().bottom).toBeLessThan(
+      send.top,
+    )
+  })
+
+  toast.dismiss()
+}
+
+async function dragUpFromTheTop(step: PlayStep) {
+  await openByTrigger(step, copy.topTrigger)
+
+  const header = readHeader(copy.topTitle)
+  const sheetTop = header.parentElement?.getBoundingClientRect().top
+
+  await expect(sheetTop).toBeCloseTo(0, 0)
+
+  const startY = header.getBoundingClientRect().top + 4
+  const end = { buttons: 1, clientY: startY - 120 }
+
+  await fireEvent.mouseDown(header, { buttons: 1, clientY: startY })
+  await fireEvent.mouseMove(header, { buttons: 1, clientY: startY - 60 })
+  await fireEvent.mouseMove(header, end)
+  await wait(PAUSE_MILLISECONDS)
+  await fireEvent.mouseUp(header, end)
+  await expectClosedSheet()
+}
+
+export const TopSheetIsDraggedUp: Story = {
+  render: SheetPreview,
+  play: dragUpFromTheTop,
+}
+
+export const LongTitleTakesTwoLines: Story = {
+  render: SheetWithLongWords,
+  play: keepsLongTitleShort,
+}
+
+export const FooterButtonsStayWholeOnASmallPhone: Story = {
+  render: SheetWithLongWords,
+  globals: { viewport: { value: 'mobile1' } },
+  play: keepsFooterButtonsWhole,
+}
+
+export const ToastStandsAboveTheFooter: Story = {
+  render: SheetWithLongWords,
+  play: keepsFooterFreeOfToasts,
 }
 
 export const Book: Story = {

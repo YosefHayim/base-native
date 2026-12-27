@@ -8,7 +8,6 @@ import {
   useWindowDimensions,
 } from 'react-native'
 
-import { useKeyboardTop } from './sheet-keyboard-top'
 import {
   CLOSED_SHARE,
   type DragTouch,
@@ -23,6 +22,7 @@ import {
   readPlaceTowardEdge,
   type SheetSide,
 } from './sheet-rules'
+import { useKeyboardTop } from './use-keyboard-top'
 import { useTimeScale } from './use-reduced-motion'
 
 interface SheetMovementSettings {
