@@ -2,6 +2,8 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 
+import { EndlessMove } from './endless-move'
+import type { MoveStop } from './endless-move-stops'
 import { canUseNativeDriver } from './native-driver'
 import {
   DROP_START_Y,
@@ -40,8 +42,22 @@ const NEARLY_EMPTY = 0.02
 
 // One period of a wave moves by in one round, so the loop has no seam.
 const WAVES = {
-  back: { period: 160, height: 5, direction: 1, tiltShare: -0.6 },
-  front: { period: 220, height: 4, direction: -1, tiltShare: 1 },
+  back: { period: 160, height: 5, tiltShare: -0.6 },
+  front: { period: 220, height: 4, tiltShare: 1 },
+}
+
+const stillWater: MoveStop[] = [{ translateX: 0 }]
+
+// The two waves drift against each other.
+const drifts: Record<'back' | 'front', MoveStop[]> = {
+  back: [
+    { translateX: 0 },
+    { translateX: WAVES.back.period, milliseconds: DRIFT_MILLISECONDS },
+  ],
+  front: [
+    { translateX: 0 },
+    { translateX: -WAVES.front.period, milliseconds: DRIFT_MILLISECONDS },
+  ],
 }
 
 const DROP_SHAPE =
@@ -88,33 +104,6 @@ export function useLiquidMotion(filledShare: number) {
     [filledShare, isMotionReduced, liquid],
   )
 
-  useEffect(
-    function driftWaves() {
-      liquid.drift.setValue(0)
-
-      if (isMotionReduced) {
-        return
-      }
-
-      const drifting = Animated.loop(
-        Animated.timing(liquid.drift, {
-          toValue: 1,
-          duration: DRIFT_MILLISECONDS,
-          easing: Easing.linear,
-          isInteraction: false,
-          useNativeDriver: canUseNativeDriver(),
-        }),
-      )
-
-      drifting.start()
-
-      return function stopDrifting() {
-        drifting.stop()
-      }
-    },
-    [isMotionReduced, liquid],
-  )
-
   return liquid
 }
 
@@ -124,7 +113,6 @@ function createLiquidMotion(filledShare: number) {
     dropY: new Animated.Value(DROP_START_Y),
     tilt: new Animated.Value(0),
     swell: new Animated.Value(0),
-    drift: new Animated.Value(0),
   }
 }
 
@@ -191,7 +179,7 @@ function Wave({ liquid, place }: WaveProps) {
   const theme = useTheme()
   const isMotionReduced = useReducedMotion()
   const depthId = `${useId()}-depth`
-  const { period, height, direction, tiltShare } = WAVES[place]
+  const { period, height, tiltShare } = WAVES[place]
   const waveHeight = Number(isMotionReduced == false) * height
   const surface = drawSurface(period, waveHeight)
   const width = period * WAVE_COUNT
@@ -209,21 +197,14 @@ function Wave({ liquid, place }: WaveProps) {
     ],
   }
 
-  const drifting = {
-    start: (INSIDE_WIDTH - width) / 2,
-    transform: [
-      {
-        translateX: liquid.drift.interpolate({
-          inputRange: [0, 1],
-          outputRange: [0, direction * period],
-        }),
-      },
-    ],
-  }
+  const wavePlace = { start: (INSIDE_WIDTH - width) / 2 }
 
   return (
     <Animated.View style={[looks.floating, floating]}>
-      <Animated.View style={[looks.drifting, drifting]}>
+      <EndlessMove
+        stops={pickDrift(place, isMotionReduced)}
+        style={[looks.drifting, wavePlace]}
+      >
         <Svg height={DEEPEST + WAVE_ROOM} width={width}>
           <Defs>
             <LinearGradient id={depthId} x1="0" x2="0" y1="0" y2="1">
@@ -256,9 +237,17 @@ function Wave({ liquid, place }: WaveProps) {
             </>
           )}
         </Svg>
-      </Animated.View>
+      </EndlessMove>
     </Animated.View>
   )
+}
+
+function pickDrift(place: 'back' | 'front', isMotionReduced: boolean) {
+  if (isMotionReduced) {
+    return stillWater
+  }
+
+  return drifts[place]
 }
 
 function Drop({ liquid }: JarLiquidProps) {

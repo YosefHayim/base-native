@@ -5,7 +5,7 @@ import copy from '@/copy/aspect-ratio.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const wideFrame = { width: 320 }
+const wideFrame = { width: 320, maxWidth: '100%' } as const
 const filledFrame = { width: '100%', height: '100%' } as const
 
 export const aspectRatioPlayground = createPlayground({

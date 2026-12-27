@@ -11,6 +11,8 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
+import { EndlessMove } from './endless-move'
+import type { MoveStop } from './endless-move-stops'
 import {
   type HabitGardenVariant,
   PlantAboveGround,
@@ -28,7 +30,6 @@ import {
   pickPlantKind,
 } from './habit-garden-plants'
 import { MovingNumber, type NumberEffect } from './moving-number'
-import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
@@ -184,7 +185,7 @@ function Plot({
   const looks = useLooks(describeLooks)
   const shownGrowth = useSmoothNumber(growth)
   const shownMissedDays = useSmoothNumber(habit.missedDays ?? 0)
-  const sway = useSway(plotIndex)
+  const isMotionReduced = useReducedMotion()
 
   const kind = habit.plant ?? pickPlantKind(plotIndex)
   const inks = pickPlantInks(variant, kind, theme)
@@ -195,10 +196,7 @@ function Plot({
   const soilSvgHeight = SOIL_DEPTH + MOUND_HEIGHT
 
   const soilPlace = { top: (PLANT_HEIGHT - MOUND_HEIGHT) * scale }
-  const swayingPlant = {
-    marginBottom: (SOIL_DEPTH - LEAF_ROOM) * scale,
-    transform: [{ rotate: sway }],
-  }
+  const plantPlace = { marginBottom: (SOIL_DEPTH - LEAF_ROOM) * scale }
 
   return (
     <View aria-hidden pointerEvents="none" style={looks.plotContent}>
@@ -216,7 +214,10 @@ function Plot({
         </Svg>
       </View>
 
-      <Animated.View style={[looks.plant, swayingPlant]}>
+      <EndlessMove
+        stops={pickBreeze(plotIndex, isMotionReduced)}
+        style={[looks.plant, plantPlace]}
+      >
         <Svg
           height={plantSvgHeight * scale}
           viewBox={`${startOfDrawing} ${-PLANT_HEIGHT} ${PLANT_WIDTH} ${plantSvgHeight}`}
@@ -229,7 +230,7 @@ function Plot({
             missedDays={shownMissedDays}
           />
         </Svg>
-      </Animated.View>
+      </EndlessMove>
 
       <View style={looks.caption}>
         <Text numberOfLines={1} style={looks.name}>
@@ -299,55 +300,35 @@ function useSmoothNumber(target: number): number {
   return shownNumber
 }
 
-function useSway(plotIndex: number) {
-  const isMotionReduced = useReducedMotion()
-  const [sway] = useState(function createSway() {
-    return new Animated.Value(0)
-  })
+function pickBreeze(plotIndex: number, isMotionReduced: boolean) {
+  if (isMotionReduced) {
+    return noWind
+  }
 
-  useEffect(
-    function swayInTheWind() {
-      if (isMotionReduced) {
-        sway.setValue(0)
-
-        return
-      }
-
-      // Different times, so that plants never move like one row.
-      const milliseconds = 1900 + (plotIndex % 4) * 270
-
-      function lean(toValue: number, easing: (share: number) => number) {
-        return Animated.timing(sway, {
-          toValue,
-          easing,
-          duration: milliseconds * Math.max(Math.abs(toValue) * 1.6, 1),
-          isInteraction: false,
-          useNativeDriver: canUseNativeDriver(),
-        })
-      }
-
-      const breeze = Animated.loop(
-        Animated.sequence([
-          lean(1, Easing.out(Easing.sin)),
-          lean(-0.7, Easing.inOut(Easing.sin)),
-          lean(0, Easing.in(Easing.sin)),
-        ]),
-      )
-
-      breeze.start()
-
-      return function stopSwaying() {
-        breeze.stop()
-      }
-    },
-    [isMotionReduced, plotIndex, sway],
-  )
-
-  return sway.interpolate({
-    inputRange: [-1, 1],
-    outputRange: ['-1.4deg', '1.4deg'],
-  })
+  return breezes[plotIndex % breezes.length] ?? noWind
 }
+
+function planBreeze(milliseconds: number): MoveStop[] {
+  return [
+    { rotateDegrees: 0 },
+    {
+      rotateDegrees: 1.4,
+      milliseconds: milliseconds * 1.6,
+      curve: 'sineOut',
+    },
+    {
+      rotateDegrees: -0.98,
+      milliseconds: milliseconds * 1.12,
+      curve: 'sineInOut',
+    },
+    { rotateDegrees: 0, milliseconds, curve: 'sineIn' },
+  ]
+}
+
+const noWind: MoveStop[] = [{ rotateDegrees: 0 }]
+
+// Different times, so that plants never move like one row.
+const breezes = [1900, 2170, 2440, 2710].map(planBreeze)
 
 const PLANT_WIDTH = 160
 const PLANT_HEIGHT = 204

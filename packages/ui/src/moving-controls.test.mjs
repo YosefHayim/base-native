@@ -11,7 +11,14 @@ const CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED = ['stepper.tsx', 'toggle.tsx']
 // A new page starts at its top at once. Nobody sees it scroll.
 const CONTROLS_THAT_ONLY_JUMP = ['screen-frame.tsx']
 
+// This one moves whatever a control gives it, so the control has to ask.
+const ENDLESS_MOVE_FILES = ['endless-move.tsx', 'endless-move.web.tsx']
+
 function isMoving(source) {
+  if (source.includes('<EndlessMove')) {
+    return true
+  }
+
   const isAnimated =
     source.includes('Animated.timing') ||
     source.includes('Animated.spring') ||
@@ -34,7 +41,10 @@ const movingControls = readdirSync(folder).filter(
       return false
     }
 
-    if (CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED.includes(fileName)) {
+    if (
+      CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED.includes(fileName) ||
+      ENDLESS_MOVE_FILES.includes(fileName)
+    ) {
       return false
     }
 
@@ -58,5 +68,6 @@ test('every control that moves asks whether the person wants less motion', funct
   )
 
   expect(movingControls).toContain('entrance.tsx')
+  expect(movingControls).toContain('spinner.tsx')
   expect(controlsThatNeverAsk).toEqual([])
 })

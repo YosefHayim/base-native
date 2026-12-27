@@ -9,7 +9,7 @@ import copy from '@/copy/resizable.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const groupSize = { width: 280, height: 160 }
+const groupSize = { width: 280, height: 160, maxWidth: '100%' } as const
 const panelSpace = { padding: 16 }
 
 export const resizablePlayground = createPlayground({

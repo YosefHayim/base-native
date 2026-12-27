@@ -15,6 +15,7 @@
   "mainMenu": "Main menu",
   "openMenu": "Open menu",
   "closeMenu": "Close menu",
+  "pageLoading": "Loading page",
   "searchButton": "Search components",
   "searchShortcut": "⌘K",
   "searchPlaceholder": "Search {count} components",

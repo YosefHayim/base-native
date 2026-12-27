@@ -7,7 +7,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const tapeWidth = { width: 320 }
+const tapeWidth = { width: 320, maxWidth: '100%' } as const
 
 export const tapeMeasurePlayground = createPlayground({
   control: TapeMeasure,

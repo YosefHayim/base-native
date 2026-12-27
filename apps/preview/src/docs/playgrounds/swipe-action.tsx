@@ -16,7 +16,7 @@ const trailingButtons: readonly SwipeButton[] = [
   { name: 'delete', label: copy.delete, variant: 'destructive' },
 ]
 
-const stageWidth = { width: 300 }
+const stageWidth = { width: 300, maxWidth: '100%' } as const
 
 export const swipeActionPlayground = createPlayground({
   control: SwipeAction,

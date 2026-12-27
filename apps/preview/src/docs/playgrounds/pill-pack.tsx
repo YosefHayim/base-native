@@ -7,7 +7,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const packWidth = { width: 260 }
+const packWidth = { width: 260, maxWidth: '100%' } as const
 
 export const pillPackPlayground = createPlayground({
   control: PillPack,

@@ -9,7 +9,7 @@ import copy from '@/copy/accordion.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const wideFrame = { width: 320 }
+const wideFrame = { width: 320, maxWidth: '100%' } as const
 
 export const accordionPlayground = createPlayground({
   control: Accordion,

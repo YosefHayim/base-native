@@ -8,7 +8,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const comparisonSize = { width: 320 }
+const comparisonSize = { width: 320, maxWidth: '100%' } as const
 const photoSize = { width: '100%', aspectRatio: 1.6 } as const
 
 export const imageComparisonPlayground = createPlayground({
