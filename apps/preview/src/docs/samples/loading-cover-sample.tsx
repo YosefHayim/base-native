@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { LoadingCover } from 'base-native/loading-cover'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/loading-cover.json'
@@ -22,23 +22,23 @@ const looks = StyleSheet.create({
     gap: 6,
     padding: 16,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusExtraLarge,
+    borderColor: design.border,
+    borderRadius: design.radiusExtraLarge,
     borderCurve: 'continuous',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
   },
   time: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontVariant: ['tabular-nums'],
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

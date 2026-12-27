@@ -1,5 +1,5 @@
 import { DatePicker } from 'base-native/date-picker'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/date-picker.json'
@@ -24,13 +24,13 @@ export function DatePickerShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },

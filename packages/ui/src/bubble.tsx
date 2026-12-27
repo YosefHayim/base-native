@@ -6,10 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 type BubbleVariant =
   | 'primary'
@@ -157,13 +157,13 @@ const reactionAboveMessage = 1
 const reactionHangOut = '75%'
 const reactionHangUp = '-75%'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     group: {
       flexDirection: 'column',
       alignSelf: 'stretch',
       minWidth: 0,
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     bubble: {
       flexDirection: 'column',
@@ -184,57 +184,57 @@ function describeLooks(theme: Theme) {
     },
     content: {
       overflow: 'hidden',
-      borderRadius: theme.radiusLarge,
-      padding: theme.fieldPaddingHorizontal,
+      borderRadius: design.radiusLarge,
+      padding: design.fieldPaddingHorizontal,
     },
     message: {
       flexShrink: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       lineHeight: 20,
     },
     defaultPlate: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     defaultLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     secondaryPlate: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     secondaryLabel: {
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
     },
     mutedPlate: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     mutedLabel: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     tintedPlate: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     tintedLabel: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     outlinePlate: {
-      backgroundColor: theme.background,
-      borderColor: theme.border,
+      backgroundColor: design.background,
+      borderColor: design.border,
       borderWidth: outlineBorderWidth,
     },
     outlineLabel: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     ghostPlate: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     ghostLabel: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     destructivePlate: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     destructiveLabel: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     reactions: {
       position: 'absolute',
@@ -243,14 +243,14 @@ function describeLooks(theme: Theme) {
       flexShrink: 0,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       // A ring in the page colour cuts the reaction out of the bubble under it.
-      borderWidth: theme.switchInset,
-      borderColor: theme.background,
-      borderRadius: theme.radiusLarge,
-      gap: theme.captionGap,
-      paddingHorizontal: theme.captionGap,
-      paddingVertical: theme.switchInset,
+      borderWidth: design.switchInset,
+      borderColor: design.background,
+      borderRadius: design.radiusLarge,
+      gap: design.captionGap,
+      paddingHorizontal: design.captionGap,
+      paddingVertical: design.switchInset,
     },
     reactionsTop: {
       top: 0,
@@ -261,14 +261,14 @@ function describeLooks(theme: Theme) {
       transform: [{ translateY: reactionHangOut }],
     },
     reactionsStart: {
-      start: theme.fieldPaddingHorizontal,
+      start: design.fieldPaddingHorizontal,
     },
     reactionsEnd: {
-      end: theme.fieldPaddingHorizontal,
+      end: design.fieldPaddingHorizontal,
     },
     reactionLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
   })
 

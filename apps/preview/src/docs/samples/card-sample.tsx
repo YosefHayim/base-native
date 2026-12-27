@@ -5,7 +5,7 @@ import {
   CardHeader,
   CardTitle,
 } from 'base-native/card'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/card.json'
@@ -41,7 +41,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
   message: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { StickerPeel } from 'base-native/sticker-peel'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/sticker-peel.json'
@@ -73,10 +73,10 @@ const looks = StyleSheet.create({
     gap: 4,
     padding: 16,
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 16,
     borderCurve: 'continuous',
-    backgroundColor: theme.sidebar,
+    backgroundColor: design.sidebar,
   },
   tallPage: {
     height: 260,
@@ -90,7 +90,7 @@ const looks = StyleSheet.create({
     alignSelf: 'center',
     borderWidth: 9,
     borderBottomWidth: 0,
-    borderColor: theme.foreground,
+    borderColor: design.foreground,
     borderTopStartRadius: 16,
     borderTopEndRadius: 16,
   },
@@ -100,23 +100,23 @@ const looks = StyleSheet.create({
     justifyContent: 'flex-end',
     padding: 14,
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 28,
     borderCurve: 'continuous',
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   refill: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '600',
     letterSpacing: -0.2,
   },
   note: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },

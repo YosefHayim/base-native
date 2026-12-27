@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -100,7 +100,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -113,18 +113,18 @@ const looks = StyleSheet.create({
     paddingStart: 14,
     paddingVertical: 5,
     borderStartWidth: 1,
-    borderStartColor: theme.transparent,
+    borderStartColor: design.transparent,
   },
   currentLink: {
     borderStartColor: docsColors.accent,
   },
   label: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },
   currentLabel: {
-    color: theme.foreground,
+    color: design.foreground,
     fontWeight: '500',
   },
 })

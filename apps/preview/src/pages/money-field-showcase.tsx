@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { MoneyField } from 'base-native/money-field'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -72,13 +72,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   note: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   total: {
@@ -87,10 +87,10 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: 20,
     borderTopWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontWeight: '600',
     letterSpacing: -0.6,

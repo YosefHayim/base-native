@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Progress } from 'base-native/progress'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/progress.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -25,10 +25,10 @@ export function ProgressPreview() {
 const looks = StyleSheet.create({
   sample: {
     width: barWidth,
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

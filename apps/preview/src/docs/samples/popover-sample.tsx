@@ -1,5 +1,5 @@
 import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/popover.json'
@@ -26,20 +26,20 @@ const looks = StyleSheet.create({
   stack: {
     alignSelf: 'stretch',
     alignItems: 'center',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   card: {
     alignSelf: 'stretch',
-    gap: theme.captionGap,
-    padding: theme.buttonPaddingHorizontal,
+    gap: design.captionGap,
+    padding: design.buttonPaddingHorizontal,
     borderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.card,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.card,
   },
   title: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '600',
   },
 })

@@ -6,6 +6,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import {
   countReadyWords,
   moveFlow,
@@ -16,8 +18,6 @@ import {
   type WordFlow,
 } from './streaming-text-pace'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type { StreamingTextStatus } from './streaming-text-pace'
@@ -254,22 +254,22 @@ function pickLiveRegion(isArriving: boolean): 'none' | 'polite' {
 const RESTING_FLOW: WordFlow = { front: 0, speed: 0, ages: [] }
 const LINE_HEIGHT_SHARE = 1.55
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     words: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     small: {
-      fontSize: theme.labelSize,
-      lineHeight: theme.labelSize * LINE_HEIGHT_SHARE,
+      fontSize: design.labelSize,
+      lineHeight: design.labelSize * LINE_HEIGHT_SHARE,
     },
     medium: {
-      fontSize: theme.bodySize,
-      lineHeight: theme.bodySize * LINE_HEIGHT_SHARE,
+      fontSize: design.bodySize,
+      lineHeight: design.bodySize * LINE_HEIGHT_SHARE,
     },
     large: {
-      fontSize: theme.titleSize,
-      lineHeight: theme.titleSize * LINE_HEIGHT_SHARE,
+      fontSize: design.titleSize,
+      lineHeight: design.titleSize * LINE_HEIGHT_SHARE,
     },
   })
 

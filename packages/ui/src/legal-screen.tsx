@@ -11,6 +11,8 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon } from './icon'
 import type { SharedWords } from './language'
@@ -19,8 +21,6 @@ import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { ScreenReadingFrame } from './screen-reading-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReadingPlace } from './use-reading-place'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
@@ -432,7 +432,7 @@ function ContentsButton({
   closeLabel,
   onPress,
 }: ContentsButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   let label = openLabel
@@ -458,7 +458,7 @@ function ContentsButton({
         {shownWords}
       </Text>
       <Icon
-        color={theme.mutedForeground}
+        color={design.mutedForeground}
         height={16}
         name={signName}
         width={16}
@@ -530,10 +530,10 @@ function Contents({
 
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 30,
       fontWeight: '700',
       letterSpacing: -0.8,
@@ -541,7 +541,7 @@ function describeLooks(theme: Theme) {
     },
     updated: {
       marginTop: 8,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
     },
@@ -550,7 +550,7 @@ function describeLooks(theme: Theme) {
       gap: 24,
       marginTop: 20,
       borderBottomWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     tab: {
       minHeight: TOUCH_SIDE,
@@ -559,28 +559,28 @@ function describeLooks(theme: Theme) {
       gap: 6,
       marginBottom: -1,
       borderBottomWidth: 2,
-      borderColor: theme.transparent,
+      borderColor: design.transparent,
     },
     tabChosen: {
-      borderColor: theme.primaryInk,
+      borderColor: design.primaryInk,
     },
     tabLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       fontWeight: '600',
     },
     tabLabelChosen: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     tabMinutes: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },
     whatCounts: {
       marginTop: 16,
       marginBottom: 12,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
     },
@@ -591,7 +591,7 @@ function describeLooks(theme: Theme) {
     sectionShort: {
       paddingVertical: 16,
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     sectionHeading: {
       flexDirection: 'row',
@@ -599,26 +599,26 @@ function describeLooks(theme: Theme) {
       gap: 10,
     },
     sectionNumber: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       fontVariant: ['tabular-nums'],
       lineHeight: 21,
     },
     sectionTitle: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       fontWeight: '500',
       lineHeight: 21,
     },
     changed: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       fontSize: 13,
       fontWeight: '600',
     },
     short: {
       marginTop: 6,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontWeight: '600',
       letterSpacing: -0.3,
@@ -629,7 +629,7 @@ function describeLooks(theme: Theme) {
       marginTop: 14,
     },
     paragraph: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 24,
     },
@@ -640,7 +640,7 @@ function describeLooks(theme: Theme) {
       marginTop: 20,
     },
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 14,
       lineHeight: 19,
       textAlign: 'center',
@@ -658,13 +658,13 @@ function describeLooks(theme: Theme) {
     },
     contentsButtonWords: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
     },
     contents: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     contentsList: {
       width: '100%',
@@ -680,17 +680,17 @@ function describeLooks(theme: Theme) {
       gap: 12,
       paddingVertical: 12,
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     contentsNumber: {
       width: 20,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       fontVariant: ['tabular-nums'],
     },
     contentsTitle: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       lineHeight: 22,
     },

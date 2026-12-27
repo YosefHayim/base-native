@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Animated, Pressable, StyleSheet } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { DISC_SIZE, type Point } from './thumb-menu-arc'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -58,7 +58,7 @@ interface FanDiscProps {
 export function FanDisc(props: FanDiscProps) {
   const { action, from, to, left, highlighted, onHighlight, onPick } = props
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isMotionReduced = useReducedMotion()
 
   const [opened] = useState(function createOpened() {
@@ -103,21 +103,21 @@ export function FanDisc(props: FanDiscProps) {
   )
 
   // A step off the background, so a disc stands out from the dimmed dark page.
-  let discColor = theme.secondary
-  let iconColor = theme.foreground
+  let discColor = design.secondary
+  let iconColor = design.foreground
 
   if (action.destructive) {
-    iconColor = theme.destructive
+    iconColor = design.destructive
   }
 
   if (highlighted) {
-    discColor = theme.primary
-    iconColor = theme.primaryForeground
+    discColor = design.primary
+    iconColor = design.primaryForeground
   }
 
   if (highlighted && action.destructive) {
-    discColor = theme.destructive
-    iconColor = theme.destructiveForeground
+    discColor = design.destructive
+    iconColor = design.destructiveForeground
   }
 
   const movement = {
@@ -176,7 +176,7 @@ export function FanDisc(props: FanDiscProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     slot: {
       position: 'absolute',
@@ -186,13 +186,13 @@ function describeLooks(theme: Theme) {
       height: DISC_SIZE,
       borderRadius: DISC_SIZE / 2,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       alignItems: 'center',
       justifyContent: 'center',
-      boxShadow: theme.panelShadow,
+      boxShadow: design.panelShadow,
     },
     letter: {
-      fontSize: theme.titleSize,
+      fontSize: design.titleSize,
       fontWeight: '600',
     },
   })

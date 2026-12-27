@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Switch } from 'base-native/switch'
-import { theme } from 'base-native/theme'
 import { TreeView } from 'base-native/tree-view'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -40,7 +40,7 @@ export function TreeViewShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -56,7 +56,7 @@ const looks = StyleSheet.create({
     gap: 16,
   },
   label: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

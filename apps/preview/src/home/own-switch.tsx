@@ -1,6 +1,6 @@
+import type { Design } from 'base-native/design'
+import { prepareLooks, useLooks } from 'base-native/design-provider'
 import { canUseNativeDriver } from 'base-native/native-driver'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { useTimeScale } from 'base-native/use-reduced-motion'
 import { useEffect, useState } from 'react'
 import { Animated, Pressable, StyleSheet } from 'react-native'
@@ -68,7 +68,7 @@ export function OwnSwitch({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     track: {
       height: TRACK_HEIGHT,
@@ -76,17 +76,17 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       paddingHorizontal: TRACK_INSET,
       borderRadius: TRACK_HEIGHT,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     onTrack: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     thumb: {
       width: THUMB_SIDE,
       height: THUMB_SIDE,
       borderRadius: THUMB_SIDE,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
   })
 

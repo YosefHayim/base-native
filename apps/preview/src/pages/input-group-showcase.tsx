@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   InputGroup,
   InputGroupAddon,
@@ -6,7 +7,6 @@ import {
   InputGroupInput,
   InputGroupText,
 } from 'base-native/input-group'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
 
@@ -83,20 +83,20 @@ export function InputGroupShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   note: {
     marginTop: -16,
   },
   error: {
-    color: theme.destructive,
+    color: design.destructive,
     fontSize: 13,
   },
 })

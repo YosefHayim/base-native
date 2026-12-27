@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { COLUMN_HEADING, type KanbanColumn } from './kanban-board-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface KanbanColumnPlateProps {
   column: KanbanColumn
@@ -74,21 +74,21 @@ export function KanbanColumnPlate({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     column: {
       borderWidth: 1,
-      borderColor: theme.transparent,
-      borderRadius: theme.radiusPanel,
+      borderColor: design.transparent,
+      borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     landing: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
     },
     refusing: {
-      borderColor: theme.border,
-      backgroundColor: theme.accent,
+      borderColor: design.border,
+      backgroundColor: design.accent,
     },
     // Together with the border on top the first card starts right below it.
     heading: {
@@ -100,8 +100,8 @@ function describeLooks(theme: Theme) {
     },
     label: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
       letterSpacing: -0.1,
     },
@@ -111,15 +111,15 @@ function describeLooks(theme: Theme) {
       gap: 4,
     },
     count: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       fontVariant: ['tabular-nums'],
       fontWeight: '500',
     },
     empty: {
       paddingTop: 14,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       textAlign: 'center',
     },
   })

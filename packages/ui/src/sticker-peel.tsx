@@ -10,6 +10,8 @@ import {
 } from 'react-native'
 
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { StickerOutline } from './sticker-peel-figure'
 import {
   type Frame,
@@ -32,8 +34,6 @@ import {
   type StickerDrop,
 } from './sticker-peel-sticker'
 import { englishStickerPeelWords, listPlaceWords } from './sticker-peel-words'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { PlacedSticker, StickerPlace } from './sticker-peel-rules'
@@ -100,7 +100,7 @@ export function StickerPeel({
   takeOffLabel,
   style,
 }: StickerPeelProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const side = STICKER_SIDES[size]
   const words = useWords('stickerPeel', englishStickerPeelWords, {
@@ -343,11 +343,11 @@ export function StickerPeel({
 
   function drawPlaced(sticker: PlacedSticker) {
     const { id } = sticker
-    const design = stickers.find(function hasId(candidate) {
+    const stickerDesign = stickers.find(function hasId(candidate) {
       return candidate.id == id
     })
 
-    if (design == null) {
+    if (stickerDesign == null) {
       return null
     }
 
@@ -478,11 +478,11 @@ export function StickerPeel({
           onKeyDown={handleKey}
           onPress={doNothing}
           onScreenReaderPress={moveOn}
-          outline={design.outline ?? 'square'}
+          outline={stickerDesign.outline ?? 'square'}
           size={side}
           spokenLabel={describePlaced(sticker)}
         >
-          {design.content}
+          {stickerDesign.content}
         </LooseSticker>
       </View>
     )
@@ -521,10 +521,10 @@ export function StickerPeel({
       >
         <View pointerEvents="none" style={looks.outline}>
           <StickerOutline
-            fill={theme.secondaryPressed}
+            fill={design.secondaryPressed}
             outline={outline}
             size={side}
-            stroke={theme.focusRing}
+            stroke={design.focusRing}
           />
         </View>
 
@@ -598,7 +598,7 @@ function subtract(from: Point, removed: Point): Point {
 
 function doNothing() {}
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
@@ -624,8 +624,8 @@ function describeLooks(theme: Theme) {
       bottom: -5,
       left: -5,
       borderWidth: 2,
-      borderColor: theme.primaryInk,
-      borderRadius: theme.radiusExtraLarge + 5,
+      borderColor: design.primaryInk,
+      borderRadius: design.radiusExtraLarge + 5,
       borderCurve: 'continuous',
       opacity: 0,
     },
@@ -643,9 +643,9 @@ function describeLooks(theme: Theme) {
       rowGap: 12,
       paddingHorizontal: 8,
       paddingVertical: 16,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     outline: {
       position: 'absolute',
@@ -653,7 +653,7 @@ function describeLooks(theme: Theme) {
       left: 0,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 

@@ -5,7 +5,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from 'base-native/accordion'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet } from 'react-native'
 import { expect } from 'storybook/test'
 
@@ -69,7 +69,7 @@ function AccordionStory() {
 
 const looks = StyleSheet.create({
   accordion: {
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
 })
 

@@ -1,8 +1,8 @@
 import { Button } from 'base-native/button'
+import type { Design } from 'base-native/design'
+import { prepareLooks, useLooks } from 'base-native/design-provider'
 import { type Motion, readShare } from 'base-native/illustration-motion'
 import { Switch } from 'base-native/switch'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import type { ReactNode } from 'react'
 import { Animated, StyleSheet, Text, View } from 'react-native'
 
@@ -175,7 +175,7 @@ function createTrailMotion(below: number, strength: number): Motion {
   }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     phone: {
       top: 20,
@@ -206,10 +206,10 @@ function describeLooks(theme: Theme) {
       justifyContent: 'space-between',
       paddingHorizontal: 14,
       borderBottomWidth: 1,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     settingName: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 11.5,
       fontWeight: '500',
     },
@@ -222,19 +222,19 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       paddingHorizontal: 11,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderRadius: 15,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     sheetTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12.5,
       fontWeight: '600',
     },
     sheetLine: {
       marginTop: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
     },
     sheetButton: {
@@ -249,7 +249,7 @@ function describeLooks(theme: Theme) {
       height: 15,
       borderWidth: 1.5,
       borderTopWidth: 0,
-      borderColor: theme.primaryInk,
+      borderColor: design.primaryInk,
       borderBottomLeftRadius: 15,
       borderBottomRightRadius: 15,
       borderCurve: 'continuous',

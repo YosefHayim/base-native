@@ -17,12 +17,12 @@ import {
 } from './address-search-rules'
 import { Announcement } from './announcement'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { ScreenField } from './screen-field'
 import { Spinner } from './spinner'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export interface AddressSearchBoxLabels {
   byHand: string
@@ -389,33 +389,33 @@ function SearchEnd({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     end: {
       width: 50,
       height: 50,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
     // The edge is always there, so nothing moves when the results come.
     results: {
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.transparent,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.transparent,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
     },
     panel: {
-      borderColor: theme.border,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      backgroundColor: design.background,
     },
     note: {
       padding: 14,
       borderBottomWidth: 1,
-      borderColor: theme.border,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      borderColor: design.border,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: 20,
     },
     failed: {
@@ -424,12 +424,12 @@ function describeLooks(theme: Theme) {
       gap: 12,
       padding: 14,
       borderBottomWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     failedWords: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       lineHeight: 20,
     },
   })

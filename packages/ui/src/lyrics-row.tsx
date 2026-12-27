@@ -8,6 +8,8 @@ import {
   View,
 } from 'react-native'
 import { useIsRightToLeft } from './audio-player-wave'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import {
   type BreakRow,
   type LyricsRow,
@@ -19,8 +21,6 @@ import {
 } from './lyrics-lines'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 export type LyricsSize = 'sm' | 'md' | 'lg'
@@ -270,14 +270,14 @@ const RESTING_SCALE = 0.95
 const FADE_MILLISECONDS = 420
 const GROW_MILLISECONDS = 420
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     press: {
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       userSelect: 'none',
     },
     pressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     row: {
       paddingVertical: 10,
@@ -287,7 +287,7 @@ function describeLooks(theme: Theme) {
       transformOrigin: 'right center',
     },
     line: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '700',
       letterSpacing: -0.4,
     },
@@ -313,7 +313,7 @@ function describeLooks(theme: Theme) {
       width: 10,
       height: 10,
       borderRadius: 5,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
   })
 

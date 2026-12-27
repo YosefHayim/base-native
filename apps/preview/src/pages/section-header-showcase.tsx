@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { SectionHeader } from 'base-native/section-header'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -71,7 +71,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   shift: {
@@ -80,12 +80,12 @@ const looks = StyleSheet.create({
     gap: 16,
   },
   time: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   person: {
     flexShrink: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },

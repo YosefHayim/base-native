@@ -1,6 +1,6 @@
+import { design } from 'base-native/design'
 import { HighlightText } from 'base-native/highlight-text'
 import { TextField } from 'base-native/text-field'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -52,7 +52,7 @@ const looks = StyleSheet.create({
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
   },

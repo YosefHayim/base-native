@@ -11,11 +11,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 interface NumberKeypadWords {
@@ -313,19 +313,19 @@ function KeypadKey({
 }
 
 function DeleteMark() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg fill="none" height={24} viewBox="0 0 24 24" width={24}>
       <Path
         d="M9 5.5h9.5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9L3 12Z"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinejoin="round"
         strokeWidth={1.6}
       />
       <Path
         d="M11.5 9.5l5 5M16.5 9.5l-5 5"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeWidth={1.6}
       />
@@ -422,21 +422,21 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
     },
     keypad: {
-      gap: theme.actionGap,
-      borderRadius: theme.radiusLarge,
+      gap: design.actionGap,
+      borderRadius: design.radiusLarge,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     row: {
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     // Number keys run 1 2 3 from the left in every language.
     rowKeptLeftToRight: {
@@ -446,7 +446,7 @@ function describeLooks(theme: Theme) {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
       userSelect: 'none',
     },
@@ -454,41 +454,41 @@ function describeLooks(theme: Theme) {
       flex: 1,
     },
     keySmall: {
-      height: theme.controlHeightLarge + 4,
+      height: design.controlHeightLarge + 4,
     },
     keyMedium: {
-      height: theme.controlHeightLarge + 16,
+      height: design.controlHeightLarge + 16,
     },
     keyLarge: {
-      height: theme.controlHeightLarge + 28,
+      height: design.controlHeightLarge + 28,
     },
     digitPlate: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     pressedKey: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
       transform: [{ scale: 0.97 }],
     },
     pressedDigitPlate: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     digit: {
-      color: theme.foreground,
+      color: design.foreground,
       fontVariant: ['tabular-nums'],
       fontWeight: '500',
     },
     digitSmall: {
-      fontSize: theme.titleSize,
+      fontSize: design.titleSize,
     },
     digitMedium: {
-      fontSize: theme.titleSize + 5,
+      fontSize: design.titleSize + 5,
     },
     digitLarge: {
-      fontSize: theme.titleSize + 10,
+      fontSize: design.titleSize + 10,
     },
     extraLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

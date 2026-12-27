@@ -8,7 +8,7 @@ interface Position {
 }
 
 interface GrownPlant {
-  design: PlantDesign
+  plantDesign: PlantDesign
   growth: number
 }
 
@@ -68,12 +68,12 @@ export function blend(from: number, to: number, share: number): number {
 }
 
 // Young plants shoot up, older ones take their time.
-export function measureHeight({ design, growth }: GrownPlant): number {
+export function measureHeight({ plantDesign, growth }: GrownPlant): number {
   const quarterTurn = Math.PI / 2
   const shareToFlower = Math.sin(shareBetween(growth, 0, 1) * quarterTurn)
   const shareAfterFlower = shareBetween(growth, 1, FULL_GROWTH)
 
-  return design.height * (0.93 * shareToFlower + 0.07 * shareAfterFlower)
+  return plantDesign.height * (0.93 * shareToFlower + 0.07 * shareAfterFlower)
 }
 
 export function writeStemPath(plant: GrownPlant): string {
@@ -89,7 +89,7 @@ export function growLeaf(
   droopShare: number,
 ): GrownLeaf {
   const height = measureHeight(plant)
-  const leafHeight = leaf.at * plant.design.height
+  const leafHeight = leaf.at * plant.plantDesign.height
   // A long leaf waits until the stem stands a little higher.
   const startHeight = leafHeight + leaf.length * 0.2
   const grownShare = shareBetween(
@@ -127,7 +127,7 @@ export function growSeedLeaves(
 
 // Two young leaves lead the stem up, until the top bud takes their place.
 export function growTipLeaves(plant: GrownPlant): GrownLeaf[] {
-  const topBloom = plant.design.blooms.find(function isAtTop(bloom) {
+  const topBloom = plant.plantDesign.blooms.find(function isAtTop(bloom) {
     return bloom.at == 1
   })
   const topOpensAt = topBloom?.opensAt ?? 1
@@ -162,7 +162,7 @@ export function measureDroop(
 }
 
 export function growBloom(bloom: PlantBloom, plant: GrownPlant): GrownBloom {
-  const { design, growth } = plant
+  const { plantDesign, growth } = plant
   const firstBudAt = bloom.opensAt - 0.45
   const opensAfter = bloom.opensAt - 0.08
 
@@ -171,7 +171,7 @@ export function growBloom(bloom: PlantBloom, plant: GrownPlant): GrownBloom {
   const headDegrees =
     bloom.side * blend(bloom.budDegrees, bloom.openDegrees, openShare)
 
-  const start = placeOnStem(plant, bloom.at * design.height)
+  const start = placeOnStem(plant, bloom.at * plantDesign.height)
   const reach = bloom.neckLength * budSize
   const knee = walk(start, bloom.side * bloom.neckDegrees, reach * 0.62)
   const head = walk(knee, headDegrees, reach * 0.38)
@@ -204,14 +204,14 @@ function measureLowestDegrees(leafHeight: number, leafLength: number): number {
 
 function pickStemMiddle(plant: GrownPlant): Position {
   const height = measureHeight(plant)
-  const bend = (plant.design.bend * height) / plant.design.height
+  const bend = (plant.plantDesign.bend * height) / plant.plantDesign.height
 
   return { x: roundForPage(-bend), y: roundForPage(height * -0.5) }
 }
 
 function pickStemTip(plant: GrownPlant): Position {
   const height = measureHeight(plant)
-  const bend = (plant.design.bend * height) / plant.design.height
+  const bend = (plant.plantDesign.bend * height) / plant.plantDesign.height
 
   return { x: roundForPage(bend * 0.6), y: roundForPage(-height) }
 }

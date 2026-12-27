@@ -12,6 +12,13 @@ import {
 } from 'react-native'
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { HighlightText } from './highlight-text'
 import type { SharedWords } from './language'
 import { SearchMark } from './marks'
@@ -24,13 +31,6 @@ import {
   toggleOption,
 } from './multi-select-rules'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useRowHeight } from './use-row-height'
 
 export interface MultiSelectLabels extends Pick<SharedWords, 'search'> {
@@ -73,7 +73,7 @@ export function OptionList({
 }: OptionListProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const theme = useTheme()
+  const design = useDesign()
   const [search, setSearch] = useState('')
   const searchField = useRef<TextInputInstance>(null)
   const rows = useRef(new Map<string, ViewInstance>())
@@ -212,7 +212,7 @@ export function OptionList({
     <View onKeyDown={handleKeyDown} style={looks.panel}>
       {showSearch && (
         <View style={looks.searchRow}>
-          <SearchMark color={theme.mutedForeground} />
+          <SearchMark color={design.mutedForeground} />
           <TextInput
             ref={searchField}
             accessibilityLabel={`${labels.search}: ${label}`}
@@ -220,7 +220,7 @@ export function OptionList({
             autoCorrect={false}
             autoFocus={Platform.OS == 'web'}
             placeholder={labels.search}
-            placeholderTextColor={theme.mutedForeground}
+            placeholderTextColor={design.mutedForeground}
             returnKeyType="done"
             style={looks.searchWords}
             submitBehavior="submit"
@@ -285,7 +285,7 @@ function OptionRow({
   rememberRow,
 }: OptionRowProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const rowHeight = useRowHeight()
 
   const [isHovered, setIsHovered] = useState(false)
@@ -331,7 +331,7 @@ function OptionRow({
       style={pickRowLook}
     >
       <View style={[looks.box, isChosen && looks.boxChosen]}>
-        {isChosen && <CheckMark color={theme.primaryForeground} />}
+        {isChosen && <CheckMark color={design.primaryForeground} />}
       </View>
       <HighlightText
         search={search}
@@ -346,7 +346,7 @@ function OptionRow({
 const VISIBLE_ROWS = 6.5
 const BOX_SIDE = 18
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     panel: {
       flexShrink: 1,
@@ -354,11 +354,11 @@ function describeLooks(theme: Theme) {
     searchRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      height: theme.controlHeightLarge,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      gap: design.actionGap,
+      height: design.controlHeightLarge,
+      paddingHorizontal: design.fieldPaddingHorizontal,
       borderBottomWidth: 1,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     searchWords: {
       flexGrow: 1,
@@ -366,8 +366,8 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
       height: '100%',
       paddingVertical: 0,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       outlineStyle: 'solid',
       outlineWidth: 0,
     },
@@ -375,47 +375,47 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingTop: theme.actionGap,
-      paddingBottom: theme.captionGap / 2,
+      gap: design.actionGap,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingTop: design.actionGap,
+      paddingBottom: design.captionGap / 2,
     },
     quietWords: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       fontVariant: ['tabular-nums'],
     },
     everyWords: {
-      color: theme.primaryInk,
-      fontSize: theme.labelSize - 1,
+      color: design.primaryInk,
+      fontSize: design.labelSize - 1,
       fontWeight: '500',
     },
     scroller: {
       flexShrink: 1,
-      maxHeight: theme.controlHeight * VISIBLE_ROWS,
-      padding: theme.captionGap,
+      maxHeight: design.controlHeight * VISIBLE_ROWS,
+      padding: design.captionGap,
     },
     groupTitle: {
-      paddingHorizontal: theme.fieldPaddingHorizontal - theme.captionGap,
-      paddingTop: theme.actionGap,
-      paddingBottom: theme.captionGap / 2,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      paddingHorizontal: design.fieldPaddingHorizontal - design.captionGap,
+      paddingTop: design.actionGap,
+      paddingBottom: design.captionGap / 2,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       fontWeight: '500',
     },
     option: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap + 2,
-      paddingHorizontal: theme.fieldPaddingHorizontal - theme.captionGap,
-      borderRadius: theme.radiusMedium,
+      gap: design.actionGap + 2,
+      paddingHorizontal: design.fieldPaddingHorizontal - design.captionGap,
+      borderRadius: design.radiusMedium,
       outlineWidth: 0,
     },
     optionTouched: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     optionBlocked: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     optionWords: {
       flexShrink: 1,
@@ -426,17 +426,17 @@ function describeLooks(theme: Theme) {
       width: BOX_SIDE,
       height: BOX_SIDE,
       borderWidth: 1,
-      borderColor: theme.switchTrack,
+      borderColor: design.switchTrack,
       borderRadius: 5,
     },
     boxChosen: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     nothingFound: {
-      paddingVertical: theme.dialogGap,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      paddingVertical: design.dialogGap,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       textAlign: 'center',
     },
   })

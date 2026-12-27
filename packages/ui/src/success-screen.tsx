@@ -2,13 +2,13 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { CopyButton } from './copy-button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Illustration } from './illustration'
 import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -184,7 +184,7 @@ function joinSentences(title: string, line: string | undefined) {
   return `${title}. ${line}`
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // The drawing has empty room around it. Without that room it starts where
     // the title starts.
@@ -197,7 +197,7 @@ function describeLooks(theme: Theme) {
     },
     facts: {
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     fact: {
       minHeight: 52,
@@ -206,7 +206,7 @@ function describeLooks(theme: Theme) {
       gap: 8,
       paddingVertical: 12,
       borderTopWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     // The button has empty room at its side. Without it, the sign ends where
     // the line ends.
@@ -223,13 +223,13 @@ function describeLooks(theme: Theme) {
       rowGap: 2,
     },
     label: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
     },
     value: {
       maxWidth: '100%',
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',

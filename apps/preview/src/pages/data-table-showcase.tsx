@@ -1,5 +1,5 @@
 import { DataTable, type DataTableAction } from 'base-native/data-table'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -105,20 +105,20 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   heading: {
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
     letterSpacing: -0.2,
   },
   opened: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
   },

@@ -4,7 +4,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from 'base-native/collapsible'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text } from 'react-native'
 import { expect } from 'storybook/test'
 
@@ -19,23 +19,23 @@ const triggerBorderWidth = 1
 
 const looks = StyleSheet.create({
   panel: {
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   trigger: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    backgroundColor: design.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
     borderWidth: triggerBorderWidth,
-    paddingHorizontal: theme.buttonPaddingSmall,
+    paddingHorizontal: design.buttonPaddingSmall,
   },
   triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
   line: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
 })
 

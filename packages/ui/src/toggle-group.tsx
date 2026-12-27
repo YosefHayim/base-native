@@ -10,12 +10,11 @@ import {
   useState,
 } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { MarkerPlate, useIsRightToLeft, useMarkerPose } from './moving-marker'
 import { isMarkerStill, type MarkerGoal } from './moving-marker-shape'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { sharedToggleFill, Toggle, type ToggleFace } from './toggle'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
 import { useSelectionMotion } from './use-selection-motion'
@@ -226,7 +225,7 @@ function TravellingFill({
   thickness,
 }: TravellingFillProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const pose = useMarkerPose(goal)
   const isTravelling = goal.held || isMarkerStill(pose, goal) == false
 
@@ -248,7 +247,7 @@ function TravellingFill({
     >
       <MarkerPlate
         pose={pose}
-        radius={pickFillRadius({ isJoined, lift: pose.lift.at, theme })}
+        radius={pickFillRadius({ isJoined, lift: pose.lift.at, design })}
         raised={false}
         style={looks.fill}
         thickness={thickness}
@@ -376,22 +375,22 @@ function pickSharedMarker(
 interface FillCorners {
   isJoined: boolean
   lift: number
-  theme: Theme
+  design: Design
 }
 
 // Between joined toggles the fill ends in straight edges. It rounds them as it
 // rises and lands with straight edges again.
-function pickFillRadius({ isJoined, lift, theme }: FillCorners): number {
+function pickFillRadius({ isJoined, lift, design }: FillCorners): number {
   if (isJoined) {
-    return theme.radiusMedium * Math.min(Math.max(lift, 0), 1)
+    return design.radiusMedium * Math.min(Math.max(lift, 0), 1)
   }
 
-  return theme.radiusMedium
+  return design.radiusMedium
 }
 
 const JOINED_SPACING = 0
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       alignItems: 'center',
@@ -419,10 +418,10 @@ function describeLooks(theme: Theme) {
     },
     fillRoomJoined: {
       overflow: 'hidden',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     fill: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     plain: {},
     square: {
@@ -432,20 +431,20 @@ function describeLooks(theme: Theme) {
       alignSelf: 'stretch',
     },
     leadingRowCorners: {
-      borderBottomStartRadius: theme.radiusMedium,
-      borderTopStartRadius: theme.radiusMedium,
+      borderBottomStartRadius: design.radiusMedium,
+      borderTopStartRadius: design.radiusMedium,
     },
     trailingRowCorners: {
-      borderBottomEndRadius: theme.radiusMedium,
-      borderTopEndRadius: theme.radiusMedium,
+      borderBottomEndRadius: design.radiusMedium,
+      borderTopEndRadius: design.radiusMedium,
     },
     leadingColumnCorners: {
-      borderTopEndRadius: theme.radiusMedium,
-      borderTopStartRadius: theme.radiusMedium,
+      borderTopEndRadius: design.radiusMedium,
+      borderTopStartRadius: design.radiusMedium,
     },
     trailingColumnCorners: {
-      borderBottomEndRadius: theme.radiusMedium,
-      borderBottomStartRadius: theme.radiusMedium,
+      borderBottomEndRadius: design.radiusMedium,
+      borderBottomStartRadius: design.radiusMedium,
     },
     collapseStart: {
       borderStartWidth: JOINED_SPACING,

@@ -185,7 +185,7 @@ function fadeAtTheEnd(flight: Animated.Value) {
   })
 }
 
-// A heart is red in every theme.
+// A heart is red in every design.
 export const HEART_RED = '#e5484d'
 
 const HEART_OUTLINE =

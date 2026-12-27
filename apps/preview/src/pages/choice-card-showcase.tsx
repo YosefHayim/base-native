@@ -1,5 +1,5 @@
 import { ChoiceCardGroup } from 'base-native/choice-card'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -77,7 +77,7 @@ export function ChoiceCardShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -86,7 +86,7 @@ const looks = StyleSheet.create({
     gap: 8,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   total: {
@@ -95,10 +95,10 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: 16,
     borderTopWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
   },
   sum: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 28,
     fontWeight: '600',
     letterSpacing: -0.8,

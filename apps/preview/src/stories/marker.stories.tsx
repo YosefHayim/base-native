@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { design } from 'base-native/design'
 import {
   Marker,
   MarkerContent,
   MarkerIcon,
   type MarkerVariant,
 } from 'base-native/marker'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/marker.json'
@@ -47,10 +47,10 @@ const looks = StyleSheet.create({
     width: storyWidth,
   },
   iconDot: {
-    width: theme.switchThumbSmall,
-    height: theme.switchThumbSmall,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.mutedForeground,
+    width: design.switchThumbSmall,
+    height: design.switchThumbSmall,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.mutedForeground,
   },
 })
 

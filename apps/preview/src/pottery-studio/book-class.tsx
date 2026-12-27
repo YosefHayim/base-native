@@ -2,6 +2,7 @@ import { Button } from 'base-native/button'
 import { Card, CardDescription, CardHeader, CardTitle } from 'base-native/card'
 import { CheckMark } from 'base-native/check-mark'
 import { Checkbox } from 'base-native/checkbox'
+import { useDesign } from 'base-native/design-provider'
 import { Dialog } from 'base-native/dialog'
 import { RadioGroup, RadioGroupItem } from 'base-native/radio-group'
 import {
@@ -13,7 +14,6 @@ import {
 } from 'base-native/select'
 import { Stepper } from 'base-native/stepper'
 import { TextField } from 'base-native/text-field'
-import { useTheme } from 'base-native/theme-provider'
 import { useState } from 'react'
 import { View } from 'react-native'
 
@@ -24,7 +24,7 @@ import { ControlRow } from './control-row'
 const [firstClass = ''] = copy.bookableClasses
 
 export function BookClass() {
-  const theme = useTheme()
+  const design = useDesign()
   const [studentName, setStudentName] = useState('')
   const [hasApron, setHasApron] = useState(true)
   const [isConfirming, setIsConfirming] = useState(false)
@@ -90,7 +90,7 @@ export function BookClass() {
             entrance="none"
             onCheckedChange={setHasApron}
           >
-            <CheckMark color={theme.primaryForeground} />
+            <CheckMark color={design.primaryForeground} />
           </Checkbox>
         </ControlRow>
 

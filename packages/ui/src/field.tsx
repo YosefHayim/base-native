@@ -6,10 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 type FieldOrientation = 'vertical' | 'horizontal' | 'responsive'
 type FieldLegendVariant = 'legend' | 'label'
@@ -248,80 +248,80 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
 const FIELD_FONT_WEIGHT = '500' as const
 const fieldRuleThickness = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fill: {
       width: '100%',
     },
     set: {
       flexDirection: 'column',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
     },
     stack: {
       flexDirection: 'column',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       width: '100%',
     },
     group: {
       flexDirection: 'column',
       alignItems: 'stretch',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
     },
     row: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     legend: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: FIELD_FONT_WEIGHT,
     },
     label: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: FIELD_FONT_WEIGHT,
     },
     details: {
       flexDirection: 'column',
       flex: 1,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     marked: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     separator: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       width: '100%',
     },
     rule: {
       height: fieldRuleThickness,
       flex: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     separatorWords: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     error: {
-      color: theme.destructive,
-      fontSize: theme.labelSize,
+      color: design.destructive,
+      fontSize: design.labelSize,
     },
     errorColumn: {
       flexDirection: 'column',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
   })
 

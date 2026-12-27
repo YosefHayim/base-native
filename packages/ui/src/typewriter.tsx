@@ -1,9 +1,8 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Text } from './text'
-
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type TypewriterSize = 'sm' | 'md' | 'lg'
@@ -211,13 +210,13 @@ const READING_MILLISECONDS = 1800
 const NEXT_LINE_MILLISECONDS = 320
 const ERASING_SPEED = 2
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
     lines: {
-      gap: theme.actionGap,
+      gap: design.actionGap,
       userSelect: 'none',
     },
     linesInOnePlace: {
@@ -240,30 +239,30 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
     },
     lettersSmall: {
-      fontSize: theme.labelSize,
-      lineHeight: theme.labelSize * 1.5,
+      fontSize: design.labelSize,
+      lineHeight: design.labelSize * 1.5,
     },
     lettersMedium: {
-      fontSize: theme.bodySize,
-      lineHeight: theme.bodySize * 1.5,
+      fontSize: design.bodySize,
+      lineHeight: design.bodySize * 1.5,
     },
     lettersLarge: {
-      fontSize: theme.pageTitleSize,
+      fontSize: design.pageTitleSize,
       fontWeight: '600',
       letterSpacing: -0.6,
-      lineHeight: theme.pageTitleSize * 1.25,
+      lineHeight: design.pageTitleSize * 1.25,
     },
     defaultInk: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     mutedInk: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     untypedLetters: {
-      color: theme.transparent,
+      color: design.transparent,
     },
     caret: {
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
   })
 

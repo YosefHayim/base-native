@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface SavedCardPictureProps {
@@ -20,7 +19,7 @@ export function SavedCardPicture({
   isFaded,
 }: SavedCardPictureProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const [lift] = useState(function createLift() {
     return new Animated.Value(Number(isChosen))
@@ -65,7 +64,7 @@ export function SavedCardPicture({
       <Animated.View
         style={[
           looks.shadow,
-          { backgroundColor: color ?? theme.foreground },
+          { backgroundColor: color ?? design.foreground },
           { opacity: lift, transform: [{ translateY }, { rotate }] },
         ]}
       />
@@ -73,7 +72,7 @@ export function SavedCardPicture({
       <Animated.View
         style={[
           looks.card,
-          { backgroundColor: color ?? theme.foreground },
+          { backgroundColor: color ?? design.foreground },
           { transform: [{ translateY }, { rotate }] },
         ]}
       >
@@ -93,21 +92,21 @@ const GLOW_SIDE = 52
 const CARD_MARKS = '#ffffff'
 const CHIP_COLOR = '#d9c08a'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     card: {
       width: PICTURE_WIDTH,
       height: PICTURE_HEIGHT,
       overflow: 'hidden',
       borderWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
-      borderRadius: Math.min(6, theme.radiusMedium),
+      borderColor: design.border,
+      borderRadius: Math.min(6, design.radiusMedium),
       borderCurve: 'continuous',
     },
     shadow: {
       ...StyleSheet.absoluteFill,
-      borderRadius: Math.min(6, theme.radiusMedium),
-      boxShadow: theme.panelShadow,
+      borderRadius: Math.min(6, design.radiusMedium),
+      boxShadow: design.panelShadow,
     },
     glow: {
       position: 'absolute',

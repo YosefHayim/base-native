@@ -12,12 +12,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { listShownActions } from './selection-bar-actions'
 import { AnimatedText, Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -108,7 +108,7 @@ export function SelectionBar({
     selected: formatCount,
     clearSelection: clearLabel,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -306,7 +306,7 @@ export function SelectionBar({
                   style={pickClearLook}
                 >
                   <Icon
-                    color={theme.foreground}
+                    color={design.foreground}
                     height={16}
                     name="close"
                     width={16}
@@ -328,14 +328,14 @@ export function SelectionBar({
 }
 
 function ActionTile({ action, onPress }: ActionTileProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isDisabled = action.disabled == true
-  let iconInk = theme.foreground
+  let iconInk = design.foreground
 
   // Only the icon is red: small red words are hard to read on a dark tile.
   if (action.variant == 'destructive') {
-    iconInk = theme.destructive
+    iconInk = design.destructive
   }
 
   function pickTileLook({ pressed }: PressableStateCallbackType) {
@@ -366,7 +366,7 @@ const RISE_MILLISECONDS = 340
 const SETTLE_MILLISECONDS = 220
 const SETTLE_DISTANCE = 8
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
@@ -382,10 +382,10 @@ function describeLooks(theme: Theme) {
       gap: 10,
       padding: 10,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)',
     },
     heading: {
@@ -397,8 +397,8 @@ function describeLooks(theme: Theme) {
     },
     count: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
       letterSpacing: -0.3,
       fontVariant: ['tabular-nums'],
@@ -409,7 +409,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 14,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     actions: {
       flexDirection: 'row',
@@ -424,18 +424,18 @@ function describeLooks(theme: Theme) {
       paddingBottom: 8,
       paddingStart: 2,
       paddingEnd: 2,
-      borderRadius: Math.max(theme.radiusExtraLarge - 8, 0),
+      borderRadius: Math.max(design.radiusExtraLarge - 8, 0),
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     pressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     tileLabel: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       fontWeight: '500',
     },

@@ -11,6 +11,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { useDirection } from './direction'
 import { Icon } from './icon'
 import { CloseMark } from './marks'
@@ -22,13 +29,6 @@ import {
   willReply,
 } from './swipe-reply-pull'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -78,7 +78,7 @@ export function SwipeReply({
 }: SwipeReplyProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
   const [isButtonShown, setIsButtonShown] = useState(false)
@@ -205,13 +205,17 @@ export function SwipeReply({
         style={[looks.markPlace, describeMark(pull, direction)]}
       >
         <View style={looks.mark}>
-          <Icon color={theme.mutedForeground} name="undo" width={MARK_ICON} />
+          <Icon color={design.mutedForeground} name="undo" width={MARK_ICON} />
         </View>
 
         <Animated.View
           style={[looks.mark, looks.readyMark, describeTick(tick)]}
         >
-          <Icon color={theme.primaryForeground} name="undo" width={MARK_ICON} />
+          <Icon
+            color={design.primaryForeground}
+            name="undo"
+            width={MARK_ICON}
+          />
         </Animated.View>
       </Animated.View>
 
@@ -237,7 +241,7 @@ export function SwipeReply({
           isButtonShown && disabled == false && looks.buttonShown,
         ]}
       >
-        <Icon color={theme.mutedForeground} name="undo" width={MARK_ICON} />
+        <Icon color={design.mutedForeground} name="undo" width={MARK_ICON} />
       </Pressable>
     </View>
   )
@@ -269,7 +273,7 @@ export function ReplyQuote({
   style,
 }: ReplyQuoteProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const words = useWords('swipeReply', englishWords, {
     stopReplying: closeLabel,
   })
@@ -323,7 +327,7 @@ export function ReplyQuote({
               onPress={onClose}
               style={looks.close}
             >
-              <CloseMark color={theme.mutedForeground} />
+              <CloseMark color={design.mutedForeground} />
             </Pressable>
           )}
         </View>
@@ -411,7 +415,7 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
@@ -430,10 +434,10 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: MARK_SIZE / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     readyMark: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     // Seen by a mouse over the message, or by somebody who walks to it with a
     // keyboard. A finger pulls instead.
@@ -444,7 +448,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: BUTTON_SIZE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       opacity: 0,
       pointerEvents: 'none',
     },
@@ -462,12 +466,12 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       overflow: 'hidden',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     quoteOnPrimary: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     quoted: {
       flex: 1,
@@ -483,10 +487,10 @@ function describeLooks(theme: Theme) {
       alignSelf: 'stretch',
       width: 3,
       borderRadius: 2,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     lineOnPrimary: {
-      backgroundColor: theme.primaryForeground,
+      backgroundColor: design.primaryForeground,
     },
     // Each line hugs its words, so an English name in a Hebrew chat still
     // stands at the side of the quote.
@@ -496,21 +500,21 @@ function describeLooks(theme: Theme) {
       alignItems: 'flex-start',
     },
     quoteName: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '600',
       lineHeight: 18,
     },
     quoteText: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },
     wordsOnPrimary: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     textOnPrimary: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       opacity: 0.75,
     },
     close: {

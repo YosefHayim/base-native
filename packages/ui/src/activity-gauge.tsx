@@ -1,10 +1,10 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { listZeros, mixAmounts, useGlide } from './use-glide'
 
 export type ActivityGaugeSize = 'xs' | 'sm' | 'md' | 'lg'
@@ -59,7 +59,7 @@ interface ActivityGaugeRingProps {
 }
 
 function ActivityGaugeArc({ ring }: ActivityGaugeRingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const isEmptyRing = ring.portion == 0
 
   if (isEmptyRing) {
@@ -77,7 +77,7 @@ function ActivityGaugeArc({ ring }: ActivityGaugeRingProps) {
         cy={ring.center}
         fill="none"
         r={ring.radius}
-        stroke={theme.primary}
+        stroke={design.primary}
         strokeOpacity={ring.strength}
         strokeWidth={ring.stroke}
       />
@@ -93,7 +93,7 @@ function ActivityGaugeArc({ ring }: ActivityGaugeRingProps) {
       cy={ring.center}
       fill="none"
       r={ring.radius}
-      stroke={theme.primary}
+      stroke={design.primary}
       strokeOpacity={ring.strength}
       strokeDasharray={dash}
       strokeLinecap="round"
@@ -109,9 +109,9 @@ function showArc(ring: ActivityGaugeRingDrawn) {
 
 function ActivityGaugeLegendRow({ ring }: ActivityGaugeRingProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const amountLine = readAmountLine(ring)
-  const dotLook = { backgroundColor: theme.primary, opacity: ring.strength }
+  const dotLook = { backgroundColor: design.primary, opacity: ring.strength }
 
   return (
     <View style={looks.legendRow}>
@@ -136,11 +136,11 @@ export function ActivityGauge({
   entrance,
 }: ActivityGaugeProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const side = readGaugeSide(size)
   const stroke = readRingStroke(size)
   const center = side / 2
-  const titleSize = readTitleSize(size, theme)
+  const titleSize = readTitleSize(size, design)
 
   const centerWidth = readCenterWidth(
     {
@@ -148,7 +148,7 @@ export function ActivityGauge({
       side,
       stroke,
     },
-    theme,
+    design,
   )
 
   const gaugeLabel = readGaugeLabel({ rings, subtitle: description, title })
@@ -203,7 +203,7 @@ export function ActivityGauge({
                   cy={ring.center}
                   fill="none"
                   r={ring.radius}
-                  stroke={theme.border}
+                  stroke={design.border}
                   strokeWidth={ring.stroke}
                 />
               )
@@ -234,11 +234,11 @@ export function ActivityGauge({
 const legendDotRadius = 4
 const legendDotSide = legendDotRadius + legendDotRadius
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     gauge: {
       alignItems: 'stretch',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     ringBox: {
       aspectRatio: 1,
@@ -248,25 +248,25 @@ function describeLooks(theme: Theme) {
     center: {
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '500',
       textAlign: 'center',
     },
     subtitle: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       textAlign: 'center',
     },
     legend: {
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     legendRow: {
       alignItems: 'center',
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     dot: {
       borderRadius: legendDotRadius,
@@ -274,13 +274,13 @@ function describeLooks(theme: Theme) {
       width: legendDotSide,
     },
     legendLabel: {
-      color: theme.foreground,
+      color: design.foreground,
       flex: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     legendAmount: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
   })
@@ -330,19 +330,19 @@ function readRingStroke(size: ActivityGaugeSize): number {
   }
 }
 
-function readTitleSize(size: ActivityGaugeSize, theme: Theme): number {
+function readTitleSize(size: ActivityGaugeSize, design: Design): number {
   switch (size) {
     case 'xs':
-      return theme.bodySize
+      return design.bodySize
 
     case 'sm':
-      return theme.titleSize
+      return design.titleSize
 
     case 'md':
-      return theme.titleSize
+      return design.titleSize
 
     case 'lg':
-      return theme.pageTitleSize
+      return design.pageTitleSize
   }
 }
 
@@ -393,7 +393,7 @@ function readRingPortion(ring: ActivityGaugeRing): number {
   return portion
 }
 
-// Steps of one colour stay apart in light and dark, which theme greys do not.
+// Steps of one colour stay apart in light and dark, which design greys do not.
 function readRingStrength(ringIndex: number): number {
   const ringStrengths = [1, 0.55, 0.32]
   const strength = ringStrengths[ringIndex % ringStrengths.length]
@@ -419,7 +419,7 @@ function readArcDash(radius: number, portion: number): string | null {
   return `${drawn} ${remainder}`
 }
 
-function readCenterWidth(gauge: RingBox, theme: Theme): number {
+function readCenterWidth(gauge: RingBox, design: Design): number {
   const hasNoRings = gauge.ringCount == 0
 
   if (hasNoRings) {
@@ -436,7 +436,7 @@ function readCenterWidth(gauge: RingBox, theme: Theme): number {
   const halfStroke = gauge.stroke / 2
   const innerHoleRadius = innermostRadius - halfStroke
   const innerClear = innerHoleRadius + innerHoleRadius
-  const centerInset = theme.actionGap + theme.actionGap
+  const centerInset = design.actionGap + design.actionGap
   const centerWidth = innerClear - centerInset
 
   const isCenterTooNarrow = centerWidth < 0

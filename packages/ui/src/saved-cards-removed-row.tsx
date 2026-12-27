@@ -2,10 +2,10 @@ import { useEffect, useEffectEvent, useState } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useUndoHold } from './use-undo-hold'
@@ -140,7 +140,7 @@ export function SavedCardsRemovedRow({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       minHeight: 68,
@@ -149,12 +149,12 @@ function describeLooks(theme: Theme) {
       gap: 12,
       paddingHorizontal: 12,
       paddingVertical: 12,
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     words: {
       flex: 1,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: 20,
     },
     line: {
@@ -163,7 +163,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       height: 2,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
   })
 

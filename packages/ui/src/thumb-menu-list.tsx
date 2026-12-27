@@ -6,10 +6,9 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text } from './text'
-
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { ActionIcon, type ThumbMenuAction } from './thumb-menu-disc'
 
 export const LIST_WIDTH = 208
@@ -25,7 +24,7 @@ interface ActionListProps {
 // The plain menu for a keyboard or a screen reader.
 export function ActionList({ actions, label, onPick }: ActionListProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const rows = useRef(new Map<string, ViewInstance>())
   const focusedIndex = useRef(0)
   const [focusedId, setFocusedId] = useState<string | null>(null)
@@ -77,10 +76,10 @@ export function ActionList({ actions, label, onPick }: ActionListProps) {
       style={looks.card}
     >
       {actions.map(function showRow(action, index) {
-        let color = theme.foreground
+        let color = design.foreground
 
         if (action.destructive) {
-          color = theme.destructive
+          color = design.destructive
         }
 
         return (
@@ -113,16 +112,16 @@ export function ActionList({ actions, label, onPick }: ActionListProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     card: {
       width: LIST_WIDTH,
       padding: LIST_PADDING,
-      borderRadius: theme.radiusPanel,
+      borderRadius: design.radiusPanel,
       borderWidth: 1,
-      borderColor: theme.border,
-      backgroundColor: theme.background,
-      boxShadow: theme.panelShadow,
+      borderColor: design.border,
+      backgroundColor: design.background,
+      boxShadow: design.panelShadow,
     },
     row: {
       height: LIST_ROW_HEIGHT,
@@ -130,14 +129,14 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       gap: 12,
       paddingHorizontal: 10,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     focusedRow: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     words: {
       flex: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

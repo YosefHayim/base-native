@@ -1,7 +1,7 @@
 import { ActivityFeed, ActivityFeedItem } from 'base-native/activity-feed'
 import { Button } from 'base-native/button'
 import { CrossFade } from 'base-native/cross-fade'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
 
@@ -74,8 +74,8 @@ function showApproval({ isApproved }: ApprovalProps) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '600',
   },
 })

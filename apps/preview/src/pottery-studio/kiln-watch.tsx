@@ -1,11 +1,11 @@
 import { Alert, AlertDescription, AlertTitle } from 'base-native/alert'
 import { Card, CardDescription, CardHeader, CardTitle } from 'base-native/card'
+import type { Design } from 'base-native/design'
+import { prepareLooks, useLooks } from 'base-native/design-provider'
 import { Progress } from 'base-native/progress'
 import { Slider } from 'base-native/slider'
 import { Switch } from 'base-native/switch'
 import { Text } from 'base-native/text'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -76,14 +76,14 @@ export function KilnWatch() {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     temperature: {
-      gap: theme.fieldPaddingHorizontal,
+      gap: design.fieldPaddingHorizontal,
     },
     degrees: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
   })

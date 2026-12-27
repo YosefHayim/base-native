@@ -2,10 +2,10 @@ import { useId } from 'react'
 import { Animated, Image, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { AvatarDrawing } from './avatar-drawing'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import type { Story, StorySlide } from './story-viewer-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface CardTurn {
   // Counted in stories: 1.5 lies halfway between the second and the third.
@@ -207,7 +207,7 @@ function SlidePicture({ slide, onReady }: SlidePictureProps) {
 // Words stay readable on a bright picture.
 function Shade({ edge }: ShadeProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const gradientId = useId()
 
   return (
@@ -221,15 +221,15 @@ function Shade({ edge }: ShadeProps) {
       <Svg height="100%" preserveAspectRatio="none" width="100%">
         <Defs>
           <LinearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-            <Stop offset="0" stopColor={theme.viewerBackground} />
+            <Stop offset="0" stopColor={design.viewerBackground} />
             <Stop
               offset="0.5"
-              stopColor={theme.viewerBackground}
+              stopColor={design.viewerBackground}
               stopOpacity={0.5}
             />
             <Stop
               offset="1"
-              stopColor={theme.viewerBackground}
+              stopColor={design.viewerBackground}
               stopOpacity={0}
             />
           </LinearGradient>
@@ -310,7 +310,7 @@ const EDGE_CHANGE = 0.0001
 const TURNED_DARKNESS = 0.7
 const AVATAR_SIDE = 32
 const LINE_HEIGHT = 2.5
-// Lies on a picture, which does not follow the theme either.
+// Lies on a picture, which does not follow the design either.
 const EMPTY_LINE = 'rgba(250, 250, 250, 0.36)'
 const SHADE_OVERFLOW = 44
 const EDGE_DISTANCE = 12
@@ -319,12 +319,12 @@ const LINES_DISTANCE = 6
 export const PRESS_AREA = 44
 export const HEADING_TOP = EDGE_DISTANCE + LINE_HEIGHT + LINES_DISTANCE
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     face: {
       ...StyleSheet.absoluteFill,
       overflow: 'hidden',
-      backgroundColor: theme.viewerControl,
+      backgroundColor: design.viewerControl,
       backfaceVisibility: 'hidden',
     },
     picture: {
@@ -355,7 +355,7 @@ function describeLooks(theme: Theme) {
     lineInk: {
       width: '100%',
       height: '100%',
-      backgroundColor: theme.viewerInk,
+      backgroundColor: design.viewerInk,
       transformOrigin: 'left center',
     },
     lineInkFromRight: {
@@ -373,18 +373,18 @@ function describeLooks(theme: Theme) {
       height: AVATAR_SIDE,
       overflow: 'hidden',
       borderRadius: AVATAR_SIDE / 2,
-      backgroundColor: theme.viewerControl,
+      backgroundColor: design.viewerControl,
     },
     name: {
       flexShrink: 1,
-      color: theme.viewerInk,
-      fontSize: theme.labelSize,
+      color: design.viewerInk,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     note: {
       flexGrow: 1,
-      color: theme.viewerInk,
-      fontSize: theme.labelSize,
+      color: design.viewerInk,
+      fontSize: design.labelSize,
       opacity: 0.72,
     },
     bottom: {
@@ -393,7 +393,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 20,
     },
     caption: {
-      color: theme.viewerInk,
+      color: design.viewerInk,
       fontSize: 19,
       fontWeight: '500',
       letterSpacing: -0.2,
@@ -413,7 +413,7 @@ function describeLooks(theme: Theme) {
     },
     darkness: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
     },
   })
 

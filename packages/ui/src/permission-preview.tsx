@@ -7,6 +7,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { SightColumn } from './permission-preview-lines'
 import {
   CameraPicture,
@@ -19,8 +21,6 @@ import {
 } from './permission-preview-picture'
 import { englishPermissionPreviewWords } from './permission-preview-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { LocationPrecision, PreviewContact, PreviewMessage }
@@ -385,7 +385,7 @@ function AnswerButton({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
@@ -395,40 +395,40 @@ function describeLooks(theme: Theme) {
       gap: 4,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
       letterSpacing: -0.3,
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: 20,
     },
     choices: {
       flexDirection: 'row',
       padding: 3,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     choice: {
       flex: 1,
-      minHeight: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     chosenChoice: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       boxShadow: '0 1px 4px rgba(0, 0, 0, 0.16)',
     },
     choiceWords: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     chosenWords: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     columns: {
       flexDirection: 'row',
@@ -444,34 +444,34 @@ function describeLooks(theme: Theme) {
     },
     actions: {
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     answer: {
       flex: 1,
-      minHeight: theme.controlHeightLarge,
+      minHeight: design.controlHeightLarge,
       alignItems: 'center',
       justifyContent: 'center',
-      paddingHorizontal: theme.buttonPaddingSmall,
-      borderRadius: theme.radiusLarge,
+      paddingHorizontal: design.buttonPaddingSmall,
+      borderRadius: design.radiusLarge,
       borderWidth: 1,
-      borderColor: theme.border,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      backgroundColor: design.background,
     },
     pressedAnswer: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     disabledAnswer: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     chosenAnswer: {
       opacity: 1,
       borderWidth: 2,
-      borderColor: theme.foreground,
-      backgroundColor: theme.secondary,
+      borderColor: design.foreground,
+      backgroundColor: design.secondary,
     },
     answerWords: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
   })

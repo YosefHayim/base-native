@@ -13,6 +13,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { useDirection } from './direction'
 import {
   findNearestStation,
@@ -32,8 +34,6 @@ import {
   TunerStrip,
 } from './radio-tuner-window'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -749,27 +749,27 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     window: {
       alignSelf: 'stretch',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
       cursor: 'pointer',
       touchAction: 'pan-y',
       userSelect: 'none',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     inside: {
       overflow: 'hidden',
       paddingTop: 20,
       paddingBottom: 14,
       gap: 14,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
       boxShadow: GLASS_EDGE,
       pointerEvents: 'none',
     },
@@ -778,7 +778,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 16,
     },
     quiet: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
       fontWeight: '500',

@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { TrendLine } from 'base-native/trend-line'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -76,7 +76,7 @@ export function TrendLinePreview() {
 
 const looks = StyleSheet.create({
   sentence: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     lineHeight: 28,
   },
@@ -97,7 +97,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },

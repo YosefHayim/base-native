@@ -1,12 +1,11 @@
 import { useContext } from 'react'
 import { I18nManager, Platform, StyleSheet } from 'react-native'
 import { Circle, G, Path, Rect, Svg } from 'react-native-svg'
-
+import { type ColorToken, readDesignColor } from './design'
+import { useDesign } from './design-provider'
 import { type IconName, readIconDefinition } from './icon-registry'
 import type { IconShape } from './icon-shapes'
 import { sharedDirection } from './shared-direction'
-import { type ColorToken, readThemeColor } from './theme'
-import { useTheme } from './theme-provider'
 
 export type { IconGroup, IconName } from './icon-registry'
 export { listIconGroups, listIconNames } from './icon-registry'
@@ -86,11 +85,11 @@ export function Icon({
   strokeWidth,
   width,
 }: IconProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const definition = readIconDefinition(name)
   const size = width ?? height ?? 24
   const iconHeight = height ?? width ?? size
-  const stroke = readThemeColor(color, theme)
+  const stroke = readDesignColor(color, design)
   const lineWidth = strokeWidth ?? definition.strokeWidth
   const isRightToLeft = useIsRightToLeft()
   const isTurned = isRightToLeft && definition.turnsInRightToLeft

@@ -1,7 +1,7 @@
 import { Button } from 'base-native/button'
 import { CrossFade } from 'base-native/cross-fade'
+import { design } from 'base-native/design'
 import { TabBar, type TabBarTab } from 'base-native/tab-bar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -145,18 +145,18 @@ const looks = StyleSheet.create({
     gap: 8,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     marginBottom: 8,
   },
   row: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     paddingVertical: 6,
   },
@@ -168,7 +168,7 @@ const looks = StyleSheet.create({
     borderBottomLeftRadius: 23,
     borderBottomRightRadius: 23,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   // Slides the bar's own line out of view; the clip draws it full width.
   // 12 px of side room puts the first tab's pill on the sheet's 24 px line.

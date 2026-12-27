@@ -30,7 +30,7 @@
     {
       "name": "color",
       "kind": "string",
-      "notes": "The color of the light, the lines or the dots. Default the theme's primary color."
+      "notes": "The color of the light, the lines or the dots. Default the design's primary color."
     },
     {
       "name": "paused",

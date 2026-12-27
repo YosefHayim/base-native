@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { RunSplits } from 'base-native/run-splits'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/run-splits.json'
@@ -24,13 +24,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '600',
     letterSpacing: -0.2,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

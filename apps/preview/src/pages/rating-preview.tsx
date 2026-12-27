@@ -1,6 +1,6 @@
+import { design } from 'base-native/design'
 import { RatingBadge } from 'base-native/rating-badge'
 import { RatingStars } from 'base-native/rating-stars'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/rating.json'
@@ -152,8 +152,8 @@ export function RatingPreview() {
 
 const looks = StyleSheet.create({
   darkPlate: {
-    padding: theme.dialogGap,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.foreground,
+    padding: design.dialogGap,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.foreground,
   },
 })

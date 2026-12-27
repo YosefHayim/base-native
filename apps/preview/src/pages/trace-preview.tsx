@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import {
   Trace,
   TraceCollapsible,
@@ -46,7 +46,7 @@ export function TracePreview() {
 const looks = StyleSheet.create({
   trace: {
     alignSelf: 'stretch',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
     width: '100%',
   },
 })

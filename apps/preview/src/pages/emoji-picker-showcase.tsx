@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { EmojiPicker } from 'base-native/emoji-picker'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -91,18 +91,18 @@ export function EmojiPickerShowcase() {
 
 const looks = StyleSheet.create({
   heading: { gap: 2 },
-  name: { color: theme.foreground, fontSize: 17, fontWeight: '600' },
-  when: { color: theme.mutedForeground, fontSize: 13 },
+  name: { color: design.foreground, fontSize: 17, fontWeight: '600' },
+  when: { color: design.mutedForeground, fontSize: 13 },
   bubble: {
     maxWidth: '88%',
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 18,
   },
-  theirs: { alignSelf: 'flex-start', backgroundColor: theme.secondary },
-  mine: { alignSelf: 'flex-end', backgroundColor: theme.primary },
-  message: { color: theme.foreground, fontSize: 15, lineHeight: 21 },
-  myMessage: { color: theme.primaryForeground, fontSize: 15, lineHeight: 21 },
+  theirs: { alignSelf: 'flex-start', backgroundColor: design.secondary },
+  mine: { alignSelf: 'flex-end', backgroundColor: design.primary },
+  message: { color: design.foreground, fontSize: 15, lineHeight: 21 },
+  myMessage: { color: design.primaryForeground, fontSize: 15, lineHeight: 21 },
   reactions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -114,6 +114,6 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 10,
     borderRadius: 16,
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
 })

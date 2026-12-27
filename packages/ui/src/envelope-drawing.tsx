@@ -10,7 +10,7 @@ import Svg, {
   Text as SvgText,
 } from 'react-native-svg'
 
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 
 export type SealPart = 'whole' | 'upperHalf' | 'lowerHalf'
 
@@ -50,7 +50,7 @@ const BOTTOM_FLAP =
   'M3 219 L153 107 Q170 94 187 107 L337 219 Q335 221 332 221 H8 Q5 221 3 219 Z'
 
 // Light and shade belong to the paper and the wax, so they are the same in
-// every theme and only as strong as the color under them allows.
+// every design and only as strong as the color under them allows.
 const SHADE = '#000000'
 const LIGHT = '#ffffff'
 
@@ -68,7 +68,7 @@ function EnvelopeSheet({ children }: SheetProps) {
 }
 
 export function EnvelopeInside() {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = usePaintId()
 
   return (
@@ -85,13 +85,13 @@ export function EnvelopeInside() {
         </ClipPath>
       </Defs>
 
-      <Path d={BODY} fill={theme.secondary} />
+      <Path d={BODY} fill={design.secondary} />
       <Path d={BODY} fill={SHADE} fillOpacity={0.06} />
-      <Path d={INSIDE_LINING} fill={theme.primary} />
+      <Path d={INSIDE_LINING} fill={design.primary} />
       <Path
         clipPath={`url(#${paintId}-lining)`}
         d={LINING_LINES}
-        stroke={theme.primaryForeground}
+        stroke={design.primaryForeground}
         strokeOpacity={0.2}
         strokeWidth={0.8}
       />
@@ -101,7 +101,7 @@ export function EnvelopeInside() {
 }
 
 export function OpenFlapDrawing() {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = usePaintId()
 
   return (
@@ -118,23 +118,23 @@ export function OpenFlapDrawing() {
         />
       </Defs>
 
-      <Path d={TOP_FLAP} fill={theme.secondary} />
-      <Path d={TOP_FLAP_LINING} fill={theme.primary} />
+      <Path d={TOP_FLAP} fill={design.secondary} />
+      <Path d={TOP_FLAP_LINING} fill={design.primary} />
       <Path
         clipPath={`url(#${paintId}-lining)`}
         d={LINING_LINES}
-        stroke={theme.primaryForeground}
+        stroke={design.primaryForeground}
         strokeOpacity={0.2}
         strokeWidth={0.8}
       />
       <Path d={TOP_FLAP} fill={`url(#${paintId}-shade)`} />
-      <Path d={TOP_FLAP} fill="none" stroke={theme.border} strokeWidth={1} />
+      <Path d={TOP_FLAP} fill="none" stroke={design.border} strokeWidth={1} />
     </EnvelopeSheet>
   )
 }
 
 export function PocketDrawing() {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = usePaintId()
 
   return (
@@ -159,17 +159,17 @@ export function PocketDrawing() {
 
       <G clipPath={`url(#${paintId}-body)`}>
         <SoftShadow shape={LEFT_FLAP} />
-        <Path d={LEFT_FLAP} fill={theme.secondary} />
+        <Path d={LEFT_FLAP} fill={design.secondary} />
         <Path d={LEFT_FLAP} fill={`url(#${paintId}-side)`} />
         <FoldLight shape={LEFT_FLAP} />
 
         <SoftShadow shape={RIGHT_FLAP} />
-        <Path d={RIGHT_FLAP} fill={theme.secondary} />
+        <Path d={RIGHT_FLAP} fill={design.secondary} />
         <Path d={RIGHT_FLAP} fill={`url(#${paintId}-side)`} />
         <FoldLight shape={RIGHT_FLAP} />
 
         <SoftShadow shape={BOTTOM_FLAP} />
-        <Path d={BOTTOM_FLAP} fill={theme.secondary} />
+        <Path d={BOTTOM_FLAP} fill={design.secondary} />
         <Path d={BOTTOM_FLAP} fill={`url(#${paintId}-bottom)`} />
         <FoldLight shape={BOTTOM_FLAP} />
       </G>
@@ -198,7 +198,7 @@ export function FlapShadowDrawing() {
 }
 
 export function ClosedFlapDrawing() {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = usePaintId()
 
   return (
@@ -212,7 +212,7 @@ export function ClosedFlapDrawing() {
         />
       </Defs>
 
-      <Path d={TOP_FLAP} fill={theme.secondary} />
+      <Path d={TOP_FLAP} fill={design.secondary} />
       <Path d={TOP_FLAP} fill={`url(#${paintId}-light)`} />
       <FoldLight shape={TOP_FLAP} />
     </EnvelopeSheet>
@@ -241,7 +241,7 @@ const UPPER_HALF = `M-36 -40 ${CRACK} L36 -40 Z`
 const LOWER_HALF = `M-36 40 ${CRACK} L36 40 Z`
 
 export function SealDrawing({ part, letter }: SealDrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = usePaintId()
   const letterBaseline = SEAL_LETTER_SIZE * 0.35
 
@@ -275,7 +275,7 @@ export function SealDrawing({ part, letter }: SealDrawingProps) {
             <SoftShadow shape={WAX_SHAPE} />
           </G>
 
-          <Path d={WAX_SHAPE} fill={theme.primary} />
+          <Path d={WAX_SHAPE} fill={design.primary} />
           <Path d={WAX_SHAPE} fill={`url(#${paintId}-body)`} />
           <Path
             d={STAMP_SHAPE}
@@ -304,7 +304,7 @@ export function SealDrawing({ part, letter }: SealDrawingProps) {
             {letter}
           </SvgText>
           <SvgText
-            fill={theme.primaryForeground}
+            fill={design.primaryForeground}
             fontFamily={SEAL_LETTER_FONT}
             fontSize={SEAL_LETTER_SIZE}
             textAnchor="middle"

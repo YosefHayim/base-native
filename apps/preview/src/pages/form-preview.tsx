@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   Form,
   FormControl,
@@ -7,7 +8,6 @@ import {
   FormLabel,
   useFormField,
 } from 'base-native/form'
-import { theme } from 'base-native/theme'
 import { StyleSheet, TextInput } from 'react-native'
 
 import copy from '@/copy/form.json'
@@ -25,7 +25,7 @@ function EmailInput() {
       defaultValue={copy.typedText}
       nativeID={fieldShare.id}
       placeholder={copy.placeholder}
-      placeholderTextColor={theme.mutedForeground}
+      placeholderTextColor={design.mutedForeground}
       style={looks.input}
     />
   )
@@ -57,18 +57,18 @@ export function FormPreview() {
 
 const looks = StyleSheet.create({
   form: {
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
     width: FULL_WIDTH,
   },
   input: {
-    height: theme.controlHeight,
+    height: design.controlHeight,
     width: FULL_WIDTH,
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
+    paddingHorizontal: design.fieldPaddingHorizontal,
+    borderRadius: design.radiusMedium,
     borderWidth: inputBorderWidth,
-    borderColor: theme.destructive,
-    backgroundColor: theme.background,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    borderColor: design.destructive,
+    backgroundColor: design.background,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

@@ -1,6 +1,6 @@
 import { Chart, type ChartType } from 'base-native/chart'
+import { design } from 'base-native/design'
 import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -82,14 +82,14 @@ const looks = StyleSheet.create({
   },
   title: {
     textAlign: 'center',
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '600',
   },
   subtitle: {
     textAlign: 'center',
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   // Two rows of three, so every type fits on a small phone.
   types: {

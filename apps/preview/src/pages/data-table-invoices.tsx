@@ -1,5 +1,5 @@
 import type { DataTableColumn } from 'base-native/data-table'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/data-table.json'
@@ -155,7 +155,7 @@ const looks = StyleSheet.create({
     borderWidth: 1.5,
   },
   statusLabel: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 13,
   },
   paid: {
@@ -166,11 +166,11 @@ const looks = StyleSheet.create({
     borderColor: docsColors.accent,
   },
   overdue: {
-    borderColor: theme.destructive,
-    backgroundColor: theme.destructive,
+    borderColor: design.destructive,
+    backgroundColor: design.destructive,
   },
   draft: {
-    borderColor: theme.switchTrack,
+    borderColor: design.switchTrack,
   },
 })
 

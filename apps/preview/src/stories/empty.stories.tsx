@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   Empty,
   EmptyContent,
@@ -8,7 +9,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from 'base-native/empty'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 
@@ -100,11 +100,11 @@ export const AvatarGrid: Story = {
 
 const looks = StyleSheet.create({
   empty: {
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   mediaMark: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '500',
   },
 })

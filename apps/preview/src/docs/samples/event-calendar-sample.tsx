@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/event-calendar.json'
@@ -84,7 +84,7 @@ const looks = StyleSheet.create({
     start: 0,
     end: 0,
     height: 1,
-    backgroundColor: theme.border,
+    backgroundColor: design.border,
   },
   event: {
     position: 'absolute',
@@ -93,18 +93,18 @@ const looks = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: 7,
     borderCurve: 'continuous',
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   strongEvent: {
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 10,
     fontWeight: '600',
   },
   strongTitle: {
-    color: theme.primaryForeground,
+    color: design.primaryForeground,
   },
   now: {
     position: 'absolute',
@@ -113,6 +113,6 @@ const looks = StyleSheet.create({
     width: DAY_WIDTH,
     height: 2,
     borderRadius: 1,
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
   },
 })

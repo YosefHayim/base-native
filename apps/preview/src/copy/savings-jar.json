@@ -84,7 +84,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the amount under the jar moves when it changes. Default: the theme, or else roll."
+      "notes": "How the amount under the jar moves when it changes. Default: the design, or else roll."
     },
     {
       "name": "style",

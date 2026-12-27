@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import {
   isOnStartSide,
@@ -10,8 +12,6 @@ import {
 } from './lesson-path-trail'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface LessonPathStopProps {
@@ -253,7 +253,7 @@ function BreathingLight() {
 const MARKER_BOX = 60
 const BREATH_MILLISECONDS = 1900
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     place: {
       position: 'absolute',
@@ -264,7 +264,7 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 2,
-      borderRadius: theme.radiusPanel,
+      borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
       outlineOffset: -4,
     },
@@ -286,8 +286,8 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     lesson: {
       borderRadius: 16,
@@ -303,8 +303,8 @@ function describeLooks(theme: Theme) {
       borderCurve: 'continuous',
     },
     locked: {
-      borderColor: theme.switchTrack,
-      backgroundColor: theme.background,
+      borderColor: design.switchTrack,
+      backgroundColor: design.background,
     },
     upright: {
       transform: [{ rotate: '-45deg' }],
@@ -313,12 +313,12 @@ function describeLooks(theme: Theme) {
       width: 10,
       height: 10,
       borderRadius: 5,
-      backgroundColor: theme.primaryForeground,
+      backgroundColor: design.primaryForeground,
     },
     lockedCore: {
       width: 7,
       height: 7,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     lightPlace: {
       position: 'absolute',
@@ -334,7 +334,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       borderRadius: MARKER_BOX / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
       opacity: 0.16,
     },
     farLight: {
@@ -350,26 +350,26 @@ function describeLooks(theme: Theme) {
       paddingVertical: 11,
       paddingHorizontal: 14,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusPanel,
+      borderColor: design.border,
+      borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       boxShadow: '0 8px 20px -8px rgba(0, 0, 0, 0.18)',
     },
     label: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
       letterSpacing: -0.2,
-      lineHeight: theme.labelSize + 5,
+      lineHeight: design.labelSize + 5,
     },
     lockedLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontWeight: '500',
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 2,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 2,
       lineHeight: 17,
     },
     start: {
@@ -379,8 +379,8 @@ function describeLooks(theme: Theme) {
       paddingTop: 4,
     },
     startLabel: {
-      color: theme.primaryInk,
-      fontSize: theme.labelSize - 1,
+      color: design.primaryInk,
+      fontSize: design.labelSize - 1,
       fontWeight: '600',
       lineHeight: 18,
     },

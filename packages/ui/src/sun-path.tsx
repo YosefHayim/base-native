@@ -13,6 +13,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { type Direction, useDirection } from './direction'
 import {
   MovingNumber,
@@ -35,8 +37,6 @@ import {
 import { pickSkyLight } from './sun-path-light'
 import { SunPathSky } from './sun-path-sky'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -434,7 +434,7 @@ function MarkLabel({ label, time, isNext }: MarkLabelProps) {
 }
 
 function LabelLines({ spots, labels, width, direction }: LabelLinesProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   return (
@@ -456,7 +456,7 @@ function LabelLines({ spots, labels, width, direction }: LabelLinesProps) {
               d={`M ${spot} 0 C ${spot} 9 ${labelMiddle} 5 ${labelMiddle} ${LINES_HEIGHT}`}
               fill="none"
               key={labelMiddle}
-              stroke={theme.switchTrack}
+              stroke={design.switchTrack}
               strokeWidth={1}
             />
           )
@@ -569,7 +569,7 @@ function describeLabelPlace(labels: readonly PlacedLabel[], position: number) {
   }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       width: '100%',
@@ -577,7 +577,7 @@ function describeLooks(theme: Theme) {
     sky: {
       width: '100%',
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
     },
     skyWithDrag: {
@@ -616,19 +616,19 @@ function describeLooks(theme: Theme) {
       gap: 1,
     },
     labelWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '500',
       lineHeight: 16,
     },
     labelTime: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontVariant: ['tabular-nums'],
       lineHeight: 16,
     },
     nextLabelWords: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       fontWeight: '600',
     },
   })

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { type TreeBranch, type TreeSize, TreeView } from 'base-native/tree-view'
 import { StyleSheet } from 'react-native'
 import { expect } from 'storybook/test'
@@ -27,7 +27,7 @@ const workshopBranches = [
 
 const looks = StyleSheet.create({
   tree: {
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
     width: '100%',
   },
 })

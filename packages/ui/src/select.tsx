@@ -28,6 +28,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
 import { type PanelAlign, readScrollToRow } from './floating-panel-rules'
@@ -37,8 +39,6 @@ import { describePanelLooks } from './panel-looks'
 import { PanelRow, PanelWords } from './panel-row'
 import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -295,7 +295,7 @@ export function SelectTrigger({
   style,
 }: SelectTriggerProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const { isOpen, isSelectDisabled, changeOpen, triggerRef, ...select } =
     useSelect()
   const isBlocked = isSelectDisabled || disabled
@@ -338,7 +338,7 @@ export function SelectTrigger({
         ]}
       >
         {children}
-        <ChevronDownMark color={theme.mutedForeground} />
+        <ChevronDownMark color={design.mutedForeground} />
       </Pressable>
     </View>
   )
@@ -484,7 +484,7 @@ export function SelectContent({
 // The keys scroll the list on their own, so these are only for the mouse.
 function ScrollEdgeButton({ edge, onPress }: ScrollEdgeButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Pressable
@@ -494,8 +494,8 @@ function ScrollEdgeButton({ edge, onPress }: ScrollEdgeButtonProps) {
       onPress={onPress}
       style={looks.scrollButton}
     >
-      {edge == 'up' && <ChevronUpMark color={theme.mutedForeground} />}
-      {edge == 'down' && <ChevronDownMark color={theme.mutedForeground} />}
+      {edge == 'up' && <ChevronUpMark color={design.mutedForeground} />}
+      {edge == 'down' && <ChevronDownMark color={design.mutedForeground} />}
     </Pressable>
   )
 }
@@ -633,7 +633,7 @@ const LIST_SCROLL_STEP = 40
 // A ScrollView only scrolls when its height is bounded.
 const SHOWN_ROWS = 7.5
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     anchor: {
       alignSelf: 'flex-start',
@@ -642,41 +642,41 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: theme.actionGap,
-      height: theme.controlHeight,
+      gap: design.actionGap,
+      height: design.controlHeight,
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      backgroundColor: theme.background,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      backgroundColor: design.background,
     },
     triggerSmall: {
-      height: theme.controlHeightSmall,
+      height: design.controlHeightSmall,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     selectedWords: {
-      color: theme.foreground,
+      color: design.foreground,
       flexShrink: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     placeholderWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     scroller: {
       flexGrow: 0,
       flexShrink: 1,
-      maxHeight: theme.controlHeight * SHOWN_ROWS,
+      maxHeight: design.controlHeight * SHOWN_ROWS,
     },
     groupLabel: {
       // Starts where the rows' words start: past their padding, mark and gap.
-      paddingStart: theme.actionGap + theme.switchThumb + theme.actionGap,
+      paddingStart: design.actionGap + design.switchThumb + design.actionGap,
     },
     scrollButton: {
       alignItems: 'center',
       justifyContent: 'center',
-      paddingVertical: theme.captionGap,
+      paddingVertical: design.captionGap,
     },
   })
 

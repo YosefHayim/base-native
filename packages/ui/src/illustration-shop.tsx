@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import { type Moves, readSwing, readVisit } from './illustration-motion'
 import {
@@ -40,7 +40,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const RAIL_MIDDLE = { x: 123.2, y: 111.3 }
 const RAIL_TILT = 15.8
@@ -144,14 +143,14 @@ function ShopPicture({ accent, isDetailed, isRefused }: SceneProps) {
 }
 
 function House() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Surface color={theme.border} light={[0.6, 0.18]} path={FRONT} />
-      <Surface color={theme.border} light={[-0.1, -0.26]} path={SIDE} />
-      <Surface color={theme.border} light={[0.74, 0.4]} path={ROOF_EDGE} />
-      <Surface color={theme.border} light={[-0.22, 0.06]} path={ROOF} />
+      <Surface color={design.border} light={[0.6, 0.18]} path={FRONT} />
+      <Surface color={design.border} light={[-0.1, -0.26]} path={SIDE} />
+      <Surface color={design.border} light={[0.74, 0.4]} path={ROOF_EDGE} />
+      <Surface color={design.border} light={[-0.22, 0.06]} path={ROOF} />
       <Path d={CORNERS} fill="none" stroke={LIGHT} strokeOpacity={0.5} />
     </>
   )
@@ -160,15 +159,15 @@ function House() {
 const GLASS_LIGHT = [-0.34, -0.5, -0.24]
 
 function ShopWindow() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Surface color={theme.border} light={[0.9, 0.6]} path={WINDOW_FRAME} />
-      <Surface color={theme.border} light={GLASS_LIGHT} path={WINDOW} />
+      <Surface color={design.border} light={[0.9, 0.6]} path={WINDOW_FRAME} />
+      <Surface color={design.border} light={GLASS_LIGHT} path={WINDOW} />
       <Path d={WINDOW_SHINE} fill={LIGHT} fillOpacity={0.16} />
-      <Surface color={theme.border} light={[0.9, 0.7]} path={SILL} />
-      <Surface color={theme.border} light={[0.5, 0.2]} path={SILL_FRONT} />
+      <Surface color={design.border} light={[0.9, 0.7]} path={SILL} />
+      <Surface color={design.border} light={[0.5, 0.2]} path={SILL_FRONT} />
     </>
   )
 }
@@ -178,21 +177,21 @@ interface FinePartProps {
 }
 
 function Door({ isDetailed }: FinePartProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Surface color={theme.border} light={[0.9, 0.6]} path={DOOR_FRAME} />
-      <Surface color={theme.border} light={[-0.06, -0.18]} path={DOOR} />
-      <Surface color={theme.border} light={GLASS_LIGHT} path={DOOR_GLASS} />
-      <Surface color={theme.border} light={[0.7, 0.5]} path={STEP} />
-      <Surface color={theme.border} light={[0.36, 0.1]} path={STEP_FRONT} />
-      <Surface color={theme.border} light={[-0.16, -0.26]} path={STEP_SIDE} />
+      <Surface color={design.border} light={[0.9, 0.6]} path={DOOR_FRAME} />
+      <Surface color={design.border} light={[-0.06, -0.18]} path={DOOR} />
+      <Surface color={design.border} light={GLASS_LIGHT} path={DOOR_GLASS} />
+      <Surface color={design.border} light={[0.7, 0.5]} path={STEP} />
+      <Surface color={design.border} light={[0.36, 0.1]} path={STEP_FRONT} />
+      <Surface color={design.border} light={[-0.16, -0.26]} path={STEP_SIDE} />
 
       {isDetailed && (
         <Path
           d={HANDLE}
-          stroke={theme.ring}
+          stroke={design.ring}
           strokeLinecap="round"
           strokeWidth={2}
         />
@@ -202,7 +201,7 @@ function Door({ isDetailed }: FinePartProps) {
 }
 
 function Sign({ isDetailed }: FinePartProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
@@ -216,7 +215,7 @@ function Sign({ isDetailed }: FinePartProps) {
         />
       )}
 
-      <Surface color={theme.accent} light={[0.95, 0.7]} path={SIGN} />
+      <Surface color={design.accent} light={[0.95, 0.7]} path={SIGN} />
 
       {isDetailed && (
         <Path
@@ -236,15 +235,15 @@ interface AwningProps {
 }
 
 function Awning({ accent }: AwningProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.border} light={[-0.2, -0.45]} path={AWNING_END} />
-      <Surface color={theme.accent} light={[0.9, 0.6]} path={PLAIN_STRIPES} />
+      <Surface color={design.border} light={[-0.2, -0.45]} path={AWNING_END} />
+      <Surface color={design.accent} light={[0.9, 0.6]} path={PLAIN_STRIPES} />
       <Surface color={accent} light={[0.36, 0.14]} path={ACCENT_STRIPES} />
       <Surface
-        color={theme.accent}
+        color={design.accent}
         direction="across"
         light={[0.6, 0.2]}
         path={PLAIN_SCALLOPS}
@@ -262,11 +261,11 @@ function Awning({ accent }: AwningProps) {
 
 // The box the awning rolls up into.
 function Rail() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Path {...RAIL_LINE} d={RAIL} stroke={theme.border} />
+      <Path {...RAIL_LINE} d={RAIL} stroke={design.border} />
       <Path {...RAIL_LINE} d={RAIL} stroke={LIGHT} strokeOpacity={0.5} />
       <Path
         {...RAIL_LINE}

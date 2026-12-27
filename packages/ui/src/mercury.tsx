@@ -1,6 +1,6 @@
 import { Fragment, useId } from 'react'
 import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   createPuddle,
   drawPuddle,
@@ -9,7 +9,6 @@ import {
 } from './mercury-drops'
 import { SHADES } from './mercury-metal'
 import { VOICE_RING_COUNT } from './mercury-rings'
-import { useTheme } from './theme-provider'
 import { useLivingPicture } from './use-living-picture'
 import {
   type DrawingProps,
@@ -31,7 +30,7 @@ export function Mercury(props: VoiceDrawingProps) {
 }
 
 function MetalDrawing({ state, level, size, area }: DrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const edgeId = useId()
   const picture = useLivingPicture(metalDrawing, { state, level, size, area })
 
@@ -65,7 +64,7 @@ function MetalDrawing({ state, level, size, area }: DrawingProps) {
       <Path
         d={picture.outline}
         fill={METAL.dark}
-        stroke={theme.mutedForeground}
+        stroke={design.mutedForeground}
         strokeWidth={EDGE_WIDTH}
       />
 
@@ -116,7 +115,7 @@ function MetalDrawing({ state, level, size, area }: DrawingProps) {
   )
 }
 
-// Metal has the same light and dark in every theme.
+// Metal has the same light and dark in every design.
 const METAL = { dark: '#0b0b0d', light: '#ffffff' }
 const SHADOW = '#000000'
 const SHADOW_OPACITY = 0.026

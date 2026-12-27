@@ -4,10 +4,9 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { pickHigherStop, pickLowerStop, pickPressedStop } from './sheet-rules'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface SheetHandleProps {
   label: string
@@ -103,20 +102,20 @@ const HANDLE_ACTIONS = [
 
 const BAR_HEIGHT = 5
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     handle: {
       alignItems: 'center',
       justifyContent: 'center',
       width: 96,
-      height: theme.controlHeightExtraSmall,
-      borderRadius: theme.radiusMedium,
+      height: design.controlHeightExtraSmall,
+      borderRadius: design.radiusMedium,
     },
     bar: {
       width: 40,
       height: BAR_HEIGHT,
       borderRadius: BAR_HEIGHT / 2,
-      backgroundColor: theme.ring,
+      backgroundColor: design.ring,
     },
   })
 

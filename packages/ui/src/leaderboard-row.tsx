@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { Avatar } from './avatar'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { type RankedPlayer, ROW_HEIGHT } from './leaderboard-rules'
 import { MovingNumber } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface PlayerLineProps {
@@ -128,7 +128,7 @@ export function PlayerLine({
 
 // Up and down are told by the way the arrow points, not by a color alone.
 function MovedMark({ moved }: MovedMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   if (moved == 0) {
@@ -136,11 +136,11 @@ function MovedMark({ moved }: MovedMarkProps) {
   }
 
   let arrow = 'M5 8.5 1.4 3.4a.6.6 0 0 1 .5-.9h6.2a.6.6 0 0 1 .5.9z'
-  let ink = theme.mutedForeground
+  let ink = design.mutedForeground
 
   if (moved > 0) {
     arrow = 'M5 1.5 8.6 6.6a.6.6 0 0 1-.5.9H1.9a.6.6 0 0 1-.5-.9z'
-    ink = theme.primaryInk
+    ink = design.primaryInk
   }
 
   return (
@@ -193,14 +193,14 @@ export function createGlide({ place, to, isMotionReduced }: Glide) {
   })
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       position: 'absolute',
       top: 0,
       start: 0,
       end: 0,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     climbing: {
       zIndex: 1,
@@ -212,28 +212,28 @@ function describeLooks(theme: Theme) {
       gap: 10,
       paddingStart: 8,
       paddingEnd: 14,
-      borderRadius: theme.radiusNotice,
+      borderRadius: design.radiusNotice,
       borderCurve: 'continuous',
       outlineOffset: -4,
     },
     ownLine: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     pressedLine: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     rankPlace: {
       minWidth: 24,
       alignItems: 'center',
     },
     rank: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       fontWeight: '500',
     },
     ownRank: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '700',
     },
     nameLine: {
@@ -246,14 +246,14 @@ function describeLooks(theme: Theme) {
     },
     name: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.bodySize - 1,
+      color: design.foreground,
+      fontSize: design.bodySize - 1,
       fontWeight: '500',
       letterSpacing: -0.2,
     },
     ownTag: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
     },
     moved: {
       flexDirection: 'row',
@@ -261,13 +261,13 @@ function describeLooks(theme: Theme) {
       gap: 3,
     },
     movedCount: {
-      fontSize: theme.labelSize - 2,
+      fontSize: design.labelSize - 2,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
     },
     points: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
     },

@@ -6,7 +6,7 @@ import Svg, {
   RadialGradient,
   Stop,
 } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { mixPaperTones } from './folded-paper-colors'
 import { createPaper, movePaper } from './folded-paper-motion'
 import {
@@ -14,7 +14,6 @@ import {
   MOST_LAYERS,
   PAPER_SHEET_SIDE,
 } from './folded-paper-picture'
-import { useTheme } from './theme-provider'
 import { useLivingPicture } from './use-living-picture'
 import {
   DRAWING_SIDES,
@@ -33,7 +32,7 @@ const paperDrawing = {
 }
 
 const LAYER_NUMBERS = [...Array(MOST_LAYERS).keys()]
-// A shadow is dark in every theme.
+// A shadow is dark in every design.
 const SHADOW = '#000000'
 
 export function FoldedPaper(props: VoiceDrawingProps) {
@@ -41,7 +40,7 @@ export function FoldedPaper(props: VoiceDrawingProps) {
 }
 
 function PaperDrawing({ state, level, size, area }: DrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const drawingId = useId()
   const tableId = `folded-paper-table-${drawingId}`
   const shadowId = `folded-paper-shadow-${drawingId}`
@@ -49,10 +48,10 @@ function PaperDrawing({ state, level, size, area }: DrawingProps) {
   const lineWidth = pickLineWidth(DRAWING_SIDES[size])
 
   const tones = useMemo(
-    function mixTonesOfTheme() {
-      return mixPaperTones(theme)
+    function mixTonesOfDesign() {
+      return mixPaperTones(design)
     },
-    [theme],
+    [design],
   )
 
   return (
@@ -64,9 +63,9 @@ function PaperDrawing({ state, level, size, area }: DrawingProps) {
     >
       <Defs>
         <RadialGradient id={tableId}>
-          <Stop offset="0" stopColor={theme.secondary} />
-          <Stop offset="0.55" stopColor={theme.secondary} stopOpacity={0.6} />
-          <Stop offset="1" stopColor={theme.secondary} stopOpacity={0} />
+          <Stop offset="0" stopColor={design.secondary} />
+          <Stop offset="0.55" stopColor={design.secondary} stopOpacity={0.6} />
+          <Stop offset="1" stopColor={design.secondary} stopOpacity={0} />
         </RadialGradient>
         <RadialGradient id={shadowId}>
           <Stop offset="0" stopColor={SHADOW} stopOpacity={0.36} />
@@ -96,9 +95,9 @@ function PaperDrawing({ state, level, size, area }: DrawingProps) {
         return (
           <Path
             d={layer?.outline ?? ''}
-            fill={tone?.paper ?? theme.background}
+            fill={tone?.paper ?? design.background}
             key={number}
-            stroke={tone?.line ?? theme.border}
+            stroke={tone?.line ?? design.border}
             strokeLinejoin="round"
             strokeWidth={lineWidth}
           />

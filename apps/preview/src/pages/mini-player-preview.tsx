@@ -1,8 +1,8 @@
 import { AudioPlayer } from 'base-native/audio-player'
+import { design } from 'base-native/design'
 import { DirectionProvider } from 'base-native/direction'
 import { Lyrics } from 'base-native/lyrics'
 import { MiniPlayer } from 'base-native/mini-player'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import audioCopy from '@/copy/audio-player.json'
@@ -151,10 +151,10 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     alignSelf: 'center',
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   // As high as the screen between its borders.
   hebrew: {

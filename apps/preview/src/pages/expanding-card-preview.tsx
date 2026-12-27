@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { ExpandingCard } from 'base-native/expanding-card'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -78,7 +78,7 @@ function SurpriseWalk() {
 
 const looks = StyleSheet.create({
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     lineHeight: 26,
   },

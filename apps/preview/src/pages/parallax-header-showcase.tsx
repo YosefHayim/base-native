@@ -1,7 +1,7 @@
+import { design } from 'base-native/design'
 import { Glass } from 'base-native/glass'
 import { Icon, type IconName } from 'base-native/icon'
 import { ParallaxHeader } from 'base-native/parallax-header'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -90,7 +90,7 @@ export function BarButton({ icon, label, onPress }: BarButtonProps) {
         onPress={onPress}
         style={looks.barButton}
       >
-        <Icon color={theme.foreground} height={18} name={icon} width={18} />
+        <Icon color={design.foreground} height={18} name={icon} width={18} />
       </Pressable>
     </Glass>
   )
@@ -124,25 +124,25 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '600',
     letterSpacing: -0.3,
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   part: {
     gap: 4,
   },
   partTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '600',
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 22,
   },

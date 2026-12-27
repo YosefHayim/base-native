@@ -19,7 +19,8 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
 import { followTriggerKeys, type WindowPoint } from './floating-panel-page'
@@ -33,8 +34,6 @@ import { opensPanel, type SidewaysStep } from './panel-keys'
 import { describePanelLooks, LEAST_MENU_WIDTH } from './panel-looks'
 import { sharedCloseMenu } from './panel-menu'
 import { PanelWords } from './panel-row'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export {
   MenuCheckboxItem as MenubarCheckboxItem,
@@ -295,30 +294,30 @@ const BAR_BORDER_WIDTH = 1
 // The panel keeps its distance to the bar and not to the word in it.
 const BAR_EDGE = BAR_INSET + BAR_BORDER_WIDTH
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     bar: {
       alignItems: 'stretch',
-      backgroundColor: theme.background,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
+      backgroundColor: design.background,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
       borderWidth: BAR_BORDER_WIDTH,
       flexDirection: 'row',
       gap: BAR_INSET,
-      height: theme.controlHeight,
+      height: design.controlHeight,
       padding: BAR_INSET,
     },
     menu: {
       justifyContent: 'center',
     },
     trigger: {
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       justifyContent: 'center',
-      paddingHorizontal: theme.buttonPaddingExtraSmall,
-      paddingVertical: theme.captionGap,
+      paddingHorizontal: design.buttonPaddingExtraSmall,
+      paddingVertical: design.captionGap,
     },
     triggerOpen: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     triggerWords: {
       fontWeight: '500',

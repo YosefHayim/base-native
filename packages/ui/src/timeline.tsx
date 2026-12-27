@@ -1,8 +1,8 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export type TimelineStatus = 'done' | 'current' | 'upcoming'
 
@@ -64,16 +64,16 @@ function hasTimelineConnector(
   return true
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
-      maxWidth: theme.dialogMaxWidth,
+      maxWidth: design.dialogMaxWidth,
     },
     moment: {
       flexDirection: 'row',
       alignItems: 'stretch',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     rail: {
       width: haloSide,
@@ -85,26 +85,26 @@ function describeLooks(theme: Theme) {
       height: haloSide,
       borderRadius: haloRadius,
       borderWidth: pointBorderWidth,
-      borderColor: theme.transparent,
+      borderColor: design.transparent,
       alignItems: 'center',
       justifyContent: 'center',
     },
     pointSlotCurrent: {
-      borderColor: theme.primary,
+      borderColor: design.primary,
     },
     pointFilled: {
       width: pointSide,
       height: pointSide,
       borderRadius: pointRadius,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     pointUpcoming: {
       width: pointSide,
       height: pointSide,
       borderRadius: pointRadius,
       borderWidth: pointBorderWidth,
-      backgroundColor: theme.transparent,
-      borderColor: theme.mutedForeground,
+      backgroundColor: design.transparent,
+      borderColor: design.mutedForeground,
     },
     connector: {
       position: 'absolute',
@@ -114,50 +114,50 @@ function describeLooks(theme: Theme) {
       width: connectorThickness,
     },
     connectorFilled: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     connectorQuiet: {
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     words: {
       flex: 1,
-      gap: theme.captionGap,
-      paddingBottom: theme.dialogGap,
+      gap: design.captionGap,
+      paddingBottom: design.dialogGap,
     },
     wordsLast: {
       flex: 1,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     heading: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     title: {
       flexShrink: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     titleDone: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '500',
     },
     titleCurrent: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
     },
     titleUpcoming: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontWeight: '500',
     },
     whenLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     detail: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

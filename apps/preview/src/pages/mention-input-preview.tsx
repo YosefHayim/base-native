@@ -1,6 +1,6 @@
 import { Bubble, BubbleContent } from 'base-native/bubble'
+import { design } from 'base-native/design'
 import { MentionInput, MentionText } from 'base-native/mention-input'
-import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
 
 import copy from '@/copy/mention-input.json'
@@ -56,6 +56,6 @@ function ignoreMessage() {}
 
 const looks = StyleSheet.create({
   sentWords: {
-    color: theme.primaryForeground,
+    color: design.primaryForeground,
   },
 })

@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Glow, GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import {
   FOLD_LINES,
@@ -27,7 +27,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const PIN_TIP = { x: 150.8, y: 146.6 }
 const MAP_FOOT = { x: 131, y: 188 }
@@ -126,7 +125,7 @@ const givingMap: Moves = {
 }
 
 function MapPicture({ accent, isDetailed }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
@@ -155,7 +154,7 @@ function MapPicture({ accent, isDetailed }: SceneProps) {
             path={PIN}
           />
           <Path d={PIN_EYE_SHADE} fill={SHADE} fillOpacity={0.25} />
-          <Surface color={theme.accent} light={[0.7, 0.4]} path={PIN_EYE} />
+          <Surface color={design.accent} light={[0.7, 0.4]} path={PIN_EYE} />
         </Drawing>
       </Moving>
     </>
@@ -167,19 +166,19 @@ interface PaperProps {
 }
 
 function Paper({ isDetailed }: PaperProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Surface color={theme.border} light={[0.76, 0.46]} path={LIT_FOLDS} />
-      <Surface color={theme.border} light={[0.2, -0.04]} path={SHADED_FOLDS} />
+      <Surface color={design.border} light={[0.76, 0.46]} path={LIT_FOLDS} />
+      <Surface color={design.border} light={[0.2, -0.04]} path={SHADED_FOLDS} />
 
       {isDetailed && <Path d={PARKS} fill={SHADE} fillOpacity={0.09} />}
 
       <Path
         {...FOLDED_LINE}
         d={RIVER}
-        stroke={theme.ring}
+        stroke={design.ring}
         strokeOpacity={0.35}
         strokeWidth={9}
       />

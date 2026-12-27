@@ -1,6 +1,6 @@
+import { design } from 'base-native/design'
 import { NavBar, NavBarLargeTitle, useLargeTitle } from 'base-native/nav-bar'
 import { SectionList } from 'base-native/section-list'
-import { theme } from 'base-native/theme'
 import { useEffect } from 'react'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/nav-bar.json'
@@ -145,24 +145,24 @@ const looks = StyleSheet.create({
     height: 320,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.background,
   },
   walk: {
     marginHorizontal: 16,
     paddingVertical: 12,
     gap: 2,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   walkName: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   walkLength: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

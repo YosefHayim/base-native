@@ -1,5 +1,5 @@
 import { AspectRatio } from 'base-native/aspect-ratio'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text } from 'react-native'
 
 export function AspectRatioSample() {
@@ -18,12 +18,12 @@ const looks = StyleSheet.create({
     width: aspectFrameWidth,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.secondary,
-    borderRadius: theme.radiusMedium,
+    backgroundColor: design.secondary,
+    borderRadius: design.radiusMedium,
   },
   words: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '500',
   },
 })

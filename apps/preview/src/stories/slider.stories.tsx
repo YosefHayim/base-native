@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { design } from 'base-native/design'
 import { Slider } from 'base-native/slider'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
@@ -13,11 +13,11 @@ const storyThumb = 40
 const looks = StyleSheet.create({
   sample: {
     width: storyWidth,
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })
 

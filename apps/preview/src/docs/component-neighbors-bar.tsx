@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { Link, usePathname } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -101,12 +101,12 @@ const looks = StyleSheet.create({
     alignItems: 'flex-end',
   },
   directionWord: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   neighborName: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
     fontWeight: '500',
   },
 })

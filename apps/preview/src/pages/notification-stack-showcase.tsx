@@ -1,11 +1,11 @@
 import { Avatar } from 'base-native/avatar'
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { Icon } from 'base-native/icon'
 import {
   NotificationStack,
   type StackedNotification,
 } from 'base-native/notification-stack'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -116,7 +116,7 @@ export function dropNotifications(
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -127,7 +127,7 @@ const looks = StyleSheet.create({
   },
   empty: {
     marginTop: 60,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     textAlign: 'center',
   },
@@ -137,7 +137,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 10,
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   answers: {
     flexDirection: 'row',

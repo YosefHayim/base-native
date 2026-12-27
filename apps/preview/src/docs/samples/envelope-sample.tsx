@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Envelope } from 'base-native/envelope'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/envelope.json'
@@ -22,14 +22,14 @@ const looks = StyleSheet.create({
     width: 200,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontFamily: 'Georgia',
     fontSize: 18,
     lineHeight: 23,
     textAlign: 'center',
   },
   text: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 20,
     textAlign: 'center',

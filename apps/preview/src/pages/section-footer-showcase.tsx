@@ -1,7 +1,7 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { SectionFooter } from 'base-native/section-footer'
 import { TextField } from 'base-native/text-field'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
 
@@ -67,13 +67,13 @@ function pickStatus(isUnchanged: boolean) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   status: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

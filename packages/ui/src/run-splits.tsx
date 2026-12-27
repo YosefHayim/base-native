@@ -13,6 +13,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
@@ -28,8 +30,6 @@ import {
   readSplitUnderFinger,
 } from './run-splits-route'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -209,7 +209,7 @@ interface RouteProps {
 }
 
 function Route({ run, chosenNumber, secondsShown }: RouteProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isRunning = secondsShown < run.seconds
   const firstPlace = run.places.at(0)
@@ -234,7 +234,7 @@ function Route({ run, chosenNumber, secondsShown }: RouteProps) {
       <Path
         d={drawLine(places)}
         key={split.number}
-        stroke={theme.primaryInk}
+        stroke={design.primaryInk}
         strokeLinejoin="round"
         strokeOpacity={pickSplitOpacity(split, chosenNumber)}
         strokeWidth={SLOW_WIDTH + split.speed * (FAST_WIDTH - SLOW_WIDTH)}
@@ -253,7 +253,7 @@ function Route({ run, chosenNumber, secondsShown }: RouteProps) {
       <Circle
         cx={end.x}
         cy={end.y}
-        fill={theme.background}
+        fill={design.background}
         key={split.number}
         r={2.2}
       />
@@ -270,7 +270,7 @@ function Route({ run, chosenNumber, secondsShown }: RouteProps) {
       >
         <Path
           d={drawLine(run.places)}
-          stroke={theme.secondary}
+          stroke={design.secondary}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={TRACK_WIDTH}
@@ -283,9 +283,9 @@ function Route({ run, chosenNumber, secondsShown }: RouteProps) {
           <Circle
             cx={firstPlace.x}
             cy={firstPlace.y}
-            fill={theme.background}
+            fill={design.background}
             r={5}
-            stroke={theme.primaryInk}
+            stroke={design.primaryInk}
             strokeWidth={2.5}
           />
         )}
@@ -294,9 +294,9 @@ function Route({ run, chosenNumber, secondsShown }: RouteProps) {
           <Circle
             cx={lastPlace.x}
             cy={lastPlace.y}
-            fill={theme.primaryInk}
+            fill={design.primaryInk}
             r={6.5}
-            stroke={theme.background}
+            stroke={design.background}
             strokeWidth={2.5}
           />
         )}
@@ -314,23 +314,23 @@ interface RunnerProps {
 }
 
 function Runner({ place }: RunnerProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Circle
         cx={place.x}
         cy={place.y}
-        fill={theme.primaryInk}
+        fill={design.primaryInk}
         fillOpacity={0.16}
         r={13}
       />
       <Circle
         cx={place.x}
         cy={place.y}
-        fill={theme.primaryInk}
+        fill={design.primaryInk}
         r={6.5}
-        stroke={theme.background}
+        stroke={design.background}
         strokeWidth={2.5}
       />
     </>
@@ -342,7 +342,7 @@ interface ChosenPartProps {
 }
 
 function ChosenPart({ split }: ChosenPartProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const middle = split.places[Math.floor(split.places.length / 2)]
   const line = drawLine(split.places)
 
@@ -354,14 +354,14 @@ function ChosenPart({ split }: ChosenPartProps) {
     <>
       <Path
         d={line}
-        stroke={theme.background}
+        stroke={design.background}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={CHOSEN_WIDTH + 5}
       />
       <Path
         d={line}
-        stroke={theme.primaryInk}
+        stroke={design.primaryInk}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={CHOSEN_WIDTH}
@@ -369,13 +369,13 @@ function ChosenPart({ split }: ChosenPartProps) {
       <Circle
         cx={middle.x}
         cy={middle.y}
-        fill={theme.primary}
+        fill={design.primary}
         r={12}
-        stroke={theme.background}
+        stroke={design.background}
         strokeWidth={2.5}
       />
       <SvgText
-        fill={theme.primaryForeground}
+        fill={design.primaryForeground}
         fontFamily={NUMBER_FONT}
         fontSize={12}
         fontWeight="700"
@@ -790,7 +790,7 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
@@ -807,26 +807,26 @@ function describeLooks(theme: Theme) {
       gap: 3,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 22,
       fontWeight: '600',
       letterSpacing: -0.5,
       fontVariant: ['tabular-nums'],
     },
     detail: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },
     pace: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 22,
       fontWeight: '600',
       letterSpacing: -0.5,
       fontVariant: ['tabular-nums'],
     },
     paceUnit: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontWeight: '400',
       letterSpacing: 0,
@@ -845,10 +845,10 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 20,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     replayPressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     bars: {
       flexDirection: 'row',
@@ -866,31 +866,31 @@ function describeLooks(theme: Theme) {
     },
     bar: {
       width: '100%',
-      borderRadius: Math.min(theme.radiusMedium, 6),
+      borderRadius: Math.min(design.radiusMedium, 6),
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     runBar: {
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     chosenBar: {
       opacity: 1,
     },
     barPace: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       fontVariant: ['tabular-nums'],
     },
     // Wider than a thin bar, because a phone cuts a number that has no room.
     barNumber: {
       minWidth: 24,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       textAlign: 'center',
       fontVariant: ['tabular-nums'],
     },
     chosenWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '700',
     },
   })

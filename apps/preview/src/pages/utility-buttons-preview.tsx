@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import {
   type UtilityAction,
   UtilityButton,
@@ -172,14 +172,14 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   stack: {
     alignItems: 'center',
     gap: CAPTION_GAP,
   },
   caption: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: CAPTION_SIZE,
   },
 })

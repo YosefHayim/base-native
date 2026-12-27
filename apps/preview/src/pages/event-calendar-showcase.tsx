@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { EventCalendar } from 'base-native/event-calendar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -54,7 +54,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   calendar: {

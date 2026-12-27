@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { TearTicket } from 'base-native/tear-ticket'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/tear-ticket.json'
@@ -22,19 +22,19 @@ const looks = StyleSheet.create({
     alignSelf: 'center',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
     letterSpacing: -0.3,
   },
   detail: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
     lineHeight: 18,
   },
   seat: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontWeight: '600',
     letterSpacing: -0.6,

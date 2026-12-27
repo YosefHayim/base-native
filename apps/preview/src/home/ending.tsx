@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/home.json'
@@ -40,7 +40,7 @@ const looks = StyleSheet.create({
     paddingBottom: 150,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 46,
     fontWeight: '600',
     letterSpacing: -1.6,

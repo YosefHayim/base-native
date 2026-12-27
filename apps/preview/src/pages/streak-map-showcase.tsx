@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { StreakMap } from 'base-native/streak-map'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/streak-map.json'
@@ -97,12 +97,12 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontWeight: '500',
   },
   streak: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 22,
     fontWeight: '600',
     letterSpacing: -0.5,

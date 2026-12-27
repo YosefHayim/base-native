@@ -1,5 +1,5 @@
 import { CardWallet, type CardWalletCard } from 'base-native/card-wallet'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { type ReactNode, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
@@ -206,7 +206,7 @@ function BankArt({ colors }: ArtProps) {
   )
 }
 
-// Real cards keep their print in the dark, so these do not follow the theme.
+// Real cards keep their print in the dark, so these do not follow the design.
 export const cardColors = {
   pine: { paper: '#3d5f52', ink: '#eef4ee' },
   sand: { paper: '#dccfb6', ink: '#3b3326' },
@@ -258,13 +258,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   newsTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   newsDetail: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   card: {

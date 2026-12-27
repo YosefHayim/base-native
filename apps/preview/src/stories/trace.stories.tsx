@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import {
   Trace,
   TraceCollapsible,
@@ -28,7 +28,7 @@ const TRACE_SAMPLES = [
 const looks = StyleSheet.create({
   trace: {
     alignSelf: 'stretch',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   frame: {
     height: FRAME_HEIGHT,

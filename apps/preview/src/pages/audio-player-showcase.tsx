@@ -1,5 +1,5 @@
 import { AudioPlayer } from 'base-native/audio-player'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/audio-player.json'
@@ -56,14 +56,14 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
     letterSpacing: -0.3,
     lineHeight: 22,
   },
   series: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

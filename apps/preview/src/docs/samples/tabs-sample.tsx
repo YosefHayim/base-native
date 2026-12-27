@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from 'base-native/tabs'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/tabs.json'
@@ -29,8 +29,8 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
   },
   panelWords: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
 })
 

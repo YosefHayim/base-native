@@ -1,7 +1,7 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { DirectionProvider } from 'base-native/direction'
 import { TearTicket } from 'base-native/tear-ticket'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -182,13 +182,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
     letterSpacing: -0.3,
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -196,7 +196,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
   },
   mark: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',

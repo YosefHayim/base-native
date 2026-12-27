@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { Platform } from 'react-native'
 
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 
 const TOUCH_ROW_HEIGHT = 44
 const FINGER_QUERY = '(pointer: coarse)'
@@ -19,7 +19,7 @@ interface MediaHost {
 // A mouse is exact enough for a lower row. A finger isn't, in an app or in a
 // phone's browser.
 export function useRowHeight(): number {
-  const theme = useTheme()
+  const design = useDesign()
   const isFinger = useSyncExternalStore(
     followPointer,
     isPointerFinger,
@@ -27,10 +27,10 @@ export function useRowHeight(): number {
   )
 
   if (isFinger) {
-    return Math.max(theme.controlHeight, TOUCH_ROW_HEIGHT)
+    return Math.max(design.controlHeight, TOUCH_ROW_HEIGHT)
   }
 
-  return theme.controlHeightSmall
+  return design.controlHeightSmall
 }
 
 function canAskMedia(host: object): host is MediaHost {

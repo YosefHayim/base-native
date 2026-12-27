@@ -1,5 +1,5 @@
 import { BrandMark } from 'base-native/brand-mark'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import type { Href } from 'expo-router'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -23,7 +23,7 @@ const footerColumns: FooterColumn[] = [
     title: copy.footerLibrary,
     links: [
       { label: en.topComponentsLink, href: '/components' },
-      { label: copy.footerThemeEditor, href: '/theme' },
+      { label: copy.footerDesignEditor, href: '/design' },
       { label: en.topIconsLink, href: '/components/icon' },
     ],
   },
@@ -112,7 +112,7 @@ const looks = StyleSheet.create({
     gap: 10,
   },
   brandName: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -121,7 +121,7 @@ const looks = StyleSheet.create({
   },
   columnTitle: {
     marginBottom: 4,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -136,7 +136,7 @@ const looks = StyleSheet.create({
     opacity: 0.6,
   },
   linkLabel: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
 })

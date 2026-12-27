@@ -1,8 +1,9 @@
-import { createTheme } from 'base-native/theme'
+import { createDesign } from 'base-native/design'
 import { useMemo, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { ComponentWall } from '@/home/component-wall'
+import { DesignBar, firstDesignChoices } from '@/home/design-bar'
 import { Devices } from '@/home/devices'
 import { Ending } from '@/home/ending'
 import { Facts } from '@/home/facts'
@@ -10,16 +11,15 @@ import { FrontFooter } from '@/home/front-footer'
 import { GroupBrowser } from '@/home/group-browser'
 import { Opening } from '@/home/opening'
 import { OwnTheFile } from '@/home/own-the-file'
-import { ShownTheme } from '@/home/shown-theme'
-import { firstThemeChoices, ThemeBar } from '@/home/theme-bar'
+import { ShownDesign } from '@/home/shown-design'
 
 export function HomeScreen() {
-  const [choices, setChoices] = useState(firstThemeChoices)
+  const [choices, setChoices] = useState(firstDesignChoices)
   const { brand, corners } = choices
 
-  const chosenTheme = useMemo(
-    function createChosenTheme() {
-      return createTheme({ brand, corners })
+  const chosenDesign = useMemo(
+    function createChosenDesign() {
+      return createDesign({ brand, corners })
     },
     [brand, corners],
   )
@@ -29,16 +29,16 @@ export function HomeScreen() {
       <Opening />
 
       <View id="front-wall-section" style={looks.wallSection}>
-        <ShownTheme theme={chosenTheme}>
+        <ShownDesign design={chosenDesign}>
           <ComponentWall />
-        </ShownTheme>
-        <ThemeBar choices={choices} onChoicesChange={setChoices} />
+        </ShownDesign>
+        <DesignBar choices={choices} onChoicesChange={setChoices} />
       </View>
 
-      <GroupBrowser shownTheme={chosenTheme} />
-      <OwnTheFile shownTheme={chosenTheme} />
-      <Devices shownTheme={chosenTheme} />
-      <Facts choices={choices} shownTheme={chosenTheme} />
+      <GroupBrowser shownDesign={chosenDesign} />
+      <OwnTheFile shownDesign={chosenDesign} />
+      <Devices shownDesign={chosenDesign} />
+      <Facts choices={choices} shownDesign={chosenDesign} />
       <Ending />
       <FrontFooter />
     </View>

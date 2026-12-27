@@ -16,16 +16,16 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { readNeighborId, toggleChoice } from './choice-card-order'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface Choice {
@@ -203,7 +203,7 @@ function ChoiceCard({
   onMove,
 }: ChoiceCardProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useDirection() == 'rtl'
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -356,7 +356,7 @@ function ChoiceCard({
             <Svg fill="none" height={20} viewBox="0 0 20 20" width={20}>
               <Path
                 d="M5.5 10.4l3 3 6-6.4"
-                stroke={theme.primaryForeground}
+                stroke={design.primaryForeground}
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={1.8}
@@ -396,7 +396,7 @@ function ChoiceCard({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     group: {
       gap: 10,
@@ -414,10 +414,10 @@ function describeLooks(theme: Theme) {
       alignItems: 'flex-start',
       gap: 12,
       padding: 14,
-      borderRadius: theme.radiusPanel,
+      borderRadius: design.radiusPanel,
       borderWidth: 1,
-      borderColor: theme.border,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      backgroundColor: design.background,
     },
     gridCard: {
       flexGrow: 1,
@@ -430,16 +430,16 @@ function describeLooks(theme: Theme) {
       bottom: -1,
       start: -1,
       end: -1,
-      borderRadius: theme.radiusPanel,
+      borderRadius: design.radiusPanel,
       borderWidth: 2,
-      borderColor: theme.primary,
+      borderColor: design.primary,
     },
     mark: {
       width: 20,
       height: 20,
-      borderRadius: Math.min(6, theme.radiusMedium),
+      borderRadius: Math.min(6, design.radiusMedium),
       borderWidth: 1,
-      borderColor: theme.switchTrack,
+      borderColor: design.switchTrack,
     },
     roundMark: {
       borderRadius: 10,
@@ -455,8 +455,8 @@ function describeLooks(theme: Theme) {
       start: -1,
       width: 20,
       height: 20,
-      borderRadius: Math.min(6, theme.radiusMedium),
-      backgroundColor: theme.primary,
+      borderRadius: Math.min(6, design.radiusMedium),
+      backgroundColor: design.primary,
     },
     pen: {
       position: 'absolute',
@@ -475,19 +475,19 @@ function describeLooks(theme: Theme) {
       flexBasis: 'auto',
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       lineHeight: 20,
       fontWeight: '600',
     },
     description: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },
     reason: {
       marginTop: 4,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       fontWeight: '500',
     },
@@ -498,18 +498,18 @@ function describeLooks(theme: Theme) {
       alignItems: 'flex-start',
     },
     detail: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       lineHeight: 20,
       fontWeight: '600',
       letterSpacing: -0.4,
       fontVariant: ['tabular-nums'],
     },
     faded: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     quiet: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
   })
 

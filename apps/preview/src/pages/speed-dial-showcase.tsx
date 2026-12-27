@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { SpeedDial, type SpeedDialButton } from 'base-native/speed-dial'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -90,7 +90,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   list: {
@@ -98,13 +98,13 @@ const looks = StyleSheet.create({
     padding: 24,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   grocery: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
   dial: {

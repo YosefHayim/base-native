@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Tag } from 'base-native/tag'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/tag.json'
@@ -81,6 +81,6 @@ const looks = StyleSheet.create({
   line: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })

@@ -12,6 +12,8 @@ import {
   readPageWords,
   writePageTitle,
 } from './calendar-words'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useLocale } from './locale'
 import {
   ChevronDownMark,
@@ -20,8 +22,6 @@ import {
   ChevronUpMark,
 } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type CalendarCaptionLayout = 'label' | 'dropdown'
 export type CalendarButtonVariant = 'ghost' | 'default'
@@ -108,7 +108,7 @@ function CalendarTitle({
   onPress,
 }: CalendarTitleProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [isHovered, setIsHovered] = useState(false)
   const locale = useLocale()
   const title = writePageTitle(page, locale)
@@ -145,10 +145,10 @@ function CalendarTitle({
         {title}
       </Text>
       {isDropdown && page.view == 'years' && (
-        <ChevronUpMark color={theme.mutedForeground} />
+        <ChevronUpMark color={design.mutedForeground} />
       )}
       {isDropdown && page.view != 'years' && (
-        <ChevronDownMark color={theme.mutedForeground} />
+        <ChevronDownMark color={design.mutedForeground} />
       )}
     </Pressable>
   )
@@ -162,11 +162,11 @@ function TurnButton({
   onTurn,
 }: TurnButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
-  let arrowColor = theme.foreground
+  const design = useDesign()
+  let arrowColor = design.foreground
 
   if (variant == 'default') {
-    arrowColor = theme.primaryForeground
+    arrowColor = design.primaryForeground
   }
 
   function turn() {
@@ -192,51 +192,51 @@ function TurnButton({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     caption: {
       alignItems: 'center',
       flexDirection: 'row',
-      height: theme.controlHeight,
+      height: design.controlHeight,
       justifyContent: 'space-between',
     },
     title: {
       alignItems: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       flexDirection: 'row',
       flexShrink: 1,
-      gap: theme.captionGap,
-      height: theme.controlHeightSmall,
-      paddingHorizontal: theme.buttonPaddingExtraSmall,
+      gap: design.captionGap,
+      height: design.controlHeightSmall,
+      paddingHorizontal: design.buttonPaddingExtraSmall,
     },
     framedTitle: {
-      borderColor: theme.border,
+      borderColor: design.border,
       borderWidth: 1,
     },
     hoveredTitle: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     pressedTitle: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     titleLabel: {
-      color: theme.foreground,
+      color: design.foreground,
       flexShrink: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     turnButton: {
       alignItems: 'center',
-      borderRadius: theme.radiusMedium,
-      height: theme.controlHeight,
+      borderRadius: design.radiusMedium,
+      height: design.controlHeight,
       justifyContent: 'center',
-      width: theme.controlHeight,
+      width: design.controlHeight,
     },
     filledTurnButton: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     disabledTurnButton: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 

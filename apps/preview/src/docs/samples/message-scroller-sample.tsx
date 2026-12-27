@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -6,7 +7,6 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from 'base-native/message-scroller'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/message-scroller.json'
@@ -44,16 +44,16 @@ const looks = StyleSheet.create({
     height: scrollerSampleHeight,
     width: scrollerSampleWidth,
     borderWidth: scrollerBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.background,
   },
   lines: {
-    padding: theme.dialogGap,
+    padding: design.dialogGap,
   },
   line: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
 })
 

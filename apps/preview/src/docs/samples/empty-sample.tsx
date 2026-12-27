@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   Empty,
   EmptyContent,
@@ -8,7 +9,6 @@ import {
   EmptyTitle,
 } from 'base-native/empty'
 import { PlusMark } from 'base-native/marks'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/empty.json'
@@ -25,7 +25,7 @@ export function EmptySample() {
         <Empty entrance="none">
           <EmptyHeader>
             <EmptyMedia variant="icon">
-              <PlusMark color={theme.foreground} />
+              <PlusMark color={design.foreground} />
             </EmptyMedia>
             <EmptyTitle>{shortTitle}</EmptyTitle>
             <EmptyDescription>{shortDescription}</EmptyDescription>

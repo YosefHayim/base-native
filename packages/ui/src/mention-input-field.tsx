@@ -10,10 +10,10 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { listPieces, type MentionMessage } from './mention-input-rules'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 // React Native's styles leave out caretColor. React Native Web gives it to the
 // browser, so the cursor stays seen while the words are see-through.
@@ -56,10 +56,10 @@ export function MentionField({
   onKeyPress,
 }: MentionFieldProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const { fontScale } = useWindowDimensions()
-  const lineHeight = readLineHeight(theme) * fontScale
-  const maxHeight = maxLines * lineHeight + readLinePadding(theme) * 2
+  const lineHeight = readLineHeight(design) * fontScale
+  const maxHeight = maxLines * lineHeight + readLinePadding(design) * 2
 
   function followCaret(event: TextInputSelectionChangeEvent) {
     onCaretChange(event.nativeEvent.selection.end)
@@ -83,7 +83,7 @@ export function MentionField({
     onKeyPress,
     onSelectionChange: followCaret,
     placeholder,
-    placeholderTextColor: theme.mutedForeground,
+    placeholderTextColor: design.mutedForeground,
     submitBehavior: 'newline',
   }
 
@@ -167,20 +167,20 @@ function readEndSign(text: string): string {
   return ''
 }
 
-export function readTouchArea(theme: Theme): number {
-  return Math.max(SMALLEST_TOUCH_AREA, theme.controlHeight)
+export function readTouchArea(design: Design): number {
+  return Math.max(SMALLEST_TOUCH_AREA, design.controlHeight)
 }
 
-function readLineHeight(theme: Theme): number {
-  return Math.round(theme.bodySize * 1.5)
+function readLineHeight(design: Design): number {
+  return Math.round(design.bodySize * 1.5)
 }
 
 // One line is exactly as high as the button beside it.
-function readLinePadding(theme: Theme): number {
-  return (readTouchArea(theme) - readLineHeight(theme)) / 2
+function readLinePadding(design: Design): number {
+  return (readTouchArea(design) - readLineHeight(design)) / 2
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     scroller: {
       flex: 1,
@@ -192,24 +192,24 @@ function describeLooks(theme: Theme) {
       textAlignVertical: 'top',
     },
     words: {
-      paddingHorizontal: theme.actionGap,
-      paddingVertical: readLinePadding(theme),
-      fontSize: theme.bodySize,
-      lineHeight: readLineHeight(theme),
+      paddingHorizontal: design.actionGap,
+      paddingVertical: readLinePadding(design),
+      fontSize: design.bodySize,
+      lineHeight: readLineHeight(design),
     },
     wordsBehind: {
       userSelect: 'none',
     },
     typedWords: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     name: {
-      color: theme.primaryInk,
-      backgroundColor: theme.secondary,
+      color: design.primaryInk,
+      backgroundColor: design.secondary,
     },
     nameEdge: {
       borderRadius: 5,
-      boxShadow: `0 0 0 2px ${theme.secondary}`,
+      boxShadow: `0 0 0 2px ${design.secondary}`,
     },
     overWords: {
       position: 'absolute',
@@ -218,14 +218,14 @@ function describeLooks(theme: Theme) {
       width: '100%',
       height: '100%',
       overflow: 'hidden',
-      color: theme.foreground,
-      caretColor: theme.foreground,
+      color: design.foreground,
+      caretColor: design.foreground,
       // The ring around the panel replaces the browser's own focus outline.
       outlineStyle: 'solid',
       outlineWidth: 0,
     },
     seeThrough: {
-      color: theme.transparent,
+      color: design.transparent,
     },
   })
 

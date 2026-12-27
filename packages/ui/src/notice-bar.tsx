@@ -8,14 +8,14 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { CloseMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type NoticeVariant =
@@ -84,17 +84,17 @@ export function NoticeBar({
   entrance,
 }: NoticeBarProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const [isNoticeShown, setIsNoticeShown] = useState(true)
   const [laneWidth, setLaneWidth] = useState(0)
   const [messageWidth, setMessageWidth] = useState(0)
   const chosenLook = pickNoticeLook(variant, looks)
-  const inkColor = readNoticeInkColor(variant, theme)
+  const inkColor = readNoticeInkColor(variant, design)
   const noticeTravel = pickNoticeTravel(
     messageWidth,
     laneWidth,
-    theme.dialogGap,
+    design.dialogGap,
   )
   const travelDistance = noticeTravel.distance
   const isTraveling = noticeTravel.scrolls && isMotionReduced == false
@@ -275,7 +275,7 @@ function NoticeRepeat({ inkLook, message, scrolls }: NoticeRepeatProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     shell: {
       alignSelf: 'stretch',
@@ -284,13 +284,13 @@ function describeLooks(theme: Theme) {
     plate: {
       alignItems: 'center',
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       width: '100%',
-      minHeight: theme.controlHeight,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      paddingVertical: theme.buttonPaddingExtraSmall,
+      minHeight: design.controlHeight,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      paddingVertical: design.buttonPaddingExtraSmall,
       borderWidth: NOTICE_BORDER_WIDTH,
-      borderRadius: theme.radiusNotice,
+      borderRadius: design.radiusNotice,
     },
     noticeMark: {
       alignItems: 'center',
@@ -316,57 +316,57 @@ function describeLooks(theme: Theme) {
     },
     message: {
       flexShrink: 0,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     wrappingMessage: {
       flexShrink: 1,
     },
     repeatMessage: {
       flexShrink: 0,
-      marginStart: theme.dialogGap,
+      marginStart: design.dialogGap,
     },
     closePress: {
       alignItems: 'center',
       justifyContent: 'center',
-      minHeight: theme.controlHeightSmall,
-      minWidth: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
+      minWidth: design.controlHeightSmall,
       // The 32px target overhangs so the 16px mark sits on the plate padding.
-      marginEnd: -theme.actionGap,
+      marginEnd: -design.actionGap,
     },
     neutralPlate: {
-      backgroundColor: theme.card,
-      borderColor: theme.border,
+      backgroundColor: design.card,
+      borderColor: design.border,
     },
     neutralInk: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     guidePlate: {
-      backgroundColor: theme.secondary,
-      borderColor: theme.border,
+      backgroundColor: design.secondary,
+      borderColor: design.border,
     },
     guideInk: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     successPlate: {
-      backgroundColor: theme.card,
-      borderColor: theme.border,
+      backgroundColor: design.card,
+      borderColor: design.border,
     },
     successInk: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
     },
     warningPlate: {
-      backgroundColor: theme.card,
-      borderColor: theme.border,
+      backgroundColor: design.card,
+      borderColor: design.border,
     },
     warningInk: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     dangerPlate: {
-      backgroundColor: theme.card,
-      borderColor: theme.border,
+      backgroundColor: design.card,
+      borderColor: design.border,
     },
     dangerInk: {
-      color: theme.destructive,
+      color: design.destructive,
     },
   })
 
@@ -439,22 +439,22 @@ function pickNoticeLook(tone: NoticeVariant, looks: Looks): NoticeLook {
   }
 }
 
-function readNoticeInkColor(tone: NoticeVariant, theme: Theme): string {
+function readNoticeInkColor(tone: NoticeVariant, design: Design): string {
   switch (tone) {
     case 'default':
-      return theme.foreground
+      return design.foreground
 
     case 'info':
-      return theme.foreground
+      return design.foreground
 
     case 'success':
-      return theme.primaryInk
+      return design.primaryInk
 
     case 'warning':
-      return theme.foreground
+      return design.foreground
 
     case 'destructive':
-      return theme.destructive
+      return design.destructive
   }
 }
 

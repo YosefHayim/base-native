@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { DirectionProvider } from 'base-native/direction'
 import { MovingNumber, type NumberEffect } from 'base-native/moving-number'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
@@ -46,7 +46,7 @@ const looks = StyleSheet.create({
     width: 320,
   },
   number: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 32,
     fontVariant: ['tabular-nums'],
   },

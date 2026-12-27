@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   Sidebar,
   SidebarContent,
@@ -7,7 +8,6 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from 'base-native/sidebar'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/sidebar.json'
@@ -39,18 +39,18 @@ export function SidebarSample() {
 const sidebarColumnWidth = 256
 const sidebarPageCount = 2
 const sidebarMenuGapCount = sidebarPageCount - 1
-const sidebarHeaderHeight = theme.actionGap * 2 + theme.controlHeight
+const sidebarHeaderHeight = design.actionGap * 2 + design.controlHeight
 const sidebarMenuHeight =
-  sidebarPageCount * theme.controlHeightSmall +
-  sidebarMenuGapCount * theme.captionGap
-const sidebarContentPadding = theme.actionGap * 2
+  sidebarPageCount * design.controlHeightSmall +
+  sidebarMenuGapCount * design.captionGap
+const sidebarContentPadding = design.actionGap * 2
 const sidebarSampleHeight =
   sidebarHeaderHeight + sidebarMenuHeight + sidebarContentPadding
 
 const looks = StyleSheet.create({
   header: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '600',
   },
 })

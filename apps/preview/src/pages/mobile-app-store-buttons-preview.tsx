@@ -1,10 +1,10 @@
+import { design } from 'base-native/design'
 import { DirectionProvider } from 'base-native/direction'
 import {
   type MobileAppStore,
   MobileAppStoreButton,
   type MobileAppStoreVariant,
 } from 'base-native/mobile-app-store-buttons'
-import { theme } from 'base-native/theme'
 import { Linking, StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/mobile-app-store-buttons.json'
@@ -108,7 +108,7 @@ const looks = StyleSheet.create({
   pair: {
     alignItems: 'center',
     maxWidth: '100%',
-    gap: theme.actionGap * 2,
+    gap: design.actionGap * 2,
   },
 })
 

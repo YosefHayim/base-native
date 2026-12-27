@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { FeatureTour } from 'base-native/feature-tour'
-import { theme } from 'base-native/theme'
 import { type RefObject, useRef, useState } from 'react'
 import { StyleSheet, Text, View, type ViewInstance } from 'react-native'
 
@@ -187,12 +187,12 @@ const looks = StyleSheet.create({
   part: {
     paddingHorizontal: 14,
     paddingVertical: 10,
-    borderRadius: theme.radiusMedium,
+    borderRadius: design.radiusMedium,
     borderCurve: 'continuous',
-    backgroundColor: theme.accent,
+    backgroundColor: design.accent,
   },
   partName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

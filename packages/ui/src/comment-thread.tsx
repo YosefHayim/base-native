@@ -28,10 +28,10 @@ import {
   englishCommentWords,
 } from './comment-thread-words'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useStillRows } from './use-still-rows'
 import { useWords } from './use-words'
 
@@ -420,7 +420,7 @@ function ThreadHeading({
   labels,
 }: ThreadHeadingProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   if (quote == null && number == null && canResolve == false) {
     return null
@@ -452,7 +452,7 @@ function ThreadHeading({
           style={pickResolveLook}
         >
           <Icon
-            color={theme.foreground}
+            color={design.foreground}
             height={20}
             name="check-circle"
             width={20}
@@ -496,7 +496,7 @@ function ResolvedLine({
   labels,
 }: ResolvedLineProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <View style={looks.resolvedLine}>
@@ -509,7 +509,7 @@ function ResolvedLine({
       >
         <View style={looks.resolvedCheck}>
           <Icon
-            color={theme.background}
+            color={design.background}
             height={13}
             name="check"
             strokeWidth={2.6}
@@ -547,16 +547,16 @@ const TOUCH_SIDE = 44
 const FACE_ROOM = 32
 const PADDING = 16
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     thread: {
       width: '100%',
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     heading: {
       flexDirection: 'row',
@@ -566,7 +566,7 @@ function describeLooks(theme: Theme) {
       paddingEnd: 6,
       paddingVertical: 4,
       borderBottomWidth: 1,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     about: {
       flex: 1,
@@ -578,7 +578,7 @@ function describeLooks(theme: Theme) {
     },
     quote: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13.5,
       lineHeight: 18,
     },
@@ -590,10 +590,10 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 6,
       borderRadius: 11,
       borderBottomStartRadius: 3,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     number: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 11.5,
       fontWeight: '700',
       fontVariant: ['tabular-nums'],
@@ -603,10 +603,10 @@ function describeLooks(theme: Theme) {
       height: TOUCH_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
     resolvePressed: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     comments: {
       padding: PADDING,
@@ -627,7 +627,7 @@ function describeLooks(theme: Theme) {
       width: 3,
       height: 3,
       borderRadius: 1.5,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     reply: {
       flexDirection: 'row',
@@ -666,10 +666,10 @@ function describeLooks(theme: Theme) {
     },
     resolvedComments: {
       borderTopWidth: 1,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     resolvedCount: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontWeight: '400',
     },
@@ -679,7 +679,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 12,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     resolvedWords: {
       flex: 1,
@@ -687,12 +687,12 @@ function describeLooks(theme: Theme) {
       gap: 1,
     },
     resolvedTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '600',
     },
     resolvedNote: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
     },
   })

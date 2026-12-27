@@ -2,7 +2,7 @@ import { type Motion, sampleMotion } from 'base-native/illustration-motion'
 import { type ReactElement, useEffect, useMemo, useState } from 'react'
 import type { Animated } from 'react-native'
 
-import type { ThemeChoices } from './theme-bar'
+import type { DesignChoices } from './design-bar'
 
 // The clock runs from 0 to 1. Every story ends the way it began, so the first
 // moment is also the finished picture that rests on the page.
@@ -13,7 +13,7 @@ export interface FactStory {
 
 export interface FactSceneProps {
   story: FactStory
-  choices: ThemeChoices
+  choices: DesignChoices
 }
 
 export interface FactScene {

@@ -1,6 +1,6 @@
+import { design } from 'base-native/design'
 import { DirectionProvider } from 'base-native/direction'
 import { Marquee } from 'base-native/marquee'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/marquee.json'
@@ -38,7 +38,7 @@ export function MarqueePreview() {
         <SampleCase api={copy.plateApi} name={copy.plateName} span="third">
           <View style={looks.plate}>
             <Marquee
-              edgeColor={theme.primary}
+              edgeColor={design.primary}
               gap={32}
               pauseOnHover={false}
               label={copy.noticesLabel}
@@ -84,7 +84,7 @@ function showNotice(notice: string) {
 
 const looks = StyleSheet.create({
   partner: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 18,
     fontWeight: '600',
     letterSpacing: -0.3,
@@ -94,10 +94,10 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     paddingVertical: 10,
     borderRadius: 10,
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
   },
   notice: {
-    color: theme.primaryForeground,
+    color: design.primaryForeground,
     fontSize: 13,
     fontWeight: '500',
   },

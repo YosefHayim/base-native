@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { type Seat, SeatMap, type SeatRow } from 'base-native/seat-map'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -139,13 +139,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   checkout: {
@@ -155,7 +155,7 @@ const looks = StyleSheet.create({
     gap: 16,
   },
   total: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],
@@ -167,7 +167,7 @@ const looks = StyleSheet.create({
   },
   booked: {
     flex: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
   },

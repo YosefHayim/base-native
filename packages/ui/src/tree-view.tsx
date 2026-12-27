@@ -6,11 +6,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronRightMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 type BranchLook = Looks['simpleBranch'] | Looks['mediumBranch']
 
@@ -67,7 +67,7 @@ interface TreeBranchNestProps {
 
 function TreeChevron({ hasNoChildren, isOpen }: TreeChevronProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isLeaf = hasNoChildren
 
   if (isLeaf) {
@@ -84,7 +84,7 @@ function TreeChevron({ hasNoChildren, isOpen }: TreeChevronProps) {
         importantForAccessibility="no-hide-descendants"
         style={chevronLook}
       >
-        <ChevronRightMark color={theme.mutedForeground} />
+        <ChevronRightMark color={design.mutedForeground} />
       </View>
     </View>
   )
@@ -293,29 +293,29 @@ const chevronSlotWidth = 16
 const hairline = 1
 const platePadding = chevronSlotWidth / 2
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     tree: {
       alignSelf: 'stretch',
       width: '100%',
     },
     pressedBranch: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     simpleBranch: {
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      minHeight: theme.controlHeightSmall,
+      gap: design.actionGap,
+      minHeight: design.controlHeightSmall,
       paddingHorizontal: platePadding,
     },
     mediumBranch: {
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      minHeight: theme.controlHeight,
+      gap: design.actionGap,
+      minHeight: design.controlHeight,
       paddingHorizontal: platePadding,
     },
     chevronSlot: {
@@ -328,21 +328,21 @@ function describeLooks(theme: Theme) {
     },
     label: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     mark: {
-      width: theme.controlHeightExtraSmall,
-      height: theme.controlHeightExtraSmall,
+      width: design.controlHeightExtraSmall,
+      height: design.controlHeightExtraSmall,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     markLetter: {
-      color: theme.secondaryForeground,
-      fontSize: theme.labelSize,
+      color: design.secondaryForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     plainNest: {
@@ -355,7 +355,7 @@ function describeLooks(theme: Theme) {
     connector: {
       width: hairline,
       marginStart: chevronSlotWidth,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     nestBranches: {
       flex: 1,

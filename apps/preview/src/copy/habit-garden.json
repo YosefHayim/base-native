@@ -68,7 +68,7 @@
     { "id": "kept", "label": "None missed", "days": 9 },
     { "id": "missed", "label": "3 missed", "days": 9, "missedDays": 3 }
   ],
-  "inkName": "In the ink of your theme",
+  "inkName": "In the ink of your design",
   "inkApi": "variant=\"ink\"",
   "inkHabits": [
     { "id": "write", "label": "Write", "days": 13 },
@@ -124,7 +124,7 @@
     {
       "name": "variant",
       "kind": "natural | ink",
-      "notes": "Colors of real plants, or your theme's own ink and brand color. Default natural."
+      "notes": "Colors of real plants, or your design's own ink and brand color. Default natural."
     },
     {
       "name": "size",
@@ -149,7 +149,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the days under a plant move when they change. Default: the theme, or else none."
+      "notes": "How the days under a plant move when they change. Default: the design, or else none."
     },
     {
       "name": "style",

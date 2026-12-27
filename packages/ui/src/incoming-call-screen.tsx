@@ -16,6 +16,8 @@ import { CallButton } from './call-button'
 import { CallRings } from './call-rings'
 import { CallShade } from './call-shade'
 import { ChatInput } from './chat-input'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon } from './icon'
 import {
@@ -25,8 +27,6 @@ import {
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
@@ -331,11 +331,11 @@ interface CallerFaceProps {
 
 function CallerFace({ person, isRinging }: CallerFaceProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <View aria-hidden={true} style={looks.facePlace}>
-      {isRinging && <CallRings color={theme.foreground} side={FACE_SIDE} />}
+      {isRinging && <CallRings color={design.foreground} side={FACE_SIDE} />}
 
       <View style={looks.face}>
         <Avatar entrance="none" name={person.name} size="xl">
@@ -366,7 +366,7 @@ function ReplyChoices({
   onBack,
 }: ReplyChoicesProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   // The field empties itself. The words stay until they really went out.
   function sendOwnReply(text: string) {
@@ -398,7 +398,7 @@ function ReplyChoices({
           >
             <Text style={looks.replyText}>{text}</Text>
             <Icon
-              color={theme.mutedForeground}
+              color={design.mutedForeground}
               height={18}
               name="send"
               width={18}
@@ -442,19 +442,19 @@ const HEIGHT_WITH_FACE = 290
 const HEIGHT_WITH_NAME = 111
 const WIDEST_CONTENT = 440
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
       minHeight: 0,
       overflow: 'hidden',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     picture: {
       ...StyleSheet.absoluteFill,
     },
     onPicture: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
     },
     callerPlace: {
       flex: 1,
@@ -466,14 +466,14 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 24,
     },
     kind: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 22,
       textAlign: 'center',
     },
     name: {
       paddingTop: 4,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 34,
       fontWeight: '700',
       letterSpacing: -0.9,
@@ -485,7 +485,7 @@ function describeLooks(theme: Theme) {
       minHeight: 44,
       maxWidth: 300,
       paddingTop: 6,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
       textAlign: 'center',
@@ -497,7 +497,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     face: {
-      transform: [{ scale: FACE_SIDE / pickAvatarSize('xl', theme) }],
+      transform: [{ scale: FACE_SIDE / pickAvatarSize('xl', design) }],
     },
     footer: {
       width: '100%',
@@ -508,7 +508,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 24,
     },
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 15,
       lineHeight: 21,
       textAlign: 'center',
@@ -518,9 +518,9 @@ function describeLooks(theme: Theme) {
       paddingVertical: 10,
       paddingHorizontal: 16,
       overflow: 'hidden',
-      borderRadius: theme.radiusLarge,
-      color: theme.destructiveForeground,
-      backgroundColor: theme.destructive,
+      borderRadius: design.radiusLarge,
+      color: design.destructiveForeground,
+      backgroundColor: design.destructive,
     },
     smallActions: {
       flexDirection: 'row',
@@ -540,7 +540,7 @@ function describeLooks(theme: Theme) {
     },
     repliesTitle: {
       paddingBottom: 6,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 17,
       fontWeight: '600',
       lineHeight: 23,
@@ -552,16 +552,16 @@ function describeLooks(theme: Theme) {
       gap: 12,
       paddingVertical: 8,
       paddingHorizontal: 16,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     replyPressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     replyText: {
       flex: 1,
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
       fontSize: 16,
       lineHeight: 22,
     },

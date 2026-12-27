@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { SharePanel } from 'base-native/share-sheet'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/share-sheet.json'
@@ -28,8 +28,8 @@ const looks = StyleSheet.create({
     paddingEnd: 14,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusExtraLarge,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusExtraLarge,
+    backgroundColor: design.background,
   },
 })

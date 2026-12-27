@@ -14,7 +14,7 @@ import {
   type View,
 } from 'react-native'
 
-import { useVibration } from './theme-provider'
+import { useVibration } from './design-provider'
 
 // A whole bar goes along with the finger, or only its end.
 export type CarryGrip = 'all' | 'end'

@@ -4,7 +4,7 @@ import {
   ButtonGroupSeparator,
   ButtonGroupText,
 } from 'base-native/button-group'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
@@ -75,43 +75,43 @@ export function ButtonGroupShowcase() {
 function KitchenDrawing() {
   return (
     <Svg height="100%" viewBox="0 0 240 144" width="100%">
-      <Rect fill={theme.background} height={128} width={224} x={8} y={8} />
+      <Rect fill={design.background} height={128} width={224} x={8} y={8} />
 
       {/* Counter along the top and right walls */}
       <Path
         d="M 10 10 H 230 V 134 H 202 V 38 H 10 Z"
-        fill={theme.accent}
-        stroke={theme.mutedForeground}
+        fill={design.accent}
+        stroke={design.mutedForeground}
       />
 
       {/* Sink and hob */}
       <Rect
-        fill={theme.background}
+        fill={design.background}
         height={18}
         rx={5}
-        stroke={theme.mutedForeground}
+        stroke={design.mutedForeground}
         width={32}
         x={104}
         y={15}
       />
-      <Circle cx={210} cy={70} fill="none" r={4} stroke={theme.foreground} />
-      <Circle cx={222} cy={70} fill="none" r={4} stroke={theme.foreground} />
-      <Circle cx={210} cy={84} fill="none" r={4} stroke={theme.foreground} />
-      <Circle cx={222} cy={84} fill="none" r={4} stroke={theme.foreground} />
+      <Circle cx={210} cy={70} fill="none" r={4} stroke={design.foreground} />
+      <Circle cx={222} cy={70} fill="none" r={4} stroke={design.foreground} />
+      <Circle cx={210} cy={84} fill="none" r={4} stroke={design.foreground} />
+      <Circle cx={222} cy={84} fill="none" r={4} stroke={design.foreground} />
 
       {/* Walls, open for the door at the bottom */}
       <Path
         d="M 40 136 H 8 V 8 H 232 V 136 H 80"
         fill="none"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeWidth={4}
       />
 
       {/* Window above the sink */}
       <Rect
-        fill={theme.background}
+        fill={design.background}
         height={4}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         width={56}
         x={92}
         y={6}
@@ -121,7 +121,7 @@ function KitchenDrawing() {
       <Path
         d="M 40 136 V 96 A 40 40 0 0 1 80 136"
         fill="none"
-        stroke={theme.mutedForeground}
+        stroke={design.mutedForeground}
       />
     </Svg>
   )
@@ -129,7 +129,7 @@ function KitchenDrawing() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -139,8 +139,8 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.accent,
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.accent,
   },
   room: {
     flexShrink: 0,
@@ -150,7 +150,7 @@ const looks = StyleSheet.create({
     position: 'absolute',
     alignSelf: 'center',
     top: '46%',
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   toolbar: {

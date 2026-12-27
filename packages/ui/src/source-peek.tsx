@@ -11,6 +11,8 @@ import {
   type TextStyle,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { followPageMoves } from './feature-tour-page'
 import type { SharedWords } from './language'
 import { type PeekSource, SourcePeekCard } from './source-peek-card'
@@ -21,8 +23,6 @@ import {
 } from './source-peek-rules'
 import { readStatusBarHeight, useModalSize } from './status-bar-height'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useWords } from './use-words'
 
@@ -319,7 +319,7 @@ const TOUCH_MARGIN = 14
 const LETTER_HEIGHT = 11
 const CHIP_HEIGHT = 16
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const overhang = (LETTER_HEIGHT - CHIP_HEIGHT) / 2
 
   const looks = StyleSheet.create({
@@ -336,13 +336,13 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: CHIP_HEIGHT / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     litChip: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     number: {
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
       fontSize: 11,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
@@ -352,12 +352,12 @@ function describeLooks(theme: Theme) {
       writingDirection: 'ltr',
     },
     litNumber: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     // VoiceOver reads a sentence as one piece and finds only the buttons that
     // are words in it. These are the words of the drawn number.
     spokenName: {
-      color: theme.transparent,
+      color: design.transparent,
       fontSize: 1,
     },
   })

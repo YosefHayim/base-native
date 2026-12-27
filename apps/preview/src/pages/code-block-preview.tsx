@@ -8,7 +8,7 @@ import {
   CodeBlockLine,
   CodeBlockTitle,
 } from 'base-native/code-block'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text } from 'react-native'
 import copy from '@/copy/code-block.json'
 import { copyOnDevice } from '@/docs/copy-on-device'
@@ -93,10 +93,10 @@ export function CodeBlockPreview({
 const looks = StyleSheet.create({
   block: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   footer: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

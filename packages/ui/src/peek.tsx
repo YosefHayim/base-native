@@ -19,6 +19,8 @@ import {
 } from 'react-native'
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg'
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { PeekLens, pickLensDiameter, usePeekLens } from './peek-lens'
 import {
@@ -31,8 +33,6 @@ import {
   writeWordWithSpace,
 } from './peek-words'
 import { AnimatedText } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -114,7 +114,7 @@ export function Peek({
     reveal: revealLabel,
     hide: hideLabel,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const { isOpen, changeOpen } = useControlledOpen(
@@ -124,8 +124,8 @@ export function Peek({
   )
 
   const {
-    color = theme.foreground,
-    fontSize = theme.bodySize,
+    color = design.foreground,
+    fontSize = design.bodySize,
     lineHeight = Math.round(fontSize * 1.3),
   } = StyleSheet.flatten(textStyle) ?? {}
 
@@ -585,7 +585,7 @@ function pickPhoneDirection(direction: 'ltr' | 'rtl'): ViewStyle | null {
   return { direction }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     inFront: {
       zIndex: 1,
@@ -593,7 +593,7 @@ function describeLooks(theme: Theme) {
     block: {
       alignSelf: 'flex-start',
       maxWidth: '100%',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       cursor: 'pointer',
       touchAction: 'pan-y',
       userSelect: 'none',

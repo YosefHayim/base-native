@@ -9,13 +9,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import type { SocialButtonStatus } from './social-button'
 import { useFade } from './social-button-status'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 // The words of the app, and the words that take their place for a while.
@@ -228,7 +228,7 @@ export function pickShownWidth({
   return widths.label
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     label: {
       flexShrink: 1,
@@ -241,7 +241,7 @@ function describeLooks(theme: Theme) {
     },
     words: {
       maxWidth: '100%',
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
   })

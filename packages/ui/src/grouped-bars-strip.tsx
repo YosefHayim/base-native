@@ -12,6 +12,8 @@ import Svg, { Path } from 'react-native-svg'
 
 import { writeBox } from './chart-boxes'
 import type { SeriesAmounts } from './chart-scale'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { listStacks, readBarsRange } from './grouped-bars-places'
 import {
   type BarsSpan,
@@ -21,8 +23,6 @@ import {
   roundSpan,
   type SpanPart,
 } from './grouped-bars-span'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { describeSpokenPlace, READING_ACTIONS } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, glideEase } from './use-glide'
 import { useTimeScale } from './use-reduced-motion'
@@ -78,7 +78,7 @@ export function GroupedBarsStrip({
   words,
 }: GroupedBarsStripProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const timeScale = useTimeScale()
   const slotCount = labels.length
   const slotWidth = width / slotCount
@@ -249,7 +249,7 @@ export function GroupedBarsStrip({
     >
       <View aria-hidden={true} style={[looks.bars, looks.quietBars]}>
         <StripBars
-          color={theme.mutedForeground}
+          color={design.mutedForeground}
           isRightToLeft={isRightToLeft}
           path={barsPath}
           width={width}
@@ -268,7 +268,7 @@ export function GroupedBarsStrip({
             ]}
           >
             <StripBars
-              color={theme.primaryInk}
+              color={design.primaryInk}
               isRightToLeft={isRightToLeft}
               path={barsPath}
               width={width}
@@ -361,7 +361,7 @@ function writeStripPath({ amounts, slotCount, width }: StripRequest): string {
   return boxes.join(' ')
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     strip: {
       height: STRIP_HEIGHT,
@@ -382,8 +382,8 @@ function describeLooks(theme: Theme) {
       top: 0,
       bottom: 0,
       borderWidth: FRAME_LINE,
-      borderColor: theme.primaryInk,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.primaryInk,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
       pointerEvents: 'none',
     },
@@ -406,7 +406,7 @@ function describeLooks(theme: Theme) {
       bottom: -FRAME_LINE,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     startGrip: {
       start: -GRIP_WIDTH / 2,
@@ -424,9 +424,9 @@ function describeLooks(theme: Theme) {
       width: 10,
       height: 22,
       borderWidth: FRAME_LINE,
-      borderColor: theme.primaryInk,
+      borderColor: design.primaryInk,
       borderRadius: 5,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
   })
 

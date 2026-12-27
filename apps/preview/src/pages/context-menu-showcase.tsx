@@ -7,7 +7,7 @@ import {
   ContextMenuTrigger,
 } from 'base-native/context-menu'
 import { CrossFade } from 'base-native/cross-fade'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -84,7 +84,7 @@ export function ContextMenuShowcase() {
 
 const looks = StyleSheet.create({
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },
@@ -92,14 +92,14 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
     padding: 16,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
   },
   words: {
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
   },

@@ -14,6 +14,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { copyText } from './copy-text'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { Illustration, type IllustrationSubject } from './illustration'
 import { useLocale } from './locale'
@@ -30,8 +32,6 @@ import {
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useIsInBuiltPage } from './use-is-in-built-page'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
@@ -280,14 +280,14 @@ interface ProblemDrawingProps {
 }
 
 function ProblemDrawing({ kind }: ProblemDrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const drawing = drawings[kind]
 
   if (drawing == 'tool' || drawing == 'plug') {
     return (
       <Illustration entrance="none" style={looks.plate} subject="box">
-        <Icon color={theme.foreground} height={30} name={drawing} width={30} />
+        <Icon color={design.foreground} height={30} name={drawing} width={30} />
       </Illustration>
     )
   }
@@ -429,7 +429,7 @@ interface ReferenceProps {
 }
 
 function Reference({ reference, words, onCopy }: ReferenceProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const [isCopied, setIsCopied] = useState(false)
 
@@ -461,7 +461,7 @@ function Reference({ reference, words, onCopy }: ReferenceProps) {
     >
       <Text style={looks.referenceWords}>{shownReference}</Text>
       <Icon
-        color={theme.mutedForeground}
+        color={design.mutedForeground}
         height={18}
         name={iconName}
         width={18}
@@ -471,13 +471,13 @@ function Reference({ reference, words, onCopy }: ReferenceProps) {
 }
 
 function FixedSign() {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   return (
     <View style={looks.fixedSign}>
       <Icon
-        color={theme.primaryForeground}
+        color={design.primaryForeground}
         height={28}
         name="check"
         strokeWidth={2}
@@ -491,7 +491,7 @@ const EMPTY_LINE = '\u00a0'
 const SIGN_SIDE = 56
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // A drawing has empty room around it. Without that room it starts where the
     // title starts.
@@ -507,14 +507,14 @@ function describeLooks(theme: Theme) {
       gap: 8,
     },
     failed: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 14,
       lineHeight: 20,
       textAlign: 'center',
     },
     trying: {
       paddingBottom: 4,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontVariant: ['tabular-nums'],
       lineHeight: 20,
@@ -528,10 +528,10 @@ function describeLooks(theme: Theme) {
       paddingVertical: 16,
       borderTopWidth: StyleSheet.hairlineWidth,
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     backAtTime: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
@@ -539,7 +539,7 @@ function describeLooks(theme: Theme) {
       lineHeight: 26,
     },
     minutesLeft: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
     },
@@ -551,7 +551,7 @@ function describeLooks(theme: Theme) {
       gap: 8,
     },
     referenceWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       fontVariant: ['tabular-nums'],
     },
@@ -561,7 +561,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: SIGN_SIDE / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
   })
 

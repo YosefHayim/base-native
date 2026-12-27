@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -7,7 +8,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from 'base-native/dropdown-menu'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
 import copy from '@/copy/dropdown-menu.json'
@@ -83,16 +83,16 @@ const looks = StyleSheet.create({
   trigger: {
     alignSelf: 'flex-start',
     justifyContent: 'center',
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    minHeight: design.controlHeight,
+    paddingHorizontal: design.buttonPaddingSmall,
+    backgroundColor: design.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
     borderWidth: triggerBorderWidth,
   },
   triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

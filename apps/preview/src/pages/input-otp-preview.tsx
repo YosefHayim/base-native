@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   InputOTP,
   InputOTPGroup,
@@ -5,7 +6,6 @@ import {
   InputOTPSlot,
 } from 'base-native/input-otp'
 import { Label } from 'base-native/label'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -200,6 +200,6 @@ export function InputOTPPreview({ disabled = false }: InputOTPPreviewProps) {
 const looks = StyleSheet.create({
   field: {
     alignItems: 'flex-start',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
 })

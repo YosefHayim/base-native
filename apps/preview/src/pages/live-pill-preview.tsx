@@ -1,7 +1,7 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { Icon } from 'base-native/icon'
 import { LivePill } from 'base-native/live-pill'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -14,7 +14,7 @@ export function LivePillPreview() {
       <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
         <SampleCase api={copy.restingApi} name={copy.restingName} span="half">
           <LivePill
-            leading={<Icon color={theme.viewerInk} name="check" width={18} />}
+            leading={<Icon color={design.viewerInk} name="check" width={18} />}
             title={copy.restingTitle}
           />
         </SampleCase>
@@ -24,7 +24,7 @@ export function LivePillPreview() {
             description={copy.compactDescription}
             layout="compact"
             leading={
-              <Icon color={theme.viewerInk} name="arrow-up" width={18} />
+              <Icon color={design.viewerInk} name="arrow-up" width={18} />
             }
             progress={0.38}
             title={copy.compactTitle}
@@ -108,7 +108,7 @@ const looks = StyleSheet.create({
     height: 10,
     marginHorizontal: 4,
     borderRadius: 5,
-    backgroundColor: theme.destructive,
+    backgroundColor: design.destructive,
   },
   sound: {
     height: 20,
@@ -119,13 +119,13 @@ const looks = StyleSheet.create({
   soundBar: {
     width: 2.5,
     borderRadius: 2,
-    backgroundColor: theme.viewerInk,
+    backgroundColor: design.viewerInk,
   },
   details: {
     gap: 16,
   },
   line: {
-    color: theme.viewerInk,
+    color: design.viewerInk,
     fontSize: 14,
     lineHeight: 20,
     opacity: 0.8,

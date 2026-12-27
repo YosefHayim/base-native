@@ -6,10 +6,10 @@ import {
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { countFittingChips, type MultiSelectOption } from './multi-select-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface ChosenChipsProps {
   chosenOptions: readonly MultiSelectOption[]
@@ -176,13 +176,13 @@ function ChipLabel({ label }: ChipLabelProps) {
 }
 
 function Cross() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg height={12} viewBox="0 0 12 12" width={12}>
       <Path
         d="M3 3 L9 9 M9 3 L3 9"
-        stroke={theme.mutedForeground}
+        stroke={design.mutedForeground}
         strokeLinecap="round"
         strokeWidth={1.5}
       />
@@ -198,9 +198,9 @@ const FOLDED_WIDTH = 40
 const REMOVE_TOUCH_MARGIN = 8
 const CHIP_INSET = 5
 
-function describeLooks(theme: Theme) {
-  const chipHeight = theme.controlHeight - CHIP_INSET * 2
-  const chipCorner = Math.max(theme.radiusMedium - CHIP_INSET, 0)
+function describeLooks(design: Design) {
+  const chipHeight = design.controlHeight - CHIP_INSET * 2
+  const chipCorner = Math.max(design.radiusMedium - CHIP_INSET, 0)
 
   const looks = StyleSheet.create({
     row: {
@@ -227,10 +227,10 @@ function describeLooks(theme: Theme) {
       flexShrink: 1,
       minWidth: 0,
       height: chipHeight,
-      paddingStart: theme.buttonPaddingExtraSmall,
+      paddingStart: design.buttonPaddingExtraSmall,
       borderRadius: chipCorner,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     chipLabel: {
       flexShrink: 1,
@@ -240,14 +240,14 @@ function describeLooks(theme: Theme) {
       flexShrink: 0,
       justifyContent: 'center',
       height: chipHeight,
-      paddingHorizontal: theme.buttonPaddingExtraSmall,
+      paddingHorizontal: design.buttonPaddingExtraSmall,
       borderRadius: chipCorner,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     words: {
-      color: theme.secondaryForeground,
-      fontSize: theme.labelSize,
+      color: design.secondaryForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     remove: {

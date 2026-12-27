@@ -1,7 +1,7 @@
 import { Button } from 'base-native/button'
 import { Confetti, type ConfettiHandle } from 'base-native/confetti'
+import { design } from 'base-native/design'
 import { Progress } from 'base-native/progress'
-import { theme } from 'base-native/theme'
 import { useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -89,14 +89,14 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   savings: {
     gap: 12,
@@ -107,7 +107,7 @@ const looks = StyleSheet.create({
     gap: 8,
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 32,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',

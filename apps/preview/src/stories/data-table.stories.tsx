@@ -6,9 +6,9 @@ import {
   type DataTableFilter,
   type DataTableStatus,
 } from 'base-native/data-table'
+import { DesignProvider } from 'base-native/design-provider'
 import { createLanguage } from 'base-native/language'
 import type { ListFooterStatus } from 'base-native/list-footer'
-import { ThemeProvider } from 'base-native/theme-provider'
 import { useState } from 'react'
 import { View } from 'react-native'
 import { expect, fn, screen, waitFor, within } from 'storybook/test'
@@ -556,7 +556,7 @@ interface ShiftTableProps {
 
 function ShiftTable({ filters = [] }: ShiftTableProps) {
   return (
-    <ThemeProvider language={german}>
+    <DesignProvider language={german}>
       <DataTable
         columns={SHIFT_COLUMNS}
         defaultFilters={filters}
@@ -564,7 +564,7 @@ function ShiftTable({ filters = [] }: ShiftTableProps) {
         label="Shifts"
         rows={SHIFTS}
       />
-    </ThemeProvider>
+    </DesignProvider>
   )
 }
 

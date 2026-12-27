@@ -6,50 +6,50 @@
     {
       "id": "diet",
       "text": "Vegetarian",
-      "theme": "Food",
+      "topic": "Food",
       "source": "You said it on 3 March"
     },
     {
       "id": "peanuts",
       "text": "Allergic to peanuts",
-      "theme": "Food",
+      "topic": "Food",
       "source": "From your Porto booking"
     },
     {
       "id": "home",
       "text": "Lives in Haifa",
-      "theme": "Home",
+      "topic": "Home",
       "source": "You said it on 12 January"
     },
     {
       "id": "cat",
       "text": "A neighbour feeds the cat",
-      "theme": "Home",
+      "topic": "Home",
       "source": "You said it on 2 April"
     },
     {
       "id": "seat",
       "text": "Aisle seat on long flights",
-      "theme": "Travel",
+      "topic": "Travel",
       "source": "You chose it 3 times"
     },
     {
       "id": "bag",
       "text": "Carry-on only",
-      "theme": "Travel",
+      "topic": "Travel",
       "source": "You said it on 8 February"
     },
     {
       "id": "mornings",
       "text": "No flights before 9:00",
-      "theme": "Travel",
+      "topic": "Travel",
       "source": "You said it on 21 March"
     }
   ],
   "showcaseNewMemory": {
     "id": "rooms",
     "text": "Likes a quiet room",
-    "theme": "Travel",
+    "topic": "Travel",
     "source": "You said it just now",
     "state": "new"
   },
@@ -60,19 +60,19 @@
     {
       "id": "diet",
       "text": "Vegetarian",
-      "theme": "Food",
+      "topic": "Food",
       "source": "You said it on 3 March"
     },
     {
       "id": "peanuts",
       "text": "Allergic to peanuts",
-      "theme": "Food",
+      "topic": "Food",
       "source": "From your Porto booking"
     },
     {
       "id": "home",
       "text": "Lives in Haifa",
-      "theme": "Home",
+      "topic": "Home",
       "source": "You said it on 12 January"
     }
   ],
@@ -84,14 +84,14 @@
     {
       "id": "tea",
       "text": "Tea, no sugar",
-      "theme": "Kitchen",
+      "topic": "Kitchen",
       "source": "You said it on 5 May",
       "state": "new"
     },
     {
       "id": "milk",
       "text": "Oat milk",
-      "theme": "Kitchen",
+      "topic": "Kitchen",
       "source": "From your shopping list",
       "state": "paused"
     }
@@ -102,12 +102,12 @@
   "emptyApi": "defaultValue={[]}",
   "installCommand": "npx base-native add memory-shelf",
   "manualImport": "import { MemoryShelf } from 'base-native/memory-shelf'",
-  "codeSample": "import { MemoryShelf } from 'base-native/memory-shelf'\n\nconst memories = [\n  {\n    id: 'diet',\n    text: 'Vegetarian',\n    theme: 'Food',\n    source: 'You said it on 3 March',\n  },\n]\n\nexport function AssistantMemory() {\n  return <MemoryShelf defaultValue={memories} title=\"What I know about you\" />\n}",
+  "codeSample": "import { MemoryShelf } from 'base-native/memory-shelf'\n\nconst memories = [\n  {\n    id: 'diet',\n    text: 'Vegetarian',\n    topic: 'Food',\n    source: 'You said it on 3 March',\n  },\n]\n\nexport function AssistantMemory() {\n  return <MemoryShelf defaultValue={memories} title=\"What I know about you\" />\n}",
   "api": [
     {
       "name": "value",
       "kind": "Memory[]",
-      "notes": "The notes, when your app holds them: id, text, theme, source and state (new or paused)."
+      "notes": "The notes, when your app holds them: id, text, topic, source and state (new or paused)."
     },
     {
       "name": "defaultValue",

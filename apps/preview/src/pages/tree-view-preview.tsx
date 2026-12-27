@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { type TreeBranch, TreeView } from 'base-native/tree-view'
 import { StyleSheet } from 'react-native'
 import copy from '@/copy/tree-view.json'
@@ -45,7 +45,7 @@ export function TreeViewPreview() {
 const looks = StyleSheet.create({
   tree: {
     alignSelf: 'stretch',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
     width: '100%',
   },
 })

@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/icon.json'
@@ -74,7 +74,7 @@ export function IconPreview() {
 const looks = StyleSheet.create({
   iconWell: {
     width: '100%',
-    minHeight: theme.controlHeightLarge,
+    minHeight: design.controlHeightLarge,
     alignItems: 'center',
     justifyContent: 'center',
   },

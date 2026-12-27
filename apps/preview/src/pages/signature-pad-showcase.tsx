@@ -1,10 +1,10 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   SignaturePad,
   type SignatureStroke,
   writeSignatureSvg,
 } from 'base-native/signature-pad'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { SvgXml } from 'react-native-svg'
@@ -104,14 +104,14 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   recipient: {
     flexDirection: 'row',
@@ -119,24 +119,24 @@ const looks = StyleSheet.create({
     paddingVertical: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
   },
   name: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
   signing: {
     gap: 4,
   },
   missing: {
-    color: theme.destructive,
+    color: design.destructive,
     fontSize: 13,
   },
   receipt: {
     aspectRatio: 2.5,
-    borderRadius: theme.radiusLarge,
+    borderRadius: design.radiusLarge,
     borderCurve: 'continuous',
-    backgroundColor: theme.qrPlate,
+    backgroundColor: design.qrPlate,
   },
 })

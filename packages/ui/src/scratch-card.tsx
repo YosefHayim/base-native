@@ -17,6 +17,13 @@ import {
 } from 'react-native'
 
 import { Button } from './button'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { FallingFlakes, useFlakes } from './scratch-card-flakes'
 import {
@@ -34,13 +41,6 @@ import {
   type ScratchCardSize,
   type ScratchPoint,
 } from './scratch-card-grid'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -181,7 +181,7 @@ function ScratchCover({
   label,
   revealLabel,
 }: ScratchCoverProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
   const { flakes, dropFlake } = useFlakes()
@@ -340,7 +340,7 @@ function ScratchCover({
       </Animated.View>
 
       <FallingFlakes
-        color={pickFoilColors(variant, theme).foil}
+        color={pickFoilColors(variant, design).foil}
         flakes={flakes}
       />
     </View>
@@ -379,7 +379,7 @@ function writeDefaultScratch(
   return `M${places.join('L')}`
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
@@ -388,16 +388,16 @@ function describeLooks(theme: Theme) {
     card: {
       flexGrow: 1,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     content: {
       flexGrow: 1,
       justifyContent: 'center',
-      padding: theme.dialogPadding,
-      borderRadius: theme.radiusExtraLarge,
+      padding: design.dialogPadding,
+      borderRadius: design.radiusExtraLarge,
     },
     cover: {
       ...StyleSheet.absoluteFill,
@@ -410,7 +410,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
       touchAction: 'none',
       userSelect: 'none',

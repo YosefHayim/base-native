@@ -1,6 +1,6 @@
 import { Badge } from 'base-native/badge'
+import { design } from 'base-native/design'
 import { DetailList } from 'base-native/detail-list'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/detail-list.json'
@@ -29,7 +29,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,

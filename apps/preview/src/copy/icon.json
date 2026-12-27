@@ -1,6 +1,6 @@
 {
   "title": "Icon",
-  "description": "base-native's own line icons, all drawn by one set of rules. They follow the theme colors, stay sharp at every size, and fit in buttons, rows and tab bars.",
+  "description": "base-native's own line icons, all drawn by one set of rules. They follow the design colors, stay sharp at every size, and fit in buttons, rows and tab bars.",
   "searchLabel": "Search icons",
   "sizeLabel": "Size",
   "thicknessLabel": "Line",
@@ -27,7 +27,7 @@
   "linesTitle": "Line thickness",
   "linesNote": "strokeWidth is measured on the 24 grid, so the line grows and shrinks with the icon.",
   "tonesTitle": "Colors",
-  "tonesNote": "color reads a theme token by default, or takes a literal color.",
+  "tonesNote": "color reads a design token by default, or takes a literal color.",
   "small": "Small",
   "medium": "Medium",
   "large": "Large",

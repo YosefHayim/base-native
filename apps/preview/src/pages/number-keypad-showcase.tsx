@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { NumberKeypad } from 'base-native/number-keypad'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -141,12 +141,12 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   receiverName: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '600',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
   },
@@ -155,7 +155,7 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 48,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',
@@ -163,7 +163,7 @@ const looks = StyleSheet.create({
     lineHeight: 56,
   },
   refused: {
-    color: theme.destructive,
+    color: design.destructive,
   },
   receipt: {
     alignItems: 'center',
@@ -171,7 +171,7 @@ const looks = StyleSheet.create({
     paddingVertical: 24,
   },
   receiptTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,

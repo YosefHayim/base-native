@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { SectionFooter } from 'base-native/section-footer'
-import { theme } from 'base-native/theme'
 
 import copy from '@/copy/section-footer.json'
 
@@ -31,15 +31,15 @@ export function SectionFooterSample() {
 const leaveLabelWidth = 51
 const keepLabelWidth = 62
 const mediumButtonPad =
-  theme.buttonPaddingHorizontal + theme.buttonPaddingHorizontal
+  design.buttonPaddingHorizontal + design.buttonPaddingHorizontal
 const leaveButtonWidth = leaveLabelWidth + mediumButtonPad
 const keepButtonWidth = keepLabelWidth + mediumButtonPad
 const copyWidthSlack = 8
 const footerBorderWidth = 1
 const footerSampleWidth =
-  leaveButtonWidth + theme.actionGap + keepButtonWidth + copyWidthSlack
+  leaveButtonWidth + design.actionGap + keepButtonWidth + copyWidthSlack
 const footerSampleHeight =
-  theme.dialogGap + theme.controlHeight + footerBorderWidth
+  design.dialogGap + design.controlHeight + footerBorderWidth
 
 function showFooterAction(action: FooterAction) {
   return (

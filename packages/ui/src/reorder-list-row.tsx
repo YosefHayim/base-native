@@ -16,10 +16,9 @@ import {
   type ViewProps,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type ReorderListLayout = 'handle' | 'row'
@@ -74,7 +73,7 @@ export function ReorderRow({
   fixed,
   onHeightChange,
 }: ReorderRowProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -152,10 +151,10 @@ export function ReorderRow({
     outputRange: [1, LIFTED_SCALE],
   })
 
-  let handleInk = theme.mutedForeground
+  let handleInk = design.mutedForeground
 
   if (lifted) {
-    handleInk = theme.primaryInk
+    handleInk = design.primaryInk
   }
 
   return (
@@ -192,7 +191,7 @@ export function ReorderRow({
 
         {fixed && (
           <View style={looks.handle}>
-            <FixedMark ink={theme.mutedForeground} />
+            <FixedMark ink={design.mutedForeground} />
           </View>
         )}
       </View>
@@ -274,7 +273,7 @@ function createMove({ place, top, isMotionReduced }: PlaceMove) {
   })
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     placed: {
       position: 'absolute',
@@ -294,23 +293,23 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
       boxShadow:
         '0 20px 28px -14px rgba(0, 0, 0, 0.3), 0 4px 10px -2px rgba(0, 0, 0, 0.12)',
     },
     card: {
-      minHeight: theme.controlHeightLarge + 16,
+      minHeight: design.controlHeightLarge + 16,
       flexDirection: 'row',
       alignItems: 'center',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     liftedCard: {
-      borderColor: theme.switchTrack,
+      borderColor: design.switchTrack,
     },
     wholeGrip: {
       cursor: 'pointer',
@@ -324,14 +323,14 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 16,
     },
     handle: {
-      width: theme.controlHeightLarge + 8,
+      width: design.controlHeightLarge + 8,
       alignSelf: 'stretch',
       alignItems: 'center',
       justifyContent: 'center',
     },
     // The mark of the keyboard stays inside the row.
     handleGrip: {
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       outlineOffset: -5,
       cursor: 'pointer',
       touchAction: 'none',
@@ -342,9 +341,9 @@ function describeLooks(theme: Theme) {
       top: 0,
       start: 0,
       end: 0,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
   })
 

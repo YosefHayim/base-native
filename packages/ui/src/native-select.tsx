@@ -18,12 +18,12 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark } from './marks'
 import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type NativeSelectSize = 'sm' | 'md'
 
@@ -157,7 +157,7 @@ export function NativeSelect({
   entrance,
 }: NativeSelectProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const anchorNode = useRef<ViewInstance | null>(null)
   const [isListOpen, setIsListOpen] = useState(false)
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
@@ -270,7 +270,7 @@ export function NativeSelect({
             onPress={handleTriggerPress}
           >
             <PlainWords style={looks.chosen}>{chosenLabel}</PlainWords>
-            <ChevronDownMark color={theme.mutedForeground} />
+            <ChevronDownMark color={design.mutedForeground} />
           </Pressable>
         </View>
 
@@ -297,7 +297,7 @@ const FIELD_BORDER_WIDTH = 1
 
 const listLayer = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     anchor: {
       alignSelf: 'flex-start',
@@ -307,66 +307,66 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       alignSelf: 'flex-start',
       justifyContent: 'space-between',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       borderWidth: FIELD_BORDER_WIDTH,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      backgroundColor: theme.background,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      backgroundColor: design.background,
     },
     sizeSmall: {
-      height: theme.controlHeightSmall,
+      height: design.controlHeightSmall,
     },
     sizeDefault: {
-      height: theme.controlHeight,
+      height: design.controlHeight,
     },
     invalidBorder: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     blocked: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     chosen: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     frame: {
       ...StyleSheet.absoluteFill,
     },
     backdrop: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     list: {
       zIndex: listLayer,
       alignSelf: 'flex-start',
       overflow: 'hidden',
       borderWidth: FIELD_BORDER_WIDTH,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     group: {
       flexDirection: 'column',
     },
     groupLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingVertical: theme.actionGap,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingVertical: design.actionGap,
     },
     row: {
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
       justifyContent: 'center',
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      backgroundColor: theme.transparent,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      backgroundColor: design.transparent,
     },
     rowSelected: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     optionWords: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
   })
 

@@ -7,11 +7,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { ScreenSwitchSign } from './screen-switch-sign'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
 
 interface ScreenRowGroupProps {
@@ -173,7 +173,7 @@ interface RowEndProps {
 }
 
 function RowEnd({ end, checked, selected, open, hasArrow }: RowEndProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   if (end != null) {
@@ -190,7 +190,7 @@ function RowEnd({ end, checked, selected, open, hasArrow }: RowEndProps) {
       <View style={looks.chosen}>
         {selected && (
           <Icon
-            color={theme.foreground}
+            color={design.foreground}
             height={22}
             name="check"
             strokeWidth={2}
@@ -216,7 +216,7 @@ interface ScreenRowArrowProps {
 // Points to where the next screen comes from, or up and down when the row opens in place.
 export function ScreenRowArrow({ open, style }: ScreenRowArrowProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useRightToLeft()
 
   let arrowName: IconName = 'chevron-right'
@@ -236,7 +236,7 @@ export function ScreenRowArrow({ open, style }: ScreenRowArrowProps) {
   return (
     <View style={[looks.arrow, style]}>
       <Icon
-        color={theme.mutedForeground}
+        color={design.mutedForeground}
         height={18}
         name={arrowName}
         width={18}
@@ -247,13 +247,13 @@ export function ScreenRowArrow({ open, style }: ScreenRowArrowProps) {
 
 const ROW_HEIGHT = 56
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     group: {
       gap: 6,
     },
     groupTitle: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontWeight: '500',
       lineHeight: 20,
@@ -264,7 +264,7 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
     },
     note: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
     },
@@ -279,7 +279,7 @@ function describeLooks(theme: Theme) {
       opacity: 0.55,
     },
     closed: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     sign: {
       minWidth: 24,
@@ -293,28 +293,28 @@ function describeLooks(theme: Theme) {
       gap: 12,
       paddingVertical: 10,
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     words: {
       flex: 1,
       gap: 2,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       lineHeight: 22,
     },
     titleDanger: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     line: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },
     value: {
       maxWidth: '55%',
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 22,
     },

@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { StickerPeel } from 'base-native/sticker-peel'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import { portoStickers } from '@/pages/sticker-peel-art'
@@ -35,21 +35,21 @@ const looks = StyleSheet.create({
     gap: 8,
     padding: 14,
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 14,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   title: {
     width: 64,
     height: 8,
     borderRadius: 4,
-    backgroundColor: theme.foreground,
+    backgroundColor: design.foreground,
   },
   line: {
     width: 88,
     height: 5,
     borderRadius: 3,
-    backgroundColor: theme.border,
+    backgroundColor: design.border,
   },
 })

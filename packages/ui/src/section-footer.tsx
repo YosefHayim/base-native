@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface SectionFooterRootProps {
   children: ReactNode
@@ -42,7 +41,7 @@ function SectionFooterActions({ children, style }: SectionFooterActionsProps) {
 const footerBorderWidth = 1
 const actionsFlex = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fill: {
       width: '100%',
@@ -50,24 +49,24 @@ function describeLooks(theme: Theme) {
     root: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
       borderTopWidth: footerBorderWidth,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     pagePadding: {
-      paddingTop: theme.dialogGap,
+      paddingTop: design.dialogGap,
     },
     cardPadding: {
-      paddingHorizontal: theme.dialogPadding,
-      paddingVertical: theme.dialogPadding,
+      paddingHorizontal: design.dialogPadding,
+      paddingVertical: design.dialogPadding,
     },
     actions: {
       flex: actionsFlex,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'flex-end',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
   })
 

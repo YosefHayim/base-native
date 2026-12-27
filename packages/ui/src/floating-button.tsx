@@ -6,10 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export type FloatingButtonSpan = 'full' | 'beside'
 
@@ -237,7 +237,7 @@ const barBorderWidth = 1
 const dockLayer = 2
 const mainFill = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     dock: {
       position: 'absolute',
@@ -250,48 +250,48 @@ function describeLooks(theme: Theme) {
       width: '100%',
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.dialogPadding,
-      paddingVertical: theme.dialogGap,
-      backgroundColor: theme.background,
+      gap: design.actionGap,
+      paddingHorizontal: design.dialogPadding,
+      paddingVertical: design.dialogGap,
+      backgroundColor: design.background,
       borderTopWidth: barBorderWidth,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     mainPlate: {
       flex: mainFill,
-      height: theme.controlHeightLarge,
-      paddingHorizontal: theme.buttonPaddingLarge,
-      borderRadius: theme.radiusMedium,
+      height: design.controlHeightLarge,
+      paddingHorizontal: design.buttonPaddingLarge,
+      borderRadius: design.radiusMedium,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     mainPressed: {
-      backgroundColor: theme.primaryPressed,
+      backgroundColor: design.primaryPressed,
     },
     mainLabel: {
-      color: theme.primaryForeground,
-      fontSize: theme.labelSize,
+      color: design.primaryForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     companionPlate: {
       flexShrink: 1,
-      height: theme.controlHeightLarge,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      borderRadius: theme.radiusMedium,
+      height: design.controlHeightLarge,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      borderRadius: design.radiusMedium,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     companionPressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     companionLabel: {
-      color: theme.primaryInk,
-      fontSize: theme.labelSize,
+      color: design.primaryInk,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     companionLabelPressed: {

@@ -10,11 +10,11 @@ import {
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { usePlayingPosition } from './audio-player-clock'
 import { PlayingDirection } from './audio-player-wave'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { PANEL_BUTTON_HEIGHT } from './mini-player-shape'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface PanelButtonProps {
   isOpen: boolean
@@ -27,7 +27,7 @@ interface PressState {
 }
 
 export function PanelButton({ isOpen, label, onPress }: PanelButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   let arrow: IconName = 'chevron-up'
 
@@ -49,7 +49,7 @@ export function PanelButton({ isOpen, label, onPress }: PanelButtonProps) {
       >
         <Text style={looks.words}>{label}</Text>
         <Icon
-          color={theme.foreground}
+          color={design.foreground}
           name={arrow}
           strokeWidth={2}
           width={16}
@@ -137,7 +137,7 @@ export function focusOn(target: ViewInstance | null) {
   AccessibilityInfo.sendAccessibilityEvent(target, 'focus')
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fill: {
       ...StyleSheet.absoluteFill,
@@ -155,26 +155,26 @@ function describeLooks(theme: Theme) {
       borderRadius: PANEL_BUTTON_HEIGHT / 2,
     },
     openButton: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     pressed: {
       opacity: 0.55,
     },
     words: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     progress: {
       height: 2,
       overflow: 'hidden',
       borderRadius: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     played: {
       height: 2,
       borderRadius: 1,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
   })
 

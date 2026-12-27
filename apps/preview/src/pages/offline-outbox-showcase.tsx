@@ -1,8 +1,8 @@
 import { Button } from 'base-native/button'
 import { CrossFade } from 'base-native/cross-fade'
+import { design } from 'base-native/design'
 import { OfflineOutbox, type OutboxItem } from 'base-native/offline-outbox'
 import { Switch } from 'base-native/switch'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -150,13 +150,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
     letterSpacing: -0.3,
   },
   place: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   connection: {

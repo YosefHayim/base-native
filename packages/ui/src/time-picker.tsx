@@ -6,10 +6,10 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { TimeField } from './time-picker-field'
 import { readClockTime, writeClockTime } from './time-picker-rules'
 import { TimeWheels } from './time-picker-wheels'
@@ -151,15 +151,15 @@ function readChosenTime(clockTime: string | null | undefined): number | null {
   return readClockTime(clockTime)
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     caption: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

@@ -1,4 +1,4 @@
-import { type AppTheme, theme } from 'base-native/theme'
+import { type AppDesign, design } from 'base-native/design'
 import { useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 
@@ -14,7 +14,7 @@ import type { WindowLook } from '@/docs/window-look'
 
 import { FrontSection } from './front-section'
 import { OwnSwitch } from './own-switch'
-import { ShownTheme } from './shown-theme'
+import { ShownDesign } from './shown-design'
 import { mediumWindow, narrowWindow } from './window-widths'
 
 const openFile = 'switch.tsx'
@@ -26,10 +26,10 @@ const copiedFiles = [
   'entrance.tsx',
   'native-driver.ts',
   'shared-direction.ts',
-  'theme.ts',
-  'theme-color-sheet.tsx',
-  'theme-color-sheet.web.tsx',
-  'theme-provider.tsx',
+  'design.ts',
+  'design-color-sheet.tsx',
+  'design-color-sheet.web.tsx',
+  'design-provider.tsx',
   'use-reduced-motion.ts',
 ]
 
@@ -45,13 +45,13 @@ const TRACK_WIDTH = ${trackWidth}
 const TRACK_HEIGHT = 20
 const THUMB_SIDE = 16
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     track: {
       justifyContent: 'center',
       overflow: 'hidden',
-      paddingHorizontal: theme.switchInset,
-      backgroundColor: theme.switchTrack,
+      paddingHorizontal: design.switchInset,
+      backgroundColor: design.switchTrack,
     },
     trackMedium: {
       width: TRACK_WIDTH,
@@ -61,10 +61,10 @@ function describeLooks(theme: Theme) {
 }
 
 interface OwnTheFileProps {
-  shownTheme: AppTheme
+  shownDesign: AppDesign
 }
 
-export function OwnTheFile({ shownTheme }: OwnTheFileProps) {
+export function OwnTheFile({ shownDesign }: OwnTheFileProps) {
   const [trackWidth, setTrackWidth] = useState(firstTrackWidth)
   const [isOn, setIsOn] = useState(true)
 
@@ -109,14 +109,14 @@ export function OwnTheFile({ shownTheme }: OwnTheFileProps) {
         >
           <View style={looks.switchPlace}>
             <View style={looks.largeSwitch}>
-              <ShownTheme theme={shownTheme}>
+              <ShownDesign design={shownDesign}>
                 <OwnSwitch
                   checked={isOn}
                   label={copy.fileSwitch}
                   trackWidth={trackWidth}
                   onCheckedChange={setIsOn}
                 />
-              </ShownTheme>
+              </ShownDesign>
             </View>
           </View>
 
@@ -202,7 +202,7 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.surface,
   },
   code: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontFamily: pickCodeFont(),
     fontSize: 13,
     lineHeight: 22,
@@ -217,7 +217,7 @@ const looks = StyleSheet.create({
   command: {
     paddingHorizontal: 10,
     paddingVertical: 4,
-    color: theme.foreground,
+    color: design.foreground,
   },
   folder: {
     paddingHorizontal: 10,
@@ -236,7 +236,7 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.fill,
   },
   openFileName: {
-    color: theme.foreground,
+    color: design.foreground,
   },
   codeSide: {
     flex: 1,
@@ -245,10 +245,10 @@ const looks = StyleSheet.create({
     paddingVertical: 28,
   },
   codeLines: {
-    color: theme.foreground,
+    color: design.foreground,
   },
   keyword: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
   },
   string: {
     color: docsColors.codeText,
@@ -292,12 +292,12 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.fill,
   },
   widthLabel: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontWeight: '500',
   },
   chosenWidthLabel: {
-    color: theme.foreground,
+    color: design.foreground,
   },
 })
 

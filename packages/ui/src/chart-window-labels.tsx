@@ -6,9 +6,9 @@ import {
   readCenterInWindow,
   type WindowView,
 } from './chart-window'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface ChartWindowLabelsProps {
   labels: readonly string[]
@@ -53,7 +53,7 @@ export function ChartWindowLabels({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       height: LABEL_LINE_HEIGHT,
@@ -62,8 +62,8 @@ function describeLooks(theme: Theme) {
     label: {
       position: 'absolute',
       width: LABEL_ROOM,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: LABEL_LINE_HEIGHT,
       textAlign: 'center',
     },

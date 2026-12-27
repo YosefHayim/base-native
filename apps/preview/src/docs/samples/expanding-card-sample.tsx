@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { ExpandingCard } from 'base-native/expanding-card'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/expanding-card.json'
@@ -26,7 +26,7 @@ const looks = StyleSheet.create({
     alignSelf: 'center',
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     lineHeight: 26,
   },

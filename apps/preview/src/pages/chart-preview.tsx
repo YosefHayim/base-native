@@ -12,7 +12,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from 'base-native/chart'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import {
   Pressable,
@@ -37,21 +37,21 @@ const chartSeries = {
 const looks = StyleSheet.create({
   sample: {
     width: '100%',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   plot: {
     flex: 1,
     justifyContent: 'flex-end',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   bars: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   bar: {
-    width: theme.controlHeight,
-    backgroundColor: theme.primary,
+    width: design.controlHeight,
+    backgroundColor: design.primary,
   },
   shortBar: {
     height: shortBarHeight,

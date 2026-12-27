@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import {
   type Moves,
@@ -38,7 +38,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const ARM_PIVOT = { x: 196.7, y: 104.3 }
 
@@ -149,7 +148,7 @@ function MusicPicture({
   isDetailed,
   isRefused,
 }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
   let answeringArm = hoppingArm
 
   if (isRefused) {
@@ -173,12 +172,12 @@ function MusicPicture({
       <Drawing>
         <Path d={PIN} fill={SHADE} fillOpacity={0.6} />
         <Surface
-          color={theme.border}
+          color={design.border}
           direction="across"
           light={[0.35, 0.1, -0.35]}
           path={POST_SIDE}
         />
-        <Surface color={theme.border} light={[0.7, 0.2]} path={POST} />
+        <Surface color={design.border} light={[0.7, 0.2]} path={POST} />
       </Drawing>
 
       <Moving answer={answeringArm} pivot={ARM_PIVOT} story={playingArm}>
@@ -187,44 +186,44 @@ function MusicPicture({
 
       <Drawing>
         <Surface
-          color={theme.border}
+          color={design.border}
           direction="across"
           light={[0.3, 0.1, -0.35]}
           path={CAP_SIDE}
         />
-        <Surface color={theme.border} light={[0.8, 0.3]} path={CAP} />
+        <Surface color={design.border} light={[0.8, 0.3]} path={CAP} />
       </Drawing>
     </>
   )
 }
 
 function Plinth() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Surface color={theme.border} light={[-0.45, -0.6]} path={PLINTH_FOOT} />
+      <Surface color={design.border} light={[-0.45, -0.6]} path={PLINTH_FOOT} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.02, 0.36, 0.42, 0.46, 0.4, 0.26, 0.04, -0.14, -0.22]}
         path={PLINTH_SIDE}
       />
-      <Surface color={theme.border} light={[0.66, 0.16]} path={PLINTH_TOP} />
+      <Surface color={design.border} light={[0.66, 0.16]} path={PLINTH_TOP} />
       <Surface
-        color={theme.switchTrack}
+        color={design.switchTrack}
         direction="across"
         light={[0.4, 0.2, -0.1, -0.3]}
         path={PLATTER_SIDE}
       />
-      <Surface color={theme.switchTrack} light={[0.5, 0.1]} path={PLATTER} />
+      <Surface color={design.switchTrack} light={[0.5, 0.1]} path={PLATTER} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.3, 0.1, -0.3]}
         path={KNOB_SIDE}
       />
-      <Surface color={theme.border} light={[0.7, 0.2]} path={KNOB} />
+      <Surface color={design.border} light={[0.7, 0.2]} path={KNOB} />
     </>
   )
 }
@@ -236,7 +235,7 @@ interface RecordProps {
 }
 
 function Record({ accent, accentInk, isDetailed }: RecordProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
@@ -259,20 +258,20 @@ function Record({ accent, accentInk, isDetailed }: RecordProps) {
       )}
 
       <Path d={SHEEN} fill={LIGHT} fillOpacity={0.13} />
-      <Surface color={theme.border} light={[0.6, 0.1]} path={LABEL} />
+      <Surface color={design.border} light={[0.6, 0.1]} path={LABEL} />
     </>
   )
 }
 
 function Arm() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Path
         {...ROUND_BAR}
         d={ARM}
-        stroke={theme.switchTrack}
+        stroke={design.switchTrack}
         strokeWidth={4.4}
       />
       <Path
@@ -282,8 +281,8 @@ function Arm() {
         strokeOpacity={0.6}
         strokeWidth={1.4}
       />
-      <Surface color={theme.border} light={[0.6, 0.1, -0.2]} path={WEIGHT} />
-      <Path {...ROUND_BAR} d={ARM_HEAD} stroke={theme.ring} strokeWidth={8} />
+      <Surface color={design.border} light={[0.6, 0.1, -0.2]} path={WEIGHT} />
+      <Path {...ROUND_BAR} d={ARM_HEAD} stroke={design.ring} strokeWidth={8} />
     </Drawing>
   )
 }

@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { TabBar, type TabBarTab } from 'base-native/tab-bar'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/tab-bar.json'
@@ -177,9 +177,9 @@ const PHONE_MIN_HEIGHT = 220
 const looks = StyleSheet.create({
   phone: {
     alignSelf: 'stretch',
-    backgroundColor: theme.secondary,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
+    backgroundColor: design.secondary,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
     borderWidth: 1,
     justifyContent: 'space-between',
     minHeight: PHONE_MIN_HEIGHT,
@@ -189,13 +189,13 @@ const looks = StyleSheet.create({
   buttons: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.actionGap,
-    padding: theme.dialogPadding,
+    gap: design.actionGap,
+    padding: design.dialogPadding,
   },
   pageLabel: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '600',
-    padding: theme.dialogPadding,
+    padding: design.dialogPadding,
   },
 })

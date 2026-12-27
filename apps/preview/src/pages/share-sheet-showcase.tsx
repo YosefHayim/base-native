@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { ShareSheet } from 'base-native/share-sheet'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg'
@@ -273,19 +273,19 @@ const looks = StyleSheet.create({
   photo: {
     height: 164,
     overflow: 'hidden',
-    borderRadius: theme.radiusLarge,
+    borderRadius: design.radiusLarge,
   },
   words: {
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   sharing: {

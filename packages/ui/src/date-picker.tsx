@@ -12,12 +12,12 @@ import { Calendar, type CalendarLabels } from './calendar'
 import { isPeriodAllowed } from './calendar-periods'
 import { FloatingCalendar } from './date-picker-floating-calendar'
 import { MomentFields } from './date-picker-moment'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useLocale } from './locale'
 import { ChevronDownMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import type { Clock, TimePickerLabels } from './time-picker-words'
 import { useIsInBuiltPage } from './use-is-in-built-page'
 
@@ -139,7 +139,7 @@ function DateFieldColumn({
   pickedDay,
 }: DateFieldColumnProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const field = useRef<ViewInstance>(null)
   const locale = useLocale()
   const isDayMissing = pickedDay == null
@@ -159,7 +159,7 @@ function DateFieldColumn({
           <Text numberOfLines={1} style={[looks.fieldWords, fieldInk]}>
             {fieldText}
           </Text>
-          <ChevronDownMark color={theme.mutedForeground} />
+          <ChevronDownMark color={design.mutedForeground} />
         </Pressable>
       </View>
 
@@ -510,107 +510,107 @@ export function DatePicker({
 
 const hairline = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     column: {
       alignSelf: 'stretch',
-      gap: theme.dialogGap,
-      maxWidth: theme.dialogMaxWidth,
+      gap: design.dialogGap,
+      maxWidth: design.dialogMaxWidth,
       width: '100%',
     },
     fieldRow: {
       alignItems: 'center',
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     field: {
-      backgroundColor: theme.background,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
+      backgroundColor: design.background,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
       borderWidth: hairline,
       flexGrow: 1,
-      height: theme.controlHeight,
+      height: design.controlHeight,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      gap: design.actionGap,
+      paddingHorizontal: design.fieldPaddingHorizontal,
     },
     fieldWords: {
       flex: 1,
     },
     fieldLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     placeholderLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     spanRow: {
       flexDirection: 'row',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     spanEdge: {
       flexGrow: 1,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     caption: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     dayLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     presetBlock: {
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     presetRow: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     preset: {
       alignItems: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderWidth: hairline,
-      height: theme.controlHeightSmall,
+      height: design.controlHeightSmall,
       justifyContent: 'center',
-      paddingHorizontal: theme.buttonPaddingSmall,
+      paddingHorizontal: design.buttonPaddingSmall,
     },
     restingPreset: {
-      backgroundColor: theme.card,
-      borderColor: theme.border,
+      backgroundColor: design.card,
+      borderColor: design.border,
     },
     chosenPreset: {
-      backgroundColor: theme.primary,
-      borderColor: theme.primary,
+      backgroundColor: design.primary,
+      borderColor: design.primary,
     },
     disabledPreset: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     presetLabel: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     restingPresetLabel: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     chosenPresetLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     presetCaption: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     card: {
       alignSelf: 'flex-start',
-      backgroundColor: theme.card,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      backgroundColor: design.card,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderWidth: hairline,
-      padding: theme.dialogPadding,
+      padding: design.dialogPadding,
     },
   })
 

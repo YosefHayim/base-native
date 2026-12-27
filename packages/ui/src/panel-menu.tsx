@@ -6,11 +6,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { CheckMark } from './check-mark'
+import { useDesign, useLooks } from './design-provider'
 import { ChevronRightMark, DotMark } from './marks'
 import { describePanelLooks } from './panel-looks'
 import { PanelRow, PanelWords } from './panel-row'
 import { Text } from './text'
-import { useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 type MenuChecked = boolean | 'indeterminate'
@@ -274,7 +274,7 @@ export function MenuSubTrigger({
   style,
 }: MenuSubTriggerProps) {
   const looks = useLooks(describePanelLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const submenu = useSubmenu()
 
   return (
@@ -289,7 +289,7 @@ export function MenuSubTrigger({
     >
       <PanelWords>{children}</PanelWords>
       <View style={[looks.endMark, submenu.isOpen && looks.endMarkOpen]}>
-        <ChevronRightMark color={theme.mutedForeground} />
+        <ChevronRightMark color={design.mutedForeground} />
       </View>
     </PanelRow>
   )

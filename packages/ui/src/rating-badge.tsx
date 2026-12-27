@@ -1,10 +1,10 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { type RatingSize, RatingStars } from './rating-stars'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type RatingBadgeVariant = 'dark' | 'light'
 
@@ -59,10 +59,10 @@ export function RatingBadge({
   entrance,
 }: RatingBadgeProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
-  const wreathColor = readWreathColor(variant, theme)
-  const titleColor = readTitleColor(variant, theme)
-  const subtitleColor = readSubtitleColor(variant, theme)
+  const design = useDesign()
+  const wreathColor = readWreathColor(variant, design)
+  const titleColor = readTitleColor(variant, design)
+  const subtitleColor = readSubtitleColor(variant, design)
   const wreathStarColor = '#facc15'
 
   return (
@@ -91,7 +91,7 @@ export function RatingBadge({
 const mirroredScale = -1
 const wreathOverlap = -2
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       flexDirection: 'row',
@@ -108,15 +108,15 @@ function describeLooks(theme: Theme) {
     middle: {
       flexShrink: 1,
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     title: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '600',
       textAlign: 'center',
     },
     subtitle: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       textAlign: 'center',
     },
   })
@@ -124,33 +124,33 @@ function describeLooks(theme: Theme) {
   return looks
 }
 
-function readWreathColor(tone: RatingBadgeVariant, theme: Theme): string {
+function readWreathColor(tone: RatingBadgeVariant, design: Design): string {
   switch (tone) {
     case 'dark':
-      return theme.foreground
+      return design.foreground
 
     case 'light':
-      return theme.background
+      return design.background
   }
 }
 
-function readTitleColor(tone: RatingBadgeVariant, theme: Theme): string {
+function readTitleColor(tone: RatingBadgeVariant, design: Design): string {
   switch (tone) {
     case 'dark':
-      return theme.foreground
+      return design.foreground
 
     case 'light':
-      return theme.background
+      return design.background
   }
 }
 
-function readSubtitleColor(tone: RatingBadgeVariant, theme: Theme): string {
+function readSubtitleColor(tone: RatingBadgeVariant, design: Design): string {
   switch (tone) {
     case 'dark':
-      return theme.mutedForeground
+      return design.mutedForeground
 
     case 'light':
-      return theme.border
+      return design.border
   }
 }
 

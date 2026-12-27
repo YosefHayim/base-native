@@ -3,7 +3,7 @@ import {
   type ConfidencePart,
   ConfidenceText,
 } from 'base-native/confidence-text'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -80,14 +80,14 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   question: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
     lineHeight: 26,
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   footer: {
@@ -100,7 +100,7 @@ const looks = StyleSheet.create({
     marginBottom: -8,
     paddingTop: 12,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   source: {
     flexShrink: 1,

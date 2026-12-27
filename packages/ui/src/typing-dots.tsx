@@ -9,11 +9,11 @@ import {
 } from 'react-native'
 import { Announcement } from './announcement'
 import { Avatar, AvatarGroup, AvatarImage } from './avatar'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { Fold } from './swipe-reply-fold'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import {
   describeWriters,
   englishTypingDotsWords,
@@ -216,7 +216,7 @@ function readName(person: TypingPerson): string {
   return person.name
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
@@ -224,23 +224,23 @@ function describeLooks(theme: Theme) {
     row: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     writers: {
       flexShrink: 0,
     },
     bubble: {
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingVertical: theme.fieldPaddingHorizontal + 2,
-      borderRadius: theme.radiusLarge,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingVertical: design.fieldPaddingHorizontal + 2,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     words: {
       flexShrink: 1,
       minWidth: 0,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: 20,
     },
     dots: {
@@ -254,7 +254,7 @@ function describeLooks(theme: Theme) {
       width: DOT_SIZE,
       height: DOT_SIZE,
       borderRadius: DOT_SIZE / 2,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
   })
 

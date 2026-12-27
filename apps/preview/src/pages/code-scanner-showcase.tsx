@@ -4,7 +4,7 @@ import {
   type CodeScannerStatus,
   type ScannedCode,
 } from 'base-native/code-scanner'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useEffect, useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
 
@@ -162,17 +162,17 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   count: {
-    color: theme.foreground,
+    color: design.foreground,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],
   },

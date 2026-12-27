@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { TearTicket } from 'base-native/tear-ticket'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
@@ -92,9 +92,9 @@ function NorthernLights() {
     <Svg height={LIGHTS_HEIGHT} viewBox="0 0 252 104" width="100%">
       <Defs>
         <LinearGradient id={RAY_PAINT} x1="0" x2="0" y1="0" y2="1">
-          <Stop offset={0} stopColor={theme.primaryInk} stopOpacity={0} />
-          <Stop offset={0.9} stopColor={theme.primaryInk} stopOpacity={1} />
-          <Stop offset={1} stopColor={theme.primaryInk} stopOpacity={0.2} />
+          <Stop offset={0} stopColor={design.primaryInk} stopOpacity={0} />
+          <Stop offset={0.9} stopColor={design.primaryInk} stopOpacity={1} />
+          <Stop offset={1} stopColor={design.primaryInk} stopOpacity={0.2} />
         </LinearGradient>
       </Defs>
 
@@ -153,13 +153,13 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
     fontVariant: ['tabular-nums'],
@@ -168,7 +168,7 @@ const looks = StyleSheet.create({
     gap: 14,
   },
   cinema: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -176,7 +176,7 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   filmTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontWeight: '600',
     letterSpacing: -0.7,
@@ -187,7 +187,7 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   time: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',
@@ -199,7 +199,7 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   seat: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 34,
     fontWeight: '600',
     letterSpacing: -1.2,

@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { GroundShadow, SHADE, Surface } from './illustration-light'
 import {
   type Moves,
@@ -27,7 +27,6 @@ import {
   TICKET_EDGE,
   TITLE,
 } from './illustration-ticket-outlines'
-import { useTheme } from './theme-provider'
 
 const TICKET_FOOT = { x: 115, y: 182 }
 const STUB_MIDDLE = { x: 183.6, y: 166.8 }
@@ -146,17 +145,17 @@ function TicketPicture({
 }
 
 function BackTicket() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.2, -0.1, -0.3]}
         path={BACK_TICKET_EDGE}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.34, 0.02, -0.12]}
         path={BACK_TICKET}
       />
@@ -176,12 +175,16 @@ interface TicketProps {
 }
 
 function Ticket({ isDetailed }: TicketProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.border} light={[0.3, 0, -0.3]} path={TICKET_EDGE} />
-      <Surface color={theme.border} light={[0.82, 0.55, 0.26]} path={TICKET} />
+      <Surface
+        color={design.border}
+        light={[0.3, 0, -0.3]}
+        path={TICKET_EDGE}
+      />
+      <Surface color={design.border} light={[0.82, 0.55, 0.26]} path={TICKET} />
 
       {isDetailed && (
         <Path

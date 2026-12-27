@@ -23,6 +23,8 @@ import {
 } from 'react-native'
 
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import {
   FootBar,
   SearchRow,
@@ -60,8 +62,6 @@ import { canUseNativeDriver } from './native-driver'
 import { readFingerOnScreen } from './reorder-list-page'
 import { Spinner } from './spinner'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -942,31 +942,31 @@ const KEY_STEP = 64
 const SETTLE_MILLISECONDS = 200
 const WHEEL_REST_MILLISECONDS = 140
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
       height: 520,
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     middle: {
       flex: 1,
       minHeight: 0,
       flexDirection: 'row',
       borderTopWidth: 1,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     desk: {
       flex: 1,
       minWidth: 0,
       overflow: 'hidden',
       outlineOffset: -3,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     placedPage: {
       position: 'absolute',
@@ -979,7 +979,7 @@ function describeLooks(theme: Theme) {
       padding: 24,
     },
     noteTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       textAlign: 'center',

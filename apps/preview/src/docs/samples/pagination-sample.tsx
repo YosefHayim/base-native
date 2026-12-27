@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { PaginationNumbered } from 'base-native/pagination'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 
 import copy from '@/copy/pagination.json'
@@ -15,7 +15,7 @@ export function PaginationSample() {
 
   return (
     <FittedSample
-      sampleHeight={theme.controlHeight}
+      sampleHeight={design.controlHeight}
       sampleWidth={paginationSampleWidth}
     >
       <PaginationNumbered

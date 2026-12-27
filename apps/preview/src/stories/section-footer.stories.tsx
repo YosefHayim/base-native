@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { SectionFooter } from 'base-native/section-footer'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
@@ -197,15 +197,15 @@ export const CardButtonGroup: Story = {
 
 const looks = StyleSheet.create({
   frame: {
-    width: theme.dialogMaxWidth,
+    width: design.dialogMaxWidth,
   },
   leading: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   note: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

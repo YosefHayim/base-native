@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { ReorderList, type ReorderPlace } from 'base-native/reorder-list'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -142,18 +142,18 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },
   late: {
-    color: theme.destructive,
+    color: design.destructive,
   },
   stop: {
     flexDirection: 'row',
@@ -162,7 +162,7 @@ const looks = StyleSheet.create({
   },
   time: {
     minWidth: 46,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',
@@ -173,7 +173,7 @@ const looks = StyleSheet.create({
     minWidth: 0,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
     letterSpacing: -0.2,

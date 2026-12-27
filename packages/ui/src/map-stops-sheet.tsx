@@ -10,10 +10,10 @@ import {
 } from 'react-native'
 
 import { isScreenReaderClick } from './confirm-slider'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { pickSheetEnd } from './map-stops-times'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface MapStopsSheetProps {
@@ -251,17 +251,17 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     sheet: {
       position: 'absolute',
       bottom: 0,
       start: 0,
       end: 0,
-      borderTopStartRadius: theme.radiusPanel + 6,
-      borderTopEndRadius: theme.radiusPanel + 6,
+      borderTopStartRadius: design.radiusPanel + 6,
+      borderTopEndRadius: design.radiusPanel + 6,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       boxShadow: '0 -6px 24px rgba(0, 0, 0, 0.14)',
     },
     header: {
@@ -282,7 +282,7 @@ function describeLooks(theme: Theme) {
       width: 36,
       height: 5,
       borderRadius: 3,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     words: {
       flex: 1,

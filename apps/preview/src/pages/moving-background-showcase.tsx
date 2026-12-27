@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { MovingBackground } from 'base-native/moving-background'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -67,7 +67,7 @@ const looks = StyleSheet.create({
     borderCurve: 'continuous',
   },
   time: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontVariant: ['tabular-nums'],
   },
@@ -75,14 +75,14 @@ const looks = StyleSheet.create({
     gap: 6,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 32,
     fontWeight: '600',
     letterSpacing: -1,
     lineHeight: 36,
   },
   line: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
   },
 })

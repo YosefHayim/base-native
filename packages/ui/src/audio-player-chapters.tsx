@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import { type AudioChapter, formatPlayTime } from './audio-player-rules'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface AudioPlayerChaptersProps {
   chapters: readonly AudioChapter[]
@@ -63,13 +63,13 @@ export function AudioPlayerChapters({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     list: {
       marginTop: 16,
       paddingTop: 8,
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     row: {
       minHeight: 44,
@@ -78,33 +78,33 @@ function describeLooks(theme: Theme) {
       gap: 12,
       paddingVertical: 6,
       paddingEnd: 8,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       userSelect: 'none',
     },
     pressedRow: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     sign: {
       width: 3,
       height: 20,
       borderRadius: 1.5,
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     currentSign: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     title: {
       flex: 1,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     currentTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
     },
     start: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       fontVariant: ['tabular-nums'],
     },
   })

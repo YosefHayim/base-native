@@ -1,9 +1,9 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   ExpandingCard,
   type ExpandingCardLayout,
 } from 'base-native/expanding-card'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -130,13 +130,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -152,21 +152,21 @@ const looks = StyleSheet.create({
     paddingVertical: 14,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
   },
   fact: {
     flex: 1,
     gap: 2,
   },
   factAmount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],
     letterSpacing: -0.3,
   },
   lead: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     lineHeight: 26,
   },
@@ -174,12 +174,12 @@ const looks = StyleSheet.create({
     gap: 6,
   },
   partTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
   },
   words: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     lineHeight: 23,
   },

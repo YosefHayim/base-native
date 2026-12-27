@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { FlipCard } from 'base-native/flip-card'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -128,13 +128,13 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   card: {
@@ -145,14 +145,14 @@ const looks = StyleSheet.create({
     gap: 8,
   },
   word: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 28,
     fontWeight: '600',
     letterSpacing: -0.6,
     textAlign: 'center',
   },
   sentence: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     lineHeight: 22,
     textAlign: 'center',
@@ -177,7 +177,7 @@ const looks = StyleSheet.create({
     gap: 6,
   },
   score: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 40,
     fontWeight: '600',
     letterSpacing: -1,

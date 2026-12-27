@@ -7,10 +7,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -49,7 +49,7 @@ interface PressState {
 
 function TagClose({ label, onClose }: TagCloseProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const words = useWords('tag', englishWords)
   const closeSide = 12
   const closeStrokeWidth = 1.5
@@ -66,14 +66,14 @@ function TagClose({ label, onClose }: TagCloseProps) {
     <Pressable
       accessibilityLabel={words.removeTag(label)}
       accessibilityRole="button"
-      hitSlop={theme.actionGap}
+      hitSlop={design.actionGap}
       onPress={onClose}
       style={pickCloseLook}
     >
       <Svg height={closeSide} viewBox="0 0 12 12" width={closeSide}>
         <Path
           d="M3 3 L9 9 M9 3 L3 9"
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeLinecap="round"
           strokeWidth={closeStrokeWidth}
         />
@@ -119,7 +119,7 @@ export function Tag({ label, onClose, style, entrance }: TagProps) {
 
 const CLOSE_SIZE = 18
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     tag: {
       flexDirection: 'row',
@@ -127,8 +127,8 @@ function describeLooks(theme: Theme) {
       alignSelf: 'flex-start',
       maxWidth: '100%',
       minHeight: 26,
-      gap: theme.captionGap,
-      backgroundColor: theme.secondary,
+      gap: design.captionGap,
+      backgroundColor: design.secondary,
       borderRadius: 13,
       paddingHorizontal: 11,
     },
@@ -137,7 +137,7 @@ function describeLooks(theme: Theme) {
     },
     label: {
       flexShrink: 1,
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
       fontSize: 13,
       fontWeight: '500',
     },
@@ -149,7 +149,7 @@ function describeLooks(theme: Theme) {
       borderRadius: CLOSE_SIZE / 2,
     },
     closePressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
   })
 

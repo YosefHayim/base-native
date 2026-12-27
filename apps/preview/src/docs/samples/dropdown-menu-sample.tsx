@@ -1,5 +1,5 @@
 import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/dropdown-menu.json'
@@ -34,7 +34,7 @@ const menuWidth = 180
 const looks = StyleSheet.create({
   stack: {
     alignItems: 'center',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   menu: {
     width: menuWidth,

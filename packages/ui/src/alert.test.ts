@@ -1,27 +1,27 @@
 import { describe, expect, test } from 'vitest'
 
 import { pickAlertColors } from './alert'
-import { theme } from './theme'
+import { design } from './design'
 
 function returnsDefaultColors() {
-  const alertColors = pickAlertColors('default', theme)
+  const alertColors = pickAlertColors('default', design)
 
   expect(alertColors).toEqual({
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-    titleColor: theme.foreground,
-    descriptionColor: theme.mutedForeground,
+    backgroundColor: design.card,
+    borderColor: design.border,
+    titleColor: design.foreground,
+    descriptionColor: design.mutedForeground,
   })
 }
 
 function returnsDestructiveColors() {
-  const alertColors = pickAlertColors('destructive', theme)
+  const alertColors = pickAlertColors('destructive', design)
 
   expect(alertColors).toEqual({
-    backgroundColor: theme.card,
-    borderColor: theme.border,
-    titleColor: theme.destructive,
-    descriptionColor: theme.destructive,
+    backgroundColor: design.card,
+    borderColor: design.border,
+    titleColor: design.destructive,
+    descriptionColor: design.destructive,
   })
 }
 

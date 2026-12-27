@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Badge } from 'base-native/badge'
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,7 +10,6 @@ import {
 } from 'base-native/dropdown-menu'
 import { FilterBar } from 'base-native/filter-bar'
 import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
@@ -455,7 +455,7 @@ const triggerBorderWidth = 1
 const looks = StyleSheet.create({
   stack: {
     alignItems: 'flex-start',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
     width: '100%',
   },
   tabs: {
@@ -464,21 +464,21 @@ const looks = StyleSheet.create({
   trigger: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingSmall,
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    gap: design.actionGap,
+    minHeight: design.controlHeight,
+    paddingHorizontal: design.buttonPaddingSmall,
+    backgroundColor: design.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
     borderWidth: triggerBorderWidth,
   },
   triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
   note: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

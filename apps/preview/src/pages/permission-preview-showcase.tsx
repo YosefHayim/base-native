@@ -1,9 +1,9 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   type LocationPrecision,
   PermissionPreview,
 } from 'base-native/permission-preview'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
 
@@ -72,7 +72,7 @@ export function PermissionPreviewShowcase() {
 
 const looks = StyleSheet.create({
   answer: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     lineHeight: 24,
     textAlign: 'center',

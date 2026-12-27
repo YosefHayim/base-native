@@ -1,5 +1,5 @@
 import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { UtilityButton } from 'base-native/utility-buttons'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -83,18 +83,18 @@ const looks = StyleSheet.create({
     gap: 16,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   password: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

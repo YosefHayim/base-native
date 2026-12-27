@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Switch } from 'base-native/switch'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import en from '@/en.json'
@@ -28,7 +28,7 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

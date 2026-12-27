@@ -1,7 +1,7 @@
+import { design } from 'base-native/design'
 import { FilterBar } from 'base-native/filter-bar'
 import { Tag } from 'base-native/tag'
 import { TextField } from 'base-native/text-field'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/filter-bar.json'
@@ -45,14 +45,14 @@ const looks = StyleSheet.create({
 
 function keepTypedSearch() {}
 
-const searchLabelBlock = theme.labelSize + theme.captionGap
+const searchLabelBlock = design.labelSize + design.captionGap
 const searchRingHeight =
-  theme.focusRingWidth + theme.controlHeight + theme.focusRingWidth
+  design.focusRingWidth + design.controlHeight + design.focusRingWidth
 const filterBarSampleHeight = searchLabelBlock + searchRingHeight
 const chipLetterWidth = 8
-const chipPad = theme.buttonPaddingSmall * 2
+const chipPad = design.buttonPaddingSmall * 2
 const filterBarSampleWidth =
   searchFieldWidth +
-  theme.dialogGap +
+  design.dialogGap +
   copy.chipOpen.length * chipLetterWidth +
   chipPad

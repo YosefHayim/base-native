@@ -10,7 +10,8 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { EventBars, LANE_HEIGHT } from './event-calendar-bars'
 import {
   EventBlock,
@@ -38,8 +39,6 @@ import {
 } from './event-calendar-times'
 import { type Carry, type CarryScroller, useCarry } from './event-carry'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface EventHoursProps {
   days: readonly Date[]
@@ -596,7 +595,7 @@ function takeTouch() {
   return true
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       flex: 1,
@@ -604,7 +603,7 @@ function describeLooks(theme: Theme) {
     },
     top: {
       borderBottomWidth: 1,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     heads: {
       flexDirection: 'row',
@@ -621,14 +620,14 @@ function describeLooks(theme: Theme) {
     smallHead: {
       flex: 1,
       paddingVertical: 6,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '500',
       fontVariant: ['tabular-nums'],
       textAlign: 'center',
     },
     weekday: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '500',
     },
@@ -641,17 +640,17 @@ function describeLooks(theme: Theme) {
       borderRadius: 13,
     },
     todayNumber: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     numberWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       letterSpacing: -0.2,
     },
     todayWords: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     allDay: {
       flexDirection: 'row',
@@ -683,7 +682,7 @@ function describeLooks(theme: Theme) {
     },
     hourLabel: {
       paddingEnd: 9,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       fontVariant: ['tabular-nums'],
       lineHeight: LABEL_HEIGHT,
@@ -692,7 +691,7 @@ function describeLooks(theme: Theme) {
     hourLine: {
       flex: 1,
       height: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     mark: {
       alignSelf: 'flex-end',
@@ -700,16 +699,16 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 4,
       borderRadius: LABEL_HEIGHT / 2,
       overflow: 'hidden',
-      backgroundColor: theme.primary,
-      color: theme.primaryForeground,
+      backgroundColor: design.primary,
+      color: design.primaryForeground,
       fontSize: 10,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       lineHeight: LABEL_HEIGHT,
     },
     heldMark: {
-      backgroundColor: theme.background,
-      color: theme.foreground,
+      backgroundColor: design.background,
+      color: design.foreground,
     },
     columns: {
       position: 'absolute',
@@ -727,7 +726,7 @@ function describeLooks(theme: Theme) {
       bottom: -FIRST_LINE_TOP,
       width: 1,
       marginStart: -2,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     now: {
       position: 'absolute',
@@ -741,13 +740,13 @@ function describeLooks(theme: Theme) {
       height: 1,
       marginTop: 0.5,
       opacity: 0.3,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     nowLine: {
       position: 'absolute',
       top: 0,
       height: 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     nowDot: {
       position: 'absolute',
@@ -756,7 +755,7 @@ function describeLooks(theme: Theme) {
       width: 8,
       height: 8,
       borderRadius: 4,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
   })
 

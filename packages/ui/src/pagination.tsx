@@ -8,11 +8,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark, ChevronRightMark, EllipsisMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 interface PaginationWords {
@@ -963,7 +963,7 @@ const lineFlex = 1
 const squareCellPadding = 0
 const joinedLastBorderWidth = 0
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     pagination: {
       width: '100%',
@@ -974,41 +974,41 @@ function describeLooks(theme: Theme) {
     content: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     link: {
-      height: theme.controlHeight,
+      height: design.controlHeight,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.captionGap,
-      borderRadius: theme.radiusMedium,
+      gap: design.captionGap,
+      borderRadius: design.radiusMedium,
     },
     pressed: {
       opacity: 0.6,
     },
     sizeIcon: {
-      width: theme.controlHeight,
+      width: design.controlHeight,
     },
     sizeDefault: {
-      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingHorizontal: design.buttonPaddingHorizontal,
     },
     outline: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       borderWidth: linkBorderWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     ghost: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     label: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     ellipsis: {
-      width: theme.controlHeight,
-      height: theme.controlHeight,
+      width: design.controlHeight,
+      height: design.controlHeight,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -1016,17 +1016,17 @@ function describeLooks(theme: Theme) {
       width: '100%',
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     card: {
       width: '100%',
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       borderTopWidth: linkBorderWidth,
-      borderTopColor: theme.border,
-      paddingHorizontal: theme.dialogPadding,
-      paddingVertical: theme.dialogGap,
+      borderTopColor: design.border,
+      paddingHorizontal: design.dialogPadding,
+      paddingVertical: design.dialogGap,
     },
     spread: {
       justifyContent: 'space-between',
@@ -1043,7 +1043,7 @@ function describeLooks(theme: Theme) {
     cluster: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     // Pages that do not fit in one line go on in the next one.
     pageLinks: {
@@ -1052,56 +1052,56 @@ function describeLooks(theme: Theme) {
       flexWrap: 'wrap',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     // On a phone the squares touch, so more of them stand in one line.
     closeTogether: {
       gap: 0,
     },
     caption: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     joined: {
       flexDirection: 'row',
       alignItems: 'stretch',
       borderWidth: linkBorderWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
       overflow: 'hidden',
     },
     joinedCell: {
-      height: theme.controlHeight,
+      height: design.controlHeight,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     joinedCellWide: {
-      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingHorizontal: design.buttonPaddingHorizontal,
     },
     joinedCellWideOnPhone: {
-      paddingHorizontal: theme.actionGap,
+      paddingHorizontal: design.actionGap,
     },
     joinedCellPage: {
-      width: theme.controlHeight,
+      width: design.controlHeight,
       paddingHorizontal: squareCellPadding,
     },
     joinedCellRest: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     joinedCellCurrent: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     joinedLabelRest: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     joinedLabelCurrent: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     joinedCellOpen: {
       borderRightWidth: linkBorderWidth,
-      borderRightColor: theme.border,
+      borderRightColor: design.border,
     },
     joinedCellLast: {
       borderRightWidth: joinedLastBorderWidth,
@@ -1109,16 +1109,16 @@ function describeLooks(theme: Theme) {
     dotsColumn: {
       width: '100%',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     dotsRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     dotHit: {
-      width: theme.controlHeightExtraSmall,
-      height: theme.controlHeightExtraSmall,
+      width: design.controlHeightExtraSmall,
+      height: design.controlHeightExtraSmall,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -1128,20 +1128,20 @@ function describeLooks(theme: Theme) {
       borderRadius: dotRadius,
     },
     dotCurrent: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     dotRest: {
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     lineRow: {
       width: '100%',
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     lineHit: {
       flex: lineFlex,
-      height: theme.controlHeightExtraSmall,
+      height: design.controlHeightExtraSmall,
       justifyContent: 'center',
     },
     lineMark: {
@@ -1150,10 +1150,10 @@ function describeLooks(theme: Theme) {
       alignSelf: 'stretch',
     },
     lineCurrent: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     lineRest: {
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
   })
 

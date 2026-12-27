@@ -6,7 +6,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from 'base-native/carousel'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/carousel.json'
@@ -55,7 +55,7 @@ function showStep(step: Step) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -67,16 +67,16 @@ const looks = StyleSheet.create({
     flex: 1,
     justifyContent: 'space-between',
     padding: 20,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.secondary,
   },
   number: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 34,
     fontWeight: '600',
   },
   line: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 22,
   },

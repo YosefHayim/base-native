@@ -6,11 +6,11 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 export type PromptSuggestionsVariant = 'chip' | 'card'
@@ -192,38 +192,38 @@ const MOVE_MILLISECONDS = 180
 const LEFT_OUT_INK = 0.4
 const CARD_WIDTH = 216
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     plateTouched: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     platePressed: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       transform: [{ scale: 0.98 }],
     },
     platePicked: {
-      borderColor: theme.primaryInk,
+      borderColor: design.primaryInk,
     },
     chip: {
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
       flexDirection: 'row',
       alignItems: 'center',
       gap: 7,
       paddingHorizontal: 14,
       paddingVertical: 7,
-      borderRadius: theme.controlHeight,
+      borderRadius: design.controlHeight,
     },
     card: {
       flexGrow: 1,
       minHeight: 116,
       padding: 14,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
     },
     cardInRow: {
       width: CARD_WIDTH,
@@ -242,15 +242,15 @@ function describeLooks(theme: Theme) {
     },
     title: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
-      lineHeight: theme.labelSize * 1.4,
+      lineHeight: design.labelSize * 1.4,
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
-      lineHeight: theme.labelSize * 1.4,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
+      lineHeight: design.labelSize * 1.4,
     },
     arrow: {
       position: 'absolute',

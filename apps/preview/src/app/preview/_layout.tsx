@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { Slot } from 'expo-router'
 import { StyleSheet } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -18,6 +18,6 @@ export default function PreviewLayout() {
 const looks = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
 })

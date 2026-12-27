@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { design } from 'base-native/design'
 import {
   Pagination,
   PaginationAdvanced,
@@ -14,7 +15,6 @@ import {
   PaginationNumbered,
   PaginationPrevious,
 } from 'base-native/pagination'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
@@ -398,6 +398,6 @@ export const Line: Story = {
 
 const looks = StyleSheet.create({
   frame: {
-    width: theme.dialogMaxWidth,
+    width: design.dialogMaxWidth,
   },
 })

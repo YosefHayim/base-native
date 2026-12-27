@@ -63,7 +63,7 @@
   "shortName": "Two words",
   "shortApi": "gap={48}",
   "plateName": "On a coloured bar",
-  "plateApi": "edgeColor={theme.primary}\npauseOnHover={false}",
+  "plateApi": "edgeColor={design.primary}\npauseOnHover={false}",
   "rightToLeftName": "Right to left",
   "rightToLeftApi": "<DirectionProvider direction=\"rtl\">",
   "installCommand": "npx base-native add marquee",
@@ -93,7 +93,7 @@
     {
       "name": "gap",
       "kind": "number",
-      "notes": "Space between the pieces, also where the row starts again. By default the gap of a dialog in your theme."
+      "notes": "Space between the pieces, also where the row starts again. By default the gap of a dialog in your design."
     },
     {
       "name": "pauseOnHover",
@@ -103,7 +103,7 @@
     {
       "name": "edgeColor",
       "kind": "string",
-      "notes": "The colour the row fades into at both ends. Use the colour behind it. By default your theme's background."
+      "notes": "The colour the row fades into at both ends. Use the colour behind it. By default your design's background."
     },
     {
       "name": "style",

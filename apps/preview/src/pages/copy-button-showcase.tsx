@@ -1,5 +1,5 @@
 import { CopyButton } from 'base-native/copy-button'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -66,13 +66,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },
@@ -80,7 +80,7 @@ const looks = StyleSheet.create({
     gap: 8,
   },
   label: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   linkPlate: {
@@ -90,13 +90,13 @@ const looks = StyleSheet.create({
     paddingStart: 12,
     paddingEnd: 4,
     paddingVertical: 4,
-    borderRadius: theme.radiusLarge,
+    borderRadius: design.radiusLarge,
     borderCurve: 'continuous',
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   link: {
     flex: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
   },
   wifi: {
@@ -105,14 +105,14 @@ const looks = StyleSheet.create({
     gap: 12,
     paddingTop: 20,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   wifiWords: {
     flex: 1,
     gap: 3,
   },
   password: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '500',
   },

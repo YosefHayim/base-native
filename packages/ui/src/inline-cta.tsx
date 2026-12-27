@@ -7,11 +7,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import { TextField } from './text-field'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface InlineCtaActions {
   onSecondaryPress?: () => void
@@ -365,49 +365,49 @@ const imagePanelHeight = 88
 const cardChipWidth = 36
 const cardChipHeight = 24
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     card: {
       width: '100%',
       maxWidth: inlineCtaMaxWidth,
-      padding: theme.dialogPadding,
+      padding: design.dialogPadding,
       borderWidth: cardBorderWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.card,
     },
     beside: {
       flexDirection: ROW_DIRECTION,
       flexWrap: 'wrap',
       alignItems: CENTER_ALIGN,
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     stack: {
       flexDirection: 'column',
       alignItems: 'stretch',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     copy: {
       flexGrow: copyFlex,
       flexShrink: copyFlex,
       flexBasis: copyComfortWidth,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: STRONG_WEIGHT,
     },
     supporting: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     // On a phone a row wraps only when a second child may shrink as well.
     buttons: {
       flexShrink: copyFlex,
       flexDirection: ROW_DIRECTION,
       alignItems: CENTER_ALIGN,
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     imagePanel: {
       flexShrink: copyFlex,
@@ -415,12 +415,12 @@ function describeLooks(theme: Theme) {
       height: imagePanelHeight,
       alignItems: CENTER_ALIGN,
       justifyContent: CENTER_ALIGN,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     imageMark: {
-      color: theme.secondaryForeground,
-      fontSize: theme.labelSize,
+      color: design.secondaryForeground,
+      fontSize: design.labelSize,
       fontWeight: STRONG_WEIGHT,
       textAlign: CENTER_ALIGN,
     },
@@ -428,7 +428,7 @@ function describeLooks(theme: Theme) {
       flexDirection: ROW_DIRECTION,
       flexWrap: 'wrap',
       alignItems: 'flex-end',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     grow: {
       flexGrow: copyFlex,
@@ -439,30 +439,30 @@ function describeLooks(theme: Theme) {
       justifyContent: CENTER_ALIGN,
     },
     confirmation: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: STRONG_WEIGHT,
     },
     inset: {
       flexWrap: 'wrap',
       flexDirection: ROW_DIRECTION,
       alignItems: CENTER_ALIGN,
-      gap: theme.dialogGap,
-      padding: theme.dialogGap,
+      gap: design.dialogGap,
+      padding: design.dialogGap,
       borderWidth: cardBorderWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
     },
     planName: {
       flexGrow: copyFlex,
       flexShrink: copyFlex,
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: STRONG_WEIGHT,
     },
     price: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: STRONG_WEIGHT,
     },
     buttonStart: {
@@ -472,30 +472,30 @@ function describeLooks(theme: Theme) {
       width: cardChipWidth,
       height: cardChipHeight,
       borderWidth: cardBorderWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     cardLine: {
       flexGrow: copyFlex,
       flexShrink: copyFlex,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     fileLine: {
       flexWrap: 'wrap',
       flexDirection: ROW_DIRECTION,
       alignItems: CENTER_ALIGN,
-      gap: theme.dialogGap,
-      padding: theme.dialogGap,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      gap: design.dialogGap,
+      padding: design.dialogGap,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     fileName: {
       flexGrow: copyFlex,
       flexShrink: copyFlex,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
   })
 

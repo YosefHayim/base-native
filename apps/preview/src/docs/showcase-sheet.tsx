@@ -1,5 +1,5 @@
 import { CrossFade } from 'base-native/cross-fade'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -58,7 +58,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
 })

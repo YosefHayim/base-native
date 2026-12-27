@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   Sidebar,
   SidebarContent,
@@ -11,7 +12,6 @@ import {
   SidebarTrigger,
   useSidebar,
 } from 'base-native/sidebar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -110,7 +110,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   frame: {
@@ -129,23 +129,23 @@ const looks = StyleSheet.create({
     paddingHorizontal: 12,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
     marginBottom: 8,
   },
   note: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     paddingVertical: 8,
   },
   lineAbove: {
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
 })

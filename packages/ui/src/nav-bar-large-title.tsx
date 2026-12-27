@@ -11,10 +11,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { sharedDirection } from './shared-direction'
 import { AnimatedText } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export interface LargeTitle {
@@ -184,20 +184,20 @@ const originLooks = StyleSheet.create({
   },
 })
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     place: {
       alignSelf: 'stretch',
-      paddingHorizontal: theme.dialogGap,
-      paddingTop: theme.captionGap,
-      paddingBottom: theme.actionGap,
+      paddingHorizontal: design.dialogGap,
+      paddingTop: design.captionGap,
+      paddingBottom: design.actionGap,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.pageTitleSize,
+      color: design.foreground,
+      fontSize: design.pageTitleSize,
       fontWeight: '700',
       letterSpacing: -0.6,
-      lineHeight: theme.pageTitleSize * 1.2,
+      lineHeight: design.pageTitleSize * 1.2,
     },
   })
 

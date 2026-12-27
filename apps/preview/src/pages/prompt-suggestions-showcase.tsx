@@ -1,11 +1,11 @@
 import { Bubble, BubbleContent } from 'base-native/bubble'
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   type PromptSuggestion,
   PromptSuggestions,
 } from 'base-native/prompt-suggestions'
 import { StreamingText } from 'base-native/streaming-text'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -159,14 +159,14 @@ const looks = StyleSheet.create({
     gap: 18,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 22,
     fontWeight: '600',
     letterSpacing: -0.4,
     lineHeight: 30,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 22,
     fontWeight: '600',
     letterSpacing: -0.4,

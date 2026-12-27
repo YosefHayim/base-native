@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import {
   Tooltip,
   TooltipContent,
@@ -44,7 +44,7 @@ export function TooltipShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
   },
@@ -55,13 +55,13 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   term: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     textDecorationLine: 'underline',
     textDecorationStyle: 'dotted',
   },
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],

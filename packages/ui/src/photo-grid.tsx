@@ -24,6 +24,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useWheel } from './image-cropper-wheel'
@@ -43,8 +45,6 @@ import { PhotoGridToolbar } from './photo-grid-toolbar'
 import { pickNextColumns } from './photo-grid-zoom'
 import { readFingerOnScreen, useStillPage } from './reorder-list-page'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -866,7 +866,7 @@ const GRID_KEYS = [
   'Escape',
 ]
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
@@ -876,7 +876,7 @@ function describeLooks(theme: Theme) {
     },
     window: {
       overflow: 'hidden',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
       touchAction: 'pan-y',
       userSelect: 'none',
@@ -891,7 +891,7 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       top: '45%',
       width: '100%',
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       textAlign: 'center',
     },

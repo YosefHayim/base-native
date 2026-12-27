@@ -6,13 +6,12 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { HighlightText } from './highlight-text'
 import { Icon, type IconName } from './icon'
 import { Spinner } from './spinner'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export type AddressRowElement = ComponentRef<typeof Pressable>
 
@@ -122,7 +121,7 @@ export function AddressSearchRow({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       minHeight: 52,
@@ -135,13 +134,13 @@ function describeLooks(theme: Theme) {
     },
     ruled: {
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     outdated: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     pressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     sign: {
       width: 20,
@@ -156,7 +155,7 @@ function describeLooks(theme: Theme) {
       lineHeight: 20,
     },
     description: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },

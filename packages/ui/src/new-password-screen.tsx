@@ -8,6 +8,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import {
   englishNewPasswordScreenWords,
@@ -22,8 +24,6 @@ import {
   ScreenNewPasswordField,
 } from './screen-new-password-field'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
@@ -191,13 +191,13 @@ export function NewPasswordScreen({
 }
 
 function SavedSign() {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   return (
     <View style={looks.savedSign}>
       <Icon
-        color={theme.primaryForeground}
+        color={design.primaryForeground}
         height={28}
         name="check"
         strokeWidth={2}
@@ -209,11 +209,11 @@ function SavedSign() {
 
 const SIGN_SIDE = 56
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     problem: {
       paddingBottom: 12,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 14,
       lineHeight: 20,
     },
@@ -223,12 +223,12 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: SIGN_SIDE / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     // Belongs to the title, so it stands closer than the parts of a form.
     savedLine: {
       marginTop: -20,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
     },

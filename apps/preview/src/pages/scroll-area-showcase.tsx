@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { ScrollArea } from 'base-native/scroll-area'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -64,13 +64,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   // Five and a half rows in a frame, so the cut row says "scroll".
@@ -79,8 +79,8 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     paddingHorizontal: 4,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
   },
   row: {
     height: 40,
@@ -88,20 +88,20 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: 16,
     paddingHorizontal: 12,
-    borderRadius: theme.radiusMedium,
+    borderRadius: design.radiusMedium,
   },
   chosenRow: {
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   time: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],
   },
   place: {
     flexShrink: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
   },
 })

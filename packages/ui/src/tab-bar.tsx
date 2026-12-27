@@ -9,12 +9,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { ColorToken, Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { MarkerLane, MovingMarker, useIsRightToLeft } from './moving-marker'
 import { Text } from './text'
-import type { ColorToken, Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { UnreadCount } from './unread-count'
 import {
   type DescribeUnread,
@@ -94,7 +94,7 @@ export function TabBar({
   const words = useWords('unreadCount', englishUnreadCountWords, {
     unread: describeUnread,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useIsRightToLeft()
   const selectionMotion = useSelectionMotion()
   const startingName = readStartingName(defaultValue)
@@ -173,10 +173,10 @@ export function TabBar({
           {isLiquid && marker.goal != null && (
             <MovingMarker
               goal={marker.goal}
-              radius={theme.controlHeightSmall}
+              radius={design.controlHeightSmall}
               raised={false}
               style={looks.marker}
-              thickness={theme.controlHeightSmall}
+              thickness={design.controlHeightSmall}
               onMove={marker.followMarker}
             />
           )}
@@ -210,7 +210,7 @@ function TabBarTabButton({
   tab,
 }: TabBarTabButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const markerEvents = marker?.readChoiceEvents(tab.name)
 
   function handlePress() {
@@ -273,9 +273,9 @@ function TabBarTabButton({
         <View style={looks.iconGlyph}>
           <Icon
             color={iconColor}
-            height={theme.controlHeightExtraSmall}
+            height={design.controlHeightExtraSmall}
             name={tab.icon}
-            width={theme.controlHeightExtraSmall}
+            width={design.controlHeightExtraSmall}
           />
           <UnreadCount
             count={count}
@@ -497,7 +497,7 @@ function canUseNativeDriver(): boolean {
   return true
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     entrance: {
       alignSelf: 'stretch',
@@ -505,46 +505,46 @@ function describeLooks(theme: Theme) {
     },
     bar: {
       alignItems: 'stretch',
-      backgroundColor: theme.background,
-      borderTopColor: theme.border,
+      backgroundColor: design.background,
+      borderTopColor: design.border,
       borderTopWidth: 1,
       flexDirection: 'row',
-      paddingBottom: theme.actionGap,
+      paddingBottom: design.actionGap,
       width: '100%',
     },
     tab: {
       alignItems: 'center',
       flex: 1,
-      gap: theme.captionGap,
+      gap: design.captionGap,
       justifyContent: 'center',
-      paddingBottom: theme.captionGap,
-      paddingTop: theme.actionGap,
+      paddingBottom: design.captionGap,
+      paddingTop: design.actionGap,
     },
     tabPressed: {
       opacity: 0.6,
     },
     iconSeat: {
       alignItems: 'center',
-      height: theme.controlHeight,
+      height: design.controlHeight,
       justifyContent: 'center',
       position: 'relative',
-      width: theme.controlHeight,
+      width: design.controlHeight,
     },
     iconGlyph: {
       alignItems: 'center',
-      height: theme.controlHeightExtraSmall,
+      height: design.controlHeightExtraSmall,
       justifyContent: 'center',
       position: 'relative',
-      width: theme.controlHeightExtraSmall,
+      width: design.controlHeightExtraSmall,
     },
     labelActive: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     labelQuiet: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     countPlace: {
@@ -552,41 +552,42 @@ function describeLooks(theme: Theme) {
       // Held at the side that touches the icon, so a longer number grows away
       // from it and the icon stays readable.
       start:
-        theme.controlHeightExtraSmall +
-        theme.fieldPaddingHorizontal -
-        theme.switchHeight,
-      top: -theme.actionGap,
+        design.controlHeightExtraSmall +
+        design.fieldPaddingHorizontal -
+        design.switchHeight,
+      top: -design.actionGap,
       zIndex: 1,
     },
     // The last tab ends at the screen's edge, so there a longer number grows
     // over the icon.
     lastCountPlace: {
-      end: -theme.fieldPaddingHorizontal,
+      end: -design.fieldPaddingHorizontal,
       start: 'auto',
     },
     dotPlace: {
       end: 'auto',
       start:
-        theme.controlHeightExtraSmall + theme.switchInset - theme.actionGap,
-      top: -theme.switchInset,
+        design.controlHeightExtraSmall + design.switchInset - design.actionGap,
+      top: -design.switchInset,
     },
     draggable: {
       touchAction: 'pan-y',
       userSelect: 'none',
     },
     markerLane: {
-      height: theme.controlHeightSmall,
+      height: design.controlHeightSmall,
       // Centers the pill on the icon seat, which sits below the tab's top padding.
       top:
-        theme.actionGap + (theme.controlHeight - theme.controlHeightSmall) / 2,
+        design.actionGap +
+        (design.controlHeight - design.controlHeightSmall) / 2,
     },
     marker: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     indicator: {
-      backgroundColor: theme.secondary,
-      borderRadius: theme.controlHeightSmall,
-      height: theme.controlHeightSmall,
+      backgroundColor: design.secondary,
+      borderRadius: design.controlHeightSmall,
+      height: design.controlHeightSmall,
       left: 0,
       position: 'absolute',
       top: 0,

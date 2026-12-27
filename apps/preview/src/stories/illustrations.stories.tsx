@@ -124,7 +124,7 @@ function isPaintedInColor(paint: string) {
     .map(Number)
     .slice(0, 3)
 
-  // The greys of the theme lean a little to blue.
+  // The greys of the design lean a little to blue.
   return Math.max(...channels) - Math.min(...channels) > 24
 }
 

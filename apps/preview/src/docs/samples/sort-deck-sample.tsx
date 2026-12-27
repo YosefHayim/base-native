@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/sort-deck.json'
@@ -38,9 +38,9 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 1,
     borderBottomWidth: 2,
-    borderColor: theme.border,
-    borderRadius: theme.radiusExtraLarge,
-    backgroundColor: theme.card,
+    borderColor: design.border,
+    borderRadius: design.radiusExtraLarge,
+    backgroundColor: design.card,
     boxShadow: '0 8px 18px rgba(0, 0, 0, 0.10)',
   },
   third: {
@@ -55,7 +55,7 @@ const looks = StyleSheet.create({
     transform: [{ translateX: 18 }, { translateY: -2 }, { rotate: '9deg' }],
   },
   word: {
-    color: theme.primaryInk,
+    color: design.primaryInk,
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 1.2,
@@ -63,13 +63,13 @@ const looks = StyleSheet.create({
   },
   amount: {
     marginTop: 14,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 26,
     fontWeight: '600',
     letterSpacing: -0.8,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
   },
   edge: {
@@ -78,6 +78,6 @@ const looks = StyleSheet.create({
     bottom: 0,
     right: 0,
     width: 3,
-    backgroundColor: theme.primaryInk,
+    backgroundColor: design.primaryInk,
   },
 })

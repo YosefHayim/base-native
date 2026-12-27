@@ -1,5 +1,5 @@
 import { Avatar, type AvatarDrawingFamily } from 'base-native/avatar'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
@@ -118,13 +118,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   role: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   people: {
@@ -135,11 +135,11 @@ const looks = StyleSheet.create({
   person: {
     padding: 4,
     borderWidth: 2,
-    borderColor: theme.background,
+    borderColor: design.background,
     borderRadius: 26,
   },
   chosenPerson: {
-    borderColor: theme.foreground,
+    borderColor: design.foreground,
   },
   choices: {
     alignItems: 'center',

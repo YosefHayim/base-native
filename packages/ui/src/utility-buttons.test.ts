@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { theme } from './theme'
+import { design } from './design'
 import {
   pickUtilityButtonColors,
   pickUtilityCloseColors,
@@ -8,22 +8,22 @@ import {
 } from './utility-buttons'
 
 function paintsTheSecondaryAction() {
-  const colors = pickUtilityButtonColors('secondary', theme)
+  const colors = pickUtilityButtonColors('secondary', design)
 
   expect(colors).toEqual({
-    plate: theme.background,
-    border: theme.border,
-    ink: theme.foreground,
+    plate: design.background,
+    border: design.border,
+    ink: design.foreground,
   })
 }
 
 function paintsTheTertiaryAction() {
-  const colors = pickUtilityButtonColors('ghost', theme)
+  const colors = pickUtilityButtonColors('ghost', design)
 
   expect(colors).toEqual({
-    plate: theme.transparent,
-    border: theme.transparent,
-    ink: theme.foreground,
+    plate: design.transparent,
+    border: design.transparent,
+    ink: design.foreground,
   })
 }
 
@@ -48,19 +48,19 @@ function paintsTheDarkCloseButton() {
 }
 
 function returnsTheExtraSmallSide() {
-  expect(readUtilitySide('xs', theme)).toBe(24)
+  expect(readUtilitySide('xs', design)).toBe(24)
 }
 
 function returnsTheSmallSide() {
-  expect(readUtilitySide('sm', theme)).toBe(32)
+  expect(readUtilitySide('sm', design)).toBe(32)
 }
 
 function returnsTheMediumSide() {
-  expect(readUtilitySide('md', theme)).toBe(36)
+  expect(readUtilitySide('md', design)).toBe(36)
 }
 
 function returnsTheLargeSide() {
-  expect(readUtilitySide('lg', theme)).toBe(40)
+  expect(readUtilitySide('lg', design)).toBe(40)
 }
 
 function describePickUtilityButtonColors() {

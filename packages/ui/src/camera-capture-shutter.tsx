@@ -13,8 +13,8 @@ import Svg, { Circle } from 'react-native-svg'
 
 import { slideWhileFilming } from './camera-capture-zoom'
 import { isScreenReaderClick } from './confirm-slider'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface CameraShutterProps {
@@ -53,7 +53,7 @@ export function CameraShutter({
   onRecordingChange,
   onZoomPlaceChange,
 }: CameraShutterProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const [isPressed, setIsPressed] = useState(false)
   const [isFilmingByHold, setIsFilmingByHold] = useState(false)
@@ -239,7 +239,7 @@ export function CameraShutter({
           cy={SHUTTER_SIDE / 2}
           fill="none"
           r={RING_RADIUS}
-          stroke={theme.viewerInk}
+          stroke={design.viewerInk}
           strokeOpacity={pickRingOpacity(timeShare)}
           strokeWidth={RING_WIDTH}
         />
@@ -249,7 +249,7 @@ export function CameraShutter({
             cy={SHUTTER_SIDE / 2}
             fill="none"
             r={RING_RADIUS}
-            stroke={theme.viewerInk}
+            stroke={design.viewerInk}
             strokeDasharray={[RING_LENGTH * timeShare, RING_LENGTH]}
             strokeLinecap="round"
             strokeWidth={RING_WIDTH}
@@ -316,7 +316,7 @@ function useMovingShare(isOn: boolean): Animated.Value {
   return share
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     shutter: {
       width: SHUTTER_SIDE,
@@ -329,7 +329,7 @@ function describeLooks(theme: Theme) {
       userSelect: 'none',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     ring: {
       position: 'absolute',
@@ -338,7 +338,7 @@ function describeLooks(theme: Theme) {
     },
     disc: {
       overflow: 'hidden',
-      backgroundColor: theme.viewerInk,
+      backgroundColor: design.viewerInk,
     },
     redDisc: {
       position: 'absolute',
@@ -346,7 +346,7 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
   })
 

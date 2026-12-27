@@ -1,6 +1,6 @@
 import { BrandMark } from 'base-native/brand-mark'
+import { design } from 'base-native/design'
 import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import { type Href, usePathname } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
@@ -69,9 +69,9 @@ export function DocsTopBar({
           label={en.topComponentsLink}
         />
         <TopLink
-          href="/theme"
-          isCurrent={pathname == '/theme'}
-          label={en.themeLink}
+          href="/design"
+          isCurrent={pathname == '/design'}
+          label={en.designLink}
         />
         <TopLink
           href="/components/icon"
@@ -247,7 +247,7 @@ const looks = StyleSheet.create({
     paddingHorizontal: 28,
     borderBottomWidth: 1,
     borderBottomColor: docsColors.hairline,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   floatingBar: {
     position: 'absolute',
@@ -265,7 +265,7 @@ const looks = StyleSheet.create({
     gap: 10,
   },
   brandName: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '600',
     letterSpacing: -0.16,
@@ -283,12 +283,12 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.fill,
   },
   linkLabel: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     fontWeight: '500',
   },
   currentLinkLabel: {
-    color: theme.foreground,
+    color: design.foreground,
   },
   tools: {
     flexDirection: 'row',
@@ -322,7 +322,7 @@ const looks = StyleSheet.create({
     marginStart: 8,
   },
   searchLabel: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   shortcut: {
@@ -333,7 +333,7 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.surface,
   },
   shortcutLabel: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 11,
     fontWeight: '500',
   },
@@ -342,7 +342,7 @@ const looks = StyleSheet.create({
     width: 44,
     height: 44,
     borderWidth: 0,
-    backgroundColor: theme.transparent,
+    backgroundColor: design.transparent,
   },
   startLink: {
     flexDirection: 'row',

@@ -1,5 +1,5 @@
 import { G, Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Glow, GroundShadow, LIGHT, Surface } from './illustration-light'
 import {
   type Moves,
@@ -23,7 +23,6 @@ import {
   TABLE_POST,
   TABLE_TOP,
 } from './illustration-team-outlines'
-import { useTheme } from './theme-provider'
 
 const FREE_CHAIR_FOOT = { x: 109, y: 187 }
 
@@ -78,7 +77,7 @@ const tippingChair: Moves = {
 }
 
 function TeamPicture({ accent, isRefused }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
   let answeringChair = hoppingChair
 
   if (isRefused) {
@@ -118,7 +117,7 @@ function TeamPicture({ accent, isRefused }: SceneProps) {
           story={settlingChair}
         >
           <Drawing>
-            <Chair color={accent} legColor={theme.ring} parts={FRONT_CHAIR} />
+            <Chair color={accent} legColor={design.ring} parts={FRONT_CHAIR} />
           </Drawing>
         </Moving>
       </Moving>
@@ -135,8 +134,8 @@ interface ChairProps {
 }
 
 function Chair({ parts, place, backPlace, color, legColor }: ChairProps) {
-  const theme = useTheme()
-  const { border, switchTrack } = theme
+  const design = useDesign()
+  const { border, switchTrack } = design
   const chairColor = color ?? border
 
   return (
@@ -170,31 +169,31 @@ function Chair({ parts, place, backPlace, color, legColor }: ChairProps) {
 }
 
 function Table() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={ROUND}
         path={TABLE_FOOT_EDGE}
       />
-      <Surface color={theme.border} light={[0.5, 0.1]} path={TABLE_FOOT_TOP} />
+      <Surface color={design.border} light={[0.5, 0.1]} path={TABLE_FOOT_TOP} />
       <Glow radiusX={19} radiusY={7} strength={0.3} x={139} y={157} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0, 0.3, -0.1, -0.3]}
         path={TABLE_POST}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={ROUND}
         path={TABLE_EDGE}
       />
-      <Surface color={theme.border} light={[0.84, 0.44]} path={TABLE_TOP} />
+      <Surface color={design.border} light={[0.84, 0.44]} path={TABLE_TOP} />
     </>
   )
 }

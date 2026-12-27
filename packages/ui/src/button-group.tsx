@@ -12,10 +12,10 @@ import {
   readJoinedLook,
   sharedButtonJoint,
 } from './button-joint'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type ButtonGroupOrientation = 'horizontal' | 'vertical'
 
@@ -67,7 +67,7 @@ export function ButtonGroup({
   entrance,
 }: ButtonGroupProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const chosenDirection = pickButtonGroupDirection(orientation, looks)
   const childList = Children.toArray(children)
 
@@ -80,7 +80,7 @@ export function ButtonGroup({
     )
   }
 
-  const partHeight = readPartHeight(childList, theme)
+  const partHeight = readPartHeight(childList, design)
   const joinedChildren = childList.map(function joinChild(child, position) {
     if (isSeparator(child)) {
       return child
@@ -133,14 +133,14 @@ function isGroupPart(child: ReactNode): boolean {
 }
 
 // Text is as tall as the buttons beside it, less the group's outline.
-function readPartHeight(childList: ReactNode[], theme: Theme): number {
+function readPartHeight(childList: ReactNode[], design: Design): number {
   for (const child of childList) {
     if (isValidElement<ButtonProps>(child) && child.type == Button) {
-      return readButtonHeight(theme, child.props.size) - RULE_THICKNESS * 2
+      return readButtonHeight(design, child.props.size) - RULE_THICKNESS * 2
     }
   }
 
-  return theme.controlHeight - RULE_THICKNESS * 2
+  return design.controlHeight - RULE_THICKNESS * 2
 }
 
 function readChildKey(child: ReactNode, position: number) {
@@ -169,9 +169,9 @@ function pickOwnRule(
 
 export function ButtonGroupText({ children, style }: ButtonGroupTextProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const joint = useContext(sharedButtonJoint)
-  const joinedLook = pickJoinedText(joint, looks, theme)
+  const joinedLook = pickJoinedText(joint, looks, design)
 
   return (
     <View style={[looks.row, joinedLook, style]}>
@@ -183,13 +183,13 @@ export function ButtonGroupText({ children, style }: ButtonGroupTextProps) {
 function pickJoinedText(
   joint: ButtonJoint | null,
   looks: Looks,
-  theme: Theme,
+  design: Design,
 ): StyleProp<ViewStyle> {
   if (joint == null) {
     return null
   }
 
-  const joinedLook = readJoinedLook(joint, theme)
+  const joinedLook = readJoinedLook(joint, design)
 
   const partSize = { minHeight: joint.partHeight }
 
@@ -214,19 +214,19 @@ export function ButtonGroupSeparator({
 
 const RULE_THICKNESS = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     group: {
       alignSelf: 'flex-start',
       maxWidth: '100%',
       borderWidth: RULE_THICKNESS,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     cell: {
       flexShrink: 1,
-      borderColor: theme.input,
+      borderColor: design.input,
     },
     joinedRow: {
       flexGrow: 1,
@@ -250,19 +250,19 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: RULE_THICKNESS,
-      borderColor: theme.border,
-      backgroundColor: theme.secondary,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.border,
+      backgroundColor: design.secondary,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      borderRadius: design.radiusMedium,
     },
     label: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     separator: {
       alignSelf: 'stretch',
-      backgroundColor: theme.input,
+      backgroundColor: design.input,
     },
     separatorVertical: {
       width: RULE_THICKNESS,

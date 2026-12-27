@@ -18,19 +18,19 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { useDirection } from './direction'
 import type { SharedWords } from './language'
 import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWeekStart } from './use-week-start'
 import { useWords } from './use-words'
@@ -145,7 +145,7 @@ export function WeekStrip({
     today: todayLabel,
     marked: formatMarks,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const locale = useLocale(ownLocale)
@@ -615,7 +615,7 @@ export function WeekStrip({
           }}
           style={[looks.arrow, !canGoBack && looks.faded]}
         >
-          {drawArrow(isRightToLeft, theme.foreground)}
+          {drawArrow(isRightToLeft, design.foreground)}
         </Pressable>
 
         <Pressable
@@ -628,7 +628,7 @@ export function WeekStrip({
           }}
           style={[looks.arrow, !canGoOn && looks.faded]}
         >
-          {drawArrow(!isRightToLeft, theme.foreground)}
+          {drawArrow(!isRightToLeft, design.foreground)}
         </Pressable>
       </View>
 
@@ -776,11 +776,11 @@ const webTouches: ViewStyle = Platform.select({
 const DAY_HEIGHT = 76
 const WINDOW_ROOM = 5
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     unseen: {
       opacity: 0,
@@ -788,26 +788,26 @@ function describeLooks(theme: Theme) {
     header: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
-      paddingStart: theme.captionGap,
+      gap: design.captionGap,
+      paddingStart: design.captionGap,
     },
     month: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
       letterSpacing: -0.3,
     },
     year: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontWeight: '400',
     },
     arrow: {
-      width: theme.controlHeight,
-      height: theme.controlHeight,
+      width: design.controlHeight,
+      height: design.controlHeight,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     faded: {
       opacity: 0.3,
@@ -830,19 +830,19 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: 3,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderWidth: 1.5,
-      borderColor: theme.transparent,
+      borderColor: design.transparent,
     },
     today: {
-      borderColor: theme.input,
+      borderColor: design.input,
     },
     inkedDay: {
-      borderColor: theme.transparent,
+      borderColor: design.transparent,
     },
     chosenDay: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     pillTrack: {
       position: 'absolute',
@@ -852,22 +852,22 @@ function describeLooks(theme: Theme) {
     pill: {
       height: DAY_HEIGHT,
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
-      backgroundColor: theme.primary,
+      borderRadius: design.radiusExtraLarge,
+      backgroundColor: design.primary,
     },
     weekday: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '500',
     },
     date: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
     },
     ink: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     dots: {
       height: 5,
@@ -878,10 +878,10 @@ function describeLooks(theme: Theme) {
       width: 5,
       height: 5,
       borderRadius: 3,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     inkDot: {
-      backgroundColor: theme.primaryForeground,
+      backgroundColor: design.primaryForeground,
     },
   })
 

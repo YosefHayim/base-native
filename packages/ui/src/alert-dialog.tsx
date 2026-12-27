@@ -8,11 +8,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useModalRoom } from './modal-room'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { WindowTop } from './window-top'
@@ -376,7 +376,7 @@ const sideFill = 1
 const tightEdge = 0
 const DESCRIPTION_LINE_HEIGHT = 21
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     stage: {
       flex: 1,
@@ -385,24 +385,24 @@ function describeLooks(theme: Theme) {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      padding: theme.dialogGap,
+      padding: design.dialogGap,
     },
     overlay: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     content: {
       width: '100%',
-      gap: theme.dialogGap,
-      padding: theme.dialogPadding,
+      gap: design.dialogGap,
+      padding: design.dialogPadding,
       borderWidth: HAIRLINE_BORDER_WIDTH,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
-      backgroundColor: theme.background,
-      boxShadow: theme.dialogShadow,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
+      backgroundColor: design.background,
+      boxShadow: design.dialogShadow,
     },
     contentDefault: {
-      maxWidth: theme.dialogMaxWidth,
+      maxWidth: design.dialogMaxWidth,
     },
     contentSmall: {
       maxWidth: smallContentMaxWidth,
@@ -416,31 +416,31 @@ function describeLooks(theme: Theme) {
     },
     plate: {
       width: horizontalPlateWidth,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     side: {
       flex: sideFill,
-      gap: theme.dialogGap,
-      padding: theme.dialogPadding,
+      gap: design.dialogGap,
+      padding: design.dialogPadding,
     },
     header: {
       flexDirection: 'column',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     footer: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       justifyContent: 'flex-end',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: DESCRIPTION_LINE_HEIGHT,
     },
     media: {
@@ -449,8 +449,8 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       width: MEDIA_SIDE,
       height: MEDIA_SIDE,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     trigger: {
       alignSelf: 'flex-start',
@@ -458,59 +458,59 @@ function describeLooks(theme: Theme) {
     choice: {
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
+      borderRadius: design.radiusMedium,
+      paddingHorizontal: design.buttonPaddingHorizontal,
     },
     choiceDefault: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     choiceDestructive: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     choiceOutline: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
       borderWidth: HAIRLINE_BORDER_WIDTH,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     choiceSecondary: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     choiceGhost: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     choiceLink: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     choiceLabel: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     labelDefault: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     labelDestructive: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
     },
     labelOutline: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     labelSecondary: {
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
     },
     labelGhost: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     labelLink: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
     },
     sizeDefault: {
-      height: theme.controlHeight,
+      height: design.controlHeight,
     },
     sizeSmall: {
-      height: theme.controlHeightSmall,
+      height: design.controlHeightSmall,
     },
     sizeLarge: {
-      height: theme.controlHeightLarge,
+      height: design.controlHeightLarge,
     },
   })
 

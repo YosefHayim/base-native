@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Skeleton } from 'base-native/skeleton'
-import { theme } from 'base-native/theme'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 interface SkeletonBar {
@@ -20,26 +20,26 @@ export function SkeletonSample() {
   )
 }
 
-const skeletonCircleSide = theme.controlHeightLarge + theme.actionGap
-const skeletonBarHeight = theme.bodySize
-const skeletonWideBarWidth = theme.controlHeight * 3
-const skeletonNarrowBarWidth = theme.controlHeight * 2
-const skeletonBlockHeight = theme.controlHeightLarge * 2
+const skeletonCircleSide = design.controlHeightLarge + design.actionGap
+const skeletonBarHeight = design.bodySize
+const skeletonWideBarWidth = design.controlHeight * 3
+const skeletonNarrowBarWidth = design.controlHeight * 2
+const skeletonBlockHeight = design.controlHeightLarge * 2
 const skeletonBlockWidth =
-  skeletonCircleSide + theme.dialogGap + skeletonWideBarWidth
+  skeletonCircleSide + design.dialogGap + skeletonWideBarWidth
 
 const looks = StyleSheet.create({
   card: {
     alignItems: 'flex-start',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   line: {
     alignItems: 'center',
     flexDirection: 'row',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
   bars: {
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   circle: {
     borderRadius: skeletonCircleSide / 2,

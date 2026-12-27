@@ -1,5 +1,5 @@
 import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/feature-tour.json'
@@ -34,8 +34,8 @@ const looks = StyleSheet.create({
   },
   part: {
     padding: 6,
-    borderRadius: theme.radiusLarge,
+    borderRadius: design.radiusLarge,
     borderCurve: 'continuous',
-    boxShadow: `0 0 0 2px ${theme.ring}`,
+    boxShadow: `0 0 0 2px ${design.ring}`,
   },
 })

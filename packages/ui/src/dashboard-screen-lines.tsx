@@ -13,14 +13,14 @@ import {
   type DashboardPeriod,
   writeSpokenNumber,
 } from './dashboard-screen-parts'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon, type IconName } from './icon'
 import { MetricDrawing } from './metric-drawing'
 import { MovingNumber } from './moving-number'
 import { ScreenRowArrow } from './screen-row'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface ChangeLineProps {
   change: DashboardChange
@@ -29,14 +29,14 @@ interface ChangeLineProps {
 
 // The arrow and the words say it too, so nobody needs to see the red.
 export function ChangeLine({ change, isLarge = false }: ChangeLineProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const { line, trend, bad: isBad = false } = change
-  let color = theme.mutedForeground
+  let color = design.mutedForeground
   let arrow: IconName | null = null
 
   if (isBad) {
-    color = theme.destructive
+    color = design.destructive
   }
 
   if (trend == 'up') {
@@ -314,11 +314,11 @@ export function PartHeading({ children }: PartHeadingProps) {
 
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     heading: {
       marginBottom: 6,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontWeight: '500',
       lineHeight: 20,
@@ -330,7 +330,7 @@ function describeLooks(theme: Theme) {
       gap: 14,
       paddingVertical: 10,
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     pressed: {
       opacity: 0.55,
@@ -340,7 +340,7 @@ function describeLooks(theme: Theme) {
       gap: 2,
     },
     label: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       lineHeight: 22,
     },
@@ -356,7 +356,7 @@ function describeLooks(theme: Theme) {
       transform: [{ scale: 0.667 }],
     },
     amount: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 18,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
@@ -378,7 +378,7 @@ function describeLooks(theme: Theme) {
     },
     changeWords: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },
@@ -387,7 +387,7 @@ function describeLooks(theme: Theme) {
       lineHeight: 23,
     },
     changeBad: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     opened: {
       paddingTop: 8,
@@ -415,17 +415,17 @@ function describeLooks(theme: Theme) {
       borderRadius: 16,
     },
     periodPlateChosen: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     periodWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontWeight: '500',
       lineHeight: 20,
       textAlign: 'center',
     },
     periodWordsChosen: {
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
     },
   })
 

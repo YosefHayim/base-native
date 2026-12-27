@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest'
+import { design } from './design'
 import {
   readStoreButtonMetrics,
   readStoreButtonPalette,
 } from './mobile-app-store-buttons'
-import { theme } from './theme'
 
 function keepsBothLinesInsideTheButton() {
   const medium = readStoreButtonMetrics('md')
@@ -26,8 +26,8 @@ function keepsTheLargeMarkBiggerThanTheMediumMark() {
 }
 
 function paintsFilledWithTheOutlinedInk() {
-  const filled = readStoreButtonPalette('default', theme)
-  const outlined = readStoreButtonPalette('outline', theme)
+  const filled = readStoreButtonPalette('default', design)
+  const outlined = readStoreButtonPalette('outline', design)
 
   expect(filled.plate).toBe(outlined.ink)
   expect(filled.border).toBe(outlined.ink)
@@ -35,7 +35,7 @@ function paintsFilledWithTheOutlinedInk() {
 }
 
 function paintsOutlinedWithTheSameBorderAndInk() {
-  const outlined = readStoreButtonPalette('outline', theme)
+  const outlined = readStoreButtonPalette('outline', design)
 
   expect(outlined.border).toBe(outlined.ink)
   expect(outlined.plate).not.toBe(outlined.ink)

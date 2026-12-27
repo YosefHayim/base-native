@@ -1,9 +1,8 @@
 import { memo, useEffect, useId, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet } from 'react-native'
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
-import { useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import {
   DRAWING_SIDES,
@@ -195,7 +194,7 @@ const OrbDrawing = memo(function OrbDrawing({ motion, size }: OrbDrawingProps) {
 })
 
 function OrbGlow() {
-  const theme = useTheme()
+  const design = useDesign()
   const reactId = useId()
   const paintId = `voice-orb-${reactId.replaceAll(':', '')}`
 
@@ -203,9 +202,9 @@ function OrbGlow() {
     <Svg aria-hidden height="100%" viewBox="0 0 100 100" width="100%">
       <Defs>
         <RadialGradient cx="50%" cy="50%" id={paintId} r="50%">
-          <Stop offset="0" stopColor={theme.primaryInk} stopOpacity={1} />
-          <Stop offset="0.5" stopColor={theme.primaryInk} stopOpacity={0.35} />
-          <Stop offset="1" stopColor={theme.primaryInk} stopOpacity={0} />
+          <Stop offset="0" stopColor={design.primaryInk} stopOpacity={1} />
+          <Stop offset="0.5" stopColor={design.primaryInk} stopOpacity={0.35} />
+          <Stop offset="1" stopColor={design.primaryInk} stopOpacity={0} />
         </RadialGradient>
       </Defs>
       <Circle cx={50} cy={50} fill={`url(#${paintId})`} r={36} />
@@ -214,7 +213,7 @@ function OrbGlow() {
 }
 
 function OrbRing({ motion, ringIndex, size }: OrbRingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const ringCount = RING_COUNTS[size]
   const lineWidth = LINE_WIDTHS[size]
   const side = DRAWING_SIDES[size]
@@ -228,10 +227,10 @@ function OrbRing({ motion, ringIndex, size }: OrbRingProps) {
         <Circle
           cx={side / 2}
           cy={side / 2}
-          fill={theme.primaryInk}
+          fill={design.primaryInk}
           fillOpacity={0.018}
           r={side / 2 - lineWidth}
-          stroke={theme.primaryInk}
+          stroke={design.primaryInk}
           strokeOpacity={0.9}
           strokeWidth={lineWidth}
         />

@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   Form,
   FormControl,
@@ -6,7 +7,6 @@ import {
   FormItem,
   FormLabel,
 } from 'base-native/form'
-import { theme } from 'base-native/theme'
 import { StyleSheet, TextInput } from 'react-native'
 
 import copy from '@/copy/form.json'
@@ -23,7 +23,7 @@ export function FormSample() {
               accessibilityLabel={copy.fieldLabel}
               defaultValue={copy.typedText}
               placeholder={copy.placeholder}
-              placeholderTextColor={theme.mutedForeground}
+              placeholderTextColor={design.mutedForeground}
               style={looks.email}
             />
           </FormControl>
@@ -42,14 +42,14 @@ const looks = StyleSheet.create({
     width: '100%',
   },
   email: {
-    height: theme.controlHeight,
+    height: design.controlHeight,
     width: '100%',
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    borderRadius: theme.radiusMedium,
+    paddingHorizontal: design.fieldPaddingHorizontal,
+    borderRadius: design.radiusMedium,
     borderWidth: emailBorderWidth,
-    borderColor: theme.destructive,
-    backgroundColor: theme.background,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    borderColor: design.destructive,
+    backgroundColor: design.background,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

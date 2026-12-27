@@ -6,6 +6,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { BrandIcon } from './brand-icon'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import {
   type MobileAppStore,
@@ -14,8 +16,6 @@ import {
   readStoreButtonMetrics,
 } from './mobile-app-store-registry'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type MobileAppStoreVariant = 'default' | 'outline'
 
@@ -126,9 +126,9 @@ export function MobileAppStoreButton({
   variant = 'default',
 }: MobileAppStoreButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const metrics = readStoreButtonMetrics(size)
-  const palette = readStoreButtonPalette(variant, theme)
+  const palette = readStoreButtonPalette(variant, design)
   const spokenName = `${eyebrow} ${storeName}`
   const plateLook = {
     backgroundColor: palette.plate,
@@ -195,14 +195,14 @@ function readTouchMargin(buttonHeight: number): number {
   return (COMFORTABLE_TOUCH_HEIGHT - buttonHeight) / 2
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },
     pressed: {
@@ -226,21 +226,21 @@ function describeLooks(theme: Theme) {
 
 export function readStoreButtonPalette(
   variant: MobileAppStoreVariant,
-  theme: Theme,
+  design: Design,
 ): StorePalette {
   switch (variant) {
     case 'default':
       return {
-        border: theme.foreground,
-        ink: theme.background,
-        plate: theme.foreground,
+        border: design.foreground,
+        ink: design.background,
+        plate: design.foreground,
       }
 
     case 'outline':
       return {
-        border: theme.foreground,
-        ink: theme.foreground,
-        plate: theme.background,
+        border: design.foreground,
+        ink: design.foreground,
+        plate: design.background,
       }
   }
 }

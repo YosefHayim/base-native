@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { type Memory, MemoryShelf } from 'base-native/memory-shelf'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -23,7 +23,7 @@ export function MemoryShelfShowcase() {
   }
 
   const usedMemories = memories.filter(function isUsed(memory) {
-    return memory.theme == 'Food' && memory.state != 'paused'
+    return memory.topic == 'Food' && memory.state != 'paused'
   })
   const usedTexts = usedMemories.map(function readText(memory) {
     return memory.text
@@ -66,14 +66,14 @@ const looks = StyleSheet.create({
     gap: 2,
     paddingTop: 14,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   answerTitle: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
   },
   answerWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },

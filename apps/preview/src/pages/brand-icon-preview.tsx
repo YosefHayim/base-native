@@ -3,7 +3,7 @@ import {
   type BrandIconName,
   listBrandIconNames,
 } from 'base-native/brand-icon'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/brand-icon.json'
@@ -29,7 +29,7 @@ function showBrand(name: BrandIconName) {
 }
 
 function showOverride(item: BrandCase) {
-  const markColor = item.id == 'mono' ? { color: theme.foreground } : {}
+  const markColor = item.id == 'mono' ? { color: design.foreground } : {}
 
   return (
     <SampleCase key={item.id} api={item.api} name={item.name} span="half">
@@ -71,7 +71,7 @@ export function BrandIconPreview() {
 const looks = StyleSheet.create({
   iconWell: {
     width: '100%',
-    minHeight: theme.controlHeightLarge,
+    minHeight: design.controlHeightLarge,
     alignItems: 'center',
     justifyContent: 'center',
   },

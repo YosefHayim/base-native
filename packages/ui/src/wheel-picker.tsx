@@ -21,15 +21,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Button } from './button'
-import { Entrance, type EntrancePreset } from './entrance'
-import { Text } from './text'
-import type { Theme } from './theme'
+import type { Design } from './design'
 import {
   prepareLooks,
+  useDesign,
   useLooks,
-  useTheme,
   useVibration,
-} from './theme-provider'
+} from './design-provider'
+import { Entrance, type EntrancePreset } from './entrance'
+import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import {
   keepRecentMoves,
@@ -263,9 +263,9 @@ function WheelColumnLane({
 }: WheelColumnLaneProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const theme = useTheme()
+  const design = useDesign()
   const timeScale = useTimeScale()
-  const choiceHeight = theme.controlHeight
+  const choiceHeight = design.controlHeight
   const [shift] = useState(function createShift() {
     return new Animated.Value(-restingIndex * choiceHeight)
   })
@@ -552,29 +552,29 @@ function WheelColumnLane({
   )
 }
 
-function describeLooks(theme: Theme) {
-  const choiceHeight = theme.controlHeight
+function describeLooks(design: Design) {
+  const choiceHeight = design.controlHeight
   const centerOffset = choiceHeight * CENTER_SLOT
 
   const looks = StyleSheet.create({
     panel: {
       alignSelf: 'stretch',
-      backgroundColor: theme.background,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      backgroundColor: design.background,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderWidth: 1,
       overflow: 'hidden',
       width: '100%',
     },
     toolbar: {
       alignItems: 'center',
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
       borderBottomWidth: 1,
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       justifyContent: 'space-between',
-      paddingHorizontal: theme.buttonPaddingSmall,
-      paddingVertical: theme.actionGap,
+      paddingHorizontal: design.buttonPaddingSmall,
+      paddingVertical: design.actionGap,
     },
     slotStart: {
       alignItems: 'flex-start',
@@ -585,26 +585,26 @@ function describeLooks(theme: Theme) {
       minWidth: TOOLBAR_SLOT,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       flex: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '600',
       textAlign: 'center',
     },
     titleLine: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
-      paddingHorizontal: theme.buttonPaddingSmall,
-      paddingTop: theme.buttonPaddingSmall,
+      paddingHorizontal: design.buttonPaddingSmall,
+      paddingTop: design.buttonPaddingSmall,
       textAlign: 'center',
     },
     lanes: {
       flexDirection: 'row',
-      gap: theme.actionGap,
-      paddingBottom: theme.dialogGap,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      paddingTop: theme.actionGap,
+      gap: design.actionGap,
+      paddingBottom: design.dialogGap,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      paddingTop: design.actionGap,
     },
     lane: {
       flexBasis: 0,
@@ -619,9 +619,9 @@ function describeLooks(theme: Theme) {
       flexGrow: 2,
     },
     restBand: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       borderBottomWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderTopWidth: 1,
       height: choiceHeight,
       left: 0,
@@ -633,22 +633,22 @@ function describeLooks(theme: Theme) {
       paddingTop: centerOffset,
     },
     choiceLabel: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       height: choiceHeight,
       lineHeight: choiceHeight,
-      paddingHorizontal: theme.captionGap,
+      paddingHorizontal: design.captionGap,
       textAlign: 'center',
     },
     choiceResting: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
     },
     choiceNear: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     choiceFar: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       opacity: FAR_CHOICE_OPACITY,
     },
   })

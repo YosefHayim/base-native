@@ -7,6 +7,8 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { PlusMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
@@ -17,8 +19,6 @@ import {
   SLOT_SIZE,
 } from './reaction-picker-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface ReactionChoice {
@@ -54,7 +54,7 @@ export function ReactionRow({
   onPick,
 }: ReactionRowProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const direction = useDirection()
   const appearing = useSpring({ toValue: 1, startValue: 0 })
   let startShift = 14
@@ -119,7 +119,7 @@ export function ReactionRow({
         {...slotProps}
       >
         <View style={looks.more}>
-          <PlusMark color={theme.foreground} size={18} />
+          <PlusMark color={design.foreground} size={18} />
         </View>
       </ReactionSlot>
     </Animated.View>
@@ -346,7 +346,7 @@ function pickSlotSize({ slot, highlightedSlot }: SlotMoment): number {
   return 0.86
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       position: 'absolute',
@@ -355,10 +355,10 @@ function describeLooks(theme: Theme) {
       // The line around the row is part of its padding.
       padding: ROW_PADDING - 1,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderRadius: ROW_HEIGHT / 2,
-      backgroundColor: theme.card,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.card,
+      boxShadow: design.panelShadow,
       userSelect: 'none',
     },
     unseenPlace: {
@@ -375,7 +375,7 @@ function describeLooks(theme: Theme) {
     mine: {
       ...StyleSheet.absoluteFill,
       borderRadius: SLOT_SIZE / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     emoji: {
       fontSize: 28,
@@ -388,7 +388,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 16,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     namePlace: {
       position: 'absolute',
@@ -401,8 +401,8 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 9,
       paddingVertical: 3,
       borderRadius: 11,
-      backgroundColor: theme.foreground,
-      color: theme.background,
+      backgroundColor: design.foreground,
+      color: design.background,
       fontSize: 12,
       fontWeight: '600',
       lineHeight: 16,

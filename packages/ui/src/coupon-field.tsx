@@ -17,14 +17,14 @@ import {
 } from './coupon-field-rules'
 import { CouponTicket } from './coupon-field-ticket'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { useLocale } from './locale'
 import { writeMoney } from './money-text'
 import { ScreenField } from './screen-field'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { Coupon, CouponAnswer } from './coupon-field-rules'
@@ -331,7 +331,7 @@ function AddLine({ label, onPress }: AddLineProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
@@ -346,18 +346,18 @@ function describeLooks(theme: Theme) {
       gap: 10,
       paddingHorizontal: 14,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     pressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     addWords: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

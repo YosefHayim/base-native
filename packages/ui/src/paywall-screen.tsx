@@ -9,6 +9,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { useLocale } from './locale'
 import type { PaywallPeriod } from './paywall-dates'
@@ -21,8 +23,6 @@ import {
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
@@ -89,7 +89,7 @@ export function PaywallScreen({
   style,
 }: PaywallScreenProps) {
   const words = useWords('paywallScreen', englishPaywallScreenWords, ownWords)
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
   const { height } = useWindowDimensions()
@@ -217,7 +217,7 @@ export function PaywallScreen({
               <View key={benefit} style={looks.benefit}>
                 <View style={looks.benefitSign}>
                   <Icon
-                    color={theme.foreground}
+                    color={design.foreground}
                     height={18}
                     name="check"
                     width={18}
@@ -290,7 +290,7 @@ function SmallLink({ label, disabled, onPress }: SmallLinkProps) {
 
 const TALL_PHONE_FROM = 700
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     parts: {
       gap: 28,
@@ -316,7 +316,7 @@ function describeLooks(theme: Theme) {
     },
     benefitWords: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       lineHeight: 22,
     },
@@ -328,7 +328,7 @@ function describeLooks(theme: Theme) {
     },
     problem: {
       paddingBottom: 12,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 14,
       lineHeight: 20,
     },
@@ -336,7 +336,7 @@ function describeLooks(theme: Theme) {
     renewal: {
       minHeight: 30,
       paddingTop: 10,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
       textAlign: 'center',
@@ -354,7 +354,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     linkWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '500',
     },

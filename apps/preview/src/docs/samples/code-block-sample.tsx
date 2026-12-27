@@ -8,7 +8,7 @@ import {
   CodeBlockLine,
   CodeBlockTitle,
 } from 'base-native/code-block'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/code-block.json'
@@ -55,8 +55,8 @@ export function CodeBlockSample() {
 
 const looks = StyleSheet.create({
   footer: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })
 
@@ -79,22 +79,22 @@ const codeBorderWidth = 1
 // A monospace glyph is about 0.6 of the font size.
 const monoAdvanceRatio = 0.6
 
-const codeGlyphWidth = theme.bodySize * monoAdvanceRatio
+const codeGlyphWidth = design.bodySize * monoAdvanceRatio
 const codeTextWidth = copy.lineOne.length * codeGlyphWidth
 const codeWidthSlack = codeGlyphWidth
 const codeBlockSampleWidth =
   codeBorderWidth * 2 +
-  theme.fieldPaddingHorizontal * 2 +
-  theme.controlHeightSmall +
-  theme.actionGap * 3 +
+  design.fieldPaddingHorizontal * 2 +
+  design.controlHeightSmall +
+  design.actionGap * 3 +
   codeTextWidth +
   codeWidthSlack
 
-const codeBandHeight = theme.captionGap * 2 + theme.labelSize
+const codeBandHeight = design.captionGap * 2 + design.labelSize
 const codeHeaderHeight = codeBandHeight + codeBorderWidth
 const codeFooterHeight = codeBandHeight + codeBorderWidth
-const codeLineHeight = theme.switchInset * 2 + theme.bodySize
+const codeLineHeight = design.switchInset * 2 + design.bodySize
 const codeColumnHeight =
-  theme.captionGap * 2 + codeLineHeight * codeLines.length
+  design.captionGap * 2 + codeLineHeight * codeLines.length
 const codeBlockSampleHeight =
   codeBorderWidth * 2 + codeHeaderHeight + codeColumnHeight + codeFooterHeight

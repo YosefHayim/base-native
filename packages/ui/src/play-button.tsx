@@ -7,9 +7,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -55,17 +54,17 @@ interface PlayButtonProps {
 }
 
 function PlayMark({ side }: PlayMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg height={side} viewBox="0 0 24 24" width={side}>
-      <Path d="M9 7.5 V16.5 L16.5 12 Z" fill={theme.primaryForeground} />
+      <Path d="M9 7.5 V16.5 L16.5 12 Z" fill={design.primaryForeground} />
     </Svg>
   )
 }
 
 function PauseMark({ side }: PlayMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const barWidth = 2
   const barHeight = 12
   const barTop = 6
@@ -75,14 +74,14 @@ function PauseMark({ side }: PlayMarkProps) {
   return (
     <Svg height={side} viewBox="0 0 24 24" width={side}>
       <Rect
-        fill={theme.primaryForeground}
+        fill={design.primaryForeground}
         height={barHeight}
         width={barWidth}
         x={leftBar}
         y={barTop}
       />
       <Rect
-        fill={theme.primaryForeground}
+        fill={design.primaryForeground}
         height={barHeight}
         width={barWidth}
         x={rightBar}
@@ -109,7 +108,7 @@ export function PlayButton({
   style,
   entrance,
 }: PlayButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const words = useWords('playButton', englishWords)
   const side = readPlayButtonSide(size)
   const radius = side / 2
@@ -119,7 +118,7 @@ export function PlayButton({
     width: side,
     height: side,
     borderRadius: radius,
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
   }

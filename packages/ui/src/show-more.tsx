@@ -13,11 +13,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark } from './marks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -97,7 +97,7 @@ export function ShowMore({
     showLess: lessLabel,
   })
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const phoneText = useWindowDimensions()
   const { isOpen, changeOpen } = useControlledOpen(
     open,
@@ -107,7 +107,7 @@ export function ShowMore({
   const openProgress = useOpenProgress(isOpen)
   const [fullHeight, setFullHeight] = useState(NOT_MEASURED)
 
-  const lineHeight = readLineHeight(theme) * phoneText.fontScale
+  const lineHeight = readLineHeight(design) * phoneText.fontScale
   const shortHeight = readShortHeight({ lines, lineHeight, height })
   const isCut = isContentCut({ fullHeight, shortHeight })
 
@@ -156,7 +156,7 @@ export function ShowMore({
               { height: readFadeHeight(shortHeight), opacity: fadeOpacity },
             ]}
           >
-            <Fade color={fadeColor ?? theme.background} />
+            <Fade color={fadeColor ?? design.background} />
           </Animated.View>
         )}
       </Animated.View>
@@ -249,7 +249,7 @@ function ShowMoreButton({
   onPress,
 }: ShowMoreButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const chevronTurn = openProgress.interpolate({
     inputRange: [CLOSED, OPENED],
     outputRange: ['0deg', '180deg'],
@@ -275,7 +275,7 @@ function ShowMoreButton({
       <Text style={looks.buttonLabel}>{label}</Text>
 
       <Animated.View style={{ transform: [{ rotate: chevronTurn }] }}>
-        <ChevronDownMark color={theme.primaryInk} />
+        <ChevronDownMark color={design.primaryInk} />
       </Animated.View>
     </Pressable>
   )
@@ -325,8 +325,8 @@ function readOpenProgress(isOpen: boolean): number {
   return CLOSED
 }
 
-function readLineHeight(theme: Theme): number {
-  return Math.round(theme.bodySize * LINE_SPACING)
+function readLineHeight(design: Design): number {
+  return Math.round(design.bodySize * LINE_SPACING)
 }
 
 // A phone lays out children no taller than a hidden box, but as tall as they
@@ -348,15 +348,15 @@ const LINE_SPACING = 1.5
 const TALLEST_FADE = 48
 const TOUCH_MARGIN = 6
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     window: {
       overflow: pickOverflow(),
     },
     words: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
-      lineHeight: readLineHeight(theme),
+      color: design.foreground,
+      fontSize: design.bodySize,
+      lineHeight: readLineHeight(design),
     },
     fade: {
       position: 'absolute',
@@ -368,16 +368,16 @@ function describeLooks(theme: Theme) {
       alignSelf: 'flex-start',
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
-      height: theme.controlHeightSmall,
-      marginTop: theme.captionGap,
+      gap: design.captionGap,
+      height: design.controlHeightSmall,
+      marginTop: design.captionGap,
     },
     buttonPressed: {
       opacity: 0.6,
     },
     buttonLabel: {
-      color: theme.primaryInk,
-      fontSize: theme.labelSize,
+      color: design.primaryInk,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

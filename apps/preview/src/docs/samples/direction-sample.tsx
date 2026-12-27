@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { DirectionProvider } from 'base-native/direction'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/direction.json'
@@ -22,16 +22,16 @@ const looks = StyleSheet.create({
   },
   frame: {
     width: '100%',
-    paddingVertical: theme.buttonPaddingSmall,
+    paddingVertical: design.buttonPaddingSmall,
     borderWidth: frameBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
   line: {
     width: '100%',
-    paddingHorizontal: theme.fieldPaddingHorizontal,
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    paddingHorizontal: design.fieldPaddingHorizontal,
+    color: design.foreground,
+    fontSize: design.bodySize,
     textAlign: 'start',
   },
 })

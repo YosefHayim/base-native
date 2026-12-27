@@ -1,6 +1,8 @@
 import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import type { SharedWords } from './language'
 import { useLocale } from './locale'
@@ -8,8 +10,6 @@ import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenSendAgain, type ScreenSendAgainWords } from './screen-send-again'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useIsInBuiltPage } from './use-is-in-built-page'
 import { useResendWait } from './use-resend-wait'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
@@ -243,36 +243,36 @@ function writeTime(time: number, locale: string | undefined) {
 
 const UNREAD_SIDE = 9
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     inbox: {
       gap: 10,
     },
     lookFor: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
     },
     mails: {
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     mail: {
       flexDirection: 'row',
       gap: 12,
       paddingVertical: 14,
       borderTopWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     unread: {
       width: UNREAD_SIDE,
       height: UNREAD_SIDE,
       marginTop: 7,
       borderRadius: UNREAD_SIDE / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     read: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     mailWords: {
       flex: 1,
@@ -285,32 +285,32 @@ function describeLooks(theme: Theme) {
     },
     sender: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
       lineHeight: 23,
     },
     time: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontVariant: ['tabular-nums'],
     },
     subject: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       lineHeight: 21,
     },
     olderWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontWeight: '400',
     },
     news: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       lineHeight: 21,
     },
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
     },
   })
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { AspectRatio } from 'base-native/aspect-ratio'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet } from 'react-native'
 
 const frameWidth = 240
@@ -8,8 +8,8 @@ const frameWidth = 240
 const looks = StyleSheet.create({
   frame: {
     width: frameWidth,
-    backgroundColor: theme.secondary,
-    borderRadius: theme.radiusMedium,
+    backgroundColor: design.secondary,
+    borderRadius: design.radiusMedium,
   },
 })
 

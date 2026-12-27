@@ -11,9 +11,9 @@ import {
   readLinePart,
   readTickPart,
 } from './approval-card-rules'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface HoldPlace {
   place: number
@@ -169,7 +169,7 @@ function describeTick({ place, changeCount, progress }: HoldPlace) {
   return { opacity, transform: [{ scale }] }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       flexDirection: 'row',
@@ -185,7 +185,7 @@ function describeLooks(theme: Theme) {
       marginVertical: 4,
       overflow: 'hidden',
       borderRadius: LINE_WIDTH / 2,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     lineInk: {
       flex: 1,
@@ -197,7 +197,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: theme.ring,
+      borderColor: design.ring,
       borderRadius: CIRCLE_SIDE / 2,
     },
     tick: {
@@ -217,19 +217,19 @@ function describeLooks(theme: Theme) {
     },
     label: {
       marginBottom: 2,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       lineHeight: CIRCLE_SIDE,
     },
     words: {
-      color: theme.foreground,
-      fontSize: theme.labelSize + 1,
+      color: design.foreground,
+      fontSize: design.labelSize + 1,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
-      lineHeight: theme.labelSize + 8,
+      lineHeight: design.labelSize + 8,
     },
     crossedOut: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontWeight: '400',
       textDecorationLine: 'line-through',
     },
@@ -240,7 +240,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       overflow: 'hidden',
-      color: theme.transparent,
+      color: design.transparent,
       pointerEvents: 'none',
     },
   })

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { pickNextLetter } from './departure-board-drum'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type DepartureBoardSize = 'sm' | 'md' | 'lg'
@@ -394,17 +394,17 @@ function describeCastShadow(fall: Animated.Value) {
   return { opacity }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   return {
-    sm: describeSizeLooks(theme, cellSizes.sm),
-    md: describeSizeLooks(theme, cellSizes.md),
-    lg: describeSizeLooks(theme, cellSizes.lg),
+    sm: describeSizeLooks(design, cellSizes.sm),
+    md: describeSizeLooks(design, cellSizes.md),
+    lg: describeSizeLooks(design, cellSizes.lg),
   }
 }
 
-function describeSizeLooks(theme: Theme, cellSize: CellSize) {
+function describeSizeLooks(design: Design, cellSize: CellSize) {
   const halfHeight = cellSize.height / 2
-  const corner = Math.min(cellSize.corner, theme.radiusMedium)
+  const corner = Math.min(cellSize.corner, design.radiusMedium)
 
   const looks = StyleSheet.create({
     cell: {

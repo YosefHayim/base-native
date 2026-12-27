@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon } from './icon'
 import { type PaywallPeriod, planPayments } from './paywall-dates'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useIsInBuiltPage } from './use-is-in-built-page'
 
 const EMPTY_DAY = '\u00a0'
@@ -42,7 +42,7 @@ export function PaywallPaymentLine({
   words,
   isShortPhone,
 }: PaywallPaymentLineProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isInBuiltPage = useIsInBuiltPage()
   const hasTrial = trialDays > 0
@@ -115,7 +115,7 @@ export function PaywallPaymentLine({
           <View style={[looks.bellPlace, { end: `${shareAfterReminder}%` }]}>
             <Entrance preset="swing">
               <Icon
-                color={theme.foreground}
+                color={design.foreground}
                 height={BELL_SIGN_SIDE}
                 name="bell"
                 width={BELL_SIGN_SIDE}
@@ -174,7 +174,7 @@ const DAY_SIDE = 4
 const BELL_SIDE = 28
 const BELL_SIGN_SIDE = 18
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // Belongs to the plans, so it stands closer than the other parts.
     whole: {
@@ -194,7 +194,7 @@ function describeLooks(theme: Theme) {
     // Ends where the bell ends.
     reminder: {
       marginEnd: -BELL_SIGN_SIDE / 2,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       lineHeight: 20,
     },
@@ -204,7 +204,7 @@ function describeLooks(theme: Theme) {
     },
     line: {
       height: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     dayDots: {
       position: 'absolute',
@@ -217,7 +217,7 @@ function describeLooks(theme: Theme) {
       width: DAY_SIDE,
       height: DAY_SIDE,
       borderRadius: DAY_SIDE / 2,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     todayDot: {
       position: 'absolute',
@@ -225,7 +225,7 @@ function describeLooks(theme: Theme) {
       width: END_SIDE,
       height: END_SIDE,
       borderRadius: END_SIDE / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     paymentRing: {
       position: 'absolute',
@@ -233,9 +233,9 @@ function describeLooks(theme: Theme) {
       width: END_SIDE,
       height: END_SIDE,
       borderWidth: 2,
-      borderColor: theme.primary,
+      borderColor: design.primary,
       borderRadius: END_SIDE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     bellPlace: {
       position: 'absolute',
@@ -244,7 +244,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       marginEnd: -BELL_SIDE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     ends: {
       flexDirection: 'row',
@@ -254,12 +254,12 @@ function describeLooks(theme: Theme) {
       alignItems: 'flex-end',
     },
     day: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
     },
     price: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
       lineHeight: 22,

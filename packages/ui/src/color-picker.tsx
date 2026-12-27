@@ -7,11 +7,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Slider } from './slider'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface ColorSwatch extends ColorChannels {
   name: string
@@ -323,7 +323,7 @@ export function ColorPickerReadout({ label, style }: ColorPickerReadoutProps) {
 
 function ColorSwatchButton({ side, swatch }: ColorSwatchButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const share = useColorPicker()
 
   function handleSwatchPress() {
@@ -332,7 +332,7 @@ function ColorSwatchButton({ side, swatch }: ColorSwatchButtonProps) {
 
   const isChosen = share.chosenName == swatch.name
   const swatchColor = swatch.hex
-  const frame = pickSwatchFrame(isChosen, theme)
+  const frame = pickSwatchFrame(isChosen, design)
 
   return (
     <Pressable
@@ -371,9 +371,9 @@ export function ColorPickerSwatches({
   style,
 }: ColorPickerSwatchesProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const share = useColorPicker()
-  const side = readSwatchSide(size, theme)
+  const side = readSwatchSide(size, design)
   const flowLook = pickSwatchFlow(layout, looks)
 
   function showSwatch(swatch: ColorSwatch) {
@@ -392,81 +392,81 @@ const frameBorderWidth = 1
 const fieldHeight = 96
 const pickerWidth = 320
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     picker: {
       alignSelf: 'flex-start',
       flexDirection: 'column',
       width: '100%',
       maxWidth: pickerWidth,
-      gap: theme.dialogGap,
-      padding: theme.dialogPadding,
-      backgroundColor: theme.background,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      gap: design.dialogGap,
+      padding: design.dialogPadding,
+      backgroundColor: design.background,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderWidth: frameBorderWidth,
     },
     field: {
       alignSelf: 'stretch',
       height: fieldHeight,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderWidth: frameBorderWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     sliderBlock: {
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     sliderLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     formatRow: {
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     formatChoice: {
-      paddingHorizontal: theme.buttonPaddingSmall,
-      paddingVertical: theme.captionGap,
-      borderRadius: theme.radiusMedium,
+      paddingHorizontal: design.buttonPaddingSmall,
+      paddingVertical: design.captionGap,
+      borderRadius: design.radiusMedium,
       borderWidth: frameBorderWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     formatSelected: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     formatResting: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     formatTextSelected: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     formatTextResting: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     readout: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
     },
     swatchBlock: {
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     caption: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     grid: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     strip: {
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     swatch: {
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
   })
 
@@ -530,13 +530,13 @@ function readFieldColor(channels: ColorChannels): string {
   return filled
 }
 
-function readSwatchSide(size: SwatchSize, theme: Theme): number {
+function readSwatchSide(size: SwatchSize, design: Design): number {
   switch (size) {
     case 'sm':
-      return theme.controlHeightExtraSmall
+      return design.controlHeightExtraSmall
 
     case 'md':
-      return theme.controlHeight
+      return design.controlHeight
   }
 }
 
@@ -553,24 +553,24 @@ function pickSwatchFlow(
   }
 }
 
-function pickSwatchFrame(isChosen: boolean, theme: Theme): ViewStyle {
+function pickSwatchFrame(isChosen: boolean, design: Design): ViewStyle {
   const chosenRingWidth = 2
 
   // The ring sits outside the swatch, so it also shows around a black one.
   if (isChosen) {
     return {
       borderWidth: frameBorderWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
       outlineStyle: 'solid',
       outlineWidth: chosenRingWidth,
       outlineOffset: chosenRingWidth,
-      outlineColor: theme.primary,
+      outlineColor: design.primary,
     }
   }
 
   return {
     borderWidth: frameBorderWidth,
-    borderColor: theme.border,
+    borderColor: design.border,
   }
 }
 

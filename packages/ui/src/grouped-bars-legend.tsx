@@ -3,9 +3,9 @@ import { SIDE_COLUMN_WIDTH } from './chart-axis'
 import type { FormatValue } from './chart-reading'
 import type { ChartSeries } from './chart-scale'
 import { ChartSwatch } from './chart-swatch'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface GroupedBarsLegendProps {
   series: readonly ChartSeries[]
@@ -57,7 +57,7 @@ export function GroupedBarsLegend({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     legend: {
       gap: 2,
@@ -65,29 +65,29 @@ function describeLooks(theme: Theme) {
     },
     place: {
       alignSelf: 'flex-start',
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     names: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      columnGap: theme.dialogGap,
+      columnGap: design.dialogGap,
       rowGap: 2,
     },
     oneName: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
       maxWidth: '100%',
     },
     name: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     amount: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
     },

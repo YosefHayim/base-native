@@ -1,7 +1,7 @@
 import { BreathPacer } from 'base-native/breath-pacer'
 import { Button } from 'base-native/button'
-import { createTheme } from 'base-native/theme'
-import { ThemeProvider } from 'base-native/theme-provider'
+import { createDesign } from 'base-native/design'
+import { DesignProvider } from 'base-native/design-provider'
 import { useState, useSyncExternalStore } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -15,7 +15,7 @@ import {
 
 const boxPattern = { in: 4, holdFull: 4, out: 4, holdEmpty: 4 }
 const evenPattern = { in: 5.5, out: 5.5 }
-const greenTheme = createTheme({ brand: '#0f7b6c' })
+const greenDesign = createDesign({ brand: '#0f7b6c' })
 
 const spanishLabels = {
   in: copy.wordsIn,
@@ -54,7 +54,7 @@ export function BreathPacerPreview() {
   )
 }
 
-// The outermost theme colors the whole web page. This one repeats the docs' own
+// The outermost design colors the whole web page. This one repeats the docs' own
 // colors, so the green stays inside this example.
 function GreenPacer() {
   const docsMode = useSyncExternalStore(
@@ -64,11 +64,11 @@ function GreenPacer() {
   )
 
   return (
-    <ThemeProvider colorMode="system">
-      <ThemeProvider colorMode={docsMode} theme={greenTheme}>
+    <DesignProvider colorMode="system">
+      <DesignProvider colorMode={docsMode} design={greenDesign}>
         <BreathPacer pattern={evenPattern} />
-      </ThemeProvider>
-    </ThemeProvider>
+      </DesignProvider>
+    </DesignProvider>
   )
 }
 

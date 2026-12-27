@@ -6,7 +6,8 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { bellScene } from './illustration-bell'
 import { boxScene } from './illustration-box'
@@ -28,8 +29,6 @@ import {
 } from './illustration-registry'
 import { searchScene } from './illustration-search'
 import { type IllustrationScene, StageProvider } from './illustration-stage'
-import type { Theme } from './theme'
-import { useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type IllustrationSubject =
@@ -102,7 +101,7 @@ export function Illustration({
   style,
   entrance,
 }: IllustrationProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const sceneFrame = useRef<ViewInstance>(null)
   const isOnScreen = useIsOnScreen(sceneFrame)
@@ -125,7 +124,7 @@ export function Illustration({
   )
 
   const scene = {
-    ...pickAccent(status, theme),
+    ...pickAccent(status, design),
     isRefused: status == 'error',
     isDetailed,
   }
@@ -169,7 +168,7 @@ export function IllustrationIcon({
   size = 'md',
   status = 'empty',
 }: IllustrationIconProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const { mark } = readIllustrationDesign(size)
   const { Picture, roundSeconds } = pickScene(subject)
   const { story, answer } = useSceneClock({
@@ -189,7 +188,7 @@ export function IllustrationIcon({
     <View aria-hidden style={{ width: mark, height: mark * 0.8 }}>
       <StageProvider value={stage}>
         <Picture
-          {...pickAccent(status, theme)}
+          {...pickAccent(status, design)}
           isDetailed={false}
           isRefused={status == 'error'}
         />
@@ -206,15 +205,15 @@ function pickScene(subject: IllustrationSubject | IllustrationScene) {
   return subject
 }
 
-function pickAccent(status: IllustrationStatus, theme: Theme) {
+function pickAccent(status: IllustrationStatus, design: Design) {
   if (status == 'error') {
     return {
-      accent: theme.destructive,
-      accentInk: theme.destructiveForeground,
+      accent: design.destructive,
+      accentInk: design.destructiveForeground,
     }
   }
 
-  return { accent: theme.primary, accentInk: theme.primaryForeground }
+  return { accent: design.primary, accentInk: design.primaryForeground }
 }
 
 function pickRoundSeconds(hasOwnContent: boolean, sceneSeconds: number) {

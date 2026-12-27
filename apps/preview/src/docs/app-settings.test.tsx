@@ -1,29 +1,29 @@
 import { Button } from 'base-native/button'
 import { Calendar } from 'base-native/calendar'
+import { createDesign, type Design, joinDesigns } from 'base-native/design'
+import {
+  DesignProvider,
+  prepareDesign,
+  prepareLooks,
+  useDesign,
+  useLooks,
+} from 'base-native/design-provider'
 import { createLanguage } from 'base-native/language'
 import { Leaderboard } from 'base-native/leaderboard'
 import { Metric } from 'base-native/metric'
 import { PriceTug } from 'base-native/price-tug'
 import { SavingsJar } from 'base-native/savings-jar'
 import { Text, TextInput } from 'base-native/text'
-import { createTheme, joinThemes, type Theme } from 'base-native/theme'
-import {
-  prepareLooks,
-  prepareTheme,
-  ThemeProvider,
-  useLooks,
-  useTheme,
-} from 'base-native/theme-provider'
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { TextStyle } from 'react-native'
 import { describe, expect, test, vi } from 'vitest'
 
-const popTheme = createTheme({ motion: { entrance: 'pop' } })
-const stillTheme = createTheme({ motion: { entrance: 'none' } })
-const offTheme = createTheme({ motion: { entrance: 'pop', speed: 'off' } })
-const rollTheme = createTheme({ motion: { numbers: 'roll' } })
-const quietNumbersTheme = createTheme({ motion: { numbers: 'none' } })
+const popDesign = createDesign({ motion: { entrance: 'pop' } })
+const stillDesign = createDesign({ motion: { entrance: 'none' } })
+const offDesign = createDesign({ motion: { entrance: 'pop', speed: 'off' } })
+const rollDesign = createDesign({ motion: { numbers: 'roll' } })
+const quietNumbersDesign = createDesign({ motion: { numbers: 'none' } })
 
 const fontFiles = {
   regular: 'Inter_400Regular',
@@ -66,16 +66,16 @@ function movesInAsBefore() {
   expect(writeScreen(<Button label="Pay" />)).toContain('translateY(8px)')
 }
 
-function movesInAsTheThemeSays() {
+function movesInAsTheDesignSays() {
   const popping = writeScreen(
-    <ThemeProvider theme={popTheme}>
+    <DesignProvider design={popDesign}>
       <Button label="Pay" />
-    </ThemeProvider>,
+    </DesignProvider>,
   )
   const still = writeScreen(
-    <ThemeProvider theme={stillTheme}>
+    <DesignProvider design={stillDesign}>
       <Button label="Pay" />
-    </ThemeProvider>,
+    </DesignProvider>,
   )
 
   expect(popping).toContain('scale(0.6)')
@@ -84,12 +84,12 @@ function movesInAsTheThemeSays() {
 
 function listensToTheControlFirst() {
   const button = writeScreen(
-    <ThemeProvider theme={popTheme}>
+    <DesignProvider design={popDesign}>
       <Button entrance="drop" label="Pay" />
-    </ThemeProvider>,
+    </DesignProvider>,
   )
   const metric = writeScreen(
-    <ThemeProvider theme={rollTheme}>{showMetric('none')}</ThemeProvider>,
+    <DesignProvider design={rollDesign}>{showMetric('none')}</DesignProvider>,
   )
 
   expect(button).toContain('translateY(-28px)')
@@ -99,9 +99,9 @@ function listensToTheControlFirst() {
 
 function turnsMotionOff() {
   const button = writeScreen(
-    <ThemeProvider theme={offTheme}>
+    <DesignProvider design={offDesign}>
       <Button entrance="bounce" label="Pay" />
-    </ThemeProvider>,
+    </DesignProvider>,
   )
 
   // Only the fade is left, as with less motion on the phone.
@@ -113,7 +113,7 @@ function turnsMotionOff() {
 function rollsEveryNumber() {
   const plain = writeScreen(showMetric())
   const rolling = writeScreen(
-    <ThemeProvider theme={rollTheme}>{showMetric()}</ThemeProvider>,
+    <DesignProvider design={rollDesign}>{showMetric()}</DesignProvider>,
   )
 
   expect(plain).not.toContain('aria-hidden')
@@ -124,7 +124,7 @@ function stopsANumberThatUsuallyMoves() {
   const jar = <SavingsJar label="Holiday" max={2000} value={1240} />
   const usual = writeScreen(jar)
   const quiet = writeScreen(
-    <ThemeProvider theme={quietNumbersTheme}>{jar}</ThemeProvider>,
+    <DesignProvider design={quietNumbersDesign}>{jar}</DesignProvider>,
   )
 
   expect(usual).toContain('aria-hidden')
@@ -134,7 +134,7 @@ function stopsANumberThatUsuallyMoves() {
 
 function writesAmountsInTheLanguage() {
   const screen = writeScreen(
-    <ThemeProvider language={german} theme={quietNumbersTheme}>
+    <DesignProvider language={german} design={quietNumbersDesign}>
       <SavingsJar label="Holiday" max={2000} value={1240} />
       <PriceTug currency="€" step={1} theirPrice={1900} yourPrice={1500} />
       <Leaderboard
@@ -142,7 +142,7 @@ function writesAmountsInTheLanguage() {
         layout="list"
         players={[{ id: 'noa', name: 'Noa', points: 9200 }]}
       />
-    </ThemeProvider>,
+    </DesignProvider>,
   )
 
   expect(screen).toContain('1.240')
@@ -153,15 +153,15 @@ function writesAmountsInTheLanguage() {
 function speaksTheLanguage() {
   const calendar = <Calendar defaultMonth={new Date(2024, 2, 1)} />
   const spoken = writeScreen(
-    <ThemeProvider language={german}>{calendar}</ThemeProvider>,
+    <DesignProvider language={german}>{calendar}</DesignProvider>,
   )
   const withOwnWord = writeScreen(
-    <ThemeProvider language={german}>
+    <DesignProvider language={german}>
       <Calendar
         defaultMonth={new Date(2024, 2, 1)}
         labels={{ nextMonth: 'Weiter' }}
       />
-    </ThemeProvider>,
+    </DesignProvider>,
   )
 
   expect(spoken).toContain('Nächster Monat')
@@ -172,12 +172,12 @@ function speaksTheLanguage() {
 
 function takesOverFromTheProviderOutside() {
   const inside = writeScreen(
-    <ThemeProvider language={german} theme={popTheme}>
-      <ThemeProvider theme={rollTheme}>
+    <DesignProvider language={german} design={popDesign}>
+      <DesignProvider design={rollDesign}>
         <Button label="Pay" />
         <Calendar defaultMonth={new Date(2024, 2, 1)} />
-      </ThemeProvider>
-    </ThemeProvider>,
+      </DesignProvider>
+    </DesignProvider>,
   )
 
   expect(inside).toContain('scale(0.6)')
@@ -187,24 +187,24 @@ function takesOverFromTheProviderOutside() {
 // Real colors would show a dark reader a light part, until the code runs.
 function keepsTheNamedColors() {
   const inside = writeScreen(
-    <ThemeProvider theme={popTheme}>
-      <ThemeProvider language={german}>
+    <DesignProvider design={popDesign}>
+      <DesignProvider language={german}>
         <PageColor />
-      </ThemeProvider>
-    </ThemeProvider>,
+      </DesignProvider>
+    </DesignProvider>,
   )
 
   expect(inside).toContain('var(--bn-foreground)')
 }
 
 function PageColor() {
-  const { foreground } = useTheme()
+  const { foreground } = useDesign()
 
   return <Text>{foreground}</Text>
 }
 
-const describeLooks = vi.fn(function describeCorner(theme: Theme) {
-  return { corner: theme.radiusMedium }
+const describeLooks = vi.fn(function describeCorner(design: Design) {
+  return { corner: design.radiusMedium }
 })
 
 function Corner() {
@@ -215,51 +215,53 @@ function Corner() {
 
 // A style that is only made while drawing is missing from such a page.
 function hasEveryStyleBeforeDrawing() {
-  const partTheme = createTheme({ corners: 'round' })
+  const partDesign = createDesign({ corners: 'round' })
 
   prepareLooks(describeLooks)
-  prepareTheme(joinThemes(popTheme, partTheme))
+  prepareDesign(joinDesigns(popDesign, partDesign))
   describeLooks.mockClear()
 
   const page = writeScreen(
-    <ThemeProvider theme={popTheme}>
-      <ThemeProvider theme={partTheme}>
+    <DesignProvider design={popDesign}>
+      <DesignProvider design={partDesign}>
         <Corner />
-      </ThemeProvider>
-    </ThemeProvider>,
+      </DesignProvider>
+    </DesignProvider>,
   )
 
-  expect(page).toContain(String(partTheme.light.radiusMedium))
+  expect(page).toContain(String(partDesign.light.radiusMedium))
   expect(describeLooks).not.toHaveBeenCalled()
 }
 
-function writeText(theme: ReturnType<typeof createTheme>, text: ReactNode) {
-  return writeScreen(<ThemeProvider theme={theme}>{text}</ThemeProvider>)
+function writeText(design: ReturnType<typeof createDesign>, text: ReactNode) {
+  return writeScreen(<DesignProvider design={design}>{text}</DesignProvider>)
 }
 
 function writesInTheFont() {
-  const interTheme = createTheme({ font: 'Inter' })
+  const interDesign = createDesign({ font: 'Inter' })
 
-  expect(writeText(interTheme, <Text>Pay</Text>)).toContain('font-family:Inter')
-  expect(writeText(interTheme, <TextInput />)).toContain('font-family:Inter')
-  expect(writeText(interTheme, <Text style={codeLook}>Pay</Text>)).toContain(
+  expect(writeText(interDesign, <Text>Pay</Text>)).toContain(
+    'font-family:Inter',
+  )
+  expect(writeText(interDesign, <TextInput />)).toContain('font-family:Inter')
+  expect(writeText(interDesign, <Text style={codeLook}>Pay</Text>)).toContain(
     'font-family:Menlo',
   )
 }
 
 function picksTheFileOfTheWeight() {
-  const filesTheme = createTheme({ font: fontFiles })
-  const semibold = writeText(filesTheme, <Text style={semiboldLook}>Pay</Text>)
+  const filesDesign = createDesign({ font: fontFiles })
+  const semibold = writeText(filesDesign, <Text style={semiboldLook}>Pay</Text>)
 
   expect(semibold).toContain('font-family:Inter_600SemiBold')
   expect(semibold).not.toContain('font-weight')
-  expect(writeText(filesTheme, <Text>Pay</Text>)).toContain('Inter_400Regular')
+  expect(writeText(filesDesign, <Text>Pay</Text>)).toContain('Inter_400Regular')
 }
 
 function keepsBoldAroundAWord() {
-  const filesTheme = createTheme({ font: fontFiles })
+  const filesDesign = createDesign({ font: fontFiles })
   const words = writeText(
-    filesTheme,
+    filesDesign,
     <Text style={boldLook}>
       Pay <Text>now</Text>
     </Text>,
@@ -271,7 +273,7 @@ function keepsBoldAroundAWord() {
 
 describe('settings for the whole app', function describeAppSettings() {
   test('an app that sets nothing moves in as before', movesInAsBefore)
-  test('controls move in as the theme says', movesInAsTheThemeSays)
+  test('controls move in as the design says', movesInAsTheDesignSays)
   test('a setting on one control wins', listensToTheControlFirst)
   test('speed off wins over the entrance of a control', turnsMotionOff)
   test('one line moves every number', rollsEveryNumber)
@@ -293,7 +295,7 @@ describe('settings for the whole app', function describeAppSettings() {
     keepsTheNamedColors,
   )
   test(
-    'a page built ahead of time has the styles of a theme inside a theme',
+    'a page built ahead of time has the styles of a design inside a design',
     hasEveryStyleBeforeDrawing,
   )
   test('text and fields are written in the font', writesInTheFont)

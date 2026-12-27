@@ -1,9 +1,9 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { FieldError } from 'base-native/field'
 import { KeyboardForm } from 'base-native/keyboard-form'
 import { PhoneField } from 'base-native/phone-field'
 import { TextField } from 'base-native/text-field'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 
@@ -160,8 +160,8 @@ const looks = StyleSheet.create({
     paddingTop: 22,
     paddingBottom: 14,
     borderBottomWidth: 1,
-    borderColor: theme.border,
-    color: theme.foreground,
+    borderColor: design.border,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -179,7 +179,7 @@ const looks = StyleSheet.create({
     paddingHorizontal: 4,
     paddingTop: 8,
     paddingBottom: 18,
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   keyRow: {
     flexDirection: 'row',
@@ -192,10 +192,10 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 5,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   letter: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
   },
 })

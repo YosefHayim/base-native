@@ -15,7 +15,8 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
 import { PANEL_GAP } from './floating-panel-rules'
@@ -23,8 +24,6 @@ import { opensPanel } from './panel-keys'
 import { describePanelLooks, LEAST_MENU_WIDTH } from './panel-looks'
 import { sharedCloseMenu } from './panel-menu'
 import { PanelWords } from './panel-row'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 
 export {
@@ -175,7 +174,7 @@ export function DropdownMenuPortal({ children }: DropdownMenuPortalProps) {
   return children
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       alignItems: 'flex-start',
@@ -184,7 +183,7 @@ function describeLooks(theme: Theme) {
     trigger: {
       alignSelf: 'flex-start',
       justifyContent: 'center',
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
     },
   })
 

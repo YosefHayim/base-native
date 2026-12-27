@@ -14,6 +14,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import {
   findFanPlace,
@@ -25,8 +27,6 @@ import {
 } from './photo-pile-places'
 import { type PhotoPileItem, PhotoPrint } from './photo-pile-print'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -547,11 +547,11 @@ const DRAG_START = 8
 const PULL_GIVE = 0.15
 const MOST_PULL = 12
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     stage: {
       userSelect: 'none',
@@ -575,14 +575,14 @@ function describeLooks(theme: Theme) {
     },
     title: {
       minHeight: 22,
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
       letterSpacing: -0.2,
     },
     description: {
       minHeight: 18,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },

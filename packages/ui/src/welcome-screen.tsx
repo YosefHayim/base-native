@@ -14,12 +14,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -420,11 +420,11 @@ const WIDEST_CONTENT = 440
 // How far behind the picture the words come in.
 const WORDS_TRAVEL = 96
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     pages: {
       flex: 1,
@@ -452,14 +452,14 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: SIDE_GAP,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 34,
       fontWeight: '700',
       letterSpacing: -1,
       lineHeight: 39,
     },
     line: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 17,
       lineHeight: 24,
     },
@@ -475,12 +475,12 @@ function describeLooks(theme: Theme) {
       marginBottom: 24,
       overflow: 'hidden',
       borderRadius: 1.5,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     filledLine: {
       flex: 1,
       borderRadius: 1.5,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
       transformOrigin: 'left center',
     },
     filledFromRight: {

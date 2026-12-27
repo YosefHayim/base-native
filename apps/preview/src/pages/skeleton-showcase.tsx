@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { Skeleton } from 'base-native/skeleton'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -106,10 +106,10 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 24,
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   initials: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
@@ -127,13 +127,13 @@ const looks = StyleSheet.create({
     height: 12,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 20,
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 20,
   },

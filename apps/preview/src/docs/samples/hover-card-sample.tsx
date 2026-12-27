@@ -1,9 +1,9 @@
+import { design } from 'base-native/design'
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
 } from 'base-native/hover-card'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/hover-card.json'
@@ -32,13 +32,13 @@ const looks = StyleSheet.create({
     height: plateHeight,
   },
   name: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
     fontWeight: '500',
     textDecorationLine: 'underline',
   },
   line: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

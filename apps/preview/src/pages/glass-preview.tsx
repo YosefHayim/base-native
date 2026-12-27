@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Glass, type GlassVariant } from 'base-native/glass'
-import { theme } from 'base-native/theme'
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -120,13 +120,13 @@ const looks = StyleSheet.create({
     margin: 14,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
     letterSpacing: -0.2,
   },
   line: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
   },
   bar: {

@@ -1,8 +1,8 @@
 import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { splitSearchedText } from './highlight-text-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export type HighlightVariant = 'marker' | 'quiet'
 
@@ -50,11 +50,11 @@ export function HighlightText({
 const MARKER_YELLOW = '#ffe07a'
 const MARKER_INK = '#1c1917'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     text: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     marker: {
       borderRadius: 3,
@@ -63,7 +63,7 @@ function describeLooks(theme: Theme) {
     },
     quiet: {
       borderRadius: 3,
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
   })
 

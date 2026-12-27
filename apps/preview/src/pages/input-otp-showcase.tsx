@@ -1,11 +1,11 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
 } from 'base-native/input-otp'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -73,14 +73,14 @@ export function InputOTPShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
     textAlign: 'center',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
     textAlign: 'center',
@@ -89,13 +89,13 @@ const looks = StyleSheet.create({
     alignSelf: 'center',
   },
   sent: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
     textAlign: 'center',
   },
   error: {
-    color: theme.destructive,
+    color: design.destructive,
     fontSize: 13,
     textAlign: 'center',
   },

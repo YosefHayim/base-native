@@ -15,16 +15,16 @@ import {
   listLabels,
 } from './chart-scale'
 import { ChartSwatch } from './chart-swatch'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export type { ChartReading, ChartSeries, ChartType } from './chart-scale'
 
 interface ChartSeriesLabel {
   label: string
-  // Instead of the color of the theme, in the drawing and in the legend.
+  // Instead of the color of the design, in the drawing and in the legend.
   color?: string
 }
 
@@ -324,7 +324,7 @@ const chartHeight = 200
 const indicatorLineWidth = 2
 const tooltipBorderWidth = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     column: {
       flexDirection: 'column',
@@ -335,45 +335,45 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       alignSelf: 'flex-start',
-      gap: theme.captionGap,
-      padding: theme.captionGap,
+      gap: design.captionGap,
+      padding: design.captionGap,
       borderWidth: tooltipBorderWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     mark: {
       width: MARK_SIZE,
       height: MARK_SIZE,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     line: {
       width: indicatorLineWidth,
       height: MARK_SIZE,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     label: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     amount: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     legend: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     nameGroup: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     name: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     chart: {
       width: '100%',

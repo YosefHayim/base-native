@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { SearchBar, type SearchBarSize } from 'base-native/search-bar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -166,11 +166,11 @@ const looks = StyleSheet.create({
     minHeight: 104,
   },
   recentTitle: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   recentSearch: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
 })

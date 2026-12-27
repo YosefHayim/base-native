@@ -5,7 +5,7 @@ import {
   AttachmentDescription,
   AttachmentTitle,
 } from 'base-native/attachment'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/attachment.json'
@@ -79,6 +79,6 @@ export const Composed: Story = {}
 const looks = StyleSheet.create({
   stack: {
     alignSelf: 'flex-start',
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   },
 })

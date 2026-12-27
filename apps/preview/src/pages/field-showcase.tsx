@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   Field,
   FieldContent,
@@ -14,7 +15,6 @@ import {
   InputGroupText,
 } from 'base-native/input-group'
 import { Switch } from 'base-native/switch'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
 
@@ -100,7 +100,7 @@ export function FieldShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,

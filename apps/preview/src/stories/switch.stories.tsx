@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { design } from 'base-native/design'
 import { Switch, type SwitchSize } from 'base-native/switch'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect } from 'storybook/test'
@@ -42,8 +42,8 @@ const looks = StyleSheet.create({
     width: 240,
   },
   label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })
 

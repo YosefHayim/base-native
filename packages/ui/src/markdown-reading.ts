@@ -1,8 +1,8 @@
 import { createContext, useContext } from 'react'
 import { Platform } from 'react-native'
 
-import type { Theme } from './theme'
-import { useTheme } from './theme-provider'
+import type { Design } from './design'
+import { useDesign } from './design-provider'
 
 export type MarkdownSize = 'sm' | 'md' | 'lg'
 
@@ -33,22 +33,22 @@ function ignoreTask() {}
 export const LINE_HEIGHT_SHARE = 1.55
 
 export function useLetterSize(): number {
-  const theme = useTheme()
+  const design = useDesign()
   const { size } = useContext(sharedReading)
 
-  return pickLetterSize(size, theme)
+  return pickLetterSize(size, design)
 }
 
-function pickLetterSize(size: MarkdownSize, theme: Theme): number {
+function pickLetterSize(size: MarkdownSize, design: Design): number {
   switch (size) {
     case 'sm':
-      return theme.labelSize
+      return design.labelSize
 
     case 'md':
-      return theme.bodySize
+      return design.bodySize
 
     case 'lg':
-      return theme.titleSize
+      return design.titleSize
   }
 }
 

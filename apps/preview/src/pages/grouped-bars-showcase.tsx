@@ -1,6 +1,6 @@
+import { design } from 'base-native/design'
 import { GroupedBars, type GroupedBarsLayout } from 'base-native/grouped-bars'
 import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -77,14 +77,14 @@ const looks = StyleSheet.create({
   },
   title: {
     textAlign: 'center',
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '600',
   },
   subtitle: {
     textAlign: 'center',
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   choices: {
     width: '100%',

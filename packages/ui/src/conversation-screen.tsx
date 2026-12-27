@@ -31,6 +31,8 @@ import {
   type ConversationWords,
   englishConversationWords,
 } from './conversation-screen-words'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { CloseMark, EllipsisMark } from './marks'
@@ -38,8 +40,6 @@ import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useConversationNews } from './use-conversation-news'
 import { KEPT_PLACE, useConversationPlace } from './use-conversation-place'
 import { useConversationResend } from './use-conversation-resend'
@@ -587,7 +587,7 @@ interface BarButtonProps {
 
 function BarButton({ icon, label, onPress }: BarButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Pressable
@@ -596,7 +596,7 @@ function BarButton({ icon, label, onPress }: BarButtonProps) {
       style={looks.barButton}
       onPress={onPress}
     >
-      <Icon color={theme.foreground} height={24} name={icon} width={24} />
+      <Icon color={design.foreground} height={24} name={icon} width={24} />
     </Pressable>
   )
 }
@@ -617,7 +617,7 @@ function NewestButton({
   onPress,
 }: NewestButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const hasNews = missedCount > 0
   let label = words.toNewest
 
@@ -645,7 +645,7 @@ function NewestButton({
             </View>
           )}
           <Icon
-            color={theme.foreground}
+            color={design.foreground}
             height={20}
             name="arrow-down"
             width={20}
@@ -665,7 +665,7 @@ interface AnswerBarProps {
 
 function AnswerBar({ message, title, words, onClose }: AnswerBarProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Entrance preset="rise">
@@ -685,7 +685,7 @@ function AnswerBar({ message, title, words, onClose }: AnswerBarProps) {
           style={looks.barButton}
           onPress={onClose}
         >
-          <CloseMark color={theme.mutedForeground} />
+          <CloseMark color={design.mutedForeground} />
         </Pressable>
       </View>
     </Entrance>
@@ -698,11 +698,16 @@ interface OfflineLineProps {
 
 function OfflineLine({ words }: OfflineLineProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <View style={looks.offline}>
-      <Icon color={theme.mutedForeground} height={16} name="cloud" width={16} />
+      <Icon
+        color={design.mutedForeground}
+        height={16}
+        name="cloud"
+        width={16}
+      />
       <Text style={looks.offlineWords}>{words}</Text>
     </View>
   )
@@ -710,12 +715,12 @@ function OfflineLine({ words }: OfflineLineProps) {
 
 function TypingSign() {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Entrance preset="fade">
       <View aria-hidden={true} style={looks.typing}>
-        <EllipsisMark color={theme.mutedForeground} size={22} />
+        <EllipsisMark color={design.mutedForeground} size={22} />
       </View>
     </Entrance>
   )
@@ -783,12 +788,12 @@ const LOADING_BUBBLES = [
   { width: 120, isMine: true },
 ]
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
       minHeight: 0,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     bar: {
       minHeight: 60,
@@ -796,7 +801,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       paddingHorizontal: 8,
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     barButton: {
       width: TOUCH_SIDE,
@@ -819,13 +824,13 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
     },
     personName: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
       lineHeight: 21,
     },
     personLine: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },
@@ -845,7 +850,7 @@ function describeLooks(theme: Theme) {
     day: {
       paddingTop: 20,
       paddingBottom: 4,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontWeight: '500',
       lineHeight: 18,
@@ -862,10 +867,10 @@ function describeLooks(theme: Theme) {
     unreadRule: {
       flex: 1,
       height: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     unreadWords: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       fontSize: 13,
       fontWeight: '600',
       lineHeight: 18,
@@ -878,7 +883,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 16,
       borderRadius: 20,
       borderBottomStartRadius: 6,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     newestPlace: {
       position: 'absolute',
@@ -896,16 +901,16 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       gap: 8,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderRadius: TOUCH_SIDE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 6,
           blurRadius: 18,
           spreadDistance: -4,
-          color: theme.scrim,
+          color: design.scrim,
         },
       ],
     },
@@ -914,7 +919,7 @@ function describeLooks(theme: Theme) {
     },
     newestWords: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '500',
       lineHeight: 19,
@@ -926,10 +931,10 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       paddingHorizontal: 6,
       borderRadius: 10,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     newestCountText: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 12,
       fontWeight: '700',
       lineHeight: 16,
@@ -947,7 +952,7 @@ function describeLooks(theme: Theme) {
     },
     offlineWords: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },
@@ -961,20 +966,20 @@ function describeLooks(theme: Theme) {
       width: 3,
       alignSelf: 'stretch',
       borderRadius: 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     answerWords: {
       flex: 1,
       minWidth: 0,
     },
     answerTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '600',
       lineHeight: 19,
     },
     answerText: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },
@@ -987,7 +992,7 @@ function describeLooks(theme: Theme) {
     },
     noteTitle: {
       paddingTop: 8,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontWeight: '600',
       letterSpacing: -0.3,
@@ -996,13 +1001,13 @@ function describeLooks(theme: Theme) {
     },
     noteLine: {
       paddingBottom: 8,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
       textAlign: 'center',
     },
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 15,
       lineHeight: 21,
       textAlign: 'center',
@@ -1010,7 +1015,7 @@ function describeLooks(theme: Theme) {
     earlierProblem: {
       paddingTop: 12,
       paddingHorizontal: 24,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 15,
       lineHeight: 21,
       textAlign: 'center',

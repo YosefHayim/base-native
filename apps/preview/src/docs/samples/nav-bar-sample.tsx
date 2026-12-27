@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { NavBar } from 'base-native/nav-bar'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/nav-bar.json'
@@ -32,7 +32,7 @@ const looks = StyleSheet.create({
   plate: {
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
 })

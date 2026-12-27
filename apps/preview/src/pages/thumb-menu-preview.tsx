@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { ThumbMenu } from 'base-native/thumb-menu'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -122,22 +122,22 @@ const looks = StyleSheet.create({
   card: {
     gap: 4,
     padding: 14,
-    borderRadius: theme.radiusLarge,
+    borderRadius: design.radiusLarge,
     borderWidth: 1,
-    borderColor: theme.border,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    backgroundColor: design.background,
   },
   off: {
     opacity: 0.5,
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 20,
   },
   detail: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
   },
 })

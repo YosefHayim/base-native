@@ -1,10 +1,10 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
 } from 'base-native/hover-card'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -60,12 +60,12 @@ const looks = StyleSheet.create({
     gap: 8,
   },
   body: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 22,
   },
   name: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontWeight: '500',
     textDecorationLine: 'underline',
@@ -77,12 +77,12 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   personName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '600',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },

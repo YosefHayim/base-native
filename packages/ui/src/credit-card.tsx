@@ -1,9 +1,9 @@
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface CreditCardProps {
   company: string
@@ -66,14 +66,14 @@ export function CreditCard({
 }
 
 function ContactlessMark() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg height={18} viewBox="0 0 16 18" width={16}>
       <Path
         d="M2 6 Q4.5 9 2 12 M6 3.5 Q10.5 9 6 14.5 M10 1 Q16.5 9 10 17"
         fill="none"
-        stroke={theme.background}
+        stroke={design.background}
         strokeLinecap="round"
         strokeWidth={1.5}
       />
@@ -82,15 +82,15 @@ function ContactlessMark() {
 }
 
 function CardChip() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg height={28} viewBox="0 0 38 28" width={38}>
-      <Rect fill={theme.switchTrack} height={28} rx={6} width={38} />
+      <Rect fill={design.switchTrack} height={28} rx={6} width={38} />
       <Path
         d="M0 9.5 H12 M0 18.5 H12 M26 9.5 H38 M26 18.5 H38 M12 0 V28 M26 0 V28 M12 14 H26"
         fill="none"
-        stroke={theme.mutedForeground}
+        stroke={design.mutedForeground}
         strokeWidth={1}
       />
     </Svg>
@@ -102,7 +102,7 @@ const GLOW_OPACITY = 0.07
 const LARGE_GLOW_SIZE = 240
 const SMALL_GLOW_SIZE = 160
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     card: {
       overflow: 'hidden',
@@ -110,9 +110,9 @@ function describeLooks(theme: Theme) {
       padding: 20,
       maxWidth: '100%',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
-      backgroundColor: theme.foreground,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
+      backgroundColor: design.foreground,
     },
     largeGlow: {
       position: 'absolute',
@@ -121,7 +121,7 @@ function describeLooks(theme: Theme) {
       width: LARGE_GLOW_SIZE,
       height: LARGE_GLOW_SIZE,
       borderRadius: LARGE_GLOW_SIZE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       opacity: GLOW_OPACITY,
     },
     smallGlow: {
@@ -131,19 +131,19 @@ function describeLooks(theme: Theme) {
       width: SMALL_GLOW_SIZE,
       height: SMALL_GLOW_SIZE,
       borderRadius: SMALL_GLOW_SIZE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       opacity: GLOW_OPACITY,
     },
     header: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     company: {
       flexShrink: 1,
-      color: theme.background,
-      fontSize: theme.bodySize,
+      color: design.background,
+      fontSize: design.bodySize,
       fontWeight: '600',
       letterSpacing: -0.2,
     },
@@ -151,7 +151,7 @@ function describeLooks(theme: Theme) {
       gap: 10,
     },
     digits: {
-      color: theme.background,
+      color: design.background,
       fontSize: 17,
       fontVariant: ['tabular-nums'],
       letterSpacing: 1.5,
@@ -160,18 +160,18 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     holder: {
       flexShrink: 1,
-      color: theme.background,
+      color: design.background,
       fontSize: 12,
       letterSpacing: 1,
       opacity: SOFT_INK_OPACITY,
       textTransform: 'uppercase',
     },
     expiry: {
-      color: theme.background,
+      color: design.background,
       fontSize: 12,
       fontVariant: ['tabular-nums'],
       letterSpacing: 1,

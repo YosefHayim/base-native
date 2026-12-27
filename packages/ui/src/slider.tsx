@@ -13,7 +13,8 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useIsRightToLeft, useMarkerPose } from './moving-marker'
 import {
@@ -21,8 +22,6 @@ import {
   readMarkerBox,
   readRestingGoal,
 } from './moving-marker-shape'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useMarkerStrength, useSelectionMotion } from './use-selection-motion'
 
 type SliderOrientation = 'horizontal' | 'vertical'
@@ -178,7 +177,7 @@ export function Slider({
   entrance,
 }: SliderProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const layoutRef = useRef<TrackLayout | null>(null)
   const draggedThumbIndex = useRef<number | null>(null)
   const session = useRef<SliderSession | null>(null)
@@ -454,7 +453,7 @@ export function Slider({
   return (
     <Entrance preset={entrance} style={entranceLook}>
       <View
-        hitSlop={theme.switchThumb / 2}
+        hitSlop={design.switchThumb / 2}
         {...dragHandlers}
         onLayout={rememberLayout}
         style={rootLook}
@@ -491,9 +490,9 @@ function SlidingThumb({
   trackLength,
   ...thumb
 }: SlidingThumbProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const strength = useMarkerStrength()
-  const thumbSide = theme.switchThumb
+  const thumbSide = design.switchThumb
   const goal = readThumbGoal({ percent, trackLength, thumbSide, isHeld })
   const pose = useMarkerPose(goal)
 
@@ -520,8 +519,8 @@ function SlidingRange({
   style,
   trackLength,
 }: SlidingRangeProps) {
-  const theme = useTheme()
-  const track = { trackLength, thumbSide: theme.switchThumb, isHeld }
+  const design = useDesign()
+  const track = { trackLength, thumbSide: design.switchThumb, isHeld }
   const startGoal = readThumbGoal({ ...track, percent: startPercent })
   const endGoal = readThumbGoal({ ...track, percent: endPercent })
 
@@ -550,8 +549,8 @@ const thumbBorderWidth = 1
 const trackCornerRadius = TRACK_THICKNESS / 2
 const trackGrow = 1
 
-function describeLooks(theme: Theme) {
-  const thumbHalf = theme.switchThumb / 2
+function describeLooks(design: Design) {
+  const thumbHalf = design.switchThumb / 2
 
   const looks = StyleSheet.create({
     root: {
@@ -559,18 +558,18 @@ function describeLooks(theme: Theme) {
     },
     rootHorizontal: {
       width: FULL_STRETCH,
-      height: theme.switchThumb,
+      height: design.switchThumb,
       justifyContent: 'center',
     },
     rootVertical: {
-      width: theme.switchThumb,
+      width: design.switchThumb,
       minHeight: VERTICAL_TRACK_MIN_HEIGHT,
       alignItems: 'center',
     },
     track: {
       position: 'relative',
       borderRadius: trackCornerRadius,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       overflow: 'hidden',
     },
     trackHorizontal: {
@@ -584,7 +583,7 @@ function describeLooks(theme: Theme) {
     },
     range: {
       position: 'absolute',
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     rangeHorizontal: {
       top: CROSS_START,
@@ -596,11 +595,11 @@ function describeLooks(theme: Theme) {
     },
     thumb: {
       position: 'absolute',
-      width: theme.switchThumb,
-      height: theme.switchThumb,
+      width: design.switchThumb,
+      height: design.switchThumb,
       borderRadius: thumbHalf,
-      backgroundColor: theme.background,
-      borderColor: theme.primary,
+      backgroundColor: design.background,
+      borderColor: design.primary,
       borderWidth: thumbBorderWidth,
     },
     thumbHorizontal: {
@@ -612,7 +611,7 @@ function describeLooks(theme: Theme) {
       marginBottom: -thumbHalf,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 

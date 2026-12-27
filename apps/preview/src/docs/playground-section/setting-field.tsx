@@ -1,3 +1,5 @@
+import type { Design } from 'base-native/design'
+import { prepareLooks, useLooks } from 'base-native/design-provider'
 import { entrancePresets } from 'base-native/entrance'
 import {
   Select,
@@ -10,8 +12,6 @@ import { Slider } from 'base-native/slider'
 import { Stepper } from 'base-native/stepper'
 import { Switch } from 'base-native/switch'
 import { TextField } from 'base-native/text-field'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { type ReactNode, useState } from 'react'
 import { type LayoutChangeEvent, StyleSheet, Text, View } from 'react-native'
@@ -374,17 +374,17 @@ function FieldRow({ name, children }: FieldRowProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     choiceField: {
       alignItems: 'flex-start',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     slideField: {
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     fieldRow: {
-      minHeight: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
@@ -396,13 +396,13 @@ function describeLooks(theme: Theme) {
     },
     name: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     amount: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
   })

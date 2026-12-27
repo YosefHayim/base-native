@@ -9,6 +9,8 @@ import {
   type ViewInstance,
 } from 'react-native'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Flag, listFlagCodes } from './flag'
 import { FloatingPanel } from './floating-panel'
 import { CloseMark, SearchMark } from './marks'
@@ -16,8 +18,6 @@ import { describePanelLooks } from './panel-looks'
 import type { PhoneCountry } from './phone-field-countries'
 import { searchPhoneCountries } from './phone-field-rules'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useRowHeight } from './use-row-height'
 
 interface CountryChoiceProps {
@@ -87,7 +87,7 @@ function CountryChoice({
 }: CountryChoiceProps) {
   const looks = useLooks(describeLooks)
   const { rows } = useLooks(describePanelLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const rowHeight = useRowHeight()
   const listRef = useRef<FlatList<PhoneCountry>>(null)
 
@@ -160,17 +160,17 @@ function CountryChoice({
   return (
     <View style={looks.choice}>
       <View style={looks.searchRow}>
-        <SearchMark color={theme.mutedForeground} />
+        <SearchMark color={design.mutedForeground} />
         <TextInput
           accessibilityLabel={searchLabel}
           autoCapitalize="none"
           autoCorrect={false}
           autoFocus
           placeholder={searchLabel}
-          placeholderTextColor={theme.mutedForeground}
+          placeholderTextColor={design.mutedForeground}
           style={looks.search}
           submitBehavior="submit"
-          underlineColorAndroid={theme.transparent}
+          underlineColorAndroid={design.transparent}
           value={search}
           onChangeText={changeSearch}
           onKeyPress={handleKeyPress}
@@ -182,7 +182,7 @@ function CountryChoice({
           hitSlop={CROSS_TOUCH_MARGIN}
           onPress={onClose}
         >
-          <CloseMark color={theme.mutedForeground} size={16} />
+          <CloseMark color={design.mutedForeground} size={16} />
         </Pressable>
       </View>
 
@@ -266,20 +266,20 @@ function readCountryCode(country: PhoneCountry): string {
   return country.code
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     choice: {
       flexShrink: 1,
       maxHeight: LIST_HEIGHT,
     },
     searchRow: {
-      height: theme.controlHeightLarge,
+      height: design.controlHeightLarge,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      gap: design.actionGap,
+      paddingHorizontal: design.fieldPaddingHorizontal,
       borderBottomWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     search: {
       flex: 1,
@@ -287,8 +287,8 @@ function describeLooks(theme: Theme) {
       height: '100%',
       margin: 0,
       padding: 0,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       outlineStyle: 'solid',
       outlineWidth: 0,
     },
@@ -300,15 +300,15 @@ function describeLooks(theme: Theme) {
       flex: 1,
     },
     dial: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       writingDirection: 'ltr',
     },
     empty: {
-      padding: theme.dialogGap,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      padding: design.dialogGap,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       textAlign: 'center',
     },
     flag: {
@@ -323,10 +323,10 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 3,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     lettersText: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 9,
       fontWeight: '600',
     },

@@ -5,7 +5,7 @@ import {
   listMissingParts,
 } from 'base-native/address-search'
 import { Button, type ButtonStatus } from 'base-native/button'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
 
@@ -71,7 +71,7 @@ function isFinishedAddress(address: Address | null): boolean {
 const looks = StyleSheet.create({
   quiet: {
     marginTop: 8,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },

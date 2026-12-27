@@ -1,5 +1,5 @@
 import { Circle, G, Path } from 'react-native-svg'
-
+import type { Design } from './design'
 import {
   blend,
   type GrownBloom,
@@ -19,7 +19,6 @@ import {
   type PlantDesign,
   roundLeaf,
 } from './habit-garden-plants'
-import type { Theme } from './theme'
 
 export type HabitGardenVariant = 'natural' | 'ink'
 
@@ -39,7 +38,7 @@ export interface PlantInks {
 }
 
 interface PlantDrawingProps {
-  design: PlantDesign
+  plantDesign: PlantDesign
   growth: number
   missedDays: number
   inks: PlantInks
@@ -64,12 +63,12 @@ interface RootDrawingProps {
 }
 
 export function PlantAboveGround({
-  design,
+  plantDesign,
   growth,
   missedDays,
   inks,
 }: PlantDrawingProps) {
-  const plant = { design, growth }
+  const plant = { plantDesign, growth }
 
   if (growth <= 0) {
     return null
@@ -77,7 +76,7 @@ export function PlantAboveGround({
 
   return (
     <G>
-      {design.blooms.map(function drawNeck(bloom) {
+      {plantDesign.blooms.map(function drawNeck(bloom) {
         return (
           <Path
             d={growBloom(bloom, plant).neckPath}
@@ -120,11 +119,11 @@ export function PlantAboveGround({
         )
       })}
 
-      {design.leaves.map(function drawLeaf(leaf, leafIndex) {
+      {plantDesign.leaves.map(function drawLeaf(leaf, leafIndex) {
         const droopShare = measureDroop(
           missedDays,
           leafIndex,
-          design.leaves.length,
+          plantDesign.leaves.length,
         )
 
         return (
@@ -132,16 +131,16 @@ export function PlantAboveGround({
             inks={inks}
             key={leaf.at}
             leaf={growLeaf(leaf, plant, droopShare)}
-            shape={design.leafShape}
+            shape={plantDesign.leafShape}
           />
         )
       })}
 
-      {design.blooms.map(function drawBloom(bloom) {
+      {plantDesign.blooms.map(function drawBloom(bloom) {
         return (
           <BloomDrawing
             bloom={growBloom(bloom, plant)}
-            flower={design.flower}
+            flower={plantDesign.flower}
             inks={inks}
             key={`${bloom.at}-${bloom.side}`}
             size={bloom.size}
@@ -377,7 +376,7 @@ const CONE_INKS = { cone: '#6e4a31', coneLine: '#b98852' }
 export function pickPlantInks(
   variant: HabitGardenVariant,
   kind: HabitPlantKind,
-  theme: Theme,
+  design: Design,
 ): PlantInks {
   switch (variant) {
     case 'natural':
@@ -385,18 +384,18 @@ export function pickPlantInks(
 
     case 'ink':
       return {
-        stem: theme.foreground,
-        leafLight: theme.background,
-        leafShade: theme.switchTrack,
-        leafLine: theme.foreground,
-        leafTired: theme.background,
-        petalLight: theme.primaryInk,
-        petalShade: theme.primaryInk,
-        petalLine: theme.background,
-        cone: theme.background,
-        coneLine: theme.primaryInk,
-        root: theme.mutedForeground,
-        seed: theme.foreground,
+        stem: design.foreground,
+        leafLight: design.background,
+        leafShade: design.switchTrack,
+        leafLine: design.foreground,
+        leafTired: design.background,
+        petalLight: design.primaryInk,
+        petalShade: design.primaryInk,
+        petalLine: design.background,
+        cone: design.background,
+        coneLine: design.primaryInk,
+        root: design.mutedForeground,
+        seed: design.foreground,
       }
   }
 }

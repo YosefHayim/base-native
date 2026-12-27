@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { Dot } from 'base-native/dot'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -90,7 +90,7 @@ function pickToggleLabel(unreadCount: number) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -114,13 +114,13 @@ const looks = StyleSheet.create({
     gap: 8,
   },
   sender: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 20,
     fontWeight: '500',
   },
   preview: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 20,
   },

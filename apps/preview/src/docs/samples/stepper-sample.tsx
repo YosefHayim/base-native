@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Stepper } from 'base-native/stepper'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 export function StepperSample() {
@@ -22,22 +22,22 @@ const bookingWidth = 224
 const looks = StyleSheet.create({
   booking: {
     width: bookingWidth,
-    gap: theme.buttonPaddingSmall,
-    padding: theme.buttonPaddingSmall,
+    gap: design.buttonPaddingSmall,
+    padding: design.buttonPaddingSmall,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.background,
   },
   guestRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   guestKind: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

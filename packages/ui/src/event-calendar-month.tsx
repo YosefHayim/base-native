@@ -7,7 +7,8 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { EventBars, LANE_HEIGHT } from './event-calendar-bars'
 import { type EventTools, readArrowMove } from './event-calendar-handle'
 import { DayNumber } from './event-calendar-hours'
@@ -18,8 +19,6 @@ import {
   isDayLong,
 } from './event-calendar-times'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { addDays } from './week-strip-days'
 
 interface EventMonthProps {
@@ -342,7 +341,7 @@ function toPercent(share: number): DimensionValue {
   return `${share * 100}%`
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       flexGrow: 1,
@@ -353,7 +352,7 @@ function describeLooks(theme: Theme) {
     },
     weekday: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '500',
       textAlign: 'center',
@@ -361,20 +360,20 @@ function describeLooks(theme: Theme) {
     week: {
       flexDirection: 'row',
       borderTopWidth: 1,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     cell: {
       flex: 1,
       alignItems: 'center',
       paddingTop: 4,
-      borderRadius: Math.min(theme.radiusMedium, 8),
+      borderRadius: Math.min(design.radiusMedium, 8),
       borderCurve: 'continuous',
     },
     narrowCell: {
       paddingTop: 5,
     },
     chosenCell: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     outsideCell: {
       opacity: 0.45,
@@ -395,7 +394,7 @@ function describeLooks(theme: Theme) {
       alignSelf: 'stretch',
       height: 3,
       borderRadius: 1.5,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     shortMark: {
       alignSelf: 'center',
@@ -403,7 +402,7 @@ function describeLooks(theme: Theme) {
     },
     moreMarks: {
       position: 'absolute',
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 9,
       fontWeight: '600',
       lineHeight: 10,
@@ -413,17 +412,17 @@ function describeLooks(theme: Theme) {
       gap: 2,
       paddingTop: 14,
       borderTopWidth: 1,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     listTitle: {
       paddingBottom: 4,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '600',
     },
     nothing: {
       minHeight: 44,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 44,
     },
@@ -437,7 +436,7 @@ function describeLooks(theme: Theme) {
       width: 3,
       height: 22,
       borderRadius: 1.5,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     listWords: {
       flex: 1,
@@ -445,11 +444,11 @@ function describeLooks(theme: Theme) {
       paddingVertical: 4,
     },
     listName: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
     },
     listTime: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },

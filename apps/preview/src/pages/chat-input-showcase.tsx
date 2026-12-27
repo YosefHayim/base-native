@@ -1,7 +1,7 @@
 import { Bubble, BubbleContent } from 'base-native/bubble'
 import { type ChatFile, ChatInput } from 'base-native/chat-input'
+import { design } from 'base-native/design'
 import { FileIcon } from 'base-native/file-icon'
-import { theme } from 'base-native/theme'
 import { useEffect, useRef, useState } from 'react'
 import {
   ScrollView,
@@ -240,7 +240,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   heading: {
@@ -251,13 +251,13 @@ const looks = StyleSheet.create({
     borderBottomColor: docsColors.hairline,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '600',
     letterSpacing: -0.2,
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },

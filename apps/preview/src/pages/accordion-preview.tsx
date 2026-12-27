@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from 'base-native/accordion'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/accordion.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -133,10 +133,10 @@ export function AccordionPreview() {
 const looks = StyleSheet.create({
   multiple: {
     width: '100%',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

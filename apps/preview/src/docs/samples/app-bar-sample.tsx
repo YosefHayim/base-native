@@ -1,5 +1,5 @@
 import { AppBar, type AppBarCommand } from 'base-native/app-bar'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/app-bar.json'
@@ -23,8 +23,8 @@ const looks = StyleSheet.create({
     width: appBarSampleWidth,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
 })
 

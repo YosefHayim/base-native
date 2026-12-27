@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface KbdProps {
   children: ReactNode
@@ -49,14 +49,14 @@ const KEYCAP_MIN_SIZE = 22
 
 const keycapRadius = 6
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     keycap: {
       minWidth: KEYCAP_MIN_SIZE,
       minHeight: KEYCAP_MIN_SIZE,
-      paddingHorizontal: theme.captionGap,
-      backgroundColor: theme.background,
-      borderColor: theme.border,
+      paddingHorizontal: design.captionGap,
+      backgroundColor: design.background,
+      borderColor: design.border,
       borderWidth: 1,
       // The thicker lower edge is what makes it read as a key.
       borderBottomWidth: 2,
@@ -64,18 +64,18 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
       alignSelf: 'flex-start',
     },
     label: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '500',
     },
     group: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
   })
 

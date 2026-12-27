@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { design } from 'base-native/design'
 import {
   Message,
   MessageAvatar,
@@ -10,7 +11,6 @@ import {
   MessageReaction,
   MessageStatus,
 } from 'base-native/message'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
 
@@ -296,15 +296,15 @@ export const Reactions: Story = {
 const looks = StyleSheet.create({
   group: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   note: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
   reactions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })

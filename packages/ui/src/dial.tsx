@@ -10,6 +10,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { DialDrawing, FACE_SHARE, KNOB_SHARE } from './dial-drawing'
 import {
   countDecimals,
@@ -25,8 +27,6 @@ import {
 } from './dial-turn'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -393,7 +393,7 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       alignItems: 'center',
@@ -405,7 +405,7 @@ function describeLooks(theme: Theme) {
     },
     disabled: {
       cursor: 'auto',
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     // Only the dial itself takes touches, so a finger is measured from its edge.
     layer: {
@@ -419,14 +419,14 @@ function describeLooks(theme: Theme) {
       pointerEvents: 'none',
     },
     knobShadow: {
-      boxShadow: theme.panelShadow,
+      boxShadow: design.panelShadow,
     },
     middle: {
       alignItems: 'center',
       paddingHorizontal: 12,
     },
     number: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       letterSpacing: -1,
@@ -438,7 +438,7 @@ function describeLooks(theme: Theme) {
     },
     unit: {
       paddingTop: 3,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontWeight: '500',
     },
     // A sign hangs beside the number, so the number itself stays in the middle.
@@ -449,8 +449,8 @@ function describeLooks(theme: Theme) {
       marginLeft: 2,
     },
     label: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       textAlign: 'center',
     },
   })

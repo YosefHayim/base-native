@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { FloatingButton } from 'base-native/floating-button'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/floating-button.json'
@@ -30,21 +30,21 @@ const looks = StyleSheet.create({
   screen: {
     width: screenWidth,
     height: screenHeight,
-    gap: theme.captionGap,
-    padding: theme.buttonPaddingHorizontal,
+    gap: design.captionGap,
+    padding: design.buttonPaddingHorizontal,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.background,
   },
   heading: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
     fontWeight: '600',
   },
   summary: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

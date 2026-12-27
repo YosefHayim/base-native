@@ -12,6 +12,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import type { SharedWords } from './language'
 import { BeadFace, OutboxLine } from './offline-outbox-line'
 import {
@@ -21,8 +23,6 @@ import {
   readShownState,
 } from './offline-outbox-state'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -292,7 +292,7 @@ interface RemoveCrossProps {
 
 function RemoveCross({ spokenLabel, onPress }: RemoveCrossProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Pressable
@@ -304,7 +304,7 @@ function RemoveCross({ spokenLabel, onPress }: RemoveCrossProps) {
       <Svg height={12} viewBox="0 0 12 12" width={12}>
         <Path
           d="M2 2 L10 10 M10 2 L2 10"
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeLinecap="round"
           strokeWidth={1.5}
         />
@@ -442,18 +442,18 @@ function pickDetail(overview: OutboxOverview, words: OutboxWords) {
   return ''
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     list: {
-      padding: theme.dialogPadding,
+      padding: design.dialogPadding,
       gap: 8,
     },
     bar: {
@@ -478,13 +478,13 @@ function describeLooks(theme: Theme) {
       columnGap: 8,
     },
     headline: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
       letterSpacing: -0.3,
     },
     detail: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },
@@ -500,7 +500,7 @@ function describeLooks(theme: Theme) {
       gap: 12,
       minHeight: 60,
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     rowBead: {
       width: 16,
@@ -511,8 +511,8 @@ function describeLooks(theme: Theme) {
       paddingVertical: 8,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     secondLine: {
@@ -523,16 +523,16 @@ function describeLooks(theme: Theme) {
     },
     description: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
     },
     state: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '600',
     },
     failed: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     actionArea: {
       height: 44,
@@ -542,11 +542,11 @@ function describeLooks(theme: Theme) {
       height: 24,
       justifyContent: 'center',
       paddingHorizontal: 10,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.primary,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.primary,
     },
     actionWords: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 12,
       fontWeight: '600',
     },

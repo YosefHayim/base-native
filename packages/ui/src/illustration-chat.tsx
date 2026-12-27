@@ -1,3 +1,4 @@
+import { useDesign } from './design-provider'
 import {
   FIRST_DOT,
   LAST_DOT,
@@ -18,7 +19,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const TAIL_TIP = { x: 168.6, y: 198 }
 
@@ -76,7 +76,7 @@ const surprisedBubble: Moves = {
 }
 
 function ChatPicture({ accent, accentInk }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
@@ -88,12 +88,12 @@ function ChatPicture({ accent, accentInk }: SceneProps) {
       <Moving answer={surprisedBubble} story={listeningBubble}>
         <Drawing>
           <Surface
-            color={theme.border}
+            color={design.border}
             light={[0.4, 0.1, -0.2, -0.3]}
             path={THEIR_BUBBLE_EDGE}
           />
           <Surface
-            color={theme.border}
+            color={design.border}
             light={[0.7, 0.4, 0.12]}
             path={THEIR_BUBBLE}
           />

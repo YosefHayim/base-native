@@ -42,10 +42,10 @@ import {
   useDataTable,
 } from './data-table-state'
 import { OldRowsNotice, TableMessage, WaitingRows } from './data-table-states'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { ListFooter } from './list-footer'
 import { isNearTheEnd } from './list-footer-next-page'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface DataTableGridProps {
   style?: StyleProp<ViewStyle>
@@ -546,33 +546,33 @@ const HEADER_HEIGHT = 44
 const WAITING_ROWS = 8
 const DISTANCE_BEFORE_THE_END = 300
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       overflow: 'hidden',
       borderWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     header: {
       height: HEADER_HEIGHT,
       flexDirection: 'row',
       alignItems: 'stretch',
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: theme.border,
-      backgroundColor: theme.sidebar,
+      borderBottomColor: design.border,
+      backgroundColor: design.sidebar,
     },
     headerCheck: {
       flex: 1,
-      backgroundColor: theme.sidebar,
+      backgroundColor: design.sidebar,
     },
     rows: {
       height: '100%',
     },
     busy: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 

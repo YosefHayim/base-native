@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Switch, type SwitchSize } from 'base-native/switch'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -80,8 +80,8 @@ const looks = StyleSheet.create({
   },
   label: {
     flexShrink: 1,
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })
 

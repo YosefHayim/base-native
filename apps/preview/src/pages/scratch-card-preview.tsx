@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { ScratchCard } from 'base-native/scratch-card'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -112,14 +112,14 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   big: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 21,
     fontWeight: '600',
     letterSpacing: -0.5,
     textAlign: 'center',
   },
   small: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',

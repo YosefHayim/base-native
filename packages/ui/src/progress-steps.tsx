@@ -8,10 +8,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export interface ProgressStep {
   id: string
@@ -362,16 +362,16 @@ const PROGRESS_TITLE_SIZE = 15
 const connectorThickness = 2
 const markerBorderWidth = 2
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
-      width: theme.dialogMaxWidth,
+      width: design.dialogMaxWidth,
       maxWidth: '100%',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     readout: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
     },
     horizontalTrack: {
@@ -387,25 +387,25 @@ function describeLooks(theme: Theme) {
     horizontalStep: {
       flex: 1,
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     verticalStep: {
       flexDirection: 'row',
       alignItems: 'stretch',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     minimalStep: {
       alignItems: 'flex-start',
-      paddingVertical: theme.actionGap,
-      paddingStart: theme.buttonPaddingSmall,
+      paddingVertical: design.actionGap,
+      paddingStart: design.buttonPaddingSmall,
       borderStartWidth: 3,
-      borderStartColor: theme.border,
+      borderStartColor: design.border,
     },
     minimalStepReached: {
-      borderStartColor: theme.primary,
+      borderStartColor: design.primary,
     },
     stepPressed: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     markerRow: {
       flexDirection: 'row',
@@ -413,38 +413,38 @@ function describeLooks(theme: Theme) {
       alignSelf: 'stretch',
     },
     marker: {
-      width: theme.controlHeightSmall,
-      height: theme.controlHeightSmall,
-      borderRadius: theme.controlHeightSmall / 2,
+      width: design.controlHeightSmall,
+      height: design.controlHeightSmall,
+      borderRadius: design.controlHeightSmall / 2,
       borderWidth: markerBorderWidth,
       alignItems: 'center',
       justifyContent: 'center',
     },
     markerCurrent: {
-      backgroundColor: theme.primary,
-      borderColor: theme.primary,
+      backgroundColor: design.primary,
+      borderColor: design.primary,
     },
     markerComplete: {
-      backgroundColor: theme.primary,
-      borderColor: theme.primary,
+      backgroundColor: design.primary,
+      borderColor: design.primary,
     },
     markerUpcoming: {
-      backgroundColor: theme.background,
-      borderColor: theme.mutedForeground,
+      backgroundColor: design.background,
+      borderColor: design.mutedForeground,
     },
     markerCheck: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     markerText: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
       textAlign: 'center',
     },
     markerTextFilled: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     markerTextUpcoming: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     horizontalConnector: {
       flex: 1,
@@ -454,28 +454,28 @@ function describeLooks(theme: Theme) {
       flex: 1,
     },
     connectorComplete: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     connectorWaiting: {
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     rail: {
-      width: theme.controlHeightSmall,
+      width: design.controlHeightSmall,
       alignItems: 'center',
     },
     verticalConnector: {
       width: connectorThickness,
       flexGrow: 1,
-      minHeight: theme.dialogGap,
+      minHeight: design.dialogGap,
     },
     words: {
       flex: 1,
-      gap: theme.switchInset,
-      paddingBottom: theme.dialogGap,
+      gap: design.switchInset,
+      paddingBottom: design.dialogGap,
     },
     // As tall as the marker, so the title sits on the middle of the circle.
     titleBesideMarker: {
-      lineHeight: theme.controlHeightSmall,
+      lineHeight: design.controlHeightSmall,
     },
     title: {
       fontSize: PROGRESS_TITLE_SIZE,
@@ -485,18 +485,18 @@ function describeLooks(theme: Theme) {
       textAlign: 'center',
     },
     titleCurrent: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       fontWeight: '700',
     },
     titleComplete: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     titleUpcoming: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     supporting: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: 20,
     },
   })

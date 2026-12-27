@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   growingSand,
   growingTurnedSand,
@@ -39,7 +39,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const NECK = { x: 138, y: 107 }
 const GLASS_FLOOR = { x: 138, y: 164 }
@@ -94,25 +93,25 @@ interface FrameProps {
 }
 
 function Frame({ children }: FrameProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Drawing>
         <Surface
-          color={theme.border}
+          color={design.border}
           direction="across"
           light={ROUND}
           path={LOWER_CAP_SIDE}
         />
         <Surface
-          color={theme.border}
+          color={design.border}
           light={[0.76, 0.36]}
           path={LOWER_CAP_TOP}
         />
         <Glow radiusX={34} radiusY={13} strength={0.3} x={140} y={166} />
         <Post path={BACK_POST} />
-        <Path d={GLASS} fill={theme.ring} fillOpacity={0.2} />
+        <Path d={GLASS} fill={design.ring} fillOpacity={0.2} />
         <Surface
           direction="across"
           light={[0.1, 0.5, 0.2, 0, -0.06]}
@@ -126,7 +125,7 @@ function Frame({ children }: FrameProps) {
         <Path
           d={GLASS}
           fill="none"
-          stroke={theme.ring}
+          stroke={design.ring}
           strokeOpacity={0.6}
           strokeWidth={1.4}
         />
@@ -136,13 +135,21 @@ function Frame({ children }: FrameProps) {
         <Post path={LEFT_POST} />
         <Post path={RIGHT_POST} />
         <Surface
-          color={theme.border}
+          color={design.border}
           direction="across"
           light={ROUND}
           path={UPPER_CAP_SIDE}
         />
-        <Surface color={theme.border} light={[0.8, 0.4]} path={UPPER_CAP_TOP} />
-        <Surface color={theme.border} light={[0.3, 0.7]} path={UPPER_CAP_DIP} />
+        <Surface
+          color={design.border}
+          light={[0.8, 0.4]}
+          path={UPPER_CAP_TOP}
+        />
+        <Surface
+          color={design.border}
+          light={[0.3, 0.7]}
+          path={UPPER_CAP_DIP}
+        />
       </Drawing>
     </>
   )
@@ -153,11 +160,11 @@ interface PostProps {
 }
 
 function Post({ path }: PostProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Surface
-      color={theme.border}
+      color={design.border}
       direction="across"
       light={[0, 0.5, 0.1, -0.18, -0.3]}
       path={path}

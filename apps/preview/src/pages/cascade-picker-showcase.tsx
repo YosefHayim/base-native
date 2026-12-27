@@ -1,5 +1,5 @@
 import { CascadePicker } from 'base-native/cascade-picker'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -52,10 +52,10 @@ export function CascadePickerShowcase() {
 const looks = StyleSheet.create({
   heading: { gap: 4 },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
-  line: { color: theme.mutedForeground, fontSize: 13 },
+  line: { color: design.mutedForeground, fontSize: 13 },
 })

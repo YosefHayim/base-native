@@ -1,7 +1,7 @@
 import { Button } from 'base-native/button'
 import { CrossFade } from 'base-native/cross-fade'
+import { design } from 'base-native/design'
 import { JourneyLine, type JourneyStop } from 'base-native/journey-line'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -108,12 +108,12 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
   },
   date: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
   },
   buttons: {

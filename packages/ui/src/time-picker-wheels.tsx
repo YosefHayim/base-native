@@ -6,10 +6,9 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { FloatingPanel } from './floating-panel'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import {
   type DayHalf,
   findClosestTime,
@@ -102,10 +101,10 @@ export function TimeWheels({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     wheels: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
       borderWidth: 0,
     },
   })

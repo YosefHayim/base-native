@@ -6,7 +6,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from 'base-native/breadcrumb'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { Fragment, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -103,18 +103,18 @@ const looks = StyleSheet.create({
     minHeight: 132,
   },
   folder: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
     paddingVertical: 12,
   },
   file: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 15,
     paddingVertical: 12,
   },
   lineAbove: {
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
 })

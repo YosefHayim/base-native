@@ -7,6 +7,8 @@ import {
 } from 'react-native'
 
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,8 +21,6 @@ import { ArrowDownMark, ArrowUpMark } from './marks'
 import { type MetricChartType, MetricDrawing } from './metric-drawing'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type { MetricChartType } from './metric-drawing'
 
@@ -136,14 +136,14 @@ function showChange(change: MetricChange | null, looks: Looks) {
 }
 
 function TrendMark({ trend }: TrendMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const isPositive = trend == 'positive'
 
   if (isPositive) {
     return <ArrowUpMark />
   }
 
-  return <ArrowDownMark color={theme.destructive} />
+  return <ArrowDownMark color={design.destructive} />
 }
 
 function showDrawing(line: MetricLine | null, chartType: MetricChartType) {
@@ -201,7 +201,7 @@ const cardBorderWidth = 1
 const cardMaxWidth = 320
 const copyFlex = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
@@ -211,35 +211,35 @@ function describeLooks(theme: Theme) {
       alignSelf: 'stretch',
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
       maxWidth: cardMaxWidth,
-      padding: theme.dialogPadding,
+      padding: design.dialogPadding,
       borderWidth: cardBorderWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.card,
     },
     copy: {
       flexGrow: copyFlex,
       flexShrink: copyFlex,
       minWidth: 0,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     labelLine: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     label: {
       flexShrink: copyFlex,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     figure: {
-      color: theme.foreground,
-      fontSize: theme.pageTitleSize,
+      color: design.foreground,
+      fontSize: design.pageTitleSize,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
     },
@@ -247,39 +247,39 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       flexWrap: 'wrap',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     changePositive: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     changeNegative: {
-      color: theme.destructive,
-      fontSize: theme.labelSize,
+      color: design.destructive,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     comparison: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     markGlyph: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
     },
     overflow: {
       flexShrink: 0,
       alignItems: 'center',
       justifyContent: 'center',
-      minWidth: theme.controlHeightSmall,
-      minHeight: theme.controlHeightSmall,
-      paddingHorizontal: theme.actionGap,
-      borderRadius: theme.radiusMedium,
+      minWidth: design.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
+      paddingHorizontal: design.actionGap,
+      borderRadius: design.radiusMedium,
     },
     overflowLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

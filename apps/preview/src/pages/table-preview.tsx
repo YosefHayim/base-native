@@ -1,5 +1,6 @@
 import { CheckMark } from 'base-native/check-mark'
 import { Checkbox } from 'base-native/checkbox'
+import { design } from 'base-native/design'
 import {
   Table,
   TableBody,
@@ -8,7 +9,6 @@ import {
   TableHeader,
   TableRow,
 } from 'base-native/table'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/table.json'
@@ -112,7 +112,7 @@ function SelectablePerson({
           entrance="none"
           onCheckedChange={handleCheckedChange}
         >
-          <CheckMark color={theme.primaryForeground} />
+          <CheckMark color={design.primaryForeground} />
         </Checkbox>
       </TableCell>
 
@@ -226,16 +226,16 @@ const looks = StyleSheet.create({
     width: 52,
   },
   stack: {
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
     width: '100%',
     alignItems: 'flex-start',
   },
   note: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
   quietNote: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

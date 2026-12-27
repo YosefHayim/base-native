@@ -1,11 +1,11 @@
 import { Bubble, BubbleContent } from 'base-native/bubble'
 import { ChatInput } from 'base-native/chat-input'
+import { design } from 'base-native/design'
 import {
   type QuotedMessage,
   ReplyQuote,
   SwipeReply,
 } from 'base-native/swipe-reply'
-import { theme } from 'base-native/theme'
 import { useRef, useState } from 'react'
 import {
   ScrollView,
@@ -127,13 +127,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   hint: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   thread: {
@@ -157,8 +157,8 @@ const looks = StyleSheet.create({
   answerText: {
     paddingHorizontal: 10,
     paddingBottom: 8,
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
+    color: design.primaryForeground,
+    fontSize: design.labelSize,
     lineHeight: 20,
   },
 })

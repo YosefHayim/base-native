@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   Menubar,
   MenubarCheckboxItem,
@@ -8,7 +9,6 @@ import {
   MenubarRadioItem,
   MenubarTrigger,
 } from 'base-native/menubar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -114,13 +114,13 @@ const looks = StyleSheet.create({
     gap: 10,
   },
   heading: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   body: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 22,
   },
@@ -129,7 +129,7 @@ const looks = StyleSheet.create({
     lineHeight: 27,
   },
   note: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
 })

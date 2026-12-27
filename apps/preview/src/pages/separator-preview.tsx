@@ -1,10 +1,10 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   ContentDivider,
   Separator,
   type SeparatorOrientation,
 } from 'base-native/separator'
-import { theme } from 'base-native/theme'
 import type { ReactElement } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/separator.json'
@@ -159,21 +159,21 @@ const looks = StyleSheet.create({
     width: FULL_WIDTH,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   line: {
     flex: 1,
     justifyContent: 'center',
   },
   label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
   band: {
     width: FULL_WIDTH,
   },
   bandLabel: {
-    color: theme.secondaryForeground,
-    fontSize: theme.labelSize,
+    color: design.secondaryForeground,
+    fontSize: design.labelSize,
   },
 })

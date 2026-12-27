@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 
 import type { CatalogueLiveEntry } from './catalogue'
@@ -41,10 +41,10 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 14,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   hoveredCard: {
-    borderColor: theme.ring,
+    borderColor: design.ring,
   },
   caption: {
     paddingHorizontal: 16,
@@ -56,8 +56,8 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.stage,
   },
   name: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

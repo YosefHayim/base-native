@@ -20,6 +20,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { MarkerLane, useIsRightToLeft } from './moving-marker'
 import {
@@ -30,8 +32,6 @@ import {
 import { SwipedTabsMarker, TabsMarker } from './tabs-marker'
 import { type TabPage, TabsPages } from './tabs-pages'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { UnreadCount } from './unread-count'
 import {
   type DescribeUnread,
@@ -755,15 +755,15 @@ const listInset = 3
 const lineListGap = 4
 const outlineWidth = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     tabsColumn: {
       flexDirection: 'column',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     tabsRow: {
       flexDirection: 'row',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     list: {
       alignItems: 'center',
@@ -779,23 +779,23 @@ function describeLooks(theme: Theme) {
       flexDirection: 'column',
     },
     listDefault: {
-      backgroundColor: theme.secondary,
-      borderRadius: theme.radiusLarge,
+      backgroundColor: design.secondary,
+      borderRadius: design.radiusLarge,
     },
     listLine: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
       gap: lineListGap,
     },
     listOpen: {
-      backgroundColor: theme.transparent,
-      gap: theme.actionGap,
+      backgroundColor: design.transparent,
+      gap: design.actionGap,
       padding: 0,
     },
     trigger: {
       alignItems: 'center',
-      borderRadius: theme.radiusMedium,
-      paddingHorizontal: theme.buttonPaddingExtraSmall,
-      paddingVertical: theme.captionGap,
+      borderRadius: design.radiusMedium,
+      paddingHorizontal: design.buttonPaddingExtraSmall,
+      paddingVertical: design.captionGap,
       position: 'relative',
     },
     triggerHorizontal: {
@@ -807,65 +807,65 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     triggerClear: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     indicator: {
       position: 'absolute',
-      backgroundColor: theme.background,
-      borderRadius: theme.radiusMedium,
+      backgroundColor: design.background,
+      borderRadius: design.radiusMedium,
     },
     lineIndicator: {
       position: 'absolute',
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     brandIndicator: {
       position: 'absolute',
-      backgroundColor: theme.primary,
-      borderRadius: theme.radiusMedium,
+      backgroundColor: design.primary,
+      borderRadius: design.radiusMedium,
     },
     grayIndicator: {
       position: 'absolute',
-      backgroundColor: theme.secondary,
-      borderRadius: theme.radiusMedium,
+      backgroundColor: design.secondary,
+      borderRadius: design.radiusMedium,
     },
     borderIndicator: {
       position: 'absolute',
-      backgroundColor: theme.transparent,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
+      backgroundColor: design.transparent,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
       borderWidth: outlineWidth,
     },
     minimalIndicator: {
       position: 'absolute',
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     underlineIndicator: {
       position: 'absolute',
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     pressed: {
       opacity: 0.6,
     },
     label: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     labelWithCount: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     labelSelected: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     labelOnBrand: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     labelIdle: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     panel: {
       flexGrow: 1,

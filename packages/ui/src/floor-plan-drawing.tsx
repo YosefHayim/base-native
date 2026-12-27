@@ -13,7 +13,7 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   type Area,
   describeLightFan,
@@ -32,7 +32,6 @@ import {
   readMiddle,
 } from './floor-plan-geometry'
 import { canUseNativeDriver } from './native-driver'
-import { useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface PlanProps {
@@ -57,7 +56,7 @@ interface WindowLinesProps extends PlanProps {
 }
 
 export function PlanGround({ plan, rooms }: PlanProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const drawingId = useId().replaceAll(':', '')
   const closedRooms = rooms.filter(function isClosed(room) {
     return room.state == 'closed'
@@ -68,10 +67,10 @@ export function PlanGround({ plan, rooms }: PlanProps) {
 
   return (
     <Svg style={looks.layer} viewBox={writeViewBox(plan)}>
-      <Path d={rooms.map(writeOutline).join('')} fill={theme.secondary} />
+      <Path d={rooms.map(writeOutline).join('')} fill={design.secondary} />
       <Path
         d={busyRooms.map(writeOutline).join('')}
-        fill={theme.foreground}
+        fill={design.foreground}
         fillOpacity={0.14}
       />
 
@@ -88,7 +87,7 @@ export function PlanGround({ plan, rooms }: PlanProps) {
             <Path
               clipPath={`url(#${clipId})`}
               d={writeHatch(plan)}
-              stroke={theme.foreground}
+              stroke={design.foreground}
               strokeOpacity={0.13}
               strokeWidth={1}
               vectorEffect="non-scaling-stroke"
@@ -243,7 +242,7 @@ export function PlanWalls({
   windows,
   lamps,
 }: PlanWallsProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const drawingId = useId().replaceAll(':', '')
   const openWallId = `floor-walls-${drawingId}`
   const outsideId = `floor-outside-${drawingId}`
@@ -293,14 +292,14 @@ export function PlanWalls({
           d={outlines}
           fill="none"
           mask={`url(#${outsideId})`}
-          stroke={theme.foreground}
+          stroke={design.foreground}
           strokeWidth={outerWall * 2}
         />
         <Path
           d={outlines}
           fill="none"
           mask={`url(#${openWallId})`}
-          stroke={theme.foreground}
+          stroke={design.foreground}
           strokeWidth={innerWall}
         />
       </G>
@@ -308,14 +307,14 @@ export function PlanWalls({
       <Path
         d={drawnDoors.map(writeDoorLeaf).join('')}
         fill="none"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeWidth={1.5}
         vectorEffect="non-scaling-stroke"
       />
       <Path
         d={drawnDoors.map(writeDoorSwing).join('')}
         fill="none"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeOpacity={0.45}
         strokeWidth={0.75}
         vectorEffect="non-scaling-stroke"
@@ -342,7 +341,7 @@ export function PlanWalls({
             fill="none"
             key={`${left} ${top}`}
             r={lampRadius}
-            stroke={theme.foreground}
+            stroke={design.foreground}
             strokeOpacity={0.5}
             strokeWidth={1}
             vectorEffect="non-scaling-stroke"
@@ -355,7 +354,7 @@ export function PlanWalls({
 
 // Two thin lines, one on each face of the wall.
 function WindowLines({ plan, rooms, opening }: WindowLinesProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const longerSide = readLongerSide(plan)
   const innerFace = (longerSide * INNER_WALL_SHARE) / 2
   const outerFace = longerSide * OUTER_WALL_SHARE
@@ -382,7 +381,7 @@ function WindowLines({ plan, rooms, opening }: WindowLinesProps) {
     return (
       <Line
         key={distance}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeWidth={1}
         vectorEffect="non-scaling-stroke"
         x1={from[0]}

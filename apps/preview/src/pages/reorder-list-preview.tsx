@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { ReorderList, type ReorderPlace } from 'base-native/reorder-list'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/reorder-list.json'
@@ -75,19 +75,19 @@ const looks = StyleSheet.create({
   },
   position: {
     minWidth: 16,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
   },
   songName: {
     flex: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
     letterSpacing: -0.2,
   },
   length: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontVariant: ['tabular-nums'],
   },

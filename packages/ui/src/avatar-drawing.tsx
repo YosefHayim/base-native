@@ -6,8 +6,8 @@ import { pickAvatarColors } from './avatar-drawing-colors'
 import { FormsDrawing } from './avatar-forms'
 import { SignalDrawing } from './avatar-signals'
 import { WorldDrawing } from './avatar-worlds'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 
 export const avatarDrawings = [
   'characters',
@@ -75,18 +75,18 @@ function FamilyDrawing({ personName, family, blinks }: AvatarDrawingProps) {
   }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     whole: {
       ...StyleSheet.absoluteFill,
     },
     // Keeps a light drawing from shining on a dark page.
     pageVeil: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       opacity: 0.12,
     },
     brandVeil: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
       opacity: 0.06,
     },
   })

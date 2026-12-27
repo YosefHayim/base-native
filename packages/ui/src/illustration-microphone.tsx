@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { G, Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Glow, GroundShadow, LIGHT, Surface } from './illustration-light'
 import {
   failingGrille,
@@ -33,7 +33,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const JOINT_MIDDLE = { x: 134, y: 143 }
 
@@ -64,7 +63,7 @@ function MicrophonePicture({
   isDetailed,
   isRefused,
 }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const { headStory, headAnswer, lightStory, lightAnswer } =
     pickMoves(isRefused)
 
@@ -73,15 +72,15 @@ function MicrophonePicture({
       <Drawing>
         <GroundShadow path={SHADOW} />
         <Surface
-          color={theme.border}
+          color={design.border}
           direction="across"
           light={[0.05, 0.4, 0.5, 0.4, 0.1, -0.15, -0.25]}
           path={BASE_SIDE}
         />
-        <Surface color={theme.border} light={[0.7, 0.2]} path={BASE} />
+        <Surface color={design.border} light={[0.7, 0.2]} path={BASE} />
         <Glow radiusX={22} radiusY={9} strength={0.3} x={140} y={176} />
         <Surface
-          color={theme.switchTrack}
+          color={design.switchTrack}
           direction="across"
           light={[0.2, 0.6, 0.1, -0.3]}
           path={STEM}
@@ -151,14 +150,14 @@ function LitSlats({ color }: LitSlatsProps) {
 }
 
 function Yoke() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Path
         {...ROUND_BAR}
         d={YOKE}
-        stroke={theme.switchTrack}
+        stroke={design.switchTrack}
         strokeWidth={9}
       />
       <Path
@@ -176,7 +175,7 @@ function Yoke() {
         strokeWidth={2}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="round"
         light={[0.8, 0.3, -0.1, -0.3]}
         path={JOINT}
@@ -201,29 +200,29 @@ function Head({ accent }: HeadProps) {
 }
 
 function Lower() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.1, 0.6, 0.55, 0.1, -0.2, -0.3]}
         path={LOWER_HALF}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.2, 0.8, 0.6, 0.15, -0.15, -0.25]}
         path={BELT}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.8, 0.1, -0.2]}
         path={LEFT_SCREW}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.4, -0.1, -0.3]}
         path={RIGHT_SCREW}
       />

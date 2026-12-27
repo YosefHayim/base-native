@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Glow, GroundShadow, LIGHT, SHADE, Surface } from './illustration-light'
 import {
   BODY_FRONT,
@@ -28,7 +28,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const DIAL_MIDDLE = { x: 132, y: 140 }
 const LOCK_FOOT = { x: 134, y: 187 }
@@ -82,7 +81,7 @@ const slippingDial: Moves = {
 }
 
 function LockPicture({ accent, accentInk, isDetailed }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
@@ -97,12 +96,12 @@ function LockPicture({ accent, accentInk, isDetailed }: SceneProps) {
 
         <Drawing>
           <Surface
-            color={theme.border}
+            color={design.border}
             light={[0.5, 0.2, -0.1, -0.3]}
             path={BODY_SIDE}
           />
           <Surface
-            color={theme.border}
+            color={design.border}
             light={[0.7, 0.35, 0.08]}
             path={BODY_FRONT}
           />
@@ -113,7 +112,7 @@ function LockPicture({ accent, accentInk, isDetailed }: SceneProps) {
             strokeOpacity={0.4}
             strokeWidth={1}
           />
-          <Surface color={theme.border} light={[0.02, 0.4]} path={FACE} />
+          <Surface color={design.border} light={[0.02, 0.4]} path={FACE} />
 
           {isDetailed && (
             <Path
@@ -148,14 +147,14 @@ function LockPicture({ accent, accentInk, isDetailed }: SceneProps) {
 }
 
 function Shackle() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Path
         {...BENT_BAR}
         d={SHACKLE}
-        stroke={theme.switchTrack}
+        stroke={design.switchTrack}
         strokeWidth={13}
       />
       <Path

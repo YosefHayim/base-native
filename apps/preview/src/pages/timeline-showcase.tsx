@@ -1,5 +1,5 @@
 import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { Timeline, type TimelineStatus } from 'base-native/timeline'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -77,8 +77,8 @@ export function TimelineShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '600',
   },
   actions: {

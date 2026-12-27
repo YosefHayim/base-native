@@ -4,7 +4,7 @@ import {
   CodeBlockContent,
   CodeBlockLine,
 } from 'base-native/code-block'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
 
@@ -19,7 +19,7 @@ interface SampleLine {
 
 const looks = StyleSheet.create({
   block: {
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
 })
 

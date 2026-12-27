@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text } from 'react-native'
 
@@ -61,7 +61,7 @@ const looks = StyleSheet.create({
     backgroundColor: docsColors.surface,
   },
   letters: {
-    color: theme.foreground,
+    color: design.foreground,
     fontFamily: pickCodeFont(),
     fontSize: 14,
     fontWeight: '500',

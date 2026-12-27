@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { Textarea } from 'base-native/textarea'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
 
@@ -68,19 +68,19 @@ export function TextareaShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   review: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
     lineHeight: 21,
   },
   words: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     lineHeight: 21,
   },
   reply: {
@@ -89,10 +89,10 @@ const looks = StyleSheet.create({
   count: {
     marginTop: -16,
     alignSelf: 'flex-end',
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
   },
   countOver: {
-    color: theme.destructive,
+    color: design.destructive,
   },
 })

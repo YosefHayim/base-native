@@ -1,17 +1,17 @@
 import Svg, { Path } from 'react-native-svg'
 
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 
 // A b whose round part is a switch turned on. The thumb is a hole, so the mark
 // works on any ground.
 export function BrandMark() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg height={MARK_SIZE} viewBox="0 0 32 32" width={MARK_SIZE}>
       <Path
         d={`${LETTER_B} ${SWITCH_THUMB}`}
-        fill={theme.foreground}
+        fill={design.foreground}
         fillRule="evenodd"
       />
     </Svg>

@@ -1,4 +1,4 @@
-import { useLanguage } from './theme-provider'
+import { useLanguage } from './design-provider'
 import { useIsInBuiltPage } from './use-is-in-built-page'
 
 const BUILT_PAGE_LOCALE = 'en-US'

@@ -1,9 +1,9 @@
+import { design } from 'base-native/design'
 import {
   type PullCues,
   type PullStatus,
   PullToRefresh,
 } from 'base-native/pull-to-refresh'
-import { theme } from 'base-native/theme'
 import { useEffect } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/pull-to-refresh.json'
@@ -82,13 +82,13 @@ export function PullToRefreshPreview() {
 
 const looks = StyleSheet.create({
   feed: {
-    paddingHorizontal: theme.buttonPaddingHorizontal,
+    paddingHorizontal: design.buttonPaddingHorizontal,
   },
   line: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    paddingVertical: theme.captionGap,
+    color: design.foreground,
+    fontSize: design.bodySize,
+    paddingVertical: design.captionGap,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
 })

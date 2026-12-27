@@ -6,7 +6,7 @@ import {
   ColorPickerReadout,
   ColorPickerSwatches,
 } from 'base-native/color-picker'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/color-picker.json'
@@ -46,7 +46,7 @@ const looks = StyleSheet.create({
     maxWidth: 320,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,

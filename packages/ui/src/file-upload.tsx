@@ -7,11 +7,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 export type UploadStatus = 'uploading' | 'complete' | 'failed'
@@ -87,7 +87,7 @@ function FileUploadRetry({ isFailed, label, onPress }: FileUploadRetryProps) {
 }
 
 function FileUploadClose() {
-  const theme = useTheme()
+  const design = useDesign()
   const closeSide = 12
   const closeStrokeWidth = 1.5
 
@@ -95,7 +95,7 @@ function FileUploadClose() {
     <Svg height={closeSide} viewBox="0 0 12 12" width={closeSide}>
       <Path
         d="M3 3 L9 9 M9 3 L3 9"
-        stroke={theme.mutedForeground}
+        stroke={design.mutedForeground}
         strokeLinecap="round"
         strokeWidth={closeStrokeWidth}
       />
@@ -269,51 +269,51 @@ export function FileUpload({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     stack: {
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       alignSelf: 'stretch',
       width: '100%',
-      maxWidth: theme.dialogMaxWidth,
+      maxWidth: design.dialogMaxWidth,
     },
     zone: {
       alignItems: 'center',
-      gap: theme.captionGap,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      gap: design.captionGap,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderStyle: 'dashed',
       borderWidth: 1,
-      padding: theme.dialogPadding,
+      padding: design.dialogPadding,
     },
     zoneClosed: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     zonePressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     prompt: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     hint: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     row: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.dialogGap,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      gap: design.dialogGap,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderWidth: 1,
-      padding: theme.dialogPadding,
+      padding: design.dialogPadding,
     },
     details: {
       flex: 1,
       minWidth: 0,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     facts: {
       flexDirection: 'row',
@@ -326,43 +326,43 @@ function describeLooks(theme: Theme) {
       height: 24,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     quietPressed: {
       opacity: 0.6,
     },
     failedStatus: {
-      color: theme.destructive,
-      fontSize: theme.labelSize,
+      color: design.destructive,
+      fontSize: design.labelSize,
     },
     name: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     meta: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     retry: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
       textDecorationLine: 'underline',
     },
     track: {
-      height: theme.captionGap,
-      backgroundColor: theme.border,
-      borderRadius: theme.radiusMedium,
+      height: design.captionGap,
+      backgroundColor: design.border,
+      borderRadius: design.radiusMedium,
       overflow: 'hidden',
     },
     fill: {
-      height: theme.captionGap,
-      backgroundColor: theme.primary,
+      height: design.captionGap,
+      backgroundColor: design.primary,
     },
     failedFill: {
-      height: theme.captionGap,
-      backgroundColor: theme.destructive,
+      height: design.captionGap,
+      backgroundColor: design.destructive,
     },
   })
 

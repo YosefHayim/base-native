@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg'
 
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 
 interface StarGlyphProps {
   color: string
@@ -31,11 +31,11 @@ export function RatingStar({
   side,
   isRightToLeft,
 }: RatingStarProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const rawClipId = useId()
 
   if (fill == 0) {
-    return <StarGlyph color={theme.switchTrack} side={side} />
+    return <StarGlyph color={design.switchTrack} side={side} />
   }
 
   if (fill == 1) {
@@ -52,7 +52,7 @@ export function RatingStar({
 
   return (
     <View style={{ width: side, height: side }}>
-      <StarGlyph color={theme.switchTrack} side={side} />
+      <StarGlyph color={design.switchTrack} side={side} />
       <View style={looks.partial}>
         <Svg height={side} viewBox={STAR_VIEW_BOX} width={side}>
           <Defs>

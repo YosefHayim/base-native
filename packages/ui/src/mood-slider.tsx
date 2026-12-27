@@ -13,12 +13,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { useDirection } from './direction'
 import { MoodSliderFace } from './mood-slider-face'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -505,14 +505,14 @@ const MOST_RESTS = 11
 const RAIN = '#5f86b3'
 const SUN = '#ff9666'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       width: '100%',
-      gap: theme.actionGap + 4,
+      gap: design.actionGap + 4,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     words: {
       flexDirection: 'row',
@@ -522,24 +522,24 @@ function describeLooks(theme: Theme) {
       width: '100%',
       flexShrink: 0,
       marginEnd: '-100%',
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
       textAlign: 'center',
     },
     wordSmall: {
-      fontSize: theme.titleSize,
+      fontSize: design.titleSize,
       letterSpacing: -0.3,
-      lineHeight: theme.titleSize + 6,
+      lineHeight: design.titleSize + 6,
     },
     wordMedium: {
-      fontSize: theme.titleSize + 6,
+      fontSize: design.titleSize + 6,
       letterSpacing: -0.6,
-      lineHeight: theme.titleSize + 14,
+      lineHeight: design.titleSize + 14,
     },
     wordLarge: {
-      fontSize: theme.pageTitleSize,
+      fontSize: design.pageTitleSize,
       letterSpacing: -0.9,
-      lineHeight: theme.pageTitleSize + 8,
+      lineHeight: design.pageTitleSize + 8,
     },
     slider: {
       width: '100%',
@@ -556,7 +556,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       overflow: 'hidden',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       pointerEvents: 'none',
     },
     light: {
@@ -577,7 +577,7 @@ function describeLooks(theme: Theme) {
       backgroundColor: SUN,
     },
     primary: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     runway: {
       position: 'absolute',
@@ -592,7 +592,7 @@ function describeLooks(theme: Theme) {
       height: 4,
       marginStart: -2,
       borderRadius: 2,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
       opacity: 0.22,
     },
     ball: {

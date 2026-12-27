@@ -1,6 +1,6 @@
+import { design } from 'base-native/design'
 import { Item, ItemContent, ItemTitle } from 'base-native/item'
 import { SortDeck } from 'base-native/sort-deck'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/sort-deck.json'
@@ -74,13 +74,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
 })

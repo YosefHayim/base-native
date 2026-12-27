@@ -20,6 +20,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -29,8 +31,6 @@ import {
   resistHeaderPull,
 } from './parallax-header-moves'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export interface Parallax {
@@ -283,10 +283,10 @@ function TravellingTitle({
   meltDistance,
 }: TravellingTitleProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useIsRightToLeft()
   const melt = describeMelt(meltDistance)
-  const barSize = theme.titleSize / theme.pageTitleSize
+  const barSize = design.titleSize / design.pageTitleSize
 
   let sideways = barStart - PAGE_PADDING
   let origin = 'left center'
@@ -352,7 +352,7 @@ function TravellingTitle({
 // White words need something dark behind them on a bright picture.
 function PictureShade() {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const shadeId = `parallax-shade-${useId().replaceAll(':', '')}`
 
   return (
@@ -362,17 +362,17 @@ function PictureShade() {
           <LinearGradient id={shadeId} x1="0" x2="0" y1="0" y2="1">
             <Stop
               offset="0"
-              stopColor={theme.viewerBackground}
+              stopColor={design.viewerBackground}
               stopOpacity={0}
             />
             <Stop
               offset="0.55"
-              stopColor={theme.viewerBackground}
+              stopColor={design.viewerBackground}
               stopOpacity={0.34}
             />
             <Stop
               offset="1"
-              stopColor={theme.viewerBackground}
+              stopColor={design.viewerBackground}
               stopOpacity={0.66}
             />
           </LinearGradient>
@@ -515,12 +515,12 @@ const TITLE_LINE = 38
 const DESCRIPTION_LINE = 20
 const PULL_STARTS_AT = 4
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       flex: 1,
       overflow: 'hidden',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     scroll: {
       flex: 1,
@@ -546,20 +546,20 @@ function describeLooks(theme: Theme) {
       height: '62%',
     },
     veil: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     content: {
       flexGrow: 1,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     bar: {
       position: 'absolute',
       top: 0,
       start: 0,
       end: 0,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       borderBottomWidth: 1,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     barEnds: {
       position: 'absolute',
@@ -585,16 +585,16 @@ function describeLooks(theme: Theme) {
       maxWidth: '100%',
     },
     titleWords: {
-      fontSize: theme.pageTitleSize,
+      fontSize: design.pageTitleSize,
       fontWeight: '600',
       letterSpacing: -0.6,
       lineHeight: TITLE_LINE,
     },
     inkOnPicture: {
-      color: theme.viewerInk,
+      color: design.viewerInk,
     },
     inkOnBar: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     descriptionPlace: {
       position: 'absolute',
@@ -604,8 +604,8 @@ function describeLooks(theme: Theme) {
       alignItems: 'flex-start',
     },
     description: {
-      color: theme.viewerInk,
-      fontSize: theme.labelSize,
+      color: design.viewerInk,
+      fontSize: design.labelSize,
       lineHeight: DESCRIPTION_LINE,
       userSelect: 'none',
     },

@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   BACK_RIM,
   BACK_ROPE,
@@ -31,7 +31,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const BAG_FOOT = { x: 140, y: 178 }
 const FRONT_EYELETS_MIDDLE = { x: 126.6, y: 112.5 }
@@ -202,17 +201,17 @@ function Rope({ accent, path }: RopeProps) {
 }
 
 function Inside() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="down"
         light={[-0.16, -0.46]}
         path={OPENING}
       />
-      <Surface color={theme.border} light={[-0.34, -0.5]} path={INNER_FOLD} />
+      <Surface color={design.border} light={[-0.34, -0.5]} path={INNER_FOLD} />
       <Path {...EDGE_LINE} d={BACK_RIM} />
     </Drawing>
   )
@@ -223,25 +222,25 @@ interface OutsideProps {
 }
 
 function Outside({ isDetailed }: OutsideProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.border} light={[0.62, 0.34, 0.12]} path={FRONT} />
+      <Surface color={design.border} light={[0.62, 0.34, 0.12]} path={FRONT} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="down"
         light={[-0.18, -0.34]}
         path={SIDE_NEAR}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="down"
         light={[-0.02, -0.18]}
         path={SIDE_FAR}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="down"
         light={[-0.1, -0.24]}
         path={SIDE_FOOT}
@@ -253,7 +252,12 @@ function Outside({ isDetailed }: OutsideProps) {
 
       <Path {...EDGE_LINE} d={RIM} />
       <Path {...EDGE_LINE} d={CORNER} />
-      <Path {...ROUND_LINE} d={EYELETS} stroke={theme.ring} strokeWidth={8.4} />
+      <Path
+        {...ROUND_LINE}
+        d={EYELETS}
+        stroke={design.ring}
+        strokeWidth={8.4}
+      />
       <Path
         {...ROUND_LINE}
         d={EYELETS}

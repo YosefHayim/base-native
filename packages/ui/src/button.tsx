@@ -16,11 +16,11 @@ import {
   useShownStatus,
 } from './button-status'
 import { ButtonUnreadCount } from './button-unread-count'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
   type DescribeUnread,
   englishUnreadCountWords,
@@ -97,7 +97,7 @@ export function Button({
   entrance,
 }: ButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const chosenSize = pickButtonSize(size, looks)
   const chosenLook = pickButtonLook(variant, looks)
   const joint = useContext(sharedButtonJoint)
@@ -132,7 +132,7 @@ export function Button({
       return plateLooks
     }
 
-    const joinedLook = readJoinedLook(joint, theme)
+    const joinedLook = readJoinedLook(joint, design)
     // The group's outline takes one pixel above and one below. The focus ring is
     // drawn inward so a neighbour cannot hide it, and set here rather than in
     // `looks` so that a page-wide focus style on the web cannot push it out.
@@ -286,23 +286,23 @@ export function Button({
   )
 }
 
-export function readButtonHeight(theme: Theme, size: ButtonSize = 'md') {
+export function readButtonHeight(design: Design, size: ButtonSize = 'md') {
   switch (size) {
     case 'xs':
     case 'icon-xs':
-      return theme.controlHeightExtraSmall
+      return design.controlHeightExtraSmall
 
     case 'sm':
     case 'icon-sm':
-      return theme.controlHeightSmall
+      return design.controlHeightSmall
 
     case 'md':
     case 'icon':
-      return theme.controlHeight
+      return design.controlHeight
 
     case 'lg':
     case 'icon-lg':
-      return theme.controlHeightLarge
+      return design.controlHeightLarge
   }
 }
 
@@ -327,120 +327,120 @@ function readTouchMargin(buttonHeight: number) {
   return (COMFORTABLE_TOUCH_HEIGHT - buttonHeight) / 2
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
       alignItems: 'center',
       justifyContent: 'center',
     },
     sizeExtraSmall: {
-      height: theme.controlHeightExtraSmall,
-      paddingHorizontal: theme.buttonPaddingExtraSmall,
+      height: design.controlHeightExtraSmall,
+      paddingHorizontal: design.buttonPaddingExtraSmall,
     },
     sizeSmall: {
-      height: theme.controlHeightSmall,
-      paddingHorizontal: theme.buttonPaddingSmall,
+      height: design.controlHeightSmall,
+      paddingHorizontal: design.buttonPaddingSmall,
     },
     sizeMedium: {
-      height: theme.controlHeight,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
+      height: design.controlHeight,
+      paddingHorizontal: design.buttonPaddingHorizontal,
     },
     sizeLarge: {
-      height: theme.controlHeightLarge,
-      paddingHorizontal: theme.buttonPaddingLarge,
+      height: design.controlHeightLarge,
+      paddingHorizontal: design.buttonPaddingLarge,
     },
     sizeIconExtraSmall: {
-      width: theme.controlHeightExtraSmall,
-      height: theme.controlHeightExtraSmall,
+      width: design.controlHeightExtraSmall,
+      height: design.controlHeightExtraSmall,
       paddingHorizontal: ICON_PADDING,
     },
     sizeIconSmall: {
-      width: theme.controlHeightSmall,
-      height: theme.controlHeightSmall,
+      width: design.controlHeightSmall,
+      height: design.controlHeightSmall,
       paddingHorizontal: ICON_PADDING,
     },
     sizeIcon: {
-      width: theme.controlHeight,
-      height: theme.controlHeight,
+      width: design.controlHeight,
+      height: design.controlHeight,
       paddingHorizontal: ICON_PADDING,
     },
     sizeIconLarge: {
-      width: theme.controlHeightLarge,
-      height: theme.controlHeightLarge,
+      width: design.controlHeightLarge,
+      height: design.controlHeightLarge,
       paddingHorizontal: ICON_PADDING,
     },
     primaryPlate: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     primaryPressed: {
-      backgroundColor: theme.primaryPressed,
+      backgroundColor: design.primaryPressed,
     },
     destructivePlate: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     destructivePressed: {
-      backgroundColor: theme.destructivePressed,
+      backgroundColor: design.destructivePressed,
     },
     outlinePlate: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     outlinePressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     secondaryPlate: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     secondaryPressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     ghostPlate: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     ghostPressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     linkPlate: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     linkPressed: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     pressed: {
       transform: [{ scale: 0.98 }],
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     label: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     iconAndLabel: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     primaryLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     destructiveLabel: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
     },
     outlineLabel: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     secondaryLabel: {
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
     },
     ghostLabel: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     linkLabel: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
     },
     linkLabelPressed: {
       textDecorationLine: 'underline',

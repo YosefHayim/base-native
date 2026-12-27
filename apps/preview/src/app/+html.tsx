@@ -29,7 +29,7 @@ export default function BuiltPage({ children }: BuiltPageProps) {
         />
         <ScrollViewStyleReset />
         {headNodes}
-        <style id="bn-theme">{createPageStyleSheet()}</style>
+        <style id="bn-design">{createPageStyleSheet()}</style>
         <script>{applyStoredThemeEarly}</script>
       </head>
       <body {...bodyAttributes}>

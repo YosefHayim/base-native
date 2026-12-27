@@ -11,7 +11,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import {
   type PieceShape,
   type Place,
@@ -20,8 +21,6 @@ import {
   WIDTH_PER_HEIGHT,
 } from './identity-check-rules'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 // Pictures, and places on them, are the same in every language.
@@ -123,9 +122,9 @@ interface PieceSketchProps {
 }
 
 function PieceSketch({ shape }: PieceSketchProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const sketchWidth = 100 * WIDTH_PER_HEIGHT[shape]
-  const ink = theme.switchTrack
+  const ink = design.switchTrack
 
   return (
     <Svg height="100%" viewBox={`0 0 ${sketchWidth} 100`} width="100%">
@@ -268,14 +267,14 @@ const STACK_WIDTHS: Readonly<Record<PieceShape, number>> = {
   face: 88,
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     fill: {
       ...StyleSheet.absoluteFill,
@@ -307,7 +306,7 @@ function describeLooks(theme: Theme) {
     },
     lying: {
       transform: [{ rotate: '-4deg' }],
-      boxShadow: theme.panelShadow,
+      boxShadow: design.panelShadow,
     },
     lyingBack: {
       transform: [{ rotate: '5deg' }],

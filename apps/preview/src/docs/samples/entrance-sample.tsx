@@ -1,5 +1,5 @@
+import { useDesign } from 'base-native/design-provider'
 import { type EntrancePreset, entrancePresets } from 'base-native/entrance'
-import { useTheme } from 'base-native/theme-provider'
 import { StyleSheet, View } from 'react-native'
 
 import { EntranceSign } from '../entrance-signs'
@@ -7,7 +7,7 @@ import { EntranceSign } from '../entrance-signs'
 const SIGNS_IN_THE_SAMPLE = 12
 
 export function EntranceSample() {
-  const theme = useTheme()
+  const design = useDesign()
 
   // The first one stands still, so its sign says the least.
   const shownPresets = entrancePresets.slice(1, SIGNS_IN_THE_SAMPLE + 1)
@@ -16,7 +16,7 @@ export function EntranceSample() {
     return (
       <EntranceSign
         key={preset}
-        color={theme.foreground}
+        color={design.foreground}
         preset={preset}
         size={30}
       />

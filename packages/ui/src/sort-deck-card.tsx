@@ -9,6 +9,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { Direction } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import {
@@ -17,8 +19,6 @@ import {
   type SortDeckSides,
 } from './sort-deck-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface SortDeckCardProps {
@@ -454,7 +454,7 @@ interface WebDragLook extends ViewStyle {
 const DRAG_LOOK: WebDragLook = { touchAction: 'none', cursor: 'pointer' }
 const SCROLL_LOOK: WebDragLook = { touchAction: 'pan-y', cursor: 'pointer' }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     slot: {
       position: 'absolute',
@@ -468,10 +468,10 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       borderWidth: 1,
       borderBottomWidth: 2,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
       boxShadow:
         '0 10px 24px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.06)',
       userSelect: 'none',
@@ -487,7 +487,7 @@ function describeLooks(theme: Theme) {
       left: 0,
       right: 0,
       bottom: 0,
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     // The word's own band: nothing else is written above the line.
     strip: {
@@ -495,7 +495,7 @@ function describeLooks(theme: Theme) {
       marginHorizontal: -20,
       marginBottom: 14,
       borderBottomWidth: 1,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     wordPlace: {
       position: 'absolute',
@@ -505,7 +505,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 20,
     },
     word: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       fontSize: 13,
       fontWeight: '700',
       letterSpacing: 1.4,
@@ -522,7 +522,7 @@ function describeLooks(theme: Theme) {
     },
     edge: {
       position: 'absolute',
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     leftEdge: {
       top: 0,

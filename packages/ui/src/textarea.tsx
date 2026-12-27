@@ -7,10 +7,10 @@ import {
   View,
 } from 'react-native'
 import { splitFieldLook } from './android-field-look'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface TextareaProps {
   // What a screen reader says. Nothing is shown.
@@ -42,7 +42,7 @@ export function Textarea({
   entrance,
 }: TextareaProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [isFocused, setIsFocused] = useState(false)
   const isFieldDisabled = disabled
   const isEditable = isFieldDisabled == false
@@ -70,7 +70,7 @@ export function Textarea({
         accessibilityState={{ disabled: isFieldDisabled }}
         editable={isEditable}
         multiline={true}
-        placeholderTextColor={theme.mutedForeground}
+        placeholderTextColor={design.mutedForeground}
         style={fieldLook}
         onBlur={handleBlur}
         onFocus={handleFocus}
@@ -102,7 +102,7 @@ const textareaMinHeight = 64
 const textareaBorderWidth = 1
 const textareaLineHeight = 20
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fill: {
       width: '100%',
@@ -111,14 +111,14 @@ function describeLooks(theme: Theme) {
       width: '100%',
       minHeight: textareaMinHeight,
       borderWidth: textareaBorderWidth,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      paddingVertical: theme.actionGap,
-      fontSize: theme.labelSize,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      paddingVertical: design.actionGap,
+      fontSize: design.labelSize,
       lineHeight: textareaLineHeight,
-      color: theme.foreground,
+      color: design.foreground,
       // Android centers a multiline field unless the text starts at the top.
       textAlignVertical: 'top',
       // The ring below replaces the browser's own focus outline.
@@ -126,22 +126,22 @@ function describeLooks(theme: Theme) {
       outlineWidth: 0,
     },
     focused: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
           blurRadius: 0,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
     invalid: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 

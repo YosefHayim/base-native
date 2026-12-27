@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   BARREL,
   DOOR,
@@ -30,7 +30,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const FLAG_PIN = { x: 162.8, y: 121 }
 const DOOR_FOLD = { x: 112.4, y: 154.9 }
@@ -83,7 +82,7 @@ const shakenFlag: Moves = {
 }
 
 function InboxPicture({ accent, isDetailed }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
@@ -101,7 +100,7 @@ function InboxPicture({ accent, isDetailed }: SceneProps) {
 
       {isDetailed && (
         <Drawing>
-          <Surface color={theme.ring} light={[0.6, -0.1]} path={FLAG_KNOB} />
+          <Surface color={design.ring} light={[0.6, -0.1]} path={FLAG_KNOB} />
         </Drawing>
       )}
 
@@ -113,12 +112,12 @@ function InboxPicture({ accent, isDetailed }: SceneProps) {
       >
         <Drawing>
           <Surface
-            color={theme.border}
+            color={design.border}
             light={[-0.05, -0.3]}
             path={DOOR_EDGE}
           />
-          <Surface color={theme.border} light={[0.35, 0.65]} path={DOOR} />
-          <Surface color={theme.border} light={[0.05, 0.3]} path={DOOR_DIP} />
+          <Surface color={design.border} light={[0.35, 0.65]} path={DOOR} />
+          <Surface color={design.border} light={[0.05, 0.3]} path={DOOR_DIP} />
         </Drawing>
       </Moving>
     </>
@@ -126,21 +125,21 @@ function InboxPicture({ accent, isDetailed }: SceneProps) {
 }
 
 function Mailbox() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Surface color={theme.border} light={[0.3, 0.05]} path={POST_FRONT} />
-      <Surface color={theme.border} light={[-0.4, -0.2]} path={POST_SIDE} />
+      <Surface color={design.border} light={[0.3, 0.05]} path={POST_FRONT} />
+      <Surface color={design.border} light={[-0.4, -0.2]} path={POST_SIDE} />
       <Surface direction="down" light={[-0.34, 0]} path={POST_SHADE} />
       <Surface
-        color={theme.border}
+        color={design.border}
         light={[0.7, 0.5, 0.2, -0.1, -0.3]}
         path={BARREL}
       />
-      <Surface color={theme.border} light={[0.6, 0.2]} path={FRONT_RIM} />
+      <Surface color={design.border} light={[0.6, 0.2]} path={FRONT_RIM} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="down"
         light={[-0.62, -0.46]}
         path={INSIDE}

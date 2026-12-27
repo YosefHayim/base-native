@@ -9,10 +9,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { splitFieldLook } from './android-field-look'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type FieldKind =
   'text' | 'email' | 'password' | 'number' | 'telephone' | 'url'
@@ -41,7 +41,7 @@ export function TextField({
   entrance,
 }: TextFieldProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [isFocused, setIsFocused] = useState(false)
   const labelId = useId()
   const keyboardType = readKeyboardType(kind)
@@ -102,7 +102,7 @@ export function TextField({
         editable={isFieldEditable}
         keyboardType={keyboardType}
         placeholder={placeholder}
-        placeholderTextColor={theme.mutedForeground}
+        placeholderTextColor={design.mutedForeground}
         secureTextEntry={isPassword}
         style={fieldLook}
         value={value}
@@ -139,44 +139,44 @@ export function TextField({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     caption: {
-      marginBottom: theme.captionGap,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      marginBottom: design.captionGap,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     field: {
-      height: theme.controlHeight,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      borderRadius: theme.radiusMedium,
+      height: design.controlHeight,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      borderRadius: design.radiusMedium,
       borderWidth: 1,
-      borderColor: theme.input,
-      backgroundColor: theme.background,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      borderColor: design.input,
+      backgroundColor: design.background,
+      color: design.foreground,
+      fontSize: design.labelSize,
       // The ring below replaces the browser's own focus outline.
       outlineStyle: 'solid',
       outlineWidth: 0,
     },
     fieldFocused: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
           blurRadius: 0,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
     fieldInvalid: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 

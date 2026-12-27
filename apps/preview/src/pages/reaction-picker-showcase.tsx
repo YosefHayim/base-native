@@ -1,6 +1,6 @@
 import { Bubble, BubbleContent } from 'base-native/bubble'
+import { design } from 'base-native/design'
 import { ReactionPicker } from 'base-native/reaction-picker'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/reaction-picker.json'
@@ -59,13 +59,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   hint: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   lines: {
@@ -76,7 +76,7 @@ const looks = StyleSheet.create({
   },
   name: {
     paddingStart: 2,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
     fontWeight: '500',
   },

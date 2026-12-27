@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import {
   Toast,
   ToastDescription,
@@ -33,10 +33,10 @@ const looks = StyleSheet.create({
   withIcon: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   lines: {
     flexShrink: 1,
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
 })

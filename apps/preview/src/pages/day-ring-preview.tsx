@@ -1,5 +1,5 @@
 import { DayRing } from 'base-native/day-ring'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/day-ring.json'
@@ -39,7 +39,7 @@ export function DayRingPreview() {
 
 const looks = StyleSheet.create({
   sign: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 12,
   },
 })

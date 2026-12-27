@@ -1,5 +1,5 @@
-import { createTheme, type SelectionMotion } from 'base-native/theme'
-import { ThemeProvider } from 'base-native/theme-provider'
+import { createDesign, type SelectionMotion } from 'base-native/design'
+import { DesignProvider } from 'base-native/design-provider'
 import type { ReactNode } from 'react'
 
 interface AppWithMotionProps {
@@ -7,11 +7,11 @@ interface AppWithMotionProps {
   selection: SelectionMotion
 }
 
-const themes = {
-  liquid: createTheme({ motion: { selection: 'liquid' } }),
-  classic: createTheme({ motion: { selection: 'classic' } }),
+const designs = {
+  liquid: createDesign({ motion: { selection: 'liquid' } }),
+  classic: createDesign({ motion: { selection: 'classic' } }),
 }
 
 export function AppWithMotion({ children, selection }: AppWithMotionProps) {
-  return <ThemeProvider theme={themes[selection]}>{children}</ThemeProvider>
+  return <DesignProvider design={designs[selection]}>{children}</DesignProvider>
 }

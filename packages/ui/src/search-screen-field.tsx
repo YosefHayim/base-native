@@ -8,11 +8,11 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import type { SearchFilter } from './search-screen-rules'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface SearchScreenFieldProps {
   typed: string
@@ -37,7 +37,7 @@ export function SearchScreenField({
   onType,
   onSubmit,
 }: SearchScreenFieldProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const field = useRef<TextInputInstance>(null)
   const [isFocused, setIsFocused] = useState(false)
@@ -51,7 +51,7 @@ export function SearchScreenField({
         autoCorrect={false}
         autoFocus={autoFocus}
         placeholder={label}
-        placeholderTextColor={theme.mutedForeground}
+        placeholderTextColor={design.mutedForeground}
         ref={field}
         returnKeyType="search"
         role="searchbox"
@@ -70,11 +70,11 @@ export function SearchScreenField({
       {/* Lies over the field, so a press on it still opens the keyboard. */}
       <View style={looks.sign}>
         {isWaitingLong && (
-          <ActivityIndicator color={theme.mutedForeground} size="small" />
+          <ActivityIndicator color={design.mutedForeground} size="small" />
         )}
         {isWaitingLong == false && (
           <Icon
-            color={theme.mutedForeground}
+            color={design.mutedForeground}
             height={20}
             name="search"
             width={20}
@@ -93,7 +93,7 @@ export function SearchScreenField({
           }}
         >
           <Icon
-            color={theme.mutedForeground}
+            color={design.mutedForeground}
             height={20}
             name="close"
             width={20}
@@ -203,24 +203,24 @@ function FilterButton({ label, isOn, onPress }: FilterButtonProps) {
 const TOUCH_SIDE = 44
 const SIDE_GAP = 24
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     field: {
       flex: 1,
       height: 52,
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.input,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
     },
     fieldFocused: {
-      borderColor: theme.foreground,
+      borderColor: design.foreground,
     },
     input: {
       height: 50,
       paddingStart: 46,
       paddingEnd: 52,
-      color: theme.foreground,
+      color: design.foreground,
       // A smaller size makes Safari on iPhone zoom into the field.
       fontSize: 16,
       outlineStyle: 'solid',
@@ -262,21 +262,21 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       paddingHorizontal: 14,
       borderWidth: 1,
-      borderColor: theme.input,
+      borderColor: design.input,
       borderRadius: 17,
     },
     filterOn: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     filterWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '500',
       lineHeight: 20,
     },
     filterWordsOn: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
   })
 

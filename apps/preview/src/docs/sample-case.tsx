@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 
@@ -101,14 +101,14 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   groupTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
     letterSpacing: -0.2,
   },
   note: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
     lineHeight: 21,
   },
   grid: {
@@ -138,7 +138,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 14,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   well: {
     flexGrow: 1,
@@ -164,18 +164,18 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 13,
     fontWeight: '500',
     lineHeight: 18,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },
   api: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontFamily: pickCodeFont(),
     fontSize: 11.5,
     lineHeight: 18,

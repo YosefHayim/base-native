@@ -12,6 +12,8 @@ import { Announcement } from './announcement'
 import { Avatar } from './avatar'
 import { CopyButton } from './copy-button'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { parcelScene } from './illustration-parcel'
 import {
@@ -35,8 +37,6 @@ import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { Timeline } from './timeline'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
@@ -313,7 +313,7 @@ interface ArrivalProps {
 // The one thing everybody wants to know. When it changes, the old date stays
 // visible, so nobody has to remember what was promised.
 function Arrival({ arrival, arrivesWord, words }: ArrivalProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const { title, line, before, reason } = arrival
 
@@ -341,7 +341,7 @@ function Arrival({ arrival, arrivesWord, words }: ArrivalProps) {
 
       {reason != null && (
         <View style={looks.reason}>
-          <Icon color={theme.foreground} height={16} name="info" width={16} />
+          <Icon color={design.foreground} height={16} name="info" width={16} />
           <Text style={looks.reasonWords}>{reason}</Text>
         </View>
       )}
@@ -364,7 +364,7 @@ function FreshLine({
   words,
   onRefresh,
 }: FreshLineProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   let freshWords = ''
 
@@ -396,7 +396,7 @@ function FreshLine({
           onPress={onRefresh}
         >
           <Icon
-            color={theme.foreground}
+            color={design.foreground}
             height={20}
             name="refresh"
             width={20}
@@ -467,7 +467,7 @@ interface RoundButtonProps {
 }
 
 function RoundButton({ label, sign, onPress }: RoundButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   function pickLook({ pressed }: PressableStateCallbackType) {
@@ -482,7 +482,7 @@ function RoundButton({ label, sign, onPress }: RoundButtonProps) {
       onPress={onPress}
     >
       <Icon
-        color={theme.secondaryForeground}
+        color={design.secondaryForeground}
         height={20}
         name={sign}
         width={20}
@@ -527,7 +527,7 @@ function LoadingOrder({ label }: { label: string }) {
 
 const ROUND_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     arrival: {
       gap: 4,
@@ -538,25 +538,25 @@ function describeLooks(theme: Theme) {
       columnGap: 8,
     },
     arrivesWord: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
     },
     before: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
       textDecorationLine: 'line-through',
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 30,
       fontWeight: '700',
       letterSpacing: -0.8,
       lineHeight: 36,
     },
     arrivalLine: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 17,
       fontVariant: ['tabular-nums'],
       lineHeight: 24,
@@ -568,7 +568,7 @@ function describeLooks(theme: Theme) {
     },
     reasonWords: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       lineHeight: 18,
     },
@@ -582,14 +582,14 @@ function describeLooks(theme: Theme) {
       gap: 12,
     },
     nowTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
       letterSpacing: -0.2,
       lineHeight: 22,
     },
     quiet: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontVariant: ['tabular-nums'],
       lineHeight: 20,
@@ -605,7 +605,7 @@ function describeLooks(theme: Theme) {
     },
     freshWords: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
       lineHeight: 18,
@@ -624,8 +624,8 @@ function describeLooks(theme: Theme) {
       gap: 14,
       padding: 16,
       borderWidth: 1,
-      borderColor: theme.foreground,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.foreground,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
     },
     attentionWords: {
@@ -637,16 +637,16 @@ function describeLooks(theme: Theme) {
     proofPicture: {
       height: 180,
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     map: {
       height: 200,
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     courier: {
       flexDirection: 'row',
@@ -655,7 +655,7 @@ function describeLooks(theme: Theme) {
       paddingVertical: 14,
       borderTopWidth: 1,
       borderBottomWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     courierWords: {
       flex: 1,
@@ -667,17 +667,17 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: ROUND_SIDE / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     roundPressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     part: {
       gap: 14,
     },
     partTitle: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 17,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
@@ -707,11 +707,11 @@ function describeLooks(theme: Theme) {
       width: 52,
       height: 52,
       overflow: 'hidden',
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.secondary,
     },
     thingTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '500',
       lineHeight: 21,
@@ -734,7 +734,7 @@ function describeLooks(theme: Theme) {
     },
     waitingCourier: {
       height: 72,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
   })
 

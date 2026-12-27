@@ -16,10 +16,10 @@ import {
   writeDay,
 } from './data-table-rules'
 import { type PreparedColumn, useDataTable } from './data-table-state'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text } from './text'
 import { TextField } from './text-field'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface ColumnFilterProps {
   column: PreparedColumn
@@ -306,7 +306,7 @@ export function ChoiceLine({
   onPress,
 }: ChoiceLineProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const pickLineLook = useLineLook(false)
 
   return (
@@ -319,7 +319,7 @@ export function ChoiceLine({
       style={pickLineLook}
     >
       <View style={looks.mark}>
-        {isChosen && <CheckMark color={theme.foreground} />}
+        {isChosen && <CheckMark color={design.foreground} />}
       </View>
 
       <Text numberOfLines={1} style={looks.choiceLabel}>
@@ -350,7 +350,7 @@ function readNumber(text: string): number | null {
   return amount
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fields: {
       padding: 10,
@@ -375,12 +375,12 @@ function describeLooks(theme: Theme) {
     },
     choiceLabel: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     count: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       fontVariant: ['tabular-nums'],
     },
   })

@@ -1,5 +1,5 @@
 import { BadgeGroup } from 'base-native/badge-group'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/badge-group.json'
@@ -47,10 +47,10 @@ export function BadgeGroupPreview() {
 
 const looks = StyleSheet.create({
   stack: {
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   note: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

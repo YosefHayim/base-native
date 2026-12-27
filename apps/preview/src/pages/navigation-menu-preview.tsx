@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -7,7 +8,6 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from 'base-native/navigation-menu'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/navigation-menu.json'
@@ -139,11 +139,11 @@ export function NavigationMenuPreview() {
 const looks = StyleSheet.create({
   sample: {
     alignItems: 'flex-start',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })
 

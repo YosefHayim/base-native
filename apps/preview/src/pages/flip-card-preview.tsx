@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { FlipCard } from 'base-native/flip-card'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -116,7 +116,7 @@ function CardWithButton({ words, buttonLabel, onPress }: CardWithButtonProps) {
 
 const looks = StyleSheet.create({
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 18,
     fontWeight: '500',
     letterSpacing: -0.2,

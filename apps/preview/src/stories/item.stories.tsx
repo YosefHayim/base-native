@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { design } from 'base-native/design'
 import {
   Item,
   ItemActions,
@@ -7,7 +8,6 @@ import {
   ItemMedia,
   ItemTitle,
 } from 'base-native/item'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/item.json'
@@ -45,11 +45,11 @@ export const Composed: Story = {}
 const looks = StyleSheet.create({
   row: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

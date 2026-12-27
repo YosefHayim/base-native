@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { MaskedField } from 'base-native/masked-field'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/masked-field.json'
@@ -32,7 +32,7 @@ const formWidth = 224
 const looks = StyleSheet.create({
   form: {
     width: formWidth,
-    gap: theme.buttonPaddingSmall,
+    gap: design.buttonPaddingSmall,
   },
 })
 

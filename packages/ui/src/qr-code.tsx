@@ -1,8 +1,7 @@
 import { type StyleProp, View, type ViewStyle } from 'react-native'
 import Svg, { Rect } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { useTheme } from './theme-provider'
 
 export type QrCodeSize = 'sm' | 'md' | 'lg' | 'xl'
 
@@ -20,7 +19,7 @@ interface QrCell {
 }
 
 export function QrCode({ size = 'md', text, style, entrance }: QrCodeProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const side = readQrCodeSide(size)
   const modules = readQrModules(text)
   const quietModules = 4
@@ -51,8 +50,8 @@ export function QrCode({ size = 'md', text, style, entrance }: QrCodeProps) {
   }
 
   const codeLook = {
-    backgroundColor: theme.qrPlate,
-    borderRadius: theme.radiusMedium,
+    backgroundColor: design.qrPlate,
+    borderRadius: design.radiusMedium,
     height: side,
     width: side,
   }
@@ -69,7 +68,7 @@ export function QrCode({ size = 'md', text, style, entrance }: QrCodeProps) {
             return (
               <Rect
                 key={cell.key}
-                fill={theme.qrInk}
+                fill={design.qrInk}
                 height={1}
                 width={1}
                 x={cell.x}

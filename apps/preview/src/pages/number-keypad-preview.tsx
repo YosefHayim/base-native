@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { NumberKeypad } from 'base-native/number-keypad'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
@@ -134,7 +134,7 @@ function FaceMark() {
     <Svg fill="none" height={24} viewBox="0 0 24 24" width={24}>
       <Path
         d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9.5v1M15 9.5v1M9 15c1.8 1.4 4.2 1.4 6 0"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeWidth={1.6}
       />
@@ -192,14 +192,14 @@ const looks = StyleSheet.create({
     gap: 16,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',
   },
   number: {
     minHeight: 40,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 32,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',
@@ -216,11 +216,11 @@ const looks = StyleSheet.create({
     width: 14,
     height: 14,
     borderWidth: 1.5,
-    borderColor: theme.mutedForeground,
+    borderColor: design.mutedForeground,
     borderRadius: 7,
   },
   filledDot: {
-    borderColor: theme.primary,
-    backgroundColor: theme.primary,
+    borderColor: design.primary,
+    backgroundColor: design.primary,
   },
 })

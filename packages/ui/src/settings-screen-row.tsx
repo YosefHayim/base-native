@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon } from './icon'
 import { ScreenRow } from './screen-row'
@@ -9,8 +11,6 @@ import type {
   SettingsSwitchRow,
 } from './settings-rows'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useScreenSend } from './use-screen-send'
 
 interface SettingsScreenRowProps {
@@ -229,14 +229,14 @@ function RowProblem({ message, hasIcon }: RowProblemProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     besideTheIcon: {
       marginStart: 38,
     },
     problem: {
       paddingBottom: 12,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 14,
       lineHeight: 19,
     },

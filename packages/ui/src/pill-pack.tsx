@@ -10,6 +10,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Announcement } from './announcement'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Blister, DOME_GAP } from './pill-pack-blister'
 import { FoilSurface } from './pill-pack-drawing'
@@ -22,8 +24,6 @@ import {
   walkPack,
 } from './pill-pack-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { PillDose, PillDoseState, PillShape } from './pill-pack-rules'
@@ -314,7 +314,7 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     pack: {
       width: '100%',
@@ -322,14 +322,14 @@ function describeLooks(theme: Theme) {
       paddingStart: PACK_PADDING,
       paddingEnd: PACK_PADDING,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
       boxShadow: FOIL_SHADOW,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     surface: {
       position: 'absolute',
@@ -338,7 +338,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge - 1,
+      borderRadius: design.radiusExtraLarge - 1,
       borderCurve: 'continuous',
       pointerEvents: 'none',
     },
@@ -351,7 +351,7 @@ function describeLooks(theme: Theme) {
     perforated: {
       borderTopWidth: 1,
       borderStyle: 'dashed',
-      borderColor: theme.switchTrack,
+      borderColor: design.switchTrack,
     },
     foot: {
       minHeight: 44,
@@ -364,7 +364,7 @@ function describeLooks(theme: Theme) {
     },
     footWords: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       fontWeight: '500',
       lineHeight: 16,
@@ -375,12 +375,12 @@ function describeLooks(theme: Theme) {
       paddingStart: 12,
       paddingEnd: 12,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     undoWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       fontWeight: '600',
     },
@@ -389,7 +389,7 @@ function describeLooks(theme: Theme) {
   return looks
 }
 
-// Shade is black in every theme.
+// Shade is black in every design.
 const FOIL_SHADOW =
   '0 1px 2px rgba(0, 0, 0, 0.1), 0 10px 24px -8px rgba(0, 0, 0, 0.18)'
 

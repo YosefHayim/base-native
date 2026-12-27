@@ -9,7 +9,7 @@
 
 **React Native controls people remember. One command, and the file is yours.**
 
-[Try them all](https://yosefhayim.github.io/base-native/components) · [Make a theme](https://yosefhayim.github.io/base-native/theme) · [Get started](https://yosefhayim.github.io/base-native/getting-started)
+[Try them all](https://yosefhayim.github.io/base-native/components) · [Make a design](https://yosefhayim.github.io/base-native/design) · [Get started](https://yosefhayim.github.io/base-native/getting-started)
 
 [![npm version](https://img.shields.io/npm/v/base-native.svg)](https://www.npmjs.com/package/base-native) [![license](https://img.shields.io/npm/l/base-native.svg)](https://github.com/YosefHayim/base-native/blob/main/LICENSE)
 
@@ -31,7 +31,7 @@ So this one is plain: `StyleSheet`, `Animated`, and source you can read.
 - **You own the code.** No wrapper to fight and no release to wait for. An update never overwrites a file you changed.
 - **It has what others don't.** Next to the button and the calendar there is a [tape measure](https://yosefhayim.github.io/base-native/components/tape-measure) you pull, a [ticket](https://yosefhayim.github.io/base-native/components/tear-ticket) that tears, a [receipt](https://yosefhayim.github.io/base-native/components/receipt-printer) that prints and a [body](https://yosefhayim.github.io/base-native/components/body-map) you press where it hurts.
 - **Nothing to set up.** No Babel plugin, no config, no class names.
-- **One theme for everything.** Brand color, corners, spacing, light and dark, even while the app is open.
+- **One design for everything.** Brand color, corners, spacing, light and dark, even while the app is open.
 - **iPhone, Android and web.** Touch, mouse and keyboard. Movement calms down when somebody asks their phone for less of it.
 
 ## Make it your brand
@@ -39,21 +39,21 @@ So this one is plain: `StyleSheet`, `Animated`, and source you can read.
 <img alt="The same bedtime screen in three brands: clay and round, green and square, violet and dark" src="https://github.com/YosefHayim/base-native/raw/main/.github/readme/brands.webp">
 
 ```tsx
-import { createTheme } from './components/ui/theme'
-import { ThemeProvider } from './components/ui/theme-provider'
+import { createDesign } from './components/ui/design'
+import { DesignProvider } from './components/ui/design-provider'
 
-const theme = createTheme({ brand: '#b4532a', corners: 'round' })
+const design = createDesign({ brand: '#b4532a', corners: 'round' })
 
 export function App() {
   return (
-    <ThemeProvider theme={theme} colorMode="system">
+    <DesignProvider design={design} colorMode="system">
       <Home />
-    </ThemeProvider>
+    </DesignProvider>
   )
 }
 ```
 
-Both files came with your first control. Try your own color on the [theme page](https://yosefhayim.github.io/base-native/theme).
+Both files came with your first control. Try your own color on the [design page](https://yosefhayim.github.io/base-native/design).
 
 ## What's inside
 
@@ -96,10 +96,10 @@ And 40 [moving illustrations](https://yosefhayim.github.io/base-native/component
 
 - Works in apps made with Expo 58 or Expo 59 (React 19.3 and React Native 0.88 or 0.89). About two thirds of the controls draw with [react-native-svg](https://github.com/software-mansion/react-native-svg), so your app needs it for those: `npx expo install react-native-svg`.
 - `npx base-native add <name>` also copies the files a control needs. It keeps files you changed and lists them. `--replace` takes the new version instead.
-- Prefer to keep a control in the package? Import it: `import { Button } from 'base-native/button'`. Then the theme comes from `base-native/theme` and `base-native/theme-provider` too.
+- Prefer to keep a control in the package? Import it: `import { Button } from 'base-native/button'`. Then the design comes from `base-native/design` and `base-native/design-provider` too.
 - `brand` is written as `#rrggbb`. `corners` is `square`, `soft` or `round`. `density` is `compact`, `regular` or `roomy`. An Expo app turns dark only with `"userInterfaceStyle": "automatic"` in its `app.json`.
 - Controls share their names: `value` and `onValueChange`, `open` and `onOpenChange`, `variant`, `size`, `label`, `style`. A text field has `onChangeText`, a switch has `checked` and `onCheckedChange`.
-- Pages built ahead of time, with Expo static export or Next.js: call `prepareTheme(theme)` once, right after `createTheme`.
+- Pages built ahead of time, with Expo static export or Next.js: call `prepareDesign(design)` once, right after `createDesign`.
 
 <details>
 <summary><b>Work on base-native itself</b></summary>

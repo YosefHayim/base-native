@@ -1,7 +1,7 @@
 import { Button } from 'base-native/button'
 import { CrossFade } from 'base-native/cross-fade'
+import { design } from 'base-native/design'
 import { Hint } from 'base-native/hint'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -69,12 +69,12 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   anchor: {

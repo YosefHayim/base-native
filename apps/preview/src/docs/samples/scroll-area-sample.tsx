@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { ScrollArea } from 'base-native/scroll-area'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/scroll-area.json'
@@ -31,16 +31,16 @@ const looks = StyleSheet.create({
     height: scrollSampleHeight,
     overflow: 'hidden',
     borderWidth: frameBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
   lines: {
-    padding: theme.dialogGap,
-    gap: theme.captionGap,
+    padding: design.dialogGap,
+    gap: design.captionGap,
   },
   line: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
 })
 

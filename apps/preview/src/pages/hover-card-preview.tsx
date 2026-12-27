@@ -1,9 +1,9 @@
+import { design } from 'base-native/design'
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
 } from 'base-native/hover-card'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/hover-card.json'
@@ -34,21 +34,21 @@ export function HoverCardPreview() {
 
 const looks = StyleSheet.create({
   name: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
     fontWeight: '500',
     textDecorationLine: 'underline',
   },
   lines: {
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   firstLine: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '600',
   },
   secondLine: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

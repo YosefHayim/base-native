@@ -15,6 +15,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { usePlayingPosition } from './audio-player-clock'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon, type IconName } from './icon'
 import {
@@ -26,8 +28,6 @@ import {
 } from './lyrics-lines'
 import { LyricsRowView, type LyricsSize } from './lyrics-row'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -86,7 +86,7 @@ export function Lyrics({
     backToSong: followLabel,
     musicWithoutWords: breakLabel,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -347,7 +347,7 @@ export function Lyrics({
               }}
             >
               <Icon
-                color={theme.background}
+                color={design.background}
                 name={arrow}
                 strokeWidth={2}
                 width={16}
@@ -376,7 +376,7 @@ const SOFT_EDGES = {
     'linear-gradient(to bottom, transparent, black 18%, black 82%, transparent)',
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
@@ -400,16 +400,16 @@ function describeLooks(theme: Theme) {
       gap: 6,
       paddingHorizontal: 16,
       borderRadius: 22,
-      backgroundColor: theme.foreground,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.foreground,
+      boxShadow: design.panelShadow,
       userSelect: 'none',
     },
     pressedFollow: {
       transform: [{ scale: 0.96 }],
     },
     followWords: {
-      color: theme.background,
-      fontSize: theme.labelSize,
+      color: design.background,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
   })

@@ -14,6 +14,8 @@ import {
   View,
   type ViewProps,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import {
   CARD_GAP,
   type CardHeights,
@@ -24,8 +26,6 @@ import {
 } from './kanban-board-rules'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface KanbanCardActions {
@@ -332,7 +332,7 @@ function createCardGlide({ across, down, place, isMotionReduced }: PlaceMove) {
   ])
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     placed: {
       position: 'absolute',
@@ -356,7 +356,7 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
       boxShadow:
         '0 18px 26px -12px rgba(0, 0, 0, 0.32), 0 4px 10px -2px rgba(0, 0, 0, 0.14)',
@@ -365,10 +365,10 @@ function describeLooks(theme: Theme) {
       padding: 12,
       paddingEnd: 36,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
     },
     grip: {
@@ -376,24 +376,24 @@ function describeLooks(theme: Theme) {
       userSelect: 'none',
     },
     gap: {
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     words: {
       gap: 3,
     },
     label: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
       letterSpacing: -0.1,
-      lineHeight: theme.labelSize + 6,
+      lineHeight: design.labelSize + 6,
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
-      lineHeight: theme.labelSize + 4,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
+      lineHeight: design.labelSize + 4,
     },
   })
 

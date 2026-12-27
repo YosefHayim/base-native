@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { type PeekSource, SourcePeek } from 'base-native/source-peek'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -58,24 +58,24 @@ export function SourcePeekShowcase() {
 
 const looks = StyleSheet.create({
   question: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
     lineHeight: 26,
   },
   answer: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     lineHeight: 26,
   },
   foot: {
     paddingTop: 14,
     borderTopWidth: 1,
-    borderTopColor: theme.border,
+    borderTopColor: design.border,
   },
   note: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },

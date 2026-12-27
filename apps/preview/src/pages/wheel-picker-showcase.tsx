@@ -1,5 +1,5 @@
 import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { WheelPicker } from 'base-native/wheel-picker'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -63,11 +63,11 @@ function toChoice(label: string) {
 
 const looks = StyleSheet.create({
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   time: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 30,
     fontWeight: '600',
     letterSpacing: -0.8,

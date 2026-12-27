@@ -1,6 +1,8 @@
 import { StyleSheet, View } from 'react-native'
 import Svg from 'react-native-svg'
 import type { FormatValue } from './chart-reading'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { HeatMark } from './heat-map-marks'
 import {
   type HeatScale,
@@ -10,8 +12,6 @@ import {
   readLegendPlace,
 } from './heat-map-scale'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface HeatMapLegendProps {
   scale: HeatScale
@@ -78,17 +78,17 @@ export function HeatMapLegend({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     legend: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'flex-end',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     end: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     mirrored: {
@@ -100,7 +100,7 @@ function describeLooks(theme: Theme) {
       width: POINTER_WIDTH,
       height: 2,
       borderRadius: 1,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
   })
 

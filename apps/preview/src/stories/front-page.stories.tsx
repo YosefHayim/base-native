@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { createTheme } from 'base-native/theme'
+import { createDesign } from 'base-native/design'
 import { expect, spyOn, waitFor, within } from 'storybook/test'
 
 import copy from '@/copy/home.json'
+import { firstDesignChoices } from '@/home/design-bar'
 import { Facts } from '@/home/facts'
-import { firstThemeChoices } from '@/home/theme-bar'
 import { HomeScreen } from '@/pages/home-screen'
 
 const meta = {
@@ -21,10 +21,10 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 const COBALT = 'rgb(43, 80, 226)'
 const FERN = 'rgb(28, 122, 77)'
 
-const factsTheme = createTheme(firstThemeChoices)
+const factsDesign = createDesign(firstDesignChoices)
 
 function showFacts() {
-  return <Facts choices={firstThemeChoices} shownTheme={factsTheme} />
+  return <Facts choices={firstDesignChoices} shownDesign={factsDesign} />
 }
 
 async function restylesTheComponents({ canvas, userEvent }: PlayStep) {
@@ -147,7 +147,7 @@ export const AlreadyTakenCareOf: Story = {
   play: keepsScenesFromScreenReaders,
 }
 
-export const ThemeBarRestylesTheComponents: Story = {
+export const DesignBarRestylesTheComponents: Story = {
   play: restylesTheComponents,
 }
 

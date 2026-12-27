@@ -8,7 +8,8 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,8 +23,6 @@ import type { BrowserEntry, FileOrder } from './file-browser-rules'
 import type { FileBrowserLabels } from './file-browser-words'
 import { Icon, type IconName } from './icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
@@ -42,7 +41,7 @@ export function PathBar({
   onUpload,
 }: PathBarProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const scrollRef = useRef<ScrollViewInstance | null>(null)
@@ -112,7 +111,7 @@ export function PathBar({
         >
           <View style={looks.uploadPlate}>
             <Icon
-              color={theme.primaryForeground}
+              color={design.primaryForeground}
               height={18}
               name="plus"
               strokeWidth={2}
@@ -355,7 +354,7 @@ interface OrderArrowProps {
 }
 
 function OrderArrow({ choice, order }: OrderArrowProps) {
-  const theme = useTheme()
+  const design = useDesign()
   let arrow: IconName = 'arrow-down'
 
   if (order == choice?.downwards) {
@@ -364,7 +363,7 @@ function OrderArrow({ choice, order }: OrderArrowProps) {
 
   return (
     <Icon
-      color={theme.foreground}
+      color={design.foreground}
       height={12}
       name={arrow}
       strokeWidth={2}
@@ -416,7 +415,7 @@ interface BarButtonProps {
 
 function BarButton({ icon, label, isOn = false, onPress }: BarButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
@@ -434,14 +433,14 @@ function BarButton({ icon, label, isOn = false, onPress }: BarButtonProps) {
       onPress={onPress}
       style={pickLook}
     >
-      <Icon color={theme.foreground} height={20} name={icon} width={20} />
+      <Icon color={design.foreground} height={20} name={icon} width={20} />
     </Pressable>
   )
 }
 
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     pathBar: {
       flexDirection: 'row',
@@ -471,17 +470,17 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 6,
     },
     slash: {
-      color: theme.switchTrack,
+      color: design.switchTrack,
       fontSize: 15,
     },
     openFolder: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
       letterSpacing: -0.3,
     },
     otherFolder: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
     },
     orderBar: {
@@ -492,7 +491,7 @@ function describeLooks(theme: Theme) {
       paddingEnd: 4,
       borderTopWidth: 1,
       borderBottomWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     orders: {
       flex: 1,
@@ -514,11 +513,11 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 8,
     },
     orderLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
     },
     orderLabelOn: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
     },
     barButton: {
@@ -526,10 +525,10 @@ function describeLooks(theme: Theme) {
       height: TOUCH_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
     barButtonOn: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     quietPressed: {
       opacity: 0.55,
@@ -540,7 +539,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 16,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
   })
 

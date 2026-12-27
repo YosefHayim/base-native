@@ -12,13 +12,12 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useIsOnScreen } from './illustration-on-screen'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { mixAmounts, useGlide } from './use-glide'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -174,7 +173,7 @@ function WaveLine({
   measures,
 }: WaveLineProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const travel = useTravel(isMoving)
   const { thickness, waveLength } = measures
   const height = readFrameHeight(measures)
@@ -204,7 +203,7 @@ function WaveLine({
                 middle: height / 2,
               })}
               fill="none"
-              stroke={theme.primary}
+              stroke={design.primary}
               strokeLinejoin="round"
               strokeWidth={thickness}
             />
@@ -325,7 +324,7 @@ const MEASURES: Readonly<Record<WaveProgressSize, WaveMeasures>> = {
   lg: { thickness: 7, waveHeight: 5.5, waveLength: 48 },
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       alignSelf: 'stretch',
@@ -335,7 +334,7 @@ function describeLooks(theme: Theme) {
     },
     track: {
       position: 'absolute',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     window: {
       position: 'absolute',
@@ -344,7 +343,7 @@ function describeLooks(theme: Theme) {
     },
     end: {
       position: 'absolute',
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
   })
 

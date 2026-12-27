@@ -1,6 +1,7 @@
 import { Bubble, BubbleContent } from 'base-native/bubble'
 import { Button } from 'base-native/button'
 import { ChatInput } from 'base-native/chat-input'
+import { design } from 'base-native/design'
 import {
   Message,
   MessageAvatar,
@@ -10,7 +11,6 @@ import {
   MessageHeader,
   MessageReaction,
 } from 'base-native/message'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -89,7 +89,7 @@ const looks = StyleSheet.create({
     gap: 16,
   },
   note: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 22,
   },

@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/context-menu.json'
@@ -35,16 +35,16 @@ const looks = StyleSheet.create({
   },
   pressedRow: {
     justifyContent: 'center',
-    minHeight: theme.controlHeightLarge,
-    paddingHorizontal: theme.buttonPaddingSmall,
+    minHeight: design.controlHeightLarge,
+    paddingHorizontal: design.buttonPaddingSmall,
     borderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.background,
   },
   rowLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
   menu: {
     alignSelf: 'flex-end',

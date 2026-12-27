@@ -6,10 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface FormFieldShare {
   name: string
@@ -172,43 +172,43 @@ export function FormMessage({ children, style }: FormMessageProps) {
 
 const FULL_WIDTH = '100%'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     column: {
       flexDirection: 'column',
       width: FULL_WIDTH,
     },
     rows: {
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     item: {
       flexDirection: 'column',
-      gap: theme.captionGap,
+      gap: design.captionGap,
       width: FULL_WIDTH,
     },
     label: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     labelRow: {
       flexDirection: 'row',
       alignItems: 'center',
       alignSelf: 'flex-start',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     labelError: {
-      color: theme.destructive,
+      color: design.destructive,
       flexShrink: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     message: {
-      color: theme.destructive,
-      fontSize: theme.labelSize,
+      color: design.destructive,
+      fontSize: design.labelSize,
     },
   })
 

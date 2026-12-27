@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Flag } from 'base-native/flag'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -77,11 +77,11 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   caption: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   total: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 30,
     fontWeight: '600',
     letterSpacing: -0.6,
@@ -97,10 +97,10 @@ const looks = StyleSheet.create({
     borderRadius: 12,
   },
   chosen: {
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },

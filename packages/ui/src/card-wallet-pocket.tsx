@@ -2,9 +2,9 @@ import { useId } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 import { POCKET_HEIGHT } from './card-wallet-layout'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { AnimatedText } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type CardWalletVariant = 'secondary' | 'primary'
 
@@ -22,10 +22,10 @@ export function CardWalletPocket({
   variant,
   openness,
 }: CardWalletPocketProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const shadeId = useId()
-  const colors = pickColors(variant, theme)
+  const colors = pickColors(variant, design)
 
   const closedOpacity = openness.interpolate({
     inputRange: [0, 0.4, 1],
@@ -101,7 +101,7 @@ export function CardWalletPocket({
   )
 }
 
-// Light and shade fall on the pocket the same way in every theme.
+// Light and shade fall on the pocket the same way in every design.
 const SHADOW_COLOR = 'black'
 const LIGHT_COLOR = 'white'
 const SHADOW_WIDTHS = [2, 5, 8, 11, 14, 17, 20]
@@ -131,17 +131,17 @@ function writePocketPath(): string {
   return `${writeLipPath(0)}V${POCKET_HEIGHT}H0Z`
 }
 
-function pickColors(variant: CardWalletVariant, theme: Theme) {
+function pickColors(variant: CardWalletVariant, design: Design) {
   switch (variant) {
     case 'secondary':
-      return { pocket: theme.secondary, ink: theme.secondaryForeground }
+      return { pocket: design.secondary, ink: design.secondaryForeground }
 
     case 'primary':
-      return { pocket: theme.primary, ink: theme.primaryForeground }
+      return { pocket: design.primary, ink: design.primaryForeground }
   }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     place: {
       position: 'absolute',
@@ -153,10 +153,10 @@ function describeLooks(theme: Theme) {
     pocket: {
       height: POCKET_HEIGHT,
       overflow: 'hidden',
-      borderTopStartRadius: theme.radiusMedium,
-      borderTopEndRadius: theme.radiusMedium,
-      borderBottomStartRadius: theme.radiusExtraLarge,
-      borderBottomEndRadius: theme.radiusExtraLarge,
+      borderTopStartRadius: design.radiusMedium,
+      borderTopEndRadius: design.radiusMedium,
+      borderBottomStartRadius: design.radiusExtraLarge,
+      borderBottomEndRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
     },
     shadowWindow: {
@@ -181,10 +181,10 @@ function describeLooks(theme: Theme) {
       end: 0,
       alignItems: 'center',
       justifyContent: 'center',
-      paddingHorizontal: theme.dialogPadding,
+      paddingHorizontal: design.dialogPadding,
     },
     label: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '600',
       letterSpacing: -0.1,
     },

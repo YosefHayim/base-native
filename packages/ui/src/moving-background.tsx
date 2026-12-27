@@ -20,7 +20,8 @@ import Svg, {
   Rect,
   Stop,
 } from 'react-native-svg'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useIsOnScreen } from './illustration-on-screen'
 import {
   type BackgroundBox,
@@ -30,8 +31,6 @@ import {
   listOrbitPlaces,
 } from './moving-background-drawing'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type MovingBackgroundVariant = 'glow' | 'lines' | 'grain' | 'dots'
@@ -67,7 +66,7 @@ export function MovingBackground({
   style,
 }: MovingBackgroundProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const frame = useRef<ViewInstance>(null)
   const isOnScreen = useIsOnScreen(frame)
   const isMotionReduced = useReducedMotion()
@@ -91,7 +90,7 @@ export function MovingBackground({
         >
           <Scene
             box={box}
-            color={color ?? theme.primary}
+            color={color ?? design.primary}
             isMoving={paused == false && isOnScreen && isMotionReduced == false}
             variant={variant}
           />
@@ -122,7 +121,7 @@ function Scene({
 }
 
 function Glow({ box, color, isMoving }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const turn = useTurn({ milliseconds: 26_000, isMoving })
   const size = Math.max(box.width, box.height)
 
@@ -145,7 +144,7 @@ function Glow({ box, color, isMoving }: SceneProps) {
         turn={turn}
       />
       <Light
-        color={theme.background}
+        color={design.background}
         place={{ left: box.width * 0.5, top: box.height * 0.42 }}
         size={size * 0.8}
         start={0.7}
@@ -262,17 +261,17 @@ function LineSheet({ box, color, opacity, turn }: LineSheetProps) {
 
 function FadedSides() {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const paintId = `moving-sides-${useId().replaceAll(':', '')}`
 
   return (
     <Svg height="100%" style={looks.layer} width="100%">
       <Defs>
         <LinearGradient id={paintId} x1="0" x2="1" y1="0" y2="0">
-          <Stop offset="0" stopColor={theme.background} stopOpacity={1} />
-          <Stop offset="0.25" stopColor={theme.background} stopOpacity={0} />
-          <Stop offset="0.75" stopColor={theme.background} stopOpacity={0} />
-          <Stop offset="1" stopColor={theme.background} stopOpacity={1} />
+          <Stop offset="0" stopColor={design.background} stopOpacity={1} />
+          <Stop offset="0.25" stopColor={design.background} stopOpacity={0} />
+          <Stop offset="0.75" stopColor={design.background} stopOpacity={0} />
+          <Stop offset="1" stopColor={design.background} stopOpacity={1} />
         </LinearGradient>
       </Defs>
       <Rect fill={`url(#${paintId})`} height="100%" width="100%" />
@@ -282,7 +281,7 @@ function FadedSides() {
 
 function Grain({ box, color, isMoving }: SceneProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const turn = useTurn({ milliseconds: 34_000, isMoving })
   const size = Math.max(box.width, box.height)
 
@@ -302,7 +301,7 @@ function Grain({ box, color, isMoving }: SceneProps) {
           describeOrbit({ turn, start: 0.5, reach: GRAIN_MARGIN * 0.9 }),
         ]}
       >
-        <GrainSheet color={theme.foreground} opacity={0.15} seed={11} />
+        <GrainSheet color={design.foreground} opacity={0.15} seed={11} />
       </Animated.View>
       <Animated.View
         style={[
@@ -310,7 +309,7 @@ function Grain({ box, color, isMoving }: SceneProps) {
           describeOrbit({ turn, start: 0, reach: GRAIN_MARGIN * 0.9 }),
         ]}
       >
-        <GrainSheet color={theme.background} opacity={0.5} seed={29} />
+        <GrainSheet color={design.background} opacity={0.5} seed={29} />
       </Animated.View>
     </>
   )
@@ -354,7 +353,7 @@ function GrainSheet({ color, opacity, seed }: GrainSheetProps) {
 // The dots stand still. A curtain with a soft hole wanders over them, so it
 // looks as if a light passed behind.
 function LitDots({ box, color, isMoving }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const turn = useTurn({ milliseconds: 22_000, isMoving })
   const reactId = useId().replaceAll(':', '')
   const dotsId = `moving-dots-${reactId}`
@@ -399,17 +398,17 @@ function LitDots({ box, color, isMoving }: SceneProps) {
             <RadialGradient cx="50%" cy="50%" id={holeId} r="50%">
               <Stop
                 offset="0"
-                stopColor={theme.background}
+                stopColor={design.background}
                 stopOpacity={0.35}
               />
               <Stop
                 offset="0.42"
-                stopColor={theme.background}
+                stopColor={design.background}
                 stopOpacity={0.88}
               />
               <Stop
                 offset="1"
-                stopColor={theme.background}
+                stopColor={design.background}
                 stopOpacity={0.88}
               />
             </RadialGradient>
@@ -508,11 +507,11 @@ const GRAIN_SIDE = 140
 const GRAIN_COUNT = 4200
 const GRAIN_MARGIN = 24
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       overflow: 'hidden',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     layer: {
       ...StyleSheet.absoluteFill,

@@ -9,14 +9,14 @@ import {
   View,
 } from 'react-native'
 import { Announcement } from './announcement'
-import { Text } from './text'
-import type { Theme } from './theme'
+import type { Design } from './design'
 import {
   prepareLooks,
+  useDesign,
   useLooks,
-  useTheme,
   useVibration,
-} from './theme-provider'
+} from './design-provider'
+import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
@@ -44,7 +44,7 @@ export function DeleteHoldButton({
   isWaiting,
   onHeld,
 }: DeleteHoldButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
   const isRightToLeft = useRightToLeft()
@@ -166,7 +166,7 @@ export function DeleteHoldButton({
               style={[looks.words, { transform: [{ translateX: wordShift }] }]}
             >
               {isWaiting && (
-                <ActivityIndicator color={theme.destructiveForeground} />
+                <ActivityIndicator color={design.destructiveForeground} />
               )}
               {isWaiting == false && (
                 <Text numberOfLines={1} style={[looks.label, looks.plateLabel]}>
@@ -186,7 +186,7 @@ export function DeleteHoldButton({
 // Long enough to read the numbers going down, and to change your mind.
 const HOLD_MILLISECONDS = 2400
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     button: {
       height: 52,
@@ -195,21 +195,21 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       paddingHorizontal: 20,
       borderWidth: 1,
-      borderColor: theme.destructive,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.destructive,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       userSelect: 'none',
     },
     label: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 16,
       fontWeight: '600',
     },
     plate: {
       ...StyleSheet.absoluteFill,
       overflow: 'hidden',
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
       pointerEvents: 'none',
     },
     words: {
@@ -219,7 +219,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 20,
     },
     plateLabel: {
-      color: theme.destructiveForeground,
+      color: design.destructiveForeground,
     },
   })
 

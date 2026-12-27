@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Glass } from 'base-native/glass'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/glass.json'
@@ -38,12 +38,12 @@ const looks = StyleSheet.create({
     paddingVertical: 10,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
   },
   line: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 13,
   },
 })

@@ -1,6 +1,8 @@
 import { memo, useContext } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import type { ListBlock, ListItem, MarkdownBlock } from './markdown-blocks'
 import { MarkdownCode } from './markdown-code-box'
 import { MarkdownPhrases } from './markdown-phrases'
@@ -12,8 +14,6 @@ import {
 import { MarkdownTable } from './markdown-table'
 import { readPhrases } from './markdown-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface MarkdownBlocksProps {
   blocks: readonly MarkdownBlock[]
@@ -236,7 +236,7 @@ function ItemSign({ item, itemNumber, depth }: ItemSignProps) {
 
 function TaskBox({ item }: { item: ListItem }) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const letterSize = useLetterSize()
   const { canChangeTasks, changeTask } = useContext(sharedReading)
   const isDone = item.task == 'done'
@@ -259,7 +259,7 @@ function TaskBox({ item }: { item: ListItem }) {
       onPress={handlePress}
       style={[looks.taskBox, boxPlace, isDone && looks.taskBoxDone]}
     >
-      {isDone && <CheckMark color={theme.primaryForeground} />}
+      {isDone && <CheckMark color={design.primaryForeground} />}
     </Pressable>
   )
 }
@@ -312,7 +312,7 @@ const BULLET_SIDE = 5
 const TASK_BOX_SIDE = 18
 const TASK_BOX_TOUCH_ROOM = 13
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     blocks: {
       gap: 12,
@@ -330,12 +330,12 @@ function describeLooks(theme: Theme) {
       fontWeight: '600',
     },
     doneWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     quote: {
       paddingStart: 14,
       borderStartWidth: 2,
-      borderStartColor: theme.ring,
+      borderStartColor: design.ring,
     },
     list: {
       gap: 6,
@@ -352,7 +352,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'flex-end',
     },
     number: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontVariant: ['tabular-nums'],
     },
     bullet: {
@@ -360,12 +360,12 @@ function describeLooks(theme: Theme) {
       height: BULLET_SIDE,
       marginEnd: (TASK_BOX_SIDE - BULLET_SIDE) / 2,
       borderWidth: 1,
-      borderColor: theme.mutedForeground,
+      borderColor: design.mutedForeground,
       borderRadius: BULLET_SIDE,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     innerBullet: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     taskBox: {
       width: TASK_BOX_SIDE,
@@ -373,18 +373,18 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: theme.ring,
-      borderRadius: Math.min(theme.radiusMedium, 6),
+      borderColor: design.ring,
+      borderRadius: Math.min(design.radiusMedium, 6),
       borderCurve: 'continuous',
     },
     taskBoxDone: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     rule: {
       height: 1,
       marginVertical: 6,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
   })
 

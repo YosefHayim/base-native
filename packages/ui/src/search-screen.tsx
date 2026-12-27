@@ -11,6 +11,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { markFoundWords } from './help-search'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
@@ -36,8 +38,6 @@ import {
 } from './search-screen-words'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
   type SearchCall,
   useSearchAnswers,
@@ -440,7 +440,7 @@ interface RecentRowProps {
 }
 
 function RecentRow({ text, forgetLabel, onSearch, onForget }: RecentRowProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   function pickSearchLook({ pressed }: PressableStateCallbackType) {
@@ -458,7 +458,7 @@ function RecentRow({ text, forgetLabel, onSearch, onForget }: RecentRowProps) {
         }}
       >
         <Icon
-          color={theme.mutedForeground}
+          color={design.mutedForeground}
           height={20}
           name="clock"
           width={20}
@@ -475,7 +475,7 @@ function RecentRow({ text, forgetLabel, onSearch, onForget }: RecentRowProps) {
         onPress={onForget}
       >
         <Icon
-          color={theme.mutedForeground}
+          color={design.mutedForeground}
           height={18}
           name="close"
           width={18}
@@ -519,7 +519,7 @@ interface CompletionsProps {
 
 // What is typed steps back, and the words that come next stand out.
 function Completions({ completions, text, onSearch }: CompletionsProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   if (completions.length == 0) {
@@ -546,7 +546,7 @@ function Completions({ completions, text, onSearch }: CompletionsProps) {
               }}
             >
               <Icon
-                color={theme.mutedForeground}
+                color={design.mutedForeground}
                 height={20}
                 name="search"
                 width={20}
@@ -724,11 +724,11 @@ const SIDE_GAP = 24
 const WIDEST_CONTENT = 440
 const WAITING_WIDTHS = [168, 132, 190, 120]
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     top: {
       width: '100%',
@@ -749,7 +749,7 @@ function describeLooks(theme: Theme) {
       paddingEnd: SIDE_GAP,
     },
     cancelWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '500',
       lineHeight: 22,
@@ -797,7 +797,7 @@ function describeLooks(theme: Theme) {
       marginTop: -12,
     },
     headingWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontWeight: '500',
       lineHeight: 20,
@@ -814,7 +814,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     quietWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '600',
       lineHeight: 20,
@@ -835,7 +835,7 @@ function describeLooks(theme: Theme) {
     },
     recentWords: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       lineHeight: 22,
     },
@@ -862,10 +862,10 @@ function describeLooks(theme: Theme) {
       paddingVertical: 8,
       paddingHorizontal: 16,
       borderRadius: TOUCH_SIDE / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     ideaWords: {
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
       fontSize: 15,
       fontWeight: '500',
       lineHeight: 21,
@@ -881,20 +881,20 @@ function describeLooks(theme: Theme) {
     },
     completionWords: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
       lineHeight: 22,
     },
     typedPart: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontWeight: '400',
     },
     noResults: {
       paddingTop: 12,
     },
     noticeTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontWeight: '600',
       letterSpacing: -0.3,
@@ -902,7 +902,7 @@ function describeLooks(theme: Theme) {
     },
     noticeLine: {
       marginTop: 8,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
     },
@@ -927,7 +927,7 @@ function describeLooks(theme: Theme) {
     waitingPicture: {
       width: 48,
       height: 48,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
     waitingWords: {
       flex: 1,

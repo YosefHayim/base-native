@@ -6,11 +6,10 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
@@ -33,13 +32,13 @@ export function OrderRoad({
   isDelivered,
   label,
 }: OrderRoadProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const { offset, measureRoad } = useDrive(share)
-  let signColor = theme.foreground
+  let signColor = design.foreground
 
   if (isDelivered) {
-    signColor = theme.primaryForeground
+    signColor = design.primaryForeground
   }
 
   return (
@@ -140,7 +139,7 @@ const STOP_SIDE = 10
 // Longer than any phone or tablet. The lane cuts it off.
 const LONGEST_ROAD = 2000
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     road: {
       height: PARCEL_SIDE,
@@ -149,7 +148,7 @@ function describeLooks(theme: Theme) {
     track: {
       height: TRACK_HEIGHT,
       borderRadius: TRACK_HEIGHT / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     stops: {
       ...StyleSheet.absoluteFill,
@@ -162,13 +161,13 @@ function describeLooks(theme: Theme) {
       width: STOP_SIDE,
       height: STOP_SIDE,
       borderWidth: 2,
-      borderColor: theme.switchTrack,
+      borderColor: design.switchTrack,
       borderRadius: STOP_SIDE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     passedStop: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     lane: {
       ...StyleSheet.absoluteFill,
@@ -182,7 +181,7 @@ function describeLooks(theme: Theme) {
       end: PARCEL_SIDE / 2,
       width: LONGEST_ROAD,
       height: TRACK_HEIGHT,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     parcel: {
       width: PARCEL_SIDE,
@@ -190,12 +189,12 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 2,
-      borderColor: theme.primary,
+      borderColor: design.primary,
       borderRadius: PARCEL_SIDE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     parcelAtDoor: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
   })
 

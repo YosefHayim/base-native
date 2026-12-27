@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { SearchBar } from 'base-native/search-bar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 
@@ -76,7 +76,7 @@ const looks = StyleSheet.create({
     gap: 14,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontWeight: '700',
     letterSpacing: -0.5,
@@ -94,19 +94,19 @@ const looks = StyleSheet.create({
     gap: 2,
     minHeight: 60,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   recipeName: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   detail: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   hint: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
     textAlign: 'center',

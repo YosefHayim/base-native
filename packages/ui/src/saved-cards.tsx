@@ -10,6 +10,8 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { Button } from './button'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { SavedCardsRemovedRow, UndoTime } from './saved-cards-removed-row'
 import {
@@ -25,8 +27,6 @@ import {
   type SavedCard,
 } from './saved-cards-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useStillRows } from './use-still-rows'
 import { useUndoSeconds } from './use-undo-hold'
 import { useWords } from './use-words'
@@ -459,7 +459,7 @@ function readNoDay(): number | null {
   return null
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     whole: {
       alignSelf: 'stretch',
@@ -472,37 +472,37 @@ function describeLooks(theme: Theme) {
     },
     title: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
       letterSpacing: -0.2,
     },
     // Its word, not its plate, ends where the list ends.
     edit: {
-      marginEnd: -theme.buttonPaddingSmall,
+      marginEnd: -design.buttonPaddingSmall,
     },
     list: {
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     ruled: {
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     empty: {
       paddingHorizontal: 12,
       paddingVertical: 18,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     failed: {
       paddingHorizontal: 12,
       paddingBottom: 12,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 13,
       lineHeight: 18,
     },

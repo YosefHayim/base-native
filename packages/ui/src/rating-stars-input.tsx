@@ -8,7 +8,8 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import {
   keepRatingInRange,
@@ -19,8 +20,6 @@ import {
   STAR_INDEXES,
 } from './rating-stars-rules'
 import { RatingStar } from './rating-stars-star'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -311,20 +310,20 @@ function pickTabIndex(disabled: boolean) {
   return 0
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       alignSelf: 'flex-start',
       flexDirection: 'row',
       alignItems: 'center',
-      height: theme.controlHeight,
-      borderRadius: theme.radiusMedium,
+      height: design.controlHeight,
+      borderRadius: design.radiusMedium,
       cursor: 'pointer',
       touchAction: 'pan-y',
       userSelect: 'none',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 

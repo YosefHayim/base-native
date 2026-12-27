@@ -7,11 +7,11 @@ import {
   useDataTable,
 } from './data-table-state'
 import type { DataTableLabels } from './data-table-words'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 type MessageView = 'error' | 'empty' | 'no-match'
 
@@ -195,7 +195,7 @@ function WaitingCell({ column, rowIndex }: WaitingCellProps) {
 const BAR_SHARES = [0.72, 0.5, 0.86, 0.6, 0.78]
 const CELL_PADDING = 12
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     message: {
       minHeight: 264,
@@ -211,20 +211,20 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       marginBottom: 8,
       borderWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
       textAlign: 'center',
     },
     description: {
       maxWidth: 280,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       lineHeight: 19,
       textAlign: 'center',
     },
@@ -240,8 +240,8 @@ function describeLooks(theme: Theme) {
     },
     noticeWords: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize - 1,
+      color: design.foreground,
+      fontSize: design.labelSize - 1,
     },
     waitingRow: {
       flexDirection: 'row',
@@ -249,31 +249,31 @@ function describeLooks(theme: Theme) {
     },
     waitingRowBelowAnother: {
       borderTopWidth: StyleSheet.hairlineWidth,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     waitingCheck: {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     checkBar: {
-      width: theme.switchThumb,
-      height: theme.switchThumb,
-      borderRadius: Math.min(theme.radiusMedium / 2, 5),
+      width: design.switchThumb,
+      height: design.switchThumb,
+      borderRadius: Math.min(design.radiusMedium / 2, 5),
     },
     waitingCell: {
       flex: 1,
       justifyContent: 'center',
       paddingHorizontal: CELL_PADDING,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     waitingNumber: {
       alignItems: 'flex-end',
     },
     bar: {
       height: 10,
-      borderRadius: Math.min(theme.radiusMedium, 5),
+      borderRadius: Math.min(design.radiusMedium, 5),
     },
   })
 

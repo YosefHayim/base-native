@@ -12,12 +12,12 @@ import {
   isTaskDone,
   pickNextTask,
 } from './dashboard-screen-parts'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import { ScreenRowArrow } from './screen-row'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface TaskWords {
   finishTask: string
@@ -98,7 +98,7 @@ export function TaskLines({
 // The next task is large with its button, and the others wait below it. What is
 // done folds away, and can be taken back from there.
 export function NextTask({ tasks, doneTasks, words, onFinish }: TasksProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const nextTask = pickNextTask(tasks, doneTasks)
   const otherTasks = tasks.filter(function isOther(task) {
@@ -140,7 +140,7 @@ export function NextTask({ tasks, doneTasks, words, onFinish }: TasksProps) {
         <View accessibilityLiveRegion="polite" style={looks.allDone}>
           <View style={looks.allDoneSign}>
             <Icon
-              color={theme.foreground}
+              color={design.foreground}
               height={40}
               name="check-circle"
               strokeWidth={1.25}
@@ -257,14 +257,14 @@ interface CheckSignProps {
 }
 
 function CheckSign({ isDone }: CheckSignProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   return (
     <View style={[looks.sign, isDone && looks.signDone]}>
       {isDone && (
         <Icon
-          color={theme.primaryForeground}
+          color={design.primaryForeground}
           height={16}
           name="check"
           strokeWidth={2.25}
@@ -278,13 +278,13 @@ function CheckSign({ isDone }: CheckSignProps) {
 const TOUCH_SIDE = 44
 const SIGN_SIDE = 24
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     next: {
       paddingBottom: 28,
     },
     nextTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 34,
       fontWeight: '700',
       letterSpacing: -1,
@@ -307,7 +307,7 @@ function describeLooks(theme: Theme) {
       paddingBottom: 28,
     },
     why: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 19,
     },
@@ -317,7 +317,7 @@ function describeLooks(theme: Theme) {
       lineHeight: 23,
     },
     late: {
-      color: theme.destructive,
+      color: design.destructive,
       fontWeight: '600',
     },
     line: {
@@ -325,7 +325,7 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'stretch',
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     fold: {
       minHeight: 52,
@@ -334,11 +334,11 @@ function describeLooks(theme: Theme) {
       justifyContent: 'space-between',
       gap: 12,
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     foldWords: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
     },
@@ -354,12 +354,12 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: theme.mutedForeground,
+      borderColor: design.mutedForeground,
       borderRadius: SIGN_SIDE / 2,
     },
     signDone: {
-      borderColor: theme.primary,
-      backgroundColor: theme.primary,
+      borderColor: design.primary,
+      backgroundColor: design.primary,
     },
     lineWords: {
       flex: 1,
@@ -376,12 +376,12 @@ function describeLooks(theme: Theme) {
       gap: 2,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       lineHeight: 22,
     },
     titleDone: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       textDecorationLine: 'line-through',
     },
   })

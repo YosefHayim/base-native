@@ -1,13 +1,13 @@
 import type { RefObject } from 'react'
 import { StyleSheet, View, type ViewInstance } from 'react-native'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { FloatingPanel } from './floating-panel'
 import { Icon, type IconName } from './icon'
 import { describePanelLooks } from './panel-looks'
 import { PanelRow, type PanelRowRole } from './panel-row'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface SplitButtonAction {
   label: string
@@ -80,12 +80,12 @@ export function SplitButtonMenu({
 function MenuRow({ action, onChoose }: MenuRowProps) {
   const panel = useLooks(describePanelLooks)
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
-  let ink = theme.foreground
+  let ink = design.foreground
 
   if (action.destructive) {
-    ink = theme.destructive
+    ink = design.destructive
   }
 
   return (
@@ -127,7 +127,7 @@ function pickRowRole(isSelected: boolean | undefined): PanelRowRole {
 const LEAST_WIDTH = 220
 const MOST_WIDTH = 320
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     words: {
       flex: 1,
@@ -137,8 +137,8 @@ function describeLooks(theme: Theme) {
       lineHeight: 20,
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       lineHeight: 18,
     },
   })

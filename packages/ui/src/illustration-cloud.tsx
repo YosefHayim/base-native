@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   CABLE,
   CABLE_SHINE,
@@ -31,7 +31,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const CABLE_TOP = { x: 119, y: 84 }
 const CABLE_END = { x: 119, y: 120 }
@@ -99,7 +98,7 @@ const tryingLamp: Moves = {
 }
 
 function CloudPicture({ accent, accentInk, isDetailed }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
@@ -116,7 +115,7 @@ function CloudPicture({ accent, accentInk, isDetailed }: SceneProps) {
       <Moving answer={nudgedCloud} story={floatingCloud}>
         <Moving answer={hitCable} pivot={CABLE_TOP} story={reachingCable}>
           <Drawing>
-            <Path d={CABLE} fill="none" stroke={theme.ring} strokeWidth={5} />
+            <Path d={CABLE} fill="none" stroke={design.ring} strokeWidth={5} />
             <Path
               d={CABLE_SHINE}
               fill="none"
@@ -129,7 +128,7 @@ function CloudPicture({ accent, accentInk, isDetailed }: SceneProps) {
           <Moving answer={hitPlug} pivot={CABLE_END} story={laggingPlug}>
             <Drawing>
               <Surface
-                color={theme.ring}
+                color={design.ring}
                 direction="across"
                 light={[0.5, 0, -0.2]}
                 path={PRONGS}
@@ -154,7 +153,7 @@ function CloudPicture({ accent, accentInk, isDetailed }: SceneProps) {
         </Moving>
 
         <Drawing clip={CLOUD}>
-          <Surface color={theme.border} path={CLOUD} />
+          <Surface color={design.border} path={CLOUD} />
           <Puff radius={27} x={149} y={50} />
           <Puff radius={35} x={108} y={52} />
           <Puff radius={22} x={177} y={72} />
@@ -179,7 +178,7 @@ interface PuffProps {
 
 // A ball of cloud that throws a soft shade on the ones behind it.
 function Puff({ x, y, radius }: PuffProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const shadeRadius = radius + 14
   const arc = `A${radius} ${radius} 0 1 1`
   const circle = `M${x - radius} ${y}${arc} ${x + radius} ${y}${arc} ${x - radius} ${y}Z`
@@ -194,7 +193,7 @@ function Puff({ x, y, radius }: PuffProps) {
         y={y}
       />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="round"
         light={[0.5, 0.2, 0]}
         path={circle}
@@ -204,22 +203,22 @@ function Puff({ x, y, radius }: PuffProps) {
 }
 
 function Socket() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.02, 0.36, 0.42, 0.46, 0.4, 0.26, 0.04, -0.14, -0.22]}
         path={SOCKET_SIDE}
       />
-      <Surface color={theme.border} light={[0.7, 0.1]} path={SOCKET_RIM} />
-      <Surface color={theme.border} light={[0.5, 0.08]} path={SOCKET_TOP} />
+      <Surface color={design.border} light={[0.7, 0.1]} path={SOCKET_RIM} />
+      <Surface color={design.border} light={[0.5, 0.08]} path={SOCKET_TOP} />
       <Path d={SOCKET_DIP} fill={SHADE} fillOpacity={0.14} />
-      <Surface color={theme.border} light={[0.1, 0.4]} path={SOCKET_PLATE} />
+      <Surface color={design.border} light={[0.1, 0.4]} path={SOCKET_PLATE} />
       <Path d={SOCKET_HOLES} fill={SHADE} fillOpacity={0.72} />
-      <Surface color={theme.viewerControl} light={[0.2, 0]} path={LAMP} />
+      <Surface color={design.viewerControl} light={[0.2, 0]} path={LAMP} />
     </>
   )
 }

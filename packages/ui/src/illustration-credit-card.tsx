@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   CARD,
   CARD_EDGE,
@@ -37,7 +37,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const LINE_START = { x: 90.8, y: 139.8 }
 const LINE_TILT = 105.8
@@ -182,14 +181,14 @@ interface CardProps {
 }
 
 function Card({ accent, accentInk, isDetailed }: CardProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Surface color={accent} light={[0.35, 0.2, -0.2]} path={CARD_EDGE} />
       <Surface color={accent} light={[0.32, 0.08, 0]} path={CARD} />
       <Path d={CARD_SHINE} fill={LIGHT} fillOpacity={0.06} />
-      <Surface color={theme.ring} light={[0.7, 0.15]} path={CHIP} />
+      <Surface color={design.ring} light={[0.7, 0.15]} path={CHIP} />
 
       {isDetailed && (
         <>
@@ -213,27 +212,31 @@ interface ReaderProps {
 }
 
 function Reader({ isDetailed }: ReaderProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
-      <Surface color={theme.border} path={READER_CORE} />
-      <Surface color={theme.border} light={[-0.5, -0.6]} path={READER_FOOT} />
+      <Surface color={design.border} path={READER_CORE} />
+      <Surface color={design.border} light={[-0.5, -0.6]} path={READER_FOOT} />
       <Surface
-        color={theme.border}
+        color={design.border}
         direction="across"
         light={[0.02, 0.36, 0.41, 0.46, 0.4, 0.29, 0.04, -0.12, -0.22]}
         path={READER_BODY}
       />
       <Surface direction="down" light={[0, 0, -0.1]} path={READER_BODY} />
-      <Surface color={theme.border} light={[0.7, 0.1]} path={READER_SHOULDER} />
       <Surface
-        color={theme.border}
+        color={design.border}
+        light={[0.7, 0.1]}
+        path={READER_SHOULDER}
+      />
+      <Surface
+        color={design.border}
         direction="across"
         light={[0.32, 0.66, 0.71, 0.76, 0.7, 0.59, 0.34, 0.18, 0.08]}
         path={READER_BEVEL}
       />
-      <Surface color={theme.border} light={[0.62, 0.12]} path={READER_TOP} />
+      <Surface color={design.border} light={[0.62, 0.12]} path={READER_TOP} />
       <Path
         d={SLOT}
         fill={SHADE}
@@ -243,7 +246,7 @@ function Reader({ isDetailed }: ReaderProps) {
         strokeWidth={0.8}
       />
       <Surface
-        color={theme.viewerControl}
+        color={design.viewerControl}
         light={[0.16, 0.05, 0, 0]}
         path={SCREEN}
       />
@@ -256,7 +259,7 @@ function Reader({ isDetailed }: ReaderProps) {
       />
 
       {isDetailed && (
-        <Surface color={theme.switchTrack} light={[0.3, 0.05]} path={KEYS} />
+        <Surface color={design.switchTrack} light={[0.3, 0.05]} path={KEYS} />
       )}
     </>
   )

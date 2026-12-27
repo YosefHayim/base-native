@@ -11,12 +11,12 @@ import Svg, { Line, Path } from 'react-native-svg'
 import { useIsRightToLeft } from './chart-axis'
 import { type PlotSize, readAmountY } from './chart-scale'
 import { ChartShape } from './chart-shape'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { readShares } from './metric-drawing'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
   type GoodDirection,
   pickTrendTone,
@@ -76,7 +76,7 @@ export function TrendLine({
   entrance,
 }: TrendLineProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useIsRightToLeft()
   const plot = PLOTS[size]
   const trend = readTrend(amounts)
@@ -129,7 +129,7 @@ export function TrendLine({
         {showChange && (
           <View style={looks.change}>
             <DirectionMark
-              color={pickToneColor(tone, theme)}
+              color={pickToneColor(tone, design)}
               direction={trend.direction}
             />
 
@@ -138,7 +138,7 @@ export function TrendLine({
               style={[
                 looks.changeWords,
                 size == 'sm' && looks.smallWords,
-                { color: pickToneColor(tone, theme) },
+                { color: pickToneColor(tone, design) },
               ]}
             >
               {changeWords}
@@ -153,7 +153,7 @@ export function TrendLine({
 // Where the line began, so up and down can be seen in the drawing itself.
 function StartLevel({ height, size }: LastPointProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const level = useGlide({ start: height, target: height, mix: mixNumbers })
   const y = readAmountY(level, size)
 
@@ -161,7 +161,7 @@ function StartLevel({ height, size }: LastPointProps) {
     <View aria-hidden={true} style={looks.startLevel}>
       <Svg height={size.height} width={size.width}>
         <Line
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeDasharray="1 3"
           strokeLinecap="round"
           strokeOpacity={0.7}
@@ -283,20 +283,20 @@ const POINT_ARRIVES_AT = 0.8
 const RING_MILLISECONDS = 700
 const MARK_SIDE = 10
 
-function pickToneColor(tone: TrendTone, theme: Theme): string {
+function pickToneColor(tone: TrendTone, design: Design): string {
   switch (tone) {
     case 'good':
-      return theme.foreground
+      return design.foreground
 
     case 'bad':
-      return theme.destructive
+      return design.destructive
 
     case 'neutral':
-      return theme.mutedForeground
+      return design.mutedForeground
   }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'flex-start',
@@ -323,7 +323,7 @@ function describeLooks(theme: Theme) {
       width: POINT_SIDE,
       height: POINT_SIDE,
       borderRadius: POINT_SIDE / 2,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     ring: {
       position: 'absolute',
@@ -334,12 +334,12 @@ function describeLooks(theme: Theme) {
       gap: 3,
     },
     changeWords: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
       fontVariant: ['tabular-nums'],
     },
     smallWords: {
-      fontSize: theme.labelSize - 1,
+      fontSize: design.labelSize - 1,
     },
   })
 

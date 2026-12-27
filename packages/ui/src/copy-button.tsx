@@ -13,10 +13,10 @@ import Svg, { Path, Rect } from 'react-native-svg'
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
 import { copyText } from './copy-text'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useSharedWords } from './use-words'
 
@@ -62,13 +62,13 @@ export function CopyButton({
   entrance,
 }: CopyButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const words = useSharedWords({ copy: label, copied: copiedLabel })
   const [isCopied, setIsCopied] = useState(false)
   const [copyCount, setCopyCount] = useState(0)
   const shownLabel = pickShownLabel(isCopied, words.copy, words.copied)
   const plateLook = pickPlateLook(variant, size, looks)
-  const plateHeight = readPlateHeight(size, theme)
+  const plateHeight = readPlateHeight(size, design)
 
   useEffect(
     function goBackAfterAWhile() {
@@ -144,7 +144,7 @@ export function CopyButton({
 
 function CopyGlyph({ isCopied }: CopyGlyphProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const timeScale = useTimeScale()
   const [checkProgress] = useState(function createCheckProgress() {
     return new Animated.Value(HIDDEN)
@@ -185,11 +185,11 @@ function CopyGlyph({ isCopied }: CopyGlyphProps) {
   return (
     <View style={looks.glyph}>
       <Animated.View style={{ opacity: sheetsOpacity }}>
-        <TwoSheets color={theme.foreground} />
+        <TwoSheets color={design.foreground} />
       </Animated.View>
 
       <Animated.View style={[looks.check, checkMotion]}>
-        <CheckMark color={theme.primaryInk} />
+        <CheckMark color={design.primaryInk} />
       </Animated.View>
     </View>
   )
@@ -229,16 +229,16 @@ function WidthHolders({ label, copiedLabel }: WidthHoldersProps) {
   )
 }
 
-function readPlateHeight(size: CopyButtonSize, theme: Theme): number {
+function readPlateHeight(size: CopyButtonSize, design: Design): number {
   switch (size) {
     case 'sm':
-      return theme.controlHeightSmall
+      return design.controlHeightSmall
 
     case 'md':
-      return theme.controlHeight
+      return design.controlHeight
 
     case 'lg':
-      return theme.controlHeightLarge
+      return design.controlHeightLarge
   }
 }
 
@@ -285,46 +285,46 @@ const GLYPH_SIDE = 16
 const GLYPH_STROKE_WIDTH = 1.5
 const COMFORTABLE_TOUCH_HEIGHT = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     plate: {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     small: {
-      height: theme.controlHeightSmall,
-      paddingHorizontal: theme.buttonPaddingSmall,
+      height: design.controlHeightSmall,
+      paddingHorizontal: design.buttonPaddingSmall,
     },
     medium: {
-      height: theme.controlHeight,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
+      height: design.controlHeight,
+      paddingHorizontal: design.buttonPaddingHorizontal,
     },
     large: {
-      height: theme.controlHeightLarge,
-      paddingHorizontal: theme.buttonPaddingLarge,
+      height: design.controlHeightLarge,
+      paddingHorizontal: design.buttonPaddingLarge,
     },
     iconOnly: {
       aspectRatio: 1,
       paddingHorizontal: 0,
-      borderColor: theme.transparent,
-      backgroundColor: theme.transparent,
+      borderColor: design.transparent,
+      backgroundColor: design.transparent,
     },
     pressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
       transform: [{ scale: 0.98 }],
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     face: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     glyph: {
       width: GLYPH_SIDE,
@@ -336,15 +336,15 @@ function describeLooks(theme: Theme) {
       start: 0,
     },
     label: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     widthHolders: {
       height: 0,
       overflow: 'hidden',
       opacity: 0,
-      paddingStart: GLYPH_SIDE + theme.actionGap,
+      paddingStart: GLYPH_SIDE + design.actionGap,
     },
   })
 

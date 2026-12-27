@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from 'base-native/card'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text } from 'react-native'
 import copy from '@/copy/card.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -67,19 +67,19 @@ export function CardPreview() {
 const looks = StyleSheet.create({
   card: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   action: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
   message: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
   footer: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

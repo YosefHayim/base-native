@@ -8,13 +8,13 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from 'base-native/breadcrumb'
+import { design } from 'base-native/design'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from 'base-native/dropdown-menu'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 
@@ -231,10 +231,10 @@ const looks = StyleSheet.create({
   accountTrigger: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   accountName: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })

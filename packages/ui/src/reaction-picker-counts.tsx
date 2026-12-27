@@ -6,11 +6,11 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import type { ReactionCount } from './reaction-picker-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface ReactionCountsProps {
   counts: readonly ReactionCount[]
@@ -131,7 +131,7 @@ const PILL_HEIGHT = 28
 // How far the counts lie over the lower edge of the message.
 const OVERLAP = 8
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     counts: {
       flexDirection: 'row',
@@ -157,22 +157,22 @@ function describeLooks(theme: Theme) {
       gap: 4,
       paddingHorizontal: 7,
       borderWidth: 2,
-      borderColor: theme.background,
+      borderColor: design.background,
       borderRadius: PILL_HEIGHT / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     minePill: {
-      boxShadow: `inset 0 0 0 1.5px ${theme.primaryInk}`,
+      boxShadow: `inset 0 0 0 1.5px ${design.primaryInk}`,
     },
     pressedPill: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     emoji: {
       fontSize: 13,
       lineHeight: 18,
     },
     count: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',

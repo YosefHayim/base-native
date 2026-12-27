@@ -7,6 +7,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { formatClockTime } from './journey-line-route'
 import { MapStopPin } from './map-stops-pin'
@@ -24,8 +26,6 @@ import { englishMapStopsWords, type MapStopsWords } from './map-stops-words'
 import { ReorderList } from './reorder-list'
 import type { ReorderMove } from './reorder-list-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { MapStop, PlannedStop } from './map-stops-times'
@@ -413,15 +413,15 @@ function readNoTravel() {
   return 0
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
       height: DEFAULT_HEIGHT,
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     view: {
       flex: 1,
@@ -451,36 +451,36 @@ function describeLooks(theme: Theme) {
       columnGap: 6,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 17,
       fontWeight: '600',
       letterSpacing: -0.3,
     },
     name: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       lineHeight: 18,
       fontWeight: '500',
       letterSpacing: -0.1,
     },
     line: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },
     lateLine: {
-      color: theme.destructive,
+      color: design.destructive,
       fontWeight: '500',
     },
     bigTime: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 17,
       fontWeight: '600',
       letterSpacing: -0.3,
       fontVariant: ['tabular-nums'],
     },
     time: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
     },

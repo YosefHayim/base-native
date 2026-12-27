@@ -1,7 +1,7 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { DirectionProvider } from 'base-native/direction'
 import { SourcePeek } from 'base-native/source-peek'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -88,17 +88,17 @@ function HeldPeek() {
 
 const looks = StyleSheet.create({
   smallWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     lineHeight: 21,
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     lineHeight: 25,
   },
   largeWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 21,
     fontWeight: '600',
     letterSpacing: -0.4,

@@ -1,7 +1,7 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { Markdown } from 'base-native/markdown'
 import { StreamingText } from 'base-native/streaming-text'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/streaming-text.json'
@@ -87,9 +87,9 @@ const looks = StyleSheet.create({
     minHeight: 380,
   },
   raw: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
-    lineHeight: theme.bodySize * 1.55,
+    color: design.foreground,
+    fontSize: design.bodySize,
+    lineHeight: design.bodySize * 1.55,
   },
   again: {
     alignItems: 'flex-start',

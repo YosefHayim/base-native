@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Slider } from 'base-native/slider'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/slider.json'
@@ -66,10 +66,10 @@ export function SliderPreview() {
 const looks = StyleSheet.create({
   sample: {
     width: '100%',
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
 })

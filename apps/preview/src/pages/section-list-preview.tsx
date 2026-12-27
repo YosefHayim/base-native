@@ -1,11 +1,11 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { ListFooter } from 'base-native/list-footer'
 import {
   type ListRow,
   type ListSection,
   SectionList,
 } from 'base-native/section-list'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -122,8 +122,8 @@ const looks = StyleSheet.create({
     width: '100%',
     height: 320,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
   },
   header: {
     alignItems: 'flex-start',
@@ -131,7 +131,7 @@ const looks = StyleSheet.create({
     padding: 16,
   },
   words: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },

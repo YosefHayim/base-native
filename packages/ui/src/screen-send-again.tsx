@@ -5,10 +5,9 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text } from './text'
-
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { writeSecondsLeft } from './use-resend-wait'
 
 export interface ScreenSendAgainWords {
@@ -39,7 +38,7 @@ export function ScreenSendAgain({
   onSendAgain,
   onOtherEmail,
 }: ScreenSendAgainProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isCounting = secondsLeft > 0
   const canSendAgain = isCounting == false && isSending == false
@@ -56,7 +55,7 @@ export function ScreenSendAgain({
 
       {isSending && (
         <View style={looks.link}>
-          <ActivityIndicator color={theme.mutedForeground} />
+          <ActivityIndicator color={design.mutedForeground} />
         </View>
       )}
 
@@ -90,7 +89,7 @@ function QuietLink({ label, onPress }: QuietLinkProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       flexDirection: 'row',
@@ -106,12 +105,12 @@ function describeLooks(theme: Theme) {
       opacity: 0.6,
     },
     linkWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
     },
     counting: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       fontVariant: ['tabular-nums'],
     },

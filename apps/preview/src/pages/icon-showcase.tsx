@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   Icon,
   type IconGroup,
@@ -5,7 +6,6 @@ import {
   listIconGroups,
 } from 'base-native/icon'
 import { SearchBar } from 'base-native/search-bar'
-import { theme } from 'base-native/theme'
 import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useEffect, useState } from 'react'
 import {
@@ -320,7 +320,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   phoneSheet: {
@@ -343,7 +343,7 @@ const looks = StyleSheet.create({
     gap: 10,
   },
   hint: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
   },
@@ -352,7 +352,7 @@ const looks = StyleSheet.create({
   },
   groupTitle: {
     paddingHorizontal: 6,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -375,7 +375,7 @@ const looks = StyleSheet.create({
     borderCurve: 'continuous',
   },
   hoveredIcon: {
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   pressedIcon: {
     backgroundColor: docsColors.accentSoft,
@@ -386,7 +386,7 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
   name: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 11.5,
     lineHeight: 16,
   },
@@ -400,7 +400,7 @@ const looks = StyleSheet.create({
     paddingVertical: 48,
   },
   emptyTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
     textAlign: 'center',

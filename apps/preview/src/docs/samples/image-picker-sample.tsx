@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { ImagePicker } from 'base-native/image-picker'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/image-picker.json'
@@ -17,12 +17,12 @@ export function ImagePickerSample() {
 }
 
 // The picker is wider than the thumbnail and its buttons sit under the picture.
-const centringOffset = (clippedSampleWidth - theme.dialogMaxWidth) / 2
+const centringOffset = (clippedSampleWidth - design.dialogMaxWidth) / 2
 const hiddenPictureTop = -100
 
 const looks = StyleSheet.create({
   centred: {
-    width: theme.dialogMaxWidth,
+    width: design.dialogMaxWidth,
     marginStart: centringOffset,
     marginTop: hiddenPictureTop,
   },

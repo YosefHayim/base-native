@@ -1,7 +1,7 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { writeWithCommas } from 'base-native/number-ticker'
 import { SavingsJar } from 'base-native/savings-jar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -121,9 +121,9 @@ const looks = StyleSheet.create({
     marginTop: -12,
     paddingTop: 24,
     paddingBottom: 20,
-    borderRadius: theme.radiusExtraLarge,
+    borderRadius: design.radiusExtraLarge,
     borderCurve: 'continuous',
-    backgroundColor: theme.accent,
+    backgroundColor: design.accent,
   },
   next: {
     minHeight: 76,
@@ -131,7 +131,7 @@ const looks = StyleSheet.create({
     gap: 14,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',

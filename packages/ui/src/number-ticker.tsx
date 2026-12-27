@@ -7,6 +7,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { DigitReel } from './digit-reel'
 import { useLocale } from './locale'
 import {
@@ -15,8 +17,6 @@ import {
   pickPhoneDirection,
 } from './moving-number'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type NumberTickerSize = 'sm' | 'md' | 'lg'
 
@@ -50,12 +50,12 @@ export function NumberTicker({
 }: NumberTickerProps) {
   const looks = useLooks(describeLooks)
   const writeInLanguage = useNumberWriter()
-  const theme = useTheme()
+  const design = useDesign()
   const { fontScale } = useWindowDimensions()
 
   // The font grows with the phone's text size here, and not by itself, so a row
   // of the reel is always exactly as high as its digit.
-  const fontSize = Math.round(pickFontSize(size, theme) * fontScale)
+  const fontSize = Math.round(pickFontSize(size, design) * fontScale)
   const rowHeight = Math.round(fontSize * LINE_HEIGHT_SHARE)
   const letterStyle = [looks.letters, { fontSize, lineHeight: rowHeight }]
   const writeNumber = format ?? writeInLanguage
@@ -154,7 +154,7 @@ function RollingNumber({
 const ROLL_MILLISECONDS = 700
 const LINE_HEIGHT_SHARE = 1.2
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'flex-start',
@@ -164,7 +164,7 @@ function describeLooks(theme: Theme) {
       userSelect: 'none',
     },
     letters: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       includeFontPadding: false,
@@ -174,23 +174,23 @@ function describeLooks(theme: Theme) {
       top: 0,
       start: 0,
       end: 0,
-      color: theme.transparent,
+      color: design.transparent,
     },
   })
 
   return looks
 }
 
-function pickFontSize(size: NumberTickerSize, theme: Theme): number {
+function pickFontSize(size: NumberTickerSize, design: Design): number {
   switch (size) {
     case 'sm':
-      return theme.bodySize
+      return design.bodySize
 
     case 'md':
-      return theme.pageTitleSize
+      return design.pageTitleSize
 
     case 'lg':
-      return theme.pageTitleSize * 1.6
+      return design.pageTitleSize * 1.6
   }
 }
 

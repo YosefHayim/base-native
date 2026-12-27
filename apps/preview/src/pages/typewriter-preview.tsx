@@ -1,5 +1,5 @@
 import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { Typewriter } from 'base-native/typewriter'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
@@ -81,7 +81,7 @@ const looks = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderWidth: 1,
-    borderColor: theme.input,
+    borderColor: design.input,
     borderRadius: 999,
   },
 })

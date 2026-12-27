@@ -37,7 +37,7 @@ const STEADY_VOICE = 0.55
 
 export function VoiceDrawingBoard({ copy, Drawing }: VoiceDrawingBoardProps) {
   // Opened by its own address, the page has no colors yet.
-  useEffect(function installBoardTheme() {
+  useEffect(function installBoardDesign() {
     installThemeColors()
   }, [])
 

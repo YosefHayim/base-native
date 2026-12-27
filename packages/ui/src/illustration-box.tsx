@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   breathingLongFlap,
   breathingShortFlap,
@@ -42,7 +42,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const BOX_FOOT = { x: 142, y: 198 }
 const TAG_MIDDLE = { x: 142, y: 46 }
@@ -56,7 +55,7 @@ const LONG_FOLD_TILT = 15.8
 const SHORT_FOLD_TILT = -36
 
 function BoxPicture({ accent, accentInk, isDetailed }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
@@ -87,12 +86,12 @@ function BoxPicture({ accent, accentInk, isDetailed }: SceneProps) {
 
         <Drawing>
           <Surface
-            color={theme.border}
+            color={design.border}
             light={[-0.3, -0.5]}
             path={INNER_LEFT_WALL}
           />
           <Surface
-            color={theme.border}
+            color={design.border}
             direction="down"
             light={[-0.12, -0.42]}
             path={INNER_BACK_WALL}
@@ -147,16 +146,16 @@ interface FlapProps {
 }
 
 function Flap({ face, edge, light, tape }: FlapProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.border} light={[-0.16, -0.3]} path={edge} />
-      <Surface color={theme.border} light={light} path={face} />
+      <Surface color={design.border} light={[-0.16, -0.3]} path={edge} />
+      <Surface color={design.border} light={light} path={face} />
 
       {tape != null && (
         <>
-          <Path d={tape} fill={theme.switchTrack} fillOpacity={0.5} />
+          <Path d={tape} fill={design.switchTrack} fillOpacity={0.5} />
           <Surface light={[0.5, 0.1, 0.3]} path={tape} />
         </>
       )}
@@ -171,14 +170,14 @@ interface TagProps {
 }
 
 function Tag({ accent, accentInk, isDetailed }: TagProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
       <Path
         {...FINE_LINE}
         d={TAG_STRING}
-        stroke={theme.ring}
+        stroke={design.ring}
         strokeWidth={1.6}
       />
       <Surface color={accent} light={[0.3, -0.25]} path={TAG_EDGE} />
@@ -201,19 +200,19 @@ interface WallsProps {
 }
 
 function Walls({ isDetailed }: WallsProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Drawing>
-      <Surface color={theme.border} light={[0.46, 0.1]} path={LEFT_WALL} />
-      <Surface color={theme.border} light={[-0.13, -0.26]} path={RIGHT_WALL} />
+      <Surface color={design.border} light={[0.46, 0.1]} path={LEFT_WALL} />
+      <Surface color={design.border} light={[-0.13, -0.26]} path={RIGHT_WALL} />
       <Surface direction="down" light={[-0.3, 0]} path={LEFT_FLAP_SHADE} />
       <Surface direction="down" light={[-0.32, 0]} path={RIGHT_FLAP_SHADE} />
       <Path d={CORNER} stroke={LIGHT} strokeOpacity={0.4} />
 
       {isDetailed && (
         <>
-          <Surface color={theme.accent} light={[0.6, 0.3]} path={LABEL} />
+          <Surface color={design.accent} light={[0.6, 0.3]} path={LABEL} />
           <Path
             {...FINE_LINE}
             d={LABEL_TEXT}

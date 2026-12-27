@@ -1,6 +1,6 @@
 import { Bubble, BubbleContent } from 'base-native/bubble'
+import { design } from 'base-native/design'
 import { ReplyQuote, SwipeReply } from 'base-native/swipe-reply'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -99,7 +99,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   status: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     textAlign: 'center',
   },
@@ -109,8 +109,8 @@ const looks = StyleSheet.create({
   answerText: {
     paddingHorizontal: 10,
     paddingBottom: 8,
-    color: theme.primaryForeground,
-    fontSize: theme.labelSize,
+    color: design.primaryForeground,
+    fontSize: design.labelSize,
     lineHeight: 20,
   },
 })

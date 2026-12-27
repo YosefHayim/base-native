@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import type { Href } from 'expo-router'
 import { StyleSheet, Text } from 'react-native'
 
@@ -33,7 +33,7 @@ const looks = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 12,
     borderCurve: 'continuous',
-    backgroundColor: theme.foreground,
+    backgroundColor: design.foreground,
   },
   smallLink: {
     height: 36,
@@ -44,7 +44,7 @@ const looks = StyleSheet.create({
     opacity: 0.86,
   },
   label: {
-    color: theme.background,
+    color: design.background,
     fontSize: 15,
     fontWeight: '500',
   },

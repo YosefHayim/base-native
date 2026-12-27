@@ -7,12 +7,12 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
@@ -216,17 +216,17 @@ function SettingsSteps({ title, steps }: SettingsStepsProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     problem: {
       paddingBottom: 12,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 14,
       lineHeight: 20,
     },
     next: {
       paddingBottom: 12,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
       textAlign: 'center',
@@ -236,7 +236,7 @@ function describeLooks(theme: Theme) {
     },
     stepsTitle: {
       paddingBottom: 8,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       lineHeight: 23,
     },
@@ -246,17 +246,17 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       gap: 16,
       borderTopWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     stepNumber: {
       minWidth: 12,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       fontVariant: ['tabular-nums'],
     },
     stepWords: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
       lineHeight: 23,

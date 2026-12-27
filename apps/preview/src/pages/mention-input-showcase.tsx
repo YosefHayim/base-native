@@ -1,10 +1,10 @@
 import { Avatar } from 'base-native/avatar'
+import { design } from 'base-native/design'
 import {
   MentionInput,
   type MentionMessage,
   MentionText,
 } from 'base-native/mention-input'
-import { theme } from 'base-native/theme'
 import { useRef, useState } from 'react'
 import {
   ScrollView,
@@ -88,13 +88,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   thread: {
@@ -114,7 +114,7 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   writer: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },

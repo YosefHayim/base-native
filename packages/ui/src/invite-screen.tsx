@@ -3,6 +3,8 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { Avatar } from './avatar'
 import { CopyButton } from './copy-button'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { InviteTable } from './invite-screen-table'
 import {
@@ -13,8 +15,6 @@ import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
@@ -61,7 +61,7 @@ export function InviteScreen({
   style,
 }: InviteScreenProps) {
   const words = useWords('inviteScreen', englishInviteScreenWords, ownWords)
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const { isSending, problem, send } = useScreenSend(words.failed)
 
@@ -98,7 +98,7 @@ export function InviteScreen({
             label={words.share}
             sign={
               <Icon
-                color={theme.primaryForeground}
+                color={design.primaryForeground}
                 height={20}
                 name="share"
                 width={20}
@@ -218,7 +218,7 @@ function CopyLine({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     copyLine: {
       minHeight: 72,
@@ -227,19 +227,19 @@ function describeLooks(theme: Theme) {
       gap: 12,
       paddingVertical: 12,
       borderTopWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     copyWords: {
       flex: 1,
       gap: 2,
     },
     copyLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
     },
     link: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 17,
       fontWeight: '500',
       lineHeight: 24,
@@ -252,7 +252,7 @@ function describeLooks(theme: Theme) {
       lineHeight: 38,
     },
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 15,
       lineHeight: 21,
     },

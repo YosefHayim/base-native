@@ -7,7 +7,7 @@ import {
   readSeriesColor,
   readSeriesForm,
 } from './chart-series-look'
-import { theme } from './theme'
+import { design } from './design'
 
 const fourSeries = [0, 1, 2, 3]
 
@@ -18,10 +18,10 @@ describe('four series in one chart', function describeFourSeries() {
   })
 
   test('the first one wears the color of the brand', function wearsBrand() {
-    const brandTheme = { ...theme, primaryInk: '#0a5bd8' }
+    const brandDesign = { ...design, primaryInk: '#0a5bd8' }
 
-    expect(readSeriesColor(0, brandTheme)).toBe('#0a5bd8')
-    expect(readSeriesColor(2, brandTheme)).not.toBe('#0a5bd8')
+    expect(readSeriesColor(0, brandDesign)).toBe('#0a5bd8')
+    expect(readSeriesColor(2, brandDesign)).not.toBe('#0a5bd8')
   })
 
   test('a very thin bar still shows its hole', function keepsHole() {
@@ -37,8 +37,8 @@ describe('the colors of the app', function describeOwnColors() {
     pastries: { label: 'Pastries sold' },
   }
 
-  test('a color of the app replaces the one of the theme', function usesOwnColor() {
-    expect(readSeriesColor(1, theme, '#b45309')).toBe('#b45309')
+  test('a color of the app replaces the one of the design', function usesOwnColor() {
+    expect(readSeriesColor(1, design, '#b45309')).toBe('#b45309')
   })
 
   test('a series finds its color by its name or its label', function findsColor() {

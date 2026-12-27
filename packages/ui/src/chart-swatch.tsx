@@ -6,7 +6,7 @@ import {
   type SeriesForm,
   SOFT_STRENGTH,
 } from './chart-series-look'
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 
 interface ChartSwatchProps {
   seriesIndex: number
@@ -55,9 +55,9 @@ export function ChartSwatch({
   color,
   isLine = false,
 }: ChartSwatchProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const form = readSeriesForm(seriesIndex)
-  const seriesColor = readSeriesColor(seriesIndex, theme, color)
+  const seriesColor = readSeriesColor(seriesIndex, design, color)
 
   if (isLine) {
     return <SwatchLine color={seriesColor} form={form} />
@@ -79,9 +79,9 @@ function SwatchLine({ form, color }: SwatchPartProps) {
 }
 
 function SwatchSquare({ form, color }: SwatchPartProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const inside = { backgroundColor: color }
-  const outline = { backgroundColor: theme.background, borderColor: color }
+  const outline = { backgroundColor: design.background, borderColor: color }
 
   if (form == 'solid') {
     return <View style={[looks.square, inside]} />

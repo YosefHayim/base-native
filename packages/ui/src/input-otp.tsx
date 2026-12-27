@@ -6,10 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 // React Native's TextInput types omit aria-required. Web still reads it.
 declare module 'react-native' {
@@ -94,7 +94,7 @@ export function InputOTP({
   entrance,
 }: InputOTPProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [keptCode, setKeptCode] = useState('')
   const [isFocused, setIsFocused] = useState(false)
 
@@ -156,11 +156,11 @@ export function InputOTP({
             caretHidden={true}
             editable={isEditable}
             maxLength={maxLength}
-            selectionColor={theme.transparent}
+            selectionColor={design.transparent}
             spellCheck={false}
             style={looks.hiddenField}
             textContentType="oneTimeCode"
-            underlineColorAndroid={theme.transparent}
+            underlineColorAndroid={design.transparent}
             value={shownCode}
             onBlur={handleBlurEvent}
             onChangeText={handleCodeChangeEvent}
@@ -252,7 +252,7 @@ const slotBorderWidth = 1
 const successBorderColor = '#16a34a'
 const SLOT_RING_OFFSET = 0
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     field: {
       position: 'relative',
@@ -261,7 +261,7 @@ function describeLooks(theme: Theme) {
     slots: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     hiddenField: {
       position: 'absolute',
@@ -275,12 +275,12 @@ function describeLooks(theme: Theme) {
       opacity: 0,
       outlineStyle: 'solid',
       outlineWidth: 0,
-      outlineColor: theme.transparent,
-      color: theme.transparent,
-      backgroundColor: theme.transparent,
+      outlineColor: design.transparent,
+      color: design.transparent,
+      backgroundColor: design.transparent,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     group: {
       flexDirection: 'row',
@@ -289,36 +289,36 @@ function describeLooks(theme: Theme) {
     },
     slot: {
       position: 'relative',
-      width: theme.controlHeight,
-      height: theme.controlHeight,
+      width: design.controlHeight,
+      height: design.controlHeight,
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: slotBorderWidth,
-      borderColor: theme.input,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderColor: design.input,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     slotActive: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: SLOT_RING_OFFSET,
           offsetY: SLOT_RING_OFFSET,
           blurRadius: SLOT_RING_OFFSET,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
     slotInvalid: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     slotSuccess: {
       borderColor: successBorderColor,
     },
     character: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     caretFrame: {
@@ -333,12 +333,12 @@ function describeLooks(theme: Theme) {
     caret: {
       width: caretWidth,
       height: caretHeight,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     separator: {
       width: separatorWidth,
       height: separatorHeight,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
   })
 

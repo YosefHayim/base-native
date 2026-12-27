@@ -4,8 +4,8 @@ import {
   type ConfirmSliderGesture,
   type ConfirmSliderVariant,
 } from 'base-native/confirm-slider'
+import { design } from 'base-native/design'
 import { DirectionProvider } from 'base-native/direction'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -263,17 +263,17 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '600',
     textAlign: 'center',
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 20,
   },
   failed: {
-    color: theme.destructive,
+    color: design.destructive,
   },
 })

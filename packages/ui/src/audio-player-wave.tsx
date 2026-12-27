@@ -25,9 +25,9 @@ import {
   readWaveBars,
   type WaveView,
 } from './audio-player-rules'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -82,7 +82,7 @@ export function AudioPlayerWave({
   onScrub,
   onSeek,
 }: AudioPlayerWaveProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -325,10 +325,10 @@ export function AudioPlayerWave({
       tabIndex={0}
     >
       <View aria-hidden={true} pointerEvents="none" style={looks.drawing}>
-        <WaveBars color={theme.switchTrack} outline={outline} width={width} />
+        <WaveBars color={design.switchTrack} outline={outline} width={width} />
 
         <View style={[looks.played, { width: playedWidth }]}>
-          <WaveBars color={theme.primary} outline={outline} width={width} />
+          <WaveBars color={design.primary} outline={outline} width={width} />
         </View>
 
         {width > 0 && (
@@ -485,18 +485,18 @@ const CLOSE_MILLISECONDS = 320
 const KEY_SECONDS = 5
 const PAGE_KEY_SECONDS = 15
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     track: {
       height: WAVE_HEIGHT + 12,
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       cursor: 'pointer',
       touchAction: 'pan-y',
       userSelect: 'none',
     },
     focused: {
-      outlineColor: theme.ring,
+      outlineColor: design.ring,
       outlineOffset: 4,
       outlineStyle: 'solid',
       outlineWidth: 2,
@@ -524,7 +524,7 @@ function describeLooks(theme: Theme) {
       width: 2,
       marginStart: -1,
       borderRadius: 1,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     heldHead: {
       top: -4,
@@ -540,7 +540,7 @@ function describeLooks(theme: Theme) {
       height: 4,
       marginStart: -2,
       borderRadius: 2,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
   })
 

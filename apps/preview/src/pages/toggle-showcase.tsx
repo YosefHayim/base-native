@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { Toggle } from 'base-native/toggle'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -44,13 +44,13 @@ export function ToggleShowcase() {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   note: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     lineHeight: 26,
   },

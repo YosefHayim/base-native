@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { type BrowserEntry, FileBrowser } from 'base-native/file-browser'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
 
@@ -156,7 +156,7 @@ const looks = StyleSheet.create({
   },
   line: {
     paddingTop: 14,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

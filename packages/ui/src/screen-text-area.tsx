@@ -1,9 +1,8 @@
 import { type Ref, useState } from 'react'
 import { StyleSheet, type TextInputInstance, View } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text, TextInput } from './text'
-
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface ScreenTextAreaProps {
   label: string
@@ -29,7 +28,7 @@ export function ScreenTextArea({
   ref,
   onChangeText,
 }: ScreenTextAreaProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const [isFocused, setIsFocused] = useState(false)
 
@@ -59,7 +58,7 @@ export function ScreenTextArea({
         multiline={true}
         numberOfLines={3}
         placeholder={placeholder}
-        placeholderTextColor={theme.mutedForeground}
+        placeholderTextColor={design.mutedForeground}
         ref={ref}
         style={[
           looks.input,
@@ -79,7 +78,7 @@ export function ScreenTextArea({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     whole: {
       gap: 8,
@@ -91,28 +90,28 @@ function describeLooks(theme: Theme) {
     },
     label: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '500',
     },
     count: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontVariant: ['tabular-nums'],
     },
     countTooLong: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     input: {
       minHeight: 100,
       paddingHorizontal: 16,
       paddingVertical: 13,
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.input,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
-      color: theme.foreground,
+      backgroundColor: design.background,
+      color: design.foreground,
       // A smaller size makes Safari on iPhone zoom into the field.
       fontSize: 16,
       lineHeight: 23,
@@ -121,13 +120,13 @@ function describeLooks(theme: Theme) {
       textAlignVertical: 'top',
     },
     inputFocused: {
-      borderColor: theme.foreground,
+      borderColor: design.foreground,
     },
     inputWrong: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     problem: {
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 14,
       lineHeight: 18,
     },

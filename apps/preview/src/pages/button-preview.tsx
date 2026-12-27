@@ -1,6 +1,6 @@
 import { Button, type ButtonSize, type ButtonVariant } from 'base-native/button'
+import { design } from 'base-native/design'
 import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/button.json'
@@ -211,7 +211,7 @@ const looks = StyleSheet.create({
   pair: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })
 

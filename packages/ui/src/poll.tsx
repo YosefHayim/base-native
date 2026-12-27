@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { MovingNumber } from './moving-number'
 import { PollAnswer } from './poll-answer'
 import { usePollClock } from './poll-clock'
@@ -14,8 +16,6 @@ import {
 } from './poll-rules'
 import { englishPollWords } from './poll-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWords } from './use-words'
 
 export type { PollCount, PollOption } from './poll-rules'
@@ -232,28 +232,28 @@ export function Poll({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
       gap: 16,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     heading: {
       gap: 4,
     },
     question: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
       letterSpacing: -0.4,
-      lineHeight: theme.titleSize + 6,
+      lineHeight: design.titleSize + 6,
     },
     quiet: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 1,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 1,
       fontVariant: ['tabular-nums'],
       lineHeight: 18,
     },
@@ -261,7 +261,7 @@ function describeLooks(theme: Theme) {
       gap: 8,
     },
     footer: {
-      minHeight: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
@@ -277,7 +277,7 @@ function describeLooks(theme: Theme) {
       width: 3,
       height: 3,
       borderRadius: 2,
-      backgroundColor: theme.ring,
+      backgroundColor: design.ring,
     },
   })
 

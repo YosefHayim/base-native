@@ -15,11 +15,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { AvatarDrawing, type AvatarDrawingFamily } from './avatar-drawing'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { type Presence, PresenceMark, usePresenceWords } from './presence-mark'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type { AvatarDrawingFamily } from './avatar-drawing'
 export type { Presence } from './presence-mark'
@@ -144,7 +144,7 @@ export function Avatar({
   entrance,
 }: AvatarProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const presenceWords = usePresenceWords()
   const chosenSize = pickAvatarPlate(size, looks)
   const avatarLook = joinViewLook([looks.avatar, chosenSize], style)
@@ -189,9 +189,9 @@ export function Avatar({
             <PresenceMark
               label={spokenPresence}
               presence={presence}
-              ringWidth={theme.switchInset}
+              ringWidth={design.switchInset}
               side={readPresenceSide(size)}
-              style={[looks.presence, readPresencePlace(size, theme)]}
+              style={[looks.presence, readPresencePlace(size, design)]}
             />
           )}
         </View>
@@ -329,11 +329,11 @@ const ringLayer = 2
 const badgeLayer = 3
 const hiddenOpacity = 0
 
-function describeLooks(theme: Theme) {
-  const defaultAvatarPixels = pickAvatarSize('md', theme)
-  const smallAvatarPixels = pickAvatarSize('sm', theme)
-  const largeAvatarPixels = pickAvatarSize('lg', theme)
-  const extraLargeAvatarPixels = pickAvatarSize('xl', theme)
+function describeLooks(design: Design) {
+  const defaultAvatarPixels = pickAvatarSize('md', design)
+  const smallAvatarPixels = pickAvatarSize('sm', design)
+  const largeAvatarPixels = pickAvatarSize('lg', design)
+  const extraLargeAvatarPixels = pickAvatarSize('xl', design)
   const avatarRadius = extraLargeAvatarPixels / CIRCLE_DIVISOR
 
   const looks = StyleSheet.create({
@@ -377,20 +377,20 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       overflow: 'hidden',
       borderRadius: avatarRadius,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     ring: {
       ...StyleSheet.absoluteFill,
       zIndex: ringLayer,
       pointerEvents: 'none',
       borderRadius: avatarRadius,
-      borderColor: theme.background,
+      borderColor: design.background,
       // switchInset is the only 2px token. It is the ring between overlapping avatars.
-      borderWidth: theme.switchInset,
+      borderWidth: design.switchInset,
     },
     letters: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
       textAlign: 'center',
       textAlignVertical: 'center',
@@ -403,9 +403,9 @@ function describeLooks(theme: Theme) {
       fontSize: 26,
     },
     emptyBadge: {
-      width: theme.switchThumbSmall,
-      height: theme.switchThumbSmall,
-      borderRadius: theme.switchThumbSmall / CIRCLE_DIVISOR,
+      width: design.switchThumbSmall,
+      height: design.switchThumbSmall,
+      borderRadius: design.switchThumbSmall / CIRCLE_DIVISOR,
     },
     badge: {
       position: 'absolute',
@@ -415,12 +415,12 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       overflow: 'hidden',
-      width: theme.switchThumb,
-      height: theme.switchThumb,
-      borderRadius: theme.switchThumb / CIRCLE_DIVISOR,
-      backgroundColor: theme.primary,
-      borderColor: theme.background,
-      borderWidth: theme.switchInset,
+      width: design.switchThumb,
+      height: design.switchThumb,
+      borderRadius: design.switchThumb / CIRCLE_DIVISOR,
+      backgroundColor: design.primary,
+      borderColor: design.background,
+      borderWidth: design.switchInset,
     },
     presence: {
       position: 'absolute',
@@ -432,8 +432,8 @@ function describeLooks(theme: Theme) {
       end: 5,
     },
     badgeMark: {
-      color: theme.primaryForeground,
-      fontSize: theme.labelSize,
+      color: design.primaryForeground,
+      fontSize: design.labelSize,
       textAlign: 'center',
       textAlignVertical: 'center',
       includeFontPadding: false,
@@ -443,7 +443,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
     },
     overlap: {
-      marginStart: -theme.captionGap,
+      marginStart: -design.captionGap,
       flexShrink: 0,
     },
     count: {
@@ -451,9 +451,9 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       overflow: 'hidden',
       borderRadius: avatarRadius,
-      backgroundColor: theme.secondary,
-      borderColor: theme.background,
-      borderWidth: theme.switchInset,
+      backgroundColor: design.secondary,
+      borderColor: design.background,
+      borderWidth: design.switchInset,
     },
   })
 
@@ -462,19 +462,19 @@ function describeLooks(theme: Theme) {
 
 type Looks = ReturnType<typeof describeLooks>
 
-export function pickAvatarSize(size: AvatarSize, theme: Theme): number {
+export function pickAvatarSize(size: AvatarSize, design: Design): number {
   switch (size) {
     case 'md':
-      return theme.controlHeightSmall
+      return design.controlHeightSmall
 
     case 'sm':
-      return theme.controlHeightExtraSmall
+      return design.controlHeightExtraSmall
 
     case 'lg':
-      return theme.controlHeightLarge
+      return design.controlHeightLarge
 
     case 'xl':
-      return theme.controlHeightLarge * 2
+      return design.controlHeightLarge * 2
   }
 }
 
@@ -496,10 +496,10 @@ function readPresenceSide(size: AvatarSize): number {
 
 // The middle of the mark lies on the edge of the circle, halfway between its
 // lowest point and its side.
-function readPresencePlace(size: AvatarSize, theme: Theme): ViewStyle {
-  const avatarRadius = pickAvatarSize(size, theme) / CIRCLE_DIVISOR
+function readPresencePlace(size: AvatarSize, design: Design): ViewStyle {
+  const avatarRadius = pickAvatarSize(size, design) / CIRCLE_DIVISOR
   const edgeFromCorner = avatarRadius * (1 - Math.SQRT1_2)
-  const markRadius = readPresenceSide(size) / 2 + theme.switchInset
+  const markRadius = readPresenceSide(size) / 2 + design.switchInset
   const place = edgeFromCorner - markRadius
 
   return { bottom: place, end: place }

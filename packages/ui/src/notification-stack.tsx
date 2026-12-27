@@ -21,6 +21,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { useIsRightToLeft } from './chart-axis'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark } from './marks'
 import { canUseNativeDriver } from './native-driver'
@@ -36,8 +38,6 @@ import {
   useCardSwipe,
 } from './notification-stack-swipe'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -624,7 +624,7 @@ function pickTabIndex(isBehind: boolean) {
   return 0
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
@@ -640,8 +640,8 @@ function describeLooks(theme: Theme) {
     },
     label: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
       fontWeight: '600',
     },
     headerButton: {
@@ -649,10 +649,10 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       paddingHorizontal: 10,
       borderRadius: 14,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     headerButtonLabel: {
-      color: theme.secondaryForeground,
+      color: design.secondaryForeground,
       fontSize: 13,
       fontWeight: '500',
     },
@@ -662,10 +662,10 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
       boxShadow: '0 4px 14px rgba(0, 0, 0, 0.07)',
       touchAction: 'pan-y',
       userSelect: 'none',
@@ -679,7 +679,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       gap: 12,
       paddingHorizontal: 14,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
     },
     words: {
@@ -694,18 +694,18 @@ function describeLooks(theme: Theme) {
     },
     title: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       lineHeight: 20,
     },
     time: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontVariant: ['tabular-nums'],
     },
     description: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 18,
     },
@@ -718,9 +718,9 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderRadius: 12,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       opacity: 0,
       pointerEvents: 'none',
     },

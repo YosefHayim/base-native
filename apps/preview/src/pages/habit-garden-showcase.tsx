@@ -1,7 +1,7 @@
 import { Button } from 'base-native/button'
 import { CheckMark } from 'base-native/check-mark'
+import { design } from 'base-native/design'
 import { HabitGarden } from 'base-native/habit-garden'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -127,7 +127,7 @@ function TodayButton({ label, isKept, onPress }: TodayButtonProps) {
         onPress={onPress}
         style={[looks.button, isKept && looks.buttonKept]}
       >
-        {isKept && <CheckMark color={theme.primaryForeground} />}
+        {isKept && <CheckMark color={design.primaryForeground} />}
       </Pressable>
     </View>
   )
@@ -147,13 +147,13 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   gardenWithButtons: {
@@ -172,12 +172,12 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1.5,
-    borderColor: theme.switchTrack,
+    borderColor: design.switchTrack,
     borderRadius: 18,
   },
   buttonKept: {
-    borderColor: theme.primary,
-    backgroundColor: theme.primary,
+    borderColor: design.primary,
+    backgroundColor: design.primary,
   },
   footer: {
     flexDirection: 'row',

@@ -1,4 +1,4 @@
-import { createThemeStyleSheet } from 'base-native/theme'
+import { createDesignStyleSheet } from 'base-native/design'
 
 import type { ThemeMode } from 'base-native/theme-toggle'
 
@@ -91,7 +91,7 @@ export function installThemeColors() {
     return
   }
 
-  const current = document.getElementById('bn-theme')
+  const current = document.getElementById('bn-design')
 
   const isPresent = current != null
 
@@ -101,13 +101,13 @@ export function installThemeColors() {
 
   const nextStyle = document.createElement('style')
 
-  nextStyle.id = 'bn-theme'
+  nextStyle.id = 'bn-design'
   nextStyle.textContent = createPageStyleSheet()
   document.head.append(nextStyle)
 }
 
 export function createPageStyleSheet(): string {
-  return createThemeStyleSheet() + createDocsStyleSheet()
+  return createDesignStyleSheet() + createDocsStyleSheet()
 }
 
 // Runs inside the built page before its first drawing, so a reader who chose

@@ -14,11 +14,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import { TextField } from './text-field'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 type MessageAlign = 'start' | 'end'
 
@@ -392,19 +392,19 @@ const fieldFlex = 1
 const lineWidth = 1
 const tallComposerMinHeight = 160
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     group: {
       flexDirection: 'column',
       alignSelf: 'stretch',
       width: '100%',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     message: {
       alignItems: 'flex-start',
       width: '100%',
       minWidth: 0,
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     rowStart: {
       flexDirection: 'row',
@@ -417,14 +417,14 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       overflow: 'hidden',
-      width: theme.controlHeight,
-      height: theme.controlHeight,
-      borderRadius: theme.controlHeight / circleDivisor,
-      backgroundColor: theme.secondary,
+      width: design.controlHeight,
+      height: design.controlHeight,
+      borderRadius: design.controlHeight / circleDivisor,
+      backgroundColor: design.secondary,
     },
     avatarMark: {
-      color: theme.secondaryForeground,
-      fontSize: theme.labelSize,
+      color: design.secondaryForeground,
+      fontSize: design.labelSize,
       textAlign: 'center',
     },
     column: {
@@ -432,7 +432,7 @@ function describeLooks(theme: Theme) {
       flexShrink: 1,
       // A flex child ignores shrink unless minWidth is 0.
       minWidth: 0,
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     mutedRow: {
       flexDirection: 'row',
@@ -441,8 +441,8 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
     },
     mutedText: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     footerStart: {
       justifyContent: 'flex-start',
@@ -452,19 +452,19 @@ function describeLooks(theme: Theme) {
     },
     composer: {
       width: '100%',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     sentList: {
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     sentLine: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
     },
     oneLine: {
       flexDirection: 'row',
       alignItems: 'flex-end',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       width: '100%',
     },
     fieldGrow: {
@@ -474,13 +474,13 @@ function describeLooks(theme: Theme) {
     tallCard: {
       minHeight: tallComposerMinHeight,
       justifyContent: 'space-between',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       width: '100%',
-      padding: theme.dialogGap,
+      padding: design.dialogGap,
       borderWidth: lineWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.background,
     },
     actionsEnd: {
       flexDirection: 'row',
@@ -492,34 +492,34 @@ function describeLooks(theme: Theme) {
       justifyContent: 'space-between',
     },
     receiptSent: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     receiptRead: {
-      color: theme.primaryInk,
-      fontSize: theme.labelSize,
+      color: design.primaryInk,
+      fontSize: design.labelSize,
     },
     reaction: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
-      paddingHorizontal: theme.buttonPaddingSmall,
-      paddingVertical: theme.captionGap,
+      gap: design.captionGap,
+      paddingHorizontal: design.buttonPaddingSmall,
+      paddingVertical: design.captionGap,
       borderWidth: lineWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     reactionPressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     reactionLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     reactionCount: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

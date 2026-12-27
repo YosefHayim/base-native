@@ -9,11 +9,11 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { ScreenField } from './screen-field'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export interface UserNameFieldWords {
   userName: string
@@ -110,13 +110,13 @@ interface CheckSignProps {
 }
 
 function CheckSign({ state }: CheckSignProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   if (state == 'checking') {
     return (
       <View style={looks.sign}>
-        <ActivityIndicator color={theme.mutedForeground} size="small" />
+        <ActivityIndicator color={design.mutedForeground} size="small" />
       </View>
     )
   }
@@ -125,7 +125,7 @@ function CheckSign({ state }: CheckSignProps) {
     return (
       <View style={looks.sign}>
         <Icon
-          color={theme.foreground}
+          color={design.foreground}
           height={20}
           name="check"
           strokeWidth={2}
@@ -164,7 +164,7 @@ function IdeaButton({ idea, onPress }: IdeaButtonProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     sign: {
       width: 50,
@@ -174,7 +174,7 @@ function describeLooks(theme: Theme) {
     },
     free: {
       marginBottom: 8,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 18,
     },
@@ -185,7 +185,7 @@ function describeLooks(theme: Theme) {
       columnGap: 18,
     },
     ideasWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
     },
@@ -194,7 +194,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     ideaWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       lineHeight: 21,

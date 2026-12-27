@@ -15,16 +15,15 @@ import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg'
 import { docsColors, readDeviceColor } from '@/docs/docs-colors'
 import { WindowBox } from '@/docs/window-box'
 import type { WindowLook } from '@/docs/window-look'
-
+import type { DesignChoices } from './design-bar'
 import type { FactEvent } from './fact-line'
 import type { FactScene } from './fact-story'
-import type { ThemeChoices } from './theme-bar'
 import { narrowWindow } from './window-widths'
 
 interface FactFrameProps {
   position: number
   scene: FactScene
-  choices: ThemeChoices
+  choices: DesignChoices
   isPlaying: boolean
   onEvent: (event: FactEvent) => void
 }

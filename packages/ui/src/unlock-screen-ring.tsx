@@ -3,8 +3,8 @@ import { Animated, Easing, StyleSheet, View } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
 
 import { pickAvatarSize } from './avatar'
+import { useDesign } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
-import { useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type UnlockMoment = 'resting' | 'checking' | 'wrong' | 'open'
@@ -29,27 +29,27 @@ export function UnlockRing({
   wrongCount,
   children,
 }: UnlockRingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const [turning] = useState(makeRestingValue)
   const [shaking] = useState(makeRestingValue)
 
-  const ringSide = pickAvatarSize('xl', theme) + ROOM_AROUND_FACE
+  const ringSide = pickAvatarSize('xl', design) + ROOM_AROUND_FACE
   const wholeSize = { width: ringSide, height: ringSide }
   const isChecking = moment == 'checking'
   const partNumbers = Array.from(Array(partCount).keys())
 
-  let lineColor = theme.primary
+  let lineColor = design.primary
 
   if (moment == 'wrong') {
-    lineColor = theme.destructive
+    lineColor = design.destructive
   }
 
   // While checking and once open, the parts are one ring again.
   const isInParts = moment == 'resting' || moment == 'wrong'
 
-  let wholeRingColor = theme.input
+  let wholeRingColor = design.input
 
   if (moment == 'open' || moment == 'wrong') {
     wholeRingColor = lineColor
@@ -132,7 +132,7 @@ export function UnlockRing({
 
           {isInParts &&
             partNumbers.map(function showPart(partNumber) {
-              let partColor = theme.input
+              let partColor = design.input
 
               if (partNumber < filledCount || moment == 'wrong') {
                 partColor = lineColor

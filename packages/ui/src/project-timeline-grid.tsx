@@ -1,6 +1,7 @@
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { BAR_HEIGHT, type BarPlace } from './project-timeline-bar'
 import {
   isWeekend,
@@ -15,8 +16,6 @@ import {
 } from './project-timeline-scale'
 import type { TimelineWriter } from './project-timeline-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export const HEAD_HEIGHT = 48
 
@@ -183,7 +182,7 @@ export function TimelineLines({
   lines,
   isRightToLeft,
 }: TimelineLinesProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   // The rules know only one direction. The other one is the same in a mirror.
   function toStart({ left, width, top }: BarPlace) {
@@ -230,7 +229,7 @@ export function TimelineLines({
               d={writeLine(from, to)}
               fill="none"
               key={key}
-              stroke={theme.ring}
+              stroke={design.ring}
               strokeWidth={1.25}
               transform={mirrored}
             />
@@ -246,13 +245,13 @@ export function TimelineLines({
               <Path
                 d={path}
                 fill="none"
-                stroke={theme.background}
+                stroke={design.background}
                 strokeWidth={4}
               />
               <Path
                 d={path}
                 fill="none"
-                stroke={theme.destructive}
+                stroke={design.destructive}
                 strokeDasharray="4 3"
                 strokeWidth={1.75}
               />
@@ -266,10 +265,10 @@ export function TimelineLines({
           isTooEarly,
         }) {
           const end = toStart(to)
-          let color = theme.ring
+          let color = design.ring
 
           if (isTooEarly) {
-            color = theme.destructive
+            color = design.destructive
           }
 
           return (
@@ -320,12 +319,12 @@ function listTicks(scale: TimelineScale) {
   }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     head: {
       height: HEAD_HEIGHT,
       borderBottomWidth: 1,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     period: {
       position: 'absolute',
@@ -335,7 +334,7 @@ function describeLooks(theme: Theme) {
     },
     periodWords: {
       paddingHorizontal: 6,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '600',
       letterSpacing: -0.1,
@@ -348,7 +347,7 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       top: 24,
       paddingHorizontal: 6,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       fontVariant: ['tabular-nums'],
       lineHeight: 20,
@@ -362,14 +361,14 @@ function describeLooks(theme: Theme) {
       top: 0,
       bottom: 0,
       opacity: 0.5,
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     line: {
       position: 'absolute',
       top: 0,
       bottom: 0,
       width: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
       opacity: 0.7,
     },
   })

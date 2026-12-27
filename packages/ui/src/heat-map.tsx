@@ -19,6 +19,8 @@ import { type FormatValue, ReadingArea } from './chart-reading'
 import { describeWindowView } from './chart-window'
 import { ChartWindowLabels } from './chart-window-labels'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { HeatMapLegend } from './heat-map-legend'
 import { HeatMark, HeatPlates } from './heat-map-marks'
@@ -36,8 +38,6 @@ import {
   stepThroughCells,
 } from './heat-map-scale'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { describeSpokenPlace, READING_ACTIONS } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
 import { useWords } from './use-words'
@@ -493,7 +493,7 @@ function CellReading({
 
 const SWATCH_SIDE = 14
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
@@ -505,8 +505,8 @@ function describeLooks(theme: Theme) {
     },
     map: {
       width: '100%',
-      gap: theme.captionGap,
-      borderRadius: theme.radiusMedium,
+      gap: design.captionGap,
+      borderRadius: design.radiusMedium,
     },
     gridRow: {
       flexDirection: 'row',
@@ -515,17 +515,17 @@ function describeLooks(theme: Theme) {
     },
     rowNames: {
       width: SIDE_COLUMN_WIDTH,
-      paddingEnd: theme.captionGap,
+      paddingEnd: design.captionGap,
     },
     rowName: {
       justifyContent: 'center',
     },
     axisName: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     readName: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     plot: {
       flex: 1,
@@ -536,7 +536,7 @@ function describeLooks(theme: Theme) {
     columnNames: {
       height: LABEL_LINE_HEIGHT,
       marginStart: SIDE_COLUMN_WIDTH,
-      marginBottom: theme.actionGap,
+      marginBottom: design.actionGap,
     },
     reading: {
       pointerEvents: 'none',
@@ -544,7 +544,7 @@ function describeLooks(theme: Theme) {
     ring: {
       position: 'absolute',
       borderWidth: 1.5,
-      borderColor: theme.foreground,
+      borderColor: design.foreground,
       borderRadius: 5,
       borderCurve: 'continuous',
     },
@@ -554,10 +554,10 @@ function describeLooks(theme: Theme) {
       paddingVertical: 6,
       paddingHorizontal: 8,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     unmeasured: {
       opacity: 0,
@@ -565,11 +565,11 @@ function describeLooks(theme: Theme) {
     valueRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     value: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
     },

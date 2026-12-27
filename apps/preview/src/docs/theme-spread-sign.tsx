@@ -1,4 +1,4 @@
-import { useTheme } from 'base-native/theme-provider'
+import { useDesign } from 'base-native/design-provider'
 import type { ThemeSpread } from 'base-native/theme-toggle'
 import Svg, { Path } from 'react-native-svg'
 
@@ -153,14 +153,14 @@ const signs: Record<ThemeSpread, SpreadSign> = {
 }
 
 export function ThemeSpreadSign({ spread, size }: ThemeSpreadSignProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const { faint, clear } = signs[spread]
 
   return (
     <Svg
       fill="none"
       height={size}
-      stroke={theme.foreground}
+      stroke={design.foreground}
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeWidth={1.5}

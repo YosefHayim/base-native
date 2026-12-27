@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   Field,
   FieldDescription,
@@ -5,7 +6,6 @@ import {
   FieldLabel,
 } from 'base-native/field'
 import { InputGroup, InputGroupInput } from 'base-native/input-group'
-import { theme } from 'base-native/theme'
 import { StyleSheet } from 'react-native'
 
 import copy from '@/copy/field.json'
@@ -52,7 +52,7 @@ export function FieldPreview() {
 
 const looks = StyleSheet.create({
   field: {
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
     width: '100%',
   },
 })

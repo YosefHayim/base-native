@@ -40,11 +40,11 @@ import {
 } from './chart-window'
 import { ChartWindowLabels } from './chart-window-labels'
 import { CrossFade } from './cross-fade'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useChartReader } from './use-chart-reader'
 import { CHANGE_MILLISECONDS, useGlide } from './use-glide'
 import { useWords } from './use-words'
@@ -189,7 +189,7 @@ function CandlestickFrame({
   words,
 }: CandlestickFrameProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isRightToLeft = useIsRightToLeft()
   const [width, setWidth] = useState(0)
 
@@ -279,7 +279,7 @@ function CandlestickFrame({
   const hasRoomForRow = fitInOneRow({
     longestWords: [...highPrices, words.open, words.high, words.volume],
     room: width,
-    gap: theme.dialogGap,
+    gap: design.dialogGap,
   })
   const isInPairs = hasVolume && hasRoomForRow == false
 
@@ -312,9 +312,9 @@ function CandlestickFrame({
             >
               <Candles
                 candles={candles}
-                fallingColor={fallingColor ?? theme.mutedForeground}
+                fallingColor={fallingColor ?? design.mutedForeground}
                 isRightToLeft={isRightToLeft}
-                risingColor={risingColor ?? theme.primaryInk}
+                risingColor={risingColor ?? design.primaryInk}
                 shownWindow={shownWindow}
                 size={size}
                 volumeHeight={volumeHeight}
@@ -406,7 +406,7 @@ interface ChangeProps {
 
 function Change({ changeShare }: ChangeProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   let arrow: IconName | null = null
 
   if (changeShare > 0) {
@@ -420,7 +420,7 @@ function Change({ changeShare }: ChangeProps) {
   return (
     <View style={looks.change}>
       {arrow != null && (
-        <Icon color={theme.foreground} height={14} name={arrow} width={14} />
+        <Icon color={design.foreground} height={14} name={arrow} width={14} />
       )}
       <Text style={looks.changeWords}>{writeChange(changeShare)}</Text>
     </View>
@@ -437,7 +437,7 @@ function Candles({
   fallingColor,
 }: CandlesProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const labels = candles.map(function readLabel({ firstLabel }) {
     return firstLabel
   })
@@ -475,7 +475,7 @@ function Candles({
         <Svg height={size.height} width={size.width}>
           <Path d={paths.falling} fill={fallingColor} />
           <Path d={paths.rising} fill={risingColor} />
-          <Path d={paths.risingHoles} fill={theme.background} />
+          <Path d={paths.risingHoles} fill={design.background} />
         </Svg>
 
         {volumeHeight > 0 && (
@@ -483,7 +483,7 @@ function Candles({
             <Svg height={volumeHeight} width={size.width}>
               <Path d={paths.fallingVolume} fill={fallingColor} />
               <Path d={paths.risingVolume} fill={risingColor} />
-              <Path d={paths.risingVolumeHoles} fill={theme.background} />
+              <Path d={paths.risingVolumeHoles} fill={design.background} />
             </Svg>
           </View>
         )}
@@ -519,7 +519,7 @@ function ReadingLine({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       width: '100%',
@@ -531,8 +531,8 @@ function describeLooks(theme: Theme) {
     },
     frame: {
       width: '100%',
-      gap: theme.dialogGap,
-      borderRadius: theme.radiusMedium,
+      gap: design.dialogGap,
+      borderRadius: design.radiusMedium,
     },
     reading: {
       gap: 2,
@@ -543,22 +543,22 @@ function describeLooks(theme: Theme) {
     joined: {
       alignSelf: 'flex-start',
       marginStart: SIDE_COLUMN_WIDTH,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     place: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     closeRow: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'baseline',
-      columnGap: theme.actionGap,
+      columnGap: design.actionGap,
     },
     close: {
-      color: theme.foreground,
-      fontSize: theme.pageTitleSize,
+      color: design.foreground,
+      fontSize: design.pageTitleSize,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       letterSpacing: -0.6,
@@ -569,17 +569,17 @@ function describeLooks(theme: Theme) {
       gap: 2,
     },
     changeWords: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
     },
     amounts: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      columnGap: theme.dialogGap,
-      rowGap: theme.captionGap,
-      marginTop: theme.captionGap,
+      columnGap: design.dialogGap,
+      rowGap: design.captionGap,
+      marginTop: design.captionGap,
     },
     amount: {
       gap: 1,
@@ -591,18 +591,18 @@ function describeLooks(theme: Theme) {
       flexGrow: 1,
     },
     name: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 2,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 2,
     },
     written: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     plotRow: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      paddingBottom: LABEL_LINE_HEIGHT + theme.captionGap,
+      paddingBottom: LABEL_LINE_HEIGHT + design.captionGap,
     },
     plot: {
       flex: 1,
@@ -611,7 +611,7 @@ function describeLooks(theme: Theme) {
       opacity: VOLUME_STRENGTH,
     },
     labels: {
-      marginTop: theme.captionGap,
+      marginTop: design.captionGap,
     },
     mirrored: {
       transform: [{ scaleX: -1 }],
@@ -623,14 +623,14 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       top: 0,
       width: 1,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     level: {
       position: 'absolute',
       start: 0,
       end: 0,
       height: 1,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
   })
 

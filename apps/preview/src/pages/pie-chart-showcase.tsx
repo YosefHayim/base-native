@@ -1,6 +1,6 @@
+import { design } from 'base-native/design'
 import { PieChart } from 'base-native/pie-chart'
 import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -52,8 +52,8 @@ const looks = StyleSheet.create({
   },
   title: {
     textAlign: 'center',
-    color: theme.foreground,
-    fontSize: theme.titleSize,
+    color: design.foreground,
+    fontSize: design.titleSize,
     fontWeight: '600',
   },
 })

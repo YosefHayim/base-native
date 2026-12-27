@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { IndexBar, type IndexBarGroup } from 'base-native/index-bar'
-import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/index-bar.json'
@@ -84,13 +84,13 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
   },
   names: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '500',
     lineHeight: 26,
   },
   hint: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },

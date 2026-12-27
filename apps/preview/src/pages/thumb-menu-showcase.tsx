@@ -1,5 +1,5 @@
 import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { ThumbMenu } from 'base-native/thumb-menu'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -224,7 +224,7 @@ function Picture({ picture, isKept }: PictureProps) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -250,7 +250,7 @@ const looks = StyleSheet.create({
     minHeight: 32,
   },
   news: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     textAlign: 'center',
   },

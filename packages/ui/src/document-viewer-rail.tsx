@@ -8,11 +8,10 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { DocumentViewerLabels } from './document-viewer-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -227,7 +226,7 @@ const GRIP_TOUCH_SIDE = 44
 const SPOKEN_STEPS = [{ name: 'increment' }, { name: 'decrement' }] as const
 const MARK_ORANGE = '#f0a020'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     rail: {
       position: 'absolute',
@@ -253,7 +252,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'flex-end',
       justifyContent: 'center',
       paddingEnd: 4,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       cursor: 'pointer',
       touchAction: 'none',
       userSelect: 'none',
@@ -262,14 +261,14 @@ function describeLooks(theme: Theme) {
       width: 5,
       height: 36,
       borderWidth: 0.5,
-      borderColor: theme.background,
+      borderColor: design.background,
       borderRadius: 3,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     gripHeld: {
       width: 7,
       borderRadius: 3.5,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     bubble: {
       position: 'absolute',
@@ -281,22 +280,22 @@ function describeLooks(theme: Theme) {
       gap: 4,
       paddingHorizontal: 12,
       paddingVertical: 8,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.foreground,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.foreground,
+      boxShadow: design.panelShadow,
     },
     bubbleMirrored: {
       flexDirection: 'row-reverse',
     },
     bubbleNumber: {
-      color: theme.background,
+      color: design.background,
       fontSize: 17,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
     },
     bubbleCount: {
-      color: theme.background,
+      color: design.background,
       fontSize: 12,
       opacity: 0.7,
       fontVariant: ['tabular-nums'],

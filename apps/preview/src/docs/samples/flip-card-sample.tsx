@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { FlipCard } from 'base-native/flip-card'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/flip-card.json'
@@ -22,7 +22,7 @@ const looks = StyleSheet.create({
     alignSelf: 'center',
   },
   word: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,

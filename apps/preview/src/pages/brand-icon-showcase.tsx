@@ -1,6 +1,6 @@
 import { BrandIcon, type BrandIconName } from 'base-native/brand-icon'
 import { Button } from 'base-native/button'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -76,7 +76,7 @@ function ConnectButton({ isConnected, onPress }: ConnectButtonProps) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
   },
@@ -87,7 +87,7 @@ const looks = StyleSheet.create({
   },
   name: {
     flex: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
 })

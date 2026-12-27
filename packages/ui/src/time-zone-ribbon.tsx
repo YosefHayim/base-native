@@ -12,11 +12,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { type Direction, useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { RIBBON_HEIGHT, RibbonDay } from './time-zone-ribbon-day'
 import {
   dragRibbon,
@@ -522,14 +522,14 @@ const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 const LIGHT_ON_RIBBON =
   'inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -6px 10px -6px rgba(20, 18, 40, 0.28)'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
       gap: 14,
       paddingTop: HEAD_SIDE,
       paddingBottom: BAND_OVERHANG,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       outlineOffset: 6,
       cursor: 'pointer',
       touchAction: 'pan-y',
@@ -537,7 +537,7 @@ function describeLooks(theme: Theme) {
     },
     disabled: {
       cursor: 'auto',
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     row: {
       gap: HEADING_GAP,
@@ -552,8 +552,8 @@ function describeLooks(theme: Theme) {
     },
     name: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
       lineHeight: 20,
     },
@@ -562,23 +562,23 @@ function describeLooks(theme: Theme) {
       lineHeight: 20,
     },
     dayLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize - 2,
+      color: design.mutedForeground,
+      fontSize: design.labelSize - 2,
     },
     time: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
     },
     timeOffWork: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontWeight: '400',
     },
     ribbon: {
       height: RIBBON_HEIGHT,
       overflow: 'hidden',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },
     // Has no width and stands on the line, so what is in it counts from there.
@@ -602,9 +602,9 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       top: 0,
       bottom: 0,
-      borderRadius: theme.radiusMedium / 2,
+      borderRadius: design.radiusMedium / 2,
       borderCurve: 'continuous',
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
       opacity: 0.16,
     },
     light: {
@@ -613,7 +613,7 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
       boxShadow: LIGHT_ON_RIBBON,
     },
@@ -624,7 +624,7 @@ function describeLooks(theme: Theme) {
       start: '50%',
       width: CUT_WIDTH,
       marginStart: -CUT_WIDTH / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     line: {
       position: 'absolute',
@@ -635,14 +635,14 @@ function describeLooks(theme: Theme) {
       marginStart: -LINE_WIDTH / 2,
       alignItems: 'center',
       borderRadius: LINE_WIDTH / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
       pointerEvents: 'none',
     },
     lineHead: {
       width: HEAD_SIDE,
       height: HEAD_SIDE,
       borderRadius: HEAD_SIDE / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
   })
 

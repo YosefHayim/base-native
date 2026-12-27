@@ -1,10 +1,10 @@
+import { design } from 'base-native/design'
 import {
   FeaturedIcon,
   type FeaturedIconSize,
   type FeaturedIconVariant,
 } from 'base-native/featured-icon'
 import { PlusMark } from 'base-native/marks'
-import { theme } from 'base-native/theme'
 
 import copy from '@/copy/featured-icon.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -28,7 +28,7 @@ function showSizeTile(tile: SizeTile) {
   return (
     <SampleCase key={tile.id} api={tile.api} name={tile.name} span="quarter">
       <FeaturedIcon entrance="none" size={tile.size}>
-        <PlusMark color={theme.foreground} />
+        <PlusMark color={design.foreground} />
       </FeaturedIcon>
     </SampleCase>
   )
@@ -91,20 +91,20 @@ const TONE_TILES: readonly ToneTile[] = [
     name: copy.light,
     api: copy.lightApi,
     tone: 'light',
-    color: theme.foreground,
+    color: design.foreground,
   },
   {
     id: 'dark',
     name: copy.dark,
     api: copy.darkApi,
     tone: 'dark',
-    color: theme.primaryForeground,
+    color: design.primaryForeground,
   },
   {
     id: 'outline',
     name: copy.outline,
     api: copy.outlineApi,
     tone: 'outline',
-    color: theme.foreground,
+    color: design.foreground,
   },
 ]

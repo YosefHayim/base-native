@@ -10,12 +10,12 @@ import {
 import { Avatar } from './avatar'
 import { useIsRightToLeft } from './chart-axis'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { MovingNumber } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import type { PollCount, PollOption } from './poll-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 interface PollAnswerProps {
@@ -61,7 +61,7 @@ export function PollAnswer({
   spokenLabel,
   onPress,
 }: PollAnswerProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
   const [rowWidth, setRowWidth] = useState(0)
@@ -139,8 +139,8 @@ export function PollAnswer({
 
       <AnswerWords
         {...words}
-        checkInk={theme.primaryForeground}
-        ink={theme.foreground}
+        checkInk={design.primaryForeground}
+        ink={design.foreground}
       />
 
       {rowWidth > 0 && (
@@ -161,8 +161,8 @@ export function PollAnswer({
           >
             <AnswerWords
               {...words}
-              checkInk={theme.primary}
-              ink={theme.primaryForeground}
+              checkInk={design.primary}
+              ink={design.primaryForeground}
             />
           </Animated.View>
         </Animated.View>
@@ -294,18 +294,18 @@ function useMovingAmount(amount: number, milliseconds: number): Animated.Value {
   return moving
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
-      minHeight: theme.controlHeightLarge + 8,
+      minHeight: design.controlHeightLarge + 8,
       overflow: 'hidden',
       justifyContent: 'center',
-      borderRadius: theme.radiusNotice,
+      borderRadius: design.radiusNotice,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     pressedRow: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     bar: {
       position: 'absolute',
@@ -314,15 +314,15 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       overflow: 'hidden',
-      borderRadius: theme.radiusNotice,
+      borderRadius: design.radiusNotice,
       borderCurve: 'continuous',
     },
     othersBar: {
       opacity: 0.65,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     ownBar: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     ownWords: {
       flex: 1,
@@ -341,7 +341,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: theme.mutedForeground,
+      borderColor: design.mutedForeground,
       borderRadius: 10,
     },
     squareMarker: {
@@ -360,7 +360,7 @@ function describeLooks(theme: Theme) {
     },
     label: {
       flexShrink: 1,
-      fontSize: theme.bodySize - 1,
+      fontSize: design.bodySize - 1,
       fontWeight: '500',
       letterSpacing: -0.2,
       lineHeight: 20,
@@ -383,7 +383,7 @@ function describeLooks(theme: Theme) {
     },
     percent: {
       minWidth: 38,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
       lineHeight: 20,

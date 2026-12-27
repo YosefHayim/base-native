@@ -18,17 +18,17 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronDownMark, ChevronUpMark } from './marks'
 import { Spinner } from './spinner'
 import { Text } from './text'
-import type { Theme } from './theme'
-import {
-  prepareLooks,
-  useLooks,
-  useTheme,
-  useVibration,
-} from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 type RefreshCall = () => void | Promise<void>
@@ -577,17 +577,17 @@ function PullCue({ phase, cues }: PullCueProps) {
 }
 
 function PullMark({ phase }: PullMarkProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   switch (phase) {
     case 'idle':
       return null
 
     case 'pulling':
-      return <ChevronDownMark color={theme.foreground} />
+      return <ChevronDownMark color={design.foreground} />
 
     case 'ready':
-      return <ChevronUpMark color={theme.foreground} />
+      return <ChevronUpMark color={design.foreground} />
 
     case 'refreshing':
       return <Spinner entrance="none" size="lg" />
@@ -604,15 +604,15 @@ const PULL_SLOP = 8
 const PULL_MOVE_MILLISECONDS = 180
 const DONE_HOLD_MILLISECONDS = 700
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     clip: {
       width: '100%',
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.background,
     },
     column: {
       marginTop: -PULL_READY_DISTANCE,
@@ -627,15 +627,15 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     cueQuiet: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     cueArmed: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
   })
 

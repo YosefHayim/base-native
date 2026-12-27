@@ -12,10 +12,9 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { sharedDirection } from './shared-direction'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { UnreadCount } from './unread-count'
 import { hasRoomBeside, readCountOverhang } from './unread-count-room'
 
@@ -87,7 +86,7 @@ function useIsRightToLeft(): boolean {
   return I18nManager.getConstants().isRTL
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     buttonSize: {
       ...StyleSheet.absoluteFill,
@@ -113,10 +112,10 @@ function describeLooks(theme: Theme) {
       marginStart: 0,
     },
     dotPlace: {
-      top: -theme.actionGap / 3,
+      top: -design.actionGap / 3,
       start: '100%',
       end: 'auto',
-      marginStart: (-theme.actionGap * 2) / 3,
+      marginStart: (-design.actionGap * 2) / 3,
     },
     bareDotPlace: {
       top: 5,

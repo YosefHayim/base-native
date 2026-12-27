@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { design } from 'base-native/design'
 import {
   Popover,
   PopoverAnchor,
@@ -8,7 +9,6 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from 'base-native/popover'
-import { theme } from 'base-native/theme'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 
@@ -31,17 +31,17 @@ const looks = StyleSheet.create({
     height: LONG_TEXT_HEIGHT,
   },
   trigger: {
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    backgroundColor: design.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
     borderWidth: triggerBorderWidth,
     justifyContent: 'center',
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingSmall,
+    minHeight: design.controlHeight,
+    paddingHorizontal: design.buttonPaddingSmall,
   },
   triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
 })

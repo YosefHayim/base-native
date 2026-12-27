@@ -16,13 +16,13 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
 import { MenuMark } from './marks'
 import { pickBarsLook, useModalRoom } from './modal-room'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { useWords } from './use-words'
@@ -948,7 +948,7 @@ const iconRailWidth = 64
 const sidebarRailWidth = 16
 const skeletonBarWidth = '70%'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     provider: {
       flexDirection: 'row',
@@ -960,7 +960,7 @@ function describeLooks(theme: Theme) {
       flexGrow: 1,
       flexDirection: 'column',
       overflow: 'hidden',
-      backgroundColor: theme.sidebar,
+      backgroundColor: design.sidebar,
     },
     widthExpanded: {
       width: SIDEBAR_EXPANDED_WIDTH,
@@ -972,12 +972,12 @@ function describeLooks(theme: Theme) {
       width: sidebarIconWidth,
     },
     variantSidebar: {
-      backgroundColor: theme.sidebar,
+      backgroundColor: design.sidebar,
     },
     variantFramed: {
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderWidth: BORDER_WIDTH,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     sideLeft: {
       position: 'relative',
@@ -994,7 +994,7 @@ function describeLooks(theme: Theme) {
     },
     scrim: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     phoneColumn: {
       position: 'absolute',
@@ -1004,7 +1004,7 @@ function describeLooks(theme: Theme) {
       flexDirection: 'column',
       overflow: 'hidden',
       zIndex: SIDEBAR_LAYER,
-      backgroundColor: theme.sidebar,
+      backgroundColor: design.sidebar,
     },
     phoneSideLeft: {
       start: 0,
@@ -1020,9 +1020,9 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.actionGap,
-      minWidth: theme.controlHeight,
-      minHeight: theme.controlHeight,
+      gap: design.actionGap,
+      minWidth: design.controlHeight,
+      minHeight: design.controlHeight,
     },
     rail: {
       position: 'absolute',
@@ -1032,58 +1032,58 @@ function describeLooks(theme: Theme) {
       width: sidebarRailWidth,
       zIndex: SIDEBAR_LAYER,
       borderEndWidth: BORDER_WIDTH,
-      borderEndColor: theme.border,
+      borderEndColor: design.border,
     },
     inset: {
       flex: 1,
       flexDirection: 'column',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     input: {
-      height: theme.controlHeightSmall,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      borderRadius: theme.radiusMedium,
+      height: design.controlHeightSmall,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      borderRadius: design.radiusMedium,
       borderWidth: BORDER_WIDTH,
-      borderColor: theme.input,
-      backgroundColor: theme.background,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      borderColor: design.input,
+      backgroundColor: design.background,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     section: {
       flexDirection: 'column',
-      gap: theme.actionGap,
-      padding: theme.actionGap,
+      gap: design.actionGap,
+      padding: design.actionGap,
     },
     content: {
       flex: 1,
       flexDirection: 'column',
-      gap: theme.actionGap,
-      padding: theme.actionGap,
+      gap: design.actionGap,
+      padding: design.actionGap,
     },
     group: {
       flexDirection: 'column',
-      gap: theme.captionGap,
-      padding: theme.actionGap,
+      gap: design.captionGap,
+      padding: design.actionGap,
     },
     groupLabel: {
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     groupAction: {
       alignSelf: 'flex-start',
       alignItems: 'center',
       justifyContent: 'center',
-      minWidth: theme.controlHeightSmall,
-      minHeight: theme.controlHeightSmall,
+      minWidth: design.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
     },
     groupContent: {
       flexDirection: 'column',
     },
     menu: {
       flexDirection: 'column',
-      gap: theme.captionGap,
+      gap: design.captionGap,
       width: '100%',
     },
     menuRow: {
@@ -1093,54 +1093,54 @@ function describeLooks(theme: Theme) {
     },
     menuSub: {
       flexDirection: 'column',
-      gap: theme.captionGap,
-      marginStart: theme.actionGap,
-      paddingStart: theme.actionGap,
+      gap: design.captionGap,
+      marginStart: design.actionGap,
+      paddingStart: design.actionGap,
       borderStartWidth: BORDER_WIDTH,
-      borderStartColor: theme.border,
+      borderStartColor: design.border,
     },
     separator: {
       height: BORDER_WIDTH,
       width: '100%',
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     menuButton: {
       flexGrow: 1,
       flexDirection: 'row',
       alignItems: 'center',
-      borderRadius: theme.radiusMedium,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      gap: theme.actionGap,
+      borderRadius: design.radiusMedium,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      gap: design.actionGap,
     },
     menuButtonDefault: {
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     menuButtonOutline: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       borderWidth: BORDER_WIDTH,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     menuButtonSizeDefault: {
-      minHeight: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
     },
     menuButtonSizeSmall: {
-      minHeight: theme.controlHeightExtraSmall,
+      minHeight: design.controlHeightExtraSmall,
     },
     menuButtonSizeLarge: {
-      minHeight: theme.controlHeightLarge,
+      minHeight: design.controlHeightLarge,
     },
     menuButtonActive: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     menuLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     menuActionInRow: {
       alignItems: 'center',
       justifyContent: 'center',
-      minWidth: theme.controlHeightSmall,
-      minHeight: theme.controlHeightSmall,
+      minWidth: design.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
     },
     menuActionEdge: {
       position: 'absolute',
@@ -1148,56 +1148,56 @@ function describeLooks(theme: Theme) {
       end: 0,
       alignItems: 'center',
       justifyContent: 'center',
-      minWidth: theme.controlHeightSmall,
-      minHeight: theme.controlHeightSmall,
+      minWidth: design.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
     },
     badge: {
-      minWidth: theme.controlHeightExtraSmall,
-      minHeight: theme.controlHeightExtraSmall,
-      paddingHorizontal: theme.actionGap,
-      borderRadius: theme.radiusMedium,
+      minWidth: design.controlHeightExtraSmall,
+      minHeight: design.controlHeightExtraSmall,
+      paddingHorizontal: design.actionGap,
+      borderRadius: design.radiusMedium,
       borderWidth: BORDER_WIDTH,
-      borderColor: theme.border,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      backgroundColor: design.background,
       alignItems: 'center',
       justifyContent: 'center',
     },
     badgeLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     skeletonRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
-      minHeight: theme.controlHeightSmall,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      gap: design.actionGap,
+      minHeight: design.controlHeightSmall,
+      paddingHorizontal: design.fieldPaddingHorizontal,
     },
     skeletonBar: {
-      height: theme.labelSize,
+      height: design.labelSize,
       width: skeletonBarWidth,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.border,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.border,
     },
     skeletonSquare: {
-      width: theme.controlHeightExtraSmall,
-      height: theme.controlHeightExtraSmall,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.border,
+      width: design.controlHeightExtraSmall,
+      height: design.controlHeightExtraSmall,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.border,
     },
     subButtonMedium: {
-      minHeight: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
     },
     subButtonSmall: {
-      minHeight: theme.controlHeightExtraSmall,
+      minHeight: design.controlHeightExtraSmall,
     },
     subLabelMedium: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
     },
     subLabelSmall: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     dualTier: {
       flexGrow: 1,
@@ -1209,24 +1209,24 @@ function describeLooks(theme: Theme) {
       alignSelf: 'stretch',
       flexDirection: 'column',
       alignItems: 'center',
-      gap: theme.actionGap,
-      paddingVertical: theme.actionGap,
-      backgroundColor: theme.secondary,
+      gap: design.actionGap,
+      paddingVertical: design.actionGap,
+      backgroundColor: design.secondary,
     },
     railMark: {
       alignItems: 'center',
       justifyContent: 'center',
-      width: theme.controlHeight,
-      height: theme.controlHeight,
-      borderRadius: theme.radiusMedium,
-      backgroundColor: theme.transparent,
+      width: design.controlHeight,
+      height: design.controlHeight,
+      borderRadius: design.radiusMedium,
+      backgroundColor: design.transparent,
     },
     railMarkChosen: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     railMarkLabel: {
-      color: theme.secondaryForeground,
-      fontSize: theme.labelSize,
+      color: design.secondaryForeground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
   })

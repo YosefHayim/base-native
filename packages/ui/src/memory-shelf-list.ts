@@ -1,7 +1,7 @@
 export interface Memory {
   id: string
   text: string
-  theme: string
+  topic: string
   source: string
   state?: 'new' | 'paused' | undefined
 }
@@ -11,27 +11,27 @@ export interface RemovedMemory {
   place: number
 }
 
-export interface ThemeShelf {
-  theme: string
+export interface TopicShelf {
+  topic: string
   memories: Memory[]
 }
 
 const LEAST_NOTE_WIDTH = 118
 
-// Themes stand in the order in which each one first appears.
-export function groupByTheme(memories: Memory[]): ThemeShelf[] {
-  const themes = new Set(
-    memories.map(function readTheme(memory) {
-      return memory.theme
+// Topics stand in the order in which each one first appears.
+export function groupByTopic(memories: Memory[]): TopicShelf[] {
+  const topics = new Set(
+    memories.map(function readTopic(memory) {
+      return memory.topic
     }),
   )
 
-  return Array.from(themes, function fillShelf(theme) {
-    const themeMemories = memories.filter(function hasTheme(memory) {
-      return memory.theme == theme
+  return Array.from(topics, function fillShelf(topic) {
+    const topicMemories = memories.filter(function hasTopic(memory) {
+      return memory.topic == topic
     })
 
-    return { theme, memories: themeMemories }
+    return { topic, memories: topicMemories }
   })
 }
 

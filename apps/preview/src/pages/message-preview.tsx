@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   Message,
   MessageAvatar,
@@ -6,7 +7,6 @@ import {
   MessageHeader,
   MessageReaction,
 } from 'base-native/message'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/message.json'
@@ -100,16 +100,16 @@ export function MessagePreview() {
 const looks = StyleSheet.create({
   fill: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   note: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
   reactions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })
 

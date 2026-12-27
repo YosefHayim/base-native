@@ -6,12 +6,12 @@ import {
   type PressableStateCallbackType,
   StyleSheet,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { FloatingPanel } from './floating-panel'
 import { Icon, type IconName } from './icon'
 import { describePanelLooks } from './panel-looks'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useRowHeight } from './use-row-height'
 
 interface TablePanelProps {
@@ -108,14 +108,14 @@ export function useLineLook(isDisabled: boolean) {
 
 const PANEL_WIDTH = 256
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // The shared row hides the ring, because its ground shows the focus. These
     // lines are reached with Tab, so they keep it, a little inside. A phone
     // would draw it around every line, always.
     line: {
       outlineOffset: -2,
-      outlineWidth: Platform.select({ web: theme.focusRingWidth, default: 0 }),
+      outlineWidth: Platform.select({ web: design.focusRingWidth, default: 0 }),
     },
   })
 

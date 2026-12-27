@@ -1,11 +1,10 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { HEAD_HEIGHT } from './project-timeline-grid'
 import type { TimelineRow, TimelineTask } from './project-timeline-tasks'
 import type { ProjectTimelineLabels } from './project-timeline-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export const GROUP_HEIGHT = 36
 export const NARROW_NAME_HEIGHT = 26
@@ -157,12 +156,12 @@ function TaskName({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     names: {
       width: NAMES_WIDTH,
       borderEndWidth: 1,
-      borderEndColor: theme.border,
+      borderEndColor: design.border,
     },
     namesAbove: {
       position: 'absolute',
@@ -179,13 +178,13 @@ function describeLooks(theme: Theme) {
       paddingBottom: 6,
     },
     groupName: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '600',
     },
     groupNameAbove: {
       paddingEnd: 6,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     name: {
       position: 'absolute',
@@ -195,7 +194,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       paddingEnd: 12,
       borderBottomWidth: 1,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
       cursor: 'pointer',
     },
     nameAbove: {
@@ -211,11 +210,11 @@ function describeLooks(theme: Theme) {
       borderBottomWidth: 0,
       borderRadius: 4,
       // The lines between the tasks pass behind the words.
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     nameWords: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '500',
       letterSpacing: -0.1,
@@ -223,13 +222,13 @@ function describeLooks(theme: Theme) {
     },
     detail: {
       flexShrink: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       lineHeight: 16,
     },
     earlyDetail: {
       flexShrink: 0,
-      color: theme.destructive,
+      color: design.destructive,
       fontWeight: '500',
     },
   })

@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useEffect, useState } from 'react'
 import { Animated, Platform, Pressable, StyleSheet } from 'react-native'
 import Svg, { Path, Rect } from 'react-native-svg'
@@ -134,7 +134,7 @@ function CopyGlyph() {
       <Rect
         height="9"
         rx="1.5"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeWidth={ICON_STROKE_WIDTH}
         width="9"
         x="5.5"
@@ -142,7 +142,7 @@ function CopyGlyph() {
       />
       <Path
         d="M3.5 10.5h-1A1.5 1.5 0 0 1 1 9V3.5A1.5 1.5 0 0 1 2.5 2H8A1.5 1.5 0 0 1 9.5 3.5V4"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={ICON_STROKE_WIDTH}
@@ -161,7 +161,7 @@ function CheckGlyph() {
     >
       <Path
         d="M3.2 8.4 6.4 11.6 12.8 4.4"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={ICON_STROKE_WIDTH}

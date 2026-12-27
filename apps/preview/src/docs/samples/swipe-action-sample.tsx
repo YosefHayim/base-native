@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { SwipeAction, type SwipeButton } from 'base-native/swipe-action'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/swipe-action.json'
@@ -29,7 +29,7 @@ const listWidth = 224
 const looks = StyleSheet.create({
   list: {
     width: listWidth,
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })
 

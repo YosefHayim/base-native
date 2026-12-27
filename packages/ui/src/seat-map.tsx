@@ -11,6 +11,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import {
   chooseSeat,
   keepFreeIds,
@@ -28,8 +30,6 @@ import {
 import { SeatButton, type SeatLook, SeatMark } from './seat-map-seat'
 import { englishSeatMapWords, writeAfter } from './seat-map-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 export type {
@@ -623,7 +623,7 @@ export function SeatMap({
 }
 
 function Stage({ label }: { label: string }) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   return (
@@ -636,15 +636,15 @@ function Stage({ label }: { label: string }) {
       >
         <Defs>
           <LinearGradient id="seatMapLight" x1="0" x2="0" y1="0" y2="1">
-            <Stop offset="0" stopColor={theme.primary} stopOpacity={0.16} />
-            <Stop offset="1" stopColor={theme.primary} stopOpacity={0} />
+            <Stop offset="0" stopColor={design.primary} stopOpacity={0.16} />
+            <Stop offset="1" stopColor={design.primary} stopOpacity={0} />
           </LinearGradient>
         </Defs>
         <Path d="M40 12Q150 -2 260 12L290 34H10Z" fill="url(#seatMapLight)" />
         <Path
           d="M40 12Q150 -2 260 12"
           fill="none"
-          stroke={theme.primary}
+          stroke={design.primary}
           strokeLinecap="round"
           strokeWidth={3}
         />
@@ -656,7 +656,7 @@ function Stage({ label }: { label: string }) {
 
 // Lets the seats sink into the card at the edges instead of being cut hard.
 function EdgeFade() {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const edges = [
     { id: 'seatMapStart', style: looks.fadeStart, from: [0, 0], to: [1, 0] },
@@ -677,8 +677,8 @@ function EdgeFade() {
               y1={edge.from[1]}
               y2={edge.to[1]}
             >
-              <Stop offset="0" stopColor={theme.card} stopOpacity={1} />
-              <Stop offset="1" stopColor={theme.card} stopOpacity={0} />
+              <Stop offset="0" stopColor={design.card} stopOpacity={1} />
+              <Stop offset="1" stopColor={design.card} stopOpacity={0} />
             </LinearGradient>
           </Defs>
           <Rect fill={`url(#${edge.id})`} height="100%" width="100%" />
@@ -696,7 +696,7 @@ function Overview({
   windowSize,
   scale,
 }: OverviewProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const height = (OVERVIEW_WIDTH * plan.height) / plan.width
 
@@ -708,14 +708,14 @@ function Overview({
         width={OVERVIEW_WIDTH}
       >
         {plan.seats.map(function showDot(placed) {
-          let fill = theme.mutedForeground
+          let fill = design.mutedForeground
 
           if (placed.seat.state == 'taken') {
-            fill = theme.switchTrack
+            fill = design.switchTrack
           }
 
           if (chosenIds.includes(placed.seat.id)) {
-            fill = theme.primary
+            fill = design.primary
           }
 
           return (
@@ -734,7 +734,7 @@ function Overview({
           fill="none"
           height={windowSize.height / scale}
           rx={10}
-          stroke={theme.primary}
+          stroke={design.primary}
           strokeWidth={6}
           width={windowSize.width / scale}
           x={-shift.left / scale}
@@ -773,7 +773,7 @@ function keepTouch() {
   return false
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       gap: 8,
@@ -783,7 +783,7 @@ function describeLooks(theme: Theme) {
     },
     stageWords: {
       marginTop: -18,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       fontWeight: '600',
       letterSpacing: 3,
@@ -841,7 +841,7 @@ function describeLooks(theme: Theme) {
     },
     rowName: {
       position: 'absolute',
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       fontWeight: '600',
       textAlign: 'center',
@@ -851,14 +851,14 @@ function describeLooks(theme: Theme) {
     },
     overview: {
       padding: 4,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderWidth: 1,
-      borderColor: theme.border,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      backgroundColor: design.card,
     },
     notice: {
       minHeight: 16,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       textAlign: 'center',
     },
@@ -878,22 +878,22 @@ function describeLooks(theme: Theme) {
       gap: 4,
     },
     legendWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
     },
     zoom: {
-      minHeight: theme.controlHeight,
+      minHeight: design.controlHeight,
       flexDirection: 'row',
       alignItems: 'center',
       gap: 6,
-      paddingHorizontal: theme.buttonPaddingSmall,
-      borderRadius: theme.radiusMedium,
+      paddingHorizontal: design.buttonPaddingSmall,
+      borderRadius: design.radiusMedium,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     zoomWords: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

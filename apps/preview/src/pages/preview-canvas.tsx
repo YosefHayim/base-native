@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -16,7 +16,7 @@ const looks = StyleSheet.create({
   canvas: {
     flex: 1,
     padding: canvasPadding,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     alignItems: 'flex-start',
     justifyContent: 'center',
   },

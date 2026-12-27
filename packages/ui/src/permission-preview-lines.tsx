@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface SightColumnProps {
@@ -102,7 +102,7 @@ function SightLine({ line, isSeen, settles }: SightLineProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     column: {
       flexGrow: 1,
@@ -112,8 +112,8 @@ function describeLooks(theme: Theme) {
     columnHeading: {
       paddingBottom: 6,
       borderBottomWidth: 1,
-      borderBottomColor: theme.border,
-      color: theme.foreground,
+      borderBottomColor: design.border,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '600',
     },
@@ -132,22 +132,22 @@ function describeLooks(theme: Theme) {
       width: 7,
       height: 7,
       borderRadius: 4,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     neverMark: {
       width: 8,
       height: 1.5,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     seenLine: {
       flex: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       lineHeight: 18,
     },
     neverLine: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },

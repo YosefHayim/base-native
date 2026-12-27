@@ -15,6 +15,8 @@ import {
 } from 'react-native'
 import { PlayPauseMark, TrackMark } from './audio-player-marks'
 import { PlayingDirection, useIsRightToLeft } from './audio-player-wave'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import {
   BarProgress,
   FocusEdge,
@@ -32,8 +34,6 @@ import {
   shouldBeOpen,
 } from './mini-player-shape'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -155,7 +155,7 @@ export function MiniPlayer({
     pause: pauseLabel,
     next: nextLabel,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useIsRightToLeft()
@@ -213,7 +213,7 @@ export function MiniPlayer({
     bottomInset,
     controlsHeight,
     hasPanel,
-    padding: theme.dialogPadding,
+    padding: design.dialogPadding,
   })
   const barWidth = stage.width - shape.bar.side * 2
   const openWidth = stage.width - shape.open.side * 2
@@ -507,7 +507,7 @@ export function MiniPlayer({
   }
 
   function describeCorners() {
-    const barRadius = theme.radiusExtraLarge + 2
+    const barRadius = design.radiusExtraLarge + 2
     let openRadius = barRadius + 8
 
     if (shape.fillsScreen) {
@@ -559,9 +559,9 @@ export function MiniPlayer({
       besidePanel: shape.coverBesidePanel.side,
     }),
     borderRadius: travel({
-      bar: theme.radiusMedium + 1,
-      open: theme.radiusExtraLarge,
-      besidePanel: theme.radiusLarge,
+      bar: design.radiusMedium + 1,
+      open: design.radiusExtraLarge,
+      besidePanel: design.radiusLarge,
     }),
     transform: [{ scale: coverScale }],
   }
@@ -811,7 +811,7 @@ export function MiniPlayer({
                 style={pickButtonLook}
               >
                 <PlayPauseMark
-                  color={theme.foreground}
+                  color={design.foreground}
                   playing={playing}
                   side={28}
                 />
@@ -826,7 +826,7 @@ export function MiniPlayer({
                   style={pickButtonLook}
                 >
                   <TrackMark
-                    color={theme.foreground}
+                    color={design.foreground}
                     direction="forward"
                     side={24}
                   />
@@ -903,7 +903,7 @@ const PAUSED_SHRINK = 0.1
 // The bar is as high as two lines of words, so they grow only a little.
 const MOST_WORDS_GROWTH = 1.2
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     stage: {
       ...StyleSheet.absoluteFill,
@@ -917,12 +917,12 @@ function describeLooks(theme: Theme) {
     },
     scrim: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     shape: {
       position: 'absolute',
       borderCurve: 'continuous',
-      boxShadow: theme.panelShadow,
+      boxShadow: design.panelShadow,
       touchAction: 'none',
       userSelect: 'none',
     },
@@ -930,12 +930,12 @@ function describeLooks(theme: Theme) {
       flex: 1,
       overflow: 'hidden',
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     edge: {
       ...StyleSheet.absoluteFill,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderCurve: 'continuous',
       pointerEvents: 'none',
     },
@@ -945,7 +945,7 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       height: BAR_HEIGHT,
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
     },
     grownLayer: {
       position: 'absolute',
@@ -962,23 +962,23 @@ function describeLooks(theme: Theme) {
       height: HANDLE_HEIGHT,
       alignItems: 'center',
       paddingTop: 12,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
     handle: {
       width: 40,
       height: 5,
       borderRadius: 2.5,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     panel: {
       position: 'absolute',
-      start: theme.dialogPadding,
-      end: theme.dialogPadding,
+      start: design.dialogPadding,
+      end: design.dialogPadding,
     },
     grownBottom: {
       position: 'absolute',
-      start: theme.dialogPadding,
-      end: theme.dialogPadding,
+      start: design.dialogPadding,
+      end: design.dialogPadding,
       gap: 20,
     },
     cover: {
@@ -987,7 +987,7 @@ function describeLooks(theme: Theme) {
     coverShadow: {
       ...StyleSheet.absoluteFill,
       borderCurve: 'continuous',
-      boxShadow: theme.dialogShadow,
+      boxShadow: design.dialogShadow,
     },
     coverWindow: {
       flex: 1,
@@ -1002,14 +1002,14 @@ function describeLooks(theme: Theme) {
       transformOrigin: 'right top',
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       letterSpacing: -0.2,
       lineHeight: 21,
     },
     description: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 19,
     },

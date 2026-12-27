@@ -1,9 +1,8 @@
 import { useId } from 'react'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { createSand, moveSand } from './sand-plate-grains'
 import { drawSand, SHEET_SIDE } from './sand-plate-picture'
-import { useTheme } from './theme-provider'
 import { useLivingPicture } from './use-living-picture'
 import {
   type DrawingProps,
@@ -25,7 +24,7 @@ export function SandPlate(props: VoiceDrawingProps) {
 }
 
 function SandDrawing({ state, level, size, area }: DrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const picture = useLivingPicture(sandDrawing, { state, level, size, area })
   // A paint address breaks on the colons that useId puts in.
   const metalId = `sand-plate-metal-${useId().replaceAll(':', '')}`
@@ -41,20 +40,28 @@ function SandDrawing({ state, level, size, area }: DrawingProps) {
     >
       <Defs>
         <LinearGradient id={metalId} x1="0" x2="1" y1="0" y2="1">
-          <Stop offset="0" stopColor={theme.foreground} stopOpacity={0.1} />
-          <Stop offset="0.38" stopColor={theme.foreground} stopOpacity={0.02} />
-          <Stop offset="0.52" stopColor={theme.foreground} stopOpacity={0.05} />
-          <Stop offset="1" stopColor={theme.foreground} stopOpacity={0.13} />
+          <Stop offset="0" stopColor={design.foreground} stopOpacity={0.1} />
+          <Stop
+            offset="0.38"
+            stopColor={design.foreground}
+            stopOpacity={0.02}
+          />
+          <Stop
+            offset="0.52"
+            stopColor={design.foreground}
+            stopOpacity={0.05}
+          />
+          <Stop offset="1" stopColor={design.foreground} stopOpacity={0.13} />
         </LinearGradient>
       </Defs>
 
-      <Path d={picture.underside} fill={theme.background} />
-      <Path d={picture.underside} fill={theme.foreground} fillOpacity={0.45} />
-      <Path d={picture.rim} fill={theme.background} />
+      <Path d={picture.underside} fill={design.background} />
+      <Path d={picture.underside} fill={design.foreground} fillOpacity={0.45} />
+      <Path d={picture.rim} fill={design.background} />
       <Path
         d={picture.rim}
         fill={`url(#${metalId})`}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinejoin="round"
         strokeOpacity={0.34}
         strokeWidth={picture.lineWidth}
@@ -62,35 +69,35 @@ function SandDrawing({ state, level, size, area }: DrawingProps) {
       <Path
         d={picture.swings}
         fill="none"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeOpacity={0.3}
         strokeWidth={picture.lineWidth}
       />
 
       <Path
         d={picture.shadows}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeOpacity={0.16}
         strokeWidth={picture.grainWidth * 1.3}
       />
       <Path
         d={picture.fine}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeOpacity={restingOpacity * 0.6}
         strokeWidth={picture.grainWidth * 0.8}
       />
       <Path
         d={picture.coarse}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeOpacity={restingOpacity * 0.92}
         strokeWidth={picture.grainWidth}
       />
       <Path
         d={picture.airborne}
-        stroke={theme.primaryInk}
+        stroke={design.primaryInk}
         strokeLinecap="round"
         strokeWidth={picture.grainWidth * 1.1}
       />

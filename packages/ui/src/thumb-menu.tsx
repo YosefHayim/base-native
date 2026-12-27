@@ -12,10 +12,10 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { readStatusBarHeight, useModalSize } from './status-bar-height'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
   type Arc,
   DISC_SIZE,
@@ -113,7 +113,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
   const { menuLabel, disabled = false } = props
   const words = useWords('thumbMenu', englishWords, { actions: menuLabel })
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const screen = useModalSize()
 
   const [menu, setMenu] = useState<FanMenu | ListMenu | null>(null)
@@ -559,7 +559,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
         onPress={openList}
         style={[looks.button, isButtonFocused && looks.buttonShown]}
       >
-        <Text style={[looks.dots, { color: theme.foreground }]}>•••</Text>
+        <Text style={[looks.dots, { color: design.foreground }]}>•••</Text>
       </Pressable>
 
       {showOpenMenu()}
@@ -567,7 +567,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     held: {
       cursor: 'auto',
@@ -580,17 +580,17 @@ function describeLooks(theme: Theme) {
       end: 6,
       width: 32,
       height: 24,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       opacity: 0,
       pointerEvents: 'none',
     },
     buttonShown: {
       opacity: 1,
       pointerEvents: 'auto',
-      boxShadow: theme.panelShadow,
+      boxShadow: design.panelShadow,
     },
     dots: {
       fontSize: 11,
@@ -598,14 +598,14 @@ function describeLooks(theme: Theme) {
     },
     dim: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
       cursor: 'auto',
     },
     lifted: {
       position: 'absolute',
       transform: [{ scale: 1.08 }],
-      borderRadius: theme.radiusLarge,
-      boxShadow: theme.dialogShadow,
+      borderRadius: design.radiusLarge,
+      boxShadow: design.dialogShadow,
       userSelect: 'none',
     },
     floating: {
@@ -617,9 +617,9 @@ function describeLooks(theme: Theme) {
       height: MIDDLE_SIZE,
       borderRadius: MIDDLE_SIZE / 2,
       borderWidth: 2,
-      borderColor: theme.background,
+      borderColor: design.background,
       // A second ring, so the mark shows on light and dark pictures alike.
-      boxShadow: `0 0 0 1.5px ${theme.mutedForeground}`,
+      boxShadow: `0 0 0 1.5px ${design.mutedForeground}`,
     },
     nameRow: {
       position: 'absolute',
@@ -632,9 +632,9 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 12,
       paddingVertical: 5,
       borderRadius: 999,
-      backgroundColor: theme.foreground,
-      color: theme.background,
-      fontSize: theme.labelSize,
+      backgroundColor: design.foreground,
+      color: design.background,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
   })

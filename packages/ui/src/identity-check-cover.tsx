@@ -1,16 +1,15 @@
 import { useSyncExternalStore } from 'react'
 import { AppState, StyleSheet, View } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 // Lies over the pictures while another app is in front. It hides them on an
 // iPhone. Android takes its picture for the list of open apps before React
 // Native hears that the app left, so there the app needs expo-screen-capture.
 export function PictureCover() {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isInFront = useSyncExternalStore(
     followApp,
     readIsInFront,
@@ -23,7 +22,7 @@ export function PictureCover() {
 
   return (
     <View aria-hidden={true} style={looks.cover}>
-      <Icon color={theme.mutedForeground} height={40} name="lock" width={40} />
+      <Icon color={design.mutedForeground} height={40} name="lock" width={40} />
     </View>
   )
 }
@@ -47,14 +46,14 @@ function isInFrontOnServer(): boolean {
   return true
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     cover: {
       ...StyleSheet.absoluteFill,
       zIndex: 10,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
   })
 

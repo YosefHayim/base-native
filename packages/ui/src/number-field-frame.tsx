@@ -9,11 +9,11 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 // What the fields for numbers, money and phone numbers have in common.
 export interface TypedFieldProps {
@@ -186,52 +186,52 @@ export function useNumberAlign() {
   return 'left'
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // Otherwise a field in a centered place is as narrow as its number.
     fill: {
       alignSelf: 'stretch',
     },
     label: {
-      marginBottom: theme.captionGap,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      marginBottom: design.captionGap,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     frame: {
-      height: theme.controlHeight,
+      height: design.controlHeight,
       flexDirection: 'row',
       alignItems: 'stretch',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderWidth: 1,
-      borderColor: theme.input,
-      backgroundColor: theme.background,
+      borderColor: design.input,
+      backgroundColor: design.background,
     },
     frameFocused: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
           blurRadius: 0,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
     frameInvalid: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     note: {
-      marginTop: theme.captionGap,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      marginTop: design.captionGap,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     error: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 

@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
@@ -45,7 +45,7 @@ export function ProjectTimelineSample() {
         <Path
           d="M84 28 H86 Q90 28 90 32 V64 Q90 68 94 68 H96 M162 68 H168 Q172 68 172 72 V104 Q172 108 176 108 H184"
           fill="none"
-          stroke={theme.ring}
+          stroke={design.ring}
           strokeWidth={1.25}
         />
       </Svg>
@@ -80,7 +80,7 @@ const looks = StyleSheet.create({
     top: 0,
     bottom: 0,
     width: 1,
-    backgroundColor: theme.border,
+    backgroundColor: design.border,
   },
   lines: {
     position: 'absolute',
@@ -92,7 +92,7 @@ const looks = StyleSheet.create({
     gap: 1,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 10,
     fontWeight: '600',
     lineHeight: 13,
@@ -102,14 +102,14 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     borderRadius: 5,
     borderCurve: 'continuous',
-    backgroundColor: theme.switchTrack,
+    backgroundColor: design.switchTrack,
   },
   done: {
     position: 'absolute',
     top: 0,
     left: 0,
     height: 14,
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
   },
   milestone: {
     position: 'absolute',
@@ -118,14 +118,14 @@ const looks = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 2,
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
     transform: [{ rotate: '45deg' }],
   },
   opening: {
     position: 'absolute',
     top: 101,
     right: 46,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 10,
     fontWeight: '600',
     lineHeight: 14,
@@ -136,7 +136,7 @@ const looks = StyleSheet.create({
     bottom: 0,
     left: 47,
     width: 1.5,
-    backgroundColor: theme.primary,
+    backgroundColor: design.primary,
     opacity: 0.55,
   },
 })

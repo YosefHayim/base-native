@@ -17,7 +17,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { ColorToken, Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import {
   CARD_SHIFT,
@@ -34,8 +35,6 @@ import {
   readWordsRoom,
 } from './live-pill-size'
 import type { NumberEffect } from './moving-number'
-import type { ColorToken, Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -105,7 +104,7 @@ export function LivePill({
     details: detailsLabel,
     progress: progressLabel,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useIsRightToLeft()
@@ -163,8 +162,8 @@ export function LivePill({
     layout,
     isOpen,
     cardWidth,
-    closedHeight: theme.controlHeightLarge,
-    headerHeight: readHeaderHeight(theme),
+    closedHeight: design.controlHeightLarge,
+    headerHeight: readHeaderHeight(design),
     detailsHeight,
     wordsGap: WORDS_GAP,
     plainEdge: PLAIN_EDGE,
@@ -468,14 +467,14 @@ function pickPointerEvents(isOpen: boolean): 'auto' | 'none' {
   return 'none'
 }
 
-function readHeaderHeight(theme: Theme): number {
-  return theme.controlHeightLarge + HEADER_DROP + HEADER_DROP
+function readHeaderHeight(design: Design): number {
+  return design.controlHeightLarge + HEADER_DROP + HEADER_DROP
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   // Larger than half of the closed height, so the closed pill is a capsule and
   // the open one a card, with one corner all the way between them.
-  const corner = theme.radiusExtraLarge + 12
+  const corner = design.radiusExtraLarge + 12
 
   const looks = StyleSheet.create({
     frame: {
@@ -486,7 +485,7 @@ function describeLooks(theme: Theme) {
       maxWidth: '100%',
       borderRadius: corner,
       borderCurve: 'continuous',
-      boxShadow: theme.panelShadow,
+      boxShadow: design.panelShadow,
     },
     firstOpenShell: {
       width: '100%',
@@ -506,7 +505,7 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       borderRadius: corner,
       borderCurve: 'continuous',
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
     },
     // A lighter edge, so the pill keeps its shape on a dark screen.
     rim: {
@@ -516,12 +515,12 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       borderWidth: 1,
-      borderColor: theme.viewerControl,
+      borderColor: design.viewerControl,
       borderRadius: corner,
       borderCurve: 'continuous',
     },
     header: {
-      height: theme.controlHeightLarge,
+      height: design.controlHeightLarge,
       flexDirection: 'row',
       alignItems: 'center',
     },
@@ -563,14 +562,14 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
     },
     title: {
-      color: theme.viewerInk,
+      color: design.viewerInk,
       fontSize: 15,
       fontWeight: '600',
       letterSpacing: -0.2,
       lineHeight: 20,
     },
     description: {
-      color: theme.viewerInk,
+      color: design.viewerInk,
       fontSize: 14,
       fontVariant: ['tabular-nums'],
       letterSpacing: -0.1,
@@ -589,7 +588,7 @@ function describeLooks(theme: Theme) {
     },
     detailsUnderHeader: {
       position: 'absolute',
-      top: readHeaderHeight(theme),
+      top: readHeaderHeight(design),
       left: '50%',
     },
     firstOpenDetails: {

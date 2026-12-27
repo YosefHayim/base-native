@@ -7,6 +7,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import {
   AREA_RADIUS,
@@ -14,8 +16,6 @@ import {
   placeArea,
 } from './permission-preview-area'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 export type LocationPrecision = 'approximate' | 'exact'
@@ -55,7 +55,7 @@ export function LocationPicture({
   style,
 }: LocationPictureProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isReducedMotion = useReducedMotion()
 
   let target = 0
@@ -117,18 +117,18 @@ export function LocationPicture({
           viewBox="0 0 320 180"
           width="100%"
         >
-          <Path d={PARK} fill={theme.border} />
-          <Path d={RIVER} fill="none" stroke={theme.border} strokeWidth={16} />
+          <Path d={PARK} fill={design.border} />
+          <Path d={RIVER} fill="none" stroke={design.border} strokeWidth={16} />
           <Path
             d={SMALL_STREETS}
             fill="none"
-            stroke={theme.background}
+            stroke={design.background}
             strokeWidth={2}
           />
           <Path
             d={STREETS}
             fill="none"
-            stroke={theme.background}
+            stroke={design.background}
             strokeLinejoin="round"
             strokeWidth={6}
           />
@@ -168,7 +168,7 @@ export function CameraPicture({
   style,
 }: CameraPictureProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <View style={style}>
@@ -203,14 +203,14 @@ export function CameraPicture({
           <Path
             d="M38 50 C14 46 14 78 38 74"
             fill="none"
-            stroke={theme.mutedForeground}
+            stroke={design.mutedForeground}
             strokeLinecap="round"
             strokeWidth={7}
           />
-          <Circle cx={58} cy={62} fill={theme.mutedForeground} r={26} />
-          <Circle cx={58} cy={62} fill={theme.foreground} r={18} />
+          <Circle cx={58} cy={62} fill={design.mutedForeground} r={26} />
+          <Circle cx={58} cy={62} fill={design.foreground} r={18} />
           <Rect
-            fill={theme.background}
+            fill={design.background}
             height={66}
             rx={3}
             transform="rotate(12 275 115)"
@@ -221,7 +221,7 @@ export function CameraPicture({
           <Path
             d="M244 104 L274 126 L312 104"
             fill="none"
-            stroke={theme.mutedForeground}
+            stroke={design.mutedForeground}
             strokeWidth={2}
             transform="rotate(12 275 115)"
           />
@@ -230,25 +230,25 @@ export function CameraPicture({
             cy={42}
             fill="none"
             r={11}
-            stroke={theme.mutedForeground}
+            stroke={design.mutedForeground}
             strokeWidth={4}
           />
           <Path
             d="M270 50 L296 70 M288 64 L282 71"
-            stroke={theme.mutedForeground}
+            stroke={design.mutedForeground}
             strokeLinecap="round"
             strokeWidth={5}
           />
           <Path
             d={OUTSIDE_THE_FRAME}
-            fill={theme.secondary}
+            fill={design.secondary}
             fillOpacity={0.72}
             fillRule="evenodd"
           />
           <Path
             d={FRAME_CORNERS}
             fill="none"
-            stroke={theme.primary}
+            stroke={design.primary}
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeWidth={3}
@@ -354,13 +354,13 @@ export function NotificationsPicture({
 const AREA_SIZE = AREA_RADIUS * 2
 const DOT_SIZE = PERSON_DOT_RADIUS * 2
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     picture: {
       height: 176,
       overflow: 'hidden',
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     area: {
       position: 'absolute',
@@ -374,14 +374,14 @@ function describeLooks(theme: Theme) {
     areaFill: {
       ...StyleSheet.absoluteFill,
       borderRadius: AREA_SIZE / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
       opacity: 0.11,
     },
     areaEdge: {
       ...StyleSheet.absoluteFill,
       borderRadius: AREA_SIZE / 2,
       borderWidth: 1.5,
-      borderColor: theme.primary,
+      borderColor: design.primary,
     },
     personDot: {
       position: 'absolute',
@@ -393,19 +393,19 @@ function describeLooks(theme: Theme) {
       marginLeft: -DOT_SIZE / 2,
       borderRadius: DOT_SIZE / 2,
       borderWidth: 3,
-      borderColor: theme.background,
-      backgroundColor: theme.primary,
-      boxShadow: `0 0 0 1px ${theme.primary}, 0 1px 6px rgba(0, 0, 0, 0.4)`,
+      borderColor: design.background,
+      backgroundColor: design.primary,
+      boxShadow: `0 0 0 1px ${design.primary}, 0 1px 6px rgba(0, 0, 0, 0.4)`,
     },
     caption: {
       marginTop: 8,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
     },
     quietCaption: {
       marginTop: 8,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
     },
     legend: {
@@ -415,8 +415,8 @@ function describeLooks(theme: Theme) {
       paddingVertical: 12,
       paddingHorizontal: 14,
       gap: 10,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     row: {
       minHeight: 28,
@@ -430,10 +430,10 @@ function describeLooks(theme: Theme) {
       borderRadius: 14,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     initial: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 12,
       fontWeight: '600',
     },
@@ -441,22 +441,22 @@ function describeLooks(theme: Theme) {
       width: 28,
       height: 28,
       borderRadius: 14,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     hiddenName: {
       height: 8,
       borderRadius: 4,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     name: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '600',
     },
     use: {
       flex: 1,
       textAlign: 'right',
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
     },
     countLine: {
@@ -465,7 +465,7 @@ function describeLooks(theme: Theme) {
       gap: 8,
     },
     count: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 32,
       fontWeight: '600',
       letterSpacing: -1,
@@ -479,7 +479,7 @@ function describeLooks(theme: Theme) {
     time: {
       width: 40,
       paddingTop: 9,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontVariant: ['tabular-nums'],
     },
@@ -487,12 +487,12 @@ function describeLooks(theme: Theme) {
       flex: 1,
       paddingVertical: 8,
       paddingHorizontal: 12,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.background,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.background,
       boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)',
     },
     messageText: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },

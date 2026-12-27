@@ -17,6 +17,8 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { EMOJI_LISTS, type EmojiGroup } from './emoji-picker-data'
 import {
@@ -40,8 +42,6 @@ import {
 import { englishEmojiPickerWords } from './emoji-picker-words'
 import { canUseNativeDriver } from './native-driver'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -121,7 +121,7 @@ export function EmojiPicker({
   skinToneLabels,
   style,
 }: EmojiPickerProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   const [ownRecent, setOwnRecent] = useState<string[]>([])
@@ -523,7 +523,7 @@ export function EmojiPicker({
           onChangeText={changeQuery}
           onKeyPress={enterTheGrid}
           placeholder={words.searchEmoji}
-          placeholderTextColor={theme.mutedForeground}
+          placeholderTextColor={design.mutedForeground}
           ref={searchField}
           style={looks.search}
           value={query}
@@ -727,35 +727,35 @@ function pickColumns(width: number) {
   return Math.max(Math.floor((width - 16) / EMOJI_HEIGHT), 5)
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
+      backgroundColor: design.card,
     },
     top: { flexDirection: 'row', gap: 8, padding: 8 },
     search: {
       flex: 1,
       minWidth: 0,
-      height: theme.controlHeightLarge,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
-      color: theme.foreground,
+      height: design.controlHeightLarge,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
+      color: design.foreground,
       // Phones zoom into a field with smaller words than this.
       fontSize: 16,
     },
     toneButton: {
-      width: theme.controlHeightLarge,
-      height: theme.controlHeightLarge,
+      width: design.controlHeightLarge,
+      height: design.controlHeightLarge,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     grid: { height: GRID_HEIGHT },
     row: {
@@ -767,7 +767,7 @@ function describeLooks(theme: Theme) {
     },
     title: {
       paddingHorizontal: 6,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       fontWeight: '600',
       letterSpacing: 0.2,
@@ -777,11 +777,11 @@ function describeLooks(theme: Theme) {
       height: EMOJI_HEIGHT,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
-    cellPressed: { backgroundColor: theme.secondary },
+    cellPressed: { backgroundColor: design.secondary },
     // An emoji is a picture, so it keeps one size at every density.
-    emoji: { color: theme.foreground, fontSize: 24, lineHeight: 30 },
+    emoji: { color: design.foreground, fontSize: 24, lineHeight: 30 },
     empty: {
       position: 'absolute',
       top: 0,
@@ -796,7 +796,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 8,
       justifyContent: 'center',
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     tabs: { flexDirection: 'row' },
     tabMark: {
@@ -810,8 +810,8 @@ function describeLooks(theme: Theme) {
     tabMarkFill: {
       width: 32,
       height: 32,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     tab: {
       flex: 1,
@@ -819,14 +819,14 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
     },
-    tabPicture: { color: theme.foreground, fontSize: 18 },
+    tabPicture: { color: design.foreground, fontSize: 18 },
     tabResting: { opacity: 0.6 },
     tone: {
       flex: 1,
       height: 40,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
   })
 

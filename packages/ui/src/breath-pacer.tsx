@@ -20,10 +20,10 @@ import {
   fitWordSize,
   listBreathParts,
 } from './breath-pacer-rhythm'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -320,7 +320,7 @@ const WORDS = {
   lg: { fontSize: 22, lineHeight: 26 },
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'center',
@@ -336,14 +336,14 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       padding: 3,
       borderRadius: 999,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       boxShadow: PEARL_SHADOW,
     },
     pressedPearl: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     word: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '500',
       letterSpacing: -0.2,
       textAlign: 'center',

@@ -17,10 +17,10 @@ import {
   pickCellAlign,
   readsRightToLeft,
 } from './departure-board-drum'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export type { DepartureBoardSize }
 
@@ -287,15 +287,15 @@ function pickPhoneDirection(isRightToLeft: boolean): ViewStyle | null {
   return { direction: pickWebDirection(isRightToLeft) }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   return {
-    sm: describeSizeLooks(theme, boardSizes.sm),
-    md: describeSizeLooks(theme, boardSizes.md),
-    lg: describeSizeLooks(theme, boardSizes.lg),
+    sm: describeSizeLooks(design, boardSizes.sm),
+    md: describeSizeLooks(design, boardSizes.md),
+    lg: describeSizeLooks(design, boardSizes.lg),
   }
 }
 
-function describeSizeLooks(theme: Theme, boardSize: BoardSize) {
+function describeSizeLooks(design: Design, boardSize: BoardSize) {
   const looks = StyleSheet.create({
     board: {
       maxWidth: '100%',
@@ -303,7 +303,7 @@ function describeSizeLooks(theme: Theme, boardSize: BoardSize) {
       padding: boardSize.padding,
       borderWidth: BOARD_EDGE,
       borderColor: boardColors.housingEdge,
-      borderRadius: theme.radiusPanel,
+      borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
       backgroundColor: boardColors.housing,
       boxShadow:
@@ -340,7 +340,7 @@ function describeSizeLooks(theme: Theme, boardSize: BoardSize) {
       bottom: 0,
       start: 0,
       end: 0,
-      color: theme.transparent,
+      color: design.transparent,
       userSelect: 'none',
     },
   })

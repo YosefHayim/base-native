@@ -11,7 +11,7 @@
   "brand": "Brand color",
   "google": "Google",
   "figma": "Figma",
-  "monoApi": "color={theme.foreground}",
+  "monoApi": "color={design.foreground}",
   "brandApi": "name=\"github\"",
   "googleApi": "name=\"google\"",
   "figmaApi": "name=\"figma\"",

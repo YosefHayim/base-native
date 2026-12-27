@@ -15,6 +15,8 @@ import {
   View,
   type ViewInstance,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { type Direction, useDirection } from './direction'
 import {
   type CardParts,
@@ -25,8 +27,6 @@ import {
 } from './expanding-card-travel'
 import { CloseMark } from './marks'
 import { AnimatedText } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWindowBackButton } from './use-back-button'
 import { useReducedMotion } from './use-reduced-motion'
 import { WindowTop } from './window-top'
@@ -79,7 +79,7 @@ export function ExpandingCardPage({
   onReturn,
   onClose,
 }: ExpandingCardPageProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useIsRightToLeft()
@@ -111,7 +111,7 @@ export function ExpandingCardPage({
       describeTravel({
         parts,
         stage: stageSize.current,
-        padding: theme.dialogPadding,
+        padding: design.dialogPadding,
         isRightToLeft,
       }),
     )
@@ -331,7 +331,7 @@ export function ExpandingCardPage({
   // A page that fills the screen has square corners, and gets round ones back
   // as soon as it is pulled off the screen's edges.
   function describeCorners({ fillsScreen }: Travel) {
-    const closedRadius = theme.radiusExtraLarge
+    const closedRadius = design.radiusExtraLarge
 
     if (fillsScreen == false) {
       return { borderRadius: closedRadius }
@@ -477,7 +477,7 @@ export function ExpandingCardPage({
                     accessibilityRole="header"
                     style={[
                       looks.title,
-                      describeTitleSize(theme, travel.title.growth),
+                      describeTitleSize(design, travel.title.growth),
                       describeWordMove(travel.title),
                     ]}
                   >
@@ -489,7 +489,7 @@ export function ExpandingCardPage({
                       style={[
                         looks.description,
                         describeDescriptionSize(
-                          theme,
+                          design,
                           travel.description.growth,
                         ),
                         describeWordMove(travel.description),
@@ -511,7 +511,7 @@ export function ExpandingCardPage({
                       style={[
                         looks.body,
                         describePhoneDirection(pageDirection),
-                        { paddingBottom: theme.dialogPadding + bottomInset },
+                        { paddingBottom: design.dialogPadding + bottomInset },
                       ]}
                     >
                       <WindowTop coversBars>{children}</WindowTop>
@@ -540,7 +540,7 @@ export function ExpandingCardPage({
                     ref={closeRef}
                     style={looks.close}
                   >
-                    <CloseMark color={theme.foreground} />
+                    <CloseMark color={design.foreground} />
                   </Pressable>
                 </View>
               </Animated.View>
@@ -562,8 +562,8 @@ export function ExpandingCardPage({
 
 type WordMove = Travel['title']
 
-function describeTitleSize(theme: Theme, growth: number) {
-  const fontSize = theme.titleSize * growth
+function describeTitleSize(design: Design, growth: number) {
+  const fontSize = design.titleSize * growth
 
   return {
     fontSize,
@@ -572,8 +572,8 @@ function describeTitleSize(theme: Theme, growth: number) {
   }
 }
 
-function describeDescriptionSize(theme: Theme, growth: number) {
-  const fontSize = theme.labelSize * growth
+function describeDescriptionSize(design: Design, growth: number) {
+  const fontSize = design.labelSize * growth
 
   return { fontSize, lineHeight: fontSize * 1.4 }
 }
@@ -674,7 +674,7 @@ const CLOSE_REACH = 8
 const CLOSE_SIDE = 36
 const CLOSE_MARGIN = 14
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     stage: {
       flex: 1,
@@ -685,7 +685,7 @@ function describeLooks(theme: Theme) {
     },
     scrim: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     card: {
       position: 'absolute',
@@ -695,13 +695,13 @@ function describeLooks(theme: Theme) {
     shadow: {
       ...StyleSheet.absoluteFill,
       borderCurve: 'continuous',
-      boxShadow: theme.dialogShadow,
+      boxShadow: design.dialogShadow,
     },
     window: {
       flex: 1,
       overflow: 'hidden',
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
     },
     picture: {
       position: 'absolute',
@@ -714,7 +714,7 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       top: 0,
       start: 0,
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
       transformOrigin: 'top left',
     },
@@ -722,11 +722,11 @@ function describeLooks(theme: Theme) {
       position: 'absolute',
       top: 0,
       start: 0,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       transformOrigin: 'top left',
     },
     body: {
-      paddingHorizontal: theme.dialogPadding,
+      paddingHorizontal: design.dialogPadding,
     },
     closePlace: {
       position: 'absolute',
@@ -741,13 +741,13 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: CLOSE_SIDE / 2,
-      backgroundColor: theme.background,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.background,
+      boxShadow: design.panelShadow,
     },
     edge: {
       ...StyleSheet.absoluteFill,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
       borderCurve: 'continuous',
       pointerEvents: 'none',
     },

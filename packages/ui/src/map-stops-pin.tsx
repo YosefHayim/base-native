@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface MapStopPinProps {
@@ -61,14 +61,14 @@ const PIN_SIDE = 28
 const RIM = 2.5
 const CHOSEN_SCALE = 1.14
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     pin: {
       width: PIN_SIDE,
       height: PIN_SIDE,
       padding: RIM,
       borderRadius: PIN_SIDE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       boxShadow: '0 1px 4px rgba(0, 0, 0, 0.28)',
     },
     chosenPin: {
@@ -79,19 +79,19 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: PIN_SIDE / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     chosenFace: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     number: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
       fontWeight: '700',
       fontVariant: ['tabular-nums'],
     },
     chosenNumber: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
   })
 

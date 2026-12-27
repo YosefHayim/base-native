@@ -11,12 +11,12 @@ import {
   View,
 } from 'react-native'
 import Svg, { Line } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { FINE_TURN_LIMIT } from './image-cropper-crop'
 import { writePercent } from './image-cropper-photo'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface CropBarProps {
   label: string
@@ -69,7 +69,7 @@ export function TurnRuler({
   onHeldChange,
 }: CropBarProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const words = writeDegrees(amount)
 
   function readTurnedAmount({ startAmount, movedAcross, width }: BarDrag) {
@@ -97,7 +97,7 @@ export function TurnRuler({
     return (
       <Line
         key={degrees}
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeOpacity={tick.strength * Math.min(nearness * 1.6, 1)}
         strokeWidth={1.25}
@@ -377,11 +377,11 @@ export function CropButton({
 
 export function ZoomSign({ name }: { name: 'minus' | 'plus' }) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <View aria-hidden={true} style={looks.zoomSign}>
-      <Icon color={theme.mutedForeground} height={16} name={name} width={16} />
+      <Icon color={design.mutedForeground} height={16} name={name} width={16} />
     </View>
   )
 }
@@ -428,8 +428,8 @@ function writeDegrees(degrees: number) {
   return amount
 }
 
-function describeLooks(theme: Theme) {
-  const buttonSide = theme.controlHeightLarge
+function describeLooks(design: Design) {
+  const buttonSide = design.controlHeightLarge
 
   const looks = StyleSheet.create({
     bar: {
@@ -441,7 +441,7 @@ function describeLooks(theme: Theme) {
       userSelect: 'none',
     },
     degrees: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
       fontWeight: '600',
@@ -458,18 +458,18 @@ function describeLooks(theme: Theme) {
       width: 2.5,
       height: TICK_AREA_HEIGHT,
       borderRadius: 2,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     track: {
       height: TRACK_HEIGHT,
       marginHorizontal: THUMB_SIDE / 2,
       borderRadius: TRACK_HEIGHT / 2,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     trackFill: {
       height: TRACK_HEIGHT,
       borderRadius: TRACK_HEIGHT / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     thumb: {
       position: 'absolute',
@@ -478,24 +478,24 @@ function describeLooks(theme: Theme) {
       height: THUMB_SIDE,
       marginStart: -THUMB_SIDE / 2,
       borderWidth: 1.5,
-      borderColor: theme.primary,
+      borderColor: design.primary,
       borderRadius: THUMB_SIDE / 2,
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     button: {
       width: buttonSide,
       height: buttonSide,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     buttonPressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     buttonResting: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     zoomSign: {
       width: buttonSide,

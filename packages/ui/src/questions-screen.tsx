@@ -15,6 +15,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { ManyChoices, OneChoice, ScaleChoice } from './questions-screen-choices'
 import {
@@ -37,8 +39,6 @@ import {
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
@@ -642,7 +642,7 @@ function PreviewRoom({ fullHeight, children }: PreviewRoomProps) {
 const CHOICE_IN_SIGHT_MILLISECONDS = 420
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     whole: {
       flex: 1,
@@ -658,10 +658,10 @@ function describeLooks(theme: Theme) {
       flex: 1,
       height: 3,
       borderRadius: 1.5,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     reachedPiece: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     preview: {
       overflow: 'hidden',
@@ -670,14 +670,14 @@ function describeLooks(theme: Theme) {
       gap: 8,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 30,
       fontWeight: '700',
       letterSpacing: -0.8,
       lineHeight: 36,
     },
     line: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
     },
@@ -687,13 +687,13 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 12,
     },
     skipWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
     },
     problem: {
       paddingBottom: 12,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 15,
       lineHeight: 21,
     },

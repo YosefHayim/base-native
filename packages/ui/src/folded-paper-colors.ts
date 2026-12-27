@@ -1,14 +1,13 @@
 import { Platform } from 'react-native'
-
+import type { Design } from './design'
 import { BACK_TONES, FRONT_TONES } from './folded-paper-picture'
-import type { Theme } from './theme'
 
 interface PaperTone {
   paper: string
   line: string
 }
 
-type PaperTheme = Pick<Theme, 'primaryInk' | 'secondary'>
+type PaperDesign = Pick<Design, 'primaryInk' | 'secondary'>
 
 interface MixedColors {
   from: string
@@ -22,14 +21,14 @@ const BLACK = '#000000'
 
 // Panels cover each other, so their tones are solid and never see-through. The
 // front is white paper with a little shade on it, or it would not show on a
-// white page. The back has the ink of the theme. Every edge catches some light.
-export function mixPaperTones(theme: PaperTheme): PaperTone[] {
+// white page. The back has the ink of the design. Every edge catches some light.
+export function mixPaperTones(design: PaperDesign): PaperTone[] {
   const whitePaper = mixColors({
-    from: theme.secondary,
+    from: design.secondary,
     to: WHITE,
     share: 0.85,
   })
-  const litBack = mixColors({ from: theme.primaryInk, to: WHITE, share: 0.24 })
+  const litBack = mixColors({ from: design.primaryInk, to: WHITE, share: 0.24 })
 
   function mixFrontTone(tone: number): PaperTone {
     const shade = tone / (FRONT_TONES - 1)
@@ -54,7 +53,7 @@ export function mixPaperTones(theme: PaperTheme): PaperTone[] {
   return [...front, ...back]
 }
 
-// On a web page a theme color is only a name, var(--bn-foreground), so the
+// On a web page a design color is only a name, var(--bn-foreground), so the
 // browser has to do the mixing there.
 function mixColors({ from, to, share }: MixedColors): string {
   if (Platform.OS == 'web') {

@@ -7,6 +7,8 @@ import {
   StyleSheet,
   type TextStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import {
   CODE_FONT,
   LINE_HEIGHT_SHARE,
@@ -20,8 +22,6 @@ import {
   softenLastWords,
 } from './markdown-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface MarkdownPhrasesProps {
   words: string
@@ -139,10 +139,10 @@ function describeWebLink(link: string): object {
   return { href: link, hrefAttrs: { rel: 'noreferrer', target: '_blank' } }
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     words: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     phrase: {
       opacity: 1,
@@ -154,20 +154,20 @@ function describeLooks(theme: Theme) {
       fontStyle: 'italic',
     },
     struck: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       textDecorationLine: 'line-through',
     },
     code: {
       paddingHorizontal: 5,
       paddingVertical: 1.5,
       borderRadius: 5,
-      backgroundColor: theme.secondary,
-      color: theme.secondaryForeground,
+      backgroundColor: design.secondary,
+      color: design.secondaryForeground,
       fontFamily: CODE_FONT,
-      fontSize: theme.labelSize - 1,
+      fontSize: design.labelSize - 1,
     },
     link: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       fontWeight: '500',
       textDecorationLine: 'underline',
     },

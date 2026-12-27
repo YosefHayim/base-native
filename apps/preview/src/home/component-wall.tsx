@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Text } from 'base-native/text'
-import { theme } from 'base-native/theme'
 import { type ComponentType, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -298,14 +298,14 @@ const looks = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,
-    backgroundColor: theme.foreground,
+    backgroundColor: design.foreground,
     opacity: 0,
   },
   shownNameLink: {
     opacity: 1,
   },
   name: {
-    color: theme.background,
+    color: design.background,
     fontSize: 12,
     fontWeight: '500',
   },

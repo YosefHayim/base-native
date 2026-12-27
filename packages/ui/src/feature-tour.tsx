@@ -20,6 +20,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import {
   bringTargetIntoView,
@@ -30,8 +32,6 @@ import {
 import type { SharedWords } from './language'
 import { readStatusBarHeight } from './status-bar-height'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -420,7 +420,7 @@ const SCRIM_REACH = 6000
 
 const NO_SIZE: TourSize = { width: 0, height: 0 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     stage: {
       flex: 1,
@@ -431,36 +431,36 @@ function describeLooks(theme: Theme) {
     },
     scrim: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     spotlight: {
       position: 'absolute',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      boxShadow: `0 0 0 2px ${theme.ring}, 0 0 0 ${SCRIM_REACH}px ${theme.scrim}`,
+      boxShadow: `0 0 0 2px ${design.ring}, 0 0 0 ${SCRIM_REACH}px ${design.scrim}`,
     },
     card: {
       position: 'absolute',
-      gap: theme.actionGap,
-      padding: theme.dialogGap,
+      gap: design.actionGap,
+      padding: design.dialogGap,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
-      boxShadow: theme.panelShadow,
+      backgroundColor: design.card,
+      boxShadow: design.panelShadow,
     },
     top: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      minHeight: theme.controlHeightSmall,
+      minHeight: design.controlHeightSmall,
       // The word Skip, not the room around it, lines up with the text below.
-      marginTop: -theme.actionGap,
-      marginEnd: -theme.buttonPaddingSmall,
+      marginTop: -design.actionGap,
+      marginEnd: -design.buttonPaddingSmall,
     },
     progress: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },
@@ -470,25 +470,25 @@ function describeLooks(theme: Theme) {
       flexShrink: 1,
     },
     words: {
-      gap: theme.captionGap,
+      gap: design.captionGap,
       outlineWidth: 0,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
       letterSpacing: -0.2,
     },
     text: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: 21,
     },
     actions: {
       flexDirection: 'row',
       justifyContent: 'flex-end',
-      gap: theme.actionGap,
-      paddingTop: theme.actionGap,
+      gap: design.actionGap,
+      paddingTop: design.actionGap,
     },
   })
 

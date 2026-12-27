@@ -15,11 +15,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useModalRoom } from './modal-room'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { ToastWindow } from './toast-window'
 import { useWindowBackButton } from './use-back-button'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
@@ -210,7 +210,7 @@ export function Dialog({
     outputRange: [pickClosedScale(isMotionReduced), 1],
   })
   const cardArrangement = pickCardArrangement(layout, looks)
-  const theme = useTheme()
+  const design = useDesign()
   const room = useModalRoom()
 
   // The heading and the footer are measured from the top of the card.
@@ -247,8 +247,8 @@ export function Dialog({
           style={[
             looks.fill,
             {
-              paddingTop: theme.dialogGap + room.top,
-              paddingBottom: theme.dialogGap + room.bottom + room.keyboard,
+              paddingTop: design.dialogGap + room.top,
+              paddingBottom: design.dialogGap + room.bottom + room.keyboard,
             },
           ]}
         >
@@ -301,64 +301,64 @@ const sideFill = 1
 const tightEdge = 0
 const MESSAGE_LINE_HEIGHT = 21
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fill: {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      padding: theme.dialogGap,
+      padding: design.dialogGap,
     },
     scrim: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     scrimPress: {
       flex: 1,
     },
     card: {
       width: '100%',
-      maxWidth: theme.dialogMaxWidth,
-      gap: theme.dialogGap,
-      padding: theme.dialogPadding,
-      borderRadius: theme.radiusExtraLarge,
+      maxWidth: design.dialogMaxWidth,
+      gap: design.dialogGap,
+      padding: design.dialogPadding,
+      borderRadius: design.radiusExtraLarge,
       borderWidth: 1,
-      borderColor: theme.border,
-      backgroundColor: theme.card,
-      boxShadow: theme.dialogShadow,
+      borderColor: design.border,
+      backgroundColor: design.card,
+      boxShadow: design.dialogShadow,
     },
     heading: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     title: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
     },
     closeButton: {
       // The word, not its press padding, lines up with the card's right edge.
-      marginEnd: -theme.actionGap,
-      paddingHorizontal: theme.actionGap,
-      paddingVertical: theme.captionGap,
+      marginEnd: -design.actionGap,
+      paddingHorizontal: design.actionGap,
+      paddingVertical: design.captionGap,
     },
     closeLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     message: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       lineHeight: MESSAGE_LINE_HEIGHT,
     },
     actions: {
       flexDirection: 'row',
       justifyContent: 'flex-end',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     cardHorizontal: {
       flexDirection: 'row',
@@ -369,12 +369,12 @@ function describeLooks(theme: Theme) {
     },
     plate: {
       width: horizontalPlateWidth,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     side: {
       flex: sideFill,
-      gap: theme.dialogGap,
-      padding: theme.dialogPadding,
+      gap: design.dialogGap,
+      padding: design.dialogPadding,
     },
   })
 

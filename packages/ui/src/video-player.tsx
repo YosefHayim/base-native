@@ -11,11 +11,11 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { AspectRatio } from './aspect-ratio'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { PlayButton, type PlayMarkKind } from './play-button'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 import {
   type SeekDirection,
@@ -57,13 +57,13 @@ interface VideoPlayerProps {
 }
 
 function SpeakerMark({ isMuted }: { isMuted: boolean }) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg height={barIconSide} viewBox="0 0 16 16" width={barIconSide}>
       <Path
         d="M2 6 H5 L9 3 V13 L5 10 H2 Z"
-        fill={theme.destructiveForeground}
+        fill={design.destructiveForeground}
       />
       <MuteSlash isMuted={isMuted} />
     </Svg>
@@ -71,7 +71,7 @@ function SpeakerMark({ isMuted }: { isMuted: boolean }) {
 }
 
 function MuteSlash({ isMuted }: { isMuted: boolean }) {
-  const theme = useTheme()
+  const design = useDesign()
 
   if (isMuted == false) {
     return null
@@ -81,14 +81,14 @@ function MuteSlash({ isMuted }: { isMuted: boolean }) {
     <Path
       d="M11 5 L15 11"
       fill="none"
-      stroke={theme.destructiveForeground}
+      stroke={design.destructiveForeground}
       strokeWidth={1.5}
     />
   )
 }
 
 function VolumeMark({ volume }: { volume: number }) {
-  const theme = useTheme()
+  const design = useDesign()
   const litBars = readLitVolumeBars(volume)
   const shortOpacity = pickVolumeBarOpacity(litBars >= 1)
   const middleOpacity = pickVolumeBarOpacity(litBars >= 2)
@@ -98,17 +98,17 @@ function VolumeMark({ volume }: { volume: number }) {
     <Svg height={barIconSide} viewBox="0 0 16 16" width={barIconSide}>
       <Path
         d="M2 10 H5 V14 H2 Z"
-        fill={theme.destructiveForeground}
+        fill={design.destructiveForeground}
         opacity={shortOpacity}
       />
       <Path
         d="M6.5 6 H9.5 V14 H6.5 Z"
-        fill={theme.destructiveForeground}
+        fill={design.destructiveForeground}
         opacity={middleOpacity}
       />
       <Path
         d="M11 2 H14 V14 H11 Z"
-        fill={theme.destructiveForeground}
+        fill={design.destructiveForeground}
         opacity={tallOpacity}
       />
     </Svg>
@@ -136,14 +136,14 @@ function pickVolumeBarOpacity(isLit: boolean): number {
 }
 
 function FullscreenMark() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg height={barIconSide} viewBox="0 0 16 16" width={barIconSide}>
       <Path
         d="M1 6 V1 H6 M10 1 H15 V6 M15 10 V15 H10 M6 15 H1 V10"
         fill="none"
-        stroke={theme.destructiveForeground}
+        stroke={design.destructiveForeground}
         strokeWidth={1.5}
       />
     </Svg>
@@ -616,11 +616,11 @@ const posterVeilOpacity = 0.7
 
 // The scrim and destructiveForeground stay dark and white in both themes,
 // which is what controls over a video need.
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     stage: {
       flex: 1,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     poster: {
       position: 'absolute',
@@ -644,7 +644,7 @@ function describeLooks(theme: Theme) {
       right: 0,
       bottom: 0,
       left: 0,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
       opacity: posterVeilOpacity,
     },
     bar: {
@@ -655,8 +655,8 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       // Small gaps give the seek line more of a narrow player.
-      gap: theme.switchInset,
-      padding: theme.actionGap,
+      gap: design.switchInset,
+      padding: design.actionGap,
     },
     tallBar: {
       flexDirection: 'column',
@@ -665,7 +665,7 @@ function describeLooks(theme: Theme) {
     barRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.switchInset,
+      gap: design.switchInset,
     },
     barSpace: {
       flex: 1,
@@ -673,7 +673,9 @@ function describeLooks(theme: Theme) {
     // Keeps the middle play button clear of the two-row bar.
     posterAboveTallBar: {
       paddingBottom:
-        theme.controlHeightSmall * 2 + theme.actionGap * 2 + theme.switchInset,
+        design.controlHeightSmall * 2 +
+        design.actionGap * 2 +
+        design.switchInset,
     },
     barVeil: {
       position: 'absolute',
@@ -681,38 +683,38 @@ function describeLooks(theme: Theme) {
       right: 0,
       bottom: 0,
       left: 0,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     barButton: {
-      width: theme.controlHeightSmall,
-      height: theme.controlHeightSmall,
+      width: design.controlHeightSmall,
+      height: design.controlHeightSmall,
       alignItems: 'center',
       justifyContent: 'center',
     },
     // The hit area is as tall as the buttons, so the thin line is easy to press.
     trackHit: {
       flex: 1,
-      height: theme.controlHeightSmall,
+      height: design.controlHeightSmall,
       justifyContent: 'center',
     },
     track: {
       height: 4,
       borderRadius: 2,
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     fill: {
       height: 4,
       borderRadius: 2,
-      backgroundColor: theme.destructiveForeground,
+      backgroundColor: design.destructiveForeground,
     },
     time: {
-      marginHorizontal: theme.switchInset,
-      color: theme.destructiveForeground,
-      fontSize: theme.labelSize,
+      marginHorizontal: design.switchInset,
+      color: design.destructiveForeground,
+      fontSize: design.labelSize,
     },
     speed: {
-      color: theme.destructiveForeground,
-      fontSize: theme.labelSize,
+      color: design.destructiveForeground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
   })

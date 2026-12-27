@@ -8,11 +8,11 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Button, type ButtonVariant } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Slider } from './slider'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 type ImageFillMode = (typeof fillModes)[number]
 
@@ -245,21 +245,21 @@ export function ImagePicker({ labels, style, entrance }: ImagePickerProps) {
 
 const previewBorderWidth = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     picker: {
       width: '100%',
-      maxWidth: theme.dialogMaxWidth,
-      gap: theme.dialogGap,
+      maxWidth: design.dialogMaxWidth,
+      gap: design.dialogGap,
     },
     preview: {
       width: '100%',
       aspectRatio: 1,
       overflow: 'hidden',
       borderWidth: previewBorderWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     previewImage: {
       width: '100%',
@@ -281,23 +281,23 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     turn: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     degrees: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
     },
     adjustments: {
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     adjustment: {
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     adjustmentHeading: {
       flexDirection: 'row',
@@ -305,12 +305,12 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
     },
     adjustmentName: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     adjustmentAmount: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

@@ -1,9 +1,8 @@
 import { type ReactNode, useState } from 'react'
 import { I18nManager, StyleSheet, View } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { DocumentHit, DocumentPage } from './document-viewer-rules'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 export interface DrawnPage {
   page: DocumentPage
@@ -130,12 +129,12 @@ const MARKER = '#ffe89c'
 const SHOWN_MARKER = '#ffc46b'
 const SHOWN_EDGE = '#d97706'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     paper: {
       isolation: 'isolate',
       overflow: 'hidden',
-      borderRadius: Math.min(theme.radiusMedium, 2),
+      borderRadius: Math.min(design.radiusMedium, 2),
       backgroundColor: PAPER,
       boxShadow: '0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 5px rgba(0, 0, 0, 0.1)',
     },

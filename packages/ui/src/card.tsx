@@ -6,10 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface CardProps {
   children: ReactNode
@@ -115,35 +115,35 @@ const ACTION_SLOT_WIDTH = 64
 
 const cardBorderWidth = 1
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     fill: {
       width: '100%',
     },
     card: {
       flexDirection: 'column',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
       width: '100%',
-      padding: theme.dialogPadding,
+      padding: design.dialogPadding,
       borderWidth: cardBorderWidth,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.card,
     },
     header: {
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     headerWithAction: {
       paddingEnd: ACTION_SLOT_WIDTH,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
     },
     description: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     action: {
       position: 'absolute',
@@ -153,7 +153,7 @@ function describeLooks(theme: Theme) {
     footer: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
   })
 

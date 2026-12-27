@@ -8,6 +8,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon, type IconName } from './icon'
 import type { SharedWords } from './language'
@@ -16,8 +18,6 @@ import { countMinutesLeft, countWords } from './reading-time'
 import type { ScreenInsets } from './screen-frame'
 import { ScreenReadingFrame } from './screen-reading-frame'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReadingPlace } from './use-reading-place'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
@@ -407,7 +407,7 @@ interface NextProps {
 }
 
 function Next({ label, next }: NextProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
 
   const isRightToLeft = useRightToLeft()
@@ -442,7 +442,7 @@ function Next({ label, next }: NextProps) {
         )}
 
         <Icon
-          color={theme.mutedForeground}
+          color={design.mutedForeground}
           height={20}
           name={nextArrow}
           width={20}
@@ -461,17 +461,17 @@ const READING_LETTERS = Platform.select({
   default: 'ui-serif, Georgia, serif',
 })
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     timeLeft: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       fontVariant: ['tabular-nums'],
       fontWeight: '500',
       lineHeight: 20,
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 34,
       fontWeight: '700',
       letterSpacing: -1,
@@ -479,7 +479,7 @@ function describeLooks(theme: Theme) {
     },
     line: {
       marginTop: 12,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 18,
       lineHeight: 26,
     },
@@ -490,20 +490,20 @@ function describeLooks(theme: Theme) {
       marginTop: 20,
     },
     authorName: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
       lineHeight: 20,
     },
     published: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
     },
     picture: {
       overflow: 'hidden',
       marginTop: 24,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
     },
     parts: {
@@ -511,7 +511,7 @@ function describeLooks(theme: Theme) {
       marginTop: 28,
     },
     paragraph: {
-      color: theme.foreground,
+      color: design.foreground,
       fontFamily: READING_LETTERS,
     },
     lettersSmall: {
@@ -532,7 +532,7 @@ function describeLooks(theme: Theme) {
     },
     heading: {
       marginTop: 14,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 22,
       fontWeight: '700',
       letterSpacing: -0.4,
@@ -540,7 +540,7 @@ function describeLooks(theme: Theme) {
     },
     quote: {
       paddingVertical: 14,
-      color: theme.foreground,
+      color: design.foreground,
       fontFamily: READING_LETTERS,
       fontSize: 27,
       fontStyle: 'italic',
@@ -551,7 +551,7 @@ function describeLooks(theme: Theme) {
       gap: 10,
     },
     pictureLine: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 20,
     },
@@ -565,12 +565,12 @@ function describeLooks(theme: Theme) {
       paddingTop: 9,
     },
     sizeButtonSmall: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 14,
       fontWeight: '600',
     },
     sizeButtonLarge: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 21,
       fontWeight: '600',
     },
@@ -580,8 +580,8 @@ function describeLooks(theme: Theme) {
       start: 0,
       end: 0,
       borderBottomWidth: 1,
-      borderColor: theme.border,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      backgroundColor: design.background,
     },
     sizesInside: {
       width: '100%',
@@ -598,29 +598,29 @@ function describeLooks(theme: Theme) {
       gap: 8,
     },
     sizeLetter: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontFamily: READING_LETTERS,
     },
     sizeLetterChosen: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     sizeLine: {
       width: 28,
       height: 2,
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     sizeLineChosen: {
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     next: {
       gap: 8,
       marginTop: 48,
       paddingTop: 20,
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     nextLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       fontWeight: '500',
       lineHeight: 20,
@@ -635,7 +635,7 @@ function describeLooks(theme: Theme) {
       gap: 4,
     },
     nextTitle: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 20,
       fontWeight: '700',
       letterSpacing: -0.4,
@@ -645,7 +645,7 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       width: 72,
       height: 72,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },
     pressed: {

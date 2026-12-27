@@ -11,13 +11,13 @@ import {
   View,
 } from 'react-native'
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'
 import { useTappedHearts } from './double-tap-like-touches'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
 import { FilmLine } from './video-feed-line'
 import { writeShortCount } from './video-feed-rules'
@@ -303,14 +303,14 @@ function ActionButton({
   onPress,
   onLayout,
 }: ActionButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isPressed = action.pressed == true
   const isRedHeart = isPressed && action.icon == 'heart'
-  let ink = theme.viewerInk
+  let ink = design.viewerInk
 
   if (isPressed) {
-    ink = theme.viewerBackground
+    ink = design.viewerBackground
   }
 
   function press() {
@@ -377,7 +377,7 @@ function Shade() {
 }
 
 function PlayMark({ isSeen }: { isSeen: boolean }) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const [presence] = useState(function createPresence() {
@@ -414,7 +414,7 @@ function PlayMark({ isSeen }: { isSeen: boolean }) {
       <Svg height={34} viewBox="0 0 24 24" width={34}>
         <Path
           d="M8 5.6v12.800a1 1 0 0 0 1.500.860l10.600-6.400a1 1 0 0 0 0-1.720L9.500 4.740A1 1 0 0 0 8 5.600z"
-          fill={theme.viewerInk}
+          fill={design.viewerInk}
         />
       </Svg>
     </Animated.View>
@@ -451,12 +451,12 @@ function doNothing() {}
 const NO_ACTIONS: readonly FeedAction[] = []
 const ACTION_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     page: {
       width: '100%',
       overflow: 'hidden',
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
     },
     film: {
       ...StyleSheet.absoluteFill,
@@ -501,14 +501,14 @@ function describeLooks(theme: Theme) {
       pointerEvents: 'none',
     },
     title: {
-      color: theme.viewerInk,
+      color: design.viewerInk,
       fontSize: 16,
       fontWeight: '600',
       letterSpacing: -0.2,
       lineHeight: 21,
     },
     description: {
-      color: theme.viewerInk,
+      color: design.viewerInk,
       fontSize: 14,
       lineHeight: 19,
       opacity: 0.86,
@@ -539,10 +539,10 @@ function describeLooks(theme: Theme) {
       backgroundColor: PLATE_SHADE,
     },
     pressedPlate: {
-      backgroundColor: theme.viewerInk,
+      backgroundColor: design.viewerInk,
     },
     actionCount: {
-      color: theme.viewerInk,
+      color: design.viewerInk,
       fontSize: 12,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
@@ -555,7 +555,7 @@ function describeLooks(theme: Theme) {
     },
     darkness: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.viewerBackground,
+      backgroundColor: design.viewerBackground,
       pointerEvents: 'none',
     },
   })

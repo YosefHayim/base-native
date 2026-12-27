@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   countNotesPerShelf,
-  groupByTheme,
+  groupByTopic,
   type Memory,
   removeMemory,
   restoreMemory,
@@ -14,28 +14,28 @@ import {
 const vegetarian: Memory = {
   id: 'food',
   text: 'Vegetarian',
-  theme: 'Food',
+  topic: 'Food',
   source: 'You said it',
 }
 const haifa: Memory = {
   id: 'city',
   text: 'Lives in Haifa',
-  theme: 'Home',
+  topic: 'Home',
   source: 'You said it',
 }
 const peanuts: Memory = {
   id: 'allergy',
   text: 'No peanuts',
-  theme: 'Food',
+  topic: 'Food',
   source: 'You said it',
 }
 const memories = [vegetarian, haifa, peanuts]
 
 describe('memory shelf rules', () => {
-  it('puts notes of one theme together, themes as they first appear', () => {
-    expect(groupByTheme(memories)).toEqual([
-      { theme: 'Food', memories: [vegetarian, peanuts] },
-      { theme: 'Home', memories: [haifa] },
+  it('puts notes of one topic together, topics as they first appear', () => {
+    expect(groupByTopic(memories)).toEqual([
+      { topic: 'Food', memories: [vegetarian, peanuts] },
+      { topic: 'Home', memories: [haifa] },
     ])
   })
 

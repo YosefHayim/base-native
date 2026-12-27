@@ -1,5 +1,5 @@
 import { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import {
   BACK_EDGE,
   BACK_PANEL,
@@ -33,7 +33,6 @@ import {
   Moving,
   type SceneProps,
 } from './illustration-stage'
-import { useTheme } from './theme-provider'
 
 const FRONT_SHEET_FOOT = { x: 125, y: 184 }
 const FRONT_PANEL_FOOT = { x: 127, y: 190 }
@@ -110,29 +109,29 @@ const joltedPanel: Moves = {
 }
 
 function DocumentsPicture({ accent, isDetailed }: SceneProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <>
       <Drawing>
         <GroundShadow path={SHADOW} />
-        <Surface color={theme.border} light={[0.3, 0.05]} path={BACK_EDGE} />
+        <Surface color={design.border} light={[0.3, 0.05]} path={BACK_EDGE} />
         <Surface
-          color={theme.border}
+          color={design.border}
           light={[0.12, 0, -0.16]}
           path={BACK_PANEL}
         />
-        <Surface color={theme.border} light={[-0.3, -0.5]} path={FOLDER_GAP} />
+        <Surface color={design.border} light={[-0.3, -0.5]} path={FOLDER_GAP} />
       </Drawing>
 
       <Moving answer={joltedSheet} story={followingSheet}>
         <Drawing>
           <Surface
-            color={theme.accent}
+            color={design.accent}
             light={[-0.12, -0.2]}
             path={BACK_SHEET_EDGE}
           />
-          <Surface color={theme.accent} light={[0.5, 0.2]} path={BACK_SHEET} />
+          <Surface color={design.accent} light={[0.5, 0.2]} path={BACK_SHEET} />
           <Path {...TEXT_LINE} d={BACK_SHEET_TEXT} />
         </Drawing>
       </Moving>
@@ -144,12 +143,12 @@ function DocumentsPicture({ accent, isDetailed }: SceneProps) {
       >
         <Drawing>
           <Surface
-            color={theme.accent}
+            color={design.accent}
             light={[-0.12, -0.2]}
             path={FRONT_SHEET_EDGE}
           />
           <Surface
-            color={theme.accent}
+            color={design.accent}
             light={[0.78, 0.42]}
             path={FRONT_SHEET}
           />
@@ -168,19 +167,19 @@ function DocumentsPicture({ accent, isDetailed }: SceneProps) {
       >
         <Drawing>
           <Surface
-            color={theme.border}
+            color={design.border}
             light={[0.6, 0.2, -0.06]}
             path={FRONT_PANEL_EDGE}
           />
           <Surface
-            color={theme.border}
+            color={design.border}
             light={[0.56, 0.08]}
             path={FRONT_PANEL}
           />
           {isDetailed && (
             <>
               <Surface
-                color={theme.accent}
+                color={design.accent}
                 light={[0.6, 0.3]}
                 path={FOLDER_LABEL}
               />

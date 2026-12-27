@@ -1,0 +1,29 @@
+import { vi } from 'vitest'
+
+import type { Design } from './src/design'
+
+// These tests call a control as a plain function, where React has no context to
+// read the design from. They all see the default design. Switching designs is
+// tested in the browser, in the preview app.
+vi.mock('./src/design-provider', async function useDefaultDesign() {
+  const { design } = await import('./src/design')
+  const { defaultLanguage } = await import('./src/language')
+
+  return {
+    useLanguage: function readDefaultLanguage() {
+      return defaultLanguage
+    },
+    useVibration: function skipVibration() {
+      return function stayStill() {}
+    },
+    useDesign: function readDefaultDesign() {
+      return design
+    },
+    useLooks: function describeDefaultLooks<Looks>(
+      describeLooks: (design: Design) => Looks,
+    ) {
+      return describeLooks(design)
+    },
+    prepareLooks: function skipPreparing() {},
+  }
+})

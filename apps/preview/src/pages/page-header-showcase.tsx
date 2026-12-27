@@ -1,6 +1,6 @@
 import { CrossFade } from 'base-native/cross-fade'
+import { design } from 'base-native/design'
 import { PageHeader } from 'base-native/page-header'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -113,7 +113,7 @@ const looks = StyleSheet.create({
     borderColor: docsColors.hairline,
     borderRadius: 24,
     borderCurve: 'continuous',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
     boxShadow: docsColors.sheetShadow,
   },
   // Holds three rows, so filtering does not move the sheet.
@@ -129,12 +129,12 @@ const looks = StyleSheet.create({
   },
   name: {
     flexShrink: 1,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },
   state: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
 })

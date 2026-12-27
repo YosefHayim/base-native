@@ -1,10 +1,10 @@
 import { Avatar, AvatarBadge, AvatarFallback } from 'base-native/avatar'
 import { Bubble, BubbleContent } from 'base-native/bubble'
 import { Card } from 'base-native/card'
+import type { Design } from 'base-native/design'
+import { prepareLooks, useLooks } from 'base-native/design-provider'
 import { MessageComposer } from 'base-native/message'
 import { Text } from 'base-native/text'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks } from 'base-native/theme-provider'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/pottery-studio.json'
@@ -48,24 +48,24 @@ export function MemberChat() {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     member: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.fieldPaddingHorizontal,
+      gap: design.fieldPaddingHorizontal,
     },
     name: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     line: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     messages: {
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
   })
 

@@ -1,6 +1,6 @@
+import { design } from 'base-native/design'
 import { Illustration } from 'base-native/illustration'
 import { SearchBar } from 'base-native/search-bar'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -88,13 +88,13 @@ const looks = StyleSheet.create({
     paddingVertical: 48,
   },
   nothingFoundTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
     textAlign: 'center',
   },
   nothingFoundLine: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
     textAlign: 'center',

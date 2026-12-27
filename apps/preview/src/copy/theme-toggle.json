@@ -33,7 +33,7 @@
   "ownLight": "Read in the light",
   "installCommand": "npx base-native add theme-toggle",
   "manualImport": "import { ThemeToggle } from 'base-native/theme-toggle'",
-  "codeSample": "import { ThemeProvider } from 'base-native/theme-provider'\nimport { type ThemeMode, ThemeToggle } from 'base-native/theme-toggle'\nimport { useState } from 'react'\n\nexport function App() {\n  const [colorMode, setColorMode] = useState<ThemeMode>('light')\n\n  return (\n    <ThemeProvider colorMode={colorMode}>\n      <ThemeToggle\n        colorMode={colorMode}\n        label=\"Change the theme\"\n        spread=\"circle\"\n        onColorModeChange={setColorMode}\n      />\n    </ThemeProvider>\n  )\n}",
+  "codeSample": "import { DesignProvider } from 'base-native/design-provider'\nimport { type ThemeMode, ThemeToggle } from 'base-native/theme-toggle'\nimport { useState } from 'react'\n\nexport function App() {\n  const [colorMode, setColorMode] = useState<ThemeMode>('light')\n\n  return (\n    <DesignProvider colorMode={colorMode}>\n      <ThemeToggle\n        colorMode={colorMode}\n        label=\"Change the theme\"\n        spread=\"circle\"\n        onColorModeChange={setColorMode}\n      />\n    </DesignProvider>\n  )\n}",
   "api": [
     {
       "name": "label",

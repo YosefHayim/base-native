@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Animated, Easing, Platform, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { EndlessMove } from './endless-move'
 import type { MoveStop } from './endless-move-stops'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type ThinkingStepKind = 'think' | 'search' | 'read' | 'write' | 'run'
@@ -40,7 +39,7 @@ export function ThinkingTrailSign({
   isNew,
   waitingLabel,
 }: ThinkingTrailSignProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const hasStarted = state != 'waiting'
   const isFilled = state == 'running' || state == 'failed'
@@ -95,7 +94,7 @@ export function ThinkingTrailSign({
         {state == 'running' && <Breath />}
 
         <View style={[looks.wholeSign, looks.bead]}>
-          <Glyph ink={theme.mutedForeground} path={glyphPath} />
+          <Glyph ink={design.mutedForeground} path={glyphPath} />
         </View>
 
         <Animated.View
@@ -106,7 +105,7 @@ export function ThinkingTrailSign({
             { opacity: fill },
           ]}
         >
-          <Glyph ink={pickInkOnFill(state, theme)} path={glyphPath} />
+          <Glyph ink={pickInkOnFill(state, design)} path={glyphPath} />
         </Animated.View>
       </Animated.View>
     </View>
@@ -204,12 +203,12 @@ function pickGlyphPath(kind: ThinkingStepKind, state: ThinkingStepState) {
   }
 }
 
-function pickInkOnFill(state: ThinkingStepState, theme: Theme) {
+function pickInkOnFill(state: ThinkingStepState, design: Design) {
   if (state == 'failed') {
-    return theme.destructiveForeground
+    return design.destructiveForeground
   }
 
-  return theme.primaryForeground
+  return design.primaryForeground
 }
 
 export const SIGN_SIZE = 24
@@ -254,7 +253,7 @@ const PENCIL_PATH =
 const PROMPT_PATH = 'M5 6.5l5.5 5.5L5 17.5M13 17.5h6.5'
 const CROSS_PATH = 'M7 7l10 10M17 7 7 17'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     sign: {
       width: SIGN_SIZE,
@@ -276,19 +275,19 @@ function describeLooks(theme: Theme) {
       width: DOT_SIZE,
       height: DOT_SIZE,
       borderRadius: DOT_SIZE / 2,
-      backgroundColor: theme.switchTrack,
+      backgroundColor: design.switchTrack,
     },
     bead: {
       borderWidth: 1,
-      borderColor: theme.border,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      backgroundColor: design.background,
       boxShadow: BEAD_SHADOW,
     },
     fill: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     fillFailed: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
   })
 

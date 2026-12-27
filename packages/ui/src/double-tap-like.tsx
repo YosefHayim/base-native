@@ -14,15 +14,14 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'
 import { useTappedHearts } from './double-tap-like-touches'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -284,7 +283,7 @@ function LikeButton({
   label,
   onPress,
 }: LikeButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const [isFocused, setIsFocused] = useState(false)
@@ -343,7 +342,7 @@ function LikeButton({
       onPress={onPress}
       style={pickLook}
     >
-      <Icon color={theme.viewerInk} height={22} name="heart" width={22} />
+      <Icon color={design.viewerInk} height={22} name="heart" width={22} />
 
       <Animated.View style={[looks.fill, { transform: [{ scale: fill }] }]}>
         <HeartPicture color={color} side={27} />
@@ -375,14 +374,14 @@ const HEART_SIDES = { sm: 64, md: 92, lg: 128 }
 const BUTTON_SIDE = 44
 const BUTTON_INSET = 12
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       width: '100%',
       overflow: 'hidden',
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     picture: {
       flexGrow: 1,

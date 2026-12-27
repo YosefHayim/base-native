@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import type { SelectionMotion } from 'base-native/design'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,7 +14,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from 'base-native/select'
-import type { SelectionMotion } from 'base-native/theme'
 import {
   type StyleProp,
   StyleSheet,

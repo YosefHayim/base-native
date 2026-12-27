@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -121,36 +121,36 @@ const looks = StyleSheet.create({
   tab: {
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: theme.radiusMedium,
+    borderRadius: design.radiusMedium,
   },
   chosenTab: {
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   tabLabel: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     fontWeight: '500',
   },
   chosenTabLabel: {
-    color: theme.foreground,
+    color: design.foreground,
   },
   note: {
     marginTop: 8,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   step: {
     gap: 12,
     marginTop: 20,
   },
   stepTitle: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontWeight: '600',
   },
   stepNote: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     lineHeight: 21,
   },
 })

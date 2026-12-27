@@ -7,12 +7,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { type GlassVariant, pickTintOpacity } from './glass-tint'
 import { useReducedTransparency } from './glass-transparency'
 import { canUseNativeDriver } from './native-driver'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 
 export type { GlassVariant } from './glass-tint'
@@ -99,21 +98,21 @@ export function Glass({
 
 const CHANGE_MILLISECONDS = 260
 
-// Light on the edge of glass is white in every theme, like light on real glass.
+// Light on the edge of glass is white in every design, like light on real glass.
 const LIGHT_FROM_ABOVE = 'inset 0 1px 0 rgba(255, 255, 255, 0.5)'
 const LIGHT_ALL_AROUND = 'inset 0 0 0 1px rgba(255, 255, 255, 0.16)'
 const LIGHT_FROM_BELOW = 'inset 0 -10px 18px -14px rgba(255, 255, 255, 0.24)'
 const SOFT_SHADOW =
   '0 14px 34px -12px rgba(0, 0, 0, 0.34), 0 2px 6px rgba(0, 0, 0, 0.1)'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
     },
     cardFrame: {
-      padding: theme.dialogGap,
-      borderRadius: theme.radiusExtraLarge,
+      padding: design.dialogGap,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
       boxShadow: SOFT_SHADOW,
     },
@@ -127,7 +126,7 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
     },
     cardCorners: {
-      borderRadius: theme.radiusExtraLarge,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
     },
     pillCorners: {
@@ -137,7 +136,7 @@ function describeLooks(theme: Theme) {
       backdropFilter: 'blur(22px) saturate(1.7)',
     },
     tint: {
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     rim: {
       boxShadow: `${LIGHT_FROM_ABOVE}, ${LIGHT_ALL_AROUND}, ${LIGHT_FROM_BELOW}`,
@@ -145,7 +144,7 @@ function describeLooks(theme: Theme) {
     // A bar touches the edge of the screen, so only its inner edge shows.
     topBarRim: {
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
       boxShadow: LIGHT_FROM_BELOW,
     },
     bottomBarRim: {

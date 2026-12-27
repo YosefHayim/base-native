@@ -1,10 +1,10 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet } from 'react-native'
 
 // The rows in the team, the settings and the bank app.
 export const rowLooks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
     letterSpacing: -0.34,
@@ -16,12 +16,12 @@ export const rowLooks = StyleSheet.create({
     gap: 12,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '500',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

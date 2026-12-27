@@ -8,11 +8,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useFadeScale } from './use-reduced-motion'
 
 // A phone app bar is taller than a button.
@@ -146,7 +146,7 @@ export function AppBar({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
@@ -157,43 +157,43 @@ function describeLooks(theme: Theme) {
       height: appBarHeight,
       flexDirection: 'row',
       alignItems: 'center',
-      paddingHorizontal: theme.buttonPaddingSmall,
-      gap: theme.actionGap,
-      backgroundColor: theme.background,
+      paddingHorizontal: design.buttonPaddingSmall,
+      gap: design.actionGap,
+      backgroundColor: design.background,
     },
     topEdge: {
       borderBottomWidth: 1,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     bottomEdge: {
       borderTopWidth: 1,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     title: {
       flexGrow: 1,
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
     },
     commandRow: {
       flexDirection: 'row',
       alignItems: 'center',
       flexShrink: 0,
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     command: {
-      width: theme.controlHeight,
-      height: theme.controlHeight,
+      width: design.controlHeight,
+      height: design.controlHeight,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     commandReady: {
       opacity: 1,
     },
     commandQuiet: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     wash: {
       position: 'absolute',
@@ -201,8 +201,8 @@ function describeLooks(theme: Theme) {
       right: 0,
       bottom: 0,
       left: 0,
-      backgroundColor: theme.accent,
-      borderRadius: theme.radiusMedium,
+      backgroundColor: design.accent,
+      borderRadius: design.radiusMedium,
     },
   })
 

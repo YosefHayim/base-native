@@ -1,9 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import type { CalendarEvent, EventSource } from './event-calendar-times'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface EventSourcesProps {
   sources: readonly EventSource[]
@@ -67,7 +66,7 @@ export function EventSources({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       flexDirection: 'row',
@@ -88,12 +87,12 @@ function describeLooks(theme: Theme) {
       borderRadius: 3,
     },
     name: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
     },
     hiddenName: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       textDecorationLine: 'line-through',
     },
   })

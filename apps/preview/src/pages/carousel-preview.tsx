@@ -6,7 +6,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from 'base-native/carousel'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/carousel.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
@@ -68,20 +68,20 @@ const frameBorderWidth = 1
 const looks = StyleSheet.create({
   sample: {
     width: sampleWidth,
-    gap: theme.captionGap,
+    gap: design.captionGap,
   },
   filledSample: {
     width: '100%',
   },
   caption: {
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
   },
   frame: {
     borderWidth: frameBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.secondary,
     overflow: 'hidden',
   },
   viewport: {
@@ -92,27 +92,27 @@ const looks = StyleSheet.create({
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    margin: theme.actionGap,
+    margin: design.actionGap,
     borderWidth: frameBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.background,
   },
   slideName: {
-    color: theme.foreground,
-    fontSize: theme.pageTitleSize,
+    color: design.foreground,
+    fontSize: design.pageTitleSize,
     fontWeight: '600',
   },
   slideLine: {
-    paddingHorizontal: theme.captionGap,
-    color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    paddingHorizontal: design.captionGap,
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
     textAlign: 'center',
   },
   controls: {
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   // A vertical carousel has its buttons beside it, pointing up and down.
   sideBySide: {
@@ -123,7 +123,7 @@ const looks = StyleSheet.create({
     flex: 1,
   },
   stackedControls: {
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
   turnedButton: {
     transform: [{ rotate: '90deg' }],

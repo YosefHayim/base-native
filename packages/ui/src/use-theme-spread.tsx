@@ -7,11 +7,10 @@ import {
   useState,
 } from 'react'
 import { I18nManager, Platform, type ViewInstance } from 'react-native'
-
+import { useAppDesign } from './design-provider'
 import { useDirection } from './direction'
 import { readStatusBarHeight } from './status-bar-height'
 import { canSpreadOverPage, spreadOverPage } from './theme-page-spread'
-import { useAppTheme } from './theme-provider'
 import { ThemeSpreadLayer } from './theme-spread-layer'
 import type { SpreadScreen, ThemeSpread } from './theme-spreads'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -49,7 +48,7 @@ export function useThemeSpread({
   spread = 'none',
   duration = 800,
 }: ThemeSpreadSettings): ThemeSpreadParts {
-  const appTheme = useAppTheme()
+  const appDesign = useAppDesign()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const spreadMilliseconds = duration * timeScale
@@ -178,12 +177,12 @@ export function useThemeSpread({
   }
 
   const { press, start } = covering
-  const coveringTheme = appTheme[press.newMode]
+  const coveringDesign = appDesign[press.newMode]
 
   const layer = (
     <ThemeSpreadLayer
       key={press.newMode}
-      color={coveringTheme.background}
+      color={coveringDesign.background}
       milliseconds={spreadMilliseconds}
       spread={spread}
       start={start}

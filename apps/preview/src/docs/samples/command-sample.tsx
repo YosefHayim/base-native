@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, View } from 'react-native'
 
 import { StillMenu, StillNote, StillRow } from './still-parts'
@@ -30,10 +30,10 @@ const looks = StyleSheet.create({
   },
   search: {
     justifyContent: 'center',
-    minHeight: theme.controlHeight,
-    marginBottom: theme.captionGap,
-    paddingHorizontal: theme.actionGap,
+    minHeight: design.controlHeight,
+    marginBottom: design.captionGap,
+    paddingHorizontal: design.actionGap,
     borderBottomWidth: borderWidth,
-    borderColor: theme.border,
+    borderColor: design.border,
   },
 })

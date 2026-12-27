@@ -1,12 +1,12 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { CheckMark } from './check-mark'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { SoftSpot } from './social-button-light'
 import { LIGHT_LEAVES_MILLISECONDS, useFade } from './social-button-status'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface DoneAnswerProps {
@@ -204,22 +204,22 @@ const CHECK_SIDE = 20
 const SPREAD_RADIUS = 24
 const FAILURE_DISTANCE = 3
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     done: {
       ...StyleSheet.absoluteFill,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.actionGap,
-      borderRadius: theme.radiusMedium,
+      gap: design.actionGap,
+      paddingHorizontal: design.actionGap,
+      borderRadius: design.radiusMedium,
       overflow: 'hidden',
       pointerEvents: 'none',
     },
     words: {
       flexShrink: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
     check: {
@@ -250,7 +250,7 @@ function describeLooks(theme: Theme) {
       start: -1 - FAILURE_DISTANCE,
       end: -1 - FAILURE_DISTANCE,
       borderWidth: 1.5,
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
       pointerEvents: 'none',
     },
     content: {
@@ -258,7 +258,7 @@ function describeLooks(theme: Theme) {
       flexShrink: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
   })
 

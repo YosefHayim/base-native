@@ -1,6 +1,6 @@
+import { design } from 'base-native/design'
 import { KeyboardForm, type KeyboardFormBar } from 'base-native/keyboard-form'
 import { TextField } from 'base-native/text-field'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -68,8 +68,8 @@ const looks = StyleSheet.create({
     height: 240,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 14,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
 })

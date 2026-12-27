@@ -1,12 +1,11 @@
 import { useMemo } from 'react'
-
+import { useLanguage } from './design-provider'
 import {
   englishSharedWords,
   type SharedWords,
   type SomeWords,
   type WordsOfControls,
 } from './language'
-import { useLanguage } from './theme-provider'
 
 type ControlName = keyof WordsOfControls
 

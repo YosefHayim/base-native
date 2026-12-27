@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { Envelope } from 'base-native/envelope'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -113,20 +113,20 @@ const looks = StyleSheet.create({
     gap: 8,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontFamily: 'Georgia',
     fontSize: 21,
     letterSpacing: -0.4,
     lineHeight: 27,
   },
   text: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
     lineHeight: 21,
   },
   sender: {
     marginTop: 4,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 20,

@@ -16,10 +16,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 import type { VoiceOrbState } from './voice-orb-motion'
@@ -232,20 +232,20 @@ function springTo(pressSize: Animated.Value, toValue: number) {
   spring.start()
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     pressArea: {
       borderRadius: 999,
     },
     squarePressArea: {
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
     },
     layer: {
       position: 'absolute',
@@ -255,8 +255,8 @@ function describeLooks(theme: Theme) {
       end: 0,
     },
     label: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
       textAlign: 'center',
     },

@@ -1,9 +1,8 @@
 import { useId } from 'react'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { createFlock, moveFlock } from './flock-birds'
 import { drawFlock, SHEET_SIDE } from './flock-picture'
-import { useTheme } from './theme-provider'
 import { useLivingPicture } from './use-living-picture'
 import {
   DRAWING_SIDES,
@@ -34,7 +33,7 @@ export function Flock(props: VoiceDrawingProps) {
 }
 
 function FlockDrawing({ state, level, size, area }: DrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const wireId = useId()
   const picture = useLivingPicture(flockDrawing, { state, level, size, area })
   const pointOnSheet = SHEET_SIDE / DRAWING_SIDES[size]
@@ -55,10 +54,10 @@ function FlockDrawing({ state, level, size, area }: DrawingProps) {
           y1={0}
           y2={0}
         >
-          <Stop offset={0} stopColor={theme.foreground} stopOpacity={0} />
-          <Stop offset={0.12} stopColor={theme.foreground} />
-          <Stop offset={0.88} stopColor={theme.foreground} />
-          <Stop offset={1} stopColor={theme.foreground} stopOpacity={0} />
+          <Stop offset={0} stopColor={design.foreground} stopOpacity={0} />
+          <Stop offset={0.12} stopColor={design.foreground} />
+          <Stop offset={0.88} stopColor={design.foreground} />
+          <Stop offset={1} stopColor={design.foreground} stopOpacity={0} />
         </LinearGradient>
       </Defs>
 
@@ -74,14 +73,14 @@ function FlockDrawing({ state, level, size, area }: DrawingProps) {
         return (
           <Path
             d={picture.tones[index] ?? ''}
-            fill={theme.foreground}
+            fill={design.foreground}
             fillOpacity={tone.opacity}
             key={tone.name}
           />
         )
       })}
 
-      <Path d={picture.leader} fill={theme.primaryInk} />
+      <Path d={picture.leader} fill={design.primaryInk} />
     </Svg>
   )
 }

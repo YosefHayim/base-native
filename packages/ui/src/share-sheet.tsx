@@ -14,13 +14,13 @@ import {
 } from 'react-native'
 import { Announcement } from './announcement'
 import { CopyButton } from './copy-button'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import type { SharedWords } from './language'
 import { pickTileWidth, readInitials, TILE_WIDTH } from './share-sheet-rules'
 import { Sheet, SheetContent } from './sheet'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useWords } from './use-words'
 
@@ -176,7 +176,7 @@ function PanelBody({
     copied: copiedLabel,
     sentTo: formatSent,
   })
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const [sendStates, setSendStates] = useState<Record<string, SendState>>({})
   const [spokenWords, setSpokenWords] = useState('')
@@ -268,7 +268,7 @@ function PanelBody({
           onPress={handlePress}
           picture={
             <Icon
-              color={theme.foreground}
+              color={design.foreground}
               height={22}
               name={target.icon}
               width={22}
@@ -285,11 +285,11 @@ function PanelBody({
   const actionRows = actions.map(function toRow(action, position) {
     const key = `action ${action.id}`
     const stateWords = readWords(sendStates[key], words.finished)
-    let iconInk = theme.foreground
+    let iconInk = design.foreground
 
     // Only the icon is red: small red words are hard to read on a dark row.
     if (action.variant == 'destructive') {
-      iconInk = theme.destructive
+      iconInk = design.destructive
     }
 
     function handlePress() {
@@ -400,19 +400,19 @@ function TileRow({ tileCount, children }: TileRowProps) {
 }
 
 function Tile({ name, state, stateWords, width, picture, onPress }: TileProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isSent = state == 'sent'
   let face = picture
 
   if (state == 'sending') {
-    face = <ActivityIndicator color={theme.primaryInk} />
+    face = <ActivityIndicator color={design.primaryInk} />
   }
 
   if (isSent) {
     face = (
       <Icon
-        color={theme.primaryForeground}
+        color={design.primaryForeground}
         height={24}
         name="check"
         width={24}
@@ -454,7 +454,7 @@ const FACE_SIDE = 52
 // The room beside a face, so that the first face starts where the words do.
 const TILE_SIDE_ROOM = (TILE_WIDTH - FACE_SIDE) / 2
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     sheet: {
       paddingStart: 0,
@@ -462,14 +462,14 @@ function describeLooks(theme: Theme) {
     },
     scroll: {
       // The picture's middle lines up with the middle of the sheet's cross.
-      marginTop: (theme.controlHeightSmall - FACE_SIDE) / 2,
+      marginTop: (design.controlHeightSmall - FACE_SIDE) / 2,
     },
     inSheet: {
-      paddingStart: theme.dialogPadding,
-      paddingEnd: theme.dialogPadding,
+      paddingStart: design.dialogPadding,
+      paddingEnd: design.dialogPadding,
     },
     panel: {
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     header: {
       flexDirection: 'row',
@@ -478,7 +478,7 @@ function describeLooks(theme: Theme) {
       minHeight: FACE_SIDE,
       gap: 12,
       // Room for the sheet's cross.
-      paddingEnd: theme.controlHeight,
+      paddingEnd: design.controlHeight,
     },
     picture: {
       width: FACE_SIDE,
@@ -486,21 +486,21 @@ function describeLooks(theme: Theme) {
       overflow: 'hidden',
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     titles: {
       flex: 1,
       gap: 2,
     },
     title: {
-      color: theme.foreground,
-      fontSize: theme.titleSize,
+      color: design.foreground,
+      fontSize: design.titleSize,
       fontWeight: '600',
       letterSpacing: -0.3,
     },
     quiet: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
     },
     address: {
@@ -511,12 +511,12 @@ function describeLooks(theme: Theme) {
       paddingEnd: 4,
       paddingTop: 4,
       paddingBottom: 4,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     url: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
     },
     lines: {
@@ -528,7 +528,7 @@ function describeLooks(theme: Theme) {
     },
     row: {
       marginStart: -TILE_SIDE_ROOM,
-      marginEnd: -theme.dialogPadding,
+      marginEnd: -design.dialogPadding,
       flexGrow: 0,
     },
     tiles: {
@@ -549,33 +549,33 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: FACE_SIDE / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     sentFace: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     initials: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '600',
     },
     name: {
       maxWidth: '100%',
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 12,
     },
     state: {
       height: 14,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
     },
     actions: {
       overflow: 'hidden',
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     action: {
-      minHeight: theme.controlHeight + 10,
+      minHeight: design.controlHeight + 10,
       flexDirection: 'row',
       alignItems: 'center',
       gap: 12,
@@ -584,15 +584,15 @@ function describeLooks(theme: Theme) {
     },
     actionAfter: {
       borderTopWidth: 1,
-      borderTopColor: theme.border,
+      borderTopColor: design.border,
     },
     pressed: {
-      backgroundColor: theme.secondaryPressed,
+      backgroundColor: design.secondaryPressed,
     },
     actionLabel: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.bodySize,
+      color: design.foreground,
+      fontSize: design.bodySize,
     },
   })
 

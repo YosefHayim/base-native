@@ -7,10 +7,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface EmailCodeFieldProps {
@@ -44,7 +44,7 @@ export function EmailCodeField({
   ref,
   onType,
 }: EmailCodeFieldProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -116,10 +116,10 @@ export function EmailCodeField({
         caretHidden
         inputMode="numeric"
         ref={ref}
-        selectionColor={theme.transparent}
+        selectionColor={design.transparent}
         style={looks.unseenField}
         textContentType="oneTimeCode"
-        underlineColorAndroid={theme.transparent}
+        underlineColorAndroid={design.transparent}
         value={code}
         onBlur={function leave() {
           setIsFocused(false)
@@ -171,7 +171,7 @@ function pickPhoneDirection(): ViewStyle | null {
 
 const PHONE_DIRECTION = pickPhoneDirection()
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     field: {
       width: '100%',
@@ -191,7 +191,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     digit: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 36,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
@@ -201,18 +201,18 @@ function describeLooks(theme: Theme) {
       width: 2,
       height: 34,
       borderRadius: 1,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     stroke: {
       height: 2,
       borderRadius: 1,
-      backgroundColor: theme.input,
+      backgroundColor: design.input,
     },
     strokeStrong: {
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     strokeWrong: {
-      backgroundColor: theme.destructive,
+      backgroundColor: design.destructive,
     },
     // Fills the gaps between the strokes.
     closedLine: {
@@ -222,7 +222,7 @@ function describeLooks(theme: Theme) {
       left: 0,
       height: 2,
       borderRadius: 1,
-      backgroundColor: theme.foreground,
+      backgroundColor: design.foreground,
     },
     unseenField: {
       ...StyleSheet.absoluteFill,

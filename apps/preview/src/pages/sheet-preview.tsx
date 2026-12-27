@@ -1,5 +1,6 @@
 import { Button } from 'base-native/button'
 import { CheckMark } from 'base-native/check-mark'
+import { design } from 'base-native/design'
 import {
   Sheet,
   SheetBody,
@@ -11,7 +12,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from 'base-native/sheet'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -182,7 +182,7 @@ function FilterRow({ filter }: FilterRowProps) {
       onPress={switchFilter}
     >
       <Text style={looks.rowWords}>{filter}</Text>
-      {isChosen && <CheckMark color={theme.foreground} />}
+      {isChosen && <CheckMark color={design.foreground} />}
     </Pressable>
   )
 }
@@ -322,15 +322,15 @@ function pickSwitchLabel(stop: number): string {
 const looks = StyleSheet.create({
   trigger: {
     minHeight: 44,
-    paddingHorizontal: theme.buttonPaddingHorizontal,
+    paddingHorizontal: design.buttonPaddingHorizontal,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.background,
   },
   triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
     fontWeight: '500',
   },
   counter: {
@@ -342,7 +342,7 @@ const looks = StyleSheet.create({
   },
   cups: {
     minWidth: 32,
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 24,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',
@@ -354,14 +354,14 @@ const looks = StyleSheet.create({
     justifyContent: 'space-between',
     minHeight: 48,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   rowWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
   },
   line: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     lineHeight: 23,
   },
@@ -370,25 +370,25 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     minHeight: 52,
-    marginHorizontal: theme.dialogPadding,
+    marginHorizontal: design.dialogPadding,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: design.border,
   },
   leaves: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontVariant: ['tabular-nums'],
     fontWeight: '500',
   },
   platform: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 14,
   },
   step: {
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
-    color: theme.foreground,
+    borderBottomColor: design.border,
+    color: design.foreground,
     fontSize: 15,
   },
 })

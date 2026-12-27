@@ -17,11 +17,11 @@ import {
   isPeriodAllowed,
   writePeriodKey,
 } from './calendar-periods'
+import type { Design } from './design'
+import { prepareLooks, useLanguage, useLooks } from './design-provider'
 import type { WeekStart } from './language'
 import { useLocale } from './locale'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLanguage, useLooks } from './theme-provider'
 
 interface CalendarDayGridProps {
   month: Date
@@ -54,12 +54,12 @@ interface CalendarDayProps extends CalendarDayButtonProps {
 
 const WEEK_GAP = 2
 
-export function readDayGridSize(weekCount: number, theme: Theme) {
+export function readDayGridSize(weekCount: number, design: Design) {
   const rowCount = weekCount + 1
 
   return {
-    height: rowCount * theme.controlHeight + weekCount * WEEK_GAP,
-    width: DAYS_IN_WEEK * theme.controlHeight,
+    height: rowCount * design.controlHeight + weekCount * WEEK_GAP,
+    width: DAYS_IN_WEEK * design.controlHeight,
   }
 }
 
@@ -262,8 +262,8 @@ const rangeCorners = StyleSheet.create({
   },
 })
 
-function describeLooks(theme: Theme) {
-  const cellSide = theme.controlHeight
+function describeLooks(design: Design) {
+  const cellSide = design.controlHeight
 
   const looks = StyleSheet.create({
     grid: {
@@ -280,8 +280,8 @@ function describeLooks(theme: Theme) {
       width: cellSide,
     },
     weekdayLabel: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     emptyDay: {
       height: cellSide,
@@ -289,32 +289,32 @@ function describeLooks(theme: Theme) {
     },
     day: {
       alignItems: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       height: cellSide,
       justifyContent: 'center',
       width: cellSide,
     },
     middleDay: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     chosenDay: {
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     disabledDay: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     dayLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     quietDayLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     chosenDayLabel: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
     },
     todayMark: {
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
       borderRadius: 2,
       bottom: 5,
       height: 4,
@@ -322,7 +322,7 @@ function describeLooks(theme: Theme) {
       width: 4,
     },
     chosenTodayMark: {
-      backgroundColor: theme.primaryForeground,
+      backgroundColor: design.primaryForeground,
     },
   })
 

@@ -1,5 +1,6 @@
 import { Button, type ButtonStatus } from 'base-native/button'
 import { type Coupon, CouponField } from 'base-native/coupon-field'
+import { design } from 'base-native/design'
 import {
   type OrderAmounts,
   type OrderDiscount,
@@ -7,7 +8,6 @@ import {
   readOrderTotal,
   writeMoney,
 } from 'base-native/order-summary'
-import { theme } from 'base-native/theme'
 import { ToggleGroup, ToggleGroupItem } from 'base-native/toggle-group'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -121,7 +121,7 @@ const looks = StyleSheet.create({
     gap: 10,
   },
   question: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },

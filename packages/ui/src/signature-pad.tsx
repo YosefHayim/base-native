@@ -9,11 +9,11 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -250,7 +250,7 @@ export function SignaturePad({
 }
 
 function SignatureInk({ strokes }: SignatureInkProps) {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg
@@ -262,7 +262,7 @@ function SignatureInk({ strokes }: SignatureInkProps) {
       <Path
         d={strokes.map(writeStrokePath).join(' ')}
         fill="none"
-        stroke={theme.foreground}
+        stroke={design.foreground}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={PEN_WIDTH}
@@ -272,14 +272,14 @@ function SignatureInk({ strokes }: SignatureInkProps) {
 }
 
 function SigningMark() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg height={22} viewBox="0 0 14 22" width={14}>
       <Path
         d="M2 2 L12 12 M12 2 L2 12"
         fill="none"
-        stroke={theme.mutedForeground}
+        stroke={design.mutedForeground}
         strokeLinecap="round"
         strokeWidth={1.75}
       />
@@ -296,29 +296,29 @@ const SHORTEST_STEP = 2
 
 const NO_STROKES: readonly SignatureStroke[] = []
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     root: {
       width: '100%',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     pad: {
       width: '100%',
       aspectRatio: SIGNATURE_WIDTH / SIGNATURE_HEIGHT,
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.input,
-      borderRadius: theme.radiusLarge,
+      borderColor: design.input,
+      borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
       touchAction: 'none',
       userSelect: 'none',
     },
     padInvalid: {
-      borderColor: theme.destructive,
+      borderColor: design.destructive,
     },
     padDisabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     guide: {
       position: 'absolute',
@@ -327,20 +327,20 @@ function describeLooks(theme: Theme) {
       bottom: '22%',
       flexDirection: 'row',
       alignItems: 'flex-end',
-      gap: theme.actionGap,
+      gap: design.actionGap,
       pointerEvents: 'none',
     },
     line: {
       flex: 1,
       minHeight: 28,
       justifyContent: 'flex-end',
-      paddingBottom: theme.captionGap,
+      paddingBottom: design.captionGap,
       borderBottomWidth: 1,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     placeholder: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       userSelect: 'none',
     },
     ink: {
@@ -351,7 +351,7 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       justifyContent: 'flex-end',
       // The word Clear, not the room around it, lines up with the pad.
-      marginEnd: -theme.buttonPaddingSmall,
+      marginEnd: -design.buttonPaddingSmall,
     },
   })
 

@@ -1,6 +1,6 @@
 import { Avatar } from 'base-native/avatar'
+import { design } from 'base-native/design'
 import { Poll } from 'base-native/poll'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/poll.json'
@@ -39,13 +39,13 @@ const looks = StyleSheet.create({
     gap: 2,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
     letterSpacing: -0.2,
   },
   quiet: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },

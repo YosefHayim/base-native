@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import {
   Select,
   SelectContent,
@@ -6,7 +7,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from 'base-native/select'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -77,13 +77,13 @@ function readSaveLabel(isSaved: boolean, category: string) {
 
 const looks = StyleSheet.create({
   amount: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 30,
     fontWeight: '600',
     letterSpacing: -0.8,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
   field: {
@@ -93,7 +93,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   label: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
     fontWeight: '500',
   },

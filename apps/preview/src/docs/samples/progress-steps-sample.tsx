@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { ProgressSteps } from 'base-native/progress-steps'
-import { theme } from 'base-native/theme'
 
 import copy from '@/copy/progress-steps.json'
 
@@ -9,7 +9,7 @@ export function ProgressStepsSample() {
   return (
     <FittedSample
       sampleHeight={progressSampleHeight}
-      sampleWidth={theme.dialogMaxWidth}
+      sampleWidth={design.dialogMaxWidth}
     >
       <ProgressSteps
         currentLead={copy.currentLead}

@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   Message,
   MessageAvatar,
@@ -5,7 +6,6 @@ import {
   MessageFooter,
   MessageHeader,
 } from 'base-native/message'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/message.json'
@@ -31,7 +31,7 @@ const looks = StyleSheet.create({
     alignSelf: 'stretch',
   },
   note: {
-    color: theme.foreground,
-    fontSize: theme.bodySize,
+    color: design.foreground,
+    fontSize: design.bodySize,
   },
 })

@@ -9,6 +9,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import {
   findNeighborLetter,
   findUsedLetter,
@@ -16,8 +18,6 @@ import {
   readLetterStep,
 } from './index-bar-letters'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 interface IndexBarRailProps {
   label: string
@@ -215,7 +215,7 @@ interface WebTouchLook extends ViewStyle {
 // Without it a browser scrolls the page under the sliding finger.
 const webTouchLook: WebTouchLook = { touchAction: 'none', userSelect: 'none' }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     rail: {
       width: RAIL_WIDTH,
@@ -232,7 +232,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     letter: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 11,
       fontWeight: '600',
       lineHeight: 14,
@@ -241,22 +241,22 @@ function describeLooks(theme: Theme) {
       opacity: 0.4,
     },
     letterMarked: {
-      color: theme.primary,
+      color: design.primary,
       fontWeight: '800',
     },
     bubble: {
       position: 'absolute',
-      end: RAIL_WIDTH + theme.actionGap,
+      end: RAIL_WIDTH + design.actionGap,
       width: BUBBLE_SIDE,
       height: BUBBLE_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: BUBBLE_SIDE / 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
       pointerEvents: 'none',
     },
     bubbleLetter: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 22,
       fontWeight: '700',
     },

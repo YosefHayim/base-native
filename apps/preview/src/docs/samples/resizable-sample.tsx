@@ -1,9 +1,9 @@
+import { design } from 'base-native/design'
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from 'base-native/resizable'
-import { theme } from 'base-native/theme'
 import type { ReactElement } from 'react'
 import { StyleSheet, Text, type ViewStyle } from 'react-native'
 
@@ -52,22 +52,22 @@ const looks = StyleSheet.create({
     height: resizableSampleHeight,
     overflow: 'hidden',
     borderWidth: frameBorderWidth,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
+    borderColor: design.border,
+    borderRadius: design.radiusMedium,
   },
   panelPlain: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   panelMuted: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   label: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
+    color: design.foreground,
+    fontSize: design.labelSize,
   },
 })
 

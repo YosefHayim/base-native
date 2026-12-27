@@ -9,13 +9,13 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { type SplitButtonAction, SplitButtonMenu } from './split-button-menu'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -81,7 +81,7 @@ export function SplitButton({
   entrance,
 }: SplitButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const words = useWords('splitButton', englishWords, {
     moreOptions: menuLabel,
   })
@@ -99,8 +99,8 @@ export function SplitButton({
     return new Animated.Value(0)
   })
 
-  const paints = pickPaints(variant, theme)
-  const { height, padding } = readMeasures(size, theme)
+  const paints = pickPaints(variant, design)
+  const { height, padding } = readMeasures(size, design)
   const bodyPaint = {
     height,
     backgroundColor: paints.plate,
@@ -252,71 +252,71 @@ function describeLean(lean: Animated.Value) {
   return { transform: [{ perspective: 700 }, { rotateY }, { scale }] }
 }
 
-function readMeasures(size: SplitButtonSize, theme: Theme) {
+function readMeasures(size: SplitButtonSize, design: Design) {
   switch (size) {
     case 'sm':
       return {
-        height: theme.controlHeightSmall,
-        padding: theme.buttonPaddingSmall,
+        height: design.controlHeightSmall,
+        padding: design.buttonPaddingSmall,
       }
 
     case 'md':
       return {
-        height: theme.controlHeight,
-        padding: theme.buttonPaddingHorizontal,
+        height: design.controlHeight,
+        padding: design.buttonPaddingHorizontal,
       }
 
     case 'lg':
       return {
-        height: theme.controlHeightLarge,
-        padding: theme.buttonPaddingLarge,
+        height: design.controlHeightLarge,
+        padding: design.buttonPaddingLarge,
       }
   }
 }
 
-function pickPaints(variant: SplitButtonVariant, theme: Theme): Paints {
+function pickPaints(variant: SplitButtonVariant, design: Design): Paints {
   switch (variant) {
     case 'primary':
       return {
-        plate: theme.primary,
-        pressed: theme.primaryPanel,
-        ink: theme.primaryForeground,
-        seam: theme.primaryForeground,
-        border: theme.transparent,
+        plate: design.primary,
+        pressed: design.primaryPanel,
+        ink: design.primaryForeground,
+        seam: design.primaryForeground,
+        border: design.transparent,
       }
 
     case 'secondary':
       return {
-        plate: theme.secondary,
-        pressed: theme.secondaryPressed,
-        ink: theme.secondaryForeground,
-        seam: theme.secondaryForeground,
-        border: theme.transparent,
+        plate: design.secondary,
+        pressed: design.secondaryPressed,
+        ink: design.secondaryForeground,
+        seam: design.secondaryForeground,
+        border: design.transparent,
       }
 
     case 'outline':
       return {
-        plate: theme.background,
-        pressed: theme.accent,
-        ink: theme.foreground,
-        seam: theme.foreground,
-        border: theme.border,
+        plate: design.background,
+        pressed: design.accent,
+        ink: design.foreground,
+        seam: design.foreground,
+        border: design.border,
       }
 
     case 'destructive':
       return {
-        plate: theme.destructive,
-        pressed: theme.destructivePressed,
-        ink: theme.destructiveForeground,
-        seam: theme.destructiveForeground,
-        border: theme.transparent,
+        plate: design.destructive,
+        pressed: design.destructivePressed,
+        ink: design.destructiveForeground,
+        seam: design.destructiveForeground,
+        border: design.transparent,
       }
   }
 }
 
 const COMFORTABLE_TOUCH_HEIGHT = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     outside: {
       alignSelf: 'flex-start',
@@ -325,11 +325,11 @@ function describeLooks(theme: Theme) {
     body: {
       overflow: 'hidden',
       borderWidth: 1,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     halves: {
       flex: 1,
@@ -347,7 +347,7 @@ function describeLooks(theme: Theme) {
       flexShrink: 1,
     },
     label: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     seam: {

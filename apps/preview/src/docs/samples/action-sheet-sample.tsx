@@ -4,7 +4,7 @@ import {
   ActionSheetChoice,
   ActionSheetGroup,
 } from 'base-native/action-sheet'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, View } from 'react-native'
 
 import copy from '@/copy/action-sheet.json'
@@ -37,9 +37,9 @@ const looks = StyleSheet.create({
   sheet: {
     height: actionSheetSampleHeight,
     justifyContent: 'flex-end',
-    gap: theme.actionGap,
-    padding: theme.actionGap,
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
+    gap: design.actionGap,
+    padding: design.actionGap,
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.secondary,
   },
 })

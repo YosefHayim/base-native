@@ -1,26 +1,26 @@
 import { StyleSheet } from 'react-native'
 
-import type { Theme } from './theme'
-import { prepareLooks } from './theme-provider'
+import type { Design } from './design'
+import { prepareLooks } from './design-provider'
 
 const INSET_PADDING_START = 32
 
 export const LEAST_MENU_WIDTH = 160
 
 // The one look of everything that opens: its surface, its rows and its words.
-export function describePanelLooks(theme: Theme) {
+export function describePanelLooks(design: Design) {
   const looks = StyleSheet.create({
     surface: {
-      backgroundColor: theme.background,
-      borderColor: theme.border,
+      backgroundColor: design.background,
+      borderColor: design.border,
       borderCurve: 'continuous',
-      borderRadius: theme.radiusPanel,
+      borderRadius: design.radiusPanel,
       borderWidth: 1,
-      boxShadow: theme.panelShadow,
+      boxShadow: design.panelShadow,
     },
     // Its corners and the corners of the rows in it turn around one middle.
     rows: {
-      padding: theme.captionGap,
+      padding: design.captionGap,
     },
     group: {
       alignSelf: 'stretch',
@@ -29,49 +29,49 @@ export function describePanelLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       alignSelf: 'stretch',
-      gap: theme.actionGap,
-      paddingHorizontal: theme.actionGap,
-      paddingVertical: theme.captionGap,
-      borderRadius: theme.radiusMedium,
+      gap: design.actionGap,
+      paddingHorizontal: design.actionGap,
+      paddingVertical: design.captionGap,
+      borderRadius: design.radiusMedium,
       outlineWidth: 0,
     },
     rowPointed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     rowDisabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     inset: {
       paddingStart: INSET_PADDING_START,
     },
     words: {
-      color: theme.foreground,
+      color: design.foreground,
       flexShrink: 1,
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
     },
     wordsChosen: {
       fontWeight: '500',
     },
     wordsDestructive: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     label: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
-      paddingHorizontal: theme.actionGap,
-      paddingVertical: theme.captionGap,
+      paddingHorizontal: design.actionGap,
+      paddingVertical: design.captionGap,
     },
     separator: {
       alignSelf: 'stretch',
       height: 1,
-      marginVertical: theme.captionGap,
-      backgroundColor: theme.border,
+      marginVertical: design.captionGap,
+      backgroundColor: design.border,
     },
     endNote: {
       marginStart: 'auto',
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     endMark: {
       marginStart: 'auto',
@@ -80,17 +80,17 @@ export function describePanelLooks(theme: Theme) {
       transform: [{ rotate: '90deg' }],
     },
     markSlot: {
-      width: theme.switchThumb,
-      height: theme.switchThumb,
+      width: design.switchThumb,
+      height: design.switchThumb,
       alignItems: 'center',
       justifyContent: 'center',
     },
     submenu: {
       alignSelf: 'stretch',
-      marginStart: theme.actionGap * 2,
-      paddingStart: theme.captionGap,
+      marginStart: design.actionGap * 2,
+      paddingStart: design.captionGap,
       borderStartWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
   })
 

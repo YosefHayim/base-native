@@ -1,6 +1,6 @@
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { type PillDose, PillPack } from 'base-native/pill-pack'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -124,13 +124,13 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -146,7 +146,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   count: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     fontVariant: ['tabular-nums'],
     fontWeight: '600',

@@ -8,6 +8,8 @@ import {
 } from 'react-native'
 
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Icon } from './icon'
 import {
   PICTURE_HEIGHT,
@@ -21,8 +23,6 @@ import {
   writeExpiry,
 } from './saved-cards-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useRightToLeft } from './use-right-to-left'
 
 export type CardRowElement = ComponentRef<typeof Pressable>
@@ -244,7 +244,7 @@ const RING_SIDE = 20
 const DOT_SIDE = 10
 const ROW_HEIGHT = 68
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     rowAndAction: {
       flexDirection: 'row',
@@ -280,15 +280,15 @@ function describeLooks(theme: Theme) {
       marginStart: -6,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       outlineOffset: -3,
     },
     add: {
       borderTopWidth: 1,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     pressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     words: {
       flex: 1,
@@ -301,25 +301,25 @@ function describeLooks(theme: Theme) {
     },
     brand: {
       flexShrink: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
       lineHeight: 20,
     },
     digits: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       lineHeight: 20,
     },
     expiry: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
       lineHeight: 18,
     },
     expired: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     ring: {
       width: RING_SIDE,
@@ -327,17 +327,17 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: theme.ring,
+      borderColor: design.ring,
       borderRadius: RING_SIDE / 2,
     },
     ringChosen: {
-      borderColor: theme.primaryInk,
+      borderColor: design.primaryInk,
     },
     dot: {
       width: DOT_SIDE,
       height: DOT_SIDE,
       borderRadius: DOT_SIDE / 2,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     action: {
       marginStart: 'auto',
@@ -351,13 +351,13 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       borderWidth: 1,
       borderStyle: 'dashed',
-      borderColor: theme.ring,
-      borderRadius: Math.min(6, theme.radiusMedium),
+      borderColor: design.ring,
+      borderRadius: Math.min(6, design.radiusMedium),
     },
     addWords: {
       flex: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

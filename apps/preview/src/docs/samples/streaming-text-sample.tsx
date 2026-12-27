@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet, Text } from 'react-native'
 
 import copy from '@/copy/streaming-text.json'
@@ -27,7 +27,7 @@ const looks = StyleSheet.create({
   words: {
     width: 190,
     alignSelf: 'center',
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 16,
     lineHeight: 25,
   },

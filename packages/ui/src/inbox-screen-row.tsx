@@ -10,14 +10,14 @@ import {
   View,
 } from 'react-native'
 import { Avatar, type AvatarDrawingFamily, AvatarImage } from './avatar'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { HighlightText } from './highlight-text'
 import { Icon } from './icon'
 import { type InboxConversation, isUnread } from './inbox-conversations'
 import { type InboxAction, InboxSwipe } from './inbox-screen-swipe'
 import type { InboxWords } from './inbox-screen-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 // Every letter of a search reaches only the marked texts, not whole rows.
 export const InboxSearch = createContext('')
@@ -46,7 +46,7 @@ export const InboxRow = memo(function InboxRow({
   onArchive,
 }: InboxRowProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const [isReached, setIsReached] = useState(false)
   const wasPulled = useRef(false)
 
@@ -201,7 +201,7 @@ export const InboxRow = memo(function InboxRow({
 
               {isPinned && (
                 <Icon
-                  color={theme.mutedForeground}
+                  color={design.mutedForeground}
                   height={14}
                   name="pin"
                   width={14}
@@ -210,7 +210,7 @@ export const InboxRow = memo(function InboxRow({
 
               {isMuted && (
                 <Icon
-                  color={theme.mutedForeground}
+                  color={design.mutedForeground}
                   height={14}
                   name="bell-off"
                   width={14}
@@ -261,7 +261,7 @@ export const InboxRow = memo(function InboxRow({
             }}
           >
             <Icon
-              color={theme.foreground}
+              color={design.foreground}
               height={20}
               name="ellipsis"
               width={20}
@@ -383,7 +383,7 @@ const IS_WEB = Platform.OS == 'web'
 const GAP_AFTER_FACE = 14
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       flexDirection: 'row',
@@ -392,7 +392,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: INBOX_SIDE_GAP,
     },
     pressed: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     face: {
       width: INBOX_FACE_SIDE,
@@ -402,7 +402,7 @@ function describeLooks(theme: Theme) {
     },
     // The largest avatar of a list is smaller than the face of a person here.
     avatar: {
-      transform: [{ scale: INBOX_FACE_SIDE / theme.controlHeightLarge }],
+      transform: [{ scale: INBOX_FACE_SIDE / design.controlHeightLarge }],
     },
     words: {
       flex: 1,
@@ -410,7 +410,7 @@ function describeLooks(theme: Theme) {
       gap: 3,
       paddingVertical: 15,
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.border,
+      borderColor: design.border,
     },
     firstLine: {
       flexDirection: 'row',
@@ -419,7 +419,7 @@ function describeLooks(theme: Theme) {
     },
     name: {
       flexShrink: 1,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 16,
       fontWeight: '500',
       lineHeight: 22,
@@ -429,13 +429,13 @@ function describeLooks(theme: Theme) {
     },
     time: {
       marginStart: 'auto',
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
       fontVariant: ['tabular-nums'],
     },
     timeUnread: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
     },
     // The three dots stand here while a mouse or the keyboard is on the row.
@@ -451,19 +451,19 @@ function describeLooks(theme: Theme) {
     message: {
       flex: 1,
       minWidth: 0,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 15,
       lineHeight: 21,
     },
     messageUnread: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     messageLoud: {
-      color: theme.primaryInk,
+      color: design.primaryInk,
       fontWeight: '600',
     },
     messageFailed: {
-      color: theme.destructive,
+      color: design.destructive,
       fontWeight: '600',
     },
     count: {
@@ -473,20 +473,20 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
       paddingHorizontal: 7,
       borderRadius: 11,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     countMuted: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     countText: {
-      color: theme.primaryForeground,
+      color: design.primaryForeground,
       fontSize: 12,
       fontWeight: '700',
       lineHeight: 16,
       fontVariant: ['tabular-nums'],
     },
     countTextMuted: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
     // Stands over the time, for a mouse and for keys. A finger pulls the row.
     more: {
@@ -497,7 +497,7 @@ function describeLooks(theme: Theme) {
       height: TOUCH_SIDE,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       opacity: 0,
       pointerEvents: 'none',
     },

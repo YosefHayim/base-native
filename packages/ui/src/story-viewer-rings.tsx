@@ -8,6 +8,8 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { StoryAvatar } from './story-viewer-face'
 import {
   isStorySeen,
@@ -16,8 +18,6 @@ import {
 } from './story-viewer-rules'
 import { englishStoryViewerWords } from './story-viewer-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 export type StoryRingsSize = 'sm' | 'md' | 'lg'
@@ -107,7 +107,7 @@ export function StoryRings({
 // one is only a thin line, so it can be told apart without color.
 function Ring({ story, seen, side }: RingProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const middle = side / 2
   const radius = middle - NEW_LINE / 2
   const wholeLength = Math.PI * radius * 2
@@ -127,7 +127,7 @@ function Ring({ story, seen, side }: RingProps) {
               cy={middle}
               key={slide.id}
               r={radius}
-              stroke={pickInk(isSeen, theme)}
+              stroke={pickInk(isSeen, design)}
               strokeDasharray={[
                 partLength - gap,
                 wholeLength - partLength + gap,
@@ -170,12 +170,12 @@ function pickGap(slideCount: number) {
   return NEW_LINE + 4
 }
 
-function pickInk(isSeen: boolean, theme: Theme) {
+function pickInk(isSeen: boolean, design: Design) {
   if (isSeen) {
-    return theme.ring
+    return design.ring
   }
 
-  return theme.primary
+  return design.primary
 }
 
 function pickLine(isSeen: boolean) {
@@ -204,7 +204,7 @@ const ringPress = StyleSheet.create({
   },
 })
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     ringRow: {
       flexGrow: 0,
@@ -220,20 +220,20 @@ function describeLooks(theme: Theme) {
       top: RING_DISTANCE,
       start: RING_DISTANCE,
       overflow: 'hidden',
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     // The face steps back into the page and keeps its own colors.
     seenPicture: {
       opacity: 0.55,
     },
     name: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
       textAlign: 'center',
     },
     seenName: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontWeight: '400',
     },
   })

@@ -28,7 +28,7 @@ function ShownHint() {
 }
 
 export function HintPreview() {
-  useEffect(function installHintTheme() {
+  useEffect(function installHintDesign() {
     installThemeColors()
   }, [])
 

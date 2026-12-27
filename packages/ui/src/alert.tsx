@@ -12,10 +12,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Button } from './button'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 
 type AlertVariant = 'default' | 'destructive'
 type AlertLayout = 'stacked' | 'floating' | 'banner'
@@ -263,18 +263,18 @@ const alertBorderWidth = 1
 const alertTextFlex = 1
 const alertLineHeight = 20
 
-function describeLooks(theme: Theme) {
-  const defaultColors = pickAlertColors('default', theme)
-  const destructiveColors = pickAlertColors('destructive', theme)
+function describeLooks(design: Design) {
+  const defaultColors = pickAlertColors('default', design)
+  const destructiveColors = pickAlertColors('destructive', design)
 
   const looks = StyleSheet.create({
     plate: {
       alignSelf: 'stretch',
-      gap: theme.captionGap,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      paddingVertical: theme.buttonPaddingSmall,
+      gap: design.captionGap,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      paddingVertical: design.buttonPaddingSmall,
       borderWidth: alertBorderWidth,
-      borderRadius: theme.radiusNotice,
+      borderRadius: design.radiusNotice,
     },
     defaultPlate: {
       backgroundColor: defaultColors.backgroundColor,
@@ -285,9 +285,9 @@ function describeLooks(theme: Theme) {
       borderColor: destructiveColors.borderColor,
     },
     floating: {
-      paddingHorizontal: theme.dialogPadding,
-      paddingVertical: theme.dialogPadding,
-      gap: theme.dialogGap,
+      paddingHorizontal: design.dialogPadding,
+      paddingVertical: design.dialogPadding,
+      gap: design.dialogGap,
     },
     banner: {
       flexDirection: 'row',
@@ -295,7 +295,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       justifyContent: 'space-between',
       width: '100%',
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     words: {
       flexGrow: alertTextFlex,
@@ -305,18 +305,18 @@ function describeLooks(theme: Theme) {
     actions: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     floatingActions: {
       alignSelf: 'flex-end',
     },
     title: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       fontWeight: '600',
       lineHeight: alertLineHeight,
     },
     description: {
-      fontSize: theme.labelSize,
+      fontSize: design.labelSize,
       lineHeight: alertLineHeight,
     },
     defaultTitle: {
@@ -340,23 +340,23 @@ type Looks = ReturnType<typeof describeLooks>
 
 export function pickAlertColors(
   variant: AlertVariant,
-  theme: Theme,
+  design: Design,
 ): AlertColors {
   switch (variant) {
     case 'default':
       return {
-        backgroundColor: theme.card,
-        borderColor: theme.border,
-        titleColor: theme.foreground,
-        descriptionColor: theme.mutedForeground,
+        backgroundColor: design.card,
+        borderColor: design.border,
+        titleColor: design.foreground,
+        descriptionColor: design.mutedForeground,
       }
 
     case 'destructive':
       return {
-        backgroundColor: theme.card,
-        borderColor: theme.border,
-        titleColor: theme.destructive,
-        descriptionColor: theme.destructive,
+        backgroundColor: design.card,
+        borderColor: design.border,
+        titleColor: design.destructive,
+        descriptionColor: design.destructive,
       }
   }
 }

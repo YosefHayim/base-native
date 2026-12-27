@@ -53,13 +53,13 @@ async function pauseEverything({ canvas, userEvent }: PlayStep) {
 const tea: Memory = {
   id: 'tea',
   text: 'Tea',
-  theme: 'Kitchen',
+  topic: 'Kitchen',
   source: 'You said it',
 }
 const milk: Memory = {
   id: 'milk',
   text: 'Oat milk',
-  theme: 'Kitchen',
+  topic: 'Kitchen',
   source: 'From your list',
 }
 

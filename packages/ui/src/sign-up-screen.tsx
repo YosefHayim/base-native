@@ -10,6 +10,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { hasEmailShape } from './email-address'
 import { suggestEmail } from './email-typo'
 import { ScreenButton } from './screen-button'
@@ -26,8 +28,6 @@ import {
   type SignUpWords,
 } from './sign-up-screen-words'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import {
   type ScreenAnswer,
   type ScreenProblem,
@@ -351,7 +351,7 @@ function AgreementLink({ label, onPress }: AgreementLinkProps) {
 
 const TOUCH_SIDE = 44
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     // Belongs to the title, so it stands closer than the parts of the form.
     signIn: {
@@ -362,12 +362,12 @@ function describeLooks(theme: Theme) {
       marginBottom: -12,
     },
     signInWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
     },
     signInLink: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
     },
     fields: {
@@ -378,12 +378,12 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     quietWords: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
     },
     link: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
       lineHeight: 18,
@@ -391,7 +391,7 @@ function describeLooks(theme: Theme) {
     },
     problem: {
       paddingBottom: 12,
-      color: theme.destructive,
+      color: design.destructive,
       fontSize: 14,
       lineHeight: 20,
     },

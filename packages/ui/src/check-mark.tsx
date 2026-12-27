@@ -1,14 +1,14 @@
 import Svg, { Path } from 'react-native-svg'
 
-import { useTheme } from './theme-provider'
+import { useDesign } from './design-provider'
 
 interface CheckMarkProps {
   color?: string
 }
 
 export function CheckMark({ color }: CheckMarkProps) {
-  const theme = useTheme()
-  const markColor = color ?? theme.foreground
+  const design = useDesign()
+  const markColor = color ?? design.foreground
   const checkStrokeWidth = 1.5
 
   return (

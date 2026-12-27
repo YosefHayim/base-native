@@ -1,3 +1,4 @@
+import { design } from 'base-native/design'
 import {
   Questionnaire,
   QuestionnaireActions,
@@ -15,7 +16,6 @@ import {
   QuestionnaireSubmit,
   QuestionnaireTitle,
 } from 'base-native/questionnaire'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/questionnaire.json'
@@ -113,11 +113,11 @@ export function QuestionnairePreview() {
 const looks = StyleSheet.create({
   sheet: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
   laterActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })

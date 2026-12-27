@@ -9,6 +9,8 @@ import {
   View,
 } from 'react-native'
 import { isScreenReaderClick } from './confirm-slider'
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import {
   BLISTER_WIDTH,
@@ -21,8 +23,6 @@ import {
 } from './pill-pack-drawing'
 import type { DoseLook, PillDose } from './pill-pack-rules'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useVibration } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 
 interface BlisterProps {
@@ -291,7 +291,7 @@ function giveTouchToScrolling() {
   return Platform.OS != 'web'
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     cell: {
       flex: 1,
@@ -301,7 +301,7 @@ function describeLooks(theme: Theme) {
       paddingTop: 6,
       paddingBottom: 6,
       paddingHorizontal: DOME_GAP / 2,
-      borderRadius: theme.radiusLarge,
+      borderRadius: design.radiusLarge,
       cursor: 'auto',
       userSelect: 'none',
     },
@@ -320,7 +320,7 @@ function describeLooks(theme: Theme) {
       end: 0,
     },
     label: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 11,
       fontVariant: ['tabular-nums'],
       letterSpacing: 0.1,

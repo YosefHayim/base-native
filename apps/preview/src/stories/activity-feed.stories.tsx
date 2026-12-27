@@ -4,7 +4,7 @@ import {
   ActivityFeedItem,
   type ActivityFeedLayout,
 } from 'base-native/activity-feed'
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { StyleSheet } from 'react-native'
 import { expect } from 'storybook/test'
 
@@ -116,7 +116,7 @@ function ActivityFeedStory({ layout, showsMessages }: ActivityFeedStoryProps) {
 const looks = StyleSheet.create({
   feed: {
     width: '100%',
-    maxWidth: theme.dialogMaxWidth,
+    maxWidth: design.dialogMaxWidth,
   },
 })
 

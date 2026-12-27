@@ -1,6 +1,6 @@
+import { design } from 'base-native/design'
 import { HighlightText } from 'base-native/highlight-text'
 import { Icon } from 'base-native/icon'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/address-search.json'
@@ -48,23 +48,23 @@ const looks = StyleSheet.create({
     gap: 1,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: theme.foreground,
-    borderRadius: theme.radiusLarge,
+    borderColor: design.foreground,
+    borderRadius: design.radiusLarge,
   },
   typed: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 14,
   },
   caret: {
     width: 1.5,
     height: 17,
-    backgroundColor: theme.foreground,
+    backgroundColor: design.foreground,
   },
   results: {
     paddingVertical: 4,
     borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusLarge,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
   },
   row: {
     flexDirection: 'row',
@@ -78,7 +78,7 @@ const looks = StyleSheet.create({
     fontWeight: '500',
   },
   place: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 12,
   },
 })

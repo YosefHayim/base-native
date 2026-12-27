@@ -6,10 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useVibration } from './theme-provider'
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 
@@ -177,14 +177,14 @@ export function RadioGroupItem({
 
 const circleBorderWidth = 1.5
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   // The selected mark is half the ring, matching the shadcn size-2 dot.
-  const circleRadius = theme.switchThumb / 2
+  const circleRadius = design.switchThumb / 2
   const selectedDotRadius = circleRadius / 2
 
   const looks = StyleSheet.create({
     group: {
-      gap: theme.dialogGap,
+      gap: design.dialogGap,
     },
     column: {
       flexDirection: 'column',
@@ -197,31 +197,31 @@ function describeLooks(theme: Theme) {
     choice: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.actionGap,
+      gap: design.actionGap,
     },
     circle: {
-      width: theme.switchThumb,
-      height: theme.switchThumb,
+      width: design.switchThumb,
+      height: design.switchThumb,
       flexShrink: 0,
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: circleBorderWidth,
-      borderColor: theme.switchTrack,
+      borderColor: design.switchTrack,
       borderRadius: circleRadius,
-      backgroundColor: theme.transparent,
+      backgroundColor: design.transparent,
     },
     dot: {
       width: circleRadius,
       height: circleRadius,
       borderRadius: selectedDotRadius,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     blocked: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     words: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
   })

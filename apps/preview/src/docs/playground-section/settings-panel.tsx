@@ -1,5 +1,5 @@
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks, useTheme } from 'base-native/theme-provider'
+import type { Design } from 'base-native/design'
+import { prepareLooks, useDesign, useLooks } from 'base-native/design-provider'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
@@ -73,7 +73,7 @@ export function SettingsPanel({
 
 function ResetButton({ onPress }: ResetButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Pressable
@@ -84,7 +84,7 @@ function ResetButton({ onPress }: ResetButtonProps) {
       <Svg fill="none" height={14} viewBox="0 0 16 16" width={14}>
         <Path
           d="M2.5 3v3.5H6M2.9 6.3A5.5 5.5 0 1 1 2.6 9"
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={1.5}
@@ -95,7 +95,7 @@ function ResetButton({ onPress }: ResetButtonProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     panel: {
       gap: 14,
@@ -118,7 +118,7 @@ function describeLooks(theme: Theme) {
       justifyContent: 'space-between',
     },
     title: {
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
     },
@@ -130,10 +130,10 @@ function describeLooks(theme: Theme) {
       marginEnd: -8,
       marginVertical: -8,
       paddingHorizontal: 8,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     resetLabel: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
       fontWeight: '500',
     },

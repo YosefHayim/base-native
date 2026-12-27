@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { Peek } from 'base-native/peek'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/peek.json'
@@ -39,14 +39,14 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: LENS_SIDE / 2,
-    backgroundColor: theme.card,
-    boxShadow: theme.panelShadow,
+    backgroundColor: design.card,
+    boxShadow: design.panelShadow,
     pointerEvents: 'none',
   },
   lensWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 38,
     fontWeight: '600',
     letterSpacing: -1,

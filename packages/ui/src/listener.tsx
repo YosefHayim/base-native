@@ -13,7 +13,7 @@ import {
   View,
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
-
+import { useDesign } from './design-provider'
 import { createMind, type Mind, moveMind, type Place } from './listener-mind'
 import {
   BODY_SHARE,
@@ -22,7 +22,6 @@ import {
   LISTENER_SHEET_SIDE,
   TRAIL_PARTS,
 } from './listener-picture'
-import { useTheme } from './theme-provider'
 import { type SceneMoment, useLivingPicture } from './use-living-picture'
 import {
   DRAWING_SIDES,
@@ -39,8 +38,8 @@ type PointedPlace = RefObject<Place | null>
 
 const PointedPlaceContext = createContext<PointedPlace>({ current: null })
 
-// It is the same dark creature in every theme. Only its thought has the color of
-// the theme.
+// It is the same dark creature in every design. Only its thought has the color of
+// the design.
 const colors = {
   body: '#202024',
   line: '#ffffff',
@@ -86,7 +85,7 @@ export function Listener({ style, ...props }: VoiceDrawingProps) {
 }
 
 function ListenerDrawing({ state, level, size, area }: DrawingProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const pointedPlace = useContext(PointedPlaceContext)
   const side = DRAWING_SIDES[size]
 
@@ -120,14 +119,14 @@ function ListenerDrawing({ state, level, size, area }: DrawingProps) {
             d={picture.trail[number] ?? ''}
             fill="none"
             key={number}
-            stroke={theme.primaryInk}
+            stroke={design.primaryInk}
             strokeLinecap="round"
             strokeOpacity={0.85 - number * 0.28}
             strokeWidth={hairline * 1.7}
           />
         )
       })}
-      <Path d={picture.thought} fill={theme.primaryInk} />
+      <Path d={picture.thought} fill={design.primaryInk} />
       <Path d={picture.shadow} fill="#000000" fillOpacity={0.14} />
       <Path d={picture.body} fill={colors.body} />
       <Path

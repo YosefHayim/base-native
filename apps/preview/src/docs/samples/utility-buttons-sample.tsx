@@ -1,4 +1,4 @@
-import { theme } from 'base-native/theme'
+import { design } from 'base-native/design'
 import { UtilityButton } from 'base-native/utility-buttons'
 import { StyleSheet, View } from 'react-native'
 
@@ -19,6 +19,6 @@ export function UtilityButtonsSample() {
 const looks = StyleSheet.create({
   row: {
     flexDirection: 'row',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })

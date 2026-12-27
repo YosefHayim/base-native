@@ -6,6 +6,8 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useLocale } from './locale'
 import {
   type CurrencyLook,
@@ -23,8 +25,6 @@ import {
 } from './number-field-frame'
 import { readNumberSigns, typeNumber } from './number-field-rules'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 interface MoneyFieldProps extends TypedFieldProps {
   currency: string
@@ -59,7 +59,7 @@ export function MoneyField({
 }: MoneyFieldProps) {
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
-  const theme = useTheme()
+  const design = useDesign()
   const noteId = useId()
   const numberAlign = useNumberAlign()
   const { caretPlace, placeCaret, letCaretGo } = useTypedCaret()
@@ -167,12 +167,12 @@ export function MoneyField({
           editable={disabled == false}
           keyboardType={pickKeyboard(allowNegative, decimals)}
           placeholder={placeholder ?? formatCents(0, signs, decimals)}
-          placeholderTextColor={theme.mutedForeground}
+          placeholderTextColor={design.mutedForeground}
           returnKeyType="done"
           selection={caretPlace}
           style={looks.input}
           textAlign={numberAlign}
-          underlineColorAndroid={theme.transparent}
+          underlineColorAndroid={design.transparent}
           value={shownText}
           onBlur={finishTyping}
           onChange={handleType}
@@ -222,16 +222,16 @@ function CurrencySymbol({
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     input: {
       flex: 1,
       minWidth: 0,
       margin: 0,
       paddingVertical: 0,
-      paddingHorizontal: theme.captionGap,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      paddingHorizontal: design.captionGap,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       outlineStyle: 'solid',
       outlineWidth: 0,
@@ -243,26 +243,26 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
     },
     inputAfterSymbol: {
-      paddingEnd: theme.fieldPaddingHorizontal - theme.captionGap,
+      paddingEnd: design.fieldPaddingHorizontal - design.captionGap,
     },
     inputBeforeSymbol: {
-      paddingStart: theme.fieldPaddingHorizontal - theme.captionGap,
+      paddingStart: design.fieldPaddingHorizontal - design.captionGap,
     },
     symbolSlot: {
       justifyContent: 'center',
     },
     spaceBefore: {
-      paddingStart: theme.fieldPaddingHorizontal,
+      paddingStart: design.fieldPaddingHorizontal,
     },
     spaceAfter: {
-      paddingEnd: theme.fieldPaddingHorizontal,
+      paddingEnd: design.fieldPaddingHorizontal,
     },
     symbol: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     symbolQuiet: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
     },
   })
 

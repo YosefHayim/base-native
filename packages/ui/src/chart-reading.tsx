@@ -17,10 +17,10 @@ import {
   readSlotCenter,
 } from './chart-scale'
 import { ChartSwatch } from './chart-swatch'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'
 import { useTimeScale } from './use-reduced-motion'
 
@@ -277,14 +277,14 @@ export function writeReading(
   return `${readPlaceName(series, slot)}: ${amounts.join(', ')}`
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     mark: {
       pointerEvents: 'none',
     },
     line: {
       position: 'absolute',
-      backgroundColor: theme.mutedForeground,
+      backgroundColor: design.mutedForeground,
     },
     uprightLine: {
       width: 1,
@@ -298,28 +298,28 @@ function describeLooks(theme: Theme) {
       paddingVertical: 6,
       paddingHorizontal: 8,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusMedium,
+      borderColor: design.border,
+      borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     place: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     amountRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.captionGap,
+      gap: design.captionGap,
     },
     name: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
     },
     amount: {
       flexGrow: 1,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
       fontVariant: ['tabular-nums'],
       textAlign: 'right',

@@ -1,8 +1,8 @@
 import { Avatar } from 'base-native/avatar'
 import { Button } from 'base-native/button'
+import { design } from 'base-native/design'
 import { DoubleTapLike } from 'base-native/double-tap-like'
 import { MovingNumber } from 'base-native/moving-number'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -117,13 +117,13 @@ const looks = StyleSheet.create({
     gap: 1,
   },
   name: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 15,
     fontWeight: '600',
     letterSpacing: -0.2,
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -140,7 +140,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   factWords: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 13,
     lineHeight: 18,
   },

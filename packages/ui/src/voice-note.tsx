@@ -10,11 +10,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 import { VoiceNoteButton, VoiceNoteMark } from './voice-note-parts'
@@ -643,13 +643,13 @@ function readButtonShift(move: HoldMove) {
 }
 
 function LockSign({ upward }: { upward: number }) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const rise = { transform: [{ translateY: -keepBetween(upward, 0, 40) / 4 }] }
 
   return (
     <View style={[looks.lockPill, rise]}>
-      <VoiceNoteMark ink={theme.foreground} side={18} sign="lock" />
+      <VoiceNoteMark ink={design.foreground} side={18} sign="lock" />
       <Text style={looks.chevron}>⌃</Text>
     </View>
   )
@@ -670,7 +670,7 @@ function HoldButton({
   isLocked,
   takesFocus,
 }: HoldButtonProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const button = useRef<ComponentRef<typeof View>>(null)
   const isRightToLeft = useIsRightToLeft()
@@ -845,7 +845,7 @@ function HoldButton({
         pointerEvents="none"
         style={[looks.disc, { transform: [{ scale: swell }] }]}
       >
-        <VoiceNoteMark ink={theme.primaryForeground} side={24} sign={sign} />
+        <VoiceNoteMark ink={design.primaryForeground} side={24} sign={sign} />
       </Animated.View>
     </View>
   )
@@ -859,15 +859,15 @@ const PULL_APART = 0.3
 const FALL_MILLISECONDS = 520
 const HOLD_SIDE = 52
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusExtraLarge,
+      borderColor: design.border,
+      borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      backgroundColor: theme.card,
+      backgroundColor: design.card,
       boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)',
     },
     recorder: {
@@ -884,7 +884,7 @@ function describeLooks(theme: Theme) {
     quietLine: {
       flex: 1,
       height: 1,
-      backgroundColor: theme.border,
+      backgroundColor: design.border,
     },
     trimRow: {
       flexDirection: 'row',
@@ -912,22 +912,22 @@ function describeLooks(theme: Theme) {
     },
     time: {
       minWidth: 32,
-      color: theme.foreground,
+      color: design.foreground,
       fontSize: 13,
       fontVariant: ['tabular-nums'],
     },
     hint: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
       textAlign: 'center',
     },
     strongHint: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '600',
     },
     idleLine: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       paddingEnd: 6,
     },
     fallen: {
@@ -954,12 +954,12 @@ function describeLooks(theme: Theme) {
       gap: 4,
       borderRadius: 22,
       borderWidth: 1,
-      borderColor: theme.border,
-      backgroundColor: theme.card,
+      borderColor: design.border,
+      backgroundColor: design.card,
       boxShadow: '0 8px 20px rgba(0, 0, 0, 0.12)',
     },
     chevron: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 14,
       lineHeight: 14,
     },
@@ -973,14 +973,14 @@ function describeLooks(theme: Theme) {
       userSelect: 'none',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     halo: {
       position: 'absolute',
       width: HOLD_SIDE,
       height: HOLD_SIDE,
       borderRadius: HOLD_SIDE / 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     disc: {
       width: HOLD_SIDE,
@@ -988,7 +988,7 @@ function describeLooks(theme: Theme) {
       borderRadius: HOLD_SIDE / 2,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
       boxShadow:
         'inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px rgba(0, 0, 0, 0.22)',
     },

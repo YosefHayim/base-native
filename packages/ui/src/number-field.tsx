@@ -8,6 +8,8 @@ import {
   type TextInputKeyPressEvent,
   View,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { useLocale } from './locale'
 import {
@@ -28,8 +30,6 @@ import {
   typeNumber,
 } from './number-field-rules'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
 interface NumberFieldWords {
@@ -117,7 +117,7 @@ export function NumberField({
   })
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
-  const theme = useTheme()
+  const design = useDesign()
   const noteId = useId()
   const numberAlign = useNumberAlign()
   const { caretPlace, placeCaret, letCaretGo } = useTypedCaret()
@@ -321,12 +321,12 @@ export function NumberField({
         inputMode={pickInputMode(min, decimals)}
         keyboardType={pickKeyboard(min, decimals)}
         placeholder={placeholder}
-        placeholderTextColor={theme.mutedForeground}
+        placeholderTextColor={design.mutedForeground}
         returnKeyType="done"
         selection={caretPlace}
         style={looks.input}
         textAlign={numberAlign}
-        underlineColorAndroid={theme.transparent}
+        underlineColorAndroid={design.transparent}
         value={shownText}
         onBlur={finishTyping}
         onChange={handleType}
@@ -372,7 +372,7 @@ function StepButton({
   onHold,
 }: StepButtonProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const isBlocked = isDisabled || isAtLimit
 
   function step() {
@@ -411,7 +411,7 @@ function StepButton({
       >
         <View style={isAtLimit && looks.markAtLimit}>
           <Icon
-            color={theme.foreground}
+            color={design.foreground}
             height={STEP_MARK_SIZE}
             name={pickStepIcon(direction)}
             width={STEP_MARK_SIZE}
@@ -424,42 +424,42 @@ function StepButton({
 
 const STEP_MARK_SIZE = 16
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     input: {
       flex: 1,
       minWidth: 0,
       margin: 0,
       paddingVertical: 0,
-      paddingHorizontal: theme.fieldPaddingHorizontal,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      paddingHorizontal: design.fieldPaddingHorizontal,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontVariant: ['tabular-nums'],
       outlineStyle: 'solid',
       outlineWidth: 0,
     },
     unitSlot: {
       justifyContent: 'center',
-      paddingEnd: theme.fieldPaddingHorizontal,
+      paddingEnd: design.fieldPaddingHorizontal,
     },
     unit: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
     stepSlot: {
-      width: theme.controlHeightLarge,
+      width: design.controlHeightLarge,
       borderStartWidth: 1,
-      borderColor: theme.input,
+      borderColor: design.input,
     },
     step: {
       flex: 1,
       margin: 2,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: Math.max(theme.radiusMedium - 3, 0),
+      borderRadius: Math.max(design.radiusMedium - 3, 0),
     },
     stepPressed: {
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     markAtLimit: {
       opacity: 0.3,

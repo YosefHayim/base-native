@@ -1,5 +1,5 @@
+import { design } from 'base-native/design'
 import { ChevronDownMark, ChevronUpMark } from 'base-native/marks'
-import { theme } from 'base-native/theme'
 import { StyleSheet, Text, View } from 'react-native'
 
 import copy from '@/copy/keyboard-form.json'
@@ -14,8 +14,8 @@ export function KeyboardFormSample() {
       </View>
 
       <View style={looks.bar}>
-        <ChevronUpMark color={theme.foreground} />
-        <ChevronDownMark color={theme.foreground} />
+        <ChevronUpMark color={design.foreground} />
+        <ChevronDownMark color={design.foreground} />
         <Text style={looks.count}>{copy.sampleCount}</Text>
         <Text style={looks.done}>{copy.sampleDone}</Text>
       </View>
@@ -35,9 +35,9 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     paddingTop: 10,
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
     borderRadius: 14,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
   field: {
     height: 28,
@@ -45,14 +45,14 @@ const looks = StyleSheet.create({
     marginHorizontal: 10,
     paddingHorizontal: 8,
     borderWidth: 1,
-    borderColor: theme.input,
+    borderColor: design.input,
     borderRadius: 7,
   },
   fieldFocused: {
-    borderColor: theme.ring,
+    borderColor: design.ring,
   },
   words: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 11,
   },
   bar: {
@@ -62,15 +62,15 @@ const looks = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 10,
     borderTopWidth: 1,
-    borderColor: theme.border,
+    borderColor: design.border,
   },
   count: {
     flex: 1,
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 11,
   },
   done: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 11,
     fontWeight: '600',
   },
@@ -78,11 +78,11 @@ const looks = StyleSheet.create({
     gap: 5,
     marginTop: -8,
     padding: 8,
-    backgroundColor: theme.secondary,
+    backgroundColor: design.secondary,
   },
   keys: {
     height: 12,
     borderRadius: 3,
-    backgroundColor: theme.background,
+    backgroundColor: design.background,
   },
 })

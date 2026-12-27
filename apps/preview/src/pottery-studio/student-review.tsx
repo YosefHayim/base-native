@@ -1,20 +1,20 @@
 import { Card } from 'base-native/card'
+import type { Design } from 'base-native/design'
+import { prepareLooks, useDesign, useLooks } from 'base-native/design-provider'
 import { RatingStars } from 'base-native/rating-stars'
 import { Text } from 'base-native/text'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks, useTheme } from 'base-native/theme-provider'
 import { StyleSheet } from 'react-native'
 
 import copy from '@/copy/pottery-studio.json'
 
 export function StudentReview() {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Card entrance="none">
       <RatingStars
-        color={theme.primaryInk}
+        color={design.primaryInk}
         entrance="none"
         size="sm"
         value={5}
@@ -25,16 +25,16 @@ export function StudentReview() {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     review: {
-      color: theme.foreground,
-      fontSize: theme.bodySize,
-      lineHeight: theme.bodySize * 1.5,
+      color: design.foreground,
+      fontSize: design.bodySize,
+      lineHeight: design.bodySize * 1.5,
     },
     student: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
     },
   })
 

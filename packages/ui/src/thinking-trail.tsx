@@ -8,11 +8,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { ChevronDownMark } from './marks'
 import { ShimmerText } from './shimmer-text'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useMovingNumber } from './thinking-trail-sign'
 import {
   measureStack,
@@ -90,7 +90,7 @@ export function ThinkingTrail({
   failedLabel,
   style,
 }: ThinkingTrailProps) {
-  const theme = useTheme()
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const words = useWords('thinkingTrail', englishWords, {
     working: workingLabel,
@@ -223,7 +223,7 @@ export function ThinkingTrail({
           />
 
           <Animated.View style={chevronLook}>
-            <ChevronDownMark color={theme.mutedForeground} size={14} />
+            <ChevronDownMark color={design.mutedForeground} size={14} />
           </Animated.View>
         </Pressable>
       </View>
@@ -309,7 +309,7 @@ const HEADING_GAP = 8
 // Room between the words and the ring that shows keyboard focus.
 const HEADING_EDGE = 6
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     frame: {
       alignSelf: 'stretch',
@@ -322,9 +322,9 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       maxWidth: '100%',
-      minHeight: readHeadingHeight(theme),
+      minHeight: readHeadingHeight(design),
       paddingHorizontal: HEADING_EDGE,
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     headingPressed: {
       opacity: 0.6,
@@ -332,15 +332,15 @@ function describeLooks(theme: Theme) {
     headingWords: {
       flexShrink: 1,
       marginEnd: 4,
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '500',
-      lineHeight: theme.labelSize * 1.5,
+      lineHeight: design.labelSize * 1.5,
     },
     // The light cannot shorten its words, so a second line is cut off.
     headingLight: {
       flexShrink: 1,
-      height: theme.labelSize * 1.5,
+      height: design.labelSize * 1.5,
       marginEnd: 4,
       overflow: 'hidden',
     },

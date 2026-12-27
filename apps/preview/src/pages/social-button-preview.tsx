@@ -1,10 +1,10 @@
+import { design } from 'base-native/design'
 import {
   listSocialPlatforms,
   SocialButton,
   type SocialButtonVariant,
   type SocialPlatform,
 } from 'base-native/social-button'
-import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 import copy from '@/copy/social-button.json'
 import {
@@ -141,7 +141,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
-    gap: theme.actionGap,
+    gap: design.actionGap,
   },
 })
 

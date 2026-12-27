@@ -1,7 +1,7 @@
 import { CheckMark } from 'base-native/check-mark'
 import { Checkbox } from 'base-native/checkbox'
+import { design } from 'base-native/design'
 import { Label } from 'base-native/label'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
@@ -68,7 +68,7 @@ function PackingRow({ name, isPacked, onPack }: PackingRowProps) {
         label={name}
         onCheckedChange={onPack}
       >
-        <CheckMark color={theme.primaryForeground} />
+        <CheckMark color={design.primaryForeground} />
       </Checkbox>
       <Label entrance="none">{name}</Label>
     </View>
@@ -77,7 +77,7 @@ function PackingRow({ name, isPacked, onPack }: PackingRowProps) {
 
 const looks = StyleSheet.create({
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
@@ -88,7 +88,7 @@ const looks = StyleSheet.create({
     gap: 12,
   },
   progress: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

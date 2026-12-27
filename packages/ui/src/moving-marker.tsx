@@ -7,7 +7,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import {
   createRestingMarker,
@@ -18,8 +19,6 @@ import {
   moveMarker,
   readMarkerBox,
 } from './moving-marker-shape'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useMovingPose } from './use-moving-pose'
 import { useMarkerStrength } from './use-selection-motion'
 
@@ -173,7 +172,7 @@ const EDGE_SHADOW = '0 0 0 0.5px rgba(0, 0, 0, 0.06)'
 // would make quiet words on the plate hard to read.
 const LIGHT_FROM_ABOVE = 'rgba(255, 255, 255, 0.18)'
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     lane: {
       position: 'absolute',
@@ -189,7 +188,7 @@ function describeLooks(theme: Theme) {
     },
     raisedPlate: {
       overflow: 'hidden',
-      backgroundColor: theme.background,
+      backgroundColor: design.background,
     },
     light: {
       position: 'absolute',

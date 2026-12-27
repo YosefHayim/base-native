@@ -1,6 +1,6 @@
 import { CrossFade } from 'base-native/cross-fade'
+import { design } from 'base-native/design'
 import { ImageViewer, type ViewerPicture } from 'base-native/image-viewer'
-import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
 
@@ -97,8 +97,8 @@ const looks = StyleSheet.create({
     width: '100%',
     height: 220,
     overflow: 'hidden',
-    borderRadius: theme.radiusLarge,
-    backgroundColor: theme.secondary,
+    borderRadius: design.radiusLarge,
+    backgroundColor: design.secondary,
   },
   coverPicture: {
     width: '100%',
@@ -117,23 +117,23 @@ const looks = StyleSheet.create({
     height: 56,
     overflow: 'hidden',
     borderWidth: 2,
-    borderColor: theme.transparent,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.secondary,
+    borderColor: design.transparent,
+    borderRadius: design.radiusMedium,
+    backgroundColor: design.secondary,
   },
   thumbCurrent: {
-    borderColor: theme.primary,
+    borderColor: design.primary,
   },
   words: {
     gap: 4,
   },
   title: {
-    color: theme.foreground,
+    color: design.foreground,
     fontSize: 17,
     fontWeight: '600',
   },
   line: {
-    color: theme.mutedForeground,
+    color: design.mutedForeground,
     fontSize: 13,
   },
 })

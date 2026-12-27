@@ -16,11 +16,11 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useModalRoom } from './modal-room'
 import { Text } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
@@ -524,21 +524,21 @@ export function ActionSheetCancel({ label, style }: ActionSheetCancelProps) {
 
 const CHOICES_MAX_WIDTH = 480
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     dockedFrame: {
       width: DOCKED_FRAME_WIDTH,
       height: DOCKED_FRAME_HEIGHT,
       overflow: 'hidden',
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.secondary,
+      borderRadius: design.radiusLarge,
+      backgroundColor: design.secondary,
     },
     overlayFrame: {
       flex: 1,
     },
     mask: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: theme.scrim,
+      backgroundColor: design.scrim,
     },
     panel: {
       zIndex: PANEL_LAYER,
@@ -546,9 +546,9 @@ function describeLooks(theme: Theme) {
       bottom: 0,
       start: 0,
       end: 0,
-      gap: theme.actionGap,
-      paddingHorizontal: theme.dialogGap,
-      paddingBottom: theme.dialogGap,
+      gap: design.actionGap,
+      paddingHorizontal: design.dialogGap,
+      paddingBottom: design.dialogGap,
     },
     group: {
       width: '100%',
@@ -556,27 +556,27 @@ function describeLooks(theme: Theme) {
       alignSelf: 'center',
       overflow: 'hidden',
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusPanel,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusPanel,
+      backgroundColor: design.background,
     },
     heading: {
       alignItems: 'center',
-      gap: theme.captionGap,
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      paddingVertical: theme.buttonPaddingSmall,
+      gap: design.captionGap,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      paddingVertical: design.buttonPaddingSmall,
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     headingTitle: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       fontWeight: '600',
       textAlign: 'center',
     },
     headingDescription: {
-      color: theme.mutedForeground,
-      fontSize: theme.labelSize,
+      color: design.mutedForeground,
+      fontSize: design.labelSize,
       textAlign: 'center',
     },
     choice: {
@@ -584,24 +584,24 @@ function describeLooks(theme: Theme) {
       minHeight: CHOICE_MIN_HEIGHT,
       alignItems: 'center',
       justifyContent: 'center',
-      paddingHorizontal: theme.buttonPaddingHorizontal,
-      backgroundColor: theme.background,
+      paddingHorizontal: design.buttonPaddingHorizontal,
+      backgroundColor: design.background,
       borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: theme.border,
+      borderBottomColor: design.border,
     },
     pressedPlate: {
-      backgroundColor: theme.accent,
+      backgroundColor: design.accent,
     },
     choiceDisabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
     choiceLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     destructiveLabel: {
-      color: theme.destructive,
+      color: design.destructive,
     },
     cancel: {
       width: '100%',
@@ -610,15 +610,15 @@ function describeLooks(theme: Theme) {
       minHeight: CHOICE_MIN_HEIGHT,
       alignItems: 'center',
       justifyContent: 'center',
-      paddingHorizontal: theme.buttonPaddingHorizontal,
+      paddingHorizontal: design.buttonPaddingHorizontal,
       borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusPanel,
-      backgroundColor: theme.background,
+      borderColor: design.border,
+      borderRadius: design.radiusPanel,
+      backgroundColor: design.background,
     },
     cancelLabel: {
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '600',
     },
   })

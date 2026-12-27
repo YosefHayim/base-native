@@ -1,7 +1,7 @@
 import { Checkbox } from 'base-native/checkbox'
+import type { Design } from 'base-native/design'
+import { prepareLooks, useDesign, useLooks } from 'base-native/design-provider'
 import { readVisit } from 'base-native/illustration-motion'
-import type { Theme } from 'base-native/theme'
-import { prepareLooks, useLooks, useTheme } from 'base-native/theme-provider'
 import { Animated, StyleSheet, Text, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
@@ -115,14 +115,14 @@ function ProblemNote({ story }: { story: FactStory }) {
 }
 
 function Squiggle() {
-  const theme = useTheme()
+  const design = useDesign()
 
   return (
     <Svg height={5} width="100%">
       <Path
         d={SQUIGGLE}
         fill="none"
-        stroke={theme.destructive}
+        stroke={design.destructive}
         strokeWidth={1.4}
       />
     </Svg>
@@ -164,7 +164,7 @@ function readProblemRise(seconds: number): number {
   return 6 * (1 - readProblem(seconds))
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     editor: {
       top: 22,
@@ -176,7 +176,7 @@ function describeLooks(theme: Theme) {
       paddingHorizontal: 16,
     },
     code: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontFamily: pickCodeFont(),
       fontSize: 12.5,
       lineHeight: 20,
@@ -195,7 +195,7 @@ function describeLooks(theme: Theme) {
       width: 1.5,
       height: 16,
       marginHorizontal: -0.75,
-      backgroundColor: theme.primaryInk,
+      backgroundColor: design.primaryInk,
     },
     hidden: {
       opacity: 0,
@@ -228,7 +228,7 @@ function describeLooks(theme: Theme) {
       fontSize: 14,
     },
     passedTest: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     problem: {
       position: 'absolute',
@@ -245,7 +245,7 @@ function describeLooks(theme: Theme) {
       boxShadow: docsColors.floatShadow,
     },
     problemWords: {
-      color: theme.foreground,
+      color: design.foreground,
       fontFamily: pickCodeFont(),
       fontSize: 11,
       lineHeight: 18,

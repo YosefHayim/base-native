@@ -9,14 +9,14 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import {
   type PasswordRule,
   readStrength,
   STRENGTH_PARTS,
 } from './password-field-strength'
 import { Text, TextInput } from './text'
-import type { Theme } from './theme'
-import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
 
@@ -117,7 +117,7 @@ export function PasswordField({
     words.strong,
   ]
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const labelId = useId()
   const [ownPassword, setOwnPassword] = useState(defaultValue)
   const [isShown, setIsShown] = useState(false)
@@ -218,7 +218,7 @@ export function PasswordField({
           autoCorrect={false}
           editable={!disabled}
           placeholder={placeholder}
-          placeholderTextColor={theme.mutedForeground}
+          placeholderTextColor={design.mutedForeground}
           secureTextEntry={!isShown}
           spellCheck={false}
           style={looks.field}
@@ -324,7 +324,7 @@ function useProgress(isOn: boolean) {
 }
 
 function Eye({ isShown }: { isShown: boolean }) {
-  const theme = useTheme()
+  const design = useDesign()
   const progress = useProgress(isShown)
   const looks = useLooks(describeLooks)
   const slashWidth = progress.interpolate({
@@ -337,7 +337,7 @@ function Eye({ isShown }: { isShown: boolean }) {
       <Svg fill="none" height={20} viewBox="0 0 24 24" width={20}>
         <Path
           d="M2.5 12C4.6 7.8 8 5.5 12 5.5s7.4 2.3 9.5 6.5c-2.1 4.2-5.5 6.5-9.5 6.5S4.6 16.2 2.5 12Z"
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeLinejoin="round"
           strokeWidth={1.5}
         />
@@ -345,7 +345,7 @@ function Eye({ isShown }: { isShown: boolean }) {
           cx={12}
           cy={12}
           r={3}
-          stroke={theme.mutedForeground}
+          stroke={design.mutedForeground}
           strokeWidth={1.5}
         />
       </Svg>
@@ -353,7 +353,7 @@ function Eye({ isShown }: { isShown: boolean }) {
         <Svg fill="none" height={20} viewBox="0 0 24 24" width={20}>
           <Path
             d="M4 4l16 16"
-            stroke={theme.mutedForeground}
+            stroke={design.mutedForeground}
             strokeLinecap="round"
             strokeWidth={1.5}
           />
@@ -387,17 +387,17 @@ interface RuleProps {
 
 function Rule({ label, spokenLabel, isMet, isMissed }: RuleProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
+  const design = useDesign()
   const progress = useProgress(isMet)
   const drawnWidth = progress.interpolate({
     inputRange: [0, 1],
     outputRange: [0, 16],
   })
 
-  let ringColor = theme.input
+  let ringColor = design.input
 
   if (isMissed) {
-    ringColor = theme.destructive
+    ringColor = design.destructive
   }
 
   return (
@@ -413,7 +413,7 @@ function Rule({ label, spokenLabel, isMet, isMissed }: RuleProps) {
           <Svg fill="none" height={16} viewBox="0 0 16 16" width={16}>
             <Path
               d="M4.5 8.3l2.4 2.4 4.6-5"
-              stroke={theme.primaryForeground}
+              stroke={design.primaryForeground}
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeWidth={1.6}
@@ -434,32 +434,32 @@ function Rule({ label, spokenLabel, isMet, isMissed }: RuleProps) {
   )
 }
 
-function describeLooks(theme: Theme) {
+function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     caption: {
-      marginBottom: theme.captionGap,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      marginBottom: design.captionGap,
+      color: design.foreground,
+      fontSize: design.labelSize,
       fontWeight: '500',
     },
     shell: {
-      height: theme.controlHeight,
+      height: design.controlHeight,
       flexDirection: 'row',
       alignItems: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
       borderWidth: 1,
-      borderColor: theme.input,
-      backgroundColor: theme.background,
+      borderColor: design.input,
+      backgroundColor: design.background,
     },
     shellFocused: {
-      borderColor: theme.ring,
+      borderColor: design.ring,
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 0,
           blurRadius: 0,
-          spreadDistance: theme.focusRingWidth,
-          color: theme.focusRing,
+          spreadDistance: design.focusRingWidth,
+          color: design.focusRing,
         },
       ],
     },
@@ -467,25 +467,25 @@ function describeLooks(theme: Theme) {
       flex: 1,
       minWidth: 0,
       alignSelf: 'stretch',
-      paddingHorizontal: theme.fieldPaddingHorizontal,
+      paddingHorizontal: design.fieldPaddingHorizontal,
       // Android's own padding would push the words up.
       paddingVertical: 0,
-      color: theme.foreground,
-      fontSize: theme.labelSize,
+      color: design.foreground,
+      fontSize: design.labelSize,
       // The ring of the shell replaces the browser's own focus outline.
       outlineStyle: 'solid',
       outlineWidth: 0,
     },
     toggle: {
       width: 44,
-      height: theme.controlHeight - 2,
+      height: design.controlHeight - 2,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: theme.radiusMedium,
+      borderRadius: design.radiusMedium,
     },
     note: {
-      marginTop: theme.captionGap,
-      color: theme.foreground,
+      marginTop: design.captionGap,
+      color: design.foreground,
       fontSize: 13,
       fontWeight: '500',
     },
@@ -500,12 +500,12 @@ function describeLooks(theme: Theme) {
       height: 4,
       overflow: 'hidden',
       borderRadius: 2,
-      backgroundColor: theme.secondary,
+      backgroundColor: design.secondary,
     },
     partFill: {
       height: 4,
       borderRadius: 2,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     strengthPlace: {
       minWidth: 52,
@@ -513,7 +513,7 @@ function describeLooks(theme: Theme) {
       alignItems: 'flex-end',
     },
     strengthWord: {
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 12,
     },
     rules: {
@@ -538,7 +538,7 @@ function describeLooks(theme: Theme) {
       width: 18,
       height: 18,
       borderRadius: 9,
-      backgroundColor: theme.primary,
+      backgroundColor: design.primary,
     },
     pen: {
       height: 16,
@@ -553,19 +553,19 @@ function describeLooks(theme: Theme) {
     },
     ruleWords: {
       flex: 1,
-      color: theme.mutedForeground,
+      color: design.mutedForeground,
       fontSize: 13,
     },
     ruleWordsMet: {
-      color: theme.foreground,
+      color: design.foreground,
     },
     // The ring is red. Small red words would be hard to read in dark.
     ruleWordsMissed: {
-      color: theme.foreground,
+      color: design.foreground,
       fontWeight: '500',
     },
     disabled: {
-      opacity: theme.disabledOpacity,
+      opacity: design.disabledOpacity,
     },
   })
 
