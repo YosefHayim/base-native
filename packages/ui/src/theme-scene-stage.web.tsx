@@ -58,6 +58,7 @@ interface PageElement {
   append: (...children: PageElement[]) => void
   remove: () => void
   contains: (other: unknown) => boolean
+  matches: (selector: string) => boolean
   getBoundingClientRect: () => {
     left: number
     top: number
@@ -80,6 +81,7 @@ declare const window: {
   innerWidth: number
   innerHeight: number
   scrollY: number
+  matchMedia: (question: string) => { matches: boolean }
   addEventListener: (name: string, listener: PointerListener) => void
   removeEventListener: (name: string, listener: PointerListener) => void
 }
@@ -500,6 +502,13 @@ export function createTheatre(
 
     ropeListeners = { startPointing, stopPointing, takeHold }
 
+    // The scene comes later than the button, and a mouse that is there already
+    // never enters it again.
+    if (isMouseOn(button)) {
+      newPlayer.pointAt(true)
+      wakeUp()
+    }
+
     return function disconnect() {
       clearTimeout(leaving)
       button?.removeEventListener('pointerenter', startPointing)
@@ -677,6 +686,15 @@ function isOutsideWindow(part: PageElement) {
   const isAboveOrBelow = top >= window.innerHeight || top + height <= 0
 
   return isBeside || isAboveOrBelow
+}
+
+// After a tap a phone also says that its finger still hovers.
+function isMouseOn(button: PageElement | null) {
+  if (button == null || button.matches(':hover') == false) {
+    return false
+  }
+
+  return window.matchMedia('(hover: hover)').matches
 }
 
 function waitForNextFrame() {

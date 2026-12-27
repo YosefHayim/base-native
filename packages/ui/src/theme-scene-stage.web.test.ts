@@ -1,7 +1,8 @@
+import type { ViewInstance } from 'react-native'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 import { createDesign } from './design'
-import type { ThemeOfScene } from './theme-scene-player'
+import type { ScenePlayer, ThemeOfScene } from './theme-scene-player'
 import { createTheatre } from './theme-scene-stage.web'
 
 const NO_COPIES = { old: 0, new: 0 }
@@ -87,7 +88,7 @@ function openBrowser() {
   }
 }
 
-function openTheatre() {
+function openTheatre(button: ViewInstance | null = null) {
   const app: { theme: ThemeOfScene; savedTheme: ThemeOfScene } = {
     theme: 'light',
     savedTheme: 'light',
@@ -97,7 +98,7 @@ function openTheatre() {
     current: {
       appDesign: createDesign(),
       settings: {
-        buttonRef: { current: null },
+        buttonRef: { current: button },
 
         readAppTheme() {
           return app.theme
@@ -222,5 +223,65 @@ test('both pages are held until the scene closes them', async function holdsBoth
   expect(browser.heldPages.size).toBe(0)
   expect(app).toEqual({ theme: 'dark', savedTheme: 'dark' })
 })
+
+test.each([
+  { pointer: 'a mouse resting on it', hasMouse: true, isLookingOut: true },
+  { pointer: 'a finger that touched it', hasMouse: false, isLookingOut: false },
+])(
+  'a scene that arrives late looks out for a mouse only. The button has $pointer',
+  function noticesRestingMouse({ hasMouse, isLookingOut }) {
+    openBrowser()
+    vi.stubGlobal('window', {
+      addEventListener: doNothing,
+
+      matchMedia() {
+        return { matches: hasMouse }
+      },
+    })
+
+    const pointedAt: boolean[] = []
+
+    const player: ScenePlayer = {
+      press: doNothing,
+      lookAt: doNothing,
+      pull: doNothing,
+      letGo: doNothing,
+      endAtOnce: doNothing,
+      leave: doNothing,
+
+      moveForward() {
+        return false
+      },
+
+      readLastTheme() {
+        return 'light'
+      },
+
+      pointAt(isPointedAt) {
+        pointedAt.push(isPointedAt)
+      },
+    }
+
+    const { theatre } = openTheatre(createButtonUnderPointer())
+
+    theatre.connect(player, doNothing)
+
+    expect(pointedAt.includes(true)).toBe(isLookingOut)
+  },
+)
+
+function createButtonUnderPointer(): ViewInstance {
+  const button: unknown = {
+    style: {},
+    addEventListener: doNothing,
+
+    // A browser still says so of the last button that a finger touched.
+    matches(selector: string) {
+      return selector == ':hover'
+    },
+  }
+
+  return button as ViewInstance
+}
 
 function doNothing() {}

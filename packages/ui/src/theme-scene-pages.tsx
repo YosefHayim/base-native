@@ -22,10 +22,10 @@ import {
   placePieces,
   type SceneScreen,
 } from './theme-scene'
-import { PageEdge, SceneArtLayer } from './theme-scene-art'
+import { SceneArtLayer } from './theme-scene-art'
 import { waitForCopies } from './theme-scene-copies'
 import { pickBackdrop, pickSceneColors } from './theme-scene-looks'
-import { placePiece } from './theme-scene-page-place'
+import { PageLayer, type PageSize } from './theme-scene-page-layer'
 import type {
   SceneFrame,
   ScenePlayer,
@@ -55,19 +55,6 @@ interface PageCopyProps {
   theme: ThemeOfScene
   color: string
   onReady: (name: string, copyView: ViewInstance | null) => void
-}
-
-interface PageLayerProps {
-  children: ReactNode
-  size: PageSize
-  // Without a place it isn't seen.
-  placed: PlacedPiece | undefined
-  color: string
-}
-
-interface PageSize {
-  width: number
-  height: number
 }
 
 // The parts of a view that React Native also knows from browsers.
@@ -252,47 +239,6 @@ function PageCopy({ name, theme, color, children, onReady }: PageCopyProps) {
   )
 }
 
-// The same three views at rest and in a scene, so the app never starts anew.
-function PageLayer({ children, size, placed, color }: PageLayerProps) {
-  const piece = placed?.piece
-  const { board, frame, content } = placePiece(piece, size)
-  const cut = piece?.cut
-
-  return (
-    <View
-      collapsable={false}
-      pointerEvents="box-none"
-      style={[looks.layer, board, { zIndex: placed?.place ?? 0 }]}
-    >
-      {cut != null && cut.phoneCut.kind != 'box' && (
-        <PageEdge color={color} cut={cut} size={size} />
-      )}
-
-      <View
-        key="frame"
-        collapsable={false}
-        pointerEvents="box-none"
-        style={[looks.layer, frame]}
-      >
-        <View
-          collapsable={false}
-          pointerEvents="box-none"
-          style={[looks.page, content]}
-        >
-          {children}
-        </View>
-
-        {piece?.shade != null && (
-          <View
-            pointerEvents="none"
-            style={[looks.layer, looks.shade, { opacity: piece.shade }]}
-          />
-        )}
-      </View>
-    </View>
-  )
-}
-
 function listCopies(
   oldTheme: ThemeOfScene,
   newTheme: ThemeOfScene,
@@ -471,24 +417,12 @@ const WHOLE_FIRST_PAGE: PlacedPiece = {
   place: 1,
 }
 
-const SHADE_COLOR = '#000000'
-
 const looks = StyleSheet.create({
   pages: {
     flex: 1,
     overflow: 'hidden',
   },
-  layer: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-  },
   page: {
     flex: 1,
-  },
-  shade: {
-    backgroundColor: SHADE_COLOR,
   },
 })

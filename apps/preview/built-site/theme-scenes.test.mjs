@@ -12,28 +12,30 @@ async function closeSite() {
   await site.close()
 }
 
+const SCENE_NAMES = ['skeleton', 'air-cushion', 'octopus']
+
 // Each scene carries its own name in the script that holds it.
-async function listLoadedScenes(path) {
+async function openAndWatchScenes(path) {
   const page = await site.browser.newPage()
   const scripts = []
 
-  page.on('response', function rememberScript(response) {
+  page.on('response', async function rememberScript(response) {
     if (response.request().resourceType() == 'script') {
-      scripts.push(response.text())
+      scripts.push(await response.text())
     }
   })
 
-  await page.goto(`${site.address}${path}`, { waitUntil: 'networkidle' })
+  await page.goto(`${site.address}${path}`)
 
-  const texts = await Promise.all(scripts)
-
-  return ['skeleton', 'air-cushion', 'octopus'].filter(
-    function isLoaded(sceneName) {
-      return texts.some(function holdsScene(text) {
-        return text.includes(`name:'${sceneName}',secondsToDark`)
+  function listLoadedScenes() {
+    return SCENE_NAMES.filter(function isLoaded(sceneName) {
+      return scripts.some(function holdsScene(script) {
+        return script.includes(`name:'${sceneName}',secondsToDark`)
       })
-    },
-  )
+    })
+  }
+
+  return { page, listLoadedScenes }
 }
 
 async function holdRope() {
@@ -82,15 +84,23 @@ function describeThemeScenes() {
   afterAll(closeSite)
 
   test('a page only loads the skeleton of its top button', async function loadsOne() {
-    expect(await listLoadedScenes('/components/table')).toEqual(['skeleton'])
+    const { page, listLoadedScenes } =
+      await openAndWatchScenes('/components/table')
+
+    await expect.poll(listLoadedScenes).toEqual(['skeleton'])
+
+    // Whatever else the page wants is there now.
+    await page.waitForLoadState('networkidle')
+
+    expect(listLoadedScenes()).toEqual(['skeleton'])
   }, 30000)
 
   test('the page of the theme button loads every scene', async function loadsAll() {
-    expect(await listLoadedScenes('/components/theme-toggle')).toEqual([
-      'skeleton',
-      'air-cushion',
-      'octopus',
-    ])
+    const { listLoadedScenes } = await openAndWatchScenes(
+      '/components/theme-toggle',
+    )
+
+    await expect.poll(listLoadedScenes).toEqual(SCENE_NAMES)
   }, 30000)
 
   test('a pulled rope saves the theme only when it is let go', async function savesLate() {
@@ -105,12 +115,9 @@ function describeThemeScenes() {
     await page.mouse.up()
 
     await expect
-      .poll(
-        function readLetGo() {
-          return readThemes(page)
-        },
-        { timeout: 5000 },
-      )
+      .poll(function readLetGo() {
+        return readThemes(page)
+      })
       .toEqual({ shown: 'dark', saved: 'dark' })
   }, 30000)
 }
