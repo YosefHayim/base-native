@@ -8,6 +8,7 @@ import {
   listNewsIds,
   type MessageLine,
   pickConversationMove,
+  pickKeptPlace,
   pickKeyScroll,
   wereOnlyLoaded,
 } from './conversation-lines'
@@ -221,6 +222,19 @@ describe('where the conversation moves', function describeMoves() {
     expect(countMessagesAfter(messages, 'answer')).toBe(2)
     expect(countMessagesAfter(messages, 'thanks')).toBe(0)
     expect(countMessagesAfter(messages, undefined)).toBe(0)
+  })
+})
+
+describe('what a phone holds in place', function describeKeptPlace() {
+  test('Android goes to a new message by itself, or it would stay out of sight', function followsOnAndroid() {
+    expect(pickKeptPlace('android')).toEqual({
+      minIndexForVisible: 0,
+      autoscrollToTopThreshold: 40,
+    })
+  })
+
+  test('an iPhone only holds what is being read', function holdsOnIphone() {
+    expect(pickKeptPlace('ios')).toEqual({ minIndexForVisible: 0 })
   })
 })
 
