@@ -87,10 +87,11 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
   },
   'tags-input': {
     still: [
-      box({ x: 2.75, y: 7, width: 13.5, height: 10, corner: 5 }),
-      line('M7.25 9.75l4.5 4.5M11.75 9.75l-4.5 4.5'),
+      field,
+      box({ x: 5, y: 9.5, width: 4.5, height: 5, corner: 2.25 }),
+      box({ x: 11.25, y: 9.5, width: 4.5, height: 5, corner: 2.25 }),
     ],
-    moving: [line('M20.25 6.5v11')],
+    moving: [line('M18.25 9.5v5')],
     movement: shimmer,
   },
   'wheel-picker': {
@@ -109,10 +110,10 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
   },
   'input-otp': {
     moving: [
-      box({ x: 2.75, y: 9.5, width: 3.25, height: 5, corner: 0.75 }),
-      box({ x: 7.75, y: 9.5, width: 3.25, height: 5, corner: 0.75 }),
-      box({ x: 12.75, y: 9.5, width: 3.25, height: 5, corner: 0.75 }),
-      box({ x: 17.75, y: 9.5, width: 3.25, height: 5, corner: 0.75 }),
+      box({ x: 2.75, y: 8.5, width: 5, height: 7, corner: 1.5 }),
+      dot(5.25, 12),
+      box({ x: 9.5, y: 8.5, width: 5, height: 7, corner: 1.5 }),
+      box({ x: 16.25, y: 8.5, width: 5, height: 7, corner: 1.5 }),
     ],
     movement: wave,
   },
@@ -131,13 +132,8 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: shimmer,
   },
   'masked-field': {
-    moving: [
-      dot(4, 12),
-      dot(7.75, 12),
-      line('M13.25 6.5l-2.5 11'),
-      dot(16.25, 12),
-      dot(20, 12),
-    ],
+    still: [field, line('M13 9l-2 6')],
+    moving: [dot(6, 12), dot(9.25, 12), dot(14.75, 12), dot(18, 12)],
     movement: shimmer,
   },
   field: {
@@ -242,13 +238,11 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: slide({ x: -4 }),
   },
   'price-tug': {
-    still: [
-      line('M5.5 11.25L2.75 14.5l2.75 3.25M18.5 11.25l2.75 3.25-2.75 3.25'),
-    ],
+    still: [line('M2.75 8.5v7M21.25 8.5v7')],
     moving: [
-      line(
-        'M2.75 14.5H8c4 0 8-2 8-5.5a4 4 0 0 0-8 0c0 3.500 4 5.500 8 5.500h5.250',
-      ),
+      line('M6.5 7.5h7l4 4.5-4 4.5h-7z'),
+      line('M2.75 12H6.5M17.5 12h3.75'),
+      dot(13, 12),
     ],
     movement: slide({ x: 1.5 }),
   },
@@ -260,13 +254,14 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: draw,
   },
   'body-map': {
-    still: [circle(12, 5.25, 2.5)],
-    moving: [
-      line('M5 13.5l3-3.5h8l3 3.5'),
-      line('M12 10v5'),
-      line('M8 21.25L12 15l4 6.25'),
+    still: [
+      circle(12, 5.25, 2.5),
+      line(
+        'M9 9.75h6a3 3 0 0 1 3 3V16h-2.5l-.5 5.25H9L8.5 16H6v-3.25a3 3 0 0 1 3-3z',
+      ),
     ],
-    movement: draw,
+    moving: [dot(12, 13.75)],
+    movement: growFrom({ x: 12, y: 13.75 }, 0.2),
   },
   'radio-tuner': {
     still: [
@@ -309,9 +304,15 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: turn(15),
   },
   'week-strip': {
-    still: [line('M2.75 9v6M5.75 9v6M18.25 9v6M21.25 9v6')],
-    moving: [circle(12, 12, 4), dot(12, 12)],
-    movement: slide({ x: 3 }),
+    still: [
+      box({ x: 2.75, y: 7.5, width: 4.5, height: 9, corner: 2 }),
+      box({ x: 16.75, y: 7.5, width: 4.5, height: 9, corner: 2 }),
+    ],
+    moving: [
+      box({ x: 9.25, y: 4.5, width: 5.5, height: 15, corner: 2.75 }),
+      dot(12, 15.5),
+    ],
+    movement: slide({ y: -1.5 }),
   },
   'price-range': {
     still: [line('M2.75 17.5h18.5')],
@@ -727,8 +728,11 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: draw,
   },
   'video-feed': {
-    still: [line('M8.750 4.750L12 2.750l3.250 2M8.750 19.250l3.250 2 3.250-2')],
-    moving: [box({ x: 6.5, y: 7.25, width: 11, height: 9.5, corner: 2.5 })],
+    still: [
+      box({ x: 5.5, y: 2.75, width: 13, height: 14.5, corner: 3 }),
+      line('M5.5 21.25a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2'),
+    ],
+    moving: [line('M10 7l5 3-5 3z')],
     movement: slide({ y: -2 }),
   },
   'double-tap-like': {
@@ -758,11 +762,10 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
   },
   'video-trimmer': {
     still: [
-      line('M6.750 7.500h10.500M6.750 16.500h10.500'),
-      box({ x: 2.75, y: 6, width: 4, height: 12, corner: 1.5 }),
-      box({ x: 17.25, y: 6, width: 4, height: 12, corner: 1.5 }),
+      box({ x: 6.5, y: 6, width: 11, height: 12, corner: 1 }),
+      line('M9.5 6v12M14.5 6v12M6.5 12h3M14.5 12h3'),
     ],
-    moving: [line('M10 3.5v17')],
-    movement: slide({ x: 4 }),
+    moving: [line('M4.5 4.5H2.75v15H4.5M19.5 4.5h1.75v15H19.5')],
+    movement: growFrom(MIDDLE),
   },
 }
