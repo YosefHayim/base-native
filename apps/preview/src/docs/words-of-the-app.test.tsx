@@ -78,6 +78,16 @@ function listensToTheControlFirst() {
   expect(button).not.toContain('Kopieren')
 }
 
+function neverMixesTwoLanguages() {
+  const calendar = writeScreen(
+    longToday,
+    <ThemeProvider language={austrian}>{march}</ThemeProvider>,
+  )
+
+  expect(calendar).toContain('Heit')
+  expect(calendar).not.toContain('Zum heutigen Tag')
+}
+
 function takesOverTheOtherWords() {
   const calendar = writeScreen(
     german,
@@ -96,4 +106,5 @@ describe('one list of words for the whole app', function describeWords() {
   test('a word can be built around a name', bendsAWordAroundAName)
   test('a word on one control wins', listensToTheControlFirst)
   test('a language inside another one keeps the rest', takesOverTheOtherWords)
+  test('the inner language wins with all its words', neverMixesTwoLanguages)
 })

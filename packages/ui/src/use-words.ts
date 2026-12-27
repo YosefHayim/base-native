@@ -39,6 +39,8 @@ export function useWords<Control extends ControlName>(
     function joinWords() {
       const words = { ...englishSharedWords, ...englishWords }
 
+      // The innermost list wins with all its words, so a French part of a
+      // German app never says a German word that French has.
       for (const wordList of wordLists) {
         const sharedWords = keepWrittenWords(wordList.shared)
         const controlWords = keepWrittenWords(wordList[control])

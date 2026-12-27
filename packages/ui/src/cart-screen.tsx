@@ -308,7 +308,7 @@ export function CartScreen({
     add: words.addCoupon,
     apply: words.applyCoupon,
     removeCode(code: string) {
-      return `${words.removeCoupon} ${code}`
+      return words.removeCoupon.replace('{code}', code)
     },
   }
 
