@@ -6,7 +6,9 @@ import { docsColors, pickCodeFont } from './docs-colors'
 
 const cellGap = 6
 
-export type SampleSpan = 'third' | 'quarter' | 'half' | 'full'
+// A gallery cell is a third of the row, and half of it on a phone. Every other
+// cell fills the row on a phone.
+export type SampleSpan = 'third' | 'quarter' | 'half' | 'full' | 'gallery'
 
 interface SampleCaseProps {
   name: string
@@ -161,6 +163,10 @@ const looks = StyleSheet.create({
 function pickCellWidth(span: SampleSpan, windowWidth: number) {
   const isPhone = windowWidth < 640
 
+  if (span == 'gallery' && isPhone) {
+    return looks.halfCell
+  }
+
   if (span == 'full' || isPhone) {
     return looks.fullCell
   }
@@ -169,7 +175,7 @@ function pickCellWidth(span: SampleSpan, windowWidth: number) {
     return looks.quarterCell
   }
 
-  if (span == 'third') {
+  if (span == 'third' || span == 'gallery') {
     return looks.thirdCell
   }
 
