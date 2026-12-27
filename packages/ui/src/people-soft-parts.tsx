@@ -24,6 +24,7 @@ import {
   LONG_LASHES,
   LOWER_LIDS,
   MOUTH_OUTLINES,
+  NOSE_LIGHTS,
   NOSE_UNDERSIDES,
   NOSTRILS,
   OLD_AGE_LINES,
@@ -36,6 +37,7 @@ import {
   HAIR_OUTLINES,
   HIJAB_BEHIND,
 } from './people-soft-hair'
+import { readLipStrength } from './people-soft-mouth'
 import { type Paints, paintWith } from './people-soft-paints'
 import type { SoftPerson } from './people-soft-person'
 
@@ -96,24 +98,28 @@ export function Clothes({ person, paints, detail }: PartProps) {
 
       {person.clothes == 'apron' && (
         <>
-          <Path d={APRON} fill="#241a16" opacity={0.18} y={2} x={2} />
+          {detail == 'all' && (
+            <Path d={APRON} fill="#241a16" opacity={0.18} y={2} x={2} />
+          )}
           <Path d={APRON} fill="#e3d8c6" />
           <Path d={APRON} fill={paintWith(paints.cloth)} />
-          <Path
-            d={APRON_SEAMS}
-            fill="none"
-            opacity={0.5}
-            stroke="#a8977f"
-            strokeDasharray="2.4 1.8"
-            strokeWidth={0.7}
-          />
+          {detail == 'all' && (
+            <Path
+              d={APRON_SEAMS}
+              fill="none"
+              opacity={0.5}
+              stroke="#a8977f"
+              strokeDasharray="2.4 1.8"
+              strokeWidth={0.7}
+            />
+          )}
         </>
       )}
 
       <Path d={edge} fill={person.clothesColor} />
       <Path d={edge} fill="#ffffff" opacity={0.14} />
 
-      {detail != 'few' && (
+      {detail == 'all' && (
         <Path
           d={outline}
           fill="none"
@@ -134,13 +140,13 @@ export function Skull({ person, paints, detail }: PartProps) {
   return (
     <>
       {hasEars && <Path d={EARS} fill={paintWith(paints.ear)} />}
-      {hasEars && detail != 'few' && (
+      {hasEars && detail == 'all' && (
         <Path d={EAR_HOLLOWS} fill={person.skin.deep} opacity={0.45} />
       )}
       {hasEars && person.hasEarrings && (
         <>
-          <Circle cx={71.5} cy={124.5} fill="#e8c98a" r={2.6} />
-          <Circle cx={168.5} cy={124.5} fill="#b98f4d" r={2.6} />
+          <Circle cx={71.8} cy={123.8} fill="#e0bf80" r={1.9} />
+          <Circle cx={168.2} cy={123.8} fill="#b98f4d" r={1.9} />
         </>
       )}
 
@@ -189,22 +195,41 @@ export function Skull({ person, paints, detail }: PartProps) {
         <Path
           d={FRECKLES}
           fill="none"
-          opacity={0.42}
+          opacity={0.32}
           stroke={person.skin.deep}
           strokeLinecap="round"
-          strokeWidth={1.5}
+          strokeWidth={1.1}
         />
       )}
 
+      {/* The cheekbone, and the hollow under it on the side of the room. */}
       {detail == 'all' && (
-        <Ellipse
-          cx={90}
-          cy={120}
-          fill={paintWith(paints.glow)}
-          opacity={0.2}
-          rx={12}
-          ry={8}
-        />
+        <G clipPath={paintWith(paints.faceOnly)}>
+          <Ellipse
+            cx={89}
+            cy={117}
+            fill={paintWith(paints.glow)}
+            opacity={0.16}
+            rx={11}
+            ry={6}
+          />
+          <Ellipse
+            cx={88}
+            cy={138}
+            fill={paintWith(paints.dusk)}
+            opacity={0.16}
+            rx={11}
+            ry={15}
+          />
+          <Ellipse
+            cx={151}
+            cy={137}
+            fill={paintWith(paints.dusk)}
+            opacity={0.26}
+            rx={13}
+            ry={16}
+          />
+        </G>
       )}
     </>
   )
@@ -278,25 +303,21 @@ export function EyeWhites({ person, paints }: PartProps) {
 }
 
 export function Irises({ person, paints, detail }: PartProps) {
-  let size = 5.3
+  let size = 4.9
 
   if (detail == 'few') {
     size = 6
   }
 
   return (
-    <>
+    <G clipPath={paintWith(paints.eyesOnly)}>
       <Path d={drawTwoCircles(size)} fill={person.eyeColor} />
-      <Path d={drawTwoCircles(size)} fill={paintWith(paints.iris)} />
-      <Path d={drawTwoCircles(2.7)} fill="#120b09" />
-      <Path d={EYE_HIGHLIGHTS} fill="#ffffff" />
       {detail == 'all' && (
-        <>
-          <Circle cx={103.3} cy={109.6} fill="#ffffff" opacity={0.5} r={0.8} />
-          <Circle cx={140.9} cy={109.6} fill="#ffffff" opacity={0.5} r={0.8} />
-        </>
+        <Path d={drawTwoCircles(size)} fill={paintWith(paints.iris)} />
       )}
-    </>
+      <Path d={drawTwoCircles(2.4)} fill="#120b09" />
+      <Path d={EYE_HIGHLIGHTS} fill="#ffffff" opacity={0.9} />
+    </G>
   )
 }
 
@@ -304,7 +325,7 @@ const LEFT_EYE = 101.2
 const RIGHT_EYE = 138.8
 const EYE_LINE = 107.4
 const EYE_HIGHLIGHTS =
-  'M97.8 105.7a1.6 1.6 0 1 1 3.2 0a1.6 1.6 0 1 1 -3.2 0ZM135.4 105.7a1.6 1.6 0 1 1 3.2 0a1.6 1.6 0 1 1 -3.2 0Z'
+  'M98.2 106.2a1.3 1.3 0 1 1 2.6 0a1.3 1.3 0 1 1 -2.6 0ZM135.8 106.2a1.3 1.3 0 1 1 2.6 0a1.3 1.3 0 1 1 -2.6 0Z'
 
 function drawTwoCircles(radius: number): string {
   return [LEFT_EYE, RIGHT_EYE]
@@ -330,9 +351,9 @@ export function EyeLids({ person, detail }: PartProps) {
       <Path d={lashes} fill="#2a1712" />
       {detail != 'few' && (
         <Path
-          d={LID_CREASES}
+          d={LID_CREASES[person.eyeShape]}
           fill="none"
-          opacity={0.5}
+          opacity={0.36}
           stroke={person.skin.deep}
           strokeLinecap="round"
           strokeWidth={0.8}
@@ -401,6 +422,8 @@ export function Brows({ person, paints, detail }: PartProps) {
 }
 
 export function Nose({ person, paints, detail }: PartProps) {
+  const light = NOSE_LIGHTS[person.noseShape]
+
   return (
     <>
       <Ellipse
@@ -414,35 +437,41 @@ export function Nose({ person, paints, detail }: PartProps) {
       {detail != 'few' && (
         <Ellipse
           cx={118.6}
-          cy={112}
+          cy={light.tipLine - 13}
           fill={paintWith(paints.glow)}
-          opacity={0.5}
-          rx={4}
-          ry={15}
+          opacity={0.46}
+          rx={light.bridgeWidth}
+          ry={light.bridgeHeight}
         />
       )}
-      <Ellipse
-        cx={121}
-        cy={137}
-        fill={paintWith(paints.dusk)}
-        opacity={0.45}
-        rx={13}
-        ry={4.6}
-      />
+      {detail == 'all' && (
+        <Ellipse
+          cx={121}
+          cy={137}
+          fill={paintWith(paints.dusk)}
+          opacity={0.45}
+          rx={13}
+          ry={4.6}
+        />
+      )}
       <Path
         d={NOSE_UNDERSIDES[person.noseShape]}
         fill={person.skin.deep}
         opacity={0.5}
       />
-      {detail != 'few' && (
-        <Path d={NOSTRILS} fill={person.skin.lipDeep} opacity={0.6} />
+      {detail == 'all' && (
+        <Path
+          d={NOSTRILS[person.noseShape]}
+          fill={person.skin.lipDeep}
+          opacity={0.55}
+        />
       )}
       <Ellipse
         cx={118}
-        cy={125}
+        cy={light.tipLine}
         fill={paintWith(paints.glow)}
         opacity={0.42}
-        rx={6.5}
+        rx={light.tipWidth}
         ry={5.4}
       />
     </>
@@ -464,7 +493,7 @@ export function AgeLines({ person, detail }: PartProps) {
         strokeLinecap="round"
         strokeWidth={1.2}
       />
-      {person.cover == 'none' && (
+      {person.cover == 'none' && detail == 'all' && (
         <Path
           d={FOREHEAD_LINES}
           fill="none"
@@ -480,15 +509,11 @@ export function AgeLines({ person, detail }: PartProps) {
 
 export function Mouth({ person, paints, detail }: PartProps) {
   const mouth = MOUTH_OUTLINES[person.mouthShape]
-  let lipStrength = 1
-
-  if (person.hasMakeup == false) {
-    lipStrength = 0.62
-  }
+  const lipStrength = readLipStrength(person)
 
   return (
     <>
-      {detail != 'few' && person.beard == 'none' && (
+      {detail == 'all' && person.beard == 'none' && (
         <Ellipse
           cx={121}
           cy={154}
@@ -513,28 +538,19 @@ export function Mouth({ person, paints, detail }: PartProps) {
       <Path
         d={mouth.line}
         fill="none"
+        opacity={0.85}
         stroke={person.skin.lipDeep}
         strokeLinecap="round"
-        strokeWidth={1.3}
+        strokeWidth={1.1}
       />
       {detail == 'all' && (
-        <Path
-          d={mouth.corners}
-          fill="none"
-          opacity={0.22}
-          stroke={person.skin.deep}
-          strokeLinecap="round"
-          strokeWidth={1.2}
-        />
-      )}
-      {detail != 'few' && (
         <Ellipse
           cx={117}
           cy={mouth.glintLine}
           fill={paintWith(paints.glow)}
-          opacity={0.55}
-          rx={5.5}
-          ry={1.5}
+          opacity={0.36}
+          rx={5}
+          ry={1.3}
         />
       )}
     </>
@@ -567,7 +583,7 @@ export function Glasses({ person, detail }: PartProps) {
         stroke="#2c2624"
         strokeWidth={frameWidth}
       />
-      {detail != 'few' && (
+      {detail == 'all' && (
         <Path
           d="M91 103C92 100.500 94.500 98.600 97.500 98M131 103C132 100.500 134.500 98.600 137.500 98"
           fill="none"
@@ -587,13 +603,13 @@ interface SoftShadowProps extends PartProps {
 
 const SHADOW_WIDTHS: Record<Detail, readonly number[]> = {
   few: [9],
-  most: [2, 5, 8, 11, 14, 17],
+  most: [4, 9, 14],
   all: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
 }
 
 const SHADOW_STRENGTHS: Record<Detail, number> = {
   few: 0.26,
-  most: 0.085,
+  most: 0.14,
   all: 0.06,
 }
 
@@ -645,10 +661,10 @@ export function HairInFront({ person, paints, detail }: PartProps) {
       {detail != 'few' && hair.creases != null && (
         <Path d={hair.creases} fill={person.hairColor.deep} opacity={0.5} />
       )}
-      {detail != 'few' && hair.shine != null && (
+      {detail == 'all' && hair.shine != null && (
         <Path d={hair.shine} fill={person.hairColor.light} opacity={0.3} />
       )}
-      {detail != 'few' && (
+      {detail == 'all' && (
         <Path
           d={HAIR_EDGES[person.hairStyle]}
           fill={person.hairColor.light}
@@ -685,20 +701,22 @@ export function Cover({ person, paints, detail }: PartProps) {
       <Path d={cover.front} fill={paintWith(paints.cover)} fillRule="evenodd" />
       {cover.top != null && (
         <>
-          <Path
-            d={cover.top}
-            fill="none"
-            opacity={0.16}
-            stroke="#1f1512"
-            strokeWidth={2.4}
-          />
+          {detail == 'all' && (
+            <Path
+              d={cover.top}
+              fill="none"
+              opacity={0.16}
+              stroke="#1f1512"
+              strokeWidth={2.4}
+            />
+          )}
           <Path d={cover.top} fill={person.coverColor} />
           <Path d={cover.top} fill={paintWith(paints.cover)} />
         </>
       )}
-      {detail != 'few' && (
+      {detail != 'few' && <Path d={cover.folds} fill="#1f1512" opacity={0.2} />}
+      {detail == 'all' && (
         <>
-          <Path d={cover.folds} fill="#1f1512" opacity={0.2} />
           <G x={-1} y={3}>
             <Path d={cover.folds} fill="#ffffff" opacity={0.13} />
           </G>

@@ -8,7 +8,7 @@ import {
   Stop,
 } from 'react-native-svg'
 
-import { HEAD_OUTLINES } from './people-soft-face'
+import { EYE_WHITES, HEAD_OUTLINES } from './people-soft-face'
 import type { SoftPerson } from './people-soft-person'
 
 const PAINT_NAMES = [
@@ -33,6 +33,7 @@ const PAINT_NAMES = [
   'lowerLip',
   'beard',
   'faceOnly',
+  'eyesOnly',
   'bounce',
 ] as const
 
@@ -77,6 +78,9 @@ export function PersonPaints({ person, paints }: PersonPaintsProps) {
       <ClipPath id={paints.faceOnly}>
         <Path d={HEAD_OUTLINES[person.headShape]} />
       </ClipPath>
+      <ClipPath id={paints.eyesOnly}>
+        <Path d={EYE_WHITES[person.eyeShape]} />
+      </ClipPath>
 
       <LinearGradient
         gradientUnits="userSpaceOnUse"
@@ -87,7 +91,7 @@ export function PersonPaints({ person, paints }: PersonPaintsProps) {
         y2="122"
       >
         <Stop offset="0" stopColor={skin.light} stopOpacity="0" />
-        <Stop offset="1" stopColor={skin.light} stopOpacity="0.6" />
+        <Stop offset="1" stopColor={skin.light} stopOpacity="0.28" />
       </LinearGradient>
       <RadialGradient
         cx="86"

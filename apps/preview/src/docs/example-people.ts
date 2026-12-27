@@ -5,8 +5,8 @@ import type { DrawnPerson } from 'touchmade/people-description'
 export const noa: Partial<DrawnPerson> = {
   skin: 'fair',
   faceShape: 'oval',
-  eyeShape: 'open',
-  eyeColor: 'brown',
+  eyeShape: 'calm',
+  eyeColor: 'hazel',
   brows: 'soft',
   nose: 'straight',
   expression: 'smile',
@@ -18,7 +18,7 @@ export const noa: Partial<DrawnPerson> = {
   background: 'stone',
   hasEarrings: true,
   hasFreckles: true,
-  hasMakeup: true,
+  hasMakeup: false,
   lean: -2,
 }
 

@@ -139,7 +139,7 @@ export function SoftPersonOnCall({
       {
         scaleY: motion.openMouth.interpolate({
           inputRange: [0, 1],
-          outputRange: [1, 2.45],
+          outputRange: [1, 2.1],
         }),
       },
     ],
@@ -161,7 +161,7 @@ export function SoftPersonOnCall({
     ],
   }
   const glintLook = {
-    transform: [{ translateY: moveBetween(motion.openMouth, [0, 11]) }],
+    transform: [{ translateY: moveBetween(motion.openMouth, [0, 7.4]) }],
   }
 
   function measureRoom({ nativeEvent }: LayoutChangeEvent) {
