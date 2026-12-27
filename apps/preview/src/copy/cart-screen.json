@@ -9,6 +9,8 @@
     "removedLine": "Undo stays right where it was",
     "coupon": "With a coupon",
     "couponLine": "Counted again after every change",
+    "unchecked": "The coupon wasn't checked",
+    "uncheckedLine": "It stays, and takes nothing off until it was",
     "empty": "Nothing in it",
     "emptyLine": "With a way back to the shop",
     "loading": "Loading",
@@ -65,12 +67,12 @@
     {
       "name": "defaultCoupon",
       "kind": "Coupon | null",
-      "notes": "{ code, savings, description? }: a coupon that is already on it."
+      "notes": "{ code, savings, description? }: a coupon that is already on it. onCheckCoupon is asked about it first. Without onCheckCoupon, its savings stay as you give them."
     },
     {
       "name": "onCheckCoupon",
       "kind": "(code: string, lines: readonly OrderLine[]) => CouponAnswer | Promise<CouponAnswer>",
-      "notes": "Shows the coupon field. Asked for a new code, and again after every change of the cart."
+      "notes": "Shows the coupon field. Asked for a new code, for defaultCoupon, and again after every change of the cart. When it throws, the coupon stays, but it takes nothing off until it could be checked."
     },
     {
       "name": "onCheckout",
@@ -151,7 +153,10 @@
     "coupon": "Default Coupon code.",
     "applyCoupon": "Default Apply.",
     "removeCoupon": "Default Remove.",
-    "couponFailed": "When a coupon couldn't be counted again.",
+    "couponRefused": "When a change of the cart lost the coupon, and the answer had no message.",
+    "couponUnchecked": "On a coupon that couldn't be checked. Default Not checked yet.",
+    "totalUnchecked": "Under the total, while the coupon isn't checked.",
+    "checkCoupon": "Instead of Check out, while the coupon isn't checked. Default Check the coupon again.",
     "checkOut": "The main button. Default Check out.",
     "nothingToBuy": "When everything is sold out or saved.",
     "failed": "When your app throws.",
@@ -197,6 +202,10 @@
     "coupon": "Gutscheincode",
     "applyCoupon": "Einlösen",
     "removeCoupon": "Entfernen",
+    "couponRefused": "Ihr Gutschein passt nicht mehr zu diesem Warenkorb.",
+    "couponUnchecked": "Noch nicht geprüft",
+    "totalUnchecked": "Wir konnten Ihren Gutschein nicht prüfen. Der Gesamtbetrag steht noch nicht fest.",
+    "checkCoupon": "Gutschein noch einmal prüfen",
     "checkOut": "Weiter zur Kasse"
   }
 }

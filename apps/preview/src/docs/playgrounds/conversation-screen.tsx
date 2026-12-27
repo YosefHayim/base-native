@@ -20,6 +20,7 @@ export const conversationScreenPlayground = createPlayground({
   isScreen: true,
   start: (
     <ConversationScreen
+      conversationId="noa"
       messages={[
         {
           id: 'blue',

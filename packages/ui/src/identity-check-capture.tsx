@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native'
 
+import { Announcement } from './announcement'
 import { Icon, type IconName } from './icon'
 import { CameraFrame } from './identity-check-frame'
 import {
@@ -43,13 +44,11 @@ import {
   useTheme,
   useVibration,
 } from './theme-provider'
+import type { IdentityPictures } from './use-identity-pictures'
+import { usePictureTaking } from './use-picture-taking'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
-import { type ScreenProblem, useScreenSend } from './use-screen-send'
-
-export type IdentityPictures = Partial<
-  Record<IdentityShot, FramedPicture | undefined>
->
+import type { ScreenProblem } from './use-screen-send'
 
 interface IdentityCaptureProps {
   document: IdentityDocument
@@ -71,6 +70,8 @@ interface IdentityCaptureProps {
     document: IdentityDocument,
   ) => Promise<IdentityPicture | ScreenProblem>
   onTaken: (framed: FramedPicture) => void
+  // Came after the person went back or left.
+  onLatePicture: (picture: IdentityPicture) => void
   onForget: () => void
   onUse: () => void
   onBack: () => void
@@ -92,6 +93,7 @@ export function IdentityCapture({
   onOpenSettings,
   onTakePicture,
   onTaken,
+  onLatePicture,
   onForget,
   onUse,
   onBack,
@@ -102,12 +104,10 @@ export function IdentityCapture({
   const [bar, setBar] = useState<Place | null>(null)
   const [finder, setFinder] = useState<Place | null>(null)
   const [isFlying, setIsFlying] = useState(false)
-  const {
-    isSending: isTaking,
-    problem,
-    clearProblem,
-    send,
-  } = useScreenSend(words.cameraFailed)
+  const { isTaking, problem, take, stopTaking } = usePictureTaking({
+    failedMessage: words.cameraFailed,
+    onLatePicture,
+  })
 
   const shape = pickShape(document, shot)
   const taken = pictures[shot]
@@ -120,7 +120,7 @@ export function IdentityCapture({
     title = words.blocked
     line = words.blockedLine
   } else if (problem != null) {
-    line = problem.message
+    line = problem
   } else if (taken == null) {
     line = hint ?? reason ?? line
   }
@@ -151,32 +151,28 @@ export function IdentityCapture({
 
     const { width, height } = finder
 
-    send(async function askCamera() {
-      const answer = await onTakePicture(shot, document)
+    function askCamera() {
+      return onTakePicture(shot, document)
+    }
 
-      if ('message' in answer) {
-        return answer
-      }
-
+    take(askCamera, function keepPicture(picture) {
       vibrate('tick')
       onTaken({
-        picture: answer,
+        picture,
         room: { width, height },
         frame: placeFrame({ width, height }, shape),
       })
-
-      return undefined
     })
   }
 
   function takeAgain() {
-    clearProblem()
+    stopTaking()
     onForget()
   }
 
   function goBack() {
     setIsFlying(false)
-    clearProblem()
+    stopTaking()
     onBack()
   }
 
@@ -223,7 +219,9 @@ export function IdentityCapture({
         )}
       </View>
 
-      <View accessibilityLiveRegion="polite" style={looks.words}>
+      <Announcement words={`${title}\n${line}`} />
+
+      <View style={looks.words}>
         <Text accessibilityRole="header" style={looks.title}>
           {title}
         </Text>
@@ -237,7 +235,8 @@ export function IdentityCapture({
           <ScreenButton label={words.openSettings} onPress={onOpenSettings} />
         )}
 
-        {cameraBlocked == false && taken == null && (
+        {/* Not before the camera has its size, or a quick press would be lost. */}
+        {cameraBlocked == false && taken == null && finder != null && (
           <Shutter
             isWaiting={isTaking}
             label={words.takePicture}

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { CartScreen, type CouponAnswer } from 'base-native/cart-screen'
-import { expect, fn, waitFor } from 'storybook/test'
+import { expect, fn, mocked, waitFor } from 'storybook/test'
 
 import shop from '@/copy/buying-flow.json'
 import { exampleShop } from '@/docs/shop-example'
@@ -95,6 +95,152 @@ async function loseCouponThatNoLongerFits({ canvas, userEvent }: PlayStep) {
     },
     { timeout: 4000 },
   )
+}
+
+async function chargeOnlyWhatIsSeen({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Remove Linen apron' }),
+  )
+  await expect(args.onItemsChange).toHaveBeenCalledTimes(1)
+
+  // The app didn't take it out, so it is still bought and still shown.
+  await expect(canvas.queryByText('Linen apron removed')).toBeNull()
+  await expect(canvas.getByText('Linen apron')).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Check out' }))
+  await expect(args.onCheckout).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({ total: 2 * 3800 + 5400 + 490 }),
+  )
+}
+
+async function checkRestoredCoupon({ canvas, userEvent, args }: PlayStep) {
+  const checkOut = canvas.getByRole('button', { name: 'Check out' })
+
+  await waitFor(function wasAsked() {
+    return expect(args.onCheckCoupon).toHaveBeenCalledTimes(1)
+  })
+  await waitFor(function isCounted() {
+    return expect(checkOut).toBeEnabled()
+  })
+
+  await userEvent.click(checkOut)
+  await expect(args.onCheckout).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({
+      coupon: { code: 'HALF', savings: 500 },
+      total: 3800 - 500 + 490,
+    }),
+  )
+}
+
+const COUPON_UNCHECKED =
+  "We couldn't check your coupon, so this total isn't final."
+
+async function keepCouponWithoutConnection({
+  canvas,
+  userEvent,
+  args,
+}: PlayStep) {
+  const checkAgain = await canvas.findByRole('button', {
+    name: 'Check the coupon again',
+  })
+
+  await expect(
+    canvas.getByText(COUPON_UNCHECKED, { ignore: '[aria-live]' }),
+  ).toBeVisible()
+  await expect(canvas.getByText('Not checked yet')).toBeVisible()
+  await expect(canvas.queryByRole('button', { name: 'Check out' })).toBeNull()
+
+  await userEvent.click(checkAgain)
+  await waitFor(function wasAskedAgain() {
+    return expect(args.onCheckCoupon).toHaveBeenCalledTimes(2)
+  })
+
+  await userEvent.click(
+    await canvas.findByRole('button', { name: 'Check out' }),
+  )
+  await expect(args.onCheckout).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({ total: 3800 - 760 + 490 }),
+  )
+}
+
+async function keepCouponOffline({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'One more: Speckled bowl' }),
+  )
+  await new Promise(function waitForAnyQuestion(resolve) {
+    setTimeout(resolve, 500)
+  })
+
+  await expect(canvas.getByText('Not checked yet')).toBeVisible()
+  await expect(args.onCheckCoupon).not.toHaveBeenCalled()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Check out' }))
+  await expect(args.onCheckout).not.toHaveBeenCalled()
+}
+
+// An error page has no status. It must not cost anybody the coupon.
+async function answerWithError(): Promise<CouponAnswer> {
+  return JSON.parse('{ "error": "Internal Server Error" }')
+}
+
+async function keepCouponAfterServerError({ canvas }: PlayStep) {
+  await expect(
+    await canvas.findByRole('button', { name: 'Check the coupon again' }),
+  ).toBeVisible()
+  await expect(canvas.getByText('Not checked yet')).toBeVisible()
+}
+
+export const CouponOffline: Story = {
+  args: {
+    defaultItems: [bowl],
+    defaultCoupon: { code: 'HALF', savings: 760 },
+    onCheckCoupon: fn(answerWithError),
+    status: 'offline',
+  },
+  play: keepCouponOffline,
+}
+
+export const CouponServerError: Story = {
+  args: {
+    defaultItems: [bowl],
+    defaultCoupon: { code: 'HALF', savings: 760 },
+    onCheckCoupon: fn(answerWithError),
+  },
+  play: keepCouponAfterServerError,
+}
+
+export const AppKeepsRemoved: Story = {
+  args: { items: shop.items },
+  play: chargeOnlyWhatIsSeen,
+}
+
+export const RestoredCoupon: Story = {
+  args: {
+    defaultItems: [bowl],
+    defaultCoupon: { code: 'HALF', savings: 760 },
+    onCheckCoupon: fn(async function takeLess(): Promise<CouponAnswer> {
+      return { status: 'applied', savings: 500 }
+    }),
+  },
+  play: checkRestoredCoupon,
+}
+
+export const CouponWithoutConnection: Story = {
+  args: {
+    defaultItems: [bowl],
+    defaultCoupon: { code: 'HALF', savings: 760 },
+    onCheckCoupon: fn(async function takeHalf(): Promise<CouponAnswer> {
+      return { status: 'applied', savings: 760 }
+    }),
+  },
+  beforeEach: function loseConnectionOnce({ args }) {
+    if (args.onCheckCoupon != null) {
+      mocked(args.onCheckCoupon).mockRejectedValueOnce(
+        new Error('Network request failed'),
+      )
+    }
+  },
+  play: keepCouponWithoutConnection,
 }
 
 export const CheckingOut: Story = {

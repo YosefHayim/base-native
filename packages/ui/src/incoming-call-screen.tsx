@@ -57,6 +57,9 @@ export interface CallPerson {
 }
 
 interface IncomingCallScreenProps {
+  // Another id starts the screen over, so nothing meant for one caller is
+  // shown or sent to the next.
+  callId: string
   person: CallPerson
   kind?: CallKind
   // Missed once the other one gave up.
@@ -114,6 +117,13 @@ const englishWords: IncomingCallWords = {
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
 export function IncomingCallScreen({
+  callId,
+  ...props
+}: IncomingCallScreenProps) {
+  return <OneIncomingCall key={callId} {...props} />
+}
+
+function OneIncomingCall({
   person,
   kind = 'voice',
   status = 'ringing',
@@ -128,13 +138,14 @@ export function IncomingCallScreen({
   words: ownWords,
   insets = NO_INSETS,
   style,
-}: IncomingCallScreenProps) {
+}: Omit<IncomingCallScreenProps, 'callId'>) {
   const looks = useLooks(describeLooks)
   const words = { ...englishWords, ...ownWords }
   const { send, isSending, problem } = useScreenSend(words.failed)
 
   const [isSilenced, setIsSilenced] = useState(false)
   const [isWriting, setIsWriting] = useState(false)
+  const [ownReply, setOwnReply] = useState('')
   const [sentReply, setSentReply] = useState<string | null>(null)
   const [callerHeight, setCallerHeight] = useState<number | null>(null)
   // On a small phone half a face over the answers would only be in the way.
@@ -266,8 +277,10 @@ export function IncomingCallScreen({
         {isRinging && isWriting && (
           <ReplyChoices
             disabled={isSending}
+            ownReply={ownReply}
             words={words}
             title={words.replyTitle(person.name)}
+            onOwnReplyChange={setOwnReply}
             onBack={function goBack() {
               setIsWriting(false)
             }}
@@ -314,6 +327,7 @@ export function IncomingCallScreen({
 
             <View style={looks.mainActions}>
               <CallButton
+                disabled={isSending}
                 icon="phone"
                 isOnPicture={hasPicture}
                 label={words.decline}
@@ -381,6 +395,8 @@ interface ReplyChoicesProps {
   title: string
   words: IncomingCallWords
   disabled: boolean
+  ownReply: string
+  onOwnReplyChange: (text: string) => void
   onReply: (text: string) => void
   onBack: () => void
 }
@@ -389,11 +405,19 @@ function ReplyChoices({
   title,
   words,
   disabled,
+  ownReply,
+  onOwnReplyChange,
   onReply,
   onBack,
 }: ReplyChoicesProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+
+  // The field empties itself. The words stay until they really went out.
+  function sendOwnReply(text: string) {
+    onOwnReplyChange(text)
+    onReply(text)
+  }
 
   function pickReplyLook({ pressed }: PressableStateCallbackType) {
     return [looks.reply, pressed && looks.replyPressed]
@@ -435,7 +459,9 @@ function ReplyChoices({
         maxLines={3}
         placeholder={words.ownReply}
         sendLabel={words.send}
-        onSend={onReply}
+        value={ownReply}
+        onChangeText={onOwnReplyChange}
+        onSend={sendOwnReply}
       />
 
       <ScreenButton

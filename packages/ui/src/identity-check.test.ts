@@ -27,16 +27,19 @@ const passport: IdentityDocument = {
 
 const cutCorner: IdentityReview = {
   status: 'rejected',
+  id: 'answer-1',
   problems: [{ step: 'front', reason: 'The top right corner is cut off' }],
 }
 
 const expiredLicence: IdentityReview = {
   status: 'rejected',
+  id: 'answer-1',
   problems: [{ step: 'document', reason: 'It ran out on 3 March 2027' }],
 }
 
 const darkBack: IdentityReview = {
   status: 'rejected',
+  id: 'answer-1',
   problems: [{ step: 'back', reason: 'Too dark' }],
 }
 

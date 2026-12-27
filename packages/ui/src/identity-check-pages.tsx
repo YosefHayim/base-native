@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
+import { Announcement } from './announcement'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
-import type { IdentityPictures } from './identity-check-capture'
 import { IdentityPiece, PieceStack } from './identity-check-piece'
 import {
   type IdentityDocument,
@@ -18,6 +18,7 @@ import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import type { IdentityPictures } from './use-identity-pictures'
 
 // What happens to the pictures. The screen says it before the first one, and
 // says nothing about it that isn't written here.
@@ -69,9 +70,7 @@ export function WhyPage({
       onBack={onBack}
     >
       <Entrance key="why" preset={movement} style={looks.page}>
-        {isShort == false && (
-          <DocumentStack document={documents[0]} pictures={NO_PICTURES} />
-        )}
+        {isShort == false && <DocumentStack document={documents[0]} />}
         <Heading line={reason} title={words.title} />
 
         <View style={looks.uses}>
@@ -129,6 +128,7 @@ export function DocumentPage({
       onBack={onBack}
     >
       <Entrance key="document" preset={movement} style={looks.page}>
+        <Announcement words={`${words.document}\n${words.documentLine}`} />
         <Heading line={words.documentLine} title={words.document} />
 
         <ScreenRowGroup>
@@ -189,14 +189,22 @@ export function ReadyPage({
     line = words.sendingLine
   }
 
+  let news = `${title}\n${line}`
+
+  if (problem != null) {
+    news = problem
+  }
+
   return (
     <ScreenFrame
       backLabel={words.back}
       footer={
         <View>
-          <View accessibilityLiveRegion="polite">
-            {problem != null && <Text style={looks.problem}>{problem}</Text>}
-          </View>
+          {problem != null && (
+            <Text role="alert" style={looks.problem}>
+              {problem}
+            </Text>
+          )}
 
           <ScreenButton
             isWaiting={isSending}
@@ -210,6 +218,7 @@ export function ReadyPage({
       onBack={onBack}
     >
       <Entrance key="ready" preset={movement} style={looks.page}>
+        <Announcement words={news} />
         <Heading line={line} title={title} />
 
         <ScreenRowGroup>
@@ -252,24 +261,19 @@ export function ReadyPage({
 interface AnswerPageProps extends PageProps {
   review: IdentityReview
   document: IdentityDocument | undefined
-  pictures: IdentityPictures
   onStartAgain: () => void
   onDone: (() => void) | undefined
   onHelp: (() => void) | undefined
 }
 
 export function AnswerPage(props: AnswerPageProps) {
-  const { review, document, pictures, words, onDone } = props
+  const { review, document, words, onDone } = props
 
   switch (review.status) {
     case 'waiting':
       return (
         <AnswerFrame {...props} line={review.line} title={words.waiting}>
-          <DocumentStack
-            document={document}
-            isBeingChecked={true}
-            pictures={pictures}
-          />
+          <DocumentStack document={document} isBeingChecked={true} />
         </AnswerFrame>
       )
 
@@ -285,11 +289,7 @@ export function AnswerPage(props: AnswerPageProps) {
           line={review.line}
           title={words.accepted}
         >
-          <DocumentStack
-            document={document}
-            mark={<AcceptedMark />}
-            pictures={pictures}
-          />
+          <DocumentStack document={document} mark={<AcceptedMark />} />
         </AnswerFrame>
       )
 
@@ -302,10 +302,11 @@ interface RejectedPageProps extends AnswerPageProps {
   review: Extract<IdentityReview, { status: 'rejected' }>
 }
 
-// Every reason stands over the picture it is about, so a small phone shows it.
+// Every reason stands over a sketch of the picture it is about. The picture
+// itself is gone: it was given back once it arrived.
 function RejectedPage({ review, ...props }: RejectedPageProps) {
   const looks = useLooks(describeLooks)
-  const { words, document, pictures, onStartAgain, onHelp } = props
+  const { words, document, onStartAgain, onHelp } = props
   const { problems } = review
 
   const needsNewDocument = problems.some(function isAboutDocument({ step }) {
@@ -365,11 +366,7 @@ function RejectedPage({ review, ...props }: RejectedPageProps) {
               <Text style={looks.question}>{name}</Text>
               <Text style={looks.wrongReason}>{reason}</Text>
             </View>
-            <IdentityPiece
-              framed={pictures[shot]}
-              shape={shape}
-              width={WRONG_PICTURE_WIDTHS[shape]}
-            />
+            <IdentityPiece shape={shape} width={WRONG_PICTURE_WIDTHS[shape]} />
           </View>
         )
       })}
@@ -397,6 +394,11 @@ function AnswerFrame({
 }: AnswerFrameProps) {
   const looks = useLooks(describeLooks)
   const isAboutPictures = review.status == 'rejected'
+  let news = title
+
+  if (line != null) {
+    news = `${title}\n${line}`
+  }
 
   return (
     <ScreenFrame
@@ -408,6 +410,7 @@ function AnswerFrame({
       onBack={onBack}
     >
       <Entrance key={review.status} preset={movement} style={looks.page}>
+        <Announcement words={news} />
         {isAboutPictures == false && children}
         <Heading line={line} title={title} />
         {isAboutPictures && children}
@@ -435,23 +438,21 @@ function AcceptedMark() {
 
 interface DocumentStackProps {
   document: IdentityDocument | undefined
-  pictures: IdentityPictures
   isBeingChecked?: boolean
   mark?: ReactNode
 }
 
 function DocumentStack({
   document = ANY_CARD,
-  pictures,
   isBeingChecked = false,
   mark,
 }: DocumentStackProps) {
-  const pieces = listShots(document).map(function describePiece(shot) {
-    return { shape: pickShape(document, shot), framed: pictures[shot] }
+  const shapes = listShots(document).map(function readShape(shot) {
+    return pickShape(document, shot)
   })
 
   return (
-    <PieceStack isBeingChecked={isBeingChecked} mark={mark} pieces={pieces} />
+    <PieceStack isBeingChecked={isBeingChecked} mark={mark} shapes={shapes} />
   )
 }
 
@@ -464,7 +465,7 @@ function Heading({ title, line }: HeadingProps) {
   const looks = useLooks(describeLooks)
 
   return (
-    <View accessibilityLiveRegion="polite" style={looks.heading}>
+    <View style={looks.heading}>
       <Text accessibilityRole="header" style={looks.title}>
         {title}
       </Text>
@@ -472,8 +473,6 @@ function Heading({ title, line }: HeadingProps) {
     </View>
   )
 }
-
-const NO_PICTURES: IdentityPictures = {}
 
 // Somebody who comes back to an answer may not have a document here any more.
 const ANY_CARD: IdentityDocument = { id: 'card', name: '', kind: 'card' }

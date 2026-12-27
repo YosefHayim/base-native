@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  findCurrentPlace,
   isDelivered,
   listTrackingMoments,
   readRoadShare,
@@ -39,9 +40,11 @@ describe('the road to the door', function describeRoad() {
     expect(isDelivered({ stops, currentStopId: 'van' })).toBe(false)
   })
 
-  test('a stop that is not listed never says delivered', function staysCareful() {
+  test('a stop that is not listed claims no place, no way and no delivery', function staysCareful() {
     const unknown = { stops, currentStopId: 'customs' }
 
+    expect(findCurrentPlace(unknown)).toBeNull()
+    expect(listTrackingMoments(unknown)).toEqual([])
     expect(isDelivered(unknown)).toBe(false)
     expect(readRoadShare(unknown)).toBe(0)
     expect(isDelivered({ stops: [], currentStopId: 'door' })).toBe(false)

@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react'
 
-// Counts from the real start, so the time is right after the app slept. It
-// stands still at the last second once the call is over.
-export function useCallSeconds(startedAt: number | undefined, isOver: boolean) {
-  const [seconds, setSeconds] = useState(0)
+interface CallTimes {
+  startedAt: number | undefined
+  endedAt: number | undefined
+  isOver: boolean
+}
+
+// Counts from the real start, so the time is right after the app slept. Gives
+// null when nobody knows how long the call was.
+export function useCallSeconds({ startedAt, endedAt, isOver }: CallTimes) {
+  const [seconds, setSeconds] = useState<number | null>(null)
 
   useEffect(
     function countSeconds() {
@@ -23,10 +29,20 @@ export function useCallSeconds(startedAt: number | undefined, isOver: boolean) {
 
       return function stopCounting() {
         clearInterval(ticking)
+        // The last tick can be old, because nothing ticks while the app sleeps.
+        readClock()
       }
     },
     [startedAt, isOver],
   )
+
+  if (startedAt == null) {
+    return null
+  }
+
+  if (isOver && endedAt != null) {
+    return (endedAt - startedAt) / 1000
+  }
 
   return seconds
 }

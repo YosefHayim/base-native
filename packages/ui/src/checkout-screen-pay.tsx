@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native'
 
 import type { CheckoutPayment } from './checkout-payment'
+import { CheckoutProblem } from './checkout-screen-problem'
 import type { CheckoutWords } from './checkout-screen-words'
 import { CrossFade } from './cross-fade'
 import { Icon } from './icon'
-import { ProblemLine } from './order-screen-parts'
 import { ScreenButton } from './screen-button'
 import { Text } from './text'
 import type { Theme } from './theme'
@@ -47,7 +47,7 @@ export function CheckoutPay({
   if (isUnsure) {
     return (
       <View style={looks.whole}>
-        <View accessibilityLiveRegion="polite" style={looks.sentence}>
+        <View style={looks.sentence}>
           <Text style={looks.strong}>{words.unsure}</Text>
           <Text style={looks.quiet}>{words.unsureLine}</Text>
         </View>
@@ -85,7 +85,7 @@ export function CheckoutPay({
     <View style={looks.whole}>
       <CrossFade name={pickNews()}>
         {isPaying && (
-          <View accessibilityLiveRegion="polite" style={looks.sentence}>
+          <View style={looks.sentence}>
             <Text style={looks.strong}>
               {words.paying.replace('{amount}', amount)}
             </Text>
@@ -94,21 +94,19 @@ export function CheckoutPay({
         )}
 
         {isPaying == false && problem != null && (
-          <ProblemLine message={problem} />
+          <CheckoutProblem message={problem} />
         )}
 
         {isDeclined && problem == null && (
-          <ProblemLine message={payment.message ?? words.failed} />
+          <CheckoutProblem message={payment.message ?? words.declined} />
         )}
 
         {status == 'not-charged' && problem == null && (
-          <Text accessibilityLiveRegion="polite" style={looks.quiet}>
-            {words.notCharged}
-          </Text>
+          <Text style={looks.quiet}>{words.notCharged}</Text>
         )}
 
         {status == 'ready' && problem == null && amountBefore != null && (
-          <Text accessibilityLiveRegion="polite" style={looks.quiet}>
+          <Text style={looks.quiet}>
             {words.totalBefore.replace('{amount}', amountBefore)}
           </Text>
         )}

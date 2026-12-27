@@ -21,14 +21,22 @@ import {
   usePeriod,
 } from './dashboard-screen-lines'
 import {
+  answerPress,
   type DashboardChange,
   type DashboardChart,
   type DashboardDay,
   type DashboardPart,
+  type DashboardTask,
   type DoneTasks,
+  forgetPress,
+  hearTheApp,
+  listAllTasks,
+  listDoneTasks,
   listFilledParts,
+  type PressedTasks,
   pickFigureSize,
   readDay,
+  writeSpokenNumber,
 } from './dashboard-screen-parts'
 import {
   type FinishTask,
@@ -157,6 +165,7 @@ export function DashboardScreen({
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const { doneTasks, taskProblem, finishTask } = useDoneTasks(
+    listAllTasks(parts),
     onTaskDone,
     words.taskFailed,
   )
@@ -318,16 +327,42 @@ export function DashboardScreen({
 
 // Ticks at once, and takes the tick back when the app couldn't save it.
 function useDoneTasks(
+  tasks: readonly DashboardTask[] | null,
   onTaskDone: DashboardScreenProps['onTaskDone'],
   failedMessage: string,
 ) {
-  const [doneTasks, setDoneTasks] = useState<DoneTasks>({})
+  const [pressedTasks, setPressedTasks] = useState<PressedTasks>({})
   const [taskProblem, setTaskProblem] = useState<string | null>(null)
   const savingIds = useRef(new Set<string>())
+  let heardTasks = pressedTasks
 
-  function changeTask(taskId: string, isDone: boolean) {
-    setDoneTasks(function change(shownTasks) {
-      return { ...shownTasks, [taskId]: isDone }
+  // While the tasks load, the app says nothing about them.
+  if (tasks != null) {
+    heardTasks = hearTheApp(pressedTasks, tasks)
+  }
+
+  if (heardTasks != pressedTasks) {
+    setPressedTasks(heardTasks)
+  }
+
+  function pressTask(taskId: string, isDone: boolean) {
+    const task = tasks?.find(function isPressed({ id }) {
+      return id == taskId
+    })
+
+    const wasDone = task?.done == true
+
+    setPressedTasks(function press(shownTasks) {
+      return {
+        ...shownTasks,
+        [taskId]: { isDone, wasDone, isSaving: true, hasNews: false },
+      }
+    })
+  }
+
+  function takePressBack(taskId: string) {
+    setPressedTasks(function takeBack(shownTasks) {
+      return forgetPress(shownTasks, taskId)
     })
   }
 
@@ -338,25 +373,31 @@ function useDoneTasks(
     }
 
     savingIds.current.add(taskId)
-    changeTask(taskId, isDone)
+    pressTask(taskId, isDone)
     setTaskProblem(null)
 
     try {
       const problem = await onTaskDone(taskId, isDone)
 
       if (problem != null) {
-        changeTask(taskId, isDone == false)
+        takePressBack(taskId)
         setTaskProblem(problem.message)
+
+        return
       }
+
+      setPressedTasks(function endSaving(shownTasks) {
+        return answerPress(shownTasks, taskId)
+      })
     } catch {
-      changeTask(taskId, isDone == false)
+      takePressBack(taskId)
       setTaskProblem(failedMessage)
     } finally {
       savingIds.current.delete(taskId)
     }
   }
 
-  return { doneTasks, taskProblem, finishTask }
+  return { doneTasks: listDoneTasks(heardTasks), taskProblem, finishTask }
 }
 
 function writeDay(
@@ -535,7 +576,7 @@ function LeadingFigure({ label, amount, change, onPress }: LeadingFigureProps) {
 
   return (
     <Pressable
-      accessibilityLabel={`${label}, ${amount}`}
+      accessibilityLabel={writeSpokenNumber({ label, amount, change })}
       accessibilityRole="button"
       style={looks.leading}
       onPress={onPress}

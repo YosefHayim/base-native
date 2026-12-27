@@ -7,8 +7,8 @@ import {
   type SentIdentity,
 } from 'base-native/identity-check-screen'
 import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
-import { expect, fn } from 'storybook/test'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { expect, fn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/identity-check-screen.json'
 import { IdentityScene } from '@/docs/identity-check-scene'
@@ -20,11 +20,13 @@ const documents: IdentityDocument[] = [
 
 const cutCorner: IdentityReview = {
   status: 'rejected',
+  id: 'answer-1',
   problems: [{ step: 'front', reason: copy.answers.cutCorner }],
 }
 
 const expired: IdentityReview = {
   status: 'rejected',
+  id: 'answer-1',
   problems: [{ step: 'document', reason: copy.answers.expired }],
 }
 
@@ -54,6 +56,7 @@ const meta: Meta<typeof IdentityCheckScreen> = {
     onDone: fn(),
     onHelp: fn(),
     onOpenSettings: fn(),
+    onPicturesUnneeded: fn(),
     onPrivacy: fn(),
     onSend: fn(acceptPictures),
     onTakePicture: fn(takePicture),
@@ -118,7 +121,9 @@ async function goThroughEverything(step: PlayStep) {
   await expect(canvas.getByText(copy.pictureUse.keptUntil)).toBeVisible()
 
   await sendThreePictures(step)
-  await canvas.findByText('Your pictures are being checked')
+  await canvas.findByRole('heading', {
+    name: 'Your pictures are being checked',
+  })
 
   await expect(args.onSend).toHaveBeenCalledTimes(1)
   await expect(args.onSend).toHaveBeenCalledWith({
@@ -129,7 +134,10 @@ async function goThroughEverything(step: PlayStep) {
 
 async function keepPicturesWithoutConnection(step: PlayStep) {
   await sendThreePictures(step)
-  await step.canvas.findByText(
+
+  const problem = await step.canvas.findByRole('alert')
+
+  await expect(problem).toHaveTextContent(
     'That didn’t go through. Check your connection and try again, your pictures are still here.',
   )
   await press(step, 'Send 3 pictures')
@@ -146,7 +154,9 @@ async function takeOnlyTheFrontAgain(step: PlayStep) {
   await canvas.findByText(copy.answers.cutCorner)
   await takeAndUse(step)
   await press(step, 'Send 1 picture')
-  await canvas.findByText('Your pictures are being checked')
+  await canvas.findByRole('heading', {
+    name: 'Your pictures are being checked',
+  })
 
   await expect(args.onSend).toHaveBeenCalledWith({
     documentId: 'licence',
@@ -163,7 +173,9 @@ async function takeAnotherDocument(step: PlayStep) {
   await canvas.findByText('The page with your photo')
   await takeAndUse(step)
   await press(step, 'Send 1 picture')
-  await canvas.findByText('Your pictures are being checked')
+  await canvas.findByRole('heading', {
+    name: 'Your pictures are being checked',
+  })
 
   await expect(args.onSend).toHaveBeenCalledWith({
     documentId: 'passport',
@@ -225,6 +237,240 @@ function showStrictTeam(props: Parameters<typeof IdentityCheckScreen>[0]) {
   return <StrictTeam {...props} />
 }
 
+// A fast team: its second no comes without a "waiting" in between.
+function FastTeam(props: Parameters<typeof IdentityCheckScreen>[0]) {
+  const [answerCount, setAnswerCount] = useState(1)
+
+  async function sendToTeam() {
+    setTimeout(function sayNoAgain() {
+      setAnswerCount(answerCount + 1)
+    }, 300)
+  }
+
+  return (
+    <IdentityCheckScreen
+      {...props}
+      review={{
+        status: 'rejected',
+        id: `answer-${answerCount}`,
+        problems: [{ step: 'front', reason: copy.answers.cutCorner }],
+      }}
+      onSend={sendToTeam}
+    />
+  )
+}
+
+function showFastTeam(props: Parameters<typeof IdentityCheckScreen>[0]) {
+  return <FastTeam {...props} />
+}
+
+async function hearASecondNoAtOnce(step: PlayStep) {
+  await press(step, 'Take it again')
+  await takeAndUse(step)
+  await press(step, 'Send 1 picture')
+  await step.canvas.findByRole('heading', {
+    name: 'Your pictures are being checked',
+  })
+  await step.canvas.findByText(copy.answers.cutCorner)
+  await step.canvas.findByRole('button', { name: 'Take it again' })
+}
+
+const SLOW_CAPTURE_MILLISECONDS = 1200
+
+// The camera needs long for the licence, and is quick for the passport.
+async function takeLicenceSlowly(
+  shot: IdentityShot,
+  { kind }: IdentityDocument,
+) {
+  if (kind == 'card') {
+    await new Promise(function wait(finish) {
+      setTimeout(finish, SLOW_CAPTURE_MILLISECONDS)
+    })
+  }
+
+  return { uri: `${kind}-${shot}.jpg` }
+}
+
+async function dropALatePicture(step: PlayStep) {
+  const { args, canvas } = step
+
+  await chooseLicence(step)
+  await press(step, 'Take the picture')
+  await press(step, 'Back')
+  await press(step, 'Passport, The page with your photo')
+  await canvas.findByText('The page with your photo')
+
+  await waitFor(
+    function isGivenBack() {
+      expect(args.onPicturesUnneeded).toHaveBeenCalledWith(['card-front.jpg'])
+    },
+    { timeout: 4000 },
+  )
+
+  // The picture of the licence never shows up for the passport.
+  await expect(canvas.queryByText('Can you read every word?')).toBeNull()
+
+  await takeAndUse(step)
+  await canvas.findByText('Now your face')
+  await takeAndUse(step)
+  await press(step, 'Send 2 pictures')
+  await canvas.findByRole('heading', {
+    name: 'Your pictures are being checked',
+  })
+
+  await expect(args.onSend).toHaveBeenCalledWith({
+    documentId: 'passport',
+    pictures: { front: 'page-front.jpg', selfie: 'page-selfie.jpg' },
+  })
+}
+
+function createNumberedCamera() {
+  let pictureCount = 0
+
+  return async function takeNumberedPicture() {
+    pictureCount += 1
+
+    return { uri: `picture-${pictureCount}.jpg` }
+  }
+}
+
+async function giveEveryPictureBack(step: PlayStep) {
+  const { args, canvas } = step
+
+  await chooseLicence(step)
+  await press(step, 'Take the picture')
+  await press(step, 'Take it again')
+  await waitFor(function isFirstGivenBack() {
+    expect(args.onPicturesUnneeded).toHaveBeenCalledWith(['picture-1.jpg'])
+  })
+
+  await takeAndUse(step)
+  await canvas.findByText('Now the back')
+  await takeAndUse(step)
+  await canvas.findByText('Now your face')
+  await takeAndUse(step)
+
+  // They are still needed until they arrived.
+  await press(step, 'Send 3 pictures')
+  await canvas.findByRole('alert')
+  await expect(args.onPicturesUnneeded).toHaveBeenCalledTimes(1)
+
+  await press(step, 'Send 3 pictures')
+  await canvas.findByRole('heading', {
+    name: 'Your pictures are being checked',
+  })
+  await waitFor(function areAllGivenBack() {
+    expect(args.onPicturesUnneeded).toHaveBeenLastCalledWith(
+      expect.arrayContaining([
+        'picture-2.jpg',
+        'picture-3.jpg',
+        'picture-4.jpg',
+      ]),
+    )
+  })
+}
+
+function createShakyConnection() {
+  let sendCount = 0
+
+  return async function sendSecondTime() {
+    sendCount += 1
+
+    if (sendCount == 1) {
+      return { message: 'No connection' }
+    }
+
+    return undefined
+  }
+}
+
+function LeavesHalfway(props: Parameters<typeof IdentityCheckScreen>[0]) {
+  const [isOpen, setIsOpen] = useState(true)
+
+  function leave() {
+    setIsOpen(false)
+  }
+
+  return (
+    <>
+      {isOpen && <IdentityCheckScreen {...props} />}
+      <Pressable role="button" onPress={leave}>
+        <Text>Leave the app’s page</Text>
+      </Pressable>
+    </>
+  )
+}
+
+function showLeavesHalfway(props: Parameters<typeof IdentityCheckScreen>[0]) {
+  return <LeavesHalfway {...props} />
+}
+
+async function givePicturesBackWhenLeaving(step: PlayStep) {
+  const { args, canvas } = step
+
+  await chooseLicence(step)
+  await takeAndUse(step)
+  await canvas.findByText('Now the back')
+  await press(step, 'Leave the app’s page')
+  await waitFor(function isGivenBack() {
+    expect(args.onPicturesUnneeded).toHaveBeenCalledWith(['front.jpg'])
+  })
+}
+
+function moveAppTo(place: 'visible' | 'hidden') {
+  Object.defineProperty(document, 'visibilityState', {
+    configurable: true,
+    value: place,
+  })
+  document.dispatchEvent(new Event('visibilitychange'))
+}
+
+function isInSight(element: HTMLElement) {
+  const { left, top, width, height } = element.getBoundingClientRect()
+  const seenElement = document.elementFromPoint(
+    left + width / 2,
+    top + height / 2,
+  )
+
+  return element.contains(seenElement)
+}
+
+async function hidePicturesBehindOtherApps(step: PlayStep) {
+  await chooseLicence(step)
+  await press(step, 'Take the picture')
+
+  const button = await step.canvas.findByRole('button', {
+    name: 'Use this picture',
+  })
+
+  await expect(isInSight(button)).toBe(true)
+
+  moveAppTo('hidden')
+  await waitFor(function isCovered() {
+    expect(isInSight(button)).toBe(false)
+  })
+
+  moveAppTo('visible')
+  await waitFor(function isBack() {
+    expect(isInSight(button)).toBe(true)
+  })
+}
+
+async function sayEveryChangeOnce(step: PlayStep) {
+  const { canvas } = step
+
+  await chooseLicence(step)
+  await canvas.findByText('The front Fit all four corners into the frame')
+  await press(step, 'Take the picture')
+
+  const spokenWords = await canvas.findAllByText(
+    'Can you read every word? Nothing cut off, no bright spots',
+  )
+
+  await expect(spokenWords).toHaveLength(1)
+  await expect(spokenWords[0]).toHaveAttribute('aria-live', 'polite')
+}
+
 async function hearTheSameNoTwice(step: PlayStep) {
   await press(step, 'Take it again')
   await takeAndUse(step)
@@ -232,6 +478,18 @@ async function hearTheSameNoTwice(step: PlayStep) {
   await step.canvas.findByText(copy.answers.waiting)
   await step.canvas.findByText(copy.answers.cutCorner)
   await step.canvas.findByRole('button', { name: 'Take it again' })
+}
+
+// Pressed by hand, because userEvent waits a moment first.
+async function pressAsSoonAsItIsThere(step: PlayStep) {
+  await press(step, 'Take it again')
+
+  const shutter = await step.canvas.findByRole('button', {
+    name: 'Take the picture',
+  })
+
+  shutter.click()
+  await step.canvas.findByRole('button', { name: 'Use this picture' })
 }
 
 async function goOnWhenAccepted(step: PlayStep) {
@@ -269,6 +527,39 @@ export const SameNoTwice: Story = {
   play: hearTheSameNoTwice,
 }
 
+export const SameNoAtOnce: Story = {
+  args: { defaultDocumentId: 'licence' },
+  render: showFastTeam,
+  play: hearASecondNoAtOnce,
+}
+
+export const PressedAtOnce: Story = {
+  args: { defaultDocumentId: 'licence', review: cutCorner },
+  play: pressAsSoonAsItIsThere,
+}
+
+export const LatePicture: Story = {
+  args: { onTakePicture: fn(takeLicenceSlowly) },
+  play: dropALatePicture,
+}
+
+export const PicturesGivenBack: Story = {
+  args: {
+    onSend: fn(createShakyConnection()),
+    onTakePicture: fn(createNumberedCamera()),
+  },
+  play: giveEveryPictureBack,
+}
+
+export const LeftHalfway: Story = {
+  render: showLeavesHalfway,
+  play: givePicturesBackWhenLeaving,
+}
+
+export const BehindOtherApps: Story = { play: hidePicturesBehindOtherApps }
+
+export const Spoken: Story = { play: sayEveryChangeOnce }
+
 export const OneStepBack: Story = { play: goBackWithoutLosingAPicture }
 
 export const Blurred: Story = {
@@ -288,7 +579,12 @@ export const Accepted: Story = {
 
 export const Refused: Story = {
   args: {
-    review: { status: 'rejected', line: copy.answers.refused, problems: [] },
+    review: {
+      status: 'rejected',
+      id: 'answer-1',
+      line: copy.answers.refused,
+      problems: [],
+    },
   },
   play: getHelpWhenRefused,
 }

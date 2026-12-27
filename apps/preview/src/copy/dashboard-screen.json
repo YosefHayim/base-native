@@ -48,7 +48,7 @@
     {
       "name": "onTaskDone",
       "kind": "(taskId: string, isDone: boolean) => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Lets people tick tasks and take it back. Return { message } or throw, and the tick goes back too."
+      "notes": "Lets people tick tasks and take it back. Return { message } or throw, and the tick goes back too. Once it's saved, the next change of done in your parts wins."
     },
     {
       "name": "onRefresh",
@@ -98,7 +98,7 @@
     {
       "name": "DashboardPart numbers",
       "kind": "{ kind: 'numbers', id, title?, numbers }",
-      "notes": "Each number has { id, label, amount, change?, history?, onPress? }. A change has { line, trend?, bad? }."
+      "notes": "Each number has { id, label, amount, change?, history?, onPress? }. A change has { line, trend?, bad? }. Your app writes the line and it's read out without the arrow, so let it say more or less. From zero or below, write the difference instead of a percent."
     },
     {
       "name": "DashboardPart chart",

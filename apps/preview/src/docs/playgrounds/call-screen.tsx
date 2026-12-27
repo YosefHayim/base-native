@@ -27,6 +27,8 @@ export const callScreenPlayground = createPlayground({
       onCallAgain={exampleApp.opensAnotherScreen}
       onClose={exampleApp.opensAnotherScreen}
       onEnd={exampleApp.opensAnotherScreen}
+      onMutedChange={exampleApp.opensAnotherScreen}
+      onSpeakerChange={exampleApp.opensAnotherScreen}
     />
   ),
   kinds: {
@@ -48,7 +50,16 @@ export const callScreenPlayground = createPlayground({
         [copy.startedOn]: Date.UTC(2027, 2, 1, 9, 12),
       },
     },
+    endedAt: {
+      type: 'examples',
+      examples: {
+        [copy.notStarted]: undefined,
+        [copy.endedOn]: Date.UTC(2027, 2, 1, 9, 24),
+      },
+    },
     onFlipCamera: opensScreen,
+    onMutedChange: opensScreen,
+    onSpeakerChange: opensScreen,
     onVideoChange: opensScreen,
   },
 })

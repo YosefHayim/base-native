@@ -26,6 +26,9 @@ export function CallExample({ hasVideo }: CallExampleProps) {
   const [startedAt, setStartedAt] = useState<number | undefined>()
   const [moment, setMoment] = useState(0)
   const [isSmall, setIsSmall] = useState(false)
+  const [isMuted, setIsMuted] = useState(false)
+  const [isOnSpeaker, setIsOnSpeaker] = useState(false)
+  const [isFilming, setIsFilming] = useState(true)
   const isConnected = status == 'connected'
 
   useEffect(
@@ -104,11 +107,16 @@ export function CallExample({ hasVideo }: CallExampleProps) {
         onEnd={function end() {
           setStatus('ended')
         }}
+        muted={isMuted}
+        speaker={isOnSpeaker}
+        video={hasVideo && isFilming}
         onFlipCamera={exampleApp.opensAnotherScreen}
+        onMutedChange={setIsMuted}
         onSmallChange={setIsSmall}
+        onSpeakerChange={setIsOnSpeaker}
         {...(hasVideo && {
           yourVideo: videos.yourVideo,
-          onVideoChange: exampleApp.opensAnotherScreen,
+          onVideoChange: setIsFilming,
         })}
         {...(hasVideo && isConnected && { theirVideo: videos.theirVideo })}
       />

@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { CallScreen } from 'base-native/call-screen'
 import { DirectionProvider } from 'base-native/direction'
-import { StyleSheet, View } from 'react-native'
+import { type ComponentProps, useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/call-screen.json'
@@ -34,18 +35,137 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-async function unmuteWhileTalking({ canvas, userEvent, args }: PlayStep) {
-  await userEvent.click(canvas.getByRole('button', { name: 'Mute' }))
-  await userEvent.click(await canvas.findByRole('button', { name: 'Unmute' }))
-  await expect(args.onMutedChange).toHaveBeenLastCalledWith(false)
-  await expect(canvas.queryByRole('button', { name: 'Unmute' })).toBeNull()
+type CallScreenProps = ComponentProps<typeof CallScreen>
+
+// An app that really turns the microphone and the camera off.
+function CallInAnApp(props: CallScreenProps) {
+  const [isMuted, setIsMuted] = useState(false)
+  const [isFilming, setIsFilming] = useState(true)
+
+  return (
+    <CallScreen
+      {...props}
+      muted={isMuted}
+      video={isFilming}
+      onMutedChange={setIsMuted}
+      onVideoChange={setIsFilming}
+    />
+  )
 }
 
-async function turnOffVideo({ canvas, userEvent, args }: PlayStep) {
+interface ChangingCallProps extends CallScreenProps {
+  later: Partial<CallScreenProps>
+}
+
+// The app gives the screen something new while it is open.
+function ChangingCall({ later, ...first }: ChangingCallProps) {
+  const [isLater, setIsLater] = useState(false)
+
+  return (
+    <>
+      <CallScreen {...first} {...(isLater && later)} />
+      <Pressable
+        role="button"
+        onPress={function goOn() {
+          setIsLater(true)
+        }}
+      >
+        <Text>Later</Text>
+      </Pressable>
+    </>
+  )
+}
+
+function showCallInAnApp(args: CallScreenProps) {
+  return <CallInAnApp {...args} />
+}
+
+async function unmuteWhileTalking({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Mute' }))
+  await userEvent.click(await canvas.findByRole('button', { name: 'Unmute' }))
+  await expect(canvas.queryByRole('button', { name: 'Unmute' })).toBeNull()
+  await expect(canvas.getByRole('button', { name: 'Mute' })).toBeVisible()
+}
+
+async function turnOffVideo({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: 'Turn off video' }))
-  await expect(args.onVideoChange).toHaveBeenCalledExactlyOnceWith(false)
   await expect(
     canvas.queryByRole('button', { name: 'Turn off video' }),
+  ).toBeNull()
+  await expect(canvas.getByRole('button', { name: 'Video' })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  )
+}
+
+async function keepAskingTheApp({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Mute' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Speaker' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Turn off video' }))
+
+  await expect(args.onMutedChange).toHaveBeenCalledExactlyOnceWith(true)
+  await expect(args.onSpeakerChange).toHaveBeenCalledExactlyOnceWith(true)
+  await expect(args.onVideoChange).toHaveBeenCalledExactlyOnceWith(false)
+
+  await expect(canvas.queryByRole('button', { name: 'Muted' })).toBeNull()
+  await expect(canvas.getByRole('button', { name: 'Speaker' })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  )
+  await expect(canvas.getByRole('button', { name: 'Video' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+}
+
+async function findOnlyWhatWorks({ canvas }: PlayStep) {
+  await expect(canvas.getByRole('button', { name: 'End' })).toBeVisible()
+  await expect(canvas.queryByRole('button', { name: 'Mute' })).toBeNull()
+  await expect(canvas.queryByRole('button', { name: 'Speaker' })).toBeNull()
+  await expect(canvas.queryByRole('button', { name: 'Video' })).toBeNull()
+  await expect(
+    canvas.queryByRole('button', { name: 'Turn off video' }),
+  ).toBeNull()
+}
+
+async function seeThatItFilms({ canvas, userEvent }: PlayStep) {
+  const camera = canvas.getByRole('button', { name: 'Video' })
+
+  await expect(camera).toHaveAttribute('aria-pressed', 'false')
+  await userEvent.click(canvas.getByRole('button', { name: 'Later' }))
+  await expect(camera).toHaveAttribute('aria-pressed', 'true')
+}
+
+const HOUR = 3_600_000
+const TALK_START = Date.now()
+
+async function endAfterSleep({ canvas, userEvent }: PlayStep) {
+  const readClock = Date.now
+
+  // Not a spy: Storybook reads the clock for every call of a spy.
+  Date.now = function sleepLong() {
+    return readClock() + HOUR
+  }
+
+  try {
+    await userEvent.click(canvas.getByRole('button', { name: 'Later' }))
+    await expect(
+      await canvas.findByText('You talked for 1:0', { exact: false }),
+    ).toBeVisible()
+  } finally {
+    Date.now = readClock
+  }
+}
+
+async function readTheRealEnd({ canvas }: PlayStep) {
+  await expect(canvas.getByText('You talked for 12:04')).toBeVisible()
+}
+
+async function claimNoTime({ canvas }: PlayStep) {
+  await expect(canvas.getByText('Noa Levi')).toBeVisible()
+  await expect(canvas.queryByRole('button', { name: 'End' })).toBeNull()
+  await expect(
+    canvas.queryByText('You talked for', { exact: false }),
   ).toBeNull()
 }
 
@@ -88,12 +208,63 @@ const videos = {
 
 export const TalkingWhileMuted: Story = {
   args: { yourLevel: 0.7 },
+  render: showCallInAnApp,
   play: unmuteWhileTalking,
 }
 
 export const WeakConnection: Story = {
   args: { ...videos, connection: 'weak' },
+  render: showCallInAnApp,
   play: turnOffVideo,
+}
+
+// The app is asked, but the microphone and the camera stay on.
+export const AppDoesNothing: Story = {
+  args: { ...videos, connection: 'weak', onSpeakerChange: fn() },
+  play: keepAskingTheApp,
+}
+
+export const WithoutCallbacks: Story = {
+  args: { ...videos, connection: 'weak' },
+  render: function showWithoutCallbacks(args) {
+    return (
+      <CallScreen
+        {...args}
+        onMutedChange={undefined}
+        onVideoChange={undefined}
+      />
+    )
+  },
+  play: findOnlyWhatWorks,
+}
+
+export const CameraComesLater: Story = {
+  render: function showChangingCall(args) {
+    return <ChangingCall {...args} later={videos} />
+  },
+  play: seeThatItFilms,
+}
+
+export const EndingAfterSleep: Story = {
+  args: { startedAt: TALK_START },
+  render: function showChangingCall(args) {
+    return <ChangingCall {...args} later={{ status: 'ended' }} />
+  },
+  play: endAfterSleep,
+}
+
+export const EndedAtKnownTime: Story = {
+  args: {
+    status: 'ended',
+    startedAt: TALK_START,
+    endedAt: TALK_START + 724_000,
+  },
+  play: readTheRealEnd,
+}
+
+export const EndedAtUnknownTime: Story = {
+  args: { status: 'ended', startedAt: TALK_START },
+  play: claimNoTime,
 }
 
 export const MakingItSmall: Story = {

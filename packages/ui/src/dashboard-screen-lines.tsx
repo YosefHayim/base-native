@@ -8,11 +8,12 @@ import {
 } from 'react-native'
 
 import { Chart } from './chart'
-import type {
-  DashboardChange,
-  DashboardChart,
-  DashboardNumber,
-  DashboardPeriod,
+import {
+  type DashboardChange,
+  type DashboardChart,
+  type DashboardNumber,
+  type DashboardPeriod,
+  writeSpokenNumber,
 } from './dashboard-screen-parts'
 import { Entrance } from './entrance'
 import { Icon, type IconName } from './icon'
@@ -123,19 +124,13 @@ export function NumberLine({
     return <View style={looks.line}>{inside}</View>
   }
 
-  const spokenParts = [label, amount]
-
-  if (change != null) {
-    spokenParts.push(change.line)
-  }
-
   function pickLineLook({ pressed }: PressableStateCallbackType) {
     return [looks.line, pressed && looks.pressed]
   }
 
   return (
     <Pressable
-      accessibilityLabel={spokenParts.join(', ')}
+      accessibilityLabel={writeSpokenNumber({ label, amount, change })}
       accessibilityRole="button"
       aria-expanded={open}
       style={pickLineLook}

@@ -52,6 +52,8 @@ export interface OrderTrackingWords {
   before: string
   place: string
   stopCount: string
+  // Instead of the road, when currentStopId isn't one of the stops.
+  placeUnknown: string
   updated: string
   offline: string
   offlineSince: string
@@ -79,6 +81,7 @@ const englishWords: OrderTrackingWords = {
   before: 'It was {date} before',
   place: '{stop}, stop {number} of {count}',
   stopCount: '{number} of {count}',
+  placeUnknown: "We don't know where it is right now",
   updated: 'Updated {time}',
   offline: "You're offline",
   offlineSince: "You're offline. This is from {time}.",
@@ -89,8 +92,8 @@ const englishWords: OrderTrackingWords = {
   copyOrderNumber: 'Copy the order number',
   copied: 'Copied',
   help: 'Something is wrong',
-  failedTitle: "We can't find your parcel right now",
-  failedLine: 'It is still on its way. Only our view of it is gone.',
+  failedTitle: "We can't show your parcel right now",
+  failedLine: 'Check your connection and try again.',
   failed: "That didn't work. Check your connection and try again.",
   retry: 'Try again',
 }
@@ -213,7 +216,9 @@ export function OrderTrackingScreen({
   const trackedStops = { stops, currentStopId }
   const wasDelivered = isDelivered(trackedStops)
   const currentPlace = findCurrentPlace(trackedStops)
-  const currentStop = stops[currentPlace]
+  const currentStop = stops.find(function isCurrent(stop) {
+    return stop.id == currentStopId
+  })
   const stopIds = stops.map(function readId(stop) {
     return stop.id
   })
@@ -259,7 +264,11 @@ export function OrderTrackingScreen({
 
       {attention != null && <Attention attention={attention} />}
 
-      {currentStop != null && (
+      {currentPlace == null && (
+        <Text style={looks.nowTitle}>{words.placeUnknown}</Text>
+      )}
+
+      {currentStop != null && currentPlace != null && (
         <View style={looks.way}>
           <OrderRoad
             isDelivered={wasDelivered}
@@ -303,16 +312,18 @@ export function OrderTrackingScreen({
         />
       )}
 
-      <View style={looks.part}>
-        <Text accessibilityRole="header" style={looks.partTitle}>
-          {words.history}
-        </Text>
-        <Timeline
-          entrance="none"
-          moments={listTrackingMoments(trackedStops)}
-          style={looks.history}
-        />
-      </View>
+      {currentPlace != null && (
+        <View style={looks.part}>
+          <Text accessibilityRole="header" style={looks.partTitle}>
+            {words.history}
+          </Text>
+          <Timeline
+            entrance="none"
+            moments={listTrackingMoments(trackedStops)}
+            style={looks.history}
+          />
+        </View>
+      )}
 
       <View style={looks.part}>
         <View style={looks.orderLine}>

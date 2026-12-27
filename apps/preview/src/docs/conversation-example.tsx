@@ -154,6 +154,7 @@ export function ConversationExample({
 
   return (
     <ConversationScreen
+      conversationId="noa"
       defaultDraft={defaultDraft}
       firstUnreadId={firstUnreadId}
       messages={messages}

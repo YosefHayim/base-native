@@ -10,10 +10,8 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import {
-  IdentityCapture,
-  type IdentityPictures,
-} from './identity-check-capture'
+import { IdentityCapture } from './identity-check-capture'
+import { PictureCover } from './identity-check-cover'
 import {
   AnswerPage,
   DocumentPage,
@@ -33,6 +31,7 @@ import {
 } from './identity-check-rules'
 import { DEFAULT_WORDS, type IdentityCheckWords } from './identity-check-words'
 import type { ScreenInsets } from './screen-frame'
+import { useIdentityPictures } from './use-identity-pictures'
 import {
   type ScreenAnswer,
   type ScreenProblem,
@@ -76,7 +75,11 @@ interface IdentityCheckScreenProps {
   inFrame?: boolean
   cameraBlocked?: boolean
   onOpenSettings?: (() => void) | undefined
+  // Answer once they arrived. After that the files are given back.
   onSend: (identity: SentIdentity) => ScreenAnswer | Promise<ScreenAnswer>
+  // Delete these files. They were taken again, sent, or somebody left. The
+  // screen itself stores nothing and deletes nothing.
+  onPicturesUnneeded?: ((uris: string[]) => void) | undefined
   // The answer of the people or the service that check, whenever it comes.
   review?: IdentityReview | undefined
   onDone?: (() => void) | undefined
@@ -107,6 +110,7 @@ export function IdentityCheckScreen({
   cameraBlocked = false,
   onOpenSettings,
   onSend,
+  onPicturesUnneeded,
   review,
   onDone,
   onHelp,
@@ -124,7 +128,8 @@ export function IdentityCheckScreen({
   const [documentId, setDocumentId] = useState(defaultDocumentId)
   const [shots, setShots] = useState<readonly IdentityShot[]>([])
   const [shot, setShot] = useState<IdentityShot>('front')
-  const [pictures, setPictures] = useState<IdentityPictures>({})
+  const { pictures, setPictures, giveBack, keepWhile } =
+    useIdentityPictures(onPicturesUnneeded)
   const { isSending, problem, send, clearProblem } = useScreenSend(
     words.sendingFailed,
   )
@@ -150,6 +155,10 @@ export function IdentityCheckScreen({
     if (review != null) {
       setMovement('fade')
       setStep('answer')
+    }
+
+    if (review != null && isSending == false) {
+      setPictures({})
     }
   }
 
@@ -215,24 +224,22 @@ export function IdentityCheckScreen({
   function startAgain() {
     const needsNewDocument = findReason(review, 'document') != null
 
+    setPictures({})
+
     if (needsNewDocument || document == null) {
-      setPictures({ selfie: pictures.selfie })
       goTo('document', 'slide-end')
       return
     }
 
-    const goodPictures = { ...pictures }
-
-    for (const wrongShot of listShotsToTake({ document, review })) {
-      delete goodPictures[wrongShot]
-    }
-
-    setPictures(goodPictures)
     openCamera(document)
   }
 
   function rememberPicture(framed: FramedPicture) {
     setPictures({ ...pictures, [shot]: framed })
+  }
+
+  function dropLatePicture({ uri }: IdentityPicture) {
+    giveBack([uri])
   }
 
   function forgetPicture() {
@@ -276,7 +283,9 @@ export function IdentityCheckScreen({
     const identity = { documentId: document.id, pictures: sentPictures }
 
     send(async function giveToApp() {
-      const foundProblem = await onSend(identity)
+      const foundProblem = await keepWhile(async function upload() {
+        return onSend(identity)
+      })
 
       if (foundProblem != null) {
         return foundProblem
@@ -287,6 +296,7 @@ export function IdentityCheckScreen({
         setOldReviewKey(reviewKey)
       }
 
+      setPictures({})
       setMovement('fade')
       setStep('answer')
 
@@ -346,7 +356,6 @@ export function IdentityCheckScreen({
         <AnswerPage
           {...pageProps}
           document={document}
-          pictures={pictures}
           review={shownReview}
           onBack={onBack}
           onDone={onDone}
@@ -373,6 +382,7 @@ export function IdentityCheckScreen({
             words={words}
             onBack={goBackInside}
             onForget={forgetPicture}
+            onLatePicture={dropLatePicture}
             onOpenSettings={onOpenSettings}
             onTaken={rememberPicture}
             onTakePicture={onTakePicture}
@@ -426,6 +436,7 @@ export function IdentityCheckScreen({
   return (
     <View style={[looks.whole, style]} onLayout={rememberHeight}>
       {pickPage()}
+      <PictureCover />
     </View>
   )
 }

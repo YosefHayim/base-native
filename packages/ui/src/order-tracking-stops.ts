@@ -17,13 +17,21 @@ interface TrackedStops {
   currentStopId: string
 }
 
-export function findCurrentPlace({ stops, currentStopId }: TrackedStops) {
+// Null for a stop that isn't in the list. Then nobody knows what is behind the
+// parcel and what is still to come.
+export function findCurrentPlace({
+  stops,
+  currentStopId,
+}: TrackedStops): number | null {
   const place = stops.findIndex(function isCurrent(stop) {
     return stop.id == currentStopId
   })
 
-  // A stop that the app doesn't list yet must not break the screen.
-  return Math.max(0, place)
+  if (place == -1) {
+    return null
+  }
+
+  return place
 }
 
 export function isDelivered(trackedStops: TrackedStops): boolean {
@@ -35,12 +43,13 @@ export function isDelivered(trackedStops: TrackedStops): boolean {
 // 0 at the first stop, 1 at the door.
 export function readRoadShare(trackedStops: TrackedStops): number {
   const lastPlace = trackedStops.stops.length - 1
+  const currentPlace = findCurrentPlace(trackedStops)
 
-  if (lastPlace < 1) {
+  if (lastPlace < 1 || currentPlace == null) {
     return 0
   }
 
-  return findCurrentPlace(trackedStops) / lastPlace
+  return currentPlace / lastPlace
 }
 
 export function listTrackingMoments(
@@ -48,6 +57,10 @@ export function listTrackingMoments(
 ): TimelineMoment[] {
   const currentPlace = findCurrentPlace(trackedStops)
   const wasDelivered = isDelivered(trackedStops)
+
+  if (currentPlace == null) {
+    return []
+  }
 
   return trackedStops.stops.map(function writeMoment(stop, place) {
     const { id, title, line = '', time = '' } = stop

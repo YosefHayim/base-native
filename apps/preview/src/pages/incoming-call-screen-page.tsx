@@ -50,6 +50,7 @@ function NoaCalls() {
   if (callEnd == null) {
     return (
       <IncomingCallScreen
+        callId="noa-calls"
         note={copy.note}
         person={{ name: copy.person }}
         onAccept={async function accept() {

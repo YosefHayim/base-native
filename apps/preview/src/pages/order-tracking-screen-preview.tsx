@@ -47,6 +47,9 @@ export function OrderTrackingScreenPreview() {
           updatedAt="10:38"
         />
       </ScreenState>
+      <ScreenState line={copy.states.unknownLine} name={copy.states.unknown}>
+        <ExampleTracking currentStopId="customs" updatedAt="10:12" />
+      </ScreenState>
       <ScreenState line={copy.states.offlineLine} name={copy.states.offline}>
         <ExampleTracking
           courier={shop.courier}

@@ -78,6 +78,63 @@ async function pullToRead(step: PlayStep) {
   await expect(step.args.onOpen).not.toHaveBeenCalled()
 }
 
+const OMER = 'Omer Katz, 1 unread message, Ten bowls, all the same blue, 08:47'
+
+// The whole way, as when somebody throws the row out.
+async function pullOut(step: PlayStep) {
+  const row = step.canvas.getByRole('button', { name: OMER })
+  const { left } = row.getBoundingClientRect()
+
+  await pullRow(step, { row, distance: -300 })
+
+  return { row, left }
+}
+
+async function pinAndStay(step: PlayStep) {
+  const { row, left } = await pullOut(step)
+
+  await waitFor(function wasPinned() {
+    return expect(step.args.onPinnedChange).toHaveBeenCalledExactlyOnceWith(
+      'omer',
+      true,
+    )
+  })
+  await waitFor(function standsInPlace() {
+    return expect(row.getBoundingClientRect().left).toBe(left)
+  })
+}
+
+async function comeBackUnarchived(step: PlayStep) {
+  const { row, left } = await pullOut(step)
+
+  await waitFor(function wasAsked() {
+    return expect(step.args.onArchive).toHaveBeenCalledExactlyOnceWith('omer')
+  })
+  await waitFor(function standsInPlace() {
+    return expect(row.getBoundingClientRect().left).toBe(left)
+  })
+  // Nothing was archived, so nothing says so.
+  await expect(step.canvas.queryByText('Omer Katz is archived')).toBeNull()
+}
+
+const drawnNames: string[] = []
+
+const countingWords = {
+  more: function countRow(name: string) {
+    drawnNames.push(name)
+
+    return `More for ${name}`
+  },
+}
+
+async function typeWithoutDrawing({ canvas, userEvent }: PlayStep) {
+  await userEvent.type(canvas.getByRole('searchbox'), 'o')
+  drawnNames.length = 0
+  await userEvent.type(canvas.getByRole('searchbox'), 'mer')
+  await expect(canvas.getByRole('button', { name: OMER })).toBeVisible()
+  await expect(drawnNames).toEqual([])
+}
+
 async function archiveAndUndo({ canvas, userEvent }: PlayStep) {
   const moreForLena = { name: 'More for Lena Brandt' }
 
@@ -115,6 +172,23 @@ export const WhoWaited: Story = {
 
 export const PullingToRead: Story = {
   play: pullToRead,
+}
+
+export const PullingToPin: Story = {
+  render: function showWithoutArchive(args) {
+    return <InboxScreen {...args} onArchive={undefined} />
+  },
+  play: pinAndStay,
+}
+
+export const ArchiveFails: Story = {
+  args: { onUndoArchive: fn() },
+  play: comeBackUnarchived,
+}
+
+export const Searching: Story = {
+  args: { words: countingWords },
+  play: typeWithoutDrawing,
 }
 
 export const Archiving: Story = {

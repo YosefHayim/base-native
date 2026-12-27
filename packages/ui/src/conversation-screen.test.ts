@@ -4,9 +4,11 @@ import {
   type ConversationMessage,
   countMessagesAfter,
   listConversationLines,
+  listNewsIds,
   type MessageLine,
   pickConversationMove,
   pickKeyScroll,
+  wereOnlyLoaded,
 } from './conversation-lines'
 
 const question: ConversationMessage = {
@@ -125,6 +127,32 @@ describe('the lines of a conversation', function describeLines() {
   })
 })
 
+describe('what is read out as new', function describeNews() {
+  test('only messages after the newest one that was there first', function findsNews() {
+    const newsIds = listNewsIds([question, answer, thanks], answer.id)
+
+    expect(newsIds).toEqual([thanks.id])
+  })
+
+  test('older messages that load above are not news', function skipsOlder() {
+    const newsIds = listNewsIds([question, answer], answer.id)
+
+    expect(newsIds).toEqual([])
+  })
+
+  test('the first message in an empty conversation is news', function hearsHello() {
+    const newsIds = listNewsIds([question], undefined)
+
+    expect(newsIds).toEqual([question.id])
+    expect(wereOnlyLoaded([question], true)).toBe(false)
+  })
+
+  test('messages that were still loading are not news', function knowsLoading() {
+    expect(wereOnlyLoaded([question], false)).toBe(true)
+    expect(wereOnlyLoaded([question, answer], true)).toBe(true)
+  })
+})
+
 describe('where the conversation moves', function describeMoves() {
   const earlier = [question, answer]
 
@@ -143,6 +171,16 @@ describe('where the conversation moves', function describeMoves() {
       earlier,
       current: [...earlier, thanks],
       wasAtNewest: false,
+    })
+
+    expect(move).toBe('stay')
+  })
+
+  test('messages that load after opening leave the place to the first unread one', function opensLate() {
+    const move = pickConversationMove({
+      earlier: [],
+      current: [question, answer, extra],
+      wasAtNewest: true,
     })
 
     expect(move).toBe('stay')

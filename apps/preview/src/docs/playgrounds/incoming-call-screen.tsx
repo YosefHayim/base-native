@@ -20,6 +20,7 @@ export const incomingCallScreenPlayground = createPlayground({
   isScreen: true,
   start: (
     <IncomingCallScreen
+      callId="noa-calls"
       note="Second call today"
       person={{ name: 'Noa Levi' }}
       onAccept={refuse}

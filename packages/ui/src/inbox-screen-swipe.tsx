@@ -36,6 +36,8 @@ declare module 'react-native' {
 export interface InboxAction {
   label: string
   icon: IconName
+  // The conversation leaves the list, so the row flies out first.
+  takesRowAway?: boolean
   onPress: () => void
 }
 
@@ -79,6 +81,7 @@ export function InboxSwipe({
     time: 0,
     speed: 0,
   })
+  const wayBack = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   // Goes on for a moment after closing, until the row covers the buttons again.
   const showsActions = open || isUncovered
@@ -110,6 +113,26 @@ export function InboxSwipe({
     },
     [open, buttonsWidth, isMotionReduced, pull],
   )
+
+  useEffect(function stayAwayAtTheEnd() {
+    return function forgetWayBack() {
+      clearTimeout(wayBack.current)
+    }
+  }, [])
+
+  // A row that is still in the list a moment later wasn't taken away, such as
+  // when the app couldn't archive it. Then it comes back.
+  function throwOut(action: InboxAction) {
+    settle(-rowWidth, function act() {
+      action.onPress()
+
+      wayBack.current = setTimeout(function comeBack() {
+        setIsReadyToEnd(false)
+        settle(0)
+        onOpenChange(false)
+      }, WAY_BACK_MILLISECONDS)
+    })
+  }
 
   function settle(goal: number, afterwards?: () => void) {
     touch.current.pulled = goal
@@ -146,6 +169,7 @@ export function InboxSwipe({
   }
 
   function startPulling({ nativeEvent }: GestureResponderEvent) {
+    clearTimeout(wayBack.current)
     touch.current.firstX = nativeEvent.pageX
     touch.current.startPulled = touch.current.pulled
     touch.current.time = nativeEvent.timestamp
@@ -181,8 +205,16 @@ export function InboxSwipe({
   function letGo() {
     const { pulled, speed } = touch.current
     const swipeEnd = pickSwipeEnd({ pulled, speed, buttonsWidth, rowWidth })
+    const lastAction = endActions.at(-1)
 
     setIsReadyToStart(false)
+
+    if (swipeEnd == 'endAction' && lastAction?.takesRowAway) {
+      throwOut(lastAction)
+      return
+    }
+
+    setIsReadyToEnd(false)
 
     switch (swipeEnd) {
       case 'startAction':
@@ -192,7 +224,9 @@ export function InboxSwipe({
         break
 
       case 'endAction':
-        settle(-rowWidth, endActions.at(-1)?.onPress)
+        settle(0)
+        onOpenChange(false)
+        lastAction?.onPress()
         break
 
       case 'open':
@@ -403,6 +437,7 @@ function glide({ pull, goal, isMotionReduced, onArrive }: Glide) {
 const BUTTON_WIDTH = 76
 const DRAG_SLOP = 8
 const SETTLE_MILLISECONDS = 220
+const WAY_BACK_MILLISECONDS = 400
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({

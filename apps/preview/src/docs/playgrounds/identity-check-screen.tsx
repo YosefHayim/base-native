@@ -112,10 +112,12 @@ export const identityCheckScreenPlayground = createPlayground({
         },
         [copy.playground.oneAgain]: {
           status: 'rejected',
+          id: 'answer-1',
           problems: [{ step: 'front', reason: copy.answers.cutCorner }],
         },
         [copy.playground.twoAgain]: {
           status: 'rejected',
+          id: 'answer-1',
           problems: [
             { step: 'front', reason: copy.answers.cutCorner },
             { step: 'selfie', reason: copy.answers.darkFace },
@@ -123,10 +125,12 @@ export const identityCheckScreenPlayground = createPlayground({
         },
         [copy.playground.otherDocument]: {
           status: 'rejected',
+          id: 'answer-1',
           problems: [{ step: 'document', reason: copy.answers.expired }],
         },
         [copy.playground.refused]: {
           status: 'rejected',
+          id: 'answer-1',
           line: copy.answers.refused,
           problems: [],
         },

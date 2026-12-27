@@ -35,7 +35,12 @@ export interface CartWords {
   coupon: string
   applyCoupon: string
   removeCoupon: string
-  couponFailed: string
+  // When a change of the cart lost the coupon, and the app said no reason.
+  couponRefused: string
+  // On the coupon, and next to the total, while nobody could ask about it.
+  couponUnchecked: string
+  totalUnchecked: string
+  checkCoupon: string
   checkOut: string
   nothingToBuy: string
   failed: string
@@ -82,7 +87,10 @@ export const englishCartWords: CartWords = {
   coupon: 'Coupon code',
   applyCoupon: 'Apply',
   removeCoupon: 'Remove',
-  couponFailed: "We couldn't check your coupon. Add it again.",
+  couponRefused: "Your coupon doesn't fit this cart any more.",
+  couponUnchecked: 'Not checked yet',
+  totalUnchecked: "We couldn't check your coupon, so this total isn't final.",
+  checkCoupon: 'Check the coupon again',
   checkOut: 'Check out',
   nothingToBuy: 'Everything in here is sold out or saved for later.',
   failed: "That didn't work. Check your connection and try again.",

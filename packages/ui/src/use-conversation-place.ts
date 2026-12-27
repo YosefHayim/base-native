@@ -45,6 +45,8 @@ interface ConversationPlace {
   // The newest first, because the list is turned upside down: it starts at the
   // newest message, and older ones never push what is being read.
   lines: readonly ConversationLine[]
+  // Whether the messages stand on the screen, and not a sign that they load.
+  isShown: boolean
 }
 
 const IS_WEB = Platform.OS == 'web'
@@ -54,7 +56,11 @@ const FARTHEST_VISIBLE_WAY = 3000
 const NEXT_TRY_MILLISECONDS = 40
 const STANDSTILL_MILLISECONDS = 150
 
-export function useConversationPlace({ messages, lines }: ConversationPlace) {
+export function useConversationPlace({
+  messages,
+  lines,
+  isShown,
+}: ConversationPlace) {
   const isMotionReduced = useReducedMotion()
   const list = useRef<FlatList<ConversationLine>>(null)
   const room = useRef<ViewInstance>(null)
@@ -76,6 +82,16 @@ export function useConversationPlace({ messages, lines }: ConversationPlace) {
   const newestId = messages.at(-1)?.id
   const [isAtNewest, setIsAtNewest] = useState(true)
   const [lastSeenId, setLastSeenId] = useState(newestId)
+  const [wasShown, setWasShown] = useState(isShown)
+
+  // Messages can load long after the screen opened. The list then opens like
+  // one that had them from the start.
+  if (wasShown != isShown) {
+    setWasShown(isShown)
+    setIsPlaced(unreadIndex <= 0)
+    setIsAtNewest(true)
+    setLastSeenId(newestId)
+  }
 
   if (isAtNewest && isPlaced && lastSeenId != newestId) {
     setLastSeenId(newestId)
@@ -89,6 +105,19 @@ export function useConversationPlace({ messages, lines }: ConversationPlace) {
   }, [])
 
   useLayoutEffect(
+    function startOver() {
+      if (isShown) {
+        clearTimeout(nextTry.current)
+        goal.current = null
+        heldLine.current = null
+        place.current.scrolled = 0
+        place.current.isAtNewest = true
+      }
+    },
+    [isShown],
+  )
+
+  useLayoutEffect(
     function followNewMessages() {
       const move = pickConversationMove({
         earlier: drawnMessages.current,
@@ -98,7 +127,7 @@ export function useConversationPlace({ messages, lines }: ConversationPlace) {
 
       drawnMessages.current = messages
 
-      if (move == 'toNewest') {
+      if (move == 'toNewest' && isPlaced) {
         heldLine.current = null
         list.current?.scrollToOffset({
           offset: 0,
@@ -106,7 +135,7 @@ export function useConversationPlace({ messages, lines }: ConversationPlace) {
         })
       }
     },
-    [messages, isMotionReduced],
+    [messages, isMotionReduced, isPlaced],
   )
 
   // Before the browser paints. The size of the list is only told afterwards,

@@ -23,6 +23,9 @@ export type IdentityReview =
   // Without problems there is nothing the person can take again.
   | {
       status: 'rejected'
+      // Another one for every answer, such as the id on your server. A second
+      // no with the same words is only new by its id.
+      id: string
       line?: string
       problems: readonly IdentityProblem[]
     }
@@ -164,8 +167,8 @@ export function findReason(
   return problem?.reason
 }
 
-// Two answers with the same words are the same answer, even when the app writes
-// them anew each time it draws.
+// The same answer stays the same one, even when the app writes it anew each time
+// it draws.
 export function writeReviewKey(review: IdentityReview | undefined): string {
   if (review == null) {
     return ''

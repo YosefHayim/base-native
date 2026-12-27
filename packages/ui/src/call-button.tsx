@@ -85,6 +85,7 @@ export function CallButton({
       isOnPicture && variant == 'quiet' && looks.quietOnPicture,
       isOnPicture && variant == 'on' && looks.onOnPicture,
       pressed && looks.pressed,
+      disabled && looks.closed,
     ]
   }
 
@@ -170,6 +171,9 @@ function describeLooks(theme: Theme) {
     },
     pressed: {
       opacity: 0.75,
+    },
+    closed: {
+      opacity: 0.4,
     },
     // A phone that lies on its cradle has hung up.
     hungUp: {

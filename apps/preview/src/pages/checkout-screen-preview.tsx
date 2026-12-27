@@ -46,7 +46,14 @@ export function CheckoutScreenPreview() {
         />
       </ScreenState>
       <ScreenState line={copy.states.paidLine} name={copy.states.paid}>
-        <ExampleCheckout defaultPaymentState={{ status: 'paid', attempt: 1 }} />
+        <ExampleCheckout
+          defaultPaymentState={{
+            status: 'paid',
+            orderId: exampleOrder.orderId,
+            attempt: 1,
+            total: copy.paidCents,
+          }}
+        />
       </ScreenState>
       <ScreenState
         line={copy.states.offlineLine}

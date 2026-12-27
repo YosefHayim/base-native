@@ -16,7 +16,7 @@ import { LoadingCartRows } from './cart-screen-loading'
 import { CartRow } from './cart-screen-row'
 import { CartSums } from './cart-screen-sums'
 import { type CartWords, englishCartWords } from './cart-screen-words'
-import { CouponField } from './coupon-field'
+import { CouponField, type CouponFieldLabels } from './coupon-field'
 import type { Coupon } from './coupon-field-rules'
 import { cartScene } from './illustration-cart'
 import { writeMoney } from './money-text'
@@ -106,18 +106,39 @@ export function CartScreen({
   const [removedItems, setRemovedItems] = useState<readonly CartItem[]>([])
   const [order, setOrder] = useState<readonly string[]>([])
   const [spokenChange, setSpokenChange] = useState('')
+  // What the app still has was not removed. It is shown, and it is paid for.
+  const goneItems = removedItems.filter(function isGone(removedItem) {
+    return (
+      items.some(function isStillThere(item) {
+        return item.id == removedItem.id
+      }) == false
+    )
+  })
   const { isSending, problem, setProblem, clearProblem, send } = useScreenSend(
     words.failed,
   )
 
   const lines = listCartLines(items)
-  const { coupon, setCoupon, isCounting, lostMessage, checkCode } =
-    useCartCoupon({
-      defaultCoupon,
-      lines,
-      onCheckCoupon,
-      failedMessage: words.couponFailed,
-    })
+  const {
+    coupon,
+    setCoupon,
+    isCounting,
+    isUnchecked,
+    lostMessage,
+    checkCode,
+    checkAgain,
+  } = useCartCoupon({
+    defaultCoupon,
+    lines,
+    canAsk: status == 'ready',
+    onCheckCoupon,
+    refusedMessage: words.couponRefused,
+  })
+  let countedCoupon = coupon
+
+  if (isUnchecked) {
+    countedCoupon = null
+  }
 
   const linesCents = readPartsTotal(listOrderParts({ lines }))
   const cartDelivery = readCartDelivery({
@@ -127,12 +148,12 @@ export function CartScreen({
   })
   const parts = listOrderParts({
     lines,
-    discounts: listDiscounts(coupon),
+    discounts: listDiscounts(countedCoupon),
     delivery: readDeliveryCents(cartDelivery),
   })
   const total = readPartsTotal(parts)
 
-  const allRows = placeRemovedItems({ items, removedItems, order })
+  const allRows = placeRemovedItems({ items, removedItems: goneItems, order })
   const cartRows = allRows.filter(function isInCart(item) {
     return item.savedForLater != true
   })
@@ -161,7 +182,7 @@ export function CartScreen({
     })
 
     setOrder(shownIds)
-    setRemovedItems([...removedItems, item])
+    setRemovedItems([...goneItems, item])
     setSpokenChange(words.removed.replace('{title}', item.title))
     changeItems(removeItem(items, item.id))
   }
@@ -214,12 +235,12 @@ export function CartScreen({
     })
 
     send(function giveToApp() {
-      return onCheckout({ items: countedItems, coupon, total })
+      return onCheckout({ items: countedItems, coupon: countedCoupon, total })
     })
   }
 
   function showRow(item: CartItem) {
-    const isRemoved = removedItems.some(function isThisOne(removedItem) {
+    const isRemoved = goneItems.some(function isThisOne(removedItem) {
       return removedItem.id == item.id
     })
 
@@ -274,12 +295,27 @@ export function CartScreen({
     )
   }
 
+  // Nobody checks out with a total that isn't final. Without the coupon the
+  // way on is open again.
+  const asksAgain = isUnchecked && status == 'ready'
   let spokenWords = ''
   let offlineLine: string | undefined
   const couponSettings: { locale?: string; error?: string } = {}
+  const couponLabels: Partial<CouponFieldLabels> = {
+    add: words.addCoupon,
+    apply: words.applyCoupon,
+    remove: words.removeCoupon,
+  }
 
   if (spokenChange != '' && isCounting == false) {
     spokenWords = `${spokenChange}. ${words.total} ${writeAmount(total)}`
+  }
+
+  if (isUnchecked) {
+    spokenWords = `${spokenWords} ${words.totalUnchecked}`.trim()
+    couponLabels.savings = function sayUnchecked() {
+      return words.couponUnchecked
+    }
   }
 
   if (status == 'offline') {
@@ -310,11 +346,21 @@ export function CartScreen({
             </View>
           </View>
 
-          <ScreenButton
-            isWaiting={isSending || isCounting}
-            label={words.checkOut}
-            onPress={checkOut}
-          />
+          {isUnchecked && (
+            <Text style={looks.unchecked}>{words.totalUnchecked}</Text>
+          )}
+
+          {asksAgain && (
+            <ScreenButton label={words.checkCoupon} onPress={checkAgain} />
+          )}
+
+          {asksAgain == false && (
+            <ScreenButton
+              isWaiting={isSending || isCounting}
+              label={words.checkOut}
+              onPress={checkOut}
+            />
+          )}
         </View>
       }
       line={offlineLine}
@@ -340,11 +386,7 @@ export function CartScreen({
               defaultOpen={defaultCoupon != null}
               entrance="none"
               label={words.coupon}
-              labels={{
-                add: words.addCoupon,
-                apply: words.applyCoupon,
-                remove: words.removeCoupon,
-              }}
+              labels={couponLabels}
               value={coupon}
               onCheck={checkCode}
               onValueChange={setCoupon}
@@ -429,6 +471,11 @@ function describeLooks(theme: Theme) {
     },
     uncertain: {
       opacity: 0.4,
+    },
+    unchecked: {
+      color: theme.mutedForeground,
+      fontSize: 14,
+      lineHeight: 18,
     },
   })
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -17,12 +17,13 @@ import {
   AvatarImage,
   type Presence,
 } from './avatar'
-import { type ChatFile, ChatInput, type ChatInputInstance } from './chat-input'
+import type { ChatFile, ChatInputInstance } from './chat-input'
 import {
   type ConversationLine,
   type ConversationMessage,
   listConversationLines,
 } from './conversation-lines'
+import { DraftField } from './conversation-screen-draft'
 import {
   ConversationMessageRow,
   type MessageActions,
@@ -40,7 +41,9 @@ import type { ScreenInsets } from './screen-frame'
 import { Skeleton } from './skeleton'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useConversationNews } from './use-conversation-news'
 import { useConversationPlace } from './use-conversation-place'
+import { useConversationResend } from './use-conversation-resend'
 import { useRightToLeft } from './use-right-to-left'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 
@@ -66,6 +69,9 @@ export interface WrittenMessage {
 }
 
 interface ConversationScreenProps {
+  // Another id starts the screen over, so a draft or an answer for one person
+  // is never sent to the next.
+  conversationId: string
   person: ConversationPerson
   // The oldest first.
   messages: readonly ConversationMessage[]
@@ -100,12 +106,20 @@ const NO_NAMES: readonly string[] = []
 const NO_FILES: readonly ChatFile[] = []
 const POINT_MILLISECONDS = 1400
 const FIRST_DRAWN_LINES = 20
+const UNHEARD_SIGN = '\u200b'
 // A phone holds what is being read in place when a message comes in below.
 const KEPT_PLACE = { minIndexForVisible: 0 }
 // Some browsers hold the place too, and then it would move twice.
 const LIST_ROOM = { flex: 1, overflowAnchor: 'none' }
 
 export function ConversationScreen({
+  conversationId,
+  ...props
+}: ConversationScreenProps) {
+  return <OneConversation key={conversationId} {...props} />
+}
+
+function OneConversation({
   person,
   messages,
   status = 'ready',
@@ -129,9 +143,17 @@ export function ConversationScreen({
   words: ownWords,
   insets = NO_INSETS,
   style,
-}: ConversationScreenProps) {
+}: Omit<ConversationScreenProps, 'conversationId'>) {
   const looks = useLooks(describeLooks)
-  const words = { ...englishConversationWords, ...ownWords }
+  const words = useMemo(
+    function mixWords() {
+      return { ...englishConversationWords, ...ownWords }
+    },
+    [ownWords],
+  )
+  const isReadable = status == 'ready' || status == 'offline'
+  const isShown = isReadable && messages.length > 0
+  const newsIds = useConversationNews(messages, isReadable)
   const lines = useMemo(
     function listNewestFirst() {
       return listConversationLines(messages, firstUnreadId).reverse()
@@ -152,17 +174,22 @@ export function ConversationScreen({
     measureRoom,
     followScroll,
     followKeys,
-  } = useConversationPlace({ messages, lines })
+  } = useConversationPlace({ messages, lines, isShown })
+  const resend = useConversationResend(messages, onResend)
   const input = useRef<ChatInputInstance>(null)
   const { send, isSending, problem } = useScreenSend(words.stillFailed)
+  const earlierLoad = useScreenSend(words.earlierFailed)
 
-  const [draft, setDraft] = useState(defaultDraft)
   const [chosenId, setChosenId] = useState<string | null>(null)
   const [pointedId, setPointedId] = useState<string | null>(null)
   const [answered, setAnswered] = useState<ConversationMessage | null>(null)
-  // Only what comes in later moves into place.
-  const [firstIds] = useState(function rememberFirstIds() {
-    return new Set(messages.map(readId))
+
+  // The rows keep the same actions, so they are only drawn again when their own
+  // message changes. What the actions need is read when somebody presses.
+  const latest = useRef({ goToMessage, onCopy, resend })
+
+  useLayoutEffect(function rememberLatest() {
+    latest.current = { goToMessage, onCopy, resend }
   })
 
   useEffect(
@@ -182,56 +209,70 @@ export function ConversationScreen({
     [pointedId],
   )
 
-  function changeDraft(nextDraft: string) {
-    setDraft(nextDraft)
-    onDraftChange?.(nextDraft)
-  }
-
   function sendMessage(text: string) {
     onSend({ text, answerTo: answered?.id })
     setAnswered(null)
     setChosenId(null)
   }
 
-  const actions: MessageActions = {
-    onResend,
-    onChoose: function toggleChosen(messageId) {
-      if (messageId == chosenId) {
-        setChosenId(null)
-        return
-      }
+  const canCopy = onCopy != null
+  const canResend = onResend != null
 
-      setChosenId(messageId)
+  const actions = useMemo(
+    function prepareActions(): MessageActions {
+      return {
+        canCopy,
+        canResend,
+        onChoose: function toggleChosen(messageId) {
+          setChosenId(function toggle(currentId) {
+            if (messageId == currentId) {
+              return null
+            }
+
+            return messageId
+          })
+        },
+        onAnswer: function startAnswer(message) {
+          setAnswered(message)
+          setChosenId(null)
+          input.current?.focus()
+        },
+        onGoTo: function goToAnswered(messageId) {
+          latest.current.goToMessage(messageId)
+          setPointedId(messageId)
+        },
+        onCopy: function copyMessage(message) {
+          latest.current.onCopy?.(message)
+          setChosenId(null)
+        },
+        onResend: function resendMessage(messageId) {
+          latest.current.resend?.(messageId)
+        },
+      }
     },
-    onAnswer: function startAnswer(message) {
-      setAnswered(message)
-      setChosenId(null)
-      input.current?.focus()
-    },
-    onGoTo: function goToAnswered(messageId) {
-      goToMessage(messageId)
-      setPointedId(messageId)
-    },
-    onCopy:
-      onCopy &&
-      function copyMessage(message) {
-        onCopy(message)
-        setChosenId(null)
-      },
-  }
+    [canCopy, canResend],
+  )
 
   const newestMessage = messages.at(-1)
   const isTyping = typingNames.length > 0
-  const isReadable = status == 'ready' || status == 'offline'
+  let spokenTyping = ''
   let spokenNews = ''
 
   if (isTyping) {
-    spokenNews = words.typing(typingNames)
-  } else if (newestMessage != null && firstIds.has(newestMessage.id) == false) {
+    spokenTyping = words.typing(typingNames)
+  }
+
+  if (newestMessage != null && newsIds.has(newestMessage.id)) {
     spokenNews = words.newestSays(
       readAuthorName(newestMessage, person.name, words),
       newestMessage.text,
     )
+  }
+
+  // A screen reader only says what changed, also when somebody writes the same
+  // word twice.
+  if (newsIds.size % 2 == 1) {
+    spokenNews += UNHEARD_SIGN
   }
 
   function showLine({ item: line }: { item: ConversationLine }) {
@@ -266,7 +307,7 @@ export function ConversationScreen({
       <ConversationMessageRow
         actions={actions}
         answered={answeredMessage}
-        entrance={pickEntrance(firstIds.has(message.id))}
+        entrance={pickEntrance(newsIds.has(message.id))}
         isChosen={chosenId == message.id}
         isGroup={isGroup}
         isPointedAt={pointedId == message.id}
@@ -293,15 +334,26 @@ export function ConversationScreen({
   const keyWatcher = { onKeyDown: followKeys }
 
   const typingSign = <View>{isTyping && <TypingSign />}</View>
+  let earlierLabel = words.earlier
+
+  if (earlierLoad.problem != null) {
+    earlierLabel = words.retry
+  }
+
   const earlierButton = (
     <View>
+      {earlierLoad.problem != null && (
+        <Text role="alert" style={looks.earlierProblem}>
+          {earlierLoad.problem.message}
+        </Text>
+      )}
       {onLoadEarlier != null && (
         <ScreenButton
-          isWaiting={isSending}
-          label={words.earlier}
+          isWaiting={earlierLoad.isSending}
+          label={earlierLabel}
           variant="quiet"
           onPress={function loadEarlier() {
-            send(onLoadEarlier)
+            earlierLoad.send(onLoadEarlier)
           }}
         />
       )}
@@ -365,7 +417,7 @@ export function ConversationScreen({
         </View>
       )}
 
-      {isReadable && messages.length > 0 && (
+      {isShown && (
         <View ref={room} style={looks.room}>
           <FlatList
             contentContainerStyle={looks.content}
@@ -404,6 +456,7 @@ export function ConversationScreen({
         </View>
       )}
 
+      <Announcement words={spokenTyping} />
       <Announcement words={spokenNews} />
 
       <View style={[looks.footer, { paddingBottom: insets.bottom + 8 }]}>
@@ -420,20 +473,15 @@ export function ConversationScreen({
           />
         )}
 
-        <ChatInput
-          attachLabel={words.attach}
-          entrance="none"
+        <DraftField
+          defaultDraft={defaultDraft}
           files={files}
-          label={words.message}
-          placeholder={words.message}
-          ref={input}
-          removeLabel={words.removeFile}
-          sendLabel={words.send}
-          value={draft}
-          onChangeText={changeDraft}
+          input={input}
+          words={words}
+          onAttach={onAttach}
+          onDraftChange={onDraftChange}
+          onRemoveFile={onRemoveFile}
           onSend={sendMessage}
-          {...(onAttach != null && { onAttach })}
-          {...(onRemoveFile != null && { onRemove: onRemoveFile })}
         />
       </View>
     </KeyboardAvoidingView>
@@ -717,16 +765,12 @@ function describeAnswer(
   return words.answerTo(readAuthorName(message, personName, words))
 }
 
-function pickEntrance(wasThereFromTheStart: boolean): EntrancePreset {
-  if (wasThereFromTheStart) {
-    return 'none'
+function pickEntrance(isNews: boolean): EntrancePreset {
+  if (isNews) {
+    return 'rise'
   }
 
-  return 'rise'
-}
-
-function readId(message: ConversationMessage) {
-  return message.id
+  return 'none'
 }
 
 function readKey(line: ConversationLine) {
@@ -961,6 +1005,14 @@ function describeLooks(theme: Theme) {
       textAlign: 'center',
     },
     problem: {
+      color: theme.destructive,
+      fontSize: 15,
+      lineHeight: 21,
+      textAlign: 'center',
+    },
+    earlierProblem: {
+      paddingTop: 12,
+      paddingHorizontal: 24,
       color: theme.destructive,
       fontSize: 15,
       lineHeight: 21,

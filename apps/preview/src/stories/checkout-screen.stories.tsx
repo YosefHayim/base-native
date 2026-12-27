@@ -1,8 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { CheckoutScreen, type PaymentAnswer } from 'base-native/checkout-screen'
 import { useState } from 'react'
-import { Pressable, Text, View } from 'react-native'
-import { expect, fn, waitFor } from 'storybook/test'
+import {
+  AccessibilityInfo,
+  Platform,
+  Pressable,
+  Text,
+  View,
+} from 'react-native'
+import { expect, fn, mocked, spyOn, waitFor } from 'storybook/test'
 
 import shop from '@/copy/buying-flow.json'
 
@@ -35,12 +41,28 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
+// The words on the screen, without the unseen ones for a screen reader.
+const DRAWN = { ignore: '[aria-live]' }
+
 async function takePayment(): Promise<PaymentAnswer> {
+  return { status: 'paid' }
+}
+
+async function takePaymentSlowly(): Promise<PaymentAnswer> {
+  await new Promise(function waitALittle(resolve) {
+    setTimeout(resolve, 200)
+  })
+
   return { status: 'paid' }
 }
 
 async function loseConnection(): Promise<PaymentAnswer> {
   throw new Error('Network request failed')
+}
+
+// What response.json() gives when the server broke.
+async function answerWithError(): Promise<PaymentAnswer> {
+  return JSON.parse('{ "error": "Internal Server Error" }')
 }
 
 async function neverAnswer(): Promise<PaymentAnswer> {
@@ -89,6 +111,7 @@ async function payAgainUnderTheSameId({ canvas, userEvent, args }: PlayStep) {
   await expect(
     await canvas.findByText(
       'Your payment never arrived, and nothing was charged.',
+      DRAWN,
     ),
   ).toBeVisible()
 
@@ -103,7 +126,7 @@ async function payAgainUnderTheSameId({ canvas, userEvent, args }: PlayStep) {
 
 async function payWithAnotherCard({ canvas, userEvent, args }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: 'Pay €80.90' }))
-  await expect(await canvas.findByText('Not enough on it')).toBeVisible()
+  await expect(await canvas.findByText('Not enough on it', DRAWN)).toBeVisible()
 
   await userEvent.click(canvas.getByRole('button', { name: 'Pay another way' }))
   await expect(args.onPayment).toHaveBeenCalledTimes(1)
@@ -128,7 +151,7 @@ async function askBeforeAnythingElse({ canvas, args }: PlayStep) {
 async function sayWhatIsMissing({ canvas, userEvent, args }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: 'Pay €80.90' }))
 
-  await expect(canvas.getByText('Say how you pay')).toBeVisible()
+  await expect(canvas.getByText('Say how you pay', DRAWN)).toBeVisible()
   await expect(args.onPay).not.toHaveBeenCalled()
 }
 
@@ -136,7 +159,7 @@ async function payNothingOffline({ canvas, userEvent, args }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: 'Pay €80.90' }))
 
   await expect(
-    canvas.getByText('You can pay as soon as you are back online.'),
+    canvas.getByText('You can pay as soon as you are back online.', DRAWN),
   ).toBeVisible()
   await expect(args.onPay).not.toHaveBeenCalled()
 }
@@ -162,7 +185,183 @@ async function neverTakeAnUnseenAmount({ canvas, userEvent, args }: PlayStep) {
   )
 }
 
+async function showWhatWasCharged({ canvas }: PlayStep) {
+  await expect(await canvas.findByText('Paid. Thank you!')).toBeVisible()
+  await expect(canvas.getByText('€80.90')).toBeVisible()
+}
+
+async function payTheNextOrder({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Pay €80.90' }))
+  await expect(await canvas.findByText('Paid. Thank you!')).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Next order' }))
+  await userEvent.click(
+    await canvas.findByRole('button', { name: 'Pay €80.90' }),
+  )
+  await waitFor(function paysNextOrder() {
+    return expect(args.onPay).toHaveBeenLastCalledWith({
+      paymentId: '4822-1',
+      total: 8090,
+    })
+  })
+}
+
+// The app keeps one payment. An old answer must not take its place.
+async function keepTheNextOrder({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Pay €80.90' }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Next order' }))
+  await new Promise(function waitForOldAnswer(resolve) {
+    setTimeout(resolve, 500)
+  })
+
+  await expect(args.onPaymentChange).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({ status: 'paying', orderId: '4821' }),
+  )
+  await expect(canvas.getByRole('button', { name: 'Pay €80.90' })).toBeEnabled()
+}
+
+async function payAnotherAmount({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Pay €80.90' }))
+  await expect(
+    await canvas.findByText(
+      'Your payment never arrived, and nothing was charged.',
+      DRAWN,
+    ),
+  ).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Raise the price' }))
+  await waitFor(
+    async function paysWithNewId() {
+      await userEvent.click(canvas.getByRole('button', { name: 'Pay €90.90' }))
+      await expect(args.onPay).toHaveBeenLastCalledWith({
+        paymentId: '4821-2',
+        total: 9090,
+      })
+    },
+    { timeout: 3000, interval: 300 },
+  )
+}
+
+async function readServerErrorAsUnsure({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Pay €80.90' }))
+
+  await expect(
+    await canvas.findByText('We lost the connection while you paid'),
+  ).toBeVisible()
+  await waitFor(function canAskAgain() {
+    return expect(
+      canvas.getByRole('button', { name: 'Ask again' }),
+    ).toBeEnabled()
+  })
+  await expect(canvas.queryByRole('button', { name: /^Pay/ })).toBeNull()
+  await expect(args.onPay).toHaveBeenCalledTimes(1)
+}
+
+async function sayItOnce({ canvas, canvasElement, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Pay €80.90' }))
+  await expect(await canvas.findByText('Not enough on it', DRAWN)).toBeVisible()
+
+  const speakingParts = [
+    ...canvasElement.querySelectorAll('[aria-live], [role="alert"]'),
+  ]
+  const partsWithProblem = speakingParts.filter(function saysProblem(part) {
+    return part.textContent.includes('Not enough on it')
+  })
+
+  await expect(partsWithProblem).toHaveLength(1)
+}
+
+async function sayItOnAPhone({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Pay €80.90' }))
+  await expect(await canvas.findByText('Not enough on it', DRAWN)).toBeVisible()
+
+  const spokenWords = mocked(
+    AccessibilityInfo.announceForAccessibility,
+  ).mock.calls.flat()
+
+  await expect(spokenWords).toEqual([
+    'Paying €80.90. This takes a few seconds.',
+    'Not enough on it',
+  ])
+}
+
 export const Paying: Story = { play: payExactlyWhatTheButtonSays }
+
+export const FoundPaidLater: Story = {
+  args: {
+    amounts: { lines: [] },
+    defaultPaymentState: {
+      status: 'paying',
+      orderId: '4821',
+      attempt: 1,
+      total: 8090,
+    },
+  },
+  play: showWhatWasCharged,
+}
+
+export const NextOrder: Story = {
+  render: function showNextOrder(args) {
+    return <CheckoutOfNextOrder {...args} />
+  },
+  play: payTheNextOrder,
+}
+
+export const LateAnswerOfOldOrder: Story = {
+  args: { onPay: fn(takePaymentSlowly), onPaymentChange: fn() },
+  render: function showNextOrder(args) {
+    return <CheckoutOfNextOrder {...args} />
+  },
+  play: keepTheNextOrder,
+}
+
+export const NewTotalAfterwards: Story = {
+  args: {
+    onPay: fn(loseConnection),
+    onCheckPayment: fn(async function answerNotCharged() {
+      return { status: 'not-charged' } as const
+    }),
+  },
+  render: function showChangingPrice(args) {
+    return <CheckoutWithNewPrice {...args} />
+  },
+  play: payAnotherAmount,
+}
+
+export const ServerError: Story = {
+  args: { onPay: fn(answerWithError), onCheckPayment: fn(answerWithError) },
+  play: readServerErrorAsUnsure,
+}
+
+export const SaidOnce: Story = {
+  args: {
+    onPay: fn(async function decline() {
+      return { status: 'declined', message: 'Not enough on it' } as const
+    }),
+  },
+  play: sayItOnce,
+}
+
+export const SaidOnAPhone: Story = {
+  args: {
+    onPay: fn(async function decline() {
+      return { status: 'declined', message: 'Not enough on it' } as const
+    }),
+  },
+  beforeEach: function pretendToBeAPhone() {
+    const systemBefore = Platform.OS
+
+    Platform.OS = 'ios'
+    spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(
+      function stayQuiet() {},
+    )
+
+    return function goBackToTheWeb() {
+      Platform.OS = systemBefore
+    }
+  },
+  play: sayItOnAPhone,
+}
 
 export const PressedTwice: Story = {
   args: { onPay: fn(neverAnswer) },
@@ -194,7 +393,14 @@ export const Declined: Story = {
 }
 
 export const ClosedWhilePaying: Story = {
-  args: { defaultPaymentState: { status: 'paying', attempt: 1 } },
+  args: {
+    defaultPaymentState: {
+      status: 'paying',
+      orderId: '4821',
+      attempt: 1,
+      total: 8090,
+    },
+  },
   play: askBeforeAnythingElse,
 }
 
@@ -213,6 +419,26 @@ export const PriceChanges: Story = {
     return <CheckoutWithNewPrice {...args} />
   },
   play: neverTakeAnUnseenAmount,
+}
+
+function CheckoutOfNextOrder(
+  settings: React.ComponentProps<typeof CheckoutScreen>,
+) {
+  const [orderId, setOrderId] = useState('4821')
+
+  return (
+    <View>
+      <Pressable
+        accessibilityRole="button"
+        onPress={function startNextOrder() {
+          setOrderId('4822')
+        }}
+      >
+        <Text>Next order</Text>
+      </Pressable>
+      <CheckoutScreen {...settings} orderId={orderId} />
+    </View>
+  )
 }
 
 function CheckoutWithNewPrice(

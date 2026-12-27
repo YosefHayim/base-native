@@ -78,6 +78,7 @@ export function IdentityCheckExample({
 
     setReview({
       status: 'rejected',
+      id: 'first-answer',
       line: copy.answers.rejected,
       problems: [{ step: 'front', reason: copy.answers.cutCorner }],
     })

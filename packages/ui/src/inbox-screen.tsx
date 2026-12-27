@@ -1,4 +1,10 @@
-import { type ReactNode, useCallback, useEffect, useState } from 'react'
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -19,7 +25,12 @@ import {
   type InboxConversation,
   isWaiting,
 } from './inbox-conversations'
-import { INBOX_FACE_SIDE, INBOX_SIDE_GAP, InboxRow } from './inbox-screen-row'
+import {
+  INBOX_FACE_SIDE,
+  INBOX_SIDE_GAP,
+  InboxRow,
+  InboxSearch,
+} from './inbox-screen-row'
 import { englishInboxWords, type InboxWords } from './inbox-screen-words'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
@@ -79,7 +90,12 @@ export function InboxScreen({
   style,
 }: InboxScreenProps) {
   const looks = useLooks(describeLooks)
-  const words = { ...englishInboxWords, ...ownWords }
+  const words = useMemo(
+    function mixWords() {
+      return { ...englishInboxWords, ...ownWords }
+    },
+    [ownWords],
+  )
 
   const [search, setSearch] = useState(defaultSearch)
   const [isUnreadOnly, setIsUnreadOnly] = useState(false)
@@ -87,12 +103,33 @@ export function InboxScreen({
   const [archivedConversation, setArchivedConversation] =
     useState<InboxConversation | null>(null)
 
+  const knownConversations = useMemo(
+    function leaveOutWhatNobodyKnows() {
+      if (status != 'offline') {
+        return conversations
+      }
+
+      // Nobody knows who is online or typing without a connection.
+      return conversations.map(function quieten(conversation) {
+        return { ...conversation, presence: undefined, typingNames: undefined }
+      })
+    },
+    [conversations, status],
+  )
+
   const { pinnedConversations, otherConversations } = arrangeInbox(
-    conversations,
+    knownConversations,
     { search, isUnreadOnly },
   )
   const shownConversations = [...pinnedConversations, ...otherConversations]
   const hasConversations = conversations.length > 0
+
+  // Only what really left the list was archived.
+  const isArchived =
+    archivedConversation != null &&
+    conversations.every(function isAnother({ id }) {
+      return id != archivedConversation.id
+    })
 
   const changeOpenRow = useCallback(function changeOpenRow(
     conversationId: string,
@@ -129,15 +166,18 @@ export function InboxScreen({
     [archivedConversation],
   )
 
-  function archive(conversationId: string) {
-    const conversation = conversations.find(function isArchived({ id }) {
-      return id == conversationId
-    })
+  const archive = useCallback(
+    function archive(conversationId: string) {
+      const conversation = conversations.find(function isChosen({ id }) {
+        return id == conversationId
+      })
 
-    setOpenRowId(null)
-    setArchivedConversation(conversation ?? null)
-    onArchive?.(conversationId)
-  }
+      setOpenRowId(null)
+      setArchivedConversation(conversation ?? null)
+      onArchive?.(conversationId)
+    },
+    [conversations, onArchive],
+  )
 
   function undoArchive() {
     if (archivedConversation != null) {
@@ -153,22 +193,10 @@ export function InboxScreen({
   }
 
   function showRow({ item: conversation }: { item: InboxConversation }) {
-    let shownConversation = conversation
-
-    // Nobody knows who is online or typing without a connection.
-    if (status == 'offline') {
-      shownConversation = {
-        ...conversation,
-        presence: undefined,
-        typingNames: undefined,
-      }
-    }
-
     return (
       <InboxRow
-        conversation={shownConversation}
+        conversation={conversation}
         open={openRowId == conversation.id}
-        search={search}
         words={words}
         onArchive={onArchive && archive}
         onOpenChange={changeOpenRow}
@@ -251,30 +279,32 @@ export function InboxScreen({
       )}
 
       {status != 'loading' && status != 'failed' && (
-        <FlatList
-          ListEmptyComponent={
-            <EmptyNote
-              hasConversations={hasConversations}
-              search={search}
-              words={words}
-              onCompose={onCompose}
-              onShowEverything={showEverything}
-            />
-          }
-          ListFooterComponent={<View>{footer}</View>}
-          ListHeaderComponent={header}
-          contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
-          data={shownConversations}
-          extraData={openRowId}
-          initialNumToRender={ROWS_ON_ONE_SCREEN}
-          keyExtractor={readId}
-          keyboardShouldPersistTaps="handled"
-          renderItem={showRow}
-          style={looks.list}
-        />
+        <InboxSearch value={search}>
+          <FlatList
+            ListEmptyComponent={
+              <EmptyNote
+                hasConversations={hasConversations}
+                search={search}
+                words={words}
+                onCompose={onCompose}
+                onShowEverything={showEverything}
+              />
+            }
+            ListFooterComponent={<View>{footer}</View>}
+            ListHeaderComponent={header}
+            contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+            data={shownConversations}
+            extraData={openRowId}
+            initialNumToRender={ROWS_ON_ONE_SCREEN}
+            keyExtractor={readId}
+            keyboardShouldPersistTaps="handled"
+            renderItem={showRow}
+            style={looks.list}
+          />
+        </InboxSearch>
       )}
 
-      {archivedConversation != null && onUndoArchive != null && (
+      {isArchived && onUndoArchive != null && (
         <View style={[looks.undoPlace, { bottom: insets.bottom + 16 }]}>
           <View style={looks.undoBar}>
             <Text numberOfLines={2} style={looks.undoWords}>

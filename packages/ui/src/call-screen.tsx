@@ -50,6 +50,9 @@ interface CallScreenProps {
   status?: CallStatus
   // Date.now() of the moment they answered.
   startedAt?: number | undefined
+  // Date.now() of the moment it ended. Without it the screen reads the clock
+  // when the status becomes ended.
+  endedAt?: number | undefined
   connection?: CallConnection
   // How loud each voice is right now, from 0 to 1.
   yourLevel?: number
@@ -57,6 +60,9 @@ interface CallScreenProps {
   // The views of your video package. Without theirs you see their face.
   yourVideo?: ReactNode
   theirVideo?: ReactNode
+  // What the microphone, the speaker and the camera really do. The screen never
+  // guesses: a press only asks the app, and without its callback there is no
+  // button. Without video, the camera is on while there is yourVideo.
   muted?: boolean
   onMutedChange?: ((muted: boolean) => void) | undefined
   speaker?: boolean
@@ -81,16 +87,17 @@ export function CallScreen({
   person,
   status = 'connected',
   startedAt,
+  endedAt,
   connection = 'good',
   yourLevel = 0,
   theirLevel = 0,
   yourVideo,
   theirVideo,
-  muted: heldMuted,
+  muted: isMuted = false,
   onMutedChange,
-  speaker: heldSpeaker,
+  speaker: isOnSpeaker = false,
   onSpeakerChange,
-  video: heldVideo,
+  video: isFilming = yourVideo != null,
   onVideoChange,
   onFlipCamera,
   small: heldSmall,
@@ -105,13 +112,7 @@ export function CallScreen({
   const looks = useLooks(describeLooks)
   const words = { ...englishCallWords, ...ownWords }
 
-  const [ownMuted, setOwnMuted] = useState(false)
-  const [ownSpeaker, setOwnSpeaker] = useState(false)
-  const [ownVideo, setOwnVideo] = useState(yourVideo != null)
   const [ownSmall, setOwnSmall] = useState(false)
-  const isMuted = heldMuted ?? ownMuted
-  const isOnSpeaker = heldSpeaker ?? ownSpeaker
-  const isFilming = heldVideo ?? ownVideo
   const isSmall = heldSmall ?? ownSmall
 
   const [room, setRoom] = useState({ width: 0, height: 0 })
@@ -131,7 +132,8 @@ export function CallScreen({
 
   const hasBigVideo = bigVideo != null
   const hasYourPicture = status == 'connected' && isFilming && yourVideo != null
-  const time = writeCallTime(useCallSeconds(startedAt, isOver))
+  const seconds = useCallSeconds({ startedAt, endedAt, isOver })
+  const time = writeCallTime(seconds ?? 0)
   let warning: CallWarning | null = null
 
   if (status == 'connected') {
@@ -150,27 +152,12 @@ export function CallScreen({
     setRoom({ width, height })
   }
 
-  function changeMuted(nextMuted: boolean) {
-    setOwnMuted(nextMuted)
-    onMutedChange?.(nextMuted)
-  }
-
-  function changeSpeaker(nextSpeaker: boolean) {
-    setOwnSpeaker(nextSpeaker)
-    onSpeakerChange?.(nextSpeaker)
-  }
-
-  function changeVideo(nextVideo: boolean) {
-    setOwnVideo(nextVideo)
-    onVideoChange?.(nextVideo)
-  }
-
   function changeSmall(nextSmall: boolean) {
     setOwnSmall(nextSmall)
     onSmallChange?.(nextSmall)
   }
 
-  let secondButton = (
+  let secondButton: ReactNode = onSpeakerChange != null && (
     <CallButton
       icon="volume"
       isOnPicture={hasBigVideo}
@@ -178,7 +165,7 @@ export function CallScreen({
       pressed={isOnSpeaker}
       variant={pickSwitchVariant(isOnSpeaker)}
       onPress={function toggleSpeaker() {
-        changeSpeaker(isOnSpeaker == false)
+        onSpeakerChange(isOnSpeaker == false)
       }}
     />
   )
@@ -263,7 +250,7 @@ export function CallScreen({
             <Text style={[looks.line, hasBigVideo && looks.onPicture]}>
               {line}
             </Text>
-            {isOver && startedAt != null && (
+            {isOver && seconds != null && (
               <Text style={looks.line}>{words.lasted(time)}</Text>
             )}
           </View>
@@ -289,12 +276,8 @@ export function CallScreen({
                   personName={person.name}
                   warning={warning}
                   words={words}
-                  onTurnOffVideo={function turnOffVideo() {
-                    changeVideo(false)
-                  }}
-                  onUnmute={function unmute() {
-                    changeMuted(false)
-                  }}
+                  onMutedChange={onMutedChange}
+                  onVideoChange={onVideoChange}
                 />
               )}
             </View>
@@ -302,17 +285,19 @@ export function CallScreen({
 
           {isOver == false && (
             <View style={looks.buttons}>
-              <CallButton
-                icon="microphone"
-                isCrossed={isMuted}
-                isOnPicture={hasBigVideo}
-                label={pickMuteLabel(isMuted, words)}
-                pressed={isMuted}
-                variant={pickSwitchVariant(isMuted)}
-                onPress={function toggleMuted() {
-                  changeMuted(isMuted == false)
-                }}
-              />
+              {onMutedChange != null && (
+                <CallButton
+                  icon="microphone"
+                  isCrossed={isMuted}
+                  isOnPicture={hasBigVideo}
+                  label={pickMuteLabel(isMuted, words)}
+                  pressed={isMuted}
+                  variant={pickSwitchVariant(isMuted)}
+                  onPress={function toggleMuted() {
+                    onMutedChange(isMuted == false)
+                  }}
+                />
+              )}
 
               {secondButton}
 
@@ -324,7 +309,7 @@ export function CallScreen({
                   pressed={isFilming}
                   variant={pickSwitchVariant(isFilming)}
                   onPress={function toggleVideo() {
-                    changeVideo(isFilming == false)
+                    onVideoChange(isFilming == false)
                   }}
                 />
               )}

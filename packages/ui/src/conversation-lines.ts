@@ -129,6 +129,11 @@ export function pickConversationMove({
   current,
   wasAtNewest,
 }: MessagesChange): ConversationMove {
+  // The first load opens where it should. Nothing new came in yet.
+  if (earlier.length == 0) {
+    return 'stay'
+  }
+
   const newestMessage = current.at(-1)
   const hasNewMessage = newestMessage?.id != earlier.at(-1)?.id
 
@@ -166,6 +171,34 @@ export function pickKeyScroll(key: string, roomHeight: number) {
     default:
       return 0
   }
+}
+
+// The messages an empty screen gets first. One message in a conversation that
+// was empty and ready is somebody saying hello. All others were loaded.
+export function wereOnlyLoaded(
+  messages: readonly ConversationMessage[],
+  wasReadable: boolean,
+) {
+  return wasReadable == false || messages.length > 1
+}
+
+// Everything after the newest message that was there first. Older messages that
+// load above are not news.
+export function listNewsIds(
+  messages: readonly ConversationMessage[],
+  newestFirstId: string | undefined,
+) {
+  const newestFirstPosition = messages.findIndex(function isIt({ id }) {
+    return id == newestFirstId
+  })
+
+  if (newestFirstId != null && newestFirstPosition == -1) {
+    return []
+  }
+
+  return messages.slice(newestFirstPosition + 1).map(function readId({ id }) {
+    return id
+  })
 }
 
 export function countMessagesAfter(

@@ -83,6 +83,105 @@ export type DashboardPart =
 // What was pressed on this screen, over what the app said.
 export type DoneTasks = Readonly<Record<string, boolean>>
 
+interface PressedTask {
+  isDone: boolean
+  // What the app said when it was pressed.
+  wasDone: boolean
+  isSaving: boolean
+  // The app has said something else since then.
+  hasNews: boolean
+}
+
+export type PressedTasks = Readonly<Record<string, PressedTask>>
+
+// A press shows at once and holds while it is saved. After that, the first
+// news from the app about this task wins, and the press is forgotten.
+export function hearTheApp(
+  pressedTasks: PressedTasks,
+  tasks: readonly DashboardTask[],
+): PressedTasks {
+  const heardTasks: Record<string, PressedTask> = {}
+  let hasChanged = false
+
+  for (const [taskId, pressed] of Object.entries(pressedTasks)) {
+    const task = tasks.find(function isPressed({ id }) {
+      return id == taskId
+    })
+
+    const saysSomethingElse =
+      task == null || (task.done == true) != pressed.wasDone
+
+    const hasNews = pressed.hasNews || saysSomethingElse
+    const isForgotten = hasNews && pressed.isSaving == false
+
+    if (isForgotten == false) {
+      heardTasks[taskId] = { ...pressed, hasNews }
+    }
+
+    if (isForgotten || hasNews != pressed.hasNews) {
+      hasChanged = true
+    }
+  }
+
+  if (hasChanged) {
+    return heardTasks
+  }
+
+  return pressedTasks
+}
+
+export function answerPress(
+  pressedTasks: PressedTasks,
+  taskId: string,
+): PressedTasks {
+  const pressed = pressedTasks[taskId]
+
+  if (pressed == null) {
+    return pressedTasks
+  }
+
+  return { ...pressedTasks, [taskId]: { ...pressed, isSaving: false } }
+}
+
+export function forgetPress(
+  pressedTasks: PressedTasks,
+  taskId: string,
+): PressedTasks {
+  const { [taskId]: _forgotten, ...otherTasks } = pressedTasks
+
+  return otherTasks
+}
+
+export function listDoneTasks(pressedTasks: PressedTasks): DoneTasks {
+  const doneTasks: Record<string, boolean> = {}
+
+  for (const [taskId, { isDone }] of Object.entries(pressedTasks)) {
+    doneTasks[taskId] = isDone
+  }
+
+  return doneTasks
+}
+
+interface SpokenNumber {
+  label: string
+  amount: string
+  change?: DashboardChange | undefined
+}
+
+export function writeSpokenNumber({
+  label,
+  amount,
+  change,
+}: SpokenNumber): string {
+  const spokenParts = [label, amount]
+
+  if (change != null) {
+    spokenParts.push(change.line)
+  }
+
+  return spokenParts.join(', ')
+}
+
 export function isTaskDone(task: DashboardTask, doneTasks: DoneTasks): boolean {
   const isPressedDone = doneTasks[task.id]
 
@@ -113,6 +212,21 @@ export function readDay(
   parts: readonly DashboardPart[],
   doneTasks: DoneTasks,
 ): DashboardDay | null {
+  const allTasks = listAllTasks(parts)
+
+  if (allTasks == null) {
+    return null
+  }
+
+  return {
+    taskCount: allTasks.length,
+    openCount: listOpenTasks(allTasks, doneTasks).length,
+  }
+}
+
+export function listAllTasks(
+  parts: readonly DashboardPart[],
+): DashboardTask[] | null {
   const taskLists = parts.filter(function hasTasks(part) {
     return part.kind == 'tasks'
   })
@@ -125,14 +239,9 @@ export function readDay(
     return null
   }
 
-  const allTasks = taskLists.flatMap(function readTasks({ tasks }) {
+  return taskLists.flatMap(function readTasks({ tasks }) {
     return tasks
   })
-
-  return {
-    taskCount: allTasks.length,
-    openCount: listOpenTasks(allTasks, doneTasks).length,
-  }
 }
 
 // The one task to look at now: what is late comes first, then the app's order.

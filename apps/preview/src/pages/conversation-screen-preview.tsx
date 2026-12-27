@@ -35,6 +35,7 @@ export function ConversationScreenPreview() {
       </ScreenState>
       <ScreenState line={states.groupLine} name={states.group}>
         <ConversationScreen
+          conversationId="studio"
           group={true}
           messages={exampleGroupMessages}
           person={{ name: copy.group, line: copy.groupLine }}
@@ -53,6 +54,7 @@ export function ConversationScreenPreview() {
       </ScreenState>
       <ScreenState line={states.emptyLine} name={states.empty}>
         <ConversationScreen
+          conversationId="noa"
           messages={[]}
           person={noa}
           onBack={exampleApp.opensAnotherScreen}

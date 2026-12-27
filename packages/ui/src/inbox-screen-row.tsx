@@ -1,11 +1,13 @@
-import { memo, useRef, useState } from 'react'
+import { createContext, memo, useContext, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
   Platform,
   Pressable,
   type PressableStateCallbackType,
+  type StyleProp,
   StyleSheet,
   Text,
+  type TextStyle,
   View,
 } from 'react-native'
 
@@ -18,9 +20,11 @@ import type { InboxWords } from './inbox-screen-words'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
+// Every letter of a search reaches only the marked texts, not whole rows.
+export const InboxSearch = createContext('')
+
 interface InboxRowProps {
   conversation: InboxConversation
-  search: string
   words: InboxWords
   open: boolean
   onOpenChange: (conversationId: string, open: boolean) => void
@@ -34,7 +38,6 @@ interface InboxRowProps {
 
 export const InboxRow = memo(function InboxRow({
   conversation,
-  search,
   words,
   open,
   onOpenChange,
@@ -108,6 +111,7 @@ export const InboxRow = memo(function InboxRow({
     endActions.push({
       label: words.archive,
       icon: 'folder',
+      takesRowAway: true,
       onPress: function archive() {
         onArchive(id)
       },
@@ -191,9 +195,7 @@ export const InboxRow = memo(function InboxRow({
 
           <View style={looks.words}>
             <View style={looks.firstLine}>
-              <HighlightText
-                numberOfLines={1}
-                search={search}
+              <SearchedText
                 style={[looks.name, unread && looks.nameUnread]}
                 text={name}
               />
@@ -228,11 +230,7 @@ export const InboxRow = memo(function InboxRow({
             </View>
 
             <View style={looks.secondLine}>
-              <LastLine
-                conversation={conversation}
-                search={search}
-                words={words}
-              />
+              <LastLine conversation={conversation} words={words} />
 
               {unread && (
                 <View style={[looks.count, isMuted && looks.countMuted]}>
@@ -276,15 +274,32 @@ export const InboxRow = memo(function InboxRow({
   )
 })
 
+interface SearchedTextProps {
+  text: string
+  style: StyleProp<TextStyle>
+}
+
+function SearchedText({ text, style }: SearchedTextProps) {
+  const search = useContext(InboxSearch)
+
+  return (
+    <HighlightText
+      numberOfLines={1}
+      search={search}
+      style={style}
+      text={text}
+    />
+  )
+}
+
 interface LastLineProps {
   conversation: InboxConversation
-  search: string
   words: InboxWords
 }
 
 // What matters most right now: who is typing, what you never sent, or the last
 // message.
-function LastLine({ conversation, search, words }: LastLineProps) {
+function LastLine({ conversation, words }: LastLineProps) {
   const looks = useLooks(describeLooks)
   const { typingNames, draft, status, lastMessage } = conversation
 
@@ -315,9 +330,7 @@ function LastLine({ conversation, search, words }: LastLineProps) {
   }
 
   return (
-    <HighlightText
-      numberOfLines={1}
-      search={search}
+    <SearchedText
       style={[looks.message, isUnread(conversation) && looks.messageUnread]}
       text={writeLastMessage(conversation, words)}
     />

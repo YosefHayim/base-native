@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import { Avatar, AvatarImage } from './avatar'
@@ -14,8 +15,11 @@ export interface MessageActions {
   onChoose: (messageId: string) => void
   onAnswer: (message: ConversationMessage) => void
   onGoTo: (messageId: string) => void
-  onCopy: ((message: ConversationMessage) => void) | undefined
-  onResend: ((messageId: string) => void) | undefined
+  onCopy: (message: ConversationMessage) => void
+  onResend: (messageId: string) => void
+  // Whether the app does these two.
+  canCopy: boolean
+  canResend: boolean
 }
 
 interface ConversationMessageRowProps {
@@ -34,7 +38,7 @@ interface ConversationMessageRowProps {
   actions: MessageActions
 }
 
-export function ConversationMessageRow({
+export const ConversationMessageRow = memo(function ConversationMessageRow({
   line,
   answered,
   personName,
@@ -140,12 +144,12 @@ export function ConversationMessageRow({
                 actions.onAnswer(message)
               }}
             />
-            {actions.onCopy != null && (
+            {actions.canCopy && (
               <ToolButton
                 icon="copy"
                 label={words.copy}
                 onPress={function copy() {
-                  actions.onCopy?.(message)
+                  actions.onCopy(message)
                 }}
               />
             )}
@@ -158,7 +162,7 @@ export function ConversationMessageRow({
       </View>
     </View>
   )
-}
+})
 
 interface ToolButtonProps {
   icon: IconName
@@ -244,15 +248,15 @@ function StatusLine({ message, words, actions }: StatusLineProps) {
       <Pressable
         accessibilityLabel={`${words.notSent}. ${words.resend}`}
         accessibilityRole="button"
-        disabled={actions.onResend == null}
+        disabled={actions.canResend == false}
         style={looks.failed}
         onPress={function resend() {
-          actions.onResend?.(message.id)
+          actions.onResend(message.id)
         }}
       >
         <Icon color={theme.destructive} height={16} name="warning" width={16} />
         <Text style={looks.failedWords}>{words.notSent}</Text>
-        {actions.onResend != null && (
+        {actions.canResend && (
           <Text style={[looks.failedWords, looks.resend]}>{words.resend}</Text>
         )}
       </Pressable>

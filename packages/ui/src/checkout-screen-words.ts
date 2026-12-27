@@ -29,6 +29,8 @@ export interface CheckoutWords {
   unsureLine: string
   checkAgain: string
   notCharged: string
+  // When the answer of the bank came without words.
+  declined: string
   otherPayment: string
   offline: string
   offlinePay: string
@@ -75,6 +77,7 @@ export const englishCheckoutWords: CheckoutWords = {
     "We're finding out whether your payment arrived. You won't pay twice.",
   checkAgain: 'Ask again',
   notCharged: 'Your payment never arrived, and nothing was charged.',
+  declined: 'Your bank said no. Nothing was charged.',
   otherPayment: 'Pay another way',
   offline: "You're offline. Your order is safe.",
   offlinePay: 'You can pay as soon as you are back online.',
@@ -87,7 +90,7 @@ export const englishCheckoutWords: CheckoutWords = {
   track: 'Follow your order',
   done: 'Done',
   failedTitle: "Your order didn't load",
-  failedLine: 'Nothing was charged.',
+  failedLine: 'Check your connection and try again.',
   failed: "That didn't work. Check your connection and try again.",
   retry: 'Try again',
 }

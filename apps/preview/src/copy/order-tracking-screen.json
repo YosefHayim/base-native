@@ -16,7 +16,9 @@
     "loading": "Loading",
     "loadingLine": "Before your app has the parcel",
     "failed": "Didn't load",
-    "failedLine": "The parcel is still on its way"
+    "failedLine": "Says nothing about the parcel",
+    "unknown": "An unknown place",
+    "unknownLine": "Your app doesn't list this stop, so nothing is claimed"
   },
   "installCommand": "npx base-native add order-tracking-screen",
   "manualImport": "import { OrderTrackingScreen } from 'base-native/order-tracking-screen'",
@@ -40,7 +42,7 @@
     {
       "name": "currentStopId",
       "kind": "string",
-      "notes": "Where it is now. The last stop means delivered. Required."
+      "notes": "Where it is now. The last stop means delivered. For an id that isn't in stops, the screen says that nobody knows. Required."
     },
     {
       "name": "status",
@@ -149,8 +151,9 @@
     "copyOrderNumber": "Spoken. Default Copy the order number.",
     "copied": "Default Copied.",
     "help": "The button at the bottom. Default Something is wrong.",
-    "failedTitle": "Default We can't find your parcel right now.",
-    "failedLine": "Under failedTitle.",
+    "placeUnknown": "When currentStopId isn't one of the stops. Default We don't know where it is right now.",
+    "failedTitle": "Default We can't show your parcel right now.",
+    "failedLine": "Default Check your connection and try again.",
     "failed": "When onRetry throws.",
     "retry": "Default Try again."
   },
@@ -167,6 +170,7 @@
     "offlineSince": "Keine Verbindung. Stand von {time}.",
     "history": "Der ganze Weg",
     "stopCount": "{number} von {count}",
+    "placeUnknown": "Wir wissen gerade nicht, wo es ist",
     "order": "Bestellung {number}",
     "help": "Etwas stimmt nicht"
   }

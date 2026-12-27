@@ -27,6 +27,7 @@ export function IncomingCallScreenPreview() {
         name={states.video}
       >
         <IncomingCallScreen
+          callId="noa-calls"
           insets={FULL_PHONE_INSETS}
           kind="video"
           person={{ name: copy.person }}
@@ -83,6 +84,7 @@ function VoiceCall({ hasMissed = false }: VoiceCallProps) {
 
   return (
     <IncomingCallScreen
+      callId="noa-calls"
       note={note}
       person={{ name: copy.person }}
       status={status}

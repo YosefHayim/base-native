@@ -59,7 +59,7 @@
     {
       "name": "onUndoArchive",
       "kind": "(conversationId: string) => void",
-      "notes": "Shows Undo for six seconds after archiving."
+      "notes": "Shows Undo for six seconds, once the conversation is gone from conversations."
     },
     {
       "name": "onCompose",

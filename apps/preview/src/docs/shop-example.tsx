@@ -158,6 +158,12 @@ export const exampleShop = {
     }
   },
 
+  async cannotCheckCoupon(): Promise<CouponAnswer> {
+    await waitLikeANetwork()
+
+    throw new Error('Network request failed')
+  },
+
   async takesPayment(): Promise<PaymentAnswer> {
     await waitLikeANetwork()
 

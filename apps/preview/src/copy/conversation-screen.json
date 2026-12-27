@@ -22,8 +22,13 @@
   },
   "installCommand": "npx base-native add conversation-screen",
   "manualImport": "import { ConversationScreen } from 'base-native/conversation-screen'",
-  "codeSample": "import {\n  type ConversationMessage,\n  ConversationScreen,\n  type WrittenMessage,\n} from 'base-native/conversation-screen'\nimport { useState } from 'react'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function NoaPage() {\n  const insets = useSafeAreaInsets()\n  const [messages, setMessages] = useState<ConversationMessage[]>([\n    {\n      id: 'question',\n      text: 'Shall we glaze on Thursday?',\n      day: 'Today',\n      time: '09:12',\n    },\n  ])\n\n  function send({ text, answerTo }: WrittenMessage) {\n    const message: ConversationMessage = {\n      id: createId(),\n      text,\n      answerTo,\n      day: 'Today',\n      time: writeTime(new Date()),\n      mine: true,\n      status: 'sending',\n    }\n\n    setMessages([...messages, message])\n    chat.send(message)\n  }\n\n  return (\n    <ConversationScreen\n      insets={insets}\n      messages={messages}\n      person={{ name: 'Noa Levi', line: 'Online', presence: 'online' }}\n      onBack={router.back}\n      onResend={chat.resend}\n      onSend={send}\n    />\n  )\n}",
+  "codeSample": "import {\n  type ConversationMessage,\n  ConversationScreen,\n  type WrittenMessage,\n} from 'base-native/conversation-screen'\nimport { useState } from 'react'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function NoaPage() {\n  const insets = useSafeAreaInsets()\n  const [messages, setMessages] = useState<ConversationMessage[]>([\n    {\n      id: 'question',\n      text: 'Shall we glaze on Thursday?',\n      day: 'Today',\n      time: '09:12',\n    },\n  ])\n\n  function send({ text, answerTo }: WrittenMessage) {\n    const message: ConversationMessage = {\n      id: createId(),\n      text,\n      answerTo,\n      day: 'Today',\n      time: writeTime(new Date()),\n      mine: true,\n      status: 'sending',\n    }\n\n    setMessages([...messages, message])\n    chat.send(message)\n  }\n\n  return (\n    <ConversationScreen\n      conversationId=\"noa\"\n      insets={insets}\n      messages={messages}\n      person={{ name: 'Noa Levi', line: 'Online', presence: 'online' }}\n      onBack={router.back}\n      onResend={chat.resend}\n      onSend={send}\n    />\n  )\n}",
   "api": [
+    {
+      "name": "conversationId",
+      "kind": "string",
+      "notes": "Another id starts the screen over, so a draft for one person never reaches the next. Required."
+    },
     {
       "name": "person",
       "kind": "ConversationPerson",
@@ -72,7 +77,7 @@
     {
       "name": "onLoadEarlier",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
-      "notes": "Shows the button over the oldest message. What is being read doesn't move when older messages come in."
+      "notes": "Shows the button over the oldest message. What is being read doesn't move when older messages come in. When it fails, the screen says so and offers to try again."
     },
     {
       "name": "defaultDraft",

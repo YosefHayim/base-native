@@ -168,13 +168,8 @@ const PAGE_LINES =
   'M60 15h62v7H60zM60 31h44v7H60zM60 47h52v7H60zM12 72h118v5H12zM12 83h118v5H12z'
 const SHOULDERS = 'M8 100a30 34 0 0 1 60 0z'
 
-export interface StackPiece {
-  shape: PieceShape
-  framed: FramedPicture | undefined
-}
-
 interface PieceStackProps {
-  pieces: readonly StackPiece[]
+  shapes: readonly PieceShape[]
   // Each piece is lifted in turn, as when somebody looks at one after the other.
   isBeingChecked?: boolean
   // Lies on the corner, such as a tick.
@@ -183,12 +178,12 @@ interface PieceStackProps {
 
 // Everything the check needs, lying on a table.
 export function PieceStack({
-  pieces,
+  shapes,
   isBeingChecked = false,
   mark,
 }: PieceStackProps) {
   const looks = useLooks(describeLooks)
-  const lift = useTurns(isBeingChecked, pieces.length)
+  const lift = useTurns(isBeingChecked, shapes.length)
   const placeLooks = {
     front: looks.stackFront,
     page: looks.stackFront,
@@ -198,7 +193,7 @@ export function PieceStack({
 
   return (
     <View aria-hidden={true} style={looks.stack}>
-      {pieces.map(function showPiece({ shape, framed }, turn) {
+      {shapes.map(function showPiece(shape, turn) {
         const liftOfPiece = lift.interpolate({
           inputRange: [turn, turn + 0.35, turn + 0.65, turn + 1],
           outputRange: [0, -LIFT, -LIFT, 0],
@@ -215,7 +210,6 @@ export function PieceStack({
             ]}
           >
             <IdentityPiece
-              framed={framed}
               shape={shape}
               style={[looks.lying, shape == 'back' && looks.lyingBack]}
               width={STACK_WIDTHS[shape]}

@@ -4,6 +4,7 @@ import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
 import { BuyingFlow } from './buying-flow'
+import { CheckoutPaymentTable } from './checkout-payment-table'
 import { CheckoutScreenPreview } from './checkout-screen-preview'
 
 export function CheckoutScreenPage() {
@@ -25,6 +26,7 @@ export function CheckoutScreenPage() {
       title={copy.title}
     >
       <CheckoutScreenPreview />
+      <CheckoutPaymentTable />
     </ComponentPage>
   )
 }

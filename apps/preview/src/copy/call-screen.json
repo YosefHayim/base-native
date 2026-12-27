@@ -7,6 +7,7 @@
   "videoChoice": "Video",
   "notStarted": "Not yet",
   "startedOn": "1 March 2027, 09:12",
+  "endedOn": "1 March 2027, 09:24",
   "states": {
     "calling": "Calling",
     "callingLine": "Rings until they answer",
@@ -48,6 +49,11 @@
       "notes": "Date.now() of the moment they answered. The screen counts from there, also after the phone slept."
     },
     {
+      "name": "endedAt",
+      "kind": "number",
+      "notes": "Date.now() of the moment the call ended. Without it the screen takes the moment it hears of the end."
+    },
+    {
       "name": "connection",
       "kind": "'good' | 'weak' | 'theirsWeak' | 'lost'",
       "notes": "Default good. The screen says whose side is weak."
@@ -75,32 +81,32 @@
     {
       "name": "muted",
       "kind": "boolean",
-      "notes": "Whether your microphone is off. Without it the screen remembers it."
+      "notes": "Whether your microphone is really off. The screen shows only what you say here, and never what was pressed. Default false."
     },
     {
       "name": "onMutedChange",
       "kind": "(muted: boolean) => void",
-      "notes": "Someone pressed Mute."
+      "notes": "Shows Mute. Turn the microphone off, then change muted."
     },
     {
       "name": "speaker",
       "kind": "boolean",
-      "notes": "Whether the sound comes out of the speaker. Without it the screen remembers it."
+      "notes": "Whether the sound comes out of the speaker. Default false."
     },
     {
       "name": "onSpeakerChange",
       "kind": "(speaker: boolean) => void",
-      "notes": "Someone pressed Speaker."
+      "notes": "Shows Speaker. Move the sound, then change speaker."
     },
     {
       "name": "video",
       "kind": "boolean",
-      "notes": "Whether your camera is on. Without it the screen remembers it, and starts with it on when there is yourVideo."
+      "notes": "Whether your camera is on. Without it, it counts as on while there is yourVideo."
     },
     {
       "name": "onVideoChange",
       "kind": "(video: boolean) => void",
-      "notes": "Shows Video."
+      "notes": "Shows Video. Turn the camera on or off, then change video."
     },
     {
       "name": "onFlipCamera",

@@ -25,7 +25,6 @@ export function CallScreenPreview() {
           theirVideo={<NoaInHerStudio />}
           yourVideo={<YouAtHome />}
           onFlipCamera={exampleApp.opensAnotherScreen}
-          onVideoChange={exampleApp.opensAnotherScreen}
         />
       </ScreenState>
       <ScreenState line={states.callingLine} name={states.calling}>
@@ -46,7 +45,6 @@ export function CallScreenPreview() {
           theirVideo={<NoaInHerStudio />}
           yourVideo={<YouAtHome />}
           onFlipCamera={exampleApp.opensAnotherScreen}
-          onVideoChange={exampleApp.opensAnotherScreen}
         />
       </ScreenState>
       <ScreenState line={states.lostLine} name={states.lost}>
@@ -73,8 +71,11 @@ type StillCallProps = Omit<
 >
 
 // The clock is only read once the page stands, so the built page matches.
-function StillCall(props: StillCallProps) {
+function StillCall({ muted = false, ...props }: StillCallProps) {
   const [startedAt, setStartedAt] = useState<number | undefined>()
+  const [isMuted, setIsMuted] = useState(muted)
+  const [isOnSpeaker, setIsOnSpeaker] = useState(false)
+  const [isFilming, setIsFilming] = useState(props.yourVideo != null)
 
   useEffect(function startInThePast() {
     const starting = setTimeout(function start() {
@@ -90,11 +91,17 @@ function StillCall(props: StillCallProps) {
     <CallScreen
       person={{ name: copy.person }}
       startedAt={startedAt}
+      muted={isMuted}
+      speaker={isOnSpeaker}
       theirLevel={0.5}
+      video={isFilming}
       onCallAgain={exampleApp.opensAnotherScreen}
       onClose={exampleApp.opensAnotherScreen}
       onEnd={exampleApp.opensAnotherScreen}
+      onMutedChange={setIsMuted}
+      onSpeakerChange={setIsOnSpeaker}
       {...props}
+      {...(props.yourVideo != null && { onVideoChange: setIsFilming })}
     />
   )
 }

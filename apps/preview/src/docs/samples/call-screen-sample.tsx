@@ -14,6 +14,8 @@ export function CallScreenSample() {
         theirVideo={<NoaInHerStudio />}
         yourVideo={<YouAtHome />}
         onEnd={exampleApp.opensAnotherScreen}
+        onMutedChange={exampleApp.opensAnotherScreen}
+        onVideoChange={exampleApp.opensAnotherScreen}
       />
     </ScreenSample>
   )

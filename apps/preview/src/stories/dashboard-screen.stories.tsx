@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { Button } from 'base-native/button'
 import { DashboardScreen } from 'base-native/dashboard-screen'
+import { useState } from 'react'
 import { expect, fn } from 'storybook/test'
 
 import copy from '@/copy/dashboard-screen.json'
@@ -86,6 +88,90 @@ async function tryOnePartAgain({ canvas, userEvent }: PlayStep) {
 async function stayHonestWithoutTasks({ canvas }: PlayStep) {
   await expect(canvas.getByText("To do didn't load")).toBeVisible()
   await expect(canvas.queryByText('Nothing needs you today')).toBeNull()
+}
+
+interface SharedListProps {
+  onTaskDone: (taskId: string, isDone: boolean) => void
+}
+
+// Somebody else works on the same list.
+function SharedList({ onTaskDone }: SharedListProps) {
+  const [isKilnDone, setIsKilnDone] = useState(false)
+
+  function saveTask(taskId: string, isDone: boolean) {
+    onTaskDone(taskId, isDone)
+    setIsKilnDone(isDone)
+  }
+
+  return (
+    <>
+      <DashboardScreen
+        greeting={copy.greeting}
+        parts={[
+          {
+            kind: 'numbers',
+            id: 'today',
+            numbers: [
+              {
+                id: 'guests',
+                label: 'Guests today',
+                amount: '14',
+                change: { line: '2 more than last Tuesday', trend: 'up' },
+                onPress: retryNumbers,
+              },
+            ],
+          },
+          {
+            kind: 'tasks',
+            id: 'tasks',
+            title: 'To do',
+            tasks: [
+              { id: 'kiln', title: 'Load kiln 2', done: isKilnDone },
+              { id: 'clay', title: 'Order clay' },
+            ],
+          },
+        ]}
+        onTaskDone={saveTask}
+      />
+      <Button
+        label="Daniel opens it again"
+        onPress={function openTheTaskAgain() {
+          setIsKilnDone(false)
+        }}
+      />
+    </>
+  )
+}
+
+async function hearFromSomebodyElse({ canvas, userEvent, args }: PlayStep) {
+  await expect(
+    canvas.getByRole('button', {
+      name: 'Guests today, 14, 2 more than last Tuesday',
+    }),
+  ).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('checkbox', { name: 'Load kiln 2' }))
+  await expect(args.onTaskDone).toHaveBeenCalledWith('kiln', true)
+  await canvas.findByRole('checkbox', { name: 'Load kiln 2', checked: true })
+
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Daniel opens it again' }),
+  )
+  await canvas.findByRole('checkbox', { name: 'Load kiln 2', checked: false })
+  await expect(canvas.getByText('2 things need you today')).toBeVisible()
+}
+
+export const SharedWithOthers: Story = {
+  render: function showSharedList({ onTaskDone }) {
+    return (
+      <SharedList
+        onTaskDone={function reportTask(taskId, isDone) {
+          onTaskDone?.(taskId, isDone)
+        }}
+      />
+    )
+  },
+  play: hearFromSomebodyElse,
 }
 
 export const TheWholeDay: Story = {

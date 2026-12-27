@@ -32,6 +32,16 @@ export function CartScreenPreview() {
           defaultItems={bowlAndApron}
         />
       </ScreenState>
+      <ScreenState
+        line={copy.states.uncheckedLine}
+        name={copy.states.unchecked}
+      >
+        <ExampleCart
+          defaultCoupon={copy.exampleCoupon}
+          defaultItems={bowlAndApron}
+          onCheckCoupon={exampleShop.cannotCheckCoupon}
+        />
+      </ScreenState>
       <ScreenState line={copy.states.emptyLine} name={copy.states.empty}>
         <ExampleCart defaultItems={[]} />
       </ScreenState>
@@ -54,10 +64,14 @@ export function CartScreenPreview() {
 
 type ExampleCartProps = Pick<
   ComponentProps<typeof CartScreen>,
-  'defaultCoupon' | 'defaultItems' | 'status'
+  'defaultCoupon' | 'defaultItems' | 'onCheckCoupon' | 'status'
 >
 
-function ExampleCart({ defaultItems = shopItems, ...state }: ExampleCartProps) {
+function ExampleCart({
+  defaultItems = shopItems,
+  onCheckCoupon = exampleShop.checkCoupon,
+  ...state
+}: ExampleCartProps) {
   return (
     <CartScreen
       {...state}
@@ -67,7 +81,7 @@ function ExampleCart({ defaultItems = shopItems, ...state }: ExampleCartProps) {
       freeDeliveryFrom={shop.freeDeliveryFrom}
       locale={shop.locale}
       onBack={exampleApp.opensAnotherScreen}
-      onCheckCoupon={exampleShop.checkCoupon}
+      onCheckCoupon={onCheckCoupon}
       onCheckout={exampleApp.saysYes}
       onRetry={exampleApp.losesConnection}
       onShop={exampleApp.opensAnotherScreen}

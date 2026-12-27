@@ -25,6 +25,8 @@ export interface ConversationWords {
   newestSays: (name: string, text: string) => string
   typing: (names: readonly string[]) => string
   earlier: string
+  // When the older messages didn't come. The button then says retry.
+  earlierFailed: string
   offline: string
   loading: string
   emptyTitle: (name: string) => string
@@ -70,6 +72,7 @@ export const englishConversationWords: ConversationWords = {
   },
   typing: writeTyping,
   earlier: 'Earlier messages',
+  earlierFailed: "Earlier messages didn't load",
   offline: "You're offline. What you write goes out when you're back.",
   loading: 'Loading the conversation',
   emptyTitle: function writeEmptyTitle(name) {

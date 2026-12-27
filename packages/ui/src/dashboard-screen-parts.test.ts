@@ -1,12 +1,16 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  answerPress,
   type DashboardPart,
   type DashboardTask,
   foldDoneTasks,
+  hearTheApp,
+  listDoneTasks,
   listFilledParts,
   pickNextTask,
   readDay,
+  writeSpokenNumber,
 } from './dashboard-screen-parts'
 
 const answerDaniel: DashboardTask = { id: 'daniel', title: 'Answer Daniel' }
@@ -81,6 +85,63 @@ describe('finished tasks', function describeFolding() {
       foldedTasks: tasks,
     })
   })
+})
+
+describe('a tick and the news of the app', function describeNews() {
+  const saving = {
+    kiln: { isDone: true, wasDone: false, isSaving: true, hasNews: false },
+  }
+
+  const saved = {
+    kiln: { isDone: true, wasDone: false, isSaving: false, hasNews: false },
+  }
+
+  const doneByTheApp = { ...loadKiln, done: true }
+
+  test('the tick stays while it is being saved, whatever the app says', function holdTick() {
+    const heard = hearTheApp(saving, [doneByTheApp])
+
+    expect(listDoneTasks(heard)).toEqual({ kiln: true })
+  })
+
+  test('the tick stays when the app says nothing new', function keepTick() {
+    expect(hearTheApp(saved, [loadKiln])).toBe(saved)
+  })
+
+  test('once saved, a task that the app opens again is open', function openAgain() {
+    const heard = hearTheApp(saved, [doneByTheApp])
+
+    expect(heard).toEqual({})
+    expect(hearTheApp(heard, [loadKiln])).toEqual({})
+  })
+
+  test('news that came during the saving counts afterwards', function rememberNews() {
+    const heardTwice = hearTheApp(hearTheApp(saving, [doneByTheApp]), [
+      loadKiln,
+    ])
+
+    const answered = answerPress(heardTwice, 'kiln')
+
+    expect(hearTheApp(answered, [loadKiln])).toEqual({})
+  })
+
+  test('a task that left the list comes back as the app says', function forgetTask() {
+    expect(hearTheApp(saved, [answerDaniel])).toEqual({})
+  })
+})
+
+test('a number is read out with how it moved', function readChange() {
+  expect(
+    writeSpokenNumber({
+      label: 'Sales',
+      amount: '€2,870',
+      change: { line: '12% more than last week', trend: 'up' },
+    }),
+  ).toBe('Sales, €2,870, 12% more than last week')
+
+  expect(writeSpokenNumber({ label: 'Guests', amount: '14' })).toBe(
+    'Guests, 14',
+  )
 })
 
 test('a part without anything in it is left out, one that failed is not', function dropEmpty() {

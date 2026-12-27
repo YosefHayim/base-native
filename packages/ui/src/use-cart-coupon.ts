@@ -11,37 +11,44 @@ export type CheckCoupon = (
 interface CartCouponSettings {
   defaultCoupon: Coupon | null
   lines: readonly OrderLine[]
+  // False without a connection, or while the cart loads.
+  canAsk: boolean
   onCheckCoupon: CheckCoupon | undefined
-  failedMessage: string
+  refusedMessage: string
 }
 
 // Somebody who presses plus four times asks once.
 const PAUSE_MILLISECONDS = 250
 
-// What a coupon saves depends on what is in the cart. So every change asks the
-// app again, and until it answers the total is not certain.
+// What a coupon saves depends on what is in the cart. So the app is asked when
+// a kept coupon comes back, and again after every change. Until it answers,
+// the total is not certain.
 export function useCartCoupon({
   defaultCoupon,
   lines,
+  canAsk,
   onCheckCoupon,
-  failedMessage,
+  refusedMessage,
 }: CartCouponSettings) {
   const linesKey = writeLinesKey(lines)
   const [coupon, setCoupon] = useState(defaultCoupon)
-  const [countedKey, setCountedKey] = useState(linesKey)
+  // The cart that the savings were counted for. Nothing yet for a kept coupon.
+  const [countedKey, setCountedKey] = useState<string | null>(null)
+  const [failedKey, setFailedKey] = useState<string | null>(null)
   const [lostMessage, setLostMessage] = useState<string | null>(null)
-  const isCounting = coupon != null && countedKey != linesKey
 
-  function takeAnswer(code: string, answer: CouponAnswer) {
-    if (answer.status == 'applied') {
-      const { savings, description } = answer
+  const needsCounting =
+    coupon != null &&
+    onCheckCoupon != null &&
+    lines.length > 0 &&
+    countedKey != linesKey
+  const isCounting = needsCounting && canAsk && failedKey != linesKey
+  // Nobody could say what it saves, so it takes nothing off.
+  const isUnchecked = needsCounting && isCounting == false
 
-      setCoupon(writeCoupon({ code, savings, description }))
-      return
-    }
-
-    setCoupon(null)
-    setLostMessage(answer.message ?? failedMessage)
+  // The next connection gets a new try.
+  if (canAsk == false && failedKey != null) {
+    setFailedKey(null)
   }
 
   const countAgain = useEffectEvent(async function countAgain() {
@@ -60,14 +67,27 @@ export function useCartCoupon({
     answer: CouponAnswer | null,
     askedKey: string,
   ) {
+    if (coupon == null) {
+      return
+    }
+
+    // A broken connection or server says nothing about the coupon.
+    if (answer == null || isClearAnswer(answer) == false) {
+      setFailedKey(askedKey)
+      return
+    }
+
     setCountedKey(askedKey)
 
-    if (coupon != null) {
-      takeAnswer(
-        coupon.code,
-        answer ?? { status: 'refused', message: failedMessage },
-      )
+    if (answer.status == 'applied') {
+      const { savings, description } = answer
+
+      setCoupon(writeCoupon({ code: coupon.code, savings, description }))
+      return
     }
+
+    setCoupon(null)
+    setLostMessage(answer.message ?? refusedMessage)
   })
 
   useEffect(
@@ -103,13 +123,41 @@ export function useCartCoupon({
 
     const answer = await onCheckCoupon(code, lines)
 
+    // The coupon field says that it couldn't be checked.
+    if (isClearAnswer(answer) == false) {
+      throw new Error('onCheckCoupon gave no clear answer.')
+    }
+
     // The cart may be another one by now. Then it is counted once more.
     setCountedKey(linesKey)
 
     return answer
   }
 
-  return { coupon, setCoupon, isCounting, lostMessage, checkCode }
+  function checkAgain() {
+    setFailedKey(null)
+  }
+
+  return {
+    coupon,
+    setCoupon,
+    isCounting,
+    isUnchecked,
+    lostMessage,
+    checkCode,
+    checkAgain,
+  }
+}
+
+const REFUSALS = ['wrong', 'expired', 'refused']
+
+// A server that broke may answer with something else, such as { error }.
+function isClearAnswer(answer: CouponAnswer): boolean {
+  if (answer.status == 'applied') {
+    return Number.isInteger(answer.savings)
+  }
+
+  return REFUSALS.includes(answer.status)
 }
 
 interface AppliedCoupon {

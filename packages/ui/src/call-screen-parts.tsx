@@ -176,8 +176,8 @@ interface WarningBarProps {
   personName: string
   isFilming: boolean
   words: CallWords
-  onUnmute: () => void
-  onTurnOffVideo: () => void
+  onMutedChange: ((muted: boolean) => void) | undefined
+  onVideoChange: ((video: boolean) => void) | undefined
 }
 
 const warningIcons: Record<CallWarning, IconName> = {
@@ -193,8 +193,8 @@ export function WarningBar({
   personName,
   isFilming,
   words,
-  onUnmute,
-  onTurnOffVideo,
+  onMutedChange,
+  onVideoChange,
 }: WarningBarProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
@@ -218,11 +218,21 @@ export function WarningBar({
           )}
         </View>
 
-        {warning == 'talkingWhileMuted' && (
-          <WarningButton label={words.unmute} onPress={onUnmute} />
+        {warning == 'talkingWhileMuted' && onMutedChange != null && (
+          <WarningButton
+            label={words.unmute}
+            onPress={function unmute() {
+              onMutedChange(false)
+            }}
+          />
         )}
-        {warning == 'weak' && isFilming && (
-          <WarningButton label={words.turnOffVideo} onPress={onTurnOffVideo} />
+        {warning == 'weak' && isFilming && onVideoChange != null && (
+          <WarningButton
+            label={words.turnOffVideo}
+            onPress={function turnOffVideo() {
+              onVideoChange(false)
+            }}
+          />
         )}
       </View>
     </Entrance>

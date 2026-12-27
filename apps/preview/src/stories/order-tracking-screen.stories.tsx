@@ -58,6 +58,30 @@ async function sayHowOldItIs({ canvas }: PlayStep) {
   await expect(canvas.queryByRole('button', { name: 'Look again' })).toBeNull()
 }
 
+async function claimNothingUnknown({ canvas }: PlayStep) {
+  await expect(
+    canvas.getByText("We don't know where it is right now"),
+  ).toBeVisible()
+  await expect(canvas.queryByText('Packed')).toBeNull()
+  await expect(canvas.queryByRole('img', { name: /stop 1 of 4/ })).toBeNull()
+  await expect(canvas.getByText(shop.lateArrival.title)).toBeVisible()
+}
+
+async function sayNothingAboutTheParcel({ canvas }: PlayStep) {
+  await expect(canvas.queryByText(/still on its way/)).toBeNull()
+  await expect(canvas.getByRole('button', { name: 'Try again' })).toBeVisible()
+}
+
+export const UnknownStop: Story = {
+  args: { currentStopId: 'customs' },
+  play: claimNothingUnknown,
+}
+
+export const Failed: Story = {
+  args: { status: 'failed', onRetry: fn() },
+  play: sayNothingAboutTheParcel,
+}
+
 export const Late: Story = { play: tellWhatChanged }
 
 export const RefreshFails: Story = {

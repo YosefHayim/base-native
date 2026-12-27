@@ -1,12 +1,11 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
-import {
-  type CheckoutPayment,
-  FIRST_PAYMENT,
-  type PaymentAnswer,
-} from './checkout-payment'
+import { Announcement } from './announcement'
+import type { CheckoutPayment, PaymentAnswer } from './checkout-payment'
+import { writeCheckoutNews } from './checkout-screen-news'
 import { CheckoutPay } from './checkout-screen-pay'
+import { CheckoutProblem } from './checkout-screen-problem'
 import {
   type CheckoutWords,
   englishCheckoutWords,
@@ -14,11 +13,7 @@ import {
 import { Icon, type IconName } from './icon'
 import { creditCardScene } from './illustration-credit-card'
 import { writeMoney } from './money-text'
-import {
-  LoadFailed,
-  type OrderScreenStatus,
-  ProblemLine,
-} from './order-screen-parts'
+import { LoadFailed, type OrderScreenStatus } from './order-screen-parts'
 import { OrderSummary } from './order-summary'
 import { type OrderAmounts, readOrderTotal } from './order-summary-sums'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
@@ -64,7 +59,8 @@ interface CheckoutScreenProps {
   onPay: (request: PaymentRequest) => Promise<PaymentAnswer>
   // Asked after the connection broke while paying.
   onCheckPayment: (paymentId: string) => Promise<PaymentAnswer>
-  // Keep it on the phone, and give it back when the app opens again.
+  // Keep it on the phone under its orderId, and give it back when the app opens
+  // again. What belongs to another order is left alone.
   onPaymentChange?: ((state: CheckoutPayment) => void) | undefined
   defaultPaymentState?: CheckoutPayment
   onDone: () => void
@@ -81,7 +77,13 @@ interface CheckoutScreenProps {
 
 type MissingChoice = 'address' | 'delivery' | 'payment'
 
-export function CheckoutScreen({
+// The key gives every order a payment of its own. Without it, the next order
+// would look paid as well.
+export function CheckoutScreen(settings: CheckoutScreenProps) {
+  return <CheckoutOfOrder key={settings.orderId} {...settings} />
+}
+
+function CheckoutOfOrder({
   orderId,
   orderNumber = orderId,
   amounts,
@@ -97,7 +99,7 @@ export function CheckoutScreen({
   onPay,
   onCheckPayment,
   onPaymentChange,
-  defaultPaymentState = FIRST_PAYMENT,
+  defaultPaymentState,
   onDone,
   onTrack,
   onCopy,
@@ -121,8 +123,6 @@ export function CheckoutScreen({
   })
   const total = readOrderTotal(amounts)
   const { totalBefore, isSeen } = useTotalChange(total)
-  // An app may empty the cart as soon as it is paid.
-  const [paidTotal, setPaidTotal] = useState(total)
   const [missing, setMissing] = useState<MissingChoice | null>(null)
   const [pressCount, setPressCount] = useState(0)
   const [offlineProblem, setOfflineProblem] = useState<string | null>(null)
@@ -166,7 +166,6 @@ export function CheckoutScreen({
     }
 
     setOfflineProblem(null)
-    setPaidTotal(total)
     pay(total)
   }
 
@@ -175,8 +174,12 @@ export function CheckoutScreen({
   if (payment.status == 'paid') {
     const facts: SuccessFact[] = [
       { label: words.orderNumber, value: orderNumber, copyable: true },
-      { label: words.total, value: writeAmount(paidTotal) },
     ]
+
+    // What was charged, not what is in the cart by now.
+    if (payment.total != null) {
+      facts.push({ label: words.total, value: writeAmount(payment.total) })
+    }
 
     if (delivery != null) {
       facts.push({ label: words.arrives, value: delivery.title })
@@ -246,10 +249,13 @@ export function CheckoutScreen({
   let amountBefore: string | null = null
   let offlineLine: string | undefined
   let shownProblem: string | null = null
+  let spokenProblem = describeMissing(missingNow, words)
+  let shownTotal = total
 
   // Nobody leaves while the money is on its way.
   if (payment.status == 'paying') {
     backAction = undefined
+    shownTotal = payment.total ?? total
   }
 
   if (totalBefore != null) {
@@ -259,14 +265,23 @@ export function CheckoutScreen({
   if (isOffline) {
     offlineLine = words.offline
     shownProblem = offlineProblem
+    spokenProblem = spokenProblem ?? offlineProblem
   }
+
+  const news = writeCheckoutNews({
+    payment,
+    amount: writeAmount(shownTotal),
+    amountBefore,
+    problem: spokenProblem,
+    words,
+  })
 
   return (
     <ScreenFrame
       {...frame}
       footer={
         <CheckoutPay
-          amount={writeAmount(total)}
+          amount={writeAmount(shownTotal)}
           amountBefore={amountBefore}
           note={note}
           payment={payment}
@@ -338,6 +353,8 @@ export function CheckoutScreen({
         title={words.order}
         variant="ghost"
       />
+
+      <Announcement words={news} />
     </ScreenFrame>
   )
 }
@@ -399,6 +416,22 @@ function keepMissing(missing: MissingChoice | null, choices: Choices) {
   return missing
 }
 
+function describeMissing(missing: MissingChoice | null, words: CheckoutWords) {
+  switch (missing) {
+    case 'address':
+      return words.addressMissing
+
+    case 'delivery':
+      return words.deliveryMissing
+
+    case 'payment':
+      return words.paymentMissing
+
+    case null:
+      return null
+  }
+}
+
 interface ChoiceRowProps {
   choice: CheckoutChoice | null
   emptyTitle: string
@@ -436,7 +469,7 @@ function ChoiceRow({
       />
       {isMissing && (
         <View style={looks.problem}>
-          <ProblemLine message={missingWords} />
+          <CheckoutProblem message={missingWords} />
         </View>
       )}
     </View>

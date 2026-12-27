@@ -13,6 +13,7 @@ export function ConversationScreenSample() {
   return (
     <ScreenSample>
       <ConversationScreen
+        conversationId="studio"
         group={true}
         messages={firstMessages}
         person={{ name: copy.group, line: copy.groupLine }}

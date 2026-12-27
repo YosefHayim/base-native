@@ -9,6 +9,7 @@ export function IncomingCallScreenSample() {
   return (
     <ScreenSample>
       <IncomingCallScreen
+        callId="noa-calls"
         note={copy.note}
         person={{ name: copy.person }}
         onAccept={exampleApp.opensAnotherScreen}

@@ -25,6 +25,7 @@ const sendEverything: ScreenStep[] = [
 
 const expired: IdentityReview = {
   status: 'rejected',
+  id: 'answer-1',
   problems: [{ step: 'document', reason: copy.answers.expired }],
 }
 
