@@ -16,7 +16,7 @@ import {
   Text,
   View,
 } from 'react-native'
-import { expect, spyOn, waitFor } from 'storybook/test'
+import { expect, fireEvent, spyOn, waitFor } from 'storybook/test'
 
 const meta = {
   title: 'Voice drawing',
@@ -186,6 +186,26 @@ async function weaveAfterARepair({
   )
 }
 
+function showDisabledDrawing() {
+  return <OneLine disabled />
+}
+
+async function ignorePresses({ canvas, userEvent }: PlayStep) {
+  const button = canvas.getByRole('button', { name: 'Tap to talk' })
+
+  await fireEvent.click(button)
+  await wait(100)
+  await expect(canvas.queryByText('Listening')).toBeNull()
+
+  button.focus()
+  await userEvent.keyboard('{Enter}')
+  await wait(100)
+  await expect(canvas.queryByText('Listening')).toBeNull()
+
+  await expect(canvas.getByText('Tap to talk')).toBeVisible()
+  await expect(button).toHaveAttribute('aria-disabled', 'true')
+}
+
 async function speakOnAnIphone({ canvas, userEvent }: PlayStep) {
   const announce = spyOn(AccessibilityInfo, 'announceForAccessibility')
   const system = Platform.OS
@@ -225,6 +245,11 @@ export const RestsWhileTheAppIsAway: Story = {
 export const RestsWhenScrolledAway: Story = {
   render: LineUnderALongPage,
   play: scrollAwayAndBack,
+}
+
+export const IgnoresPressesWhenDisabled: Story = {
+  render: showDisabledDrawing,
+  play: ignorePresses,
 }
 
 export const SpeaksItsStateOnAnIphone: Story = {

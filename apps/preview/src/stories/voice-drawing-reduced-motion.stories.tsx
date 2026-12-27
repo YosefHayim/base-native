@@ -55,6 +55,33 @@ async function changeWithoutMoving({
   await expect(readLine(canvasElement)).toBe(lineWhileListening)
 }
 
+async function keepSizeWhilePressed({
+  canvas,
+  canvasElement,
+  userEvent,
+}: PlayStep) {
+  await wait(200)
+
+  const button = canvas.getByRole('button', { name: 'Tap to talk' })
+
+  function readDrawingWidth() {
+    return canvasElement.querySelector('svg')?.getBoundingClientRect().width
+  }
+
+  const widthAtRest = readDrawingWidth()
+
+  await userEvent.pointer({ keys: '[MouseLeft>]', target: button })
+  await wait(300)
+  await expect(readDrawingWidth()).toBe(widthAtRest)
+
+  await userEvent.pointer({ keys: '[/MouseLeft]', target: button })
+  await expect(await canvas.findByText('Listening')).toBeVisible()
+}
+
+export const KeepsItsSizeWhilePressed: Story = {
+  play: keepSizeWhilePressed,
+}
+
 export const StandsStillInEveryState: Story = {
   args: { level: 0.7 },
   play: changeWithoutMoving,
