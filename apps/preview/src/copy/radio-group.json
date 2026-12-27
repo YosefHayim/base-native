@@ -36,6 +36,11 @@
   ],
   "api": [
     {
+      "name": "RadioGroup label",
+      "kind": "string",
+      "notes": "What a screen reader says for the whole group. Nothing is shown."
+    },
+    {
       "name": "RadioGroup value",
       "kind": "string",
       "notes": "The picked choice. Leave out to let it manage itself."

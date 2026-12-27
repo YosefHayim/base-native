@@ -108,6 +108,7 @@ export function SettingField({
           <Switch
             checked={shownValue == true}
             entrance="none"
+            label={label}
             onCheckedChange={onChange}
           />
         </FieldRow>
@@ -260,7 +261,7 @@ function ChoiceField({
   return (
     <StackedField name={name} onLayout={handleLayout}>
       <Select entrance="none" value={chosen} onValueChange={onChange}>
-        <SelectTrigger style={{ width: fieldWidth }}>
+        <SelectTrigger label={name} style={{ width: fieldWidth }}>
           <SelectValue placeholder={en.playgroundEmpty} />
         </SelectTrigger>
         <SelectContent position="popper">
@@ -335,6 +336,7 @@ function NumberField({
       </View>
       <Slider
         entrance="none"
+        label={name}
         max={most}
         min={least}
         step={step}

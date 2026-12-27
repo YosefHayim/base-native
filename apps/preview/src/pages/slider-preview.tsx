@@ -11,6 +11,10 @@ function createStartingThumbs(): readonly number[] {
   return [startingThumb]
 }
 
+function sayEuros(euros: number) {
+  return `€ ${euros}`
+}
+
 export function SliderPreview() {
   const [thumbs, setThumbs] = useState(createStartingThumbs)
 
@@ -26,6 +30,7 @@ export function SliderPreview() {
             <Text style={looks.caption}>{copy.caption}</Text>
             <Slider
               entrance="none"
+              label={copy.volumeName}
               value={thumbs}
               onValueChange={handleSliderChange}
             />
@@ -34,13 +39,23 @@ export function SliderPreview() {
 
         <SampleCase api={copy.rangeApi} name={copy.rangeName} span="half">
           <View style={looks.sample}>
-            <Slider defaultValue={[20, 70]} entrance="none" />
+            <Slider
+              defaultValue={[20, 70]}
+              describeValue={sayEuros}
+              entrance="none"
+              label={copy.rangeLabels}
+            />
           </View>
         </SampleCase>
 
         <SampleCase api={copy.disabledApi} name={copy.disabledName} span="half">
           <View style={looks.sample}>
-            <Slider defaultValue={[60]} disabled entrance="none" />
+            <Slider
+              defaultValue={[60]}
+              disabled
+              entrance="none"
+              label={copy.volumeName}
+            />
           </View>
         </SampleCase>
       </SampleGroup>

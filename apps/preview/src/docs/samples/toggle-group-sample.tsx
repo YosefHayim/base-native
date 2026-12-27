@@ -4,7 +4,12 @@ import copy from '@/copy/toggle-group.json'
 
 export function ToggleGroupSample() {
   return (
-    <ToggleGroup defaultValue={copy.left} entrance="none" type="single">
+    <ToggleGroup
+      defaultValue={copy.left}
+      entrance="none"
+      label={copy.sideLabel}
+      type="single"
+    >
       {toggleChoices.map(showToggleChoice)}
     </ToggleGroup>
   )

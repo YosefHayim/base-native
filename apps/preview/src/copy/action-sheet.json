@@ -81,6 +81,11 @@
       "notes": "Default rise. Plays when it mounts."
     },
     {
+      "name": "ActionSheetTrigger label",
+      "kind": "string",
+      "notes": "Names a trigger that shows only an icon, for screen readers."
+    },
+    {
       "name": "ActionSheetTrigger children",
       "kind": "ReactNode",
       "notes": "What the trigger draws."

@@ -29,6 +29,7 @@ interface CollapsibleProps {
 
 interface CollapsibleTriggerProps {
   children: ReactNode
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -89,6 +90,7 @@ export function Collapsible({
 
 export function CollapsibleTrigger({
   children,
+  label,
   style,
 }: CollapsibleTriggerProps) {
   const looks = useLooks(describeLooks)
@@ -111,6 +113,7 @@ export function CollapsibleTrigger({
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{
         disabled: openFlags.isDisabled,

@@ -27,6 +27,7 @@ import {
 } from './multi-select-rules'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useRowHeight } from './use-row-height'
 
 export interface MultiSelectLabels {
   search: string
@@ -42,7 +43,6 @@ interface OptionListProps {
   options: readonly MultiSelectOption[]
   chosenValues: readonly string[]
   onChosenChange: (values: readonly string[]) => void
-  onClose: () => void
   limit: number | null
   showSearch: boolean
   showSelectAll: boolean
@@ -63,7 +63,6 @@ export function OptionList({
   options,
   chosenValues,
   onChosenChange,
-  onClose,
   limit,
   showSearch,
   showSelectAll,
@@ -127,12 +126,22 @@ export function OptionList({
   }
 
   function handleKeyDown(event: KeyDownEvent) {
-    switch (event.nativeEvent.key) {
-      case 'Escape':
-        event.preventDefault()
-        onClose()
-        return
+    const { key } = event.nativeEvent
 
+    // In the search they move the cursor.
+    if (focusedValue.current != null && (key == 'Home' || key == 'End')) {
+      event.preventDefault()
+
+      if (key == 'Home') {
+        focusRow(freeOptions.at(0))
+        return
+      }
+
+      focusRow(freeOptions.at(-1))
+      return
+    }
+
+    switch (key) {
       case 'ArrowDown':
         event.preventDefault()
         moveFocus(1)
@@ -272,6 +281,7 @@ function OptionRow({
 }: OptionRowProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const rowHeight = useRowHeight()
 
   const [isHovered, setIsHovered] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
@@ -279,6 +289,7 @@ function OptionRow({
   function pickRowLook({ pressed }: PressableStateCallbackType) {
     return [
       looks.option,
+      { minHeight: rowHeight },
       (pressed || isHovered || isFocused) && looks.optionTouched,
       isBlocked && looks.optionBlocked,
     ]
@@ -331,16 +342,9 @@ const VISIBLE_ROWS = 6.5
 const BOX_SIDE = 18
 
 function describeLooks(theme: Theme) {
-  const innerCorner = Math.max(theme.radiusLarge - theme.captionGap, 0)
-
   const looks = StyleSheet.create({
     panel: {
       flexShrink: 1,
-      borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusLarge,
-      backgroundColor: theme.background,
-      overflow: 'hidden',
     },
     searchRow: {
       flexDirection: 'row',
@@ -398,11 +402,9 @@ function describeLooks(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       gap: theme.actionGap + 2,
-      minHeight: theme.controlHeight,
       paddingHorizontal: theme.fieldPaddingHorizontal - theme.captionGap,
-      borderRadius: innerCorner,
-      // The list cuts off what stands outside of a row.
-      outlineOffset: -2,
+      borderRadius: theme.radiusMedium,
+      outlineWidth: 0,
     },
     optionTouched: {
       backgroundColor: theme.accent,

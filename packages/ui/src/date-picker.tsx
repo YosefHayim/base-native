@@ -160,17 +160,19 @@ function DateFieldColumn({
         </Pressable>
       </View>
 
-      {isCalendarOpen && (
-        <FloatingCalendar anchorRef={field} onClose={onFieldPress}>
-          <Calendar
-            {...limits}
-            labels={labels.calendar ?? {}}
-            mode="single"
-            onValueChange={onDaySelect}
-            value={pickedDay}
-          />
-        </FloatingCalendar>
-      )}
+      <FloatingCalendar
+        anchorRef={field}
+        isOpen={isCalendarOpen}
+        onClose={onFieldPress}
+      >
+        <Calendar
+          {...limits}
+          labels={labels.calendar ?? {}}
+          mode="single"
+          onValueChange={onDaySelect}
+          value={pickedDay}
+        />
+      </FloatingCalendar>
     </View>
   )
 }

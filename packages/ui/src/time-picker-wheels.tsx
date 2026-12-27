@@ -1,13 +1,15 @@
 import type { RefObject } from 'react'
 import {
-  type KeyDownEvent,
   Platform,
+  StyleSheet,
   View,
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 
 import { FloatingPanel } from './floating-panel'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
 import {
   type DayHalf,
   findClosestTime,
@@ -30,6 +32,7 @@ import { type WheelChoice, type WheelColumn, WheelPicker } from './wheel-picker'
 
 interface TimeWheelsProps {
   anchorRef: RefObject<ViewInstance | null>
+  isOpen: boolean
   time: number | null
   onTimeChange: (time: number) => void
   onClose: () => void
@@ -40,6 +43,7 @@ interface TimeWheelsProps {
 
 export function TimeWheels({
   anchorRef,
+  isOpen,
   time,
   onTimeChange,
   onClose,
@@ -47,6 +51,7 @@ export function TimeWheels({
   format,
   labels,
 }: TimeWheelsProps) {
+  const looks = useLooks(describeLooks)
   const allowedTimes = listAllowedTimes(limits)
   const startingTime = findClosestTime(time ?? readTimeNow(), allowedTimes)
 
@@ -65,22 +70,21 @@ export function TimeWheels({
     }
   }
 
-  function closeOnEscape(event: KeyDownEvent) {
-    if (event.nativeEvent.key == 'Escape') {
-      onClose()
-    }
-  }
-
   // Hours stand left of the minutes in every language.
   return (
     <FloatingPanel
       anchorRef={anchorRef}
+      isAsWideAsAnchor
+      isOpen={isOpen}
+      keys="dialog"
       leastWidth={LEAST_WHEELS_WIDTH}
       mostWidth={MOST_WHEELS_WIDTH}
       onClose={onClose}
     >
-      <View dir="ltr" onKeyDown={closeOnEscape} style={pickPhoneDirection()}>
+      <View dir="ltr" style={pickPhoneDirection()}>
         <WheelPicker
+          // The panel around it already has the surface.
+          style={looks.wheels}
           columns={columns}
           defaultValue={placeWheels(columns, startingTime, format)}
           entrance="none"
@@ -97,6 +101,19 @@ export function TimeWheels({
     </FloatingPanel>
   )
 }
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    wheels: {
+      backgroundColor: theme.transparent,
+      borderWidth: 0,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)
 
 const LEAST_WHEELS_WIDTH = 280
 const MOST_WHEELS_WIDTH = 360

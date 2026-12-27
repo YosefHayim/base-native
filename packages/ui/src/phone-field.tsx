@@ -20,11 +20,7 @@ import {
   useTypedCaret,
 } from './number-field-frame'
 import { PHONE_COUNTRIES, type PhoneCountry } from './phone-field-countries'
-import {
-  CountryFlag,
-  PhoneCountryList,
-  type WindowFrame,
-} from './phone-field-country-list'
+import { CountryFlag, PhoneCountryList } from './phone-field-country-list'
 import {
   findPhoneCountry,
   formatPhoneDigits,
@@ -78,6 +74,7 @@ export function PhoneField({
   const { caretPlace, placeCaret, letCaretGo } = useTypedCaret()
 
   const frameRef = useRef<ViewInstance>(null)
+  const buttonRef = useRef<ViewInstance>(null)
   const inputRef = useRef<TextInputInstance>(null)
   const focusTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
@@ -85,7 +82,7 @@ export function PhoneField({
   const [chosenCode, setChosenCode] = useState(defaultCountry)
   const [unfinishedCode, setUnfinishedCode] = useState('')
   const [isFocused, setIsFocused] = useState(false)
-  const [listFrame, setListFrame] = useState<WindowFrame | null>(null)
+  const [isListOpen, setIsListOpen] = useState(false)
 
   const phone = readPhoneValue(
     value ?? storedValue,
@@ -161,15 +158,11 @@ export function PhoneField({
   }
 
   function openList() {
-    frameRef.current?.measureInWindow(
-      function rememberFrame(left, top, width, height) {
-        setListFrame({ left, top, width, height })
-      },
-    )
+    setIsListOpen(true)
   }
 
   function closeList() {
-    setListFrame(null)
+    setIsListOpen(false)
   }
 
   function chooseCountry(country: PhoneCountry) {
@@ -189,7 +182,7 @@ export function PhoneField({
       error={error}
       frameRef={frameRef}
       isDisabled={disabled}
-      isFocused={isFocused || listFrame != null}
+      isFocused={isFocused || isListOpen}
       label={label}
       noteId={noteId}
       style={style}
@@ -197,8 +190,9 @@ export function PhoneField({
       <Pressable
         accessibilityLabel={`${countryLabel}: ${namedCountry.name}, +${namedCountry.dial}`}
         accessibilityRole="button"
-        accessibilityState={{ disabled, expanded: listFrame != null }}
+        accessibilityState={{ disabled, expanded: isListOpen }}
         disabled={disabled}
+        ref={buttonRef}
         style={looks.country}
         onPress={openList}
       >
@@ -231,18 +225,18 @@ export function PhoneField({
         />
       </View>
 
-      {listFrame != null && (
-        <PhoneCountryList
-          chosenCountry={namedCountry}
-          closeLabel={closeLabel}
-          countries={shownCountries}
-          emptyLabel={emptyLabel}
-          fieldFrame={listFrame}
-          searchLabel={searchLabel}
-          onChoose={chooseCountry}
-          onClose={closeList}
-        />
-      )}
+      <PhoneCountryList
+        buttonRef={buttonRef}
+        chosenCountry={namedCountry}
+        closeLabel={closeLabel}
+        countries={shownCountries}
+        emptyLabel={emptyLabel}
+        frameRef={frameRef}
+        isOpen={isListOpen}
+        searchLabel={searchLabel}
+        onChoose={chooseCountry}
+        onClose={closeList}
+      />
     </TypedFieldFrame>
   )
 }

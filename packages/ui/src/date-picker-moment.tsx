@@ -166,29 +166,30 @@ export function MomentFields({
         </View>
       </View>
 
-      {openPart == 'calendar' && (
-        <FloatingCalendar anchorRef={fields} onClose={closePart}>
-          <Calendar
-            {...dayLimits}
-            labels={labels.calendar ?? {}}
-            mode="single"
-            onValueChange={takeDay}
-            value={day}
-          />
-        </FloatingCalendar>
-      )}
-
-      {openPart == 'wheels' && (
-        <TimeWheels
-          anchorRef={fields}
-          format={format}
-          labels={words}
-          limits={timeLimits}
-          time={time}
-          onClose={closePart}
-          onTimeChange={takeTime}
+      <FloatingCalendar
+        anchorRef={fields}
+        isOpen={openPart == 'calendar'}
+        onClose={closePart}
+      >
+        <Calendar
+          {...dayLimits}
+          labels={labels.calendar ?? {}}
+          mode="single"
+          onValueChange={takeDay}
+          value={day}
         />
-      )}
+      </FloatingCalendar>
+
+      <TimeWheels
+        anchorRef={fields}
+        format={format}
+        isOpen={openPart == 'wheels'}
+        labels={words}
+        limits={timeLimits}
+        time={time}
+        onClose={closePart}
+        onTimeChange={takeTime}
+      />
     </View>
   )
 }
