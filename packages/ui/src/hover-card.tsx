@@ -18,7 +18,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { FloatingPanel } from './floating-panel'
+import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from './floating-panel'
 import {
   PANEL_GAP,
   type PanelAlign,
@@ -184,7 +184,7 @@ export function HoverCardContent({
       anchorRef={triggerRef}
       gap={sideOffset}
       isOpen={isOpen}
-      isPageAlive
+      isPageAlive={CAN_LEAVE_PAGE_ALIVE}
       onClose={closeNow}
       onEnter={function stayOpen() {
         moveSoon('open')

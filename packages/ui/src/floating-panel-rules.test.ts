@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import {
+  findPressedButton,
   isAnchorGone,
   type PanelSide,
   pickPanelSide,
@@ -192,6 +193,28 @@ describe('a list that scrolls', function describeScroll() {
     expect(readScrollToRow({ ...list, rowTop: 32 })).toBe(0)
     expect(readScrollToRow({ ...list, rowTop: 928 })).toBe(720)
   })
+})
+
+test('a press on the next button of a bar finds that button', function next() {
+  function createButton(name: string, left: number) {
+    const frame = { left, right: left + 80, top: 20, bottom: 56 }
+
+    return {
+      name,
+      node: {
+        current: {
+          getBoundingClientRect() {
+            return frame
+          },
+        },
+      },
+    }
+  }
+
+  const bar = [createButton('Classes', 0), createButton('Studio', 90)]
+
+  expect(findPressedButton(bar, { left: 100, top: 30 })?.name).toBe('Studio')
+  expect(findPressedButton(bar, { left: 100, top: 70 })).toBeUndefined()
 })
 
 test('a panel closes when its button was scrolled away', function leave() {

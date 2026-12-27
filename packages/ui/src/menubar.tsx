@@ -23,7 +23,11 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
 import { followTriggerKeys, type WindowPoint } from './floating-panel-page'
-import { PANEL_GAP, type PanelAlign } from './floating-panel-rules'
+import {
+  findPressedButton,
+  PANEL_GAP,
+  type PanelAlign,
+} from './floating-panel-rules'
 import { useIsRightToLeft } from './moving-marker'
 import { opensPanel, type SidewaysStep } from './panel-keys'
 import { describePanelLooks, LEAST_MENU_WIDTH } from './panel-looks'
@@ -121,11 +125,8 @@ export function Menubar({ children, style, entrance = 'rise' }: MenubarProps) {
     }
   }
 
-  // The open panel covers the bar, so a press on the next menu lands beside it.
   function changeMenuAt(point: WindowPoint) {
-    const pressedTrigger = triggers.current.find(function isPressed({ node }) {
-      return node.current != null && holdsPoint(node.current, point)
-    })
+    const pressedTrigger = findPressedButton(triggers.current, point)
 
     if (pressedTrigger == null || pressedTrigger.menuKey == openMenuKey) {
       setOpenMenuKey(null)
@@ -172,17 +173,6 @@ export function Menubar({ children, style, entrance = 'rise' }: MenubarProps) {
         </View>
       </sharedBar.Provider>
     </Entrance>
-  )
-}
-
-function holdsPoint(node: ViewInstance, point: WindowPoint) {
-  const { left, top, right, bottom } = node.getBoundingClientRect()
-
-  return (
-    point.left >= left &&
-    point.left <= right &&
-    point.top >= top &&
-    point.top <= bottom
   )
 }
 

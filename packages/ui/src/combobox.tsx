@@ -12,6 +12,7 @@ import {
 import {
   Platform,
   Pressable,
+  ScrollView,
   type StyleProp,
   StyleSheet,
   Text,
@@ -20,6 +21,7 @@ import {
   type TextInputKeyPressEvent,
   type TextInputProps,
   type TextStyle,
+  useWindowDimensions,
   View,
   type ViewInstance,
   type ViewStyle,
@@ -40,6 +42,7 @@ import { PanelRow, PanelWords } from './panel-row'
 import { nameWithChoice } from './spoken-name'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useBackButton } from './use-back-button'
 
 interface KnownChoice {
   choice: string
@@ -50,7 +53,10 @@ interface ComboboxShared {
   anchorRef: RefObject<ViewInstance | null>
   // Missing where only a button opens the list.
   inputRef: RefObject<TextInputInstance | null>
+  openFromField: (cause: 'focus' | 'press') => void
+  rememberListTouch: () => void
   changeOpen: (nextOpen: boolean) => void
+  leaveField: () => void
   choose: (choice: string, label: string) => void
   clearPicked: () => void
   isListEmpty: boolean
@@ -228,6 +234,7 @@ export function Combobox(props: ComboboxProps) {
   const looks = useLooks(describeLooks)
   const anchorRef = useRef<ViewInstance | null>(null)
   const inputRef = useRef<TextInputInstance | null>(null)
+  const listTouchedAt = useRef(0)
   const entrance = props.entrance ?? 'rise'
   const isControlled = Object.hasOwn(props, 'value')
   const isParentDisabled = props.disabled ?? false
@@ -302,6 +309,39 @@ export function Combobox(props: ComboboxProps) {
     setIsOpen(nextOpen)
   }
 
+  // Android gives the focus to the next field when one loses it, which would
+  // open the list of a field nobody pressed. There only a press opens it.
+  function openFromField(cause: 'focus' | 'press') {
+    if (Platform.OS == 'android' && cause == 'press') {
+      changeOpen(true)
+    }
+
+    if (Platform.OS != 'android' && cause == 'focus') {
+      changeOpen(true)
+    }
+  }
+
+  function rememberListTouch() {
+    listTouchedAt.current = Date.now()
+  }
+
+  // A press beside the list can take the focus without reaching anything of the
+  // combobox. On a page that closes the keyboard first, a press in the list
+  // takes the focus too, and the list has to stay for the next press.
+  function leaveField() {
+    if (Platform.OS != 'android') {
+      return
+    }
+
+    const sinceListTouch = Date.now() - listTouchedAt.current
+
+    if (sinceListTouch < BLUR_AFTER_TOUCH_MILLISECONDS) {
+      return
+    }
+
+    setIsOpen(false)
+  }
+
   function choose(choice: string, label: string) {
     const isBlocked = isParentDisabled
 
@@ -347,7 +387,10 @@ export function Combobox(props: ComboboxProps) {
   const shared: ComboboxShared = {
     anchorRef,
     inputRef,
+    openFromField,
+    rememberListTouch,
     changeOpen,
+    leaveField,
     choose,
     clearPicked,
     isListEmpty,
@@ -406,7 +449,15 @@ export function ComboboxInput({
       return
     }
 
-    shared.changeOpen(true)
+    shared.openFromField('focus')
+  }
+
+  function handleFieldPressEvent() {
+    if (isBlocked) {
+      return
+    }
+
+    shared.openFromField('press')
   }
 
   function openWithArrows({ nativeEvent }: TextInputKeyPressEvent) {
@@ -440,9 +491,11 @@ export function ComboboxInput({
         value={shared.untouchedLabel ?? shared.typedWords}
         {...pickListField(shared.isOpen)}
         ref={inputRef}
+        onBlur={shared.leaveField}
         onChangeText={handleTypedChangeEvent}
         onFocus={handleFieldFocusEvent}
         onKeyPress={openWithArrows}
+        onPress={handleFieldPressEvent}
       />
 
       {children}
@@ -486,6 +539,10 @@ export function ComboboxContent({
   const { rows } = useLooks(describePanelLooks)
   const shared = useComboboxShared()
 
+  if (Platform.OS == 'android') {
+    return <ListUnderField style={style}>{children}</ListUnderField>
+  }
+
   return (
     <FloatingPanel
       align={align}
@@ -508,6 +565,60 @@ export function ComboboxContent({
     >
       {children}
     </FloatingPanel>
+  )
+}
+
+interface ListUnderFieldProps {
+  children: ReactNode
+  style: StyleProp<ViewStyle>
+}
+
+// Android cuts a floating list at the edges of the card or sheet around it, and
+// a window of its own would close the keyboard. So the list takes its own room.
+function ListUnderField({ children, style }: ListUnderFieldProps) {
+  const looks = useLooks(describeLooks)
+  const { surface, rows } = useLooks(describePanelLooks)
+  const { changeOpen, isOpen, rememberListTouch } = useComboboxShared()
+  const { width, height } = useWindowDimensions()
+
+  function closeList() {
+    changeOpen(false)
+  }
+
+  useBackButton(isOpen, closeList)
+
+  if (isOpen == false) {
+    return null
+  }
+
+  const everythingAround = {
+    top: -height,
+    bottom: -height,
+    left: -width,
+    right: -width,
+  }
+
+  return (
+    <>
+      <Pressable
+        accessible={false}
+        style={[looks.besideList, everythingAround]}
+        onPress={closeList}
+      />
+
+      <View
+        style={[surface, looks.listUnderField, style]}
+        onTouchEnd={rememberListTouch}
+      >
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled
+          style={looks.asTallAsItsRows}
+        >
+          <View style={rows}>{children}</View>
+        </ScrollView>
+      </View>
+    </>
   )
 }
 
@@ -671,13 +782,11 @@ export function ComboboxChipsInput({
   }
 
   function handleFieldFocusEvent() {
-    const isBlocked = shared.isParentDisabled
+    shared.openFromField('focus')
+  }
 
-    if (isBlocked) {
-      return
-    }
-
-    shared.changeOpen(true)
+  function handleFieldPressEvent() {
+    shared.openFromField('press')
   }
 
   function openWithArrows({ nativeEvent }: TextInputKeyPressEvent) {
@@ -700,9 +809,11 @@ export function ComboboxChipsInput({
       value={shared.typedWords}
       {...pickListField(shared.isOpen)}
       ref={inputRef}
+      onBlur={shared.leaveField}
       onChangeText={handleTypedChangeEvent}
       onFocus={handleFieldFocusEvent}
       onKeyPress={openWithArrows}
+      onPress={handleFieldPressEvent}
     />
   )
 }
@@ -756,6 +867,8 @@ const FIELD_CHROME = 0
 const FILL_FLEX = 1
 const HAIRLINE_WIDTH = 1
 const CHEVRON_SIZE = 16
+const TALLEST_LIST_UNDER_FIELD = 240
+const BLUR_AFTER_TOUCH_MILLISECONDS = 500
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
@@ -767,6 +880,17 @@ function describeLooks(theme: Theme) {
     // drawn over it.
     aboveNextField: {
       zIndex: 1,
+    },
+    // Over the rest of the page, but under the field and its list.
+    besideList: {
+      position: 'absolute',
+      zIndex: -1,
+    },
+    listUnderField: {
+      maxHeight: TALLEST_LIST_UNDER_FIELD,
+    },
+    asTallAsItsRows: {
+      flexGrow: 0,
     },
     field: {
       alignSelf: 'stretch',

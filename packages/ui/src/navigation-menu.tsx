@@ -21,8 +21,9 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { FloatingPanel } from './floating-panel'
-import { followTriggerKeys } from './floating-panel-page'
+import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from './floating-panel'
+import { followTriggerKeys, type WindowPoint } from './floating-panel-page'
+import { findPressedButton } from './floating-panel-rules'
 import { ChevronDownMark } from './marks'
 import { useIsRightToLeft } from './moving-marker'
 import { describePanelLooks } from './panel-looks'
@@ -37,7 +38,14 @@ interface SectionPanel {
 
 type SectionPanels = Readonly<Record<string, SectionPanel>>
 
+interface SectionTrigger {
+  sectionName: string
+  node: RefObject<ViewInstance | null>
+}
+
 interface NavigationMenuShared {
+  addTrigger: (trigger: SectionTrigger) => () => void
+  changeSectionAt: (point: WindowPoint) => void
   close: () => void
   forgetPanel: (sectionName: string) => void
   isViewportShown: boolean
@@ -120,6 +128,7 @@ export function NavigationMenu({
   const looks = useLooks(describeLooks)
   const listRef = useRef<ViewInstance | null>(null)
   const openTriggerRef = useRef<ViewInstance | null>(null)
+  const triggers = useRef<SectionTrigger[]>([])
   const [openName, setOpenName] = useState<string | null>(null)
   const [panels, setPanels] = useState<SectionPanels>({})
 
@@ -134,6 +143,29 @@ export function NavigationMenu({
     }
 
     setOpenName(sectionName)
+  }
+
+  function addTrigger(trigger: SectionTrigger) {
+    triggers.current.push(trigger)
+
+    return function removeTrigger() {
+      triggers.current = triggers.current.filter(function isOther(other) {
+        return other != trigger
+      })
+    }
+  }
+
+  // Where the panel has a window of its own, one press still opens the next.
+  function changeSectionAt(point: WindowPoint) {
+    const pressedTrigger = findPressedButton(triggers.current, point)
+
+    if (pressedTrigger == null) {
+      close()
+      return
+    }
+
+    openTriggerRef.current = pressedTrigger.node.current
+    toggleSection(pressedTrigger.sectionName)
   }
 
   function rememberPanel(sectionName: string, panel: SectionPanel) {
@@ -160,6 +192,8 @@ export function NavigationMenu({
   }
 
   const sharedMenu: NavigationMenuShared = {
+    addTrigger,
+    changeSectionAt,
     close,
     forgetPanel,
     isViewportShown: viewport,
@@ -230,9 +264,18 @@ export function NavigationMenuTrigger({
   style,
 }: NavigationMenuTriggerProps) {
   const looks = useLooks(describeLooks)
-  const { openName, openTriggerRef, toggleSection } = useNavigationMenu()
+  const { openName, openTriggerRef, toggleSection, ...menu } =
+    useNavigationMenu()
   const { sectionName, triggerRef } = useSection()
   const isOpen = openName == sectionName
+
+  const joinMenu = useEffectEvent(function joinMenu() {
+    return menu.addTrigger({ sectionName, node: triggerRef })
+  })
+
+  useEffect(function standInMenu() {
+    return joinMenu()
+  }, [])
 
   return (
     <Pressable
@@ -289,10 +332,11 @@ export function NavigationMenuContent({
     <FloatingPanel
       anchorRef={triggerRef}
       isOpen={openName == sectionName}
-      isPageAlive
+      isPageAlive={CAN_LEAVE_PAGE_ALIVE}
       keys="links"
       leastWidth={PANEL_MIN_WIDTH}
       onClose={close}
+      onPressOutside={menu.changeSectionAt}
       style={[looks.links, style]}
     >
       {children}
@@ -390,11 +434,12 @@ export function NavigationMenuViewport({
     <FloatingPanel
       anchorRef={menu.listRef}
       isOpen={panel != null}
-      isPageAlive
+      isPageAlive={CAN_LEAVE_PAGE_ALIVE}
       key={openName}
       keys="links"
       leastWidth={PANEL_MIN_WIDTH}
       onClose={menu.close}
+      onPressOutside={menu.changeSectionAt}
       openerRef={menu.openTriggerRef}
       style={[looks.links, style, panel?.panelStyle]}
     >

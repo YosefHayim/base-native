@@ -47,6 +47,17 @@ interface RowInList {
   contentHeight: number
 }
 
+interface ButtonFrame {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+
+interface BarButton {
+  node: { current: { getBoundingClientRect: () => ButtonFrame } | null }
+}
+
 export interface PanelPlace {
   left: number
   top: number
@@ -246,6 +257,25 @@ export function isAnchorGone(
     anchor.left + anchor.width < 0 ||
     anchor.left > windowSize.width
   )
+}
+
+// The open panel covers a bar of buttons, so a press on the next button lands
+// beside the panel. This finds the button that was meant.
+export function findPressedButton<Button extends BarButton>(
+  buttons: readonly Button[],
+  point: { left: number; top: number },
+): Button | undefined {
+  return buttons.find(function isPressed({ node }) {
+    const frame = node.current?.getBoundingClientRect()
+
+    return (
+      frame != null &&
+      point.left >= frame.left &&
+      point.left <= frame.right &&
+      point.top >= frame.top &&
+      point.top <= frame.bottom
+    )
+  })
 }
 
 // Puts the chosen row in the middle of a list that scrolls.

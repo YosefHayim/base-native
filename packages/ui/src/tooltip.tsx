@@ -19,7 +19,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { FloatingPanel } from './floating-panel'
+import { CAN_LEAVE_PAGE_ALIVE, FloatingPanel } from './floating-panel'
 import { PANEL_GAP, type PanelSide } from './floating-panel-rules'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
@@ -199,7 +199,7 @@ export function TooltipContent({
       gap={sideOffset}
       ignoresTouches
       isOpen={isOpen}
-      isPageAlive
+      isPageAlive={CAN_LEAVE_PAGE_ALIVE}
       onClose={function closeHint() {
         changeOpen(false)
       }}

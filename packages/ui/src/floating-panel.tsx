@@ -64,6 +64,7 @@ import { describePanelLooks } from './panel-looks'
 import { clearShrinkingPicture, shrinkPicture } from './shrinking-picture'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useBackButton, useWindowBackButton } from './use-back-button'
 import { useMovingPose } from './use-moving-pose'
 import { usePanelWindow } from './use-panel-window'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -105,7 +106,8 @@ interface FloatingPanelProps {
   onSideways?: (step: SidewaysStep) => void
   // A press beside the panel closes it, unless this takes care of the press.
   onPressOutside?: (point: WindowPoint) => void
-  // Leaves the page under it alive, for a hint or a list under a field.
+  // Leaves the page under it alive, for a hint or a list under a field. Pass
+  // CAN_LEAVE_PAGE_ALIVE where the panel works in a window of its own too.
   isPageAlive?: boolean
   // The mouse or the focus came into the panel, or left it.
   onEnter?: () => void
@@ -123,6 +125,9 @@ interface Standing {
   // Where the panel's layer starts in the window.
   origin: WindowPoint
 }
+
+// Android cuts what stands on the page at the edges of the card around it.
+export const CAN_LEAVE_PAGE_ALIVE = Platform.OS != 'android'
 
 // Everything that opens over the page opens in this panel: it picks its side,
 // stays in the window, follows its button and grows out of it.
@@ -187,6 +192,12 @@ function OpenPanel({
   if (isPageAlive) {
     layerWidth = 0
   }
+
+  const isListOnPage = isPageAlive && ignoresTouches == false
+
+  useBackButton(isListOnPage && isClosing == false, onClose)
+
+  const goBack = useWindowBackButton(isPageAlive == false, onClose)
 
   const cardId = useId()
   const layerNode = useRef<ViewInstance>(null)
@@ -655,7 +666,7 @@ function OpenPanel({
   }
 
   return (
-    <Modal animationType="none" onRequestClose={onClose} transparent visible>
+    <Modal animationType="none" onRequestClose={goBack} transparent visible>
       <View collapsable={false} ref={layerNode} style={looks.window}>
         <Pressable
           accessible={false}
@@ -864,8 +875,17 @@ function useClassicFade(isClassic: boolean, style: StyleProp<ViewStyle>) {
   return { opacity: progress, transform: rise }
 }
 
+// A list under a field often opens when the keyboard is already there.
+function readFirstKeyboardTop(): number {
+  if (Platform.OS != 'android') {
+    return Number.POSITIVE_INFINITY
+  }
+
+  return Keyboard.metrics()?.screenY ?? Number.POSITIVE_INFINITY
+}
+
 function useKeyboardTop() {
-  const [keyboardTop, setKeyboardTop] = useState(Number.POSITIVE_INFINITY)
+  const [keyboardTop, setKeyboardTop] = useState(readFirstKeyboardTop)
 
   useEffect(function followTheKeyboard() {
     function rememberTop(event: KeyboardEvent) {
