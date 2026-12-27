@@ -20,7 +20,7 @@ import { canPressAgain, useFade, useShownStatus } from './social-button-status'
 import {
   pickShownWidth,
   SocialWords,
-  useWordsShift,
+  useContentPlace,
   type WordsWidths,
 } from './social-button-words'
 import type { Theme } from './theme'
@@ -135,7 +135,7 @@ export function SocialButton({
   const [widths, setWidths] = useState(UNMEASURED_WIDTHS)
   const words = { label: shownLabel, loadingLabel, failedLabel }
   const shownWidth = pickShownWidth({ words, widths, shownStatus })
-  const shift = useWordsShift(shownWidth, widths.label)
+  const contentPlace = useContentPlace(shownWidth, widths.label)
   const besideWords = SOCIAL_ICON_SIDE + theme.actionGap
   const plateEdges = 2 * (theme.fieldPaddingHorizontal + PLATE_BORDER)
   const wordsRoom = Math.max(0, plateWidth - plateEdges - besideWords)
@@ -199,15 +199,11 @@ export function SocialButton({
 
         <FailureShake hasFailed={shownStatus == 'failed'}>
           <Animated.View
-            style={[
-              looks.content,
-              {
-                opacity: content.opacity,
-                transform: [{ translateX: shift }],
-              },
-            ]}
+            style={[looks.content, { opacity: content.opacity }, contentPlace]}
           >
-            <SocialMark color={markColor} platform={platform} />
+            {/* An iPhone paints a logo black when it loses its own colors, so
+                another color gets a new logo. */}
+            <SocialMark color={markColor} key={markColor} platform={platform} />
             <SocialWords
               color={wordsColor}
               room={wordsRoom}

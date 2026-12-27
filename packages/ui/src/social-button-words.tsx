@@ -4,9 +4,11 @@ import {
   Easing,
   I18nManager,
   type LayoutChangeEvent,
+  Platform,
   StyleSheet,
   Text,
   View,
+  type ViewStyle,
 } from 'react-native'
 
 import { useDirection } from './direction'
@@ -152,7 +154,7 @@ function StatusWords({
 }
 
 // Glides the logo and the words so that together they stand in the middle again.
-export function useWordsShift(shownWidth: number, labelWidth: number) {
+export function useContentPlace(shownWidth: number, labelWidth: number) {
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useDirection() == 'rtl' || I18nManager.isRTL
   const [shift] = useState(function createShift() {
@@ -179,7 +181,20 @@ export function useWordsShift(shownWidth: number, labelWidth: number) {
     [distance, isMotionReduced, shift],
   )
 
-  return shift
+  return [
+    { transform: [{ translateX: shift }] },
+    pickPhoneDirection(isRightToLeft),
+  ]
+}
+
+// A phone reads the direction from the style, and the web from `dir`, which is
+// already on the page.
+function pickPhoneDirection(isRightToLeft: boolean): ViewStyle | null {
+  if (Platform.OS == 'web' || isRightToLeft == false) {
+    return null
+  }
+
+  return { direction: 'rtl' }
 }
 
 // Longer words push the logo back by half of what they are longer.
