@@ -419,6 +419,8 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
       alignSelf: 'stretch',
       paddingHorizontal: theme.fieldPaddingHorizontal,
+      // Android's own padding would push the words up.
+      paddingVertical: 0,
       color: theme.foreground,
       fontSize: theme.labelSize,
       // The ring of the shell replaces the browser's own focus outline.

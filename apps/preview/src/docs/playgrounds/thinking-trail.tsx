@@ -33,7 +33,7 @@ const steps: readonly ThinkingStep[] = [
   },
 ]
 
-const trailWidth = { width: 280 }
+const trailWidth = { width: 280, maxWidth: '100%' } as const
 
 export const thinkingTrailPlayground = createPlayground({
   control: ThinkingTrail,

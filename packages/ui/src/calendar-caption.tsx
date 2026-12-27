@@ -12,6 +12,7 @@ import {
   readPageWords,
   writePageTitle,
 } from './calendar-words'
+import { useLocale } from './locale'
 import {
   ChevronDownMark,
   ChevronLeftMark,
@@ -20,7 +21,7 @@ import {
 } from './marks'
 import { Text } from './text'
 import type { Theme } from './theme'
-import { prepareLooks, useLanguage, useLooks, useTheme } from './theme-provider'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
 export type CalendarCaptionLayout = 'label' | 'dropdown'
 export type CalendarButtonVariant = 'ghost' | 'default'
@@ -31,6 +32,7 @@ interface CalendarCaptionProps {
   labels: CalendarLabels
   captionLayout: CalendarCaptionLayout
   buttonVariant: CalendarButtonVariant
+  isMonthKnown: boolean
   titleRef: Ref<ComponentRef<typeof View>>
   onTitlePress: () => void
   onTurn: (step: PageStep) => void
@@ -59,6 +61,7 @@ export function CalendarCaption({
   labels,
   captionLayout,
   buttonVariant,
+  isMonthKnown,
   titleRef,
   onTitlePress,
   onTurn,
@@ -77,13 +80,15 @@ export function CalendarCaption({
         variant={buttonVariant}
         onTurn={onTurn}
       />
-      <CalendarTitle
-        captionLayout={captionLayout}
-        hint={words.titleHint}
-        page={page}
-        titleRef={titleRef}
-        onPress={onTitlePress}
-      />
+      {isMonthKnown && (
+        <CalendarTitle
+          captionLayout={captionLayout}
+          hint={words.titleHint}
+          page={page}
+          titleRef={titleRef}
+          onPress={onTitlePress}
+        />
+      )}
       <TurnButton
         isDisabled={canGoOn == false}
         label={words.nextLabel}
@@ -105,7 +110,7 @@ function CalendarTitle({
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const [isHovered, setIsHovered] = useState(false)
-  const { locale } = useLanguage()
+  const locale = useLocale()
   const title = writePageTitle(page, locale)
   const isDropdown = captionLayout == 'dropdown'
 

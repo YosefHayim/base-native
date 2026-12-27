@@ -13,7 +13,7 @@ import copy from '@/copy/item.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const rowSize = { width: 316 }
+const rowSize = { width: 316, maxWidth: '100%' } as const
 
 export const itemPlayground = createPlayground({
   control: Item,

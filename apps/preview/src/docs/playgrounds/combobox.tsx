@@ -11,7 +11,7 @@ import copy from '@/copy/combobox.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const fieldWidth = { width: 280 }
+const fieldWidth = { width: 280, maxWidth: '100%' } as const
 
 export const comboboxPlayground = createPlayground({
   control: Combobox,

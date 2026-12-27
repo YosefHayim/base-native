@@ -7,7 +7,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const sliderWidth = { width: 300 }
+const sliderWidth = { width: 300, maxWidth: '100%' } as const
 
 export const confirmSliderPlayground = createPlayground({
   control: ConfirmSlider,

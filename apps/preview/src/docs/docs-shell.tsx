@@ -16,9 +16,13 @@ import { type DocsGroup, type DocsLink, docsGroups } from './docs-groups'
 import { DocsNavLink } from './docs-nav-link'
 import { DocsPageBody } from './docs-page-body'
 import { DocsTopBar, topBarHeight } from './docs-top-bar'
+import { PageArrivalContext, usePageArrival } from './page-arrival'
+import { PageWait } from './page-wait'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
 import { narrowestWindowWithMenu } from './window-widths'
+
+const sideMenuWidth = 248
 
 interface DocsShellProps {
   children: ReactNode
@@ -26,6 +30,7 @@ interface DocsShellProps {
 
 export function DocsShell({ children }: DocsShellProps) {
   const pathname = usePathname()
+  const { isPageLoading, reportArrival } = usePageArrival()
   const [menuOpenedOn, setMenuOpenedOn] = useState<string | null>(null)
 
   const viewport = useWindowDimensions()
@@ -44,60 +49,89 @@ export function DocsShell({ children }: DocsShellProps) {
   }
 
   return (
-    <View style={looks.shell}>
-      <DocsTopBar
-        isFloating={isFrontPage}
-        isMenuOpen={isMenuOpen}
-        onMenuToggle={handleMenuToggle}
-      />
+    <PageArrivalContext value={reportArrival}>
+      <View style={looks.shell}>
+        <DocsTopBar
+          isFloating={isFrontPage}
+          isMenuOpen={isMenuOpen}
+          onMenuToggle={handleMenuToggle}
+        />
 
-      <View style={looks.columns}>
-        {isFrontPage && (
-          <ScrollView id="front-page" role="main" style={looks.frontPage}>
-            {children}
-          </ScrollView>
-        )}
+        <View style={looks.columns}>
+          {isFrontPage && (
+            <ScrollView id="front-page" role="main" style={looks.frontPage}>
+              {children}
+            </ScrollView>
+          )}
 
-        {isFrontPage == false && (
-          <>
-            <WindowBox
-              id="docs-side-menu"
-              style={looks.sideMenu}
-              windowLooks={sideMenuLooks}
-            >
-              <DocsMenu />
-            </WindowBox>
-
-            <ScrollView
-              key={pathname}
-              contentContainerStyle={looks.pageColumn}
-              role="main"
-              style={looks.page}
-            >
+          {isFrontPage == false && (
+            <>
               <WindowBox
-                id="docs-page"
-                style={looks.pagePadding}
-                windowLooks={pagePaddingLooks}
+                id="docs-side-menu"
+                style={looks.sideMenu}
+                windowLooks={sideMenuLooks}
               >
-                <DocsPageBody>{children}</DocsPageBody>
+                <DocsMenu rowHeight="mouse" />
               </WindowBox>
 
-              <DocsFooter />
-            </ScrollView>
-          </>
-        )}
+              <ScrollView
+                key={pathname}
+                contentContainerStyle={looks.pageColumn}
+                role="main"
+                style={looks.page}
+              >
+                <WindowBox
+                  id="docs-page"
+                  style={looks.pagePadding}
+                  windowLooks={pagePaddingLooks}
+                >
+                  <DocsPageBody isPageLoading={isPageLoading}>
+                    {children}
+                  </DocsPageBody>
+                </WindowBox>
 
-        {isMenuOpen && (
-          <View style={[looks.narrowMenu, isFrontPage && looks.belowTopBar]}>
-            <DocsMenu />
-          </View>
-        )}
+                {isPageLoading == false && <DocsFooter />}
+              </ScrollView>
+            </>
+          )}
+
+          {isMenuOpen && (
+            <View style={[looks.narrowMenu, isFrontPage && looks.belowTopBar]}>
+              <DocsMenu rowHeight="finger" />
+            </View>
+          )}
+
+          <WindowBox
+            id="docs-page-wait"
+            style={[looks.wait, isFrontPage == false && looks.besideSideMenu]}
+            windowLooks={waitLooks}
+          >
+            <PageWait isPageLoading={isPageLoading} />
+          </WindowBox>
+        </View>
       </View>
-    </View>
+    </PageArrivalContext>
   )
 }
 
-function DocsMenu() {
+interface DocsMenuProps {
+  rowHeight: 'mouse' | 'finger'
+}
+
+function DocsMenu({ rowHeight }: DocsMenuProps) {
+  function showGroup(group: DocsGroup) {
+    return (
+      <View key={group.title} style={looks.group}>
+        <Text style={looks.groupTitle}>{group.title}</Text>
+        {group.links.map(showLink)}
+      </View>
+    )
+  }
+
+  function showLink(link: DocsLink) {
+    return <DocsNavLink key={link.href} link={link} rowHeight={rowHeight} />
+  }
+
   return (
     <ScrollView
       accessibilityLabel={en.mainMenu}
@@ -107,19 +141,6 @@ function DocsMenu() {
       {docsGroups.map(showGroup)}
     </ScrollView>
   )
-}
-
-function showGroup(group: DocsGroup) {
-  return (
-    <View key={group.title} style={looks.group}>
-      <Text style={looks.groupTitle}>{group.title}</Text>
-      {group.links.map(showLink)}
-    </View>
-  )
-}
-
-function showLink(link: DocsLink) {
-  return <DocsNavLink key={link.href} link={link} />
 }
 
 const looks = StyleSheet.create({
@@ -134,7 +155,7 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
   },
   sideMenu: {
-    width: 248,
+    width: sideMenuWidth,
     borderEndWidth: 1,
     borderEndColor: docsColors.hairline,
   },
@@ -183,7 +204,22 @@ const looks = StyleSheet.create({
   belowTopBar: {
     top: topBarHeight,
   },
+  wait: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    start: 0,
+    end: 0,
+    pointerEvents: 'none',
+  },
+  besideSideMenu: {
+    start: sideMenuWidth,
+  },
 })
+
+const waitLooks: WindowLook[] = [
+  { below: narrowestWindowWithMenu, look: { insetInlineStart: 0 } },
+]
 
 const sideMenuLooks: WindowLook[] = [
   { below: narrowestWindowWithMenu, look: { display: 'none' } },

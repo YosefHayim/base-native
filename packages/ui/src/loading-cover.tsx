@@ -107,7 +107,11 @@ export function LoadingCover({
         aria-hidden={isBlocked}
         inert={isBlocked}
         pointerEvents={pickPointerEvents(isBlocked)}
-        style={[looks.content, { opacity: contentOpacity }]}
+        style={[
+          looks.content,
+          hasOwnHeight(style) && looks.fillingContent,
+          { opacity: contentOpacity },
+        ]}
       >
         {children}
       </Animated.View>
@@ -199,6 +203,19 @@ function useCoverVisible(busy: boolean, delay: number): boolean {
   return isVisible
 }
 
+// The content fills a place with a height, such as a whole screen. Without one
+// a phone would stretch it over all the room that is left.
+function hasOwnHeight(style: StyleProp<ViewStyle>): boolean {
+  const outside = StyleSheet.flatten(style) ?? {}
+
+  return (
+    outside.height != null ||
+    outside.minHeight != null ||
+    outside.flex != null ||
+    outside.flexGrow != null
+  )
+}
+
 function readContentOpacity(isVisible: boolean): number {
   if (isVisible) {
     return COVERED_OPACITY
@@ -220,10 +237,11 @@ const COVERED_OPACITY = 0.35
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
-    // Fills the place when the app gives it a height, such as a whole screen.
     content: {
-      flexGrow: 1,
       flexShrink: 1,
+    },
+    fillingContent: {
+      flexGrow: 1,
     },
     cover: {
       ...StyleSheet.absoluteFill,

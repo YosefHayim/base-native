@@ -247,8 +247,8 @@ export function SheetContent({
     <Modal
       accessibilityLabel={label ?? titleWords ?? undefined}
       animationType="none"
-      navigationBarTranslucent
-      statusBarTranslucent
+      navigationBarTranslucent={room.coversBars}
+      statusBarTranslucent={room.coversBars}
       transparent
       visible
       onRequestClose={goBack}

@@ -90,11 +90,13 @@ const looks = StyleSheet.create({
     flex: 1,
   },
   previousStack: {
+    minHeight: 44,
     gap: 2,
     alignItems: 'flex-start',
   },
   nextStack: {
     width: '100%',
+    minHeight: 44,
     gap: 2,
     alignItems: 'flex-end',
   },

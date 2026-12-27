@@ -11,7 +11,7 @@ import copy from '@/copy/dot.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const messageWidth = { width: 300 }
+const messageWidth = { width: 300, maxWidth: '100%' } as const
 
 export const dotPlayground = createPlayground({
   control: Dot,

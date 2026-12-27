@@ -4,7 +4,7 @@ import copy from '@/copy/offline-outbox.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const outboxWidth = { width: 320 }
+const outboxWidth = { width: 320, maxWidth: '100%' } as const
 
 export const offlineOutboxPlayground = createPlayground({
   control: OfflineOutbox,

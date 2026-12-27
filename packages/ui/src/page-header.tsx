@@ -343,8 +343,11 @@ function describeLooks(theme: Theme) {
       gap: theme.dialogGap,
       width: '100%',
     },
+    // On a phone a row wraps only when a second child may shrink as well.
     actions: {
+      flexShrink: headerFill,
       flexDirection: 'row',
+      flexWrap: 'wrap',
       alignItems: 'center',
       gap: theme.actionGap,
     },

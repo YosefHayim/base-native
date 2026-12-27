@@ -1,0 +1,78 @@
+import { Button } from 'base-native/button'
+import { Markdown } from 'base-native/markdown'
+import { useEffect, useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+
+import copy from '@/copy/markdown.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+const LETTERS_AT_ONCE = 3
+const PAUSE_MILLISECONDS = 24
+
+export function MarkdownShowcase() {
+  const [text, setText] = useState(copy.showcaseText)
+  const [writtenCount, setWrittenCount] = useState(text.length)
+  const isWriting = writtenCount < text.length
+
+  useEffect(
+    function writeOn() {
+      if (isWriting == false) {
+        return
+      }
+
+      const nextLetters = setTimeout(function addLetters() {
+        setWrittenCount(writtenCount + LETTERS_AT_ONCE)
+      }, PAUSE_MILLISECONDS)
+
+      return function stopWriting() {
+        clearTimeout(nextLetters)
+      }
+    },
+    [isWriting, writtenCount],
+  )
+
+  function writeAgain() {
+    setWrittenCount(0)
+  }
+
+  function showAll() {
+    setWrittenCount(text.length)
+  }
+
+  return (
+    <ShowcaseSheet>
+      <View style={looks.answer}>
+        <Markdown
+          onTextChange={setText}
+          size="sm"
+          streaming={isWriting}
+          text={text.slice(0, writtenCount)}
+        />
+      </View>
+
+      {isWriting && (
+        <Button
+          entrance="none"
+          label={copy.showcaseSkip}
+          onPress={showAll}
+          variant="outline"
+        />
+      )}
+
+      {isWriting == false && (
+        <Button
+          entrance="none"
+          label={copy.showcaseAgain}
+          onPress={writeAgain}
+          variant="outline"
+        />
+      )}
+    </ShowcaseSheet>
+  )
+}
+
+const looks = StyleSheet.create({
+  answer: {
+    minHeight: 356,
+  },
+})

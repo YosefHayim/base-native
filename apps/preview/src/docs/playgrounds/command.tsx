@@ -11,7 +11,7 @@ import copy from '@/copy/command.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const paletteWidth = { width: 300 }
+const paletteWidth = { width: 300, maxWidth: '100%' } as const
 
 export const commandPlayground = createPlayground({
   control: Command,

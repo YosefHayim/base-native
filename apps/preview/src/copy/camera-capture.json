@@ -1,0 +1,185 @@
+{
+  "title": "Camera capture",
+  "description": "Shutter, zoom and modes around your own camera view. Hold to film, slide up to come closer.",
+  "showcaseTitle": "Crossing, day 2",
+  "showcaseHint": "Hold the shutter to film",
+  "showcaseFilming": "Slide up to come closer",
+  "showcaseOnePicture": "1 picture taken",
+  "showcasePictures": "pictures taken",
+  "showcaseOneFilm": "1 film saved",
+  "showcaseFilms": "films saved",
+  "zoomSteps": [
+    {
+      "value": 0,
+      "label": "1×"
+    },
+    {
+      "value": 0.1,
+      "label": "2×"
+    },
+    {
+      "value": 0.4,
+      "label": "5×"
+    }
+  ],
+  "sampleLabel": "Camera",
+  "partsTitle": "Only what you need",
+  "partsNote": "Each part shows when your app handles it.",
+  "plainName": "Pictures only",
+  "plainApi": "modes={[photo]}\nholdToFilm={false}",
+  "photoMode": "Photo",
+  "gridName": "Grid lines and zoom",
+  "gridApi": "defaultGrid\nzoomSteps={steps}",
+  "filmTitle": "Filming",
+  "filmNote": "The ring fills until the longest time is up.",
+  "filmName": "At most 15 seconds",
+  "filmApi": "defaultMode=\"video\"\nmaxSeconds={15}",
+  "modesName": "Your own modes",
+  "modesApi": "modes={modes}",
+  "ownModes": [
+    {
+      "id": "slow",
+      "label": "Slow motion",
+      "films": true
+    },
+    {
+      "id": "video",
+      "label": "Video",
+      "films": true
+    },
+    {
+      "id": "picture",
+      "label": "Photo"
+    },
+    {
+      "id": "document",
+      "label": "Document"
+    }
+  ],
+  "playgroundPhoto": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=60",
+  "installCommand": "npx base-native add camera-capture",
+  "manualImport": "import { CameraCapture } from 'base-native/camera-capture'",
+  "codeSample": "import { CameraCapture } from 'base-native/camera-capture'\nimport { CameraView } from 'expo-camera'\nimport { useRef, useState } from 'react'\nimport { StyleSheet } from 'react-native'\n\nconst steps = [\n  { value: 0, label: '1×' },\n  { value: 0.1, label: '2×' },\n]\n\nexport function Camera() {\n  const camera = useRef<CameraView>(null)\n  const [mode, setMode] = useState('picture')\n  const [zoom, setZoom] = useState(0)\n\n  async function film(recording: boolean) {\n    if (recording) {\n      await camera.current?.recordAsync()\n      return\n    }\n\n    camera.current?.stopRecording()\n  }\n\n  return (\n    <CameraCapture\n      holdToFilm={false}\n      mode={mode}\n      onCapture={() => camera.current?.takePictureAsync()}\n      onModeChange={setMode}\n      onRecordingChange={film}\n      onZoomChange={setZoom}\n      zoom={zoom}\n      zoomSteps={steps}\n    >\n      <CameraView\n        mode={mode == 'video' ? 'video' : 'picture'}\n        ref={camera}\n        style={StyleSheet.absoluteFill}\n        zoom={zoom}\n      />\n    </CameraCapture>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "Your camera view. It should fill the picture."
+    },
+    {
+      "name": "onCapture",
+      "kind": "() => void",
+      "notes": "Runs when a picture should be taken."
+    },
+    {
+      "name": "recording",
+      "kind": "boolean",
+      "notes": "Whether it films, when your app decides."
+    },
+    {
+      "name": "onRecordingChange",
+      "kind": "(recording: boolean) => void",
+      "notes": "Runs when filming should start or stop."
+    },
+    {
+      "name": "holdToFilm",
+      "kind": "boolean",
+      "notes": "Whether holding the shutter films in a picture mode. On by default. With expo-camera turn it off, or switch the camera to its video mode first."
+    },
+    {
+      "name": "maxSeconds",
+      "kind": "number",
+      "notes": "The longest film. The ring shows how much is used, then it stops by itself. No limit by default."
+    },
+    {
+      "name": "modes",
+      "kind": "CameraCaptureMode[]",
+      "notes": "The modes by id and label, and films when the shutter starts a film. Default Photo (picture) and Video (video)."
+    },
+    {
+      "name": "mode",
+      "kind": "string",
+      "notes": "The id of the chosen mode, when your app decides."
+    },
+    {
+      "name": "defaultMode",
+      "kind": "string",
+      "notes": "The mode at the start. Default the first."
+    },
+    {
+      "name": "onModeChange",
+      "kind": "(mode: string) => void",
+      "notes": "Runs when a mode is chosen."
+    },
+    {
+      "name": "zoomSteps",
+      "kind": "CameraZoomStep[]",
+      "notes": "What your camera takes as value, and the label beside it. Two or more show the zoom bar. None by default."
+    },
+    {
+      "name": "zoom",
+      "kind": "number",
+      "notes": "The zoom, when your app decides. Between two steps it stands between them."
+    },
+    {
+      "name": "defaultZoom",
+      "kind": "number",
+      "notes": "The zoom at the start. Default the first step."
+    },
+    {
+      "name": "onZoomChange",
+      "kind": "(zoom: number) => void",
+      "notes": "Runs while the bar is dragged, and while a finger that films slides up or down."
+    },
+    {
+      "name": "grid",
+      "kind": "boolean",
+      "notes": "Whether the lines show, when your app decides."
+    },
+    {
+      "name": "defaultGrid",
+      "kind": "boolean",
+      "notes": "Whether they show at the start. Off by default."
+    },
+    {
+      "name": "onGridChange",
+      "kind": "(grid: boolean) => void",
+      "notes": "Runs when the lines are switched."
+    },
+    {
+      "name": "onFlip",
+      "kind": "() => void",
+      "notes": "Turns to the other camera. The button shows only with it."
+    },
+    {
+      "name": "lastPicture",
+      "kind": "ReactNode",
+      "notes": "The picture taken last, small beside the shutter."
+    },
+    {
+      "name": "onLastPicturePress",
+      "kind": "() => void",
+      "notes": "Runs when that picture is pressed."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<CameraCaptureLabels>",
+      "notes": "What a screen reader says: modes, takePicture, startFilming, stopFilming, zoom, grid, flip and lastPicture. English by default."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "For the moment before the camera is ready. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside. The picture is 3 by 4 and gives way when you set a height."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    }
+  ]
+}

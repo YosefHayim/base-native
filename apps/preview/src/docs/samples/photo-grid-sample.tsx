@@ -1,0 +1,32 @@
+import { PhotoGrid } from 'base-native/photo-grid'
+import { StyleSheet } from 'react-native'
+
+import copy from '@/copy/photo-grid.json'
+import { drawAlbumPhoto, HOLIDAY_ALBUM } from '@/pages/photo-grid-album'
+
+export function PhotoGridSample() {
+  return (
+    <PhotoGrid
+      defaultColumns={3}
+      defaultSelecting
+      defaultValue={CHOSEN_IDS}
+      entrance="none"
+      height={176}
+      label={copy.sampleLabel}
+      photos={FIRST_PHOTOS}
+      renderPhoto={drawAlbumPhoto}
+      style={looks.grid}
+      tools={false}
+    />
+  )
+}
+
+const CHOSEN_IDS = ['0-1', '0-2', '0-3']
+const FIRST_PHOTOS = HOLIDAY_ALBUM.slice(0, 6)
+
+const looks = StyleSheet.create({
+  grid: {
+    width: 200,
+    alignSelf: 'center',
+  },
+})

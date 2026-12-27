@@ -9,7 +9,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const cardWidth = { width: 280 }
+const cardWidth = { width: 280, maxWidth: '100%' } as const
 const filledFrame = { width: '100%', height: '100%' } as const
 
 export const expandingCardPlayground = createPlayground({
