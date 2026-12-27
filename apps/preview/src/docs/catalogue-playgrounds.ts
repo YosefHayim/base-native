@@ -34,6 +34,7 @@ import { collapsiblePlayground } from './playgrounds/collapsible'
 import { colorPickerPlayground } from './playgrounds/color-picker'
 import { comboboxPlayground } from './playgrounds/combobox'
 import { commandPlayground } from './playgrounds/command'
+import { compassFieldPlayground } from './playgrounds/compass-field'
 import { confidenceTextPlayground } from './playgrounds/confidence-text'
 import { confirmSliderPlayground } from './playgrounds/confirm-slider'
 import { contextMenuPlayground } from './playgrounds/context-menu'
@@ -49,6 +50,7 @@ import { directionPlayground } from './playgrounds/direction'
 import { dotPlayground } from './playgrounds/dot'
 import { drawerPlayground } from './playgrounds/drawer'
 import { dropdownMenuPlayground } from './playgrounds/dropdown-menu'
+import { eclipsePlayground } from './playgrounds/eclipse'
 import { emptyPlayground } from './playgrounds/empty'
 import { entrancePlayground } from './playgrounds/entrance'
 import { envelopePlayground } from './playgrounds/envelope'
@@ -61,6 +63,8 @@ import { filterBarPlayground } from './playgrounds/filter-bar'
 import { flagPlayground } from './playgrounds/flag'
 import { flipCardPlayground } from './playgrounds/flip-card'
 import { floatingButtonPlayground } from './playgrounds/floating-button'
+import { flockPlayground } from './playgrounds/flock'
+import { foldedPaperPlayground } from './playgrounds/folded-paper'
 import { formPlayground } from './playgrounds/form'
 import { gradientPickerPlayground } from './playgrounds/gradient-picker'
 import { habitGardenPlayground } from './playgrounds/habit-garden'
@@ -81,6 +85,7 @@ import { journeyLinePlayground } from './playgrounds/journey-line'
 import { kbdPlayground } from './playgrounds/kbd'
 import { labelPlayground } from './playgrounds/label'
 import { listFooterPlayground } from './playgrounds/list-footer'
+import { listenerPlayground } from './playgrounds/listener'
 import { livePillPlayground } from './playgrounds/live-pill'
 import { markerPlayground } from './playgrounds/marker'
 import { marketingBannersPlayground } from './playgrounds/marketing-banners'
@@ -105,6 +110,7 @@ import { marqueePlayground } from './playgrounds/marquee'
 import { maskedFieldPlayground } from './playgrounds/masked-field'
 import { memoryShelfPlayground } from './playgrounds/memory-shelf'
 import { menubarPlayground } from './playgrounds/menubar'
+import { mercuryPlayground } from './playgrounds/mercury'
 import { messagePlayground } from './playgrounds/message'
 import { messageScrollerPlayground } from './playgrounds/message-scroller'
 import { metricPlayground } from './playgrounds/metric'
@@ -117,6 +123,7 @@ import { noticeBarPlayground } from './playgrounds/notice-bar'
 import { numberKeypadPlayground } from './playgrounds/number-keypad'
 import { numberTickerPlayground } from './playgrounds/number-ticker'
 import { offlineOutboxPlayground } from './playgrounds/offline-outbox'
+import { oneLinePlayground } from './playgrounds/one-line'
 import { pageHeaderPlayground } from './playgrounds/page-header'
 import { paginationPlayground } from './playgrounds/pagination'
 import { peekPlayground } from './playgrounds/peek'
@@ -136,6 +143,7 @@ import { radioGroupPlayground } from './playgrounds/radio-group'
 import { ratingPlayground } from './playgrounds/rating'
 import { receiptPrinterPlayground } from './playgrounds/receipt-printer'
 import { resizablePlayground } from './playgrounds/resizable'
+import { sandPlatePlayground } from './playgrounds/sand-plate'
 import { savingsJarPlayground } from './playgrounds/savings-jar'
 import { scratchCardPlayground } from './playgrounds/scratch-card'
 import { scrollAreaPlayground } from './playgrounds/scroll-area'
@@ -319,6 +327,14 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/number-keypad': numberKeypadPlayground,
   '/components/number-ticker': numberTickerPlayground,
   '/components/offline-outbox': offlineOutboxPlayground,
+  '/components/one-line': oneLinePlayground,
+  '/components/sand-plate': sandPlatePlayground,
+  '/components/compass-field': compassFieldPlayground,
+  '/components/flock': flockPlayground,
+  '/components/mercury': mercuryPlayground,
+  '/components/eclipse': eclipsePlayground,
+  '/components/folded-paper': foldedPaperPlayground,
+  '/components/listener': listenerPlayground,
   '/components/page-header': pageHeaderPlayground,
   '/components/pagination': paginationPlayground,
   '/components/peek': peekPlayground,

@@ -156,6 +156,9 @@ If your web pages are built ahead of time (Expo static export or Next.js), also 
 | `offline-outbox`                  | `npx base-native add offline-outbox`                  | `permission-preview`                   | `npx base-native add permission-preview`                   | `sort-deck`                      | `npx base-native add sort-deck`                      |
 | `receipt-printer`                 | `npx base-native add receipt-printer`                 | `photo-pile`                           | `npx base-native add photo-pile`                           | `journey-line`                   | `npx base-native add journey-line`                   |
 | `voice-note`                      | `npx base-native add voice-note`                      | `memory-shelf`                         | `npx base-native add memory-shelf`                         | `use-theme-spread`               | `npx base-native add use-theme-spread`               |
+| `one-line`                        | `npx base-native add one-line`                        | `sand-plate`                           | `npx base-native add sand-plate`                           | `compass-field`                  | `npx base-native add compass-field`                  |
+| `flock`                           | `npx base-native add flock`                           | `mercury`                              | `npx base-native add mercury`                              | `eclipse`                        | `npx base-native add eclipse`                        |
+| `folded-paper`                    | `npx base-native add folded-paper`                    | `listener`                             | `npx base-native add listener`                             |                                  |                                                      |
 
 ## How it works
 
