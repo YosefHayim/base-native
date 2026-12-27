@@ -79,13 +79,6 @@ export function CalendarDayGrid({
   onDayPress,
 }: CalendarDayGridProps) {
   const looks = useLooks(describeLooks)
-  const locale = useLocale()
-  const weekdays = useMemo(
-    function nameWeekdays() {
-      return listWeekdays(locale)
-    },
-    [locale],
-  )
   const weeks = listMonthWeeks(month, showOutsideDays)
 
   function showCell(cell: MonthCell) {
@@ -123,20 +116,35 @@ export function CalendarDayGrid({
 
   return (
     <View style={looks.grid}>
-      <View style={looks.week}>
-        {weekdays.map(function showWeekday(weekday) {
-          return (
-            <View key={weekday.id} style={looks.weekday}>
-              <Text style={looks.weekdayLabel}>{weekday.label}</Text>
-            </View>
-          )
-        })}
-      </View>
+      <CalendarWeekdays />
 
       {weeks.map(function showWeek(week) {
         return (
           <View key={String(week[0]?.day)} style={looks.week}>
             {week.map(showCell)}
+          </View>
+        )
+      })}
+    </View>
+  )
+}
+
+export function CalendarWeekdays() {
+  const looks = useLooks(describeLooks)
+  const locale = useLocale()
+  const weekdays = useMemo(
+    function nameWeekdays() {
+      return listWeekdays(locale)
+    },
+    [locale],
+  )
+
+  return (
+    <View style={looks.week}>
+      {weekdays.map(function showWeekday(weekday) {
+        return (
+          <View key={weekday.id} style={looks.weekday}>
+            <Text style={looks.weekdayLabel}>{weekday.label}</Text>
           </View>
         )
       })}
