@@ -310,7 +310,7 @@ function ProblemDrawing({ kind }: ProblemDrawingProps) {
 
   if (drawing == 'tool' || drawing == 'plug') {
     return (
-      <Illustration entrance="none" style={looks.drawing} subject="box">
+      <Illustration entrance="none" style={looks.plate} subject="box">
         <Icon color={theme.foreground} height={30} name={drawing} width={30} />
       </Illustration>
     )
@@ -499,8 +499,15 @@ const TOUCH_SIDE = 44
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
+    // A drawing has empty room around it. Without that room it starts where the
+    // title starts.
     drawing: {
       alignSelf: 'flex-start',
+      marginStart: -32,
+    },
+    plate: {
+      alignSelf: 'flex-start',
+      marginStart: -47,
     },
     ways: {
       gap: 8,
