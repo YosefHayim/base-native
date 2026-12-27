@@ -1,4 +1,4 @@
-import { ChartBars, ChartLine } from 'base-native/chart'
+import { Chart, type ChartType } from 'base-native/chart'
 import { Tabs, TabsList, TabsTrigger } from 'base-native/tabs'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -7,70 +7,97 @@ import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/chart.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
-const SERIES = [
-  {
-    name: copy.showcaseLoaves,
-    readings: [
-      { label: copy.showcaseFirstWeek, amount: 320 },
-      { label: copy.showcaseSecondWeek, amount: 355 },
-      { label: copy.showcaseThirdWeek, amount: 340 },
-      { label: copy.showcaseFourthWeek, amount: 400 },
-    ],
-  },
-  {
-    name: copy.showcasePastries,
-    readings: [
-      { label: copy.showcaseFirstWeek, amount: 180 },
-      { label: copy.showcaseSecondWeek, amount: 210 },
-      { label: copy.showcaseThirdWeek, amount: 265 },
-      { label: copy.showcaseFourthWeek, amount: 290 },
-    ],
-  },
-]
-
-interface SalesPlotProps {
-  shape: string
+interface ShownType {
+  type: ChartType
+  name: string
 }
 
+const SHOWN_TYPES: readonly ShownType[] = [
+  { type: 'line', name: copy.showcaseLine },
+  { type: 'area', name: copy.showcaseArea },
+  { type: 'bars', name: copy.showcaseBars },
+  { type: 'stacked', name: copy.showcaseStacked },
+  { type: 'steps', name: copy.showcaseSteps },
+  { type: 'dots', name: copy.showcaseDots },
+]
+
 export function ChartShowcase() {
-  const [shape, setShape] = useState('lines')
+  const [monthId, setMonthId] = useState('march')
+  const [typeName, setTypeName] = useState(copy.showcaseLine)
+
+  const month = copy.showcaseMonthsOfSales.find(function isChosen({ id }) {
+    return id == monthId
+  })
+  const shownType = SHOWN_TYPES.find(function isChosen({ name }) {
+    return name == typeName
+  })
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
-
-      <View style={looks.centered}>
-        <SalesPlot shape={shape} />
+      <View style={looks.words}>
+        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <Text style={looks.subtitle}>{copy.showcaseSubtitle}</Text>
       </View>
 
-      <View style={looks.centered}>
-        <Tabs entrance="none" onValueChange={setShape} value={shape}>
-          <TabsList>
-            <TabsTrigger value="lines">{copy.showcaseLines}</TabsTrigger>
-            <TabsTrigger value="bars">{copy.showcaseBars}</TabsTrigger>
-          </TabsList>
-        </Tabs>
-      </View>
+      <Tabs
+        entrance="none"
+        onValueChange={setMonthId}
+        style={looks.centered}
+        value={monthId}
+      >
+        <TabsList>
+          <TabsTrigger value="march">{copy.showcaseMarch}</TabsTrigger>
+          <TabsTrigger value="april">{copy.showcaseApril}</TabsTrigger>
+          <TabsTrigger value="may">{copy.showcaseMay}</TabsTrigger>
+        </TabsList>
+      </Tabs>
+
+      <Chart
+        entrance="none"
+        series={month?.series ?? []}
+        type={shownType?.type ?? 'line'}
+      />
+
+      <Tabs entrance="none" onValueChange={setTypeName} value={typeName}>
+        <TabsList style={looks.types}>
+          {SHOWN_TYPES.map(function showType({ name }) {
+            return (
+              <TabsTrigger key={name} style={looks.type} value={name}>
+                {name}
+              </TabsTrigger>
+            )
+          })}
+        </TabsList>
+      </Tabs>
     </ShowcaseSheet>
   )
 }
 
-function SalesPlot({ shape }: SalesPlotProps) {
-  if (shape == 'bars') {
-    return <ChartBars entrance="none" series={SERIES} />
-  }
-
-  return <ChartLine entrance="none" series={SERIES} />
-}
-
 const looks = StyleSheet.create({
   centered: {
-    alignItems: 'center',
+    alignSelf: 'center',
+  },
+  words: {
+    gap: 4,
   },
   title: {
     textAlign: 'center',
     color: theme.foreground,
     fontSize: theme.titleSize,
     fontWeight: '600',
+  },
+  subtitle: {
+    textAlign: 'center',
+    color: theme.mutedForeground,
+    fontSize: theme.labelSize,
+  },
+  // Two rows of three, so every type fits on a small phone.
+  types: {
+    width: '100%',
+    height: 'auto',
+    flexWrap: 'wrap',
+  },
+  type: {
+    width: '33.33%',
   },
 })

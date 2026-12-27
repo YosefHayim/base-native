@@ -92,12 +92,11 @@ More than 200 controls. Each has a page with a working example, a playground and
 
 ## Good to know
 
-- Needs React 19.3.1 and React Native 0.89.1. About half of the controls draw with [react-native-svg](https://github.com/software-mansion/react-native-svg), so your app needs it for those: `npx expo install react-native-svg`.
+- Works in apps made with Expo 58 or Expo 59 (React 19.3 and React Native 0.88 or 0.89). About half of the controls draw with [react-native-svg](https://github.com/software-mansion/react-native-svg), so your app needs it for those: `npx expo install react-native-svg`.
 - `npx base-native add <name>` also copies the files a control needs. It keeps files you changed and lists them. `--replace` takes the new version instead.
 - Prefer to keep a control in the package? Import it: `import { Button } from 'base-native/button'`. Then the theme comes from `base-native/theme` and `base-native/theme-provider` too.
 - `brand` is written as `#rrggbb`. `corners` is `square`, `soft` or `round`. `density` is `compact`, `regular` or `roomy`. An Expo app turns dark only with `"userInterfaceStyle": "automatic"` in its `app.json`.
 - Controls share their names: `value` and `onValueChange`, `open` and `onOpenChange`, `variant`, `size`, `label`, `style`. A text field has `onChangeText`, a switch has `checked` and `onCheckedChange`.
-- Coming from version 2? [What changed](https://github.com/YosefHayim/base-native/blob/main/UPGRADING.md).
 - Pages built ahead of time, with Expo static export or Next.js: call `prepareTheme(theme)` once, right after `createTheme`.
 
 <details>

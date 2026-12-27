@@ -1,5 +1,6 @@
 import { ActivityFeed, ActivityFeedItem } from 'base-native/activity-feed'
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
@@ -24,24 +25,26 @@ export function ActivityFeedShowcase() {
     <ShowcaseSheet>
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
 
-      <ActivityFeed entrance="none" layout="connected">
-        <ActivityFeedItem
-          action={copy.showcaseFloristAction}
-          fileName={copy.showcaseFloristFile}
-          personName={copy.showcaseFlorist}
-          timeLabel={copy.showcaseFloristTime}
-          unreadLabel={copy.unreadLabel}
-        />
-        <ActivityFeedItem
-          action={copy.showcaseCoupleAction}
-          unread
-          message={copy.showcaseCoupleNote}
-          personName={copy.showcaseCouple}
-          timeLabel={copy.showcaseCoupleTime}
-          unreadLabel={copy.unreadLabel}
-        />
-        {showApproval({ isApproved })}
-      </ActivityFeed>
+      <CrossFade name={String(isApproved)}>
+        <ActivityFeed entrance="none" layout="connected">
+          <ActivityFeedItem
+            action={copy.showcaseFloristAction}
+            fileName={copy.showcaseFloristFile}
+            personName={copy.showcaseFlorist}
+            timeLabel={copy.showcaseFloristTime}
+            unreadLabel={copy.unreadLabel}
+          />
+          <ActivityFeedItem
+            action={copy.showcaseCoupleAction}
+            unread
+            message={copy.showcaseCoupleNote}
+            personName={copy.showcaseCouple}
+            timeLabel={copy.showcaseCoupleTime}
+            unreadLabel={copy.unreadLabel}
+          />
+          {showApproval({ isApproved })}
+        </ActivityFeed>
+      </CrossFade>
 
       <Button
         entrance="none"

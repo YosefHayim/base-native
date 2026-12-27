@@ -1,11 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { Button } from 'base-native/button'
 import {
   PieChart,
   type PieChartLayout,
   type PieSlice,
 } from 'base-native/pie-chart'
+import { useState } from 'react'
+import { View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/pie-chart.json'
+
+import { holdMovements } from './held-movements'
 
 const designHours = 42
 const researchHours = 28
@@ -25,6 +31,21 @@ interface PieStoryProps {
 
 function PieStory({ layout }: PieStoryProps) {
   return <PieChart layout={layout} slices={sampleSlices} />
+}
+
+function ShrinkingPie({ layout }: PieStoryProps) {
+  const [slices, setSlices] = useState(sampleSlices)
+
+  function removeLast() {
+    setSlices(sampleSlices.slice(0, 3))
+  }
+
+  return (
+    <View>
+      <PieChart entrance="none" layout={layout} slices={slices} />
+      <Button entrance="none" label="Remove the last" onPress={removeLast} />
+    </View>
+  )
 }
 
 const meta = {
@@ -51,6 +72,34 @@ export const Donut: Story = {
 export const WithLegend: Story = {
   args: {
     layout: 'legend',
+  },
+}
+
+export const RemovedSliceClosesWithoutAName: Story = {
+  args: {
+    layout: 'legend',
+  },
+  render: function showShrinkingPie(settings) {
+    return <ShrinkingPie {...settings} />
+  },
+  async play({ canvas, canvasElement, userEvent }) {
+    await waitFor(function checkDrawn() {
+      expect(canvasElement.querySelectorAll('path')).toHaveLength(4)
+    })
+
+    const { endMovements } = holdMovements()
+
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Remove the last' }),
+    )
+
+    // Its slice is still closing, but the list is right at once.
+    await expect(canvasElement.querySelectorAll('path')).toHaveLength(4)
+    await expect(canvas.queryByText(copy.launchName)).toBeNull()
+    await expect(canvas.queryByText('gone', { exact: false })).toBeNull()
+
+    await endMovements()
+    await expect(canvasElement.querySelectorAll('path')).toHaveLength(3)
   },
 }
 
