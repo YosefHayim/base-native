@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { Hint } from 'base-native/hint'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -32,7 +33,9 @@ export function HintShowcase() {
     <ShowcaseSheet>
       <View style={looks.words}>
         <Text style={looks.title}>{copy.showcase.title}</Text>
-        <Text style={looks.line}>{status}</Text>
+        <CrossFade name={status}>
+          <Text style={looks.line}>{status}</Text>
+        </CrossFade>
       </View>
 
       <View style={looks.anchor}>

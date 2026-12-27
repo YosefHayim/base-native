@@ -1,3 +1,4 @@
+import { CrossFade } from 'base-native/cross-fade'
 import { MarketingMetricsSection } from 'base-native/marketing-metrics-sections'
 import { useState } from 'react'
 
@@ -24,14 +25,16 @@ export function MarketingMetricsSectionsShowcase() {
 
   return (
     <MarketingSheet isFlush>
-      <MarketingMetricsSection
-        copy={quarter}
-        entrance="none"
-        onPrimaryPress={showLastQuarter}
-        onSecondaryPress={showThisQuarter}
-        style={sectionLooks.section}
-        layout="accentLine"
-      />
+      <CrossFade name={String(isLastQuarter)}>
+        <MarketingMetricsSection
+          copy={quarter}
+          entrance="none"
+          onPrimaryPress={showLastQuarter}
+          onSecondaryPress={showThisQuarter}
+          style={sectionLooks.section}
+          layout="accentLine"
+        />
+      </CrossFade>
     </MarketingSheet>
   )
 }

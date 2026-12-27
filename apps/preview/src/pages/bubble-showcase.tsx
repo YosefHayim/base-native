@@ -1,5 +1,6 @@
 import { Bubble, BubbleContent, BubbleGroup } from 'base-native/bubble'
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -28,12 +29,14 @@ export function BubbleShowcase() {
           <BubbleContent>{copy.showcaseQuestion}</BubbleContent>
         </Bubble>
 
-        <Answer
-          chosenTime={chosenTime}
-          onAfternoon={handleAfternoon}
-          onChange={handleChange}
-          onMorning={handleMorning}
-        />
+        <CrossFade name={chosenTime}>
+          <Answer
+            chosenTime={chosenTime}
+            onAfternoon={handleAfternoon}
+            onChange={handleChange}
+            onMorning={handleMorning}
+          />
+        </CrossFade>
       </BubbleGroup>
     </ShowcaseSheet>
   )
