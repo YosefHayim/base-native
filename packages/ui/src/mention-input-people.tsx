@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { type RefObject, useEffect, useRef } from 'react'
 import {
   Platform,
   Pressable,
@@ -7,12 +7,15 @@ import {
   type ScrollViewInstance,
   StyleSheet,
   Text,
+  type TextInputInstance,
   View,
+  type ViewInstance,
 } from 'react-native'
 
 import { Avatar, AvatarImage } from './avatar'
-import { Entrance } from './entrance'
+import { FloatingPanel } from './floating-panel'
 import type { MentionPerson } from './mention-input-rules'
+import { describePanelLooks } from './panel-looks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
@@ -22,8 +25,11 @@ interface PeopleListProps {
   activePlace: number
   label: string
   side: 'top' | 'bottom'
+  frameRef: RefObject<ViewInstance | null>
+  fieldRef: RefObject<TextInputInstance | null>
   readRowId: (personId: string) => string
   onChoose: (person: MentionPerson) => void
+  onClose: () => void
 }
 
 export function PeopleList({
@@ -31,10 +37,14 @@ export function PeopleList({
   activePlace,
   label,
   side,
+  frameRef,
+  fieldRef,
   readRowId,
   onChoose,
+  onClose,
 }: PeopleListProps) {
   const looks = useLooks(describeLooks)
+  const { rows } = useLooks(describePanelLooks)
   const isMotionReduced = useReducedMotion()
   const scroller = useRef<ScrollViewInstance>(null)
 
@@ -50,42 +60,39 @@ export function PeopleList({
     [activePlace, isMotionReduced],
   )
 
-  // React Native's types know no listbox. A browser needs it around the options.
-  let listRole: object = { role: 'list' }
-
-  if (Platform.OS == 'web') {
-    listRole = { role: 'listbox' }
-  }
-
+  // The field walks through the list with its own keys, so the panel has none.
   return (
-    <Entrance
-      preset="fade"
-      style={[
-        looks.panel,
-        side == 'top' && looks.above,
-        side == 'bottom' && looks.below,
-      ]}
+    <FloatingPanel
+      anchorRef={frameRef}
+      canShrink
+      fieldRef={fieldRef}
+      isAsWideAsAnchor
+      isOpen
+      isPageAlive
+      label={label}
+      onClose={onClose}
+      role="listbox"
+      side={side}
     >
       <ScrollView
+        contentContainerStyle={rows}
         keyboardShouldPersistTaps="handled"
         ref={scroller}
         style={looks.scroller}
       >
-        <View accessibilityLabel={label} {...listRole} style={looks.rows}>
-          {people.map(function showPerson(person, place) {
-            return (
-              <PersonRow
-                id={readRowId(person.id)}
-                isActive={place == activePlace}
-                key={person.id}
-                onChoose={onChoose}
-                person={person}
-              />
-            )
-          })}
-        </View>
+        {people.map(function showPerson(person, place) {
+          return (
+            <PersonRow
+              id={readRowId(person.id)}
+              isActive={place == activePlace}
+              key={person.id}
+              onChoose={onChoose}
+              person={person}
+            />
+          )
+        })}
       </ScrollView>
-    </Entrance>
+    </FloatingPanel>
   )
 }
 
@@ -98,13 +105,18 @@ interface PersonRowProps {
 
 function PersonRow({ id, person, isActive, onChoose }: PersonRowProps) {
   const looks = useLooks(describeLooks)
+  const panel = useLooks(describePanelLooks)
 
   function handlePress() {
     onChoose(person)
   }
 
   function pickRowLook({ pressed }: PressableStateCallbackType) {
-    return [looks.row, (isActive || pressed) && looks.activeRow]
+    return [
+      panel.row,
+      looks.personRow,
+      (isActive || pressed) && panel.rowPointed,
+    ]
   }
 
   const webEvents = { onMouseDown: keepFocusInField }
@@ -124,7 +136,10 @@ function PersonRow({ id, person, isActive, onChoose }: PersonRowProps) {
           {person.photo != null && <AvatarImage src={person.photo} />}
         </Avatar>
       </View>
-      <Text numberOfLines={1} style={looks.name}>
+      <Text
+        numberOfLines={1}
+        style={[panel.words, panel.wordsChosen, looks.name]}
+      >
         {person.name}
       </Text>
       {person.note != null && (
@@ -145,66 +160,30 @@ function keepFocusInField(press: MousePress) {
   press.preventDefault()
 }
 
+// Higher than other rows also for a mouse, because of the picture.
 const ROW_HEIGHT = 44
 const ROWS_ABOVE_ACTIVE = 2
 
 // Four people and half of the next, so it is clear that there are more.
 const MOST_ROWS = 4.5
-const PANEL_PADDING = 4
 
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
-    panel: {
-      position: 'absolute',
-      start: 0,
-      end: 0,
-      zIndex: 10,
-      overflow: 'hidden',
-      borderWidth: 1,
-      borderColor: theme.border,
-      borderRadius: theme.radiusPanel,
-      borderCurve: 'continuous',
-      backgroundColor: theme.card,
-      boxShadow: theme.panelShadow,
-    },
-    above: {
-      bottom: '100%',
-      marginBottom: theme.actionGap,
-    },
-    below: {
-      top: '100%',
-      marginTop: theme.actionGap,
-    },
     scroller: {
-      maxHeight: ROW_HEIGHT * MOST_ROWS + PANEL_PADDING,
+      maxHeight: ROW_HEIGHT * MOST_ROWS + theme.captionGap,
     },
-    rows: {
-      padding: PANEL_PADDING,
-    },
-    row: {
+    personRow: {
       height: ROW_HEIGHT,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 10,
-      paddingHorizontal: 8,
-      borderRadius: theme.radiusPanel - PANEL_PADDING,
-      borderCurve: 'continuous',
-    },
-    activeRow: {
-      backgroundColor: theme.secondary,
     },
     name: {
       flexShrink: 0,
       maxWidth: '65%',
-      color: theme.foreground,
-      fontSize: 15,
-      fontWeight: '500',
     },
     note: {
       flexShrink: 1,
       minWidth: 0,
       color: theme.mutedForeground,
-      fontSize: 13,
+      fontSize: theme.labelSize - 1,
     },
   })
 

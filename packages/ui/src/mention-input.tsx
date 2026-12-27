@@ -9,6 +9,7 @@ import {
   type TextInputKeyPressEvent,
   type TextStyle,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 
@@ -71,6 +72,7 @@ export function MentionInput({
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const listId = useId()
+  const frameRef = useRef<ViewInstance | null>(null)
   const fieldRef = useRef<TextInputInstance | null>(null)
   const [storedMessage, setStoredMessage] = useState(defaultValue)
   const [isFocused, setIsFocused] = useState(false)
@@ -78,7 +80,7 @@ export function MentionInput({
   const [wantedCaret, setWantedCaret] = useState<number | null>(null)
   const [activePlace, setActivePlace] = useState(0)
 
-  // The @ whose list was closed with Escape stays closed.
+  // The @ whose list was closed by the person stays closed.
   const [closedSearchStart, setClosedSearchStart] = useState(-1)
 
   const message = value ?? storedMessage
@@ -152,6 +154,10 @@ export function MentionInput({
     setActivePlace(nextPlace % foundPeople.length)
   }
 
+  function closeList() {
+    setClosedSearchStart(search?.start ?? -1)
+  }
+
   // Tells whether the list needed the key.
   function sendKeyToList(key: string, person: MentionPerson): boolean {
     switch (key) {
@@ -169,7 +175,7 @@ export function MentionInput({
         return true
 
       case 'Escape':
-        setClosedSearchStart(search?.start ?? -1)
+        closeList()
         return true
 
       default:
@@ -218,18 +224,8 @@ export function MentionInput({
 
   return (
     <Entrance preset={entrance} style={[looks.outside, style]}>
-      {foundPeople.length > 0 && (
-        <PeopleList
-          activePlace={activePlace}
-          label={peopleLabel}
-          onChoose={choosePerson}
-          people={foundPeople}
-          readRowId={readRowId}
-          side={side}
-        />
-      )}
-
       <View
+        ref={frameRef}
         style={[
           looks.panel,
           isFocused && looks.focused,
@@ -267,6 +263,20 @@ export function MentionInput({
           </Pressable>
         )}
       </View>
+
+      {foundPeople.length > 0 && (
+        <PeopleList
+          activePlace={activePlace}
+          fieldRef={fieldRef}
+          frameRef={frameRef}
+          label={peopleLabel}
+          onChoose={choosePerson}
+          onClose={closeList}
+          people={foundPeople}
+          readRowId={readRowId}
+          side={side}
+        />
+      )}
 
       <Announcement words={spokenPerson} />
     </Entrance>
