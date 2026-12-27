@@ -173,6 +173,44 @@ export function pickKeyScroll(key: string, roomHeight: number) {
   }
 }
 
+export interface ScrollStand {
+  // From the newest message up.
+  scrolled: number
+  // Where the oldest end is.
+  farthest: number
+}
+
+interface ScrollChange {
+  earlier: ScrollStand
+  current: ScrollStand
+}
+
+// A browser scrolls to whole pixels. Taking each rest for scrolling would let
+// the messages creep away.
+const ROUNDED_BY_BROWSER = 1
+
+// How far somebody scrolled by hand. The list guesses the height of messages it
+// hasn't drawn yet, so it can get shorter. At the oldest end the browser then
+// scrolls back with it, and nobody touched anything.
+export function countScrolledByHand({ earlier, current }: ScrollChange) {
+  const wasAtOldest = earlier.scrolled > earlier.farthest - ROUNDED_BY_BROWSER
+  const isHeightNew = earlier.farthest != current.farthest
+  const wentBack = current.scrolled < earlier.scrolled
+
+  if (wasAtOldest && isHeightNew && wentBack) {
+    return 0
+  }
+
+  const pulledTo = Math.min(earlier.scrolled, current.farthest)
+  const wayScrolled = current.scrolled - pulledTo
+
+  if (Math.abs(wayScrolled) <= ROUNDED_BY_BROWSER) {
+    return 0
+  }
+
+  return wayScrolled
+}
+
 // The messages an empty screen gets first. One message in a conversation that
 // was empty and ready is somebody saying hello. All others were loaded.
 export function wereOnlyLoaded(
