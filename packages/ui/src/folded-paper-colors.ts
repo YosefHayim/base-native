@@ -8,10 +8,7 @@ interface PaperTone {
   line: string
 }
 
-type PaperTheme = Pick<
-  Theme,
-  'background' | 'foreground' | 'primaryInk' | 'secondary'
->
+type PaperTheme = Pick<Theme, 'primaryInk' | 'secondary'>
 
 interface MixedColors {
   from: string
@@ -24,16 +21,21 @@ const WHITE = '#ffffff'
 const BLACK = '#000000'
 
 // Panels cover each other, so their tones are solid and never see-through. The
-// front is white paper on a light page and grey paper on a dark one. The back
-// has the ink of the theme.
+// front is white paper with a little shade on it, or it would not show on a
+// white page. The back has the ink of the theme. Every edge catches some light.
 export function mixPaperTones(theme: PaperTheme): PaperTone[] {
-  const litFront = mixColors({ from: theme.secondary, to: WHITE, share: 0.3 })
+  const whitePaper = mixColors({
+    from: theme.secondary,
+    to: WHITE,
+    share: 0.85,
+  })
   const litBack = mixColors({ from: theme.primaryInk, to: WHITE, share: 0.24 })
 
   function mixFrontTone(tone: number): PaperTone {
     const shade = tone / (FRONT_TONES - 1)
-    const paper = mixColors({ from: litFront, to: BLACK, share: 0.45 * shade })
-    const line = mixColors({ from: paper, to: theme.foreground, share: 0.34 })
+    const share = 0.05 + 0.5 * shade
+    const paper = mixColors({ from: whitePaper, to: BLACK, share })
+    const line = mixColors({ from: paper, to: WHITE, share: 0.5 })
 
     return { paper, line }
   }
@@ -41,7 +43,7 @@ export function mixPaperTones(theme: PaperTheme): PaperTone[] {
   function mixBackTone(tone: number): PaperTone {
     const shade = tone / (BACK_TONES - 1)
     const paper = mixColors({ from: litBack, to: BLACK, share: 0.34 * shade })
-    const line = mixColors({ from: paper, to: theme.background, share: 0.4 })
+    const line = mixColors({ from: paper, to: WHITE, share: 0.25 })
 
     return { paper, line }
   }

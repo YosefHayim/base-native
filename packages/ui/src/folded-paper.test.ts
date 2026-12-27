@@ -41,11 +41,12 @@ function play(paper: Paper, { state, level, seconds }: Conversation) {
 function countLetters(picture: PaperPicture): number {
   return picture.layers.reduce(function addLetters(letters, layer) {
     return letters + layer.outline.length
-  }, picture.shadow.length)
+  }, 0)
 }
 
+// The shadow and the light on the table are two more.
 function countPaths(picture: PaperPicture): number {
-  return picture.layers.length + 1
+  return picture.layers.length + 2
 }
 
 // How much longer or shorter the most stretched crease is, as a share.
@@ -124,6 +125,22 @@ test('the edges fold in before the neck turns up', function foldsInOrder() {
   }
 
   expect(readPose(paper).bird).toBeGreaterThan(0.9)
+})
+
+test('a flat sheet shows no crease, only the corner that is lifted', function hidesUnusedCreases() {
+  const paper = createPaper('idle')
+
+  for (const seconds of Array<number>(20).fill(0.2)) {
+    play(paper, { state: 'idle', level: 0, seconds })
+
+    const { layers } = drawPaper(paper)
+    const outlines = layers.map(function readOutline(layer) {
+      return layer.outline
+    })
+    const pieceCount = outlines.join('').split('M').length - 1
+
+    expect(pieceCount).toBeLessThanOrEqual(3)
+  }
 })
 
 test('a finished bird shows only the front of the paper', function hidesTheBack() {

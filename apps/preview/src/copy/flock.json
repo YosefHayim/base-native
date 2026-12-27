@@ -41,7 +41,7 @@
     { "word": "walk.", "levels": [0.76, 0.6, 0.26, 0.06, 0.03] }
   ],
   "statesTitle": "Four states",
-  "statesNote": "The birds in the middle hear it first, and the others follow. Press one to send them home, and again to call them.",
+  "statesNote": "The birds closest to the voice hear it first, and the others follow. Press one to send them home, and again to call them.",
   "idleName": "Idle",
   "idleApi": "state=\"idle\"",
   "listeningName": "Listening",

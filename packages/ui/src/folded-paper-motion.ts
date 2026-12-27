@@ -34,8 +34,6 @@ export interface Paper {
   secondsInState: number
   // The height in the room that the eye looks at.
   sight: number
-  // The voice of the last moments, the newest first.
-  heardLevels: number[]
 }
 
 interface SpringPull {
@@ -64,7 +62,6 @@ const THINKING_STEPS: ThinkingStep[] = [
 const SLIM_THOUGHT_SECONDS = 2.4
 const STILL_LEVEL = 0.6
 const STILL_REPAIRS = 60
-const HEARD_FRAMES = 30
 const PAPER_PULL = 900
 const PAPER_BRAKE = 46
 const PAPER_REPAIRS = 5
@@ -117,7 +114,6 @@ export function createPaper(state: VoiceOrbState): Paper {
     state,
     secondsInState,
     sight: 0,
-    heardLevels: Array<number>(HEARD_FRAMES).fill(0),
   }
 
   for (const corner of paper.sheet.corners) {
@@ -138,8 +134,6 @@ export function movePaper(paper: Paper, moment: SceneMoment) {
   }
 
   paper.secondsInState += moment.step
-  paper.heardLevels.pop()
-  paper.heardLevels.unshift(moment.level)
 
   // Two half steps keep the quick springs calm when frames are slow.
   moveFolds(paper, moment.level, moment.step / 2)

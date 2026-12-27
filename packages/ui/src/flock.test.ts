@@ -76,6 +76,16 @@ test('a louder voice pulls the listening birds closer', function comesCloser() {
   )
 })
 
+test('every listening bird looks down at the voice', function looksAtTheVoice() {
+  const flock = createFlock('idle')
+
+  play(flock, { state: 'listening', level: 0.5, seconds: 3 })
+
+  for (const bird of flock.birds) {
+    expect(bird.aheadY).toBeGreaterThan(0.3)
+  }
+})
+
 test('a small drawing shows fewer birds, so each one can be read', function showsFewerBirds() {
   const flock = createFlock('idle')
 

@@ -1,5 +1,11 @@
-import { useMemo } from 'react'
-import Svg, { Path } from 'react-native-svg'
+import { useId, useMemo } from 'react'
+import Svg, {
+  Defs,
+  Ellipse,
+  Path,
+  RadialGradient,
+  Stop,
+} from 'react-native-svg'
 
 import { mixPaperTones } from './folded-paper-colors'
 import { createPaper, movePaper } from './folded-paper-motion'
@@ -27,6 +33,8 @@ const paperDrawing = {
 }
 
 const LAYER_NUMBERS = [...Array(MOST_LAYERS).keys()]
+// A shadow is dark in every theme.
+const SHADOW = '#000000'
 
 export function FoldedPaper(props: VoiceDrawingProps) {
   return <VoiceDrawingFrame {...props} Drawing={PaperDrawing} shape="square" />
@@ -34,6 +42,9 @@ export function FoldedPaper(props: VoiceDrawingProps) {
 
 function PaperDrawing({ state, level, size, area }: DrawingProps) {
   const theme = useTheme()
+  const drawingId = useId()
+  const tableId = `folded-paper-table-${drawingId}`
+  const shadowId = `folded-paper-shadow-${drawingId}`
   const picture = useLivingPicture(paperDrawing, { state, level, size, area })
   const lineWidth = pickLineWidth(DRAWING_SIDES[size])
 
@@ -51,7 +62,33 @@ function PaperDrawing({ state, level, size, area }: DrawingProps) {
       viewBox={`0 0 ${PAPER_SHEET_SIDE} ${PAPER_SHEET_SIDE}`}
       width="100%"
     >
-      <Path d={picture.shadow} fill="#000000" fillOpacity={0.09} />
+      <Defs>
+        <RadialGradient id={tableId}>
+          <Stop offset="0" stopColor={theme.secondary} />
+          <Stop offset="0.55" stopColor={theme.secondary} stopOpacity={0.6} />
+          <Stop offset="1" stopColor={theme.secondary} stopOpacity={0} />
+        </RadialGradient>
+        <RadialGradient id={shadowId}>
+          <Stop offset="0" stopColor={SHADOW} stopOpacity={0.36} />
+          <Stop offset="0.5" stopColor={SHADOW} stopOpacity={0.2} />
+          <Stop offset="1" stopColor={SHADOW} stopOpacity={0} />
+        </RadialGradient>
+      </Defs>
+
+      <Ellipse
+        cx={PAPER_SHEET_SIDE / 2}
+        cy={PAPER_SHEET_SIDE * 0.64}
+        fill={`url(#${tableId})`}
+        rx={PAPER_SHEET_SIDE / 2}
+        ry={PAPER_SHEET_SIDE * 0.33}
+      />
+      <Ellipse
+        cx={picture.shadow.x}
+        cy={picture.shadow.y}
+        fill={`url(#${shadowId})`}
+        rx={picture.shadow.halfWidth}
+        ry={picture.shadow.halfHeight}
+      />
       {LAYER_NUMBERS.map(function showLayer(number) {
         const layer = picture.layers[number]
         const tone = tones[layer?.tone ?? 0]

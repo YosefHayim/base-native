@@ -1,6 +1,6 @@
 {
   "title": "Mercury",
-  "description": "A drop of liquid metal. It trembles in rings when it hears a voice, splits and melts together to think and throws beads to speak.",
+  "description": "A drop of liquid metal. Rings run over it when it hears a voice. It splits and melts together to think and throws beads to speak.",
   "showcaseTitle": "The loaf in the oven",
   "showcaseTime": "16:05",
   "showcaseHint": "Ask if the bread is done.",
@@ -47,7 +47,7 @@
   "speakingName": "Speaking",
   "speakingApi": "state=\"speaking\"",
   "voiceTitle": "The voice",
-  "voiceNote": "level goes from 0 to 1. A louder voice bends the drop into a star with higher rings, and while it speaks it throws the beads farther.",
+  "voiceNote": "level goes from 0 to 1. A louder voice sends clearer rings over the metal, and while it speaks it throws the beads farther.",
   "loudnessName": "Move the voice yourself",
   "loudnessApi": "level={loudness}",
   "sizesName": "Three sizes",

@@ -35,9 +35,20 @@ function play(puddle: Puddle, { state, level, seconds }: Conversation) {
 }
 
 function countLetters(puddle: Puddle): number {
-  const { shadow, outline, shades, panes } = drawPuddle(puddle)
+  const { shadow, outline, shades, panes, rings } = drawPuddle(puddle)
+  const ringLines = rings.map(function readLines(ring) {
+    return ring.light + ring.shade
+  })
 
-  return [shadow, outline, panes, ...shades].join('').length
+  return [shadow, outline, panes, ...shades, ...ringLines].join('').length
+}
+
+function readClearestRing(puddle: Puddle): number {
+  const opacities = drawPuddle(puddle).rings.map(function readOpacity(ring) {
+    return ring.opacity
+  })
+
+  return Math.max(0, ...opacities)
 }
 
 function readRoundness(puddle: Puddle): number {
@@ -83,6 +94,24 @@ test('a louder voice bends the drop farther', function bendsWithTheVoice() {
 
   expect(readWidestStar(0.3)).toBeGreaterThan(readWidestStar(0))
   expect(readWidestStar(0.9)).toBeGreaterThan(readWidestStar(0.3))
+})
+
+test('a voice sends rings over the metal, clearer when it is louder', function sendsRings() {
+  const puddle = createPuddle('idle')
+
+  play(puddle, { state: 'idle', level: 0, seconds: 1 })
+  expect(readClearestRing(puddle)).toBe(0)
+
+  const quietPuddle = createPuddle('idle')
+  const loudPuddle = createPuddle('idle')
+
+  play(quietPuddle, { state: 'listening', level: 0.1, seconds: 2 })
+  play(loudPuddle, { state: 'listening', level: 0.9, seconds: 2 })
+
+  expect(readClearestRing(quietPuddle)).toBeGreaterThan(0.1)
+  expect(readClearestRing(loudPuddle)).toBeGreaterThan(
+    readClearestRing(quietPuddle) * 1.5,
+  )
 })
 
 test('the metal splits to think and is one drop again at rest', function splitsAndMeltsTogether() {

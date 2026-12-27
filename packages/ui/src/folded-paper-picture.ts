@@ -1,7 +1,7 @@
 import { layPanels, type SeenPoint } from './folded-paper-layers'
 import { type Paper, turnInRoom } from './folded-paper-motion'
-import { type Corner, mix, type Panel, type Place } from './folded-paper-sheet'
-import { writeLine } from './path-text'
+import { drawPlaneEdges } from './folded-paper-outline'
+import type { Corner, Panel, Place } from './folded-paper-sheet'
 
 export interface PaintedLayer {
   // 0 is the brightest tone of its side.
@@ -11,7 +11,15 @@ export interface PaintedLayer {
 
 export interface PaperPicture {
   layers: PaintedLayer[]
-  shadow: string
+  shadow: PaperShadow
+}
+
+// A soft oval on the table.
+interface PaperShadow {
+  x: number
+  y: number
+  halfWidth: number
+  halfHeight: number
 }
 
 interface SeenCorner extends SeenPoint {
@@ -26,24 +34,24 @@ interface PaperPanel {
 }
 
 export const PAPER_SHEET_SIDE = 2600
-// One more path is the shadow.
-export const MOST_LAYERS = 19
+// Two more shapes are the shadow and the light on the table.
+export const MOST_LAYERS = 18
 // The front of the paper has the first tones, the back the ones after them.
-export const FRONT_TONES = 5
+export const FRONT_TONES = 7
 export const BACK_TONES = 3
 
+// The shadow fades out before its edge, so it is wider than the paper.
+const SHADOW_SPREAD = 1.3
 const LINED_FROM = 0.03
-const RING_COUNT = 11
-const RING_WAVE = 0.085
 const EYE_DISTANCE = 7.5
 const EYE_TILT = 0.5
 const EYE_COS = Math.cos(EYE_TILT)
 const EYE_SIN = Math.sin(EYE_TILT)
-const LIGHT: Place = { x: -0.5, y: 0.74, z: 0.45 }
+// From above and a little from the left, so the sides of a fold differ.
+const LIGHT: Place = { x: -0.45, y: 0.85, z: 0.27 }
 
 export function drawPaper(paper: Paper): PaperPicture {
   const seenCorners = seeCorners(paper)
-  const rings = placeRings(paper)
 
   const panels = paper.sheet.panels.map(function seePanel(panel) {
     return seePaperPanel(panel, seenCorners)
@@ -57,14 +65,37 @@ export function drawPaper(paper: Paper): PaperPicture {
   })
 
   const layers = layPanels(seenPanels, MOST_LAYERS).map(function paint(layer) {
-    const outlines = layer.panels.map(function drawPanel(panel) {
-      return `${writeLine(panel.points)}z${drawRings(panel, rings)}`
+    const planes = layer.panels.map(function readPoints(panel) {
+      return panel.points
     })
 
-    return { tone: layer.tone, outline: outlines.join('') }
+    return { tone: layer.tone, outline: drawPlaneEdges(planes) }
   })
 
-  return { layers, shadow: drawShadow(panels) }
+  return { layers, shadow: placeShadow([...seenCorners.values()]) }
+}
+
+function placeShadow(seenCorners: readonly SeenCorner[]): PaperShadow {
+  const acrossPlaces = seenCorners.map(function readAcross(seen) {
+    return seen.shadow.x
+  })
+  const downPlaces = seenCorners.map(function readDown(seen) {
+    return seen.shadow.y
+  })
+  const left = Math.min(...acrossPlaces)
+  const right = Math.max(...acrossPlaces)
+  const top = Math.min(...downPlaces)
+  const bottom = Math.max(...downPlaces)
+  const x = (left + right) / 2
+  const halfWidth = ((right - left) / 2) * SHADOW_SPREAD
+
+  return {
+    x,
+    y: (top + bottom) / 2,
+    // The picture must not cut the shadow at its side.
+    halfWidth: Math.min(halfWidth, x, PAPER_SHEET_SIDE - x),
+    halfHeight: ((bottom - top) / 2) * SHADOW_SPREAD,
+  }
 }
 
 function seeCorners(paper: Paper): Map<Corner, SeenCorner> {
@@ -145,7 +176,7 @@ function pickTone(points: readonly SeenCorner[]): number {
 
 // 0 is full light and just under 1 is the darkest.
 function pickShade(brightness: number): number {
-  return Math.min(0.999, Math.max(0, 0.62 - 0.62 * brightness))
+  return Math.min(0.999, Math.max(0, 0.96 - brightness))
 }
 
 function measureTurn(
@@ -172,78 +203,4 @@ function measureBrightness(first: Place, second: Place, third: Place): number {
   const length = Math.sqrt(x * x + y * y + z * z) + 0.00001
 
   return (x * LIGHT.x + y * LIGHT.y + z * LIGHT.z) / length
-}
-
-// The voice pushes the printed rings together. It runs to the middle of the
-// sheet while the paper listens, and out to the tips while it speaks.
-function placeRings(paper: Paper): number[] {
-  const lastFrame = paper.heardLevels.length - 1
-
-  return Array.from(Array(RING_COUNT).keys(), function placeRing(number) {
-    const ring = (number + 1) / (RING_COUNT + 1)
-    let delay = 1 - ring
-
-    if (paper.state == 'speaking') {
-      delay = ring
-    }
-
-    const heard = paper.heardLevels[Math.floor(delay * lastFrame)] ?? 0
-
-    return ring - RING_WAVE * heard * Math.sin(ring * Math.PI)
-  })
-}
-
-function drawRings(panel: PaperPanel, rings: readonly number[]): string {
-  let text = ''
-
-  for (const ring of rings) {
-    const crossings = []
-    let start = panel.points.at(-1)
-
-    for (const end of panel.points) {
-      if (start != null && start.corner.ring < ring != end.corner.ring < ring) {
-        const way = end.corner.ring - start.corner.ring
-        const share = (ring - start.corner.ring) / way
-
-        crossings.push({
-          x: mix(start.x, end.x, share),
-          y: mix(start.y, end.y, share),
-        })
-      }
-
-      start = end
-    }
-
-    text += writeLine(crossings)
-  }
-
-  return text
-}
-
-function drawShadow(panels: readonly PaperPanel[]): string {
-  const pieces = panels.map(function dropShadow(panel) {
-    const dropped = panel.points.map(function readShadow(point) {
-      return point.shadow
-    })
-    const [first, second, third] = dropped
-
-    if (first == null || second == null || third == null) {
-      return ''
-    }
-
-    // All pieces go the same way round, so overlaps don't cut holes.
-    if (measureTurn(first, second, third) < 0) {
-      dropped.reverse()
-    }
-
-    const outline = writeLine(dropped)
-
-    if (outline == '') {
-      return ''
-    }
-
-    return `${outline}z`
-  })
-
-  return pieces.join('')
 }

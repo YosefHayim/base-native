@@ -12,11 +12,6 @@ export interface WireSeat {
   x: number
 }
 
-interface FanSeat {
-  ring: number
-  angle: number
-}
-
 interface CloudSeat {
   reach: number
   around: number
@@ -35,12 +30,6 @@ const WIRES = [
   { left: -0.26, right: -0.02, groups: [3, 8, 2, 11, 5, 9, 1, 6, 3] },
   { left: 0.2, right: 0.26, groups: [6, 2, 9, 4, 1, 8, 10, 2, 6] },
 ]
-
-// All rings together have all the birds.
-const RING_SIZES = [8, 11, 14, 18, 21, 24]
-const VOICE_Y = 0.98
-const NEAREST_RING = 0.52
-const RING_GAP = 0.18
 
 const RIBBON_ROWS = 4
 const RIBBON_COLUMNS = BIRD_COUNT / RIBBON_ROWS
@@ -90,38 +79,35 @@ export function readWireY(wire: number, x: number, sag: number): number {
   return straight + sag * (1 - x * x)
 }
 
-// Arcs around the voice, which comes from below.
-export function listFanSeats(): FanSeat[] {
-  const seats: FanSeat[] = []
-
-  for (const [ring, ringSize] of RING_SIZES.entries()) {
-    const widest = 0.6 - ring * 0.012
-
-    for (const seat of Array(ringSize).keys()) {
-      const share = (seat + 0.5) / ringSize
-      const looseness = readFixedRandom(ring * 40 + seat) - 0.5
-
-      seats.push({
-        ring,
-        angle: (share * 2 - 1 + looseness * 0.05) * widest,
-      })
-    }
-  }
-
-  return seats.sort(function fromLeft(first, second) {
-    return first.angle - second.angle
-  })
+// How far the voice travels to a bird of the listening cloud, from 0 to 1.
+export function readWayFromVoice(seat: CloudSeat): number {
+  return (1 - Math.sin(seat.around) * seat.reach) / 2
 }
 
-export function readFanPlace(seat: FanSeat, loudness: number): Place {
-  const nearness = 1 - (seat.ring / RING_SIZES.length) * 0.55
-  const pull = loudness * 0.3 * nearness * nearness
-  const distance = NEAREST_RING + seat.ring * RING_GAP - pull
+// One loose cloud in front of the voice, which comes from below. Every bird
+// drifts a little on its own, and a loud word pulls the cloud together and down.
+export function readListeningPlace(
+  seat: CloudSeat,
+  loudness: number,
+  seconds: number,
+): Place {
+  const own = readFixedRandom(seat.reach * 90 + 7) * 6.3
+  // More birds in the middle, a few loose ones outside.
+  const reach = seat.reach ** 1.25
+  const across = Math.cos(seat.around) * reach
+  const down = Math.sin(seat.around) * reach
+  const width = 0.88 - 0.14 * down
+  const together = 1 - loudness * 0.2
 
   return {
-    x: Math.sin(seat.angle) * distance,
-    y: VOICE_Y - Math.cos(seat.angle) * distance,
-    z: 0.25 - seat.ring * 0.09,
+    x: across * width * together + Math.sin(seconds * 0.9 + own) * 0.06,
+    y:
+      -0.18 +
+      down * 0.56 * together +
+      Math.sin(across * 3.4 - seconds * 0.8) * 0.12 +
+      Math.cos(seconds * 1.1 + own) * 0.05 +
+      loudness * 0.3,
+    z: 0.3 * down + 0.3 * loudness + 0.25 * Math.sin(own),
   }
 }
 

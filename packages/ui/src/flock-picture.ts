@@ -46,7 +46,7 @@ const ROOM = HALF_SHEET * 0.96
 const WING_AT_FULL_SIZE = 62
 // Below this side it shows every third bird, and those are larger again.
 const FEWER_BIRDS_BELOW = 100
-const LARGER_WHEN_FEWER = 1.5
+const LARGER_WHEN_FEWER = 1.25
 const LEADER_SIZE = 1.25
 
 export function drawFlock(flock: FlockOfBirds, side: number): FlockPicture {

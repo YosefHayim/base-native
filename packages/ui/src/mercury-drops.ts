@@ -4,6 +4,7 @@ import {
   EYE_HEIGHT,
   type MetalPicture,
 } from './mercury-metal'
+import { drawVoiceRings, type VoiceRing } from './mercury-rings'
 import type { SceneMoment } from './use-living-picture'
 import type { VoiceOrbState } from './voice-orb-motion'
 
@@ -287,8 +288,26 @@ function rollBead(bead: Bead, goal: TablePlace, { step, weight }: Pull) {
   bead.depth += bead.speedDepth * step
 }
 
-export function drawPuddle(puddle: Puddle): MetalPicture {
-  return drawMetal(collectDrops(puddle))
+interface PuddlePicture extends MetalPicture {
+  rings: VoiceRing[]
+}
+
+export function drawPuddle(puddle: Puddle): PuddlePicture {
+  const drops = collectDrops(puddle)
+  const [mainDrop] = drops
+  const strength = puddle.shares.listening * (0.3 + 0.7 * readLoudness(puddle))
+  let rings: VoiceRing[] = []
+
+  if (mainDrop != null && strength > 0.02) {
+    rings = drawVoiceRings(mainDrop, { seconds: puddle.seconds, strength })
+  }
+
+  return { ...drawMetal(drops), rings }
+}
+
+// Quiet words have to show too.
+function readLoudness(puddle: Puddle): number {
+  return limitShare(puddle.loudness) ** 0.7
 }
 
 // Bits of metal in the same place are one drop with all their metal.
@@ -299,8 +318,7 @@ export function collectDrops(puddle: Puddle): Drop[] {
   const coreIsMuchLarger = smoothShare((coreRadius / beadRadius - 1.6) / 0.8)
   const drops: Drop[] = []
 
-  // Quiet words have to show too.
-  const loudness = limitShare(puddle.loudness) ** 0.7
+  const loudness = readLoudness(puddle)
   const tension =
     shares.listening * (QUIET_TENSION + (1 - QUIET_TENSION) * loudness)
   const uprightness =
@@ -337,8 +355,10 @@ export function collectDrops(puddle: Puddle): Drop[] {
   drops.push({
     ...shapeDrop(core, metalAtCore),
     share: coreShare + (1 - coreShare) * coreIsMuchLarger,
-    star: (0.006 * shares.idle + 0.17 * tension + 0.03 * speech) * swing,
-    ripple: (0.01 * shares.idle + 1.1 * tension + 0.45 * speech) * lateSwing,
+    // Six waves on the edge. Higher ones would make a nut of the drop.
+    star: (0.006 * shares.idle + 0.03 * tension + 0.03 * speech) * swing,
+    // More would open a dark hole in the middle, like a mouth.
+    ripple: (0.01 * shares.idle + 0.15 * speech) * lateSwing,
   })
 
   for (const bead of beads) {

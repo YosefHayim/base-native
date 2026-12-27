@@ -50,8 +50,6 @@ export interface Corner extends CornerPlan, Place {
   speedX: number
   speedY: number
   speedZ: number
-  // 0 in the middle of the sheet, 1 on its edge. The printed rings follow it.
-  ring: number
 }
 
 export interface Panel {
@@ -141,7 +139,6 @@ export function createSheet(): Sheet {
       speedX: 0,
       speedY: 0,
       speedZ: 0,
-      ring: plan.alongMedian + plan.alongDiagonal / Math.SQRT2,
     }
 
     corners.push(corner)

@@ -175,7 +175,7 @@ interface Oval {
   height: number
 }
 
-function writeOval({ x, y, width, height }: Oval): string {
+export function writeOval({ x, y, width, height }: Oval): string {
   const halfWidth = Math.round(width)
   const halfHeight = Math.round(height)
   const arc = `a${halfWidth} ${halfHeight} 0 0 1`
@@ -184,7 +184,7 @@ function writeOval({ x, y, width, height }: Oval): string {
 }
 
 // A puddle seen from the side is less high than wide.
-function squashDrop(roundness: number): number {
+export function squashDrop(roundness: number): number {
   return Math.sqrt(EYE_HEIGHT ** 2 + (EYE_LOW * roundness) ** 2)
 }
 

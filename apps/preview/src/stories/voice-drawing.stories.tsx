@@ -207,8 +207,9 @@ async function keepTheirOwnPaint({ canvasElement }: PlayStep) {
     return paint.id
   })
 
-  // Four of the eight drawings use a paint, and each one shows twice.
-  await expect(paintIds).toHaveLength(8)
+  // The folded paper has two paints and three other drawings have one. Each
+  // drawing shows twice.
+  await expect(paintIds).toHaveLength(12)
   await expect(new Set(paintIds).size).toBe(paintIds.length)
 }
 

@@ -1,14 +1,14 @@
 import {
   listCloudSeats,
-  listFanSeats,
   listRibbonSeats,
   listWireSeats,
   type Place,
   readBankWave,
   readCloudPlace,
-  readFanPlace,
   readFixedRandom,
+  readListeningPlace,
   readRibbonPlace,
+  readWayFromVoice,
   readWireY,
   type WireSeat,
 } from './flock-places'
@@ -69,7 +69,6 @@ const SAG_WITH_BIRDS = 0.055
 const SECONDS_BETWEEN_HOPS = 2.6
 const STILL_SECONDS = 3.2
 
-const FAN_SEATS = listFanSeats()
 const CLOUD_SEATS = listCloudSeats()
 const RIBBON_SEATS = listRibbonSeats()
 const WIRE_SEATS = listWireSeats()
@@ -245,22 +244,19 @@ function shiftWeight(bird: Bird, seconds: number) {
 
 function readWish(flock: FlockOfBirds, index: number, seconds: number): Wish {
   const bird = flock.birds[index]
-  const fanSeat = FAN_SEATS[index]
   const cloudSeat = CLOUD_SEATS[index]
   const ribbonSeat = RIBBON_SEATS[index]
 
-  if (bird?.state == 'listening' && fanSeat != null) {
-    const loudness = readHeardLevel(flock, fanSeat.ring * 0.06)
-    const place = readFanPlace(fanSeat, loudness)
-    const tremble = Math.sin(seconds * 31 + bird.chance * 40) * loudness
+  if (bird?.state == 'listening' && cloudSeat != null) {
+    const wayFromVoice = readWayFromVoice(cloudSeat)
+    const loudness = readHeardLevel(flock, wayFromVoice * 0.45)
+    const place = readListeningPlace(cloudSeat, loudness, seconds)
 
-    place.x += tremble * 0.008
-    place.y += Math.sin(seconds * 2 + bird.chance * 6) * 0.008
-
+    // All look at the voice, below the middle and near the viewer.
     return {
       place,
-      ahead: { x: -Math.sin(fanSeat.angle), y: 1, z: 0.1 },
-      strength: 0.5 - fanSeat.ring * 0.045 + loudness * 0.8,
+      ahead: { x: -place.x * 0.9, y: 0.95 - place.y, z: 0.45 },
+      strength: 0.42 - wayFromVoice * 0.25 + loudness * 0.85,
     }
   }
 

@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { Fragment, useId } from 'react'
 import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg'
 
 import {
@@ -8,6 +8,7 @@ import {
   SHEET_SIDE,
 } from './mercury-drops'
 import { SHADES } from './mercury-metal'
+import { VOICE_RING_COUNT } from './mercury-rings'
 import { useTheme } from './theme-provider'
 import { useLivingPicture } from './use-living-picture'
 import {
@@ -80,6 +81,29 @@ function MetalDrawing({ state, level, size, area }: DrawingProps) {
           )
         })}
 
+        {RING_NUMBERS.map(function showRing(number) {
+          const ring = picture.rings[number]
+
+          return (
+            <Fragment key={number}>
+              <Path
+                d={ring?.shade ?? ''}
+                fill="none"
+                stroke={METAL.dark}
+                strokeOpacity={(ring?.opacity ?? 0) * 0.55}
+                strokeWidth={RING_WIDTH}
+              />
+              <Path
+                d={ring?.light ?? ''}
+                fill="none"
+                stroke={METAL.light}
+                strokeOpacity={(ring?.opacity ?? 0) * 0.9}
+                strokeWidth={RING_WIDTH}
+              />
+            </Fragment>
+          )
+        })}
+
         <Path d={picture.panes} fill={METAL.light} />
         <Path
           d={picture.outline}
@@ -99,3 +123,5 @@ const SHADOW_OPACITY = 0.026
 const SHADOW_WIDTHS = [10, 50, 90, 130, 170, 210]
 const EDGE_WIDTH = 10
 const RIM_WIDTH = 34
+const RING_WIDTH = 40
+const RING_NUMBERS = [...Array(VOICE_RING_COUNT).keys()]
