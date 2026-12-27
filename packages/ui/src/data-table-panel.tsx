@@ -1,5 +1,6 @@
 import type { ReactNode, RefObject } from 'react'
 import {
+  Platform,
   Pressable,
   type PressableInstance,
   type PressableStateCallbackType,
@@ -111,10 +112,11 @@ const PANEL_WIDTH = 256
 function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
     // The shared row hides the ring, because its ground shows the focus. These
-    // lines are reached with Tab, so they keep it, a little inside.
+    // lines are reached with Tab, so they keep it, a little inside. A phone
+    // would draw it around every line, always.
     line: {
       outlineOffset: -2,
-      outlineWidth: theme.focusRingWidth,
+      outlineWidth: Platform.select({ web: theme.focusRingWidth, default: 0 }),
     },
   })
 
