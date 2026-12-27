@@ -28,14 +28,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the list.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { scrollsUpAndDown } from './web-touches'
 
 export interface InboxAction {
   label: string
@@ -459,7 +452,7 @@ function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     row: {
       overflow: 'hidden',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
     },
     face: {
       backgroundColor: design.background,

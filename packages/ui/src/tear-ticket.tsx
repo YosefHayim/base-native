@@ -44,6 +44,7 @@ import {
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { neverScrolls } from './web-touches'
 
 export type TearTicketLayout = 'horizontal' | 'vertical'
 
@@ -63,14 +64,6 @@ const englishWords = {
   used: 'Used',
   // Only heard, with a screen reader.
   tearOffStub: 'Tear off the stub',
-}
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// element, where it keeps the page from scrolling away with the stub.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
 }
 
 interface TearTicketProps {
@@ -849,7 +842,7 @@ function describeLooks(design: Design) {
       end: 0,
       borderRadius: design.radiusExtraLarge,
       cursor: 'pointer',
-      touchAction: 'none',
+      ...neverScrolls,
     },
     lockedPullArea: {
       cursor: 'auto',

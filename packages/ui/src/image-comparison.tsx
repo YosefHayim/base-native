@@ -16,14 +16,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { type Direction, useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { scrollsUpAndDown } from './web-touches'
 
 interface ImageComparisonProps {
   before: ReactNode
@@ -281,7 +274,7 @@ function describeLooks(design: Design) {
       borderCurve: 'continuous',
       backgroundColor: design.secondary,
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     frameDisabled: {

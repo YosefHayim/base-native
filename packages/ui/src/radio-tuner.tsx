@@ -36,6 +36,7 @@ import {
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { scrollsUpAndDown } from './web-touches'
 
 export type RadioTunerOption = TunerStation
 
@@ -48,14 +49,6 @@ const englishWords = {
 declare module './language' {
   interface WordsOfControls {
     radioTuner: typeof englishWords
-  }
-}
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
   }
 }
 
@@ -756,7 +749,7 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     disabled: {

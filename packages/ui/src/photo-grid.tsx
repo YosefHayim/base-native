@@ -47,14 +47,7 @@ import { readFingerOnScreen, useStillPage } from './reorder-list-page'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so one finger still scrolls and two fingers belong to the grid.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { scrollsUpAndDown } from './web-touches'
 
 export type { PhotoGridPhoto }
 
@@ -878,7 +871,8 @@ function describeLooks(design: Design) {
       overflow: 'hidden',
       borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      touchAction: 'pan-y',
+      // One finger still scrolls, and two fingers belong to the grid.
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     scroller: {

@@ -44,18 +44,11 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { scrollsUpAndDown } from './web-touches'
 
 export type { DevelopingPhotoState } from './developing-photo-time'
 
 export type DevelopingPhotoSize = 'sm' | 'md' | 'lg'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
 
 interface DevelopingPhotoProps {
   label: string
@@ -632,7 +625,7 @@ function describeLooks(design: Design) {
       boxShadow:
         '0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 1px 2px rgba(0, 0, 0, 0.12), 0 12px 28px -6px rgba(0, 0, 0, 0.24)',
       transformOrigin: '88% 100%',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     // Shares of the sheet's own width, so every size has the same proportions.
