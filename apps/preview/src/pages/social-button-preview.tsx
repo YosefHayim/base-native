@@ -85,17 +85,57 @@ function showToneSample(sample: ToneSample) {
   )
 }
 
+function showWaitingSample(platform: SocialPlatform) {
+  return (
+    <SampleCase
+      api={`platform="${platform}"\nstatus="loading"`}
+      key={platform}
+      name={copy[platform]}
+      span="half"
+    >
+      <SocialButton
+        entrance="none"
+        label={copy[platform]}
+        platform={platform}
+        status="loading"
+        style={looks.waiting}
+      />
+    </SampleCase>
+  )
+}
+
+const WAITING_PLATFORMS: readonly SocialPlatform[] = [
+  'google',
+  'apple',
+  'github',
+  'spotify',
+  'microsoft',
+  'discord',
+  'figma',
+  'slack',
+  'twitter',
+  'linkedin',
+]
+
 export function SocialButtonPreview() {
   return (
     <SampleBoard>
       <SampleGroup note={copy.tonesNote} title={copy.tonesTitle}>
         {TONE_SAMPLES.map(showToneSample)}
       </SampleGroup>
+
+      <SampleGroup note={copy.waitingNote} title={copy.waitingTitle}>
+        {WAITING_PLATFORMS.map(showWaitingSample)}
+      </SampleGroup>
     </SampleBoard>
   )
 }
 
 const looks = StyleSheet.create({
+  waiting: {
+    width: '100%',
+    maxWidth: 280,
+  },
   line: {
     width: '100%',
     flexDirection: 'row',

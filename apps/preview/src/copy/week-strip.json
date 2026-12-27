@@ -132,7 +132,7 @@
     {
       "name": "locale",
       "kind": "string",
-      "notes": "Language of the day and month names. The device's by default."
+      "notes": "Language of the day and month names. The one of LocaleProvider by default, or else the device's."
     },
     {
       "name": "previousLabel",

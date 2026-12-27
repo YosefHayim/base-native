@@ -1,0 +1,116 @@
+{
+  "title": "Welcome screen",
+  "description": "The first thing people see. One to four pages to swipe: the picture stays under the finger and the words follow. Nobody has to read them all, both buttons are always there.",
+  "hint": "Swipe, pull with the mouse or use the arrow keys. Get started opens the questions, the other button opens sign in.",
+  "states": {
+    "pages": "Three pages",
+    "pagesLine": "The line fills with the finger",
+    "one": "One page",
+    "oneLine": "Nothing to turn, so there is no line",
+    "long": "Long words",
+    "longLine": "The picture gets smaller, never the words",
+    "rightToLeft": "Right to left",
+    "rightToLeftLine": "The pages and the line turn around"
+  },
+  "installCommand": "npx base-native add welcome-screen",
+  "manualImport": "import { WelcomeScreen } from 'base-native/welcome-screen'",
+  "codeSample": "import { type WelcomePage, WelcomeScreen } from 'base-native/welcome-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nconst pages: WelcomePage[] = [\n  {\n    title: 'One board for the whole studio',\n    line: 'Orders, people and dates, set up the way you work',\n    picture: <BoardPicture />,\n  },\n  {\n    title: 'Works without a signal',\n    line: 'It sends itself when you come back up',\n    picture: <OfflinePicture />,\n  },\n]\n\nexport function WelcomePageRoute() {\n  const insets = useSafeAreaInsets()\n\n  return (\n    <WelcomeScreen\n      insets={insets}\n      pages={pages}\n      onSignIn={openSignIn}\n      onStart={openQuestions}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "pages",
+      "kind": "readonly WelcomePage[]",
+      "notes": "One to four: { title, line?, picture? }. Required."
+    },
+    {
+      "name": "onStart",
+      "kind": "() => void",
+      "notes": "The main button, on every page. Required."
+    },
+    {
+      "name": "onSignIn",
+      "kind": "() => void",
+      "notes": "Shows the button for people who already have an account."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<WelcomeWords>",
+      "notes": "The texts of the buttons. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "WelcomePage title",
+      "kind": "string",
+      "notes": "What the app does for them. Required."
+    },
+    {
+      "name": "WelcomePage line",
+      "kind": "string",
+      "notes": "One sentence under it."
+    },
+    {
+      "name": "WelcomePage picture",
+      "kind": "ReactNode",
+      "notes": "Any control or image. A tall one gets smaller on a small phone."
+    }
+  ],
+  "words": {
+    "start": "The main button. Default Get started.",
+    "signIn": "Default I already have an account.",
+    "progress": "Only a screen reader says it. Default Page {now} of {all}."
+  },
+  "boardTitle": "One board for the whole studio",
+  "boardLine": "Orders, people and dates, set up the way you work",
+  "peopleTitle": "Everybody knows what is next",
+  "peopleLine": "Give each job to somebody, and they hear about it right away",
+  "peopleRows": [
+    ["Noa Levi", "Tomás Ortega"],
+    ["Mei Tanaka", "Amara Okafor", "Jonas Lind"],
+    ["Dana Azulay", "Priya Nair"]
+  ],
+  "offlineTitle": "Works without a signal",
+  "offlineLine": "Keep going in the basement. It sends itself when you come back up",
+  "waiting": [
+    { "id": "plates", "title": "Wedding plates are done" },
+    { "id": "photo", "title": "3 photos of the blue vase" },
+    { "id": "price", "title": "New price for Café Miro" }
+  ],
+  "pictureExamples": {
+    "board": "Board",
+    "illustration": "Drawing",
+    "none": "None"
+  },
+  "boardRows": [
+    { "job": "Café bowls", "person": "Noa Levi", "status": "Doing" },
+    { "job": "Plates", "person": "Tomás Ortega", "status": "Done" },
+    { "job": "Cups", "person": "Mei Tanaka", "status": "New" },
+    { "job": "Blue vase", "person": "Jonas Lind", "status": "Doing" }
+  ],
+  "german": {
+    "title": "Behalten Sie Ihre gesamte Werkstattplanung im Blick",
+    "line": "Bestellungen, Mitarbeitende und Liefertermine auf einer gemeinsamen Übersicht",
+    "start": "Jetzt kostenlos ausprobieren",
+    "signIn": "Ich habe bereits ein Benutzerkonto"
+  },
+  "germanWords": {
+    "start": "Jetzt kostenlos ausprobieren",
+    "signIn": "Ich habe bereits ein Benutzerkonto"
+  },
+  "hebrew": {
+    "boardTitle": "לוח אחד לכל הסטודיו",
+    "boardLine": "הזמנות, אנשים ותאריכים, מסודרים כמו שאתם עובדים",
+    "peopleTitle": "כולם יודעים מה הלאה",
+    "peopleLine": "נותנים כל משימה למישהו, והוא שומע עליה מיד",
+    "start": "מתחילים",
+    "signIn": "כבר יש לי חשבון",
+    "progress": "עמוד {now} מתוך {all}"
+  }
+}

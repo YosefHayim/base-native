@@ -8,5 +8,14 @@ export const socialButtonPlayground = createPlayground({
   control: SocialButton,
   apiRows: copy.api,
   importsByPath: { 'base-native/social-button': { SocialButton } },
-  start: <SocialButton label={copy.showcaseGoogle} platform="google" />,
+  start: (
+    <SocialButton
+      doneLabel={copy.showcaseWelcome}
+      failedLabel={copy.showcaseTryAgain}
+      label={copy.showcaseGoogle}
+      loadingLabel={copy.showcaseOpeningGoogle}
+      platform="google"
+      status="loading"
+    />
+  ),
 })

@@ -19,6 +19,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -266,6 +267,7 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
     openFlags.changeOpen(false)
   }
 
+  const room = useModalRoom()
   const panelTravel = fade.interpolate({
     inputRange: [0, 1],
     outputRange: [pickPanelTravel(isMotionReduced), 0],
@@ -274,6 +276,8 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
   return (
     <Modal
       animationType="none"
+      navigationBarTranslucent={room.coversBars}
+      statusBarTranslucent={room.coversBars}
       transparent
       visible={isMounted}
       onRequestClose={handleRequestClose}
@@ -285,7 +289,10 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
           pointerEvents="box-none"
           style={[
             looks.panel,
-            { transform: [{ translateY: panelTravel }] },
+            {
+              bottom: room.bottom + room.keyboard,
+              transform: [{ translateY: panelTravel }],
+            },
             style,
           ]}
         >

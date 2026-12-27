@@ -2,7 +2,7 @@
   "title": "Getting started",
   "description": "From an empty folder to a control you own in three steps.",
   "needsTitle": "What you need",
-  "needsLine": "An app made with Expo 58 or Expo 59. 84 of the 214 controls need nothing else. The others draw icons or charts with react-native-svg.",
+  "needsLine": "An app made with Expo 58 or Expo 59. 63 of the 238 controls need nothing else. The others draw icons or charts with react-native-svg.",
   "needsCommand": "npx expo install react-native-svg",
   "addTitle": "Add a control",
   "addLine": "Run this in the root of your app.",
@@ -17,5 +17,8 @@
   "ownTitle": "Make it yours",
   "ownLine": "Wrap your app once with your brand color, corners and density. Every control follows, in light and dark, on the web, iPhone and Android. To change one control only, edit its file.",
   "ownCode": "import { createTheme } from './components/ui/theme'\nimport { ThemeProvider } from './components/ui/theme-provider'\n\nconst theme = createTheme({\n  brand: '#2563eb',\n  corners: 'round',\n  density: 'roomy',\n})\n\nexport function App() {\n  return (\n    <ThemeProvider theme={theme} colorMode=\"system\">\n      <Home />\n    </ThemeProvider>\n  )\n}",
+  "datesTitle": "Dates in the right language",
+  "datesLine": "On a phone, and in a web app drawn only in the browser, dates follow the device. A page that is built ahead or drawn on a server doesn't know its visitor, so its dates start in English and then change. To avoid that, name the visitor's language once around your app. The file comes with every control that shows dates.",
+  "datesCode": "import { LocaleProvider } from './components/ui/locale'\n\nexport function App({ visitorLanguage }) {\n  return (\n    <LocaleProvider locale={visitorLanguage}>\n      <Home />\n    </LocaleProvider>\n  )\n}",
   "browse": "Browse the controls"
 }
