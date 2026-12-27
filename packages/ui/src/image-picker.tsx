@@ -128,6 +128,7 @@ function ImageAdjustment({
       </View>
 
       <Slider
+        label={adjustmentName}
         max={highestAdjustment}
         min={lowestAdjustment}
         onValueChange={handleSliderChange}

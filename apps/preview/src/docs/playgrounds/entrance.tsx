@@ -12,7 +12,7 @@ import copy from '@/copy/entrance.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const cardWidth = { width: 270 }
+const cardWidth = { width: 270, maxWidth: '100%' } as const
 
 export const entrancePlayground = createPlayground({
   control: Entrance,

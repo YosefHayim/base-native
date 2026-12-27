@@ -8,7 +8,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const envelopeWidth = { width: 280 }
+const envelopeWidth = { width: 280, maxWidth: '100%' } as const
 
 export const envelopePlayground = createPlayground({
   control: Envelope,

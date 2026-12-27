@@ -1,5 +1,6 @@
 {
   "title": "Select",
+  "fruitLabel": "Fruit",
   "description": "A list that opens from a trigger. The chosen label stays on the trigger.",
   "placeholder": "Pick a fruit",
   "groupLabel": "Fruit",
@@ -26,7 +27,7 @@
   "longListApi": "SelectScrollUpButton\nSelectScrollDownButton",
   "installCommand": "npx base-native add select",
   "manualImport": "import { Select } from 'base-native/select'",
-  "codeSample": "import {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from 'base-native/select'\n\nexport function SelectSample() {\n  return (\n    <Select>\n      <SelectTrigger>\n        <SelectValue placeholder=\"Pick a fruit\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"orange\">Orange</SelectItem>\n      </SelectContent>\n    </Select>\n  )\n}",
+  "codeSample": "import {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from 'base-native/select'\n\nexport function SelectSample() {\n  return (\n    <Select>\n      <SelectTrigger label=\"Fruit\">\n        <SelectValue placeholder=\"Pick a fruit\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"orange\">Orange</SelectItem>\n      </SelectContent>\n    </Select>\n  )\n}",
   "showcaseAmount": "€42.50",
   "showcaseExpense": "Taxi from the airport, 14 May 2027",
   "showcaseCategory": "Category",
@@ -105,6 +106,11 @@
       "name": "SelectValue style",
       "kind": "StyleProp<TextStyle>",
       "notes": "Extra layout on the root."
+    },
+    {
+      "name": "SelectTrigger label",
+      "kind": "string",
+      "notes": "What a screen reader says before the choice, as in Category, Travel. Nothing is shown."
     },
     {
       "name": "SelectTrigger children",

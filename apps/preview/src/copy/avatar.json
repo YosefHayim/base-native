@@ -58,6 +58,12 @@
   "groupApi": "AvatarGroup\nAvatarGroupCount",
   "badgeName": "Badge",
   "badgeApi": "AvatarBadge",
+  "presenceTitle": "Presence",
+  "presenceNote": "Four shapes, so it is told without color. A screen reader says the name and then the state.",
+  "presenceName": "Online, busy, away, offline",
+  "presenceApi": "presence=\"online\"",
+  "presenceSizesName": "Every size",
+  "presenceSizesApi": "presence=\"busy\"\nsize",
   "installCommand": "npx base-native add avatar",
   "manualImport": "import { Avatar } from 'base-native/avatar'",
   "codeSample": "import { Avatar, AvatarImage } from 'base-native/avatar'\n\nexport function MemberPicture() {\n  return (\n    <Avatar name=\"Maya Levin\" size=\"lg\">\n      <AvatarImage src=\"https://example.com/maya.jpg\" />\n    </Avatar>\n  )\n}",
@@ -91,6 +97,16 @@
       "name": "Avatar size",
       "kind": "sm | md | lg | xl",
       "notes": "Default md. From 24 to 80 pixels."
+    },
+    {
+      "name": "Avatar presence",
+      "kind": "online | busy | away | offline",
+      "notes": "Shows how the person can be reached, each state with its own shape and color. Use it in place of a badge."
+    },
+    {
+      "name": "Avatar presenceLabel",
+      "kind": "string",
+      "notes": "Words a screen reader says after the name, in place of the English word."
     },
     {
       "name": "Avatar entrance",

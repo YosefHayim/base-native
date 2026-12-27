@@ -4,6 +4,7 @@ import {
   Animated,
   Easing,
   type LayoutChangeEvent,
+  Platform,
   Pressable,
   type PressableInstance,
   type StyleProp,
@@ -12,10 +13,12 @@ import {
   TextInput,
   type TextInputInstance,
   type TextInputKeyPressEvent,
+  type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
 
+import { splitFieldLook } from './android-field-look'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { SearchMark } from './marks'
@@ -194,6 +197,39 @@ export function SearchBar({
     return null
   }
 
+  function showField(fieldLook: StyleProp<TextStyle>) {
+    return (
+      <TextInput
+        accessibilityLabel={label}
+        accessibilityState={{ busy: busy, disabled }}
+        autoCapitalize="none"
+        autoCorrect={false}
+        editable={disabled == false}
+        placeholder={placeholder}
+        placeholderTextColor={theme.mutedForeground}
+        ref={fieldRef}
+        returnKeyType="search"
+        role="searchbox"
+        style={fieldLook}
+        value={value}
+        onBlur={forgetFocus}
+        onChangeText={onChangeText}
+        onFocus={followField}
+        onKeyPress={handleKeyPress}
+        onSubmitEditing={submitSearch}
+      />
+    )
+  }
+
+  const wholeLook = [looks.field, pickSizeLook(size, looks), pickFieldLook()]
+  let field = showField(wholeLook)
+
+  if (Platform.OS == 'android') {
+    const { frameLook, wordsLook } = splitFieldLook(wholeLook)
+
+    field = <View style={frameLook}>{showField(wordsLook)}</View>
+  }
+
   const cancelSlotLook = {
     opacity: cancelShare,
     width: cancelShare.interpolate({
@@ -205,25 +241,7 @@ export function SearchBar({
   return (
     <Entrance preset={entrance} style={[looks.bar, pickBarLook(), style]}>
       <View style={looks.fieldSlot}>
-        <TextInput
-          accessibilityLabel={label}
-          accessibilityState={{ busy: busy, disabled }}
-          autoCapitalize="none"
-          autoCorrect={false}
-          editable={disabled == false}
-          placeholder={placeholder}
-          placeholderTextColor={theme.mutedForeground}
-          ref={fieldRef}
-          returnKeyType="search"
-          role="searchbox"
-          style={[looks.field, pickSizeLook(size, looks), pickFieldLook()]}
-          value={value}
-          onBlur={forgetFocus}
-          onChangeText={onChangeText}
-          onFocus={followField}
-          onKeyPress={handleKeyPress}
-          onSubmitEditing={submitSearch}
-        />
+        {field}
 
         <SearchBarMark busy={busy} busyLabel={busyLabel} />
 

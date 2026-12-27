@@ -25,6 +25,7 @@ function SwitchStory({ label, size, isDisabled }: SwitchStoryProps) {
       <Text style={looks.label}>{label}</Text>
       <Switch
         disabled={isDisabled}
+        label={label}
         checked={isOn}
         size={size}
         onCheckedChange={handleToggle}
@@ -63,7 +64,7 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 async function pressSwitch({ canvas, userEvent }: PlayStep) {
-  const switchControl = canvas.getByRole('switch')
+  const switchControl = canvas.getByRole('switch', { name: en.switchLabel })
 
   await userEvent.click(switchControl)
 

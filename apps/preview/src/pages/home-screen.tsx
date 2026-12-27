@@ -38,7 +38,7 @@ export function HomeScreen() {
       <GroupBrowser shownTheme={chosenTheme} />
       <OwnTheFile shownTheme={chosenTheme} />
       <Devices shownTheme={chosenTheme} />
-      <Facts />
+      <Facts choices={choices} shownTheme={chosenTheme} />
       <Ending />
       <FrontFooter />
     </View>

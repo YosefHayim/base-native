@@ -29,6 +29,7 @@ import {
   keepReaderOnCard,
   moveReaderToCard,
 } from './feature-tour-page'
+import { readStatusBarHeight } from './status-bar-height'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -572,8 +573,7 @@ function turnForPhone(left: number, width: number, stageWidth: number) {
   return stageWidth - left - width
 }
 
-// Measures from the corner of the stage: on Android it can start under the
-// status bar, where the window does not.
+// Measures from the corner of the stage, which covers the status bar.
 function measureOnStage(
   target: ViewInstance | null,
   stage: ViewInstance | null,
@@ -591,7 +591,9 @@ function measureOnStage(
         return
       }
 
-      onMeasured({ x: x - stageX, y: y - stageY, width, height })
+      const top = y - stageY + readStatusBarHeight()
+
+      onMeasured({ x: x - stageX, y: top, width, height })
     })
   })
 }

@@ -16,6 +16,8 @@ import {
 import Svg, { Path } from 'react-native-svg'
 
 import { useDirection } from './direction'
+import { EndlessMove } from './endless-move'
+import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -411,41 +413,9 @@ function PlateMark({
 
 function BusyMark({ ink }: MarkProps) {
   const isMotionReduced = useReducedMotion()
-  const [turn] = useState(function createTurn() {
-    return new Animated.Value(0)
-  })
-
-  useEffect(
-    function keepTurning() {
-      if (isMotionReduced) {
-        return
-      }
-
-      const turning = Animated.loop(
-        Animated.timing(turn, {
-          toValue: 1,
-          duration: TURN_MILLISECONDS,
-          easing: Easing.linear,
-          useNativeDriver: Platform.OS != 'web',
-        }),
-      )
-
-      turning.start()
-
-      return function stopTurning() {
-        turning.stop()
-      }
-    },
-    [isMotionReduced, turn],
-  )
-
-  const rotate = turn.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '360deg'],
-  })
 
   return (
-    <Animated.View style={{ transform: [{ rotate }] }}>
+    <EndlessMove stops={pickTurn(isMotionReduced)}>
       <Svg fill="none" height={MARK_SIDE} viewBox="0 0 24 24" width={MARK_SIDE}>
         <Path
           d="M12 4a8 8 0 1 1-8 8"
@@ -454,13 +424,29 @@ function BusyMark({ ink }: MarkProps) {
           strokeWidth={2}
         />
       </Svg>
-    </Animated.View>
+    </EndlessMove>
   )
+}
+
+function pickTurn(isMotionReduced: boolean) {
+  if (isMotionReduced) {
+    return standing
+  }
+
+  return turn
 }
 
 const HOLD_MILLISECONDS = 1200
 const RETURN_MILLISECONDS = 220
 const TURN_MILLISECONDS = 800
+
+const standing: MoveStop[] = [{ rotateDegrees: 0 }]
+
+const turn: MoveStop[] = [
+  { rotateDegrees: 0 },
+  { rotateDegrees: 360, milliseconds: TURN_MILLISECONDS },
+]
+
 const FAR_ENOUGH = 0.9
 const MARK_SIDE = 20
 const TRACK_INSET = 4

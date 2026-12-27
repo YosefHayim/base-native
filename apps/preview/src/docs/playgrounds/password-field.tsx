@@ -7,7 +7,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const fieldWidth = { width: 260 }
+const fieldWidth = { width: 260, maxWidth: '100%' } as const
 
 export const passwordFieldPlayground = createPlayground({
   control: PasswordField,

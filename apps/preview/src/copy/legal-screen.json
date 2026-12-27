@@ -1,0 +1,253 @@
+{
+  "title": "Legal screen",
+  "description": "Terms, a privacy policy, or anything else people agree to. A plain sentence stands above every part, so they know what they agree to. The texts here are examples: a lawyer must replace them before your app goes live.",
+  "hint": "Read it in short, press a part to open all of it, or press Contents to jump. The text is an example that a lawyer must replace.",
+  "termsChoice": "Terms",
+  "privacyChoice": "Privacy policy",
+  "agreed": "You agreed",
+  "agreedLine": "Your app got the answer and can open its next screen.",
+  "readAgain": "Read them again",
+  "states": {
+    "short": "In short",
+    "shortLine": "One sentence for every part",
+    "full": "Full text",
+    "fullLine": "The same sentence, then the text that counts",
+    "contents": "Contents",
+    "contentsLine": "The part on the screen is bold",
+    "changed": "Changed terms",
+    "changedLine": "changed marks what is different",
+    "waiting": "Agreeing",
+    "waitingLine": "Can't be sent twice",
+    "failed": "No connection",
+    "failedLine": "onAccept threw an error"
+  },
+  "installCommand": "npx base-native add legal-screen",
+  "manualImport": "import { LegalScreen } from 'base-native/legal-screen'",
+  "codeSample": "import { LegalScreen } from 'base-native/legal-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function TermsPage() {\n  const insets = useSafeAreaInsets()\n\n  async function acceptTerms() {\n    await account.acceptTerms('2026-12-03')\n    router.replace('/home')\n  }\n\n  return (\n    <LegalScreen\n      insets={insets}\n      sections={[\n        {\n          id: 'account',\n          title: 'Your account',\n          short: 'One account per person, and you need to be 16 or older.',\n          paragraphs: [termsText.account],\n        },\n        {\n          id: 'payment',\n          title: 'Paying',\n          short: 'Your membership renews every month until you stop it.',\n          paragraphs: [termsText.payment, termsText.stopping],\n          changed: true,\n        },\n      ]}\n      title=\"Terms of use\"\n      updatedOn=\"3 December 2026\"\n      onAccept={acceptTerms}\n      onBack={router.back}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Such as Terms of use or Privacy policy. Required."
+    },
+    {
+      "name": "updatedOn",
+      "kind": "string",
+      "notes": "The date, written the way people read it. Required."
+    },
+    {
+      "name": "sections",
+      "kind": "readonly LegalSection[]",
+      "notes": "Each has { id, title, short, paragraphs, changed? }. short says the whole part in one plain sentence. Required."
+    },
+    {
+      "name": "onAccept",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Shows the button to agree, from the start. Return nothing when it is saved, or { message }."
+    },
+    {
+      "name": "onAsk",
+      "kind": "() => void",
+      "notes": "Shows a button for questions under the text."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "defaultVersion",
+      "kind": "short | full",
+      "notes": "Default full. The version it opens with. People can always change it."
+    },
+    {
+      "name": "firstSectionId",
+      "kind": "string",
+      "notes": "Opens at this part, such as the one a link points to."
+    },
+    {
+      "name": "onSectionChange",
+      "kind": "(sectionId: string) => void",
+      "notes": "Says which part is on the screen. Keep it, and give it back as firstSectionId."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<LegalWords>",
+      "notes": "Every text on the screen that isn't yours. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "LegalWords updated",
+      "kind": "(updatedOn: string) => string",
+      "notes": "Stands under the title, such as Updated 3 December 2026."
+    },
+    {
+      "name": "LegalWords minutes",
+      "kind": "(minutes: number) => string",
+      "notes": "How long a version takes to read, such as 3 min."
+    }
+  ],
+  "words": {
+    "back": "The spoken name of the arrow. Default Back.",
+    "contents": "Opens the list of all parts. Default Contents.",
+    "closeContents": "The spoken name while the list is open. Default Close contents.",
+    "shortVersion": "Default In short.",
+    "fullText": "Default Full text.",
+    "whatCounts": "Says over the full text which of the two versions counts.",
+    "whatCountsInShort": "Says it over the short version.",
+    "changed": "Stands beside a part with changed. Default Changed.",
+    "ask": "Default Ask us about this.",
+    "accept": "Default I agree.",
+    "failed": "When onAccept throws, such as We couldn't save that."
+  },
+  "problem": "Someone else just changed these terms. Please read them again.",
+  "terms": {
+    "title": "Terms of use",
+    "updatedOn": "3 December 2026",
+    "sections": [
+      {
+        "id": "example",
+        "title": "Before you publish this",
+        "short": "This is example text. A lawyer has to replace it before your app goes live.",
+        "paragraphs": [
+          "These terms belong to a pottery studio that doesn't exist. They show how the screen works with real sentences, and nothing more.",
+          "Keep the shape if you like it: one plain sentence first, then the full text. Ask your lawyer to check both, because people will rely on the short one too."
+        ]
+      },
+      {
+        "id": "account",
+        "title": "Your account",
+        "short": "One account per person, and you need to be 16 or older.",
+        "paragraphs": [
+          "You need an account to book a class, rent a wheel or fire a pot in our kilns. The name and email on it must be yours, because we use them when a class changes or a piece is ready.",
+          "Keep your password to yourself. If you think someone else used your account, tell us and we will close every open session the same day. You are not responsible for what happens after you told us."
+        ]
+      },
+      {
+        "id": "booking",
+        "title": "Booking and cancelling",
+        "short": "Cancel up to 24 hours before a class and you get all your money back.",
+        "changed": true,
+        "paragraphs": [
+          "Your place is booked once you see the confirmation in the app. If we have to cancel a class, you choose between another date and a full refund.",
+          "When you cancel less than 24 hours before the start, we can't fill your place any more, so we keep the price of the class. If you are ill, write to us. We move your booking once without asking for proof."
+        ]
+      },
+      {
+        "id": "payment",
+        "title": "Paying",
+        "short": "Your membership renews every month until you stop it, and stopping takes two taps.",
+        "changed": true,
+        "paragraphs": [
+          "We charge your membership on the same day of each month through the store you subscribed with. The price you saw when you joined stays the same for twelve months, and we write to you 30 days before it changes.",
+          "You can stop at any time in Settings, under Membership. You keep everything you paid for until the end of that month."
+        ]
+      },
+      {
+        "id": "pots",
+        "title": "Your pots",
+        "short": "What you make is yours. We keep finished pieces for eight weeks.",
+        "paragraphs": [
+          "Clay moves, cracks and sometimes explodes. We load every kiln with care, but we can't promise that a piece survives its firing, and we don't pay for one that breaks in the kiln.",
+          "We send you a message when a piece is ready. After eight weeks on the shelf we give it to the school next door, unless you asked us to hold it."
+        ]
+      },
+      {
+        "id": "studio",
+        "title": "In the studio",
+        "short": "Be kind, clean your wheel, and leave the kilns to us.",
+        "paragraphs": [
+          "The people around you came to work with their hands in peace. We may ask someone to leave when they make others feel unsafe, and we don't refund that class.",
+          "Only our staff may open, load or switch on a kiln. They reach 1,280 degrees and stay hot for a day after they are off."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "When these terms change",
+        "short": "We tell you 30 days ahead, and mark every part that is different.",
+        "paragraphs": [
+          "You will see the new text here before it counts. If you don't agree with it, you can close your account in those 30 days and we refund what is left of your membership.",
+          "Small corrections, such as a new phone number, count right away because they take nothing from you."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updatedOn": "3 December 2026",
+    "sections": [
+      {
+        "id": "example",
+        "title": "Before you publish this",
+        "short": "This is example text. A lawyer has to replace it before your app goes live.",
+        "paragraphs": [
+          "This policy belongs to a pottery studio that doesn't exist. What you write here must match what your app really does, and what you told the App Store and Google Play."
+        ]
+      },
+      {
+        "id": "collect",
+        "title": "What we collect",
+        "short": "Your name, your email and what you book. Nothing you didn't type yourself.",
+        "paragraphs": [
+          "When you make an account we store your name, email and password. The password is stored in a form that nobody can read, including us.",
+          "When you book, we store the class, the date and what you paid. Your card number goes straight to the payment company and never reaches our computers."
+        ]
+      },
+      {
+        "id": "why",
+        "title": "Why we need it",
+        "short": "To keep your place, tell you when a pot is ready, and send you a receipt.",
+        "paragraphs": [
+          "We use your email for messages about your own bookings. News about the studio comes only if you asked for it, and each message has a link to stop it.",
+          "We count how many people open each screen, without knowing who they are. That tells us which parts are hard to use."
+        ]
+      },
+      {
+        "id": "share",
+        "title": "Who else sees it",
+        "short": "Three companies that we can't work without. We never sell anything about you.",
+        "paragraphs": [
+          "The payment company sees your card. The email company sees your address. The company that runs our computers stores everything, locked, in Frankfurt.",
+          "Your teacher sees your first name and which classes you took before, so you don't have to explain it again."
+        ]
+      },
+      {
+        "id": "keep",
+        "title": "How long we keep it",
+        "short": "As long as you have an account, and 30 days after you delete it.",
+        "paragraphs": [
+          "Those 30 days are there in case you change your mind. After that, everything about you is gone from our computers and from the backups.",
+          "The law makes us keep receipts for seven years. We take your email off them, and keep only the amount and the date."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "What you can ask for",
+        "short": "A copy of everything, a correction, or to be forgotten. We answer within a week.",
+        "paragraphs": [
+          "You can download everything we know about you in Settings, under Your data. It arrives as a file you can open anywhere.",
+          "If you think we did something wrong, write to us first. You can also complain to the privacy office of your country at any time."
+        ]
+      }
+    ]
+  },
+  "german": {
+    "contents": "Inhaltsverzeichnis",
+    "shortVersion": "Kurzfassung",
+    "fullText": "Vollständiger Text",
+    "whatCounts": "Jeder Abschnitt beginnt mit seiner Bedeutung in einfachen Worten. Verbindlich ist der darunterstehende Text.",
+    "whatCountsInShort": "Dies ist nur eine Zusammenfassung, verbindlich ist der vollständige Text. Tippen Sie auf einen Abschnitt, um ihn ganz zu lesen.",
+    "changed": "Geändert",
+    "ask": "Fragen zu den Nutzungsbedingungen stellen",
+    "accept": "Nutzungsbedingungen zustimmen"
+  }
+}

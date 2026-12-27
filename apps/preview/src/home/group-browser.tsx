@@ -187,9 +187,9 @@ const looks = StyleSheet.create({
   },
   groups: {
     width: 220,
-    gap: 2,
   },
   group: {
+    minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

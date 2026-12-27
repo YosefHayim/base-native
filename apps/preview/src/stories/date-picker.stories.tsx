@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { DatePicker } from 'base-native/date-picker'
-import { expect, waitFor } from 'storybook/test'
+import { useState } from 'react'
+import { Text } from 'react-native'
+import { expect, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/date-picker.json'
 
@@ -9,7 +11,22 @@ function SinglePicker() {
 }
 
 function DateTimePicker() {
-  return <DatePicker labels={copy.labels} layout="dateTime" />
+  const [visit, setVisit] = useState<Date | null>(null)
+
+  return (
+    <>
+      <DatePicker
+        clock={24}
+        labels={copy.labels}
+        maxDate={new Date(2027, 2, 12, 16, 0)}
+        minDate={new Date(2027, 2, 8, 10, 30)}
+        mode="date-time"
+        onValueChange={setVisit}
+        value={visit}
+      />
+      <Text testID="visit">{visit?.toString() ?? 'none'}</Text>
+    </>
+  )
 }
 
 function RangePresetsPicker() {
@@ -58,12 +75,12 @@ async function pickADay({ canvas, userEvent }: PlayStep) {
   const todayLabel = dayFormatter.format(today)
 
   await waitFor(async function showToday() {
-    const todayButton = canvas.getByRole('button', { name: todayLabel })
+    const todayButton = screen.getByRole('button', { name: todayLabel })
 
     await expect(todayButton).toBeVisible()
   })
 
-  const todayButton = canvas.getByRole('button', { name: todayLabel })
+  const todayButton = screen.getByRole('button', { name: todayLabel })
 
   await userEvent.click(todayButton)
 
@@ -117,7 +134,31 @@ export const Single: Story = {
   play: pickADay,
 }
 
+async function pickADayAndATime({ canvas, userEvent }: PlayStep) {
+  const time = canvas.getByRole('textbox', { name: copy.labels.timeLabel })
+  const visit = canvas.getByTestId('visit')
+
+  await userEvent.type(time, '9:00{Enter}')
+  await expect(visit).toHaveTextContent('none')
+
+  await userEvent.click(
+    canvas.getByRole('button', { name: copy.labels.openCalendar }),
+  )
+  await userEvent.click(screen.getByRole('button', { name: 'March 9, 2027' }))
+
+  await expect(visit).toHaveTextContent('Mar 09 2027 09:00')
+
+  await userEvent.click(
+    canvas.getByRole('button', { name: copy.labels.openCalendar }),
+  )
+  await userEvent.click(screen.getByRole('button', { name: 'March 8, 2027' }))
+
+  await expect(visit).toHaveTextContent('Mar 08 2027 10:30')
+  await expect(time).toHaveValue('10:30')
+}
+
 export const DateTime: Story = {
+  play: pickADayAndATime,
   render: DateTimePicker,
 }
 

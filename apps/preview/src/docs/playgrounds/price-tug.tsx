@@ -7,7 +7,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const ropeWidth = { width: 300 }
+const ropeWidth = { width: 300, maxWidth: '100%' } as const
 
 export const priceTugPlayground = createPlayground({
   control: PriceTug,

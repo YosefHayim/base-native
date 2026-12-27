@@ -5,8 +5,10 @@ import {
   ButtonGroupSeparator,
   ButtonGroupText,
 } from 'base-native/button-group'
+import { expect, fn } from 'storybook/test'
 
 import copy from '@/copy/button-group.json'
+import { ButtonGroupWithStatus } from '@/pages/button-group-status-sample'
 
 interface ButtonGroupStoryProps {
   orientation: ButtonGroupOrientation
@@ -52,4 +54,42 @@ export const Vertical: Story = {
   args: {
     orientation: 'vertical',
   },
+}
+
+const recordArchive = fn()
+const recordReport = fn()
+
+function showWorkingGroup() {
+  return (
+    <ButtonGroupWithStatus onArchive={recordArchive} onReport={recordReport} />
+  )
+}
+
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+async function archiveInTheGroup({ canvas, userEvent }: PlayStep) {
+  const archive = canvas.getByRole('button', { name: copy.leading })
+  const report = canvas.getByRole('button', { name: copy.trailing })
+  const archivePlace = archive.getBoundingClientRect()
+  const reportPlace = report.getBoundingClientRect()
+
+  await userEvent.click(archive)
+  await expect(archive).toHaveAttribute('aria-busy', 'true')
+  await userEvent.click(archive)
+  await userEvent.click(report)
+
+  // The working button waits, its neighbor still works, and nothing moves.
+  await expect(recordArchive).toHaveBeenCalledTimes(1)
+  await expect(recordReport).toHaveBeenCalledTimes(1)
+  await expect(archive.getBoundingClientRect()).toEqual(archivePlace)
+  await expect(report.getBoundingClientRect()).toEqual(reportPlace)
+
+  await expect(
+    await canvas.findByText(copy.archived, {}, { timeout: 4000 }),
+  ).toBeInTheDocument()
+}
+
+export const OneButtonWorksInTheGroup: Story = {
+  render: showWorkingGroup,
+  play: archiveInTheGroup,
 }

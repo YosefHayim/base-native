@@ -19,6 +19,13 @@ import { OnThisPage, type PageSection } from './on-this-page'
 import { PageLinksColumn } from './page-links-column'
 import { PageTitle } from './page-title'
 import { PlaygroundSection } from './playground-section/playground-section'
+import { WindowBox } from './window-box'
+import type { WindowLook } from './window-look'
+import { narrowestTablet } from './window-widths'
+
+const showcaseLooks: WindowLook[] = [
+  { below: narrowestTablet, look: { paddingInline: 12 } },
+]
 
 export interface ComponentReference {
   apiRows: readonly ApiRow[]
@@ -94,9 +101,13 @@ export function ComponentPage({
           </HoverLink>
         </View>
 
-        <View id={previewSection.id} style={looks.showcase}>
+        <WindowBox
+          id={previewSection.id}
+          style={looks.showcase}
+          windowLooks={showcaseLooks}
+        >
           {showcase ?? <GallerySample />}
-        </View>
+        </WindowBox>
 
         <PageSectionBlock section={installSection}>
           <InstallSection
@@ -203,9 +214,11 @@ const looks = StyleSheet.create({
     lineHeight: 27,
   },
   sourceLink: {
+    minHeight: 44,
+    justifyContent: 'center',
     marginStart: -10,
+    marginVertical: -8,
     paddingHorizontal: 10,
-    paddingVertical: 5,
     borderRadius: theme.radiusMedium,
   },
   hoveredSourceLink: {

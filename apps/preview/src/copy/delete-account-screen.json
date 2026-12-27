@@ -1,0 +1,129 @@
+{
+  "title": "Delete account screen",
+  "description": "Apple wants every app with accounts to let people delete theirs inside the app. This one shows what goes with it: the numbers run down while you hold.",
+  "hint": "Hold the button and watch the numbers. Let go early and they all come back.",
+  "losses": [
+    { "id": "recipes", "count": 214, "label": "recipes you saved" },
+    { "id": "photos", "count": 1386, "label": "photos from dinners" },
+    { "id": "tables", "count": 6, "label": "tables with friends" }
+  ],
+  "tooManyEmails": "Too many emails",
+  "lessEmails": "Turn off all emails instead",
+  "otherReasons": [
+    { "id": "unused", "label": "I don’t use it" },
+    { "id": "private", "label": "I worry about my data" },
+    { "id": "missing", "label": "Something is missing" }
+  ],
+  "goneOn": "2027-01-26T12:00:00",
+  "problem": "You still own a table with friends. Hand it over first.",
+  "german": {
+    "title": "Ihr Konto löschen",
+    "line": "Das verschwindet mit, für Sie und für alle, mit denen Sie es geteilt haben.",
+    "export": "Eine Kopie Ihrer Daten mitnehmen",
+    "exportLine": "Wir schicken Ihnen alles in einer Datei",
+    "why": "Was hat Sie dazu bewogen?",
+    "whyNote": "Sie müssen nicht antworten.",
+    "hold": "Zum endgültigen Löschen gedrückt halten",
+    "keepHolding": "Weiter gedrückt halten",
+    "pressAgain": "Zum Löschen noch einmal drücken",
+    "deletedTitle": "Ihr Konto ist gelöscht",
+    "deletedLine": "Alles ist weg, und Sie bekommen keine E-Mails mehr von uns.",
+    "done": "Schließen"
+  },
+  "states": {
+    "reason": "A reason",
+    "reasonLine": "A smaller step can solve it too",
+    "pressed": "Without holding",
+    "pressedLine": "A screen reader presses twice instead",
+    "refused": "Refused",
+    "refusedLine": "onDelete answered with a problem",
+    "deleted": "Deleted",
+    "deletedLine": "Until goneOn, signing in brings it back"
+  },
+  "installCommand": "npx base-native add delete-account-screen",
+  "manualImport": "import { DeleteAccountScreen } from 'base-native/delete-account-screen'",
+  "codeSample": "import { DeleteAccountScreen } from 'base-native/delete-account-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function DeleteAccountPage({ account }: { account: Account }) {\n  const insets = useSafeAreaInsets()\n\n  const losses = [\n    { id: 'photos', count: account.photoCount, label: 'photos' },\n    { id: 'albums', count: account.albumCount, label: 'shared albums' },\n  ]\n\n  async function deleteAccount() {\n    await api.deleteAccount(account.id)\n  }\n\n  return (\n    <DeleteAccountScreen\n      goneOn={account.goneOn}\n      insets={insets}\n      losses={losses}\n      onBack={router.back}\n      onDelete={deleteAccount}\n      onDone={openWelcome}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "losses",
+      "kind": "readonly AccountLoss[]",
+      "notes": "What goes with the account, with real numbers: { id, count, label }. Three are enough. Required."
+    },
+    {
+      "name": "onDelete",
+      "kind": "(answer: { reasonId: string | null }) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Return nothing when it is deleted, or { message }. Then the numbers come back. Required."
+    },
+    {
+      "name": "goneOn",
+      "kind": "Date",
+      "notes": "The day the last copy is gone. Without it, everything is gone at once."
+    },
+    {
+      "name": "reasons",
+      "kind": "readonly LeavingReason[]",
+      "notes": "{ id, label, instead }. Nobody has to choose one. With instead: { label, onPress }, a smaller step shows under the reason."
+    },
+    {
+      "name": "onExport",
+      "kind": "() => void",
+      "notes": "Shows the way to take a copy along."
+    },
+    {
+      "name": "onDone",
+      "kind": "() => void",
+      "notes": "Shows the button after deleting."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "Writes numbers and dates the way people do there, such as de-DE. The phone's own by default."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<DeleteAccountWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Stands above the title."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "DeleteAccountWords deletedUntilLine",
+      "kind": "(date: string) => string",
+      "notes": "Says until when signing in brings everything back."
+    }
+  ],
+  "words": {
+    "title": "Default Delete your account.",
+    "line": "Default This goes with it, for you and for everyone you shared it with.",
+    "export": "Default Take a copy with you.",
+    "exportLine": "Default We email you everything as one file.",
+    "why": "Default What made you decide?",
+    "whyNote": "Default You don’t have to answer.",
+    "hold": "The button. Default Hold to delete.",
+    "keepHolding": "After a press that was too short. Default Keep holding to delete.",
+    "pressAgain": "For a screen reader, which cannot hold. Default Press again to delete.",
+    "failed": "When onDelete throws. Default Nothing was deleted. Check your connection and try again.",
+    "deletedTitle": "Default Your account is deleted.",
+    "deletedLine": "Without goneOn. Default Everything is gone, and we won’t email you again.",
+    "done": "The button after deleting. Default Close.",
+    "back": "The spoken name of the back button. Default Back."
+  }
+}

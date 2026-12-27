@@ -7,14 +7,19 @@ import {
   type StyleProp,
   StyleSheet,
   Text,
+  type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark } from './marks'
+import { describeTitleInBar, type LargeTitle } from './nav-bar-large-title'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useReducedMotion } from './use-reduced-motion'
+
+export { NavBarLargeTitle, useLargeTitle } from './nav-bar-large-title'
 
 // A phone screen bar is taller than a button.
 const navBarHeight = 44
@@ -40,8 +45,15 @@ interface NavBarProps {
   trailingLabel?: string | null
   onBackPress?: (() => void) | null
   onTrailingPress?: (() => void) | null
+  largeTitle?: LargeTitle
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
+}
+
+interface ShrinkingTitleProps {
+  title: string
+  largeTitle: LargeTitle
+  style: StyleProp<TextStyle>
 }
 
 interface NavBarBackProps {
@@ -70,6 +82,7 @@ export function NavBar({
   trailingLabel = null,
   onBackPress = null,
   onTrailingPress = null,
+  largeTitle,
   style,
   entrance = 'rise',
 }: NavBarProps) {
@@ -89,17 +102,35 @@ export function NavBar({
   const titleInset = readTitleInset(layout, backWidth, trailingWidth)
   const titleLook = [looks.title, { left: titleInset, right: titleInset }]
 
+  function showTitle() {
+    if (largeTitle != null) {
+      return (
+        <ShrinkingTitle
+          largeTitle={largeTitle}
+          style={titleLook}
+          title={title}
+        />
+      )
+    }
+
+    return (
+      <Text accessibilityRole="header" numberOfLines={1} style={titleLook}>
+        {title}
+      </Text>
+    )
+  }
+
+  const barLook = [looks.bar, largeTitle != null && looks.clearLine, style]
+
   return (
-    <Entrance preset={entrance} style={[looks.bar, style]}>
+    <Entrance preset={entrance} style={barLook}>
       <NavBarBack
         hasBack={layout.hasBack}
         label={backLabel}
         onMeasure={measureBack}
         onPress={onBackPress}
       />
-      <Text accessibilityRole="header" numberOfLines={1} style={titleLook}>
-        {title}
-      </Text>
+      {showTitle()}
       <NavBarTrailing
         hasTrailing={layout.hasTrailing}
         label={trailingLabel}
@@ -107,6 +138,42 @@ export function NavBar({
         onPress={onTrailingPress}
       />
     </Entrance>
+  )
+}
+
+// The bar has no line while the large title stands under it, and both arrive
+// together: the title and the line that separates the page from the bar.
+function ShrinkingTitle({ title, largeTitle, style }: ShrinkingTitleProps) {
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+  const isHidden = largeTitle.hasShrunk == false
+  const motion = describeTitleInBar(largeTitle, isMotionReduced)
+
+  function pickImportance() {
+    if (isHidden) {
+      return 'no-hide-descendants'
+    }
+
+    return 'auto'
+  }
+
+  return (
+    <>
+      <Animated.Text
+        accessibilityElementsHidden={isHidden}
+        accessibilityRole="header"
+        aria-hidden={isHidden}
+        importantForAccessibility={pickImportance()}
+        numberOfLines={1}
+        style={[style, motion]}
+      >
+        {title}
+      </Animated.Text>
+      <Animated.View
+        pointerEvents="none"
+        style={[looks.line, { opacity: motion.opacity }]}
+      />
+    </>
   )
 }
 
@@ -238,6 +305,17 @@ function describeLooks(theme: Theme) {
       backgroundColor: theme.background,
       borderBottomWidth: 1,
       borderBottomColor: theme.border,
+    },
+    clearLine: {
+      borderBottomColor: theme.transparent,
+    },
+    line: {
+      position: 'absolute',
+      bottom: -1,
+      left: 0,
+      right: 0,
+      height: 1,
+      backgroundColor: theme.border,
     },
     leading: {
       position: 'absolute',

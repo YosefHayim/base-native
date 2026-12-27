@@ -1,0 +1,49 @@
+import type { ReactNode } from 'react'
+
+import en from '@/en.json'
+
+import { PhoneStage } from './phone-stage'
+import { PlayedScreen, type ScreenStep } from './played-screen'
+import { SampleBoard, SampleCase, SampleGroup } from './sample-case'
+
+interface ScreenStatesProps {
+  children: ReactNode
+}
+
+interface ScreenStateProps {
+  name: string
+  // One short line under the name: what the app answered.
+  line: string
+  // What a person does to get there. None shows the screen as it opens.
+  steps?: readonly ScreenStep[]
+  children: ReactNode
+}
+
+const SMALL_PHONE_WIDTH = 232
+const NO_STEPS: readonly ScreenStep[] = []
+
+// The moments of one screen beside each other, each on a smaller phone.
+export function ScreenStates({ children }: ScreenStatesProps) {
+  return (
+    <SampleBoard>
+      <SampleGroup note={en.screenStatesNote} title={en.screenStatesTitle}>
+        {children}
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
+export function ScreenState({
+  name,
+  line,
+  steps = NO_STEPS,
+  children,
+}: ScreenStateProps) {
+  return (
+    <SampleCase line={line} name={name} span="half">
+      <PhoneStage device="iphone" width={SMALL_PHONE_WIDTH}>
+        <PlayedScreen steps={steps}>{children}</PlayedScreen>
+      </PhoneStage>
+    </SampleCase>
+  )
+}

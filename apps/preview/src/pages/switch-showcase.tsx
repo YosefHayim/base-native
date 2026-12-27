@@ -46,6 +46,7 @@ function Setting({ label, line, startsOn, isLocked = false }: SettingProps) {
 
       <Switch
         entrance="none"
+        label={label}
         disabled={isLocked}
         checked={isOn}
         onCheckedChange={setIsOn}

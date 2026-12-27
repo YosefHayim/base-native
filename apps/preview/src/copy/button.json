@@ -1,0 +1,79 @@
+{
+  "showcaseDeleting": "Deleting the album",
+  "showcaseDeleted": "Album deleted",
+  "statusTitle": "While it works",
+  "statusNote": "Press them. status shows what happens in the button's own width, and after done or failed the label comes back by itself.",
+  "payLabel": "Pay €48.00",
+  "payName": "Ends well",
+  "payApi": "status=\"loading\"\nstatus=\"done\"",
+  "payLoading": "Paying",
+  "payDone": "Paid",
+  "sendLabel": "Send invoice",
+  "sendName": "Fails, and can be pressed again",
+  "sendApi": "status=\"loading\"\nstatus=\"failed\"",
+  "sendLoading": "Sending the invoice",
+  "sendFailed": "The invoice was not sent",
+  "syncLabel": "Sync calendar",
+  "syncName": "Icon only",
+  "syncApi": "icon={…}\nstatus=\"loading\"",
+  "unreadTitle": "Icons and unread counts",
+  "unreadNote": "An icon size shows only the icon, and a screen reader says the label. Above 99 the count is 99+.",
+  "inboxLabel": "Inbox",
+  "alertsLabel": "Alerts",
+  "countName": "Count",
+  "countApi": "count={3}",
+  "longCountName": "Many",
+  "longCountApi": "count={128}",
+  "dotName": "Dot",
+  "dotApi": "hasDot",
+  "newMessageLabel": "New message",
+  "iconLabelName": "Icon and label",
+  "iconLabelApi": "icon={…}",
+  "api": [
+    {
+      "name": "icon",
+      "kind": "ReactNode",
+      "notes": "Stands before the label. In an icon size it stands alone, and a screen reader says the label."
+    },
+    {
+      "name": "status",
+      "kind": "idle | loading | done | failed",
+      "notes": "What the press is doing. Without it the button stays as it is. The button keeps its width, and can't be pressed while loading or done. After two seconds done and failed turn back to the label by themselves."
+    },
+    {
+      "name": "onStatusChange",
+      "kind": "(nextStatus: ButtonStatus) => void",
+      "notes": "Called with idle when done or failed has turned back. Not needed for the button itself."
+    },
+    {
+      "name": "loadingLabel",
+      "kind": "string",
+      "notes": "Default Loading. A screen reader says it when the status changes."
+    },
+    {
+      "name": "doneLabel",
+      "kind": "string",
+      "notes": "Default Done. Said for done."
+    },
+    {
+      "name": "failedLabel",
+      "kind": "string",
+      "notes": "Default Failed. Said for failed."
+    },
+    {
+      "name": "count",
+      "kind": "number | null",
+      "notes": "Default null. Unread things behind the button. Above 99 it shows 99+, and 0 shows nothing."
+    },
+    {
+      "name": "hasDot",
+      "kind": "boolean",
+      "notes": "Default false. A plain dot for something new, when there is no count."
+    },
+    {
+      "name": "describeUnread",
+      "kind": "(count: number | null) => string",
+      "notes": "Words a screen reader says after the label. Default 3 unread, or new for the dot."
+    }
+  ]
+}

@@ -40,6 +40,8 @@ interface CaretSlotCheck {
 }
 
 interface InputOTPProps {
+  // What a screen reader says. Nothing is shown.
+  label?: string
   maxLength: number
   value?: string
   onChangeText?: (typed: string) => void
@@ -81,6 +83,7 @@ interface InputOTPSeparatorProps {
 }
 
 export function InputOTP({
+  label,
   maxLength,
   value: passedCode,
   onChangeText,
@@ -146,6 +149,7 @@ export function InputOTP({
       <sharedCodeField.Provider value={shared}>
         <View style={fieldStyle}>
           <TextInput
+            accessibilityLabel={label}
             accessibilityState={fieldAccess}
             aria-required={isFieldRequired}
             autoCapitalize="none"

@@ -7,7 +7,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const pickerWidth = { width: 320 }
+const pickerWidth = { width: 320, maxWidth: '100%' } as const
 
 export const cascadePickerPlayground = createPlayground({
   control: CascadePicker,

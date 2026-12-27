@@ -11,5 +11,11 @@ export const switchPlayground = createPlayground({
   control: Switch,
   apiRows: en.switchApi,
   importsByPath: { 'base-native/switch': { Switch } },
-  start: <Switch checked={true} onCheckedChange={changesSetting('checked')} />,
+  start: (
+    <Switch
+      checked={true}
+      label={en.switchLabel}
+      onCheckedChange={changesSetting('checked')}
+    />
+  ),
 })

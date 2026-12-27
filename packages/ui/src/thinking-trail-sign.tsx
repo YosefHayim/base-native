@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Animated, Easing, Platform, StyleSheet, View } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
+import { EndlessMove } from './endless-move'
+import type { MoveStop } from './endless-move-stops'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -155,53 +157,21 @@ export function useMovingNumber({
 function Breath() {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const [breath] = useState(function createBreath() {
-    return new Animated.Value(0)
-  })
-
-  useEffect(
-    function breatheInAndOut() {
-      if (isMotionReduced) {
-        breath.setValue(1)
-        return
-      }
-
-      const breathIn = breatheTo(breath, 1)
-      const breathOut = breatheTo(breath, 0)
-      const breaths = Animated.loop(Animated.sequence([breathIn, breathOut]))
-
-      breaths.start()
-
-      return function stopBreaths() {
-        breaths.stop()
-      }
-    },
-    [breath, isMotionReduced],
-  )
-
-  const opacity = breath.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0.06, 0.16],
-  })
-  const scale = breath.interpolate({
-    inputRange: [0, 1],
-    outputRange: [1.1, 1.45],
-  })
 
   return (
-    <Animated.View
-      style={[looks.wholeSign, looks.fill, { opacity, transform: [{ scale }] }]}
+    <EndlessMove
+      stops={pickBreaths(isMotionReduced)}
+      style={[looks.wholeSign, looks.fill]}
     />
   )
 }
 
-function breatheTo(breath: Animated.Value, target: number) {
-  return Animated.timing(breath, {
-    toValue: target,
-    duration: BREATH_MILLISECONDS,
-    easing: Easing.inOut(Easing.sin),
-    useNativeDriver: canUseNativeDriver(),
-  })
+function pickBreaths(isMotionReduced: boolean) {
+  if (isMotionReduced) {
+    return heldBreath
+  }
+
+  return breaths
 }
 
 function Glyph({ path, ink }: GlyphProps) {
@@ -256,6 +226,24 @@ const GLYPH_SIZE = 14
 const GROW_MILLISECONDS = 420
 const FILL_MILLISECONDS = 360
 const BREATH_MILLISECONDS = 1500
+
+const heldBreath: MoveStop[] = [{ opacity: 0.16, scale: 1.45 }]
+
+const breaths: MoveStop[] = [
+  { opacity: 0.06, scale: 1.1 },
+  {
+    opacity: 0.16,
+    scale: 1.45,
+    milliseconds: BREATH_MILLISECONDS,
+    curve: 'sineInOut',
+  },
+  {
+    opacity: 0.06,
+    scale: 1.1,
+    milliseconds: BREATH_MILLISECONDS,
+    curve: 'sineInOut',
+  },
+]
 
 // The bead waits for the line that is on its way down to it.
 const LINE_ARRIVES_MILLISECONDS = 220

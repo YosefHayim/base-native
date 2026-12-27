@@ -20,6 +20,7 @@ import {
   CalendarDay,
   type CalendarDayButtonProps,
   CalendarDayGrid,
+  CalendarWeekdays,
   readDayGridSize,
 } from './calendar-day-grid'
 import {
@@ -33,6 +34,7 @@ import {
 import { CalendarMonthChoices } from './calendar-month-choices'
 import { CalendarPageStack, useIsRightToLeft } from './calendar-page-stack'
 import {
+  type CalendarLimits,
   type CalendarPage,
   type CalendarView,
   isPeriodAllowed,
@@ -52,8 +54,10 @@ import {
   writePageTitle,
 } from './calendar-words'
 import { Entrance, type EntrancePreset } from './entrance'
+import { useLocale } from './locale'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useIsInBuiltPage } from './use-is-in-built-page'
 
 export {
   isSameCalendarDay,
@@ -104,6 +108,11 @@ interface CalendarRoomProps extends CalendarBaseProps {
   onTodayChoose: (today: Date) => void
 }
 
+interface CalendarPagesProps extends CalendarRoomProps {
+  today: Date
+  leastWeekCount: number
+}
+
 interface TodayButtonProps {
   label: string
   isDisabled: boolean
@@ -117,6 +126,11 @@ interface GridFocus {
 }
 
 const noFocus: GridFocus = { date: null, isWanted: false }
+
+const noLimits: CalendarLimits = {}
+
+const LONG_AGO = new Date(2009, 11, 1)
+const MOST_WEEKS_IN_MONTH = 6
 
 export function Calendar(props: CalendarProps) {
   const { entrance = 'rise' } = props
@@ -161,8 +175,91 @@ export function Calendar(props: CalendarProps) {
   )
 }
 
+// A website is built on one day and read on another. So a built page marks no
+// day as today, and a month that only today would choose is an empty frame.
+function CalendarRoom(props: CalendarRoomProps) {
+  const isInBuiltPage = useIsInBuiltPage()
+
+  const [startsAsFrame] = useState(function needsToday() {
+    return (
+      isInBuiltPage &&
+      props.month == null &&
+      props.defaultMonth == null &&
+      props.selectedDay == null &&
+      props.selectedSpan == null
+    )
+  })
+
+  if (isInBuiltPage && startsAsFrame) {
+    return <CalendarFrame {...props} />
+  }
+
+  let today = new Date()
+
+  if (isInBuiltPage) {
+    today = LONG_AGO
+  }
+
+  // The month may have fewer weeks than the frame, and keeps its room.
+  let leastWeekCount = 0
+
+  if (startsAsFrame) {
+    leastWeekCount = MOST_WEEKS_IN_MONTH
+  }
+
+  return (
+    <CalendarPages {...props} leastWeekCount={leastWeekCount} today={today} />
+  )
+}
+
+// Everything of the calendar that doesn't need to know the month.
+function CalendarFrame({
+  captionLayout = 'label',
+  buttonVariant = 'ghost',
+  defaultView = 'days',
+  showToday = false,
+  labels,
+  style,
+}: CalendarRoomProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const allLabels = { ...defaultCalendarLabels, ...labels }
+
+  function waitForVisit() {}
+
+  return (
+    <View style={[looks.room, style]}>
+      <CalendarCaption
+        buttonVariant={buttonVariant}
+        captionLayout={captionLayout}
+        isMonthKnown={false}
+        labels={allLabels}
+        limits={noLimits}
+        page={{ view: defaultView, month: LONG_AGO }}
+        titleRef={null}
+        onTitlePress={waitForVisit}
+        onTurn={waitForVisit}
+      />
+
+      {showToday && (
+        <TodayButton
+          isDisabled={false}
+          label={allLabels.today}
+          onPress={waitForVisit}
+        />
+      )}
+
+      <View style={readDayGridSize(MOST_WEEKS_IN_MONTH, theme)}>
+        {defaultView == 'days' && <CalendarWeekdays />}
+      </View>
+    </View>
+  )
+}
+
 // A caption above one room that holds the days, the months or the years.
-function CalendarRoom({
+function CalendarPages({
+  today,
+  leastWeekCount,
   mode,
   selectedDay,
   selectedSpan,
@@ -180,13 +277,15 @@ function CalendarRoom({
   style,
   onDayChoose,
   onTodayChoose,
-}: CalendarRoomProps) {
+}: CalendarPagesProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const isRightToLeft = useIsRightToLeft()
   const titleRef = useRef<ComponentRef<typeof View>>(null)
-  const today = new Date()
+  const locale = useLocale()
+  const isInBuiltPage = useIsInBuiltPage()
   const limits = { minDate, maxDate }
+  const isTodayAllowed = isPeriodAllowed('days', today, limits)
   const allLabels = { ...defaultCalendarLabels, ...labels }
 
   const [heldMonth, setHeldMonth] = useState(function createHeldMonth() {
@@ -216,8 +315,9 @@ function CalendarRoom({
   const [hasMoved, setHasMoved] = useState(false)
 
   const page: CalendarPage = browsedPage ?? { view: 'days', month: daysMonth }
-  const title = writePageTitle(page)
-  const weekCount = listMonthWeeks(daysMonth, showOutsideDays).length
+  const title = writePageTitle(page, locale)
+  const weeks = listMonthWeeks(daysMonth, showOutsideDays)
+  const weekCount = Math.max(weeks.length, leastWeekCount)
   const gridSize = readDayGridSize(weekCount, theme)
   let spokenPage = ''
 
@@ -401,6 +501,7 @@ function CalendarRoom({
       <CalendarCaption
         buttonVariant={buttonVariant}
         captionLayout={captionLayout}
+        isMonthKnown
         labels={allLabels}
         limits={limits}
         page={page}
@@ -411,7 +512,7 @@ function CalendarRoom({
 
       {showToday && (
         <TodayButton
-          isDisabled={isPeriodAllowed('days', today, limits) == false}
+          isDisabled={isTodayAllowed == false && isInBuiltPage == false}
           label={allLabels.today}
           onPress={handleTodayPress}
         />

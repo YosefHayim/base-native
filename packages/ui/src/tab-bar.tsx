@@ -13,13 +13,20 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
+import { MarkerLane, MovingMarker, useIsRightToLeft } from './moving-marker'
 import type { ColorToken, Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { UnreadCount } from './unread-count'
+import {
+  type DescribeUnread,
+  describeUnreadInEnglish,
+  readUnreadLabel,
+} from './unread-count-words'
+import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useSelectionMotion } from './use-selection-motion'
 
 const INDICATOR_WIDTH = 56
-
-export type TabBarMark = 'count' | 'dot' | 'plain'
 
 export interface TabBarTab {
   count: number | null
@@ -34,6 +41,8 @@ interface TabBarProps {
   value?: string
   defaultValue?: string
   onValueChange?: (nextName: string) => void
+  // Said after a tab's label for its count or its dot.
+  describeUnread?: DescribeUnread
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -49,19 +58,15 @@ interface TabBarPress {
 }
 
 interface TabBarTabButtonProps {
+  describeUnread: DescribeUnread
   isActive: boolean
+  isLast: boolean
+  // The marker is over this tab, also while it is on its way.
+  isShownActive: boolean
+  marker: MarkerChoices | null
   onChoose: (nextName: string) => void
   onMeasure: (nextFrame: TabBarFrame) => void
   tab: TabBarTab
-}
-
-interface TabBarMarkPlateProps {
-  count: number | null
-  hasDot: boolean
-}
-
-interface TabBarCountProps {
-  count: number | null
 }
 
 interface TabBarIndicatorSlotProps {
@@ -76,44 +81,19 @@ interface IndicatorShift {
   transform: { translateX: Animated.Value }[]
 }
 
-export function pickTabBarMark(
-  count: number | null,
-  hasDot: boolean,
-): TabBarMark {
-  const hasCount = isPositiveCount(count)
-
-  if (hasCount) {
-    return 'count'
-  }
-
-  if (hasDot) {
-    return 'dot'
-  }
-
-  return 'plain'
-}
-
-function isPositiveCount(count: number | null): boolean {
-  const isMissingCount = count == null
-
-  if (isMissingCount) {
-    return false
-  }
-
-  const isPositive = count > 0
-
-  return isPositive
-}
-
 export function TabBar({
   tabs,
   value: passedName,
   defaultValue,
   onValueChange,
+  describeUnread = describeUnreadInEnglish,
   style,
   entrance = 'rise',
 }: TabBarProps) {
   const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const isRightToLeft = useIsRightToLeft()
+  const selectionMotion = useSelectionMotion()
   const startingName = readStartingName(defaultValue)
   const [keptName, setKeptName] = useState(startingName)
   const [frames, setFrames] = useState<readonly TabBarFrame[]>([])
@@ -145,14 +125,28 @@ export function TabBar({
   const requestedName = readRequestedName(passedName, keptName)
   const activeName = readActiveTabName(tabs, requestedName)
   const activeFrame = findTabBarFrame(frames, activeName)
+  const isLiquid = selectionMotion == 'liquid'
+  const marker = useMarkerChoices({
+    value: activeName,
+    onChoose: chooseTab,
+    markerWidth: INDICATOR_WIDTH,
+  })
+
+  let shownName = activeName
+
+  if (isLiquid) {
+    shownName = marker.shownValue
+  }
 
   function showTab(tab: TabBarTab) {
-    const isActive = tab.name == activeName
-
     return (
       <TabBarTabButton
-        isActive={isActive}
+        describeUnread={describeUnread}
+        isActive={tab.name == activeName}
+        isLast={tab == tabs.at(-1)}
+        isShownActive={tab.name == shownName}
         key={tab.name}
+        marker={pickSharedMarker(marker, isLiquid)}
         onChoose={chooseTab}
         onMeasure={rememberTabFrame}
         tab={tab}
@@ -160,24 +154,61 @@ export function TabBar({
     )
   }
 
+  // The other direction puts every tab in a new place, and a browser only
+  // reports a new size. Drawn anew, they are all measured again.
   return (
     <Entrance preset={entrance} style={[looks.entrance, style]}>
-      <View accessibilityRole="tablist" style={looks.bar}>
-        <TabBarIndicatorSlot frame={activeFrame} />
+      <View
+        accessibilityRole="tablist"
+        key={String(isRightToLeft)}
+        style={[looks.bar, isLiquid && looks.draggable]}
+        {...(isLiquid && marker.touches)}
+      >
+        <MarkerLane style={looks.markerLane}>
+          {isLiquid == false && <TabBarIndicatorSlot frame={activeFrame} />}
+
+          {isLiquid && marker.goal != null && (
+            <MovingMarker
+              goal={marker.goal}
+              radius={theme.controlHeightSmall}
+              raised={false}
+              style={looks.marker}
+              thickness={theme.controlHeightSmall}
+              onMove={marker.followMarker}
+            />
+          )}
+        </MarkerLane>
+
         {tabs.map(showTab)}
       </View>
     </Entrance>
   )
 }
 
+function pickSharedMarker(
+  marker: MarkerChoices,
+  isLiquid: boolean,
+): MarkerChoices | null {
+  if (isLiquid) {
+    return marker
+  }
+
+  return null
+}
+
 function TabBarTabButton({
+  describeUnread,
   isActive,
+  isLast,
+  isShownActive,
+  marker,
   onChoose,
   onMeasure,
   tab,
 }: TabBarTabButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
+  const markerEvents = marker?.readChoiceEvents(tab.name)
 
   function handlePress() {
     const isAlreadyActive = isActive
@@ -186,11 +217,18 @@ function TabBarTabButton({
       return
     }
 
+    if (markerEvents != null) {
+      markerEvents.onPress()
+      return
+    }
+
     onChoose(tab.name)
   }
 
   function handleTabLayout(layoutEvent: LayoutChangeEvent) {
     const layout = layoutEvent.nativeEvent.layout
+
+    markerEvents?.onLayout(layoutEvent)
 
     onMeasure({
       left: layout.x,
@@ -209,15 +247,23 @@ function TabBarTabButton({
     return looks.tab
   }
 
-  const iconColor = pickIconColor(isActive)
-  const labelLook = pickLabelLook(isActive, looks)
+  const iconColor = pickIconColor(isShownActive)
+  const labelLook = pickLabelLook(isShownActive, looks)
+  const { count, hasDot, label } = tab
+  const unreadLabel = readUnreadLabel({ label, count, hasDot, describeUnread })
 
   return (
     <Pressable
+      accessibilityLabel={unreadLabel}
       accessibilityRole="tab"
       accessibilityState={{ selected: isActive }}
       onLayout={handleTabLayout}
       onPress={handlePress}
+      onPressIn={markerEvents?.onPressIn}
+      onPressOut={markerEvents?.onPressOut}
+      onStartShouldSetResponderCapture={
+        markerEvents?.onStartShouldSetResponderCapture
+      }
       style={pickTabLook}
     >
       <View style={looks.iconSeat}>
@@ -228,46 +274,18 @@ function TabBarTabButton({
             name={tab.icon}
             width={theme.controlHeightExtraSmall}
           />
-          <TabBarMarkPlate count={tab.count} hasDot={tab.hasDot} />
+          <UnreadCount
+            count={count}
+            dotStyle={looks.dotPlace}
+            hasDot={hasDot}
+            style={[looks.countPlace, isLast && looks.lastCountPlace]}
+          />
         </View>
       </View>
       <Text numberOfLines={1} style={labelLook}>
-        {tab.label}
+        {label}
       </Text>
     </Pressable>
-  )
-}
-
-function TabBarMarkPlate({ count, hasDot }: TabBarMarkPlateProps) {
-  const looks = useLooks(describeLooks)
-  const mark = pickTabBarMark(count, hasDot)
-
-  switch (mark) {
-    case 'plain':
-      return null
-
-    case 'dot':
-      return <View style={looks.markDot} />
-
-    case 'count':
-      return <TabBarCount count={count} />
-  }
-}
-
-function TabBarCount({ count }: TabBarCountProps) {
-  const looks = useLooks(describeLooks)
-  const isMissingCount = count == null
-
-  if (isMissingCount) {
-    return null
-  }
-
-  const countLabel = String(count)
-
-  return (
-    <View style={looks.countPlate}>
-      <Text style={looks.countLabel}>{countLabel}</Text>
-    </View>
   )
 }
 
@@ -526,35 +544,41 @@ function describeLooks(theme: Theme) {
       fontSize: theme.labelSize,
       fontWeight: '500',
     },
-    countPlate: {
-      alignItems: 'center',
-      backgroundColor: theme.destructive,
-      borderRadius: theme.switchHeight,
-      height: theme.switchHeight,
-      justifyContent: 'center',
-      minWidth: theme.switchHeight,
-      paddingHorizontal: theme.switchInset,
+    countPlace: {
       position: 'absolute',
-      // Far enough out that the icon under the count stays readable.
-      right: -theme.fieldPaddingHorizontal,
+      // Held at the side that touches the icon, so a longer number grows away
+      // from it and the icon stays readable.
+      start:
+        theme.controlHeightExtraSmall +
+        theme.fieldPaddingHorizontal -
+        theme.switchHeight,
       top: -theme.actionGap,
       zIndex: 1,
     },
-    countLabel: {
-      color: theme.destructiveForeground,
-      fontSize: theme.labelSize,
-      fontWeight: '600',
-      lineHeight: theme.switchHeight,
+    // The last tab ends at the screen's edge, so there a longer number grows
+    // over the icon.
+    lastCountPlace: {
+      end: -theme.fieldPaddingHorizontal,
+      start: 'auto',
     },
-    markDot: {
-      backgroundColor: theme.destructive,
-      borderRadius: theme.actionGap,
-      height: theme.actionGap,
-      position: 'absolute',
-      right: -theme.switchInset,
+    dotPlace: {
+      end: 'auto',
+      start:
+        theme.controlHeightExtraSmall + theme.switchInset - theme.actionGap,
       top: -theme.switchInset,
-      width: theme.actionGap,
-      zIndex: 1,
+    },
+    draggable: {
+      touchAction: 'pan-y',
+      userSelect: 'none',
+    },
+    markerLane: {
+      height: theme.controlHeightSmall,
+      // Centers the pill on the icon seat, which sits below the tab's top padding.
+      top:
+        theme.actionGap + (theme.controlHeight - theme.controlHeightSmall) / 2,
+    },
+    marker: {
+      backgroundColor: theme.secondary,
     },
     indicator: {
       backgroundColor: theme.secondary,
@@ -562,9 +586,7 @@ function describeLooks(theme: Theme) {
       height: theme.controlHeightSmall,
       left: 0,
       position: 'absolute',
-      // Centers the pill on the icon seat, which sits below the tab's top padding.
-      top:
-        theme.actionGap + (theme.controlHeight - theme.controlHeightSmall) / 2,
+      top: 0,
       width: INDICATOR_WIDTH,
     },
   })

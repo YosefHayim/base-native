@@ -1,0 +1,125 @@
+{
+  "title": "Eclipse",
+  "description": "The light around a dark moon. It hangs down to a voice, bends into arches to think and bursts out with a diamond to speak.",
+  "showcaseTitle": "The eclipse in Luxor",
+  "showcaseTime": "20:48",
+  "showcaseHint": "Ask when the sky goes dark.",
+  "showcaseStart": "Start talking",
+  "showcaseAgain": "Ask again",
+  "showcaseListening": "Listening",
+  "showcaseThinking": "Following the moon",
+  "showcaseSpeaking": "Answering",
+  "showcaseStop": "Stop",
+  "showcaseQuestion": [
+    { "word": "When", "levels": [0.6, 0.84, 0.5] },
+    { "word": "does", "levels": [0.38, 0.5, 0.28] },
+    { "word": "the", "levels": [0.3, 0.24] },
+    { "word": "sky", "levels": [0.74, 0.92, 0.48] },
+    { "word": "go", "levels": [0.5, 0.36] },
+    { "word": "dark", "levels": [0.78, 0.98, 0.58] },
+    { "word": "in", "levels": [0.36, 0.26] },
+    { "word": "Luxor?", "levels": [0.72, 0.94, 0.64, 0.28, 0.08, 0.03] }
+  ],
+  "showcaseAnswer": [
+    { "word": "On", "levels": [0.5, 0.38] },
+    { "word": "the", "levels": [0.3, 0.26] },
+    { "word": "second", "levels": [0.68, 0.86, 0.5, 0.32] },
+    { "word": "of", "levels": [0.34, 0.26] },
+    { "word": "August,", "levels": [0.74, 0.96, 0.58, 0.22, 0.05] },
+    { "word": "just", "levels": [0.44, 0.58, 0.34] },
+    { "word": "after", "levels": [0.52, 0.7, 0.4] },
+    { "word": "one.", "levels": [0.72, 0.88, 0.4, 0.1, 0.04, 0.03] },
+    { "word": "It", "levels": [0.42, 0.3] },
+    { "word": "stays", "levels": [0.6, 0.78, 0.44] },
+    { "word": "dark", "levels": [0.72, 0.92, 0.5] },
+    { "word": "for", "levels": [0.36, 0.28] },
+    { "word": "six", "levels": [0.66, 0.84, 0.42] },
+    { "word": "minutes.", "levels": [0.6, 0.78, 0.46, 0.18, 0.05, 0.03] }
+  ],
+  "statesTitle": "Four states",
+  "statesNote": "Always the same rays. Press one to put it to rest, and again to make it listen.",
+  "idleName": "Idle",
+  "idleApi": "state=\"idle\"",
+  "listeningName": "Listening",
+  "listeningApi": "state=\"listening\"",
+  "thinkingName": "Thinking",
+  "thinkingApi": "state=\"thinking\"",
+  "speakingName": "Speaking",
+  "speakingApi": "state=\"speaking\"",
+  "voiceTitle": "The voice",
+  "voiceNote": "level goes from 0 to 1. Your voice comes from below and climbs up both sides, and an answer runs around the moon from the diamond.",
+  "loudnessName": "Move the voice yourself",
+  "loudnessApi": "level={loudness}",
+  "sizesName": "Three sizes",
+  "sizesApi": "size=\"sm\" | \"md\" | \"lg\"",
+  "installCommand": "npx base-native add eclipse",
+  "manualImport": "import { Eclipse, type VoiceOrbState } from 'base-native/eclipse'",
+  "codeSample": "import { Eclipse, type VoiceOrbState } from 'base-native/eclipse'\nimport { useState } from 'react'\n\ninterface AssistantProps {\n  microphoneLevel: number\n}\n\nexport function Assistant({ microphoneLevel }: AssistantProps) {\n  const [state, setState] = useState<VoiceOrbState>('idle')\n\n  return (\n    <Eclipse\n      level={microphoneLevel}\n      onStateChange={setState}\n      size=\"lg\"\n      state={state}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "state",
+      "kind": "idle | listening | thinking | speaking",
+      "notes": "What the light is doing, when your app decides."
+    },
+    {
+      "name": "defaultState",
+      "kind": "idle | listening | thinking | speaking",
+      "notes": "What it does at the start, when the light decides. Default idle."
+    },
+    {
+      "name": "onStateChange",
+      "kind": "(nextState: VoiceOrbState) => void",
+      "notes": "Runs on a press: listening when it was idle, otherwise idle."
+    },
+    {
+      "name": "level",
+      "kind": "number",
+      "notes": "How loud the voice is, from 0 to 1. It moves the rays while it listens or speaks. Default 0."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the drawing is: 64, 136 or 224. A small one has fewer and heavier rays. Default md."
+    },
+    {
+      "name": "showLabel",
+      "kind": "boolean",
+      "notes": "Whether the state is written under the moon. On by default. A screen reader hears it either way."
+    },
+    {
+      "name": "idleLabel",
+      "kind": "string",
+      "notes": "The words while it rests, and the name of the button then. Default Tap to talk."
+    },
+    {
+      "name": "listeningLabel",
+      "kind": "string",
+      "notes": "The words while it listens. Default Listening."
+    },
+    {
+      "name": "thinkingLabel",
+      "kind": "string",
+      "notes": "The words while it thinks. Default Thinking."
+    },
+    {
+      "name": "speakingLabel",
+      "kind": "string",
+      "notes": "The words while it speaks. Default Speaking."
+    },
+    {
+      "name": "stopLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the press while the light is busy. Default Stop."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether it can't be pressed. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}
