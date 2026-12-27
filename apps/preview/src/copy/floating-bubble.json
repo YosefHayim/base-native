@@ -1,0 +1,156 @@
+{
+  "title": "Floating bubble",
+  "description": "A bubble that stays over the app. Drag it anywhere and it settles at the nearest side, or throw it onto the cross to take it away.",
+  "sampleLabel": "Floating bubble",
+  "showcase": {
+    "from": "Porto",
+    "to": "Bergen",
+    "fromCode": "OPO",
+    "toCode": "BGO",
+    "date": "Friday, June 11, 2027",
+    "facts": [
+      { "id": "boarding", "name": "Boarding", "value": "09:40" },
+      { "id": "gate", "name": "Gate", "value": "22" },
+      { "id": "seat", "name": "Seat", "value": "14A" }
+    ],
+    "stops": [
+      { "id": "leave", "time": "10:15", "name": "Porto, terminal 1" },
+      {
+        "id": "change",
+        "time": "13:05",
+        "name": "Change in Amsterdam, 1 h 20"
+      },
+      { "id": "arrive", "time": "16:30", "name": "Bergen, Flesland" }
+    ],
+    "bubble": "Chat with Ingrid",
+    "initials": "IS",
+    "agent": "Ingrid Solberg",
+    "message": "Your bag goes all the way to Bergen. Nothing to pick up in Amsterdam.",
+    "hideMessage": "Close message",
+    "hint": "Drag the bubble, or throw it down.",
+    "removed": "The chat is put away",
+    "bringBack": "Show the chat",
+    "tabs": [
+      { "id": "trip", "label": "Trip" },
+      { "id": "tickets", "label": "Tickets" },
+      { "id": "profile", "label": "Profile" }
+    ]
+  },
+  "exampleTitle": "In its place",
+  "exampleNote": "Every bubble can be dragged. With the keyboard, the arrows move it.",
+  "plainName": "With an icon",
+  "plainApi": "onPress",
+  "countName": "Unread",
+  "countApi": "count={12}",
+  "outlineName": "Quiet",
+  "outlineApi": "variant=\"outline\"",
+  "barName": "Over a bar",
+  "barApi": "insets={{ bottom: 56 }}",
+  "help": "Help",
+  "messages": "Messages",
+  "cart": "Cart",
+  "record": "Recording",
+  "showBar": "Show the cart bar",
+  "hideBar": "Hide the cart bar",
+  "barWords": "2 things, €41.80",
+  "installCommand": "npx touchmade add floating-bubble",
+  "manualImport": "import { FloatingBubble } from 'touchmade/floating-bubble'",
+  "codeSample": "import { useState } from 'react'\nimport { View } from 'react-native'\nimport { FloatingBubble } from 'touchmade/floating-bubble'\nimport { Icon } from 'touchmade/icon'\n\nexport function ScreenWithChat() {\n  const [isChatShown, setIsChatShown] = useState(true)\n\n  function openChat() {\n    // Go to the chat.\n  }\n\n  function hideChat() {\n    setIsChatShown(false)\n  }\n\n  // Last in the screen, so it lies over everything else.\n  return (\n    <View style={{ flex: 1 }}>\n      {isChatShown && (\n        <FloatingBubble\n          count={2}\n          insets={{ top: 50, bottom: 84 }}\n          label=\"Chat\"\n          onPress={openChat}\n          onRemove={hideChat}\n        >\n          <Icon color=\"primaryForeground\" name=\"chat\" />\n        </FloatingBubble>\n      )}\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What is in the bubble: an icon, or a picture that fills it. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says, such as \"Chat\". Required."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "The person pressed it. A drag is never a press."
+    },
+    {
+      "name": "onRemove",
+      "kind": "() => void",
+      "notes": "It was dropped or thrown onto the cross and is gone. Take it out of your screen then. Without it there is no cross."
+    },
+    {
+      "name": "value",
+      "kind": "{ side: 'start' | 'end', height: number }",
+      "notes": "Where it stands, held by your app. Height runs from 0 at the top to 1 at the bottom."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "{ side: 'start' | 'end', height: number }",
+      "notes": "Where it stands first when it holds its place itself. Default the end side at 0.8."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(place: BubblePlace) => void",
+      "notes": "It settled somewhere else. Save this to find it there next time."
+    },
+    {
+      "name": "count",
+      "kind": "number | null",
+      "notes": "A count on its corner. Nothing at 0."
+    },
+    {
+      "name": "hasDot",
+      "kind": "boolean",
+      "notes": "A dot instead of a count. Default false."
+    },
+    {
+      "name": "insets",
+      "kind": "{ top?: number, bottom?: number }",
+      "notes": "What the bars of the app and the phone cover. It never stands there. The keyboard is counted by itself."
+    },
+    {
+      "name": "size",
+      "kind": "'sm' | 'md' | 'lg'",
+      "notes": "44, 56 or 64 wide. Default 'md'."
+    },
+    {
+      "name": "variant",
+      "kind": "'primary' | 'outline'",
+      "notes": "In the color of your app, or quiet. Default 'primary'."
+    },
+    {
+      "name": "otherSideLabel",
+      "kind": "string",
+      "notes": "What a screen reader calls going to the other side. Default 'Move to the other side'."
+    },
+    {
+      "name": "higherLabel",
+      "kind": "string",
+      "notes": "What a screen reader calls going up a step. Default 'Move up'."
+    },
+    {
+      "name": "lowerLabel",
+      "kind": "string",
+      "notes": "What a screen reader calls going down a step. Default 'Move down'."
+    },
+    {
+      "name": "removeLabel",
+      "kind": "string",
+      "notes": "What a screen reader calls taking it away. Default 'Remove'."
+    },
+    {
+      "name": "describeUnread",
+      "kind": "(count: number | null) => string",
+      "notes": "What a screen reader says after the label. Gets null for a dot. Default '3 unread' or 'new'."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Without it, the entrance of your design."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "The place it may move in. It fills what it stands in, like a layer that lets touches through."
+    }
+  ]
+}

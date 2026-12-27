@@ -1,0 +1,611 @@
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
+import {
+  Animated,
+  type GestureResponderEvent,
+  type LayoutChangeEvent,
+  Pressable,
+  type PressableStateCallbackType,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewInstance,
+  type ViewStyle,
+} from 'react-native'
+import type { Design } from './design'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { Entrance, type EntrancePreset } from './entrance'
+import { Icon, type IconName } from './icon'
+import { canUseNativeDriver } from './native-driver'
+import { SplitViewDivider } from './split-view-divider'
+import { giveFocusBack, readFocusedElement } from './split-view-focus'
+import {
+  closesDetail,
+  hasRoomForBoth,
+  limitListWidth,
+} from './split-view-sizes'
+import { englishSplitViewWords, type SplitViewWords } from './split-view-words'
+import { Text } from './text'
+import { focusFirstButton } from './undo-focus'
+import { useBackButton } from './use-back-button'
+import { useControlledOpen } from './use-controlled-open'
+import { glideEase } from './use-glide'
+import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
+import { useWords } from './use-words'
+
+// React Native's View types omit inert. React Native Web gives it to the element,
+// where it keeps the keyboard and the screen reader out.
+declare module 'react-native' {
+  interface ViewProps {
+    inert?: boolean
+  }
+}
+
+interface SplitViewProps {
+  list: ReactNode
+  detail: ReactNode
+  // Whether something of the list is chosen.
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  // Stands beside the list while nothing is chosen.
+  empty?: ReactNode
+  // The name of the list, on the way back to it.
+  listTitle?: string
+  listWidth?: number
+  defaultListWidth?: number
+  onListWidthChange?: (listWidth: number) => void
+  leastListWidth?: number
+  leastDetailWidth?: number
+  // Without it the detail draws its own, with useSplitView.
+  backButton?: boolean
+  words?: Partial<SplitViewWords>
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
+}
+
+interface SplitViewNow {
+  // Both beside each other.
+  isSplit: boolean
+  goBack: () => void
+}
+
+const sharedSplitView = createContext<SplitViewNow>({
+  isSplit: false,
+  goBack() {},
+})
+
+// For a detail with a header of its own.
+export function useSplitView(): SplitViewNow {
+  return useContext(sharedSplitView)
+}
+
+const NOT_MEASURED = 0
+
+export function SplitView({
+  list,
+  detail,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  empty,
+  listTitle,
+  listWidth,
+  defaultListWidth = 320,
+  onListWidthChange,
+  leastListWidth = 240,
+  leastDetailWidth = 320,
+  backButton = true,
+  words: ownWords,
+  style,
+  entrance,
+}: SplitViewProps) {
+  const looks = useLooks(describeLooks)
+  const words = useWords('splitView', englishSplitViewWords, ownWords)
+  const { isOpen, changeOpen } = useControlledOpen(
+    open,
+    defaultOpen,
+    onOpenChange,
+  )
+  const [viewWidth, setViewWidth] = useState(NOT_MEASURED)
+  const [storedListWidth, setStoredListWidth] = useState(defaultListWidth)
+  const [movedListWidth, setMovedListWidth] = useState<number | null>(null)
+
+  const limits = { viewWidth, leastListWidth, leastDetailWidth }
+  const isMeasured = viewWidth != NOT_MEASURED
+  const isSplit = isMeasured && hasRoomForBoth(limits)
+  const isStacked = isMeasured && isSplit == false
+  const wantedListWidth = movedListWidth ?? listWidth ?? storedListWidth
+  const shownListWidth = limitListWidth(wantedListWidth, limits)
+
+  const shownDetail = useLastDetail(detail, isOpen)
+  const { listRef, detailRef } = useStackedFocus(isStacked, isOpen)
+  const slide = useDetailSlide({ isOpen, isStacked, viewWidth })
+
+  function goBack() {
+    changeOpen(false)
+  }
+
+  useBackButton(isStacked && isOpen, goBack)
+
+  function measureView(event: LayoutChangeEvent) {
+    setViewWidth(event.nativeEvent.layout.width)
+  }
+
+  function settleListWidth(nextWidth: number) {
+    setMovedListWidth(null)
+    setStoredListWidth(nextWidth)
+    onListWidthChange?.(nextWidth)
+  }
+
+  function pickListPlace() {
+    if (isSplit) {
+      return { width: shownListWidth }
+    }
+
+    if (isStacked) {
+      return [looks.stacked, { transform: [{ translateX: slide.listShift }] }]
+    }
+
+    return [looks.unmeasured, { flexBasis: shownListWidth, flexGrow: 1 }]
+  }
+
+  function pickDetailPlace() {
+    if (isSplit) {
+      return looks.besideList
+    }
+
+    if (isStacked) {
+      return [
+        looks.stacked,
+        looks.stackedDetail,
+        { transform: [{ translateX: slide.detailShift }] },
+      ]
+    }
+
+    return [looks.unmeasured, looks.wrapped, { minWidth: leastDetailWidth }]
+  }
+
+  const isListHidden = isStacked && isOpen
+  const isDetailHidden = isStacked && isOpen == false
+
+  return (
+    <sharedSplitView.Provider value={{ isSplit, goBack }}>
+      <Entrance preset={entrance} style={[looks.frame, style]}>
+        <View
+          style={[looks.panes, isMeasured == false && looks.wrap]}
+          onLayout={measureView}
+        >
+          <Animated.View
+            aria-hidden={isListHidden}
+            inert={isListHidden}
+            ref={listRef}
+            style={[looks.pane, pickListPlace()]}
+          >
+            {list}
+            {isStacked && (
+              <Animated.View
+                pointerEvents="none"
+                style={[looks.shade, { opacity: slide.shade }]}
+              />
+            )}
+          </Animated.View>
+
+          <Animated.View
+            aria-hidden={isDetailHidden}
+            inert={isDetailHidden}
+            ref={detailRef}
+            style={[looks.pane, pickDetailPlace()]}
+          >
+            {isStacked && backButton && (
+              <BackBar listTitle={listTitle} words={words} onPress={goBack} />
+            )}
+            <View style={looks.detail}>
+              {(isOpen || isStacked) && shownDetail}
+              {isOpen == false && isStacked == false && (
+                <Empty words={words}>{empty}</Empty>
+              )}
+            </View>
+          </Animated.View>
+
+          {isStacked && isOpen && (
+            <EdgeSwipe
+              follow={slide.follow}
+              way={viewWidth + SHADOW_ROOM}
+              onClose={goBack}
+              onStay={slide.showDetail}
+            />
+          )}
+
+          {isSplit && (
+            <SplitViewDivider
+              limits={limits}
+              listWidth={shownListWidth}
+              usualWidth={defaultListWidth}
+              words={words}
+              onMove={setMovedListWidth}
+              onSettle={settleListWidth}
+            />
+          )}
+        </View>
+      </Entrance>
+    </sharedSplitView.Provider>
+  )
+}
+
+// The app takes the detail away as soon as nothing is chosen. It still has to
+// be there while it slides out.
+function useLastDetail(detail: ReactNode, isOpen: boolean) {
+  const [lastDetail, setLastDetail] = useState(detail)
+
+  if (isOpen && detail != lastDetail) {
+    setLastDetail(detail)
+    return detail
+  }
+
+  return lastDetail
+}
+
+// The focus goes to the back button, and later back to the row it came from.
+function useStackedFocus(isStacked: boolean, isOpen: boolean) {
+  const listRef = useRef<ViewInstance>(null)
+  const detailRef = useRef<ViewInstance>(null)
+  const pressedRow = useRef<unknown>(null)
+  const wasOpen = useRef(isOpen)
+
+  useLayoutEffect(
+    function moveFocus() {
+      if (wasOpen.current == isOpen) {
+        return
+      }
+
+      wasOpen.current = isOpen
+
+      if (isStacked == false) {
+        return
+      }
+
+      if (isOpen) {
+        pressedRow.current = readFocusedElement()
+        focusFirstButton(detailRef.current)
+        return
+      }
+
+      giveFocusBack(pressedRow.current)
+    },
+    [isOpen, isStacked],
+  )
+
+  return { listRef, detailRef }
+}
+
+interface DetailSlide {
+  isOpen: boolean
+  isStacked: boolean
+  viewWidth: number
+}
+
+// 0 is the list and 1 the detail. The list goes a part of the way with it.
+function useDetailSlide({ isOpen, isStacked, viewWidth }: DetailSlide) {
+  const timeScale = useTimeScale()
+  const isRightToLeft = useRightToLeft()
+  const goal = Number(isOpen)
+  const [progress] = useState(function createProgress() {
+    return new Animated.Value(goal)
+  })
+
+  useEffect(
+    function slideToGoal() {
+      if (isStacked == false) {
+        progress.setValue(goal)
+        return
+      }
+
+      const slide = createSlide(progress, goal, timeScale)
+
+      slide.start()
+
+      return function stopSlide() {
+        slide.stop()
+      }
+    },
+    [goal, isStacked, progress, timeScale],
+  )
+
+  let farSide = viewWidth + SHADOW_ROOM
+
+  if (isRightToLeft) {
+    farSide = -farSide
+  }
+
+  return {
+    listShift: progress.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, -farSide * LIST_SHARE],
+    }),
+    detailShift: progress.interpolate({
+      inputRange: [0, 1],
+      outputRange: [farSide, 0],
+    }),
+    shade: progress.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, MOST_SHADE],
+    }),
+    follow(openShare: number) {
+      progress.setValue(openShare)
+    },
+    showDetail() {
+      createSlide(progress, 1, timeScale).start()
+    },
+  }
+}
+
+function createSlide(
+  progress: Animated.Value,
+  goal: number,
+  timeScale: number,
+) {
+  return Animated.timing(progress, {
+    toValue: goal,
+    duration: SLIDE_MILLISECONDS * timeScale,
+    easing: glideEase,
+    useNativeDriver: canUseNativeDriver(),
+  })
+}
+
+interface EdgeSwipeProps {
+  // How far the detail goes until it is out of sight.
+  way: number
+  follow: (openShare: number) => void
+  onClose: () => void
+  onStay: () => void
+}
+
+// A swipe from the side of the glass brings the list back, as phones do it.
+function EdgeSwipe({ way, follow, onClose, onStay }: EdgeSwipeProps) {
+  const looks = useLooks(describeLooks)
+  const isRightToLeft = useRightToLeft()
+  const start = useRef(0)
+  const latest = useRef({ share: 0, time: 0, speed: 0 })
+
+  function startSwipe(event: GestureResponderEvent) {
+    // On the web a mouse drag also selects text unless the press is taken.
+    event.preventDefault()
+    start.current = event.nativeEvent.pageX
+    latest.current = { share: 0, time: Date.now(), speed: 0 }
+  }
+
+  function followFinger(event: GestureResponderEvent) {
+    let moved = event.nativeEvent.pageX - start.current
+
+    if (isRightToLeft) {
+      moved = -moved
+    }
+
+    const now = Date.now()
+    const share = Math.min(1, Math.max(0, moved / way))
+    const milliseconds = Math.max(1, now - latest.current.time)
+    // In points for every millisecond.
+    const speed = ((share - latest.current.share) * way) / milliseconds
+
+    latest.current = { share, time: now, speed }
+    follow(1 - share)
+  }
+
+  function endSwipe() {
+    const { share, speed } = latest.current
+
+    if (closesDetail({ movedShare: share, speed })) {
+      onClose()
+      return
+    }
+
+    onStay()
+  }
+
+  return (
+    <View
+      aria-hidden
+      style={looks.edge}
+      onMoveShouldSetResponder={claimTouch}
+      onResponderGrant={startSwipe}
+      onResponderMove={followFinger}
+      onResponderRelease={endSwipe}
+      onResponderTerminate={onStay}
+      onStartShouldSetResponder={claimTouch}
+    />
+  )
+}
+
+function claimTouch() {
+  return true
+}
+
+interface BackBarProps {
+  listTitle: string | undefined
+  words: SplitViewWords
+  onPress: () => void
+}
+
+function BackBar({ listTitle, words, onPress }: BackBarProps) {
+  const design = useDesign()
+  const looks = useLooks(describeLooks)
+  const isRightToLeft = useRightToLeft()
+  let arrow: IconName = 'chevron-left'
+  let label = words.back
+
+  if (isRightToLeft) {
+    arrow = 'chevron-right'
+  }
+
+  if (listTitle != null) {
+    label = words.backTo.replace('{list}', listTitle)
+  }
+
+  function pickButtonLook({ pressed }: PressableStateCallbackType) {
+    return [looks.back, pressed && looks.pressed]
+  }
+
+  return (
+    <View style={looks.bar}>
+      <Pressable
+        accessibilityLabel={label}
+        accessibilityRole="button"
+        style={pickButtonLook}
+        onPress={onPress}
+      >
+        <Icon color={design.foreground} height={22} name={arrow} width={22} />
+        <Text numberOfLines={1} style={looks.backWords}>
+          {listTitle ?? words.back}
+        </Text>
+      </Pressable>
+    </View>
+  )
+}
+
+interface EmptyProps {
+  words: SplitViewWords
+  children: ReactNode
+}
+
+function Empty({ words, children }: EmptyProps) {
+  const looks = useLooks(describeLooks)
+
+  if (children != null) {
+    return children
+  }
+
+  return (
+    <View style={looks.empty}>
+      <Text style={looks.emptyWords}>{words.nothingChosen}</Text>
+    </View>
+  )
+}
+
+const SLIDE_MILLISECONDS = 340
+const LIST_SHARE = 0.26
+// The hidden detail goes this much further, so its shadow is gone too.
+const SHADOW_ROOM = 80
+const MOST_SHADE = 0.2
+const EDGE_WIDTH = 20
+const BAR_HEIGHT = 52
+
+function describeLooks(design: Design) {
+  const looks = StyleSheet.create({
+    // Fills a screen, and still takes a height from outside.
+    frame: {
+      flexGrow: 1,
+      flexShrink: 1,
+      overflow: 'hidden',
+      backgroundColor: design.background,
+    },
+    panes: {
+      flex: 1,
+      flexDirection: 'row',
+      overflow: 'hidden',
+    },
+    // A page that was built ahead of time doesn't know how wide it will be. Side
+    // by side where both fit, else the detail wraps out of sight.
+    wrap: {
+      flexWrap: 'wrap',
+    },
+    pane: {
+      overflow: 'hidden',
+      backgroundColor: design.background,
+    },
+    unmeasured: {
+      height: '100%',
+    },
+    wrapped: {
+      flexBasis: 0,
+      flexGrow: 999,
+    },
+    besideList: {
+      flex: 1,
+      minWidth: 0,
+    },
+    stacked: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      width: '100%',
+    },
+    // In the dark a shadow is hard to see, so a hair of light marks the side.
+    stackedDetail: {
+      overflow: 'visible',
+      borderStartWidth: StyleSheet.hairlineWidth,
+      borderColor: design.border,
+      boxShadow: design.sheetShadow,
+    },
+    shade: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
+      backgroundColor: design.scrim,
+    },
+    detail: {
+      flex: 1,
+      minHeight: 0,
+    },
+    bar: {
+      height: BAR_HEIGHT,
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 8,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderColor: design.border,
+    },
+    back: {
+      minHeight: 44,
+      flexShrink: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 2,
+      paddingEnd: 12,
+      borderRadius: design.radiusMedium,
+    },
+    pressed: {
+      opacity: 0.55,
+    },
+    backWords: {
+      flexShrink: 1,
+      color: design.foreground,
+      fontSize: design.bodySize,
+      fontWeight: '500',
+    },
+    edge: {
+      position: 'absolute',
+      zIndex: 1,
+      top: BAR_HEIGHT,
+      bottom: 0,
+      start: 0,
+      width: EDGE_WIDTH,
+    },
+    empty: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: 24,
+    },
+    emptyWords: {
+      color: design.mutedForeground,
+      fontSize: design.bodySize,
+      textAlign: 'center',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

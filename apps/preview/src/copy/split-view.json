@@ -1,0 +1,181 @@
+{
+  "title": "Split view",
+  "description": "A list beside its detail on a tablet or an unfolded phone, one after the other on a phone. What was chosen stays chosen when the size changes.",
+  "sizesLabel": "Size of the screen",
+  "sizes": [
+    { "id": "tablet", "title": "Tablet", "width": 860 },
+    { "id": "unfolded", "title": "Unfolded", "width": 640 },
+    { "id": "phone", "title": "Phone", "width": 360 }
+  ],
+  "listTitle": "Plants",
+  "plants": [
+    {
+      "id": "fern",
+      "name": "Sword fern",
+      "place": "Bathroom shelf",
+      "next": "Today",
+      "note": "Likes the steam after a shower. Turn it a little every week, so it doesn't lean toward the window.",
+      "facts": [
+        { "name": "Water", "text": "Every 4 days" },
+        { "name": "Light", "text": "Half shade" },
+        { "name": "New pot", "text": "March 2027" }
+      ]
+    },
+    {
+      "id": "fig",
+      "name": "Rubber fig",
+      "place": "Living room",
+      "next": "Tomorrow",
+      "note": "Wipe the leaves with a damp cloth. It lost two leaves in January, when it stood in the draft of the door.",
+      "facts": [
+        { "name": "Water", "text": "Every 9 days" },
+        { "name": "Light", "text": "Bright, no sun at noon" },
+        { "name": "New pot", "text": "May 2028" }
+      ]
+    },
+    {
+      "id": "aloe",
+      "name": "Aloe",
+      "place": "Kitchen window",
+      "next": "Friday",
+      "note": "Water the soil, never the leaves. The two small ones beside it can move into their own pots now.",
+      "facts": [
+        { "name": "Water", "text": "Every 14 days" },
+        { "name": "Light", "text": "Full sun" },
+        { "name": "New pot", "text": "Now" }
+      ]
+    },
+    {
+      "id": "ivy",
+      "name": "Ivy",
+      "place": "Stairs",
+      "next": "Friday",
+      "note": "Cut it back when it reaches the third step. Every cutting grows roots in a glass of water.",
+      "facts": [
+        { "name": "Water", "text": "Every 6 days" },
+        { "name": "Light", "text": "Shade is fine" },
+        { "name": "New pot", "text": "April 2027" }
+      ]
+    },
+    {
+      "id": "orchid",
+      "name": "Moth orchid",
+      "place": "Bedroom",
+      "next": "Sunday",
+      "note": "Bath for ten minutes, then let it drip. The new stem came on February 2.",
+      "facts": [
+        { "name": "Water", "text": "Every 8 days" },
+        { "name": "Light", "text": "Morning sun" },
+        { "name": "New pot", "text": "Autumn 2027" }
+      ]
+    },
+    {
+      "id": "olive",
+      "name": "Olive tree",
+      "place": "Balcony",
+      "next": "Monday",
+      "note": "Stays outside down to 5 degrees below zero. Wrap the pot before the first frost, not the crown.",
+      "facts": [
+        { "name": "Water", "text": "Every 10 days" },
+        { "name": "Light", "text": "Full sun" },
+        { "name": "New pot", "text": "March 2029" }
+      ]
+    }
+  ],
+  "waterAction": "Water it",
+  "wateredAction": "Watered",
+  "wateredNext": "Done",
+  "emptyTitle": "Nothing chosen",
+  "emptyNote": "The place beside the list, until someone presses a row.",
+  "emptyName": "Beside the list",
+  "emptyApi": "open={false}\ndefaultListWidth={280}",
+  "phoneTitle": "On a phone",
+  "phoneNote": "The detail comes in from the side. Go back with the button, with a swipe from the edge, or with the back button of the phone. The list is where it was.",
+  "phoneName": "One after the other",
+  "phoneApi": "listTitle=\"Plants\"",
+  "installCommand": "npx touchmade add split-view",
+  "manualImport": "import { SplitView } from 'touchmade/split-view'",
+  "codeSample": "import { useState } from 'react'\nimport { Pressable } from 'react-native'\nimport { SplitView } from 'touchmade/split-view'\nimport { Text } from 'touchmade/text'\n\nconst plants = ['Sword fern', 'Rubber fig', 'Aloe']\n\nexport function Plants() {\n  const [chosenPlant, setChosenPlant] = useState<string | null>(null)\n\n  function forgetPlant() {\n    setChosenPlant(null)\n  }\n\n  return (\n    <SplitView\n      detail={<Text>{chosenPlant}</Text>}\n      list={plants.map(function showPlant(plant) {\n        return (\n          <Pressable\n            key={plant}\n            onPress={function choosePlant() {\n              setChosenPlant(plant)\n            }}\n          >\n            <Text>{plant}</Text>\n          </Pressable>\n        )\n      })}\n      listTitle=\"Plants\"\n      open={chosenPlant != null}\n      onOpenChange={forgetPlant}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "list",
+      "kind": "ReactNode",
+      "notes": "The list. It keeps its place while the detail covers it. Required."
+    },
+    {
+      "name": "detail",
+      "kind": "ReactNode",
+      "notes": "What belongs to the chosen row. Required."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether something is chosen, when the app holds it."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false. Whether it starts with something chosen."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called with false when someone goes back to the list on a phone."
+    },
+    {
+      "name": "empty",
+      "kind": "ReactNode",
+      "notes": "Default a short line. Stands beside the list while nothing is chosen."
+    },
+    {
+      "name": "listTitle",
+      "kind": "string",
+      "notes": "Default Back. The words of the back button on a phone."
+    },
+    {
+      "name": "backButton",
+      "kind": "boolean",
+      "notes": "Default true. Without it the detail draws its own: useSplitView gives isSplit and goBack."
+    },
+    {
+      "name": "listWidth",
+      "kind": "number",
+      "notes": "The width of the list, when the app holds it."
+    },
+    {
+      "name": "defaultListWidth",
+      "kind": "number",
+      "notes": "Default 320. The first width of the list. Two taps on the grip bring it back."
+    },
+    {
+      "name": "onListWidthChange",
+      "kind": "(listWidth: number) => void",
+      "notes": "Called when the divider is let go, so the app can keep the width."
+    },
+    {
+      "name": "leastListWidth",
+      "kind": "number",
+      "notes": "Default 240. The list never gets narrower."
+    },
+    {
+      "name": "leastDetailWidth",
+      "kind": "number",
+      "notes": "Default 320. The detail never gets narrower. Where both don't fit, they stand one after the other."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<SplitViewWords>",
+      "notes": "Other words for the empty place, the back button and the divider."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Default flex 1. Styles the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

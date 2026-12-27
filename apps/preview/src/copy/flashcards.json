@@ -1,0 +1,136 @@
+{
+  "title": "Flashcards",
+  "description": "Cards with a question and an answer. Press to turn one, throw it to a side to say whether you knew it, and the ones you missed come back.",
+  "showcaseTitle": "Paying in Lisbon",
+  "showcaseLine": "Portuguese, lesson 4",
+  "showcaseCards": [
+    {
+      "id": "bill",
+      "front": "a conta",
+      "back": "the bill",
+      "note": "A conta, por favor."
+    },
+    {
+      "id": "change",
+      "front": "o troco",
+      "back": "the change",
+      "note": "Fique com o troco."
+    },
+    {
+      "id": "cash",
+      "front": "o dinheiro",
+      "back": "the money, cash",
+      "note": "Só aceitamos dinheiro."
+    },
+    {
+      "id": "receipt",
+      "front": "o recibo",
+      "back": "the receipt",
+      "note": "Preciso de um recibo."
+    },
+    {
+      "id": "together",
+      "front": "tudo junto",
+      "back": "all together",
+      "note": "Pagamos tudo junto."
+    }
+  ],
+  "previewTitle": "Sides, progress and the end",
+  "previewNote": "Words are laid out for you. Anything else you draw yourself.",
+  "longName": "Long answers",
+  "longApi": "cards",
+  "longCards": [
+    {
+      "id": "sky",
+      "front": "Why is the sky blue?",
+      "back": "Air scatters short blue waves of sunlight far more than long red ones, so blue reaches you from every side.",
+      "note": "Rayleigh scattering"
+    },
+    {
+      "id": "tides",
+      "front": "What makes the tides?",
+      "back": "Mostly the moon. It pulls harder on the near side of the Earth than on the far one."
+    }
+  ],
+  "ownName": "Your own drawing",
+  "ownApi": "frontContent, backContent",
+  "ownCards": [
+    { "id": "PT", "front": "Flag of Portugal", "back": "Portugal" },
+    { "id": "JP", "front": "Flag of Japan", "back": "Japan" },
+    { "id": "BR", "front": "Flag of Brazil", "back": "Brazil" }
+  ],
+  "middleName": "Where somebody stopped",
+  "middleApi": "defaultValue",
+  "endName": "The end",
+  "endApi": "onFinish",
+  "installCommand": "npx touchmade add flashcards",
+  "manualImport": "import { Flashcards } from 'touchmade/flashcards'",
+  "codeSample": "import { useState } from 'react'\nimport { type FlashcardAnswer, Flashcards } from 'touchmade/flashcards'\n\nconst cards = [\n  { id: 'bill', front: 'a conta', back: 'the bill', note: 'A conta, por favor.' },\n  { id: 'change', front: 'o troco', back: 'the change' },\n  { id: 'receipt', front: 'o recibo', back: 'the receipt' },\n]\n\nexport function Lesson() {\n  // Save the answers, and the lesson goes on where it stopped.\n  const [answers, setAnswers] = useState<readonly FlashcardAnswer[]>([])\n\n  return <Flashcards cards={cards} value={answers} onValueChange={setAnswers} />\n}",
+  "api": [
+    {
+      "name": "cards",
+      "kind": "Flashcard[]",
+      "notes": "Each with an id, front and back in words, and if wanted a note under the answer. frontContent and backContent show something else in their place. Required."
+    },
+    {
+      "name": "value",
+      "kind": "FlashcardAnswer[]",
+      "notes": "Every answer so far, in order, when your app holds them. The deck follows from it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "FlashcardAnswer[]",
+      "notes": "The answers at the start. Default none."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(answers: FlashcardAnswer[]) => void",
+      "notes": "Runs after an answer, an undo and a new start."
+    },
+    {
+      "name": "onAnswer",
+      "kind": "(id: string, knew: boolean) => void",
+      "notes": "Runs once for each answer."
+    },
+    {
+      "name": "onFinish",
+      "kind": "(progress: FlashcardProgress) => void",
+      "notes": "Runs when every card is known, with the ids of the hard ones."
+    },
+    {
+      "name": "finish",
+      "kind": "ReactNode",
+      "notes": "Shown at the end in place of the usual summary."
+    },
+    {
+      "name": "cardHeight",
+      "kind": "number",
+      "notes": "Height of a card. Default 280."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<FlashcardsWords>",
+      "notes": "Other words for the buttons and the summary."
+    },
+    {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How the number of known cards moves when it changes. Default: the design, or else none."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Stops turning and answering. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { canUseNativeDriver } from './native-driver'
+import { useIsRightToLeft } from './shared-direction'
 import { useTimeScale } from './use-reduced-motion'
 
 interface ProgressProps {
@@ -22,6 +23,7 @@ interface ProgressProps {
 export function Progress({ value, style, entrance }: ProgressProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
+  const isRightToLeft = useIsRightToLeft()
   const clampedProgress = clampProgress(value)
 
   function createShift() {
@@ -54,12 +56,22 @@ export function Progress({ value, style, entrance }: ProgressProps) {
         return
       }
 
-      const nextShift = readFillShift(trackWidth, clampedProgress)
+      const nextShift = readFillShift(
+        trackWidth,
+        clampedProgress,
+        isRightToLeft,
+      )
 
       const isFirstSplash = hasSplashed.current == false
 
       if (isFirstSplash) {
-        shift.setValue(-trackWidth)
+        const emptyShift = readFillShift(
+          trackWidth,
+          EMPTY_PROGRESS,
+          isRightToLeft,
+        )
+
+        shift.setValue(emptyShift)
         hasSplashed.current = true
       }
 
@@ -71,7 +83,7 @@ export function Progress({ value, style, entrance }: ProgressProps) {
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [clampedProgress, shift, trackWidth, timeScale],
+    [clampedProgress, isRightToLeft, shift, trackWidth, timeScale],
   )
 
   const shiftLook = { transform: [{ translateX: shift }] }
@@ -148,6 +160,7 @@ export function clampProgress(value: number | null): number {
 export function readFillShift(
   trackWidth: number,
   clampedProgress: number,
+  isRightToLeft = false,
 ): number {
   const remaining = FULL_PROGRESS - clampedProgress
   const isFull = remaining == 0
@@ -156,7 +169,13 @@ export function readFillShift(
     return 0
   }
 
-  return (-trackWidth * remaining) / FULL_PROGRESS
+  const emptyWidth = (trackWidth * remaining) / FULL_PROGRESS
+
+  if (isRightToLeft) {
+    return emptyWidth
+  }
+
+  return -emptyWidth
 }
 
 const EMPTY_PROGRESS = 0

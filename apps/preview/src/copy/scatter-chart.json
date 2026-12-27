@@ -1,0 +1,217 @@
+{
+  "title": "Scatter chart",
+  "description": "Points and bubbles that show how two values go together. Every group has its own shape and color, the nearest point answers a touch, and a pressed group shows its own trend.",
+  "sampleLabel": "Rent and size of flats",
+  "showcaseTitle": "Flats in Marlow",
+  "showcaseSubtitle": "Press a district to see its own trend",
+  "acrossLabel": "Size in m²",
+  "upLabel": "Rent per month",
+  "money": "€{amount}",
+  "flats": [
+    {
+      "name": "Harbour",
+      "color": "#2f86e6",
+      "points": [
+        { "name": "Dock Road 4", "x": 31, "y": 1050 },
+        { "name": "Dock Road 18", "x": 38, "y": 1190 },
+        { "name": "Pier Lane 2", "x": 44, "y": 1240 },
+        { "name": "Pier Lane 9", "x": 52, "y": 1420 },
+        { "name": "Sail Street 7", "x": 58, "y": 1460 },
+        { "name": "Sail Street 21", "x": 67, "y": 1640 },
+        { "name": "Anchor Yard 1", "x": 74, "y": 1690 }
+      ]
+    },
+    {
+      "name": "Old town",
+      "color": "#e4651f",
+      "points": [
+        { "name": "Bell Lane 3", "x": 42, "y": 870 },
+        { "name": "Bell Lane 11", "x": 49, "y": 980 },
+        { "name": "Market Square 5", "x": 56, "y": 1010 },
+        { "name": "Mill Street 8", "x": 63, "y": 1160 },
+        { "name": "Mill Street 30", "x": 71, "y": 1190 },
+        { "name": "Weaver Row 6", "x": 82, "y": 1350 },
+        { "name": "Weaver Row 14", "x": 90, "y": 1380 }
+      ]
+    },
+    {
+      "name": "Garden side",
+      "color": "#00a080",
+      "points": [
+        { "name": "Orchard Way 2", "x": 58, "y": 720 },
+        { "name": "Orchard Way 10", "x": 66, "y": 790 },
+        { "name": "Linden Path 4", "x": 75, "y": 860 },
+        { "name": "Linden Path 17", "x": 84, "y": 890 },
+        { "name": "Meadow Close 5", "x": 95, "y": 1010 },
+        { "name": "Meadow Close 9", "x": 104, "y": 1040 },
+        { "name": "Birch Hill 1", "x": 115, "y": 1150 }
+      ]
+    }
+  ],
+  "casesTitle": "Cases",
+  "casesNote": "Two thin lines lead from the chosen point to both scales, where its exact numbers stand.",
+  "bubblesName": "Bubbles for a third value",
+  "bubblesApi": "size formatSize",
+  "bubblesLabel": "Cafés by waiting time and rating",
+  "bubblesAcross": "Minutes of waiting",
+  "bubblesUp": "Stars",
+  "visitors": "{amount} visitors a day",
+  "cafes": [
+    {
+      "name": "With a kitchen",
+      "color": "#2f86e6",
+      "points": [
+        { "name": "Copper Kettle", "x": 11, "y": 4.6, "size": 420 },
+        { "name": "North Window", "x": 7, "y": 4.4, "size": 260 },
+        { "name": "Blue Door", "x": 15, "y": 3.9, "size": 610 },
+        { "name": "Corner Table", "x": 9, "y": 4.1, "size": 150 }
+      ]
+    },
+    {
+      "name": "Coffee only",
+      "color": "#e4651f",
+      "points": [
+        { "name": "Small Cup", "x": 3, "y": 4.7, "size": 340 },
+        { "name": "Platform 4", "x": 2, "y": 3.6, "size": 780 },
+        { "name": "Roast House", "x": 5, "y": 4.5, "size": 190 },
+        { "name": "Kiosk Nine", "x": 4, "y": 3.8, "size": 90 }
+      ]
+    }
+  ],
+  "oneName": "One group with its trend",
+  "oneApi": "trend",
+  "oneLabel": "Heating and the weather, by day",
+  "oneAcross": "Degrees outside",
+  "oneUp": "kWh a day",
+  "days": [
+    {
+      "name": "Day in January 2027",
+      "points": [
+        { "x": -6, "y": 48 },
+        { "x": -5, "y": 44 },
+        { "x": -4, "y": 46 },
+        { "x": -3, "y": 41 },
+        { "x": -2, "y": 38 },
+        { "x": -1, "y": 40 },
+        { "x": 0, "y": 35 },
+        { "x": 1, "y": 36 },
+        { "x": 2, "y": 31 },
+        { "x": 3, "y": 29 },
+        { "x": 4, "y": 30 },
+        { "x": 5, "y": 26 },
+        { "x": 6, "y": 27 },
+        { "x": 7, "y": 21 },
+        { "x": 8, "y": 23 },
+        { "x": 9, "y": 18 },
+        { "x": 11, "y": 14 }
+      ]
+    }
+  ],
+  "plainName": "Shapes instead of colors",
+  "plainLine": "Without colors from you, groups differ by shape and shade",
+  "plainLabel": "Leaves by length and width",
+  "plainAcross": "Length in cm",
+  "plainUp": "Width in cm",
+  "leaves": [
+    {
+      "name": "Oak",
+      "points": [
+        { "x": 9.2, "y": 5.1 },
+        { "x": 10.4, "y": 5.8 },
+        { "x": 11.1, "y": 6.4 },
+        { "x": 12.3, "y": 6.6 },
+        { "x": 10.9, "y": 5.4 }
+      ]
+    },
+    {
+      "name": "Birch",
+      "points": [
+        { "x": 4.1, "y": 3.2 },
+        { "x": 5.0, "y": 3.9 },
+        { "x": 5.6, "y": 4.1 },
+        { "x": 6.2, "y": 4.6 },
+        { "x": 4.8, "y": 3.4 }
+      ]
+    },
+    {
+      "name": "Willow",
+      "points": [
+        { "x": 7.4, "y": 1.1 },
+        { "x": 8.8, "y": 1.3 },
+        { "x": 10.1, "y": 1.6 },
+        { "x": 11.6, "y": 1.9 },
+        { "x": 9.5, "y": 1.2 }
+      ]
+    },
+    {
+      "name": "Linden",
+      "points": [
+        { "x": 7.2, "y": 6.8 },
+        { "x": 8.1, "y": 7.6 },
+        { "x": 8.9, "y": 8.1 },
+        { "x": 7.8, "y": 7.1 },
+        { "x": 9.6, "y": 8.8 }
+      ]
+    }
+  ],
+  "installCommand": "npx touchmade add scatter-chart",
+  "manualImport": "import { ScatterChart } from 'touchmade/scatter-chart'",
+  "codeSample": "import { ScatterChart } from 'touchmade/scatter-chart'\n\nconst flats = [\n  {\n    name: 'Harbour',\n    color: '#2f86e6',\n    points: [\n      { name: 'Dock Road 4', x: 31, y: 1050 },\n      { name: 'Pier Lane 9', x: 52, y: 1420 },\n      { name: 'Anchor Yard 1', x: 74, y: 1690 },\n    ],\n  },\n  {\n    name: 'Old town',\n    color: '#e4651f',\n    points: [\n      { name: 'Bell Lane 3', x: 42, y: 870 },\n      { name: 'Mill Street 8', x: 63, y: 1160 },\n      { name: 'Weaver Row 14', x: 90, y: 1380 },\n    ],\n  },\n]\n\nexport function Example() {\n  return (\n    <ScatterChart\n      acrossLabel=\"Size in m²\"\n      groups={flats}\n      label=\"Rent and size of flats\"\n      trend\n      upLabel=\"Rent per month\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the chart shows, for screen readers. Required."
+    },
+    {
+      "name": "groups",
+      "kind": "readonly ScatterGroup[]",
+      "notes": "Each with name, points and, if you like, color. A point has x, y and, if you like, name and size, which makes it a bubble. Required."
+    },
+    {
+      "name": "acrossLabel",
+      "kind": "string",
+      "notes": "What the numbers below the plot mean, with their unit. Required."
+    },
+    {
+      "name": "upLabel",
+      "kind": "string",
+      "notes": "What the numbers beside the plot mean, with their unit. Required."
+    },
+    {
+      "name": "trend",
+      "kind": "boolean",
+      "notes": "Draws the straight line that fits all points best, or those of the group somebody pressed. Default false."
+    },
+    {
+      "name": "formatAcross",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the numbers below the plot. Keep it short. Default: the plain number."
+    },
+    {
+      "name": "formatUp",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the numbers beside the plot. Keep it short. Default: the plain number."
+    },
+    {
+      "name": "formatSize",
+      "kind": "(amount: number) => string",
+      "notes": "Writes what the size of a bubble means. Default: the plain number."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<ScatterChartWords>",
+      "notes": "Replaces the English words: trend and empty."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. The points grow in either way."
+    }
+  ]
+}

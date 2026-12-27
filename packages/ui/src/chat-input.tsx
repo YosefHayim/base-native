@@ -243,7 +243,11 @@ export function ChatInput({
             />
           )}
 
-          {actions != null && <View style={looks.ownActions}>{actions}</View>}
+          {actions != null && (
+            <View style={looks.ownActionsPlace}>
+              <View style={looks.ownActions}>{actions}</View>
+            </View>
+          )}
 
           <GrowingField
             disabled={disabled}
@@ -584,12 +588,15 @@ function describeLooks(design: Design) {
       flexDirection: 'row',
       alignItems: 'flex-end',
     },
+    ownActionsPlace: {
+      minHeight: readTouchArea(design),
+      justifyContent: 'center',
+      paddingHorizontal: 4,
+    },
     ownActions: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: design.captionGap,
-      minHeight: readTouchArea(design),
-      paddingHorizontal: 4,
     },
     // Brings the text closer to the plus, which is much smaller than its button.
     attachButton: {

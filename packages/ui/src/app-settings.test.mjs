@@ -38,9 +38,12 @@ const FILES_THAT_ARE_HANDED_A_LANGUAGE = [
   'event-calendar-words.ts',
   'money-field-rules.ts',
   'money-text.ts',
+  'month-picker-words.ts',
+  'notifications-rules.ts',
   'number-field-rules.ts',
   'paywall-payment-line.tsx',
   'project-timeline-words.ts',
+  'time-slots-rules.ts',
   'video-feed-clip.tsx',
   'video-feed-rules.ts',
 ]
@@ -57,10 +60,16 @@ const FORMATS_WITHOUT_A_LANGUAGE = [
 ]
 
 const FILES_THAT_ASK_THE_PHONE_FOR_ITS_LANGUAGE = [
+  // A list of languages, and English (US) is one of them.
+  'language-picker-names.ts',
+  // Offers the language of the phone first.
+  'language-picker.tsx',
   // What a page is built with before a phone or a browser has answered.
   'locale.ts',
   // Only without a language of the app.
   'time-picker-words.ts',
+  // Counts the hours of another time zone, which nobody reads in this form.
+  'time-slots-rules.ts',
 ]
 
 const kitFiles = readdirSync(folder)

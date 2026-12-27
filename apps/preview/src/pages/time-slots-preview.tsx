@@ -1,0 +1,87 @@
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { TimeSlots } from 'touchmade/time-slots'
+
+import copy from '@/copy/time-slots.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+import { lessonSlots } from './time-slots-example'
+
+const LISBON = 'Europe/Lisbon'
+const firstDay = new Date(2027, 2, 15)
+const lastDay = new Date(2027, 2, 19)
+
+const classSlots = [
+  { start: new Date('2027-03-16T07:30:00Z'), left: 2 },
+  { start: new Date('2027-03-16T09:00:00Z'), left: 12 },
+  { start: new Date('2027-03-16T10:30:00Z'), left: 0 },
+  { start: new Date('2027-03-16T17:30:00Z'), left: 1 },
+  { start: new Date('2027-03-16T19:00:00Z'), left: 8 },
+  { start: new Date('2027-03-17T07:30:00Z'), left: 3 },
+  { start: new Date('2027-03-17T19:00:00Z'), left: 0 },
+  { start: new Date('2027-03-18T09:00:00Z'), left: 6 },
+  { start: new Date('2027-03-19T17:30:00Z'), left: 4 },
+  { start: new Date('2027-03-20T10:00:00Z'), left: 2 },
+]
+
+export function TimeSlotsPreview() {
+  const [hasFailed, setHasFailed] = useState(true)
+
+  function loadAgain() {
+    setHasFailed(false)
+  }
+
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.statesNote} title={copy.statesTitle}>
+        <SampleCase api={copy.fewApi} name={copy.fewName} span="half">
+          <View style={looks.sheet}>
+            <TimeSlots slots={classSlots} timeZone={LISBON} />
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.fullApi} name={copy.fullName} span="half">
+          <View style={looks.sheet}>
+            <TimeSlots
+              defaultDay={firstDay}
+              slots={lessonSlots}
+              timeZone={LISBON}
+            />
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.loadingApi} name={copy.loadingName} span="half">
+          <View style={looks.sheet}>
+            <TimeSlots
+              loading
+              maxDate={lastDay}
+              minDate={firstDay}
+              slots={[]}
+              timeZone={LISBON}
+            />
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.failedApi} name={copy.failedName} span="half">
+          <View style={looks.sheet}>
+            <TimeSlots
+              failed={hasFailed}
+              maxDate={lastDay}
+              minDate={firstDay}
+              onTryAgain={loadAgain}
+              slots={lessonSlots}
+              timeZone={LISBON}
+            />
+          </View>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
+const looks = StyleSheet.create({
+  sheet: {
+    width: '100%',
+    maxWidth: 320,
+  },
+})

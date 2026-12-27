@@ -1,0 +1,133 @@
+{
+  "title": "Gauge",
+  "description": "A dial for one value, as half a circle or three quarters of one, with a needle or a filled ring. Areas have names, a mark shows a second value such as a goal, and the small one fits in a list.",
+  "sampleLabel": "Air in the living room",
+  "showcaseTitle": "Living room",
+  "showcaseSubtitle": "Used air, in ppm of CO₂",
+  "showcaseOpen": "Open the window",
+  "showcaseClose": "Close the window",
+  "airAreas": [
+    { "name": "Fresh", "upTo": 800, "color": "#2f86e6" },
+    { "name": "Used", "upTo": 1200, "color": "#d28e05" },
+    { "name": "Stale", "upTo": 2000, "color": "#e5484d" }
+  ],
+  "outside": { "name": "Outside", "value": 420 },
+  "casesTitle": "Cases",
+  "casesNote": "The area with the value is thicker, its name is darker, and both are said by a screen reader. Nothing depends on the color.",
+  "speedName": "A value and a mark",
+  "speedApi": "mark description",
+  "speedLabel": "Download speed",
+  "speedUnit": "{amount} Mbit/s",
+  "speedMark": { "name": "Usual", "value": 61 },
+  "speedDescription": "Download",
+  "sleepName": "Three quarters, filled",
+  "sleepApi": "layout=\"dial\"",
+  "sleepLabel": "Sleep last night",
+  "sleepAreas": [
+    { "name": "Short", "upTo": 50 },
+    { "name": "Fair", "upTo": 70 },
+    { "name": "Good", "upTo": 85 },
+    { "name": "Deep", "upTo": 100 }
+  ],
+  "pressureName": "Three quarters, with a needle",
+  "pressureApi": "layout=\"dial\" variant=\"needle\"",
+  "pressureLabel": "Pressure in the front tire",
+  "pressureUnit": "{amount} bar",
+  "pressureAreas": [
+    { "name": "Low", "upTo": 2 },
+    { "name": "Right", "upTo": 2.8 },
+    { "name": "High", "upTo": 4 }
+  ],
+  "smallName": "Small, in a list",
+  "smallApi": "size=\"sm\"",
+  "smallUnit": "{amount}%",
+  "batteries": [
+    { "name": "Front door", "value": 84, "note": "Good until October" },
+    { "name": "Garden gate", "value": 46, "note": "Good until March" },
+    { "name": "Mailbox", "value": 9, "note": "Change it this week" }
+  ],
+  "batteryAreas": [
+    { "name": "Empty soon", "upTo": 20, "color": "#e5484d" },
+    { "name": "Good", "upTo": 100 }
+  ],
+  "installCommand": "npx touchmade add gauge",
+  "manualImport": "import { Gauge } from 'touchmade/gauge'",
+  "codeSample": "import { Gauge } from 'touchmade/gauge'\n\nconst areas = [\n  { name: 'Fresh', upTo: 800, color: '#2f86e6' },\n  { name: 'Used', upTo: 1200, color: '#d28e05' },\n  { name: 'Stale', upTo: 2000, color: '#e5484d' },\n]\n\nexport function Example() {\n  return (\n    <Gauge\n      areas={areas}\n      label=\"Air in the living room\"\n      mark={{ name: 'Outside', value: 420 }}\n      max={2000}\n      value={1340}\n      variant=\"needle\"\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the dial shows, for screen readers. Required."
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "notes": "A new value moves the needle or the ring. One outside the dial stays at its end. Required."
+    },
+    {
+      "name": "min",
+      "kind": "number",
+      "notes": "Where the dial starts. Default 0."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "Where the dial ends. Default 100."
+    },
+    {
+      "name": "layout",
+      "kind": "'half' | 'dial'",
+      "notes": "Half a circle, or three quarters of one. Default half."
+    },
+    {
+      "name": "variant",
+      "kind": "'fill' | 'needle'",
+      "notes": "A ring that fills, or a needle on the areas. Default fill."
+    },
+    {
+      "name": "size",
+      "kind": "'sm' | 'md' | 'lg'",
+      "notes": "The largest width. It gets narrower with its place. The small one shows only the ring and the value. Default md."
+    },
+    {
+      "name": "areas",
+      "kind": "readonly GaugeArea[]",
+      "notes": "Parts of the dial with a name: name, upTo (the highest value that still belongs to it) and, if you like, color. Without colors they are darker and darker steps of the accent."
+    },
+    {
+      "name": "mark",
+      "kind": "GaugeMark",
+      "notes": "A second value on the same dial, such as a goal or yesterday: name and value."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "Below the value. Default: the name of the area."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(value: number) => string",
+      "notes": "Writes the value and the mark. Default: the plain number."
+    },
+    {
+      "name": "formatTick",
+      "kind": "(value: number) => string",
+      "notes": "Writes the numbers around the dial. Keep it short. Default: the plain number."
+    },
+    {
+      "name": "numberEffect",
+      "kind": "NumberEffect",
+      "notes": "How the number changes. Default: the design."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. The needle or the ring moves to its value either way."
+    }
+  ]
+}

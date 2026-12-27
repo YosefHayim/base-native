@@ -10,6 +10,7 @@ const kitFolder = fileURLToPath(new URL('.', import.meta.url))
 const MENUS_WITHOUT_COVER = [
   'floating-panel.tsx',
   'hint.tsx',
+  'morph-button-window.tsx',
   'native-select.tsx',
 ]
 
