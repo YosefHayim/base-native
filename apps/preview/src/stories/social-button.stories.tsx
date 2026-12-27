@@ -159,6 +159,7 @@ function LongWords({ direction }: LongWordsProps) {
 async function readLongWords({ canvas, userEvent }: PlayStep) {
   const button = canvas.getByRole('button', { name: copy.showcaseGoogle })
   const widthBefore = button.getBoundingClientRect().width
+  const heightBefore = button.getBoundingClientRect().height
 
   await userEvent.click(button)
 
@@ -176,6 +177,7 @@ async function readLongWords({ canvas, userEvent }: PlayStep) {
   )
   await expectWordsToFit({ button, words: endlessWords })
   await expect(button.getBoundingClientRect().width).toBe(widthBefore)
+  await expect(button.getBoundingClientRect().height).toBe(heightBefore)
 }
 
 const LONG_WORDS = 'Waiting for you in the other window'
