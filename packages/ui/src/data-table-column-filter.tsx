@@ -267,7 +267,7 @@ function ChoiceFilter({ column }: ColumnFilterProps) {
   const isCounted = column.choices == null && table.isSortedElsewhere == false
 
   return (
-    <ScrollView style={looks.choices}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={looks.choices}>
       {choices.map(function showChoice(choice) {
         const isChosen = chosen.includes(choice)
         let count = null

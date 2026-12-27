@@ -296,7 +296,10 @@ function ColumnsMenu() {
           onClose={closeMenu}
           title={labels.columns}
         >
-          <ScrollView style={looks.columnList}>
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            style={looks.columnList}
+          >
             {preparedColumns.map(function showColumn(column) {
               const isShown = hiddenColumnIds.includes(column.id) == false
 

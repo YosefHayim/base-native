@@ -151,6 +151,9 @@ export function DataTableScroller({
       <Animated.ScrollView
         bounces={false}
         horizontal
+        // The panels of the columns belong to this row, so without it the first
+        // press on their buttons would only close the keyboard.
+        keyboardShouldPersistTaps="handled"
         onLayout={measureTable}
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { x: scrolledSideways } } }],
@@ -166,6 +169,7 @@ export function DataTableScroller({
           <ScrollView
             // A swipe over a short table scrolls the page around it.
             alwaysBounceVertical={false}
+            keyboardShouldPersistTaps="handled"
             nestedScrollEnabled
             onScroll={followDown}
             ref={rowsRef}
