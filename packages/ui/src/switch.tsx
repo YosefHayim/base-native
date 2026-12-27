@@ -35,6 +35,7 @@ import {
 import { useThumbSlide } from './switch-slide'
 import { useMarkerDrag } from './use-marker-drag'
 import { useSelectionMotion } from './use-selection-motion'
+import { scrollsUpAndDown } from './web-touches'
 
 export type SwitchSize = 'md' | 'sm'
 
@@ -240,9 +241,7 @@ function describeLooks(design: Design) {
       overflow: 'hidden',
       backgroundColor: design.switchTrack,
     },
-    draggable: {
-      touchAction: 'pan-y',
-    },
+    draggable: scrollsUpAndDown,
     trackMedium: {
       width: TRACK_WIDTH,
       height: TRACK_HEIGHT,

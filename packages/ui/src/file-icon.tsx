@@ -1,10 +1,16 @@
 import type { StyleProp, ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
 
+import type { Design } from './design'
+import { useDesign } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { type FileIconTones, readFileArtwork } from './file-icon-registry'
+import {
+  type FileIconColors,
+  type FileIconTone,
+  readFileArtwork,
+} from './file-icon-registry'
 
-export type FileIconVariant = keyof FileIconTones
+export type FileIconVariant = FileIconTone
 export type FileIconSize = 'sm' | 'md' | 'lg' | 'xl'
 
 export { listFileIconKinds, readFileArtwork } from './file-icon-registry'
@@ -28,7 +34,9 @@ export function FileIcon({
   style,
   entrance,
 }: FileIconProps) {
-  const artwork = readFileArtwork(kind, variant)
+  const design = useDesign()
+  const colors = pickFileColors(design)
+  const artwork = readFileArtwork(kind, variant, colors)
   const isMissing = artwork == null
 
   if (isMissing) {
@@ -38,14 +46,23 @@ export function FileIcon({
   const side = readFileIconSide(size)
   const drawnWidth = width ?? side
   const drawnHeight = height ?? side
-  // The parser turns aria-hidden into ariaHidden, which React warns about.
-  const drawnArtwork = artwork.replaceAll(' aria-hidden="true"', '')
 
   return (
     <Entrance preset={entrance} style={style}>
-      <SvgXml height={drawnHeight} width={drawnWidth} xml={drawnArtwork} />
+      <SvgXml height={drawnHeight} width={drawnWidth} xml={artwork} />
     </Entrance>
   )
+}
+
+function pickFileColors(design: Design): FileIconColors {
+  return {
+    sheet: design.card,
+    edge: design.switchTrack,
+    ink: design.mutedForeground,
+    graySheet: design.secondary,
+    grayPaint: design.mutedForeground,
+    grayInk: design.background,
+  }
 }
 
 export function readFileIconSide(size: FileIconSize): number {

@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import type { TextStyle } from 'react-native'
 import { expect, isInaccessible, waitFor } from 'storybook/test'
+import { design } from 'touchmade/design'
+import { Peek } from 'touchmade/peek'
 
 import copy from '@/copy/peek.json'
 import { PeekPreview } from '@/pages/peek-preview'
@@ -188,6 +191,32 @@ function wait(milliseconds: number) {
 
 function showPreview() {
   return <PeekPreview />
+}
+
+const SECRET = 'Kiln'
+
+// Only the web types of an app allow a size as text. This project doesn't have
+// them, so the style comes in the way a server would send it.
+const SIZE_AS_TEXT: TextStyle = JSON.parse('{ "fontSize": "2rem" }')
+
+function PeekWithSizeAsText() {
+  return (
+    <Peek label="Password" textStyle={SIZE_AS_TEXT}>
+      {SECRET}
+    </Peek>
+  )
+}
+
+// The blur and the lens count with the size, and '2rem' is no number.
+async function drawsTheUsualSize({ canvas }: PlayStep) {
+  const words = canvas.getByText(SECRET)
+
+  await expect(getComputedStyle(words).fontSize).toBe(`${design.bodySize}px`)
+}
+
+export const SizeAsTextIsDrawnInTheUsualSize: Story = {
+  render: PeekWithSizeAsText,
+  play: drawsTheUsualSize,
 }
 
 export const PressShowsAndHides: Story = {

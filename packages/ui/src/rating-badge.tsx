@@ -1,3 +1,6 @@
+// The wreath is from Untitled UI's open components, MIT License, Copyright (c) 2025
+// Untitled UI. Keep this note and the full license text with it:
+// https://github.com/YosefHayim/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import type { Design } from './design'

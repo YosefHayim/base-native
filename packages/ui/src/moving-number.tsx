@@ -34,6 +34,7 @@ import {
   writeTextBetween,
 } from './moving-number-text'
 import { canUseNativeDriver } from './native-driver'
+import { readPoints } from './read-points'
 import { useIsRightToLeft } from './shared-direction'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
@@ -520,10 +521,10 @@ function useLetters({
     scale = Math.min(fontScale, maxFontSizeMultiplier || fontScale)
   }
 
-  const fontSize = (flatStyle.fontSize ?? USUAL_FONT_SIZE) * scale
+  const fontSize = readPoints(flatStyle.fontSize, USUAL_FONT_SIZE) * scale
   let rowHeight = fontSize * LINE_HEIGHT_SHARE
 
-  if (flatStyle.lineHeight != null) {
+  if (typeof flatStyle.lineHeight == 'number') {
     rowHeight = flatStyle.lineHeight * scale
   }
 
@@ -536,7 +537,7 @@ function useLetters({
       fontVariant: flatStyle.fontVariant,
       fontWeight: flatStyle.fontWeight,
       includeFontPadding: false,
-      letterSpacing: (flatStyle.letterSpacing ?? 0) * scale,
+      letterSpacing: readPoints(flatStyle.letterSpacing, 0) * scale,
       lineHeight: rowHeight,
     },
     rowHeight,

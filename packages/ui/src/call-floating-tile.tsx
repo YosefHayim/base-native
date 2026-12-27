@@ -22,14 +22,7 @@ import { pickPhoneDirection } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so the page doesn't scroll while the tile moves.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { neverScrolls } from './web-touches'
 
 interface KeyDownEvent {
   nativeEvent: { key: string }
@@ -252,7 +245,7 @@ function describeLooks(design: Design) {
       borderRadius: 18,
       borderCurve: 'continuous',
       backgroundColor: design.background,
-      touchAction: 'none',
+      ...neverScrolls,
       boxShadow: [
         {
           offsetX: 0,

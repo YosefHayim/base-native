@@ -123,6 +123,17 @@ function showPreview() {
   return <DialPreview />
 }
 
+// The finger goes round the knob, so the page must not scroll in any direction.
+async function keepsThePageStill({ canvas }: PlayStep) {
+  const dial = canvas.getByRole('slider', { name: copy.showcaseLabel })
+
+  await expect(getComputedStyle(dial).touchAction).toBe('none')
+}
+
+export const FingerOnTheDialKeepsThePageStill: Story = {
+  play: keepsThePageStill,
+}
+
 export const TurnedByFinger: Story = {
   play: turnsWithTheFinger,
 }

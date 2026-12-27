@@ -124,8 +124,8 @@ The version is only in `packages/ui/package.json`. A `v*` tag on the default bra
 
 ## Credits
 
-The names of the parts follow [shadcn/ui](https://ui.shadcn.com). Many of the everyday components, and their look, were inspired by [Untitled UI](https://www.untitledui.com/), and credit for those designs goes to their team. Touchmade is independent and not affiliated with either.
+The names of the parts follow [shadcn/ui](https://ui.shadcn.com). The digit groups in `phone-field` come from Google's [libphonenumber](https://github.com/google/libphonenumber). The flags come from [country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons), [square-flags](https://github.com/kapowaz/square-flags) and [circle-flags](https://github.com/HatScripts/circle-flags).
 
-How `phone-field` groups the digits of a number comes from Google's [libphonenumber](https://github.com/google/libphonenumber), under the [Apache License 2.0](https://github.com/YosefHayim/touchmade/blob/main/packages/ui/LICENSE-libphonenumber.txt).
+The license of every project whose code or drawings are in Touchmade is in [packages/ui/licenses](https://github.com/YosefHayim/touchmade/tree/main/packages/ui/licenses). Company logos are trademarks of their owners.
 
 [MIT](https://github.com/YosefHayim/touchmade/blob/main/LICENSE), made by [Yosef Hayim](https://yosefhayim.dev).
