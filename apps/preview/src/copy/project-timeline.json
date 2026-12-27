@@ -1,0 +1,194 @@
+{
+  "title": "Project timeline",
+  "description": "Tasks as bars over days, weeks or months, with lines for what waits for what. Drag one, and what it pushes shows where it would land.",
+  "showcaseTitle": "New shop, Market Street",
+  "showcaseNote": "Opens April 10",
+  "sampleTitle": "New shop",
+  "shopTasks": [
+    {
+      "id": "permit",
+      "title": "Building permit",
+      "person": "Mara Lind",
+      "group": "Rooms",
+      "from": "2027-03-01T00:00",
+      "to": "2027-03-05T00:00",
+      "progress": 1
+    },
+    {
+      "id": "floor",
+      "title": "New floor",
+      "person": "Otto Berg",
+      "group": "Rooms",
+      "from": "2027-03-08T00:00",
+      "to": "2027-03-13T00:00",
+      "progress": 0.4,
+      "waitsFor": ["permit"]
+    },
+    {
+      "id": "paint",
+      "title": "Paint the walls",
+      "person": "Otto Berg",
+      "group": "Rooms",
+      "from": "2027-03-15T00:00",
+      "to": "2027-03-19T00:00",
+      "progress": 0,
+      "waitsFor": ["floor"]
+    },
+    {
+      "id": "kiln",
+      "title": "Connect the kiln",
+      "person": "Ines Roth",
+      "group": "Studio",
+      "from": "2027-03-17T00:00",
+      "to": "2027-03-23T00:00",
+      "progress": 0,
+      "waitsFor": ["floor"]
+    },
+    {
+      "id": "firing",
+      "title": "First firing",
+      "group": "Studio",
+      "from": "2027-03-25T00:00",
+      "milestone": true,
+      "waitsFor": ["kiln"]
+    },
+    {
+      "id": "shelves",
+      "title": "Shelves and till",
+      "person": "Mara Lind",
+      "group": "Studio",
+      "from": "2027-03-22T00:00",
+      "to": "2027-03-31T00:00",
+      "progress": 0,
+      "waitsFor": ["paint"]
+    },
+    {
+      "id": "invites",
+      "title": "Invitations",
+      "person": "Noor Haddad",
+      "group": "Opening",
+      "from": "2027-03-10T00:00",
+      "to": "2027-03-24T00:00",
+      "progress": 0.15
+    },
+    {
+      "id": "opening",
+      "title": "Opening day",
+      "group": "Opening",
+      "from": "2027-04-10T00:00",
+      "milestone": true,
+      "waitsFor": ["shelves", "firing"]
+    }
+  ],
+  "monthsTitle": "Zoom",
+  "monthsNote": "The day in the middle stays where it is when you change from days to weeks or months.",
+  "monthsName": "The whole project",
+  "monthsApi": "defaultZoom=\"months\"",
+  "daysName": "Day by day",
+  "daysApi": "defaultZoom=\"days\"",
+  "earlyTitle": "Too early",
+  "earlyNote": "A task that begins before the one it waits for has a dashed line going back, a frame, and the number of days in words.",
+  "earlyName": "Waiting for something unfinished",
+  "earlyApi": "waitsFor={['glaze']}",
+  "earlyTasks": [
+    {
+      "id": "clay",
+      "title": "Test the clay",
+      "person": "Ines Roth",
+      "from": "2027-03-08T00:00",
+      "to": "2027-03-12T00:00",
+      "progress": 0.6
+    },
+    {
+      "id": "glaze",
+      "title": "Mix the glaze",
+      "person": "Noor Haddad",
+      "from": "2027-03-13T00:00",
+      "to": "2027-03-22T00:00",
+      "waitsFor": ["clay"]
+    },
+    {
+      "id": "photos",
+      "title": "Photos for the shop",
+      "person": "Mara Lind",
+      "from": "2027-03-18T00:00",
+      "to": "2027-03-24T00:00",
+      "waitsFor": ["glaze"]
+    }
+  ],
+  "installCommand": "npx base-native add project-timeline",
+  "manualImport": "import { ProjectTimeline } from 'base-native/project-timeline'",
+  "codeSample": "import { ProjectTimeline, type TimelineTask } from 'base-native/project-timeline'\nimport { useState } from 'react'\n\nconst firstTasks: readonly TimelineTask[] = [\n  {\n    id: 'floor',\n    title: 'New floor',\n    person: 'Otto Berg',\n    from: new Date(2027, 2, 8),\n    to: new Date(2027, 2, 13),\n    progress: 0.4,\n  },\n  {\n    id: 'paint',\n    title: 'Paint the walls',\n    from: new Date(2027, 2, 15),\n    to: new Date(2027, 2, 19),\n    waitsFor: ['floor'],\n  },\n  {\n    id: 'opening',\n    title: 'Opening day',\n    from: new Date(2027, 3, 10),\n    milestone: true,\n    waitsFor: ['paint'],\n  },\n]\n\nexport function ShopPlan() {\n  const [tasks, setTasks] = useState(firstTasks)\n\n  return (\n    <ProjectTimeline\n      now={new Date(2027, 2, 9)}\n      onTasksChange={setTasks}\n      tasks={tasks}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "tasks",
+      "kind": "TimelineTask[]",
+      "notes": "The tasks, in the order of their rows. Each has an id, a title and from, and if you like to (its last day), milestone, progress from 0 to 1, person, group and waitsFor with the ids it waits for. Without onTasksChange they can't be moved."
+    },
+    {
+      "name": "defaultTasks",
+      "kind": "TimelineTask[]",
+      "notes": "Default none. The first tasks, when the timeline keeps the changes itself."
+    },
+    {
+      "name": "onTasksChange",
+      "kind": "(tasks: TimelineTask[]) => void",
+      "notes": "Called with all tasks when one was moved, made longer or shorter, or taken back, and when the ones behind it moved too."
+    },
+    {
+      "name": "onLiftedChange",
+      "kind": "(lifted: boolean) => void",
+      "notes": "Runs when a task is picked up and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the timeline to false while it is true. Android and the web need nothing."
+    },
+    {
+      "name": "onTaskPress",
+      "kind": "(task: TimelineTask) => void",
+      "notes": "Called when a bar is pressed, to open the task."
+    },
+    {
+      "name": "zoom",
+      "kind": "days | weeks | months",
+      "notes": "The shown zoom, when the app holds it."
+    },
+    {
+      "name": "defaultZoom",
+      "kind": "days | weeks | months",
+      "notes": "Default weeks. The first zoom."
+    },
+    {
+      "name": "onZoomChange",
+      "kind": "(zoom: TimelineZoom) => void",
+      "notes": "Called when another zoom is chosen."
+    },
+    {
+      "name": "now",
+      "kind": "Date",
+      "notes": "Default none. Draws the line for today, begins there and shows the button that goes back to it."
+    },
+    {
+      "name": "weekStartsOn",
+      "kind": "sunday | monday | saturday",
+      "notes": "Default the first weekday of the country in the app's language, else Sunday."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<ProjectTimelineLabels>",
+      "notes": "Other words for the buttons, the days a task is too early and a screen reader."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. Shows the tasks, but none can be moved or opened."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

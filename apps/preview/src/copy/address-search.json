@@ -1,0 +1,205 @@
+{
+  "title": "Address search",
+  "description": "Type a few words, choose the address, and correct it in ordinary fields. An apartment typed into the search is kept, and entering it by hand is always one press away.",
+  "sampleLabel": "Deliver to",
+  "sampleTyped": "12 carter",
+  "showcaseTry": "Try “12 carter apt 4b”, or a street that is not there.",
+  "deliver": "Deliver here",
+  "delivered": "Saved",
+  "unfinished": "Finish the address",
+  "addresses": [
+    {
+      "id": "carter-street",
+      "title": "12 Carter Street",
+      "description": "Portland, OR 97204",
+      "address": {
+        "street": "12 Carter Street",
+        "city": "Portland",
+        "region": "OR",
+        "postalCode": "97204",
+        "country": "US"
+      }
+    },
+    {
+      "id": "carter-avenue",
+      "title": "12 Carter Avenue",
+      "description": "Denver, CO 80211",
+      "address": {
+        "street": "12 Carter Avenue",
+        "city": "Denver",
+        "region": "CO",
+        "postalCode": "80211",
+        "country": "US"
+      }
+    },
+    {
+      "id": "carter-hill",
+      "title": "128 Carter Hill Road",
+      "description": "Montgomery, AL 36106",
+      "address": {
+        "street": "128 Carter Hill Road",
+        "city": "Montgomery",
+        "region": "AL",
+        "postalCode": "36106",
+        "country": "US"
+      }
+    },
+    {
+      "id": "linden",
+      "title": "48 Linden Street",
+      "description": "Brooklyn, NY 11221",
+      "address": {
+        "street": "48 Linden Street",
+        "city": "Brooklyn",
+        "region": "NY",
+        "postalCode": "11221",
+        "country": "US"
+      }
+    },
+    {
+      "id": "harbor",
+      "title": "310 Harbor View Drive",
+      "description": "Seattle, WA 98126",
+      "address": {
+        "street": "310 Harbor View Drive",
+        "city": "Seattle",
+        "region": "WA",
+        "postalCode": "98126",
+        "country": "US"
+      }
+    }
+  ],
+  "attribution": "Addresses by your map service",
+  "startTitle": "Searching",
+  "startNote": "The results come from your app. By hand is always there, also when the search fails.",
+  "emptyName": "At the start",
+  "emptyApi": "onSearch={…}",
+  "failingName": "When the search fails",
+  "failingApi": "onSearch rejects",
+  "failingLabel": "Type a street to see it",
+  "fieldsTitle": "Fields",
+  "fieldsNote": "What was found is only a start: every part can be corrected.",
+  "filledName": "A saved address",
+  "filledApi": "defaultValue={…}",
+  "germanName": "In German order",
+  "germanApi": "fields={[…]}",
+  "germanLabel": "Lieferadresse",
+  "germanAgain": "Neu suchen",
+  "germanOptional": "optional",
+  "germanFields": {
+    "street": "Straße und Hausnummer",
+    "extra": "Adresszusatz",
+    "postalCode": "PLZ",
+    "city": "Ort"
+  },
+  "germanAddress": {
+    "street": "Lindenstraße 48",
+    "extra": "",
+    "city": "Leipzig",
+    "region": "",
+    "postalCode": "04177",
+    "country": "DE"
+  },
+  "errorName": "Something is missing",
+  "errorApi": "errors={{ postalCode: '…' }}",
+  "errorText": "Five digits, please.",
+  "filledAddress": {
+    "street": "48 Linden Street",
+    "extra": "Floor 3",
+    "city": "Brooklyn",
+    "region": "NY",
+    "postalCode": "11221",
+    "country": "US"
+  },
+  "wrongAddress": {
+    "street": "310 Harbor View Drive",
+    "extra": "",
+    "city": "Seattle",
+    "region": "WA",
+    "postalCode": "981",
+    "country": "US"
+  },
+  "playgroundWorks": "Finds addresses",
+  "playgroundNone": "Finds nothing",
+  "playgroundFails": "Fails",
+  "installCommand": "npx base-native add address-search",
+  "manualImport": "import { AddressSearch } from 'base-native/address-search'",
+  "codeSample": "import {\n  type Address,\n  AddressSearch,\n  type AddressSuggestion,\n} from 'base-native/address-search'\nimport { useState } from 'react'\n\n// Your server asks a service such as Google Places, so its key stays there.\nasync function searchAddresses(search: string): Promise<AddressSuggestion[]> {\n  const query = encodeURIComponent(search)\n  const response = await fetch(`https://example.com/addresses?search=${query}`)\n\n  return response.json()\n}\n\nexport function DeliveryAddress() {\n  const [address, setAddress] = useState<Address | null>(null)\n\n  return (\n    <AddressSearch\n      label=\"Deliver to\"\n      value={address}\n      onSearch={searchAddresses}\n      onValueChange={setAddress}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "onSearch",
+      "kind": "(search: string) => Promise<AddressSuggestion[]>",
+      "notes": "Asks your address service, after a short pause in typing. A suggestion has id, title, description and, when you know it already, address. An apartment in the typed words is left out. Required."
+    },
+    {
+      "name": "onPick",
+      "kind": "(suggestion: AddressSuggestion) => Promise<Partial<Address>>",
+      "notes": "Asks for the whole address of the chosen result, for services that need two steps. If it fails, the street is filled in and the rest is typed."
+    },
+    {
+      "name": "value",
+      "kind": "Address | null",
+      "notes": "The address, when your app holds it: street, extra, city, region, postalCode and country. null shows the search."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "Address | null",
+      "notes": "The address at the start, when the control holds it. The search by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(address: Address | null) => void",
+      "notes": "Runs when an address is chosen, with every typed letter after that, and with null when somebody searches again."
+    },
+    {
+      "name": "fields",
+      "kind": "AddressField[]",
+      "notes": "The fields in the order of the country: part, label, optional and width full or half. American by default."
+    },
+    {
+      "name": "errors",
+      "kind": "{ postalCode: string }",
+      "notes": "What is wrong with a part, by its name. Shows under its field."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above it. Default Address."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Shows while the search is empty. Default Start typing your street."
+    },
+    {
+      "name": "unitWords",
+      "kind": "string[]",
+      "notes": "The words that stand before an apartment, in small letters. Default apt, apartment, unit, suite, ste and flat."
+    },
+    {
+      "name": "attribution",
+      "kind": "ReactNode",
+      "notes": "Shows under the results. Some address services ask for their name there."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<AddressSearchLabels>",
+      "notes": "Other words for byHand, searchAgain, clear, searching, optional, noMatch, failed, tryAgain and found."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    },
+    {
+      "name": "listMissingParts",
+      "kind": "(address: Address, fields: AddressField[]) => AddressPart[]",
+      "notes": "The parts that are still empty and not optional, to know when the address is finished."
+    }
+  ]
+}

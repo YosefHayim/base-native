@@ -8,8 +8,9 @@ const folder = fileURLToPath(new URL('.', import.meta.url))
 // These two only shrink a little under a finger. Nothing travels.
 const CONTROLS_THAT_ONLY_SHRINK_WHEN_PRESSED = ['stepper.tsx', 'toggle.tsx']
 
-// A new page starts at its top at once. Nobody sees it scroll.
-const CONTROLS_THAT_ONLY_JUMP = ['screen-frame.tsx']
+// A new page starts at its top at once, and a calendar at its first hour.
+// Nobody sees them scroll.
+const CONTROLS_THAT_ONLY_JUMP = ['screen-frame.tsx', 'event-calendar-hours.tsx']
 
 function isMoving(source) {
   const isAnimated =

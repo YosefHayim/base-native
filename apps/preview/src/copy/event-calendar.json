@@ -1,0 +1,313 @@
+{
+  "title": "Event calendar",
+  "description": "A month, a week or a day of events. Drag one to move it, pull its edge to make it longer, and take it back with one press.",
+  "sampleLabel": "Studio calendar",
+  "showcaseAdded": "New event",
+  "calendarClasses": "Classes",
+  "calendarKiln": "Kiln",
+  "calendarSchool": "School",
+  "calendarFamily": "Family",
+  "studioEvents": [
+    {
+      "id": "fair",
+      "title": "Spring fair",
+      "from": "2027-03-12T00:00",
+      "to": "2027-03-14T00:00",
+      "allDay": true
+    },
+    {
+      "id": "holiday",
+      "title": "Rosa on holiday",
+      "from": "2027-03-04T00:00",
+      "to": "2027-03-10T00:00",
+      "allDay": true
+    },
+    {
+      "id": "wheel",
+      "calendar": "Classes",
+      "title": "Wheel class",
+      "from": "2027-03-08T09:30",
+      "to": "2027-03-08T11:30",
+      "description": "6 of 8 places taken"
+    },
+    {
+      "id": "supplier",
+      "calendar": "Kiln",
+      "title": "New clay",
+      "from": "2027-03-08T13:00",
+      "to": "2027-03-08T13:30"
+    },
+    {
+      "id": "glazing",
+      "calendar": "Classes",
+      "title": "Glaze class",
+      "from": "2027-03-09T10:00",
+      "to": "2027-03-09T12:30",
+      "description": "Bring the pieces from February"
+    },
+    {
+      "id": "rossi",
+      "title": "Elena Rossi",
+      "from": "2027-03-09T11:00",
+      "to": "2027-03-09T11:45",
+      "description": "Call about the bowls"
+    },
+    {
+      "id": "photos",
+      "title": "Photos",
+      "from": "2027-03-10T09:00",
+      "to": "2027-03-10T10:30",
+      "description": "To be confirmed"
+    },
+    {
+      "id": "open",
+      "title": "Open studio",
+      "from": "2027-03-10T14:00",
+      "to": "2027-03-10T17:00"
+    },
+    {
+      "id": "firing",
+      "calendar": "Kiln",
+      "title": "Kiln firing",
+      "from": "2027-03-10T21:30",
+      "to": "2027-03-11T02:30",
+      "description": "1,240 degrees"
+    },
+    {
+      "id": "children",
+      "calendar": "Classes",
+      "title": "Kids class",
+      "from": "2027-03-11T14:00",
+      "to": "2027-03-11T16:00"
+    },
+    {
+      "id": "school",
+      "title": "Class 4b visits",
+      "from": "2027-03-11T15:00",
+      "to": "2027-03-11T16:30"
+    },
+    {
+      "id": "check",
+      "calendar": "Kiln",
+      "title": "Kiln on",
+      "from": "2027-03-11T09:00",
+      "to": "2027-03-11T09:15"
+    },
+    {
+      "id": "books",
+      "title": "Bookkeeping",
+      "from": "2027-03-12T15:00",
+      "to": "2027-03-12T16:30"
+    },
+    {
+      "id": "packing",
+      "title": "Pack for the fair",
+      "from": "2027-03-12T09:00",
+      "to": "2027-03-12T10:30"
+    },
+    {
+      "id": "lunch",
+      "title": "Team lunch",
+      "from": "2027-03-12T12:30",
+      "to": "2027-03-12T13:30"
+    },
+    {
+      "id": "march-17-1",
+      "calendar": "Classes",
+      "title": "Wheel class",
+      "from": "2027-03-17T09:30",
+      "to": "2027-03-17T11:30"
+    },
+    {
+      "id": "march-17-2",
+      "title": "Tax adviser",
+      "from": "2027-03-17T12:00",
+      "to": "2027-03-17T13:00"
+    },
+    {
+      "id": "march-17-3",
+      "calendar": "Kiln",
+      "title": "Kiln repair",
+      "from": "2027-03-17T13:30",
+      "to": "2027-03-17T15:00"
+    },
+    {
+      "id": "march-17-4",
+      "calendar": "Kiln",
+      "title": "Glaze tests",
+      "from": "2027-03-17T15:00",
+      "to": "2027-03-17T16:00"
+    },
+    {
+      "id": "march-17-5",
+      "title": "Evening class",
+      "from": "2027-03-17T19:00",
+      "to": "2027-03-17T21:00"
+    },
+    {
+      "id": "exhibition",
+      "title": "Exhibition in Graz",
+      "from": "2027-03-19T00:00",
+      "to": "2027-03-23T00:00",
+      "allDay": true
+    },
+    {
+      "id": "march-24",
+      "calendar": "Classes",
+      "title": "Glazing course",
+      "from": "2027-03-24T10:00",
+      "to": "2027-03-24T12:30"
+    },
+    {
+      "id": "march-30",
+      "title": "Rent review",
+      "from": "2027-03-30T11:00",
+      "to": "2027-03-30T12:00"
+    }
+  ],
+  "monthTitle": "Month",
+  "monthNote": "Long events lie across their days. A full day ends in the number of events it keeps back, and a press opens the day.",
+  "monthName": "Drag an event to another day",
+  "monthApi": "defaultView=\"month\"",
+  "dayTitle": "Day",
+  "dayNote": "Events that overlap share the width. The week above stays in reach.",
+  "dayName": "One day",
+  "dayApi": "defaultView=\"day\"",
+  "familyName": "Several calendars, each can be hidden",
+  "familyApi": "calendar: { name, color }",
+  "familyEvents": [
+    {
+      "id": "school-trip",
+      "title": "School trip",
+      "from": "2027-03-09T08:30",
+      "to": "2027-03-09T12:00",
+      "calendar": "School"
+    },
+    {
+      "id": "dentist",
+      "title": "Dentist",
+      "from": "2027-03-09T09:00",
+      "to": "2027-03-09T09:45"
+    },
+    {
+      "id": "swimming",
+      "title": "Swimming",
+      "from": "2027-03-10T15:00",
+      "to": "2027-03-10T16:00",
+      "calendar": "School"
+    },
+    {
+      "id": "grandma",
+      "title": "Grandma visits",
+      "from": "2027-03-08T00:00",
+      "to": "2027-03-10T00:00",
+      "allDay": true,
+      "calendar": "Family"
+    }
+  ],
+  "installCommand": "npx base-native add event-calendar",
+  "manualImport": "import { EventCalendar } from 'base-native/event-calendar'",
+  "codeSample": "import { type CalendarEvent, EventCalendar } from 'base-native/event-calendar'\nimport { useState } from 'react'\n\nconst firstEvents: CalendarEvent[] = [\n  {\n    id: 'glazing',\n    title: 'Glazing course',\n    from: new Date(2027, 2, 9, 10, 0),\n    to: new Date(2027, 2, 9, 12, 30),\n  },\n  {\n    id: 'fair',\n    title: 'Spring fair',\n    from: new Date(2027, 2, 12),\n    to: new Date(2027, 2, 14),\n    allDay: true,\n  },\n]\n\nexport function StudioCalendar() {\n  const [events, setEvents] = useState(firstEvents)\n\n  function saveEvent(changedEvent: CalendarEvent) {\n    setEvents(\n      events.map(function pickEvent(event) {\n        if (event.id == changedEvent.id) {\n          return changedEvent\n        }\n\n        return event\n      }),\n    )\n  }\n\n  return (\n    <EventCalendar\n      defaultDate={new Date(2027, 2, 9)}\n      events={events}\n      onEventChange={saveEvent}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "events",
+      "kind": "CalendarEvent[]",
+      "notes": "The events. Each has an id, a title, from and to, and if you like allDay, description, a variant (primary or outline) and a calendar with a name and a color. The calendars are listed above the days, and a press hides one. The last day of an all-day event is its to. Without onEventChange they can't be moved."
+    },
+    {
+      "name": "defaultEvents",
+      "kind": "CalendarEvent[]",
+      "notes": "Default none. The first events, when the calendar keeps the changes itself."
+    },
+    {
+      "name": "onEventChange",
+      "kind": "(event: CalendarEvent, before: CalendarEvent) => void",
+      "notes": "Called when an event was moved, made longer or shorter, or taken back."
+    },
+    {
+      "name": "onLiftedChange",
+      "kind": "(lifted: boolean) => void",
+      "notes": "Runs when an event is picked up and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the calendar to false while it is true. Android and the web need nothing."
+    },
+    {
+      "name": "onEventPress",
+      "kind": "(event: CalendarEvent) => void",
+      "notes": "Called when an event is pressed, to open it."
+    },
+    {
+      "name": "onAdd",
+      "kind": "(from: Date) => void",
+      "notes": "Called for a press on free time, with that time. It also shows a plus button."
+    },
+    {
+      "name": "view",
+      "kind": "month | week | day",
+      "notes": "The shown view, when the app holds it."
+    },
+    {
+      "name": "defaultView",
+      "kind": "month | week | day",
+      "notes": "Default week. The first view."
+    },
+    {
+      "name": "onViewChange",
+      "kind": "(view: EventCalendarView) => void",
+      "notes": "Called when another view is chosen."
+    },
+    {
+      "name": "date",
+      "kind": "Date",
+      "notes": "The chosen day, when the app holds it. The view shows its month, week or hours."
+    },
+    {
+      "name": "defaultDate",
+      "kind": "Date",
+      "notes": "Default now, then the first event. The day it opens on."
+    },
+    {
+      "name": "onDateChange",
+      "kind": "(date: Date) => void",
+      "notes": "Called when another day is chosen or the page is turned."
+    },
+    {
+      "name": "now",
+      "kind": "Date",
+      "notes": "Default none. Marks today and draws the line for now. The app moves it on, for example every minute."
+    },
+    {
+      "name": "startHour",
+      "kind": "number",
+      "notes": "Default 8. The hour at the top when a day or a week opens."
+    },
+    {
+      "name": "step",
+      "kind": "number",
+      "notes": "Default 15. Events move and grow in steps of this many minutes."
+    },
+    {
+      "name": "weekStartsOn",
+      "kind": "sunday | monday | saturday",
+      "notes": "Default the first weekday of the country in the app's language, else Sunday."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<EventCalendarLabels>",
+      "notes": "Other words for the buttons, the all-day row, the number of further events and a screen reader."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Default false. Shows the events, but none can be moved or opened."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Styles the outside. Give it a height: the hours scroll inside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

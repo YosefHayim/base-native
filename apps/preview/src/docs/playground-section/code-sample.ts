@@ -414,8 +414,13 @@ function writeValue(
 
   if (value instanceof Date) {
     const day = [value.getFullYear(), value.getMonth(), value.getDate()]
+    const time = [value.getHours(), value.getMinutes()]
 
-    return [`new Date(${day.join(', ')})`]
+    if (value.getHours() == 0 && value.getMinutes() == 0) {
+      return [`new Date(${day.join(', ')})`]
+    }
+
+    return [`new Date(${[...day, ...time].join(', ')})`]
   }
 
   if (isElement(value)) {

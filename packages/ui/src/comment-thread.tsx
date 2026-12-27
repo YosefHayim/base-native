@@ -1,0 +1,603 @@
+import { useState } from 'react'
+import {
+  Pressable,
+  type PressableStateCallbackType,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { Announcement } from './announcement'
+import { Button } from './button'
+import { CommentFace, CommentRow, QuietButton } from './comment-thread-comment'
+import { CommentField } from './comment-thread-field'
+import {
+  type CommentAuthor,
+  type CommentChange,
+  countComments,
+  createCommentId,
+  deleteComment,
+  editComment,
+  foldThread,
+  hasWords,
+  type ThreadComment,
+} from './comment-thread-rules'
+import {
+  type CommentThreadLabels,
+  englishCommentLabels,
+} from './comment-thread-words'
+import { CrossFade } from './cross-fade'
+import { Icon } from './icon'
+import { Text } from './text'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+export { CommentMark } from './comment-thread-mark'
+export type {
+  CommentAuthor,
+  CommentChange,
+  ThreadComment,
+} from './comment-thread-rules'
+export type { CommentThreadLabels } from './comment-thread-words'
+
+interface CommentThreadProps {
+  // Oldest first. The first one is the question, the others are its answers.
+  comments?: readonly ThreadComment[]
+  defaultComments?: readonly ThreadComment[]
+  onCommentsChange?: (
+    comments: readonly ThreadComment[],
+    change: CommentChange,
+  ) => void
+  // Who is reading. Without somebody the thread can only be read.
+  user?: CommentAuthor
+  resolved?: boolean
+  defaultResolved?: boolean
+  onResolvedChange?: (isResolved: boolean) => void
+  resolvedNote?: string
+  // The number of its mark, and the words or the thing it is about.
+  number?: number
+  quote?: string
+  onQuotePress?: () => void
+  onRetry?: (commentId: string) => void
+  labels?: Partial<CommentThreadLabels>
+  style?: StyleProp<ViewStyle>
+}
+
+const NO_COMMENTS: readonly ThreadComment[] = []
+
+export function CommentThread({
+  comments: givenComments,
+  defaultComments = NO_COMMENTS,
+  onCommentsChange,
+  user,
+  resolved,
+  defaultResolved = false,
+  onResolvedChange,
+  resolvedNote,
+  number,
+  quote,
+  onQuotePress,
+  onRetry,
+  labels: givenLabels,
+  style,
+}: CommentThreadProps) {
+  const looks = useLooks(describeLooks)
+  const labels = { ...englishCommentLabels, ...givenLabels }
+
+  const [ownComments, setOwnComments] = useState(defaultComments)
+  const [isOwnResolved, setIsOwnResolved] = useState(defaultResolved)
+  const [isUnfolded, setIsUnfolded] = useState(false)
+  // Kept while the thread is resolved, so half a sentence is never lost.
+  const [draft, setDraft] = useState('')
+
+  const comments = givenComments ?? ownComments
+  const isResolved = resolved ?? isOwnResolved
+  const { opening, hiddenCount, answers } = foldThread(comments, isUnfolded)
+
+  function changeComments(
+    nextComments: readonly ThreadComment[],
+    change: CommentChange,
+  ) {
+    setOwnComments(nextComments)
+    onCommentsChange?.(nextComments, change)
+  }
+
+  function changeResolved(isNowResolved: boolean) {
+    setIsOwnResolved(isNowResolved)
+    setIsUnfolded(false)
+    onResolvedChange?.(isNowResolved)
+  }
+
+  function sendDraft() {
+    if (user == null || hasWords(draft) == false) {
+      return
+    }
+
+    const comment: ThreadComment = {
+      id: createCommentId(user),
+      author: user,
+      text: draft.trim(),
+      timeLabel: labels.now,
+    }
+
+    changeComments([...comments, comment], { type: 'add', comment })
+    setDraft('')
+  }
+
+  function sendAndResolve() {
+    sendDraft()
+    changeResolved(true)
+  }
+
+  function saveComment(comment: ThreadComment) {
+    const nextComments = editComment(comments, comment)
+
+    changeComments(nextComments, { type: 'edit', comment })
+  }
+
+  function removeComment(commentId: string) {
+    const comment = comments.find(function hasId({ id }) {
+      return id == commentId
+    })
+
+    if (comment != null) {
+      const nextComments = deleteComment(comments, commentId)
+
+      changeComments(nextComments, { type: 'delete', comment })
+    }
+  }
+
+  function resolve() {
+    changeResolved(true)
+  }
+
+  function reopen() {
+    changeResolved(false)
+  }
+
+  function unfold() {
+    setIsUnfolded(true)
+  }
+
+  function turnFold() {
+    setIsUnfolded(isUnfolded == false)
+  }
+
+  function renderComment(comment: ThreadComment, hasNext: boolean) {
+    const isOwn = comment.author.id == user?.id
+
+    return (
+      <CommentRow
+        canChange={isOwn && isResolved == false}
+        comment={comment}
+        hasNext={hasNext}
+        key={comment.id}
+        labels={labels}
+        onDelete={removeComment}
+        onEdit={saveComment}
+        onRetry={onRetry}
+      />
+    )
+  }
+
+  let view = 'open'
+  let spokenState = ''
+
+  if (isResolved) {
+    view = 'resolved'
+    spokenState = labels.resolved
+  }
+
+  const canAnswer = user != null
+  const isWriting = hasWords(draft)
+  let fieldLabel = labels.reply
+
+  if (opening == null) {
+    fieldLabel = labels.firstComment
+  }
+
+  return (
+    <View style={[looks.thread, style]}>
+      <Announcement words={spokenState} />
+
+      <CrossFade name={view}>
+        {isResolved && (
+          <View>
+            <ResolvedLine
+              commentCount={labels.formatCount(countComments(comments))}
+              isUnfolded={isUnfolded}
+              labels={labels}
+              note={resolvedNote ?? quote}
+              onPress={turnFold}
+              onReopen={canAnswer && reopen}
+            />
+
+            {isUnfolded && (
+              <View style={[looks.comments, looks.resolvedComments]}>
+                {comments.map(function showComment(comment, position) {
+                  return renderComment(comment, position < comments.length - 1)
+                })}
+              </View>
+            )}
+          </View>
+        )}
+
+        {isResolved == false && (
+          <View>
+            <ThreadHeading
+              canResolve={canAnswer && opening != null}
+              labels={labels}
+              number={number}
+              onQuotePress={onQuotePress}
+              onResolve={resolve}
+              quote={quote}
+            />
+
+            <View style={looks.comments}>
+              {opening != null &&
+                renderComment(opening, answers.length > 0 || canAnswer)}
+
+              {hiddenCount > 0 && (
+                <View style={looks.fold}>
+                  <View style={looks.foldDots}>
+                    <View style={looks.foldDot} />
+                    <View style={looks.foldDot} />
+                    <View style={looks.foldDot} />
+                  </View>
+                  <QuietButton
+                    label={labels.formatEarlier(hiddenCount)}
+                    onPress={unfold}
+                  />
+                </View>
+              )}
+
+              {answers.map(function showAnswer(answer, position) {
+                const isLast = position == answers.length - 1
+
+                return renderComment(answer, isLast == false || canAnswer)
+              })}
+
+              {user != null && (
+                <View style={looks.reply}>
+                  <View style={looks.replyFace}>
+                    <CommentFace author={user} />
+                  </View>
+
+                  <View style={looks.replyField}>
+                    <CommentField
+                      label={fieldLabel}
+                      onSend={sendDraft}
+                      onTextChange={setDraft}
+                      text={draft}
+                    >
+                      {isWriting && (
+                        <View style={looks.sendButtons}>
+                          {opening != null && (
+                            <Button
+                              entrance="none"
+                              label={labels.sendAndResolve}
+                              onPress={sendAndResolve}
+                              size="sm"
+                              variant="ghost"
+                            />
+                          )}
+                          <Button
+                            entrance="none"
+                            label={labels.send}
+                            onPress={sendDraft}
+                            size="sm"
+                          />
+                        </View>
+                      )}
+                    </CommentField>
+                  </View>
+                </View>
+              )}
+            </View>
+          </View>
+        )}
+      </CrossFade>
+    </View>
+  )
+}
+
+interface ThreadHeadingProps {
+  number: number | undefined
+  quote: string | undefined
+  onQuotePress: (() => void) | undefined
+  canResolve: boolean
+  onResolve: () => void
+  labels: CommentThreadLabels
+}
+
+function ThreadHeading({
+  number,
+  quote,
+  onQuotePress,
+  canResolve,
+  onResolve,
+  labels,
+}: ThreadHeadingProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+
+  if (quote == null && number == null && canResolve == false) {
+    return null
+  }
+
+  function pickResolveLook({ pressed }: PressableStateCallbackType) {
+    return [looks.resolve, pressed && looks.resolvePressed]
+  }
+
+  return (
+    <View style={looks.heading}>
+      <Pressable
+        accessibilityRole="button"
+        disabled={onQuotePress == null}
+        onPress={onQuotePress}
+        style={looks.about}
+      >
+        {number != null && <ThreadNumber number={number} />}
+        <Text numberOfLines={2} style={looks.quote}>
+          {quote}
+        </Text>
+      </Pressable>
+
+      {canResolve && (
+        <Pressable
+          accessibilityLabel={labels.resolve}
+          accessibilityRole="button"
+          onPress={onResolve}
+          style={pickResolveLook}
+        >
+          <Icon
+            color={theme.foreground}
+            height={20}
+            name="check-circle"
+            width={20}
+          />
+        </Pressable>
+      )}
+    </View>
+  )
+}
+
+interface ThreadNumberProps {
+  number: number
+}
+
+function ThreadNumber({ number }: ThreadNumberProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View style={looks.numberPlate}>
+      <Text style={looks.number}>{number}</Text>
+    </View>
+  )
+}
+
+interface ResolvedLineProps {
+  note: string | undefined
+  commentCount: string
+  isUnfolded: boolean
+  // Shows or hides the comments, without opening the thread again.
+  onPress: () => void
+  onReopen: (() => void) | false
+  labels: CommentThreadLabels
+}
+
+function ResolvedLine({
+  note,
+  commentCount,
+  isUnfolded,
+  onPress,
+  onReopen,
+  labels,
+}: ResolvedLineProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+
+  return (
+    <View style={looks.resolvedLine}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: isUnfolded }}
+        aria-expanded={isUnfolded}
+        onPress={onPress}
+        style={looks.resolvedPress}
+      >
+        <View style={looks.resolvedCheck}>
+          <Icon
+            color={theme.background}
+            height={13}
+            name="check"
+            strokeWidth={2.6}
+            width={13}
+          />
+        </View>
+
+        <View style={looks.resolvedWords}>
+          <Text style={looks.resolvedTitle}>
+            {labels.resolved}
+            <Text style={looks.resolvedCount}>{`  ${commentCount}`}</Text>
+          </Text>
+          {note != null && (
+            <Text numberOfLines={2} style={looks.resolvedNote}>
+              {note}
+            </Text>
+          )}
+        </View>
+      </Pressable>
+
+      {onReopen && (
+        <Button
+          entrance="none"
+          label={labels.reopen}
+          onPress={onReopen}
+          size="sm"
+          variant="outline"
+        />
+      )}
+    </View>
+  )
+}
+
+const TOUCH_SIDE = 44
+const FACE_ROOM = 32
+const PADDING = 16
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    thread: {
+      width: '100%',
+      overflow: 'hidden',
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusExtraLarge,
+      borderCurve: 'continuous',
+      backgroundColor: theme.background,
+    },
+    heading: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      paddingStart: PADDING,
+      paddingEnd: 6,
+      paddingVertical: 4,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.border,
+    },
+    about: {
+      flex: 1,
+      minWidth: 0,
+      minHeight: TOUCH_SIDE,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+    },
+    quote: {
+      flex: 1,
+      color: theme.mutedForeground,
+      fontSize: 13.5,
+      lineHeight: 18,
+    },
+    numberPlate: {
+      minWidth: 22,
+      height: 22,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 6,
+      borderRadius: 11,
+      borderBottomStartRadius: 3,
+      backgroundColor: theme.primary,
+    },
+    number: {
+      color: theme.primaryForeground,
+      fontSize: 11.5,
+      fontWeight: '700',
+      fontVariant: ['tabular-nums'],
+    },
+    resolve: {
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: theme.radiusLarge,
+    },
+    resolvePressed: {
+      backgroundColor: theme.secondary,
+    },
+    comments: {
+      padding: PADDING,
+    },
+    fold: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      marginTop: -10,
+      paddingBottom: 14,
+    },
+    foldDots: {
+      width: FACE_ROOM,
+      alignItems: 'center',
+      gap: 4,
+    },
+    foldDot: {
+      width: 3,
+      height: 3,
+      borderRadius: 1.5,
+      backgroundColor: theme.switchTrack,
+    },
+    reply: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: 10,
+    },
+    replyFace: {
+      paddingTop: (TOUCH_SIDE - FACE_ROOM) / 2,
+    },
+    replyField: {
+      flex: 1,
+      minWidth: 0,
+    },
+    sendButtons: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'flex-end',
+      gap: 4,
+      padding: 6,
+    },
+    resolvedLine: {
+      minHeight: 60,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      paddingHorizontal: PADDING,
+      paddingVertical: 10,
+    },
+    resolvedPress: {
+      flex: 1,
+      minWidth: 0,
+      minHeight: TOUCH_SIDE,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+    },
+    resolvedComments: {
+      borderTopWidth: 1,
+      borderTopColor: theme.border,
+    },
+    resolvedCount: {
+      color: theme.mutedForeground,
+      fontSize: 13,
+      fontWeight: '400',
+    },
+    resolvedCheck: {
+      width: 24,
+      height: 24,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 12,
+      backgroundColor: theme.mutedForeground,
+    },
+    resolvedWords: {
+      flex: 1,
+      minWidth: 0,
+      gap: 1,
+    },
+    resolvedTitle: {
+      color: theme.foreground,
+      fontSize: 14,
+      fontWeight: '600',
+    },
+    resolvedNote: {
+      color: theme.mutedForeground,
+      fontSize: 13,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

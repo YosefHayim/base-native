@@ -1,0 +1,198 @@
+{
+  "title": "Candlestick chart",
+  "description": "Where a price opened and closed each day, how far it went and how much was traded. Hollow days ended higher and solid ones lower, so it can be read without color.",
+  "showcaseTitle": "Harbour Coffee",
+  "showcaseSubtitle": "Invented share, per day",
+  "showcaseLabel": "Harbour Coffee, price by day",
+  "showcaseSpans": "Span",
+  "showcaseTwoWeeks": "2W",
+  "showcaseMonth": "1M",
+  "showcaseQuarter": "3M",
+  "money": "€{amount}",
+  "months": ["Jan", "Feb", "Mar", "Apr"],
+  "harbour": {
+    "opens": [
+      41.32, 41.24, 40.94, 41.3, 41.51, 40.98, 41.32, 41.31, 41.34, 40.54,
+      40.56, 41.62, 41.42, 40.41, 40.28, 40.29, 41.71, 42.29, 42.79, 43.16,
+      42.67, 42.11, 41.41, 41.16, 41.38, 41.4, 41.81, 41.42, 41.78, 40.81,
+      40.56, 40.62, 40.49, 40.94, 40.76, 42.52, 43.82, 45.36, 45.99, 46.94,
+      47.24, 47.86, 48.39, 49.43, 49.49, 48.81, 49.96, 49.51, 49.17, 49.99,
+      50.25, 51.01, 51.74, 51.51, 51.3, 51.04, 51.13, 51.5, 51.29, 51.95, 52.44,
+      52.19, 52.24, 51.35
+    ],
+    "highs": [
+      41.67, 41.71, 41.22, 41.69, 41.83, 41.75, 41.82, 41.49, 41.55, 41.04,
+      41.86, 41.82, 41.51, 40.55, 40.7, 41.73, 42.32, 42.74, 43.4, 43.66, 43.2,
+      42.37, 41.71, 41.61, 41.58, 41.88, 42.09, 41.87, 41.81, 41.02, 40.8,
+      40.66, 41.77, 41.19, 42.15, 43.82, 45.67, 46.21, 47.2, 47.93, 48.52,
+      48.67, 49.46, 49.54, 49.54, 50.2, 50.02, 50.01, 50.37, 50.75, 51.58,
+      51.93, 51.81, 51.75, 51.53, 51.58, 51.58, 51.56, 52.06, 52.69, 52.47,
+      52.48, 52.55, 51.6
+    ],
+    "lows": [
+      40.93, 40.54, 40.54, 40.78, 40.93, 40.81, 40.81, 41.21, 40.08, 39.83,
+      40.34, 41.02, 40.6, 40.03, 39.94, 39.92, 41.31, 41.76, 42.49, 42.49, 41.8,
+      40.97, 40.6, 40.64, 41.25, 41.06, 41.17, 41.27, 40.66, 40.36, 40.37, 40.4,
+      40.37, 40.3, 40.7, 42.2, 43.44, 44.87, 45.68, 46.56, 47.03, 47.52, 47.93,
+      48.9, 49.12, 48.54, 49.52, 48.63, 49.06, 49.46, 49.87, 50.72, 50.89,
+      50.92, 51.08, 50.78, 50.78, 50.84, 50.85, 51.57, 52.03, 52.17, 51.26,
+      51.26
+    ],
+    "closes": [
+      41.5, 41.04, 41.18, 41.39, 41.17, 41.68, 41.28, 41.24, 40.47, 40.35,
+      41.67, 41.13, 40.75, 40.09, 40.12, 41.3, 42.18, 42.52, 43.13, 42.71,
+      41.98, 41.47, 40.64, 41.16, 41.43, 41.62, 41.38, 41.43, 40.98, 40.94,
+      40.62, 40.59, 41.23, 40.72, 42.1, 43.63, 45.33, 45.79, 46.83, 47.59,
+      47.99, 48.27, 49.23, 49.48, 49.18, 49.69, 49.82, 49.12, 49.84, 50.27,
+      51.16, 51.75, 51.25, 51.19, 51.23, 50.89, 51.28, 51.26, 51.86, 52.55,
+      52.16, 52.44, 51.58, 51.29
+    ],
+    "volumes": [
+      311, 313, 231, 205, 349, 451, 249, 269, 408, 258, 434, 403, 464, 315, 326,
+      411, 377, 350, 342, 334, 376, 352, 466, 299, 217, 375, 343, 205, 479, 236,
+      235, 260, 411, 358, 592, 398, 533, 416, 485, 366, 371, 335, 414, 287, 252,
+      469, 354, 342, 435, 285, 395, 352, 318, 252, 256, 229, 309, 342, 353, 331,
+      306, 345, 454, 323
+    ]
+  },
+  "casesTitle": "Cases",
+  "casesNote": "The scale always fits the days that are shown, with round numbers beside it.",
+  "colorsName": "Green and red",
+  "colorsApi": "risingColor fallingColor",
+  "colorsLabel": "Harbour Coffee, the last month",
+  "powerName": "Below zero, without volume",
+  "powerLine": "Power costs less than nothing on a windy day",
+  "powerLabel": "Price of power by day, per MWh",
+  "powerDays": [
+    { "label": "3 May", "open": 62, "high": 88, "low": 41, "close": 55 },
+    { "label": "4 May", "open": 55, "high": 71, "low": 30, "close": 34 },
+    { "label": "5 May", "open": 34, "high": 52, "low": 8, "close": 12 },
+    { "label": "6 May", "open": 12, "high": 24, "low": -38, "close": -21 },
+    { "label": "7 May", "open": -21, "high": 6, "low": -54, "close": -46 },
+    { "label": "8 May", "open": -46, "high": 18, "low": -61, "close": 9 },
+    { "label": "9 May", "open": 9, "high": 47, "low": -12, "close": 43 },
+    { "label": "10 May", "open": 43, "high": 79, "low": 36, "close": 74 },
+    { "label": "11 May", "open": 74, "high": 96, "low": 58, "close": 74 }
+  ],
+  "largeName": "Very large prices",
+  "largeApi": "formatValue",
+  "largeLabel": "Index of the harbour, by day",
+  "largeDays": [
+    {
+      "label": "3 May",
+      "open": 1240500,
+      "high": 1262000,
+      "low": 1231800,
+      "close": 1258300,
+      "volume": 4200000000
+    },
+    {
+      "label": "4 May",
+      "open": 1258300,
+      "high": 1279400,
+      "low": 1255100,
+      "close": 1274900,
+      "volume": 5100000000
+    },
+    {
+      "label": "5 May",
+      "open": 1274900,
+      "high": 1276200,
+      "low": 1244000,
+      "close": 1249600,
+      "volume": 6800000000
+    },
+    {
+      "label": "6 May",
+      "open": 1249600,
+      "high": 1291000,
+      "low": 1247300,
+      "close": 1288700,
+      "volume": 7400000000
+    },
+    {
+      "label": "7 May",
+      "open": 1288700,
+      "high": 1303500,
+      "low": 1280200,
+      "close": 1296100,
+      "volume": 5900000000
+    }
+  ],
+  "firstName": "The very first day",
+  "firstLine": "One day fills the middle, not the whole width",
+  "firstLabel": "First day of a new share",
+  "firstDays": [
+    {
+      "label": "1 Jun",
+      "open": 20,
+      "high": 24.6,
+      "low": 19.2,
+      "close": 23.1,
+      "volume": 910000
+    }
+  ],
+  "playDays": [
+    { "label": "3 May", "open": 48, "high": 52, "low": 46, "close": 51 },
+    { "label": "4 May", "open": 51, "high": 53, "low": 47, "close": 48 },
+    { "label": "5 May", "open": 48, "high": 50, "low": 43, "close": 44 },
+    { "label": "6 May", "open": 44, "high": 49, "low": 42, "close": 49 },
+    { "label": "7 May", "open": 49, "high": 56, "low": 48, "close": 55 },
+    { "label": "10 May", "open": 55, "high": 58, "low": 53, "close": 57 }
+  ],
+  "installCommand": "npx base-native add candlestick-chart",
+  "manualImport": "import { CandlestickChart } from 'base-native/candlestick-chart'",
+  "codeSample": "import { CandlestickChart } from 'base-native/candlestick-chart'\n\nconst days = [\n  { label: '3 May', open: 48, high: 52, low: 46, close: 51, volume: 8200 },\n  { label: '4 May', open: 51, high: 53, low: 47, close: 48, volume: 7400 },\n  { label: '5 May', open: 48, high: 50, low: 43, close: 44, volume: 9900 },\n  { label: '6 May', open: 44, high: 49, low: 42, close: 49, volume: 8800 },\n]\n\nexport function CandlestickChartSample() {\n  return <CandlestickChart days={days} label=\"Harbour Coffee\" />\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the chart shows, for screen readers. Required."
+    },
+    {
+      "name": "days",
+      "kind": "readonly CandleDay[]",
+      "notes": "Every day you have, from the oldest to the latest: label, open, high, low, close and, if you have it, volume. A day added at the end slides in. Required."
+    },
+    {
+      "name": "span",
+      "kind": "number",
+      "notes": "How many of the latest days are shown. Another number zooms. Default: all of them."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the prices above the chart and for screen readers. Default: the plain number."
+    },
+    {
+      "name": "formatVolume",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the volume. Default: short, such as 452K."
+    },
+    {
+      "name": "risingColor",
+      "kind": "string",
+      "notes": "Color of the days that ended higher. Default: the accent of the theme."
+    },
+    {
+      "name": "fallingColor",
+      "kind": "string",
+      "notes": "Color of the days that ended lower. Default: the quiet text color of the theme."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<CandlestickWords>",
+      "notes": "Replaces the English words: open, high, low, close, volume and empty."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Moves the frame when it mounts. The candles open in either way."
+    }
+  ]
+}

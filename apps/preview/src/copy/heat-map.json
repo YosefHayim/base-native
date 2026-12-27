@@ -1,0 +1,148 @@
+{
+  "title": "Heat map",
+  "description": "How much happens in two directions, such as the weekday by the hour. More heat is darker and larger, so it can be read without seeing any color.",
+  "showcaseTitle": "Harbour pool",
+  "showcaseSubtitle": "How full it is, by the hour",
+  "showcaseTerm": "Term",
+  "showcaseHolidays": "Holidays",
+  "showcaseSeasons": "Season",
+  "showcaseLabel": "How full the pool is, by weekday and hour",
+  "percent": "{amount}%",
+  "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  "hours": [
+    "7:00",
+    "8:00",
+    "9:00",
+    "10:00",
+    "11:00",
+    "12:00",
+    "13:00",
+    "14:00",
+    "15:00",
+    "16:00",
+    "17:00",
+    "18:00",
+    "19:00",
+    "20:00"
+  ],
+  "termValues": [
+    [62, 48, 20, 71, 74, 36, 18, 12, 26, 44, 68, 86, 79, 41],
+    [58, 44, 22, 18, 30, 41, 20, 10, 24, 48, 71, 90, 82, 38],
+    [64, 51, 19, 73, 78, 34, 22, 31, 55, 62, 60, 72, 66, 30],
+    [55, 42, 24, 16, 28, 39, 17, 11, 22, 46, 69, 88, 76, 35],
+    [49, 38, 21, 69, 70, 32, 24, 20, 38, 52, 57, 49, 36, 18],
+    [12, 26, 52, 78, 92, 84, 72, 81, 88, 76, 54, 32, 16, 6],
+    [8, 20, 48, 82, 96, 88, 79, 90, 94, 80, 51, 27, 11, 0]
+  ],
+  "holidayValues": [
+    [40, 33, 46, 68, 84, 88, 82, 90, 92, 78, 60, 48, 36, 20],
+    [38, 35, 50, 72, 86, 91, 85, 93, 95, 80, 62, 50, 39, 22],
+    [42, 31, 48, 70, 88, 90, 80, 88, 90, 77, 58, 46, 34, 19],
+    [36, 30, 45, 66, 82, 86, 84, 92, 93, 79, 61, 47, 35, 21],
+    [34, 28, 44, 65, 80, 84, 78, 86, 85, 70, 49, 34, 24, 12],
+    [14, 24, 50, 74, 90, 94, 90, 97, 98, 84, 56, 30, 15, 6],
+    [10, 22, 47, 76, 93, 96, 92, 99, 100, 86, 52, 26, 12, 0]
+  ],
+  "casesTitle": "Cases",
+  "casesNote": "The highest value sets the scale, unless the app gives the ends itself.",
+  "budgetName": "Above and below zero",
+  "budgetLine": "Outlined marks are below zero, and a month without a value stays empty.",
+  "budgetLabel": "Left of the budget, by group and month",
+  "budgetRows": ["Food", "Home", "Travel", "Fun"],
+  "budgetColumns": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+  "budgetValues": [
+    [40, -25, 12, 60, -80, null],
+    [0, 15, -140, 30, 45, null],
+    [120, 95, 70, -180, 20, null],
+    [-35, 10, 55, 25, -60, null]
+  ],
+  "roomsName": "Its own ends",
+  "roomsApi": "min={16} max={26}",
+  "roomsLabel": "Temperature by room and time",
+  "roomsRows": ["Attic", "Bed", "Living", "Cellar"],
+  "roomsColumns": ["0:00", "4:00", "8:00", "12:00", "16:00", "20:00"],
+  "roomsValues": [
+    [20, 19, 20, 23, 26, 24],
+    [18, 17, 18, 19, 20, 19],
+    [19, 18, 20, 21, 22, 22],
+    [16, 16, 16, 16, 17, 17]
+  ],
+  "degrees": "{amount} °C",
+  "listensName": "Very large values",
+  "listensApi": "formatValue",
+  "listensLabel": "Listens by country and quarter",
+  "listensRows": ["Brazil", "India", "Spain"],
+  "listensColumns": ["Q1", "Q2", "Q3", "Q4"],
+  "listensValues": [
+    [12400000, 18900000, 22100000, 31800000],
+    [48200000, 61500000, 58300000, 74900000],
+    [2100000, 3400000, 9800000, 5600000]
+  ],
+  "millions": "{amount}M",
+  "quietName": "Nothing yet",
+  "quietLine": "Zeros and one single value",
+  "quietLabel": "Bookings by day and part of the day",
+  "quietRows": ["Mon", "Tue"],
+  "quietColumns": ["Morning", "Midday", "Evening"],
+  "quietValues": [[0, 0, 0], [0, 1, 0]],
+  "installCommand": "npx base-native add heat-map",
+  "manualImport": "import { HeatMap } from 'base-native/heat-map'",
+  "codeSample": "import { HeatMap } from 'base-native/heat-map'\n\nconst rows = ['Mon', 'Tue', 'Wed']\nconst columns = ['8:00', '12:00', '16:00', '20:00']\nconst visits = [\n  [12, 40, 32, 8],\n  [9, 44, 38, 12],\n  [15, 52, null, 20],\n]\n\nexport function HeatMapSample() {\n  return (\n    <HeatMap\n      columns={columns}\n      label=\"Visits by weekday and hour\"\n      rows={rows}\n      values={visits}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the map shows, for screen readers. Required."
+    },
+    {
+      "name": "rows",
+      "kind": "readonly string[]",
+      "notes": "Names of the rows, from top to bottom. Each one only once. Required."
+    },
+    {
+      "name": "columns",
+      "kind": "readonly string[]",
+      "notes": "Names of the columns, from start to end. Required."
+    },
+    {
+      "name": "values",
+      "kind": "readonly (readonly (number | null)[])[]",
+      "notes": "One list per row, with one value per column. null is a place without a value. New values move softly. Required."
+    },
+    {
+      "name": "min",
+      "kind": "number",
+      "notes": "The value without heat. Default: 0, and with values below zero both sides are measured from 0."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "The value with the most heat. Default: the highest value."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the values in the label, the legend and for screen readers. Default: the plain number."
+    },
+    {
+      "name": "missingLabel",
+      "kind": "string",
+      "notes": "Default No data. Said for a place without a value."
+    },
+    {
+      "name": "legend",
+      "kind": "boolean",
+      "notes": "Default true. Shows what the marks mean, and where the touched value stands."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Moves the frame when it mounts. The marks grow in either way."
+    }
+  ]
+}

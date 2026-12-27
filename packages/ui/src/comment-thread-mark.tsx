@@ -1,0 +1,192 @@
+import { useEffect, useState } from 'react'
+import {
+  Animated,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  type ViewStyle,
+} from 'react-native'
+
+import { Icon } from './icon'
+import { canUseNativeDriver } from './native-driver'
+import { Text } from './text'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useReducedMotion } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
+
+interface CommentMarkProps {
+  number: number
+  label: string
+  // Where its tip points, as shares of the picture it lies on. Without it the
+  // mark stands in the row like any other thing.
+  place?: { across: number; down: number }
+  selected?: boolean
+  resolved?: boolean
+  onPress?: () => void
+  style?: StyleProp<ViewStyle>
+}
+
+// The number of a thread, on the thing the thread is about.
+export function CommentMark({
+  number,
+  label,
+  place,
+  selected = false,
+  resolved = false,
+  onPress,
+  style,
+}: CommentMarkProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const isRightToLeft = useRightToLeft()
+  const isMotionReduced = useReducedMotion()
+
+  const [growth] = useState(function createGrowth() {
+    return new Animated.Value(pickSize(selected))
+  })
+
+  useEffect(
+    function growWhenSelected() {
+      const nextSize = pickSize(selected)
+
+      if (isMotionReduced) {
+        growth.setValue(nextSize)
+        return
+      }
+
+      const growing = Animated.spring(growth, {
+        toValue: nextSize,
+        speed: 22,
+        bounciness: 6,
+        useNativeDriver: canUseNativeDriver(),
+      })
+
+      growing.start()
+
+      return function stopGrowing() {
+        growing.stop()
+      }
+    },
+    [growth, isMotionReduced, selected],
+  )
+
+  // A picture isn't mirrored for people who read from right to left, so its
+  // marks count from its left there too.
+  function pickPlace(): ViewStyle | null {
+    if (place == null) {
+      return null
+    }
+
+    const across = `${place.across * 100}%` as const
+    const down = `${place.down * 100}%` as const
+    const placedLook = {
+      position: 'absolute',
+      top: down,
+      marginTop: TOUCH_MARGIN - TOUCH_SIDE,
+    } as const
+
+    if (isRightToLeft) {
+      return { ...placedLook, end: across, marginEnd: -TOUCH_MARGIN }
+    }
+
+    return { ...placedLook, start: across, marginStart: -TOUCH_MARGIN }
+  }
+
+  function pickTip() {
+    if (isRightToLeft) {
+      return looks.tipAtEnd
+    }
+
+    return looks.tipAtStart
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      aria-pressed={selected}
+      onPress={onPress}
+      style={[looks.touchArea, pickPlace(), selected && looks.above, style]}
+    >
+      <Animated.View
+        style={[
+          looks.pin,
+          pickTip(),
+          resolved && looks.resolvedPin,
+          { transform: [{ scale: growth }] },
+        ]}
+      >
+        {resolved && (
+          <Icon
+            color={theme.mutedForeground}
+            height={14}
+            name="check"
+            strokeWidth={2.2}
+            width={14}
+          />
+        )}
+        {resolved == false && <Text style={looks.number}>{number}</Text>}
+      </Animated.View>
+    </Pressable>
+  )
+}
+
+const PIN_SIDE = 28
+const TOUCH_SIDE = 44
+const TOUCH_MARGIN = (TOUCH_SIDE - PIN_SIDE) / 2
+
+function pickSize(isSelected: boolean): number {
+  if (isSelected) {
+    return 1.18
+  }
+
+  return 1
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    touchArea: {
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    above: {
+      zIndex: 1,
+    },
+    pin: {
+      width: PIN_SIDE,
+      height: PIN_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 2,
+      borderColor: theme.background,
+      borderRadius: PIN_SIDE / 2,
+      backgroundColor: theme.primary,
+      // It grows from its tip, so it never points at something else.
+      transformOrigin: 'bottom left',
+      boxShadow: '0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.18)',
+    },
+    tipAtStart: {
+      borderBottomStartRadius: 4,
+    },
+    tipAtEnd: {
+      borderBottomEndRadius: 4,
+    },
+    resolvedPin: {
+      backgroundColor: theme.secondary,
+    },
+    number: {
+      color: theme.primaryForeground,
+      fontSize: 12,
+      fontWeight: '700',
+      fontVariant: ['tabular-nums'],
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

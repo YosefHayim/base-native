@@ -117,6 +117,7 @@ function describeLooks(theme: Theme) {
     },
     input: {
       flex: 1,
+      minWidth: 0,
       minHeight: 50,
       paddingHorizontal: 16,
       color: theme.foreground,

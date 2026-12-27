@@ -169,6 +169,12 @@ const oneSeries = [visits]
 const twoSeries = [visits, signups]
 const savedSeries = [{ name: copy.saved, readings: copy.savedReadings }]
 const orderSeries = [{ name: copy.orders, readings: copy.orderReadings }]
+const twoBreads = copy.breadSeries.slice(0, 2)
+
+const breadColors = {
+  Rye: { label: 'Rye', color: '#9a5b13' },
+  Wheat: { label: 'Wheat', color: '#d08a1d' },
+} satisfies ChartConfig
 
 function writeEuros(amount: number) {
   return copy.money.replace('{amount}', String(amount))
@@ -235,6 +241,32 @@ export function ChartPreview() {
 
         <SampleCase api={copy.sidewaysApi} name={copy.sidewaysName} span="half">
           <ChartBars axis="horizontal" entrance="none" series={orderSeries} />
+        </SampleCase>
+
+        <SampleCase
+          line={copy.fourLinesNote}
+          name={copy.fourLinesName}
+          span="half"
+        >
+          <ChartLine entrance="none" series={copy.breadSeries} />
+        </SampleCase>
+
+        <SampleCase
+          line={copy.fourBarsNote}
+          name={copy.fourBarsName}
+          span="half"
+        >
+          <ChartBars entrance="none" series={copy.breadSeries} />
+        </SampleCase>
+
+        <SampleCase
+          api={copy.ownColorsApi}
+          name={copy.ownColorsName}
+          span="half"
+        >
+          <ChartContainer config={breadColors}>
+            <ChartBars entrance="none" series={twoBreads} />
+          </ChartContainer>
         </SampleCase>
       </SampleGroup>
     </SampleBoard>

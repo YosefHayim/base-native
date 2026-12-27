@@ -1,0 +1,177 @@
+{
+  "title": "Grouped bars",
+  "description": "Several values per week or month, side by side or on top of each other. The small row below shows everything: pull its ends to zoom, or carry the frame along.",
+  "showcaseTitle": "Harbour ferry",
+  "showcaseSubtitle": "Tickets per week",
+  "showcaseLabel": "Ferry tickets per week, adults and children",
+  "showcaseIsland": "Island",
+  "showcaseCity": "City",
+  "showcaseBeside": "Beside",
+  "showcaseStacked": "Stacked",
+  "adults": "Adults",
+  "children": "Children",
+  "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
+  "island": {
+    "adults": [
+      310, 358, 332, 385, 355, 389, 348, 384, 378, 333, 437, 457, 543, 451, 507,
+      483, 459, 466, 562, 515, 635, 673, 647, 573, 671, 710
+    ],
+    "children": [
+      122, 125, 108, 112, 126, 135, 165, 127, 127, 148, 121, 140, 164, 159, 174,
+      175, 199, 207, 218, 154, 182, 231, 224, 258, 215, 247
+    ]
+  },
+  "city": {
+    "adults": [
+      673, 716, 747, 716, 759, 689, 741, 677, 722, 746, 698, 743, 519, 800, 811,
+      792, 812, 805, 733, 798, 809, 756, 789, 759, 846, 842
+    ],
+    "children": [
+      183, 182, 158, 170, 171, 164, 230, 196, 191, 160, 153, 189, 297, 159, 170,
+      189, 172, 200, 157, 187, 152, 163, 183, 191, 185, 153
+    ]
+  },
+  "casesTitle": "Cases",
+  "casesNote": "When a few places are shown and their amounts fit, every bar carries its own number.",
+  "profitName": "Above and below zero",
+  "profitLine": "What was lost hangs below the line of zero",
+  "profitLabel": "Profit by month, for two shops",
+  "profitSeries": [
+    {
+      "name": "Old town",
+      "readings": [
+        { "label": "Jan", "amount": -2400 },
+        { "label": "Feb", "amount": -900 },
+        { "label": "Mar", "amount": 1800 },
+        { "label": "Apr", "amount": 3200 },
+        { "label": "May", "amount": 4100 },
+        { "label": "Jun", "amount": 2600 }
+      ]
+    },
+    {
+      "name": "Station",
+      "readings": [
+        { "label": "Jan", "amount": 700 },
+        { "label": "Feb", "amount": 1200 },
+        { "label": "Mar", "amount": -1500 },
+        { "label": "Apr", "amount": 900 },
+        { "label": "May", "amount": 2300 },
+        { "label": "Jun", "amount": 3400 }
+      ]
+    }
+  ],
+  "sumName": "Two that add up",
+  "sumApi": "layout=\"stacked\"",
+  "sumLabel": "Orders by quarter, shop and web",
+  "sumSeries": [
+    {
+      "name": "Shop",
+      "readings": [
+        { "label": "Q1", "amount": 84 },
+        { "label": "Q2", "amount": 92 },
+        { "label": "Q3", "amount": 71 },
+        { "label": "Q4", "amount": 130 }
+      ]
+    },
+    {
+      "name": "Web",
+      "readings": [
+        { "label": "Q1", "amount": 48 },
+        { "label": "Q2", "amount": 66 },
+        { "label": "Q3", "amount": 90 },
+        { "label": "Q4", "amount": 142 }
+      ]
+    }
+  ],
+  "largeName": "Very large amounts",
+  "largeApi": "formatValue zoomable={false}",
+  "largeLabel": "Listens per year, songs and podcasts",
+  "largeSeries": [
+    {
+      "name": "Songs",
+      "readings": [
+        { "label": "2024", "amount": 18400000 },
+        { "label": "2025", "amount": 42700000 },
+        { "label": "2026", "amount": 96100000 }
+      ]
+    },
+    {
+      "name": "Podcasts",
+      "readings": [
+        { "label": "2024", "amount": 2100000 },
+        { "label": "2025", "amount": 9800000 },
+        { "label": "2026", "amount": 31500000 }
+      ]
+    }
+  ],
+  "millions": "{amount}M",
+  "oneName": "One single value",
+  "oneLine": "The first week of a new shop",
+  "oneLabel": "Orders in the first week",
+  "oneSeries": [
+    {
+      "name": "Orders",
+      "readings": [{ "label": "7 Jun", "amount": 38 }]
+    }
+  ],
+  "installCommand": "npx base-native add grouped-bars",
+  "manualImport": "import { GroupedBars } from 'base-native/grouped-bars'",
+  "codeSample": "import { GroupedBars } from 'base-native/grouped-bars'\n\nconst tickets = [\n  {\n    name: 'Adults',\n    readings: [\n      { label: '7 Jun', amount: 573 },\n      { label: '14 Jun', amount: 671 },\n      { label: '21 Jun', amount: 710 },\n    ],\n  },\n  {\n    name: 'Children',\n    readings: [\n      { label: '7 Jun', amount: 258 },\n      { label: '14 Jun', amount: 215 },\n      { label: '21 Jun', amount: 247 },\n    ],\n  },\n]\n\nexport function GroupedBarsSample() {\n  return <GroupedBars label=\"Tickets per week\" series={tickets} />\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the chart shows, for screen readers. Required."
+    },
+    {
+      "name": "series",
+      "kind": "readonly ChartSeries[]",
+      "notes": "Named sets of labelled amounts, the same as for Chart. All of them share the labels of the first. Each may have its own color. New amounts move softly. Required."
+    },
+    {
+      "name": "layout",
+      "kind": "grouped | stacked",
+      "notes": "Default grouped. The bars travel from beside each other to on top of each other."
+    },
+    {
+      "name": "zoomable",
+      "kind": "boolean",
+      "notes": "Default true. Shows the small row that picks the part to look at."
+    },
+    {
+      "name": "span",
+      "kind": "BarsSpan",
+      "notes": "The first and the last place that is shown, counted from 0, when the app holds it."
+    },
+    {
+      "name": "defaultSpan",
+      "kind": "BarsSpan",
+      "notes": "The part shown at the start. Default: everything."
+    },
+    {
+      "name": "onSpanChange",
+      "kind": "(span: BarsSpan) => void",
+      "notes": "Called with the new part while it is pulled or moved."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the amounts on the bars, in the label and for screen readers. Default: the plain number."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<GroupedBarsWords>",
+      "notes": "Replaces the English words: span, spanStart, spanEnd and empty."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Moves the frame when it mounts. The bars grow in either way."
+    }
+  ]
+}

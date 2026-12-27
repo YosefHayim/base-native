@@ -120,6 +120,9 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/multi-select',
       '/components/time-picker',
       '/components/editable-text',
+      '/components/address-search',
+      '/components/coupon-field',
+      '/components/saved-cards',
     ],
   },
   {
@@ -258,6 +261,13 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/section-list',
       '/components/detail-list',
       '/components/highlight-text',
+      '/components/event-calendar',
+      '/components/project-timeline',
+      '/components/order-summary',
+      '/components/heat-map',
+      '/components/candlestick-chart',
+      '/components/grouped-bars',
+      '/components/file-browser',
     ],
   },
   {
@@ -312,6 +322,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/confidence-text',
       '/components/voice-note',
       '/components/memory-shelf',
+      '/components/comment-thread',
     ],
   },
   {
@@ -329,6 +340,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/video-player',
       '/components/image-cropper',
       '/components/story-viewer',
+      '/components/document-viewer',
     ],
   },
 ]

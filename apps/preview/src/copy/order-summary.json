@@ -1,0 +1,181 @@
+{
+  "title": "Order summary",
+  "description": "What is in the order and what it costs. The total is always the sum of what stands above it, and says for a moment what changed it.",
+  "locale": "en-US",
+  "sampleLabel": "Your order",
+  "lines": [
+    {
+      "id": "mug",
+      "title": "Speckled mug",
+      "description": "Oat, 300 ml",
+      "quantity": 2,
+      "price": 2800
+    },
+    {
+      "id": "bowl",
+      "title": "Breakfast bowl",
+      "description": "Clay red",
+      "price": 3400
+    },
+    {
+      "id": "vase",
+      "title": "Bud vase",
+      "description": "Smoke blue",
+      "price": 4200
+    }
+  ],
+  "couponCode": "CLAY15",
+  "couponNote": "15% off everything",
+  "deliveryLabel": "How fast?",
+  "standard": "16 March",
+  "tomorrow": "Tomorrow",
+  "pay": "Pay",
+  "paid": "Paid",
+  "foldTitle": "Folding",
+  "foldNote": "On a phone only the total stays until somebody opens it.",
+  "foldedName": "Folded",
+  "foldedApi": "folding=\"always\"",
+  "openName": "Open",
+  "openApi": "folding=\"never\"",
+  "sumTitle": "Sums",
+  "sumNote": "All amounts are whole cents, written as the country of locale does it.",
+  "discountName": "Discount and free delivery",
+  "discountApi": "discounts={[…]}\ndelivery={0}",
+  "pendingName": "Delivery not known yet",
+  "pendingApi": "delivery={null}",
+  "germanName": "Tax already in the price",
+  "germanApi": "taxIncluded\nlocale=\"de-DE\"",
+  "germanTitle": "Ihre Bestellung",
+  "germanLines": [
+    {
+      "id": "mug",
+      "title": "Becher, gesprenkelt",
+      "description": "Hafer, 300 ml",
+      "quantity": 2,
+      "price": 2650
+    },
+    {
+      "id": "bowl",
+      "title": "Müslischale",
+      "description": "Tonrot",
+      "price": 3190
+    }
+  ],
+  "germanWords": {
+    "subtotal": "Zwischensumme",
+    "delivery": "Versand",
+    "tax": "MwSt.",
+    "total": "Gesamt",
+    "free": "Kostenlos",
+    "taxIncluded": "Enthält MwSt. von",
+    "pieces": "Artikel"
+  },
+  "largeName": "A voucher larger than the order",
+  "largeApi": "discounts={[…]}",
+  "voucher": "Gift card",
+  "installCommand": "npx base-native add order-summary",
+  "manualImport": "import { OrderSummary } from 'base-native/order-summary'",
+  "codeSample": "import { Button } from 'base-native/button'\nimport {\n  type OrderAmounts,\n  OrderSummary,\n  readOrderTotal,\n  writeMoney,\n} from 'base-native/order-summary'\nimport { View } from 'react-native'\n\nconst order: OrderAmounts = {\n  lines: [\n    { id: 'mug', title: 'Speckled mug', quantity: 2, price: 2800 },\n    { id: 'vase', title: 'Bud vase', price: 4200 },\n  ],\n  discounts: [{ id: 'clay', label: 'CLAY15', savings: 1470 }],\n  delivery: 600,\n}\n\n// The button and the summary count with the same rules.\nconst total = writeMoney({ cents: readOrderTotal(order), currency: 'USD' })\n\nexport function Checkout() {\n  return (\n    <View>\n      <OrderSummary {...order} currency=\"USD\" />\n      <Button label={`Pay ${total}`} />\n    </View>\n  )\n}",
+  "api": [
+    {
+      "name": "lines",
+      "kind": "OrderLine[]",
+      "notes": "What is ordered: id, title and price in whole cents for one, and if you like description, quantity and media, a picture before the words. Required."
+    },
+    {
+      "name": "currency",
+      "kind": "string",
+      "notes": "The three letters of the currency, such as USD. Required."
+    },
+    {
+      "name": "discounts",
+      "kind": "OrderDiscount[]",
+      "notes": "What is taken off: id, label and savings in cents above zero. Together they never take more than the lines cost."
+    },
+    {
+      "name": "delivery",
+      "kind": "number | null",
+      "notes": "The cents for delivery. 0 shows as free. null is not known yet: it says so and isn't counted."
+    },
+    {
+      "name": "tax",
+      "kind": "number",
+      "notes": "The cents of tax, as your server worked them out."
+    },
+    {
+      "name": "taxIncluded",
+      "kind": "boolean",
+      "notes": "Whether the prices already hold the tax. Then it stands under the total and isn't added. Default false."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "How amounts are written, such as de-DE. The device decides by default."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Default Your order."
+    },
+    {
+      "name": "folding",
+      "kind": "phone | always | never",
+      "notes": "Where it folds down to the total. Default phone: on screens narrower than 640."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether it is unfolded, when your app holds it."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether it starts unfolded. Default false."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Runs when somebody folds or unfolds it."
+    },
+    {
+      "name": "variant",
+      "kind": "outline | ghost",
+      "notes": "Default outline, a card of its own. ghost has no edge, for a place that is a card already."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "Between the lines and the sums, such as a coupon field."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<OrderSummaryLabels>",
+      "notes": "Other words for subtotal, delivery, tax, total, free, notKnownYet, taxIncluded and countPieces."
+    },
+    {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How amounts move to their next value. The theme decides by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    },
+    {
+      "name": "readOrderTotal",
+      "kind": "(order: OrderAmounts) => number",
+      "notes": "The same total in cents, for the button that pays it."
+    },
+    {
+      "name": "writeMoney",
+      "kind": "({ cents, currency, locale }) => string",
+      "notes": "Writes an amount the way the summary does."
+    }
+  ]
+}
