@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ComponentRef, useLayoutEffect, useRef, useState } from 'react'
 import {
   Pressable,
   type PressableStateCallbackType,
@@ -20,6 +20,8 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { UndoButton } from './undo-button'
+import { focusFirstButton } from './undo-focus'
+import { useUndoHold, useUndoSeconds } from './use-undo-hold'
 
 interface CommentRowProps {
   comment: ThreadComment
@@ -30,6 +32,8 @@ interface CommentRowProps {
   // It is deleted, but there is still time to undo. The thread remembers it,
   // because this row may go away before the time is over.
   isLeaving: boolean
+  // No, just after a row went away: the press was meant for that one.
+  areRowsStill: () => boolean
   onEdit: (comment: ThreadComment) => void
   onLeavingChange: (comment: ThreadComment, isLeaving: boolean) => void
   onDelete: (comment: ThreadComment) => void
@@ -42,6 +46,7 @@ export function CommentRow({
   canChange,
   hasNext,
   isLeaving,
+  areRowsStill,
   onEdit,
   onLeavingChange,
   onDelete,
@@ -52,8 +57,10 @@ export function CommentRow({
   const [draft, setDraft] = useState('')
 
   function startEditing() {
-    setDraft(comment.text)
-    setIsEditing(true)
+    if (areRowsStill()) {
+      setDraft(comment.text)
+      setIsEditing(true)
+    }
   }
 
   function stopEditing() {
@@ -75,7 +82,9 @@ export function CommentRow({
   }
 
   function startLeaving() {
-    onLeavingChange(comment, true)
+    if (areRowsStill()) {
+      onLeavingChange(comment, true)
+    }
   }
 
   // Undo ends the countdown, and so does its end. By then the comment is gone.
@@ -88,7 +97,9 @@ export function CommentRow({
   }
 
   function sendAgain() {
-    onRetry?.(comment.id)
+    if (areRowsStill()) {
+      onRetry?.(comment.id)
+    }
   }
 
   const isDeleted = comment.deleted == true
@@ -118,18 +129,11 @@ export function CommentRow({
         {isDeleted && <Text style={looks.deleted}>{labels.deleted}</Text>}
 
         {isLeaving && (
-          <View style={looks.leaving}>
-            <Text style={looks.leavingWords}>{labels.deleted}</Text>
-            <UndoButton
-              counting={true}
-              label={labels.delete}
-              onCommit={finishLeaving}
-              onCountingChange={followCountdown}
-              size="sm"
-              undoLabel={labels.undo}
-              variant="outline"
-            />
-          </View>
+          <LeavingComment
+            labels={labels}
+            onCommit={finishLeaving}
+            onCountingChange={followCountdown}
+          />
         )}
 
         {isEditing && (
@@ -195,6 +199,45 @@ export function CommentRow({
   )
 }
 
+interface LeavingCommentProps {
+  labels: CommentThreadLabels
+  onCommit: () => void
+  onCountingChange: (isCounting: boolean) => void
+}
+
+function LeavingComment({
+  labels,
+  onCommit,
+  onCountingChange,
+}: LeavingCommentProps) {
+  const looks = useLooks(describeLooks)
+  const place = useRef<ComponentRef<typeof View>>(null)
+  const { isHeld, holdParts } = useUndoHold()
+  const seconds = useUndoSeconds(UNDO_SECONDS)
+
+  // "Delete" was pressed and is gone, so the keyboard goes on at "Undo".
+  useLayoutEffect(function moveFocusAlong() {
+    focusFirstButton(place.current)
+  }, [])
+
+  return (
+    <View {...holdParts} ref={place} style={looks.leaving}>
+      <Text style={looks.leavingWords}>{labels.deleted}</Text>
+      <UndoButton
+        counting={true}
+        label={labels.delete}
+        onCommit={onCommit}
+        onCountingChange={onCountingChange}
+        paused={isHeld}
+        seconds={seconds}
+        size="sm"
+        undoLabel={labels.undo}
+        variant="outline"
+      />
+    </View>
+  )
+}
+
 interface CommentFaceProps {
   author: CommentAuthor
   isDeleted?: boolean
@@ -250,6 +293,7 @@ export function QuietButton({ label, onPress }: QuietButtonProps) {
   )
 }
 
+const UNDO_SECONDS = 5
 const TOUCH_SIDE = 44
 const LINE_HEIGHT = 18
 // The button is as high as a finger, but takes only a little room.

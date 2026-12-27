@@ -76,7 +76,7 @@
     {
       "name": "undoSeconds",
       "kind": "number",
-      "notes": "How long a removed card can be brought back. Default 8."
+      "notes": "How long a removed card can be brought back. Default 8, and ten times as long with a screen reader. It stands still while somebody is on the row."
     },
     {
       "name": "today",

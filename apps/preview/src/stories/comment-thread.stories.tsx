@@ -230,6 +230,8 @@ async function deleteThenSendAndResolve({ canvas, userEvent }: PlayStep) {
 async function deleteAndWait({ canvas, userEvent }: PlayStep) {
   followComments.mockClear()
   await userEvent.click(canvas.getByRole('button', { name: 'Delete' }))
+  // Presses somewhere else, because the time waits for somebody on the row.
+  await userEvent.click(canvas.getByText('Which date?'))
 
   await waitFor(
     function isDeleted() {
@@ -238,6 +240,75 @@ async function deleteAndWait({ canvas, userEvent }: PlayStep) {
     { timeout: 7000 },
   )
   await expect(followComments).toHaveBeenCalledTimes(1)
+}
+
+const twoOwnAnswers: readonly ThreadComment[] = [
+  ...datePair,
+  { id: 'second', author: noa, text: 'At noon.', timeLabel: '09:15' },
+]
+
+function showTwoOwnAnswers() {
+  followComments.mockClear()
+
+  return (
+    <CommentThread
+      defaultComments={twoOwnAnswers}
+      onCommentsChange={function keepChange(_comments, { type, comment }) {
+        followComments(type, comment.id)
+      }}
+      user={noa}
+    />
+  )
+}
+
+function wait(milliseconds: number) {
+  return new Promise(function waitForIt(resolve) {
+    setTimeout(resolve, milliseconds)
+  })
+}
+
+async function stayOnUndoThenPressTooLate({ canvas, userEvent }: PlayStep) {
+  const [firstDelete] = canvas.getAllByRole('button', { name: 'Delete' })
+
+  if (firstDelete == null) {
+    throw new Error('Noa has no comment to delete')
+  }
+
+  // The keyboard goes on where the pressed button was.
+  firstDelete.focus()
+  await userEvent.keyboard('{Enter}')
+
+  const undoButton = canvas.getByRole('button', { name: 'Undo' })
+
+  await expect(undoButton).toHaveFocus()
+  await userEvent.hover(undoButton)
+  await wait(TIME_IS_OVER)
+  await expect(followComments).not.toHaveBeenCalled()
+
+  await userEvent.click(canvas.getByText('Which date?'))
+  await waitFor(
+    function isDeleted() {
+      expect(followComments).toHaveBeenCalledExactlyOnceWith('delete', 'answer')
+    },
+    { timeout: 7000 },
+  )
+
+  const nextDelete = canvas.getByRole('button', { name: 'Delete' })
+
+  await userEvent.click(nextDelete)
+  await expect(canvas.queryByRole('button', { name: 'Undo' })).toBeNull()
+
+  await wait(ROWS_ARE_STILL)
+  await userEvent.click(nextDelete)
+  await expect(canvas.getByRole('button', { name: 'Undo' })).toBeVisible()
+}
+
+const TIME_IS_OVER = 5600
+const ROWS_ARE_STILL = 800
+
+export const NobodyDeletesTheNextOneByUndoing: Story = {
+  render: showTwoOwnAnswers,
+  play: stayOnUndoThenPressTooLate,
 }
 
 export const DeletionIsKeptWhenResolved: Story = {

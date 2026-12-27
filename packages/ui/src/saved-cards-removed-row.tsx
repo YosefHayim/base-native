@@ -8,28 +8,37 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { useUndoHold } from './use-undo-hold'
 
 interface SavedCardsRemovedRowProps {
   words: string
   undoLabel: string
   milliseconds: number
   onUndo: () => void
+  // Somebody is on the row, with a finger, the mouse or the keyboard.
+  onHoldChange: (isHeld: boolean) => void
 }
 
 interface UndoTimeProps {
   milliseconds: number
+  // Nothing runs out meanwhile, and after it the time starts again in full.
+  isHeld: boolean
   onEnd: () => void
 }
 
 // Counts apart from the row: an app that loads its cards again can take the row
 // away, and the card must still be removed.
-export function UndoTime({ milliseconds, onEnd }: UndoTimeProps) {
+export function UndoTime({ milliseconds, isHeld, onEnd }: UndoTimeProps) {
   const endUndo = useEffectEvent(function endUndo() {
     onEnd()
   })
 
   useEffect(
     function waitForUndo() {
+      if (isHeld) {
+        return
+      }
+
       const timer = setTimeout(function end() {
         endUndo()
       }, milliseconds)
@@ -38,7 +47,7 @@ export function UndoTime({ milliseconds, onEnd }: UndoTimeProps) {
         clearTimeout(timer)
       }
     },
-    [milliseconds],
+    [isHeld, milliseconds],
   )
 
   return null
@@ -50,16 +59,41 @@ export function SavedCardsRemovedRow({
   undoLabel,
   milliseconds,
   onUndo,
+  onHoldChange,
 }: SavedCardsRemovedRowProps) {
   const looks = useLooks(describeLooks)
+  const { isHeld, holdParts } = useUndoHold()
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useRightToLeft()
   const [timeLeft] = useState(function createTimeLeft() {
     return new Animated.Value(1)
   })
 
+  const tellHold = useEffectEvent(onHoldChange)
+
+  useEffect(
+    function holdTime() {
+      if (isHeld == false) {
+        return
+      }
+
+      tellHold(true)
+
+      return function letGo() {
+        tellHold(false)
+      }
+    },
+    [isHeld],
+  )
+
   useEffect(
     function shortenLine() {
+      timeLeft.setValue(1)
+
+      if (isHeld) {
+        return
+      }
+
       const shortening = Animated.timing(timeLeft, {
         toValue: 0,
         duration: milliseconds,
@@ -73,7 +107,7 @@ export function SavedCardsRemovedRow({
         shortening.stop()
       }
     },
-    [milliseconds, timeLeft],
+    [isHeld, milliseconds, timeLeft],
   )
 
   let lineStart = 'left'
@@ -83,7 +117,7 @@ export function SavedCardsRemovedRow({
   }
 
   return (
-    <View style={looks.row}>
+    <View {...holdParts} style={looks.row}>
       <Text style={looks.words}>{words}</Text>
       <Button
         entrance="none"

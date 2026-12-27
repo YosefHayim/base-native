@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
 import { SavedCards } from 'base-native/saved-cards'
 import { type ComponentProps, useState } from 'react'
-import { View } from 'react-native'
-import { expect, fn, waitFor } from 'storybook/test'
+import { AccessibilityInfo, Platform, View } from 'react-native'
+import { expect, fireEvent, fn, spyOn, waitFor } from 'storybook/test'
 
 import copy from '@/copy/saved-cards.json'
 import {
@@ -72,18 +72,15 @@ async function removeAndUndo({ canvas, userEvent, args }: PlayStep) {
   await expect(args.onRemove).not.toHaveBeenCalled()
 }
 
-async function removeForGood({ canvas, userEvent, args }: PlayStep) {
-  await userEvent.click(canvas.getByRole('button', { name: 'Edit' }))
-  await userEvent.click(canvas.getByRole('button', { name: REMOVE_DAILY }))
-
-  await waitFor(async function findRemovedCard() {
-    await expect(args.onRemove).toHaveBeenCalledExactlyOnceWith(dailyCard.id)
-  }, WAITING_TIME)
+async function removeForGood(step: PlayStep) {
+  await removeDailyCard(step)
+  await waitUntilDailyIsRemoved(step)
 }
 
-async function failToRemove({ canvas, userEvent }: PlayStep) {
-  await userEvent.click(canvas.getByRole('button', { name: 'Edit' }))
-  await userEvent.click(canvas.getByRole('button', { name: REMOVE_DAILY }))
+async function failToRemove(step: PlayStep) {
+  const { canvas } = step
+
+  await removeDailyCard(step)
 
   const problems = await canvas.findAllByText(
     'This card could not be removed. Try again.',
@@ -92,9 +89,12 @@ async function failToRemove({ canvas, userEvent }: PlayStep) {
   )
 
   await expect(problems.length).toBeGreaterThan(0)
-  await expect(
-    await canvas.findByRole('button', { name: REMOVE_DAILY }),
-  ).toBeVisible()
+  // The card fades in again.
+  await waitFor(async function findTheCardAgain() {
+    await expect(
+      canvas.getByRole('button', { name: REMOVE_DAILY }),
+    ).toBeVisible()
+  })
 }
 
 async function findNoExpiredChoice({ canvas, args }: PlayStep) {
@@ -124,6 +124,107 @@ async function loseTheRowWhileUndoing({ canvas, userEvent, args }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: BRING_ALL }))
   await expect(canvas.queryByRole('radio', { name: DAILY_NAME })).toBeNull()
 }
+
+function wait(milliseconds: number) {
+  return new Promise(function waitForIt(resolve) {
+    setTimeout(resolve, milliseconds)
+  })
+}
+
+async function removeDailyCard({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Edit' }))
+  await userEvent.click(canvas.getByRole('button', { name: REMOVE_DAILY }))
+  // Presses somewhere else, so neither the mouse nor the focus is on the row.
+  await userEvent.click(canvas.getByText(copy.sampleLabel))
+}
+
+function waitUntilDailyIsRemoved({ args }: PlayStep) {
+  return waitFor(async function findRemovedCard() {
+    await expect(args.onRemove).toHaveBeenCalledExactlyOnceWith(dailyCard.id)
+  }, WAITING_TIME)
+}
+
+async function pressAMomentTooLate(step: PlayStep) {
+  const { canvas, userEvent } = step
+
+  await removeDailyCard(step)
+  await waitUntilDailyIsRemoved(step)
+
+  const removeNext = canvas.getByRole('button', { name: REMOVE_WORK })
+
+  await userEvent.click(removeNext)
+  await expect(canvas.queryByRole('button', { name: 'Undo' })).toBeNull()
+
+  await wait(ROWS_ARE_STILL)
+  await userEvent.click(removeNext)
+  await expect(
+    await canvas.findByRole('button', { name: 'Undo' }),
+  ).toBeVisible()
+}
+
+async function letGoAfterTheRowsMoved(step: PlayStep) {
+  const { canvas } = step
+
+  await removeDailyCard(step)
+
+  const removeNext = canvas.getByRole('button', { name: REMOVE_WORK })
+
+  await fireEvent.pointerDown(removeNext)
+  await waitUntilDailyIsRemoved(step)
+  await wait(ROWS_ARE_STILL)
+  await fireEvent.pointerUp(removeNext)
+  await fireEvent.click(removeNext)
+  await expect(canvas.queryByRole('button', { name: 'Undo' })).toBeNull()
+}
+
+async function stayOnTheRow(step: PlayStep) {
+  const { canvas, userEvent, args } = step
+
+  await removeDailyCard(step)
+
+  const undoButton = canvas.getByRole('button', { name: 'Undo' })
+
+  await userEvent.hover(undoButton)
+  await wait(TIME_IS_OVER)
+  await expect(args.onRemove).not.toHaveBeenCalled()
+
+  await fireEvent.touchStart(undoButton)
+  await userEvent.hover(canvas.getByText(copy.sampleLabel))
+  await wait(TIME_IS_OVER)
+  await expect(args.onRemove).not.toHaveBeenCalled()
+
+  undoButton.focus()
+  await fireEvent.touchEnd(undoButton)
+  await wait(TIME_IS_OVER)
+  await expect(args.onRemove).not.toHaveBeenCalled()
+
+  undoButton.blur()
+  await waitUntilDailyIsRemoved(step)
+}
+
+async function takeTimeWithAScreenReader(step: PlayStep) {
+  await removeDailyCard(step)
+  await wait(TIME_IS_OVER)
+  await expect(step.args.onRemove).not.toHaveBeenCalled()
+  await waitUntilDailyIsRemoved(step)
+}
+
+function pretendScreenReaderOnIphone() {
+  const usualPlatform = Platform.OS
+  const reader = spyOn(AccessibilityInfo, 'isScreenReaderEnabled')
+
+  reader.mockResolvedValue(true)
+  Platform.OS = 'ios'
+
+  return function stopPretending() {
+    Platform.OS = usualPlatform
+    reader.mockRestore()
+  }
+}
+
+const REMOVE_WORK = 'Remove: Mastercard, ending in 8210'
+const ROWS_ARE_STILL = 800
+const TIME_IS_OVER = 1400
 
 const DROP_DAILY = 'Load cards without the first'
 const BRING_ALL = 'Load all cards'
@@ -174,6 +275,35 @@ export const RowGoneWhileUndoing: Story = {
   },
   render: showCardsThatChange,
   play: loseTheRowWhileUndoing,
+}
+
+export const UndoPressedTooLate: Story = {
+  args: {
+    undoSeconds: 1,
+  },
+  play: pressAMomentTooLate,
+}
+
+export const PressFromBeforeTheMovement: Story = {
+  args: {
+    undoSeconds: 1,
+  },
+  play: letGoAfterTheRowsMoved,
+}
+
+export const TimeWaitsForSomebodyOnTheRow: Story = {
+  args: {
+    undoSeconds: 1,
+  },
+  play: stayOnTheRow,
+}
+
+export const MoreTimeWithAScreenReader: Story = {
+  args: {
+    undoSeconds: 0.3,
+  },
+  beforeEach: pretendScreenReaderOnIphone,
+  play: takeTimeWithAScreenReader,
 }
 
 export const ChosenWithTheKeyboard: Story = {

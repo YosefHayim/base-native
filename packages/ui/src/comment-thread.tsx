@@ -32,6 +32,7 @@ import { Icon } from './icon'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useStillRows } from './use-still-rows'
 
 export { CommentMark } from './comment-thread-mark'
 export type {
@@ -99,6 +100,11 @@ export function CommentThread({
   const isResolved = resolved ?? isOwnResolved
   const { opening, hiddenCount, answers } = foldThread(comments, isUnfolded)
 
+  const commentIds = comments.map(function readId({ id }) {
+    return id
+  })
+  const { areRowsStill, pressParts } = useStillRows(commentIds.join(' '))
+
   const unseenDeletions = leavingComments.filter(function isUnseen({ id }) {
     const isAnswerSeen = answers.some(function hasId(answer) {
       return answer.id == id
@@ -145,6 +151,19 @@ export function CommentThread({
   function sendAndResolve() {
     sendDraft()
     changeResolved(true)
+  }
+
+  // The field moves up too when a comment above it goes away.
+  function pressSend() {
+    if (areRowsStill()) {
+      sendDraft()
+    }
+  }
+
+  function pressSendAndResolve() {
+    if (areRowsStill()) {
+      sendAndResolve()
+    }
   }
 
   function saveComment(comment: ThreadComment) {
@@ -246,6 +265,7 @@ export function CommentThread({
 
     return (
       <CommentRow
+        areRowsStill={areRowsStill}
         canChange={isOwn && isResolved == false}
         comment={comment}
         hasNext={hasNext}
@@ -277,7 +297,7 @@ export function CommentThread({
   }
 
   return (
-    <View style={[looks.thread, style]}>
+    <View {...pressParts} style={[looks.thread, style]}>
       <Announcement words={spokenState} />
 
       <CrossFade name={view}>
@@ -356,7 +376,7 @@ export function CommentThread({
                             <Button
                               entrance="none"
                               label={labels.sendAndResolve}
-                              onPress={sendAndResolve}
+                              onPress={pressSendAndResolve}
                               size="sm"
                               variant="ghost"
                             />
@@ -364,7 +384,7 @@ export function CommentThread({
                           <Button
                             entrance="none"
                             label={labels.send}
-                            onPress={sendDraft}
+                            onPress={pressSend}
                             size="sm"
                           />
                         </View>

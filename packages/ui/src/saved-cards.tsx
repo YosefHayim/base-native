@@ -27,6 +27,8 @@ import {
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useStillRows } from './use-still-rows'
+import { useUndoSeconds } from './use-undo-hold'
 
 export type { SavedCard } from './saved-cards-rules'
 
@@ -83,6 +85,9 @@ export function SavedCards({
   const [storedCardId, setStoredCardId] = useState(defaultValue)
   const [isEditing, setIsEditing] = useState(false)
   const [removals, setRemovals] = useState<Record<string, Removal>>({})
+  // Removed cards with somebody on their row. Their time to undo stands still.
+  const [heldIds, setHeldIds] = useState<readonly string[]>([])
+  const undoMilliseconds = useUndoSeconds(undoSeconds) * 1000
   // The chosen card that was removed. Undo chooses it again.
   const [unchosenCardId, setUnchosenCardId] = useState<string | null>(null)
   // The chosen card that expired or is not among the cards any more.
@@ -99,6 +104,10 @@ export function SavedCards({
   const shownCards = cards.filter(function isStillThere(card) {
     return removals[card.id] != 'gone'
   })
+  const shownIds = shownCards.map(function readId(card) {
+    return card.id
+  })
+  const { areRowsStill, pressParts } = useStillRows(shownIds.join(' '))
   const usableCards = shownCards.filter(function isUsable(card) {
     const isRemoved = removals[card.id] == 'waiting'
 
@@ -243,15 +252,46 @@ export function SavedCards({
     setIsEditing(isEditingNow == false)
   }
 
+  function changeHold(cardId: string, isHeld: boolean) {
+    setHeldIds(function writeHold(idsBefore) {
+      const otherIds = idsBefore.filter(function isOther(heldId) {
+        return heldId != cardId
+      })
+
+      if (isHeld) {
+        return [...otherIds, cardId]
+      }
+
+      return otherIds
+    })
+  }
+
+  function renewCard(cardId: string) {
+    if (areRowsStill()) {
+      onRenewPress?.(cardId)
+    }
+  }
+
+  function addCard() {
+    if (areRowsStill()) {
+      onAddPress?.()
+    }
+  }
+
   function showRow(card: SavedCard) {
     if (removals[card.id] == 'waiting') {
       return (
         <SavedCardsRemovedRow
-          milliseconds={undoSeconds * 1000}
+          milliseconds={undoMilliseconds}
           undoLabel={labels.undo}
           words={labels.removed(nameCard(card))}
+          onHoldChange={function hold(isHeld) {
+            changeHold(card.id, isHeld)
+          }}
           onUndo={function undo() {
-            bringBack(card.id)
+            if (areRowsStill()) {
+              bringBack(card.id)
+            }
           }}
         />
       )
@@ -265,13 +305,19 @@ export function SavedCards({
         isEditing={isEditingNow}
         isTabStop={card.id == tabStopId}
         labels={labels}
-        onChoose={choosePressedCard}
+        onChoose={function choose() {
+          if (areRowsStill()) {
+            choosePressedCard(card.id)
+          }
+        }}
         onKeep={keepRow}
         onMove={moveChoice}
         onRemove={function remove() {
-          startRemoving(card)
+          if (areRowsStill()) {
+            startRemoving(card)
+          }
         }}
-        onRenewPress={onRenewPress}
+        onRenewPress={onRenewPress && renewCard}
       />
     )
   }
@@ -293,7 +339,7 @@ export function SavedCards({
         )}
       </View>
 
-      <View style={looks.list}>
+      <View {...pressParts} style={looks.list}>
         <View accessibilityLabel={label} role="radiogroup">
           {shownCards.map(function showCard(card, cardIndex) {
             const rowName = removals[card.id] ?? 'card'
@@ -315,7 +361,7 @@ export function SavedCards({
         )}
 
         {onAddPress != null && (
-          <SavedCardsAddRow label={labels.add} onPress={onAddPress} />
+          <SavedCardsAddRow label={labels.add} onPress={addCard} />
         )}
       </View>
 
@@ -323,7 +369,8 @@ export function SavedCards({
         return (
           <UndoTime
             key={cardId}
-            milliseconds={undoSeconds * 1000}
+            isHeld={heldIds.includes(cardId)}
+            milliseconds={undoMilliseconds}
             onEnd={function end() {
               removeForGood(cardId)
             }}
