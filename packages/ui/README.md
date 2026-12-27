@@ -92,15 +92,6 @@ And 40 [moving illustrations](https://yosefhayim.github.io/touchmade/components/
 
 </details>
 
-## Coming from base-native
-
-Up to version 2.2.0 this kit was called `base-native`. Version 3 also changes names in the code, so plan a little time. Controls you copied keep working as they are. For the ones you import from the package:
-
-1. `npm uninstall base-native`, then `npm install touchmade`, and change the name in your imports.
-2. The file `theme` is `design`. Write `design`, `createDesignStyleSheet` and `readDesignColor` for `theme`, `createThemeStyleSheet` and `readThemeColor`. The web colors start with `--tm-` instead of `--bn-`.
-3. Settings have the same name in every control. `typedText` and `onType` are `value` and `onChangeText`, `isOn` and `onToggle` are `checked` and `onCheckedChange`, `isOpen` is `open`. TypeScript shows you each place.
-4. Some files are gone. Use `sheet` for `drawer`, `toast` for `sonner` and `data-table` for `sortable-table`. The `marketing` sections have no successor.
-
 ## Good to know
 
 - Works in apps made with Expo 58 or Expo 59 (React 19.3 and React Native 0.88 or 0.89). About two thirds of the controls draw with [react-native-svg](https://github.com/software-mansion/react-native-svg), so your app needs it for those: `npx expo install react-native-svg`.
