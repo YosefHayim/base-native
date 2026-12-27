@@ -1,6 +1,7 @@
 import {
   DataTable,
   type DataTableColumn,
+  type DataTableQuestion,
   type DataTableSort,
   type DataTableStatus,
 } from 'base-native/data-table'
@@ -147,7 +148,7 @@ export function DataTablePreview() {
           />
         </SampleCase>
 
-        <SampleCase api="server" name={copy.serverName} span="half">
+        <SampleCase api="onAskServer" name={copy.serverName} span="half">
           <ServerExample />
         </SampleCase>
 
@@ -194,7 +195,7 @@ export function DataTablePreview() {
         </SampleCase>
 
         <SampleCase api='status="error"' name={copy.errorName} span="half">
-          <ErrorExample />
+          <ErrorExample rows={[]} />
         </SampleCase>
 
         <SampleCase api="rows={[]}" name={copy.emptyName} span="half">
@@ -219,6 +220,14 @@ export function DataTablePreview() {
             pageSize={6}
             rows={INVOICES}
           />
+        </SampleCase>
+
+        <SampleCase
+          api='status="error" with rows'
+          name={copy.oldRowsName}
+          span="full"
+        >
+          <ErrorExample rows={FIRST_SERVER_ANSWER} />
         </SampleCase>
       </SampleGroup>
     </SampleBoard>
@@ -260,58 +269,54 @@ function EndlessExample() {
   )
 }
 
+// This server knows no filters, so its columns offer none.
+const SERVER_COLUMNS = SHORT_COLUMNS.map(function withoutFilter(column) {
+  return { ...column, filterable: false }
+})
+
+const FIRST_SERVER_SORT: DataTableSort = {
+  columnId: 'amount',
+  direction: 'descending',
+}
+
+const FIRST_SERVER_ANSWER = readServerPage({ sort: FIRST_SERVER_SORT, page: 1 })
+
 // Stands in for a server that sorts and cuts the pages itself.
 function ServerExample() {
-  const [sort, setSort] = useState<DataTableSort>({
-    columnId: 'amount',
-    direction: 'descending',
-  })
-  const [page, setPage] = useState(1)
-  const [answer, setAnswer] = useState(function readFirstAnswer() {
-    return readServerPage(sort, page)
-  })
+  const [answer, setAnswer] = useState(FIRST_SERVER_ANSWER)
   const [status, setStatus] = useState<DataTableStatus>('ready')
   const answerLater = useLaterAnswer()
 
-  function ask(nextSort: DataTableSort, nextPage: number) {
-    setSort(nextSort)
-    setPage(nextPage)
+  function askServer(question: DataTableQuestion) {
     setStatus('loading')
 
     answerLater(function bringPage() {
-      setAnswer(readServerPage(nextSort, nextPage))
+      setAnswer(readServerPage(question))
       setStatus('ready')
     })
   }
 
-  function sortOnServer(nextSort: DataTableSort) {
-    ask(nextSort, 1)
-  }
-
-  function turnOnServer(nextPage: number) {
-    ask(sort, nextPage)
-  }
-
   return (
     <DataTable
-      columns={SHORT_COLUMNS}
+      columns={SERVER_COLUMNS}
+      defaultSort={FIRST_SERVER_SORT}
       entrance="none"
       label={copy.serverName}
-      onPageChange={turnOnServer}
-      onSortChange={sortOnServer}
-      page={page}
+      onAskServer={askServer}
       pageSize={SERVER_PAGE_SIZE}
       rowCount={INVOICES.length}
       rows={answer}
-      server
       showSearch={false}
-      sort={sort}
       status={status}
     />
   )
 }
 
-function ErrorExample() {
+interface ErrorExampleProps {
+  rows: readonly Invoice[]
+}
+
+function ErrorExample({ rows }: ErrorExampleProps) {
   const [status, setStatus] = useState<DataTableStatus>('error')
   const answerLater = useLaterAnswer()
 
@@ -330,17 +335,19 @@ function ErrorExample() {
       label={copy.errorName}
       onRetry={tryAgain}
       pageSize={6}
-      rows={[]}
+      rows={rows}
       status={status}
     />
   )
 }
 
-function readServerPage(sort: DataTableSort, page: number) {
-  const sortedInvoices = INVOICES.toSorted(function compare(left, right) {
-    const order = compareInvoices(left, right, sort.columnId)
+type SortAndPage = Pick<DataTableQuestion, 'sort' | 'page'>
 
-    if (sort.direction == 'descending') {
+function readServerPage({ sort, page }: SortAndPage) {
+  const sortedInvoices = INVOICES.toSorted(function compare(left, right) {
+    const order = compareInvoices(left, right, sort?.columnId)
+
+    if (sort?.direction == 'descending') {
       return -order
     }
 
@@ -352,7 +359,7 @@ function readServerPage(sort: DataTableSort, page: number) {
   return sortedInvoices.slice(start, start + SERVER_PAGE_SIZE)
 }
 
-function compareInvoices(left: Invoice, right: Invoice, columnId: string) {
+function compareInvoices(left: Invoice, right: Invoice, columnId?: string) {
   if (columnId == 'amount') {
     return left.amount - right.amount
   }

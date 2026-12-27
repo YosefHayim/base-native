@@ -68,6 +68,14 @@ export interface DataTableAction {
   onPress: (selectedIds: readonly string[]) => void
 }
 
+export interface DataTableQuestion {
+  sort: DataTableSort | null
+  search: string
+  filters: readonly DataTableFilter[]
+  // Counted from 1.
+  page: number
+}
+
 export interface DataTableSettings<Row extends DataTableRow> {
   label: string
   columns: readonly DataTableColumn<Row>[]
@@ -97,7 +105,9 @@ export interface DataTableSettings<Row extends DataTableRow> {
   page?: number
   defaultPage?: number
   onPageChange?: (page: number) => void
-  server?: boolean
+  // With it the rows arrive sorted, filtered and cut into pages. Every change
+  // asks once, with everything the server has to know.
+  onAskServer?: (question: DataTableQuestion) => void
   rowCount?: number
   status?: DataTableStatus
   onRetry?: () => void
@@ -160,13 +170,15 @@ export function useDataTableState<Row extends DataTableRow>(
   const {
     columns,
     rows,
-    server: isSortedElsewhere = false,
+    onAskServer,
     pageSize,
     status = 'ready',
     selectable: isSelectable = false,
     size = 'md',
     onRowPress,
   } = settings
+
+  const isSortedElsewhere = onAskServer != null
 
   // A page stands there whole. Endless rows scroll inside the table.
   let mostHeight = settings.height ?? null
@@ -316,40 +328,55 @@ export function useDataTableState<Row extends DataTableRow>(
 
   const isFiltered = filters.length > 0 || search.trim() != ''
 
-  function goToFirstPage() {
-    if (page != 1) {
-      setPage(1)
+  // A new sort, search or filter starts at the first page. All of it goes to the
+  // server together, so a new sort is never followed by the old one.
+  function ask(change: Partial<DataTableQuestion>) {
+    const question = { sort, search, filters, page: 1, ...change }
+
+    if (question.page != page) {
+      setPage(question.page)
     }
+
+    onAskServer?.(question)
+  }
+
+  function turnToPage(nextPage: number) {
+    ask({ page: nextPage })
   }
 
   function sortBy(columnId: string) {
-    setSort(pickNextSort(sort, columnId))
-    goToFirstPage()
+    const nextSort = pickNextSort(sort, columnId)
+
+    setSort(nextSort)
+    ask({ sort: nextSort })
   }
 
   function searchFor(nextSearch: string) {
     setSearch(nextSearch)
-    goToFirstPage()
+    ask({ search: nextSearch })
+  }
+
+  function changeFilters(nextFilters: readonly DataTableFilter[]) {
+    setFilters(nextFilters)
+    ask({ filters: nextFilters })
   }
 
   function putFilter(filter: DataTableFilter) {
-    setFilters(changeFilter(filters, filter))
-    goToFirstPage()
+    changeFilters(changeFilter(filters, filter))
   }
 
   function removeFilter(columnId: string) {
-    setFilters(
+    changeFilters(
       filters.filter(function isOtherColumn(filter) {
         return filter.columnId != columnId
       }),
     )
-    goToFirstPage()
   }
 
   function clearFilters() {
     setFilters([])
     setSearch('')
-    goToFirstPage()
+    ask({ filters: [], search: '' })
   }
 
   function pressCheck(rowId: string, isSpan: boolean) {
@@ -475,7 +502,8 @@ export function useDataTableState<Row extends DataTableRow>(
     selected,
     hiddenColumnIds,
     setTableWidth,
-    setPage,
+    isSortedElsewhere,
+    turnToPage,
     sortBy,
     searchFor,
     putFilter,

@@ -73,6 +73,29 @@ export function TableMessage({ view }: TableMessageProps) {
   )
 }
 
+// The rows from before stay, so this says that they are not the new ones.
+export function OldRowsNotice() {
+  const looks = useLooks(describeLooks)
+  const { labels, onRetry } = useDataTable()
+
+  return (
+    <View accessibilityRole="alert" style={looks.notice}>
+      <Icon color="destructive" height={16} name="warning" width={16} />
+      <Text style={looks.noticeWords}>{labels.oldRows}</Text>
+
+      {onRetry != null && (
+        <Button
+          entrance="none"
+          label={labels.retry}
+          onPress={onRetry}
+          size="sm"
+          variant="outline"
+        />
+      )}
+    </View>
+  )
+}
+
 function pickMessage(view: MessageView, labels: DataTableLabels): MessageWords {
   switch (view) {
     case 'error':
@@ -207,6 +230,18 @@ function describeLooks(theme: Theme) {
     },
     action: {
       marginTop: 12,
+    },
+    notice: {
+      minHeight: 44,
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: 8,
+      paddingStart: 12,
+    },
+    noticeWords: {
+      flex: 1,
+      color: theme.foreground,
+      fontSize: theme.labelSize - 1,
     },
     waitingRow: {
       flexDirection: 'row',

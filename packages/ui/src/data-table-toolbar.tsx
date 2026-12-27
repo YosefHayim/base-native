@@ -102,6 +102,11 @@ function ChosenRows() {
     hiddenLabel = labels.notShown(writeCount(hiddenCount, table))
   }
 
+  // With a server the table knows one page only, and not why a row is missing.
+  if (hiddenCount > 0 && table.isSortedElsewhere) {
+    hiddenLabel = labels.notOnThisPage(writeCount(hiddenCount, table))
+  }
+
   const isWholePageChosen =
     countChosen(table.shownIds, selected) == table.shownIds.length
   const isMoreToChoose = isWholePageChosen && chosenInSight < matchingIds.length

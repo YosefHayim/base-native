@@ -110,7 +110,6 @@ const looks = StyleSheet.create({
   },
   heading: {
     gap: 2,
-    paddingStart: 12,
   },
   title: {
     color: theme.foreground,

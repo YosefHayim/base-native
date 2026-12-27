@@ -264,7 +264,7 @@ function ChoiceFilter({ column }: ColumnFilterProps) {
   }
 
   // The app's server knows the counts, the table does not.
-  const isCounted = column.choices == null
+  const isCounted = column.choices == null && table.isSortedElsewhere == false
 
   return (
     <ScrollView style={looks.choices}>

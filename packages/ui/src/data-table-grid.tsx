@@ -41,7 +41,7 @@ import {
   type DataTableState,
   useDataTable,
 } from './data-table-state'
-import { TableMessage, WaitingRows } from './data-table-states'
+import { OldRowsNotice, TableMessage, WaitingRows } from './data-table-states'
 import { ListFooter } from './list-footer'
 import { isNearTheEnd } from './list-footer-next-page'
 import type { Theme } from './theme'
@@ -79,7 +79,9 @@ export function DataTableGrid({ style }: DataTableGridProps) {
   const rowActions = useRowActions(table, setActive)
   const headerCheck = readHeaderCheck(table.shownIds, table.selected)
 
-  useMoreRows(place)
+  const listKey = JSON.stringify([table.search, table.filters, table.sort])
+
+  useMoreRows(place, listKey)
 
   // The same function every time, or every row would be drawn again.
   const takeFocusWish = useCallback(function takeWishOnce() {
@@ -281,6 +283,8 @@ export function DataTableGrid({ style }: DataTableGridProps) {
 
   return (
     <sharedFocusWish.Provider value={takeFocusWish}>
+      {table.status == 'error' && table.view == 'rows' && <OldRowsNotice />}
+
       <View
         onKeyDown={handleKeyDown}
         onLayout={measureTable}
@@ -300,7 +304,7 @@ export function DataTableGrid({ style }: DataTableGridProps) {
           headerHeight={HEADER_HEIGHT}
           // A new page begins at its top.
           key={table.shownPage.page}
-          listKey={JSON.stringify([table.search, table.filters, table.sort])}
+          listKey={listKey}
           mostHeight={mostHeight}
           onPlaceChange={followPlace}
           pinnedWidth={countPinnedWidth(shownColumns, checkColumns)}
@@ -425,18 +429,26 @@ function useRowActions(
 }
 
 // Asks for the next rows shortly before the end, once for each length of the
-// list.
-function useMoreRows(place: TablePlace) {
-  const { allLines, matchingLines, moreStatus, onLoadMore, rowHeight, view } =
-    useDataTable()
+// list. A new sort, search or filter is a new list, also when it is as long.
+function useMoreRows(place: TablePlace, listKey: string) {
+  const table = useDataTable()
+  const { moreStatus, onLoadMore, rowHeight, status, view } = table
   const askedAtCount = useRef(-1)
-  const rowCount = allLines.length
-  const rowsHeight = matchingLines.length * rowHeight
+  const askedListKey = useRef(listKey)
+  const rowCount = table.allLines.length
+  const rowsHeight = table.matchingLines.length * rowHeight
 
   useEffect(
     function askNearTheEnd() {
+      // Until the table is back at its top, the place is that of the old list.
+      if (askedListKey.current != listKey && place.scrolledDown <= 0) {
+        askedListKey.current = listKey
+        askedAtCount.current = -1
+      }
+
       const isFree =
         moreStatus == 'idle' &&
+        status == 'ready' &&
         view == 'rows' &&
         askedAtCount.current != rowCount
 
@@ -455,7 +467,16 @@ function useMoreRows(place: TablePlace) {
         onLoadMore?.()
       }
     },
-    [moreStatus, onLoadMore, place, rowCount, rowsHeight, view],
+    [
+      listKey,
+      moreStatus,
+      onLoadMore,
+      place,
+      rowCount,
+      rowsHeight,
+      status,
+      view,
+    ],
   )
 }
 

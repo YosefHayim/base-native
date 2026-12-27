@@ -48,6 +48,6 @@ export const dataTablePlayground = createPlayground({
     pageSize: { type: 'number', least: 1, most: 4, step: 1 },
   },
   dataTypes: { columns: 'DataTableColumn<(typeof rows)[number]>[]' },
-  leavesOut: ['page', 'defaultPage', 'rowCount', 'server'],
+  leavesOut: ['page', 'defaultPage', 'rowCount'],
   isWide: true,
 })

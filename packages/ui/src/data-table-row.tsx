@@ -281,6 +281,7 @@ function LineCell({
           column.isPinned && { backgroundColor: rowColor },
           column.isLastPinned && isScrolled && looks.lastPinnedCell,
           column.kind == 'number' && looks.numberCell,
+          column.mostLines > 1 && looks.cellInNarrowTable,
         ]}
         {...describeOnWeb({
           'aria-colindex': columnIndex + 1,
@@ -488,8 +489,13 @@ function describeLooks(theme: Theme) {
       minWidth: 0,
       alignItems: 'center',
       flexDirection: 'row',
-      paddingHorizontal: 12,
+      paddingStart: 12,
+      paddingEnd: 12,
       outlineOffset: -2,
+    },
+    // A name uses the free room behind it before it takes a second line.
+    cellInNarrowTable: {
+      paddingEnd: 4,
     },
     lastPinnedCell: {
       borderEndWidth: StyleSheet.hairlineWidth,

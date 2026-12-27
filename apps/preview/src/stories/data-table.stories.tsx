@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
-import { DataTable } from 'base-native/data-table'
+import { DataTable, type DataTableStatus } from 'base-native/data-table'
 import type { ListFooterStatus } from 'base-native/list-footer'
 import { useState } from 'react'
 import { View } from 'react-native'
@@ -267,60 +267,260 @@ async function asksOnceForMoreRows({ canvas, userEvent }: PlayStep) {
   await expect(askForMore).toHaveBeenCalledTimes(3)
 }
 
-const sortOnServer = fn()
-const filterOnServer = fn()
-const searchOnServer = fn()
+const askServer = fn()
+const askAgain = fn()
 
+// The buttons under the table are its server.
 function ServerApp() {
+  const [status, setStatus] = useState<DataTableStatus>('ready')
+  const [firstRow, setFirstRow] = useState(0)
+
+  function fail() {
+    setStatus('error')
+  }
+
+  function bringOtherRows() {
+    setFirstRow(firstRow + SERVER_ROWS)
+    setStatus('ready')
+  }
+
   return (
-    <DataTable
-      columns={INVOICE_COLUMNS}
-      entrance="none"
-      label="Rows as the server sent them"
-      onFiltersChange={filterOnServer}
-      onSearchChange={searchOnServer}
-      onSortChange={sortOnServer}
-      rowCount={INVOICE_COUNT}
-      rows={INVOICES.slice(0, 6)}
-      server
-    />
+    <View>
+      <DataTable
+        columns={INVOICE_COLUMNS}
+        entrance="none"
+        label="Rows as the server sent them"
+        onAskServer={askServer}
+        onRetry={askAgain}
+        pageSize={SERVER_ROWS}
+        rowCount={INVOICE_COUNT}
+        rows={INVOICES.slice(firstRow, firstRow + SERVER_ROWS)}
+        selectable
+        status={status}
+      />
+      <Button label="The server fails" onPress={fail} />
+      <Button label="Other rows arrive" onPress={bringOtherRows} />
+    </View>
   )
 }
 
-async function leavesTheWorkToTheServer({ canvas, userEvent }: PlayStep) {
+const SERVER_ROWS = 6
+const BY_AMOUNT = { columnId: 'amount', direction: 'ascending' }
+
+function readRows(table: HTMLElement) {
+  const [, ...rows] = within(table).getAllByRole('row')
+
+  return rows.map(function readRow(row) {
+    return row.textContent
+  })
+}
+
+async function asksTheServerOneWholeQuestion({ canvas, userEvent }: PlayStep) {
   const page = within(document.body)
   const table = await canvas.findByRole('grid')
+  const sentRows = readRows(table)
 
-  function readRows() {
-    return within(table)
-      .getAllByRole('row')
-      .slice(1)
-      .map(function readRow(row) {
-        return row.textContent
-      })
+  async function turnToTheSecondPage() {
+    await userEvent.click(canvas.getByRole('button', { name: 'Next page' }))
+    askServer.mockClear()
   }
 
-  const sentRows = readRows()
+  askServer.mockClear()
+  await userEvent.click(canvas.getByRole('button', { name: 'Next page' }))
+  await expect(askServer.mock.calls).toEqual([
+    [{ sort: null, search: '', filters: [], page: 2 }],
+  ])
 
+  askServer.mockClear()
   await userEvent.click(canvas.getByRole('button', { name: 'Amount' }))
-  await expect(sortOnServer).toHaveBeenLastCalledWith({
-    columnId: 'amount',
-    direction: 'ascending',
-  })
-  await expect(readRows()).toEqual(sentRows)
+  await expect(askServer.mock.calls).toEqual([
+    [{ sort: BY_AMOUNT, search: '', filters: [], page: 1 }],
+  ])
 
-  await userEvent.type(canvas.getByPlaceholderText('Search'), 'nobody')
-  await expect(searchOnServer).toHaveBeenLastCalledWith('nobody')
-  await expect(readRows()).toEqual(sentRows)
+  await turnToTheSecondPage()
+  await userEvent.type(canvas.getByPlaceholderText('Search'), 'x')
+  await expect(askServer.mock.calls).toEqual([
+    [{ sort: BY_AMOUNT, search: 'x', filters: [], page: 1 }],
+  ])
 
+  await turnToTheSecondPage()
   await userEvent.click(
     canvas.getByRole('button', { name: 'Options for Customer' }),
   )
-  await userEvent.type(await page.findByLabelText('Customer contains'), 'x')
-  await expect(filterOnServer).toHaveBeenLastCalledWith([
-    { kind: 'text', columnId: 'customer', text: 'x' },
+  await userEvent.type(await page.findByLabelText('Customer contains'), 'y')
+  await expect(askServer.mock.calls).toEqual([
+    [
+      {
+        sort: BY_AMOUNT,
+        search: 'x',
+        filters: [{ kind: 'text', columnId: 'customer', text: 'y' }],
+        page: 1,
+      },
+    ],
   ])
-  await expect(readRows()).toEqual(sentRows)
+
+  // The rows wait for the server. The table sorts and filters nothing itself.
+  await expect(readRows(table)).toEqual(sentRows)
+}
+
+async function keepsTheRowsWhenTheServerFails({ canvas, userEvent }: PlayStep) {
+  askAgain.mockClear()
+
+  const table = await canvas.findByRole('grid')
+  const oldRows = readRows(table)
+
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'The server fails' }),
+  )
+
+  await expect(await canvas.findByRole('alert')).toHaveTextContent(
+    'The new rows did not arrive',
+  )
+  await expect(readRows(table)).toEqual(oldRows)
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Try again' }))
+  await expect(askAgain).toHaveBeenCalledTimes(1)
+
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Other rows arrive' }),
+  )
+  await expect(canvas.queryByRole('alert')).toBeNull()
+}
+
+async function saysWhatIsOnOtherPages({ canvas, userEvent }: PlayStep) {
+  const table = await canvas.findByRole('grid')
+  const firstRow = within(table).getAllByRole('row')[1]
+
+  if (firstRow == null) {
+    throw new Error('There are no rows')
+  }
+
+  await userEvent.type(canvas.getByPlaceholderText('Search'), 'a')
+  await userEvent.click(within(firstRow).getByRole('checkbox'))
+  await userEvent.click(canvas.getByRole('button', { name: 'Next page' }))
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Other rows arrive' }),
+  )
+
+  await expect(canvas.getAllByText('1 not on this page')).not.toHaveLength(0)
+  await expect(canvas.queryByText('1 hidden by filters')).toBeNull()
+}
+
+const askForNextRows = fn()
+
+// Endless rows from a server. A new sort brings as many as there were.
+function EndlessServerApp() {
+  const [status, setStatus] = useState<DataTableStatus>('ready')
+  const [firstRow, setFirstRow] = useState(0)
+
+  function waitForRows() {
+    setStatus('loading')
+  }
+
+  function bringSortedRows() {
+    setFirstRow(100)
+    setStatus('ready')
+  }
+
+  return (
+    <View>
+      <DataTable
+        columns={INVOICE_COLUMNS}
+        entrance="none"
+        height={320}
+        label="Endless from the server"
+        moreStatus="idle"
+        onAskServer={waitForRows}
+        onLoadMore={askForNextRows}
+        rows={INVOICES.slice(firstRow, firstRow + 25)}
+        status={status}
+      />
+      <Button label="The sorted rows arrive" onPress={bringSortedRows} />
+    </View>
+  )
+}
+
+async function asksAgainAfterANewSort({ canvas, userEvent }: PlayStep) {
+  askForNextRows.mockClear()
+
+  const table = await canvas.findByRole('grid')
+  const scroller = table.firstElementChild
+
+  if (scroller == null) {
+    throw new Error('The table does not scroll')
+  }
+
+  await scrollUpAndDown(scroller)
+  await expect(askForNextRows).toHaveBeenCalledTimes(1)
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Amount' }))
+  await waitForTheScreen()
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'The sorted rows arrive' }),
+  )
+  await waitForTheScreen()
+  await expect(askForNextRows).toHaveBeenCalledTimes(1)
+
+  await scrollUpAndDown(scroller)
+  await expect(askForNextRows).toHaveBeenCalledTimes(2)
+}
+
+async function keepsANewSortFromTheSecondPage({ canvas, userEvent }: PlayStep) {
+  const table = await canvas.findByRole('grid', {
+    name: 'Sorted by your server',
+  })
+
+  const tableWithFooter = table.parentElement
+
+  if (tableWithFooter == null) {
+    throw new Error('The table has no footer')
+  }
+
+  await userEvent.click(
+    within(tableWithFooter).getByRole('button', { name: 'Next page' }),
+  )
+  await userEvent.click(within(table).getByRole('button', { name: 'Customer' }))
+
+  await waitFor(
+    async function isSortedByCustomer() {
+      for (const row of readRows(table)) {
+        await expect(row).toContain('Alder & Finch')
+      }
+    },
+    { timeout: 3000 },
+  )
+}
+
+const PHONE_WIDTH = 271
+
+function PhoneTable() {
+  return (
+    <View style={{ width: PHONE_WIDTH }}>
+      <DataTable
+        columns={INVOICE_COLUMNS}
+        defaultSort={{ columnId: 'due', direction: 'ascending' }}
+        entrance="none"
+        label="On a phone"
+        rows={INVOICES}
+        selectable
+      />
+    </View>
+  )
+}
+
+async function keepsShortNamesOnOneLine({ canvas }: PlayStep) {
+  const table = await canvas.findByRole('grid')
+
+  function readHeight(name: string) {
+    return within(table).getAllByText(name)[0]?.offsetHeight
+  }
+
+  await waitFor(async function isMeasured() {
+    await expect(readHeight('Orchard Lane School')).toBe(32)
+  })
+
+  await expect(readHeight('Fjord Outfitters')).toBe(16)
+  await expect(readHeight('Vantage Freight')).toBe(16)
 }
 
 const LONGER_THAN_TWO_ANSWERS = 1600
@@ -360,9 +560,34 @@ async function keepsTheNewestAnswer({ canvas, userEvent }: PlayStep) {
 
 export const AsksOnce: Story = { render: SlowApp, play: asksOnceForMoreRows }
 
-export const ServerWorks: Story = {
+export const AsksOneQuestion: Story = {
   render: ServerApp,
-  play: leavesTheWorkToTheServer,
+  play: asksTheServerOneWholeQuestion,
+}
+
+export const KeepsRowsAfterAFailure: Story = {
+  render: ServerApp,
+  play: keepsTheRowsWhenTheServerFails,
+}
+
+export const SaysWhatIsElsewhere: Story = {
+  render: ServerApp,
+  play: saysWhatIsOnOtherPages,
+}
+
+export const AsksAgainAfterASort: Story = {
+  render: EndlessServerApp,
+  play: asksAgainAfterANewSort,
+}
+
+export const KeepsANewSort: Story = {
+  render: DataTablePreview,
+  play: keepsANewSortFromTheSecondPage,
+}
+
+export const NamesOnOneLine: Story = {
+  render: PhoneTable,
+  play: keepsShortNamesOnOneLine,
 }
 
 export const NewestAnswer: Story = {

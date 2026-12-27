@@ -40,6 +40,7 @@ export type {
   DataTableAction,
   DataTableColumn,
   DataTableColumnKind,
+  DataTableQuestion,
   DataTableRow,
   DataTableSize,
   DataTableStatus,
@@ -94,11 +95,11 @@ export function DataTableFooter({ style }: DataTableFooterProps) {
   const { labels, shownPage, isPaged, knownCount } = table
 
   function turnBack() {
-    table.setPage(shownPage.page - 1)
+    table.turnToPage(shownPage.page - 1)
   }
 
   function turnForward() {
-    table.setPage(shownPage.page + 1)
+    table.turnToPage(shownPage.page + 1)
   }
 
   if (table.view != 'rows') {
@@ -108,7 +109,8 @@ export function DataTableFooter({ style }: DataTableFooterProps) {
   const count = writeCount(knownCount, table)
   let place = labels.rows(count)
 
-  if (isPaged) {
+  // After an error the rows are still those of another page.
+  if (isPaged && table.status != 'error') {
     const from = writeCount(shownPage.from, table)
     const to = writeCount(shownPage.to, table)
 

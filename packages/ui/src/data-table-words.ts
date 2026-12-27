@@ -35,6 +35,7 @@ export interface DataTableLabels {
   clearSelection: string
   selected: (count: string) => string
   notShown: (count: string) => string
+  notOnThisPage: (count: string) => string
   ascending: string
   descending: string
   rows: (count: string) => string
@@ -45,6 +46,8 @@ export interface DataTableLabels {
   loadingMore: string
   errorTitle: string
   errorDescription: string
+  // Above rows from before, when newer ones did not arrive.
+  oldRows: string
   retry: string
   emptyTitle: string
   emptyDescription: string
@@ -84,6 +87,7 @@ export const englishLabels: DataTableLabels = {
   clearSelection: 'Clear selection',
   selected: writeSelected,
   notShown: writeNotShown,
+  notOnThisPage: writeNotOnThisPage,
   ascending: 'Ascending',
   descending: 'Descending',
   rows: writeRows,
@@ -94,6 +98,7 @@ export const englishLabels: DataTableLabels = {
   loadingMore: 'Loading more',
   errorTitle: 'The rows did not arrive',
   errorDescription: 'Check your connection and try again.',
+  oldRows: 'The new rows did not arrive',
   retry: 'Try again',
   emptyTitle: 'Nothing here yet',
   emptyDescription: 'New rows appear here.',
@@ -210,6 +215,10 @@ function writeSelected(count: string): string {
 
 function writeNotShown(count: string): string {
   return `${count} hidden by filters`
+}
+
+function writeNotOnThisPage(count: string): string {
+  return `${count} not on this page`
 }
 
 function writeRows(count: string): string {

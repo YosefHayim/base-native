@@ -31,7 +31,8 @@
   "hebrewFilter": "סינון",
   "hebrewColumns": "עמודות",
   "hebrewSearch": "חיפוש",
-  "statesTitle": "When there are no rows",
+  "statesTitle": "Loading, empty, failed",
+  "oldRowsName": "Rows from before",
   "statesNote": "The headings stay in place, so nothing jumps when the rows arrive",
   "loadingName": "Loading",
   "errorName": "Error",
@@ -51,7 +52,7 @@
     {
       "name": "DataTable columns",
       "kind": "DataTableColumn<Row>[]",
-      "notes": "Required. Each has an id, the name of the field in your row, and a heading. kind is text, number or choice and decides the alignment and the filter. Optional: width, pinned, sortable, filterable, choices, formatValue, renderCell. Keep the list outside the component or in useMemo."
+      "notes": "Required. Each has an id, the name of the field in your row, and a heading. kind is text, number, date or choice and decides the alignment and the filter. A date is written as 2027-05-01, with or without a time behind it. While nobody changed a width, the columns share the room in proportion to their width. Optional: width, pinned, sortable, filterable, choices, formatValue, renderCell. Keep the list outside the component or in useMemo."
     },
     {
       "name": "DataTable rows",
@@ -96,7 +97,7 @@
     {
       "name": "DataTable filters",
       "kind": "DataTableFilter[]",
-      "notes": "One filter per column at most: text, range or choices. When your app holds them."
+      "notes": "One filter per column at most: text, range, dates or choices. When your app holds them."
     },
     {
       "name": "DataTable defaultFilters",
@@ -184,9 +185,9 @@
       "notes": "Runs when a page is turned, and with 1 when a sort, search or filter changes."
     },
     {
-      "name": "DataTable server",
-      "kind": "boolean",
-      "notes": "Default false. The rows arrive sorted, filtered and cut into pages, so the table changes nothing about them. Use the on… settings to ask your server."
+      "name": "DataTable onAskServer",
+      "kind": "(question) => void",
+      "notes": "For rows that your server sorts, filters and cuts into pages. The table then changes nothing about them. Runs once for every new sort, search, filter or page, always with all four: sort, search, filters and page. Set status to loading until the rows are here, and drop an answer when a newer question was asked. Pass choices for a choice column, because the table only knows the rows of one page."
     },
     {
       "name": "DataTable rowCount",
@@ -196,7 +197,7 @@
     {
       "name": "DataTable status",
       "kind": "ready | loading | error",
-      "notes": "Default ready. While loading, rows that are already there stay and turn pale."
+      "notes": "Default ready. While loading, rows that are already there stay and turn pale. After an error they stay too, and a line above them says that the new ones did not arrive."
     },
     {
       "name": "DataTable onRetry",
@@ -211,7 +212,7 @@
     {
       "name": "DataTable onLoadMore",
       "kind": "() => void",
-      "notes": "Runs once shortly before the last row is reached."
+      "notes": "Runs once shortly before the last row is reached, and again after a new sort, search or filter."
     },
     {
       "name": "DataTable onRowPress",
