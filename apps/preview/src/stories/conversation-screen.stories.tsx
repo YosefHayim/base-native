@@ -150,23 +150,148 @@ function findScroller(element: HTMLElement) {
   return scroller
 }
 
-// The list draws a screen or two around what is in sight, a moment later.
-async function waitForStillness(scroller: HTMLElement) {
-  let heightBefore = 0
+// Short enough to be drawn at once. Noa takes one back that is out of sight.
+function ShrinkingConversation() {
+  const [messages, setMessages] = useState(longMessages.slice(0, 18))
 
-  await waitFor(
-    function isStill() {
-      const height = scroller.scrollHeight
-      const wasHeight = heightBefore
-
-      heightBefore = height
-      expect(height).toBe(wasHeight)
-    },
-    { interval: 200, timeout: 5000 },
+  return (
+    <>
+      <ConversationScreen
+        conversationId="noa"
+        messages={messages}
+        person={noa}
+        onSend={fn()}
+      />
+      <Pressable
+        role="button"
+        onPress={function deleteAsNoa() {
+          setMessages(messages.toSpliced(15, 1))
+        }}
+      >
+        <Text>Noa deletes one</Text>
+      </Pressable>
+    </>
   )
 }
 
-async function keepPlace({ canvas, userEvent }: PlayStep) {
+async function keepPlaceAtOldest({ canvas, userEvent }: PlayStep) {
+  const scroller = findScroller(canvas.getByText('Cup 17', { exact: false }))
+
+  scroller.scrollTop = scroller.scrollHeight
+  await canvas.findByRole('button', { name: 'Go to the newest message' })
+
+  const topBefore = readTop(canvas.getByText('Cup 0'))
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Noa deletes one' }))
+  await waitFor(function isDeleted() {
+    expect(canvas.queryByText('Cup 15', { exact: false })).toBeNull()
+  })
+  await expect(
+    Math.abs(readTop(canvas.getByText('Cup 0')) - topBefore),
+  ).toBeLessThan(1)
+}
+
+const EDITED_TEXT =
+  'The kiln is free on Thursday, and again on Sunday. '.repeat(20)
+
+// Noa makes a new message much longer, between two looks at the old one.
+function EditedConversation() {
+  const [messages, setMessages] = useState([
+    ...longMessages.slice(290, 340),
+    ...longMessages.slice(1985, 1995),
+  ])
+
+  return (
+    <>
+      <ConversationScreen
+        conversationId="noa"
+        messages={messages}
+        person={noa}
+        onSend={fn()}
+      />
+      <Pressable
+        role="button"
+        onPress={function editAsNoa() {
+          setMessages(
+            messages.map(function editOne(message) {
+              if (message.id == 'long-1988') {
+                return { ...message, text: EDITED_TEXT }
+              }
+
+              return message
+            }),
+          )
+        }}
+      >
+        <Text>Noa edits one</Text>
+      </Pressable>
+    </>
+  )
+}
+
+async function goToAnsweredTwice(step: PlayStep) {
+  const { canvas, userEvent } = step
+
+  await goToAnswered(step)
+  await userEvent.click(
+    await canvas.findByRole('button', { name: 'Go to the newest message' }),
+  )
+  await waitFor(function isAtNewest() {
+    expect(
+      canvas.queryByRole('button', { name: 'Go to the newest message' }),
+    ).toBeNull()
+  })
+  await userEvent.click(canvas.getByRole('button', { name: 'Noa edits one' }))
+  await canvas.findByText(EDITED_TEXT.trim())
+  await goToAnswered(step)
+}
+
+// From the newest to a message far up, that was never drawn.
+async function goToAnswered({ canvas, userEvent }: PlayStep) {
+  const quoteName = 'Noa Levi: Cup 304'
+  const [newestQuote] = await canvas.findAllByRole('button', {
+    name: quoteName,
+  })
+
+  if (newestQuote == null) {
+    throw new Error('No message answers another one')
+  }
+
+  const scroller = findScroller(newestQuote)
+  let scrolledBefore = scroller.scrollTop
+
+  await userEvent.click(newestQuote)
+  await waitFor(
+    function standsAtAnswered() {
+      const wasAt = scrolledBefore
+
+      // Gliding past it isn't enough.
+      scrolledBefore = scroller.scrollTop
+      expect(scrolledBefore).toBe(wasAt)
+
+      const room = scroller.getBoundingClientRect()
+      const quotes = canvas.queryAllByRole('button', { name: quoteName })
+
+      // A quote says the same, and may still be in sight itself.
+      const answeredInSight = canvas
+        .getAllByText('Cup 304')
+        .filter(function isMessageInSight(element) {
+          const top = readTop(element)
+          const isInQuote = quotes.some(function holdsIt(quote) {
+            return quote.contains(element)
+          })
+
+          return isInQuote == false && top >= room.top && top < room.bottom
+        })
+
+      expect(answeredInSight).toHaveLength(1)
+    },
+    { timeout: 5000 },
+  )
+}
+
+async function keepPlace(step: PlayStep) {
+  const { canvas, userEvent } = step
   const newest = canvas.getByText('Cup 1999', { exact: false })
   const scroller = findScroller(newest)
 
@@ -208,7 +333,9 @@ async function keepPlace({ canvas, userEvent }: PlayStep) {
     expect(Math.abs(readTop(readMessage) - topBefore)).toBeLessThan(1)
   })
 
-  // Neither do older ones above.
+  // Neither do older ones above. The list first draws ten screens around the
+  // oldest message, a few rows at a time, and then forgets the rows it passed.
+  // Cup 588 is in those ten screens, Cup 600 isn't.
   await waitFor(
     function reachOldest() {
       scroller.scrollTop = scroller.scrollHeight
@@ -216,38 +343,30 @@ async function keepPlace({ canvas, userEvent }: PlayStep) {
         isInSight(canvas.getByRole('button', { name: 'Earlier messages' })),
       ).toBe(true)
       expect(isInSight(canvas.getByText('Cup 500'))).toBe(true)
+      expect(canvas.getByText('Cup 588')).toBeInTheDocument()
+      expect(canvas.queryByText('Cup 600')).not.toBeInTheDocument()
     },
     { timeout: 10_000 },
   )
 
-  await waitForStillness(scroller)
-  scroller.scrollTop = scroller.scrollHeight
-  await waitForStillness(scroller)
+  // A browser scrolls to a button that gets the focus. That happens before the
+  // place is read, so only the older messages could still move it.
+  const earlierButton = canvas.getByRole('button', { name: 'Earlier messages' })
+
+  earlierButton.focus()
 
   const oldTop = readTop(canvas.getByText('Cup 500'))
 
-  await userEvent.click(
-    canvas.getByRole('button', { name: 'Earlier messages' }),
-  )
+  await userEvent.click(earlierButton)
   await canvas.findByText('Cup 499', { exact: false })
-  await expect(
-    Math.abs(readTop(canvas.getByText('Cup 500')) - oldTop),
-  ).toBeLessThan(1)
+  await waitFor(function staysBelowOlderOnes() {
+    const newTop = readTop(canvas.getByText('Cup 500'))
 
-  // From the newest to a message 1,700 lines up, that was never drawn.
+    expect(Math.abs(newTop - oldTop)).toBeLessThan(1)
+  })
+
   await userEvent.click(canvas.getByRole('button', { name: NEWS_OF_NOA }))
-  await userEvent.click(
-    await canvas.findByRole('button', { name: 'Noa Levi: Cup 304' }),
-  )
-  await waitFor(
-    function standsAtAnswered() {
-      const shown = canvas.getAllByText('Cup 304')
-
-      expect(shown.some(isInSight)).toBe(true)
-      expect(scroller.scrollTop).toBeGreaterThan(50_000)
-    },
-    { timeout: 5000 },
-  )
+  await goToAnswered(step)
 }
 
 const failedMessages = exampleMessages.map(function failOne(message) {
@@ -516,6 +635,20 @@ export const TwoThousandMessages: Story = {
     return <LongConversation />
   },
   play: keepPlace,
+}
+
+export const EditedBetweenTwoLooks: Story = {
+  render: function showEdited() {
+    return <EditedConversation />
+  },
+  play: goToAnsweredTwice,
+}
+
+export const OneDeletedBelow: Story = {
+  render: function showShrinking() {
+    return <ShrinkingConversation />
+  },
+  play: keepPlaceAtOldest,
 }
 
 export const ManyUnread: Story = {
