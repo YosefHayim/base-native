@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
-import app from '../app.json'
 import { siteUrl } from '../src/docs/docs-urls.ts'
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 
@@ -68,8 +67,12 @@ function describePicturesAndTexts() {
   beforeAll(openSite)
   afterAll(closeSite)
 
-  test('the address of the site leads to the folder it is built for', function leadsToTheFolder() {
-    expect(new URL(siteUrl).pathname).toBe(app.expo.experiments.baseUrl)
+  test('the site stands at the top of its own address, and so do its files', function standsAtTheTop() {
+    const frontPage = readBuiltFile('/index.html')
+
+    expect(new URL(siteUrl).pathname).toBe('/')
+    expect(frontPage).toContain('src="/_expo/')
+    expect(frontPage).toContain('href="/components"')
   })
 
   test('every shared page shows its title, its full address and its own picture', async function showsAPicture() {
