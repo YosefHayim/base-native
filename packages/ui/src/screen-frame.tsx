@@ -28,7 +28,7 @@ export interface ScreenInsets {
 interface ScreenFrameProps {
   // Without it, the screen draws its own title.
   title?: string
-  line?: string
+  line?: string | undefined
   // Stands above the title: a logo or a drawing.
   picture?: ReactNode
   children?: ReactNode

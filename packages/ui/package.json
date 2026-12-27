@@ -228,6 +228,7 @@
     "./feedback-screen": "./src/feedback-screen.tsx",
     "./help-screen": "./src/help-screen.tsx",
     "./legal-screen": "./src/legal-screen.tsx",
+    "./success-screen": "./src/success-screen.tsx",
     "./problem-screen": "./src/problem-screen.tsx",
     "./action-sheet": "./src/action-sheet.tsx",
     "./swipe-action": "./src/swipe-action.tsx",

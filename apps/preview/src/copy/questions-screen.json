@@ -176,21 +176,6 @@
     "nameTitle": "What should we call you?",
     "nameExample": "Noa"
   },
-  "hebrew": {
-    "back": "חזרה",
-    "skip": "דילוג",
-    "next": "המשך",
-    "less": "אחד פחות",
-    "more": "אחד יותר",
-    "progress": "שאלה {now} מתוך {all}",
-    "choiceMissing": "צריך לבחור לפחות אחד",
-    "textMissing": "צריך לכתוב תשובה",
-    "numberMissing": "צריך לכתוב מספר",
-    "start": "פתיחת הלוח",
-    "ready": "הלוח שלכם מוכן",
-    "readyLine": "אפשר לשנות הכול אחר כך",
-    "failed": "לא הצלחנו לשמור את התשובות. כדאי לבדוק את החיבור ולנסות שוב."
-  },
   "german": {
     "back": "Zurück",
     "skip": "Überspringen",

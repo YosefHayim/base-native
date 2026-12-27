@@ -182,6 +182,7 @@ import { stepperPlayground } from './playgrounds/stepper'
 import { stickerPeelPlayground } from './playgrounds/sticker-peel'
 import { storyViewerPlayground } from './playgrounds/story-viewer'
 import { streakMapPlayground } from './playgrounds/streak-map'
+import { successScreenPlayground } from './playgrounds/success-screen'
 import { sunPathPlayground } from './playgrounds/sun-path'
 import { swipeActionPlayground } from './playgrounds/swipe-action'
 import { switchPlayground } from './playgrounds/switch'
@@ -393,6 +394,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/edit-profile-screen': editProfileScreenPlayground,
   '/components/invite-screen': inviteScreenPlayground,
   '/components/feedback-screen': feedbackScreenPlayground,
+  '/components/success-screen': successScreenPlayground,
   '/components/problem-screen': problemScreenPlayground,
   '/components/signature-pad': signaturePadPlayground,
   '/components/skeleton': skeletonPlayground,

@@ -11,7 +11,7 @@ const MILLISECONDS_IN_A_MINUTE = 60_000
 
 const tryAgain: ScreenStep[] = [{ press: 'Try again' }]
 
-export function pickMinutesFromNow(minutes: number) {
+function pickMinutesFromNow(minutes: number) {
   return new Date(Date.now() + minutes * MILLISECONDS_IN_A_MINUTE)
 }
 

@@ -104,22 +104,6 @@
   "wrongPassword": "clay-pot",
   "rightPassword": "Kiln-fire-27",
   "problem": "That password isn't right",
-  "hebrew": {
-    "title": "טוב לראות אותך שוב",
-    "email": "אימייל",
-    "password": "סיסמה",
-    "showPassword": "הצגת הסיסמה",
-    "hidePassword": "הסתרת הסיסמה",
-    "forgot": "שכחת סיסמה?",
-    "resetFor": "איפוס הסיסמה של {email}",
-    "signIn": "כניסה",
-    "or": "או",
-    "apple": "המשך עם Apple",
-    "google": "המשך עם Google",
-    "passkey": "כניסה עם מפתח גישה",
-    "newHere": "פעם ראשונה כאן?",
-    "signUp": "יצירת חשבון"
-  },
   "german": {
     "title": "Schön, dass Sie wieder da sind",
     "email": "E-Mail-Adresse",

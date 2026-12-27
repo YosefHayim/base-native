@@ -184,6 +184,7 @@ import { StepperSample } from './samples/stepper-sample'
 import { StickerPeelSample } from './samples/sticker-peel-sample'
 import { StoryViewerSample } from './samples/story-viewer-sample'
 import { StreakMapSample } from './samples/streak-map-sample'
+import { SuccessScreenSample } from './samples/success-screen-sample'
 import { SunPathSample } from './samples/sun-path-sample'
 import { SwipeActionSample } from './samples/swipe-action-sample'
 import { SwitchSample } from './samples/switch-sample'
@@ -407,6 +408,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/edit-profile-screen': EditProfileScreenSample,
   '/components/invite-screen': InviteScreenSample,
   '/components/feedback-screen': FeedbackScreenSample,
+  '/components/success-screen': SuccessScreenSample,
   '/components/problem-screen': ProblemScreenSample,
   '/components/signature-pad': SignaturePadSample,
   '/components/skeleton': SkeletonSample,

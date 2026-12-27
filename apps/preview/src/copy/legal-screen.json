@@ -240,17 +240,6 @@
       }
     ]
   },
-  "hebrew": {
-    "contents": "תוכן",
-    "closeContents": "סגירת התוכן",
-    "shortVersion": "בקצרה",
-    "fullText": "הנוסח המלא",
-    "whatCounts": "כל חלק נפתח במה שהוא אומר במילים פשוטות. הנוסח שמתחתיו הוא המחייב.",
-    "whatCountsInShort": "זה רק תקציר, והנוסח המלא הוא המחייב. לחיצה על חלק פותחת את כולו.",
-    "changed": "השתנה",
-    "ask": "יש לי שאלה",
-    "accept": "קראתי ואני מסכים"
-  },
   "german": {
     "contents": "Inhaltsverzeichnis",
     "shortVersion": "Kurzfassung",

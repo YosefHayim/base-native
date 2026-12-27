@@ -117,23 +117,5 @@
   "taken": "This email already has an account. Sign in instead",
   "nameMissing": "Type your name",
   "passwordWeak": "This password needs a little more",
-  "failed": "We couldn't create your account. Check your connection and try again.",
-  "germanWords": {
-    "title": "Benutzerkonto erstellen",
-    "haveAccount": "Bereits registriert?",
-    "signIn": "Anmelden",
-    "name": "Vor- und Nachname",
-    "email": "E-Mail-Adresse",
-    "didYouMean": "Meintest du",
-    "password": "Passwort",
-    "lengthRule": "Mindestens acht Zeichen verwenden",
-    "strengths": ["Schwach", "Ausreichend", "Gut", "Ausgezeichnet"],
-    "create": "Benutzerkonto erstellen",
-    "agree": "Mit der Registrierung akzeptierst du unsere",
-    "terms": "Nutzungsbedingungen",
-    "privacy": "Datenschutzerklärung",
-    "or": "oder",
-    "apple": "Mit Apple fortfahren",
-    "google": "Mit Google fortfahren"
-  }
+  "failed": "We couldn't create your account. Check your connection and try again."
 }

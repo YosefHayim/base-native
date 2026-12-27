@@ -218,6 +218,7 @@ export type CatalogueHref =
   | '/components/feedback-screen'
   | '/components/help-screen'
   | '/components/legal-screen'
+  | '/components/success-screen'
   | '/components/problem-screen'
 
 export interface CatalogueComingEntry {
@@ -497,6 +498,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Article', '/components/article-screen'),
   createLiveCard('Help', '/components/help-screen'),
   createLiveCard('Terms and privacy', '/components/legal-screen'),
+  createLiveCard('When it worked', '/components/success-screen'),
   createLiveCard('When things go wrong', '/components/problem-screen'),
 ]
 

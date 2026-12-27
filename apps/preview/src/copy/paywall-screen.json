@@ -171,35 +171,5 @@
       "terms": "Nutzungsbedingungen",
       "privacy": "Datenschutz"
     }
-  },
-  "hebrew": {
-    "title": "להצטרף ל-Kiln Plus",
-    "line": "הוא שומר על החום, ואפשר ללכת הביתה.",
-    "benefits": [
-      "כל שריפה נשמרת עם הגרף שלה",
-      "הודעה כשהתנור התקרר",
-      "כל התנורים במקום אחד"
-    ],
-    "yearName": "שנתי",
-    "yearPrice": "₪149",
-    "yearLine": "7 ימים חינם",
-    "monthName": "חודשי",
-    "monthPrice": "₪19",
-    "words": {
-      "close": "סגירה",
-      "perWeek": "לשבוע",
-      "perMonth": "לחודש",
-      "perYear": "לשנה",
-      "today": "היום",
-      "free": "חינם",
-      "reminder": "{date}: נזכיר לך",
-      "startTrial": "{days} ימים חינם",
-      "subscribe": "הצטרפות",
-      "afterTrial": "אחר כך {price} {period}, עד לביטול",
-      "renews": "{price} {period}, עד לביטול",
-      "restore": "שחזור רכישה",
-      "terms": "תנאים",
-      "privacy": "פרטיות"
-    }
   }
 }

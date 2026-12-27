@@ -28,18 +28,6 @@
     "unsaved": "Ihre Änderungen sind noch nicht gespeichert",
     "leave": "Ohne Speichern verlassen"
   },
-  "hebrew": {
-    "title": "עריכת הפרופיל",
-    "line": "כך אחרים רואים אותך",
-    "choosePicture": "החלפת תמונה",
-    "name": "שם",
-    "userName": "שם משתמש",
-    "userNameTaken": "השם {userName} תפוס",
-    "freeIdeas": "עדיין פנויים",
-    "about": "עליך",
-    "lettersLeft": "נשארו {count}",
-    "save": "שמירה"
-  },
   "changedName": "Noa Levi-Berg",
   "newName": "Tom Whitfield",
   "checkFree": "Free",

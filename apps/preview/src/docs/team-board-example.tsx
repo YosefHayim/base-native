@@ -38,7 +38,7 @@ const boardUses: BoardUse[] = ['orders', 'projects', 'customers', 'content']
 
 export const boardQuestions = listBoardQuestions(copy.english)
 
-export function listBoardQuestions(words: BoardWords): Question[] {
+function listBoardQuestions(words: BoardWords): Question[] {
   return [
     {
       id: 'use',

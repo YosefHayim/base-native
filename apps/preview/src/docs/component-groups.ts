@@ -12,7 +12,7 @@ export const componentGroups: readonly ComponentGroup[] = [
     id: 'screens',
     title: 'Screens',
     line: 'Whole app screens, ready to use',
-    // Account, first days, everyday, trouble.
+    // Account, first days, everyday, how it went.
     hrefs: [
       '/components/sign-in-screen',
       '/components/sign-up-screen',
@@ -35,6 +35,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/article-screen',
       '/components/help-screen',
       '/components/legal-screen',
+      '/components/success-screen',
       '/components/problem-screen',
     ],
   },

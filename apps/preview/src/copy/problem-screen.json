@@ -4,22 +4,6 @@
   "hint": "Wait a few seconds: it tries again by itself, and the second try works.",
   "reference": "7F3K-2091",
   "notReady": "Not ready yet",
-  "german": {
-    "title": "Bei uns ist etwas schiefgelaufen",
-    "line": "Es liegt an uns, nicht an Ihnen. Ein erneuter Versuch hilft oft.",
-    "main": "Verbindung erneut versuchen",
-    "goBack": "Zurück zur vorherigen Seite",
-    "report": "Beschreiben Sie uns, was passiert ist",
-    "reference": "Vorgangsnummer"
-  },
-  "hebrew": {
-    "title": "משהו השתבש",
-    "line": "זה אצלנו, לא אצלך. ניסיון נוסף עוזר בדרך כלל.",
-    "main": "לנסות שוב",
-    "goBack": "חזרה",
-    "report": "לספר לנו מה קרה",
-    "reference": "מספר פנייה"
-  },
   "states": {
     "offline": "Offline",
     "offlineLine": "Tries again by itself, slower every time",

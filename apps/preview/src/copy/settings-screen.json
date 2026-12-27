@@ -46,10 +46,6 @@
     "title": "Einstellungen",
     "search": "Einstellungen durchsuchen"
   },
-  "hebrew": {
-    "title": "הגדרות",
-    "search": "חיפוש בהגדרות"
-  },
   "withoutPerson": "Nobody",
   "title": "Settings screen",
   "description": "Every setting as one row of data: switches, choices, links and facts. With nine rows or more a search appears, and it finds the choices inside a row too.",

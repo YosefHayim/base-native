@@ -1,6 +1,5 @@
 import { LegalScreen } from 'base-native/legal-screen'
-import { ScreenButton } from 'base-native/screen-button'
-import { ScreenFrame } from 'base-native/screen-frame'
+import { SuccessScreen } from 'base-native/success-screen'
 import { useState } from 'react'
 
 import legalCopy from '@/copy/legal-screen.json'
@@ -50,10 +49,11 @@ function BuyingPlus() {
 
   if (openScreen == 'paid') {
     return (
-      <ScreenFrame
-        footer={<ScreenButton label={copy.startOver} onPress={showPaywall} />}
+      <SuccessScreen
         line={copy.paidLine}
         title={copy.paidTitle}
+        words={{ done: copy.startOver }}
+        onDone={showPaywall}
       />
     )
   }
