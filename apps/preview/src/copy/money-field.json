@@ -1,0 +1,106 @@
+{
+  "title": "Money field",
+  "description": "An amount that is formatted while you type it, with the currency where its country puts it. Your app gets whole cents.",
+  "locale": "en-US",
+  "showcaseTitle": "Dinner at Marisol",
+  "showcaseNote": "19 March 2027, four people",
+  "showcaseBill": "Bill",
+  "showcaseTip": "Tip",
+  "showcaseTipNote": "of the bill",
+  "showcaseEach": "Each pays",
+  "sampleLabel": "Monthly rent",
+  "currencyTitle": "Currencies",
+  "currencyNote": "currency and locale decide the sign, its side and the decimals.",
+  "euroName": "Euro in Germany",
+  "euroApi": "currency=\"EUR\"\nlocale=\"de-DE\"",
+  "euroLabel": "Kaltmiete",
+  "yenName": "Yen, no decimals",
+  "yenApi": "currency=\"JPY\"\nlocale=\"ja-JP\"",
+  "yenLabel": "ご予算",
+  "rupeeName": "Rupees, grouped by two",
+  "rupeeApi": "currency=\"INR\"\nlocale=\"en-IN\"",
+  "rupeeLabel": "Annual salary",
+  "refundName": "Refund",
+  "refundApi": "allowNegative",
+  "refundLabel": "Correction",
+  "stateTitle": "States",
+  "stateNote": "error and disabled.",
+  "errorName": "Error",
+  "errorApi": "error=\"…\"",
+  "errorLabel": "Transfer",
+  "errorText": "Your balance is $1,204.18",
+  "disabledName": "Disabled",
+  "disabledApi": "disabled",
+  "disabledLabel": "Deposit",
+  "disabledNote": "Paid on 2 January 2027",
+  "installCommand": "npx base-native add money-field",
+  "manualImport": "import { MoneyField } from 'base-native/money-field'",
+  "codeSample": "import { MoneyField } from 'base-native/money-field'\nimport { useState } from 'react'\n\nexport function RentField() {\n  const [rentCents, setRentCents] = useState<number | null>(124000)\n\n  return (\n    <MoneyField\n      currency=\"USD\"\n      label=\"Monthly rent\"\n      value={rentCents}\n      onValueChange={setRentCents}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above the field. Required."
+    },
+    {
+      "name": "currency",
+      "kind": "string",
+      "notes": "The three letters of the currency, such as USD. Required."
+    },
+    {
+      "name": "value",
+      "kind": "number | null",
+      "notes": "The amount in whole cents, when your app holds it: 1250 is $12.50. In yen it is whole yen. null is an empty field."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "number | null",
+      "notes": "The cents at the start, when the field holds them. Empty by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(cents: number | null) => void",
+      "notes": "Runs with every change, with whole cents."
+    },
+    {
+      "name": "allowNegative",
+      "kind": "boolean",
+      "notes": "Whether a minus can be typed, for a refund. Off by default."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "Whose signs to use, such as de-DE. The device decides by default."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "Shows while the field is empty. Default 0.00 in the signs of the country."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "A quiet line under the field."
+    },
+    {
+      "name": "error",
+      "kind": "string",
+      "notes": "What is wrong. Shows in red instead of the description."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether it can't be changed. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    }
+  ]
+}

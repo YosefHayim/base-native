@@ -15,11 +15,15 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import type { ColorToken, Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { UnreadCount } from './unread-count'
+import {
+  type DescribeUnread,
+  describeUnreadInEnglish,
+  readUnreadLabel,
+} from './unread-count-words'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
 
 const INDICATOR_WIDTH = 56
-
-export type TabBarMark = 'count' | 'dot' | 'plain'
 
 export interface TabBarTab {
   count: number | null
@@ -34,6 +38,8 @@ interface TabBarProps {
   value?: string
   defaultValue?: string
   onValueChange?: (nextName: string) => void
+  // Said after a tab's label for its count or its dot.
+  describeUnread?: DescribeUnread
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -49,19 +55,12 @@ interface TabBarPress {
 }
 
 interface TabBarTabButtonProps {
+  describeUnread: DescribeUnread
   isActive: boolean
+  isLast: boolean
   onChoose: (nextName: string) => void
   onMeasure: (nextFrame: TabBarFrame) => void
   tab: TabBarTab
-}
-
-interface TabBarMarkPlateProps {
-  count: number | null
-  hasDot: boolean
-}
-
-interface TabBarCountProps {
-  count: number | null
 }
 
 interface TabBarIndicatorSlotProps {
@@ -76,40 +75,12 @@ interface IndicatorShift {
   transform: { translateX: Animated.Value }[]
 }
 
-export function pickTabBarMark(
-  count: number | null,
-  hasDot: boolean,
-): TabBarMark {
-  const hasCount = isPositiveCount(count)
-
-  if (hasCount) {
-    return 'count'
-  }
-
-  if (hasDot) {
-    return 'dot'
-  }
-
-  return 'plain'
-}
-
-function isPositiveCount(count: number | null): boolean {
-  const isMissingCount = count == null
-
-  if (isMissingCount) {
-    return false
-  }
-
-  const isPositive = count > 0
-
-  return isPositive
-}
-
 export function TabBar({
   tabs,
   value: passedName,
   defaultValue,
   onValueChange,
+  describeUnread = describeUnreadInEnglish,
   style,
   entrance = 'rise',
 }: TabBarProps) {
@@ -151,7 +122,9 @@ export function TabBar({
 
     return (
       <TabBarTabButton
+        describeUnread={describeUnread}
         isActive={isActive}
+        isLast={tab == tabs.at(-1)}
         key={tab.name}
         onChoose={chooseTab}
         onMeasure={rememberTabFrame}
@@ -171,7 +144,9 @@ export function TabBar({
 }
 
 function TabBarTabButton({
+  describeUnread,
   isActive,
+  isLast,
   onChoose,
   onMeasure,
   tab,
@@ -211,9 +186,12 @@ function TabBarTabButton({
 
   const iconColor = pickIconColor(isActive)
   const labelLook = pickLabelLook(isActive, looks)
+  const { count, hasDot, label } = tab
+  const unreadLabel = readUnreadLabel({ label, count, hasDot, describeUnread })
 
   return (
     <Pressable
+      accessibilityLabel={unreadLabel}
       accessibilityRole="tab"
       accessibilityState={{ selected: isActive }}
       onLayout={handleTabLayout}
@@ -228,46 +206,18 @@ function TabBarTabButton({
             name={tab.icon}
             width={theme.controlHeightExtraSmall}
           />
-          <TabBarMarkPlate count={tab.count} hasDot={tab.hasDot} />
+          <UnreadCount
+            count={count}
+            dotStyle={looks.dotPlace}
+            hasDot={hasDot}
+            style={[looks.countPlace, isLast && looks.lastCountPlace]}
+          />
         </View>
       </View>
       <Text numberOfLines={1} style={labelLook}>
-        {tab.label}
+        {label}
       </Text>
     </Pressable>
-  )
-}
-
-function TabBarMarkPlate({ count, hasDot }: TabBarMarkPlateProps) {
-  const looks = useLooks(describeLooks)
-  const mark = pickTabBarMark(count, hasDot)
-
-  switch (mark) {
-    case 'plain':
-      return null
-
-    case 'dot':
-      return <View style={looks.markDot} />
-
-    case 'count':
-      return <TabBarCount count={count} />
-  }
-}
-
-function TabBarCount({ count }: TabBarCountProps) {
-  const looks = useLooks(describeLooks)
-  const isMissingCount = count == null
-
-  if (isMissingCount) {
-    return null
-  }
-
-  const countLabel = String(count)
-
-  return (
-    <View style={looks.countPlate}>
-      <Text style={looks.countLabel}>{countLabel}</Text>
-    </View>
   )
 }
 
@@ -526,35 +476,28 @@ function describeLooks(theme: Theme) {
       fontSize: theme.labelSize,
       fontWeight: '500',
     },
-    countPlate: {
-      alignItems: 'center',
-      backgroundColor: theme.destructive,
-      borderRadius: theme.switchHeight,
-      height: theme.switchHeight,
-      justifyContent: 'center',
-      minWidth: theme.switchHeight,
-      paddingHorizontal: theme.switchInset,
+    countPlace: {
       position: 'absolute',
-      // Far enough out that the icon under the count stays readable.
-      right: -theme.fieldPaddingHorizontal,
+      // Held at the side that touches the icon, so a longer number grows away
+      // from it and the icon stays readable.
+      start:
+        theme.controlHeightExtraSmall +
+        theme.fieldPaddingHorizontal -
+        theme.switchHeight,
       top: -theme.actionGap,
       zIndex: 1,
     },
-    countLabel: {
-      color: theme.destructiveForeground,
-      fontSize: theme.labelSize,
-      fontWeight: '600',
-      lineHeight: theme.switchHeight,
+    // The last tab ends at the screen's edge, so there a longer number grows
+    // over the icon.
+    lastCountPlace: {
+      end: -theme.fieldPaddingHorizontal,
+      start: 'auto',
     },
-    markDot: {
-      backgroundColor: theme.destructive,
-      borderRadius: theme.actionGap,
-      height: theme.actionGap,
-      position: 'absolute',
-      right: -theme.switchInset,
+    dotPlace: {
+      end: 'auto',
+      start:
+        theme.controlHeightExtraSmall + theme.switchInset - theme.actionGap,
       top: -theme.switchInset,
-      width: theme.actionGap,
-      zIndex: 1,
     },
     indicator: {
       backgroundColor: theme.secondary,

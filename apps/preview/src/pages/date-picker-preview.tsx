@@ -1,39 +1,43 @@
 import { DatePicker } from 'base-native/date-picker'
 import { StyleSheet, View } from 'react-native'
+
 import copy from '@/copy/date-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const DATE_PICKER_SAMPLES = [
-  { api: copy.singleApi, layout: 'single' as const, name: copy.singleName },
-  { api: copy.rangeApi, layout: 'range' as const, name: copy.rangeName },
-]
-
-type DatePickerSample = (typeof DATE_PICKER_SAMPLES)[number]
-
-function showDatePickerSample(sample: DatePickerSample) {
-  return (
-    <SampleCase
-      key={sample.layout}
-      api={sample.api}
-      name={sample.name}
-      span="half"
-    >
-      <View style={looks.frame}>
-        <DatePicker
-          entrance="none"
-          labels={copy.labels}
-          layout={sample.layout}
-        />
-      </View>
-    </SampleCase>
-  )
-}
+const VISIT = new Date(2027, 2, 9, 14, 30)
 
 export function DatePickerPreview() {
   return (
     <SampleBoard>
       <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
-        {DATE_PICKER_SAMPLES.map(showDatePickerSample)}
+        <SampleCase api={copy.singleApi} name={copy.singleName} span="half">
+          <View style={looks.frame}>
+            <DatePicker entrance="none" labels={copy.labels} layout="single" />
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.timeApi} name={copy.timeName} span="half">
+          <View style={looks.frame}>
+            <DatePicker entrance="none" labels={copy.labels} mode="time" />
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.dateTimeApi} name={copy.dateTimeName} span="half">
+          <View style={looks.frame}>
+            <DatePicker
+              defaultValue={VISIT}
+              entrance="none"
+              labels={copy.labels}
+              mode="date-time"
+            />
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.rangeApi} name={copy.rangeName} span="half">
+          <View style={looks.frame}>
+            <DatePicker entrance="none" labels={copy.labels} layout="range" />
+          </View>
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )

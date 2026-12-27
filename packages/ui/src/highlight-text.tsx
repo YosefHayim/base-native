@@ -1,0 +1,73 @@
+import { type StyleProp, StyleSheet, Text, type TextStyle } from 'react-native'
+
+import { splitSearchedText } from './highlight-text-rules'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks } from './theme-provider'
+
+export type HighlightVariant = 'marker' | 'quiet'
+
+interface HighlightTextProps {
+  text: string
+  search: string | readonly string[]
+  variant?: HighlightVariant
+  numberOfLines?: number
+  markStyle?: StyleProp<TextStyle>
+  style?: StyleProp<TextStyle>
+}
+
+// The marks only change colors, never the letters' width, so a text doesn't
+// move while somebody types a search.
+export function HighlightText({
+  text,
+  search,
+  variant = 'marker',
+  numberOfLines,
+  markStyle,
+  style,
+}: HighlightTextProps) {
+  const looks = useLooks(describeLooks)
+  const parts = splitSearchedText(text, search)
+  const markLooks = { marker: looks.marker, quiet: looks.quiet }
+
+  return (
+    <Text numberOfLines={numberOfLines} style={[looks.text, style]}>
+      {parts.map(function showPart(part) {
+        if (part.isMarked == false) {
+          return part.words
+        }
+
+        return (
+          <Text key={part.start} style={[markLooks[variant], markStyle]}>
+            {part.words}
+          </Text>
+        )
+      })}
+    </Text>
+  )
+}
+
+// A felt-tip marker is yellow in the dark too, so its ink stays black.
+const MARKER_YELLOW = '#ffe07a'
+const MARKER_INK = '#1c1917'
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    text: {
+      color: theme.foreground,
+      fontSize: theme.labelSize,
+    },
+    marker: {
+      borderRadius: 3,
+      backgroundColor: MARKER_YELLOW,
+      color: MARKER_INK,
+    },
+    quiet: {
+      borderRadius: 3,
+      backgroundColor: theme.secondaryPressed,
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)
