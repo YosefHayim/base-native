@@ -12,7 +12,7 @@ import {
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
-import { MarkerPlate, useMarkerPose } from './moving-marker'
+import { MarkerPlate, useIsRightToLeft, useMarkerPose } from './moving-marker'
 import { isMarkerStill, type MarkerGoal } from './moving-marker-shape'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -154,6 +154,7 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
     publishKeys(groupProps, nextKeys)
   }
 
+  const isRightToLeft = useIsRightToLeft()
   const selectionMotion = useSelectionMotion()
   // One fill can only travel between choices where one of them is chosen.
   const hasOneChoice = groupProps.type == 'single'
@@ -180,10 +181,13 @@ export function ToggleGroup(groupProps: ToggleGroupProps) {
   const gapLook = pickGapLook(spacing, isJoined, looks)
   const placedChildren = placeChoices(groupProps.children, isJoined)
 
+  // The other direction puts every choice in a new place, and a browser only
+  // reports a new size. Drawn anew, they are all measured again.
   return (
     <Entrance preset={entrance}>
       <sharedToggleGroup.Provider value={share}>
         <View
+          key={String(isRightToLeft)}
           style={[
             direction,
             gapLook,

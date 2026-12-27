@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent } from 'react'
+import { type ReactNode, useEffect, useEffectEvent } from 'react'
 import {
   I18nManager,
   Platform,
@@ -47,6 +47,11 @@ interface MarkerPlateProps extends Omit<MovingMarkerProps, 'goal' | 'onMove'> {
   pose: MarkerPose
 }
 
+interface MarkerLaneProps {
+  children: ReactNode
+  style?: StyleProp<ViewStyle>
+}
+
 export function MovingMarker({ goal, onMove, ...plate }: MovingMarkerProps) {
   const pose = useMarkerPose(goal, plate.strength)
   const center = (pose.left.at + pose.right.at) / 2
@@ -92,7 +97,6 @@ export function MarkerPlate({
   style,
 }: MarkerPlateProps) {
   const looks = useLooks(describeLooks)
-  const isRightToLeft = useIsRightToLeft()
   const appStrength = useMarkerStrength()
 
   const box = readMarkerBox({
@@ -102,11 +106,7 @@ export function MarkerPlate({
   })
 
   return (
-    <View
-      aria-hidden={true}
-      pointerEvents="none"
-      style={[looks.lane, isRightToLeft && looks.laneFromRight]}
-    >
+    <MarkerLane>
       <View
         style={[
           looks.plate,
@@ -123,9 +123,29 @@ export function MarkerPlate({
       >
         {raised && <View style={looks.light} />}
       </View>
+    </MarkerLane>
+  )
+}
+
+// Places are measured from the left. In here left stays left, also where
+// reading starts at the right. A browser listens to `dir`, a phone to the style.
+export function MarkerLane({ children, style }: MarkerLaneProps) {
+  const looks = useLooks(describeLooks)
+  const isPhone = Platform.OS != 'web'
+
+  return (
+    <View
+      aria-hidden={true}
+      dir="ltr"
+      pointerEvents="none"
+      style={[looks.lane, isPhone && FROM_THE_LEFT, style]}
+    >
+      {children}
     </View>
   )
 }
+
+const FROM_THE_LEFT = { direction: 'ltr' } as const
 
 // A phone follows its own language, the web follows the DirectionProvider.
 export function useIsRightToLeft(): boolean {
@@ -163,10 +183,6 @@ function describeLooks(theme: Theme) {
       end: 0,
       alignItems: 'flex-start',
       justifyContent: 'center',
-    },
-    // The places are measured from the left, also where reading starts right.
-    laneFromRight: {
-      alignItems: 'flex-end',
     },
     plate: {
       borderCurve: 'continuous',
