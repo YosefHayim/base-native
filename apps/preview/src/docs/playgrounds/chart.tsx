@@ -1,4 +1,4 @@
-import { ChartBars } from 'base-native/chart'
+import { Chart } from 'base-native/chart'
 
 import copy from '@/copy/chart.json'
 
@@ -24,8 +24,8 @@ const series = [
 ]
 
 export const chartPlayground = createPlayground({
-  control: ChartBars,
+  control: Chart,
   apiRows: copy.api,
-  importsByPath: { 'base-native/chart': { ChartBars } },
-  start: <ChartBars series={series} />,
+  importsByPath: { 'base-native/chart': { Chart } },
+  start: <Chart series={series} type="area" />,
 })

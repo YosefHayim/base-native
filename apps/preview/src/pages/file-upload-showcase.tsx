@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { FileUpload, type UploadFile } from 'base-native/file-upload'
 import { theme } from 'base-native/theme'
 import { useEffect, useState } from 'react'
@@ -126,16 +127,18 @@ export function FileUploadShowcase() {
         <Text style={looks.line}>{copy.showcaseLine}</Text>
       </View>
 
-      <FileUpload
-        entrance="none"
-        files={files}
-        hint={copy.showcaseHint}
-        onPress={handleAddPress}
-        onRemove={handleRemove}
-        onRetry={handleRetry}
-        prompt={copy.showcasePrompt}
-        retryLabel={copy.retry}
-      />
+      <CrossFade name={String(receipts.length)}>
+        <FileUpload
+          entrance="none"
+          files={files}
+          hint={copy.showcaseHint}
+          onPress={handleAddPress}
+          onRemove={handleRemove}
+          onRetry={handleRetry}
+          prompt={copy.showcasePrompt}
+          retryLabel={copy.retry}
+        />
+      </CrossFade>
 
       <Button
         entrance="none"

@@ -29,7 +29,7 @@ export function PermissionPreviewShowcase() {
 
   if (answer != null) {
     return (
-      <ShowcaseSheet>
+      <ShowcaseSheet view="answer">
         <Text accessibilityLiveRegion="polite" style={looks.answer}>
           {answer}
         </Text>
@@ -52,7 +52,7 @@ export function PermissionPreviewShowcase() {
   }
 
   return (
-    <ShowcaseSheet>
+    <ShowcaseSheet view="question">
       <PermissionPreview
         approximateCaption={copy.showcaseApproximateCaption}
         description={copy.showcaseDescription}

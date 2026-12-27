@@ -19,7 +19,7 @@ export function ButtonShowcase() {
 
   if (isDeleted) {
     return (
-      <ShowcaseSheet>
+      <ShowcaseSheet view="deleted">
         <View style={looks.words}>
           <Text style={looks.title}>{copy.albumDeleted}</Text>
           <Text style={looks.line}>{copy.albumDeletedLine}</Text>
@@ -36,7 +36,7 @@ export function ButtonShowcase() {
   }
 
   return (
-    <ShowcaseSheet>
+    <ShowcaseSheet view="album">
       <View style={looks.words}>
         <Text style={looks.title}>{copy.albumTitle}</Text>
         <Text style={looks.line}>{copy.albumLine}</Text>

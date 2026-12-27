@@ -9,9 +9,16 @@ import {
 } from 'react-native'
 import Svg, { Line, Polygon } from 'react-native-svg'
 
+import { CrossFade } from './cross-fade'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import {
+  CHANGE_MILLISECONDS,
+  listZeros,
+  mixAmounts,
+  useGlide,
+} from './use-glide'
 
 export interface RadarScore {
   label: string
@@ -61,21 +68,21 @@ interface RadarShape {
   labelBoxWidth: number
 }
 
+interface RadarDrawingProps {
+  scores: readonly RadarScore[]
+  side: number
+}
+
 export function RadarChart({
   scores,
   style,
   entrance = 'rise',
 }: RadarChartProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
-  const [side, setSide] = useState(widestSide)
+  const [side, setSide] = useState(0)
 
   function measureSide(event: LayoutChangeEvent) {
-    const roomWidth = event.nativeEvent.layout.width
-
-    if (roomWidth > 0) {
-      setSide(Math.min(roomWidth, widestSide))
-    }
+    setSide(event.nativeEvent.layout.width)
   }
 
   const callerLook = StyleSheet.flatten(style)
@@ -89,8 +96,51 @@ export function RadarChart({
     )
   }
 
+  const labels = scores.map(function readLabel(score) {
+    return score.label
+  })
+
+  // Nothing is drawn at a guessed size, but the room is there from the start.
+  const { height } = readRadarCrop(widestSide, scores.length)
+  const room = { maxWidth: widestSide, aspectRatio: widestSide / height }
+
+  return (
+    <Entrance preset={entrance} style={[looks.chart, boxSpan, style]}>
+      <View
+        accessibilityLabel={readChartLabel(scores)}
+        accessible={true}
+        style={looks.drawing}
+      >
+        <View onLayout={measureSide} style={[looks.room, room]}>
+          {side > 0 && (
+            <CrossFade
+              milliseconds={CHANGE_MILLISECONDS}
+              name={labels.join(', ')}
+            >
+              <RadarDrawing scores={scores} side={side} />
+            </CrossFade>
+          )}
+        </View>
+      </View>
+    </Entrance>
+  )
+}
+
+function RadarDrawing({ scores, side }: RadarDrawingProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
   const shape = readRadarShape(side)
   const scoreCount = scores.length
+  const { cropTop, height } = readRadarCrop(side, scoreCount)
+
+  const portions = scores.map(function readPortion(score) {
+    return score.portion
+  })
+  const shownPortions = useGlide({
+    start: listZeros(portions),
+    target: portions,
+    mix: mixAmounts,
+  })
 
   function readScorePlace(index: number, portion: number): RadarPoint {
     return readRadarPoint({
@@ -119,10 +169,6 @@ export function RadarChart({
     return { label: score.label, x: point.x, y: point.y }
   }
 
-  function readScorePoint(score: RadarScore, index: number): RadarPoint {
-    return readScorePlace(index, score.portion)
-  }
-
   function placeScoreLabel(score: RadarScore, index: number): RadarLabelPlaced {
     const point = readRadarPoint({
       center: shape.center,
@@ -141,22 +187,13 @@ export function RadarChart({
 
   const rings = ringPortions.map(readRing)
   const spokes = scores.map(readSpoke)
-  const scorePoints = scores.map(readScorePoint)
-  const scoreOutline = joinRadarPoints(scorePoints)
   const labels = scores.map(placeScoreLabel)
-  const chartLabel = readChartLabel(scores)
-
-  // The shape rarely reaches the top and bottom of its square, so the box is
-  // cut down to what is drawn.
-  const labelTops = labels.map(function readLabelTop(label) {
-    return label.top
-  })
-  const cropTop = Math.min(...labelTops, shape.center - shape.radius)
-  const labelBottoms = labels.map(function readLabelBottom(label) {
-    return label.top + labelLineHeight
-  })
-  const cropBottom = Math.max(...labelBottoms)
-  const height = cropBottom - cropTop
+  const scorePoints = shownPortions.map(
+    function readScorePoint(portion, index) {
+      return readScorePlace(index, portion)
+    },
+  )
+  const scoreOutline = joinRadarPoints(scorePoints)
 
   function showSpoke(spoke: RadarSpokeDrawn) {
     return (
@@ -187,45 +224,38 @@ export function RadarChart({
   }
 
   return (
-    <Entrance preset={entrance} style={[looks.chart, boxSpan, style]}>
-      <View
-        accessibilityLabel={chartLabel}
-        accessible={true}
-        onLayout={measureSide}
-        style={looks.drawing}
+    <View>
+      <Svg
+        height={height}
+        viewBox={`0 ${cropTop} ${side} ${height}`}
+        width={side}
       >
-        <Svg
-          height={height}
-          viewBox={`0 ${cropTop} ${side} ${height}`}
-          width={side}
-        >
-          {rings.map(function showRing(ring) {
-            return (
-              <Polygon
-                key={ring.portion}
-                fill={theme.transparent}
-                points={ring.outline}
-                stroke={theme.border}
-                strokeWidth={gridStroke}
-              />
-            )
-          })}
+        {rings.map(function showRing(ring) {
+          return (
+            <Polygon
+              key={ring.portion}
+              fill={theme.transparent}
+              points={ring.outline}
+              stroke={theme.border}
+              strokeWidth={gridStroke}
+            />
+          )
+        })}
 
-          {spokes.map(showSpoke)}
+        {spokes.map(showSpoke)}
 
-          <Polygon
-            fill={theme.primary}
-            fillOpacity={scoreFillOpacity}
-            points={scoreOutline}
-            stroke={theme.primaryInk}
-            strokeLinejoin="round"
-            strokeWidth={scoreStroke}
-          />
-        </Svg>
+        <Polygon
+          fill={theme.primary}
+          fillOpacity={scoreFillOpacity}
+          points={scoreOutline}
+          stroke={theme.primaryInk}
+          strokeLinejoin="round"
+          strokeWidth={scoreStroke}
+        />
+      </Svg>
 
-        {labels.map(showScoreLabel)}
-      </View>
-    </Entrance>
+      {labels.map(showScoreLabel)}
+    </View>
   )
 }
 
@@ -259,6 +289,9 @@ function describeLooks(theme: Theme) {
       width: '100%',
       flexGrow: 1,
     },
+    room: {
+      width: '100%',
+    },
     label: {
       color: theme.foreground,
       fontSize: theme.labelSize,
@@ -287,6 +320,30 @@ function readRadarShape(side: number): RadarShape {
   const radius = labelRadius - labelGap - labelLineHalf
 
   return { radius, labelRadius, center, labelBoxWidth }
+}
+
+// The shape rarely reaches the top and bottom of its square, so the box is cut
+// down to what is drawn.
+function readRadarCrop(side: number, count: number) {
+  const shape = readRadarShape(side)
+  const spokes = Array.from(Array.from({ length: count }).keys())
+
+  const labelTops = spokes.map(function readLabelTop(index) {
+    const point = readRadarPoint({
+      center: shape.center,
+      radius: shape.labelRadius,
+      index,
+      count,
+      portion: fullReach,
+    })
+
+    return point.y - labelLineHalf
+  })
+
+  const cropTop = Math.min(...labelTops, shape.center - shape.radius)
+  const cropBottom = Math.max(...labelTops) + labelLineHeight
+
+  return { cropTop, height: cropBottom - cropTop }
 }
 
 function joinCoordinate(point: RadarPoint): string {

@@ -1,4 +1,5 @@
 import {
+  Chart,
   ChartBars,
   type ChartConfig,
   ChartContainer,
@@ -166,6 +167,12 @@ const signups = {
 
 const oneSeries = [visits]
 const twoSeries = [visits, signups]
+const savedSeries = [{ name: copy.saved, readings: copy.savedReadings }]
+const orderSeries = [{ name: copy.orders, readings: copy.orderReadings }]
+
+function writeEuros(amount: number) {
+  return copy.money.replace('{amount}', String(amount))
+}
 
 export function ChartPressedBars() {
   const [pressedBar, setPressedBar] = useState<PressedBar | null>(null)
@@ -211,6 +218,23 @@ export function ChartPreview() {
 
         <SampleCase api={copy.barsApi} name={copy.groupedBars} span="half">
           <ChartBars entrance="none" series={twoSeries} />
+        </SampleCase>
+
+        <SampleCase api={copy.areaApi} name={copy.areaName} span="half">
+          <Chart
+            entrance="none"
+            formatValue={writeEuros}
+            series={savedSeries}
+            type="area"
+          />
+        </SampleCase>
+
+        <SampleCase api={copy.stackedApi} name={copy.stackedName} span="half">
+          <Chart entrance="none" series={twoSeries} type="stacked" />
+        </SampleCase>
+
+        <SampleCase api={copy.sidewaysApi} name={copy.sidewaysName} span="half">
+          <ChartBars axis="horizontal" entrance="none" series={orderSeries} />
         </SampleCase>
       </SampleGroup>
     </SampleBoard>

@@ -1,8 +1,11 @@
-import { readStoreGlyphDefinition } from './mobile-app-store-registry'
-
-/** Exact symbols from the pre-refactor social buttons and store glyphs. Do not redraw these paths. */
+/** Exact shapes from each company or a kept collection of logos. Do not redraw these paths. */
 
 const NS = 'http://www.w3.org/2000/svg'
+
+/** Each drawn icon swaps this for its own id, so a hidden icon can't take the shade with it. */
+export const BRAND_SHADE_ID = 'brand-shade'
+
+const GALAXY_STORE_SHADE = `<defs><linearGradient id="${BRAND_SHADE_ID}" x1="0" x2="1" y1="0.4" y2="0.6"><stop offset="0" stop-color="#FB0D75"/><stop offset="1" stop-color="#FF4535"/></linearGradient></defs>`
 
 function svg(viewBox: string, paths: readonly string[]): string {
   return `<svg viewBox="${viewBox}" xmlns="${NS}">${paths.join('')}</svg>`
@@ -89,24 +92,26 @@ export const BRAND_ICON_PATHS = {
   microsoftGreenPath: 'M13 1h10v10H13z',
   microsoftBluePath: 'M1 13h10v10H1z',
   microsoftYellowPath: 'M13 13h10v10H13z',
+  figmaOutlinePath:
+    'M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z',
+  googlePlayRedPath:
+    'M199.9 237.8 1.4 470.17c7.22 24.57 30.16 41.81 55.8 41.81 11.16 0 20.93-2.79 29.3-8.37l244.16-139.46L199.9 237.8z',
+  googlePlayYellowPath:
+    'm433.91 205.1-104.65-60-111.61 110.22 113.01 108.83 104.64-58.6c18.14-9.77 30.7-29.3 30.7-50.23-1.4-20.93-13.95-40.46-32.09-50.22z',
+  googlePlayGreenPath:
+    'M199.42 273.45 329.27 145.1 87.9 8.37C79.53 2.79 68.36 0 57.2 0 30.7 0 6.98 18.14 1.4 41.86l198.02 231.59z',
+  googlePlayBluePath:
+    'M1.39 41.86C0 46.04 0 51.63 0 57.2v397.64c0 5.57 0 9.76 1.4 15.34l216.27-214.86L1.39 41.86z',
+  googlePlayOneColorPath:
+    'M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z',
+  galaxyStorePlatePath:
+    'M8.255 15.076C8 16.138 8 17.426 8 20c0 2.575 0 3.862.255 4.924a9.231 9.231 0 0 0 6.82 6.821C16.139 32 17.426 32 20 32c2.575 0 3.862 0 4.924-.255a9.231 9.231 0 0 0 6.821-6.82C32 23.861 32 22.574 32 20c0-2.575 0-3.862-.255-4.924a9.231 9.231 0 0 0-6.82-6.82C23.861 8 22.574 8 20 8c-2.575 0-3.862 0-4.924.255a9.23 9.23 0 0 0-6.82 6.82Z',
+  galaxyStoreBagPath:
+    'M23.451 16.616l.05.217h2.833l-.764 7.12a2.846 2.846 0 0 1-2.83 2.547h-5.48a2.846 2.846 0 0 1-2.83-2.547l-.764-7.12H16.5l.05-.217a3.454 3.454 0 0 1 3.45-3.45 3.454 3.454 0 0 1 3.451 3.45ZM18.056 16.616l-.056.217h4l-.055-.217A1.946 1.946 0 0 0 20 14.672a1.946 1.946 0 0 0-1.944 1.944Z',
+  appGalleryBackPath: 'M2 3h20v13H2z',
+  appGalleryPath:
+    'M6.734 0C1.804 0 0 1.803 0 6.733v10.535C0 22.198 1.803 24 6.734 24h10.529C22.193 24 24 22.197 24 17.268V6.733C24 1.803 22.197 0 17.266 0zM8 4h.565A3.439 3.439 0 0 0 12 7.435 3.439 3.439 0 0 0 15.435 4H16c0 2.206-1.794 4-4 4S8 6.206 8 4zm6.468 8h.52l.713 2.16.696-2.158h.66l-1.092 3.14h-.532l-.714-2.063-.714 2.063h-.528l-1.095-3.14h.678l.694 2.158zm6.236 0h.629v3.138h-.629zM2.666 12h.638v1.267h1.439V12h.637v3.142h-.637v-1.276h-1.44v1.276h-.637zm5.668 0h.637v1.772c0 .9-.496 1.417-1.36 1.417-.856 0-1.347-.507-1.347-1.39v-1.797H6.9v1.775c0 .524.255.805.719.805.46 0 .714-.273.714-.784zm2.344 0h.563l1.378 3.14h-.668l-.282-.654H10.23l-.286.654h-.651zm6.893.002h2.312v.572H18.2v.643h1.16v.573H18.2v.777h1.744v.573H17.57zm-6.623.793-.48 1.124h.964z',
 } as const
-
-const PLAY_SHAPES = readStoreGlyphDefinition('google-play').shapes
-
-function readPlayPaths(): readonly string[] {
-  return PLAY_SHAPES.map(function renderPlayShape(shape) {
-    const isPath = shape.kind === 'path'
-
-    if (isPath == false) {
-      throw new Error('google-play brand icon needs a path glyph')
-    }
-
-    const opacity = shape.fillOpacity
-    const extra = opacity == null ? '' : ` fill-opacity="${opacity}"`
-
-    return path(shape.d, null, extra)
-  })
-}
 
 export const BRAND_ICON_SVGS = {
   amazon: {
@@ -120,6 +125,13 @@ export const BRAND_ICON_SVGS = {
       inheritedPath(BRAND_ICON_PATHS.amazonSmilePath),
       inheritedPath(BRAND_ICON_PATHS.amazonArrowPath),
     ]),
+  },
+  appgallery: {
+    svg: svg('0 0 24 24', [
+      path(BRAND_ICON_PATHS.appGalleryBackPath, '#FFFFFF'),
+      path(BRAND_ICON_PATHS.appGalleryPath, '#FF0000'),
+    ]),
+    monoSvg: svg('0 0 24 24', [inheritedPath(BRAND_ICON_PATHS.appGalleryPath)]),
   },
   apple: {
     svg: svg('0 0 24 24', [inheritedPath(BRAND_ICON_PATHS.applePath)]),
@@ -155,11 +167,24 @@ export const BRAND_ICON_SVGS = {
       path(BRAND_ICON_PATHS.figmaBluePath, '#00B6FF'),
     ]),
     monoSvg: svg('0 0 24 24', [
-      inheritedPath(BRAND_ICON_PATHS.figmaGreenPath),
-      inheritedPath(BRAND_ICON_PATHS.figmaPurplePath),
-      inheritedPath(BRAND_ICON_PATHS.figmaRedPath),
-      inheritedPath(BRAND_ICON_PATHS.figmaOrangePath),
-      inheritedPath(BRAND_ICON_PATHS.figmaBluePath),
+      inheritedPath(BRAND_ICON_PATHS.figmaOutlinePath),
+    ]),
+  },
+  'galaxy-store': {
+    svg: svg('8 8 24 24', [
+      GALAXY_STORE_SHADE,
+      path(BRAND_ICON_PATHS.galaxyStorePlatePath, `url(#${BRAND_SHADE_ID})`),
+      path(
+        BRAND_ICON_PATHS.galaxyStoreBagPath,
+        '#FFFFFF',
+        ' fill-rule="evenodd"',
+      ),
+    ]),
+    monoSvg: svg('8 8 24 24', [
+      inheritedPath(
+        `${BRAND_ICON_PATHS.galaxyStorePlatePath}${BRAND_ICON_PATHS.galaxyStoreBagPath}`,
+        ' fill-rule="evenodd"',
+      ),
     ]),
   },
   github: {
@@ -185,8 +210,15 @@ export const BRAND_ICON_SVGS = {
     ]),
   },
   'google-play': {
-    svg: svg('0 0 24 24', readPlayPaths()),
-    monoSvg: svg('0 0 24 24', readPlayPaths()),
+    svg: svg('-23 0 512 512', [
+      path(BRAND_ICON_PATHS.googlePlayRedPath, '#EA4335'),
+      path(BRAND_ICON_PATHS.googlePlayYellowPath, '#FBBC04'),
+      path(BRAND_ICON_PATHS.googlePlayGreenPath, '#34A853'),
+      path(BRAND_ICON_PATHS.googlePlayBluePath, '#4285F4'),
+    ]),
+    monoSvg: svg('0 0 24 24', [
+      inheritedPath(BRAND_ICON_PATHS.googlePlayOneColorPath),
+    ]),
   },
   line: {
     svg: svg('0 0 24 24', [path(BRAND_ICON_PATHS.linePath, '#06C755')]),
@@ -248,7 +280,7 @@ export const BRAND_ICON_SVGS = {
         '#FE2C55',
         ' transform="translate(0.8 -0.45)"',
       ),
-      path(BRAND_ICON_PATHS.tiktokPath, '#010101'),
+      inheritedPath(BRAND_ICON_PATHS.tiktokPath),
     ]),
     monoSvg: svg('0 0 24 24', [inheritedPath(BRAND_ICON_PATHS.tiktokPath)]),
   },

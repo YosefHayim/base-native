@@ -271,6 +271,7 @@
     "./floating-button": "./src/floating-button.tsx",
     "./confetti": "./src/confetti.tsx",
     "./chat-input": "./src/chat-input.tsx",
+    "./cross-fade": "./src/cross-fade.tsx",
     "./use-reduced-motion": "./src/use-reduced-motion.ts",
     "./use-theme-spread": "./src/use-theme-spread.tsx"
   },

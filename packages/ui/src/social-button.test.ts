@@ -3,10 +3,16 @@ import { describe, expect, test } from 'vitest'
 import { listBrandIconNames } from './brand-icon-registry'
 import { listSocialPlatforms } from './social-button'
 
+const STORE_BRANDS: readonly string[] = [
+  'appgallery',
+  'galaxy-store',
+  'google-play',
+]
+
 function listsEverySocialPlatform() {
   const platforms = listSocialPlatforms()
   const expected = listBrandIconNames().filter(function isSocial(name) {
-    return name != 'google-play'
+    return STORE_BRANDS.includes(name) == false
   })
 
   expect([...platforms].sort()).toEqual([...expected].sort())
@@ -15,5 +21,5 @@ function listsEverySocialPlatform() {
 }
 
 describe('listSocialPlatforms', function describeListSocialPlatforms() {
-  test('lists every brand except Google Play', listsEverySocialPlatform)
+  test('lists every brand except the app stores', listsEverySocialPlatform)
 })

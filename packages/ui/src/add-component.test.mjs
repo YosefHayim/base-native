@@ -133,12 +133,27 @@ function bringsOnlyTheTwelve() {
   expect(listCopiedScenes('illustration')).toEqual([])
 }
 
+function listsTheFileThatOnlyTheWebUses() {
+  const files = listComponentFiles(sourceDirectory, 'cross-fade')
+  const names = files?.map(function readName(filePath) {
+    return filePath.split('/').at(-1)
+  })
+
+  expect(names).toContain('cross-fade-focus.ts')
+  expect(names).toContain('cross-fade-focus.web.ts')
+}
+
 describe('listComponentFiles', function describeListComponentFiles() {
   test('a scene brings no other scene with it', bringsNoOtherScene)
   test(
     'Illustration brings none of the scenes with a file of their own',
     bringsOnlyTheTwelve,
   )
+  test(
+    'also lists the file that takes its place on the web',
+    listsTheFileThatOnlyTheWebUses,
+  )
+
   test(
     'lists the button and its local imports',
     listsTheButtonAndItsLocalImports,

@@ -7,6 +7,7 @@ import {
   CodeBlockHeader,
   CodeBlockTitle,
 } from 'base-native/code-block'
+import { CrossFade } from 'base-native/cross-fade'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -51,24 +52,26 @@ export function CodeBlockShowcase() {
         {copy.showcaseSamples.map(showLanguage)}
       </View>
 
-      <CodeBlock entrance="none" size="sm">
-        <CodeBlockHeader>
-          <CodeBlockTitle>{sample.fileName}</CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton
-              key={sample.language}
-              copiedLabel={copy.copiedWord}
-              label={copy.copyWord}
-              onCopy={copyOnDevice}
-              value={sample.code}
-            />
-          </CodeBlockActions>
-        </CodeBlockHeader>
+      <CrossFade name={sample.language}>
+        <CodeBlock entrance="none" size="sm">
+          <CodeBlockHeader>
+            <CodeBlockTitle>{sample.fileName}</CodeBlockTitle>
+            <CodeBlockActions>
+              <CodeBlockCopyButton
+                key={sample.language}
+                copiedLabel={copy.copiedWord}
+                label={copy.copyWord}
+                onCopy={copyOnDevice}
+                value={sample.code}
+              />
+            </CodeBlockActions>
+          </CodeBlockHeader>
 
-        <CodeBlockContent lineNumbers wrap>
-          {sample.code}
-        </CodeBlockContent>
-      </CodeBlock>
+          <CodeBlockContent lineNumbers wrap>
+            {sample.code}
+          </CodeBlockContent>
+        </CodeBlock>
+      </CrossFade>
     </View>
   )
 }

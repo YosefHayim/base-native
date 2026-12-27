@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { JourneyLine, type JourneyStop } from 'base-native/journey-line'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -69,33 +70,35 @@ export function JourneyLineShowcase() {
 
       <JourneyLine label={copy.showcaseTitle} now={now} stops={stops} />
 
-      {stopsAhead.length == 0 && (
-        <Button
-          entrance="none"
-          label={copy.showcaseRestart}
-          onPress={startAgain}
-        />
-      )}
+      <CrossFade name={String(stopsAhead.length == 0)}>
+        {stopsAhead.length == 0 && (
+          <Button
+            entrance="none"
+            label={copy.showcaseRestart}
+            onPress={startAgain}
+          />
+        )}
 
-      {stopsAhead.length > 0 && (
-        <View style={looks.buttons}>
-          <View style={looks.button}>
-            <Button
-              entrance="none"
-              label={copy.showcaseDelay}
-              onPress={delayStopsAhead}
-              variant="outline"
-            />
+        {stopsAhead.length > 0 && (
+          <View style={looks.buttons}>
+            <View style={looks.button}>
+              <Button
+                entrance="none"
+                label={copy.showcaseDelay}
+                onPress={delayStopsAhead}
+                variant="outline"
+              />
+            </View>
+            <View style={looks.button}>
+              <Button
+                entrance="none"
+                label={copy.showcaseNext}
+                onPress={travelOn}
+              />
+            </View>
           </View>
-          <View style={looks.button}>
-            <Button
-              entrance="none"
-              label={copy.showcaseNext}
-              onPress={travelOn}
-            />
-          </View>
-        </View>
-      )}
+        )}
+      </CrossFade>
     </ShowcaseSheet>
   )
 }

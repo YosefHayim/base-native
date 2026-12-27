@@ -1,4 +1,5 @@
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { TabBar, type TabBarTab } from 'base-native/tab-bar'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -75,7 +76,9 @@ export function TabBarShowcase() {
 
   return (
     <ShowcaseSheet>
-      <View style={looks.screen}>{showScreen()}</View>
+      <CrossFade name={activeName}>
+        <View style={looks.screen}>{showScreen()}</View>
+      </CrossFade>
 
       <View style={looks.barClip}>
         <View style={looks.bar}>
@@ -111,7 +114,9 @@ function TodayScreen({ isWatered, onToggleWatered }: PlantScreenProps) {
   return (
     <>
       <Text style={looks.title}>{copy.showcasePlant}</Text>
-      <Text style={looks.line}>{line}</Text>
+      <CrossFade name={line}>
+        <Text style={looks.line}>{line}</Text>
+      </CrossFade>
       <Button
         entrance="none"
         label={label}
