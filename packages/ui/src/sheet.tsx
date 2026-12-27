@@ -34,6 +34,10 @@ interface SheetPartProps {
   style?: StyleProp<ViewStyle>
 }
 
+interface SheetTriggerProps extends SheetPartProps {
+  label?: string
+}
+
 interface SheetPortalProps {
   children: ReactNode
 }
@@ -67,7 +71,7 @@ export function Sheet({
   return <sharedSheet.Provider value={sheet}>{children}</sharedSheet.Provider>
 }
 
-export function SheetTrigger({ children, style }: SheetPartProps) {
+export function SheetTrigger({ children, label, style }: SheetTriggerProps) {
   const looks = useLooks(describeLooks)
   const { changeOpen, isOpen, triggerEntrance } = useSheet()
 
@@ -78,6 +82,7 @@ export function SheetTrigger({ children, style }: SheetPartProps) {
   return (
     <Entrance preset={triggerEntrance}>
       <Pressable
+        accessibilityLabel={label}
         accessibilityRole="button"
         aria-expanded={isOpen}
         style={[looks.trigger, style]}

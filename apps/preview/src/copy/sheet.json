@@ -124,6 +124,11 @@
       "notes": "What you press to open it."
     },
     {
+      "name": "SheetTrigger label",
+      "kind": "string",
+      "notes": "Names a trigger that shows only an icon, for screen readers."
+    },
+    {
       "name": "SheetTrigger style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra style on the trigger."
