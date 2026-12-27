@@ -46,7 +46,16 @@ interface WallColumn {
 const columnWidth = 316
 const columnGap = 20
 const wallHeight = 1510
+const threeColumns = columnWidth * 3 + columnGap * 2
 const fiveColumns = columnWidth * 5 + columnGap * 4
+const sevenColumns = columnWidth * 7 + columnGap * 6
+
+// A slow connection delivers the wall one column at a time. The wall is as wide
+// as all its columns from the start, so a late column doesn't push the others.
+const wallLooks: WindowLook[] = [
+  { below: fiveColumns, look: { width: fiveColumns } },
+  { below: narrowWindow, look: { width: threeColumns } },
+]
 
 const widerThanFive: WindowLook[] = [
   { below: fiveColumns, look: { display: 'none' } },
@@ -200,9 +209,9 @@ const wallColumns: WallColumn[] = [
 
 export function ComponentWall() {
   return (
-    <View id="front-wall" style={looks.wall}>
+    <WindowBox id="front-wall" style={looks.wall} windowLooks={wallLooks}>
       {wallColumns.map(showColumn)}
-    </View>
+    </WindowBox>
   )
 }
 
@@ -264,9 +273,10 @@ function PieceWithName({ piece }: { piece: WallPiece }) {
 
 const looks = StyleSheet.create({
   wall: {
+    width: sevenColumns,
     maxHeight: wallHeight,
     flexDirection: 'row',
-    justifyContent: 'center',
+    alignSelf: 'center',
     gap: columnGap,
     paddingTop: 18,
   },

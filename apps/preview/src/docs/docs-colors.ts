@@ -137,6 +137,8 @@ export function createDocsStyleSheet(): string {
     '#front-page *{scroll-margin-block:80px}',
     '#front-headline,#front-introduction{text-wrap:balance}',
     '#front-headline>span{display:block}',
+    // The centered names would move each time a slow connection delivers one.
+    '#front-platforms:not(:has(+ #front-platforms-end)){visibility:hidden}',
     '#front-wall-section{overflow:clip}',
     '#front-wall{mask-image:linear-gradient(#000 82%,transparent 98%)}',
     '#front-theme-bar{position:sticky;bottom:24px}',
