@@ -154,7 +154,9 @@ function useVisibleFrames(
 }
 
 function useAppOpen(): boolean {
-  const [isOpen, setIsOpen] = useState(true)
+  const [isOpen, setIsOpen] = useState(function readApp() {
+    return AppState.currentState != 'background'
+  })
 
   useEffect(function followApp() {
     const subscription = AppState.addEventListener(

@@ -1,0 +1,117 @@
+{
+  "title": "Choice card",
+  "description": "Pick a plan or an option by pressing its whole card.",
+  "showcaseTitle": "Your new plan",
+  "planLabel": "Plan",
+  "plans": [
+    {
+      "id": "light",
+      "title": "Light",
+      "description": "5 GB, unlimited calls",
+      "price": 9
+    },
+    {
+      "id": "everyday",
+      "title": "Everyday",
+      "description": "30 GB, unlimited calls",
+      "price": 15
+    },
+    {
+      "id": "open",
+      "title": "Open",
+      "description": "Unlimited data and calls",
+      "price": 24
+    }
+  ],
+  "extrasLabel": "Extras",
+  "extras": [
+    {
+      "id": "travel",
+      "title": "Travel data",
+      "description": "8 GB in 40 countries",
+      "price": 6
+    },
+    {
+      "id": "watch",
+      "title": "Watch number",
+      "description": "Calls from your wrist",
+      "price": 4
+    }
+  ],
+  "monthly": "a month",
+  "total": "Total a month",
+  "exampleTitle": "Rows and grid",
+  "exampleNote": "One choice or several, with words, prices and pictures.",
+  "gridName": "Grid with pictures",
+  "gridApi": "layout=\"grid\"",
+  "gridLabel": "Delivery",
+  "courierTitle": "Courier",
+  "courierDetail": "€4.50",
+  "pickupTitle": "Pick up",
+  "pickupDetail": "Free",
+  "manyName": "Several",
+  "manyApi": "type=\"multiple\"",
+  "manyLabel": "Reminders",
+  "emailTitle": "Email",
+  "emailDescription": "The evening before",
+  "textTitle": "Text message",
+  "textDescription": "Two hours before",
+  "blockedName": "Disabled, with a reason",
+  "blockedApi": "disabledReason",
+  "blockedLabel": "Room",
+  "gardenTitle": "Garden room",
+  "gardenDescription": "Up to 8 people",
+  "atticTitle": "Attic",
+  "atticDescription": "Up to 20 people",
+  "atticReason": "Booked on 14 May 2027",
+  "installCommand": "npx base-native add choice-card",
+  "manualImport": "import { ChoiceCardGroup } from 'base-native/choice-card'",
+  "codeSample": "import { ChoiceCardGroup } from 'base-native/choice-card'\n\nconst plans = [\n  { id: 'light', title: 'Light', description: '5 GB', detail: '€9' },\n  { id: 'open', title: 'Open', description: 'Unlimited', detail: '€24' },\n]\n\nexport function PlanPicker() {\n  return <ChoiceCardGroup choices={plans} defaultValue=\"light\" label=\"Plan\" />\n}",
+  "api": [
+    {
+      "name": "choices",
+      "kind": "Choice[]",
+      "notes": "Each has id and title, and if wanted description, detail, detailNote, media, disabled and disabledReason. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the group. Required."
+    },
+    {
+      "name": "type",
+      "kind": "single | multiple",
+      "notes": "One choice or several. Default single."
+    },
+    {
+      "name": "value",
+      "kind": "string | string[]",
+      "notes": "The chosen id, or ids with multiple, when your app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | string[]",
+      "notes": "What is chosen at the start. Nothing by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(chosen) => void",
+      "notes": "Runs with the id, or with all ids with multiple."
+    },
+    {
+      "name": "layout",
+      "kind": "rows | grid",
+      "notes": "Under each other or side by side. Default rows."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Stops every card. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

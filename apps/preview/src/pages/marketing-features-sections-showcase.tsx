@@ -1,3 +1,4 @@
+import { CrossFade } from 'base-native/cross-fade'
 import { MarketingFeaturesSection } from 'base-native/marketing-features-sections'
 import { useState } from 'react'
 
@@ -33,24 +34,26 @@ export function MarketingFeaturesSectionsShowcase() {
 
   return (
     <MarketingSheet isFlush>
-      <MarketingFeaturesSection
-        layout="simpleIcons01"
-        entrance="none"
-        eyebrow={copy.showcase.eyebrow}
-        imageLabel=""
-        integrationLabel=""
-        integrations={null}
-        items={items}
-        mockupLabel=""
-        onPrimaryPress={handlePrimaryPress}
-        onSecondaryPress={handleSecondaryPress}
-        primaryLabel={primaryLabel}
-        secondaryLabel={secondaryLabel}
-        style={sectionLooks.section}
-        description={copy.showcase.description}
-        tabs={null}
-        title={copy.showcase.title}
-      />
+      <CrossFade name={String(isShowingAll)}>
+        <MarketingFeaturesSection
+          layout="simpleIcons01"
+          entrance="none"
+          eyebrow={copy.showcase.eyebrow}
+          imageLabel=""
+          integrationLabel=""
+          integrations={null}
+          items={items}
+          mockupLabel=""
+          onPrimaryPress={handlePrimaryPress}
+          onSecondaryPress={handleSecondaryPress}
+          primaryLabel={primaryLabel}
+          secondaryLabel={secondaryLabel}
+          style={sectionLooks.section}
+          description={copy.showcase.description}
+          tabs={null}
+          title={copy.showcase.title}
+        />
+      </CrossFade>
     </MarketingSheet>
   )
 }

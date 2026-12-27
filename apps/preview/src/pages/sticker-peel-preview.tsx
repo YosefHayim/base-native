@@ -1,0 +1,123 @@
+import { StickerPeel } from 'base-native/sticker-peel'
+import { theme } from 'base-native/theme'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/sticker-peel.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { portoStickers } from '@/pages/sticker-peel-art'
+
+const cutStickers = portoStickers.slice(2, 5)
+const seaStickers = portoStickers.slice(2)
+const plainStickers = portoStickers.slice(0, 2)
+
+const bottleStickers = [
+  { id: 'port', x: 0.24, y: 0.36, angle: -7 },
+  { id: 'boat', x: 0.68, y: 0.56, angle: 5 },
+]
+
+const suitcaseStickers = [{ id: 'tile', x: 0.7, y: 0.5, angle: 8 }]
+
+export function StickerPeelPreview() {
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.contentNote} title={copy.contentTitle}>
+        <SampleCase api={copy.lidApi} name={copy.lidName} span="half">
+          <StickerPeel defaultPlaced={bottleStickers} stickers={cutStickers}>
+            <View style={looks.bottle}>
+              <View style={looks.cap} />
+              <View style={looks.body}>
+                <Text style={looks.refill}>{copy.lidWords}</Text>
+              </View>
+            </View>
+          </StickerPeel>
+        </SampleCase>
+
+        <SampleCase api={copy.maxApi} name={copy.maxName} span="half">
+          <StickerPeel max={2} stickers={cutStickers}>
+            <View style={[looks.page, looks.tallPage]}>
+              <Text style={looks.title}>{copy.maxTitle}</Text>
+              <Text style={looks.note}>{copy.maxNote}</Text>
+            </View>
+          </StickerPeel>
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.sizeNote} title={copy.sizeTitle}>
+        <SampleCase api={copy.smallApi} name={copy.smallName} span="half">
+          <StickerPeel size="sm" stickers={seaStickers}>
+            <View style={looks.page}>
+              <Text style={looks.note}>{copy.smallWords}</Text>
+            </View>
+          </StickerPeel>
+        </SampleCase>
+
+        <SampleCase api={copy.largeApi} name={copy.largeName} span="half">
+          <StickerPeel
+            defaultPlaced={suitcaseStickers}
+            size="lg"
+            stickers={plainStickers}
+          >
+            <View style={looks.page}>
+              <Text style={looks.note}>{copy.largeWords}</Text>
+            </View>
+          </StickerPeel>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
+const looks = StyleSheet.create({
+  page: {
+    height: 160,
+    gap: 4,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 16,
+    borderCurve: 'continuous',
+    backgroundColor: theme.sidebar,
+  },
+  tallPage: {
+    height: 260,
+  },
+  bottle: {
+    height: 260,
+  },
+  cap: {
+    width: 96,
+    height: 28,
+    alignSelf: 'center',
+    borderWidth: 9,
+    borderBottomWidth: 0,
+    borderColor: theme.foreground,
+    borderTopStartRadius: 16,
+    borderTopEndRadius: 16,
+  },
+  body: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    padding: 14,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: 28,
+    borderCurve: 'continuous',
+    backgroundColor: theme.secondary,
+  },
+  refill: {
+    color: theme.mutedForeground,
+    fontSize: 12,
+  },
+  title: {
+    color: theme.foreground,
+    fontSize: 16,
+    fontWeight: '600',
+    letterSpacing: -0.2,
+  },
+  note: {
+    color: theme.mutedForeground,
+    fontSize: 13,
+    lineHeight: 18,
+  },
+})

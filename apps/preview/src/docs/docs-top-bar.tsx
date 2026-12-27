@@ -1,33 +1,30 @@
 import { BrandMark } from 'base-native/brand-mark'
 import { Icon } from 'base-native/icon'
 import { theme } from 'base-native/theme'
-import { ThemeToggle } from 'base-native/theme-toggle'
 import { type Href, usePathname } from 'expo-router'
-import { useEffect, useState, useSyncExternalStore } from 'react'
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from 'react-native'
+import { useEffect, useState } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 
 import en from '../en.json'
+import { ActionLink } from './action-link'
 import { ComponentSearch } from './component-search'
 import { docsColors } from './docs-colors'
 import { githubUrl } from './docs-urls'
 import { HoverLink } from './hover-link'
-import {
-  readBuiltPageTheme,
-  readThemeMode,
-  storeThemeMode,
-  subscribeToTheme,
-} from './theme-document'
+import { PageThemeToggle } from './page-theme-toggle'
+import { usePageTheme } from './use-page-theme'
+import { WindowBox } from './window-box'
+import type { WindowLook } from './window-look'
 import { narrowestWindowWithMenu } from './window-widths'
 
+export const topBarHeight = 64
+
 const iconSide = 16
+const narrowestWindowWithStartLink = 600
 
 interface DocsTopBarProps {
+  // Over the page, which then scrolls behind it.
+  isFloating: boolean
   isMenuOpen: boolean
   onMenuToggle: () => void
 }
@@ -38,19 +35,103 @@ interface TopLinkProps {
   isCurrent: boolean
 }
 
-export function DocsTopBar({ isMenuOpen, onMenuToggle }: DocsTopBarProps) {
+export function DocsTopBar({
+  isFloating,
+  isMenuOpen,
+  onMenuToggle,
+}: DocsTopBarProps) {
+  const pathname = usePathname()
+
+  return (
+    <WindowBox
+      id="docs-top-bar"
+      role="banner"
+      style={[looks.bar, isFloating && looks.floatingBar]}
+      windowLooks={barLooks}
+    >
+      <HoverLink href="/" hoveredStyle={null} style={looks.brand}>
+        <BrandMark />
+        <Text style={looks.brandName}>{en.productName}</Text>
+      </HoverLink>
+
+      <WindowBox
+        accessibilityLabel={en.mainMenu}
+        id="docs-top-links"
+        role="navigation"
+        style={looks.links}
+        windowLooks={onlyWideLooks}
+      >
+        <TopLink
+          href="/components"
+          isCurrent={
+            pathname.startsWith('/components') && pathname != '/components/icon'
+          }
+          label={en.topComponentsLink}
+        />
+        <TopLink
+          href="/theme"
+          isCurrent={pathname == '/theme'}
+          label={en.themeLink}
+        />
+        <TopLink
+          href="/components/icon"
+          isCurrent={pathname == '/components/icon'}
+          label={en.topIconsLink}
+        />
+        <TopLink
+          href="/getting-started"
+          isCurrent={pathname == '/getting-started'}
+          label={en.topDocsLink}
+        />
+        <TopLink href={githubUrl} isCurrent={false} label={en.topGithubLink} />
+      </WindowBox>
+
+      <View style={looks.tools}>
+        <SearchButton />
+        <ThemeSwitcher />
+
+        <WindowBox
+          id="docs-start-link"
+          style={looks.startLink}
+          windowLooks={startLinkLooks}
+        >
+          <ActionLink
+            href="/getting-started"
+            label={en.topStartLink}
+            size="sm"
+          />
+        </WindowBox>
+
+        <WindowBox
+          id="docs-menu-button"
+          style={looks.menuButton}
+          windowLooks={onlyNarrowLooks}
+        >
+          <MenuButton isMenuOpen={isMenuOpen} onMenuToggle={onMenuToggle} />
+        </WindowBox>
+      </View>
+    </WindowBox>
+  )
+}
+
+function TopLink({ href, label, isCurrent }: TopLinkProps) {
+  return (
+    <HoverLink href={href} hoveredStyle={looks.hoveredLink} style={looks.link}>
+      <Text style={[looks.linkLabel, isCurrent && looks.currentLinkLabel]}>
+        {label}
+      </Text>
+    </HoverLink>
+  )
+}
+
+function SearchButton() {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
 
-  const pathname = usePathname()
-  const viewport = useWindowDimensions()
-  const isNarrow = viewport.width < narrowestWindowWithMenu
-  const isWide = isNarrow == false
-
-  function handleSearchOpen() {
+  function handleOpen() {
     setIsSearchOpen(true)
   }
 
-  function handleSearchClose() {
+  function handleClose() {
     setIsSearchOpen(false)
   }
 
@@ -76,99 +157,49 @@ export function DocsTopBar({ isMenuOpen, onMenuToggle }: DocsTopBarProps) {
   }, [])
 
   return (
-    <View role="banner" style={[looks.bar, isNarrow && looks.narrowBar]}>
-      <HoverLink href="/" hoveredStyle={null} style={looks.brand}>
-        <BrandMark />
-        <Text style={looks.brandName}>{en.productName}</Text>
-      </HoverLink>
-
-      {isWide && (
-        <View
-          accessibilityLabel={en.mainMenu}
-          role="navigation"
-          style={looks.links}
+    <>
+      <Pressable
+        accessibilityLabel={en.searchButton}
+        accessibilityRole="button"
+        style={looks.search}
+        onPress={handleOpen}
+      >
+        <Icon
+          color="mutedForeground"
+          height={iconSide}
+          name="search"
+          width={iconSide}
+        />
+        <WindowBox
+          id="docs-search-words"
+          style={looks.searchWords}
+          windowLooks={onlyWideLooks}
         >
-          <TopLink
-            href="/getting-started"
-            isCurrent={pathname == '/getting-started'}
-            label={en.gettingStartedLink}
-          />
-          <TopLink
-            href="/components"
-            isCurrent={pathname.startsWith('/components')}
-            label={en.topComponentsLink}
-          />
-          <TopLink
-            href="/theme"
-            isCurrent={pathname == '/theme'}
-            label={en.themeLink}
-          />
-          <TopLink
-            href={githubUrl}
-            isCurrent={false}
-            label={en.topGithubLink}
-          />
-        </View>
-      )}
+          <Text style={looks.searchLabel}>{en.topSearch}</Text>
+          <View style={looks.shortcut}>
+            <Text style={looks.shortcutLabel}>{en.searchShortcut}</Text>
+          </View>
+        </WindowBox>
+      </Pressable>
 
-      <View style={looks.tools}>
-        <Pressable
-          accessibilityLabel={en.searchButton}
-          accessibilityRole="button"
-          style={[looks.search, isNarrow && looks.squareButton]}
-          onPress={handleSearchOpen}
-        >
-          <Icon
-            color="mutedForeground"
-            height={iconSide}
-            name="search"
-            width={iconSide}
-          />
-          {isWide && <Text style={looks.searchLabel}>{en.searchButton}</Text>}
-          {isWide && <Text style={looks.shortcut}>{en.searchShortcut}</Text>}
-        </Pressable>
-
-        <ThemeSwitcher />
-
-        {isNarrow && (
-          <MenuButton isMenuOpen={isMenuOpen} onMenuToggle={onMenuToggle} />
-        )}
-      </View>
-
-      {isSearchOpen && <ComponentSearch onClose={handleSearchClose} />}
-    </View>
-  )
-}
-
-function TopLink({ href, label, isCurrent }: TopLinkProps) {
-  return (
-    <HoverLink href={href} hoveredStyle={looks.hoveredLink} style={looks.link}>
-      <Text style={[looks.linkLabel, isCurrent && looks.currentLinkLabel]}>
-        {label}
-      </Text>
-    </HoverLink>
+      {isSearchOpen && <ComponentSearch onClose={handleClose} />}
+    </>
   )
 }
 
 function ThemeSwitcher() {
-  const themeMode = useSyncExternalStore(
-    subscribeToTheme,
-    readThemeMode,
-    readBuiltPageTheme,
-  )
-
+  const pageTheme = usePageTheme()
   const labels = { light: en.themeDark, dark: en.themeLight }
 
-  return (
-    <ThemeToggle
-      label={labels[themeMode]}
-      colorMode={themeMode}
-      onColorModeChange={storeThemeMode}
-    />
-  )
+  return <PageThemeToggle label={labels[pageTheme]} style={looks.themeToggle} />
 }
 
-function MenuButton({ isMenuOpen, onMenuToggle }: DocsTopBarProps) {
+interface MenuButtonProps {
+  isMenuOpen: boolean
+  onMenuToggle: () => void
+}
+
+function MenuButton({ isMenuOpen, onMenuToggle }: MenuButtonProps) {
   if (isMenuOpen) {
     return (
       <Pressable
@@ -198,17 +229,23 @@ function MenuButton({ isMenuOpen, onMenuToggle }: DocsTopBarProps) {
 
 const looks = StyleSheet.create({
   bar: {
-    height: 60,
+    height: topBarHeight,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 28,
-    paddingHorizontal: 24,
+    gap: 32,
+    paddingHorizontal: 28,
     borderBottomWidth: 1,
     borderBottomColor: docsColors.hairline,
     backgroundColor: theme.background,
   },
-  narrowBar: {
-    paddingHorizontal: 20,
+  floatingBar: {
+    position: 'absolute',
+    top: 0,
+    start: 0,
+    end: 0,
+    zIndex: 20,
+    borderBottomWidth: 0,
+    backgroundColor: docsColors.seeThroughPage,
   },
   brand: {
     flexDirection: 'row',
@@ -217,9 +254,9 @@ const looks = StyleSheet.create({
   },
   brandName: {
     color: theme.foreground,
-    fontSize: theme.bodySize,
+    fontSize: 16,
     fontWeight: '600',
-    letterSpacing: -0.2,
+    letterSpacing: -0.16,
   },
   links: {
     flexDirection: 'row',
@@ -227,15 +264,15 @@ const looks = StyleSheet.create({
   },
   link: {
     paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: theme.radiusMedium,
+    paddingVertical: 9,
+    borderRadius: 8,
   },
   hoveredLink: {
-    backgroundColor: theme.accent,
+    backgroundColor: docsColors.fill,
   },
   linkLabel: {
     color: theme.mutedForeground,
-    fontSize: theme.labelSize,
+    fontSize: 14,
     fontWeight: '500',
   },
   currentLinkLabel: {
@@ -248,35 +285,72 @@ const looks = StyleSheet.create({
     marginStart: 'auto',
   },
   search: {
-    width: 220,
-    height: theme.controlHeightSmall,
+    minWidth: 36,
+    height: 36,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 10,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
-  },
-  squareButton: {
-    width: theme.controlHeightSmall,
-    height: theme.controlHeightSmall,
-    alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 0,
-    borderWidth: 1,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    backgroundColor: theme.background,
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    backgroundColor: docsColors.fill,
+  },
+  searchWords: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 28,
+    marginStart: 8,
   },
   searchLabel: {
-    flex: 1,
     color: theme.mutedForeground,
-    fontSize: 13,
+    fontSize: 14,
   },
   shortcut: {
+    marginEnd: -2,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    borderRadius: 6,
+    backgroundColor: docsColors.surface,
+  },
+  shortcutLabel: {
     color: theme.mutedForeground,
-    fontSize: 12,
+    fontSize: 11,
+    fontWeight: '500',
+  },
+  themeToggle: {
+    width: 36,
+    height: 36,
+    borderWidth: 0,
+    borderRadius: 10,
+    backgroundColor: docsColors.fill,
+  },
+  startLink: {
+    flexDirection: 'row',
+  },
+  menuButton: {
+    display: 'none',
+  },
+  squareButton: {
+    width: 36,
+    height: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 10,
+    backgroundColor: docsColors.fill,
   },
 })
+
+const barLooks: WindowLook[] = [
+  { below: narrowestWindowWithMenu, look: { paddingInline: 16 } },
+]
+
+const onlyWideLooks: WindowLook[] = [
+  { below: narrowestWindowWithMenu, look: { display: 'none' } },
+]
+
+const onlyNarrowLooks: WindowLook[] = [
+  { below: narrowestWindowWithMenu, look: { display: 'flex' } },
+]
+
+const startLinkLooks: WindowLook[] = [
+  { below: narrowestWindowWithStartLink, look: { display: 'none' } },
+]

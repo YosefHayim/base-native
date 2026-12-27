@@ -30,7 +30,7 @@ export function InputGroupShowcase() {
 
   if (isClaimed) {
     return (
-      <ShowcaseSheet>
+      <ShowcaseSheet view="claimed">
         <Text style={looks.title}>{copy.showcaseClaimed}</Text>
         <Text style={looks.line}>
           {copy.showcasePrefix}
@@ -47,7 +47,7 @@ export function InputGroupShowcase() {
   }
 
   return (
-    <ShowcaseSheet>
+    <ShowcaseSheet view="form">
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
 
       <InputGroup entrance="none" invalid={isTaken}>

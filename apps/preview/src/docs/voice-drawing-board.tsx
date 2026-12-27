@@ -1,9 +1,12 @@
 import { Slider } from 'base-native/slider'
 import type { VoiceOrb } from 'base-native/voice-orb'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
 
 interface BoardCopy {
   statesTitle: string
@@ -33,6 +36,11 @@ interface VoiceDrawingBoardProps {
 const STEADY_VOICE = 0.55
 
 export function VoiceDrawingBoard({ copy, Drawing }: VoiceDrawingBoardProps) {
+  // Opened by its own address, the page has no colors yet.
+  useEffect(function installBoardTheme() {
+    installThemeColors()
+  }, [])
+
   return (
     <SampleBoard>
       <SampleGroup note={copy.statesNote} title={copy.statesTitle}>

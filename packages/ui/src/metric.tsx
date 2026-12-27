@@ -6,8 +6,8 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import Svg, { Polyline } from 'react-native-svg'
 
+import { CrossFade } from './cross-fade'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,8 +17,12 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { FeaturedIcon } from './featured-icon'
 import { ArrowDownMark, ArrowUpMark } from './marks'
+import { type MetricChartType, MetricDrawing } from './metric-drawing'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+export type { MetricChartType } from './metric-drawing'
 
 type MetricTrend = 'positive' | 'negative'
 
@@ -53,8 +57,10 @@ interface MetricProps {
   figure: string
   label: string
   line: MetricLine | null
+  chartType?: MetricChartType
   mark: string | null
   menu: MetricMenu | null
+  numberEffect?: NumberEffect
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -119,11 +125,13 @@ function showChange(change: MetricChange | null, looks: Looks) {
   const changeLook = pickChangeLook(change.trend, looks)
 
   return (
-    <View style={looks.changeLine}>
-      <TrendMark trend={change.trend} />
-      <Text style={changeLook}>{change.amount}</Text>
-      <Text style={looks.comparison}>{change.comparison}</Text>
-    </View>
+    <CrossFade name={`${change.trend} ${change.amount} ${change.comparison}`}>
+      <View style={looks.changeLine}>
+        <TrendMark trend={change.trend} />
+        <Text style={changeLook}>{change.amount}</Text>
+        <Text style={looks.comparison}>{change.comparison}</Text>
+      </View>
+    </CrossFade>
   )
 }
 
@@ -138,38 +146,13 @@ function TrendMark({ trend }: TrendMarkProps) {
   return <ArrowDownMark color={theme.destructive} />
 }
 
-function showSparkline(line: MetricLine | null, looks: Looks, theme: Theme) {
-  const isLineMissing = line == null
-
-  if (isLineMissing) {
+function showDrawing(line: MetricLine | null, chartType: MetricChartType) {
+  if (line == null || line.amounts.length == 0) {
     return null
   }
-
-  const isLineEmpty = line.amounts.length == 0
-
-  if (isLineEmpty) {
-    return null
-  }
-
-  const points = joinSparklinePoints(line.amounts)
 
   return (
-    <View style={looks.lineSlot}>
-      <Svg
-        accessibilityLabel={line.label}
-        height={sparklineHeight}
-        width={sparklineWidth}
-      >
-        <Polyline
-          fill="none"
-          points={points}
-          stroke={theme.primaryInk}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={sparklineStroke}
-        />
-      </Svg>
-    </View>
+    <MetricDrawing amounts={line.amounts} label={line.label} type={chartType} />
   )
 }
 
@@ -178,17 +161,18 @@ export function Metric({
   figure,
   label,
   line,
+  chartType = 'line',
   mark,
   menu,
+  numberEffect = 'none',
   style,
   entrance = 'rise',
 }: MetricProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
   const shownMark = showMark(mark, looks)
   const shownMenu = showMenu(menu, looks)
   const shownChange = showChange(change, looks)
-  const shownLine = showSparkline(line, looks, theme)
+  const shownLine = showDrawing(line, chartType)
 
   return (
     <Entrance preset={entrance} style={looks.frame}>
@@ -201,7 +185,9 @@ export function Metric({
             {shownMenu}
           </View>
 
-          <Text style={looks.figure}>{figure}</Text>
+          <MovingNumber effect={numberEffect} style={looks.figure}>
+            {figure}
+          </MovingNumber>
           {shownChange}
         </View>
 
@@ -211,8 +197,6 @@ export function Metric({
   )
 }
 
-const sparklineWidth = 96
-const sparklineHeight = 40
 const cardBorderWidth = 1
 const cardMaxWidth = 320
 const copyFlex = 1
@@ -298,65 +282,12 @@ function describeLooks(theme: Theme) {
       fontSize: theme.labelSize,
       fontWeight: '500',
     },
-    lineSlot: {
-      width: sparklineWidth,
-      height: sparklineHeight,
-      flexShrink: 0,
-    },
   })
 
   return looks
 }
 
 type Looks = ReturnType<typeof describeLooks>
-
-function readPointX(index: number, lastIndex: number): number {
-  const isSinglePoint = lastIndex == 0
-
-  if (isSinglePoint) {
-    return sparklineWidth / 2
-  }
-
-  const innerWidth = sparklineWidth - sparklineStroke - sparklineStroke
-  const step = innerWidth / lastIndex
-  const x = sparklineStroke + index * step
-
-  return x
-}
-
-function readPointY(amount: number, lowest: number, span: number): number {
-  const isFlat = span == 0
-
-  if (isFlat) {
-    return sparklineHeight / 2
-  }
-
-  const innerHeight = sparklineHeight - sparklineStroke - sparklineStroke
-  const rise = amount - lowest
-  const portion = rise / span
-  const fromBottom = portion * innerHeight
-  const y = sparklineStroke + innerHeight - fromBottom
-
-  return y
-}
-
-function joinSparklinePoints(amounts: readonly number[]): string {
-  const lowest = Math.min(...amounts)
-  const highest = Math.max(...amounts)
-  const span = highest - lowest
-  const lastIndex = amounts.length - 1
-
-  function readPoint(amount: number, index: number) {
-    const x = readPointX(index, lastIndex)
-    const y = readPointY(amount, lowest, span)
-
-    return `${x},${y}`
-  }
-
-  const points = amounts.map(readPoint)
-
-  return points.join(' ')
-}
 
 function pickChangeLook(trend: MetricTrend, looks: Looks): TextStyle {
   switch (trend) {
@@ -367,7 +298,5 @@ function pickChangeLook(trend: MetricTrend, looks: Looks): TextStyle {
       return looks.changeNegative
   }
 }
-
-const sparklineStroke = 2
 
 prepareLooks(describeLooks)

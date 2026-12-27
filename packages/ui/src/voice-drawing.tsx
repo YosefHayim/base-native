@@ -2,11 +2,14 @@ import {
   type ComponentRef,
   type ComponentType,
   type RefObject,
+  useEffect,
   useRef,
   useState,
 } from 'react'
 import {
+  AccessibilityInfo,
   Animated,
+  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -134,6 +137,8 @@ export function VoiceDrawingFrame({
     return stopLabel
   }
 
+  useSpokenStateOnIphone(pickStateLabel())
+
   return (
     <View style={[looks.frame, disabled && looks.disabled, style]}>
       <Pressable
@@ -165,6 +170,23 @@ export function VoiceDrawingFrame({
         {pickStateLabel()}
       </Text>
     </View>
+  )
+}
+
+// Browsers and Android read the changed words by themselves. An iPhone does not.
+function useSpokenStateOnIphone(stateLabel: string) {
+  const spokenLabel = useRef(stateLabel)
+
+  useEffect(
+    function speakNewState() {
+      if (Platform.OS != 'ios' || spokenLabel.current == stateLabel) {
+        return
+      }
+
+      spokenLabel.current = stateLabel
+      AccessibilityInfo.announceForAccessibility(stateLabel)
+    },
+    [stateLabel],
   )
 }
 

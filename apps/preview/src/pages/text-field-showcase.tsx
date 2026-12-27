@@ -25,7 +25,7 @@ export function TextFieldShowcase() {
 
   if (isSent) {
     return (
-      <ShowcaseSheet>
+      <ShowcaseSheet view="sent">
         <Text style={looks.title}>{copy.showcaseSent}</Text>
         <Text style={looks.line}>{email}</Text>
         <Button
@@ -39,7 +39,7 @@ export function TextFieldShowcase() {
   }
 
   return (
-    <ShowcaseSheet>
+    <ShowcaseSheet view="form">
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
 
       <TextField

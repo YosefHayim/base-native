@@ -75,6 +75,28 @@
     "./file-icon": "./src/file-icon.tsx",
     "./flag": "./src/flag.tsx",
     "./flip-card": "./src/flip-card.tsx",
+    "./pill-pack": "./src/pill-pack.tsx",
+    "./body-map": "./src/body-map.tsx",
+    "./radio-tuner": "./src/radio-tuner.tsx",
+    "./floor-plan": "./src/floor-plan.tsx",
+    "./breath-pacer": "./src/breath-pacer.tsx",
+    "./candle-timer": "./src/candle-timer.tsx",
+    "./developing-photo": "./src/developing-photo.tsx",
+    "./sticker-peel": "./src/sticker-peel.tsx",
+    "./choice-card": "./src/choice-card.tsx",
+    "./password-field": "./src/password-field.tsx",
+    "./cascade-picker": "./src/cascade-picker.tsx",
+    "./emoji-picker": "./src/emoji-picker.tsx",
+    "./week-strip": "./src/week-strip.tsx",
+    "./image-cropper": "./src/image-cropper.tsx",
+    "./story-viewer": "./src/story-viewer.tsx",
+    "./masonry": "./src/masonry.tsx",
+    "./expanding-card": "./src/expanding-card.tsx",
+    "./share-sheet": "./src/share-sheet.tsx",
+    "./selection-bar": "./src/selection-bar.tsx",
+    "./reorder-list": "./src/reorder-list.tsx",
+    "./streak-map": "./src/streak-map.tsx",
+    "./day-agenda": "./src/day-agenda.tsx",
     "./tape-measure": "./src/tape-measure.tsx",
     "./day-ring": "./src/day-ring.tsx",
     "./seat-map": "./src/seat-map.tsx",
@@ -229,6 +251,7 @@
     "./floating-button": "./src/floating-button.tsx",
     "./confetti": "./src/confetti.tsx",
     "./chat-input": "./src/chat-input.tsx",
+    "./cross-fade": "./src/cross-fade.tsx",
     "./use-reduced-motion": "./src/use-reduced-motion.ts",
     "./use-theme-spread": "./src/use-theme-spread.tsx"
   },
@@ -242,18 +265,18 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {
-    "react-native-svg": "15.16.2"
-  },
   "devDependencies": {
     "@types/react": "19.3.4",
     "react": "19.3.1",
     "react-native": "0.89.1",
+    "react-native-svg": "15.16.2",
+    "semver": "7.8.6",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "react": "19.3.1",
-    "react-native": "0.89.1"
+    "react": "~19.3.0",
+    "react-native": "~0.88.2 || ~0.89.1",
+    "react-native-svg": "~15.16.0"
   }
 }

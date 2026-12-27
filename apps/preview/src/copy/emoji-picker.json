@@ -1,0 +1,85 @@
+{
+  "title": "Emoji picker",
+  "description": "Find an emoji by group or by word. The ones you used last come first.",
+  "installCommand": "npx base-native add emoji-picker",
+  "manualImport": "import { EmojiPicker } from 'base-native/emoji-picker'",
+  "codeSample": "import { EmojiPicker } from 'base-native/emoji-picker'\n\nexport function EmojiPickerSample() {\n  function addReaction(emoji: string) {\n    console.log(emoji)\n  }\n\n  return <EmojiPicker onValueChange={addReaction} />\n}",
+  "api": [
+    {
+      "name": "onValueChange",
+      "kind": "(emoji: string) => void",
+      "notes": "Called with the chosen emoji, in the chosen skin tone."
+    },
+    {
+      "name": "recent",
+      "kind": "string[]",
+      "notes": "Shown first, when your app keeps them. Without it the picker remembers its own."
+    },
+    {
+      "name": "skinTone",
+      "kind": "'none' | 'light' | 'mediumLight' | 'medium' | 'mediumDark' | 'dark'",
+      "notes": "The tone of hands and people, when your app keeps it. Default 'none'."
+    },
+    {
+      "name": "onSkinToneChange",
+      "kind": "(skinTone: EmojiSkinTone) => void",
+      "notes": "Called when a tone is chosen, by the button or by holding a hand."
+    },
+    {
+      "name": "groupLabels",
+      "kind": "Partial<Record<EmojiGroup | 'recent', string>>",
+      "notes": "Your words for the group titles. Default English."
+    },
+    {
+      "name": "searchLabel",
+      "kind": "string",
+      "notes": "Words in the search field. Default 'Search emoji'."
+    },
+    {
+      "name": "emptyLabel",
+      "kind": "string",
+      "notes": "Shown when the search finds nothing. Default 'No emoji found'."
+    },
+    {
+      "name": "skinToneLabel",
+      "kind": "string",
+      "notes": "Names the tone button and the hold action. Default 'Skin tone'."
+    },
+    {
+      "name": "skinToneLabels",
+      "kind": "Partial<Record<EmojiSkinTone, string>>",
+      "notes": "Your words for the six tones. Default English."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ],
+  "chatName": "Inês Carvalho",
+  "chatWhen": "Saturday 2 January 2027",
+  "chatMessage": "We got the flat! Keys on Friday, come and see it.",
+  "chatReply": "Best news of the year. I am bringing dinner.",
+  "reactLabel": "React",
+  "closeLabel": "Close",
+  "removeLabel": "Remove reaction",
+  "recentTitle": "Recently used",
+  "recentNote": "Your app keeps the list and the tone.",
+  "recentName": "With recent and a tone",
+  "recentApi": "recent={['🎉', '👍🏽']} skinTone=\"medium\"",
+  "wordsTitle": "Your words",
+  "wordsNote": "Group titles and the search field in another language.",
+  "wordsName": "In Portuguese",
+  "wordsApi": "groupLabels searchLabel",
+  "searchPortuguese": "Procurar emoji",
+  "groups": {
+    "smileys": "Caras",
+    "people": "Pessoas",
+    "animals": "Natureza",
+    "food": "Comida",
+    "activities": "Atividades",
+    "travel": "Viagens",
+    "objects": "Objetos",
+    "symbols": "Símbolos"
+  }
+}

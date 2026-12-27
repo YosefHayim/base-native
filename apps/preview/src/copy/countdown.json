@@ -80,6 +80,11 @@
       "notes": "What a screen reader says. Default English, without the seconds: 2 days, 4 hours left."
     },
     {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How the figures move when they change. Default none."
+    },
+    {
       "name": "style",
       "kind": "ViewStyle",
       "notes": "Goes on the outside."

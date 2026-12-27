@@ -47,6 +47,7 @@ import {
 } from './bill-splitter-shares'
 import { Button } from './button'
 import { useDirection } from './direction'
+import { MovingNumber, type NumberEffect } from './moving-number'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
@@ -79,6 +80,7 @@ interface BillSplitterProps {
   evenLabel?: string
   borderLabel?: string
   formatAmount?: (cents: number) => string
+  numberEffect?: NumberEffect
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -97,6 +99,7 @@ interface SegmentProps {
   weight: number
   personIndex: number
   peopleCount: number
+  numberEffect: NumberEffect
   opacity: Animated.AnimatedInterpolation<number> | 1
 }
 
@@ -121,6 +124,7 @@ export function BillSplitter({
   evenLabel = 'Even',
   borderLabel = 'Move money between',
   formatAmount = writePlainAmount,
+  numberEffect = 'none',
   disabled = false,
   style,
 }: BillSplitterProps) {
@@ -399,7 +403,9 @@ export function BillSplitter({
       <View style={looks.heading}>
         <View style={looks.total}>
           <Text style={looks.label}>{label}</Text>
-          <Text style={looks.totalAmount}>{formatAmount(total)}</Text>
+          <MovingNumber effect={numberEffect} style={looks.totalAmount}>
+            {formatAmount(total)}
+          </MovingNumber>
         </View>
 
         <Button
@@ -425,6 +431,7 @@ export function BillSplitter({
 
               <Segment
                 amount={amounts[personIndex] ?? ''}
+                numberEffect={numberEffect}
                 opacity={pickOpacity(personIndex)}
                 peopleCount={people.length}
                 person={person}
@@ -447,6 +454,7 @@ function Segment({
   weight,
   personIndex,
   peopleCount,
+  numberEffect,
   opacity,
 }: SegmentProps) {
   const looks = useLooks(describeLooks)
@@ -476,9 +484,14 @@ function Segment({
       )}
 
       {words.amount != null && (
-        <Text numberOfLines={1} style={[looks.amount, inkLook]}>
+        <MovingNumber
+          effect={numberEffect}
+          frameStyle={looks.amountPlace}
+          numberOfLines={1}
+          style={[looks.amount, inkLook]}
+        >
           {words.amount}
-        </Text>
+        </MovingNumber>
       )}
     </Animated.View>
   )
@@ -722,6 +735,9 @@ function describeLooks(theme: Theme) {
       fontSize: 13,
       fontWeight: '500',
       lineHeight: 18,
+    },
+    amountPlace: {
+      marginTop: 'auto',
     },
     amount: {
       marginTop: 'auto',

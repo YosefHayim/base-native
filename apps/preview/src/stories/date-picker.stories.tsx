@@ -84,6 +84,35 @@ async function applyLastSevenDays({ canvas, userEvent }: PlayStep) {
   await expect(presetCaption).toHaveTextContent(copy.labels.lastSevenDays)
 }
 
+function PickerUntil2020() {
+  return (
+    <DatePicker
+      labels={{ ...copy.labels, calendar: { chooseMonth: 'All months' } }}
+      layout="rangePresets"
+      maxDate={new Date(2020, 5, 10)}
+    />
+  )
+}
+
+async function stayBeforeTheLastDay({ canvas }: PlayStep) {
+  const lastSevenDays = canvas.getByRole('button', {
+    name: copy.labels.lastSevenDays,
+  })
+
+  await expect(lastSevenDays).toBeDisabled()
+  await expect(
+    canvas.getByRole('button', { name: 'June 2020, All months' }),
+  ).toBeVisible()
+  await expect(
+    canvas.getByRole('button', { name: 'Next month' }),
+  ).toBeDisabled()
+}
+
+export const DaysAfterTheLastOneAreForbidden: Story = {
+  play: stayBeforeTheLastDay,
+  render: PickerUntil2020,
+}
+
 export const Single: Story = {
   play: pickADay,
 }

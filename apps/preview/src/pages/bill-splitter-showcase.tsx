@@ -1,5 +1,6 @@
 import { type BillShares, BillSplitter } from 'base-native/bill-splitter'
 import { Button } from 'base-native/button'
+import { CrossFade } from 'base-native/cross-fade'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -35,6 +36,7 @@ export function BillSplitterShowcase() {
       <BillSplitter
         disabled={isAsked}
         label={copy.showcaseLabel}
+        numberEffect="slide"
         onValueChange={setShares}
         people={diners}
         total={total}
@@ -62,12 +64,14 @@ export function BillSplitterShowcase() {
         })}
       </View>
 
-      <AskButton
-        isAsked={isAsked}
-        othersAmount={othersAmount}
-        onAsk={askTheOthers}
-        onChange={changeTheSplit}
-      />
+      <CrossFade name={String(isAsked)}>
+        <AskButton
+          isAsked={isAsked}
+          othersAmount={othersAmount}
+          onAsk={askTheOthers}
+          onChange={changeTheSplit}
+        />
+      </CrossFade>
     </ShowcaseSheet>
   )
 }

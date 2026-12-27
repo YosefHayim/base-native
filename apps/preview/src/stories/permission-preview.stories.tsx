@@ -24,7 +24,7 @@ async function switchToExact({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByRole('radio', { name: 'Exact' }))
 
   await expect(canvas.getByText(copy.showcaseExactCaption)).toBeVisible()
-  await expect(canvas.getByText('Your street and building')).toBeVisible()
+  await expect(canvas.getByText('Your building')).toBeVisible()
   await expect(canvas.queryByText('Your town')).toBeNull()
 }
 

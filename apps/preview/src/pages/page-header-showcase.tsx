@@ -1,3 +1,4 @@
+import { CrossFade } from 'base-native/cross-fade'
 import { PageHeader } from 'base-native/page-header'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
@@ -50,13 +51,15 @@ export function PageHeaderShowcase() {
         title={copy.showcaseTitle}
       />
 
-      <View style={looks.tasks}>
-        {shownTasks.map(showTask)}
+      <CrossFade name={`${isAllDone} ${isShowingOpenOnly}`}>
+        <View style={looks.tasks}>
+          {shownTasks.map(showTask)}
 
-        {shownTasks.length == 0 && (
-          <Text style={looks.state}>{copy.showcaseNothingOpen}</Text>
-        )}
-      </View>
+          {shownTasks.length == 0 && (
+            <Text style={looks.state}>{copy.showcaseNothingOpen}</Text>
+          )}
+        </View>
+      </CrossFade>
     </View>
   )
 }

@@ -77,7 +77,7 @@
   "actionPinShortcut": "⌘P",
   "actionPinMark": "P",
   "emptyQuery": "zzz",
-  "emptyTitle": "Nothing matches that search.",
+  "emptyTitle": "Nothing matches that search",
   "menuFooter": "Choose one to continue",
   "connectionsHeading": "Connections",
   "connectionMail": "Mail",

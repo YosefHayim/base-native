@@ -25,6 +25,11 @@ test('a voice counts only while the drawing listens or speaks', function hearsOn
   expect(pickVoiceLevel('listening', 7)).toBe(1)
 })
 
+test('a microphone that sends no real number counts as silence', function survivesABrokenLevel() {
+  expect(pickVoiceLevel('listening', Number.NaN)).toBe(0)
+  expect(pickVoiceLevel('speaking', Number.NEGATIVE_INFINITY)).toBe(0)
+})
+
 test('a new level arrives within a tenth of a second and never overshoots', function arrivesSoon() {
   let heardLevel = 0
 
