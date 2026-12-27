@@ -17,6 +17,7 @@ import { Icon } from './icon'
 import { FINE_TURN_LIMIT } from './image-cropper-crop'
 import { writePercent } from './image-cropper-photo'
 import { Text } from './text'
+import { scrollsUpAndDown } from './web-touches'
 
 interface CropBarProps {
   label: string
@@ -437,7 +438,7 @@ function describeLooks(design: Design) {
       minHeight: buttonSide,
       justifyContent: 'center',
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     degrees: {

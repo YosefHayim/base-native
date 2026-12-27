@@ -52,14 +52,7 @@ import {
 } from './image-cropper-tools'
 import { useWheel } from './image-cropper-wheel'
 import { useWords } from './use-words'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves the photo does not scroll the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
 export type ImageCropperShape = 'rectangle' | 'circle'
 
@@ -766,13 +759,13 @@ function describeLooks(design: Design) {
       borderCurve: 'continuous',
       backgroundColor: design.viewerBackground,
       cursor: 'pointer',
-      touchAction: 'none',
+      ...neverScrolls,
       userSelect: 'none',
     },
     // A photo that can't move lets the finger scroll the page.
     lockedStage: {
       cursor: 'auto',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
     },
     whole: {
       position: 'absolute',

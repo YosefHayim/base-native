@@ -28,14 +28,7 @@ import {
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that turns the knob does not scroll the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { neverScrolls } from './web-touches'
 
 export type DialSize = 'sm' | 'md' | 'lg'
 
@@ -400,7 +393,7 @@ function describeLooks(design: Design) {
     },
     dial: {
       cursor: 'pointer',
-      touchAction: 'none',
+      ...neverScrolls,
       userSelect: 'none',
     },
     disabled: {

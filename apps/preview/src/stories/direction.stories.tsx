@@ -21,6 +21,7 @@ const ENGLISH = 'Kiln Street, open today.'
 const HEBREW = 'הסטודיו פתוח היום.'
 const AMOUNT = '$1,240'
 const IN_THE_MIDDLE = 'Kiln Street'
+const PHONE_HEIGHT = 480
 
 const looks = StyleSheet.create({
   page: {
@@ -28,6 +29,12 @@ const looks = StyleSheet.create({
   },
   middle: {
     textAlign: 'center',
+  },
+  phone: {
+    height: PHONE_HEIGHT,
+  },
+  fill: {
+    flex: 1,
   },
 })
 
@@ -95,6 +102,27 @@ const standsOnTheRight: Story['play'] = async function standsOnTheRight({
   const fullStop = measureLetter(english, ENGLISH.length - 1)
 
   await expect(fullStop.left).toBeGreaterThan(firstLetter.left)
+}
+
+function PageFromTheRight() {
+  return (
+    <View style={looks.phone}>
+      <DirectionProvider direction="rtl" entrance="none" style={looks.fill}>
+        <View style={looks.fill} testID="page" />
+      </DirectionProvider>
+    </View>
+  )
+}
+
+const fillsThePhone: Story['play'] = async function fillsThePhone({ canvas }) {
+  const page = canvas.getByTestId('page').getBoundingClientRect()
+
+  await expect(page.height).toBe(PHONE_HEIGHT)
+}
+
+export const WholePageFromTheRight: Story = {
+  play: fillsThePhone,
+  render: PageFromTheRight,
 }
 
 export const TextFromTheRight: Story = {

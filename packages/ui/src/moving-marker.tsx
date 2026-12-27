@@ -22,14 +22,6 @@ import {
 import { useMovingPose } from './use-moving-pose'
 import { useMarkerStrength } from './use-selection-motion'
 
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
-
 interface MovingMarkerProps {
   goal: MarkerGoal
   thickness: number

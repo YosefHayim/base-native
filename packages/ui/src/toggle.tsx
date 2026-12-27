@@ -105,6 +105,13 @@ export function Toggle({
       const fillTarget = readPressedFill(shownPressed)
       const isWeb = Platform.OS == 'web'
 
+      // A fade stops when its plate leaves the screen. Nobody sees the plate
+      // while the shared fill travels, so it is ready for when it comes back.
+      if (isFillShown == false) {
+        fill.setValue(fillTarget)
+        return
+      }
+
       const fade = Animated.timing(fill, {
         toValue: fillTarget,
         duration: fadeMilliseconds,
@@ -113,7 +120,7 @@ export function Toggle({
 
       fade.start()
     },
-    [fadeScale, fill, shownPressed],
+    [fadeScale, fill, isFillShown, shownPressed],
   )
 
   function handlePress() {
