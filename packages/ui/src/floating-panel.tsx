@@ -275,7 +275,9 @@ function OpenPanel({
 
     const nextStanding = readStanding()
 
-    if (isPageAlive == false && isAnchorGone(nextStanding.anchor, windowSize)) {
+    // Measured in the whole window: a field in the panel opens the keyboard, and
+    // a button that the keyboard covers isn't scrolled away.
+    if (isPageAlive == false && isAnchorGone(nextStanding.anchor, appWindow)) {
       onClose()
       return
     }
