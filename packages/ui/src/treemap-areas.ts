@@ -75,6 +75,9 @@ export interface DrawnTile {
 
 export type NameFit = 'none' | 'name' | 'nameAndAmount'
 
+export const PHONE_MAP_WIDTH = 320
+const WIDEST_PHONE_MAP = 440
+
 const TILE_GAP = 3
 const INNER_GAP = 0
 const TILE_CORNER = 7
@@ -146,8 +149,9 @@ export function placeParts(
 
   const total = sumAmounts(sizedParts)
   const placedParts: PlacedPart[] = []
+  const plannedWidth = readPlannedWidth(room.width)
   let waitingParts = sizedParts
-  let freeRoom = room
+  let freeRoom = { ...room, width: plannedWidth }
 
   while (waitingParts.length > 0) {
     const row = pickRow(waitingParts, freeRoom)
@@ -159,7 +163,28 @@ export function placeParts(
     freeRoom = roomLeft
   }
 
-  return placedParts
+  const stretch = room.width / plannedWidth
+
+  return placedParts.map(function stretchToRoom(placedPart) {
+    const { left, width } = placedPart.box
+    const box = {
+      ...placedPart.box,
+      left: room.left + (left - room.left) * stretch,
+      width: width * stretch,
+    }
+
+    return { ...placedPart, box }
+  })
+}
+
+// Every phone gets the same plan, only a little narrower or wider. A page that
+// was built ahead of time can then draw the map before it knows its width.
+function readPlannedWidth(roomWidth: number): number {
+  if (roomWidth > WIDEST_PHONE_MAP) {
+    return roomWidth
+  }
+
+  return PHONE_MAP_WIDTH
 }
 
 // A row lies along the short side of the room that is still free.

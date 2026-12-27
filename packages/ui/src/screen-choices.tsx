@@ -53,6 +53,11 @@ export function ScreenChoices({
         onPressIn={onPressIn}
         onPressOut={onPressOut}
       >
+        {/* The marker comes once it is measured. Until then the words of the
+            chosen one would stand on nothing. */}
+        {id == marker.shownValue && marker.goal == null && (
+          <View style={[looks.markerRoom, looks.marker, looks.firstPlate]} />
+        )}
         <Text
           style={[looks.words, id == marker.shownValue && looks.wordsChosen]}
         >
@@ -125,6 +130,9 @@ function describeLooks(design: Design) {
     },
     marker: {
       backgroundColor: design.primary,
+    },
+    firstPlate: {
+      borderRadius: PLATE_HEIGHT / 2,
     },
     choice: {
       minWidth: TOUCH_SIDE,

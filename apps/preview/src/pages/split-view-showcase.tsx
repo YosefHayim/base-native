@@ -1,30 +1,30 @@
 import { useState } from 'react'
-import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/split-view.json'
 import { docsColors } from '@/docs/docs-colors'
+import { WindowBox } from '@/docs/window-box'
+import type { WindowLook } from '@/docs/window-look'
 import { Plants } from '@/pages/split-view-plants'
 
 const FIRST_SIZE = 'tablet'
-const ROOM_FOR_SIZES = 600
+// In a smaller window the unfolded phone has no room beside the page edges.
+const HIDDEN_ON_A_PHONE: WindowLook[] = [
+  { below: 682, look: { display: 'none' } },
+]
 
 export function SplitViewShowcase() {
   const [sizeId, setSizeId] = useState(FIRST_SIZE)
-  const [roomWidth, setRoomWidth] = useState(0)
   const size = copy.sizes.find(function isChosen({ id }) {
     return id == sizeId
   })
 
-  function measureRoom(event: LayoutChangeEvent) {
-    setRoomWidth(event.nativeEvent.layout.width)
-  }
-
   return (
-    <View style={looks.room} onLayout={measureRoom}>
+    <View style={looks.room}>
       {/* On a phone the page already shows how it looks on a phone. */}
-      {roomWidth >= ROOM_FOR_SIZES && (
+      <WindowBox id="split-view-sizes" windowLooks={HIDDEN_ON_A_PHONE}>
         <Tabs entrance="none" value={sizeId} onValueChange={setSizeId}>
           <TabsList>
             {copy.sizes.map(function showSize({ id, title }) {
@@ -36,7 +36,7 @@ export function SplitViewShowcase() {
             })}
           </TabsList>
         </Tabs>
-      )}
+      </WindowBox>
 
       <View style={[looks.screen, { maxWidth: size?.width }]}>
         <Plants defaultPlantId="fig" />

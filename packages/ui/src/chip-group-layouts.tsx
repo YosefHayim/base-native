@@ -215,12 +215,15 @@ export function ChipLane({ fadeColor, ...group }: ChipLaneProps) {
             const { onLayout, onPressIn, onPressOut } =
               marker.readChoiceEvents(value)
             const isUnderMarker = isSingle && marker.shownValue == value
+            // The marker comes once it is measured. Until then the words of the
+            // chosen chip would stand on nothing.
+            const waitsForMarker = isUnderMarker && marker.goal == null
 
             return (
               <Chip
                 {...readChipRole(value)}
                 chip={chip}
-                hasOwnFill={isSingle == false}
+                hasOwnFill={isSingle == false || waitsForMarker}
                 isChosen={isChosen}
                 isDisabled={group.isGroupDisabled || chip.disabled == true}
                 isMarked={isUnderMarker || (isSingle == false && isChosen)}

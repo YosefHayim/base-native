@@ -29,6 +29,7 @@ export function SortableGridShowcase() {
       </View>
 
       <SortableGrid
+        entrance="none"
         items={photos}
         label={copy.sampleLabel}
         maxItems={9}

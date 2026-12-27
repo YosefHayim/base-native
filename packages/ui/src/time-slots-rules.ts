@@ -202,6 +202,12 @@ export function isInComingWeek(dayKey: string, fromKey: string): boolean {
 export const DAY_GAP = 4
 const NARROW_DAY_STEP = 54
 
+interface DayRowIds {
+  frameId: string
+  rowId: string
+  arrowsId: string
+}
+
 // How far one day is from the next. In a row that scrolls the last day in view
 // is cut in half, so it is plain that more follow.
 export function readDayStep(rowWidth: number, dayCount: number): number {
@@ -215,6 +221,38 @@ export function readDayStep(rowWidth: number, dayCount: number): number {
   const daysInView = Math.max(wholeDays, 1) + 0.5
 
   return Math.floor(rowWidth / daysInView)
+}
+
+// The same steps as readDayStep, for a row that nobody has measured yet. Its
+// frame has the name frameId, the row inside has rowId.
+export function writeDayStepRules(ids: DayRowIds, dayCount: number): string[] {
+  const contentWidth = dayCount * NARROW_DAY_STEP - DAY_GAP
+  const rules = [
+    `#${ids.frameId}{container-type:inline-size}`,
+    `#${ids.rowId}{width:max-content !important}`,
+    `@container (width >= ${contentWidth}px){#${ids.arrowsId}{display:none !important}}`,
+  ]
+
+  for (const place of Array.from({ length: dayCount }).keys()) {
+    const wholeDays = place + 1
+    let narrowest = (wholeDays + 0.5) * NARROW_DAY_STEP
+    const tooWide = (wholeDays + 1.5) * NARROW_DAY_STEP
+
+    if (wholeDays == 1) {
+      narrowest = 0
+    }
+
+    if (narrowest < contentWidth) {
+      const end = Math.min(tooWide, contentWidth)
+      const step = `round(down,100cqw / ${wholeDays + 0.5},1px)`
+
+      rules.push(
+        `@container (${narrowest}px <= width < ${end}px){#${ids.rowId}>*{width:calc(${step} - ${DAY_GAP}px) !important}}`,
+      )
+    }
+  }
+
+  return rules
 }
 
 export function splitIntoRows(

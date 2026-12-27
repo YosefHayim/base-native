@@ -3,6 +3,7 @@ import {
   type ReactNode,
   useContext,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -11,6 +12,7 @@ import {
   Animated,
   type GestureResponderEvent,
   type LayoutChangeEvent,
+  Platform,
   Pressable,
   type PressableStateCallbackType,
   type StyleProp,
@@ -22,6 +24,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { FirstFrameRules } from './first-frame-rules'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { SplitViewDivider } from './split-view-divider'
@@ -119,6 +122,7 @@ export function SplitView({
   const [storedListWidth, setStoredListWidth] = useState(defaultListWidth)
   const [movedListWidth, setMovedListWidth] = useState<number | null>(null)
 
+  const viewId = `split-view-${useId().replaceAll(':', '')}`
   const limits = { viewWidth, leastListWidth, leastDetailWidth }
   const isMeasured = viewWidth != NOT_MEASURED
   const isSplit = isMeasured && hasRoomForBoth(limits)
@@ -155,12 +159,22 @@ export function SplitView({
       return [looks.stacked, { transform: [{ translateX: slide.listShift }] }]
     }
 
+    if (Platform.OS == 'web') {
+      return [
+        looks.unmeasured,
+        looks.givesWay,
+        { flexBasis: wantedListWidth, minWidth: leastListWidth },
+      ]
+    }
+
     return [looks.unmeasured, { flexBasis: shownListWidth, flexGrow: 1 }]
   }
 
   function pickDetailPlace() {
     if (isSplit) {
-      return looks.besideList
+      // The view may turn narrow before it is measured again. The words keep
+      // their lines until then.
+      return [looks.besideList, { minWidth: leastDetailWidth }]
     }
 
     if (isStacked) {
@@ -176,16 +190,35 @@ export function SplitView({
 
   const isListHidden = isStacked && isOpen
   const isDetailHidden = isStacked && isOpen == false
+  const needsRules = isMeasured == false && Platform.OS == 'web'
+  // Until then rules decide whether both are there. A list beside its detail
+  // marks the open row, and where the list is alone no row is open.
+  const seemsSplit = isSplit || needsRules
 
   return (
-    <sharedSplitView.Provider value={{ isSplit, goBack }}>
+    <sharedSplitView.Provider value={{ isSplit: seemsSplit, goBack }}>
       <Entrance preset={entrance} style={[looks.frame, style]}>
+        {needsRules && (
+          <FirstFrameRules
+            rules={writeStackedRules({
+              viewId,
+              isOpen,
+              leastWidth: leastListWidth + leastDetailWidth,
+            })}
+          />
+        )}
+
         <View
-          style={[looks.panes, isMeasured == false && looks.wrap]}
+          id={viewId}
+          style={[
+            looks.panes,
+            isMeasured == false && Platform.OS != 'web' && looks.wrap,
+          ]}
           onLayout={measureView}
         >
           <Animated.View
             aria-hidden={isListHidden}
+            id={`${viewId}-list`}
             inert={isListHidden}
             ref={listRef}
             style={[looks.pane, pickListPlace()]}
@@ -201,12 +234,18 @@ export function SplitView({
 
           <Animated.View
             aria-hidden={isDetailHidden}
+            id={`${viewId}-detail`}
             inert={isDetailHidden}
             ref={detailRef}
             style={[looks.pane, pickDetailPlace()]}
           >
-            {isStacked && backButton && (
-              <BackBar listTitle={listTitle} words={words} onPress={goBack} />
+            {needsRules && (
+              <View id={`${viewId}-line`} style={looks.firstLine} />
+            )}
+            {(isStacked || needsRules) && backButton && (
+              <View id={`${viewId}-back`}>
+                <BackBar listTitle={listTitle} words={words} onPress={goBack} />
+              </View>
             )}
             <View style={looks.detail}>
               {(isOpen || isStacked) && shownDetail}
@@ -239,6 +278,37 @@ export function SplitView({
       </Entrance>
     </sharedSplitView.Provider>
   )
+}
+
+interface StackedRules {
+  viewId: string
+  isOpen: boolean
+  // Narrower than this only one of the two is there.
+  leastWidth: number
+}
+
+function writeStackedRules({ viewId, isOpen, leastWidth }: StackedRules) {
+  let shown = 'list'
+  let hidden = 'detail'
+
+  if (isOpen) {
+    shown = 'detail'
+    hidden = 'list'
+  }
+
+  // The clear side takes the room of the hair of light that comes with the
+  // shadow, so no word moves to another line.
+  const alone = [
+    `#${viewId}-${hidden},#${viewId}-line{display:none !important}`,
+    `#${viewId}-${shown}{flex:1 1 100% !important;min-width:0 !important}`,
+    `#${viewId}-detail{border-inline-start:1px solid transparent !important}`,
+  ]
+
+  return [
+    `#${viewId}{container-type:inline-size}`,
+    `@container (width >= ${leastWidth}px){#${viewId}-back{display:none !important}}`,
+    `@container (width < ${leastWidth}px){${alone.join('')}}`,
+  ]
 }
 
 // The app takes the detail away as soon as nothing is chosen. It still has to
@@ -512,8 +582,8 @@ function describeLooks(design: Design) {
       flexDirection: 'row',
       overflow: 'hidden',
     },
-    // A page that was built ahead of time doesn't know how wide it will be. Side
-    // by side where both fit, else the detail wraps out of sight.
+    // Until a phone has measured the view. Side by side where both fit, else the
+    // detail wraps out of sight.
     wrap: {
       flexWrap: 'wrap',
     },
@@ -524,13 +594,24 @@ function describeLooks(design: Design) {
     unmeasured: {
       height: '100%',
     },
+    givesWay: {
+      flexShrink: 1,
+    },
     wrapped: {
       flexBasis: 0,
       flexGrow: 999,
     },
     besideList: {
       flex: 1,
-      minWidth: 0,
+    },
+    firstLine: {
+      position: 'absolute',
+      zIndex: 1,
+      top: 0,
+      bottom: 0,
+      start: 0,
+      width: 1,
+      backgroundColor: design.border,
     },
     stacked: {
       position: 'absolute',

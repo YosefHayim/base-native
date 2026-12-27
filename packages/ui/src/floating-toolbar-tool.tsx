@@ -79,6 +79,9 @@ export function RowTool({
   function pickLook({ pressed }: PressableStateCallbackType) {
     return [
       looks.tool,
+      // The marker comes once it is measured. Until then the icon would stand
+      // on nothing.
+      isUnderMarker && marker.goal == null && looks.ownMarker,
       pressed && isUnderMarker == false && looks.pressed,
       { opacity: pickOpacity(opacity, isDisabled, design.disabledOpacity) },
     ]
@@ -193,6 +196,9 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       borderRadius: toolRadius,
       borderCurve: 'continuous',
+    },
+    ownMarker: {
+      backgroundColor: design.primary,
     },
     moreTool: {
       height: MORE_ROW_HEIGHT,

@@ -742,8 +742,8 @@
       "needsSvg": true
     },
     "npx touchmade add live-chart": {
-      "files": 54,
-      "kilobytes": 240,
+      "files": 55,
+      "kilobytes": 243,
       "needsSvg": true
     },
     "npx touchmade add live-pill": {
@@ -1148,7 +1148,7 @@
     },
     "npx touchmade add review-summary": {
       "files": 47,
-      "kilobytes": 164,
+      "kilobytes": 165,
       "needsSvg": true
     },
     "npx touchmade add rotating-words": {
@@ -1178,7 +1178,7 @@
     },
     "npx touchmade add scatter-chart": {
       "files": 38,
-      "kilobytes": 172,
+      "kilobytes": 173,
       "needsSvg": true
     },
     "npx touchmade add scratch-card": {
@@ -1342,8 +1342,8 @@
       "needsSvg": true
     },
     "npx touchmade add split-view": {
-      "files": 34,
-      "kilobytes": 117,
+      "files": 36,
+      "kilobytes": 120,
       "needsSvg": true
     },
     "npx touchmade add stacked-meter": {
@@ -1477,8 +1477,8 @@
       "needsSvg": true
     },
     "npx touchmade add time-slots": {
-      "files": 73,
-      "kilobytes": 302,
+      "files": 75,
+      "kilobytes": 304,
       "needsSvg": true
     },
     "npx touchmade add time-zone-ribbon": {
@@ -1523,7 +1523,7 @@
     },
     "npx touchmade add treemap": {
       "files": 40,
-      "kilobytes": 175,
+      "kilobytes": 176,
       "needsSvg": true
     },
     "npx touchmade add trend-line": {
@@ -1533,7 +1533,7 @@
     },
     "npx touchmade add two-factor-screen": {
       "files": 114,
-      "kilobytes": 1438,
+      "kilobytes": 1439,
       "needsSvg": true
     },
     "npx touchmade add typewriter": {

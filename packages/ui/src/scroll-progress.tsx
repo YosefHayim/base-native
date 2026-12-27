@@ -233,7 +233,7 @@ function RingButton({ track, words }: PartProps) {
   const isMotionReduced = useReducedMotion()
   const buttonRef = useRef<ViewInstance>(null)
   const [isOpen, setIsOpen] = useState(false)
-  const { sections, sectionId, percent } = useReadingNow(track)
+  const { isMeasured, sections, sectionId, percent } = useReadingNow(track)
   const { number, title } = findSection(sections, sectionId)
   const percentWords = writePercent(words, percent)
 
@@ -252,7 +252,8 @@ function RingButton({ track, words }: PartProps) {
         }}
       >
         <ScrollProgressRing track={track} />
-        <UpArrow />
+        {/* Not before, or it would turn into a number a moment later. */}
+        {isMeasured && <UpArrow />}
       </Pressable>
     )
   }

@@ -48,8 +48,17 @@ const LINE_WIDTH = 2
 const DENSE_LINE_WIDTH = 1
 const DENSE_POINTS_PER_COLUMN = 3
 const AREA_OVERLAP = 1
-const AREA_STRENGTH = 0.09
+export const AREA_STRENGTH = 0.09
 const NARROWEST_GAP_WITH_LABEL = 64
+
+// Where every column has many values, a thick line would be a block.
+export function pickLineWidth(pointsPerColumn: number): number {
+  if (pointsPerColumn > DENSE_POINTS_PER_COLUMN) {
+    return DENSE_LINE_WIDTH
+  }
+
+  return LINE_WIDTH
+}
 
 // Everything that was measured, side by side like a strip of paper. It only has
 // to be pushed along, never drawn again.
@@ -78,12 +87,7 @@ export function LiveStrip({
   }
 
   const pointsPerColumn = shownPoints.length / (tiles.length * TILE_WIDTH)
-  let lineWidth = LINE_WIDTH
-
-  // Where every column has many values, a thick line would be a block.
-  if (pointsPerColumn > DENSE_POINTS_PER_COLUMN) {
-    lineWidth = DENSE_LINE_WIDTH
-  }
+  const lineWidth = pickLineWidth(pointsPerColumn)
 
   const drawings = tiles.map(function describeTile(tile) {
     const tilePoints = listTilePoints(shownPoints, tile)
