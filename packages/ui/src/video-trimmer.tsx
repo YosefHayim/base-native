@@ -44,6 +44,7 @@ import {
   englishVideoTrimmerWords,
   type VideoTrimmerWords,
 } from './video-trimmer-words'
+import { scrollsUpAndDown } from './web-touches'
 
 export type { TrimRange }
 export type VideoTrimmerLabels = VideoTrimmerWords
@@ -567,7 +568,7 @@ function describeLooks(design: Design) {
       paddingHorizontal: HANDLE_WIDTH,
       cursor: 'pointer',
       // The page still scrolls when a finger goes up or down here.
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     locked: {

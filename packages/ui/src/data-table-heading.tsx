@@ -21,6 +21,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
+import { neverScrolls } from './web-touches'
 
 interface ColumnHeadingProps {
   column: ShownColumn
@@ -42,8 +43,9 @@ interface ResizeEdgeProps {
   column: ShownColumn
 }
 
-interface HoverFace extends PressableStateCallbackType {
-  hovered?: boolean
+interface HoverFace {
+  pressed: boolean
+  hovered?: boolean | undefined
 }
 
 export function ColumnHeading({
@@ -414,7 +416,7 @@ function describeLooks(design: Design) {
       width: 9,
       alignItems: 'flex-end',
       justifyContent: 'center',
-      touchAction: 'none',
+      ...neverScrolls,
     },
     edgeLine: {
       width: 1,

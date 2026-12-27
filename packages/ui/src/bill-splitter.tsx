@@ -51,6 +51,7 @@ import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { scrollsUpAndDown } from './web-touches'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
@@ -72,14 +73,6 @@ const englishWords = {
   moveMoneyBetween(personBefore: string, personAfter: string) {
     return `Move money between: ${personBefore}, ${personAfter}`
   },
-}
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
 }
 
 export interface BillPerson {
@@ -794,7 +787,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
     },
     borderDisabled: {
       cursor: 'auto',

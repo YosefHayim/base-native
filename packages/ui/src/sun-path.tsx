@@ -39,6 +39,7 @@ import { SunPathSky } from './sun-path-sky'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { scrollsUpAndDown } from './web-touches'
 
 export type { SunPathMark }
 
@@ -63,14 +64,6 @@ const englishWords = {
 }
 
 export type SunPathSize = 'sm' | 'md' | 'lg'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
 
 interface SunPathProps {
   sunrise: number
@@ -582,7 +575,7 @@ function describeLooks(design: Design) {
     },
     skyWithDrag: {
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     still: {

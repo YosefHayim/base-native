@@ -60,7 +60,14 @@ const SOCIAL_SYMBOL_SOURCE =
   'https://github.com/YosefHayim/touchmade/blob/9b96727/packages/ui/src/social-button.tsx'
 const SIMPLE_ICONS_APPGALLERY_SOURCE =
   'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/appgallery.svg'
-const SVGL_GOOGLE_PLAY_SOURCE = 'https://svgl.app/library/googleplay.svg'
+const OPEN_LOGOS_GOOGLE_PLAY_SOURCE =
+  'https://github.com/gilbarbara/logos/blob/main/logos/google-play-icon.svg'
+const OPEN_LOGOS_SLACK_SOURCE =
+  'https://github.com/gilbarbara/logos/blob/main/logos/slack-icon.svg'
+const BOOTSTRAP_ICONS_AMAZON_SOURCE =
+  'https://github.com/twbs/icons/blob/main/icons/amazon.svg'
+const OPEN_LOGOS_ZOOM_SOURCE =
+  'https://github.com/gilbarbara/logos/blob/main/logos/zoom-icon.svg'
 const VK_ICONS_GALAXY_STORE_SOURCE =
   'https://commons.wikimedia.org/wiki/File:VK_icons_galaxy_store_button_en_40.svg'
 const BRAND_USAGE =
@@ -72,7 +79,7 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
   amazon: {
     color: '#ff9900',
     license: BRAND_USAGE,
-    source: SOCIAL_SYMBOL_SOURCE,
+    source: BOOTSTRAP_ICONS_AMAZON_SOURCE,
     svg: BRAND_ICON_SVGS.amazon.svg,
     monoSvg: BRAND_ICON_SVGS.amazon.monoSvg,
     title: 'Amazon',
@@ -177,7 +184,7 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     color: '#414141',
     guidelines: GOOGLE_PLAY_SOURCE,
     license: BRAND_USAGE,
-    source: SVGL_GOOGLE_PLAY_SOURCE,
+    source: OPEN_LOGOS_GOOGLE_PLAY_SOURCE,
     svg: BRAND_ICON_SVGS['google-play'].svg,
     monoSvg: BRAND_ICON_SVGS['google-play'].monoSvg,
     title: 'Google Play',
@@ -229,7 +236,7 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     color: '#4a154b',
     guidelines: 'https://slack.com/brand-guidelines',
     license: BRAND_USAGE,
-    source: SOCIAL_SYMBOL_SOURCE,
+    source: OPEN_LOGOS_SLACK_SOURCE,
     svg: BRAND_ICON_SVGS.slack.svg,
     monoSvg: BRAND_ICON_SVGS.slack.monoSvg,
     title: 'Slack',
@@ -272,7 +279,7 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
   zoom: {
     color: '#0b5cff',
     license: BRAND_USAGE,
-    source: SOCIAL_SYMBOL_SOURCE,
+    source: OPEN_LOGOS_ZOOM_SOURCE,
     svg: BRAND_ICON_SVGS.zoom.svg,
     monoSvg: BRAND_ICON_SVGS.zoom.monoSvg,
     title: 'Zoom',

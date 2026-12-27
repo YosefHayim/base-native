@@ -34,6 +34,7 @@ import { readKeyTarget, resistAtEnds, settleOnStep } from './tape-measure-scale'
 import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
 export type { TapeMeasureLayout }
 
@@ -51,14 +52,6 @@ interface TapeMeasureWords {
 const englishWords = {
   // Only heard, with a screen reader.
   length: 'Length',
-}
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
 }
 
 interface TapeMeasureProps {
@@ -567,12 +560,12 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusMedium,
       height: STAGE_ACROSS,
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
     },
     uprightStage: {
       width: STAGE_ACROSS,
       height: VERTICAL_LONG,
-      touchAction: 'none',
+      ...neverScrolls,
     },
     drawing: {
       position: 'absolute',
