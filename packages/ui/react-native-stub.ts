@@ -26,6 +26,10 @@ function runTogether(steps: { start: () => void }[]) {
 class AnimatedValue {
   setValue(_next: number) {}
 
+  stopAnimation(tellPlace: (place: number) => void) {
+    tellPlace(0)
+  }
+
   interpolate() {
     return 0
   }
@@ -91,6 +95,10 @@ export const PanResponder = {
 
 export function useWindowDimensions() {
   return { width: 1000, height: 800 }
+}
+
+export const AppState = {
+  currentState: 'active',
 }
 
 export const Platform = {

@@ -1,5 +1,8 @@
 import { Button } from 'base-native/button'
-import { Illustration } from 'base-native/illustration'
+import {
+  Illustration,
+  type IllustrationSubject,
+} from 'base-native/illustration'
 import { theme } from 'base-native/theme'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
@@ -7,56 +10,74 @@ import { StyleSheet, Text, View } from 'react-native'
 import copy from '@/copy/illustrations.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
+type Moment = 'empty' | 'offline' | 'done'
+
+interface MomentWords {
+  subject: IllustrationSubject
+  title: string
+  line: string
+  action: string
+  next: Moment
+}
+
+// A receipts screen: nothing there, then no connection, then all done.
 export function IllustrationsShowcase() {
-  const [isAdded, setIsAdded] = useState(false)
+  const [moment, setMoment] = useState<Moment>('empty')
+  const { subject, title, line, action, next } = MOMENTS[moment]
 
-  function handleToggle() {
-    const willBeAdded = isAdded == false
-
-    setIsAdded(willBeAdded)
+  function goOn() {
+    setMoment(next)
   }
 
   return (
     <ShowcaseSheet>
-      <Receipts isAdded={isAdded} onPress={handleToggle} />
+      <View style={looks.screen}>
+        <Illustration key={moment} subject={subject} />
+
+        <View style={looks.words}>
+          <Text style={looks.title}>{title}</Text>
+          <Text style={looks.line}>{line}</Text>
+        </View>
+      </View>
+
+      <Button label={action} onPress={goOn} />
     </ShowcaseSheet>
   )
 }
 
-interface ReceiptsProps {
-  isAdded: boolean
-  onPress: () => void
-}
-
-function Receipts({ isAdded, onPress }: ReceiptsProps) {
-  if (isAdded) {
-    return (
-      <View style={looks.stack}>
-        <Text style={looks.title}>{copy.showcaseReceipt}</Text>
-        <Text style={looks.line}>{copy.showcaseReceiptLine}</Text>
-        <Button
-          label={copy.showcaseRemove}
-          variant="outline"
-          onPress={onPress}
-        />
-      </View>
-    )
-  }
-
-  return (
-    <View style={looks.stack}>
-      <Illustration entrance="none" subject="documents" />
-      <Text style={looks.title}>{copy.showcaseEmpty}</Text>
-      <Text style={looks.line}>{copy.showcaseEmptyLine}</Text>
-      <Button label={copy.showcaseAdd} onPress={onPress} />
-    </View>
-  )
+const MOMENTS: Record<Moment, MomentWords> = {
+  empty: {
+    subject: 'documents',
+    title: copy.showcaseEmptyTitle,
+    line: copy.showcaseEmptyLine,
+    action: copy.showcaseEmptyAction,
+    next: 'offline',
+  },
+  offline: {
+    subject: 'cloud',
+    title: copy.showcaseOfflineTitle,
+    line: copy.showcaseOfflineLine,
+    action: copy.showcaseOfflineAction,
+    next: 'done',
+  },
+  done: {
+    subject: 'credit-card',
+    title: copy.showcaseDoneTitle,
+    line: copy.showcaseDoneLine,
+    action: copy.showcaseDoneAction,
+    next: 'empty',
+  },
 }
 
 const looks = StyleSheet.create({
-  stack: {
+  screen: {
     alignItems: 'center',
-    gap: 12,
+    gap: 16,
+  },
+  words: {
+    minHeight: 72,
+    alignItems: 'center',
+    gap: 6,
   },
   title: {
     color: theme.foreground,
@@ -65,8 +86,10 @@ const looks = StyleSheet.create({
     textAlign: 'center',
   },
   line: {
+    maxWidth: 260,
     color: theme.mutedForeground,
     fontSize: 14,
+    lineHeight: 21,
     textAlign: 'center',
   },
 })

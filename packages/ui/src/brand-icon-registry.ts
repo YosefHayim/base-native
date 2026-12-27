@@ -2,12 +2,14 @@ import { BRAND_ICON_SVGS } from './brand-icon-svgs'
 
 const BRAND_ICON_NAMES = [
   'amazon',
+  'appgallery',
   'apple',
   'discord',
   'dribble',
   'dropbox',
   'facebook',
   'figma',
+  'galaxy-store',
   'github',
   'gitlab',
   'google',
@@ -56,8 +58,11 @@ export function listBrandIconNames(): readonly BrandIconName[] {
 
 const SOCIAL_SYMBOL_SOURCE =
   'https://github.com/YosefHayim/base-native/blob/9b96727/packages/ui/src/social-button.tsx'
-const STORE_SYMBOL_SOURCE =
-  'https://github.com/YosefHayim/base-native/blob/9b96727/packages/ui/src/mobile-app-store-buttons.tsx'
+const SIMPLE_ICONS_APPGALLERY_SOURCE =
+  'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/appgallery.svg'
+const SVGL_GOOGLE_PLAY_SOURCE = 'https://svgl.app/library/googleplay.svg'
+const VK_ICONS_GALAXY_STORE_SOURCE =
+  'https://commons.wikimedia.org/wiki/File:VK_icons_galaxy_store_button_en_40.svg'
 const BRAND_USAGE =
   'Brand assets remain trademarks of their owners; follow the linked guidelines.'
 const GOOGLE_PLAY_SOURCE =
@@ -71,6 +76,15 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     svg: BRAND_ICON_SVGS.amazon.svg,
     monoSvg: BRAND_ICON_SVGS.amazon.monoSvg,
     title: 'Amazon',
+  },
+  appgallery: {
+    color: '#ff0000',
+    guidelines: 'https://consumer.huawei.com/en/mobileservices/appgallery/',
+    license: BRAND_USAGE,
+    source: SIMPLE_ICONS_APPGALLERY_SOURCE,
+    svg: BRAND_ICON_SVGS.appgallery.svg,
+    monoSvg: BRAND_ICON_SVGS.appgallery.monoSvg,
+    title: 'AppGallery',
   },
   apple: {
     color: '#000000',
@@ -122,6 +136,15 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     monoSvg: BRAND_ICON_SVGS.figma.monoSvg,
     title: 'Figma',
   },
+  'galaxy-store': {
+    color: '#fb0d75',
+    guidelines: 'https://developer.samsung.com/galaxy-store/gsb-promotion.html',
+    license: BRAND_USAGE,
+    source: VK_ICONS_GALAXY_STORE_SOURCE,
+    svg: BRAND_ICON_SVGS['galaxy-store'].svg,
+    monoSvg: BRAND_ICON_SVGS['galaxy-store'].monoSvg,
+    title: 'Galaxy Store',
+  },
   github: {
     color: '#181717',
     guidelines: 'https://github.com/logos',
@@ -154,13 +177,13 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     color: '#414141',
     guidelines: GOOGLE_PLAY_SOURCE,
     license: BRAND_USAGE,
-    source: STORE_SYMBOL_SOURCE,
+    source: SVGL_GOOGLE_PLAY_SOURCE,
     svg: BRAND_ICON_SVGS['google-play'].svg,
     monoSvg: BRAND_ICON_SVGS['google-play'].monoSvg,
     title: 'Google Play',
   },
   line: {
-    color: '#00c300',
+    color: '#06c755',
     guidelines: 'http://line.me/en/logo',
     license: BRAND_USAGE,
     source: SOCIAL_SYMBOL_SOURCE,
@@ -238,7 +261,7 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     title: 'Twitch',
   },
   twitter: {
-    color: '#1da1f2',
+    color: '#000000',
     guidelines: 'https://about.x.com/en/who-we-are/brand-toolkit/',
     license: BRAND_USAGE,
     source: SOCIAL_SYMBOL_SOURCE,
@@ -247,7 +270,7 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     title: 'Twitter',
   },
   zoom: {
-    color: '#2d8cff',
+    color: '#0b5cff',
     license: BRAND_USAGE,
     source: SOCIAL_SYMBOL_SOURCE,
     svg: BRAND_ICON_SVGS.zoom.svg,
