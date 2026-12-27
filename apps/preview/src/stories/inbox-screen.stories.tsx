@@ -80,8 +80,20 @@ async function pullToRead(step: PlayStep) {
 
 const OMER = 'Omer Katz, 1 unread message, Ten bowls, all the same blue, 08:47'
 
+// A row is told its width when the browser draws the page. No hand is faster,
+// but a test is, and then no way would be the whole way.
+async function waitUntilDrawn() {
+  for (const _frame of ['drawn', 'told']) {
+    await new Promise(function waitForFrame(resolve) {
+      requestAnimationFrame(resolve)
+    })
+  }
+}
+
 // The whole way, as when somebody throws the row out.
 async function pullOut(step: PlayStep) {
+  await waitUntilDrawn()
+
   const row = step.canvas.getByRole('button', { name: OMER })
   const { left } = row.getBoundingClientRect()
 
@@ -110,9 +122,13 @@ async function comeBackUnarchived(step: PlayStep) {
   await waitFor(function wasAsked() {
     return expect(step.args.onArchive).toHaveBeenCalledExactlyOnceWith('omer')
   })
-  await waitFor(function standsInPlace() {
-    return expect(row.getBoundingClientRect().left).toBe(left)
-  })
+  // The row waits 400 milliseconds before it comes back.
+  await waitFor(
+    function standsInPlace() {
+      return expect(row.getBoundingClientRect().left).toBe(left)
+    },
+    { timeout: 3000 },
+  )
   // Nothing was archived, so nothing says so.
   await expect(step.canvas.queryByText('Omer Katz is archived')).toBeNull()
 }

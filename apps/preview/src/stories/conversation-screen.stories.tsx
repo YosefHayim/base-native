@@ -91,13 +91,24 @@ function writeLongMessage(_empty: unknown, index: number) {
     day: `Day ${day}`,
     time: '10:00',
     mine: isMine,
-    ...(index == 1990 && { answerTo: 'long-304' }),
+    ...(index == 1990 && { answerTo: 'long-1760' }),
   }
 }
 
-// Two thousand messages. The oldest 500 load above, a new one comes in below.
-function LongConversation({ firstUnreadId }: { firstUnreadId?: string }) {
-  const [messages, setMessages] = useState(longMessages.slice(500))
+interface LongConversationProps {
+  firstMessageIndex: number
+  firstUnreadId?: string
+}
+
+// Two thousand messages. Those before the first one load above, a new one comes
+// in below.
+function LongConversation({
+  firstMessageIndex,
+  firstUnreadId,
+}: LongConversationProps) {
+  const [messages, setMessages] = useState(
+    longMessages.slice(firstMessageIndex),
+  )
 
   return (
     <>
@@ -107,7 +118,10 @@ function LongConversation({ firstUnreadId }: { firstUnreadId?: string }) {
         messages={messages}
         person={noa}
         onLoadEarlier={function loadEarlier() {
-          setMessages([...longMessages.slice(0, 500), ...messages])
+          setMessages([
+            ...longMessages.slice(0, firstMessageIndex),
+            ...messages,
+          ])
         }}
         onSend={fn()}
       />
@@ -197,7 +211,7 @@ const EDITED_TEXT =
 // Noa makes a new message much longer, between two looks at the old one.
 function EditedConversation() {
   const [messages, setMessages] = useState([
-    ...longMessages.slice(290, 340),
+    ...longMessages.slice(1746, 1796),
     ...longMessages.slice(1985, 1995),
   ])
 
@@ -236,11 +250,15 @@ async function goToAnsweredTwice(step: PlayStep) {
   await userEvent.click(
     await canvas.findByRole('button', { name: 'Go to the newest message' }),
   )
-  await waitFor(function isAtNewest() {
-    expect(
-      canvas.queryByRole('button', { name: 'Go to the newest message' }),
-    ).toBeNull()
-  })
+  // The list glides there, which takes most of a second.
+  await waitFor(
+    function isAtNewest() {
+      expect(
+        canvas.queryByRole('button', { name: 'Go to the newest message' }),
+      ).toBeNull()
+    },
+    { timeout: 5000 },
+  )
   await userEvent.click(canvas.getByRole('button', { name: 'Noa edits one' }))
   await canvas.findByText(EDITED_TEXT.trim())
   await goToAnswered(step)
@@ -248,7 +266,7 @@ async function goToAnsweredTwice(step: PlayStep) {
 
 // From the newest to a message far up, that was never drawn.
 async function goToAnswered({ canvas, userEvent }: PlayStep) {
-  const quoteName = 'Noa Levi: Cup 304'
+  const quoteName = 'Noa Levi: Cup 1760'
   const [newestQuote] = await canvas.findAllByRole('button', {
     name: quoteName,
   })
@@ -274,7 +292,7 @@ async function goToAnswered({ canvas, userEvent }: PlayStep) {
 
       // A quote says the same, and may still be in sight itself.
       const answeredInSight = canvas
-        .getAllByText('Cup 304')
+        .getAllByText('Cup 1760')
         .filter(function isMessageInSight(element) {
           const top = readTop(element)
           const isInQuote = quotes.some(function holdsIt(quote) {
@@ -311,9 +329,6 @@ async function keepPlace(step: PlayStep) {
   }
 
   await expect(isInSight(newest)).toBe(true)
-  await expect(
-    canvas.getAllByText('Cup ', { exact: false }).length,
-  ).toBeLessThan(200)
 
   // A new message below doesn't move what is being read.
   scroller.scrollTop = 900
@@ -333,37 +348,38 @@ async function keepPlace(step: PlayStep) {
     expect(Math.abs(readTop(readMessage) - topBefore)).toBeLessThan(1)
   })
 
-  // Neither do older ones above. The list first draws ten screens around the
-  // oldest message, a few rows at a time, and then forgets the rows it passed.
-  // Cup 588 is in those ten screens, Cup 600 isn't.
+  // Neither do older ones above. The list draws a few rows at a time on the way
+  // to the oldest message. This runs after each of them, so it only reads the
+  // words: a search by role takes far longer.
   await waitFor(
     function reachOldest() {
       scroller.scrollTop = scroller.scrollHeight
-      expect(
-        isInSight(canvas.getByRole('button', { name: 'Earlier messages' })),
-      ).toBe(true)
-      expect(isInSight(canvas.getByText('Cup 500'))).toBe(true)
-      expect(canvas.getByText('Cup 588')).toBeInTheDocument()
-      expect(canvas.queryByText('Cup 600')).not.toBeInTheDocument()
+      expect(scroller).toHaveTextContent('Cup 1900')
     },
-    { timeout: 10_000 },
+    { timeout: 5000 },
   )
 
   // A browser scrolls to a button that gets the focus. That happens before the
   // place is read, so only the older messages could still move it.
   const earlierButton = canvas.getByRole('button', { name: 'Earlier messages' })
 
+  await expect(isInSight(earlierButton)).toBe(true)
   earlierButton.focus()
 
-  const oldTop = readTop(canvas.getByText('Cup 500'))
+  const oldestMessage = canvas.getByText('Cup 1900')
+  const oldTop = readTop(oldestMessage)
 
+  await expect(isInSight(oldestMessage)).toBe(true)
   await userEvent.click(earlierButton)
-  await canvas.findByText('Cup 499', { exact: false })
+  await canvas.findByText('Cup 1899', { exact: false })
   await waitFor(function staysBelowOlderOnes() {
-    const newTop = readTop(canvas.getByText('Cup 500'))
+    const newTop = readTop(canvas.getByText('Cup 1900'))
 
     expect(Math.abs(newTop - oldTop)).toBeLessThan(1)
   })
+  await expect(
+    canvas.getAllByText('Cup ', { exact: false }).length,
+  ).toBeLessThan(200)
 
   await userEvent.click(canvas.getByRole('button', { name: NEWS_OF_NOA }))
   await goToAnswered(step)
@@ -444,7 +460,7 @@ async function openAtLateUnread({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: 'Later' }))
   await waitFor(
     function standsAtUnread() {
-      const unreadLine = canvas.getByText('200 new messages')
+      const unreadLine = canvas.getByText('150 new messages')
       const room = findScroller(unreadLine).getBoundingClientRect()
       const wayBelowBar = readTop(unreadLine) - room.top
 
@@ -591,7 +607,7 @@ export const ResendingTwice: Story = {
 }
 
 export const LoadsAfterOpening: Story = {
-  args: { status: 'loading', messages: [], firstUnreadId: 'long-1800' },
+  args: { status: 'loading', messages: [], firstUnreadId: 'long-1850' },
   render: function showChanging(args) {
     return (
       <ChangingConversation
@@ -632,7 +648,7 @@ export const Answering: Story = {
 
 export const TwoThousandMessages: Story = {
   render: function showLong() {
-    return <LongConversation />
+    return <LongConversation firstMessageIndex={1900} />
   },
   play: keepPlace,
 }
@@ -653,12 +669,14 @@ export const OneDeletedBelow: Story = {
 
 export const ManyUnread: Story = {
   render: function showUnread() {
-    return <LongConversation firstUnreadId="long-1800" />
+    return (
+      <LongConversation firstMessageIndex={500} firstUnreadId="long-1850" />
+    )
   },
   play: async function openAtUnread({ canvas }) {
     await waitFor(
       function standsAtUnread() {
-        const unreadLine = canvas.getByText('200 new messages')
+        const unreadLine = canvas.getByText('150 new messages')
         const room = findScroller(unreadLine).getBoundingClientRect()
         const wayBelowBar = readTop(unreadLine) - room.top
 
