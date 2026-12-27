@@ -6,7 +6,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface MemoryNoteProps {
   memory: Memory
@@ -41,7 +41,7 @@ export function MemoryNote({
   onPress,
 }: MemoryNoteProps) {
   const looks = useLooks(describeNoteLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const noteRef = useRef<ComponentRef<typeof View>>(null)
   const [turn] = useState(function createTurn() {
     return new Animated.Value(Number(isTurned))
@@ -54,29 +54,29 @@ export function MemoryNote({
     function turnNote() {
       const turning = Animated.timing(turn, {
         toValue: Number(isTurned),
-        duration: pickMotionMilliseconds(isMotionReduced, TURN_MILLISECONDS),
-        delay: pickMotionMilliseconds(isMotionReduced, turnDelay),
+        duration: TURN_MILLISECONDS * timeScale,
+        delay: turnDelay * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       turning.start()
     },
-    [isTurned, isMotionReduced, turn, turnDelay],
+    [isTurned, turn, turnDelay, timeScale],
   )
 
   useEffect(
     function slideIn() {
       const sliding = Animated.timing(arrival, {
         toValue: 1,
-        duration: pickMotionMilliseconds(isMotionReduced, ARRIVE_MILLISECONDS),
+        duration: ARRIVE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       sliding.start()
     },
-    [arrival, isMotionReduced],
+    [arrival, timeScale],
   )
 
   useEffect(

@@ -4,7 +4,7 @@ import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg'
 
 import { canUseNativeDriver } from './native-driver'
 import { useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import {
   DRAWING_SIDES,
   type DrawingProps,
@@ -61,6 +61,7 @@ function MovingOrb({ state, level, size }: DrawingProps) {
 
 function useOrbMotion({ state, level }: OrbMoment) {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const lastMoment = useRef({ state, level })
   const [motion] = useState(function createMotion() {
     return createOrbMotion({ state, level })
@@ -68,10 +69,7 @@ function useOrbMotion({ state, level }: OrbMoment) {
 
   useEffect(
     function arrangeRings() {
-      const milliseconds = pickMotionMilliseconds(
-        isMotionReduced,
-        ARRANGE_MILLISECONDS,
-      )
+      const milliseconds = ARRANGE_MILLISECONDS * timeScale
       const shares = pickShares(state)
 
       // Started together with one curve, so the shares always add up to 1.
@@ -90,7 +88,7 @@ function useOrbMotion({ state, level }: OrbMoment) {
         }),
       ]).start()
     },
-    [isMotionReduced, motion, state],
+    [motion, state, timeScale],
   )
 
   useEffect(

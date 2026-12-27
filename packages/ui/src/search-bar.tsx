@@ -22,7 +22,7 @@ import { SearchMark } from './marks'
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type SearchBarSize = 'sm' | 'md' | 'lg'
 
@@ -97,7 +97,7 @@ export function SearchBar({
 }: SearchBarProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const fieldRef = useRef<TextInputInstance | null>(null)
   const cancelRef = useRef<PressableInstance | null>(null)
@@ -128,13 +128,13 @@ export function SearchBar({
       Animated.timing(cancelShare, {
         toValue: Number(isCancelShown),
         delay: pickCancelDelay(isCancelShown),
-        duration: pickMotionMilliseconds(isMotionReduced, CANCEL_MILLISECONDS),
+        duration: CANCEL_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         // The field gets narrower, and the native driver cannot change a width.
         useNativeDriver: false,
       }).start(unmountHiddenCancel)
     },
-    [cancelShare, isCancelShown, isMotionReduced],
+    [cancelShare, isCancelShown, timeScale],
   )
 
   function followField() {

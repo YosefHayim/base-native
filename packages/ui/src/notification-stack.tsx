@@ -39,7 +39,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface StackedNotification {
   // Its own name in the list, such as the id from your server.
@@ -102,6 +102,7 @@ export function NotificationStack({
   const { fontScale } = useWindowDimensions()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const firstCard = useRef<ComponentRef<typeof Pressable>>(null)
   const [pressCount, setPressCount] = useState(0)
   const [storedOpen, setStoredOpen] = useState(defaultOpen)
@@ -132,14 +133,14 @@ export function NotificationStack({
     function makeRoom() {
       const growing = Animated.timing(shownHeight, {
         toValue: height,
-        duration: pickMotionMilliseconds(isMotionReduced, FAN_MILLISECONDS),
+        duration: FAN_MILLISECONDS * timeScale,
         easing: glideEase,
         useNativeDriver: false,
       })
 
       growing.start()
     },
-    [height, isMotionReduced, shownHeight],
+    [height, shownHeight, timeScale],
   )
 
   // Cards that come back must not start where the last ones flew to.

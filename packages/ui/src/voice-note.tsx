@@ -15,7 +15,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { VoiceNoteButton, VoiceNoteMark } from './voice-note-parts'
 import {
   CANCEL_DISTANCE,
@@ -136,7 +136,7 @@ export function VoiceNote({
   sentLabel = 'Voice note sent',
 }: VoiceNoteProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [state, setState] = useState<VoiceNoteState>(defaultState)
   const [notice, setNotice] = useState<Notice>('none')
   const [move, setMove] = useState(STILL)
@@ -290,7 +290,7 @@ export function VoiceNote({
 
     const falling = Animated.timing(scatter, {
       toValue: 1,
-      duration: pickMotionMilliseconds(isMotionReduced, FALL_MILLISECONDS),
+      duration: FALL_MILLISECONDS * timeScale,
       easing: Easing.in(Easing.quad),
       useNativeDriver: canUseNativeDriver(),
     })

@@ -19,7 +19,7 @@ import { canUseNativeDriver } from './native-driver'
 import { AnimatedText } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type MoodSliderSize = 'sm' | 'md' | 'lg'
 export type MoodSliderVariant = 'mood' | 'primary'
@@ -292,7 +292,7 @@ export function MoodSlider({
 // The words lie side by side like a ribbon, and the shown one is in the middle.
 function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [movingPlace] = useState(function createPlace() {
     return new Animated.Value(place)
   })
@@ -301,14 +301,14 @@ function MoodWord({ word, place, size, isRightToLeft }: MoodWordProps) {
     function moveRibbon() {
       const moving = Animated.timing(movingPlace, {
         toValue: place,
-        duration: pickMotionMilliseconds(isMotionReduced, WORD_MILLISECONDS),
+        duration: WORD_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       moving.start()
     },
-    [isMotionReduced, movingPlace, place],
+    [movingPlace, place, timeScale],
   )
 
   const opacity = movingPlace.interpolate({

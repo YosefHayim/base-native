@@ -15,7 +15,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type SpeedDialTap = 'round' | 'labeled' | 'scrim'
 
@@ -140,7 +140,7 @@ export function SpeedDial({
     defaultOpen,
     onOpenChange,
   )
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [reveal] = useState(function createReveal() {
     return new Animated.Value(pickReveal(isOpen))
   })
@@ -162,7 +162,7 @@ export function SpeedDial({
 
       const lift = Animated.timing(rise, {
         toValue: nextRise,
-        duration: pickMotionMilliseconds(isMotionReduced, REVEAL_MILLISECONDS),
+        duration: REVEAL_MILLISECONDS * timeScale,
         useNativeDriver: isNativeDriver,
       })
 
@@ -174,7 +174,7 @@ export function SpeedDial({
         revealMotion.stop()
       }
     },
-    [isMotionReduced, isOpen, reveal, rise],
+    [isOpen, reveal, rise, timeScale],
   )
 
   function handleRoundPress() {

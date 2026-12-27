@@ -22,7 +22,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type FormatValue = (amount: number) => string
 
@@ -153,7 +153,7 @@ export function ChartReadingMark({
   hasLabel = true,
 }: ChartReadingProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isReading = slot != null
   const [lastSlot, setLastSlot] = useState(0)
   const [labelSize, setLabelSize] = useState({ width: 0, height: 0 })
@@ -170,14 +170,14 @@ export function ChartReadingMark({
     function showOrHide() {
       const fading = Animated.timing(strength, {
         toValue: Number(isReading),
-        duration: pickMotionMilliseconds(isMotionReduced, FADE_MILLISECONDS),
+        duration: FADE_MILLISECONDS * timeScale,
         easing: glideEase,
         useNativeDriver: canUseNativeDriver(),
       })
 
       fading.start()
     },
-    [isMotionReduced, isReading, strength],
+    [isReading, strength, timeScale],
   )
 
   function measureLabel(event: LayoutChangeEvent) {

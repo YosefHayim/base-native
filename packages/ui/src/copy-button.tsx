@@ -17,7 +17,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type CopyButtonVariant = 'words' | 'icon'
 export type CopyButtonSize = 'sm' | 'md' | 'lg'
@@ -143,7 +143,7 @@ export function CopyButton({
 function CopyGlyph({ isCopied }: CopyGlyphProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [checkProgress] = useState(function createCheckProgress() {
     return new Animated.Value(HIDDEN)
   })
@@ -152,7 +152,7 @@ function CopyGlyph({ isCopied }: CopyGlyphProps) {
     function swapGlyphs() {
       const swap = Animated.timing(checkProgress, {
         toValue: readCheckProgress(isCopied),
-        duration: pickMotionMilliseconds(isMotionReduced, SWAP_MILLISECONDS),
+        duration: SWAP_MILLISECONDS * timeScale,
         useNativeDriver: Platform.OS != 'web',
       })
 
@@ -162,7 +162,7 @@ function CopyGlyph({ isCopied }: CopyGlyphProps) {
         swap.stop()
       }
     },
-    [checkProgress, isCopied, isMotionReduced],
+    [checkProgress, isCopied, timeScale],
   )
 
   const sheetsOpacity = checkProgress.interpolate({

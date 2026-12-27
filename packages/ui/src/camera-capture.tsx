@@ -30,7 +30,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { CameraZoomStep } from './camera-capture-zoom'
 
@@ -454,7 +454,7 @@ function ModeRow({
   onChoose,
 }: ModeRowProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [lineWidth, setLineWidth] = useState(0)
   const [middles, setMiddles] = useState<ReadonlyMap<string, number>>(new Map())
   const hasPlace = useRef(false)
@@ -470,10 +470,7 @@ function ModeRow({
         return
       }
 
-      let milliseconds = pickMotionMilliseconds(
-        isMotionReduced,
-        MODE_MILLISECONDS,
-      )
+      let milliseconds = MODE_MILLISECONDS * timeScale
 
       if (hasPlace.current == false) {
         milliseconds = 0
@@ -490,7 +487,7 @@ function ModeRow({
 
       glide.start()
     },
-    [isMotionReduced, lineWidth, middle, shift],
+    [lineWidth, middle, shift, timeScale],
   )
 
   if (modes.length < 2) {

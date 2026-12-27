@@ -34,7 +34,7 @@ import {
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type RadioTunerOption = TunerStation
 
@@ -98,7 +98,7 @@ interface StripRun {
   strip: Animated.Value
   target: number
   step: number
-  isMotionReduced: boolean
+  timeScale: number
   whenThere?: () => void
 }
 
@@ -223,6 +223,7 @@ function Tuner({
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const scale = { min, max, step }
 
   const [position, setPosition] = useState(heldPosition ?? (min + max) / 2)
@@ -305,9 +306,9 @@ function Tuner({
 
       lastTold.current = heldPosition
 
-      runStrip({ strip, target: heldPosition, step, isMotionReduced })
+      runStrip({ strip, target: heldPosition, step, timeScale })
     },
-    [strip, heldPosition, step, motion, isMotionReduced],
+    [strip, heldPosition, step, motion, timeScale],
   )
 
   function readTunedPosition(): number | null {
@@ -348,7 +349,7 @@ function Tuner({
 
   function runTo(target: number) {
     setMotion('running')
-    runStrip({ strip, target, step, isMotionReduced, whenThere: arrive })
+    runStrip({ strip, target, step, timeScale, whenThere: arrive })
   }
 
   // How far a move of the finger or a press beside the needle goes up the scale.
@@ -697,20 +698,14 @@ const RESTED_MILLISECONDS = 80
 const LONGEST_RUN = 1100
 
 // The farther it runs, the longer it takes.
-function runStrip({
-  strip,
-  target,
-  step,
-  isMotionReduced,
-  whenThere,
-}: StripRun) {
+function runStrip({ strip, target, step, timeScale, whenThere }: StripRun) {
   strip.stopAnimation(function runFrom(stoppedAt) {
     const farPixels = (Math.abs(target - stoppedAt) / step) * LINE_GAP
     const milliseconds = Math.min(360 + farPixels, LONGEST_RUN)
 
     const running = Animated.timing(strip, {
       toValue: target,
-      duration: pickMotionMilliseconds(isMotionReduced, milliseconds),
+      duration: milliseconds * timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     })

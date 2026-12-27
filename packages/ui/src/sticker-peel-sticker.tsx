@@ -27,7 +27,7 @@ import {
   readLifted,
   turnPoint,
 } from './sticker-peel-rules'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that swipes up or down over a sticker scrolls the page.
@@ -116,7 +116,7 @@ export function LooseSticker({
   onAction,
   onKeyDown,
 }: LooseStickerProps) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const view = useRef<ComponentRef<typeof View>>(null)
   const [firstPose] = useState(function readFirstPose() {
     return pickFirstPose(arrival, pickRestingLift(cornerUp))
@@ -177,7 +177,7 @@ export function LooseSticker({
 
   function moveTo({ pull: nextPull, milliseconds, ...pose }: Pose) {
     const timing = {
-      duration: pickMotionMilliseconds(isMotionReduced, milliseconds),
+      duration: milliseconds * timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     }
@@ -328,7 +328,7 @@ export function LooseSticker({
     pullY.moving.setValue(nextPull.y)
 
     const timing = {
-      duration: pickMotionMilliseconds(isMotionReduced, FREEING_MILLISECONDS),
+      duration: FREEING_MILLISECONDS * timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     }

@@ -20,7 +20,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type ConfirmSliderGesture = 'slide' | 'hold'
 export type ConfirmSliderVariant = 'primary' | 'destructive'
@@ -50,7 +50,7 @@ interface SlideMove {
 interface PlateRest {
   progress: Animated.Value
   isAtEnd: boolean
-  isMotionReduced: boolean
+  timeScale: number
 }
 
 interface PlateMarkProps {
@@ -81,7 +81,7 @@ export function ConfirmSlider({
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [storedConfirmed, setStoredConfirmed] = useState(false)
   const [plateWidth, setPlateWidth] = useState(0)
@@ -126,9 +126,9 @@ export function ConfirmSlider({
         clearTimeout(holdTimer.current)
       }
 
-      movePlateToRest({ progress, isAtEnd, isMotionReduced })
+      movePlateToRest({ progress, isAtEnd, timeScale })
     },
-    [isLocked, isAtEnd, isMotionReduced, progress],
+    [isLocked, isAtEnd, progress, timeScale],
   )
 
   useEffect(function stopHoldWhenGone() {
@@ -151,7 +151,7 @@ export function ConfirmSlider({
 
   function letGo() {
     clearTimeout(holdTimer.current)
-    movePlateToRest({ progress, isAtEnd, isMotionReduced })
+    movePlateToRest({ progress, isAtEnd, timeScale })
   }
 
   function confirm() {
@@ -486,10 +486,10 @@ export function isFarEnough(progress: number): boolean {
   return progress >= FAR_ENOUGH
 }
 
-function movePlateToRest({ progress, isAtEnd, isMotionReduced }: PlateRest) {
+function movePlateToRest({ progress, isAtEnd, timeScale }: PlateRest) {
   const move = Animated.timing(progress, {
     toValue: readRestingProgress(isAtEnd),
-    duration: pickMotionMilliseconds(isMotionReduced, RETURN_MILLISECONDS),
+    duration: RETURN_MILLISECONDS * timeScale,
     easing: Easing.out(Easing.cubic),
     useNativeDriver: Platform.OS != 'web',
   })

@@ -38,7 +38,7 @@ import {
   describeUnreadInEnglish,
   readUnreadLabel,
 } from './unread-count-words'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 import { useSelectionMotion } from './use-selection-motion'
 
 type TabsOrientation = 'horizontal' | 'vertical'
@@ -346,7 +346,7 @@ function SlidingIndicator({
   variant,
 }: SlidingIndicatorProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [shift] = useState(function createStoredShift() {
     return createIndicatorAmount(readIndicatorShift(frame, orientation))
   })
@@ -372,9 +372,9 @@ function SlidingIndicator({
         return
       }
 
-      playIndicatorSlide(motion, isMotionReduced)
+      playIndicatorSlide(motion, timeScale)
     },
-    [frame, isMotionReduced, orientation, shift, span],
+    [frame, orientation, shift, span, timeScale],
   )
 
   const chrome = pickIndicatorChrome(variant, looks)
@@ -1343,14 +1343,11 @@ function createIndicatorAmount(start: number) {
   return new Animated.Value(start)
 }
 
-function playIndicatorSlide(motion: IndicatorMotion, isMotionReduced: boolean) {
+function playIndicatorSlide(motion: IndicatorMotion, timeScale: number) {
   const nextShift = readIndicatorShift(motion.frame, motion.orientation)
   const nextSpan = readIndicatorSpan(motion.frame, motion.orientation)
 
-  const slideMilliseconds = pickMotionMilliseconds(
-    isMotionReduced,
-    SLIDE_MILLISECONDS,
-  )
+  const slideMilliseconds = SLIDE_MILLISECONDS * timeScale
 
   // Width is not a transform, so the native driver cannot run it.
   const slide = Animated.timing(motion.shift, {

@@ -26,7 +26,7 @@ import {
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { MasonryColumns }
 
@@ -248,6 +248,7 @@ function Cell({
   onMeasure,
 }: CellProps) {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const drawnWidth = useRef(columnWidth)
   const wasSeen = useRef(false)
   const [corner] = useState(function startCorner() {
@@ -294,7 +295,7 @@ function Cell({
 
       const fading = Animated.timing(presence, {
         toValue: 1,
-        duration: pickMotionMilliseconds(isMotionReduced, MOVE_MILLISECONDS),
+        duration: MOVE_MILLISECONDS * timeScale,
         useNativeDriver: false,
       })
 
@@ -304,7 +305,7 @@ function Cell({
         fading.stop()
       }
     },
-    [isWaiting, isMotionReduced, presence],
+    [isWaiting, presence, timeScale],
   )
 
   function handleLayout(event: LayoutChangeEvent) {

@@ -36,7 +36,7 @@ import {
 } from './scratch-card-grid'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type { ScratchCardVariant } from './scratch-card-foil'
 export type { ScratchPoint } from './scratch-card-grid'
@@ -159,7 +159,7 @@ function ScratchCover({
 }: ScratchCoverProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const { flakes, dropFlake } = useFlakes()
 
   const [cardSize, setCardSize] = useState<ScratchCardSize>(NOT_MEASURED)
@@ -179,7 +179,7 @@ function ScratchCover({
     function followState() {
       const fading = Animated.timing(cover, {
         toValue: Number(isRevealed == false),
-        duration: pickMotionMilliseconds(isMotionReduced, FADE_MILLISECONDS),
+        duration: FADE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -191,7 +191,7 @@ function ScratchCover({
         }
       })
     },
-    [cover, isMotionReduced, isRevealed],
+    [cover, isRevealed, timeScale],
   )
 
   function rememberSize(event: LayoutChangeEvent) {

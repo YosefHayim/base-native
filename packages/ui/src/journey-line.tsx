@@ -20,7 +20,7 @@ import {
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type { JourneyStop } from './journey-line-route'
 
@@ -161,7 +161,7 @@ function Status({ label, passedText, route, words }: StatusProps) {
 
 // Starts at its first value, so a page built on a server matches the screen.
 function useGlide(target: number, stopsKey: string) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [glide] = useState(function createGlide() {
     return new Animated.Value(target)
   })
@@ -178,7 +178,7 @@ function useGlide(target: number, stopsKey: string) {
 
       const movement = Animated.timing(glide, {
         toValue: target,
-        duration: pickMotionMilliseconds(isMotionReduced, GLIDE_MILLISECONDS),
+        duration: GLIDE_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: false,
       })
@@ -189,7 +189,7 @@ function useGlide(target: number, stopsKey: string) {
         movement.stop()
       }
     },
-    [glide, target, stopsKey, isMotionReduced],
+    [glide, target, stopsKey, timeScale],
   )
 
   return glide

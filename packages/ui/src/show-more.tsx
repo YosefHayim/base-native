@@ -19,7 +19,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface ShowMoreProps {
   children: ReactNode
@@ -152,7 +152,7 @@ export function ShowMore({
 }
 
 function useOpenProgress(isOpen: boolean): Animated.Value {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [openProgress] = useState(function createOpenProgress() {
     return new Animated.Value(readOpenProgress(isOpen))
   })
@@ -161,7 +161,7 @@ function useOpenProgress(isOpen: boolean): Animated.Value {
     function slideOpenOrClosed() {
       const slide = Animated.timing(openProgress, {
         toValue: readOpenProgress(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, SLIDE_MILLISECONDS),
+        duration: SLIDE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         // A height cannot move on the native driver.
         useNativeDriver: false,
@@ -173,7 +173,7 @@ function useOpenProgress(isOpen: boolean): Animated.Value {
         slide.stop()
       }
     },
-    [isMotionReduced, isOpen, openProgress],
+    [isOpen, openProgress, timeScale],
   )
 
   return openProgress

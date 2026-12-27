@@ -29,7 +29,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type PictureStep = 'earlier' | 'later'
 export type ImageViewerStage = 'screen' | 'frame'
@@ -113,7 +113,7 @@ interface PictureDragKit {
   dragStartRef: { current: DragStart | null }
   changePlaceRef: { current: PlaceChanger }
   applyZoomRef: { current: ZoomApplier }
-  isMotionReduced: boolean
+  timeScale: number
   motion: PictureMotion
 }
 
@@ -346,7 +346,7 @@ export function ImageViewer({
   entrance,
 }: ImageViewerProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const openFlags = useControlledOpen(isOpen, defaultOpen, onOpenChange)
   const shownOpen = openFlags.isOpen
   const [storedPlace, setStoredPlace] = useState(function createStoredPlace() {
@@ -444,10 +444,7 @@ export function ImageViewer({
       }
 
       const driver = canUseNativeDriver()
-      const snapMilliseconds = pickMotionMilliseconds(
-        isMotionReduced,
-        SNAP_MILLISECONDS,
-      )
+      const snapMilliseconds = SNAP_MILLISECONDS * timeScale
 
       Animated.parallel([
         Animated.timing(zoomMotion, {
@@ -467,7 +464,7 @@ export function ImageViewer({
         }),
       ]).start()
     },
-    [acrossMotion, downMotion, isMotionReduced, zoomMotion],
+    [acrossMotion, downMotion, zoomMotion, timeScale],
   )
 
   const motion = {
@@ -510,7 +507,7 @@ export function ImageViewer({
           dragStartRef,
           changePlaceRef,
           applyZoomRef,
-          isMotionReduced,
+          timeScale,
           motion: {
             across: acrossMotion,
             down: downMotion,
@@ -519,7 +516,7 @@ export function ImageViewer({
         }),
       )
     },
-    [acrossMotion, downMotion, isMotionReduced, zoomMotion],
+    [acrossMotion, downMotion, zoomMotion, timeScale],
   )
 
   useLayoutEffect(
@@ -1172,10 +1169,7 @@ function snapShift(kit: PictureDragKit, shouldAnimate: boolean) {
   }
 
   const driver = canUseNativeDriver()
-  const snapMilliseconds = pickMotionMilliseconds(
-    kit.isMotionReduced,
-    SNAP_MILLISECONDS,
-  )
+  const snapMilliseconds = SNAP_MILLISECONDS * kit.timeScale
 
   Animated.parallel([
     Animated.timing(kit.motion.across, {

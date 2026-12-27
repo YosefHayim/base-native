@@ -24,7 +24,7 @@ import { CardWalletPocket, type CardWalletVariant } from './card-wallet-pocket'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so the page stands still while a finger pulls the card down.
@@ -84,6 +84,7 @@ export function CardWallet({
 }: CardWalletProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [storedCardId, setStoredCardId] = useState(defaultValue)
   const openCardId = pickOpenCard(value, storedCardId)
@@ -119,7 +120,7 @@ export function CardWallet({
 
       const closing = Animated.timing(openness, {
         toValue: 0,
-        duration: pickMotionMilliseconds(isMotionReduced, CLOSE_MILLISECONDS),
+        duration: CLOSE_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -131,7 +132,7 @@ export function CardWallet({
         }
       })
     },
-    [isMotionReduced, openCardId, openness, raisedCardId],
+    [isMotionReduced, openCardId, openness, raisedCardId, timeScale],
   )
 
   function openCard(nextCardId: string | null) {

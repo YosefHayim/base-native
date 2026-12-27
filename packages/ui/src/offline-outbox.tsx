@@ -22,7 +22,11 @@ import {
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import {
+  pickMotionMilliseconds,
+  useReducedMotion,
+  useTimeScale,
+} from './use-reduced-motion'
 
 export type { OutboxItem, OutboxState } from './offline-outbox-state'
 
@@ -285,6 +289,7 @@ const LANDING_MILLISECONDS = 800
 function Fold({ folded, children }: FoldProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [isGone, setIsGone] = useState(folded)
   const [height, setHeight] = useState(0)
   const [openness] = useState(function createOpenness() {
@@ -303,7 +308,7 @@ function Fold({ folded, children }: FoldProps) {
           isMotionReduced || folded == false,
           LANDING_MILLISECONDS,
         ),
-        duration: pickMotionMilliseconds(isMotionReduced, FOLD_MILLISECONDS),
+        duration: FOLD_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: false,
       })
@@ -318,7 +323,7 @@ function Fold({ folded, children }: FoldProps) {
         folding.stop()
       }
     },
-    [folded, isMotionReduced, openness],
+    [folded, isMotionReduced, openness, timeScale],
   )
 
   if (isGone) {

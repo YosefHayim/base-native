@@ -33,7 +33,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { ScannedCode } from './code-scanner-corners'
 
@@ -469,6 +469,7 @@ const FIRST_STEP = 16
 
 function useBreath(isBreathing: boolean): Animated.Value {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [glow] = useState(function createGlow() {
     return new Animated.Value(1)
   })
@@ -478,7 +479,7 @@ function useBreath(isBreathing: boolean): Animated.Value {
       if (isBreathing == false || isMotionReduced) {
         const wake = Animated.timing(glow, {
           toValue: 1,
-          duration: pickMotionMilliseconds(isMotionReduced, 120),
+          duration: 120 * timeScale,
           useNativeDriver: canUseNativeDriver(),
         })
 
@@ -505,7 +506,7 @@ function useBreath(isBreathing: boolean): Animated.Value {
         breathing.stop()
       }
     },
-    [glow, isBreathing, isMotionReduced],
+    [glow, isBreathing, isMotionReduced, timeScale],
   )
 
   return glow

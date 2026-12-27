@@ -24,7 +24,7 @@ import { Spinner } from './spinner'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 type RefreshCall = () => void | Promise<void>
 
@@ -58,7 +58,7 @@ interface PullSession {
   isFrozen: boolean
   isRefreshing: boolean
   isFinished: boolean
-  isMotionReduced: boolean
+  timeScale: number
   latestDistance: number
   onRefresh: RefreshCall | null
 }
@@ -85,7 +85,7 @@ export function PullToRefresh({
   entrance,
 }: PullToRefreshProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const frozenPhase = readFrozenPhase(status)
   const refreshCall = readRefreshCall(onRefresh)
   const session = useRef(createPullSession(frozenPhase != null, refreshCall))
@@ -103,10 +103,10 @@ export function PullToRefresh({
   useLayoutEffect(
     function rememberPullSession() {
       session.current.isFrozen = frozenPhase != null
-      session.current.isMotionReduced = isMotionReduced
+      session.current.timeScale = timeScale
       session.current.onRefresh = refreshCall
     },
-    [frozenPhase, isMotionReduced, refreshCall],
+    [frozenPhase, refreshCall, timeScale],
   )
 
   useLayoutEffect(
@@ -158,10 +158,7 @@ export function PullToRefresh({
     // JavaScript writes this distance, so the native driver cannot run it.
     const motion = Animated.timing(travel, {
       toValue: nextDistance,
-      duration: pickMotionMilliseconds(
-        session.current.isMotionReduced,
-        PULL_MOVE_MILLISECONDS,
-      ),
+      duration: PULL_MOVE_MILLISECONDS * session.current.timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     })
@@ -751,7 +748,7 @@ function createPullSession(
     isFrozen,
     isRefreshing: false,
     isFinished: false,
-    isMotionReduced: false,
+    timeScale: 1,
     latestDistance: 0,
     onRefresh,
   }

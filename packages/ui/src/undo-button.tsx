@@ -22,7 +22,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { UndoButtonLine } from './undo-button-line'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type UndoButtonVariant =
   'primary' | 'destructive' | 'outline' | 'secondary'
@@ -308,7 +308,7 @@ export function UndoButton({
 
 function ButtonFace({ children, isShown, height }: ButtonFaceProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [presence] = useState(function createPresence() {
     return new Animated.Value(Number(isShown))
   })
@@ -317,8 +317,8 @@ function ButtonFace({ children, isShown, height }: ButtonFaceProps) {
     function swapFace() {
       const swap = Animated.timing(presence, {
         toValue: Number(isShown),
-        delay: pickMotionMilliseconds(isMotionReduced, pickFaceDelay(isShown)),
-        duration: pickMotionMilliseconds(isMotionReduced, FACE_MILLISECONDS),
+        delay: pickFaceDelay(isShown) * timeScale,
+        duration: FACE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -329,7 +329,7 @@ function ButtonFace({ children, isShown, height }: ButtonFaceProps) {
         swap.stop()
       }
     },
-    [isMotionReduced, isShown, presence],
+    [isShown, presence, timeScale],
   )
 
   const lift = presence.interpolate({
@@ -426,7 +426,7 @@ function useSecondsLeft({ isCounting, seconds, onEnd }: UndoCountdown): number {
 // 0 is a solid button, 1 is one that has opened up to nothing but its edge.
 function useOpenness(phase: UndoButtonPhase) {
   const isOpen = phase == 'counting'
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [openness] = useState(function createOpenness() {
     return new Animated.Value(Number(isOpen))
   })
@@ -436,7 +436,7 @@ function useOpenness(phase: UndoButtonPhase) {
       // The size of the hole can't move on the native driver.
       const opening = Animated.timing(openness, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, OPEN_MILLISECONDS),
+        duration: OPEN_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       })
@@ -447,7 +447,7 @@ function useOpenness(phase: UndoButtonPhase) {
         opening.stop()
       }
     },
-    [isMotionReduced, isOpen, openness],
+    [isOpen, openness, timeScale],
   )
 
   return openness

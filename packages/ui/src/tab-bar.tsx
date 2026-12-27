@@ -22,7 +22,7 @@ import {
   readUnreadLabel,
 } from './unread-count-words'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 import { useSelectionMotion } from './use-selection-motion'
 
 const INDICATOR_WIDTH = 56
@@ -300,7 +300,7 @@ function TabBarIndicatorSlot({ frame }: TabBarIndicatorSlotProps) {
 
 function TabBarIndicator({ frame }: TabBarIndicatorProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [shift] = useState(function createShift() {
     return new Animated.Value(readIndicatorShift(frame))
   })
@@ -316,9 +316,9 @@ function TabBarIndicator({ frame }: TabBarIndicatorProps) {
         return
       }
 
-      playIndicatorSlide(shift, nextShift, isMotionReduced)
+      playIndicatorSlide(shift, nextShift, timeScale)
     },
-    [frame, isMotionReduced, shift],
+    [frame, shift, timeScale],
   )
 
   const motionLook = readIndicatorMotion(shift)
@@ -472,11 +472,11 @@ function readIndicatorMotion(shift: Animated.Value): IndicatorShift {
 function playIndicatorSlide(
   shift: Animated.Value,
   nextShift: number,
-  isMotionReduced: boolean,
+  timeScale: number,
 ) {
   const slide = Animated.timing(shift, {
     toValue: nextShift,
-    duration: pickMotionMilliseconds(isMotionReduced, SLIDE_MILLISECONDS),
+    duration: SLIDE_MILLISECONDS * timeScale,
     useNativeDriver: canUseNativeDriver(),
   })
 

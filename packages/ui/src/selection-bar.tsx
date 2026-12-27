@@ -18,7 +18,7 @@ import { countSelected, listShownActions } from './selection-bar-actions'
 import { AnimatedText, Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -86,6 +86,7 @@ export function SelectionBar({
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isOpen = count > 0
 
   const [isMounted, setIsMounted] = useState(isOpen)
@@ -114,7 +115,7 @@ export function SelectionBar({
     function riseOrLeave() {
       const moving = Animated.timing(rise, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, RISE_MILLISECONDS),
+        duration: RISE_MILLISECONDS * timeScale,
         easing: Easing.bezier(0.2, 0.9, 0.2, 1),
         // A height cannot move on the native side.
         useNativeDriver: false,
@@ -132,7 +133,7 @@ export function SelectionBar({
         moving.stop()
       }
     },
-    [isOpen, isMotionReduced, rise],
+    [isOpen, rise, timeScale],
   )
 
   useLayoutEffect(

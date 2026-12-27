@@ -28,7 +28,7 @@ import { hasMoreToShow, pickNextOffset } from './prompt-suggestions-scroll'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type {
   PromptSuggestion,
@@ -246,7 +246,7 @@ interface MoreButtonProps {
 function MoreButton({ isRightToLeft, isShown, onPress }: MoreButtonProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [ink] = useState(function createInk() {
     return new Animated.Value(0)
   })
@@ -255,7 +255,7 @@ function MoreButton({ isRightToLeft, isShown, onPress }: MoreButtonProps) {
     function changeInk() {
       const change = Animated.timing(ink, {
         toValue: Number(isShown),
-        duration: pickMotionMilliseconds(isMotionReduced, INK_MILLISECONDS),
+        duration: INK_MILLISECONDS * timeScale,
         useNativeDriver: canUseNativeDriver(),
       })
 
@@ -265,7 +265,7 @@ function MoreButton({ isRightToLeft, isShown, onPress }: MoreButtonProps) {
         change.stop()
       }
     },
-    [ink, isShown, isMotionReduced],
+    [ink, isShown, timeScale],
   )
 
   if (Platform.OS != 'web') {

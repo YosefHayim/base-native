@@ -11,7 +11,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type PromptSuggestionsVariant = 'chip' | 'card'
 
@@ -155,7 +155,7 @@ function CardFace({ suggestion, arrow }: FaceProps) {
 }
 
 function useMoved(target: number): Animated.Value {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [progress] = useState(function createProgress() {
     return new Animated.Value(target)
   })
@@ -164,7 +164,7 @@ function useMoved(target: number): Animated.Value {
     function moveToTarget() {
       const movement = Animated.timing(progress, {
         toValue: target,
-        duration: pickMotionMilliseconds(isMotionReduced, MOVE_MILLISECONDS),
+        duration: MOVE_MILLISECONDS * timeScale,
         useNativeDriver: canUseNativeDriver(),
       })
 
@@ -174,7 +174,7 @@ function useMoved(target: number): Animated.Value {
         movement.stop()
       }
     },
-    [progress, target, isMotionReduced],
+    [progress, target, timeScale],
   )
 
   return progress

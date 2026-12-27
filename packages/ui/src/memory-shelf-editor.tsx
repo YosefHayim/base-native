@@ -13,7 +13,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export interface EditorWords {
   wordsLabel: string
@@ -60,7 +60,7 @@ export function MemoryEditor({
   onRemove,
 }: MemoryEditorProps) {
   const looks = useLooks(describeEditorLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const sheetRef = useRef<ComponentRef<typeof View>>(null)
   const [lift] = useState(function createLift() {
     return new Animated.Value(0)
@@ -70,14 +70,14 @@ export function MemoryEditor({
     function liftOffShelf() {
       const lifting = Animated.timing(lift, {
         toValue: 1,
-        duration: pickMotionMilliseconds(isMotionReduced, LIFT_MILLISECONDS),
+        duration: LIFT_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       lifting.start()
     },
-    [isMotionReduced, lift],
+    [lift, timeScale],
   )
 
   // The sheet takes the focus, not the field, so a phone's keyboard stays down.

@@ -16,7 +16,7 @@ import { useFade } from './social-button-status'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 // The words of the app, and the words that take their place for a while.
 export interface ButtonWords {
@@ -154,7 +154,7 @@ function StatusWords({
 
 // Glides the logo and the words so that together they stand in the middle again.
 export function useContentPlace(shownWidth: number, labelWidth: number) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isRightToLeft = useDirection() == 'rtl' || I18nManager.isRTL
   const [shift] = useState(function createShift() {
     return new Animated.Value(0)
@@ -166,7 +166,7 @@ export function useContentPlace(shownWidth: number, labelWidth: number) {
     function glideToMiddle() {
       const gliding = Animated.timing(shift, {
         toValue: distance,
-        duration: pickMotionMilliseconds(isMotionReduced, 260),
+        duration: 260 * timeScale,
         easing: Easing.bezier(0.2, 0.8, 0.2, 1),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -177,7 +177,7 @@ export function useContentPlace(shownWidth: number, labelWidth: number) {
         gliding.stop()
       }
     },
-    [distance, isMotionReduced, shift],
+    [distance, shift, timeScale],
   )
 
   return [

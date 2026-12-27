@@ -26,7 +26,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { glideEase, listZeros, mixAmounts, useGlide } from './use-glide'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type { FunnelStep } from './funnel-chart-steps'
 
@@ -197,7 +197,7 @@ interface ChosenPlateProps {
 
 function ChosenPlate({ index }: ChosenPlateProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const top = index * (STEP_HEIGHT + GAP_HEIGHT)
   const [shift] = useState(function createShift() {
     return new Animated.Value(top)
@@ -207,14 +207,14 @@ function ChosenPlate({ index }: ChosenPlateProps) {
     function glideToStep() {
       const gliding = Animated.timing(shift, {
         toValue: top,
-        duration: pickMotionMilliseconds(isMotionReduced, PLATE_MILLISECONDS),
+        duration: PLATE_MILLISECONDS * timeScale,
         easing: glideEase,
         useNativeDriver: canUseNativeDriver(),
       })
 
       gliding.start()
     },
-    [isMotionReduced, shift, top],
+    [shift, top, timeScale],
   )
 
   return (

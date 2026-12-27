@@ -49,7 +49,7 @@ import { MovingNumber, type NumberEffect } from './moving-number'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -129,7 +129,7 @@ export function BillSplitter({
 }: BillSplitterProps) {
   const looks = useLooks(describeLooks)
   const direction = useDirection()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [storedShares, setStoredShares] = useState(defaultValue)
   const [barWidth, setBarWidth] = useState(USUAL_BAR_WIDTH)
@@ -174,7 +174,7 @@ export function BillSplitter({
   const { drawnShares, drawShares } = useDrawnShares({
     shares,
     isHolding,
-    isMotionReduced,
+    timeScale,
   })
 
   const places = placeSegments(drawnShares, barWidth)
@@ -233,7 +233,7 @@ export function BillSplitter({
   function moveHold(toValue: 0 | 1) {
     const holding = Animated.timing(hold, {
       toValue,
-      duration: pickMotionMilliseconds(isMotionReduced, HOLD_MILLISECONDS),
+      duration: HOLD_MILLISECONDS * timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     })
@@ -563,12 +563,12 @@ function Flags({ flags, barWidth }: FlagsProps) {
 interface DrawnShares {
   shares: readonly number[]
   isHolding: boolean
-  isMotionReduced: boolean
+  timeScale: number
 }
 
 // While a border is held the finger draws the bar. After that it glides to the
 // real shares, also when the app or the "Even" button changed them.
-function useDrawnShares({ shares, isHolding, isMotionReduced }: DrawnShares) {
+function useDrawnShares({ shares, isHolding, timeScale }: DrawnShares) {
   const [drawnShares, setDrawnShares] = useState(shares)
   const lastDrawnShares = useRef(shares)
 
@@ -604,7 +604,7 @@ function useDrawnShares({ shares, isHolding, isMotionReduced }: DrawnShares) {
 
       const gliding = Animated.timing(glide, {
         toValue: 1,
-        duration: pickMotionMilliseconds(isMotionReduced, GLIDE_MILLISECONDS),
+        duration: GLIDE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.exp),
         useNativeDriver: false,
       })
@@ -616,7 +616,7 @@ function useDrawnShares({ shares, isHolding, isMotionReduced }: DrawnShares) {
         glide.removeAllListeners()
       }
     },
-    [shares, isHolding, isMotionReduced, drawShares],
+    [shares, isHolding, drawShares, timeScale],
   )
 
   if (drawnShares.length != shares.length) {

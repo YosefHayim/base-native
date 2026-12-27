@@ -52,7 +52,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -249,6 +249,7 @@ function StoryStage({
 }: StoryStageProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isRightToLeft = useIsRightToLeft()
   const isWatched = useIsWatched()
 
@@ -334,7 +335,7 @@ function StoryStage({
     function comeOrGo() {
       Animated.timing(presence, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, COME_MILLISECONDS),
+        duration: COME_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       }).start(function finishGoing({ finished }) {
@@ -343,7 +344,7 @@ function StoryStage({
         }
       })
     },
-    [isOpen, isMotionReduced, presence],
+    [isOpen, presence, timeScale],
   )
 
   useLayoutEffect(
@@ -359,7 +360,7 @@ function StoryStage({
 
       const turn = Animated.timing(position, {
         toValue: place,
-        duration: pickMotionMilliseconds(isMotionReduced, TURN_MILLISECONDS),
+        duration: TURN_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -374,7 +375,7 @@ function StoryStage({
         turn.stop()
       }
     },
-    [place, touch, isSettling, isMotionReduced, position],
+    [place, touch, isSettling, position, timeScale],
   )
 
   useEffect(

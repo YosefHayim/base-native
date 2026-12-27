@@ -27,7 +27,7 @@ import { type PhotoPileItem, PhotoPrint } from './photo-pile-print'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type { PhotoPileItem } from './photo-pile-print'
 
@@ -61,7 +61,7 @@ export function PhotoPile({
   style,
 }: PhotoPileProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [storedValue, setStoredValue] = useState(defaultValue)
   const [stageWidth, setStageWidth] = useState(FIRST_WIDTH)
   const [isLeftOpen, setIsLeftOpen] = useState(defaultSpread)
@@ -103,9 +103,9 @@ export function PhotoPile({
 
   useEffect(
     function followFan() {
-      glide({ moving: spread, toValue: Number(isFanned), isMotionReduced })
+      glide({ moving: spread, toValue: Number(isFanned), timeScale })
     },
-    [isFanned, isMotionReduced, spread],
+    [isFanned, spread, timeScale],
   )
 
   useEffect(
@@ -126,7 +126,7 @@ export function PhotoPile({
   }
 
   function putBack() {
-    glide({ moving: pull, toValue: 0, isMotionReduced })
+    glide({ moving: pull, toValue: 0, timeScale })
     choose(null)
   }
 
@@ -208,7 +208,7 @@ export function PhotoPile({
         return
       }
 
-      glide({ moving: pull, toValue: 0, isMotionReduced })
+      glide({ moving: pull, toValue: 0, timeScale })
       return
     }
 
@@ -218,7 +218,7 @@ export function PhotoPile({
     setIsLeftOpen(staysOpen)
     setIsUnderPointer(false)
     setFocusedId(null)
-    glide({ moving: spread, toValue: Number(staysOpen), isMotionReduced })
+    glide({ moving: spread, toValue: Number(staysOpen), timeScale })
   }
 
   const [dragging] = useState(createDragging)
@@ -485,13 +485,13 @@ function createDragging() {
 interface Glide {
   moving: Animated.Value
   toValue: number
-  isMotionReduced: boolean
+  timeScale: number
 }
 
-function glide({ moving, toValue, isMotionReduced }: Glide) {
+function glide({ moving, toValue, timeScale }: Glide) {
   const gliding = Animated.timing(moving, {
     toValue,
-    duration: pickMotionMilliseconds(isMotionReduced, FAN_MILLISECONDS),
+    duration: FAN_MILLISECONDS * timeScale,
     easing: Easing.out(Easing.cubic),
     useNativeDriver: canUseNativeDriver(),
   })

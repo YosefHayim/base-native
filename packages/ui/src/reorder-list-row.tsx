@@ -20,7 +20,7 @@ import Svg, { Circle, Path } from 'react-native-svg'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type ReorderListLayout = 'handle' | 'row'
 
@@ -77,6 +77,7 @@ export function ReorderRow({
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const hasFirstPlace = useRef(false)
   const [isOnTop, setIsOnTop] = useState(lifted)
 
@@ -132,14 +133,14 @@ export function ReorderRow({
     function riseOrSink() {
       const rise = Animated.timing(lift, {
         toValue: Number(lifted),
-        duration: pickMotionMilliseconds(isMotionReduced, LIFT_MILLISECONDS),
+        duration: LIFT_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       rise.start()
     },
-    [isMotionReduced, lift, lifted],
+    [lift, lifted, timeScale],
   )
 
   function measureHeight(event: LayoutChangeEvent) {

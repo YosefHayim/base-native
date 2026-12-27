@@ -15,7 +15,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type SwipeRest = 'shut' | 'leading' | 'trailing'
 
@@ -52,7 +52,7 @@ interface SwipeSession {
   leadingWidth: number
   trailingWidth: number
   isControlled: boolean
-  isMotionReduced: boolean
+  timeScale: number
   sendRest: ((nextRest: SwipeRest) => void) | null
   sendPress: ((buttonName: string) => void) | null
   setHeldRest: (nextRest: SwipeRest) => void
@@ -109,7 +109,7 @@ export function SwipeAction({
   style,
 }: SwipeActionProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const sessionRef = useRef<SwipeSession | null>(null)
   const grantRef = useRef<SwipeGrant | null>(null)
   const dragRef = useRef(false)
@@ -300,7 +300,7 @@ export function SwipeAction({
         )
 
         aimedOffsetRef.current = heldTarget
-        glideFace(session.offset, heldTarget, session.isMotionReduced)
+        glideFace(session.offset, heldTarget, session.timeScale)
         return
       }
 
@@ -311,7 +311,7 @@ export function SwipeAction({
       )
 
       aimedOffsetRef.current = target
-      glideFace(session.offset, target, session.isMotionReduced)
+      glideFace(session.offset, target, session.timeScale)
       session.setHeldRest(nextRest)
       sendSessionRest(session, nextRest)
     }
@@ -340,7 +340,7 @@ export function SwipeAction({
         leadingWidth,
         trailingWidth,
         isControlled,
-        isMotionReduced,
+        timeScale,
         sendRest,
         sendPress,
         setHeldRest,
@@ -349,13 +349,13 @@ export function SwipeAction({
     },
     [
       isControlled,
-      isMotionReduced,
       leadingWidth,
       offset,
       sendPress,
       sendRest,
       shownRest,
       trailingWidth,
+      timeScale,
     ],
   )
 
@@ -398,17 +398,17 @@ export function SwipeAction({
       }
 
       aimedOffsetRef.current = target
-      glideFace(offset, target, isMotionReduced)
+      glideFace(offset, target, timeScale)
     },
     [
       clipWidth,
       hasLeadingButtons,
       hasTrailingButtons,
-      isMotionReduced,
       leadingWidth,
       offset,
       shownRest,
       trailingWidth,
+      timeScale,
     ],
   )
 
@@ -435,7 +435,7 @@ export function SwipeAction({
     const shutOffset = 0
 
     aimedOffsetRef.current = shutOffset
-    glideFace(session.offset, shutOffset, session.isMotionReduced)
+    glideFace(session.offset, shutOffset, session.timeScale)
     session.setHeldRest('shut')
     sendSessionRest(session, 'shut')
   }
@@ -820,17 +820,13 @@ function sendSessionRest(session: SwipeSession, nextRest: SwipeRest) {
   sendRest(nextRest)
 }
 
-function glideFace(
-  offset: Animated.Value,
-  target: number,
-  isMotionReduced: boolean,
-) {
+function glideFace(offset: Animated.Value, target: number, timeScale: number) {
   offset.stopAnimation()
 
   // The words slide with the plate in JavaScript, so the native driver cannot run it.
   const motion = Animated.timing(offset, {
     toValue: target,
-    duration: pickMotionMilliseconds(isMotionReduced, SLIDE_MILLISECONDS),
+    duration: SLIDE_MILLISECONDS * timeScale,
     useNativeDriver: false,
   })
 

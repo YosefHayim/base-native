@@ -32,7 +32,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -80,7 +80,7 @@ export function Envelope({
   style,
 }: EnvelopeProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [isOpenByPress, setIsOpenByPress] = useState(defaultOpen)
   const [stage, setStage] = useState<StageSize>({ width: 0, height: 0 })
   const isOpen = open ?? isOpenByPress
@@ -97,17 +97,14 @@ export function Envelope({
     function openOrClose() {
       const moving = Animated.timing(openingTime, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(
-          isMotionReduced,
-          pickMilliseconds(isOpen),
-        ),
+        duration: pickMilliseconds(isOpen) * timeScale,
         easing: Easing.linear,
         useNativeDriver: canUseNativeDriver(),
       })
 
       moving.start()
     },
-    [isOpen, isMotionReduced, openingTime],
+    [isOpen, openingTime, timeScale],
   )
 
   function measureStage(event: LayoutChangeEvent) {

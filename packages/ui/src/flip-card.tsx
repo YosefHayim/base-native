@@ -12,7 +12,7 @@ import {
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type FlipDirection = 'horizontal' | 'vertical'
 
@@ -66,7 +66,7 @@ export function FlipCard({
   style,
 }: FlipCardProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [isTurnedByPress, setIsTurnedByPress] = useState(defaultFlipped)
   const isFlipped = flipped ?? isTurnedByPress
   const [turn] = useState(function createTurn() {
@@ -77,14 +77,14 @@ export function FlipCard({
     function turnCard() {
       const turning = Animated.timing(turn, {
         toValue: Number(isFlipped),
-        duration: pickMotionMilliseconds(isMotionReduced, TURN_MILLISECONDS),
+        duration: TURN_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       turning.start()
     },
-    [isFlipped, isMotionReduced, turn],
+    [isFlipped, turn, timeScale],
   )
 
   function handlePress() {

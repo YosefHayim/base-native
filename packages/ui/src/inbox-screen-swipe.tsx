@@ -21,7 +21,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
@@ -63,7 +63,7 @@ export function InboxSwipe({
 }: InboxSwipeProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [rowWidth, setRowWidth] = useState(0)
   const [isUncovered, setIsUncovered] = useState(false)
@@ -104,13 +104,13 @@ export function InboxSwipe({
       glide({
         pull,
         goal,
-        isMotionReduced,
+        timeScale,
         onArrive: function coverButtons() {
           setIsUncovered(open)
         },
       })
     },
-    [open, buttonsWidth, isMotionReduced, pull],
+    [open, buttonsWidth, pull, timeScale],
   )
 
   useEffect(function stayAwayAtTheEnd() {
@@ -139,7 +139,7 @@ export function InboxSwipe({
     glide({
       pull,
       goal,
-      isMotionReduced,
+      timeScale,
       onArrive: function finish() {
         setIsUncovered(goal != 0)
         afterwards?.()
@@ -414,14 +414,14 @@ function keepTouch() {
 interface Glide {
   pull: Animated.Value
   goal: number
-  isMotionReduced: boolean
+  timeScale: number
   onArrive: () => void
 }
 
-function glide({ pull, goal, isMotionReduced, onArrive }: Glide) {
+function glide({ pull, goal, timeScale, onArrive }: Glide) {
   const gliding = Animated.timing(pull, {
     toValue: goal,
-    duration: pickMotionMilliseconds(isMotionReduced, SETTLE_MILLISECONDS),
+    duration: SETTLE_MILLISECONDS * timeScale,
     easing: Easing.out(Easing.cubic),
     useNativeDriver: canUseNativeDriver(),
   })

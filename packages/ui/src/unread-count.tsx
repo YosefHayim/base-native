@@ -15,7 +15,7 @@ import {
   type UnreadMark,
   writeUnreadCount,
 } from './unread-count-words'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type UnreadCountVariant = 'alert' | 'quiet'
 
@@ -55,7 +55,7 @@ export function UnreadCount({
   dotStyle,
 }: UnreadCountProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const mark = pickUnreadMark(count, hasDot)
   const isVisible = mark != 'plain'
   const countNow = count ?? 0
@@ -79,7 +79,7 @@ export function UnreadCount({
     function growOrShrink() {
       const resize = Animated.timing(scale, {
         toValue: readScale(isVisible),
-        duration: pickMotionMilliseconds(isMotionReduced, RESIZE_MILLISECONDS),
+        duration: RESIZE_MILLISECONDS * timeScale,
         easing: Easing.bezier(0.3, 1.4, 0.5, 1),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -94,7 +94,7 @@ export function UnreadCount({
         resize.stop()
       }
     },
-    [isMotionReduced, isVisible, scale],
+    [isVisible, scale, timeScale],
   )
 
   if (shownMark.mark == 'plain') {
@@ -140,7 +140,7 @@ export function UnreadCount({
 function MovingCount({ count, variant }: MovingCountProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [change, setChange] = useState<CountChange>({
     count,
     countBefore: null,
@@ -166,7 +166,7 @@ function MovingCount({ count, variant }: MovingCountProps) {
 
       const move = Animated.timing(progress, {
         toValue: 1,
-        duration: pickMotionMilliseconds(isMotionReduced, MOVE_MILLISECONDS),
+        duration: MOVE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -177,7 +177,7 @@ function MovingCount({ count, variant }: MovingCountProps) {
         move.stop()
       }
     },
-    [countBefore, isMotionReduced, progress],
+    [countBefore, progress, timeScale],
   )
 
   const labelLook = [looks.label, pickLabelColor(variant, looks)]

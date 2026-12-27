@@ -17,7 +17,7 @@ import {
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type { PasswordRule }
 
@@ -247,7 +247,7 @@ export function PasswordField({
 
 // Moves from 0 to 1 when something becomes true, and back.
 function useProgress(isOn: boolean) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [progress] = useState(function startProgress() {
     return new Animated.Value(Number(isOn))
   })
@@ -256,7 +256,7 @@ function useProgress(isOn: boolean) {
     function moveProgress() {
       const movement = Animated.timing(progress, {
         toValue: Number(isOn),
-        duration: pickMotionMilliseconds(isMotionReduced, 240),
+        duration: 240 * timeScale,
         useNativeDriver: false,
       })
 
@@ -266,7 +266,7 @@ function useProgress(isOn: boolean) {
         movement.stop()
       }
     },
-    [isOn, isMotionReduced, progress],
+    [isOn, progress, timeScale],
   )
 
   return progress

@@ -21,7 +21,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface Choice {
   id: string
@@ -198,6 +198,7 @@ function ChoiceCard({
   const theme = useTheme()
   const isRightToLeft = useDirection() == 'rtl'
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [progress] = useState(function startProgress() {
     return new Animated.Value(Number(isChosen))
   })
@@ -210,7 +211,7 @@ function ChoiceCard({
     function drawOrEraseTheMark() {
       const drawing = Animated.timing(progress, {
         toValue: Number(isChosen),
-        duration: pickMotionMilliseconds(isMotionReduced, 220),
+        duration: 220 * timeScale,
         useNativeDriver: false,
       })
 
@@ -220,7 +221,7 @@ function ChoiceCard({
         drawing.stop()
       }
     },
-    [isChosen, isMotionReduced, progress],
+    [isChosen, progress, timeScale],
   )
 
   function pressTo(scale: number) {

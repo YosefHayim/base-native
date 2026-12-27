@@ -3,7 +3,7 @@ import { Animated, Easing } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
 import type { SocialButtonStatus } from './social-button'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 interface StatusMoment {
   status: SocialButtonStatus
@@ -82,7 +82,7 @@ export function useFade(
   isShown: boolean,
   leaveMilliseconds: number = WORDS_LEAVE_MILLISECONDS,
 ) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [isPresent, setIsPresent] = useState(isShown)
   const [opacity] = useState(function createOpacity() {
     return new Animated.Value(Number(isShown))
@@ -98,8 +98,8 @@ export function useFade(
 
       const fading = Animated.timing(opacity, {
         toValue: Number(isShown),
-        delay: pickMotionMilliseconds(isMotionReduced, timing.delay),
-        duration: pickMotionMilliseconds(isMotionReduced, timing.duration),
+        delay: timing.delay * timeScale,
+        duration: timing.duration * timeScale,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -114,7 +114,7 @@ export function useFade(
         fading.stop()
       }
     },
-    [isMotionReduced, isShown, leaveMilliseconds, opacity],
+    [isShown, leaveMilliseconds, opacity, timeScale],
   )
 
   return { isPresent, opacity }

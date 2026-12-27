@@ -27,7 +27,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type { ApprovalChange, ApprovalLabels, ApprovalRisk, ApprovalValue }
 
@@ -67,7 +67,7 @@ export function ApprovalCard({
 }: ApprovalCardProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [storedValue, setStoredValue] = useState(defaultValue)
   const [pressTime, setPressTime] = useState('')
@@ -97,14 +97,14 @@ export function ApprovalCard({
     function followAnswer() {
       const settling = Animated.timing(progress, {
         toValue: Number(isApproved),
-        duration: pickMotionMilliseconds(isMotionReduced, SETTLE_MILLISECONDS),
+        duration: SETTLE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       settling.start()
     },
-    [isApproved, isMotionReduced, progress],
+    [isApproved, progress, timeScale],
   )
 
   function rememberButtonsWidth(event: LayoutChangeEvent) {

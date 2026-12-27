@@ -34,7 +34,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { glideEase } from './use-glide'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export { countInRange, type PriceRangeValue } from './price-range-rules'
 
@@ -95,7 +95,7 @@ export function PriceRange({
 }: PriceRangeProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [storedRange, setStoredRange] = useState(defaultValue)
   const [railWidth, setRailWidth] = useState(0)
   const [heldPart, setHeldPart] = useState<GrabbedPart | null>(null)
@@ -121,7 +121,7 @@ export function PriceRange({
       }
 
       const timing = {
-        duration: pickMotionMilliseconds(isMotionReduced, SETTLE_MILLISECONDS),
+        duration: SETTLE_MILLISECONDS * timeScale,
         easing: glideEase,
         // The width of the colored part moves too, which the phone's own driver
         // can't do.
@@ -139,9 +139,9 @@ export function PriceRange({
       heldPart,
       highestShare,
       highestTarget,
-      isMotionReduced,
       lowestShare,
       lowestTarget,
+      timeScale,
     ],
   )
 

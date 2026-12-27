@@ -36,7 +36,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export { writeMoney } from './money-text'
 export type {
@@ -381,7 +381,7 @@ function Heading({ title, pieces, isOpen, isFoldable, onPress }: HeadingProps) {
 }
 
 function useTurn(isOpen: boolean): Animated.Value {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [turn] = useState(function createTurn() {
     return new Animated.Value(Number(isOpen))
   })
@@ -390,7 +390,7 @@ function useTurn(isOpen: boolean): Animated.Value {
     function turnChevron() {
       const turning = Animated.timing(turn, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, TURN_MILLISECONDS),
+        duration: TURN_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -401,7 +401,7 @@ function useTurn(isOpen: boolean): Animated.Value {
         turning.stop()
       }
     },
-    [isMotionReduced, isOpen, turn],
+    [isOpen, turn, timeScale],
   )
 
   return turn

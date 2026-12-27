@@ -12,7 +12,7 @@ import { Announcement } from './announcement'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
 
 export interface DeleteHoldWords {
@@ -42,7 +42,7 @@ export function DeleteHoldButton({
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [width, setWidth] = useState(0)
   const [moment, setMoment] = useState<HoldMoment>('resting')
@@ -103,7 +103,7 @@ export function DeleteHoldButton({
 
     const emptying = Animated.timing(progress, {
       toValue: 0,
-      duration: pickMotionMilliseconds(isMotionReduced, 420),
+      duration: 420 * timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: false,
     })

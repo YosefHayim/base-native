@@ -39,7 +39,7 @@ import { useModalSize } from './status-bar-height'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -150,6 +150,7 @@ export function SourcePeekCard({
   const screen = useModalSize()
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [pagesHeight, setPagesHeight] = useState(0)
 
   const [growth] = useState(function createGrowth() {
@@ -167,7 +168,7 @@ export function SourcePeekCard({
   useEffect(
     function growOrShrink() {
       if (isOpen == false) {
-        const shrinking = shrinkIntoChip(growth, isMotionReduced)
+        const shrinking = shrinkIntoChip(growth, timeScale)
 
         shrinking.start(function finishClosing({ finished }) {
           if (finished) {
@@ -182,7 +183,7 @@ export function SourcePeekCard({
         growOutOfChip(growth, isMotionReduced).start()
       }
     },
-    [growth, isMeasured, isMotionReduced, isOpen],
+    [growth, isMeasured, isMotionReduced, isOpen, timeScale],
   )
 
   useEffect(
@@ -309,7 +310,7 @@ function PeekLayer({ label, closeLabel, onClose, children }: PeekLayerProps) {
 function PeekPages({ sources, width, words, onSourcePress }: PeekPagesProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [shownPage, setShownPage] = useState(0)
 
   const [turning] = useState(function createTurning() {
@@ -321,7 +322,7 @@ function PeekPages({ sources, width, words, onSourcePress }: PeekPagesProps) {
 
     const turn = Animated.timing(turning, {
       toValue: page,
-      duration: pickMotionMilliseconds(isMotionReduced, TURN_MILLISECONDS),
+      duration: TURN_MILLISECONDS * timeScale,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: canUseNativeDriver(),
     })
@@ -435,7 +436,7 @@ function PeekPage({
 // A marker pen runs over the words once the page has come to rest.
 function MarkedQuote({ quote, markedWords, shown: isShown }: MarkedQuoteProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [markedLength, setMarkedLength] = useState(0)
   const { before, marked, after } = splitQuote(quote, markedWords)
   const fullLength = marked.length
@@ -454,8 +455,8 @@ function MarkedQuote({ quote, markedWords, shown: isShown }: MarkedQuoteProps) {
 
       const drawing = Animated.timing(pen, {
         toValue: fullLength,
-        delay: pickMotionMilliseconds(isMotionReduced, PEN_DELAY_MILLISECONDS),
-        duration: pickMotionMilliseconds(isMotionReduced, PEN_MILLISECONDS),
+        delay: PEN_DELAY_MILLISECONDS * timeScale,
+        duration: PEN_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.quad),
         useNativeDriver: false,
       })
@@ -468,7 +469,7 @@ function MarkedQuote({ quote, markedWords, shown: isShown }: MarkedQuoteProps) {
         setMarkedLength(0)
       }
     },
-    [fullLength, isMotionReduced, isShown],
+    [fullLength, isShown, timeScale],
   )
 
   return (
@@ -570,10 +571,10 @@ function growOutOfChip(growth: Animated.Value, isMotionReduced: boolean) {
   })
 }
 
-function shrinkIntoChip(growth: Animated.Value, isMotionReduced: boolean) {
+function shrinkIntoChip(growth: Animated.Value, timeScale: number) {
   return Animated.timing(growth, {
     toValue: 0,
-    duration: pickMotionMilliseconds(isMotionReduced, SHRINK_MILLISECONDS),
+    duration: SHRINK_MILLISECONDS * timeScale,
     easing: Easing.inOut(Easing.cubic),
     useNativeDriver: false,
   })

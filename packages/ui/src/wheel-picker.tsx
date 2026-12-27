@@ -25,7 +25,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 import {
   keepRecentMoves,
   readFlickSpeed,
@@ -93,7 +93,7 @@ interface WheelLaneSession {
   choiceCount: number
   choiceHeight: number
   drag: WheelDrag
-  isMotionReduced: boolean
+  timeScale: number
   onRestChoice: (nextIndex: number) => void
   setShownIndex: Dispatch<SetStateAction<number>>
   shift: Animated.Value
@@ -256,7 +256,7 @@ function WheelColumnLane({
 }: WheelColumnLaneProps) {
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const choiceHeight = theme.controlHeight
   const [shift] = useState(function createShift() {
     return new Animated.Value(-restingIndex * choiceHeight)
@@ -275,7 +275,7 @@ function WheelColumnLane({
       travel: restingIndex * choiceHeight,
       turnEnd: null,
     },
-    isMotionReduced,
+    timeScale,
     onRestChoice,
     setShownIndex,
     shift,
@@ -287,7 +287,7 @@ function WheelColumnLane({
   useLayoutEffect(function rememberLane() {
     laneRef.current.choiceCount = choices.length
     laneRef.current.choiceHeight = choiceHeight
-    laneRef.current.isMotionReduced = isMotionReduced
+    laneRef.current.timeScale = timeScale
     laneRef.current.onRestChoice = onRestChoice
     laneRef.current.setShownIndex = setShownIndex
     laneRef.current.shift = shift
@@ -749,7 +749,7 @@ function rollLane(laneLive: WheelLaneSession, milliseconds: number) {
   // JS driver: stopAnimation reports the shift now, so the next drag
   // continues from the pixels on screen. The native driver reports later.
   const snap = Animated.timing(laneLive.shift, {
-    duration: pickMotionMilliseconds(laneLive.isMotionReduced, milliseconds),
+    duration: milliseconds * laneLive.timeScale,
     easing: Easing.out(Easing.cubic),
     toValue: -laneLive.drag.travel,
     useNativeDriver: false,

@@ -27,7 +27,7 @@ import { readKeyTarget, resistAtEnds, settleOnStep } from './tape-measure-scale'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { TapeMeasureLayout }
 
@@ -63,7 +63,7 @@ type TapeMotion = 'still' | 'pulled' | 'settled'
 interface Glide {
   tape: Animated.Value
   target: number
-  isMotionReduced: boolean
+  timeScale: number
   whenThere?: () => void
 }
 
@@ -95,6 +95,7 @@ export function TapeMeasure({
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const scale = { min, max, step }
   const isVertical = layout == 'vertical'
 
@@ -186,10 +187,10 @@ export function TapeMeasure({
 
       if (motion == 'still') {
         reported.current = held
-        glide({ tape, target: held, isMotionReduced })
+        glide({ tape, target: held, timeScale })
       }
     },
-    [held, step, motion, tape, isMotionReduced],
+    [held, step, motion, tape, timeScale],
   )
 
   const asked = value ?? storedValue
@@ -296,7 +297,7 @@ export function TapeMeasure({
     glide({
       tape,
       target: settleOnStep(carried, scale),
-      isMotionReduced,
+      timeScale,
       whenThere: arrive,
     })
   }
@@ -306,7 +307,7 @@ export function TapeMeasure({
     glide({
       tape,
       target: settleOnStep(drag.current.startPosition, scale),
-      isMotionReduced,
+      timeScale,
       whenThere: arrive,
     })
   }
@@ -453,10 +454,10 @@ export function TapeMeasure({
 
 const ADJUST_ACTIONS = [{ name: 'increment' }, { name: 'decrement' }]
 
-function glide({ tape, target, isMotionReduced, whenThere }: Glide) {
+function glide({ tape, target, timeScale, whenThere }: Glide) {
   const movement = Animated.timing(tape, {
     toValue: target,
-    duration: pickMotionMilliseconds(isMotionReduced, SETTLE_MILLISECONDS),
+    duration: SETTLE_MILLISECONDS * timeScale,
     easing: Easing.out(Easing.cubic),
     useNativeDriver: false,
   })

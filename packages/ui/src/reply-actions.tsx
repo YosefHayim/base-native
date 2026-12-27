@@ -17,7 +17,7 @@ import { ActionButton } from './reply-actions-button'
 import { Reasons } from './reply-actions-reasons'
 import { type ReplyVote, Thumb } from './reply-actions-thumb'
 import { useTheme } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type { ReplyVote } from './reply-actions-thumb'
 
@@ -285,7 +285,7 @@ function CopyAction({ text, label, copiedLabel, onCopy }: CopyActionProps) {
 
 // Older answers keep their row, only lighter, so nobody has to look for it.
 function useInk(isNeeded: boolean): Animated.Value {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [ink] = useState(function createInk() {
     return new Animated.Value(pickInk(isNeeded))
   })
@@ -294,7 +294,7 @@ function useInk(isNeeded: boolean): Animated.Value {
     function changeInk() {
       const change = Animated.timing(ink, {
         toValue: pickInk(isNeeded),
-        duration: pickMotionMilliseconds(isMotionReduced, INK_MILLISECONDS),
+        duration: INK_MILLISECONDS * timeScale,
         useNativeDriver: canUseNativeDriver(),
       })
 
@@ -304,7 +304,7 @@ function useInk(isNeeded: boolean): Animated.Value {
         change.stop()
       }
     },
-    [ink, isNeeded, isMotionReduced],
+    [ink, isNeeded, timeScale],
   )
 
   return ink

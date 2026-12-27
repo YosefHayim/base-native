@@ -35,7 +35,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { Toggle } from './toggle'
 import { glideEase } from './use-glide'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { PlanFeature, PlanValue } from './plan-comparison-rules'
 
@@ -348,7 +348,7 @@ export function PlanComparison({
 // Both halves of a row fold in the same moment, so they look like one.
 function FoldingRow({ children, open, height }: FoldingRowProps) {
   const looks = useLooks(describeLooks)
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [openShare] = useState(function createOpenShare() {
     return new Animated.Value(Number(open))
   })
@@ -357,14 +357,14 @@ function FoldingRow({ children, open, height }: FoldingRowProps) {
     function foldOrUnfold() {
       const folding = Animated.timing(openShare, {
         toValue: Number(open),
-        duration: pickMotionMilliseconds(isMotionReduced, FOLD_MILLISECONDS),
+        duration: FOLD_MILLISECONDS * timeScale,
         easing: glideEase,
         useNativeDriver: false,
       })
 
       folding.start()
     },
-    [isMotionReduced, open, openShare],
+    [open, openShare, timeScale],
   )
 
   return (
@@ -383,7 +383,7 @@ function FoldingRow({ children, open, height }: FoldingRowProps) {
 function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   let shift = planIndex * planWidth
 
   if (isRightToLeft) {
@@ -398,14 +398,14 @@ function ChosenPlate({ planIndex, planWidth }: ChosenPlateProps) {
     function glideToPlan() {
       const gliding = Animated.timing(place, {
         toValue: shift,
-        duration: pickMotionMilliseconds(isMotionReduced, PLATE_MILLISECONDS),
+        duration: PLATE_MILLISECONDS * timeScale,
         easing: glideEase,
         useNativeDriver: canUseNativeDriver(),
       })
 
       gliding.start()
     },
-    [isMotionReduced, place, shift],
+    [place, shift, timeScale],
   )
 
   return (

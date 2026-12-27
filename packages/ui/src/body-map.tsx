@@ -32,7 +32,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 export type { BodyAreaId } from './body-map-areas'
 export type { BodySide } from './body-map-drawing'
@@ -395,7 +395,7 @@ function describeLooks(theme: Theme) {
 }
 
 function useTurn(side: BodySide) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isBack = side == 'back'
   const [turn] = useState(function createTurn() {
     return new Animated.Value(Number(isBack))
@@ -405,14 +405,14 @@ function useTurn(side: BodySide) {
     function turnFigure() {
       const turning = Animated.timing(turn, {
         toValue: Number(isBack),
-        duration: pickMotionMilliseconds(isMotionReduced, TURN_MILLISECONDS),
+        duration: TURN_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       turning.start()
     },
-    [isBack, isMotionReduced, turn],
+    [isBack, turn, timeScale],
   )
 
   return turn

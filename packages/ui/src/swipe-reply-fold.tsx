@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 
-import { pickMotionMilliseconds, useReducedMotion } from './use-reduced-motion'
+import { useTimeScale } from './use-reduced-motion'
 
 // React Native's View types omit inert. React Native Web gives it to the element,
 // where it keeps the keyboard and the screen reader out.
@@ -32,7 +32,7 @@ interface InsideSize {
 // Opens to the height of what is inside. Folded away it takes no room, so what
 // lies around it moves along softly.
 export function Fold({ open: isOpen, children }: FoldProps) {
-  const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [fullSize, setFullSize] = useState<InsideSize>({ width: 0, height: 0 })
   // Open and still, it is an ordinary box that takes its size from its inside.
   const [isStill, setIsStill] = useState(isOpen)
@@ -48,7 +48,7 @@ export function Fold({ open: isOpen, children }: FoldProps) {
     function openOrFold() {
       const change = Animated.timing(openness, {
         toValue: Number(isOpen),
-        duration: pickMotionMilliseconds(isMotionReduced, FOLD_MILLISECONDS),
+        duration: FOLD_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         // The height moves along, and that cannot run outside JavaScript.
         useNativeDriver: false,
@@ -64,7 +64,7 @@ export function Fold({ open: isOpen, children }: FoldProps) {
         change.stop()
       }
     },
-    [isMotionReduced, isOpen, openness],
+    [isOpen, openness, timeScale],
   )
 
   function rememberSize(event: LayoutChangeEvent) {
