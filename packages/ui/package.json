@@ -1,16 +1,25 @@
 {
   "name": "touchmade",
   "version": "3.0.0",
-  "description": "Styled React Native components you copy into the app, written with StyleSheet and Animated. Inspired by Untitled UI.",
+  "description": "Component library for React Native and Expo. 292 components, from buttons to whole app screens, that you copy into your app and change as you like.",
   "keywords": [
     "react-native",
     "expo",
-    "ui-components",
-    "typescript",
-    "stylesheet",
-    "react"
+    "react",
+    "components",
+    "component-library",
+    "ui-kit",
+    "design-system",
+    "screens",
+    "charts",
+    "animations",
+    "illustrations",
+    "react-native-web",
+    "ios",
+    "android",
+    "typescript"
   ],
-  "homepage": "https://github.com/YosefHayim/touchmade",
+  "homepage": "https://yosefhayim.github.io/touchmade",
   "bugs": {
     "url": "https://github.com/YosefHayim/touchmade/issues"
   },
