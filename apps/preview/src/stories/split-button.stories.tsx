@@ -36,7 +36,7 @@ async function walkWithTheKeyboard({ canvas, userEvent }: PlayStep) {
   canvas.getByRole('button', { name: copy.menuLabel }).focus()
   await userEvent.keyboard('{Enter}')
 
-  const rows = await screen.findAllByRole('menuitem')
+  const rows = await screen.findAllByRole('menuitemradio')
 
   await waitFor(async function firstRowHasFocus() {
     await expect(rows[0]).toHaveFocus()
@@ -52,6 +52,9 @@ async function walkWithTheKeyboard({ canvas, userEvent }: PlayStep) {
   await expect(
     canvas.getByRole('button', { name: 'Publish now' }),
   ).toBeVisible()
+  await expect(
+    canvas.getByRole('button', { name: copy.menuLabel }),
+  ).toHaveFocus()
 }
 
 export const ChoiceBecomesTheMainAction: Story = {

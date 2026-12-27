@@ -15,7 +15,6 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import { type SplitButtonAction, SplitButtonMenu } from './split-button-menu'
-import type { ScreenFrame } from './split-button-place'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -68,8 +67,8 @@ export function SplitButton({
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const isMotionReduced = useReducedMotion()
-  const body = useRef<ViewInstance>(null)
-  const [bodyFrame, setBodyFrame] = useState<ScreenFrame | null>(null)
+  const buttonRef = useRef<ViewInstance>(null)
+  const arrowRef = useRef<ViewInstance>(null)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -116,17 +115,7 @@ export function SplitButton({
     leanTo(0)
   }
 
-  // The menu opens where the button is now, also after the page was scrolled.
-  function measureBody() {
-    body.current?.measureInWindow(
-      function rememberFrame(left, top, width, frameHeight) {
-        setBodyFrame({ left, top, width, height: frameHeight })
-      },
-    )
-  }
-
   function openMenu() {
-    measureBody()
     changeOpen(true)
   }
 
@@ -162,12 +151,7 @@ export function SplitButton({
           describeLean(lean),
         ]}
       >
-        <View
-          collapsable={false}
-          onLayout={measureBody}
-          ref={body}
-          style={looks.halves}
-        >
+        <View collapsable={false} ref={buttonRef} style={looks.halves}>
           <Pressable
             accessibilityRole="button"
             accessibilityState={{ disabled }}
@@ -199,6 +183,7 @@ export function SplitButton({
             onPress={openMenu}
             onPressIn={leanToEnd}
             onPressOut={standStraight}
+            ref={arrowRef}
             style={paintMenuHalf}
           >
             <Arrow color={paints.ink} isOpen={isOpen} />
@@ -208,7 +193,8 @@ export function SplitButton({
 
       <SplitButtonMenu
         actions={actions}
-        button={bodyFrame}
+        arrowRef={arrowRef}
+        buttonRef={buttonRef}
         isOpen={isOpen}
         label={menuLabel}
         onClose={closeMenu}
