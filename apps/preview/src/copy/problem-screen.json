@@ -1,0 +1,136 @@
+{
+  "title": "Problem screen",
+  "description": "One screen for everything that goes wrong: no network, an old version, maintenance, a missing page or a broken server. Each says what to do next.",
+  "hint": "Wait a few seconds: it tries again by itself, and the second try works.",
+  "reference": "7F3K-2091",
+  "notReady": "Not ready yet",
+  "german": {
+    "title": "Bei uns ist etwas schiefgelaufen",
+    "line": "Es liegt an uns, nicht an Ihnen. Ein erneuter Versuch hilft oft.",
+    "main": "Verbindung erneut versuchen",
+    "goBack": "Zurück zur vorherigen Seite",
+    "report": "Beschreiben Sie uns, was passiert ist",
+    "reference": "Vorgangsnummer"
+  },
+  "hebrew": {
+    "title": "משהו השתבש",
+    "line": "זה אצלנו, לא אצלך. ניסיון נוסף עוזר בדרך כלל.",
+    "main": "לנסות שוב",
+    "goBack": "חזרה",
+    "report": "לספר לנו מה קרה",
+    "reference": "מספר פנייה"
+  },
+  "states": {
+    "offline": "Offline",
+    "offlineLine": "Tries again by itself, slower every time",
+    "fixed": "Back online",
+    "fixedLine": "onRetry answered with nothing",
+    "maintenance": "Maintenance",
+    "maintenanceLine": "A real time, in the clock of the phone",
+    "broken": "Broken",
+    "brokenLine": "A press copies the reference for support",
+    "update": "Old version",
+    "updateLine": "Without onGoBack, there is no Not now",
+    "notFound": "Not found",
+    "notFoundLine": "Says what happened, then the way out"
+  },
+  "installCommand": "npx base-native add problem-screen",
+  "manualImport": "import { ProblemScreen } from 'base-native/problem-screen'",
+  "codeSample": "import { ProblemScreen } from 'base-native/problem-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function OfflinePage() {\n  const insets = useSafeAreaInsets()\n\n  async function checkConnection() {\n    const isOnline = await network.check()\n\n    if (isOnline == false) {\n      return { message: 'Still no connection' }\n    }\n  }\n\n  return (\n    <ProblemScreen\n      insets={insets}\n      kind=\"offline\"\n      onDone={router.back}\n      onRetry={checkConnection}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "kind",
+      "kind": "offline | update | maintenance | not-found | broken",
+      "notes": "Decides the words, the drawing and the main button. Required."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Return nothing when it works again, or { message }. Offline runs it by itself after 5, 10, 20, 40 and then every 60 seconds."
+    },
+    {
+      "name": "onUpdate",
+      "kind": "() => void",
+      "notes": "The main button of update. Open your app in the store."
+    },
+    {
+      "name": "onGoBack",
+      "kind": "() => void",
+      "notes": "The main button of not-found, and a second one everywhere else."
+    },
+    {
+      "name": "onReport",
+      "kind": "() => void",
+      "notes": "Shows the way to tell you what happened."
+    },
+    {
+      "name": "onDone",
+      "kind": "() => void",
+      "notes": "The button under the good news, once onRetry worked."
+    },
+    {
+      "name": "backAt",
+      "kind": "Date",
+      "notes": "When the maintenance ends. The screen checks by itself at that time."
+    },
+    {
+      "name": "reference",
+      "kind": "string",
+      "notes": "What support needs to find this problem. A press copies it."
+    },
+    {
+      "name": "onCopyReference",
+      "kind": "(reference: string) => void | Promise<void>",
+      "notes": "Copies on a phone, for example with expo-clipboard. A browser copies by itself."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<ProblemWords>",
+      "notes": "Every text on the screen. English by default, different for each kind."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Takes the place of the drawing."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "ProblemWords tryingIn",
+      "kind": "(secondsLeft: number) => string",
+      "notes": "Stands over the button while offline waits for the next try."
+    },
+    {
+      "name": "ProblemWords backAt",
+      "kind": "(time: string) => string",
+      "notes": "Gets the time as the phone writes it, such as 14:30."
+    },
+    {
+      "name": "ProblemWords minutesLeft",
+      "kind": "(minutes: number) => string",
+      "notes": "Stands under the time."
+    }
+  ],
+  "words": {
+    "title": "What happened, such as You're offline.",
+    "line": "One sentence that helps.",
+    "main": "The main button, such as Try again.",
+    "goBack": "Default Go back, and Not now for update.",
+    "report": "Default Tell us what happened.",
+    "fixedTitle": "When onRetry worked, such as You're back online.",
+    "fixedLine": "Default You can go on where you were.",
+    "done": "Default Continue.",
+    "reference": "Stands before the reference. Default Reference.",
+    "copyReference": "The spoken help of the reference. Default Copy the reference.",
+    "copied": "Default Copied.",
+    "failed": "When onRetry throws, such as Still no connection."
+  }
+}

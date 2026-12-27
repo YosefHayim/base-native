@@ -15,6 +15,8 @@ export interface Playground {
   kinds?: Readonly<Partial<Record<string, SettingKind>>>
   dataTypes?: Readonly<Partial<Record<string, string>>>
   isWide?: boolean
+  // A whole app screen, shown on a phone.
+  isScreen?: boolean
 }
 
 interface PlaygroundOf<Props> extends Playground {

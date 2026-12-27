@@ -1,4 +1,112 @@
 {
+  "title": "Sign up screen",
+  "description": "A new account in three fields. It repairs a mistyped email and shows a good password growing.",
+  "hint": "Try it: type noa@gmial.com as the email. Any account works, and the right code is 204060.",
+  "states": {
+    "typing": "Typing",
+    "typingLine": "A mistyped email gets repaired in one press",
+    "wrong": "Email already used",
+    "wrongLine": "onSignUp answered with a message",
+    "waiting": "Waiting",
+    "waitingLine": "A second press does nothing",
+    "failed": "No connection",
+    "failedLine": "onSignUp threw an error"
+  },
+  "installCommand": "npx base-native add sign-up-screen",
+  "manualImport": "import { SignUpScreen } from 'base-native/sign-up-screen'",
+  "codeSample": "import { SignUpScreen } from 'base-native/sign-up-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\ninterface NewAccount {\n  name: string\n  email: string\n  password: string\n}\n\nexport function SignUpPage() {\n  const insets = useSafeAreaInsets()\n\n  async function signUp(newAccount: NewAccount) {\n    const isNew = await account.create(newAccount)\n\n    if (isNew == false) {\n      return { field: 'email', message: 'This email already has an account' }\n    }\n\n    router.replace('/check-email')\n  }\n\n  return (\n    <SignUpScreen\n      insets={insets}\n      onPrivacy={openPrivacy}\n      onSignIn={openSignIn}\n      onSignUp={signUp}\n      onTerms={openTerms}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "onSignUp",
+      "kind": "(newAccount: { name: string; email: string; password: string }) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Return nothing when it worked, or { message, field }. The field is name, email or password. Required."
+    },
+    {
+      "name": "onSignIn",
+      "kind": "() => void",
+      "notes": "Shows the link for people who have an account."
+    },
+    {
+      "name": "onTerms",
+      "kind": "() => void",
+      "notes": "Shows the link to your terms."
+    },
+    {
+      "name": "onPrivacy",
+      "kind": "() => void",
+      "notes": "Shows the link to your privacy policy."
+    },
+    {
+      "name": "onApple",
+      "kind": "() => void",
+      "notes": "Shows the Apple button."
+    },
+    {
+      "name": "onGoogle",
+      "kind": "() => void",
+      "notes": "Shows the Google button."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<SignUpWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Stands above the title, such as your logo."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "SignUpWords strengths",
+      "kind": "[string, string, string, string]",
+      "notes": "From the weakest to the strongest. Default Weak, Fair, Good, Strong."
+    }
+  ],
+  "words": {
+    "title": "Default Create your account.",
+    "back": "The spoken name of the back button. Default Back.",
+    "haveAccount": "Default Already have one?",
+    "signIn": "Default Sign in.",
+    "name": "Default Name.",
+    "email": "Default Email.",
+    "emailExample": "Shown in the empty field. Default you@example.com.",
+    "didYouMean": "Stands before the repaired email. Default Did you mean.",
+    "password": "Default Password.",
+    "showPassword": "The spoken name of the eye. Default Show password.",
+    "hidePassword": "The same eye while the password shows. Default Hide password.",
+    "strength": "The spoken name of the strength line. Default Strength.",
+    "lengthRule": "Default At least 8 characters.",
+    "ruleMet": "Said after a met rule. Default done.",
+    "ruleNotMet": "Said after the others. Default not yet.",
+    "create": "The main button. Default Create account.",
+    "agree": "Stands before the two links. Default By joining you agree to our.",
+    "terms": "Default Terms.",
+    "privacy": "Default Privacy policy.",
+    "or": "Between the main button and the others. Default or.",
+    "apple": "Default Continue with Apple.",
+    "google": "Default Continue with Google.",
+    "nameMissing": "Default Type your name.",
+    "emailMissing": "Default Type your email.",
+    "emailIncomplete": "Default Check your email, it looks unfinished.",
+    "passwordMissing": "Default Choose a password.",
+    "passwordWeak": "Default This password needs a little more.",
+    "failed": "When onSignUp throws. Default We couldn't create your account. Check your connection and try again."
+  },
   "name": "Noa Levi",
   "email": "noa.levi@example.com",
   "mistypedEmail": "noa.levi@gmial.com",

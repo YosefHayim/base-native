@@ -8,15 +8,20 @@ import {
   PHONE_WIDTH,
 } from '@/home/phone-device'
 
+export type PhoneKind = 'iphone' | 'android'
+
 interface PhoneStageProps {
-  device: 'iphone' | 'android'
+  device: PhoneKind
+  // How wide the whole phone is on the page. Its height follows.
+  width?: number
   children: ReactNode
 }
 
 // A real phone is this wide. The screen is laid out at that size and then made
 // smaller, so it breaks its lines where a real phone does.
 const REAL_WIDTH = 390
-const DEVICE_SCALE = 1.25
+
+export const FULL_PHONE_WIDTH = PHONE_WIDTH * 1.25
 
 // The room between the status bar and the home line.
 const stages = {
@@ -25,9 +30,14 @@ const stages = {
 }
 
 // A whole app screen on the phones of the front page. Everything on it works.
-export function PhoneStage({ device, children }: PhoneStageProps) {
+export function PhoneStage({
+  device,
+  width = FULL_PHONE_WIDTH,
+  children,
+}: PhoneStageProps) {
   const { Device, roomWidth, roomHeight } = stages[device]
   const screenScale = roomWidth / REAL_WIDTH
+  const deviceScale = width / PHONE_WIDTH
 
   const screenLook = {
     width: REAL_WIDTH,
@@ -36,8 +46,8 @@ export function PhoneStage({ device, children }: PhoneStageProps) {
   }
 
   return (
-    <View style={looks.place}>
-      <View style={looks.device}>
+    <View style={{ width, height: PHONE_HEIGHT * deviceScale }}>
+      <View style={[looks.device, { transform: [{ scale: deviceScale }] }]}>
         <Device isStraight={true}>
           <View style={looks.room}>
             <View style={[looks.screen, screenLook]}>{children}</View>
@@ -49,14 +59,9 @@ export function PhoneStage({ device, children }: PhoneStageProps) {
 }
 
 const looks = StyleSheet.create({
-  place: {
-    width: PHONE_WIDTH * DEVICE_SCALE,
-    height: PHONE_HEIGHT * DEVICE_SCALE,
-  },
   device: {
     width: PHONE_WIDTH,
     height: PHONE_HEIGHT,
-    transform: [{ scale: DEVICE_SCALE }],
     transformOrigin: 'top left',
   },
   room: {

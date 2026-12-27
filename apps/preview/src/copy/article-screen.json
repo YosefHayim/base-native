@@ -1,0 +1,201 @@
+{
+  "title": "Article screen",
+  "description": "For reading: calm type, the minutes that are left, and letters in the size someone likes. A bigger size never loses their place.",
+  "hint": "Scroll and watch the minutes go down, then change the letters in the middle of the text.",
+  "states": {
+    "opening": "Opening",
+    "openingLine": "The minutes come from the real words",
+    "letters": "Letter size",
+    "lettersLine": "The same sentence stays on the screen",
+    "comingBack": "Coming back",
+    "comingBackLine": "firstPart opens where they stopped",
+    "finished": "Finished",
+    "finishedLine": "onFinish ran, and the next one waits"
+  },
+  "installCommand": "npx base-native add article-screen",
+  "manualImport": "import { ArticleScreen } from 'base-native/article-screen'",
+  "codeSample": "import { ArticleScreen } from 'base-native/article-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function ArticlePage() {\n  const insets = useSafeAreaInsets()\n\n  function openNext() {\n    router.push('/articles/hands')\n  }\n\n  return (\n    <ArticleScreen\n      author={{ name: 'Mira Sol' }}\n      insets={insets}\n      next={{ title: 'What your hands know', onOpen: openNext }}\n      parts={[\n        { kind: 'paragraph', text: 'The first bucket is for sand.' },\n        { kind: 'heading', text: 'Burn it, wash it, wait' },\n        { kind: 'paragraph', text: 'Seaweed has to dry for a week.' },\n        { kind: 'quote', text: 'I glazed eleven bowls that were not mine' },\n      ]}\n      publishedOn=\"3 December 2026\"\n      title=\"A glaze made from the beach\"\n      onBack={router.back}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "The name of the article. Required."
+    },
+    {
+      "name": "parts",
+      "kind": "readonly ArticlePart[]",
+      "notes": "The text in order: { kind: 'paragraph' | 'heading' | 'quote', text } or { kind: 'picture', picture, line? }. Required."
+    },
+    {
+      "name": "line",
+      "kind": "string",
+      "notes": "One or two sentences under the title."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Stands above the text, as wide as the text."
+    },
+    {
+      "name": "author",
+      "kind": "ArticleAuthor",
+      "notes": "{ name, picture? }."
+    },
+    {
+      "name": "publishedOn",
+      "kind": "string",
+      "notes": "The date, written the way people read it."
+    },
+    {
+      "name": "next",
+      "kind": "NextArticle",
+      "notes": "{ title, line?, picture?, onOpen }. Stands under the text."
+    },
+    {
+      "name": "defaultLetterSize",
+      "kind": "small | normal | large | huge",
+      "notes": "Default normal. The size someone chose last time."
+    },
+    {
+      "name": "onLetterSizeChange",
+      "kind": "(letterSize: ArticleLetterSize) => void",
+      "notes": "Keep it, and give it back as defaultLetterSize."
+    },
+    {
+      "name": "firstPart",
+      "kind": "number",
+      "notes": "Opens at this part of parts, the first one is 0."
+    },
+    {
+      "name": "onPartChange",
+      "kind": "(partNumber: number) => void",
+      "notes": "Says which part is on the screen. Keep it, and give it back as firstPart."
+    },
+    {
+      "name": "onFinish",
+      "kind": "() => void",
+      "notes": "Runs once, when the last line was on the screen."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<ArticleWords>",
+      "notes": "Every text on the screen that isn't yours. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "ArticleWords minutesLeft",
+      "kind": "(minutes: number) => string",
+      "notes": "Stands in the bar, such as 3 min left."
+    },
+    {
+      "name": "ArticleWords letterSizes",
+      "kind": "Record<ArticleLetterSize, string>",
+      "notes": "The spoken name of each size, such as Huge letters."
+    }
+  ],
+  "words": {
+    "back": "The spoken name of the arrow. Default Back.",
+    "finished": "Takes the place of the minutes at the end. Default Finished.",
+    "letterSize": "The spoken name of the button with two letters. Default Letter size.",
+    "next": "Stands over the next article. Default Read next."
+  },
+  "article": {
+    "title": "A glaze made from the beach",
+    "line": "Mira Sol carries home two buckets of sand and seaweed. Three weeks later they are a bowl.",
+    "author": "Mira Sol",
+    "publishedOn": "3 December 2026",
+    "picture": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60",
+    "pictureLabel": "Waves rolling onto a sandy beach",
+    "parts": [
+      {
+        "kind": "paragraph",
+        "text": "The first bucket is for sand. Not the dry kind that runs through your fingers, but the dark strip the tide has just left, where the grains are fine and heavy with shell. The second bucket is for seaweed, and it smells exactly the way you think it does."
+      },
+      {
+        "kind": "paragraph",
+        "text": "A glaze is glass that has learned to hold on to clay. It needs something that becomes glass, something that makes it melt, and something that keeps it from running off the pot. Shops sell all three as white powder in paper bags. So does the beach, if you know where to look and don't mind the walk back."
+      },
+      { "kind": "heading", "text": "Burn it, wash it, wait" },
+      {
+        "kind": "paragraph",
+        "text": "Seaweed has to dry for a week before it burns. I hang mine on the fence behind the studio, where it turns black and then grey and the neighbours are very patient about it. One bucket gives a handful of ash. The ash is what makes the sand melt, and a kiln that would need 1,700 degrees is happy with 1,280."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Then comes the dull part. The ash goes through water four times, because the salt has to leave. Salt in a kiln turns into a gas that marks everything standing near it, and the first time I skipped this step I glazed eleven bowls that belonged to other people."
+      },
+      {
+        "kind": "quote",
+        "text": "I skipped it once, and glazed eleven bowls that weren't mine"
+      },
+      {
+        "kind": "paragraph",
+        "text": "Sand is easier. It goes through a kitchen sieve, then through a stocking, and then into a jar with a lid. Shake it for as long as a song lasts. What still floats after a minute is what you want, and what sank goes back to the beach on the next walk."
+      },
+      { "kind": "heading", "text": "The colour nobody picks" },
+      {
+        "kind": "paragraph",
+        "text": "People ask which colour it will be, and the honest answer is that the beach decides. Iron in the sand makes green, or brown if the kiln had plenty of air. A dry summer gives a paler glaze than a wet one. Twice I have had a blue so soft that I went back the next day to the same spot, with the same buckets, and never got it again."
+      },
+      {
+        "kind": "paragraph",
+        "text": "I keep a shelf with one small cup for every walk. Each has a date and a place scratched into the foot. Standing there, you can see which winter had the storms, and which August it didn't rain at all. It is the closest thing to a diary that I have kept for longer than a month."
+      },
+      { "kind": "heading", "text": "If you want to try" },
+      {
+        "kind": "paragraph",
+        "text": "Take less than you think you need, and only from a beach where it is allowed. Start with three parts sand, four parts ash and three parts of the clay you throw with. Mix it until it looks like cream, and dip a broken piece first. Then put it on a tile, because it will run."
+      },
+      {
+        "kind": "paragraph",
+        "text": "And write down where you stood. You will want to go back there, even if the colour won't."
+      }
+    ]
+  },
+  "nextArticle": {
+    "title": "What your hands know before you do",
+    "line": "Close your eyes at the wheel, and the pot gets better.",
+    "author": "Mira Sol",
+    "publishedOn": "10 December 2026",
+    "minutes": "1 min",
+    "picture": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=60",
+    "pictureLabel": "Sun between tall trees in a forest",
+    "parts": [
+      {
+        "kind": "paragraph",
+        "text": "In every first class I ask people to close their eyes. They laugh, and then the room goes quiet, and the clay in front of them stops wobbling. Nobody pushed less or more. They only stopped looking."
+      },
+      {
+        "kind": "paragraph",
+        "text": "Eyes are late. By the time you see a wall lean, your fingers have known it for a full turn of the wheel. A hand feels a change as thin as a hair, and answers it before you find a word for it."
+      },
+      { "kind": "heading", "text": "Three breaths" },
+      {
+        "kind": "paragraph",
+        "text": "So here is what we do. Wet your hands, put them on the clay and breathe three times without shaping anything. Feel where it is higher. Then lean on that spot, slowly, as if you were waking someone up."
+      },
+      {
+        "kind": "paragraph",
+        "text": "It works for bread too, and for a door that sticks. I have not tried it on people, but I have a feeling about that."
+      }
+    ]
+  },
+  "hebrew": {
+    "finished": "סיימת",
+    "next": "לקריאה הבאה"
+  }
+}

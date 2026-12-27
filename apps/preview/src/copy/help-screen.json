@@ -1,0 +1,167 @@
+{
+  "title": "Help screen",
+  "description": "Questions and answers with a search. Whoever still needs a person writes to you, and you already know what they looked for and read.",
+  "hint": "Search for cancel, open an answer, say it didn't help, then write to us.",
+  "teamTitle": "Your team gets this",
+  "teamLine": "So nobody has to start over.",
+  "lookedFor": "Looked for",
+  "read": "Read",
+  "notHelpful": "Didn't help",
+  "nothing": "Nothing yet",
+  "states": {
+    "answer": "An answer",
+    "answerLine": "Opens in place, one at a time",
+    "found": "Searching",
+    "foundLine": "Shows the sentence with the word",
+    "nothing": "Nothing found",
+    "nothingLine": "Writing to you becomes the main button",
+    "unhelpful": "Didn't help",
+    "unhelpfulLine": "The search and the answer go along"
+  },
+  "installCommand": "npx base-native add help-screen",
+  "manualImport": "import { HelpScreen } from 'base-native/help-screen'",
+  "codeSample": "import { HelpScreen, type HelpTried } from 'base-native/help-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function HelpPage() {\n  const insets = useSafeAreaInsets()\n\n  function writeToUs(tried: HelpTried) {\n    router.push({ pathname: '/write', params: { search: tried.search } })\n  }\n\n  return (\n    <HelpScreen\n      insets={insets}\n      questions={[\n        {\n          id: 'cancel-class',\n          topic: 'Classes',\n          question: 'How do I cancel a class?',\n          answer: 'Open the class under Bookings and press Cancel.',\n          otherWords: ['refund', 'money back'],\n        },\n        {\n          id: 'ready',\n          topic: 'Your pots',\n          question: 'When is my pot ready?',\n          answer: 'Three weeks after your class.',\n        },\n      ]}\n      onBack={router.back}\n      onContact={writeToUs}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "questions",
+      "kind": "readonly HelpQuestion[]",
+      "notes": "Each has { id, question, answer, topic?, otherWords? }. otherWords are what people type instead, such as refund. Required."
+    },
+    {
+      "name": "onContact",
+      "kind": "(tried: HelpTried) => void",
+      "notes": "Shows the button to write to you. tried has { search, readIds, unhelpfulIds }."
+    },
+    {
+      "name": "onRate",
+      "kind": "(questionId: string, didHelp: boolean) => void",
+      "notes": "Someone answered Did this help?"
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "defaultSearch",
+      "kind": "string",
+      "notes": "What is already typed when it opens."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<HelpWords>",
+      "notes": "Every text on the screen that isn't yours. English by default."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Stands above the title."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "HelpWords answers",
+      "kind": "(count: number) => string",
+      "notes": "Over the found questions, such as 3 answers."
+    },
+    {
+      "name": "HelpWords noAnswers",
+      "kind": "(search: string) => string",
+      "notes": "When nothing is found, with the typed words in it."
+    },
+    {
+      "name": "HelpWords passOnSearch",
+      "kind": "(search: string) => string",
+      "notes": "Over the contact button after a search."
+    },
+    {
+      "name": "HelpWords passOnAnswers",
+      "kind": "(count: number) => string",
+      "notes": "Over the contact button after reading."
+    },
+    {
+      "name": "HelpWords passOnBoth",
+      "kind": "(search: string, count: number) => string",
+      "notes": "Over the contact button after a search and reading."
+    }
+  ],
+  "words": {
+    "back": "The spoken name of the arrow. Default Back.",
+    "title": "Default How can we help?",
+    "search": "Default Search.",
+    "clearSearch": "The spoken name of the cross. Default Clear search.",
+    "noAnswersLine": "What to do when nothing is found.",
+    "didItHelp": "Default Did this help?",
+    "yes": "Default Yes.",
+    "no": "Default No.",
+    "helped": "After Yes. Default Good to hear.",
+    "didNotHelp": "After No. Leads to the contact button.",
+    "contact": "Default Write to us."
+  },
+  "search": "cancel",
+  "searchInAnswer": "refund",
+  "searchNothing": "parking",
+  "questions": [
+    {
+      "id": "cancel-class",
+      "topic": "Classes",
+      "question": "How do I cancel a class?",
+      "answer": "Open the class under Bookings and press Cancel. Up to 24 hours before the start you get all your money back, usually within three days.",
+      "otherWords": ["refund", "money back"]
+    },
+    {
+      "id": "late",
+      "topic": "Classes",
+      "question": "What if I'm running late?",
+      "answer": "Come anyway. We start with coffee, so the first 15 minutes are easy to catch up on. After that we cancel your place and give it to someone who is waiting."
+    },
+    {
+      "id": "bring",
+      "topic": "Classes",
+      "question": "What should I bring?",
+      "answer": "Clothes that may get dirty, and short nails if you want to use the wheel. Clay, tools and an apron are here."
+    },
+    {
+      "id": "ready",
+      "topic": "Your pots",
+      "question": "When is my pot ready?",
+      "answer": "Three weeks after your class. It has to dry, go through the kiln, get its glaze and go through the kiln once more. We send you a message the moment it's on the shelf."
+    },
+    {
+      "id": "dishwasher",
+      "topic": "Your pots",
+      "question": "Can it go in the dishwasher?",
+      "answer": "Yes, everything we glaze can go in the dishwasher and the microwave. Leave out pieces with gold on them."
+    },
+    {
+      "id": "pause",
+      "topic": "Membership",
+      "question": "Can I pause my membership?",
+      "answer": "For up to three months a year. Go to Settings, Membership, Pause. Your price stays the same when you come back, and you can cancel from there too."
+    }
+  ],
+  "hebrew": {
+    "title": "איך אפשר לעזור?",
+    "search": "חיפוש",
+    "contact": "כתבו לנו",
+    "didItHelp": "זה עזר?",
+    "yes": "כן",
+    "no": "לא"
+  },
+  "german": {
+    "title": "Wobei können wir Ihnen behilflich sein?",
+    "search": "Hilfethemen durchsuchen",
+    "contact": "Nachricht an den Kundendienst schreiben",
+    "didItHelp": "War diese Antwort hilfreich?",
+    "yes": "Ja",
+    "no": "Nein"
+  }
+}

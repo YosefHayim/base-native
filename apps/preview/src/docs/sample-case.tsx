@@ -10,7 +10,10 @@ export type SampleSpan = 'third' | 'quarter' | 'half' | 'full'
 
 interface SampleCaseProps {
   name: string
-  api: string
+  // The setting behind it, as it stands in the code.
+  api?: string
+  // Plain words, where no single setting makes the difference.
+  line?: string
   span: SampleSpan
   children: ReactNode
 }
@@ -44,7 +47,13 @@ export function SampleGroup({ title, note, children }: SampleGroupProps) {
   )
 }
 
-export function SampleCase({ name, api, span, children }: SampleCaseProps) {
+export function SampleCase({
+  name,
+  api,
+  line,
+  span,
+  children,
+}: SampleCaseProps) {
   const viewport = useWindowDimensions()
 
   return (
@@ -54,7 +63,8 @@ export function SampleCase({ name, api, span, children }: SampleCaseProps) {
 
         <View style={looks.caption}>
           <Text style={looks.name}>{name}</Text>
-          <Text style={looks.api}>{api}</Text>
+          {api != null && <Text style={looks.api}>{api}</Text>}
+          {line != null && <Text style={looks.line}>{line}</Text>}
         </View>
       </View>
     </View>
@@ -133,6 +143,11 @@ const looks = StyleSheet.create({
     color: theme.foreground,
     fontSize: 13,
     fontWeight: '500',
+    lineHeight: 18,
+  },
+  line: {
+    color: theme.mutedForeground,
+    fontSize: 13,
     lineHeight: 18,
   },
   api: {

@@ -1,0 +1,206 @@
+{
+  "title": "Questions screen",
+  "description": "What an app wants to know at the start, one question at a time. Draw a small preview, and people watch their app take shape while they answer.",
+  "hint": "Answer and watch the board. More than one person adds a question, and Back keeps every answer.",
+  "states": {
+    "opening": "Opening",
+    "openingLine": "The preview is empty until the first answer",
+    "choosing": "Taking shape",
+    "choosingLine": "Every press adds a column to the board",
+    "missing": "Nothing typed",
+    "missingLine": "Says it only after Continue",
+    "ready": "Ready",
+    "readyLine": "The preview grows when all is answered",
+    "waiting": "Waiting",
+    "waitingLine": "A second press does nothing",
+    "failed": "No connection",
+    "failedLine": "onDone threw an error, the answers stay"
+  },
+  "installCommand": "npx base-native add questions-screen",
+  "manualImport": "import { QuestionsScreen } from 'base-native/questions-screen'",
+  "codeSample": "import {\n  type Question,\n  type QuestionAnswers,\n  QuestionsScreen,\n} from 'base-native/questions-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nconst questions: Question[] = [\n  {\n    id: 'use',\n    kind: 'one',\n    title: 'What do you want to keep track of?',\n    choices: [\n      { id: 'orders', label: 'Orders' },\n      { id: 'projects', label: 'Projects' },\n    ],\n  },\n  { id: 'people', kind: 'number', title: 'How many are you?', smallest: 1 },\n  {\n    id: 'team',\n    kind: 'text',\n    title: 'What is your team called?',\n    showWhen: function hasTeam({ people }) {\n      return Number(people) > 1\n    },\n  },\n]\n\nexport function FirstQuestions() {\n  const insets = useSafeAreaInsets()\n\n  async function openBoard(answers: QuestionAnswers) {\n    await account.saveAnswers(answers)\n    router.replace('/board')\n  }\n\n  return (\n    <QuestionsScreen\n      insets={insets}\n      preview={drawBoard}\n      questions={questions}\n      onDone={openBoard}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "questions",
+      "kind": "readonly Question[]",
+      "notes": "In the order to ask them. The kinds are one, many, text, number and scale. Required."
+    },
+    {
+      "name": "onDone",
+      "kind": "(answers: QuestionAnswers) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Gets every answer by question id. Return nothing when it worked, or { message }. Required."
+    },
+    {
+      "name": "preview",
+      "kind": "(answers: QuestionAnswers) => ReactNode",
+      "notes": "Draws the app from the answers so far. With it, a last page shows the finished one."
+    },
+    {
+      "name": "onAnswer",
+      "kind": "(answers: QuestionAnswers) => void",
+      "notes": "Runs after each question. Save the answers here, so nothing is lost when the app closes."
+    },
+    {
+      "name": "defaultAnswers",
+      "kind": "QuestionAnswers",
+      "notes": "Answers you already have. The screen opens at the first question without one."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Leaves the first question. Without it, that question has no back button."
+    },
+    {
+      "name": "autoFocus",
+      "kind": "boolean",
+      "notes": "Opens the keyboard when a text question comes. Default true."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<QuestionsWords>",
+      "notes": "Every text that isn't in a question. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "Question id",
+      "kind": "string",
+      "notes": "The name of its answer. Required."
+    },
+    {
+      "name": "Question kind",
+      "kind": "'one' | 'many' | 'text' | 'number' | 'scale'",
+      "notes": "one and scale go on by themselves after a press. Required."
+    },
+    {
+      "name": "Question title",
+      "kind": "string",
+      "notes": "The question. Required."
+    },
+    {
+      "name": "Question line",
+      "kind": "string",
+      "notes": "One sentence under it that helps to answer."
+    },
+    {
+      "name": "Question optional",
+      "kind": "boolean",
+      "notes": "Shows Skip. A skipped question has null as its answer. Default false."
+    },
+    {
+      "name": "Question showWhen",
+      "kind": "(answers: QuestionAnswers) => boolean",
+      "notes": "Adds or drops the question by the answers before it."
+    },
+    {
+      "name": "Question choices",
+      "kind": "readonly QuestionChoice[]",
+      "notes": "For one and many: { id, label, line?, sign? }. The answer is the id, or a list of them."
+    },
+    {
+      "name": "Question example",
+      "kind": "string",
+      "notes": "For text: shown while nothing is typed."
+    },
+    {
+      "name": "Question autoComplete",
+      "kind": "'name' | 'given-name' | 'organization' | 'off'",
+      "notes": "For text: what the keyboard may offer. Default off."
+    },
+    {
+      "name": "Question smallest",
+      "kind": "number",
+      "notes": "For number: where it starts and stops. Default 0."
+    },
+    {
+      "name": "Question largest",
+      "kind": "number",
+      "notes": "For number. Default 9999."
+    },
+    {
+      "name": "Question steps",
+      "kind": "number",
+      "notes": "For scale: how many numbers to choose from. Default 5."
+    },
+    {
+      "name": "Question lowLabel",
+      "kind": "string",
+      "notes": "For scale: what the first number means."
+    },
+    {
+      "name": "Question highLabel",
+      "kind": "string",
+      "notes": "For scale: what the last number means."
+    }
+  ],
+  "words": {
+    "back": "The spoken name of the back button. Default Back.",
+    "skip": "For a question with optional. Default Skip.",
+    "next": "The main button. Default Continue.",
+    "done": "The main button of the last question, when there is no preview. Default Done.",
+    "less": "The spoken name of the minus. Default One less.",
+    "more": "The spoken name of the plus. Default One more.",
+    "progress": "Only a screen reader says it. Default Question {now} of {all}.",
+    "choiceMissing": "Default Choose at least one.",
+    "textMissing": "Default Type an answer first.",
+    "numberMissing": "Default Type a number first.",
+    "ready": "The title of the last page. Default Ready for you.",
+    "readyLine": "Default You can change all of this later.",
+    "start": "The button of the last page. Default Get started.",
+    "failed": "When onDone throws. Default We couldn't save your answers. Check your connection and try again."
+  },
+  "boardWords": {
+    "ready": "Your board is ready",
+    "start": "Open my board"
+  },
+  "homeLine": "This is where your app begins, already set up.",
+  "again": "Start again",
+  "refused": "That name is taken. Go back and choose another one.",
+  "plainQuestions": {
+    "goalTitle": "What brings you here?",
+    "goals": [
+      { "id": "sell", "label": "Sell what I make" },
+      { "id": "plan", "label": "Plan my work" },
+      { "id": "learn", "label": "Learn something new" }
+    ],
+    "daysTitle": "How many days a week?",
+    "daysLine": "You can always change it",
+    "nameTitle": "What should we call you?",
+    "nameExample": "Noa"
+  },
+  "hebrew": {
+    "back": "חזרה",
+    "skip": "דילוג",
+    "next": "המשך",
+    "less": "אחד פחות",
+    "more": "אחד יותר",
+    "progress": "שאלה {now} מתוך {all}",
+    "choiceMissing": "צריך לבחור לפחות אחד",
+    "textMissing": "צריך לכתוב תשובה",
+    "numberMissing": "צריך לכתוב מספר",
+    "start": "פתיחת הלוח",
+    "ready": "הלוח שלכם מוכן",
+    "readyLine": "אפשר לשנות הכול אחר כך",
+    "failed": "לא הצלחנו לשמור את התשובות. כדאי לבדוק את החיבור ולנסות שוב."
+  },
+  "german": {
+    "back": "Zurück",
+    "skip": "Überspringen",
+    "next": "Weiter zur nächsten Frage",
+    "done": "Antworten speichern",
+    "less": "Eins weniger",
+    "more": "Eins mehr",
+    "choiceMissing": "Bitte wählen Sie mindestens eine Antwort aus",
+    "textMissing": "Bitte geben Sie zuerst eine Antwort ein",
+    "numberMissing": "Bitte geben Sie zuerst eine Zahl ein",
+    "failed": "Ihre Antworten konnten nicht gespeichert werden. Bitte prüfen Sie Ihre Verbindung."
+  }
+}

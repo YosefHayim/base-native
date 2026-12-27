@@ -80,6 +80,7 @@ function QuietLink({ label, onPress }: QuietLinkProps) {
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       style={pickLinkLook}
       onPress={onPress}

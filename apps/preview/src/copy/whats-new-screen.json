@@ -1,0 +1,95 @@
+{
+  "title": "What's new screen",
+  "description": "What changed since the last version. A change can bring the new part itself, working, so people try it before they leave.",
+  "hint": "Turn the dial, it is the real one. Show me opens the place where a change lives, and remembers that you saw it.",
+  "states": {
+    "live": "Try it there",
+    "liveLine": "picture holds the real new part",
+    "seen": "Seen",
+    "seenLine": "After onTry, it stays marked",
+    "words": "Only words",
+    "wordsLine": "Without picture and onTry",
+    "close": "Over another screen",
+    "closeLine": "onBack shows the cross"
+  },
+  "installCommand": "npx base-native add whats-new-screen",
+  "manualImport": "import { WhatsNewScreen } from 'base-native/whats-new-screen'",
+  "codeSample": "import { Dial } from 'base-native/dial'\nimport { WhatsNewScreen } from 'base-native/whats-new-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function NewsPage() {\n  const insets = useSafeAreaInsets()\n\n  return (\n    <WhatsNewScreen\n      changes={[\n        {\n          title: 'Set the heat with your thumb',\n          line: 'This one works, so give it a turn.',\n          sign: 'flame',\n          picture: <Dial label=\"Degrees\" max={1300} min={600} />,\n        },\n        {\n          title: 'Send a firing to a friend',\n          line: 'Their kiln can follow your curve.',\n          sign: 'send',\n          onTry: openSharing,\n        },\n      ]}\n      insets={insets}\n      version=\"4.2\"\n      onDone={router.back}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "version",
+      "kind": "string",
+      "notes": "Stands under the title. Required."
+    },
+    {
+      "name": "changes",
+      "kind": "readonly WhatsNewChange[]",
+      "notes": "{ title, line, sign, picture, onTry }. The sign is the name of an icon. The picture can be the new part itself, working. onTry goes to the place where the change lives. Required."
+    },
+    {
+      "name": "onDone",
+      "kind": "() => void",
+      "notes": "The main button. Remember the version here, so the screen shows only once. Required."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows a cross, for a screen that came up over another one."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<WhatsNewWords>",
+      "notes": "Every other text on the screen. English by default."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Stands above the title."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    }
+  ],
+  "words": {
+    "close": "The spoken name of the cross. Default Close.",
+    "title": "Default What's new.",
+    "version": "Stands under the title. Default Version {version}.",
+    "open": "Opens the place of a change. Default Show me.",
+    "opened": "The same after someone was there. Default Seen.",
+    "done": "The main button. Default Continue."
+  },
+  "german": {
+    "close": "Schließen",
+    "title": "Das ist neu für Sie",
+    "version": "Version {version}",
+    "open": "Direkt ausprobieren",
+    "opened": "Schon angesehen",
+    "done": "Weiter zur App"
+  },
+  "placeLine": "Here your own app opens the place where this change lives.",
+  "backToNews": "Back to what's new",
+  "version": "4.2",
+  "changes": {
+    "heat": {
+      "title": "Set the heat with your thumb",
+      "line": "This one works, so give it a turn.",
+      "plainLine": "One turn, and the kiln follows.",
+      "dialLabel": "Degrees"
+    },
+    "share": {
+      "title": "Send a firing to a friend",
+      "line": "Their kiln can follow your curve."
+    },
+    "quiet": {
+      "title": "Quiet nights",
+      "line": "Nothing rings from 22:00 to 7:00."
+    }
+  }
+}

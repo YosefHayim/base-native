@@ -95,6 +95,7 @@ function describeLooks(theme: Theme) {
       minHeight: 52,
       alignItems: 'center',
       justifyContent: 'center',
+      paddingVertical: 8,
       paddingHorizontal: 20,
       borderWidth: 1,
       borderColor: theme.transparent,
@@ -121,6 +122,7 @@ function describeLooks(theme: Theme) {
       opacity: theme.disabledOpacity,
     },
     inside: {
+      maxWidth: '100%',
       flexDirection: 'row',
       alignItems: 'center',
       gap: 10,
@@ -134,8 +136,11 @@ function describeLooks(theme: Theme) {
       justifyContent: 'center',
     },
     label: {
+      flexShrink: 1,
       fontSize: 16,
       fontWeight: '600',
+      lineHeight: 20,
+      textAlign: 'center',
     },
     mainLabel: {
       color: theme.primaryForeground,

@@ -1,8 +1,12 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import {
   KeyboardAvoidingView,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
   Pressable,
   ScrollView,
+  type ScrollViewInstance,
   type StyleProp,
   StyleSheet,
   Text,
@@ -10,9 +14,10 @@ import {
   type ViewStyle,
 } from 'react-native'
 
-import { Icon } from './icon'
+import { Icon, type IconName } from './icon'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useRightToLeft } from './use-right-to-left'
 
 // The parts of the phone that the camera and the home bar cover.
 export interface ScreenInsets {
@@ -35,6 +40,8 @@ interface ScreenFrameProps {
   onBack?: (() => void) | undefined
   // Stands at the end of the bar, such as Skip or Edit.
   action?: ReactNode
+  // When it changes, the screen starts at its top again.
+  pageId?: string
   insets?: ScreenInsets | undefined
   style?: StyleProp<ViewStyle>
 }
@@ -44,8 +51,6 @@ interface BackButtonProps {
   sign: 'back' | 'close'
   onPress: () => void
 }
-
-const backIcons = { back: 'chevron-left', close: 'close' } as const
 
 const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 
@@ -59,10 +64,48 @@ export function ScreenFrame({
   backSign = 'back',
   onBack,
   action,
+  pageId,
   insets = NO_INSETS,
   style,
 }: ScreenFrameProps) {
   const looks = useLooks(describeLooks)
+  const scrollView = useRef<ScrollViewInstance>(null)
+  const heights = useRef({ room: 0, content: 0, scrolled: 0 })
+  const [hasMoreBelow, setHasMoreBelow] = useState(false)
+
+  const lookBelow = useCallback(function lookBelow() {
+    const { room, content, scrolled } = heights.current
+
+    // Phones round heights, so less than a point is nothing.
+    setHasMoreBelow(content - room - scrolled > 1)
+  }, [])
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new page is the only reason to go back to the top.
+  useEffect(
+    function startAtTheTop() {
+      scrollView.current?.scrollTo({ y: 0, animated: false })
+      heights.current.scrolled = 0
+      lookBelow()
+    },
+    [pageId, lookBelow],
+  )
+
+  function measureRoom({ nativeEvent }: LayoutChangeEvent) {
+    heights.current.room = nativeEvent.layout.height
+    lookBelow()
+  }
+
+  function measureContent(_width: number, height: number) {
+    heights.current.content = height
+    lookBelow()
+  }
+
+  function followScroll({
+    nativeEvent,
+  }: NativeSyntheticEvent<NativeScrollEvent>) {
+    heights.current.scrolled = nativeEvent.contentOffset.y
+    lookBelow()
+  }
 
   return (
     <KeyboardAvoidingView
@@ -79,7 +122,12 @@ export function ScreenFrame({
       <ScrollView
         contentContainerStyle={looks.content}
         keyboardShouldPersistTaps="handled"
+        ref={scrollView}
+        scrollEventThrottle={16}
         style={looks.scroll}
+        onContentSizeChange={measureContent}
+        onLayout={measureRoom}
+        onScroll={followScroll}
       >
         {picture}
 
@@ -96,6 +144,10 @@ export function ScreenFrame({
       </ScrollView>
 
       {footer != null && (
+        <View style={[looks.moreLine, hasMoreBelow && looks.shownMoreLine]} />
+      )}
+
+      {footer != null && (
         <View
           style={[looks.footer, { paddingBottom: insets.bottom + FOOTER_GAP }]}
         >
@@ -109,6 +161,16 @@ export function ScreenFrame({
 function BackButton({ label, sign, onPress }: BackButtonProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const isRightToLeft = useRightToLeft()
+  let icon: IconName = 'chevron-left'
+
+  if (isRightToLeft) {
+    icon = 'chevron-right'
+  }
+
+  if (sign == 'close') {
+    icon = 'close'
+  }
 
   return (
     <Pressable
@@ -117,12 +179,7 @@ function BackButton({ label, sign, onPress }: BackButtonProps) {
       style={looks.back}
       onPress={onPress}
     >
-      <Icon
-        color={theme.foreground}
-        height={24}
-        name={backIcons[sign]}
-        width={24}
-      />
+      <Icon color={theme.foreground} height={24} name={icon} width={24} />
     </Pressable>
   )
 }
@@ -181,6 +238,13 @@ function describeLooks(theme: Theme) {
       color: theme.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
+    },
+    // Says that more stands below the footer.
+    moreLine: {
+      height: StyleSheet.hairlineWidth,
+    },
+    shownMoreLine: {
+      backgroundColor: theme.border,
     },
     footer: {
       width: '100%',

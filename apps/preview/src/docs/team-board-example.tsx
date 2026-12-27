@@ -1,0 +1,390 @@
+import { Avatar } from 'base-native/avatar'
+import { Entrance } from 'base-native/entrance'
+import { Icon } from 'base-native/icon'
+import type { Question, QuestionAnswers } from 'base-native/questions-screen'
+import type { Theme } from 'base-native/theme'
+import { prepareLooks, useLooks } from 'base-native/theme-provider'
+import { StyleSheet, Text, View } from 'react-native'
+
+import copy from '@/copy/team-board.json'
+
+type BoardWords = typeof copy.english
+type BoardUse = keyof BoardWords['uses']
+type BoardColumn = keyof BoardWords['columns']
+
+const boardColumns: BoardColumn[] = [
+  'owner',
+  'status',
+  'due',
+  'price',
+  'files',
+  'place',
+]
+
+const signs = {
+  orders: 'bag',
+  projects: 'puzzle',
+  customers: 'people',
+  content: 'play',
+  owner: 'person',
+  status: 'check-circle',
+  due: 'calendar',
+  price: 'tag',
+  files: 'attach',
+  place: 'place',
+} as const
+
+const boardUses: BoardUse[] = ['orders', 'projects', 'customers', 'content']
+
+export const boardQuestions = listBoardQuestions(copy.english)
+
+export function listBoardQuestions(words: BoardWords): Question[] {
+  return [
+    {
+      id: 'use',
+      kind: 'one',
+      title: words.useTitle,
+      choices: boardUses.map(function describeUse(use) {
+        return {
+          id: use,
+          label: words.uses[use].label,
+          line: words.uses[use].line,
+          sign: <Icon height={24} name={signs[use]} width={24} />,
+        }
+      }),
+    },
+    {
+      id: 'people',
+      kind: 'number',
+      title: words.peopleTitle,
+      line: words.peopleLine,
+      smallest: 1,
+      largest: 500,
+    },
+    {
+      id: 'team',
+      kind: 'text',
+      title: words.teamTitle,
+      example: words.teamExample,
+      autoComplete: 'organization',
+      // Somebody who works alone has no team to name.
+      showWhen: function isMoreThanOne({ people }) {
+        return Number(people) > 1
+      },
+    },
+    {
+      id: 'columns',
+      kind: 'many',
+      title: words.columnsTitle,
+      line: words.columnsLine,
+      choices: boardColumns.map(function describeColumn(column) {
+        return {
+          id: column,
+          label: words.columns[column],
+          sign: <Icon height={18} name={signs[column]} width={18} />,
+        }
+      }),
+    },
+    {
+      id: 'experience',
+      kind: 'scale',
+      title: words.experienceTitle,
+      line: words.experienceLine,
+      lowLabel: words.experienceLow,
+      highLabel: words.experienceHigh,
+      optional: true,
+    },
+  ]
+}
+
+interface TeamBoardProps {
+  answers: QuestionAnswers
+  words?: BoardWords
+}
+
+// Grey lines where nothing is known yet. Every answer replaces some of them.
+export function TeamBoard({ answers, words = copy.english }: TeamBoardProps) {
+  const looks = useLooks(describeLooks)
+  const { use, people, team, columns, experience } = answers
+
+  // The latest choices, so every press changes the board.
+  const shownColumns = boardColumns.filter(function isShown(column) {
+    return (
+      Array.isArray(columns) && columns.slice(-MOST_COLUMNS).includes(column)
+    )
+  })
+
+  const peopleCount = Number(people ?? 0)
+  const shownPeople = copy.people.slice(0, Math.min(peopleCount, 4))
+  const hiddenCount = peopleCount - shownPeople.length
+  const isNewHere = typeof experience == 'number' && experience <= 2
+
+  let rows: (string | null)[] = [null, null, null, null]
+
+  if (isBoardUse(use)) {
+    rows = words.uses[use].rows
+  }
+
+  return (
+    <View style={looks.board}>
+      <View style={looks.top}>
+        <BoardName team={team} use={use} words={words} />
+
+        <View style={looks.people}>
+          {shownPeople.map(function showPerson(name, place) {
+            return (
+              <View key={name} style={place > 0 && looks.laterPerson}>
+                <Avatar entrance="pop" name={name} size="sm" />
+              </View>
+            )
+          })}
+          {hiddenCount > 0 && (
+            <Text style={looks.morePeople}>+{hiddenCount}</Text>
+          )}
+        </View>
+      </View>
+
+      {rows.map(function showRow(name, place) {
+        return (
+          <View key={name ?? place} style={looks.row}>
+            <View style={looks.nameCell}>
+              {name == null && (
+                <View
+                  style={[looks.emptyLine, { width: emptyWidths[place] }]}
+                />
+              )}
+              {name != null && (
+                <Entrance preset="rise">
+                  <Text numberOfLines={1} style={looks.name}>
+                    {name}
+                  </Text>
+                </Entrance>
+              )}
+            </View>
+
+            {shownColumns.map(function showCell(column) {
+              return (
+                <Entrance key={column} preset="grow" style={looks.cell}>
+                  <BoardCell column={column} row={place} words={words} />
+                </Entrance>
+              )
+            })}
+
+            {shownColumns.length == 0 && <View style={looks.emptyCell} />}
+          </View>
+        )
+      })}
+
+      {isNewHere && (
+        <Entrance preset="pop" style={looks.tip}>
+          <Text style={looks.tipWords}>{words.tip}</Text>
+        </Entrance>
+      )}
+    </View>
+  )
+}
+
+interface BoardNameProps {
+  team: QuestionAnswers[string] | undefined
+  use: QuestionAnswers[string] | undefined
+  words: BoardWords
+}
+
+function BoardName({ team, use, words }: BoardNameProps) {
+  const looks = useLooks(describeLooks)
+
+  if (typeof team == 'string' && team != '') {
+    return (
+      <Text numberOfLines={1} style={looks.boardName}>
+        {team}
+      </Text>
+    )
+  }
+
+  if (isBoardUse(use)) {
+    return (
+      <Entrance preset="rise" style={looks.nameRoom}>
+        <Text numberOfLines={1} style={looks.boardName}>
+          {words.uses[use].label}
+        </Text>
+      </Entrance>
+    )
+  }
+
+  return <View style={[looks.emptyLine, looks.emptyName]} />
+}
+
+interface BoardCellProps {
+  column: BoardColumn
+  row: number
+  words: BoardWords
+}
+
+function BoardCell({ column, row, words }: BoardCellProps) {
+  const looks = useLooks(describeLooks)
+  const { statuses, dueDates, prices, places } = words
+  const person = copy.people[row % copy.people.length] ?? ''
+  const statusPlace = row % statuses.length
+  const status = statuses[statusPlace]
+  const isDone = statusPlace == DONE_PLACE
+
+  switch (column) {
+    case 'owner':
+      return <Avatar blinks={false} entrance="none" name={person} size="sm" />
+
+    case 'status':
+      return (
+        <View style={[looks.status, isDone && looks.doneStatus]}>
+          <Text style={[looks.statusWords, isDone && looks.doneWords]}>
+            {status}
+          </Text>
+        </View>
+      )
+
+    case 'due':
+      return <Text style={looks.cellWords}>{dueDates[row]}</Text>
+
+    case 'price':
+      return <Text style={looks.cellWords}>{prices[row]}</Text>
+
+    case 'place':
+      return <Text style={looks.cellWords}>{places[row]}</Text>
+
+    case 'files':
+      return <Icon height={16} name="attach" width={16} />
+  }
+}
+
+function isBoardUse(use: unknown): use is BoardUse {
+  return typeof use == 'string' && use in copy.english.uses
+}
+
+// Done is the second status in every language.
+const DONE_PLACE = 1
+// A fourth one has no room beside the name on a phone.
+const MOST_COLUMNS = 3
+const emptyWidths = [132, 96, 148, 112]
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    board: {
+      height: '100%',
+      overflow: 'hidden',
+      borderWidth: 1,
+      borderColor: theme.border,
+      borderRadius: theme.radiusExtraLarge,
+      borderCurve: 'continuous',
+      backgroundColor: theme.background,
+    },
+    top: {
+      height: 48,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 12,
+      paddingHorizontal: 16,
+    },
+    nameRoom: {
+      flexShrink: 1,
+    },
+    boardName: {
+      flexShrink: 1,
+      color: theme.foreground,
+      fontSize: 17,
+      fontWeight: '700',
+      letterSpacing: -0.3,
+    },
+    emptyName: {
+      width: 104,
+      height: 12,
+    },
+    people: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    laterPerson: {
+      marginStart: -8,
+    },
+    morePeople: {
+      marginStart: 6,
+      color: theme.mutedForeground,
+      fontSize: 13,
+      fontVariant: ['tabular-nums'],
+      fontWeight: '600',
+    },
+    row: {
+      height: 40,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      paddingHorizontal: 16,
+      borderTopWidth: 1,
+      borderColor: theme.border,
+    },
+    nameCell: {
+      flex: 1,
+    },
+    name: {
+      color: theme.foreground,
+      fontSize: 14,
+      fontWeight: '500',
+    },
+    emptyLine: {
+      height: 8,
+      maxWidth: '100%',
+      borderRadius: 4,
+      backgroundColor: theme.secondary,
+    },
+    emptyCell: {
+      width: 40,
+      height: 8,
+      borderRadius: 4,
+      backgroundColor: theme.secondary,
+    },
+    cell: {
+      width: 52,
+      alignItems: 'center',
+    },
+    cellWords: {
+      color: theme.mutedForeground,
+      fontSize: 13,
+      fontVariant: ['tabular-nums'],
+    },
+    status: {
+      width: 50,
+      alignItems: 'center',
+      paddingVertical: 4,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    doneStatus: {
+      backgroundColor: theme.primary,
+    },
+    statusWords: {
+      color: theme.foreground,
+      fontSize: 12,
+      fontWeight: '600',
+    },
+    doneWords: {
+      color: theme.primaryForeground,
+    },
+    tip: {
+      position: 'absolute',
+      top: 88,
+      start: 16,
+      paddingVertical: 8,
+      paddingHorizontal: 12,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.primary,
+    },
+    tipWords: {
+      color: theme.primaryForeground,
+      fontSize: 13,
+      fontWeight: '600',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)
