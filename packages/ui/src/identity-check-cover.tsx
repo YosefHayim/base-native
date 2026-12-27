@@ -5,9 +5,9 @@ import { Icon } from './icon'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
-// Lies over the pictures while another app is in front. It helps, but a phone
-// can take its picture for the list of open apps before React Native hears that
-// the app left. Only native code, such as expo-screen-capture, is sure.
+// Lies over the pictures while another app is in front. It hides them on an
+// iPhone. Android takes its picture for the list of open apps before React
+// Native hears that the app left, so there the app needs expo-screen-capture.
 export function PictureCover() {
   const looks = useLooks(describeLooks)
   const theme = useTheme()

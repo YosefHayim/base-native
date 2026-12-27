@@ -19,6 +19,7 @@ export function IdentityCheckScreenPage() {
         codeSample: copy.codeSample,
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
+        installStep: copy.hideStep,
       }}
       showcase={
         <ScreenPhone hint={copy.hint}>
