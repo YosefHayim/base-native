@@ -1,0 +1,10 @@
+import { writeControlMetadata } from '@/docs/page-metadata'
+import { WelcomeScreenPage } from '@/pages/welcome-screen-page'
+
+export function generateMetadata() {
+  return writeControlMetadata('Welcome screen')
+}
+
+export default function WelcomeScreenRoute() {
+  return <WelcomeScreenPage />
+}

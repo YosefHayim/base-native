@@ -1,0 +1,125 @@
+{
+  "title": "Compass field",
+  "description": "Two hundred compass needles with real weight. They rest to the north, turn to the voice and follow hidden magnets to think.",
+  "showcaseTitle": "Walk to the lake",
+  "showcaseTime": "10:32",
+  "showcaseHint": "Ask for the way.",
+  "showcaseStart": "Start talking",
+  "showcaseAgain": "Ask again",
+  "showcaseListening": "Listening",
+  "showcaseThinking": "Finding the way",
+  "showcaseSpeaking": "Showing the way",
+  "showcaseStop": "Stop",
+  "showcaseQuestion": [
+    { "word": "Which", "levels": [0.5, 0.74, 0.4] },
+    { "word": "way", "levels": [0.7, 0.94, 0.56] },
+    { "word": "is", "levels": [0.36, 0.28] },
+    { "word": "the", "levels": [0.3, 0.24] },
+    { "word": "lake", "levels": [0.76, 0.98, 0.6, 0.2] },
+    { "word": "from", "levels": [0.4, 0.5, 0.3] },
+    { "word": "the", "levels": [0.3, 0.26] },
+    { "word": "old", "levels": [0.62, 0.78, 0.4] },
+    { "word": "mill?", "levels": [0.7, 0.9, 0.56, 0.24, 0.06, 0.03] }
+  ],
+  "showcaseAnswer": [
+    { "word": "Go", "levels": [0.6, 0.8, 0.44] },
+    { "word": "north", "levels": [0.74, 0.96, 0.66, 0.36] },
+    { "word": "along", "levels": [0.46, 0.6, 0.34] },
+    { "word": "the", "levels": [0.3, 0.24] },
+    { "word": "river.", "levels": [0.7, 0.84, 0.46, 0.18, 0.05, 0.03, 0.03] },
+    { "word": "After", "levels": [0.6, 0.78, 0.4] },
+    { "word": "the", "levels": [0.3, 0.26] },
+    { "word": "second", "levels": [0.68, 0.86, 0.5] },
+    { "word": "bridge", "levels": [0.72, 0.9, 0.44, 0.1] },
+    { "word": "you", "levels": [0.4, 0.36] },
+    { "word": "see", "levels": [0.62, 0.74, 0.4] },
+    { "word": "the", "levels": [0.3, 0.24] },
+    { "word": "water.", "levels": [0.74, 0.92, 0.56, 0.24, 0.06, 0.03] }
+  ],
+  "statesTitle": "Four states",
+  "statesNote": "Always the same needles. Press one to put it to rest, and again to make it listen.",
+  "idleName": "Idle",
+  "idleApi": "state=\"idle\"",
+  "listeningName": "Listening",
+  "listeningApi": "state=\"listening\"",
+  "thinkingName": "Thinking",
+  "thinkingApi": "state=\"thinking\"",
+  "speakingName": "Speaking",
+  "speakingApi": "state=\"speaking\"",
+  "voiceTitle": "The voice",
+  "voiceNote": "level goes from 0 to 1. Your voice climbs through the field from below, and an answer runs in rings from the middle to the edge.",
+  "loudnessName": "Move the voice yourself",
+  "loudnessApi": "level={loudness}",
+  "sizesName": "Three sizes",
+  "sizesApi": "size=\"sm\" | \"md\" | \"lg\"",
+  "installCommand": "npx base-native add compass-field",
+  "manualImport": "import { CompassField, type VoiceOrbState } from 'base-native/compass-field'",
+  "codeSample": "import { CompassField, type VoiceOrbState } from 'base-native/compass-field'\nimport { useState } from 'react'\n\ninterface AssistantProps {\n  microphoneLevel: number\n}\n\nexport function Assistant({ microphoneLevel }: AssistantProps) {\n  const [state, setState] = useState<VoiceOrbState>('idle')\n\n  return (\n    <CompassField\n      level={microphoneLevel}\n      onStateChange={setState}\n      size=\"lg\"\n      state={state}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "state",
+      "kind": "idle | listening | thinking | speaking",
+      "notes": "What the needles are doing, when your app decides."
+    },
+    {
+      "name": "defaultState",
+      "kind": "idle | listening | thinking | speaking",
+      "notes": "What they do at the start, when the field decides. Default idle."
+    },
+    {
+      "name": "onStateChange",
+      "kind": "(nextState: VoiceOrbState) => void",
+      "notes": "Runs on a press: listening when it was idle, otherwise idle."
+    },
+    {
+      "name": "level",
+      "kind": "number",
+      "notes": "How loud the voice is, from 0 to 1. It turns and lights the needles while they listen or speak. Default 0."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the drawing is: 64, 136 or 224. Default md."
+    },
+    {
+      "name": "showLabel",
+      "kind": "boolean",
+      "notes": "Whether the state is written under the field. On by default. A screen reader hears it either way."
+    },
+    {
+      "name": "idleLabel",
+      "kind": "string",
+      "notes": "The words while it rests, and the name of the button then. Default Tap to talk."
+    },
+    {
+      "name": "listeningLabel",
+      "kind": "string",
+      "notes": "The words while it listens. Default Listening."
+    },
+    {
+      "name": "thinkingLabel",
+      "kind": "string",
+      "notes": "The words while it thinks. Default Thinking."
+    },
+    {
+      "name": "speakingLabel",
+      "kind": "string",
+      "notes": "The words while it speaks. Default Speaking."
+    },
+    {
+      "name": "stopLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the press while the field is busy. Default Stop."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether it can't be pressed. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}

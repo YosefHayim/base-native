@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import {
+  Platform,
   type StyleProp,
   StyleSheet,
   TextInput,
   type TextStyle,
+  View,
 } from 'react-native'
 
+import { splitFieldLook } from './android-field-look'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -61,19 +64,37 @@ export function Textarea({
     setIsFocused(false)
   }
 
-  return (
-    <Entrance preset={entrance} style={looks.fill}>
+  function showField(fieldLook: StyleProp<TextStyle>) {
+    return (
       <TextInput
         accessibilityLabel={label}
         accessibilityState={{ disabled: isFieldDisabled }}
         editable={isEditable}
         multiline={true}
         placeholderTextColor={theme.mutedForeground}
-        style={[looks.field, focusLook, invalidLook, disabledLook, style]}
+        style={fieldLook}
         onBlur={handleBlur}
         onFocus={handleFocus}
         {...writing}
       />
+    )
+  }
+
+  const wholeLook = [looks.field, focusLook, invalidLook, disabledLook, style]
+
+  if (Platform.OS == 'android') {
+    const { frameLook, wordsLook } = splitFieldLook(wholeLook)
+
+    return (
+      <Entrance preset={entrance} style={looks.fill}>
+        <View style={frameLook}>{showField(wordsLook)}</View>
+      </Entrance>
+    )
+  }
+
+  return (
+    <Entrance preset={entrance} style={looks.fill}>
+      {showField(wholeLook)}
     </Entrance>
   )
 }

@@ -1,0 +1,104 @@
+import type { ReactNode } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+
+import { Avatar, pickAvatarSize } from './avatar'
+import { Entrance } from './entrance'
+import { Icon } from './icon'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+
+interface InviteTableProps {
+  person: { name: string; picture?: ReactNode }
+  joinedFriends: readonly { id: string; name: string; picture?: ReactNode }[]
+  onFreeSeat: () => void
+}
+
+// Everyone who came sits next to the person who invited them, and one place is
+// always kept free for the next friend. The names and the share button stand
+// below, so a screen reader skips the faces.
+export function InviteTable({
+  person,
+  joinedFriends,
+  onFreeSeat,
+}: InviteTableProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const seatedFriends = joinedFriends.slice(0, MOST_SEATS)
+  const standingCount = joinedFriends.length - seatedFriends.length
+
+  const side = pickAvatarSize('xl', theme)
+  const seatSize = { width: side, height: side, borderRadius: side / 2 }
+
+  return (
+    <View aria-hidden={true} style={looks.table}>
+      <View style={looks.seat}>
+        {person.picture ?? (
+          <Avatar entrance="none" name={person.name} size="xl" />
+        )}
+      </View>
+
+      {seatedFriends.map(function showFriend(friend) {
+        return (
+          <Entrance key={friend.id} preset="pop" style={looks.seat}>
+            {friend.picture ?? (
+              <Avatar entrance="none" name={friend.name} size="xl" />
+            )}
+          </Entrance>
+        )
+      })}
+
+      <Pressable
+        focusable={false}
+        style={[looks.freeSeat, seatSize]}
+        onPress={onFreeSeat}
+      >
+        {standingCount > 0 && (
+          <Text style={looks.standing}>+{standingCount}</Text>
+        )}
+        {standingCount == 0 && (
+          <Icon
+            color={theme.mutedForeground}
+            height={24}
+            name="plus"
+            width={24}
+          />
+        )}
+      </Pressable>
+    </View>
+  )
+}
+
+const MOST_SEATS = 3
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    table: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    // Seats move closer together when there are many, and the faces keep their size.
+    seat: {
+      flexShrink: 1,
+      minWidth: 0,
+      marginEnd: -8,
+    },
+    freeSeat: {
+      flexShrink: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 1.5,
+      borderStyle: 'dashed',
+      borderColor: theme.ring,
+      backgroundColor: theme.background,
+    },
+    standing: {
+      color: theme.foreground,
+      fontSize: 17,
+      fontWeight: '600',
+    },
+  })
+
+  return looks
+}
+
+prepareLooks(describeLooks)

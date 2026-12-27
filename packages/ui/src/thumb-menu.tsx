@@ -8,13 +8,13 @@ import {
   type StyleProp,
   StyleSheet,
   Text,
-  useWindowDimensions,
   View,
   type ViewInstance,
   type ViewProps,
   type ViewStyle,
 } from 'react-native'
 
+import { readStatusBarHeight, useModalSize } from './status-bar-height'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import {
@@ -97,7 +97,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
   const { menuLabel = 'Actions', disabled = false } = props
   const looks = useLooks(describeLooks)
   const theme = useTheme()
-  const screen = useWindowDimensions()
+  const screen = useModalSize()
 
   const [menu, setMenu] = useState<FanMenu | ListMenu | null>(null)
   const [isButtonFocused, setIsButtonFocused] = useState(false)
@@ -172,7 +172,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
 
   function measureThen(show: (place: Place) => void) {
     frame.current?.measureInWindow(function showAt(x, y, width, height) {
-      show({ x, y, width, height })
+      show({ x, y: y + readStatusBarHeight(), width, height })
     })
   }
 
@@ -405,6 +405,7 @@ export function ThumbMenu(props: ThumbMenuProps) {
 
     return (
       <Modal
+        navigationBarTranslucent
         onRequestClose={close}
         statusBarTranslucent
         transparent

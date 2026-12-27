@@ -15,10 +15,12 @@ import { isPeriodAllowed } from './calendar-periods'
 import { FloatingCalendar } from './date-picker-floating-calendar'
 import { MomentFields } from './date-picker-moment'
 import { Entrance, type EntrancePreset } from './entrance'
+import { useLocale } from './locale'
 import { ChevronDownMark } from './marks'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import type { Clock, TimePickerLabels } from './time-picker-words'
+import { useIsInBuiltPage } from './use-is-in-built-page'
 
 interface DateSpan {
   from: Date | null
@@ -59,6 +61,7 @@ interface DatePreset {
 interface SpanEdgeQuery {
   emptyDay: string
   endCaption: string
+  locale: string | undefined
   span: DateSpan | null
   startCaption: string
 }
@@ -139,8 +142,9 @@ function DateFieldColumn({
   const looks = useLooks(describeLooks)
   const theme = useTheme()
   const field = useRef<ViewInstance>(null)
+  const locale = useLocale()
   const isDayMissing = pickedDay == null
-  const fieldText = readDayOrEmpty(pickedDay, labels.placeholder)
+  const fieldText = readDayOrEmpty(pickedDay, labels.placeholder, locale)
   const fieldInk = pickFieldInk(isDayMissing, looks)
 
   return (
@@ -212,6 +216,7 @@ function PresetList({
   onPresetPress,
 }: PresetListProps) {
   const looks = useLooks(describeLooks)
+  const isInBuiltPage = useIsInBuiltPage()
   const todayDayCount = 1
   const lastSevenDayCount = 7
   const lastThirtyDayCount = 30
@@ -231,7 +236,7 @@ function PresetList({
       <PresetButton
         chosenPreset={chosenPreset}
         dayCount={preset.dayCount}
-        isDisabled={isAllowed == false}
+        isDisabled={isAllowed == false && isInBuiltPage == false}
         key={preset.label}
         label={preset.label}
         onPresetPress={onPresetPress}
@@ -288,9 +293,11 @@ function RangeColumn({
   showsPresets,
 }: RangeColumnProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale()
   const spanQuery = {
     emptyDay: labels.emptyDay,
     endCaption: labels.endCaption,
+    locale,
     span: pickedSpan,
     startCaption: labels.startCaption,
   }
@@ -371,11 +378,16 @@ export function DatePicker({
   entrance = 'rise',
   ...limits
 }: DatePickerProps): ReactElement {
+  const locale = useLocale()
   const [storedMoment, setStoredMoment] = useState(defaultValue)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
   const [pickedSpan, setPickedSpan] = useState<DateSpan | null>(null)
   const [chosenPreset, setChosenPreset] = useState<string | null>(null)
   const pickedDay = pickMoment(value, storedMoment)
+
+  function writeDay(day: Date) {
+    return readLongDayLabel(day, locale)
+  }
 
   function changeMoment(moment: Date | null) {
     setStoredMoment(moment)
@@ -415,7 +427,7 @@ export function DatePicker({
           minuteStep={minuteStep}
           mode={mode}
           moment={pickedDay}
-          writeDay={readLongDayLabel}
+          writeDay={writeDay}
           onMomentChange={changeMoment}
         />
       </Entrance>
@@ -630,8 +642,8 @@ function readPresetSpan(dayCount: number) {
   }
 }
 
-function readLongDayLabel(day: Date): string {
-  const dayFormatter = new Intl.DateTimeFormat(undefined, {
+function readLongDayLabel(day: Date, locale: string | undefined): string {
+  const dayFormatter = new Intl.DateTimeFormat(locale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -640,14 +652,18 @@ function readLongDayLabel(day: Date): string {
   return dayFormatter.format(day)
 }
 
-function readDayOrEmpty(day: Date | null, emptyLabel: string): string {
+function readDayOrEmpty(
+  day: Date | null,
+  emptyLabel: string,
+  locale: string | undefined,
+): string {
   const isDayMissing = day == null
 
   if (isDayMissing) {
     return emptyLabel
   }
 
-  return readLongDayLabel(day)
+  return readLongDayLabel(day, locale)
 }
 
 function readChosenPresetLabel(
@@ -674,8 +690,9 @@ function readSpanEdges(query: SpanEdgeQuery): readonly SpanEdgeView[] {
     ]
   }
 
-  const startLabel = readDayOrEmpty(span.from, query.emptyDay)
-  const endLabel = readDayOrEmpty(span.to, query.emptyDay)
+  const { emptyDay, locale } = query
+  const startLabel = readDayOrEmpty(span.from, emptyDay, locale)
+  const endLabel = readDayOrEmpty(span.to, emptyDay, locale)
 
   return [
     { caption: query.startCaption, dayLabel: startLabel },

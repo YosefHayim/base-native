@@ -37,6 +37,10 @@ export default defineConfig({
               'pnpm exec storybook dev --port 6006 --host 127.0.0.1 --ci',
           }),
         ],
+        // Found only while a test runs, they would bring a second React along.
+        optimizeDeps: {
+          include: ['react-dom', 'react-dom/client', 'react-dom/server'],
+        },
         test: {
           name: 'storybook',
           browser: {
