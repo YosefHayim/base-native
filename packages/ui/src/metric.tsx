@@ -188,7 +188,7 @@ export function Metric({
           <MovingNumber
             effect={numberEffect}
             frameStyle={looks.figurePlace}
-            style={looks.figure}
+            style={[looks.figurePlace, looks.figure]}
           >
             {figure}
           </MovingNumber>
