@@ -5,7 +5,7 @@ import copy from '@/copy/field.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const fieldWidth = { width: 300 }
+const fieldWidth = { width: 300, maxWidth: '100%' } as const
 
 export const fieldPlayground = createPlayground({
   control: Field,

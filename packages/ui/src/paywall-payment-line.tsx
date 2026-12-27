@@ -5,6 +5,9 @@ import { Icon } from './icon'
 import { type PaywallPeriod, planPayments } from './paywall-dates'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { useIsInBuiltPage } from './use-is-in-built-page'
+
+const EMPTY_DAY = '\u00a0'
 
 export interface PaywallPaymentWords {
   today: string
@@ -41,6 +44,7 @@ export function PaywallPaymentLine({
 }: PaywallPaymentLineProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const isInBuiltPage = useIsInBuiltPage()
   const hasTrial = trialDays > 0
 
   const { nextPaymentOn, reminderOn } = planPayments({
@@ -54,7 +58,17 @@ export function PaywallPaymentLine({
     locale,
     pickDayParts(hasTrial, period),
   )
-  const nextPaymentDay = dayFormatter.format(nextPaymentOn)
+
+  // A built page can be read on another day, so its days come with the visit.
+  function writeDay(day: Date) {
+    if (isInBuiltPage) {
+      return EMPTY_DAY
+    }
+
+    return dayFormatter.format(day)
+  }
+
+  const nextPaymentDay = writeDay(nextPaymentOn)
 
   let priceToday = price
 
@@ -71,7 +85,7 @@ export function PaywallPaymentLine({
   let shareAfterReminder = 0
 
   if (reminderOn != null) {
-    reminder = words.reminder.replace('{date}', dayFormatter.format(reminderOn))
+    reminder = words.reminder.replace('{date}', writeDay(reminderOn))
     // The bell stands on its own day, as far along the line as that day is.
     shareAfterReminder = (reminderDaysBefore / trialDays) * 100
     spokenDays.splice(1, 0, reminder)

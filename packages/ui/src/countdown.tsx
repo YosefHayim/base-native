@@ -209,6 +209,7 @@ function describeLooks(theme: Theme) {
   const looks = StyleSheet.create({
     boxes: {
       flexDirection: 'row',
+      flexWrap: 'wrap',
       gap: theme.actionGap,
     },
     line: {

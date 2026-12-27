@@ -1,0 +1,109 @@
+{
+  "title": "Lesson path",
+  "description": "A trail of lessons over quiet hills. What is done is walked, the next one breathes, the rest lies ahead.",
+  "showcaseTitle": "Reading music",
+  "showcaseOf": "of",
+  "showcaseDone": "steps walked",
+  "showcaseEnd": "You can read a whole page",
+  "showcaseAgain": "Walk it again",
+  "showcaseSteps": [
+    { "id": "lines", "label": "Five lines, four gaps", "description": "4 min" },
+    { "id": "clef", "label": "The treble clef", "description": "6 min" },
+    {
+      "id": "first",
+      "label": "First melody",
+      "description": "Test, 8 notes",
+      "kind": "test"
+    },
+    { "id": "length", "label": "Long and short", "description": "7 min" },
+    {
+      "id": "song",
+      "label": "A song to keep",
+      "description": "Sheet music, 1 page",
+      "kind": "reward"
+    },
+    { "id": "rests", "label": "Rests", "description": "5 min" }
+  ],
+  "progressTitle": "Along the way",
+  "progressNote": "doneCount says how far somebody is. Tests and rewards have their own shapes.",
+  "startName": "At the start",
+  "startApi": "doneCount={0}",
+  "startLabel": "First aid course",
+  "startWord": "Begin",
+  "startSteps": [
+    {
+      "id": "check",
+      "label": "Look and call for help",
+      "description": "3 min"
+    },
+    {
+      "id": "breath",
+      "label": "Is somebody breathing?",
+      "description": "5 min"
+    },
+    {
+      "id": "test",
+      "label": "At the lake",
+      "description": "Test",
+      "kind": "test"
+    }
+  ],
+  "endName": "All done",
+  "endApi": "doneCount={3}",
+  "endLabel": "Coffee course",
+  "endSteps": [
+    { "id": "grind", "label": "The right grind", "description": "6 min" },
+    { "id": "pour", "label": "Pouring slowly", "description": "9 min" },
+    {
+      "id": "beans",
+      "label": "Free beans",
+      "description": "250 g",
+      "kind": "reward"
+    }
+  ],
+  "sampleLabel": "Piano",
+  "sampleSteps": [
+    { "id": "lines", "label": "Lines" },
+    { "id": "test", "label": "Test", "kind": "test" }
+  ],
+  "installCommand": "npx base-native add lesson-path",
+  "manualImport": "import { LessonPath } from 'base-native/lesson-path'",
+  "codeSample": "import { LessonPath, type LessonStep } from 'base-native/lesson-path'\nimport { useState } from 'react'\n\nconst steps: LessonStep[] = [\n  { id: 'lines', label: 'Five lines, four gaps', description: '4 min' },\n  { id: 'clef', label: 'The treble clef', description: '6 min' },\n  { id: 'first', label: 'First melody', kind: 'test' },\n]\n\nexport function MusicCourse() {\n  const [doneCount, setDoneCount] = useState(1)\n\n  function finishStep() {\n    setDoneCount(doneCount + 1)\n  }\n\n  return (\n    <LessonPath\n      doneCount={doneCount}\n      label=\"Reading music\"\n      steps={steps}\n      onStepPress={finishStep}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the path. Required."
+    },
+    {
+      "name": "steps",
+      "kind": "LessonStep[]",
+      "notes": "The steps in their order: id, label, description and kind, which is lesson, test or reward. Required."
+    },
+    {
+      "name": "doneCount",
+      "kind": "number",
+      "notes": "How many steps are done. The one after them is next, the rest is locked. When it grows, the trail is walked to the next step. Required."
+    },
+    {
+      "name": "onStepPress",
+      "kind": "(id: string) => void",
+      "notes": "Runs with the pressed step. Done steps and the next one can be pressed."
+    },
+    {
+      "name": "startLabel",
+      "kind": "string",
+      "notes": "The word on the next step. Default Start."
+    },
+    {
+      "name": "describeStep",
+      "kind": "(step: LessonStep, state: LessonStepState) => string",
+      "notes": "What a screen reader says for a step. The state is done, current or locked."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

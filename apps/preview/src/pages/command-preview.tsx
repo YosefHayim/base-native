@@ -731,18 +731,22 @@ const looks = StyleSheet.create({
   },
   menuWithDetail: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'stretch',
     width: '100%',
     maxWidth: theme.dialogMaxWidth,
     gap: theme.dialogGap,
   },
+  // On a phone the details go below the menu.
   menuSide: {
     flexGrow: 1,
     flexShrink: 1,
+    flexBasis: 240,
   },
   detailPane: {
     flexGrow: 1,
     flexShrink: 1,
+    flexBasis: 120,
     justifyContent: 'center',
     gap: theme.captionGap,
     padding: theme.dialogGap,

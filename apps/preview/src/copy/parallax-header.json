@@ -1,0 +1,121 @@
+{
+  "title": "Parallax header",
+  "description": "A picture that stretches when it is pulled, trails behind the page and melts into the bar.",
+  "showcaseLabel": "Walk",
+  "showcaseTitle": "Caldeirão Verde",
+  "showcaseLine": "Levada walk, Santana",
+  "back": "Back",
+  "save": "Save this walk",
+  "saved": "Saved",
+  "showcaseFacts": [
+    { "amount": "13 km", "label": "both ways" },
+    { "amount": "5 h", "label": "easy pace" },
+    { "amount": "11°", "label": "in tunnels" }
+  ],
+  "showcaseHint": "Pull the picture down, then scroll up.",
+  "showcaseParts": [
+    {
+      "title": "The path",
+      "words": "The walk follows an old water channel along the cliff. It is nearly flat, and narrow enough that you pass others one at a time."
+    },
+    {
+      "title": "Four tunnels",
+      "words": "The second one is 200 metres long and low. Bring a lamp for each person, and keep your head down where the wall is painted."
+    },
+    {
+      "title": "The waterfall",
+      "words": "The water drops 100 metres into a green pool. Come before ten, while the sun still reaches the wall."
+    },
+    {
+      "title": "Getting there",
+      "words": "Bus 103 leaves Funchal at 07:30 on Tuesday, 11 May 2027, and stops at Queimadas at 08:55."
+    }
+  ],
+  "sampleTitle": "Pico Ruivo",
+  "sampleLine": "1,862 m",
+  "sampleWords": "The highest point of the island, above the clouds on most mornings.",
+  "contentTitle": "What is on it",
+  "contentNote": "leading and trailing sit in the bar. They stay while the picture goes.",
+  "wholeName": "With a line and buttons",
+  "wholeApi": "description=\"1,862 m\"\nleading={<BackButton />}",
+  "lowName": "Low, only a title",
+  "lowApi": "height={180}",
+  "lowTitle": "São Lourenço",
+  "lowWords": [
+    "Bare rock, wind and the sea on both sides. There is no shade, so start early and carry two litres of water.",
+    "The path ends at a small house with a garden of palms. From there it is a steep climb to the last viewpoint.",
+    "Boats back to Machico leave at 13:00 and 16:30 from May to October."
+  ],
+  "listTitle": "With your own list",
+  "listNote": "useParallax() lets a FlatList or SectionList drive the header, so long lists stay fast. The picture stretches where the list itself bounces.",
+  "listName": "120 rows in a FlatList",
+  "listApi": "parallax={parallax}\nonScroll={parallax.onScroll}\nListHeaderComponent={ParallaxHeaderPicture}",
+  "listHeader": "Every walk",
+  "listLine": "120 walks, shortest first",
+  "listWalk": "Walk",
+  "installCommand": "npx base-native add parallax-header",
+  "manualImport": "import { ParallaxHeader } from 'base-native/parallax-header'",
+  "codeSample": "import { ParallaxHeader } from 'base-native/parallax-header'\nimport { Image, Text } from 'react-native'\n\nconst wholePicture = { width: '100%', height: '100%' } as const\n\nexport function WalkScreen() {\n  return (\n    <ParallaxHeader\n      description=\"Levada walk, Santana\"\n      picture={\n        <Image\n          source={{ uri: 'https://example.com/walk.jpg' }}\n          style={wholePicture}\n        />\n      }\n      title=\"Caldeirão Verde\"\n      topInset={59}\n    >\n      <Text>The walk follows an old water channel.</Text>\n    </ParallaxHeader>\n  )\n}",
+  "api": [
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Fills the header. Give an image a width and height of 100%. Required."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Large on the picture, small in the bar. Required."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "One line under the title. It fades on the way up."
+    },
+    {
+      "name": "leading",
+      "kind": "ReactNode",
+      "notes": "Stays at the start of the bar, such as a back button."
+    },
+    {
+      "name": "trailing",
+      "kind": "ReactNode",
+      "notes": "Stays at the end of the bar."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The page under the picture. The control scrolls it. With parallax, your own list. Required."
+    },
+    {
+      "name": "height",
+      "kind": "number",
+      "notes": "How high the picture is at rest. Default 320."
+    },
+    {
+      "name": "topInset",
+      "kind": "number",
+      "notes": "The height of the phone's status bar, such as insets.top. Default 0."
+    },
+    {
+      "name": "parallax",
+      "kind": "Parallax",
+      "notes": "Optional, from useParallax(). Your own list scrolls and drives the header."
+    },
+    {
+      "name": "onScroll",
+      "kind": "(event: NativeSyntheticEvent<NativeScrollEvent>) => void",
+      "notes": "Runs while the page scrolls. Not needed with parallax, where the list is yours."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside. It fills its parent, so give the parent a height."
+    },
+    {
+      "name": "Helper useParallax",
+      "kind": "() => Parallax",
+      "notes": "Give its onScroll to a FlatList or SectionList, with scrollEventThrottle={16}, and itself to the header. Put ParallaxHeaderPicture in ListHeaderComponent."
+    }
+  ]
+}

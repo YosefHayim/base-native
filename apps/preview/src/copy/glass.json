@@ -1,0 +1,69 @@
+{
+  "title": "Glass",
+  "description": "A bar or a card that lets the screen behind it shine through. Words on it stay readable on any picture.",
+  "showcaseTitle": "Madeira",
+  "showcaseCount": "3 walks",
+  "showcaseLabel": "Walks on Madeira",
+  "showcaseWalks": [
+    { "place": "waterfall", "name": "Caldeirão Verde", "length": "13 km" },
+    { "place": "peaks", "name": "Pico Ruivo", "length": "11 km" },
+    { "place": "headland", "name": "São Lourenço", "length": "7.4 km" }
+  ],
+  "showcaseTabs": [
+    { "icon": "map", "label": "Map" },
+    { "icon": "heart", "label": "Saved" },
+    { "icon": "person", "label": "Profile" }
+  ],
+  "sampleTitle": "Pico Ruivo",
+  "sampleLine": "1,862 m, clear",
+  "variantTitle": "Variant",
+  "variantNote": "variant is regular, clear or solid. A phone that asks for less transparency always gets solid.",
+  "regularName": "Regular",
+  "regularApi": "variant=\"regular\"",
+  "clearName": "Clear, for a picture you know",
+  "clearApi": "variant=\"clear\"",
+  "solidName": "Solid",
+  "solidApi": "variant=\"solid\"",
+  "contrastName": "The hardest case: black and white",
+  "contrastApi": "variant=\"regular\"",
+  "contrastWords": "Still 4.5 to 1",
+  "layoutTitle": "Layout",
+  "layoutNote": "layout is card, pill, top-bar or bottom-bar. Bars only show the edge that faces the screen.",
+  "barsName": "Top bar and bottom bar",
+  "barsApi": "layout=\"top-bar\"\nlayout=\"bottom-bar\"",
+  "barsTop": "Inbox",
+  "barsBottom": "Updated 09:41",
+  "pillName": "Pill",
+  "pillApi": "layout=\"pill\"",
+  "pillWords": "Back to the trail",
+  "installCommand": "npx base-native add glass",
+  "manualImport": "import { Glass } from 'base-native/glass'",
+  "codeSample": "import { Glass } from 'base-native/glass'\nimport { BlurView } from 'expo-blur'\nimport { StyleSheet, Text } from 'react-native'\n\n// On an iPhone with iOS 26: <GlassView style={StyleSheet.absoluteFill} />\n// from expo-glass-effect, together with variant=\"clear\".\nexport function TripCard() {\n  return (\n    <Glass\n      blur={<BlurView intensity={60} style={StyleSheet.absoluteFill} />}\n    >\n      <Text>Pico Ruivo, 1,862 m</Text>\n    </Glass>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What lies on the glass."
+    },
+    {
+      "name": "blur",
+      "kind": "ReactNode",
+      "notes": "Your blur view for phones, filling the glass: BlurView from expo-blur or GlassView from expo-glass-effect. Without it the glass is nearly solid. The web blurs by itself."
+    },
+    {
+      "name": "layout",
+      "kind": "card | pill | top-bar | bottom-bar",
+      "notes": "Its shape and which edges catch the light. Default card."
+    },
+    {
+      "name": "variant",
+      "kind": "regular | clear | solid",
+      "notes": "How much shines through. Default regular, readable on any picture."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as padding or a width. In a rounded card, give a bar the card's corners here."
+    }
+  ]
+}

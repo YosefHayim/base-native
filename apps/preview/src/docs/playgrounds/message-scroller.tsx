@@ -12,7 +12,7 @@ import copy from '@/copy/message-scroller.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const frameSize = { width: 280, height: 200 }
+const frameSize = { width: 280, height: 200, maxWidth: '100%' } as const
 
 export const messageScrollerPlayground = createPlayground({
   control: MessageScroller,

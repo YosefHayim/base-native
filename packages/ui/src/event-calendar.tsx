@@ -35,6 +35,7 @@ import {
   englishCalendarLabels,
 } from './event-calendar-words'
 import type { WeekStart } from './language'
+import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark, PlusMark } from './marks'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
 import { Text } from './text'
@@ -113,6 +114,7 @@ export function EventCalendar({
 }: EventCalendarProps) {
   const looks = useLooks(describeLooks)
   const language = useLanguage()
+  const locale = useLocale()
   const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const hintId = useId()
@@ -135,7 +137,7 @@ export function EventCalendar({
   const shownView = view ?? ownView
   const shownDate = date ?? ownDate
   const allLabels = { ...englishCalendarLabels, ...labels }
-  const writer = createCalendarWriter(language.locale)
+  const writer = createCalendarWriter(locale)
   const isNarrow = width < LEAST_WIDE_WIDTH
 
   const weekStart = pickWeekStart(language, weekStartsOn)

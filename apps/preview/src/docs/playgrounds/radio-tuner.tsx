@@ -7,7 +7,7 @@ import {
   createPlayground,
 } from '../playground-section/playground'
 
-const tunerWidth = { width: 320 }
+const tunerWidth = { width: 320, maxWidth: '100%' } as const
 
 export const radioTunerPlayground = createPlayground({
   control: RadioTuner,

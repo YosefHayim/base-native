@@ -33,7 +33,7 @@ interface PanelRowProps {
   role: PanelRowRole
   onPress: () => void
   disabled?: boolean
-  isChosen?: boolean | 'mixed'
+  isChosen?: boolean | 'mixed' | undefined
   isInset?: boolean
   // Opens more rows under itself.
   isExpanded?: boolean

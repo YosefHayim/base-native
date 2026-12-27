@@ -1,0 +1,118 @@
+{
+  "title": "Prompt suggestions",
+  "description": "Questions to tap when nobody knows what to ask yet. Chips after an answer, cards on an empty screen.",
+  "showcaseTitle": "Good evening, Noa",
+  "showcaseLine": "What are we planning?",
+  "weekend": {
+    "title": "Plan a weekend",
+    "description": "in Lisbon with two kids"
+  },
+  "dinner": {
+    "title": "Cook something",
+    "description": "with leeks, feta and eggs"
+  },
+  "letter": {
+    "title": "Write to the landlord",
+    "description": "about the broken lift"
+  },
+  "run": {
+    "title": "Build a running plan",
+    "description": "for 10 km on 14 March"
+  },
+  "answers": {
+    "weekend": "Two easy days: tram 28 early, then the ocean hall. Sunday belongs to the beach in Cascais.",
+    "dinner": "A leek and feta frittata. Twenty minutes, one pan, and it is better cold tomorrow.",
+    "letter": "Short and firm works best. Name the date it broke, 3 February 2027, and ask for a repair day.",
+    "run": "Three runs a week. You start at 4 km and add one every ten days, with a rest week in between.",
+    "shorter": "Done. Half the length, and the part that matters is still first.",
+    "cost": "About 180 € for everything. Going a week later saves 40 €.",
+    "rain": "Then we swap the days and stay inside until three. Nothing has to be booked again.",
+    "list": "Three points, in the order you need them. I put the one with a deadline on top."
+  },
+  "showcaseNextTitle": "Go on with",
+  "showcaseNext": [
+    { "id": "shorter", "title": "Make it shorter" },
+    { "id": "cost", "title": "What will it cost?" },
+    { "id": "rain", "title": "And if it rains?" },
+    { "id": "list", "title": "Turn it into a list" }
+  ],
+  "showcaseBack": "Start over",
+  "variantTitle": "Variant",
+  "variantNote": "variant is chip or card.",
+  "chipName": "Chips",
+  "chipApi": "variant=\"chip\"",
+  "translate": "Translate a menu",
+  "explain": "Explain my payslip",
+  "gift": "Find a gift under 40 €",
+  "sleep": "Why do I wake at 4?",
+  "cardName": "Cards",
+  "cardApi": "variant=\"card\"",
+  "layoutTitle": "Layout",
+  "layoutNote": "A row scrolls sideways. wrap shows everything at once.",
+  "wrapChipName": "Chips that wrap",
+  "wrapChipApi": "layout=\"wrap\"",
+  "wrapCardName": "Cards that wrap",
+  "wrapCardApi": "layout=\"wrap\"\nvariant=\"card\"",
+  "disabledName": "While an answer is written",
+  "disabledApi": "disabled",
+  "sample": [
+    { "id": "rain", "title": "And if it rains?" },
+    { "id": "shorter", "title": "Make it shorter" },
+    { "id": "cost", "title": "What will it cost?" }
+  ],
+  "installCommand": "npx base-native add prompt-suggestions",
+  "manualImport": "import { PromptSuggestions } from 'base-native/prompt-suggestions'",
+  "codeSample": "import {\n  type PromptSuggestion,\n  PromptSuggestions,\n} from 'base-native/prompt-suggestions'\n\nconst suggestions: PromptSuggestion[] = [\n  { id: 'shorter', title: 'Make it shorter' },\n  { id: 'cost', title: 'What will it cost?' },\n]\n\ninterface NextQuestionsProps {\n  onAsk: (question: string) => void\n}\n\nexport function NextQuestions({ onAsk }: NextQuestionsProps) {\n  function ask(suggestion: PromptSuggestion) {\n    onAsk(suggestion.title)\n  }\n\n  return (\n    <PromptSuggestions\n      inset={16}\n      suggestions={suggestions}\n      onSuggestionPress={ask}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "suggestions",
+      "kind": "PromptSuggestion[]",
+      "notes": "The questions: id, title, and if you like description and icon. A chip shows no description. Required."
+    },
+    {
+      "name": "onSuggestionPress",
+      "kind": "(suggestion: PromptSuggestion) => void",
+      "notes": "Runs once with the pressed question. Two quick presses count as one. Required."
+    },
+    {
+      "name": "variant",
+      "kind": "chip | card",
+      "notes": "Small chips under an answer, or cards for an empty screen. Default chip."
+    },
+    {
+      "name": "layout",
+      "kind": "row | wrap",
+      "notes": "One row that scrolls sideways, or everything at once. Default row."
+    },
+    {
+      "name": "inset",
+      "kind": "number",
+      "notes": "The empty space beside the row on your screen. The row scrolls through it to the edge. Default 0."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "A quiet line above."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the list. Default Suggestions."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Nothing can be pressed, for example while an answer is written. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default rise. Plays when it mounts."
+    }
+  ]
+}

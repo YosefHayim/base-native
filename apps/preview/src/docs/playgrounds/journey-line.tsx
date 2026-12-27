@@ -4,7 +4,7 @@ import copy from '@/copy/journey-line.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const lineWidth = { width: 280 }
+const lineWidth = { width: 280, maxWidth: '100%' } as const
 
 export const journeyLinePlayground = createPlayground({
   control: JourneyLine,

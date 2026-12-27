@@ -415,8 +415,10 @@ export function DevelopingPhoto({
     return ''
   }
 
+  // Without a view of its own on an iPhone, the half of a turned print that is
+  // further away goes behind the page, and takes the words around it along.
   return (
-    <View style={[looks.place, pickWidth(size), style]}>
+    <View collapsable={false} style={[looks.place, pickWidth(size), style]}>
       <Animated.View style={[looks.sheet, swing]} {...shakeTouches}>
         <View style={looks.margins}>
           <View style={[looks.window, { aspectRatio: ratio }]}>

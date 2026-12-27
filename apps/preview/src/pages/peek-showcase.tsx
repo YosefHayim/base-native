@@ -158,6 +158,8 @@ const looks = StyleSheet.create({
   },
   card: {
     aspectRatio: CARD_SHAPE,
+    // On the smallest phones the number takes two lines and the card grows.
+    minHeight: 'auto',
     justifyContent: 'space-between',
     padding: 18,
     borderRadius: theme.radiusExtraLarge,

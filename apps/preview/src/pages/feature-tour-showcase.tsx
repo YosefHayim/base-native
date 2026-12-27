@@ -194,10 +194,13 @@ const looks = StyleSheet.create({
   },
   totals: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 8,
   },
+  // Two beside each other, or below each other where an amount would break.
   total: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 112,
     gap: 4,
     padding: 12,
     borderRadius: theme.radiusLarge,

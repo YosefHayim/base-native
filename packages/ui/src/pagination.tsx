@@ -517,11 +517,12 @@ function PageLinks({
     )
   }
 
+  const isNarrow = useIsNarrowScreen()
   const leadingLabels = readLeadingLabels(pageLabels, showsBreak)
   const leadingPages = leadingLabels.map(showNumberedPage)
 
   return (
-    <View style={looks.cluster}>
+    <View style={[looks.pageLinks, isNarrow && looks.closeTogether]}>
       {leadingPages}
 
       <BreakMark showsBreak={showsBreak} />
@@ -580,7 +581,16 @@ function JoinedCell({
   const edgeLook = pickJoinedEdge(isLast, looks)
   const widthLook = pickJoinedWidth(isWide, looks)
   const labelLook = pickJoinedLabel(isCurrent, looks)
-  const cellLook = [looks.joinedCell, widthLook, fillLook, edgeLook]
+  const isNarrow = useIsNarrowScreen()
+  // On a phone the words stay and the arrows make room for them.
+  const hasArrow = isWide && isNarrow == false
+  const cellLook = [
+    looks.joinedCell,
+    widthLook,
+    isWide && isNarrow && looks.joinedCellWideOnPhone,
+    fillLook,
+    edgeLook,
+  ]
 
   return (
     <Pressable
@@ -590,9 +600,9 @@ function JoinedCell({
       onPress={onPress}
       style={cellLook}
     >
-      <JoinedLeadingMark isLast={isLast} isWide={isWide} />
+      <JoinedLeadingMark isLast={isLast} isWide={hasArrow} />
       <Text style={[looks.label, labelLook]}>{label}</Text>
-      <JoinedTrailingMark isLast={isLast} isWide={isWide} />
+      <JoinedTrailingMark isLast={isLast} isWide={hasArrow} />
     </Pressable>
   )
 }
@@ -659,6 +669,8 @@ export function PaginationNumbered({
   showBreak: showsBreak,
   style,
 }: PaginationNumberedProps) {
+  const looks = useLooks(describeLooks)
+  const isNarrow = useIsNarrowScreen()
   const picking = { currentLabel, onPickPage: onPageChange, pageLabels }
 
   function handlePreviousPress() {
@@ -670,7 +682,11 @@ export function PaginationNumbered({
   }
 
   return (
-    <PaginationShell isFramed={isFramed} justify="between" style={style}>
+    <PaginationShell
+      isFramed={isFramed}
+      justify="between"
+      style={[isNarrow && looks.closeTogether, style]}
+    >
       <PaginationItem>
         <PaginationPrevious onPress={handlePreviousPress}>
           {previousLabel}
@@ -702,9 +718,14 @@ export function PaginationMinimal({
   style,
 }: PaginationMinimalProps) {
   const looks = useLooks(describeLooks)
+  const isNarrow = useIsNarrowScreen()
 
   return (
-    <PaginationShell isFramed={isFramed} justify={align} style={style}>
+    <PaginationShell
+      isFramed={isFramed}
+      justify={align}
+      style={[isNarrow && looks.closeTogether, style]}
+    >
       <PaginationItem>
         <PaginationPrevious onPress={onPreviousPress}>
           {previousLabel}
@@ -996,6 +1017,19 @@ function describeLooks(theme: Theme) {
       alignItems: 'center',
       gap: theme.actionGap,
     },
+    // Pages that do not fit in one line go on in the next one.
+    pageLinks: {
+      flexDirection: 'row',
+      flexShrink: 1,
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: theme.actionGap,
+    },
+    // On a phone the squares touch, so more of them stand in one line.
+    closeTogether: {
+      gap: 0,
+    },
     caption: {
       color: theme.mutedForeground,
       fontSize: theme.labelSize,
@@ -1017,6 +1051,9 @@ function describeLooks(theme: Theme) {
     },
     joinedCellWide: {
       paddingHorizontal: theme.buttonPaddingHorizontal,
+    },
+    joinedCellWideOnPhone: {
+      paddingHorizontal: theme.actionGap,
     },
     joinedCellPage: {
       width: theme.controlHeight,

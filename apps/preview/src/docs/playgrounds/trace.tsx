@@ -13,7 +13,7 @@ import copy from '@/copy/trace.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const stageWidth = { width: 280 }
+const stageWidth = { width: 280, maxWidth: '100%' } as const
 
 export const tracePlayground = createPlayground({
   control: Trace,

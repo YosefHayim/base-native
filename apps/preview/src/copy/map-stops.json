@@ -1,0 +1,153 @@
+{
+  "title": "Map stops",
+  "description": "A sheet of stops over your map. Drag one to another place, and the times and the way follow.",
+  "pinLabel": "On the map: stop",
+  "mainStreet": "Harbour Road",
+  "showcaseTitle": "Saturday in Velden",
+  "showcaseLine": "On foot, from 09:30",
+  "stops": [
+    {
+      "id": "hotel",
+      "label": "Hotel Marin",
+      "description": "Start",
+      "disabled": true
+    },
+    {
+      "id": "bakery",
+      "label": "Corner bakery",
+      "description": "Breakfast",
+      "stay": 30
+    },
+    {
+      "id": "museum",
+      "label": "Clock museum",
+      "description": "Tickets booked",
+      "stay": 75,
+      "closes": 780
+    },
+    {
+      "id": "market",
+      "label": "Fish market",
+      "description": "Lunch",
+      "stay": 35,
+      "closes": 690
+    },
+    {
+      "id": "garden",
+      "label": "Palm garden",
+      "description": "Picnic",
+      "stay": 60
+    }
+  ],
+  "sampleLabel": "Stops",
+  "sheetTitle": "The sheet",
+  "sheetNote": "Closed it tells about the chosen stop, open it holds the list.",
+  "closedName": "One stop chosen",
+  "closedApi": "defaultValue=\"museum\"",
+  "openName": "Open",
+  "openApi": "defaultOpen",
+  "wordsTitle": "Your own words and times",
+  "wordsNote": "Every word and time comes from your app when you need it.",
+  "hourName": "12-hour clock",
+  "hourApi": "formatTime={formatTime}",
+  "installCommand": "npx base-native add map-stops",
+  "manualImport": "import { MapStops } from 'base-native/map-stops'",
+  "codeSample": "import { MapStops } from 'base-native/map-stops'\nimport { AppleMaps } from 'expo-maps'\nimport { StyleSheet } from 'react-native'\n\nimport { places, readWalkingMinutes } from './my-trip'\n\nexport function TripMap() {\n  return (\n    <MapStops\n      defaultStops={places}\n      readTravelMinutes={readWalkingMinutes}\n      startsAt={570}\n    >\n      {({ stops, onValueChange }) => (\n        <AppleMaps.View\n          markers={stops.map(({ stop, position }) => ({\n            id: stop.id,\n            title: stop.label,\n            monogram: String(position),\n            coordinates: places.find(({ id }) => id == stop.id)?.coordinates,\n          }))}\n          onMarkerClick={({ id }) => onValueChange(id ?? null)}\n          style={StyleSheet.absoluteFill}\n        />\n      )}\n    </MapStops>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode | ((view: MapStopsView) => ReactNode)",
+      "notes": "Your map. As a function it gets the stops in the order shown now, also while one is dragged, the chosen id, a way to choose one, and coveredBottom for the padding of the map."
+    },
+    {
+      "name": "startsAt",
+      "kind": "number",
+      "notes": "When the first stop is reached, in minutes after midnight: 9:30 is 570. Required."
+    },
+    {
+      "name": "stops",
+      "kind": "MapStop[]",
+      "notes": "The stops in order, when your app holds them. Each has id and label, and may have stay and closes in minutes, disabled for a fixed place, and a description for a stop without a way to it, such as the first."
+    },
+    {
+      "name": "defaultStops",
+      "kind": "MapStop[]",
+      "notes": "The stops at the start, when the control holds them."
+    },
+    {
+      "name": "onStopsChange",
+      "kind": "(stops: MapStop[]) => void",
+      "notes": "Runs with the new order when a stop is put down."
+    },
+    {
+      "name": "readTravelMinutes",
+      "kind": "(from: MapStop, to: MapStop) => number",
+      "notes": "How long the way between two stops takes. Asked again for every order. No time by default."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The id of the chosen stop, when your app decides."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "The stop chosen at the start. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: string | null) => void",
+      "notes": "Runs when a stop is chosen in the list or on the map. Pressing it again in the list chooses none."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether the list is open, when your app decides."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Whether it is open at the start. Closed by default."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Runs when the sheet is dragged or pressed open or closed."
+    },
+    {
+      "name": "formatTime",
+      "kind": "(minutes: number) => string",
+      "notes": "Writes a time of the day. Default 14:05."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<MapStopsLabels>",
+      "notes": "All other words: count, ends, tooLate, closes, away, list, showList, hideList, moveUp, moveDown and describeMove. English by default."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Whether the order is fixed. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside. It is 480 high on its own."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default rise."
+    },
+    {
+      "name": "MapStopPin number",
+      "kind": "number",
+      "notes": "The pin of the list, for your own map. Its number. Required."
+    },
+    {
+      "name": "MapStopPin chosen",
+      "kind": "boolean",
+      "notes": "Whether it stands out. Off by default."
+    }
+  ]
+}

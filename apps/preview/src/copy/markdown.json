@@ -1,0 +1,87 @@
+{
+  "title": "Markdown",
+  "description": "Headings, lists, tables and code from plain text. While an answer is still being written, no raw sign ever shows and nothing jumps.",
+  "showcaseText": "## Three days in the Dolomites\n\nLight bags win. **June nights are cold**, so one warm layer each is enough. The [hut in Fanes](https://www.openstreetmap.org/#map=14/46.61/12.01) dries clothes overnight.\n\n- [x] Rain jackets\n- [ ] Two head torches\n- [ ] Cash for the huts\n\n| Day | Walk | Up |\n|:----|:-----|---:|\n| Fri | Pederü to Fanes | 510 m |\n| Sat | Limo pass | 620 m |\n| Sun | Down to Cortina | 180 m |",
+  "showcaseAgain": "Write it again",
+  "showcaseSkip": "Show all",
+  "partsTitle": "Parts",
+  "partsNote": "Everything comes from one text. No setting is needed.",
+  "listsName": "Lists in lists",
+  "listsApi": "1. … - …",
+  "listsText": "### Sourdough, day two\n\n1. Fold it every 30 minutes:\n   - four times\n   - with wet hands\n2. Shape it *gently*\n3. Cold rest, 12 to 16 hours",
+  "tasksName": "Checkboxes that change the text",
+  "tasksApi": "onTextChange={setText}",
+  "tasksText": "**Before Monday**\n\n- [x] Send the invoice to Dana\n- [ ] Book the room for ten\n- [ ] Print the ~~old~~ new plan",
+  "codeName": "Code",
+  "codeApi": "```ts",
+  "codeText": "Round only at the end:\n\n```ts\nfunction addTax(net: number) {\n  const gross = net * 1.18 // 2027\n\n  return gross.toFixed(2)\n}\n```\n\nSo `addTax(49.9)` gives `58.88`.",
+  "quoteName": "Quote, line and links",
+  "quoteApi": "> …",
+  "quoteText": "> The lift is out of order until **14 June**.\n>\n> *House committee*\n\n---\n\nQuestions? Write to [the office](mailto:office@example.com) or read https://example.com/lift.",
+  "writingTitle": "Cut in the middle",
+  "writingNote": "The same half of an answer, with and without streaming.",
+  "halfText": "### Trains to Haifa\n\nThe 07:12 is the **last fast one\n\n| Leaves | Ar",
+  "calmName": "Still being written",
+  "calmApi": "streaming",
+  "rawName": "The same text, finished",
+  "rawApi": "streaming={false}",
+  "sizeTitle": "Size",
+  "sizeNote": "size is sm, md or lg. Headings and tables follow.",
+  "sizeText": "#### Oven at 230°\n\nBake for **12 minutes**, then `turn`.",
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "largeName": "Large",
+  "largeApi": "size=\"lg\"",
+  "sampleText": "### Packing\n\n- [x] Rain jackets\n- [ ] Two **head torches**\n- [ ] `40 €` in cash",
+  "playgroundText": "## Lentil soup\n\nFor **four**, in *40 minutes*.\n\n- [x] Rinse the lentils\n- [ ] Chop two onions\n- [ ] Toast the cumin\n\n| Food | Amount |\n|:--|--:|\n| Lentils | 300 g |\n| Stock | 1.2 l |",
+  "installCommand": "npx base-native add markdown",
+  "manualImport": "import { Markdown } from 'base-native/markdown'",
+  "codeSample": "import { Markdown } from 'base-native/markdown'\nimport { useState } from 'react'\n\nconst firstText = '**Before Monday**\\n\\n- [x] Send the invoice\\n- [ ] Book the room'\n\nexport function Answer() {\n  const [text, setText] = useState(firstText)\n\n  return <Markdown text={text} onTextChange={setText} />\n}",
+  "api": [
+    {
+      "name": "text",
+      "kind": "string",
+      "notes": "The Markdown. HTML is shown as it is written, apart from a line break. A picture becomes a link with its name. Required."
+    },
+    {
+      "name": "streaming",
+      "kind": "boolean",
+      "notes": "Whether more text is coming. Half-written signs stay hidden and the newest words are light. Off by default."
+    },
+    {
+      "name": "onTextChange",
+      "kind": "(text: string) => void",
+      "notes": "Runs when a checkbox is pressed, with the whole text and that box changed. Without it the boxes can't be pressed."
+    },
+    {
+      "name": "onLinkPress",
+      "kind": "(link: string) => void",
+      "notes": "Opens a link in your own way. Without it web, mail and phone links open by themselves, and any other link is plain words."
+    },
+    {
+      "name": "onCopy",
+      "kind": "(code: string) => void | Promise<void>",
+      "notes": "Copies code on a phone, for example with expo-clipboard. The web needs nothing."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "The size of the letters. Default md."
+    },
+    {
+      "name": "copyLabel",
+      "kind": "string",
+      "notes": "What a screen reader says for the button on code. Default Copy code."
+    },
+    {
+      "name": "copiedLabel",
+      "kind": "string",
+      "notes": "What it says once the code is copied. Default Copied."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    }
+  ]
+}

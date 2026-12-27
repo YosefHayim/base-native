@@ -11,7 +11,7 @@ import copy from '@/copy/attachment.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const wideFrame = { width: 280 }
+const wideFrame = { width: 280, maxWidth: '100%' } as const
 
 export const attachmentPlayground = createPlayground({
   control: Attachment,

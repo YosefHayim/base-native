@@ -31,7 +31,7 @@ import {
 import { type DataTableLabels, englishLabels } from './data-table-words'
 import type { IconName } from './icon'
 import type { ListFooterStatus } from './list-footer-next-page'
-import { useLanguage } from './theme-provider'
+import { useLocale } from './locale'
 import { useRightToLeft } from './use-right-to-left'
 
 // A date is written as 2027-05-01, with or without a time behind it.
@@ -189,7 +189,7 @@ export function useDataTableState<Row extends DataTableRow>(
   }
 
   const isRightToLeft = useRightToLeft()
-  const language = useLanguage()
+  const locale = useLocale()
   const labels = { ...englishLabels, ...settings.labels }
 
   const [sort, setSort] = useHeld(
@@ -466,7 +466,7 @@ export function useDataTableState<Row extends DataTableRow>(
   return {
     label: settings.label,
     labels,
-    locale: language.locale,
+    locale,
     isRightToLeft,
     status,
     view: pickView({
