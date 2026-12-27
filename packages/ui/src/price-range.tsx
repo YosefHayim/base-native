@@ -36,6 +36,7 @@ import { Text } from './text'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { scrollsUpAndDown } from './web-touches'
 
 export { countInRange, type PriceRangeValue } from './price-range-rules'
 
@@ -599,8 +600,7 @@ function describeLooks(design: Design) {
     touchArea: {
       height: PLOT.height + RAIL_THICKNESS / 2 + 22,
       cursor: 'pointer',
-      // The page still scrolls when a finger goes up or down here.
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     disabled: {

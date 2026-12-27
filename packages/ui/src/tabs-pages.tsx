@@ -431,7 +431,7 @@ function pickRowLook(isMeasured: boolean) {
 }
 
 // On the web, a swipe past the last page would leave the site.
-const webScrollLook = { overscrollBehaviorX: 'contain' }
+const webScrollLook = { overscrollBehaviorX: 'contain' } as const
 
 const looks = StyleSheet.create({
   frame: {

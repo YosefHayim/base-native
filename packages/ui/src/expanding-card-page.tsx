@@ -657,7 +657,7 @@ function describePhoneDirection(direction: Direction) {
 
 // A pull past the top would also reload the page in a phone's browser, or bounce
 // the words inside the card that is being pulled.
-const WEB_SCROLL_LOOK = { flex: 1, overscrollBehavior: 'none' }
+const WEB_SCROLL_LOOK = { flex: 1, overscrollBehavior: 'none' } as const
 
 const PULL_START = 4
 const FULL_CORNER_PULL = 60

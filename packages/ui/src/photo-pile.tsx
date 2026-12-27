@@ -29,6 +29,7 @@ import { type PhotoPileItem, PhotoPrint } from './photo-pile-print'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
 export type { PhotoPileItem } from './photo-pile-print'
 
@@ -555,12 +556,9 @@ function describeLooks(design: Design) {
     },
     stage: {
       userSelect: 'none',
-      // In a browser the page may still scroll up and down over the pile.
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
     },
-    stageWhileOpen: {
-      touchAction: 'none',
-    },
+    stageWhileOpen: neverScrolls,
     backdrop: {
       position: 'absolute',
       top: 0,

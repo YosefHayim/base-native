@@ -37,6 +37,7 @@ import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { neverScrolls } from './web-touches'
 
 interface MiniPlayerWords {
   lyrics: string
@@ -923,7 +924,7 @@ function describeLooks(design: Design) {
       position: 'absolute',
       borderCurve: 'continuous',
       boxShadow: design.panelShadow,
-      touchAction: 'none',
+      ...neverScrolls,
       userSelect: 'none',
     },
     window: {

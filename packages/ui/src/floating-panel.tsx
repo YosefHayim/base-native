@@ -62,6 +62,7 @@ import { useIsRightToLeft } from './moving-marker'
 import { canUseNativeDriver } from './native-driver'
 import type { PanelKeys, SidewaysStep } from './panel-keys'
 import { describePanelLooks } from './panel-looks'
+import { readPoints } from './read-points'
 import { clearShrinkingPicture, shrinkPicture } from './shrinking-picture'
 import { useBackButton, useWindowBackButton } from './use-back-button'
 import { useMovingPose } from './use-moving-pose'
@@ -836,7 +837,7 @@ function pickPlateLook(cardLook: StyleProp<ViewStyle>) {
     borderColor: look.borderColor,
     borderCurve: look.borderCurve,
     borderRadius: look.borderRadius,
-    borderWidth: look.borderWidth ?? 0,
+    borderWidth: readPoints(look.borderWidth, 0),
     boxShadow: look.boxShadow,
   }
 }

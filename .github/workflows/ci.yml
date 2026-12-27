@@ -64,6 +64,8 @@ jobs:
           done
 
           npx --no-install tsc --noEmit
+          # Once more as in an app with Expo Router, which has these web types.
+          npx --no-install tsc --noEmit --types expo/types
 
   notify:
     name: CI notify

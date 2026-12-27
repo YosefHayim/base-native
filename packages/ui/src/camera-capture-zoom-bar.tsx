@@ -17,14 +17,7 @@ import { useDirection } from './direction'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, which then leaves a drag that starts here to the control.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { scrollsUpAndDown } from './web-touches'
 
 interface CameraZoomBarProps {
   steps: readonly CameraZoomStep[]
@@ -251,7 +244,7 @@ function describeLooks(design: Design) {
       borderRadius: STEP_HEIGHT / 2 + BAR_PADDING,
       backgroundColor: design.viewerControl,
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     thumb: {

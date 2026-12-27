@@ -18,6 +18,7 @@ import { isMarkerStill, type MarkerGoal } from './moving-marker-shape'
 import { sharedToggleFill, Toggle, type ToggleFace } from './toggle'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
 import { useSelectionMotion } from './use-selection-motion'
+import { scrollsUpAndDown } from './web-touches'
 
 type ToggleGroupKind = 'single' | 'multiple'
 
@@ -406,7 +407,7 @@ function describeLooks(design: Design) {
       gap: JOINED_SPACING,
     },
     draggable: {
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     fillRoom: {
