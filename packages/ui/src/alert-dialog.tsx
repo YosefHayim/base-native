@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -197,6 +198,7 @@ export function AlertDialogContent({
 }: AlertDialogContentProps) {
   const looks = useLooks(describeLooks)
   const openFlags = useAlertDialogOpen()
+  const room = useModalRoom()
   const widthLook = pickContentWidth(size, looks)
   const arrangement = pickContentArrangement(layout, looks)
 
@@ -204,6 +206,8 @@ export function AlertDialogContent({
     <AlertDialogPortal>
       <Modal
         animationType="fade"
+        navigationBarTranslucent={room.coversBars}
+        statusBarTranslucent={room.coversBars}
         transparent
         visible={openFlags.isOpen}
         onRequestClose={handleRequestClose}
@@ -211,7 +215,16 @@ export function AlertDialogContent({
         <View style={looks.stage}>
           <AlertDialogOverlay />
 
-          <View pointerEvents="box-none" style={looks.center}>
+          <View
+            pointerEvents="box-none"
+            style={[
+              looks.center,
+              {
+                marginTop: room.top,
+                marginBottom: room.bottom + room.keyboard,
+              },
+            ]}
+          >
             <View
               accessibilityViewIsModal
               style={[looks.content, arrangement, widthLook, style]}
