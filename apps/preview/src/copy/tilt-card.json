@@ -1,0 +1,94 @@
+{
+  "title": "Tilt card",
+  "description": "A card that leans under a finger or the mouse, or with the phone in your hand. Light falls across it, and its layers float at different heights.",
+  "showcaseTitle": "At the door",
+  "showcaseLine": "Press the card to show its code",
+  "showcaseLineOpen": "Hold it under the reader",
+  "showcaseMuseum": "Museum Kelder",
+  "showcaseKind": "Friend of the house",
+  "showcasePerson": "Maya Levin",
+  "showcaseUntil": "Until March 31, 2028",
+  "showcaseShow": "Show the code of the museum card",
+  "showcaseHide": "Show the front of the museum card",
+  "showcaseCode": "MK-2027-00418",
+  "sampleTitle": "Kelder",
+  "sampleLine": "Friend of the house",
+  "layersTitle": "Layers and light",
+  "layersNote": "A TiltLayer floats over the card, or lies deeper when its depth is below zero. Move over the cards.",
+  "posterName": "Near and far",
+  "posterApi": "<TiltLayer depth={-90}>\n<TiltLayer depth={60}>",
+  "posterTitle": "Night walk",
+  "posterLine": "Harbour lights, June 12, 2027",
+  "strongName": "Leans more",
+  "strongApi": "degrees={16}\n<TiltLayer depth={40}>",
+  "strongTitle": "Side A",
+  "strongLine": "Long way home, 1974",
+  "quietName": "Without light",
+  "quietApi": "light={false}\ndegrees={4}",
+  "quietHotel": "Hotel Mare, Haarlem",
+  "quietTitle": "Room 412",
+  "quietLine": "Breakfast from 7:00",
+  "phoneTitle": "With the phone",
+  "phoneNote": "Your app passes on what the phone's sensor says. However somebody holds the phone, the card takes that as flat after a few seconds.",
+  "phoneName": "Turn the phone",
+  "phoneApi": "listenToPhone={listenToMotion}",
+  "phoneCardTitle": "€50",
+  "phoneCardLine": "Gift card for Noa",
+  "phoneSlider": "Turn of the phone",
+  "phoneStand": "The slider stands in for the sensor",
+  "installCommand": "npx touchmade add tilt-card",
+  "manualImport": "import { TiltCard, TiltLayer } from 'touchmade/tilt-card'",
+  "codeSample": "import { DeviceMotion } from 'expo-sensors'\nimport { Text } from 'react-native'\nimport { type PhoneAngle, TiltCard, TiltLayer } from 'touchmade/tilt-card'\n\nconst DEGREES = 180 / Math.PI\n\nfunction listenToMotion(tellAngle: (angle: PhoneAngle) => void) {\n  const listener = DeviceMotion.addListener(function passOn({ rotation }) {\n    tellAngle({\n      across: rotation.gamma * DEGREES,\n      down: rotation.beta * DEGREES,\n    })\n  })\n\n  return function stopListening() {\n    listener.remove()\n  }\n}\n\nexport function GiftCard() {\n  return (\n    <TiltCard listenToPhone={listenToMotion}>\n      <TiltLayer depth={50}>\n        <Text>€50, for Noa</Text>\n      </TiltLayer>\n    </TiltCard>\n  )\n}",
+  "api": [
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What is on the card. It has no space of its own at the edge, so a picture can fill it. Required."
+    },
+    {
+      "name": "onPress",
+      "kind": "() => void",
+      "notes": "Makes the whole card a button. Leave it out when there are buttons on the card."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says for the press. Needed with onPress."
+    },
+    {
+      "name": "degrees",
+      "kind": "number",
+      "notes": "Default 8. How far the card leans at its edge."
+    },
+    {
+      "name": "light",
+      "kind": "boolean",
+      "notes": "Light where the finger is and shade across from it. On by default."
+    },
+    {
+      "name": "radius",
+      "kind": "number",
+      "notes": "The corners. Left out, they are the large corners of the design."
+    },
+    {
+      "name": "listenToPhone",
+      "kind": "(tellAngle: (angle: PhoneAngle) => void) => () => void",
+      "notes": "Starts your sensor, tells the card each angle in degrees, and gives back how to stop. Keep the function outside the component."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Layout on the outside, such as the width."
+    },
+    {
+      "name": "TiltLayer depth",
+      "kind": "number",
+      "notes": "Required. How high the layer floats over the card, in points. Below zero it lies deeper."
+    },
+    {
+      "name": "TiltLayer style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "The place of the layer on the card."
+    }
+  ]
+}

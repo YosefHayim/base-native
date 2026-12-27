@@ -1,0 +1,161 @@
+{
+  "title": "Treemap",
+  "description": "Parts of a whole as areas. A part already shows a small picture of what is inside, and a press brings that picture closer. Parts too small for a name stand below, where they can be read.",
+  "sampleLabel": "Spending in March",
+  "showcaseSubtitle": "Press an area to look inside",
+  "money": "€{amount}",
+  "spending": [
+    {
+      "name": "Home",
+      "color": "#2f86e6",
+      "parts": [
+        { "name": "Rent", "amount": 1180 },
+        { "name": "Repairs", "amount": 164 },
+        { "name": "Power", "amount": 96 },
+        { "name": "Internet", "amount": 45 }
+      ]
+    },
+    {
+      "name": "Food",
+      "color": "#e4651f",
+      "parts": [
+        { "name": "Groceries", "amount": 452 },
+        { "name": "Restaurants", "amount": 178 },
+        { "name": "Coffee", "amount": 62 },
+        { "name": "Bakery", "amount": 38 }
+      ]
+    },
+    {
+      "name": "Travel",
+      "color": "#00a080",
+      "parts": [
+        { "name": "Train", "amount": 214 },
+        { "name": "Fuel", "amount": 138 },
+        { "name": "Bike", "amount": 41 }
+      ]
+    },
+    {
+      "name": "Fun",
+      "color": "#d28e05",
+      "parts": [
+        { "name": "Concert", "amount": 124 },
+        { "name": "Books", "amount": 58 },
+        { "name": "Games", "amount": 49 }
+      ]
+    },
+    { "name": "Health", "color": "#e24d8b", "amount": 146 },
+    { "name": "Gifts", "color": "#7a63e6", "amount": 21 },
+    { "name": "Bank fees", "color": "#7a63e6", "amount": 9 }
+  ],
+  "casesTitle": "Cases",
+  "casesNote": "Every area is exactly as large as its share.",
+  "appName": "Without colors, three levels",
+  "appLine": "Your accent makes all the areas",
+  "appLabel": "Size of the app",
+  "megabytes": "{amount} MB",
+  "app": [
+    {
+      "name": "Pictures",
+      "parts": [
+        {
+          "name": "Welcome",
+          "parts": [
+            { "name": "Mountains", "amount": 6.2 },
+            { "name": "Harbour", "amount": 4.8 },
+            { "name": "Forest", "amount": 3.1 }
+          ]
+        },
+        { "name": "Icons", "amount": 5.4 },
+        { "name": "Maps", "amount": 8.7 }
+      ]
+    },
+    {
+      "name": "Code",
+      "parts": [
+        { "name": "Screens", "amount": 7.3 },
+        { "name": "Packages", "amount": 9.6 },
+        { "name": "Language", "amount": 2.2 }
+      ]
+    },
+    {
+      "name": "Sounds",
+      "parts": [
+        { "name": "Rain", "amount": 5.1 },
+        { "name": "Bells", "amount": 2.9 }
+      ]
+    },
+    { "name": "Fonts", "amount": 3.4 }
+  ],
+  "openName": "Opened from outside",
+  "openApi": "path onPathChange",
+  "openPath": ["Food"],
+  "playParts": [
+    {
+      "name": "Home",
+      "color": "#2f86e6",
+      "parts": [
+        { "name": "Rent", "amount": 1180 },
+        { "name": "Power", "amount": 96 }
+      ]
+    },
+    {
+      "name": "Food",
+      "color": "#e4651f",
+      "parts": [
+        { "name": "Groceries", "amount": 452 },
+        { "name": "Coffee", "amount": 62 }
+      ]
+    },
+    { "name": "Travel", "color": "#00a080", "amount": 393 }
+  ],
+  "installCommand": "npx touchmade add treemap",
+  "manualImport": "import { Treemap } from 'touchmade/treemap'",
+  "codeSample": "import { Treemap } from 'touchmade/treemap'\n\nconst spending = [\n  {\n    name: 'Home',\n    color: '#2f86e6',\n    parts: [\n      { name: 'Rent', amount: 1180 },\n      { name: 'Power', amount: 96 },\n    ],\n  },\n  {\n    name: 'Food',\n    color: '#e4651f',\n    parts: [\n      { name: 'Groceries', amount: 452 },\n      { name: 'Coffee', amount: 62 },\n    ],\n  },\n  { name: 'Travel', color: '#00a080', amount: 393 },\n]\n\nexport function Example() {\n  return <Treemap label=\"Spending in March\" parts={spending} />\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The name of the whole. It stands above the areas while everything is shown. Required."
+    },
+    {
+      "name": "parts",
+      "kind": "readonly TreemapPart[]",
+      "notes": "Each with name and amount, and, if you like, color and parts of its own. A part with parts may leave out amount: then it is their sum. Names on one level must differ. Required."
+    },
+    {
+      "name": "path",
+      "kind": "readonly string[]",
+      "notes": "The names on the way to the open level, when your app holds it. An empty list shows everything."
+    },
+    {
+      "name": "defaultPath",
+      "kind": "readonly string[]",
+      "notes": "Where it starts when it holds the way itself. Default: an empty list."
+    },
+    {
+      "name": "onPathChange",
+      "kind": "(nextPath: string[]) => void",
+      "notes": "Called when somebody opens a part or goes back."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the amounts. Default: the plain number."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<TreemapWords>",
+      "notes": "Replaces the English words: back, tooSmall, empty and the function partsInside."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Moves the map when it mounts."
+    }
+  ]
+}

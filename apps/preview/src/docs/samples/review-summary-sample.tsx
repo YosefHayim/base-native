@@ -1,0 +1,22 @@
+import { StyleSheet } from 'react-native'
+import { ReviewSummary } from 'touchmade/review-summary'
+
+import copy from '@/copy/review-summary.json'
+
+export function ReviewSummarySample() {
+  return (
+    <ReviewSummary
+      counts={copy.counts}
+      entrance="none"
+      locale={copy.locale}
+      style={looks.summary}
+    />
+  )
+}
+
+const looks = StyleSheet.create({
+  summary: {
+    width: 232,
+    alignSelf: 'center',
+  },
+})

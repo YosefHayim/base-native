@@ -1,0 +1,128 @@
+{
+  "title": "Sortable grid",
+  "description": "Hold a photo and drag it to a new place while the others make room. The first one is the cover, larger than the rest, so the order shows what it means.",
+  "sampleLabel": "Photos of the cabin",
+  "showcaseTitle": "Photos of your cabin",
+  "showcaseLine": "Guests see the cover first. Drag another photo there to change it.",
+  "photosTitle": "Which place counts",
+  "photosNote": "A sign marks the cover where every place has the same size. A photo that is fixed keeps its place, and the others flow around it.",
+  "badgeName": "Cover of the same size",
+  "badgeApi": "cover=\"badge\" columns={4}",
+  "fixedName": "The cover stays",
+  "fixedApi": "items={[{ disabled: true, … }]}",
+  "tilesTitle": "More than photos",
+  "tilesNote": "Anything can be a tile. A press still switches these, and a hold or a drag picks one up.",
+  "tilesName": "Tiles of a home",
+  "tilesApi": "cover=\"none\" columns={2} ratio={1.5}",
+  "tilesLabel": "Rooms and devices",
+  "on": "On",
+  "off": "Off",
+  "homeTiles": [
+    { "id": "lamp", "label": "Reading lamp", "icon": "sun" },
+    { "id": "door", "label": "Front door", "icon": "lock" },
+    { "id": "music", "label": "Kitchen radio", "icon": "music" },
+    { "id": "heating", "label": "Heating", "icon": "flame" }
+  ],
+  "playgroundTiles": [
+    { "id": "lake", "label": "Lake" },
+    { "id": "hut", "label": "Hut" },
+    { "id": "coffee", "label": "Coffee" },
+    { "id": "meadow", "label": "Meadow" },
+    { "id": "peaks", "label": "Peaks" }
+  ],
+  "installCommand": "npx touchmade add sortable-grid",
+  "manualImport": "import { SortableGrid } from 'touchmade/sortable-grid'",
+  "codeSample": "import * as ImagePicker from 'expo-image-picker'\nimport { useState } from 'react'\nimport { ScrollView } from 'react-native'\nimport { SortableGrid, type SortableGridItem } from 'touchmade/sortable-grid'\n\nexport function ListingPhotos() {\n  const [photos, setPhotos] = useState<SortableGridItem[]>([])\n  const [isCarrying, setIsCarrying] = useState(false)\n\n  async function addPhoto() {\n    const picked = await ImagePicker.launchImageLibraryAsync()\n    const [photo] = picked.assets ?? []\n\n    if (photo != null) {\n      setPhotos([...photos, { id: photo.uri, label: 'Photo', address: photo.uri }])\n    }\n  }\n\n  return (\n    <ScrollView scrollEnabled={isCarrying == false}>\n      <SortableGrid\n        items={photos}\n        label=\"Photos of your cabin\"\n        maxItems={9}\n        onAdd={addPhoto}\n        onItemsChange={setPhotos}\n        onLiftedChange={setIsCarrying}\n        removable\n      />\n    </ScrollView>\n  )\n}",
+  "api": [
+    {
+      "name": "items",
+      "kind": "SortableGridItem[]",
+      "notes": "The tiles in their order, when your app decides. Each has an id, a label, and if you like the address of a photo. One with disabled: true keeps its place."
+    },
+    {
+      "name": "defaultItems",
+      "kind": "SortableGridItem[]",
+      "notes": "The tiles at the start, when the grid decides."
+    },
+    {
+      "name": "onItemsChange",
+      "kind": "(items: Item[]) => void",
+      "notes": "Runs with the whole new list after a tile was moved or removed."
+    },
+    {
+      "name": "renderItem",
+      "kind": "(item: Item, place: GridPlace) => ReactNode",
+      "notes": "Draws what is on a tile. The place tells its position, and if it is the cover or is being carried. Without it a tile shows the photo at its address, or its label."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the tiles are, for a screen reader. Required."
+    },
+    {
+      "name": "columns",
+      "kind": "number",
+      "notes": "How many tiles stand next to each other. 3 by default."
+    },
+    {
+      "name": "cover",
+      "kind": "'large' | 'badge' | 'none'",
+      "notes": "What the first place is: twice as wide and high with a sign, only a sign, or a place like the others. large by default."
+    },
+    {
+      "name": "ratio",
+      "kind": "number",
+      "notes": "Width of a tile divided by its height. 1 by default."
+    },
+    {
+      "name": "gap",
+      "kind": "number",
+      "notes": "Space between the tiles. 8 by default."
+    },
+    {
+      "name": "removable",
+      "kind": "boolean",
+      "notes": "Shows a button on each tile that takes it away. The Delete key does the same."
+    },
+    {
+      "name": "onAdd",
+      "kind": "() => void",
+      "notes": "Runs when the last place is pressed. Without it there is no place to add one."
+    },
+    {
+      "name": "maxItems",
+      "kind": "number",
+      "notes": "The most tiles there may be. The last place counts them and leaves when it is full."
+    },
+    {
+      "name": "onItemPress",
+      "kind": "(item: Item) => void",
+      "notes": "Runs when a tile is pressed and not carried."
+    },
+    {
+      "name": "onLiftedChange",
+      "kind": "(lifted: boolean) => void",
+      "notes": "Runs when a tile is picked up and put down. On a phone, stop the list around the grid from scrolling meanwhile."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Fades the grid, and nothing can be moved."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<SortableGridLabels>",
+      "notes": "Your own words: cover, add, countOfMost, moveEarlier, moveLater, makeCover, remove, removed, keyboardHint, removeHint, touchHint, describeMove."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra style for the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. The entrance of your design by default."
+    }
+  ]
+}
