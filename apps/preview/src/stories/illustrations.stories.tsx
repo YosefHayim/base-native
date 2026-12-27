@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { DirectionProvider } from 'base-native/direction'
-import { Illustration } from 'base-native/illustration'
+import { Illustration, IllustrationIcon } from 'base-native/illustration'
 import { Fragment } from 'react'
-import { Pressable, Text } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
 import { expect, fn, isInaccessible } from 'storybook/test'
 
 import copy from '@/copy/illustrations.json'
@@ -147,6 +147,35 @@ async function colorsOnePart({ canvas }: PlayStep) {
   }
 }
 
+function showEverySmallIcon() {
+  return (
+    <>
+      {allScenes.map(function insertIcon({ name, subject }) {
+        return (
+          <View key={name} testID={name}>
+            <IllustrationIcon subject={subject} />
+          </View>
+        )
+      })}
+    </>
+  )
+}
+
+async function showsItsOwnPicture({ canvas }: PlayStep) {
+  const pictures = allScenes.map(function readDrawing({ name }) {
+    const lines = canvas.getByTestId(name).querySelectorAll('path')
+
+    return [...lines]
+      .map(function readLine(line) {
+        return line.getAttribute('d')
+      })
+      .join()
+  })
+
+  await expect(pictures).not.toContain('')
+  await expect(new Set(pictures).size).toBe(allScenes.length)
+}
+
 function showEverySceneTwice() {
   return (
     <>
@@ -222,6 +251,11 @@ function showCardWithPicture({ onOpen }: StoryProps) {
       <Illustration label={copy.scenes.box.title} subject="box" />
     </Pressable>
   )
+}
+
+export const SmallIconsShowTheirOwnPicture: Story = {
+  render: showEverySmallIcon,
+  play: showsItsOwnPicture,
 }
 
 export const TwoOnOnePage: Story = {
