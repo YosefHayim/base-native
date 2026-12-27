@@ -1,0 +1,119 @@
+{
+  "title": "Invite screen",
+  "description": "A link to send and a code to say. Friends who join take a seat next to the person who invited them, and one place always stays free.",
+  "hint": "Share the link and see who comes in.",
+  "person": "Noa Levi",
+  "link": "commontable.example/noa",
+  "code": "NOA-482",
+  "friends": [
+    {
+      "id": "ida",
+      "name": "Ida Berg",
+      "hasJoined": true,
+      "line": "Joined yesterday"
+    },
+    {
+      "id": "omar",
+      "name": "Omar Haddad",
+      "hasJoined": true,
+      "line": "Joined on Monday"
+    },
+    { "id": "june", "name": "June Park", "hasJoined": false }
+  ],
+  "cannotShare": "This phone can’t share. Copy the link instead.",
+  "german": {
+    "title": "Laden Sie Ihre Freunde ein",
+    "line": "Schicken Sie ihnen Ihren Link. Sie landen direkt neben Ihnen.",
+    "link": "Ihr persönlicher Einladungslink",
+    "code": "Oder sagen Sie den Code",
+    "share": "Meinen Einladungslink teilen",
+    "friends": "Von Ihnen eingeladen",
+    "waiting": "Noch nicht dabei",
+    "joined": "Dabei"
+  },
+  "states": {
+    "nobody": "Nobody yet",
+    "nobodyLine": "Without friends, only the link and the code",
+    "joined": "Friends came",
+    "joinedLine": "They sit next to the person who invited them",
+    "sharing": "Sharing",
+    "sharingLine": "onShare hasn't answered yet",
+    "failed": "Cannot share",
+    "failedLine": "onShare answered with a problem"
+  },
+  "installCommand": "npx base-native add invite-screen",
+  "manualImport": "import { InviteScreen } from 'base-native/invite-screen'",
+  "codeSample": "import { InviteScreen } from 'base-native/invite-screen'\nimport { setStringAsync } from 'expo-clipboard'\nimport { Share } from 'react-native'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function InvitePage({ invitation }: { invitation: Invitation }) {\n  const insets = useSafeAreaInsets()\n\n  async function shareLink() {\n    await Share.share({ message: invitation.link })\n  }\n\n  async function copy(text: string) {\n    await setStringAsync(text)\n  }\n\n  return (\n    <InviteScreen\n      code={invitation.code}\n      friends={invitation.friends}\n      insets={insets}\n      link={invitation.link}\n      person={invitation.person}\n      onBack={router.back}\n      onCopy={copy}\n      onShare={shareLink}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "person",
+      "kind": "{ name: string; picture?: ReactNode }",
+      "notes": "Who invites. Without a picture they get their own drawing. Required."
+    },
+    {
+      "name": "link",
+      "kind": "string",
+      "notes": "Where the invitation leads. Required."
+    },
+    {
+      "name": "onShare",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Open the phone's own share sheet here. Return nothing when it worked, or { message }. Required."
+    },
+    {
+      "name": "code",
+      "kind": "string",
+      "notes": "A short code to read aloud."
+    },
+    {
+      "name": "friends",
+      "kind": "readonly InvitedFriend[]",
+      "notes": "{ id, name, hasJoined, line, picture }. Whoever joined takes a seat at the top."
+    },
+    {
+      "name": "onCopy",
+      "kind": "(text: string) => void | Promise<void>",
+      "notes": "Copies on a phone, for example with expo-clipboard. A browser copies by itself."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<InviteWords>",
+      "notes": "Every text on the screen. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    },
+    {
+      "name": "InviteWords joinedLine",
+      "kind": "(names: readonly string[]) => string",
+      "notes": "Names who came, and takes the place of the line."
+    }
+  ],
+  "words": {
+    "title": "Default Invite your friends.",
+    "line": "While nobody came. Default Send them your link. They’ll land right next to you.",
+    "link": "Default Your link.",
+    "code": "Default Or say the code.",
+    "copyLink": "The spoken name of the button. Default Copy the link.",
+    "copyCode": "The spoken name of the button. Default Copy the code.",
+    "copied": "Default Copied.",
+    "share": "The main button. Default Share my link.",
+    "friends": "Stands over the list. Default Friends you invited.",
+    "waiting": "Under a friend who hasn't come. Default Not here yet.",
+    "joined": "Under a friend who came, without a line of their own. Default Joined.",
+    "failed": "When onShare throws. Default We couldn’t share it. Copy the link instead.",
+    "back": "The spoken name of the back button. Default Back."
+  }
+}

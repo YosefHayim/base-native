@@ -8,6 +8,10 @@ export type SettingKind =
   | { type: 'yes-no' }
   | { type: 'words' }
   | { type: 'number'; least: number; most: number; step: number }
+  // Named values that nobody can type, such as what the app answers.
+  | { type: 'examples'; examples: Readonly<Record<string, unknown>> }
+  // A button that only shows when the app gives its handler.
+  | { type: 'handler'; handler: () => void }
 
 export interface Setting {
   id: string

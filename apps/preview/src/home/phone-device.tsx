@@ -117,11 +117,16 @@ function PhoneBody({
     outputRange: [`${TURN_DEGREES * turnDirection}deg`, '0deg'],
   })
 
+  const lean = facing.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['2deg', '0deg'],
+  })
+
   const turnLook = {
     transform: [
       { perspective: FAR_AWAY },
       { rotateY: turn },
-      { rotateX: '2deg' },
+      { rotateX: lean },
     ],
   }
 

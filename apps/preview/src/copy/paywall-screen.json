@@ -1,0 +1,175 @@
+{
+  "title": "Paywall screen",
+  "description": "Plans, a trial and the real days people pay on. It keeps to the store rules: the full price is the clearest thing, with restore, terms and privacy in reach.",
+  "hint": "Choose a plan and watch the days change. Terms and Privacy open the real screens.",
+  "states": {
+    "trial": "A free trial",
+    "trialLine": "The reminder and the first payment, on their real days",
+    "monthly": "Without a trial",
+    "monthlyLine": "Today's payment, and the next one",
+    "prices": "Before the prices are here",
+    "pricesLine": "plans is still empty, so the button waits",
+    "waiting": "Waiting",
+    "waitingLine": "A second press does nothing",
+    "failed": "No connection",
+    "failedLine": "onSubscribe threw an error",
+    "nothing": "Nothing to restore",
+    "nothingLine": "onRestore returned a message"
+  },
+  "installCommand": "npx base-native add paywall-screen",
+  "manualImport": "import { PaywallScreen } from 'base-native/paywall-screen'",
+  "codeSample": "import { PaywallScreen } from 'base-native/paywall-screen'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\n\nexport function PlusPage() {\n  const insets = useSafeAreaInsets()\n  const yearly = useStorePlan('plus_yearly')\n\n  async function subscribe(planId: string) {\n    const purchase = await store.buy(planId)\n\n    if (purchase.isPaid) {\n      router.replace('/home')\n    }\n  }\n\n  return (\n    <PaywallScreen\n      benefits={['Every firing saved, with its curve']}\n      insets={insets}\n      plans={[\n        {\n          id: 'plus_yearly',\n          name: 'Yearly',\n          price: yearly.price,\n          period: 'year',\n          trialDays: 7,\n          reminderDaysBefore: 2,\n        },\n      ]}\n      title=\"Get Kiln Plus\"\n      onClose={router.back}\n      onPrivacy={openPrivacy}\n      onRestore={store.restore}\n      onSubscribe={subscribe}\n      onTerms={openTerms}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "What people get. Required."
+    },
+    {
+      "name": "line",
+      "kind": "string",
+      "notes": "One sentence under the title."
+    },
+    {
+      "name": "benefits",
+      "kind": "readonly string[]",
+      "notes": "What the money buys, one short line each. Required."
+    },
+    {
+      "name": "plans",
+      "kind": "readonly PaywallPlan[]",
+      "notes": "{ id, name, price, period, line, trialDays, reminderDaysBefore }. The period is week, month or year. Give reminderDaysBefore only when your app really sends that reminder. While the list is empty, the button waits. Required."
+    },
+    {
+      "name": "onSubscribe",
+      "kind": "(planId: string) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Return nothing when it worked or when someone closed the store's own sheet, or { message }. Your app shows the next screen. Required."
+    },
+    {
+      "name": "onRestore",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Return { message } when there is nothing to restore. Required."
+    },
+    {
+      "name": "onTerms",
+      "kind": "() => void",
+      "notes": "Opens your terms. Required."
+    },
+    {
+      "name": "onPrivacy",
+      "kind": "() => void",
+      "notes": "Opens your privacy policy. Required."
+    },
+    {
+      "name": "onClose",
+      "kind": "() => void",
+      "notes": "Shows the cross."
+    },
+    {
+      "name": "defaultPlanId",
+      "kind": "string",
+      "notes": "The plan chosen at the start. The first one without it."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "The language of the days, such as de. The phone's own without it."
+    },
+    {
+      "name": "today",
+      "kind": "Date",
+      "notes": "The day the payments count from. The real one without it."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<PaywallWords>",
+      "notes": "Every other text on the screen. English by default."
+    },
+    {
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "Stands above the title, such as your logo."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    }
+  ],
+  "words": {
+    "close": "The spoken name of the cross. Default Close.",
+    "perWeek": "Follows the price. Default a week.",
+    "perMonth": "Default a month.",
+    "perYear": "Default a year.",
+    "today": "The first day on the line. Default Today.",
+    "free": "What a trial costs today. Default Free.",
+    "reminder": "Stands over the bell. {date} becomes the real day. Default {date}: we'll remind you.",
+    "startTrial": "The main button of a plan with a trial. Default Try {days} days for free.",
+    "subscribe": "The main button without a trial. Default Subscribe.",
+    "afterTrial": "Stands under the main button. Default Then {price} {period}, until you cancel.",
+    "renews": "The same without a trial. Default {price} {period}, until you cancel.",
+    "restore": "Default Restore purchase.",
+    "restoring": "While it looks. Default Looking for it….",
+    "terms": "Default Terms.",
+    "privacy": "Default Privacy.",
+    "failed": "When onSubscribe or onRestore throws. Default That didn't go through, and nothing was charged. Try again."
+  },
+  "cardRefused": "Your card was refused, and nothing was charged",
+  "paidTitle": "You have Kiln Plus",
+  "paidLine": "Here your own app goes on.",
+  "startOver": "Show the paywall again",
+  "offer": "Get Kiln Plus",
+  "offerLine": "It watches the heat, so you can go home.",
+  "benefits": [
+    "Every firing saved, with its curve",
+    "A message when the kiln is cool",
+    "All your kilns in one place"
+  ],
+  "plans": {
+    "year": {
+      "name": "Yearly",
+      "price": "€39.00",
+      "line": "First 7 days free"
+    },
+    "month": {
+      "name": "Monthly",
+      "price": "€4.99"
+    }
+  },
+  "nothingToRestore": "We found no purchase on this Apple account",
+  "german": {
+    "title": "Kiln Plus freischalten",
+    "line": "Kiln Plus behält die Temperatur im Blick, damit Sie beruhigt nach Hause gehen können.",
+    "benefits": [
+      "Alle Brennvorgänge mit Temperaturkurve gespeichert",
+      "Eine Nachricht, sobald der Ofen abgekühlt ist",
+      "Alle Brennöfen an einem Ort"
+    ],
+    "yearName": "Jährlich",
+    "yearPrice": "39,00 €",
+    "yearLine": "7 Tage kostenlos, danach 3,25 € im Monat",
+    "monthName": "Monatlich",
+    "monthPrice": "4,99 €",
+    "words": {
+      "close": "Schließen",
+      "perWeek": "pro Woche",
+      "perMonth": "pro Monat",
+      "perYear": "pro Jahr",
+      "today": "Heute",
+      "free": "Kostenlos",
+      "reminder": "{date}: Wir erinnern Sie",
+      "startTrial": "{days} Tage kostenlos ausprobieren",
+      "subscribe": "Kostenpflichtig abonnieren",
+      "afterTrial": "Danach {price} {period}, bis Sie kündigen",
+      "renews": "{price} {period}, bis Sie kündigen",
+      "restore": "Kauf wiederherstellen",
+      "terms": "Nutzungsbedingungen",
+      "privacy": "Datenschutz"
+    }
+  }
+}
