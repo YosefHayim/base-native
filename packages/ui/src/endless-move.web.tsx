@@ -7,6 +7,7 @@ import {
   MOVE_CURVES,
   type MoveCurve,
   type MoveStop,
+  namesTransform,
   readRoundMilliseconds,
 } from './endless-move-stops'
 
@@ -14,7 +15,7 @@ interface MoveKeyframe {
   offset: number
   easing: string
   opacity?: number
-  transform: string
+  transform?: string
 }
 
 interface BrowserMovement {
@@ -125,11 +126,10 @@ function describeStop(stop: MoveStop) {
     `scale(${scale})`,
   ].join(' ')
 
-  if (stop.opacity == null) {
-    return { transform }
+  return {
+    ...(stop.opacity != null && { opacity }),
+    ...(namesTransform(stop) && { transform }),
   }
-
-  return { opacity, transform }
 }
 
 function isMovable(element: unknown): element is MovableElement {

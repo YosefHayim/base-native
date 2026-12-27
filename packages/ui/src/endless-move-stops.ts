@@ -51,6 +51,16 @@ export function readRoundMilliseconds(stops: readonly MoveStop[]) {
   }, 0)
 }
 
+// A movement that only fades leaves the transform to the app's own style.
+export function namesTransform(stop: MoveStop) {
+  return (
+    stop.translateX != null ||
+    stop.translateXPercent != null ||
+    stop.rotateDegrees != null ||
+    stop.scale != null
+  )
+}
+
 export function completeStop(stop: MoveStop): Required<MoveStop> {
   return {
     milliseconds: 0,

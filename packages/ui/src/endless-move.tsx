@@ -5,6 +5,7 @@ import {
   type EndlessMoveProps,
   listMoveMoments,
   type MoveStop,
+  namesTransform,
   readRoundMilliseconds,
 } from './endless-move-stops'
 import { canUseNativeDriver } from './native-driver'
@@ -115,15 +116,14 @@ function describeMovingLook(clock: Animated.Value, stops: readonly MoveStop[]) {
     },
   ]
 
-  const isFading = stops[0]?.opacity != null
-
-  if (isFading == false) {
-    return { transform }
-  }
-
   const opacity = followNumber(function readOpacity({ opacity }) {
     return opacity
   })
 
-  return { opacity, transform }
+  const [firstStop = {}] = stops
+
+  return {
+    ...(firstStop.opacity != null && { opacity }),
+    ...(namesTransform(firstStop) && { transform }),
+  }
 }

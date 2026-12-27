@@ -100,6 +100,32 @@ const looks = StyleSheet.create({
   plate: {
     height: 40,
   },
+  shifted: {
+    transform: [{ translateX: 30 }],
+  },
 })
 
+function ShiftedSkeleton() {
+  return (
+    <Skeleton entrance="none" style={[looks.plate, looks.shifted]}>
+      <Text>{WAITING_WORDS}</Text>
+    </Skeleton>
+  )
+}
+
+async function keepsTheShift({ canvas }: PlayStep) {
+  const plate = canvas.getByText(WAITING_WORDS).parentElement
+
+  await waitFor(function isDimmed() {
+    expect(Number(plate?.computedStyleMap().get('opacity'))).toBeLessThan(0.95)
+  })
+
+  await expect(plate).toHaveStyle({ transform: 'matrix(1, 0, 0, 1, 30, 0)' })
+}
+
 export const MoveWithoutReact: Story = { play: movesWithoutDrawingAgain }
+
+export const SkeletonKeepsTheAppsTransform: Story = {
+  render: ShiftedSkeleton,
+  play: keepsTheShift,
+}
