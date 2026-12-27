@@ -111,6 +111,11 @@ function readDirection(moved: number): ShakeDirection {
 
 export const MOST_GIVE_WAY = 48
 
+// The light moves against the print, and further. It reaches past the picture
+// by its longest way, in points, so its edge never shows on a small print.
+export const GLOSS_PACE = -1.6
+export const GLOSS_REACH = MOST_GIVE_WAY * Math.abs(GLOSS_PACE)
+
 const FADE_BACK_MILLISECONDS = 400
 const PACE_OF_ONE_SHAKE = 0.15
 const MOST_COUNTED_SHAKES = 10

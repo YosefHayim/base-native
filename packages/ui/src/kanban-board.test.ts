@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import {
   findSpot,
+  isMeasuredAtWidth,
   type KanbanCard,
   type KanbanColumn,
   measurePlaces,
@@ -26,11 +27,11 @@ const cards: readonly KanbanCard[] = [
 ]
 
 const heights = new Map([
-  ['menu', 100],
-  ['tiles', 50],
-  ['oven', 50],
-  ['lamps', 50],
-  ['lease', 50],
+  ['menu', { width: 184, height: 100 }],
+  ['tiles', { width: 184, height: 50 }],
+  ['oven', { width: 184, height: 50 }],
+  ['lamps', { width: 184, height: 50 }],
+  ['lease', { width: 184, height: 50 }],
 ])
 
 const COLUMN_STEP = 200
@@ -68,6 +69,25 @@ describe('places', function describePlaces() {
     const places = measurePlaces(board)
 
     expect(places.get('tiles')?.top).toBe((places.get('menu')?.top ?? 0) + 108)
+  })
+
+  test('a longer title pushes the next card down', function makesRoom() {
+    const longerTitle = { width: 184, height: 119 }
+    const newHeights = new Map(heights).set('menu', longerTitle)
+    const oldPlaces = measurePlaces(board)
+    const places = measurePlaces({ ...board, heights: newHeights })
+
+    expect(places.get('tiles')?.top).toBe(
+      (oldPlaces.get('tiles')?.top ?? 0) + 19,
+    )
+  })
+
+  test('a height counts only at the width it was taken', function needsWidth() {
+    const oneLineInAWideColumn = { width: 232, height: 79 }
+
+    expect(isMeasuredAtWidth(undefined, 218)).toBe(false)
+    expect(isMeasuredAtWidth(oneLineInAWideColumn, 218)).toBe(false)
+    expect(isMeasuredAtWidth(oneLineInAWideColumn, 232)).toBe(true)
   })
 })
 

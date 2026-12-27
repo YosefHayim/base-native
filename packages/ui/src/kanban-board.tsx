@@ -42,11 +42,13 @@ import {
 import {
   type CardHeights,
   type CardPlace,
+  type CardSize,
   type CardSpot,
   COLUMN_GAP,
   COLUMN_PADDING,
   describeCardMove,
   findSpot,
+  isMeasuredAtWidth,
   type KanbanCard,
   type KanbanColumn,
   type KanbanMove,
@@ -207,7 +209,7 @@ export function KanbanBoard<Card extends KanbanCard>({
   // The first drawing is plain columns, the same as on a server. Once every
   // height is known, each card gets a place of its own and can be carried.
   const isEveryCardMeasured = cardsByColumn.every(function isMeasured(card) {
-    return heights.has(card.id)
+    return isMeasuredAtWidth(heights.get(card.id), cardWidth)
   })
 
   if (isEveryCardMeasured && frameWidth > 0 && hasPlaces == false) {
@@ -888,13 +890,15 @@ export function KanbanBoard<Card extends KanbanCard>({
       }
     }
 
-    function rememberHeight(height: number) {
+    function rememberSize(size: CardSize) {
       setHeights(function changeHeight(oldHeights) {
-        if (oldHeights.get(card.id) == height) {
+        const oldSize = oldHeights.get(card.id)
+
+        if (oldSize?.width == size.width && oldSize.height == size.height) {
           return oldHeights
         }
 
-        return new Map(oldHeights).set(card.id, height)
+        return new Map(oldHeights).set(card.id, size)
       })
     }
 
@@ -906,7 +910,8 @@ export function KanbanBoard<Card extends KanbanCard>({
         lifted={isLifted}
         measured={hasPlaces && heights.has(card.id)}
         moveButton={drawMoveButton(card)}
-        onHeightChange={rememberHeight}
+        heights={heights}
+        onSizeChange={rememberSize}
         place={places.get(card.id) ?? { start: 0, top: 0 }}
         readingSide={readingSide}
         ref={rememberCard}

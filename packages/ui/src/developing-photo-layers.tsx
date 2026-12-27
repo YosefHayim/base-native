@@ -15,6 +15,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
+import { GLOSS_PACE, GLOSS_REACH } from './developing-photo-time'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -176,7 +177,7 @@ export function WaitingSurface() {
 // The light on the shiny surface stays in the room while the print moves.
 export function Gloss({ sway }: GlossProps) {
   const lightId = useId()
-  const translateX = Animated.multiply(sway, -1.6)
+  const translateX = Animated.multiply(sway, GLOSS_PACE)
 
   return (
     <View pointerEvents="none" style={looks.layer}>
@@ -239,8 +240,8 @@ const looks = StyleSheet.create({
     position: 'absolute',
     top: 0,
     bottom: 0,
-    start: '-40%',
-    end: '-40%',
+    start: -GLOSS_REACH,
+    end: -GLOSS_REACH,
   },
   innerEdge: {
     boxShadow:

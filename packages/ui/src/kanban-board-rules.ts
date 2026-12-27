@@ -12,7 +12,12 @@ export interface KanbanColumn {
   limit?: number
 }
 
-export type CardHeights = ReadonlyMap<string, number>
+export interface CardSize {
+  width: number
+  height: number
+}
+
+export type CardHeights = ReadonlyMap<string, CardSize>
 
 export interface CardSpot {
   columnId: string
@@ -319,7 +324,20 @@ export function pickTurn({
 }
 
 export function readCardHeight(heights: CardHeights, id: string): number {
-  return heights.get(id) ?? EXPECTED_CARD_HEIGHT
+  return heights.get(id)?.height ?? EXPECTED_CARD_HEIGHT
+}
+
+// In a narrower column the words wrap onto more lines, so a height taken at
+// another width would let the next card cover this one.
+export function isMeasuredAtWidth(
+  size: CardSize | undefined,
+  width: number,
+): boolean {
+  if (size == null) {
+    return false
+  }
+
+  return Math.abs(size.width - width) < 1
 }
 
 export interface KanbanMove {

@@ -4,7 +4,6 @@ import {
   useEffect,
   useImperativeHandle,
   useLayoutEffect,
-  useRef,
   useState,
 } from 'react'
 import {
@@ -19,7 +18,9 @@ import {
 
 import {
   CARD_GAP,
+  type CardHeights,
   type CardPlace,
+  type CardSize,
   COLUMN_PADDING,
   type KanbanCard,
 } from './kanban-board-rules'
@@ -44,7 +45,8 @@ interface KanbanCardFrameProps {
   followsFinger: boolean
   grip: ViewProps | null
   moveButton: ReactNode
-  onHeightChange: (height: number) => void
+  heights: CardHeights
+  onSizeChange: (size: CardSize) => void
 }
 
 interface KanbanGapProps {
@@ -81,22 +83,30 @@ export function KanbanCardFrame({
   followsFinger,
   grip,
   moveButton,
-  onHeightChange,
+  heights,
+  onSizeChange,
 }: KanbanCardFrameProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
-  const hasFirstPlace = useRef(false)
   const [isOnTop, setIsOnTop] = useState(lifted)
+  const [placedHeights, setPlacedHeights] = useState(heights)
+  const [wasMeasured, setWasMeasured] = useState(measured)
   const { start, top } = place
 
-  const [move] = useState(function createCardMove() {
-    return {
-      across: new Animated.Value(start),
-      down: new Animated.Value(top),
-      lift: new Animated.Value(0),
-      lean: new Animated.Value(0),
-    }
+  const [move, setMove] = useState(function createFirstMove() {
+    return createCardMove(place, lifted)
   })
+
+  const hasNewHeights = placedHeights != heights || wasMeasured != measured
+
+  // When a height becomes known or a title gets longer, the cards make room at
+  // once. They start from new values, because an iPhone sometimes doesn't draw
+  // a value that is only set while the board is being drawn.
+  if (hasNewHeights && followsFinger == false) {
+    setPlacedHeights(heights)
+    setWasMeasured(measured)
+    setMove(createCardMove(place, lifted))
+  }
 
   // A card that was let go stays above the others until it has landed.
   if (lifted && isOnTop == false) {
@@ -119,15 +129,7 @@ export function KanbanCardFrame({
 
   useLayoutEffect(
     function goToPlace() {
-      if (followsFinger) {
-        return
-      }
-
-      // Until its height is known the card only stands about right.
-      if (hasFirstPlace.current == false) {
-        hasFirstPlace.current = measured
-        move.across.setValue(start)
-        move.down.setValue(top)
+      if (followsFinger || measured == false) {
         return
       }
 
@@ -170,8 +172,10 @@ export function KanbanCardFrame({
     [isMotionReduced, lifted, move],
   )
 
-  function measureHeight(event: LayoutChangeEvent) {
-    onHeightChange(event.nativeEvent.layout.height)
+  function measureCard(event: LayoutChangeEvent) {
+    const { height, width: measuredWidth } = event.nativeEvent.layout
+
+    onSizeChange({ width: measuredWidth, height })
   }
 
   const scale = move.lift.interpolate({
@@ -187,7 +191,7 @@ export function KanbanCardFrame({
 
   return (
     <Animated.View
-      onLayout={measureHeight}
+      onLayout={measureCard}
       style={[
         looks.placed,
         {
@@ -294,6 +298,15 @@ export function CardWords({ card }: CardWordsProps) {
       )}
     </View>
   )
+}
+
+function createCardMove(place: CardPlace, isLifted: boolean) {
+  return {
+    across: new Animated.Value(place.start),
+    down: new Animated.Value(place.top),
+    lift: new Animated.Value(Number(isLifted)),
+    lean: new Animated.Value(0),
+  }
 }
 
 function createCardGlide({ across, down, place, isMotionReduced }: PlaceMove) {
