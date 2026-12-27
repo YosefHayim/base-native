@@ -12,8 +12,10 @@ import {
   type ConversationLine,
   type ConversationMessage,
   countMessagesAfter,
+  countScrolledByHand,
   pickConversationMove,
   pickKeyScroll,
+  type ScrollStand,
 } from './conversation-lines'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -28,11 +30,19 @@ interface ScrollGoal {
   height: number
 }
 
+// The line a jump was meant for, until it stands in sight.
+interface AimedLine {
+  key: string
+  height: number
+  // Where the last jump ended. Unknown while the list glides there.
+  jumpedTo: ScrollStand | null
+}
+
 interface HeldLine {
   key: string
   // From the top of the room.
   top: number
-  scrolled: number
+  stand: ScrollStand
 }
 
 interface KeyDownEvent {
@@ -52,6 +62,15 @@ interface ConversationPlace {
 const IS_WEB = Platform.OS == 'web'
 // Less than a line over the newest message still counts as being there.
 const CLOSE_TO_NEWEST = 40
+// A phone holds what is being read in place when a message comes in below.
+// Android does that after the list went to the newest one, and would push it
+// back. So there it is told to go to the newest one itself.
+export const KEPT_PLACE = {
+  minIndexForVisible: 0,
+  ...(Platform.OS == 'android' && {
+    autoscrollToTopThreshold: CLOSE_TO_NEWEST,
+  }),
+}
 const FARTHEST_VISIBLE_WAY = 3000
 const NEXT_TRY_MILLISECONDS = 40
 const STANDSTILL_MILLISECONDS = 150
@@ -68,6 +87,8 @@ export function useConversationPlace({
   const place = useRef({ scrolled: 0, roomHeight: 0, isAtNewest: true })
   const heldLine = useRef<HeldLine | null>(null)
   const drawnMessages = useRef(messages)
+  const drawnLines = useRef(lines)
+  const aimedLine = useRef<AimedLine | null>(null)
   const goal = useRef<ScrollGoal | null>(null)
   const isTravelling = useRef(false)
   const nextTry = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -109,6 +130,7 @@ export function useConversationPlace({
       if (isShown) {
         clearTimeout(nextTry.current)
         goal.current = null
+        aimedLine.current = null
         heldLine.current = null
         place.current.scrolled = 0
         place.current.isAtNewest = true
@@ -128,6 +150,7 @@ export function useConversationPlace({
       drawnMessages.current = messages
 
       if (move == 'toNewest' && isPlaced) {
+        aimedLine.current = null
         heldLine.current = null
         list.current?.scrollToOffset({
           offset: 0,
@@ -136,6 +159,13 @@ export function useConversationPlace({
       }
     },
     [messages, isMotionReduced, isPlaced],
+  )
+
+  useLayoutEffect(
+    function rememberLines() {
+      drawnLines.current = lines
+    },
+    [lines],
   )
 
   // Before the browser paints. The size of the list is only told afterwards,
@@ -151,8 +181,109 @@ export function useConversationPlace({
     clearTimeout(arrival.current)
     arrival.current = setTimeout(function arrive() {
       isTravelling.current = false
+
+      if (hasMissedAim()) {
+        goToAimedLine(false)
+        return
+      }
+
+      aimedLine.current = null
       holdLineInSight()
     }, STANDSTILL_MILLISECONDS)
+  }
+
+  // The list jumps to where it guesses a line to be. The lines around it are
+  // drawn afterwards, and can push it out of sight again.
+  function hasMissedAim() {
+    const aimed = aimedLine.current
+
+    if (IS_WEB == false || aimed == null || room.current == null) {
+      return false
+    }
+
+    if (aimed.jumpedTo != null) {
+      const wayScrolled = countScrolledByHand({
+        earlier: aimed.jumpedTo,
+        current: readStand(),
+      })
+
+      // Whoever scrolls on by hand isn't taken back.
+      if (wayScrolled != 0) {
+        return false
+      }
+    }
+
+    const row = rows.current.get(aimed.key)
+
+    if (row == null) {
+      return true
+    }
+
+    const sight = room.current.getBoundingClientRect()
+    const { top, bottom, height } = row.getBoundingClientRect()
+    const topInSight = Math.max(top, sight.top)
+    const bottomInSight = Math.min(bottom, sight.bottom)
+    const halfOfWhatFits = Math.min(height, sight.height) / 2
+
+    return bottomInSight - topInSight < halfOfWhatFits
+  }
+
+  function goToAimedLine(animated: boolean) {
+    const aimed = aimedLine.current
+
+    if (aimed == null) {
+      return
+    }
+
+    const index = drawnLines.current.findIndex(function isAimed({ key }) {
+      return key == aimed.key
+    })
+
+    if (index == -1) {
+      aimedLine.current = null
+      return
+    }
+
+    const wayToAimed = measureWayTo(aimed)
+
+    if (wayToAimed == null) {
+      goal.current = { index, height: aimed.height }
+      goToGoal(animated)
+      return
+    }
+
+    scrollTo(readScrolled() + wayToAimed, animated)
+    setIsPlaced(true)
+    rememberJump(animated)
+  }
+
+  // Once a line is drawn, its place is measured. The list isn't told when a
+  // line moves in a browser, and keeps going to where it stood before.
+  function measureWayTo({ key, height: heightInRoom }: AimedLine) {
+    const row = rows.current.get(key)
+    const { roomHeight } = place.current
+
+    if (
+      IS_WEB == false ||
+      row == null ||
+      room.current == null ||
+      roomHeight == 0
+    ) {
+      return null
+    }
+
+    const sight = room.current.getBoundingClientRect()
+    const { top, height } = row.getBoundingClientRect()
+    const drawnScale = sight.height / roomHeight
+    const wantedTop = sight.top + (sight.height - height) * (1 - heightInRoom)
+
+    return (wantedTop - top) / drawnScale
+  }
+
+  function rememberJump(animated: boolean) {
+    if (aimedLine.current != null && animated == false) {
+      aimedLine.current.jumpedTo = readStand()
+    }
   }
 
   function scrollTo(offset: number, animated: boolean) {
@@ -167,6 +298,7 @@ export function useConversationPlace({
     const isNear = place.current.scrolled < FARTHEST_VISIBLE_WAY
 
     goal.current = null
+    aimedLine.current = null
     scrollTo(0, isNear)
   }
 
@@ -187,9 +319,13 @@ export function useConversationPlace({
 
     // A line that was never drawn has no known place. The list says so at once,
     // and comeCloser sets the goal again.
-    if (goal.current == null) {
-      setIsPlaced(true)
+    if (goal.current != null) {
+      return
     }
+
+    setIsPlaced(true)
+
+    rememberJump(animated)
   }
 
   function comeCloser({ index, averageItemLength }: ScrollToIndexFailure) {
@@ -203,16 +339,8 @@ export function useConversationPlace({
   }
 
   function goToMessage(messageId: string) {
-    const index = lines.findIndex(function isMessage({ key }) {
-      return key == messageId
-    })
-
-    if (index == -1) {
-      return
-    }
-
-    goal.current = { index, height: 0.7 }
-    goToGoal(true)
+    aimedLine.current = { key: messageId, height: 0.7, jumpedTo: null }
+    goToAimedLine(true)
   }
 
   function rememberRow(key: string, row: ViewInstance | null) {
@@ -240,7 +368,7 @@ export function useConversationPlace({
         heldLine.current = {
           key,
           top: top - sight.top,
-          scrolled: readScrolled(),
+          stand: readStand(),
         }
         return
       }
@@ -249,36 +377,63 @@ export function useConversationPlace({
 
   function keepHeldLine() {
     const held = heldLine.current
+    const { roomHeight, isAtNewest: isReadingNewest } = place.current
 
-    if (held == null || room.current == null || place.current.isAtNewest) {
+    if (held == null || room.current == null || isReadingNewest) {
+      return
+    }
+
+    // The list tells its height a moment after it is drawn.
+    if (roomHeight == 0) {
       return
     }
 
     const row = rows.current.get(held.key)
 
+    // The list forgets lines that are far away.
     if (row == null) {
+      holdLineInSight()
       return
     }
 
     const sight = room.current.getBoundingClientRect()
     const top = row.getBoundingClientRect().top - sight.top
     // The whole screen can be drawn smaller, as on a page that shows a phone.
-    const drawnScale = sight.height / place.current.roomHeight
-    const wayMoved = (held.top - top) / drawnScale
-    const scrolled = readScrolled()
+    const drawnScale = sight.height / roomHeight
+    const stand = readStand()
+    const wayScrolled = countScrolledByHand({
+      earlier: held.stand,
+      current: stand,
+    })
+
     // What the reader scrolled since then is not a jump.
-    const wayPushed = wayMoved + scrolled - held.scrolled
+    held.top += wayScrolled * drawnScale
+    held.stand = stand
+
+    const wayPushed = (held.top - top) / drawnScale
 
     if (Math.abs(wayPushed) < 0.5) {
       return
     }
 
-    held.scrolled = scrolled + wayPushed
-    held.top = top + wayPushed * drawnScale
     list.current?.scrollToOffset({
-      offset: held.scrolled,
+      offset: stand.scrolled + wayPushed,
       animated: false,
     })
+    held.stand = readStand()
+
+    const wayPutBack = held.stand.scrolled - stand.scrolled
+    const isEndInTheWay = Math.abs(wayPushed - wayPutBack) > 1
+
+    // The list can't go past its ends. What is seen then is the new place, or
+    // the line would jump later, once there is room.
+    if (isEndInTheWay) {
+      held.top = top + wayPutBack * drawnScale
+    }
+  }
+
+  function readStand(): ScrollStand {
+    return { scrolled: readScrolled(), farthest: readFarthest() }
   }
 
   // The scroll event of this frame may still be on its way, so ask the list.
@@ -297,11 +452,27 @@ export function useConversationPlace({
     return place.current.scrolled
   }
 
+  // How far up the oldest end is.
+  function readFarthest() {
+    const scroller: unknown = list.current?.getScrollableNode()
+
+    if (
+      typeof scroller == 'object' &&
+      scroller != null &&
+      'scrollHeight' in scroller &&
+      typeof scroller.scrollHeight == 'number'
+    ) {
+      return scroller.scrollHeight - place.current.roomHeight
+    }
+
+    return Number.POSITIVE_INFINITY
+  }
+
   function followContent() {
     if (isPlaced == false) {
       if (goal.current == null) {
-        goal.current = { index: unreadIndex, height: 1 }
-        goToGoal(false)
+        aimedLine.current = { key: 'unread', height: 1, jumpedTo: null }
+        goToAimedLine(false)
       }
 
       return
@@ -329,7 +500,41 @@ export function useConversationPlace({
       return
     }
 
+    if (isHeldLineStill()) {
+      return
+    }
+
     holdLineInSight()
+  }
+
+  // Nobody scrolled when the list was only put back in its place. Holding the
+  // same line again would take each rounded pixel for its new place.
+  function isHeldLineStill() {
+    const held = heldLine.current
+
+    if (held == null || room.current == null) {
+      return false
+    }
+
+    const row = rows.current.get(held.key)
+
+    if (row == null) {
+      return false
+    }
+
+    const sight = room.current.getBoundingClientRect()
+    const { top, bottom } = row.getBoundingClientRect()
+
+    if (top >= sight.bottom || bottom <= sight.top) {
+      return false
+    }
+
+    const wayScrolled = countScrolledByHand({
+      earlier: held.stand,
+      current: readStand(),
+    })
+
+    return wayScrolled == 0
   }
 
   // Upside down, a browser would take the arrow keys the wrong way round.
@@ -341,6 +546,8 @@ export function useConversationPlace({
 
     if (distance != 0) {
       event.preventDefault()
+      goal.current = null
+      aimedLine.current = null
       scrollTo(place.current.scrolled + distance, false)
     }
   }
