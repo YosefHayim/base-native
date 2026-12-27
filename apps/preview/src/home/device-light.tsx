@@ -149,9 +149,9 @@ const looks = StyleSheet.create({
     top: 0,
     left: 0,
     zIndex: 3,
-    // In a gradient, a phone ignores how see-through a color is, so the whole
+    // In a gradient, Android ignores how see-through a color is, so the whole
     // reflection is made as weak as its color.
-    opacity: Platform.select({ web: 1, default: 0.2 }),
+    opacity: Platform.select({ android: 0.2, default: 1 }),
   },
   ground: {
     position: 'absolute',
