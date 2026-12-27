@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { Button } from 'base-native/button'
 import { type Direction, DirectionProvider } from 'base-native/direction'
 import {
+  listSocialPlatforms,
   SocialButton,
   type SocialButtonStatus,
 } from 'base-native/social-button'
@@ -10,8 +11,13 @@ import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor, within } from 'storybook/test'
 
 import copy from '@/copy/social-button.json'
+import { ThemeScope } from '@/docs/theme-scope'
 import { SocialButtonPreview } from '@/pages/social-button-preview'
 import { SocialButtonShowcase } from '@/pages/social-button-showcase'
+import {
+  drawPageWithoutWords,
+  measureWordsContrast,
+} from '@/stories/words-contrast'
 
 const meta = {
   title: 'Social button',
@@ -51,6 +57,10 @@ function SignInScreen() {
     setStatus('failed')
   }
 
+  function finish() {
+    setStatus('done')
+  }
+
   return (
     <View>
       <Text>{`Started ${startCount} times`}</Text>
@@ -63,11 +73,44 @@ function SignInScreen() {
         onPress={signIn}
       />
       <Button entrance="none" label="Fail" onPress={fail} />
+      <Button entrance="none" label="Finish" onPress={finish} />
     </View>
   )
 }
 
-async function pressTwiceAndFail({ canvas, userEvent }: PlayStep) {
+// The browser says the words of this part aloud when they change.
+function readSpokenWords(canvasElement: HTMLElement) {
+  return canvasElement.querySelector('[aria-live="polite"]')
+}
+
+async function finishSigningIn({ canvas, canvasElement, userEvent }: PlayStep) {
+  const signInButton = canvas.getByRole('button', {
+    name: copy.showcaseGoogle,
+  })
+
+  const sizeBefore = signInButton.getBoundingClientRect()
+
+  await expect(readSpokenWords(canvasElement)).toHaveTextContent('')
+
+  await userEvent.click(signInButton)
+  await canvas.findByRole('button', { name: `${copy.showcaseGoogle}, Loading` })
+  await expect(readSpokenWords(canvasElement)).toHaveTextContent('Loading')
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Finish' }))
+  await canvas.findByRole('button', { name: `${copy.showcaseGoogle}, Done` })
+  await expect(readSpokenWords(canvasElement)).toHaveTextContent('Done')
+
+  const sizeWhenDone = signInButton.getBoundingClientRect()
+
+  await expect(sizeWhenDone.width).toBe(sizeBefore.width)
+  await expect(sizeWhenDone.height).toBe(sizeBefore.height)
+}
+
+async function pressTwiceAndFail({
+  canvas,
+  canvasElement,
+  userEvent,
+}: PlayStep) {
   const signInButton = canvas.getByRole('button', {
     name: copy.showcaseGoogle,
   })
@@ -87,6 +130,9 @@ async function pressTwiceAndFail({ canvas, userEvent }: PlayStep) {
   await canvas.findByRole('button', {
     name: `${copy.showcaseGoogle}, ${copy.showcaseTryAgain}`,
   })
+  await expect(readSpokenWords(canvasElement)).toHaveTextContent(
+    copy.showcaseTryAgain,
+  )
 
   await canvas.findByRole('button', { name: copy.showcaseGoogle }, LONG_WAIT)
   await userEvent.click(signInButton)
@@ -198,6 +244,111 @@ function showLongWordsRightToLeft() {
   return <LongWords direction="rtl" />
 }
 
+function EveryLogo() {
+  const [status, setStatus] = useState<SocialButtonStatus>('idle')
+
+  function startWaiting() {
+    setStatus('loading')
+  }
+
+  return (
+    <View>
+      <Button entrance="none" label="Wait" onPress={startWaiting} />
+
+      {THEME_MODES.map(function showTheme(themeMode) {
+        return (
+          <ThemeScope key={themeMode} themeMode={themeMode}>
+            <View>
+              <LogosInBothColors status={status} />
+            </View>
+          </ThemeScope>
+        )
+      })}
+    </View>
+  )
+}
+
+interface LogosInBothColorsProps {
+  status: SocialButtonStatus
+}
+
+function LogosInBothColors({ status }: LogosInBothColorsProps) {
+  return listSocialPlatforms().map(function showBothColors(platform) {
+    return (
+      <View key={platform} style={looks.narrow}>
+        <SocialButton
+          entrance="none"
+          label={LOGO_WORDS}
+          platform={platform}
+          status={status}
+        />
+        <SocialButton
+          entrance="none"
+          label={LOGO_WORDS}
+          platform={platform}
+          status={status}
+          variant="color"
+        />
+      </View>
+    )
+  })
+}
+
+async function compareWordsContrast({
+  canvas,
+  canvasElement,
+  userEvent,
+}: PlayStep) {
+  const allWords = canvas.getAllByText(LOGO_WORDS)
+  const restingPage = await drawPageWithoutWords(canvasElement)
+
+  const restingContrasts = allWords.map(function measureAtRest(words) {
+    return measureWordsContrast(restingPage, words)
+  })
+
+  await expect(allWords).toHaveLength(84)
+  await expect(Math.max(...restingContrasts)).toBeGreaterThan(15)
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Wait' }))
+
+  for (const waitMilliseconds of MOMENTS_OF_WAITING) {
+    await wait(waitMilliseconds)
+
+    const waitingPage = await drawPageWithoutWords(canvasElement)
+
+    for (const [position, words] of allWords.entries()) {
+      const restingContrast = restingContrasts[position] ?? 0
+      const lowestAllowed = Math.min(READABLE_CONTRAST, restingContrast)
+      const waitingContrast = measureWordsContrast(waitingPage, words)
+
+      await expect(waitingContrast).toBeGreaterThan(lowestAllowed - 0.05)
+    }
+  }
+}
+
+function wait(milliseconds: number) {
+  return new Promise(function continueLater(resolve) {
+    setTimeout(resolve, milliseconds)
+  })
+}
+
+const THEME_MODES = ['light', 'dark'] as const
+const LOGO_WORDS = 'Continue with this logo'
+const READABLE_CONTRAST = 4.5
+const MOMENTS_OF_WAITING = [700, 450, 450, 450, 450, 450, 450, 450]
+
+async function readIconOnlyName({ canvas }: PlayStep) {
+  await expect(canvas.getByRole('button', { name: 'Google' })).toBeVisible()
+}
+
+function showIconOnly() {
+  return <SocialButton entrance="none" platform="google" />
+}
+
+function showEveryLogo() {
+  return <EveryLogo />
+}
+
 function showShowcase() {
   return <SocialButtonShowcase />
 }
@@ -215,6 +366,21 @@ export const SignIn: Story = { render: showShowcase, play: signInWithGoogle }
 export const OnePressUntilItFails: Story = {
   render: showSignInScreen,
   play: pressTwiceAndFail,
+}
+
+export const DoneIsSpoken: Story = {
+  render: showSignInScreen,
+  play: finishSigningIn,
+}
+
+export const IconOnlyHasAName: Story = {
+  render: showIconOnly,
+  play: readIconOnlyName,
+}
+
+export const WordsStayReadable: Story = {
+  render: showEveryLogo,
+  play: compareWordsContrast,
 }
 
 export const LongerWords: Story = {
