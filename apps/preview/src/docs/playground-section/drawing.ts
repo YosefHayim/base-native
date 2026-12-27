@@ -8,7 +8,9 @@ import {
 
 import {
   listImportedNames,
+  nameChosenValue,
   type Playground,
+  readChosenValue,
   readControlName,
   readSettingChange,
 } from './playground'
@@ -93,7 +95,9 @@ export function readStartValues(playground: Playground): SettingValues {
     const partName = importedNames.get(element.type)?.name ?? ''
 
     for (const [propName, propValue] of Object.entries(element.props)) {
-      startValues[createSettingId(partName, propName)] = propValue
+      const settingId = createSettingId(partName, propName)
+
+      startValues[settingId] = nameChosenValue(playground, propName, propValue)
     }
   }
 
@@ -129,7 +133,11 @@ export function drawWithSettings(
       const isChanged = setting.id in changedValues
 
       if (isChanged && setting.partName == partName) {
-        changedProps[setting.name] = changedValues[setting.id]
+        changedProps[setting.name] = readChosenValue(
+          playground,
+          setting.name,
+          changedValues[setting.id],
+        )
       }
     }
 
