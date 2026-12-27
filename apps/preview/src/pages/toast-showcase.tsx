@@ -8,112 +8,110 @@ import copy from '@/copy/toast.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
 // The page has more examples, and each shows only its own toasts.
-const INVOICE_TOASTER = 'invoices'
-
-interface Invoice {
-  company: string
-  amount: string
-}
-
-interface InvoiceRowProps {
-  invoice: Invoice
-  onArchive: (invoice: Invoice) => void
-}
+const ROTA_TOASTER = 'rota'
 
 export function ToastShowcase() {
-  const [archivedCompanies, setArchivedCompanies] = useState<string[]>([])
+  const [isSaved, setIsSaved] = useState(false)
 
-  const openInvoices = copy.showcaseInvoices.filter(function isOpen(invoice) {
-    return archivedCompanies.includes(invoice.company) == false
-  })
+  function takeBack() {
+    setIsSaved(false)
+  }
 
-  function archiveInvoice(invoice: Invoice) {
-    setArchivedCompanies(archivedCompanies.concat(invoice.company))
+  function saveRota() {
+    setIsSaved(true)
 
-    function takeBack() {
-      setArchivedCompanies(function restoreInvoice(companies) {
-        return companies.filter(function isOtherCompany(company) {
-          return company != invoice.company
-        })
-      })
-    }
-
-    toast.success(copy.showcaseToastTitle, {
-      description: invoice.company,
+    toast.success(copy.savedTitle, {
+      description: copy.savedLine,
       actionLabel: copy.action,
       onActionPress: takeBack,
-      toasterId: INVOICE_TOASTER,
+      toasterId: ROTA_TOASTER,
+    })
+  }
+
+  function exportRota() {
+    toast.warning(copy.storageTitle, {
+      description: copy.storageLine,
+      toasterId: ROTA_TOASTER,
+    })
+  }
+
+  function sendRota() {
+    toast.error(copy.notSentTitle, {
+      description: copy.notSentLine,
+      toasterId: ROTA_TOASTER,
     })
   }
 
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
-
-      <View style={looks.invoices}>
-        {openInvoices.map(function showInvoice(invoice) {
-          return (
-            <InvoiceRow
-              invoice={invoice}
-              key={invoice.company}
-              onArchive={archiveInvoice}
-            />
-          )
-        })}
-
-        {openInvoices.length == 0 && (
-          <Text style={looks.line}>{copy.showcaseEmpty}</Text>
-        )}
+      <View style={looks.heading}>
+        <Text style={looks.title}>{copy.showcaseTitle}</Text>
+        <Text style={looks.line}>
+          {isSaved && copy.showcaseSaved}
+          {isSaved == false && copy.showcaseNotSaved}
+        </Text>
       </View>
 
-      <Toaster closeLabel={copy.closeLabel} toasterId={INVOICE_TOASTER} />
+      <View style={looks.days}>
+        {copy.showcaseDays.map(function showDay({ day, people }) {
+          return (
+            <View key={day} style={looks.day}>
+              <Text style={looks.label}>{day}</Text>
+              <Text style={looks.line}>{people}</Text>
+            </View>
+          )
+        })}
+      </View>
+
+      <View style={looks.buttons}>
+        <Button
+          entrance="none"
+          label={copy.showcaseSave}
+          onPress={saveRota}
+          style={looks.button}
+        />
+        <Button
+          entrance="none"
+          label={copy.showcaseExport}
+          onPress={exportRota}
+          style={looks.button}
+          variant="secondary"
+        />
+        <Button
+          entrance="none"
+          label={copy.showcaseSend}
+          onPress={sendRota}
+          style={looks.button}
+          variant="secondary"
+        />
+      </View>
+
+      <Toaster
+        closeLabel={copy.closeLabel}
+        position="top-center"
+        toasterId={ROTA_TOASTER}
+      />
     </ShowcaseSheet>
   )
 }
 
-function InvoiceRow({ invoice, onArchive }: InvoiceRowProps) {
-  function handleArchive() {
-    onArchive(invoice)
-  }
-
-  return (
-    <View style={looks.invoice}>
-      <View style={looks.words}>
-        <Text style={looks.label}>{invoice.company}</Text>
-        <Text style={looks.line}>{invoice.amount}</Text>
-      </View>
-
-      <Button
-        entrance="none"
-        label={copy.showcaseArchive}
-        onPress={handleArchive}
-        size="sm"
-        variant="outline"
-      />
-    </View>
-  )
-}
-
 const looks = StyleSheet.create({
+  heading: {
+    gap: 2,
+  },
   title: {
     color: design.foreground,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: -0.4,
   },
-  // Keeps its height, so the sheet does not jump when a row leaves.
-  invoices: {
-    minHeight: 244,
-    gap: 16,
+  days: {
+    gap: 14,
   },
-  invoice: {
+  day: {
     flexDirection: 'row',
-    alignItems: 'center',
+    justifyContent: 'space-between',
     gap: 16,
-  },
-  words: {
-    flex: 1,
-    gap: 2,
   },
   label: {
     color: design.foreground,
@@ -124,5 +122,12 @@ const looks = StyleSheet.create({
     color: design.mutedForeground,
     fontSize: 13,
     lineHeight: 19,
+  },
+  buttons: {
+    flexDirection: 'row',
+    gap: design.actionGap,
+  },
+  button: {
+    flexGrow: 1,
   },
 })

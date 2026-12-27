@@ -5,7 +5,13 @@ import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/button.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
-import { SyncingButton, WorkingButton } from '@/pages/button-status-samples'
+import {
+  CartButtons,
+  DeletePhotoButton,
+  LockedButton,
+  SyncingButton,
+  WorkingButton,
+} from '@/pages/button-status-samples'
 import en from '../en.json'
 
 interface LookSample {
@@ -143,6 +149,20 @@ export function ButtonPreview() {
 
         <SampleCase api={copy.syncApi} name={copy.syncName} span="third">
           <SyncingButton />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.reasonNote} title={copy.reasonTitle}>
+        <SampleCase api={copy.deleteApi} name={copy.deleteName} span="third">
+          <DeletePhotoButton />
+        </SampleCase>
+
+        <SampleCase api={copy.lockedApi} name={copy.lockedName} span="third">
+          <LockedButton />
+        </SampleCase>
+
+        <SampleCase api={copy.cartApi} name={copy.cartName} span="third">
+          <CartButtons />
         </SampleCase>
       </SampleGroup>
 

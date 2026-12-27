@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 
 import { CalendarCell, type CellKeyboard } from './calendar-cell'
@@ -17,11 +17,25 @@ import {
   isPeriodAllowed,
   writePeriodKey,
 } from './calendar-periods'
+import { CalendarRangeBand } from './calendar-range-band'
+import {
+  canRangeGrow,
+  type RangeStretch,
+  readRangeStretch,
+  readShownDays,
+} from './calendar-range-places'
 import type { Design } from './design'
-import { prepareLooks, useLanguage, useLooks } from './design-provider'
+import {
+  prepareLooks,
+  useDesign,
+  useLanguage,
+  useLooks,
+} from './design-provider'
 import type { WeekStart } from './language'
 import { useLocale } from './locale'
 import { Text } from './text'
+import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
+import { useSelectionMotion } from './use-selection-motion'
 
 interface CalendarDayGridProps {
   month: Date
@@ -31,6 +45,8 @@ interface CalendarDayGridProps {
   showOutsideDays: boolean
   today: Date
   limits: CalendarLimits
+  // Not shown any more, it is on its way out.
+  isShown: boolean
   createKeyboard: (date: Date) => CellKeyboard
   onDayPress: (day: Date) => void
 }
@@ -50,6 +66,13 @@ export interface CalendarDayButtonProps {
 
 interface CalendarDayProps extends CalendarDayButtonProps {
   keyboard: CellKeyboard | null
+  // While a range grows its band draws the colors, and the day only its number.
+  growing?: boolean
+}
+
+interface DayOnMarkProps {
+  day: Date
+  today: boolean
 }
 
 const WEEK_GAP = 2
@@ -66,17 +89,41 @@ export function readDayGridSize(weekCount: number, design: Design) {
 export function CalendarDayGrid({
   month,
   mode,
-  selectedDay,
-  selectedSpan,
+  selectedDay: currentDay,
+  selectedSpan: currentSpan,
   showOutsideDays,
   today,
   limits,
+  isShown,
   createKeyboard,
   onDayPress,
 }: CalendarDayGridProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
   const { weekStartsOn } = useLanguage()
+  const isLiquid = useSelectionMotion() == 'liquid'
   const weeks = listMonthWeeks(month, showOutsideDays, weekStartsOn)
+  const { selectedDay, selectedSpan } = useChoiceOfShownMonth({
+    isShown,
+    choice: { selectedDay: currentDay, selectedSpan: currentSpan },
+  })
+
+  const [isBandGrowing, setIsBandGrowing] = useState(false)
+  const stretch = readRangeStretch(weeks, selectedSpan)
+  const rangeNumber = useRangeNumber(stretch)
+  const hasBand = mode == 'range' && isLiquid && stretch != null
+
+  function showDayOnMark(place: number) {
+    const cell = weeks[Math.floor(place / DAYS_IN_WEEK)]?.[place % DAYS_IN_WEEK]
+
+    if (cell == null || cell.kind == 'empty') {
+      return null
+    }
+
+    return (
+      <DayOnMark day={cell.day} today={isSameCalendarDay(cell.day, today)} />
+    )
+  }
 
   function showCell(cell: MonthCell) {
     const { day } = cell
@@ -97,6 +144,7 @@ export function CalendarDayGrid({
       <CalendarDay
         day={day}
         disabled={isPeriodAllowed('days', day, limits) == false}
+        growing={hasBand && isBandGrowing}
         key={dayKey}
         keyboard={createKeyboard(day)}
         outside={cell.isOutside}
@@ -112,7 +160,23 @@ export function CalendarDayGrid({
   }
 
   return (
-    <View style={looks.grid}>
+    <TravellingMarkRoom
+      inFront={true}
+      markStyle={looks.chosenDay}
+      radius={design.radiusMedium}
+      style={looks.grid}
+    >
+      {hasBand && (
+        <CalendarRangeBand
+          key={rangeNumber}
+          goal={stretch}
+          showDayOnMark={showDayOnMark}
+          shownDays={readShownDays(weeks)}
+          weekGap={WEEK_GAP}
+          onGrowingChange={setIsBandGrowing}
+        />
+      )}
+
       <CalendarWeekdays />
 
       {weeks.map(function showWeek(week) {
@@ -122,6 +186,71 @@ export function CalendarDayGrid({
           </View>
         )
       })}
+    </TravellingMarkRoom>
+  )
+}
+
+interface MonthChoice {
+  selectedDay: Date | null
+  selectedSpan: CalendarSpan | null
+}
+
+interface ChoiceOfMonth {
+  isShown: boolean
+  choice: MonthChoice
+}
+
+// A month on its way out keeps the day it had. The new one comes with its month.
+function useChoiceOfShownMonth({ isShown, choice }: ChoiceOfMonth) {
+  const [lastChoice, setLastChoice] = useState(choice)
+
+  if (isShown == false) {
+    return lastChoice
+  }
+
+  const hasChanged =
+    lastChoice.selectedDay != choice.selectedDay ||
+    lastChoice.selectedSpan != choice.selectedSpan
+
+  if (hasChanged) {
+    setLastChoice(choice)
+  }
+
+  return choice
+}
+
+// Another range gets another number, so it stands at once instead of growing
+// out of the one before.
+function useRangeNumber(stretch: RangeStretch | null): number {
+  const [last, setLast] = useState({ stretch, rangeNumber: 0 })
+  const isSame =
+    last.stretch?.start == stretch?.start && last.stretch?.end == stretch?.end
+
+  if (isSame) {
+    return last.rangeNumber
+  }
+
+  let { rangeNumber } = last
+
+  if (canRangeGrow(last.stretch, stretch) == false) {
+    rangeNumber += 1
+  }
+
+  setLast({ stretch, rangeNumber })
+
+  return rangeNumber
+}
+
+// The number of a day once more, as it looks where the mark lies over it.
+function DayOnMark({ day, today }: DayOnMarkProps) {
+  const looks = useLooks(describeLooks)
+
+  return (
+    <View style={looks.day}>
+      <Text style={[looks.dayLabel, looks.chosenDayLabel]}>
+        {String(day.getDate())}
+      </Text>
+      {today && <View style={[looks.todayMark, looks.chosenTodayMark]} />}
     </View>
   )
 }
@@ -160,12 +289,19 @@ export function CalendarDay({
   rangeMiddle = false,
   disabled = false,
   keyboard,
+  growing = false,
   onPress,
   style,
 }: CalendarDayProps) {
   const looks = useLooks(describeLooks)
   const locale = useLocale()
   const isChosen = selected || rangeStart || rangeEnd
+  const { stopRef, hasOwnMark } = useMarkStop(
+    selected,
+    <DayOnMark day={day} today={today} />,
+  )
+  const isRangeEnd = rangeStart || rangeEnd
+  const isFilled = hasOwnMark || (isRangeEnd && growing == false)
 
   function press() {
     onPress?.()
@@ -173,14 +309,15 @@ export function CalendarDay({
 
   return (
     <CalendarCell
+      cellRef={stopRef}
       isChosen={isChosen}
       isDisabled={disabled}
       keyboard={keyboard}
       label={writeSpokenDay(day, locale)}
       style={[
         looks.day,
-        rangeMiddle && looks.middleDay,
-        isChosen && looks.chosenDay,
+        rangeMiddle && growing == false && looks.middleDay,
+        isFilled && looks.chosenDay,
         disabled && looks.disabledDay,
         style,
       ]}
@@ -191,13 +328,13 @@ export function CalendarDay({
           looks.dayLabel,
           outside && rangeMiddle == false && looks.quietDayLabel,
           disabled && looks.quietDayLabel,
-          isChosen && looks.chosenDayLabel,
+          isFilled && looks.chosenDayLabel,
         ]}
       >
         {String(day.getDate())}
       </Text>
       {today && (
-        <View style={[looks.todayMark, isChosen && looks.chosenTodayMark]} />
+        <View style={[looks.todayMark, isFilled && looks.chosenTodayMark]} />
       )}
     </CalendarCell>
   )
