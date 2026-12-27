@@ -5,8 +5,8 @@ import copy from '@/copy/signature-pad.json'
 import { createPlayground } from '../playground-section/playground'
 
 const looks = {
-  pad: { width: 320 },
-}
+  pad: { width: 320, maxWidth: '100%' },
+} as const
 
 export const signaturePadPlayground = createPlayground({
   control: SignaturePad,

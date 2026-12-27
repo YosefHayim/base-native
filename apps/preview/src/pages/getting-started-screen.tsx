@@ -58,6 +58,10 @@ export function GettingStartedScreen() {
         <CodeBox sample={copy.ownCode} />
       </Step>
 
+      <Step line={copy.datesLine} title={copy.datesTitle}>
+        <CodeBox sample={copy.datesCode} />
+      </Step>
+
       <View style={looks.ending}>
         <Button
           entrance="none"

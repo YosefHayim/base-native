@@ -1,16 +1,14 @@
-import { useEffect, useState } from 'react'
 import {
-  Animated,
-  Easing,
-  Platform,
   type StyleProp,
   StyleSheet,
   Text,
   View,
   type ViewStyle,
 } from 'react-native'
-import Svg, { Circle } from 'react-native-svg'
+import Svg, { Circle, Path } from 'react-native-svg'
 
+import { EndlessMove } from './endless-move'
+import type { MoveStop } from './endless-move-stops'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -25,6 +23,15 @@ interface SpinnerProps {
   entrance?: EntrancePreset
 }
 
+interface TurningArcProps {
+  size: SpinnerSize
+}
+
+interface HalfArcProps {
+  side: number
+  half: 'first' | 'second'
+}
+
 export function Spinner({
   size = 'md',
   label = null,
@@ -32,122 +39,14 @@ export function Spinner({
   entrance = 'rise',
 }: SpinnerProps) {
   const looks = useLooks(describeLooks)
-  const theme = useTheme()
-  const isMotionReduced = useReducedMotion()
-  const [spin] = useState(createSpin)
-  const [draw] = useState(createDraw)
-  const side = readSpinnerSide(size)
-  const radius = (side - spinnerStroke) / 2
-  const center = side / 2
-  const circumference = 2 * Math.PI * radius
-  const [dashOffset, setDashOffset] = useState(circumference)
-
-  useEffect(
-    function followArc() {
-      function rememberDrawn(drawn: { value: number }) {
-        setDashOffset(readDashOffset(circumference, drawn.value))
-      }
-
-      const follow = draw.addListener(rememberDrawn)
-
-      function stopFollow() {
-        draw.removeListener(follow)
-      }
-
-      return stopFollow
-    },
-    [circumference, draw],
-  )
-
-  useEffect(
-    function turnArc() {
-      const spinTurnMilliseconds = pickTurnMilliseconds(isMotionReduced)
-      const isWeb = Platform.OS == 'web'
-
-      const turn = Animated.timing(spin, {
-        toValue: SPIN_END,
-        duration: spinTurnMilliseconds,
-        easing: Easing.linear,
-        useNativeDriver: isWeb == false,
-      })
-
-      // The arc length is read in JavaScript, so the native driver cannot run it.
-      const drawArc = Animated.timing(draw, {
-        toValue: SPIN_END,
-        duration: spinTurnMilliseconds,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: false,
-      })
-
-      const spinLoop = Animated.loop(turn)
-      const drawLoop = Animated.loop(drawArc)
-
-      spinLoop.start()
-
-      if (isMotionReduced) {
-        draw.setValue(CALM_ARC)
-      } else {
-        drawLoop.start()
-      }
-
-      function stopSpin() {
-        spinLoop.stop()
-        drawLoop.stop()
-      }
-
-      return stopSpin
-    },
-    [draw, isMotionReduced, spin],
-  )
-
-  const rotation = spin.interpolate({
-    inputRange: [SPIN_START, SPIN_END],
-    outputRange: ['0deg', '360deg'],
-  })
-
-  const spinLook = { transform: [{ rotate: rotation }] }
-  const chosenSize = pickSpinnerBox(size)
-  const dash = `${circumference} ${circumference}`
-  const arcs = (
-    <Svg height={side} width={side}>
-      <Circle
-        cx={center}
-        cy={center}
-        fill="none"
-        r={radius}
-        stroke={theme.border}
-        strokeWidth={spinnerStroke}
-      />
-
-      <Circle
-        cx={center}
-        cy={center}
-        fill="none"
-        r={radius}
-        stroke={theme.foreground}
-        strokeDasharray={dash}
-        strokeDashoffset={dashOffset}
-        strokeLinecap="round"
-        strokeWidth={spinnerStroke}
-      />
-    </Svg>
-  )
-
   const isLabelMissing = label == null
 
   if (isLabelMissing) {
-    const arcLook = [chosenSize, style]
-
     return (
-      <Entrance preset={entrance} style={arcLook}>
-        <Animated.View
-          accessibilityLabel="Loading"
-          accessible={true}
-          role="status"
-          style={[chosenSize, spinLook]}
-        >
-          {arcs}
-        </Animated.View>
+      <Entrance preset={entrance} style={[pickSpinnerBox(size), style]}>
+        <View accessibilityLabel="Loading" accessible={true} role="status">
+          <TurningArc size={size} />
+        </View>
       </Entrance>
     )
   }
@@ -160,13 +59,100 @@ export function Spinner({
         role="status"
         style={[looks.beside, style]}
       >
-        <Animated.View accessible={false} style={[chosenSize, spinLook]}>
-          {arcs}
-        </Animated.View>
+        <TurningArc size={size} />
 
         <Text style={looks.label}>{label}</Text>
       </View>
     </Entrance>
+  )
+}
+
+function TurningArc({ size }: TurningArcProps) {
+  const theme = useTheme()
+  const isMotionReduced = useReducedMotion()
+  const side = readSpinnerSide(size)
+  const center = side / 2
+  const radius = findRadius(side)
+
+  const ring = (
+    <Circle
+      cx={center}
+      cy={center}
+      fill="none"
+      r={radius}
+      stroke={theme.border}
+      strokeWidth={spinnerStroke}
+    />
+  )
+
+  // With less motion a quarter turns slowly and keeps its length.
+  if (isMotionReduced) {
+    return (
+      <EndlessMove stops={calmTurn} style={pickSpinnerBox(size)}>
+        <Svg height={side} width={side}>
+          {ring}
+          <Path
+            d={`M${center} ${center - radius} a${radius} ${radius} 0 0 1 ${radius} ${radius}`}
+            fill="none"
+            stroke={theme.foreground}
+            strokeLinecap="round"
+            strokeWidth={spinnerStroke}
+          />
+        </Svg>
+      </EndlessMove>
+    )
+  }
+
+  return (
+    <EndlessMove stops={turn} style={pickSpinnerBox(size)}>
+      <Svg height={side} width={side}>
+        {ring}
+        <Circle
+          cx={center}
+          cy={center - radius}
+          fill={theme.foreground}
+          r={spinnerStroke / 2}
+        />
+      </Svg>
+      <HalfArc half="first" side={side} />
+      <HalfArc half="second" side={side} />
+    </EndlessMove>
+  )
+}
+
+// The arc grows by turning two half circles into view, each behind a window
+// over its own half. A turn runs without JavaScript, the length of a line not.
+function HalfArc({ side, half }: HalfArcProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const radius = findRadius(side)
+  const { start, end, sweepsRight, tipDirection, stops } = halves[half]
+
+  // The second window reaches one pixel over the first, so no gap shows there.
+  const windowStart = start * side
+  const windowEnd = Math.min(end * side + 1, side)
+  const windowPlace = { left: windowStart, width: windowEnd - windowStart }
+  const arcPlace = { left: -windowStart, width: side, height: side }
+
+  return (
+    <View style={[looks.window, windowPlace]}>
+      <EndlessMove stops={stops} style={[looks.arc, arcPlace]}>
+        <Svg height={side} width={side}>
+          <Path
+            d={`M${side / 2} ${side / 2 - radius} a${radius} ${radius} 0 0 ${sweepsRight} 0 ${2 * radius}`}
+            fill="none"
+            stroke={theme.foreground}
+            strokeWidth={spinnerStroke}
+          />
+          <Circle
+            cx={side / 2}
+            cy={side / 2 + radius * tipDirection}
+            fill={theme.foreground}
+            r={spinnerStroke / 2}
+          />
+        </Svg>
+      </EndlessMove>
+    </View>
   )
 }
 
@@ -182,21 +168,23 @@ function describeLooks(theme: Theme) {
       color: theme.mutedForeground,
       fontSize: theme.labelSize,
     },
+    window: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      overflow: 'hidden',
+    },
+    arc: {
+      position: 'absolute',
+      top: 0,
+    },
   })
 
   return looks
 }
 
-function pickTurnMilliseconds(isMotionReduced: boolean): number {
-  if (isMotionReduced) {
-    return CALM_TURN_MILLISECONDS
-  }
-
-  return TURN_MILLISECONDS
-}
-
-function readDashOffset(circumference: number, drawn: number): number {
-  return circumference * (1 - drawn)
+function findRadius(side: number): number {
+  return (side - spinnerStroke) / 2
 }
 
 export function readSpinnerSide(size: SpinnerSize): number {
@@ -224,24 +212,68 @@ export function pickSpinnerBox(size: SpinnerSize): ViewStyle {
   }
 }
 
-function createSpin() {
-  return new Animated.Value(SPIN_START)
-}
-
-function createDraw() {
-  return new Animated.Value(SPIN_START)
-}
-
 const SPINNER_SMALL_SIZE = 12
 const SPINNER_DEFAULT_SIZE = 16
 const SPINNER_LARGE_SIZE = 24
 const SPINNER_EXTRA_LARGE_SIZE = 32
 const TURN_MILLISECONDS = 900
-// With reduced motion a quarter arc turns slowly and keeps its length.
 const CALM_TURN_MILLISECONDS = 3000
-const CALM_ARC = 0.25
-const SPIN_START = 0
-const SPIN_END = 1
 const spinnerStroke = 2
+
+// The arc grows fast and then slower, so its first half takes far less time.
+const FIRST_HALF_MILLISECONDS = 186
+const SECOND_HALF_MILLISECONDS = TURN_MILLISECONDS - FIRST_HALF_MILLISECONDS
+
+const turn: MoveStop[] = [
+  { rotateDegrees: 0 },
+  { rotateDegrees: 360, milliseconds: TURN_MILLISECONDS },
+]
+
+const calmTurn: MoveStop[] = [
+  { rotateDegrees: 0 },
+  { rotateDegrees: 360, milliseconds: CALM_TURN_MILLISECONDS },
+]
+
+const firstHalfStops: MoveStop[] = [
+  { rotateDegrees: -180 },
+  {
+    rotateDegrees: 0,
+    milliseconds: FIRST_HALF_MILLISECONDS,
+    curve: 'cubicOutBeginning',
+  },
+  { rotateDegrees: 0, milliseconds: SECOND_HALF_MILLISECONDS },
+]
+
+const secondHalfStops: MoveStop[] = [
+  { rotateDegrees: -180, opacity: 0 },
+  { rotateDegrees: -180, opacity: 0, milliseconds: FIRST_HALF_MILLISECONDS },
+  { rotateDegrees: -180, opacity: 1 },
+  {
+    rotateDegrees: 0,
+    opacity: 1,
+    milliseconds: SECOND_HALF_MILLISECONDS,
+    curve: 'cubicOut',
+  },
+]
+
+// The first half is on the right and ends in a round tip at the bottom, the
+// second on the left with its tip at the top. Start and end are shares of the
+// width.
+const halves = {
+  first: {
+    start: 0.5,
+    end: 1,
+    sweepsRight: 1,
+    tipDirection: 1,
+    stops: firstHalfStops,
+  },
+  second: {
+    start: 0,
+    end: 0.5,
+    sweepsRight: 0,
+    tipDirection: -1,
+    stops: secondHalfStops,
+  },
+}
 
 prepareLooks(describeLooks)

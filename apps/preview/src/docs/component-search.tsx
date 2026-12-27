@@ -225,6 +225,7 @@ const looks = StyleSheet.create({
     padding: 8,
   },
   row: {
+    minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { pickBarsLook, useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
@@ -186,6 +187,8 @@ export function DrawerContent({ children, style }: DrawerContentProps) {
   const looks = useLooks(describeLooks)
   const drawerShared = useDrawer()
   const placement = pickDrawerPlacement(drawerShared.direction, looks)
+  const room = useModalRoom()
+  const barsLook = pickBarsLook(drawerShared.direction, room)
 
   function handleRequestClose() {
     drawerShared.changeOpen(false)
@@ -194,14 +197,16 @@ export function DrawerContent({ children, style }: DrawerContentProps) {
   return (
     <Modal
       animationType="fade"
+      navigationBarTranslucent={room.coversBars}
       onRequestClose={handleRequestClose}
+      statusBarTranslucent={room.coversBars}
       transparent
       visible={drawerShared.isOpen}
     >
-      <View style={placement.frame}>
+      <View style={[placement.frame, { paddingBottom: room.keyboard }]}>
         <DrawerOverlay />
 
-        <View style={[looks.card, placement.card, style]}>
+        <View style={[looks.card, placement.card, barsLook, style]}>
           <DrawerHandle />
           {children}
         </View>

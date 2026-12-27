@@ -6,7 +6,7 @@ import copy from '@/copy/label.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const labelledField = { width: 300, gap: 8 }
+const labelledField = { width: 300, gap: 8, maxWidth: '100%' } as const
 
 export const labelPlayground = createPlayground({
   control: Label,

@@ -5,7 +5,7 @@ import copy from '@/copy/sort-deck.json'
 
 import { createPlayground } from '../playground-section/playground'
 
-const deckWidth = { width: 280 }
+const deckWidth = { width: 280, maxWidth: '100%' } as const
 
 export const sortDeckPlayground = createPlayground({
   control: SortDeck,

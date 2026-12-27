@@ -21,6 +21,7 @@ import {
 
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark, SearchMark } from './marks'
+import { useModalRoom } from './modal-room'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 
@@ -189,6 +190,8 @@ export function CommandDialog({
   title,
 }: CommandDialogProps) {
   const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const room = useModalRoom()
 
   function handleClosePress() {
     onOpenChange(false)
@@ -197,11 +200,21 @@ export function CommandDialog({
   return (
     <Modal
       animationType="fade"
+      navigationBarTranslucent={room.coversBars}
+      statusBarTranslucent={room.coversBars}
       transparent
       visible={open}
       onRequestClose={handleClosePress}
     >
-      <View style={looks.dialogFill}>
+      <View
+        style={[
+          looks.dialogFill,
+          {
+            paddingTop: theme.dialogGap + room.top,
+            paddingBottom: theme.dialogGap + room.bottom + room.keyboard,
+          },
+        ]}
+      >
         <Pressable style={looks.scrim} onPress={handleClosePress} />
 
         <View accessibilityViewIsModal style={[looks.dialogCard, style]}>

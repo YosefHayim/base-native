@@ -28,7 +28,7 @@ const moments: readonly TimelineMoment[] = [
   },
 ]
 
-const stageWidth = { width: 280 }
+const stageWidth = { width: 280, maxWidth: '100%' } as const
 
 export const timelinePlayground = createPlayground({
   control: Timeline,

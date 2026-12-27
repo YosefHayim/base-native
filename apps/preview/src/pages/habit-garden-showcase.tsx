@@ -140,6 +140,9 @@ const LAST_DATE = 31
 const looks = StyleSheet.create({
   heading: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    columnGap: 12,
+    rowGap: 2,
     alignItems: 'baseline',
     justifyContent: 'space-between',
   },

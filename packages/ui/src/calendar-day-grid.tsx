@@ -18,6 +18,7 @@ import {
   writePeriodKey,
 } from './calendar-periods'
 import type { WeekStart } from './language'
+import { useLocale } from './locale'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLanguage, useLooks } from './theme-provider'
@@ -74,15 +75,8 @@ export function CalendarDayGrid({
   onDayPress,
 }: CalendarDayGridProps) {
   const looks = useLooks(describeLooks)
-  const { locale, weekStartsOn } = useLanguage()
+  const { weekStartsOn } = useLanguage()
   const weeks = listMonthWeeks(month, showOutsideDays, weekStartsOn)
-
-  const weekdays = useMemo(
-    function nameWeekdays() {
-      return listWeekdays(locale, weekStartsOn)
-    },
-    [locale, weekStartsOn],
-  )
 
   function showCell(cell: MonthCell) {
     const { day } = cell
@@ -119,20 +113,36 @@ export function CalendarDayGrid({
 
   return (
     <View style={looks.grid}>
-      <View style={looks.week}>
-        {weekdays.map(function showWeekday(weekday) {
-          return (
-            <View key={weekday.id} style={looks.weekday}>
-              <Text style={looks.weekdayLabel}>{weekday.label}</Text>
-            </View>
-          )
-        })}
-      </View>
+      <CalendarWeekdays />
 
       {weeks.map(function showWeek(week) {
         return (
           <View key={String(week[0]?.day)} style={looks.week}>
             {week.map(showCell)}
+          </View>
+        )
+      })}
+    </View>
+  )
+}
+
+export function CalendarWeekdays() {
+  const looks = useLooks(describeLooks)
+  const { weekStartsOn } = useLanguage()
+  const locale = useLocale()
+  const weekdays = useMemo(
+    function nameWeekdays() {
+      return listWeekdays(locale, weekStartsOn)
+    },
+    [locale, weekStartsOn],
+  )
+
+  return (
+    <View style={looks.week}>
+      {weekdays.map(function showWeekday(weekday) {
+        return (
+          <View key={weekday.id} style={looks.weekday}>
+            <Text style={looks.weekdayLabel}>{weekday.label}</Text>
           </View>
         )
       })}
@@ -154,7 +164,7 @@ export function CalendarDay({
   style,
 }: CalendarDayProps) {
   const looks = useLooks(describeLooks)
-  const { locale } = useLanguage()
+  const locale = useLocale()
   const isChosen = selected || rangeStart || rangeEnd
 
   function press() {

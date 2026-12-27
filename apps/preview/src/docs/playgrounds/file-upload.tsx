@@ -25,7 +25,7 @@ const files: UploadFile[] = [
   },
 ]
 
-const uploadWidth = { width: 320 }
+const uploadWidth = { width: 320, maxWidth: '100%' } as const
 
 function leaveUploadPress() {}
 

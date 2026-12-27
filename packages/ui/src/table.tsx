@@ -6,8 +6,10 @@ import {
   type ReactElement,
   type ReactNode,
   useContext,
+  useState,
 } from 'react'
 import {
+  type LayoutChangeEvent,
   ScrollView,
   type StyleProp,
   StyleSheet,
@@ -18,6 +20,7 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { placeCells, TableColumns, useTableColumn } from './table-columns'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 
@@ -123,6 +126,11 @@ export function Table({
   const looks = useLooks(describeLooks)
   const share = { look: variant, size }
   const scrollLook = [looks.scroll, style]
+  const [tableWidth, setTableWidth] = useState(0)
+
+  function measureTable(event: LayoutChangeEvent) {
+    setTableWidth(event.nativeEvent.layout.width)
+  }
 
   return (
     <Entrance preset={entrance} style={scrollLook}>
@@ -131,8 +139,11 @@ export function Table({
           contentContainerStyle={looks.scrollContent}
           horizontal
           style={looks.scroll}
+          onLayout={measureTable}
         >
-          <View style={looks.column}>{children}</View>
+          <TableColumns tableWidth={tableWidth}>
+            <View style={looks.column}>{children}</View>
+          </TableColumns>
         </ScrollView>
       </sharedTable.Provider>
     </Entrance>
@@ -195,7 +206,7 @@ export function TableRow({
     looks,
   )
 
-  return <View style={[rowLooks, style]}>{children}</View>
+  return <View style={[rowLooks, style]}>{placeCells(children)}</View>
 }
 
 export function pickRowLooks(
@@ -224,9 +235,13 @@ export function TableHead({ children, style }: TableHeadProps) {
   const looks = useLooks(describeLooks)
   const share = useContext(sharedTable)
   const headLook = pickHeadLook(share.size, looks)
+  const { columnLook, measureCell } = useTableColumn(style)
 
   return (
-    <View style={[headLook, pickColumnShare(style, looks), style]}>
+    <View
+      style={[headLook, pickColumnShare(style, looks), style, columnLook]}
+      onLayout={measureCell}
+    >
       <CellLabel labelLook={looks.headLabel}>{children}</CellLabel>
     </View>
   )
@@ -237,9 +252,13 @@ export function TableCell({ children, style }: TableCellProps) {
   const share = useContext(sharedTable)
   const cellLook = pickCellLook(share.size, looks)
   const labelLook = [looks.cellLabel, share.isFooter && looks.footerLabel]
+  const { columnLook, measureCell } = useTableColumn(style)
 
   return (
-    <View style={[cellLook, pickColumnShare(style, looks), style]}>
+    <View
+      style={[cellLook, pickColumnShare(style, looks), style, columnLook]}
+      onLayout={measureCell}
+    >
       <CellLabel labelLook={labelLook}>{children}</CellLabel>
     </View>
   )
