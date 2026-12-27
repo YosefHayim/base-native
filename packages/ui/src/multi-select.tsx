@@ -19,6 +19,7 @@ import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useWords } from './use-words'
 
+// The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
     multiSelect: MultiSelectLabels

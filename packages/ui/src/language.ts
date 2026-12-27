@@ -1,15 +1,22 @@
-// Words that many controls use, so an app translates them once.
+// Words that mean the same in every control, so an app translates them once.
 export interface SharedWords {
+  back: string
   cancel: string
+  clearSearch: string
   close: string
   copied: string
   copy: string
+  done: string
+  loading: string
   search: string
+  send: string
   today: string
+  tryAgain: string
+  undo: string
 }
 
 // Every control adds its own words to this list, in its own file. So the list
-// knows the words of the controls you copied, and no others.
+// knows the words of the controls you use, and no others.
 export interface WordsOfControls {
   shared: SharedWords
 }
@@ -37,13 +44,23 @@ export interface Language {
   wordLists: readonly WordChoices[]
 }
 
-export const englishSharedWords: SharedWords = {
+export const englishSharedWords = {
+  // To the screen before this one.
+  back: 'Back',
   cancel: 'Cancel',
+  clearSearch: 'Clear search',
   close: 'Close',
+  // Shown for a moment after "Copy".
   copied: 'Copied',
   copy: 'Copy',
+  // The button that ends something, not a job that is finished.
+  done: 'Done',
+  loading: 'Loading',
   search: 'Search',
+  send: 'Send',
   today: 'Today',
+  tryAgain: 'Try again',
+  undo: 'Undo',
 }
 
 export function createLanguage(choices: LanguageChoices): Language {

@@ -6,6 +6,7 @@ import {
 } from './calendar-periods'
 import type { SharedWords } from './language'
 
+// The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
   interface WordsOfControls {
     calendar: CalendarLabels
@@ -29,6 +30,7 @@ export interface CalendarLabels extends Pick<SharedWords, 'today'> {
 }
 
 export const englishCalendarWords = {
+  // Only heard, with a screen reader.
   chooseMonth: 'Choose a month',
   chooseYear: 'Choose a year',
   backToDays: 'Back to the days',
