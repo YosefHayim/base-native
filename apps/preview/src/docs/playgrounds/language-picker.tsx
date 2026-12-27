@@ -17,11 +17,13 @@ export const languagePickerPlayground = createPlayground({
     <LanguagePicker
       disabled={false}
       languages={languages}
+      layout="screen"
       onValueChange={changesSetting('value')}
       phoneLanguage="es-MX"
       showSearch
       value="he"
     />
   ),
+  isScreen: true,
   leavesOut: ['languages', 'defaultValue', 'layout', 'insets', 'labels'],
 })

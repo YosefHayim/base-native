@@ -14,6 +14,7 @@ interface FittedPieceProps {
 }
 
 const WIDEST_PIECE = 860
+const SMALLEST_HELPFUL_TIMES = 0.5
 
 // A small component comes closer until it fills its room, and a tall one steps
 // back, so that most people see all of it at once.
@@ -33,7 +34,10 @@ export function FittedPiece({
     const heightTimes = room.height / ownSize.height
     const fittingTimes = Math.min(widthTimes, heightTimes, mostTimes)
 
-    times = Math.max(leastTimes, fittingTimes)
+    // A whole page of pictures would only get hard to read.
+    if (heightTimes > SMALLEST_HELPFUL_TIMES) {
+      times = Math.max(leastTimes, fittingTimes)
+    }
   }
 
   if (ownSize != null && times < 1) {
