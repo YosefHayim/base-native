@@ -84,6 +84,34 @@
   "goApi": "onItemPress={openItem}",
   "goHint": "Press an entry to go to its page",
   "goAnswer": "This is where {title} opens",
+  "contentTitle": "Something of its own",
+  "contentNote": "Below its words an entry can show anything, such as a file, a photo or a button.",
+  "fileName": "Carries a file",
+  "fileApi": "content: <Attachment>…</Attachment>",
+  "fileItem": {
+    "id": "bathroom",
+    "title": "Bathroom quote",
+    "changes": [
+      {
+        "id": "bathroom-2",
+        "personName": "Karim",
+        "action": "sent a lower price",
+        "timeLabel": "16:15",
+        "unread": true
+      },
+      {
+        "id": "bathroom-1",
+        "personName": "Ben",
+        "action": "asked for tiles from last year",
+        "timeLabel": "Monday"
+      }
+    ]
+  },
+  "quoteFile": "Bathroom-quote.pdf",
+  "quoteSize": "3 pages, 240 KB",
+  "quoteOpen": "Open Bathroom-quote.pdf",
+  "quoteHint": "Press the file to open it",
+  "quoteAnswer": "This is where Bathroom-quote.pdf opens",
   "installCommand": "npx touchmade add activity-feed",
   "manualImport": "import { ActivityFeed, type ActivityItem } from 'touchmade/activity-feed'",
   "codeSample": "import { ActivityFeed, type ActivityItem } from 'touchmade/activity-feed'\n\nconst items: ActivityItem[] = [\n  {\n    id: 'tiles',\n    title: 'Kitchen tiles',\n    changes: [\n      {\n        id: 'tiles-2',\n        personName: 'Karim Haddad',\n        action: 'brought 84 tiles upstairs',\n        timeLabel: '14:05',\n        unread: true,\n      },\n      {\n        id: 'tiles-1',\n        personName: 'Ben Okafor',\n        action: 'paid the shop',\n        timeLabel: 'Monday',\n      },\n    ],\n  },\n]\n\ninterface FlatActivityProps {\n  openItem: (itemId: string) => void\n  markAsRead: (itemId: string) => void\n}\n\nexport function FlatActivity({ openItem, markAsRead }: FlatActivityProps) {\n  return (\n    <ActivityFeed\n      items={items}\n      onItemPress={openItem}\n      onItemOpen={markAsRead}\n    />\n  )\n}",
@@ -91,7 +119,7 @@
     {
       "name": "items",
       "kind": "readonly ActivityItem[]",
-      "notes": "One entry for each thing: id, title and changes, the newest first. A change has id, personName, action and timeLabel, and if you like photo, note and unread. Required."
+      "notes": "One entry for each thing: id, title and changes, the newest first. A change has id, personName, action and timeLabel, and if you like photo, note and unread. An item can also have content, any view below its words, such as an Attachment with a file. Required."
     },
     {
       "name": "onItemPress",

@@ -35,6 +35,56 @@ function GuestPrompt() {
   )
 }
 
+function EmailPrompt() {
+  const [typedAddress, setTypedAddress] = useState('')
+  const [isSending, setIsSending] = useState(false)
+  const [hasPressed, setHasPressed] = useState(false)
+
+  const address = typedAddress.trim()
+  const isComplete = isCompleteAddress(address)
+  let failedLabel = copy.emailNotSent
+
+  if (isComplete == false) {
+    failedLabel = copy.emailIncomplete
+  }
+
+  async function sendDates() {
+    setHasPressed(true)
+
+    if (isComplete == false) {
+      throw new Error('The address is not complete')
+    }
+
+    setIsSending(true)
+    await waitForSaving()
+    setIsSending(false)
+  }
+
+  return (
+    <InlineCta
+      actionLabel={copy.emailAction}
+      description={copy.emailDescription}
+      disabled={address == ''}
+      doneLabel={copy.emailDone.replace('{address}', address)}
+      entrance="none"
+      failedLabel={failedLabel}
+      icon="mail"
+      onAction={sendDates}
+      title={copy.emailTitle}
+    >
+      <TextField
+        disabled={isSending}
+        invalid={hasPressed && isComplete == false}
+        kind="email"
+        label={copy.emailField}
+        onChangeText={setTypedAddress}
+        placeholder={copy.emailPlaceholder}
+        value={typedAddress}
+      />
+    </InlineCta>
+  )
+}
+
 function MovePrompt() {
   const tries = useRef(0)
 
@@ -67,6 +117,10 @@ export function InlineCtaPreview() {
       <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
         <SampleCase api={copy.guestApi} name={copy.guestName} span="full">
           <GuestPrompt />
+        </SampleCase>
+
+        <SampleCase api={copy.emailApi} name={copy.emailName} span="full">
+          <EmailPrompt />
         </SampleCase>
 
         <SampleCase api={copy.saveApi} name={copy.saveName} span="full">
@@ -103,6 +157,19 @@ function waitForSaving() {
   return new Promise<void>(function finishLater(finish) {
     setTimeout(finish, SAVING_TIME)
   })
+}
+
+// Only the shape. Whether the mailbox exists is known once the email arrives.
+function isCompleteAddress(address: string) {
+  const [mailbox, ending = '', ...rest] = address.split('@')
+
+  return (
+    mailbox != '' &&
+    rest.length == 0 &&
+    ending.includes('.') &&
+    ending.startsWith('.') == false &&
+    ending.endsWith('.') == false
+  )
 }
 
 // The page has nothing to take back or to remember.

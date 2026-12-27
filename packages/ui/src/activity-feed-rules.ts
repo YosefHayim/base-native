@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 export interface ActivityChange {
   id: string
   personName: string
@@ -15,6 +17,9 @@ export interface ActivityItem {
   title: string
   // The newest first.
   changes: readonly ActivityChange[]
+  // Below the words, such as an Attachment with a file. It takes its own
+  // presses, so a file opens and the entry doesn't.
+  content?: ReactNode
 }
 
 export interface PilePlace {

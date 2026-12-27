@@ -327,6 +327,9 @@ function namesEveryControlThatFollowsUntitledUi() {
   }
 }
 
+// Milliseconds. Two seconds alone, more while other tests run beside it.
+const TIME_TO_READ_EVERY_CONTROL = 30_000
+
 function publishesTheLicenseNotes() {
   expect(packageDetails.files).toContain('licenses')
 }
@@ -339,6 +342,7 @@ describe('license notes', function describeLicenseNotes() {
   test(
     'a control brings the note of every open source part it needs, and our own bring none',
     bringsOnlyTheNotesItNeeds,
+    TIME_TO_READ_EVERY_CONTROL,
   )
   test(
     'the full license names every control that follows Untitled UI',

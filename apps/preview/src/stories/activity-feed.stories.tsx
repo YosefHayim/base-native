@@ -71,6 +71,18 @@ function NAMES_THE_TILES(name: string) {
   return name.startsWith('Kitchen tiles')
 }
 
+async function openTheFile({ canvas, userEvent }: PlayStep) {
+  const file = canvas.getByRole('button', { name: copy.quoteOpen })
+
+  await userEvent.click(file)
+  await canvas.findByText(copy.quoteAnswer)
+
+  // The file opens, and the history of its entry stays closed.
+  await expect(
+    canvas.queryByText('asked for tiles from last year', PART_OF_LINE),
+  ).toBeNull()
+}
+
 function RightToLeftFeed() {
   return (
     <DirectionProvider direction="rtl">
@@ -88,6 +100,11 @@ export const SomebodyChangesIt: Story = { play: addAChange }
 export const GoToTheThing: Story = {
   render: ActivityFeedPreview,
   play: goToTheTiles,
+}
+
+export const FileInTheNewsOpens: Story = {
+  render: ActivityFeedPreview,
+  play: openTheFile,
 }
 
 export const RightToLeft: Story = { render: RightToLeftFeed }

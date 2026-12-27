@@ -271,6 +271,10 @@ function ActivityEntry({
               <ChangeLine change={newestChange} />
             </CrossFade>
           </EntryHead>
+
+          {item.content != null && (
+            <View style={looks.content}>{item.content}</View>
+          )}
         </View>
 
         {hasHistory && (
@@ -526,6 +530,9 @@ function describeLooks(design: Design) {
       color: design.foreground,
       fontSize: design.labelSize,
       lineHeight,
+    },
+    content: {
+      paddingVertical: design.actionGap,
     },
     time: {
       flexDirection: 'row',

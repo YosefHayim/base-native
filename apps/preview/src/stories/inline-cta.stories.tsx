@@ -140,6 +140,34 @@ async function nameTheGuestFirst({ canvas, userEvent }: PlayStep) {
   await canvas.findAllByText('Noa Levi is on the guest list')
 }
 
+async function correctTheAddressAndSend({ canvas, userEvent }: PlayStep) {
+  const address = canvas.getByRole('textbox', { name: copy.emailField })
+
+  await userEvent.type(address, 'noa@harbour')
+  await userEvent.click(canvas.getByRole('button', { name: copy.emailAction }))
+
+  const tryAgain = await canvas.findByRole('button', { name: 'Try again' })
+
+  await expect(canvas.getAllByText(copy.emailIncomplete)[0]).toBeVisible()
+  await expect(address).toBeInvalid()
+
+  await userEvent.type(address, '.com')
+  await expect(address).toBeValid()
+
+  await userEvent.click(tryAgain)
+
+  // Nobody can change the address on its way.
+  await waitFor(async function seesTheAddressWait() {
+    await expect(address).toHaveAttribute('readonly')
+  })
+
+  await canvas.findAllByText(
+    'The dates are on their way to noa@harbour.com',
+    {},
+    LONG_WAIT,
+  )
+}
+
 async function putTheOfferAway({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: 'Not now' }))
   await canvas.findByText('Stays on Friday')
@@ -157,6 +185,11 @@ export const FailsAndTriesAgain: Story = {
 export const NeedsANameFirst: Story = {
   render: InlineCtaPreview,
   play: nameTheGuestFirst,
+}
+
+export const WrongAddressThenSent: Story = {
+  render: InlineCtaPreview,
+  play: correctTheAddressAndSend,
 }
 
 export const PutAway: Story = { render: SaturdayOffer, play: putTheOfferAway }
