@@ -76,6 +76,9 @@ async function openTheQuietLine({ canvas, userEvent }: PlayStep) {
     throw new Error('No closed coupon field')
   }
 
+  // The preview also has fields that are open from the start.
+  await expect(document.activeElement).toBe(document.body)
+
   await userEvent.click(quietLine)
   await expect(document.activeElement).toHaveAttribute(
     'aria-label',

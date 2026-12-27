@@ -86,6 +86,8 @@ export function CouponField({
 
   const [storedCoupon, setStoredCoupon] = useState(defaultValue)
   const [isOpen, setIsOpen] = useState(defaultOpen)
+  // Only for somebody who asked for the field, not for one that is just there.
+  const [wantsKeyboard, setWantsKeyboard] = useState(false)
   const [typedCode, setTypedCode] = useState('')
   const [problem, setProblem] = useState<string | null>(null)
   const [isChecking, setIsChecking] = useState(false)
@@ -110,6 +112,7 @@ export function CouponField({
 
   function openField() {
     setIsOpen(true)
+    setWantsKeyboard(true)
   }
 
   function handleType(nextCode: string) {
@@ -174,6 +177,7 @@ export function CouponField({
     setTypedCode(coupon.code)
     setProblem(null)
     setIsOpen(true)
+    setWantsKeyboard(false)
     setSpokenWords(`${coupon.code} ${labels.removed}`)
     changeCoupon(null)
   }
@@ -189,6 +193,7 @@ export function CouponField({
             autoCapitalize="characters"
             autoComplete="off"
             autoCorrect={false}
+            autoFocus={wantsKeyboard}
             end={
               <Button
                 disabled={tidyCode(typedCode) == ''}
