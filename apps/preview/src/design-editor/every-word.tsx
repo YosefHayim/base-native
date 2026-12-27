@@ -47,7 +47,7 @@ export function EveryWord() {
 
 function pickAddress() {
   if (Platform.OS == 'web') {
-    return `${process.env.EXPO_BASE_URL ?? ''}/english-words.ts`
+    return '/english-words.ts'
   }
 
   return WORDS_ON_GITHUB
