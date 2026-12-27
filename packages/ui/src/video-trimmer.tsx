@@ -26,6 +26,7 @@ import { FilmHandle, HANDLE_WIDTH, Playhead } from './video-trimmer-handle'
 import {
   fitRange,
   type GrabbedPart,
+  isCutToFit,
   isSameRange,
   keepInRange,
   moveHandle,
@@ -130,6 +131,23 @@ export function VideoTrimmer({
   const knownPosition = position ?? storedPosition ?? range.start
   const shownPosition = keepInRange(knownPosition, range)
   const oneFrame = 1 / frameRate
+
+  const isCut = isLengthKnown && isCutToFit(givenRange, range, frameRate)
+
+  const tellAboutCut = useEffectEvent(function tellAboutCut() {
+    onValueChange?.(range)
+  })
+
+  // The app would save the whole video while the screen shows a part of it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new cut has to be told as well
+  useEffect(
+    function tellWhatIsShown() {
+      if (isCut) {
+        tellAboutCut()
+      }
+    },
+    [isCut, range.start, range.end],
+  )
 
   function changePlaying(nextPlaying: boolean) {
     setStoredPlaying(nextPlaying)

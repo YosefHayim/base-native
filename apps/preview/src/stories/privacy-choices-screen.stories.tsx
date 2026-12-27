@@ -126,6 +126,29 @@ async function claimNothingOffline(step: PlayStep) {
   await expect(step.canvas.queryByText('Your choice is saved')).toBeNull()
 }
 
+async function giveNoConsentUnsaved(step: PlayStep) {
+  await press(step, 'Accept all')
+  await step.canvas.findAllByText(noConsentReason)
+
+  for (const purposeSwitch of step.canvas.getAllByRole('switch')) {
+    await expect(purposeSwitch).not.toBeChecked()
+  }
+}
+
+function noConsentReason(words: string) {
+  return words.startsWith("That didn't save") || words.startsWith("You're off")
+}
+
+export const AcceptAllDoesNotSave: Story = {
+  args: { onSave: fn(loseConnection) },
+  play: giveNoConsentUnsaved,
+}
+
+export const AcceptAllOffline: Story = {
+  args: { status: 'offline' },
+  play: giveNoConsentUnsaved,
+}
+
 export const OnlyNecessary: Story = { play: sayNoInOnePress }
 
 export const AcceptAll: Story = { play: sayYesInOnePress }

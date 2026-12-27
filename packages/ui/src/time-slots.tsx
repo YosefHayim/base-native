@@ -15,6 +15,7 @@ import {
   findNearestFree,
   isInComingWeek,
   isPlacedFree,
+  keepOfferedSlots,
   listSlotDays,
   listSlotsOfDay,
   type PlacedSlot,
@@ -103,12 +104,17 @@ export function TimeSlots({
     chosenStart = value
   }
 
-  const placedSlots = useMemo(
+  const allSlots = useMemo(
     function placeAllSlots() {
       return placeSlots(slots, zoneId)
     },
     [slots, zoneId],
   )
+  const placedSlots = keepOfferedSlots({
+    placedSlots: allSlots,
+    minDate,
+    maxDate,
+  })
 
   const days = listSlotDays({ placedSlots, minDate, maxDate })
   const chosenTime = chosenStart?.getTime() ?? null

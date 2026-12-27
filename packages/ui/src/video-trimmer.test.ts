@@ -2,6 +2,7 @@ import { expect, test } from 'vitest'
 
 import {
   fitRange,
+  isCutToFit,
   listFrameTimes,
   moveHandle,
   pickGrabbedPart,
@@ -70,6 +71,14 @@ test('a range from the app is made to fit the video and its limits', function fi
     start: 28,
     end: 30,
   })
+})
+
+test('only a cut of a frame or more is told to the app', function tellsCuts() {
+  const given = { start: 0, end: 10.01 }
+
+  expect(isCutToFit(given, { start: 0, end: 10 }, 30)).toBe(false)
+  expect(isCutToFit(given, { start: 0, end: 8 }, 30)).toBe(true)
+  expect(isCutToFit(given, { start: 1, end: 10 }, 30)).toBe(true)
 })
 
 test('nothing is chosen before the length of the video is known', function choosesNothing() {

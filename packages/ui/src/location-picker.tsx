@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   type AccessibilityActionEvent,
   type KeyDownEvent,
@@ -96,7 +96,19 @@ export function LocationPicker({
   const [isMoving, setIsMoving] = useState(false)
   const [myPlace, setMyPlace] = useState<MyPlace>('unknown')
 
+  const moveCount = useRef(0)
+
   const point = value ?? storedPoint
+
+  // By a finger, by the keys, or by the app after a search.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: every new place counts
+  useEffect(
+    function countMove() {
+      moveCount.current += 1
+    },
+    [point.latitude, point.longitude],
+  )
+
   const { found, tryAgain } = useFoundAddress({
     point,
     isMoving,
@@ -119,6 +131,7 @@ export function LocationPicker({
   }
 
   function lift() {
+    moveCount.current += 1
     setIsMoving(true)
     setMyPlace('unknown')
   }
@@ -134,6 +147,8 @@ export function LocationPicker({
   }
 
   async function goToMyPlace() {
+    const movesAtStart = moveCount.current
+
     setMyPlace('looking')
 
     let nextPoint: MapPoint | null = null
@@ -142,6 +157,12 @@ export function LocationPicker({
       nextPoint = (await onFindMyPlace?.()) ?? null
     } catch {
       nextPoint = null
+    }
+
+    // Somebody who moved the map since then has chosen another place.
+    if (moveCount.current != movesAtStart) {
+      setMyPlace('unknown')
+      return
     }
 
     if (nextPoint == null) {

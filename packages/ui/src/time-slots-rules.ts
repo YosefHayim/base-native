@@ -96,6 +96,21 @@ export function placeSlots(
   })
 }
 
+// A time outside the days that the app offers can't be opened or suggested.
+export function keepOfferedSlots({
+  placedSlots,
+  minDate,
+  maxDate,
+}: DaySpan): readonly PlacedSlot[] {
+  return placedSlots.filter(function isOffered({ dayKey }) {
+    if (minDate != null && dayKey < readDayKey(minDate)) {
+      return false
+    }
+
+    return maxDate == null || dayKey <= readDayKey(maxDate)
+  })
+}
+
 // Every day from the first to the last one, also those without any time. A day
 // that is missing would look like a mistake.
 export function listSlotDays({

@@ -118,6 +118,45 @@ async function startAtTheRight({ canvas, userEvent }: PlayStep) {
   })
 }
 
+const secondDay = new Date(2027, 2, 16)
+const lastDay = new Date(2027, 2, 17)
+
+const slotsAroundTheSpan = [
+  { start: new Date('2027-03-15T09:00Z') },
+  { start: new Date('2027-03-16T09:00Z') },
+  { start: new Date('2027-03-17T09:00Z'), taken: true },
+  { start: new Date('2027-03-18T14:00Z') },
+]
+
+function showSpan() {
+  return (
+    <TimeSlots
+      clock={24}
+      entrance="none"
+      maxDate={lastDay}
+      minDate={secondDay}
+      slots={slotsAroundTheSpan}
+      timeZone="Europe/London"
+    />
+  )
+}
+
+async function stayInTheSpan({ canvas, userEvent }: PlayStep) {
+  await expect(
+    await canvas.findByRole('button', { name: isTuesday }),
+  ).toHaveAttribute('aria-selected', 'true')
+
+  await userEvent.click(canvas.getByRole('button', { name: isWednesday }))
+  await expect(
+    await canvas.findByRole('button', { name: 'Still free on Tue, Mar 16' }),
+  ).toBeVisible()
+}
+
+export const OnlyOffersDaysInTheSpan: Story = {
+  render: showSpan,
+  play: stayInTheSpan,
+}
+
 export const FullDayLeadsToTheNextFreeOne: Story = { play: bookAfterAFullDay }
 
 export const SameLessonInAnotherPlace: Story = {

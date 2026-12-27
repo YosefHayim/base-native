@@ -5,7 +5,7 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
-import { copyText } from './copy-text'
+import { type CopyForApp, canCopyText, copyText } from './copy-text'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { keepCodeDigits } from './email-code-digits'
@@ -22,13 +22,9 @@ import { ScreenRow, ScreenRowGroup } from './screen-row'
 import { ScreenSendAgain } from './screen-send-again'
 import { Text } from './text'
 import { mayBeTheClock, type TwoFactorWay } from './two-factor-rules'
-import {
-  type CopyForApp,
-  KeyPlate,
-  KeySquare,
-  RecoveryCodes,
-} from './two-factor-screen-key'
+import { KeyPlate, KeySquare, RecoveryCodes } from './two-factor-screen-key'
 import type { TwoFactorWords } from './two-factor-screen-words'
+import { useBackButton } from './use-back-button'
 import { useResendWait } from './use-resend-wait'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 
@@ -489,6 +485,11 @@ export function RecoveryPage({
     copyLabel = words.copied
   }
 
+  // The codes are only shown once, so going back must not lose them.
+  useBackButton(isKept == false, function warnBeforeLeaving() {
+    setIsWarned(true)
+  })
+
   async function copyCodes() {
     const didCopy = await copyText(codes.join('\n'), onCopy)
 
@@ -539,12 +540,14 @@ export function RecoveryPage({
       <RecoveryCodes codes={codes} label={words.recoveryCodes} />
 
       <View style={looks.keepWays}>
-        <ScreenButton
-          label={copyLabel}
-          sign={<KeepSign icon="copy" isKept={isCopied} />}
-          variant="outline"
-          onPress={copyCodes}
-        />
+        {canCopyText(onCopy) && (
+          <ScreenButton
+            label={copyLabel}
+            sign={<KeepSign icon="copy" isKept={isCopied} />}
+            variant="outline"
+            onPress={copyCodes}
+          />
+        )}
         {onSave != null && (
           <ScreenButton
             isWaiting={isSending}
