@@ -418,15 +418,15 @@ export const TableColumnsStandUnderEachOther: Story = {
 function ButtonsInAColumn() {
   return (
     <ButtonGroup orientation="vertical">
-      <ButtonGroupText>{TABLE_WORDS.name}</ButtonGroupText>
-      <ButtonGroupText>{TABLE_WORDS.role}</ButtonGroupText>
+      <ButtonGroupText>{TABLE_WORDS.longName}</ButtonGroupText>
+      <ButtonGroupText>{TABLE_WORDS.editor}</ButtonGroupText>
     </ButtonGroup>
   )
 }
 
 // A browser never stretches a part, Android does, so the wish itself is checked.
 async function partsDontWantToGrow() {
-  const part = screen.getByText(TABLE_WORDS.name).parentElement
+  const part = screen.getByText(TABLE_WORDS.longName).parentElement
 
   expect(part).toHaveStyle({ flexGrow: 0 })
 }

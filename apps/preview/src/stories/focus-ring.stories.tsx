@@ -7,6 +7,9 @@ import { useState } from 'react'
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 
+const OWN_BORDER = 'teal'
+const SEE_THROUGH = 'transparent'
+
 const looks = StyleSheet.create({
   page: {
     height: 700,
@@ -22,12 +25,12 @@ const looks = StyleSheet.create({
     width: 180,
   },
   ownBorder: {
-    borderColor: 'teal',
+    borderColor: OWN_BORDER,
     borderRadius: 28,
     borderWidth: 3,
   },
   seeThrough: {
-    backgroundColor: 'transparent',
+    backgroundColor: SEE_THROUGH,
   },
   highWords: {
     fontSize: 22,
