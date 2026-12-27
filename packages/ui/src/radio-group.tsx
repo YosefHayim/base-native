@@ -31,6 +31,8 @@ interface ChoiceWordsProps {
 }
 
 interface RadioGroupProps {
+  // What a screen reader says for the whole group. Nothing is shown.
+  label?: string
   value?: string
   defaultValue?: string
   onValueChange?: (selected: string) => void
@@ -71,6 +73,7 @@ function ChoiceWords({ children }: ChoiceWordsProps) {
 }
 
 export function RadioGroup({
+  label,
   value: controlledChoice,
   defaultValue,
   onValueChange,
@@ -112,6 +115,7 @@ export function RadioGroup({
     <Entrance preset={entrance}>
       <RadioGroupSelectionSlot.Provider value={selection}>
         <View
+          accessibilityLabel={label}
           accessibilityRole="radiogroup"
           style={[looks.group, chosenGroupLook, style]}
         >

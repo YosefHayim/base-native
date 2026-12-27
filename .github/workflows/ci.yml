@@ -43,6 +43,9 @@ jobs:
           pnpm typecheck
           pnpm test
 
+      - name: Old addresses lead on in the built site
+        run: pnpm --filter preview test:built-site
+
       - name: Every copied control fits a new Expo 58 app
         run: |
           npm pack ./packages/ui --pack-destination "$RUNNER_TEMP"

@@ -22,6 +22,11 @@
   "codeSample": "import { Textarea } from 'base-native/textarea'\n\nexport function TextareaSample() {\n  return <Textarea />\n}",
   "api": [
     {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says. Nothing is shown."
+    },
+    {
       "name": "value",
       "kind": "string",
       "notes": "Text in the field. Leave out to let it manage itself."

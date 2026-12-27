@@ -19,7 +19,6 @@ import { badgePlayground } from './playgrounds/badge'
 import { badgeGroupPlayground } from './playgrounds/badge-group'
 import { billSplitterPlayground } from './playgrounds/bill-splitter'
 import { bodyMapPlayground } from './playgrounds/body-map'
-import { bottomSheetPlayground } from './playgrounds/bottom-sheet'
 import { brandIconPlayground } from './playgrounds/brand-icon'
 import { breadcrumbPlayground } from './playgrounds/breadcrumb'
 import { breathPacerPlayground } from './playgrounds/breath-pacer'
@@ -53,6 +52,7 @@ import { copyButtonPlayground } from './playgrounds/copy-button'
 import { countdownPlayground } from './playgrounds/countdown'
 import { couponFieldPlayground } from './playgrounds/coupon-field'
 import { creditCardPlayground } from './playgrounds/credit-card'
+import { dataTablePlayground } from './playgrounds/data-table'
 import { datePickerPlayground } from './playgrounds/date-picker'
 import { dayAgendaPlayground } from './playgrounds/day-agenda'
 import { dayRingPlayground } from './playgrounds/day-ring'
@@ -65,7 +65,6 @@ import { dialogPlayground } from './playgrounds/dialog'
 import { directionPlayground } from './playgrounds/direction'
 import { documentViewerPlayground } from './playgrounds/document-viewer'
 import { dotPlayground } from './playgrounds/dot'
-import { drawerPlayground } from './playgrounds/drawer'
 import { dropdownMenuPlayground } from './playgrounds/dropdown-menu'
 import { eclipsePlayground } from './playgrounds/eclipse'
 import { editProfileScreenPlayground } from './playgrounds/edit-profile-screen'
@@ -202,9 +201,7 @@ import { signaturePadPlayground } from './playgrounds/signature-pad'
 import { skeletonPlayground } from './playgrounds/skeleton'
 import { sliderPlayground } from './playgrounds/slider'
 import { socialButtonPlayground } from './playgrounds/social-button'
-import { sonnerPlayground } from './playgrounds/sonner'
 import { sortDeckPlayground } from './playgrounds/sort-deck'
-import { sortableTablePlayground } from './playgrounds/sortable-table'
 import { sourcePeekPlayground } from './playgrounds/source-peek'
 import { speedDialPlayground } from './playgrounds/speed-dial'
 import { spinnerPlayground } from './playgrounds/spinner'
@@ -270,7 +267,6 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/badge-group': badgeGroupPlayground,
   '/components/bill-splitter': billSplitterPlayground,
   '/components/body-map': bodyMapPlayground,
-  '/components/bottom-sheet': bottomSheetPlayground,
   '/components/brand-icon': brandIconPlayground,
   '/components/breadcrumb': breadcrumbPlayground,
   '/components/breath-pacer': breathPacerPlayground,
@@ -309,7 +305,6 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/dialog': dialogPlayground,
   '/components/direction': directionPlayground,
   '/components/dot': dotPlayground,
-  '/components/drawer': drawerPlayground,
   '/components/dropdown-menu': dropdownMenuPlayground,
   '/components/emoji-picker': emojiPickerPlayground,
   '/components/empty': emptyPlayground,
@@ -462,9 +457,8 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/skeleton': skeletonPlayground,
   '/components/slider': sliderPlayground,
   '/components/social-button': socialButtonPlayground,
-  '/components/sonner': sonnerPlayground,
   '/components/sort-deck': sortDeckPlayground,
-  '/components/sortable-table': sortableTablePlayground,
+  '/components/data-table': dataTablePlayground,
   '/components/source-peek': sourcePeekPlayground,
   '/components/speed-dial': speedDialPlayground,
   '/components/spinner': spinnerPlayground,

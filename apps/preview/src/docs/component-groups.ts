@@ -155,9 +155,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/dialog',
       '/components/alert-dialog',
       '/components/sheet',
-      '/components/bottom-sheet',
       '/components/action-sheet',
-      '/components/drawer',
       '/components/popover',
       '/components/tooltip',
       '/components/hover-card',
@@ -176,7 +174,6 @@ export const componentGroups: readonly ComponentGroup[] = [
     line: 'Saying what happened and what is running',
     hrefs: [
       '/components/toast',
-      '/components/sonner',
       '/components/alert',
       '/components/notice-bar',
       '/components/progress',
@@ -230,7 +227,7 @@ export const componentGroups: readonly ComponentGroup[] = [
     line: 'Lists, numbers and charts',
     hrefs: [
       '/components/table',
-      '/components/sortable-table',
+      '/components/data-table',
       '/components/chart',
       '/components/pie-chart',
       '/components/radar-chart',

@@ -20,7 +20,6 @@ import { BadgeGroupSample } from './samples/badge-group-sample'
 import { BadgeSample } from './samples/badge-sample'
 import { BillSplitterSample } from './samples/bill-splitter-sample'
 import { BodyMapSample } from './samples/body-map-sample'
-import { BottomSheetSample } from './samples/bottom-sheet-sample'
 import { BrandIconSample } from './samples/brand-icon-sample'
 import { BreadcrumbSample } from './samples/breadcrumb-sample'
 import { BreathPacerSample } from './samples/breath-pacer-sample'
@@ -55,6 +54,7 @@ import { CopyButtonSample } from './samples/copy-button-sample'
 import { CountdownSample } from './samples/countdown-sample'
 import { CouponFieldSample } from './samples/coupon-field-sample'
 import { CreditCardSample } from './samples/credit-card-sample'
+import { DataTableSample } from './samples/data-table-sample'
 import { DatePickerSample } from './samples/date-picker-sample'
 import { DayAgendaSample } from './samples/day-agenda-sample'
 import { DayRingSample } from './samples/day-ring-sample'
@@ -67,7 +67,6 @@ import { DialogSample } from './samples/dialog-sample'
 import { DirectionSample } from './samples/direction-sample'
 import { DocumentViewerSample } from './samples/document-viewer-sample'
 import { DotSample } from './samples/dot-sample'
-import { DrawerSample } from './samples/drawer-sample'
 import { DropdownMenuSample } from './samples/dropdown-menu-sample'
 import { EclipseSample } from './samples/eclipse-sample'
 import { EditProfileScreenSample } from './samples/edit-profile-screen-sample'
@@ -204,9 +203,7 @@ import { SignaturePadSample } from './samples/signature-pad-sample'
 import { SkeletonSample } from './samples/skeleton-sample'
 import { SliderSample } from './samples/slider-sample'
 import { SocialButtonSample } from './samples/social-button-sample'
-import { SonnerSample } from './samples/sonner-sample'
 import { SortDeckSample } from './samples/sort-deck-sample'
-import { SortableTableSample } from './samples/sortable-table-sample'
 import { SourcePeekSample } from './samples/source-peek-sample'
 import { SpeedDialSample } from './samples/speed-dial-sample'
 import { SpinnerSample } from './samples/spinner-sample'
@@ -266,7 +263,6 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/background-pattern': BackgroundPatternSample,
   '/components/badge': BadgeSample,
   '/components/badge-group': BadgeGroupSample,
-  '/components/bottom-sheet': BottomSheetSample,
   '/components/brand-icon': BrandIconSample,
   '/components/breadcrumb': BreadcrumbSample,
   '/components/bubble': BubbleSample,
@@ -294,7 +290,6 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/dialog': DialogSample,
   '/components/direction': DirectionSample,
   '/components/dot': DotSample,
-  '/components/drawer': DrawerSample,
   '/components/dropdown-menu': DropdownMenuSample,
   '/components/empty': EmptySample,
   '/components/entrance': EntranceSample,
@@ -476,8 +471,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/skeleton': SkeletonSample,
   '/components/slider': SliderSample,
   '/components/social-button': SocialButtonSample,
-  '/components/sonner': SonnerSample,
-  '/components/sortable-table': SortableTableSample,
+  '/components/data-table': DataTableSample,
   '/components/speed-dial': SpeedDialSample,
   '/components/spinner': SpinnerSample,
   '/components/stepper': StepperSample,

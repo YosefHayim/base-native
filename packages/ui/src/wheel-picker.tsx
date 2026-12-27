@@ -10,6 +10,7 @@ import {
   Animated,
   Easing,
   type GestureResponderEvent,
+  type KeyDownEvent,
   type LayoutChangeEvent,
   PanResponder,
   type StyleProp,
@@ -424,6 +425,22 @@ function WheelColumnLane({
 
   useScrollTurns(laneHost, turnLane)
 
+  function turnWithKeys(event: KeyDownEvent) {
+    const wholeLane = choices.length * choiceHeight
+    const distances: Record<string, number> = {
+      ArrowUp: -choiceHeight,
+      ArrowDown: choiceHeight,
+      Home: -wholeLane,
+      End: wholeLane,
+    }
+    const distance = distances[event.nativeEvent.key]
+
+    if (distance != null) {
+      event.preventDefault()
+      turnLane(distance)
+    }
+  }
+
   useEffect(function stopSnapWhenLaneUnmounts() {
     return function stopLaneSnap() {
       stopWaitingForTurns(laneRef.current)
@@ -481,8 +498,10 @@ function WheelColumnLane({
           min: 0,
           now: shownIndex,
         }}
+        onKeyDown={turnWithKeys}
         ref={laneHost}
         style={laneLook}
+        tabIndex={0}
         {...pickPanHandlers(pan)}
       >
         {laneChildren}
@@ -499,8 +518,10 @@ function WheelColumnLane({
         min: 0,
         now: shownIndex,
       }}
+      onKeyDown={turnWithKeys}
       ref={laneHost}
       style={laneLook}
+      tabIndex={0}
       {...pickPanHandlers(pan)}
     >
       {laneChildren}

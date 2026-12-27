@@ -1,45 +1,59 @@
-import { Button } from 'base-native/button'
 import { theme } from 'base-native/theme'
 import { StyleSheet, View } from 'react-native'
 
-import { StillNote, StillTitle } from './still-parts'
+import copy from '@/copy/sheet.json'
+
+import { StillRow, StillTitle } from './still-parts'
 
 export function SheetSample() {
+  const [nearestCafe, nextCafe] = copy.showcase.places
+
   return (
     <View style={looks.screen}>
-      <View style={looks.panel}>
-        <StillTitle>{title}</StillTitle>
-        <StillNote>{note}</StillNote>
-        <Button entrance="none" label={save} size="sm" variant="primary" />
+      <View style={looks.sheet}>
+        <View style={looks.handle} />
+        <View style={looks.words}>
+          <StillTitle>{copy.showcase.sheetTitle}</StillTitle>
+          <StillRow isHighlighted label={nearestCafe?.name ?? ''} />
+          <StillRow label={nextCafe?.name ?? ''} />
+        </View>
       </View>
     </View>
   )
 }
 
-const title = 'Edit note'
-const note = 'Change the title, then save.'
-const save = 'Save'
-const screenHeight = 168
-const borderWidth = 1
+const HANDLE_HEIGHT = 4
 
 const looks = StyleSheet.create({
   screen: {
     alignSelf: 'stretch',
-    height: screenHeight,
-    flexDirection: 'row',
+    height: 168,
     justifyContent: 'flex-end',
     overflow: 'hidden',
-    borderWidth,
+    borderWidth: 1,
     borderColor: theme.border,
     borderRadius: theme.radiusLarge,
     backgroundColor: theme.scrim,
   },
-  panel: {
-    width: '68%',
+  sheet: {
+    height: '78%',
     gap: theme.actionGap,
-    padding: theme.buttonPaddingHorizontal,
-    borderStartWidth: borderWidth,
+    paddingTop: theme.actionGap,
+    paddingHorizontal: theme.buttonPaddingSmall,
+    borderTopWidth: 1,
+    borderTopStartRadius: theme.radiusExtraLarge,
+    borderTopEndRadius: theme.radiusExtraLarge,
     borderColor: theme.border,
     backgroundColor: theme.background,
+  },
+  handle: {
+    alignSelf: 'center',
+    width: 32,
+    height: HANDLE_HEIGHT,
+    borderRadius: HANDLE_HEIGHT / 2,
+    backgroundColor: theme.ring,
+  },
+  words: {
+    gap: theme.captionGap,
   },
 })

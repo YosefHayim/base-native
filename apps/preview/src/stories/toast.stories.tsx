@@ -1,13 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { theme } from 'base-native/theme'
+import { Button } from 'base-native/button'
 import {
+  Toast,
   Toaster,
-  ToastProvider,
+  type ToastPosition,
+  ToastTitle,
   type ToastVariant,
+  ToastViewport,
   toast,
+  useToast,
 } from 'base-native/toast'
 import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { expect, fireEvent, screen, waitFor } from 'storybook/test'
 
 import copy from '@/copy/toast.json'
@@ -16,147 +20,141 @@ import {
   IconToastPlate,
   ImageToastPlate,
   ProgressToastPlate,
+  WaitingSample,
 } from '@/pages/toast-preview'
+import { ToastShowcase } from '@/pages/toast-showcase'
 import { dragSlowly, waitMilliseconds } from '@/stories/drag'
 
-const triggerBorderWidth = 1
-const hostMinHeight = 280
-
-function ignorePress() {}
+const SHORT_STAY_MILLISECONDS = 600
+const CALLED_MESSAGE = 'Rota published'
+const OWN_MESSAGE = 'Draft saved'
+const POSITIONS: readonly ToastPosition[] = [
+  'top-left',
+  'top-center',
+  'top-right',
+  'bottom-left',
+  'bottom-center',
+  'bottom-right',
+]
 
 interface ToastStoryProps {
   title: string
   description: string
   variant: ToastVariant
-  showLabel: string
 }
 
-function ToastStory({
-  title,
-  description,
-  variant,
-  showLabel,
-}: ToastStoryProps) {
-  function handleShowPress() {
-    const isDefaultLook = variant == 'default'
+interface CalledToastProps {
+  duration?: number
+  showCloseButton?: boolean
+}
 
-    if (isDefaultLook) {
-      toast({ title, description })
-      return
-    }
-
-    toast({ title, description, variant })
-  }
-
+function ToastStory({ title, description, variant }: ToastStoryProps) {
   return (
-    <ToastProvider style={looks.host}>
-      <View style={looks.stage}>
-        <IconToastPlate
-          description={description}
-          onClose={ignorePress}
-          title={title}
-          variant={variant}
-        />
-
-        <Pressable
-          accessibilityRole="button"
-          onPress={handleShowPress}
-          style={looks.trigger}
-        >
-          <Text style={looks.triggerLabel}>{showLabel}</Text>
-        </Pressable>
-      </View>
-
-      <Toaster />
-    </ToastProvider>
+    <IconToastPlate description={description} title={title} variant={variant} />
   )
 }
 
-function SuccessToastStory() {
+function ClosableToastStory() {
   const [isShown, setIsShown] = useState(true)
 
-  function handleClosePress() {
+  function removeToast() {
     setIsShown(false)
   }
 
-  const isHidden = isShown == false
+  return (
+    <View style={looks.stage}>
+      {isShown && (
+        <IconToastPlate
+          description={copy.successDescription}
+          title={copy.successTitle}
+          variant="success"
+          onClose={removeToast}
+        />
+      )}
+    </View>
+  )
+}
 
-  if (isHidden) {
-    return <View style={looks.host} />
+function CalledToast({
+  duration = 4000,
+  showCloseButton = true,
+}: CalledToastProps) {
+  function callToast() {
+    toast(CALLED_MESSAGE)
   }
 
   return (
-    <ToastProvider style={looks.host}>
-      <View style={looks.stage}>
-        <IconToastPlate
-          description={copy.successDescription}
-          onClose={handleClosePress}
-          title={copy.successTitle}
-          variant="success"
-        />
-      </View>
-    </ToastProvider>
+    <View style={looks.stage}>
+      <Button entrance="none" label="Show" onPress={callToast} />
+      <Toaster duration={duration} showCloseButton={showCloseButton} />
+    </View>
   )
 }
 
-function ProgressToastStory() {
-  const uploadedPortion = 0.75
+function UsualStay() {
+  return <CalledToast />
+}
 
+function ShortStay() {
+  return <CalledToast duration={SHORT_STAY_MILLISECONDS} />
+}
+
+function WithoutCross() {
+  return <CalledToast showCloseButton={false} />
+}
+
+function SwipeableAndFixedToast() {
   return (
-    <ToastProvider style={looks.host}>
-      <View style={looks.stage}>
-        <ProgressToastPlate portion={uploadedPortion} />
-      </View>
-    </ToastProvider>
+    <>
+      <ProgressToastPlate portion={0.75} />
+      <CalledToast />
+    </>
   )
 }
 
-function ImageToastStory() {
+function EveryPlace() {
   return (
-    <ToastProvider style={looks.host}>
-      <View style={looks.stage}>
-        <ImageToastPlate />
-      </View>
-    </ToastProvider>
+    <View style={looks.wideStage} testID="wide-stage">
+      {POSITIONS.map(function showToaster(position) {
+        return (
+          <Toaster key={position} position={position} toasterId={position} />
+        )
+      })}
+    </View>
   )
 }
 
-function AvatarToastStory() {
+function DrawnByTheApp() {
+  const { toasts } = useToast()
+  const [draftCount, setDraftCount] = useState(1)
+
+  function removeDraftNote() {
+    setDraftCount(0)
+  }
+
   return (
-    <ToastProvider style={looks.host}>
-      <View style={looks.stage}>
-        <AvatarToastPlate />
-      </View>
-    </ToastProvider>
+    <View style={looks.stage}>
+      <Text>{`Called: ${toasts.length}`}</Text>
+
+      <ToastViewport position="top-left">
+        {draftCount > 0 && (
+          <Toast duration={SHORT_STAY_MILLISECONDS} onClose={removeDraftNote}>
+            <ToastTitle>{OWN_MESSAGE}</ToastTitle>
+          </Toast>
+        )}
+      </ToastViewport>
+    </View>
   )
 }
 
 const looks = StyleSheet.create({
-  host: {
-    alignSelf: 'stretch',
-    minHeight: hostMinHeight,
-    width: '100%',
-  },
   stage: {
-    flex: 1,
-    alignSelf: 'stretch',
-    justifyContent: 'center',
-    gap: theme.dialogGap,
+    width: 360,
+    height: 300,
   },
-  trigger: {
-    alignSelf: 'flex-start',
-    backgroundColor: theme.background,
-    borderColor: theme.border,
-    borderRadius: theme.radiusMedium,
-    borderWidth: triggerBorderWidth,
-    justifyContent: 'center',
-    minHeight: theme.controlHeight,
-    paddingHorizontal: theme.buttonPaddingSmall,
-  },
-  triggerLabel: {
-    color: theme.foreground,
-    fontSize: theme.labelSize,
-    fontWeight: '500',
+  wideStage: {
+    width: 1000,
+    height: 300,
   },
 })
 
@@ -167,7 +165,6 @@ const meta = {
     title: copy.defaultTitle,
     description: copy.defaultDescription,
     variant: 'default',
-    showLabel: copy.showDefault,
   },
 } satisfies Meta<typeof ToastStory>
 
@@ -177,94 +174,55 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-async function dismissTheSuccessToast({ userEvent }: PlayStep) {
-  async function showTheTitle() {
-    const title = screen.getByText(copy.successTitle)
-
-    await expect(title).toBeVisible()
-  }
-
-  await waitFor(showTheTitle)
-
-  const closeButton = screen.getByRole('button', { name: copy.closeLabel })
-
-  await userEvent.click(closeButton)
-
-  await expect(screen.queryByText(copy.successTitle)).toBeNull()
+async function expectNoToasts() {
+  await waitFor(async function areGone() {
+    await expect(screen.queryAllByRole('alert')).toHaveLength(0)
+  })
 }
 
-export const Default: Story = {}
+async function closeByTheCross({ userEvent }: PlayStep) {
+  await waitFor(async function isShown() {
+    await expect(screen.getByText(copy.successTitle)).toBeVisible()
+  })
 
-export const Gray: Story = {
-  args: {
-    title: copy.grayTitle,
-    description: copy.grayDescription,
-    variant: 'gray',
-    showLabel: copy.showGray,
-  },
-}
-
-export const Brand: Story = {
-  args: {
-    title: copy.brandTitle,
-    description: copy.brandDescription,
-    variant: 'brand',
-    showLabel: copy.showBrand,
-  },
-}
-
-export const Destructive: Story = {
-  args: {
-    title: copy.destructiveTitle,
-    description: copy.destructiveDescription,
-    variant: 'destructive',
-    showLabel: copy.showDestructive,
-  },
-}
-
-export const Warning: Story = {
-  args: {
-    title: copy.warningTitle,
-    description: copy.warningDescription,
-    variant: 'warning',
-    showLabel: copy.showWarning,
-  },
-}
-
-export const Success: Story = {
-  render: SuccessToastStory,
-  play: dismissTheSuccessToast,
-}
-
-export const Progress: Story = {
-  render: ProgressToastStory,
-}
-
-export const Image: Story = {
-  render: ImageToastStory,
-}
-
-export const Avatar: Story = {
-  render: AvatarToastStory,
+  await userEvent.click(screen.getByRole('button', { name: copy.closeLabel }))
+  await expectNoToasts()
 }
 
 async function swipeShortThenFar({ canvas, userEvent }: PlayStep) {
-  await userEvent.click(canvas.getByText(copy.showDefault))
+  await userEvent.click(canvas.getByRole('button', { name: 'Show' }))
+
+  const toastPlate = await canvas.findByRole('alert')
+  const restingLeft = toastPlate.getBoundingClientRect().left
+
+  await dragSlowly(toastPlate, 40)
+  await expect(canvas.getByText(CALLED_MESSAGE)).toBeVisible()
+
+  await waitFor(async function isBackInPlace() {
+    await expect(toastPlate.getBoundingClientRect().left).toBeCloseTo(
+      restingLeft,
+      0,
+    )
+  })
+
+  await dragSlowly(toastPlate, 100)
+  await expectNoToasts()
+}
+
+async function swipeOnlyWhatCanLeave({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Show' }))
 
   await waitFor(async function hasNewToast() {
     await expect(canvas.getAllByRole('alert')).toHaveLength(2)
   })
 
-  const [fixedToast, newToast] = canvas.getAllByRole('alert')
+  const [fixedToast, calledToast] = canvas.getAllByRole('alert')
 
-  if (fixedToast == null || newToast == null) {
-    throw new Error('Expected the fixed toast and the new one')
+  if (fixedToast == null || calledToast == null) {
+    throw new Error('Expected the fixed toast and the called one')
   }
 
-  await dragSlowly(newToast, 40)
-  await expect(canvas.getAllByRole('alert')).toHaveLength(2)
-
-  await dragSlowly(newToast, 100)
+  await dragSlowly(calledToast, 100)
 
   await waitFor(async function isGone() {
     await expect(canvas.getAllByRole('alert')).toHaveLength(1)
@@ -275,37 +233,257 @@ async function swipeShortThenFar({ canvas, userEvent }: PlayStep) {
 }
 
 async function keepAFingerOnIt({ canvas, userEvent }: PlayStep) {
-  await userEvent.click(canvas.getByText(copy.showDefault))
+  await userEvent.click(canvas.getByRole('button', { name: 'Show' }))
 
-  await waitFor(async function hasNewToast() {
-    await expect(canvas.getAllByRole('alert')).toHaveLength(2)
-  })
+  const toastPlate = await canvas.findByRole('alert')
 
-  const newToast = canvas.getAllByRole('alert')[1]
+  fireEvent.touchStart(toastPlate)
+  await waitMilliseconds(SHORT_STAY_MILLISECONDS * 2)
+  await expect(canvas.getByText(CALLED_MESSAGE)).toBeVisible()
 
-  if (newToast == null) {
-    throw new Error('Expected a new toast')
-  }
-
-  // A toast normally leaves after 4 seconds.
-  fireEvent.touchStart(newToast)
-  await waitMilliseconds(4500)
-  await expect(newToast).toBeVisible()
-
-  fireEvent.touchEnd(newToast)
-
-  await waitFor(
-    async function isGone() {
-      await expect(canvas.getAllByRole('alert')).toHaveLength(1)
-    },
-    { timeout: 4500 },
-  )
+  fireEvent.touchEnd(toastPlate)
+  await expectNoToasts()
 }
 
-export const TimeWaitsUnderAFinger: Story = {
-  play: keepAFingerOnIt,
+async function holdTheMouseOverIt({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Show' }))
+
+  const toastPlate = await canvas.findByRole('alert')
+
+  await userEvent.hover(toastPlate)
+  await waitMilliseconds(SHORT_STAY_MILLISECONDS * 2)
+  await expect(canvas.getByText(CALLED_MESSAGE)).toBeVisible()
+
+  await userEvent.unhover(toastPlate)
+  await expectNoToasts()
+}
+
+async function pressTheWords({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Show' }))
+  await userEvent.click(await canvas.findByText(CALLED_MESSAGE))
+  await expectNoToasts()
+}
+
+async function archiveTwoAndUndoOne({ canvas, userEvent }: PlayStep) {
+  async function archiveFirstInvoice() {
+    const [archiveButton] = canvas.getAllByRole('button', {
+      name: copy.showcaseArchive,
+    })
+
+    if (archiveButton == null) {
+      throw new Error('Expected an invoice to archive')
+    }
+
+    await userEvent.click(archiveButton)
+  }
+
+  await archiveFirstInvoice()
+  await archiveFirstInvoice()
+  await expect(canvas.getAllByRole('alert')).toHaveLength(2)
+
+  const [undoButton] = canvas.getAllByRole('button', { name: copy.action })
+
+  if (undoButton == null) {
+    throw new Error('Expected a toast with an action')
+  }
+
+  await userEvent.click(undoButton)
+
+  await waitFor(async function hasOneToastLeft() {
+    await expect(canvas.getAllByRole('alert')).toHaveLength(1)
+  })
+  await expect(canvas.getByText('Juniper Bakery')).toBeVisible()
+  await expect(canvas.getByText('Tidewell Dental')).toBeVisible()
+  await expect(
+    canvas.getAllByRole('button', { name: copy.showcaseArchive }),
+  ).toHaveLength(2)
+
+  toast.dismiss()
+}
+
+async function failThenTryAgain({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: copy.waitingTrigger }),
+  )
+  await expect(await canvas.findByText(copy.waitingLoading)).toBeVisible()
+
+  const retryButton = await canvas.findByRole(
+    'button',
+    { name: copy.waitingRetry },
+    { timeout: 3000 },
+  )
+
+  await userEvent.click(retryButton)
+  await expect(await canvas.findByText(copy.waitingLoading)).toBeVisible()
+
+  await canvas.findByText(copy.waitingSuccess, {}, { timeout: 3000 })
+  await expect(canvas.getAllByRole('alert')).toHaveLength(1)
+
+  toast.dismiss()
+}
+
+async function showInEveryPlace({ canvas }: PlayStep) {
+  for (const position of POSITIONS) {
+    toast(position, { toasterId: position, duration: null })
+  }
+
+  await waitFor(async function areInPlace() {
+    for (const position of POSITIONS) {
+      await expect(readPlace(canvas.getByText(position))).toBe(position)
+    }
+  })
+
+  toast.dismiss()
+}
+
+// Where the toast around these words stands on the wide stage.
+function readPlace(words: HTMLElement) {
+  const plate = words.closest('[role=alert]')
+  const stage = screen.getByTestId('wide-stage')
+
+  if (plate == null) {
+    throw new Error('Expected a toast around the words')
+  }
+
+  const plateFrame = plate.getBoundingClientRect()
+  const stageFrame = stage.getBoundingClientRect()
+  const roomAbove = plateFrame.top - stageFrame.top
+  const roomBelow = stageFrame.bottom - plateFrame.bottom
+  const roomLeft = plateFrame.left - stageFrame.left
+  const roomRight = stageFrame.right - plateFrame.right
+
+  let height = 'bottom'
+  let side = 'center'
+
+  if (roomAbove < roomBelow) {
+    height = 'top'
+  }
+
+  if (roomLeft < roomRight - 1) {
+    side = 'left'
+  }
+
+  if (roomRight < roomLeft - 1) {
+    side = 'right'
+  }
+
+  return `${height}-${side}`
+}
+
+async function leaveByItself({ canvas }: PlayStep) {
+  await expect(await canvas.findByText(OWN_MESSAGE)).toBeVisible()
+  await expectNoToasts()
+
+  await expect(canvas.getByText('Called: 0')).toBeVisible()
+  toast(CALLED_MESSAGE)
+  await expect(await canvas.findByText('Called: 1')).toBeVisible()
+
+  toast.dismiss()
+  await expect(await canvas.findByText('Called: 0')).toBeVisible()
+}
+
+export const Default: Story = {}
+
+export const Gray: Story = {
+  args: {
+    title: copy.grayTitle,
+    description: copy.grayDescription,
+    variant: 'gray',
+  },
+}
+
+export const Brand: Story = {
+  args: {
+    title: copy.brandTitle,
+    description: copy.brandDescription,
+    variant: 'brand',
+  },
+}
+
+export const Failed: Story = {
+  args: {
+    title: copy.errorTitle,
+    description: copy.errorDescription,
+    variant: 'error',
+  },
+}
+
+export const Destructive: Story = {
+  args: {
+    title: copy.errorTitle,
+    description: copy.errorDescription,
+    variant: 'destructive',
+  },
+}
+
+export const Warning: Story = {
+  args: {
+    title: copy.warningTitle,
+    description: copy.warningDescription,
+    variant: 'warning',
+  },
+}
+
+export const ClosesByTheCross: Story = {
+  render: ClosableToastStory,
+  play: closeByTheCross,
+}
+
+export const Progress: Story = {
+  render: function renderProgress() {
+    return <ProgressToastPlate portion={0.75} />
+  },
+}
+
+export const Image: Story = {
+  render: ImageToastPlate,
+}
+
+export const Avatar: Story = {
+  render: AvatarToastPlate,
+}
+
+export const SixPlaces: Story = {
+  render: EveryPlace,
+  play: showInEveryPlace,
+}
+
+export const FarSwipeDismissesAndShortOneSpringsBack: Story = {
+  render: UsualStay,
+  play: swipeShortThenFar,
 }
 
 export const FarSwipeDismissesOnlyAToastThatCanLeave: Story = {
-  play: swipeShortThenFar,
+  render: SwipeableAndFixedToast,
+  play: swipeOnlyWhatCanLeave,
+}
+
+export const TimeWaitsUnderAFinger: Story = {
+  render: ShortStay,
+  play: keepAFingerOnIt,
+}
+
+export const TimeWaitsUnderTheMouse: Story = {
+  render: ShortStay,
+  play: holdTheMouseOverIt,
+}
+
+export const PressOnTheWordsDismissesWithoutACross: Story = {
+  render: WithoutCross,
+  play: pressTheWords,
+}
+
+export const DrawnByTheAppItself: Story = {
+  render: DrawnByTheApp,
+  play: leaveByItself,
+}
+
+export const SeveralAtOnceAndUndo: Story = {
+  render: ToastShowcase,
+  play: archiveTwoAndUndoOne,
+}
+
+export const FailsThenTriesAgain: Story = {
+  render: WaitingSample,
+  play: failThenTryAgain,
 }

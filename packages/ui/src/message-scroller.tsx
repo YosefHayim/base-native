@@ -84,6 +84,8 @@ interface MessageScrollerItemProps {
 }
 
 interface MessageScrollerButtonProps {
+  // What a screen reader says for the arrow. Nothing is shown.
+  label?: string
   children?: ReactNode
   direction?: MessageScrollerDirection
   onPress?: () => void
@@ -383,6 +385,7 @@ export function MessageScrollerItem({
 }
 
 export function MessageScrollerButton({
+  label,
   children,
   direction = 'end',
   onPress,
@@ -423,6 +426,9 @@ export function MessageScrollerButton({
   return (
     <View pointerEvents="box-none" style={place}>
       <Pressable
+        accessibilityLabel={
+          label ?? pickArrowLabel(direction, buttonChildren == null)
+        }
         accessibilityRole="button"
         style={pickPressedLook}
         onPress={handlePress}
@@ -433,6 +439,22 @@ export function MessageScrollerButton({
       </Pressable>
     </View>
   )
+}
+
+// The app's own words or face are never covered by these.
+function pickArrowLabel(
+  direction: MessageScrollerDirection,
+  isArrowShown: boolean,
+): string | undefined {
+  if (isArrowShown == false) {
+    return undefined
+  }
+
+  if (direction == 'start') {
+    return 'Go to the first message'
+  }
+
+  return 'Go to the latest message'
 }
 
 const START_MARK_TURN = '180deg'

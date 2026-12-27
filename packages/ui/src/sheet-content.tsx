@@ -1,0 +1,515 @@
+import { type ReactNode, useState } from 'react'
+import {
+  Animated,
+  Modal,
+  Pressable,
+  type PressableStateCallbackType,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
+
+import { CloseMark } from './marks'
+import { useModalRoom } from './modal-room'
+import { SheetHandle, SheetHandleBar } from './sheet-handle'
+import { useSheetMovement } from './sheet-movement'
+import {
+  CLOSED_SHARE,
+  pickBodyInset,
+  pickLowestHeight,
+  pickScreenEdge,
+  pickShownInset,
+  pickTallestHeight,
+  type SheetSide,
+} from './sheet-rules'
+import { sharedSheetPanel, useSheet } from './sheet-shared'
+import type { Theme } from './theme'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
+import { ToastFloor } from './toast-window'
+import { useWindowBackButton } from './use-back-button'
+import { useRightToLeft } from './use-right-to-left'
+
+type SheetSize = 'md' | 'sm'
+
+interface SheetContentProps {
+  children: ReactNode
+  side?: SheetSide
+  size?: SheetSize
+  stops?: readonly number[]
+  stop?: number
+  defaultStop?: number
+  onStopChange?: (nextStop: number) => void
+  handleLabel?: string
+  showCloseButton?: boolean
+  closeLabel?: string
+  label?: string
+  topInset?: number
+  bottomInset?: number
+  style?: StyleProp<ViewStyle>
+}
+
+interface SheetCloseProps {
+  children?: ReactNode
+  label?: string
+  style?: StyleProp<ViewStyle>
+}
+
+interface SheetOverlayProps {
+  style?: StyleProp<ViewStyle>
+}
+
+interface WebDragLook extends ViewStyle {
+  touchAction: 'none'
+  userSelect: 'none'
+}
+
+export function SheetContent({
+  children,
+  side = 'bottom',
+  size = 'md',
+  stops,
+  stop,
+  defaultStop,
+  onStopChange,
+  handleLabel = 'Sheet height',
+  showCloseButton = true,
+  closeLabel = 'Close',
+  label,
+  topInset = 0,
+  bottomInset = 0,
+  style,
+}: SheetContentProps) {
+  const theme = useTheme()
+  const looks = useLooks(describeLooks)
+  const { isOpen, changeOpen, panelStyle } = useSheet()
+  const isRightToLeft = useRightToLeft()
+  const [titleWords, setTitleWords] = useState<string | null>(null)
+  const [hasBody, setHasBody] = useState(false)
+  const [hasFooter, setHasFooter] = useState(false)
+  const [footerHeight, setFooterHeight] = useState(0)
+
+  const isAtBottom = side == 'bottom'
+  const edge = pickScreenEdge(side, isRightToLeft)
+  const room = useModalRoom()
+  let usedStops: readonly number[] | undefined
+  let roomTop = 0
+
+  // Only a sheet from the bottom keeps its heights below the status bar. The
+  // others start at the top of the screen and move their content down.
+  if (isAtBottom) {
+    usedStops = stops
+    roomTop = room.top
+  }
+
+  const movement = useSheetMovement({
+    isOpen,
+    changeOpen,
+    edge,
+    stops: usedStops,
+    stop,
+    defaultStop,
+    onStopChange,
+    roomTop,
+  })
+
+  const { share, coveredShare, cardLength, dragHandlers } = movement
+  const { isKeyboardUp, isWaitingForSize } = movement
+
+  function closeSheet() {
+    changeOpen(false)
+  }
+
+  const goBack = useWindowBackButton(movement.isMounted, closeSheet)
+
+  if (movement.isMounted == false) {
+    return null
+  }
+
+  const backdropOpacity = share.interpolate({
+    inputRange: [CLOSED_SHARE, Math.max(movement.highestStop, SMALLEST_SHARE)],
+    outputRange: [0, 1],
+    extrapolate: 'clamp',
+  })
+
+  const lift = movement.liftedShare.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0%', '100%'],
+  })
+
+  function readPlaceLook() {
+    if (usedStops != null) {
+      const lowestHeight = pickLowestHeight(movement.lowestStop, coveredShare)
+
+      // Below its lowest stop the sheet slides away instead of shrinking.
+      return {
+        top: share.interpolate({
+          inputRange: [CLOSED_SHARE, 1],
+          outputRange: ['100%', '0%'],
+        }),
+        bottom: lift,
+        minHeight: writePercent(lowestHeight),
+      }
+    }
+
+    const slideLook = readSlideLook()
+
+    switch (side) {
+      case 'top':
+        return [
+          slideLook,
+          { maxHeight: writePercent(pickTallestHeight(coveredShare)) },
+        ]
+
+      case 'bottom':
+        return [
+          slideLook,
+          {
+            bottom: lift,
+            maxHeight: writePercent(pickTallestHeight(coveredShare)),
+          },
+        ]
+
+      case 'left':
+      case 'right':
+        return [slideLook, { bottom: lift }]
+    }
+  }
+
+  // Its size is only known once it is drawn, so the first drawing is unseen.
+  function readSlideLook() {
+    if (isWaitingForSize) {
+      return looks.unseen
+    }
+
+    let hiddenAt = cardLength
+
+    if (edge == 'top' || edge == 'left') {
+      hiddenAt = -cardLength
+    }
+
+    const slide = share.interpolate({
+      inputRange: [CLOSED_SHARE, movement.highestStop],
+      outputRange: [hiddenAt, 0],
+      extrapolate: 'clamp',
+    })
+
+    if (edge == 'left' || edge == 'right') {
+      return { transform: [{ translateX: slide }] }
+    }
+
+    return { transform: [{ translateY: slide }] }
+  }
+
+  function readRoomLook() {
+    let paddingTop = theme.dialogPadding + Math.max(topInset, room.top)
+    let paddingBottom = theme.dialogPadding + shownInset
+
+    if (isAtBottom) {
+      paddingTop = HANDLE_ROOM
+    }
+
+    if (side == 'top') {
+      paddingBottom = theme.dialogPadding
+    }
+
+    // The content then scrolls all the way to the edge of the screen.
+    if (hasBody && hasFooter == false) {
+      paddingBottom = 0
+    }
+
+    return { paddingTop, paddingBottom }
+  }
+
+  const wantedInset = Math.max(bottomInset, room.bottom)
+  const shownInset = pickShownInset(wantedInset, isKeyboardUp)
+  const roomLook = readRoomLook()
+
+  const panel = {
+    dragHandlers,
+    hasCloseButton: showCloseButton,
+    hasBody,
+    isKeyboardUp,
+    bodyInset: pickBodyInset({ shownInset, hasFooter }),
+    nameSheet: setTitleWords,
+    tellHasBody: setHasBody,
+    tellHasFooter: setHasFooter,
+    tellFooterHeight: setFooterHeight,
+  }
+
+  let toastFloor = shownInset
+
+  if (hasFooter) {
+    toastFloor = footerHeight + roomLook.paddingBottom
+  }
+
+  return (
+    <Modal
+      accessibilityLabel={label ?? titleWords ?? undefined}
+      animationType="none"
+      navigationBarTranslucent
+      statusBarTranslucent
+      transparent
+      visible
+      onRequestClose={goBack}
+    >
+      <Animated.View style={[looks.backdrop, { opacity: backdropOpacity }]}>
+        <SheetOverlay />
+      </Animated.View>
+
+      <View
+        pointerEvents="box-none"
+        style={[looks.screen, { marginTop: roomTop }]}
+        onLayout={movement.measureScreen}
+      >
+        <Animated.View
+          accessibilityViewIsModal
+          style={[
+            looks.card,
+            pickSideLook(side, looks),
+            size == 'sm' && isAlongSide(side) && looks.narrowSide,
+            roomLook,
+            readPlaceLook(),
+            panelStyle,
+            style,
+          ]}
+          onAccessibilityEscape={closeSheet}
+          onLayout={movement.measureCard}
+        >
+          {isAtBottom && (
+            <View {...dragHandlers} style={[looks.handleRow, WEB_DRAG_LOOK]}>
+              {usedStops == null && <SheetHandleBar />}
+              {usedStops != null && (
+                <SheetHandle
+                  label={handleLabel}
+                  shownStop={movement.shownStop}
+                  stops={usedStops}
+                  onStopChange={movement.changeStop}
+                />
+              )}
+            </View>
+          )}
+
+          <sharedSheetPanel.Provider value={panel}>
+            <ToastFloor height={toastFloor}>{children}</ToastFloor>
+          </sharedSheetPanel.Provider>
+
+          {showCloseButton && (
+            <SheetClose
+              label={closeLabel}
+              style={[looks.closeCorner, { top: roomLook.paddingTop }]}
+            />
+          )}
+        </Animated.View>
+      </View>
+    </Modal>
+  )
+}
+
+export function SheetClose({
+  children,
+  label = 'Close',
+  style,
+}: SheetCloseProps) {
+  const looks = useLooks(describeLooks)
+  const theme = useTheme()
+  const { changeOpen } = useSheet()
+
+  function closeSheet() {
+    changeOpen(false)
+  }
+
+  if (children != null) {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        style={[looks.closeWords, style]}
+        onPress={closeSheet}
+      >
+        {children}
+      </Pressable>
+    )
+  }
+
+  function pickCrossLook({ pressed }: PressableStateCallbackType) {
+    return [looks.cross, pressed && looks.crossPressed, style]
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      hitSlop={(TOUCH_SIDE - theme.controlHeightSmall) / 2}
+      style={pickCrossLook}
+      onPress={closeSheet}
+    >
+      <CloseMark color={theme.secondaryForeground} />
+    </Pressable>
+  )
+}
+
+// For a mouse and a finger. A keyboard and a screen reader have the cross and
+// Escape, and would only find an unnamed button here.
+export function SheetOverlay({ style }: SheetOverlayProps) {
+  const looks = useLooks(describeLooks)
+  const { changeOpen } = useSheet()
+
+  function closeSheet() {
+    changeOpen(false)
+  }
+
+  return (
+    <Pressable
+      accessible={false}
+      aria-hidden
+      focusable={false}
+      style={[looks.overlay, style]}
+      tabIndex={-1}
+      onPress={closeSheet}
+    />
+  )
+}
+
+function isAlongSide(side: SheetSide): boolean {
+  return side == 'left' || side == 'right'
+}
+
+function writePercent(share: number): `${number}%` {
+  return `${share * 100}%`
+}
+
+const TOUCH_SIDE = 44
+const HANDLE_ROOM = 32
+// The dim area needs a way to fade before the size of the sheet is known.
+const SMALLEST_SHARE = 0.01
+
+// Without these a browser scrolls the page behind, or selects the title, while
+// the sheet is dragged. React Native has no types for them on a view.
+export const WEB_DRAG_LOOK: WebDragLook = {
+  touchAction: 'none',
+  userSelect: 'none',
+}
+
+function describeLooks(theme: Theme) {
+  const looks = StyleSheet.create({
+    screen: {
+      flex: 1,
+      overflow: 'hidden',
+    },
+    backdrop: {
+      ...StyleSheet.absoluteFill,
+    },
+    overlay: {
+      ...StyleSheet.absoluteFill,
+      backgroundColor: theme.scrim,
+    },
+    card: {
+      position: 'absolute',
+      gap: theme.dialogGap,
+      overflow: 'hidden',
+      paddingHorizontal: theme.dialogPadding,
+      borderColor: theme.border,
+      borderCurve: 'continuous',
+      backgroundColor: theme.background,
+      boxShadow: theme.sheetShadow,
+    },
+    unseen: {
+      opacity: 0,
+    },
+    topCard: {
+      top: 0,
+      start: 0,
+      end: 0,
+      maxWidth: 560,
+      marginHorizontal: 'auto',
+      borderBottomWidth: 1,
+      borderStartWidth: 1,
+      borderEndWidth: 1,
+      borderBottomStartRadius: theme.radiusExtraLarge,
+      borderBottomEndRadius: theme.radiusExtraLarge,
+    },
+    bottomCard: {
+      start: 0,
+      end: 0,
+      bottom: 0,
+      maxWidth: 560,
+      marginHorizontal: 'auto',
+      borderTopWidth: 1,
+      borderStartWidth: 1,
+      borderEndWidth: 1,
+      borderTopStartRadius: theme.radiusExtraLarge,
+      borderTopEndRadius: theme.radiusExtraLarge,
+    },
+    leftCard: {
+      top: 0,
+      bottom: 0,
+      start: 0,
+      width: '75%',
+      maxWidth: 384,
+      borderEndWidth: 1,
+    },
+    rightCard: {
+      top: 0,
+      bottom: 0,
+      end: 0,
+      width: '75%',
+      maxWidth: 384,
+      borderStartWidth: 1,
+    },
+    narrowSide: {
+      width: '60%',
+      maxWidth: 280,
+    },
+    handleRow: {
+      position: 'absolute',
+      top: 2,
+      start: 0,
+      end: 0,
+      height: theme.controlHeightExtraSmall,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    closeWords: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: theme.controlHeight,
+    },
+    cross: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: theme.controlHeightSmall,
+      height: theme.controlHeightSmall,
+      borderRadius: theme.radiusMedium,
+      backgroundColor: theme.secondary,
+    },
+    crossPressed: {
+      backgroundColor: theme.secondaryPressed,
+    },
+    closeCorner: {
+      position: 'absolute',
+      end: theme.dialogPadding,
+    },
+  })
+
+  return looks
+}
+
+type Looks = ReturnType<typeof describeLooks>
+
+function pickSideLook(side: SheetSide, looks: Looks) {
+  switch (side) {
+    case 'top':
+      return looks.topCard
+
+    case 'right':
+      return looks.rightCard
+
+    case 'bottom':
+      return looks.bottomCard
+
+    case 'left':
+      return looks.leftCard
+  }
+}
+
+prepareLooks(describeLooks)
