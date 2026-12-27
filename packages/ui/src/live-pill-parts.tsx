@@ -10,7 +10,11 @@ import {
 } from 'react-native'
 import Svg, { Circle } from 'react-native-svg'
 import { keepProgressInRange } from './live-pill-size'
-import { MovingNumber, type NumberEffect } from './moving-number'
+import {
+  MovingNumber,
+  type NumberEffect,
+  useNumberEffect,
+} from './moving-number'
 import { AnimatedText } from './text'
 import { type ColorToken, readThemeColor, type Theme } from './theme'
 import { useTheme } from './theme-provider'
@@ -19,7 +23,7 @@ import { useTimeScale } from './use-reduced-motion'
 interface ChangingWordsProps {
   words: string
   textStyle: StyleProp<TextStyle>
-  numberEffect: NumberEffect
+  numberEffect: NumberEffect | undefined
   onWidthChange: (width: number) => void
 }
 
@@ -33,9 +37,10 @@ interface ProgressRingProps {
 export function ChangingWords({
   words,
   textStyle,
-  numberEffect,
+  numberEffect: ownNumberEffect,
   onWidthChange,
 }: ChangingWordsProps) {
+  const numberEffect = useNumberEffect(ownNumberEffect)
   const timeScale = useTimeScale()
   const [shownWords, setShownWords] = useState(words)
   const [presence] = useState(function createPresence() {

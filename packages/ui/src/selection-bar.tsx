@@ -154,14 +154,14 @@ export function SelectionBar({
 
       const settling = Animated.timing(settle, {
         toValue: 1,
-        duration: SETTLE_MILLISECONDS,
+        duration: SETTLE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
 
       settling.start()
     },
-    [shown.count, isMotionReduced, settle],
+    [shown.count, isMotionReduced, settle, timeScale],
   )
 
   useEffect(

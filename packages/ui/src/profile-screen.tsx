@@ -76,7 +76,7 @@ export function ProfileScreen({
   person,
   picture,
   numbers = [],
-  numberEffect = 'none',
+  numberEffect,
   sections = [],
   words: ownWords,
   insets = NO_INSETS,
@@ -322,7 +322,7 @@ function PersonLine({ line, words, onEdit }: PersonLineProps) {
 
 interface NumberPlaceProps {
   number: ProfileNumber
-  effect: NumberEffect
+  effect: NumberEffect | undefined
 }
 
 function NumberPlace({ number, effect }: NumberPlaceProps) {

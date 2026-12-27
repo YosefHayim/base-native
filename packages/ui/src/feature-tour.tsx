@@ -32,7 +32,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export interface FeatureTourStep {
   target: RefObject<ViewInstance | null>
@@ -362,6 +362,7 @@ function TourSpotlight({ target, place, stageWidth }: TourSpotlightProps) {
 // is there at once.
 function useGlide(goal: number, place: number): Animated.Value {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const shownPlace = useRef(place)
   const isGliding = useRef(false)
   const [position] = useState(function createPosition() {
@@ -385,7 +386,7 @@ function useGlide(goal: number, place: number): Animated.Value {
       // The size and the corner of a view cannot move on the native driver.
       Animated.timing(position, {
         toValue: goal,
-        duration: GLIDE_MILLISECONDS,
+        duration: GLIDE_MILLISECONDS * timeScale,
         useNativeDriver: false,
       }).start(function rememberArrival({ finished }) {
         if (finished) {
@@ -393,7 +394,7 @@ function useGlide(goal: number, place: number): Animated.Value {
         }
       })
     },
-    [goal, isMotionReduced, place, position],
+    [goal, isMotionReduced, place, position, timeScale],
   )
 
   return position

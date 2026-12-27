@@ -6,9 +6,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { NumberEffect } from './moving-number'
+import { type NumberEffect, useNumberEffect } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
-import { NumberTicker, writeWithCommas } from './number-ticker'
+import { NumberTicker, useNumberWriter } from './number-ticker'
 import { JarBack, JarFront, JarGlow, JarLid } from './savings-jar-glass'
 import {
   findFilledShare,
@@ -42,13 +42,16 @@ export function SavingsJar({
   max,
   label,
   markEvery = max / 4,
-  format = writeWithCommas,
-  numberEffect = 'roll',
+  format: ownFormat,
+  numberEffect: ownNumberEffect,
   showCaption: isCaptionShown = true,
   size = 'md',
   style,
 }: SavingsJarProps) {
   const looks = useLooks(describeLooks)
+  const numberEffect = useNumberEffect(ownNumberEffect, 'roll')
+  const writeInLanguage = useNumberWriter()
+  const format = ownFormat ?? writeInLanguage
   const filledShare = findFilledShare(value, max)
   const isFull = filledShare == 1
   const liquid = useLiquidMotion(filledShare)

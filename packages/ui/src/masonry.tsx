@@ -274,7 +274,7 @@ function Cell({
 
       const gliding = Animated.timing(corner, {
         toValue: { x: place.x, y: place.y },
-        duration: MOVE_MILLISECONDS,
+        duration: MOVE_MILLISECONDS * timeScale,
         useNativeDriver: false,
       })
 
@@ -284,7 +284,7 @@ function Cell({
         gliding.stop()
       }
     },
-    [place.x, place.y, columnWidth, isSeen, isMotionReduced, corner],
+    [place.x, place.y, columnWidth, isSeen, isMotionReduced, corner, timeScale],
   )
 
   useEffect(

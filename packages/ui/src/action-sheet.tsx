@@ -22,7 +22,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { useReducedMotion } from './use-reduced-motion'
+import { useFadeScale, useReducedMotion } from './use-reduced-motion'
 
 const ACTION_SHEET_MOTION_MILLISECONDS = 200
 const PANEL_TRAVEL = 280
@@ -205,6 +205,7 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
   const openFlags = useActionSheetOpen()
   const isOpen = openFlags.isOpen
   const isMotionReduced = useReducedMotion()
+  const fadeScale = useFadeScale()
 
   function createFade() {
     return new Animated.Value(0)
@@ -244,7 +245,7 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
       if (isOpening) {
         Animated.timing(fade, {
           toValue: 1,
-          duration: ACTION_SHEET_MOTION_MILLISECONDS,
+          duration: ACTION_SHEET_MOTION_MILLISECONDS * fadeScale,
           useNativeDriver: true,
         }).start()
         return
@@ -258,11 +259,11 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
 
       Animated.timing(fade, {
         toValue: 0,
-        duration: ACTION_SHEET_MOTION_MILLISECONDS,
+        duration: ACTION_SHEET_MOTION_MILLISECONDS * fadeScale,
         useNativeDriver: true,
       }).start(finishClose)
     },
-    [isOpen, isMounted, fade],
+    [isOpen, isMounted, fade, fadeScale],
   )
 
   function handleMaskPress() {

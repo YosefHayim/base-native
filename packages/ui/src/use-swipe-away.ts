@@ -6,7 +6,7 @@ import {
   type PointerEvent,
 } from 'react-native'
 
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type ToastEdge = 'top' | 'bottom'
 
@@ -58,6 +58,7 @@ export function useSwipeAway({
   const startPointRef = useRef<FingerPoint | null>(null)
   const swipeRef = useRef<Swipe | null>(null)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   function pickOffset(axis: SwipeAxis) {
     if (axis == 'across') {
@@ -187,13 +188,13 @@ export function useSwipeAway({
 
     const flight = Animated.timing(offset, {
       toValue: distance + Math.sign(distance) * FLIGHT_DISTANCE,
-      duration: FLIGHT_MILLISECONDS,
+      duration: FLIGHT_MILLISECONDS * timeScale,
       useNativeDriver: IS_WEB == false,
     })
 
     const fade = Animated.timing(opacity, {
       toValue: 0,
-      duration: FLIGHT_MILLISECONDS,
+      duration: FLIGHT_MILLISECONDS * timeScale,
       useNativeDriver: IS_WEB == false,
     })
 

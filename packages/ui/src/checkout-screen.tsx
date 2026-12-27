@@ -12,6 +12,7 @@ import {
 } from './checkout-screen-words'
 import { Icon, type IconName } from './icon'
 import { creditCardScene } from './illustration-credit-card'
+import { useLocale } from './locale'
 import { writeMoney } from './money-text'
 import { LoadFailed, type OrderScreenStatus } from './order-screen-parts'
 import { OrderSummary } from './order-summary'
@@ -89,7 +90,7 @@ function CheckoutOfOrder({
   orderNumber = orderId,
   amounts,
   currency,
-  locale,
+  locale: ownLocale,
   status = 'ready',
   address,
   delivery,
@@ -113,6 +114,7 @@ function CheckoutOfOrder({
 }: CheckoutScreenProps) {
   const words = { ...englishCheckoutWords, ...ownWords }
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const isOffline = status == 'offline'
   const { payment, pay, check } = useCheckoutPayment({
     orderId,

@@ -114,7 +114,7 @@ export function VoiceNote({
   onStop,
   onCancel,
   onSend,
-  numberEffect = 'none',
+  numberEffect,
   disabled = false,
   style,
   recordLabel = 'Record a voice note',

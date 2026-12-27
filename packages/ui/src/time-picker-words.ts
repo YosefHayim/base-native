@@ -1,5 +1,4 @@
-import { useSyncExternalStore } from 'react'
-
+import { useLocale } from './locale'
 import { type DayHalf, readHour, readMinute } from './time-picker-rules'
 
 export type Clock = 12 | 24
@@ -31,16 +30,9 @@ export const defaultTimeLabels: TimePickerLabels = {
   },
 }
 
-const BUILD_LOCALE = 'en-US'
-
-// The page is built ahead of time in English. The device's own way of writing
-// the time follows right after, so the two never disagree.
+// The wheels need a language with a name, also when the phone decides.
 export function useTimeFormat(clock: Clock | undefined): TimeFormat {
-  const locale = useSyncExternalStore(
-    watchNothing,
-    readDeviceLocale,
-    readBuildLocale,
-  )
+  const locale = useLocale() ?? readDeviceLocale()
 
   return { locale, clock: clock ?? readUsualClock(locale) }
 }
@@ -113,14 +105,6 @@ function toMoment(time: number): Date {
   return new Date(2027, 0, 15, readHour(time), readMinute(time))
 }
 
-function watchNothing() {
-  return function stopWatching() {}
-}
-
 function readDeviceLocale() {
   return new Intl.DateTimeFormat().resolvedOptions().locale
-}
-
-function readBuildLocale() {
-  return BUILD_LOCALE
 }

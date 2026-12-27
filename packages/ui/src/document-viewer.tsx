@@ -62,7 +62,7 @@ import { Spinner } from './spinner'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useFadeScale, useReducedMotion } from './use-reduced-motion'
 
 export type { DrawnPage, RenderPage } from './document-viewer-page'
 export type { DocumentHit, DocumentPage } from './document-viewer-rules'
@@ -141,6 +141,8 @@ export function DocumentViewer({
 }: DocumentViewerProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  // Pages stretched too far also glide back with less motion, so never 0.
+  const settleScale = useFadeScale()
   const labels = { ...englishViewerLabels, ...givenLabels }
 
   const deskRef = useRef<ComponentRef<typeof View>>(null)
@@ -308,7 +310,7 @@ export function DocumentViewer({
     }
 
     scale.setValue(nextStand.startScale)
-    settle(scale)
+    settle(scale, settleScale)
   })
 
   useLayoutEffect(
@@ -368,7 +370,7 @@ export function DocumentViewer({
 
     if (allowedZoom == zoom) {
       stretchedBy.current = 1
-      settle(scale)
+      settle(scale, settleScale)
       return
     }
 
@@ -854,10 +856,10 @@ function createWholeScale() {
   return new Animated.Value(1)
 }
 
-function settle(scale: Animated.Value) {
+function settle(scale: Animated.Value, settleScale: number) {
   Animated.timing(scale, {
     toValue: 1,
-    duration: SETTLE_MILLISECONDS,
+    duration: SETTLE_MILLISECONDS * settleScale,
     easing: Easing.out(Easing.cubic),
     useNativeDriver: canUseNativeDriver(),
   }).start()

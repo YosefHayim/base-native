@@ -15,6 +15,7 @@ import {
 import { Announcement } from './announcement'
 import { CrossFade } from './cross-fade'
 import { Entrance, type EntrancePreset } from './entrance'
+import { useLocale } from './locale'
 import { ChevronDownMark } from './marks'
 import { writeMoney } from './money-text'
 import { MovingNumber, type NumberEffect } from './moving-number'
@@ -108,7 +109,7 @@ export function OrderSummary({
   tax,
   taxIncluded = false,
   currency,
-  locale,
+  locale: ownLocale,
   title = 'Your order',
   folding = 'phone',
   open,
@@ -122,6 +123,7 @@ export function OrderSummary({
   entrance,
 }: OrderSummaryProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const screen = useWindowDimensions()
   const folded = useControlledOpen(open, defaultOpen, onOpenChange)
 

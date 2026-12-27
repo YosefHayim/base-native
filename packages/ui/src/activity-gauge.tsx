@@ -132,7 +132,7 @@ export function ActivityGauge({
   style,
   description,
   title,
-  numberEffect = 'none',
+  numberEffect,
   entrance,
 }: ActivityGaugeProps) {
   const looks = useLooks(describeLooks)

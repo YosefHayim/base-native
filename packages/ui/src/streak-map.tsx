@@ -25,6 +25,7 @@ import {
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useWeekStart } from './use-week-start'
 import { addDays, DAYS_IN_WEEK, readDayKey } from './week-strip-days'
 
 type StreakMapSize = 'sm' | 'md' | 'lg'
@@ -85,7 +86,7 @@ export function StreakMap({
   levels,
   formatDay,
   formatSummary = formatDefaultSummary,
-  weekStartsOn = 1,
+  weekStartsOn: ownWeekStart,
   locale: ownLocale,
   size = 'md',
   label = 'Activity',
@@ -95,6 +96,7 @@ export function StreakMap({
 }: StreakMapProps) {
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
+  const weekStartsOn = useWeekStart(ownWeekStart)
   const isRightToLeft = useDirection() == 'rtl'
   const [storedDay, setStoredDay] = useState(defaultValue)
   const [width, setWidth] = useState(0)

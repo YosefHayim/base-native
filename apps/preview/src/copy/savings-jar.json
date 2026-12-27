@@ -69,7 +69,7 @@
     {
       "name": "format",
       "kind": "(amount: number) => string",
-      "notes": "Writes the amounts, for example with a currency. Default is 1,240."
+      "notes": "Writes the amounts, for example with a currency. By default in the app's language, such as 1,240."
     },
     {
       "name": "showCaption",
@@ -84,7 +84,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the amount under the jar moves when it changes. Default roll."
+      "notes": "How the amount under the jar moves when it changes. Default: the theme, or else roll."
     },
     {
       "name": "style",

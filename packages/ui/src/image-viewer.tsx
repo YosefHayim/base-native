@@ -29,7 +29,7 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { useTimeScale } from './use-reduced-motion'
+import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
 export type PictureStep = 'earlier' | 'later'
 export type ImageViewerStage = 'screen' | 'frame'
@@ -347,6 +347,7 @@ export function ImageViewer({
 }: ImageViewerProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
+  const fadeScale = useFadeScale()
   const openFlags = useControlledOpen(isOpen, defaultOpen, onOpenChange)
   const shownOpen = openFlags.isOpen
   const [storedPlace, setStoredPlace] = useState(function createStoredPlace() {
@@ -563,7 +564,7 @@ export function ImageViewer({
       if (shownOpen) {
         Animated.timing(fade, {
           toValue: 1,
-          duration: FADE_MILLISECONDS,
+          duration: FADE_MILLISECONDS * fadeScale,
           useNativeDriver: canUseNativeDriver(),
         }).start()
         return
@@ -577,11 +578,11 @@ export function ImageViewer({
 
       Animated.timing(fade, {
         toValue: 0,
-        duration: FADE_MILLISECONDS,
+        duration: FADE_MILLISECONDS * fadeScale,
         useNativeDriver: canUseNativeDriver(),
       }).start(finishClose)
     },
-    [fade, isMounted, shownOpen],
+    [fade, fadeScale, isMounted, shownOpen],
   )
 
   function handleClosePress() {

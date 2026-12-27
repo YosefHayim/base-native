@@ -38,7 +38,7 @@ import {
   describeUnreadInEnglish,
   readUnreadLabel,
 } from './unread-count-words'
-import { useTimeScale } from './use-reduced-motion'
+import { useFadeScale, useTimeScale } from './use-reduced-motion'
 import { useSelectionMotion } from './use-selection-motion'
 
 type TabsOrientation = 'horizontal' | 'vertical'
@@ -720,6 +720,7 @@ export function TabsContent({
 }: TabsContentProps) {
   const looks = useLooks(describeLooks)
   const shared = useTabsShared()
+  const fadeScale = useFadeScale()
   const [opacity] = useState(createHiddenOpacity)
   const isPanelSelected = readIsTriggerSelected(shared.selectedTab, panelTab)
 
@@ -732,9 +733,9 @@ export function TabsContent({
         return
       }
 
-      playPanelEntrance(opacity)
+      playPanelEntrance(opacity, fadeScale)
     },
-    [isPanelSelected, opacity],
+    [fadeScale, isPanelSelected, opacity],
   )
 
   if (isPanelSelected == false) {
@@ -1413,10 +1414,10 @@ function canUseNativeDriver(): boolean {
   return true
 }
 
-function playPanelEntrance(opacity: Animated.Value) {
+function playPanelEntrance(opacity: Animated.Value, fadeScale: number) {
   const fade = Animated.timing(opacity, {
     toValue: 1,
-    duration: SLIDE_MILLISECONDS,
+    duration: SLIDE_MILLISECONDS * fadeScale,
     useNativeDriver: canUseNativeDriver(),
   })
 

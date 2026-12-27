@@ -73,7 +73,7 @@
     {
       "name": "locale",
       "kind": "string",
-      "notes": "The language of the days, such as de. The phone's own without it."
+      "notes": "The language of the days, such as de. The app's language by default, or else the device's."
     },
     {
       "name": "today",

@@ -133,7 +133,7 @@ export function DayRing({
   endLabel = 'To',
   formatTime = writeTime,
   formatLength = writeLength,
-  numberEffect = 'none',
+  numberEffect,
   size = 'md',
   disabled = false,
   style,

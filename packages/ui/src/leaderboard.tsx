@@ -17,6 +17,7 @@ import {
   ROW_HEIGHT,
   rankPlayers,
 } from './leaderboard-rules'
+import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
@@ -57,11 +58,12 @@ export function Leaderboard({
   maxHeight,
   onPlayerPress,
   ownLabel = 'You',
-  formatPoints = formatPointsInEnglish,
-  describePlayer = describePlayerInEnglish,
+  formatPoints: ownFormatPoints,
+  describePlayer: ownDescribePlayer,
   style,
 }: LeaderboardProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale()
   const [scrolled] = useState(function createScrolled() {
     return new Animated.Value(0)
   })
@@ -82,6 +84,24 @@ export function Leaderboard({
   })
 
   const ownPlayer = listPlayers[ownIndex]
+
+  function formatPoints(points: number): string {
+    if (ownFormatPoints != null) {
+      return ownFormatPoints(points)
+    }
+
+    return points.toLocaleString(locale)
+  }
+
+  function describePlayer(player: RankedPlayer): string {
+    if (ownDescribePlayer != null) {
+      return ownDescribePlayer(player)
+    }
+
+    const pointsText = player.points.toLocaleString(locale)
+
+    return describePlayerInEnglish(player, pointsText)
+  }
 
   function pickPress(player: RankedPlayer): (() => void) | undefined {
     if (onPlayerPress == null) {
@@ -223,13 +243,12 @@ function OwnRow({
 
 const LIFT_WAY = 10
 
-function formatPointsInEnglish(points: number): string {
-  return points.toLocaleString('en-US')
-}
-
-function describePlayerInEnglish({ rank, name, points, moved }: RankedPlayer) {
-  const place = `${rank}, ${name}, ${formatPointsInEnglish(points)} points`
-  const movedWords = describeMoved(moved ?? 0)
+function describePlayerInEnglish(
+  { rank, name, moved = 0 }: RankedPlayer,
+  pointsText: string,
+): string {
+  const place = `${rank}, ${name}, ${pointsText} points`
+  const movedWords = describeMoved(moved)
 
   if (movedWords == '') {
     return place

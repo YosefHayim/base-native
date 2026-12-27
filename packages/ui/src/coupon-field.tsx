@@ -19,6 +19,7 @@ import { CouponTicket } from './coupon-field-ticket'
 import { CrossFade } from './cross-fade'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import { useLocale } from './locale'
 import { writeMoney } from './money-text'
 import { ScreenField } from './screen-field'
 import { Text } from './text'
@@ -76,12 +77,13 @@ export function CouponField({
   defaultOpen = false,
   error,
   label = 'Coupon code',
-  locale,
+  locale: ownLocale,
   labels: ownLabels,
   style,
   entrance,
 }: CouponFieldProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const labels = { ...ENGLISH_LABELS, ...ownLabels }
 
   const [storedCoupon, setStoredCoupon] = useState(defaultValue)

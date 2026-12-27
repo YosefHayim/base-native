@@ -140,7 +140,7 @@ function PodiumPerson({
         <Text numberOfLines={1} style={looks.name}>
           {nameText}
         </Text>
-        <MovingNumber effect="roll" style={looks.points}>
+        <MovingNumber usualEffect="roll" style={looks.points}>
           {pointsText}
         </MovingNumber>
       </Animated.View>

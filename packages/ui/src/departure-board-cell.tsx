@@ -5,7 +5,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type DepartureBoardSize = 'sm' | 'md' | 'lg'
 
@@ -45,6 +45,7 @@ interface FallTiming {
   fall: Animated.Value
   isLast: boolean
   waitMilliseconds: number
+  timeScale: number
 }
 
 interface CellSize {
@@ -114,6 +115,7 @@ function FallingFlap({
   onLanded,
 }: FallingFlapProps) {
   const looks = useLooks(describeLooks)[size]
+  const timeScale = useTimeScale()
   const [fall] = useState(function createFall() {
     return new Animated.Value(0)
   })
@@ -131,6 +133,7 @@ function FallingFlap({
         fall,
         isLast: flap.isLast,
         waitMilliseconds: flap.waitMilliseconds,
+        timeScale,
       })
 
       falling.start(function land({ finished: hasLanded }) {
@@ -143,7 +146,7 @@ function FallingFlap({
         falling.stop()
       }
     },
-    [fall, flap, onLanded],
+    [fall, flap, onLanded, timeScale],
   )
 
   return (
@@ -297,15 +300,20 @@ function pickWait(landing: Landing, waitMilliseconds: number): number {
   return waitMilliseconds
 }
 
-function createFalling({ fall, isLast, waitMilliseconds }: FallTiming) {
+function createFalling({
+  fall,
+  isLast,
+  waitMilliseconds,
+  timeScale,
+}: FallTiming) {
   const useNativeDriver = canUseNativeDriver()
 
   if (isLast == false) {
     return Animated.sequence([
-      Animated.delay(waitMilliseconds),
+      Animated.delay(waitMilliseconds * timeScale),
       Animated.timing(fall, {
         toValue: 1,
-        duration: FLIP_MILLISECONDS,
+        duration: FLIP_MILLISECONDS * timeScale,
         easing: Easing.linear,
         useNativeDriver,
       }),
@@ -313,22 +321,22 @@ function createFalling({ fall, isLast, waitMilliseconds }: FallTiming) {
   }
 
   return Animated.sequence([
-    Animated.delay(waitMilliseconds),
+    Animated.delay(waitMilliseconds * timeScale),
     Animated.timing(fall, {
       toValue: 1,
-      duration: LAST_FLIP_MILLISECONDS,
+      duration: LAST_FLIP_MILLISECONDS * timeScale,
       easing: Easing.in(Easing.quad),
       useNativeDriver,
     }),
     Animated.timing(fall, {
       toValue: REBOUND_HEIGHT,
-      duration: REBOUND_MILLISECONDS,
+      duration: REBOUND_MILLISECONDS * timeScale,
       easing: Easing.out(Easing.quad),
       useNativeDriver,
     }),
     Animated.timing(fall, {
       toValue: 1,
-      duration: REBOUND_MILLISECONDS,
+      duration: REBOUND_MILLISECONDS * timeScale,
       easing: Easing.in(Easing.quad),
       useNativeDriver,
     }),

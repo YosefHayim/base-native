@@ -2,6 +2,7 @@ import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { Entrance } from './entrance'
+import { useLocale } from './locale'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenSendAgain, type ScreenSendAgainWords } from './screen-send-again'
@@ -69,7 +70,7 @@ export function CheckEmailScreen({
   resendSeconds = 30,
   onChangeEmail,
   onBack,
-  locale,
+  locale: ownLocale,
   picture,
   insets = NO_INSETS,
   words: ownWords,
@@ -77,6 +78,7 @@ export function CheckEmailScreen({
 }: CheckEmailScreenProps) {
   const words = { ...englishWords, ...ownWords }
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const resendWait = useResendWait(resendSeconds)
   const { isSending, problem, send } = useScreenSend(words.failed)
 

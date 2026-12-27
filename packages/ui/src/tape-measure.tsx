@@ -86,7 +86,7 @@ export function TapeMeasure({
   unitLabel = '',
   formatValue = String,
   formatTick = String,
-  numberEffect = 'none',
+  numberEffect,
   layout = 'horizontal',
   disabled = false,
   style,

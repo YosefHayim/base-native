@@ -14,7 +14,11 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { type Direction, useDirection } from './direction'
-import { MovingNumber, type NumberEffect } from './moving-number'
+import {
+  MovingNumber,
+  type NumberEffect,
+  useNumberEffect,
+} from './moving-number'
 import {
   dragSun,
   keepInDay,
@@ -33,7 +37,7 @@ import { SunPathSky } from './sun-path-sky'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { SunPathMark }
 
@@ -106,10 +110,11 @@ export function SunPath({
   sunriseLabel = 'Sunrise',
   sunsetLabel = 'Sunset',
   formatTime = writeTime,
-  numberEffect = 'none',
+  numberEffect: ownNumberEffect,
   style,
 }: SunPathProps) {
   const looks = useLooks(describeLooks)
+  const numberEffect = useNumberEffect(ownNumberEffect)
   const direction = useDirection()
   const [heldMinute, setHeldMinute] = useState(defaultValue)
   const [width, setWidth] = useState(FIRST_WIDTH)
@@ -438,6 +443,7 @@ function LabelLines({ spots, labels, width, direction }: LabelLinesProps) {
 // The sun glides to a far hour, but stays under a finger without any delay.
 function useGlidingMinute(minute: number, isDragging: boolean): number {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [glidedMinute, setGlidedMinute] = useState(minute)
   const [glide] = useState(function createGlide() {
     return new Animated.Value(minute)
@@ -467,7 +473,7 @@ function useGlidingMinute(minute: number, isDragging: boolean): number {
 
       const gliding = Animated.timing(glide, {
         toValue: minute,
-        duration: GLIDE_MILLISECONDS,
+        duration: GLIDE_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       })
@@ -478,7 +484,7 @@ function useGlidingMinute(minute: number, isDragging: boolean): number {
         gliding.stop()
       }
     },
-    [glide, isAtOnce, minute],
+    [glide, isAtOnce, minute, timeScale],
   )
 
   if (isAtOnce) {

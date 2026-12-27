@@ -18,6 +18,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useFadeScale } from './use-reduced-motion'
 
 type ToggleVariant = 'default' | 'outline'
 
@@ -91,6 +92,7 @@ export function Toggle({
   const [storedPressed, setStoredPressed] = useState(defaultPressed)
   const pressedOrNull = pressed ?? null
   const shownPressed = pickTogglePressed(pressedOrNull, storedPressed)
+  const fadeScale = useFadeScale()
   const [fill] = useState(function createStoredFill() {
     return createPressedFill(shownPressed)
   })
@@ -99,7 +101,7 @@ export function Toggle({
 
   useEffect(
     function fadePressedPlate() {
-      const fadeMilliseconds = 200
+      const fadeMilliseconds = 200 * fadeScale
       const fillTarget = readPressedFill(shownPressed)
       const isWeb = Platform.OS == 'web'
 
@@ -111,7 +113,7 @@ export function Toggle({
 
       fade.start()
     },
-    [fill, shownPressed],
+    [fadeScale, fill, shownPressed],
   )
 
   function handlePress() {

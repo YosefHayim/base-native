@@ -52,7 +52,11 @@ import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { useControlledOpen } from './use-controlled-open'
-import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import {
+  useFadeScale,
+  useReducedMotion,
+  useTimeScale,
+} from './use-reduced-motion'
 
 // React Native's styles leave out touchAction. React Native Web gives it to the
 // browser, so a finger that moves up or down still scrolls the page.
@@ -250,6 +254,7 @@ function StoryStage({
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
+  const fadeScale = useFadeScale()
   const isRightToLeft = useIsRightToLeft()
   const isWatched = useIsWatched()
 
@@ -400,7 +405,7 @@ function StoryStage({
         Animated.timing(wordsOpacity, {
           toValue: 0,
           delay: HOLD_MILLISECONDS,
-          duration: 160,
+          duration: 160 * fadeScale,
           useNativeDriver: canUseNativeDriver(),
         }).start()
 
@@ -409,11 +414,11 @@ function StoryStage({
 
       Animated.timing(wordsOpacity, {
         toValue: 1,
-        duration: 120,
+        duration: 120 * fadeScale,
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [touch, wordsOpacity],
+    [fadeScale, touch, wordsOpacity],
   )
 
   function showSlide(nextSlideId: string) {

@@ -10,6 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Icon } from './icon'
+import { useLocale } from './locale'
 import type { PaywallPeriod } from './paywall-dates'
 import {
   PaywallPaymentLine,
@@ -68,7 +69,7 @@ interface PaywallScreenProps {
   onPrivacy: () => void
   onClose?: (() => void) | undefined
   words?: Partial<PaywallWords>
-  // The language of the dates. The phone's own without it.
+  // The language of the dates. The app's own without it.
   locale?: string
   today?: Date
   picture?: ReactNode
@@ -113,7 +114,7 @@ export function PaywallScreen({
   onPrivacy,
   onClose,
   words: ownWords,
-  locale,
+  locale: ownLocale,
   today: chosenToday,
   picture,
   insets,
@@ -122,6 +123,7 @@ export function PaywallScreen({
   const words = { ...DEFAULT_WORDS, ...ownWords }
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const { height } = useWindowDimensions()
   // Everything moves closer there, so the payment days show without scrolling.
   const isShortPhone = height < TALL_PHONE_FROM

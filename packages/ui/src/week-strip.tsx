@@ -25,7 +25,8 @@ import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { useWeekStart } from './use-week-start'
 import {
   addDays,
   DAYS_IN_WEEK,
@@ -102,7 +103,7 @@ export function WeekStrip({
   formatMarks = formatDefaultMarks,
   minDate,
   maxDate,
-  weekStartsOn = 1,
+  weekStartsOn: ownWeekStart,
   locale: ownLocale,
   previousLabel = 'Previous week',
   nextLabel = 'Next week',
@@ -112,8 +113,10 @@ export function WeekStrip({
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
+  const weekStartsOn = useWeekStart(ownWeekStart)
   const isRightToLeft = useDirection() == 'rtl'
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const [storedDay, setStoredDay] = useState(defaultValue)
   const [browsed, setBrowsed] = useState<Browsed | null>(null)
@@ -294,7 +297,7 @@ export function WeekStrip({
 
     Animated.timing(pageShift, {
       toValue: -steps * endward * width,
-      duration: 220,
+      duration: 220 * timeScale,
       useNativeDriver: canUseNativeDriver(),
     }).start(function showTurnedWeek({ finished: isFinished }) {
       if (isFinished) {

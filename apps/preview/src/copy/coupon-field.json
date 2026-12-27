@@ -84,7 +84,7 @@
     {
       "name": "locale",
       "kind": "string",
-      "notes": "How the amount is written, such as de-DE. The device decides by default."
+      "notes": "How the amount is written, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "labels",

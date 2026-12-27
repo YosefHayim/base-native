@@ -82,7 +82,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the figures move when they change. Default none."
+      "notes": "How the figures move when they change. Default: the theme."
     },
     {
       "name": "style",

@@ -164,7 +164,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the number of cards left moves when it changes. Default none."
+      "notes": "How the number of cards left moves when it changes. Default: the theme."
     },
     {
       "name": "style",

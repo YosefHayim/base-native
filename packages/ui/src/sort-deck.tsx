@@ -62,7 +62,7 @@ export function SortDeck({
   label = 'Cards to sort',
   undoLabel = 'Undo',
   countLabel = writeCount,
-  numberEffect = 'none',
+  numberEffect,
   disabled = false,
   style,
 }: SortDeckProps) {

@@ -183,7 +183,7 @@ export function Poll({
 
       <View style={looks.footer}>
         <View style={looks.facts}>
-          <MovingNumber effect="count" style={looks.quiet}>
+          <MovingNumber usualEffect="count" style={looks.quiet}>
             {formatVotes(sumVotes(counts))}
           </MovingNumber>
           {timeWords != '' && <View style={looks.point} />}

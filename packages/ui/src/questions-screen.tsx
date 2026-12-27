@@ -35,7 +35,7 @@ import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 
 export type {
@@ -628,6 +628,7 @@ interface PreviewRoomProps {
 function PreviewRoom({ fullHeight, children }: PreviewRoomProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [height] = useState(function createHeight() {
     return new Animated.Value(fullHeight)
   })
@@ -642,12 +643,12 @@ function PreviewRoom({ fullHeight, children }: PreviewRoomProps) {
       // The height of a view can't move on the native driver.
       Animated.timing(height, {
         toValue: fullHeight,
-        duration: 420,
+        duration: 420 * timeScale,
         easing: Easing.bezier(0.2, 0.8, 0.2, 1),
         useNativeDriver: false,
       }).start()
     },
-    [height, isMotionReduced, fullHeight],
+    [height, isMotionReduced, fullHeight, timeScale],
   )
 
   return (

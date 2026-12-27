@@ -19,6 +19,7 @@ import { type CartWords, englishCartWords } from './cart-screen-words'
 import { CouponField, type CouponFieldLabels } from './coupon-field'
 import type { Coupon } from './coupon-field-rules'
 import { cartScene } from './illustration-cart'
+import { useLocale } from './locale'
 import { writeMoney } from './money-text'
 import { MovingNumber } from './moving-number'
 import {
@@ -84,7 +85,7 @@ export function CartScreen({
   defaultItems = NO_ITEMS,
   onItemsChange,
   currency,
-  locale,
+  locale: ownLocale,
   status = 'ready',
   delivery,
   freeDeliveryFrom,
@@ -101,6 +102,7 @@ export function CartScreen({
 }: CartScreenProps) {
   const words = { ...englishCartWords, ...ownWords }
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const [ownItems, setOwnItems] = useState(defaultItems)
   const items = heldItems ?? ownItems
   const [removedItems, setRemovedItems] = useState<readonly CartItem[]>([])

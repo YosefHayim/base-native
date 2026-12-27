@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { DigitReel } from './digit-reel'
+import { useLocale } from './locale'
 import {
   MovingNumber,
   type NumberEffect,
@@ -42,12 +43,13 @@ interface NumberPiece {
 
 export function NumberTicker({
   value,
-  format = writeWithCommas,
+  format,
   numberEffect = 'roll',
   size = 'md',
   style,
 }: NumberTickerProps) {
   const looks = useLooks(describeLooks)
+  const writeInLanguage = useNumberWriter()
   const theme = useTheme()
   const { fontScale } = useWindowDimensions()
 
@@ -56,7 +58,8 @@ export function NumberTicker({
   const fontSize = Math.round(pickFontSize(size, theme) * fontScale)
   const rowHeight = Math.round(fontSize * LINE_HEIGHT_SHARE)
   const letterStyle = [looks.letters, { fontSize, lineHeight: rowHeight }]
-  const text = format(value)
+  const writeNumber = format ?? writeInLanguage
+  const text = writeNumber(value)
 
   if (numberEffect == 'roll') {
     return (
@@ -202,6 +205,19 @@ export function splitIntoPieces(text: string): NumberPiece[] {
       isDigit: '0123456789'.includes(character),
     }
   })
+}
+
+// Writes a number in the language of the app: 48,250 or 48.250. The digits stay
+// 0 to 9, because the reels have no others.
+export function useNumberWriter(): (value: number) => string {
+  const locale = useLocale()
+
+  return function writeInLanguage(value) {
+    return value.toLocaleString(locale, {
+      numberingSystem: 'latn',
+      maximumFractionDigits: 20,
+    })
+  }
 }
 
 export function writeWithCommas(value: number): string {

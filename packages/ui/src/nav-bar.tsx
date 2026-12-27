@@ -16,7 +16,7 @@ import { describeTitleInBar, type LargeTitle } from './nav-bar-large-title'
 import { AnimatedText, Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useFadeScale, useReducedMotion } from './use-reduced-motion'
 
 export { NavBarLargeTitle, useLargeTitle } from './nav-bar-large-title'
 
@@ -244,16 +244,17 @@ function NavBarTrailing({
 
 function NavBarControl({ isBack, label, onPress }: NavBarControlProps) {
   const looks = useLooks(describeLooks)
+  const fadeScale = useFadeScale()
   const [wash] = useState(function createWash() {
     return new Animated.Value(washResting)
   })
 
   function handlePressIn() {
-    fadeNavBarWash(wash, washPressed)
+    fadeNavBarWash(wash, washPressed, fadeScale)
   }
 
   function handlePressOut() {
-    fadeNavBarWash(wash, washResting)
+    fadeNavBarWash(wash, washResting, fadeScale)
   }
 
   function handlePress() {
@@ -376,12 +377,16 @@ function describeLooks(theme: Theme) {
   return looks
 }
 
-function fadeNavBarWash(wash: Animated.Value, nextWash: number) {
+function fadeNavBarWash(
+  wash: Animated.Value,
+  nextWash: number,
+  fadeScale: number,
+) {
   const isWeb = Platform.OS == 'web'
 
   const fade = Animated.timing(wash, {
     toValue: nextWash,
-    duration: washMilliseconds,
+    duration: washMilliseconds * fadeScale,
     useNativeDriver: isWeb == false,
   })
 

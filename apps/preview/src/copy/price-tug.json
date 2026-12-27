@@ -80,7 +80,7 @@
     {
       "name": "formatPrice",
       "kind": "(price: number) => string",
-      "notes": "Writes the amounts your own way, such as 1.250 kr. Default the currency, then the number with commas."
+      "notes": "Writes the amounts your own way, such as 1.250 kr. By default the currency, then the number in the app's language."
     },
     {
       "name": "label",
@@ -110,7 +110,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the price on the tag moves when it changes. Default none."
+      "notes": "How the price on the tag moves when it changes. Default: the theme."
     },
     {
       "name": "style",

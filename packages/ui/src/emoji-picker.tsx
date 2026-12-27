@@ -41,7 +41,7 @@ import { canUseNativeDriver } from './native-driver'
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { EmojiGroup, EmojiSkinTone }
 
@@ -583,6 +583,7 @@ export function EmojiPicker({
 function GroupTabs({ sections, currentId, onPress }: GroupTabsProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const isRightToLeft = useDirection() == 'rtl'
   const [width, setWidth] = useState(0)
   const [shift] = useState(function createShift() {
@@ -609,12 +610,12 @@ function GroupTabs({ sections, currentId, onPress }: GroupTabsProps) {
 
       Animated.timing(shift, {
         toValue: target,
-        duration: 220,
+        duration: 220 * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [currentPlace, tabWidth, isMotionReduced, isRightToLeft, shift],
+    [currentPlace, tabWidth, isMotionReduced, isRightToLeft, shift, timeScale],
   )
 
   const movement = { width: tabWidth, transform: [{ translateX: shift }] }

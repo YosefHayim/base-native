@@ -16,6 +16,7 @@ import {
 import { copyText } from './copy-text'
 import { Icon } from './icon'
 import { Illustration, type IllustrationSubject } from './illustration'
+import { useLocale } from './locale'
 import {
   countMinutesLeft,
   isSameDay,
@@ -374,6 +375,7 @@ interface BackAtProps {
 
 function BackAt({ backAt, words, latestTry }: BackAtProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale()
   const isInBuiltPage = useIsInBuiltPage()
   const backAtMoment = backAt.getTime()
 
@@ -417,9 +419,11 @@ function BackAt({ backAt, words, latestTry }: BackAtProps) {
     )
   }
 
+  const backAtTime = writeTime(backAt, locale)
+
   return (
     <View style={looks.backAt}>
-      <Text style={looks.backAtTime}>{words.backAt(writeTime(backAt))}</Text>
+      <Text style={looks.backAtTime}>{words.backAt(backAtTime)}</Text>
       {minutesLeft > 0 && (
         <Text style={looks.minutesLeft}>{words.minutesLeft(minutesLeft)}</Text>
       )}
@@ -427,13 +431,16 @@ function BackAt({ backAt, words, latestTry }: BackAtProps) {
   )
 }
 
-// In the clock of the phone: 14:30 or 2:30 PM. Another day gets its name.
-function writeTime(moment: Date) {
+// In the clock of the language: 14:30 or 2:30 PM. Another day gets its name.
+function writeTime(moment: Date, locale: string | undefined) {
   if (isSameDay(moment, new Date())) {
-    return moment.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+    return moment.toLocaleTimeString(locale, {
+      hour: 'numeric',
+      minute: '2-digit',
+    })
   }
 
-  return moment.toLocaleString([], {
+  return moment.toLocaleString(locale, {
     weekday: 'long',
     hour: 'numeric',
     minute: '2-digit',

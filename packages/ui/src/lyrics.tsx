@@ -28,7 +28,7 @@ import { LyricsRowView, type LyricsSize } from './lyrics-row'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type { LyricsLine } from './lyrics-lines'
 export type { LyricsSize } from './lyrics-row'
@@ -63,6 +63,7 @@ export function Lyrics({
   const theme = useTheme()
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
 
   const rows = useMemo(
     function readRows() {
@@ -124,7 +125,7 @@ export function Lyrics({
 
     Animated.timing(glide, {
       toValue: middle,
-      duration: GLIDE_MILLISECONDS,
+      duration: GLIDE_MILLISECONDS * timeScale,
       easing: Easing.bezier(0.3, 0, 0.1, 1),
       useNativeDriver: false,
     }).start(function rest({ finished }) {

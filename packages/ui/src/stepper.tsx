@@ -10,10 +10,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { Entrance, type EntrancePreset } from './entrance'
-import { MovingNumber, type NumberEffect } from './moving-number'
+import {
+  MovingNumber,
+  type NumberEffect,
+  useNumberEffect,
+} from './moving-number'
 import { Text, TextInput } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useFadeScale } from './use-reduced-motion'
 
 const LEAST_AMOUNT = 0
 const MOST_AMOUNT = 10
@@ -59,11 +64,12 @@ export function Stepper({
   step = AMOUNT_STEP,
   disabled: isDisabled = false,
   onValueChange,
-  numberEffect = 'none',
+  numberEffect: ownNumberEffect,
   style,
   entrance,
 }: StepperProps) {
   const looks = useLooks(describeLooks)
+  const numberEffect = useNumberEffect(ownNumberEffect)
 
   function createHeldAmount() {
     const isDefaultMissing = defaultValue == null
@@ -83,6 +89,7 @@ export function Stepper({
   const [typedAmount, setTypedAmount] = useState<string | null>(null)
   const [isAmountFocused, setIsAmountFocused] = useState(false)
   const [amountOpacity] = useState(createAmountOpacity)
+  const fadeScale = useFadeScale()
 
   function readDraftAmount(): number | null {
     const isEditing = typedAmount != null
@@ -195,12 +202,12 @@ export function Stepper({
     const isNativeDriver = canUseNativeDriver()
     const dip = Animated.timing(amountOpacity, {
       toValue: AMOUNT_DIP_OPACITY,
-      duration: AMOUNT_DIP_MILLISECONDS,
+      duration: AMOUNT_DIP_MILLISECONDS * fadeScale,
       useNativeDriver: isNativeDriver,
     })
     const rise = Animated.timing(amountOpacity, {
       toValue: 1,
-      duration: AMOUNT_RISE_MILLISECONDS,
+      duration: AMOUNT_RISE_MILLISECONDS * fadeScale,
       useNativeDriver: isNativeDriver,
     })
     const motion = Animated.sequence([dip, rise])

@@ -7,7 +7,7 @@ import { LIGHT_LEAVES_MILLISECONDS, useFade } from './social-button-status'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface DoneAnswerProps {
   ink: string
@@ -51,6 +51,7 @@ export function DoneAnswer({ ink, isShown, label }: DoneAnswerProps) {
 function GrowingCheck({ ink }: { ink: string }) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [progress] = useState(function createProgress() {
     return new Animated.Value(0)
   })
@@ -65,8 +66,8 @@ function GrowingCheck({ ink }: { ink: string }) {
 
       const growing = Animated.timing(progress, {
         toValue: 1,
-        delay: 80,
-        duration: 680,
+        delay: 80 * timeScale,
+        duration: 680 * timeScale,
         easing: Easing.bezier(0.2, 0.7, 0.2, 1),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -77,7 +78,7 @@ function GrowingCheck({ ink }: { ink: string }) {
         growing.stop()
       }
     },
-    [isMotionReduced, progress],
+    [isMotionReduced, progress, timeScale],
   )
 
   const spreadLook = {
@@ -157,6 +158,7 @@ export function FailureRing({ isShown, radius }: FailureRingProps) {
 export function FailureShake({ children, hasFailed }: FailureShakeProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [shake] = useState(function createShake() {
     return new Animated.Value(0)
   })
@@ -171,7 +173,7 @@ export function FailureShake({ children, hasFailed }: FailureShakeProps) {
 
       const shaking = Animated.timing(shake, {
         toValue: 1,
-        duration: 520,
+        duration: 520 * timeScale,
         easing: Easing.out(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -183,7 +185,7 @@ export function FailureShake({ children, hasFailed }: FailureShakeProps) {
         shake.setValue(0)
       }
     },
-    [hasFailed, isMotionReduced, shake],
+    [hasFailed, isMotionReduced, shake, timeScale],
   )
 
   const translateX = shake.interpolate({

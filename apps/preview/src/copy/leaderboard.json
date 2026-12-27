@@ -82,7 +82,7 @@
     {
       "name": "formatPoints",
       "kind": "(points: number) => string",
-      "notes": "Writes the points. Default 9,200."
+      "notes": "Writes the points. By default in the app's language, such as 9,200."
     },
     {
       "name": "describePlayer",

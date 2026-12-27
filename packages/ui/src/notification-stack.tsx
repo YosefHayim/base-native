@@ -189,7 +189,13 @@ export function NotificationStack({
       side = -1
     }
 
-    flyAway({ shift: pileShift, side, isMotionReduced, onGone: removeAll })
+    flyAway({
+      shift: pileShift,
+      side,
+      isMotionReduced,
+      timeScale,
+      onGone: removeAll,
+    })
   }
 
   function handleKeyDown(event: KeyDownEvent) {
@@ -305,6 +311,7 @@ function StackCard({
 }: StackCardProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const place = placeCard({ index, isOpen, cardHeight })
   const { top, scale, opacity } = place
   const isBehind = isPile && isOpen == false && index > 0
@@ -350,7 +357,7 @@ function StackCard({
           Animated.spring(moves.scale, { ...spring, toValue: scale }),
           Animated.timing(moves.opacity, {
             toValue: opacity,
-            duration: FADE_MILLISECONDS,
+            duration: FADE_MILLISECONDS * timeScale,
             useNativeDriver,
           }),
         ]),
@@ -362,7 +369,7 @@ function StackCard({
         moving.stop()
       }
     },
-    [index, isMotionReduced, moves, opacity, scale, top],
+    [index, isMotionReduced, moves, opacity, scale, timeScale, top],
   )
 
   // A closed pile is pulled away as a whole, an open one card by card.
@@ -383,7 +390,7 @@ function StackCard({
   })
 
   function removeByButton() {
-    flyAway({ shift, side: 1, isMotionReduced, onGone: remove })
+    flyAway({ shift, side: 1, isMotionReduced, timeScale, onGone: remove })
   }
 
   function handlePress() {

@@ -78,7 +78,7 @@ export function Dial({
   step = 1,
   unit = '',
   format,
-  numberEffect = 'none',
+  numberEffect,
   sweep = 270,
   size = 'md',
   disabled = false,

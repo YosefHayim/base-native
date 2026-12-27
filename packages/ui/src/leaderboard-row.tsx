@@ -93,7 +93,7 @@ export function PlayerLine({
 
       <MovedMark moved={moved} />
 
-      <MovingNumber effect="roll" style={looks.points}>
+      <MovingNumber usualEffect="roll" style={looks.points}>
         {pointsText}
       </MovingNumber>
     </>

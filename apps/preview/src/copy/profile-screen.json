@@ -90,7 +90,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How a number moves when it changes. Default none."
+      "notes": "How a number moves when it changes. Default: the theme."
     },
     {
       "name": "sections",

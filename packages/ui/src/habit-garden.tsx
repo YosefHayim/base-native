@@ -72,7 +72,7 @@ interface PlotProps {
   plotIndex: number
   growth: number
   daysLabel: string
-  numberEffect: NumberEffect
+  numberEffect: NumberEffect | undefined
   variant: HabitGardenVariant
   size: HabitGardenSize
 }
@@ -85,7 +85,7 @@ export function HabitGarden({
   size = 'md',
   formatDays = writeDays,
   formatMissedDays = writeMissedDays,
-  numberEffect = 'none',
+  numberEffect,
   stageLabels = STAGE_LABELS,
   style,
 }: HabitGardenProps) {

@@ -50,12 +50,15 @@ declare module 'react-native' {
 interface MovingNumberProps extends TextProps {
   children: string
   effect?: NumberEffect | undefined
+  // How it moves when neither the control nor the app chose.
+  usualEffect?: NumberEffect
   // Around the text, for a place in a row or a margin. Only a moving number has
   // this frame.
   frameStyle?: StyleProp<ViewStyle>
 }
 
-interface MovingTextProps extends Omit<MovingNumberProps, 'effect'> {
+interface MovingTextProps
+  extends Omit<MovingNumberProps, 'effect' | 'usualEffect'> {
   effect: PieceEffect
 }
 
@@ -93,11 +96,12 @@ type Count = 'resting' | 'counting' | 'following'
 export function MovingNumber({
   children: text,
   effect: ownEffect,
+  usualEffect,
   frameStyle,
   ...textProps
 }: MovingNumberProps) {
   const isMotionReduced = useReducedMotion()
-  const effect = useNumberEffect(ownEffect)
+  const effect = useNumberEffect(ownEffect, usualEffect)
 
   if (effect == 'none') {
     return <Text {...textProps}>{text}</Text>
@@ -126,13 +130,15 @@ export function MovingNumber({
   )
 }
 
-// Without an effect of its own a number moves as the theme says.
+// Without an effect of its own a number moves as the theme says, and without a
+// word in the theme the way it usually does.
 export function useNumberEffect(
   ownEffect: NumberEffect | undefined,
+  usualEffect: NumberEffect = 'none',
 ): NumberEffect {
   const { motion } = useTheme()
 
-  return ownEffect ?? motion.numbers
+  return ownEffect ?? motion.numbers ?? usualEffect
 }
 
 // The real text keeps its place and is what a screen reader hears. While the

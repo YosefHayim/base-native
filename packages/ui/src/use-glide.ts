@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Animated, Easing } from 'react-native'
 
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 interface GlideMove<Drawing> {
   // What the very first frame shows.
@@ -36,6 +36,7 @@ export function useGlide<Drawing>({
   ready = true,
 }: GlideMove<Drawing>): Drawing {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const steadyTarget = useSteadyTarget(target)
   const [shown, setShown] = useState(start)
   const onScreen = useRef(start)
@@ -64,10 +65,6 @@ export function useGlide<Drawing>({
         milliseconds = DRAW_IN_MILLISECONDS
       }
 
-      if (isMotionReduced) {
-        milliseconds = 0
-      }
-
       function show(drawing: Drawing) {
         onScreen.current = drawing
         setShown(drawing)
@@ -89,7 +86,7 @@ export function useGlide<Drawing>({
 
       const glide = Animated.timing(progress, {
         toValue: 1,
-        duration: milliseconds,
+        duration: milliseconds * timeScale,
         easing: glideEase,
         useNativeDriver: false,
       })
@@ -106,7 +103,7 @@ export function useGlide<Drawing>({
         glide.stop()
       }
     },
-    [ready, steadyTarget, isMotionReduced, mix, progress],
+    [ready, steadyTarget, timeScale, mix, progress],
   )
 
   if (isMotionReduced) {

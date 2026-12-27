@@ -23,6 +23,7 @@ import {
   RAIL_WIDTH,
 } from './approval-card-rules'
 import { Button } from './button'
+import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
@@ -67,6 +68,7 @@ export function ApprovalCard({
 }: ApprovalCardProps) {
   const theme = useTheme()
   const looks = useLooks(describeLooks)
+  const locale = useLocale()
   const timeScale = useTimeScale()
 
   const [storedValue, setStoredValue] = useState(defaultValue)
@@ -128,7 +130,7 @@ export function ApprovalCard({
 
   function answer(nextValue: ApprovalValue) {
     setStoredValue(nextValue)
-    setPressTime(readClock())
+    setPressTime(readClock(locale))
 
     if (onValueChange != null) {
       onValueChange(nextValue)
@@ -322,8 +324,8 @@ function pickAnswerWords(value: ApprovalValue, labels: ApprovalLabels): string {
   }
 }
 
-function readClock(): string {
-  const clock = new Intl.DateTimeFormat(undefined, {
+function readClock(locale: string | undefined): string {
+  const clock = new Intl.DateTimeFormat(locale, {
     hour: 'numeric',
     minute: '2-digit',
   })

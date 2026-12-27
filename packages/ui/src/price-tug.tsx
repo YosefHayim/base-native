@@ -12,6 +12,7 @@ import {
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
 import { type Direction, useDirection } from './direction'
+import { useLocale } from './locale'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import { RopeDrawing } from './price-tug-drawing'
 import { useKnotGrip } from './price-tug-grip'
@@ -76,7 +77,7 @@ interface GapLabelProps {
 
 interface PriceTagProps {
   price: string
-  numberEffect: NumberEffect
+  numberEffect: NumberEffect | undefined
   isFilled: boolean
 }
 
@@ -92,8 +93,8 @@ export function PriceTug({
   likelyFrom,
   likelyTo,
   currency = '',
-  formatPrice = writeWithCurrency(currency),
-  numberEffect = 'none',
+  formatPrice: ownFormatPrice,
+  numberEffect,
   label = 'Price',
   yourLabel = 'You offer',
   theirLabel = 'They ask',
@@ -102,6 +103,7 @@ export function PriceTug({
   style,
 }: PriceTugProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale()
   const direction = useRopeDirection()
   const isRightToLeft = direction == 'rtl'
   const [width, setWidth] = useState(WIDTH_BEFORE_MEASURING)
@@ -119,6 +121,14 @@ export function PriceTug({
 
   if (value == null && heldPrice != price) {
     setHeldPrice(price)
+  }
+
+  function formatPrice(amount: number): string {
+    if (ownFormatPrice != null) {
+      return ownFormatPrice(amount)
+    }
+
+    return `${currency}${amount.toLocaleString(locale)}`
   }
 
   const place = readPlace({ price, yourPrice, theirPrice })
@@ -571,12 +581,6 @@ function pickTabIndex(isDisabled: boolean): 0 | -1 {
   }
 
   return 0
-}
-
-function writeWithCurrency(currency: string) {
-  return function writePrice(price: number) {
-    return `${currency}${price.toLocaleString('en-US')}`
-  }
 }
 
 // A phone follows its own language, the web follows the DirectionProvider.

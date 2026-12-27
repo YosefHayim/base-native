@@ -79,7 +79,7 @@ export function LivePill({
   onOpenChange,
   detailsLabel = 'Details',
   progressLabel = 'Progress',
-  numberEffect = 'none',
+  numberEffect,
   style,
 }: LivePillProps) {
   const theme = useTheme()

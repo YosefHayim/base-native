@@ -187,7 +187,7 @@ export function ArticleScreen({
       place={place}
       style={style}
       whereAmI={
-        <MovingNumber effect="roll" style={looks.timeLeft}>
+        <MovingNumber usualEffect="roll" style={looks.timeLeft}>
           {timeLeft}
         </MovingNumber>
       }

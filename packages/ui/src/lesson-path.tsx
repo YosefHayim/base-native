@@ -24,7 +24,7 @@ import {
   STEP_HEIGHT,
 } from './lesson-path-trail'
 import { useTheme } from './theme-provider'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type {
   LessonStep,
@@ -216,6 +216,7 @@ const WALK_MILLISECONDS = 1100
 // Walks along the trail to the new stop, from wherever the walk is now.
 function useWalk(target: number): number {
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [walked, setWalked] = useState(target)
   const reached = useRef(target)
 
@@ -236,7 +237,7 @@ function useWalk(target: number): number {
 
       const walk = Animated.timing(way, {
         toValue: target,
-        duration: WALK_MILLISECONDS,
+        duration: WALK_MILLISECONDS * timeScale,
         easing: Easing.inOut(Easing.cubic),
         useNativeDriver: false,
       })
@@ -253,7 +254,7 @@ function useWalk(target: number): number {
         walk.stop()
       }
     },
-    [isMotionReduced, target],
+    [isMotionReduced, target, timeScale],
   )
 
   return walked

@@ -26,7 +26,7 @@ import {
   writeTrendShare,
 } from './trend-line-rules'
 import { type GlideChange, mixNumbers, useGlide } from './use-glide'
-import { useReducedMotion } from './use-reduced-motion'
+import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 
 export type TrendLineSize = 'sm' | 'md' | 'lg'
 
@@ -179,6 +179,7 @@ function StartLevel({ height, size }: LastPointProps) {
 function LastPoint({ height, size }: LastPointProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [knownHeight, setKnownHeight] = useState(height)
   const [changeCount, setChangeCount] = useState(0)
   const [ring] = useState(function createRing() {
@@ -206,7 +207,7 @@ function LastPoint({ height, size }: LastPointProps) {
 
       const spreading = Animated.timing(ring, {
         toValue: 1,
-        duration: RING_MILLISECONDS,
+        duration: RING_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -217,7 +218,7 @@ function LastPoint({ height, size }: LastPointProps) {
         spreading.stop()
       }
     },
-    [changeCount, isMotionReduced, ring],
+    [changeCount, isMotionReduced, ring, timeScale],
   )
 
   const scale = ring.interpolate({ inputRange: [0, 1], outputRange: [1, 3] })

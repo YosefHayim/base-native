@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native'
 import { Icon } from './icon'
+import { useLocale } from './locale'
 import {
   describeField,
   readTypedCaret,
@@ -71,7 +72,7 @@ export function NumberField({
   step = 1,
   decimals = countDecimals(step),
   unit,
-  locale,
+  locale: ownLocale,
   placeholder,
   description,
   error,
@@ -84,6 +85,7 @@ export function NumberField({
   entrance,
 }: NumberFieldProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const theme = useTheme()
   const noteId = useId()
   const numberAlign = useNumberAlign()

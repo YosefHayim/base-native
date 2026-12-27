@@ -82,7 +82,7 @@
     {
       "name": "locale",
       "kind": "string",
-      "notes": "Writes numbers and dates the way people do there, such as de-DE. The phone's own by default."
+      "notes": "Writes numbers and dates the way people do there, such as de-DE. The app's language by default, or else the device's."
     },
     {
       "name": "words",

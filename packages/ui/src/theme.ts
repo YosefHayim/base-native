@@ -282,7 +282,8 @@ export type SelectionMotion = 'liquid' | 'classic'
 
 export interface ThemeMotion {
   entrance: EntrancePreset
-  numbers: NumberEffect
+  // Null until the app chooses: each number then moves in its usual way.
+  numbers: NumberEffect | null
   selection: SelectionMotion
   speed: MotionSpeed
 }
@@ -300,7 +301,7 @@ export interface FontPerWeight {
 
 const usualMotion: ThemeMotion = {
   entrance: 'rise',
-  numbers: 'none',
+  numbers: null,
   selection: 'liquid',
   speed: 'normal',
 }

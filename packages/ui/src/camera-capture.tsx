@@ -398,6 +398,7 @@ interface BlinkProps {
 function Blink({ count }: BlinkProps) {
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
+  const timeScale = useTimeScale()
   const [darkness] = useState(function createDarkness() {
     return new Animated.Value(0)
   })
@@ -412,7 +413,7 @@ function Blink({ count }: BlinkProps) {
 
       const opening = Animated.timing(darkness, {
         toValue: 0,
-        duration: BLINK_MILLISECONDS,
+        duration: BLINK_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.quad),
         useNativeDriver: canUseNativeDriver(),
       })
@@ -424,7 +425,7 @@ function Blink({ count }: BlinkProps) {
         darkness.setValue(0)
       }
     },
-    [count, darkness, isMotionReduced],
+    [count, darkness, isMotionReduced, timeScale],
   )
 
   return (

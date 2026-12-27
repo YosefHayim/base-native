@@ -54,7 +54,7 @@
     {
       "name": "format",
       "kind": "(value: number) => string",
-      "notes": "Turns the number into the text on the screen, such as a price. By default, commas between the thousands: 48,250."
+      "notes": "Turns the number into the text on the screen, such as a price. By default in the app's language, such as 48,250."
     },
     {
       "name": "numberEffect",

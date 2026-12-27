@@ -33,7 +33,7 @@ interface CountdownPartProps {
   part: CountdownPart
   figure: string
   label: string
-  numberEffect: NumberEffect
+  numberEffect: NumberEffect | undefined
   size: CountdownSize
 }
 
@@ -45,7 +45,7 @@ export function Countdown({
   labels,
   onEnd,
   describeTimeLeft = describeInEnglish,
-  numberEffect = 'none',
+  numberEffect,
   style,
   entrance,
 }: CountdownProps) {

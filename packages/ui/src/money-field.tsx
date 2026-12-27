@@ -6,6 +6,7 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
+import { useLocale } from './locale'
 import {
   type CurrencyLook,
   formatCents,
@@ -48,7 +49,7 @@ export function MoneyField({
   defaultValue = null,
   onValueChange,
   allowNegative = false,
-  locale,
+  locale: ownLocale,
   placeholder,
   description,
   error,
@@ -57,6 +58,7 @@ export function MoneyField({
   entrance,
 }: MoneyFieldProps) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const theme = useTheme()
   const noteId = useId()
   const numberAlign = useNumberAlign()

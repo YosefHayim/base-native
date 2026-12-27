@@ -25,6 +25,7 @@ import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { useIsOnScreen } from './illustration-on-screen'
+import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks, useTheme } from './theme-provider'
@@ -57,7 +58,7 @@ interface VideoFeedProps<Clip extends FeedClip> {
   onActionPress?: (actionId: string, clip: Clip) => void
   height?: number
   arrows?: boolean
-  // The language of the numbers. The device's by default.
+  // The language of the numbers. The app's by default.
   locale?: string
   playLabel?: string
   pauseLabel?: string
@@ -91,7 +92,7 @@ export function VideoFeed<Clip extends FeedClip>({
   onActionPress,
   height,
   arrows = Platform.OS == 'web',
-  locale,
+  locale: ownLocale,
   playLabel = 'Play',
   pauseLabel = 'Pause',
   progressLabel = 'Place in the clip',
@@ -101,6 +102,7 @@ export function VideoFeed<Clip extends FeedClip>({
   entrance,
 }: VideoFeedProps<Clip>) {
   const looks = useLooks(describeLooks)
+  const locale = useLocale(ownLocale)
   const isMotionReduced = useReducedMotion()
   const isRightToLeft = useIsRightToLeft()
   const [storedValue, setStoredValue] = useState(defaultValue)

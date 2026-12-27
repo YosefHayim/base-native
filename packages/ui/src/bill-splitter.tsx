@@ -98,7 +98,7 @@ interface SegmentProps {
   weight: number
   personIndex: number
   peopleCount: number
-  numberEffect: NumberEffect
+  numberEffect: NumberEffect | undefined
   opacity: Animated.AnimatedInterpolation<number> | 1
 }
 
@@ -123,7 +123,7 @@ export function BillSplitter({
   evenLabel = 'Even',
   borderLabel = 'Move money between',
   formatAmount = writePlainAmount,
-  numberEffect = 'none',
+  numberEffect,
   disabled = false,
   style,
 }: BillSplitterProps) {

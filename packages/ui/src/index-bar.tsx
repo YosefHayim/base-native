@@ -24,6 +24,7 @@ import { IndexBarRail } from './index-bar-rail'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useFadeScale } from './use-reduced-motion'
 
 export interface IndexBarGroup {
   letter: string
@@ -107,6 +108,7 @@ export function IndexBar({
     return new Animated.Value(1)
   }
 
+  const fadeScale = useFadeScale()
   const [heldLetter, setHeldLetter] = useState(createHeldLetter)
   const [listOpacity] = useState(createListOpacity)
   const [railPan, setRailPan] = useState<ReturnType<
@@ -223,7 +225,7 @@ export function IndexBar({
 
       const fade = Animated.timing(listOpacity, {
         toValue: 1,
-        duration: LIST_SHIFT_MILLISECONDS,
+        duration: LIST_SHIFT_MILLISECONDS * fadeScale,
         useNativeDriver: isNativeDriver,
       })
 
@@ -233,7 +235,7 @@ export function IndexBar({
         fade.stop()
       }
     },
-    [listOpacity, shownLetter],
+    [fadeScale, listOpacity, shownLetter],
   )
 
   function handleRailLayout(event: LayoutChangeEvent) {

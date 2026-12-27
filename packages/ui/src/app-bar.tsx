@@ -13,6 +13,7 @@ import { Icon, type IconName } from './icon'
 import { Text } from './text'
 import type { Theme } from './theme'
 import { prepareLooks, useLooks } from './theme-provider'
+import { useFadeScale } from './use-reduced-motion'
 
 // A phone app bar is taller than a button.
 const appBarHeight = 56
@@ -55,6 +56,7 @@ export function keepAppBarCommands<Command>(
 
 function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
   const looks = useLooks(describeLooks)
+  const fadeScale = useFadeScale()
   const [wash] = useState(function createWash() {
     return new Animated.Value(washResting)
   })
@@ -66,11 +68,11 @@ function AppBarCommandPlate({ command }: AppBarCommandPlateProps) {
       return
     }
 
-    fadeAppBarWash(wash, washPressed)
+    fadeAppBarWash(wash, washPressed, fadeScale)
   }
 
   function handlePressOut() {
-    fadeAppBarWash(wash, washResting)
+    fadeAppBarWash(wash, washResting, fadeScale)
   }
 
   function handlePress() {
@@ -227,12 +229,16 @@ function pickCommandPlateLook(isDisabled: boolean, looks: Looks) {
   return [looks.command, looks.commandReady]
 }
 
-function fadeAppBarWash(wash: Animated.Value, nextWash: number) {
+function fadeAppBarWash(
+  wash: Animated.Value,
+  nextWash: number,
+  fadeScale: number,
+) {
   const isWeb = Platform.OS == 'web'
 
   const fade = Animated.timing(wash, {
     toValue: nextWash,
-    duration: washMilliseconds,
+    duration: washMilliseconds * fadeScale,
     useNativeDriver: isWeb == false,
   })
 

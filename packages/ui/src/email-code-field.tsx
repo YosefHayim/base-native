@@ -72,11 +72,11 @@ export function EmailCodeField({
       shake.setValue(0)
       Animated.timing(shake, {
         toValue: 1,
-        duration: 380,
+        duration: 380 * timeScale,
         useNativeDriver: canUseNativeDriver(),
       }).start()
     },
-    [isMotionReduced, shake, wrongCount],
+    [isMotionReduced, shake, timeScale, wrongCount],
   )
 
   const shakeMove = shake.interpolate({

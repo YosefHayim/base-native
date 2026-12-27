@@ -61,7 +61,7 @@
     {
       "name": "numberEffect",
       "kind": "none | roll | slide | flip | fade | bounce | count",
-      "notes": "How the number moves when it changes. While a person types it stands still. Default none."
+      "notes": "How the number moves when it changes. While a person types it stands still. Default: the theme."
     },
     {
       "name": "style",

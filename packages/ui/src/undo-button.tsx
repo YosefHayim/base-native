@@ -16,7 +16,11 @@ import { CheckMark } from './check-mark'
 import { readTickDelay, readTimeLeft } from './countdown'
 import { useDirection } from './direction'
 import { Entrance } from './entrance'
-import { MovingNumber, type NumberEffect } from './moving-number'
+import {
+  MovingNumber,
+  type NumberEffect,
+  useNumberEffect,
+} from './moving-number'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import type { Theme } from './theme'
@@ -79,11 +83,12 @@ export function UndoButton({
   undoneLabel = 'Undone',
   variant = 'primary',
   size = 'md',
-  numberEffect = 'none',
+  numberEffect: ownNumberEffect,
   disabled = false,
   style,
 }: UndoButtonProps) {
   const looks = useLooks(describeLooks)
+  const numberEffect = useNumberEffect(ownNumberEffect)
   const theme = useTheme()
   const [storedCounting, setStoredCounting] = useState(false)
   const [isDone, setIsDone] = useState(false)

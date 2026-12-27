@@ -232,7 +232,7 @@ function AnswerWords({
         )}
 
         <MovingNumber
-          effect="count"
+          usualEffect="count"
           frameStyle={looks.percentPlace}
           style={[looks.percent, { color: ink }]}
         >
