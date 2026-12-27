@@ -10,10 +10,14 @@ import {
 } from 'react'
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
 
+import { useModalRoom } from './modal-room'
 import type { DialogPlaces } from './toast-place'
 import { useKeyboardTop } from './use-keyboard-top'
 
-type CardPlaces = Omit<DialogPlaces, 'windowHeight' | 'keyboardTop'>
+type CardPlaces = Pick<
+  DialogPlaces,
+  'cardTop' | 'cardBottom' | 'headingBottom' | 'footerTop'
+>
 
 interface ToastWindowProps {
   card: CardPlaces
@@ -25,7 +29,7 @@ interface MovedToasterProps {
 }
 
 interface ToastFloorProps {
-  footerHeight: number
+  height: number
   children: ReactNode
 }
 
@@ -41,10 +45,11 @@ interface SharedToastWindow {
 
 const sharedToastWindow = createContext<SharedToastWindow | null>(null)
 const sharedDialogPlaces = createContext<DialogPlaces | null>(null)
-const sharedFooterHeight = createContext(0)
+const sharedFloorHeight = createContext(0)
 
-export function useFooterHeight(): number {
-  return useContext(sharedFooterHeight)
+// How much at the bottom of a sheet belongs to its footer and the phone.
+export function useToastFloorHeight(): number {
+  return useContext(sharedFloorHeight)
 }
 
 // The dialog that toasts must stay clear of, or null on a page.
@@ -60,6 +65,7 @@ export function useIsInsideDialogCard(): boolean {
 // the toasters that were written inside the card.
 export function ToastWindow({ card, children }: ToastWindowProps) {
   const keyboardTop = useKeyboardTop()
+  const room = useModalRoom()
   const [windowHeight, setWindowHeight] = useState(0)
   const [toasters, setToasters] = useState<readonly WindowToaster[]>([])
 
@@ -112,7 +118,13 @@ export function ToastWindow({ card, children }: ToastWindowProps) {
       >
         <sharedToastWindow.Provider value={null}>
           <sharedDialogPlaces.Provider
-            value={{ ...card, keyboardTop, windowHeight }}
+            value={{
+              ...card,
+              keyboardTop,
+              windowHeight,
+              barAtTop: room.top,
+              barAtBottom: room.bottom,
+            }}
           >
             {toasters.map(function drawToaster({ key, toaster }) {
               return <Fragment key={key}>{toaster}</Fragment>
@@ -125,13 +137,13 @@ export function ToastWindow({ card, children }: ToastWindowProps) {
 }
 
 // A sheet is as wide as a phone, so its toasts stay in it, above its footer.
-export function ToastFloor({ footerHeight, children }: ToastFloorProps) {
+export function ToastFloor({ height, children }: ToastFloorProps) {
   return (
     <sharedToastWindow.Provider value={null}>
       <sharedDialogPlaces.Provider value={null}>
-        <sharedFooterHeight.Provider value={footerHeight}>
+        <sharedFloorHeight.Provider value={height}>
           {children}
-        </sharedFooterHeight.Provider>
+        </sharedFloorHeight.Provider>
       </sharedDialogPlaces.Provider>
     </sharedToastWindow.Provider>
   )

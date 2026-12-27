@@ -9,6 +9,9 @@ export interface DialogPlaces {
   cardBottom: number
   headingBottom: number
   footerTop: number
+  // On Android a dialog reaches under the bars of the phone.
+  barAtTop: number
+  barAtBottom: number
 }
 
 interface ToastPlaceChoice {
@@ -38,12 +41,12 @@ export function pickToastPlace({
 }: ToastPlaceChoice): ToastPlace {
   const keyboardTop = dialog.keyboardTop ?? dialog.windowHeight
   const isKeyboardUp = keyboardTop < dialog.windowHeight
-  const highestTop = topInset + gap
+  const highestTop = Math.max(topInset, dialog.barAtTop) + gap
   let lowestBottom = keyboardTop - gap
 
   // The home indicator is behind the keyboard while that is up.
   if (isKeyboardUp == false) {
-    lowestBottom -= bottomInset
+    lowestBottom -= Math.max(bottomInset, dialog.barAtBottom)
   }
 
   const fitsAbove = highestTop + toastsHeight + gap <= dialog.cardTop

@@ -34,6 +34,8 @@ interface SheetMovementSettings {
   stop: number | undefined
   defaultStop: number | undefined
   onStopChange: ((nextStop: number) => void) | undefined
+  // How far below the top of the screen the sheet's own room starts.
+  roomTop: number
 }
 
 interface SheetDrag {
@@ -55,6 +57,7 @@ export function useSheetMovement({
   stop,
   defaultStop,
   onStopChange,
+  roomTop,
 }: SheetMovementSettings) {
   const appWindow = useWindowDimensions()
   const keyboardTop = useKeyboardTop()
@@ -74,7 +77,13 @@ export function useSheetMovement({
 
   const milliseconds = MOVE_MILLISECONDS * timeScale
   const isKeyboardUp = keyboardTop != null
-  const coveredShare = pickCoveredShare(screenSize.height, keyboardTop)
+  let keyboardTopInRoom = keyboardTop
+
+  if (keyboardTop != null) {
+    keyboardTopInRoom = keyboardTop - roomTop
+  }
+
+  const coveredShare = pickCoveredShare(screenSize.height, keyboardTopInRoom)
 
   const screenLength = pickLengthTowardEdge(edge, screenSize)
   const contentShare = pickContentShare(cardLength, screenLength)

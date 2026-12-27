@@ -18,8 +18,9 @@ import {
 } from 'react-native'
 
 import { Entrance, type EntrancePreset } from './entrance'
+import { useModalRoom } from './modal-room'
 import type { Theme } from './theme'
-import { prepareLooks, useLooks } from './theme-provider'
+import { prepareLooks, useLooks, useTheme } from './theme-provider'
 import { ToastWindow } from './toast-window'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -205,6 +206,8 @@ export function Dialog({
     outputRange: [pickClosedScale(isMotionReduced), 1],
   })
   const cardArrangement = pickCardArrangement(layout, looks)
+  const theme = useTheme()
+  const room = useModalRoom()
 
   // The heading and the footer are measured from the top of the card.
   const cardPlaces = {
@@ -230,11 +233,21 @@ export function Dialog({
     <Entrance preset={entrance}>
       <Modal
         animationType="none"
+        navigationBarTranslucent
+        statusBarTranslucent
         transparent
         visible={isMounted}
         onRequestClose={handleRequestClose}
       >
-        <View style={looks.fill}>
+        <View
+          style={[
+            looks.fill,
+            {
+              paddingTop: theme.dialogGap + room.top,
+              paddingBottom: theme.dialogGap + room.bottom + room.keyboard,
+            },
+          ]}
+        >
           <Animated.View style={[looks.scrim, { opacity: fade }]}>
             <Pressable
               accessible={false}

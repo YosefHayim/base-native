@@ -13,6 +13,8 @@ const smallPhone: DialogPlaces = {
   cardBottom: 384,
   headingBottom: 230,
   footerTop: 324,
+  barAtTop: 0,
+  barAtBottom: 0,
 }
 
 const tallDialog: DialogPlaces = {
@@ -61,6 +63,19 @@ test('a toast above the keyboard stands directly over it, without room for the h
   expect(pickToastPlace({ ...oneToast, dialog, bottomInset: 34 })).toEqual({
     edge: 'bottom',
     distance: 568 - 352 + GAP,
+  })
+})
+
+test('on Android a toast stays clear of the bars of the phone, also when the app names no insets', function staysClearOfTheBars() {
+  const dialog = { ...smallPhone, barAtTop: 40, barAtBottom: 48 }
+
+  expect(pickToastPlace({ ...oneToast, dialog })).toEqual({
+    edge: 'bottom',
+    distance: 48 + GAP,
+  })
+  expect(pickToastPlace({ ...oneToast, dialog, wantedEdge: 'top' })).toEqual({
+    edge: 'top',
+    distance: 40 + GAP,
   })
 })
 

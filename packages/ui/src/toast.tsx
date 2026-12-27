@@ -42,8 +42,8 @@ import {
 import {
   MovedToaster,
   useDialogPlaces,
-  useFooterHeight,
   useIsInsideDialogCard,
+  useToastFloorHeight,
 } from './toast-window'
 import { useTimeScale } from './use-reduced-motion'
 import {
@@ -162,7 +162,7 @@ function PlacedToaster({
   const key = useId()
   const shownToasts = useShownToasts()
   const dialog = useDialogPlaces()
-  const footerHeight = useFooterHeight()
+  const floorHeight = useToastFloorHeight()
   const [toastsHeight, setToastsHeight] = useState(0)
 
   const isNewest = useSyncExternalStore(
@@ -200,7 +200,7 @@ function PlacedToaster({
         edge: wantedEdge,
         look: {
           paddingTop: theme.dialogGap + topInset,
-          paddingBottom: theme.dialogGap + Math.max(bottomInset, footerHeight),
+          paddingBottom: theme.dialogGap + Math.max(bottomInset, floorHeight),
         },
       }
     }

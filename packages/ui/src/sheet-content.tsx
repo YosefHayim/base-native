@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 
 import { CloseMark } from './marks'
+import { useModalRoom } from './modal-room'
 import { SheetHandle, SheetHandleBar } from './sheet-handle'
 import { useSheetMovement } from './sheet-movement'
 import {
@@ -89,10 +90,15 @@ export function SheetContent({
 
   const isAtBottom = side == 'bottom'
   const edge = pickScreenEdge(side, isRightToLeft)
+  const room = useModalRoom()
   let usedStops: readonly number[] | undefined
+  let roomTop = 0
 
+  // Only a sheet from the bottom keeps its heights below the status bar. The
+  // others start at the top of the screen and move their content down.
   if (isAtBottom) {
     usedStops = stops
+    roomTop = room.top
   }
 
   const movement = useSheetMovement({
@@ -103,6 +109,7 @@ export function SheetContent({
     stop,
     defaultStop,
     onStopChange,
+    roomTop,
   })
 
   const { share, coveredShare, cardLength, dragHandlers } = movement
@@ -192,7 +199,7 @@ export function SheetContent({
   }
 
   function readRoomLook() {
-    let paddingTop = theme.dialogPadding + topInset
+    let paddingTop = theme.dialogPadding + Math.max(topInset, room.top)
     let paddingBottom = theme.dialogPadding + shownInset
 
     if (isAtBottom) {
@@ -211,7 +218,8 @@ export function SheetContent({
     return { paddingTop, paddingBottom }
   }
 
-  const shownInset = pickShownInset(bottomInset, isKeyboardUp)
+  const wantedInset = Math.max(bottomInset, room.bottom)
+  const shownInset = pickShownInset(wantedInset, isKeyboardUp)
   const roomLook = readRoomLook()
 
   const panel = {
@@ -226,25 +234,31 @@ export function SheetContent({
     tellFooterHeight: setFooterHeight,
   }
 
-  let coveredByFooter = 0
+  let toastFloor = shownInset
 
   if (hasFooter) {
-    coveredByFooter = footerHeight + roomLook.paddingBottom
+    toastFloor = footerHeight + roomLook.paddingBottom
   }
 
   return (
     <Modal
       accessibilityLabel={label ?? titleWords ?? undefined}
       animationType="none"
+      navigationBarTranslucent
+      statusBarTranslucent
       transparent
       visible
       onRequestClose={closeSheet}
     >
-      <View style={looks.screen} onLayout={movement.measureScreen}>
-        <Animated.View style={[looks.backdrop, { opacity: backdropOpacity }]}>
-          <SheetOverlay />
-        </Animated.View>
+      <Animated.View style={[looks.backdrop, { opacity: backdropOpacity }]}>
+        <SheetOverlay />
+      </Animated.View>
 
+      <View
+        pointerEvents="box-none"
+        style={[looks.screen, { marginTop: roomTop }]}
+        onLayout={movement.measureScreen}
+      >
         <Animated.View
           accessibilityViewIsModal
           style={[
@@ -274,7 +288,7 @@ export function SheetContent({
           )}
 
           <sharedSheetPanel.Provider value={panel}>
-            <ToastFloor footerHeight={coveredByFooter}>{children}</ToastFloor>
+            <ToastFloor height={toastFloor}>{children}</ToastFloor>
           </sharedSheetPanel.Provider>
 
           {showCloseButton && (
