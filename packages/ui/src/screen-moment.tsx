@@ -67,7 +67,7 @@ export function ScreenMoment({
       <View
         style={[
           looks.roomAbove,
-          isPlaceKept && { flexGrow: 0, height: firstRoomAbove },
+          isPlaceKept && [looks.keptRoomAbove, { height: firstRoomAbove }],
         ]}
         onLayout={rememberRoomAbove}
       />
@@ -128,6 +128,9 @@ function describeLooks(design: Design) {
     },
     roomBelow: {
       flexGrow: SHARE_BELOW,
+    },
+    keptRoomAbove: {
+      flexGrow: 0,
     },
     wholeRoomBelow: {
       flexGrow: 1,

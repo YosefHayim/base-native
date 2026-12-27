@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { View } from 'react-native'
 import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
+import { ScreenFrame } from 'touchmade/screen-frame'
 
 import {
   listMomentsOfScreens,
@@ -120,12 +121,23 @@ function measureMoment({ words, phone }: MeasuredMoment) {
 
   const roomAbove = group.previousElementSibling ?? group
   const roomBelow = group.nextElementSibling ?? group
+  // The letters themselves, because their box may be wider. The last line,
+  // because an unseen space hangs at the end of the others.
+  const letters = document.createRange()
+
+  letters.selectNodeContents(words)
+
+  const lastLine = [...letters.getClientRects()].at(-1)
+
+  if (lastLine == null) {
+    throw new Error('The title has no letters')
+  }
 
   return {
     group: group.getBoundingClientRect(),
     roomTop: roomAbove.getBoundingClientRect().top,
     roomBottom: roomBelow.getBoundingClientRect().bottom,
-    words: words.getBoundingClientRect(),
+    words: lastLine,
     phone: phone.getBoundingClientRect(),
     scrollRoom,
   }
@@ -255,6 +267,23 @@ async function leaveNoWordAlone({ canvas }: PlayStep) {
       expect(shareOfWidestLine, moment.name).toBeGreaterThan(0.6)
     }
   }
+}
+
+async function startAtTheTop({ canvas }: PlayStep) {
+  const title = canvas.getByRole('heading', { name: 'Your name' })
+
+  expect(title.getBoundingClientRect().top).toBeLessThan(100)
+}
+
+export const FormsStartAtTheTop: Story = {
+  render: function showForm({ width, height }) {
+    return (
+      <View style={{ width, height }}>
+        <ScreenFrame title="Your name" />
+      </View>
+    )
+  },
+  play: startAtTheTop,
 }
 
 export const OnAPhone: Story = { play: standInTheMiddle }
