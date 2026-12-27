@@ -233,7 +233,7 @@ export const componentGroups: readonly ComponentGroup[] = [
     line: 'Lists, numbers and charts',
     hrefs: [
       '/components/table',
-      '/components/sortable-table',
+      '/components/data-table',
       '/components/chart',
       '/components/pie-chart',
       '/components/radar-chart',

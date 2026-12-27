@@ -53,6 +53,7 @@ import { ContextMenuSample } from './samples/context-menu-sample'
 import { CopyButtonSample } from './samples/copy-button-sample'
 import { CountdownSample } from './samples/countdown-sample'
 import { CreditCardSample } from './samples/credit-card-sample'
+import { DataTableSample } from './samples/data-table-sample'
 import { DatePickerSample } from './samples/date-picker-sample'
 import { DayAgendaSample } from './samples/day-agenda-sample'
 import { DayRingSample } from './samples/day-ring-sample'
@@ -219,7 +220,6 @@ import { SkeletonSample } from './samples/skeleton-sample'
 import { SliderSample } from './samples/slider-sample'
 import { SocialButtonSample } from './samples/social-button-sample'
 import { SortDeckSample } from './samples/sort-deck-sample'
-import { SortableTableSample } from './samples/sortable-table-sample'
 import { SourcePeekSample } from './samples/source-peek-sample'
 import { SpeedDialSample } from './samples/speed-dial-sample'
 import { SpinnerSample } from './samples/spinner-sample'
@@ -517,7 +517,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/skeleton': SkeletonSample,
   '/components/slider': SliderSample,
   '/components/social-button': SocialButtonSample,
-  '/components/sortable-table': SortableTableSample,
+  '/components/data-table': DataTableSample,
   '/components/speed-dial': SpeedDialSample,
   '/components/spinner': SpinnerSample,
   '/components/stepper': StepperSample,

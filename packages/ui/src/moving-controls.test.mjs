@@ -14,6 +14,8 @@ const CONTROLS_THAT_ONLY_JUMP = [
   'screen-frame.tsx',
   'phone-field-country-list.tsx',
   'sheet-body.tsx',
+  'data-table-scroller.tsx',
+  'data-table-scroller.web.tsx',
 ]
 
 // This one moves whatever a control gives it, so the control has to ask.

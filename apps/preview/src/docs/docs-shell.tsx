@@ -77,6 +77,7 @@ export function DocsShell({ children }: DocsShellProps) {
               <ScrollView
                 key={pathname}
                 contentContainerStyle={looks.pageColumn}
+                keyboardShouldPersistTaps="handled"
                 role="main"
                 style={looks.page}
               >

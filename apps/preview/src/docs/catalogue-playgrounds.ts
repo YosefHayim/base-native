@@ -51,6 +51,7 @@ import { contextMenuPlayground } from './playgrounds/context-menu'
 import { copyButtonPlayground } from './playgrounds/copy-button'
 import { countdownPlayground } from './playgrounds/countdown'
 import { creditCardPlayground } from './playgrounds/credit-card'
+import { dataTablePlayground } from './playgrounds/data-table'
 import { datePickerPlayground } from './playgrounds/date-picker'
 import { dayAgendaPlayground } from './playgrounds/day-agenda'
 import { dayRingPlayground } from './playgrounds/day-ring'
@@ -217,7 +218,6 @@ import { skeletonPlayground } from './playgrounds/skeleton'
 import { sliderPlayground } from './playgrounds/slider'
 import { socialButtonPlayground } from './playgrounds/social-button'
 import { sortDeckPlayground } from './playgrounds/sort-deck'
-import { sortableTablePlayground } from './playgrounds/sortable-table'
 import { sourcePeekPlayground } from './playgrounds/source-peek'
 import { speedDialPlayground } from './playgrounds/speed-dial'
 import { spinnerPlayground } from './playgrounds/spinner'
@@ -504,7 +504,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/slider': sliderPlayground,
   '/components/social-button': socialButtonPlayground,
   '/components/sort-deck': sortDeckPlayground,
-  '/components/sortable-table': sortableTablePlayground,
+  '/components/data-table': dataTablePlayground,
   '/components/source-peek': sourcePeekPlayground,
   '/components/speed-dial': speedDialPlayground,
   '/components/spinner': spinnerPlayground,
