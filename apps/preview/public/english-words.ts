@@ -168,9 +168,13 @@ export const language = createLanguage({
       pause: 'Pause',
     },
     button: {
-      // Only heard, with a screen reader.
+      // Seen for a moment on a button that has the room for it, and heard.
       finished: 'Done',
+      // Only heard, with a screen reader.
       failed: 'Failed',
+      // The two answers to `confirm`.
+      yes: 'Yes',
+      no: 'No',
     },
     calendar: {
       // Only heard, with a screen reader.

@@ -10,6 +10,8 @@ interface PoseFrame<Pose> {
 interface MovingPose<Pose> {
   // Where the movement ends. The first screen shows it at once.
   restingPose: Pose
+  // Only for something that appears on its way: the first screen shows this.
+  startPose?: Pose
   movePose: (frame: PoseFrame<Pose>) => Pose
   isStill: (pose: Pose) => boolean
 }
@@ -18,13 +20,14 @@ interface MovingPose<Pose> {
 // way keeps the speed, because only the goal changes and never the pose.
 export function useMovingPose<Pose>({
   restingPose,
+  startPose = restingPose,
   movePose,
   isStill,
 }: MovingPose<Pose>): Pose {
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const lastFrameTime = useRef<number | null>(null)
-  const [pose, setPose] = useState(restingPose)
+  const [pose, setPose] = useState(startPose)
 
   useEffect(
     function moveUntilStill() {

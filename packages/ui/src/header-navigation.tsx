@@ -1,7 +1,7 @@
 // Follows the open source component of Untitled UI under the MIT License.
 // Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
 // https://github.com/YosefHayim/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
-import { type ComponentRef, useRef, useState } from 'react'
+import { type ComponentRef, type ReactNode, useRef, useState } from 'react'
 import {
   type LayoutChangeEvent,
   Modal,
@@ -20,6 +20,7 @@ import { Entrance, type EntrancePreset } from './entrance'
 import { useModalRoom } from './modal-room'
 import { readStatusBarHeight } from './status-bar-height'
 import { Text } from './text'
+import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
 
 interface HeaderNavigationLink {
   name: string
@@ -93,32 +94,49 @@ function HeaderNavigationLinkPlate({
   tone = 'strong',
 }: HeaderNavigationLinkPlateProps) {
   const looks = useLooks(describeLooks)
-  const isSoftCurrent = isCurrent && tone == 'soft'
+  const isSoft = tone == 'soft'
+  let nameOnPlate: ReactNode = null
+
+  // The soft plate leaves the words as they are.
+  if (isSoft == false) {
+    nameOnPlate = (
+      <View style={looks.link}>
+        <Text style={[looks.linkLabel, looks.currentPlateLabel]}>{name}</Text>
+      </View>
+    )
+  }
+
+  const { stopRef, hasOwnMark } = useMarkStop(isCurrent, nameOnPlate)
 
   function handleLinkPress() {
     onPick(name)
   }
 
   function pickFaceLook({ pressed }: PressableStateCallbackType) {
-    if (isSoftCurrent) {
+    if (isSoft && hasOwnMark) {
       return [looks.link, looks.softCurrentPlate]
+    }
+
+    // Its plate is still on its way here.
+    if (isCurrent && hasOwnMark == false) {
+      return looks.link
     }
 
     const isPressed = pressed
 
     if (isPressed) {
-      return pickPressedLinkLook(isCurrent, looks)
+      return pickPressedLinkLook(hasOwnMark, looks)
     }
 
-    return pickRestingLinkLook(isCurrent, looks)
+    return pickRestingLinkLook(hasOwnMark, looks)
   }
 
   function pickNameLook() {
-    if (isSoftCurrent) {
+    if (isSoft) {
       return [looks.linkLabel, looks.restingPlateLabel]
     }
 
-    return pickLinkLabelLook(isCurrent, looks)
+    return pickLinkLabelLook(hasOwnMark, looks)
   }
 
   const labelLook = pickNameLook()
@@ -128,6 +146,7 @@ function HeaderNavigationLinkPlate({
       accessibilityRole={role}
       accessibilityState={{ selected: isCurrent }}
       onPress={handleLinkPress}
+      ref={stopRef}
       style={pickFaceLook}
     >
       <Text style={labelLook}>{name}</Text>
@@ -209,6 +228,7 @@ function HeaderNavigationSecondTier({
   tier,
 }: HeaderNavigationSecondTierProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
   const isSimple = tier == 'simple'
 
   if (isSimple) {
@@ -236,7 +256,15 @@ function HeaderNavigationSecondTier({
     )
   }
 
-  return <View style={looks.secondTier}>{sublinks.map(showSublink)}</View>
+  return (
+    <TravellingMarkRoom
+      markStyle={looks.softCurrentPlate}
+      radius={design.radiusMedium}
+      style={looks.secondTier}
+    >
+      {sublinks.map(showSublink)}
+    </TravellingMarkRoom>
+  )
 }
 
 function HeaderNavigationMenu({
@@ -343,6 +371,7 @@ export function HeaderNavigation({
   entrance,
 }: HeaderNavigationProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
   const firstLinkName = readFirstLinkName(links)
 
   const [currentName, setCurrentName] = useState(firstLinkName)
@@ -433,9 +462,15 @@ export function HeaderNavigation({
   }
 
   const linkRow = (
-    <View key="links" style={linksLook}>
+    <TravellingMarkRoom
+      inFront={true}
+      key="links"
+      markStyle={looks.currentPlate}
+      radius={design.radiusMedium}
+      style={linksLook}
+    >
       {links.map(showLink)}
-    </View>
+    </TravellingMarkRoom>
   )
   const actionRow = (
     <HeaderNavigationActions
@@ -471,6 +506,8 @@ export function HeaderNavigation({
         </View>
 
         <HeaderNavigationSecondTier
+          // Another link brings other sublinks, and nothing glides between them.
+          key={currentName}
           onPick={pickSublink}
           shownSublinkName={shownSublinkName}
           sublinks={currentLink.sublinks}

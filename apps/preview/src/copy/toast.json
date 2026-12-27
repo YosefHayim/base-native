@@ -1,29 +1,45 @@
 {
   "title": "Toast",
-  "description": "A short message that you can show from anywhere in the app. It leaves on its own, or you can close it or swipe it away. It waits while you touch it or hold the mouse over it.",
-  "showcaseTitle": "Invoices",
-  "showcaseEmpty": "Every invoice is archived.",
-  "showcaseInvoices": [
+  "description": "A short message that you can show from anywhere in the app. It comes out of the button that was pressed, and Undo sends it back. It leaves on its own, or you can close it or swipe it away. It waits while you touch it or hold the mouse over it.",
+  "showcaseTitle": "Rota, 5 to 9 July",
+  "showcaseNotSaved": "Not saved yet",
+  "showcaseSaved": "Saved, 6 people can see it",
+  "showcaseDays": [
     {
-      "company": "Juniper Bakery",
-      "amount": "$1,450 · paid 4 March 2027"
+      "day": "Monday",
+      "people": "Maya, Jonas"
     },
     {
-      "company": "Tidewell Dental",
-      "amount": "$620 · paid 9 March 2027"
+      "day": "Tuesday",
+      "people": "Priya, Tom"
     },
     {
-      "company": "Marlow Print",
-      "amount": "$85 · paid 12 March 2027"
+      "day": "Wednesday",
+      "people": "Maya, Lena"
+    },
+    {
+      "day": "Thursday",
+      "people": "Jonas, Omar"
+    },
+    {
+      "day": "Friday",
+      "people": "Priya, Lena"
     }
   ],
-  "showcaseArchive": "Archive",
-  "showcaseToastTitle": "Invoice archived",
+  "showcaseSave": "Save",
+  "showcaseExport": "Export",
+  "showcaseSend": "Send",
+  "savedTitle": "Rota saved",
+  "savedLine": "6 people can see it",
+  "storageTitle": "Storage almost full",
+  "storageLine": "1 GB left",
+  "notSentTitle": "Rota not sent",
+  "notSentLine": "No connection",
   "action": "Undo",
   "secondAction": "Dismiss",
   "closeLabel": "Close",
   "callsTitle": "From anywhere",
-  "callsNote": "Put one Toaster in the app, then call toast() in any file. No provider is needed.",
+  "callsNote": "Put one Toaster in the app, then call toast() in any file. No provider is needed. Several toasts lie in a pile with the newest in front, and stand one after the other under the mouse, the focus or after a tap.",
   "kindsName": "Kinds",
   "kindsApi": "toast()\ntoast.success()\ntoast.warning()\ntoast.error()\ntoast.destructive()",
   "plainLabel": "Plain",
@@ -149,7 +165,7 @@
     {
       "name": "toast actionLabel",
       "kind": "string",
-      "notes": "Shows a button, such as Undo. A press also dismisses the toast."
+      "notes": "Shows a button, such as Undo. A press also dismisses the toast, which runs back into the button it came out of."
     },
     {
       "name": "toast onActionPress",
@@ -175,6 +191,16 @@
       "name": "toast toasterId",
       "kind": "string",
       "notes": "Shows it only in the Toaster with this toasterId."
+    },
+    {
+      "name": "toast from",
+      "kind": "ref | PressedButton | null",
+      "notes": "What the toast comes out of. Left out, it is the Button that was pressed within the last second. Give it a ref for a control of your own. With null, or when the button is gone, off the screen or in another window, the toast moves in at its place. So it does with motion.selection 'classic' in the design, and with less motion."
+    },
+    {
+      "name": "toast.button",
+      "kind": "() => PressedButton | null",
+      "notes": "The Button that is pressed right now, for a toast that comes after a longer wait. Keep it before the wait: const button = toast.button(). Then await your request and call toast.success('Saved', { from: button })."
     },
     {
       "name": "toast.promise task",
