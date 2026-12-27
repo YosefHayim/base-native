@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ComponentProps, type ReactNode, useEffect, useState } from 'react'
 import {
   Animated,
   Easing,
@@ -22,20 +22,27 @@ interface FoldProps {
   children: ReactNode
 }
 
-interface FoldMoment {
-  openness: Animated.Value
-  fullHeight: number
-  isOpen: boolean
+type FoldLook = ComponentProps<typeof Animated.View>['style']
+
+interface InsideSize {
+  width: number
+  height: number
 }
 
 // Opens to the height of what is inside. Folded away it takes no room, so what
 // lies around it moves along softly.
 export function Fold({ open: isOpen, children }: FoldProps) {
   const isMotionReduced = useReducedMotion()
-  const [fullHeight, setFullHeight] = useState(0)
+  const [fullSize, setFullSize] = useState<InsideSize>({ width: 0, height: 0 })
+  // Open and still, it is an ordinary box that takes its size from its inside.
+  const [isStill, setIsStill] = useState(isOpen)
   const [openness] = useState(function createOpenness() {
     return new Animated.Value(Number(isOpen))
   })
+
+  if (isStill && isOpen == false) {
+    setIsStill(false)
+  }
 
   useEffect(
     function openOrFold() {
@@ -47,7 +54,11 @@ export function Fold({ open: isOpen, children }: FoldProps) {
         useNativeDriver: false,
       })
 
-      change.start()
+      change.start(function rest({ finished }) {
+        if (finished && isOpen) {
+          setIsStill(true)
+        }
+      })
 
       return function stopChange() {
         change.stop()
@@ -56,20 +67,29 @@ export function Fold({ open: isOpen, children }: FoldProps) {
     [isMotionReduced, isOpen, openness],
   )
 
-  function rememberHeight(event: LayoutChangeEvent) {
-    setFullHeight(event.nativeEvent.layout.height)
+  function rememberSize(event: LayoutChangeEvent) {
+    const { width, height } = event.nativeEvent.layout
+
+    setFullSize({ width, height })
+  }
+
+  const isMoving = isStill == false && fullSize.height > 0
+  let foldLook: FoldLook = {
+    height: pickFirstHeight(isOpen),
+    opacity: openness,
+  }
+
+  if (isMoving) {
+    foldLook = describeFold(openness, fullSize)
   }
 
   return (
     <Animated.View
       aria-hidden={isOpen == false}
       inert={isOpen == false}
-      style={[looks.fold, describeFold({ openness, fullHeight, isOpen })]}
+      style={[looks.fold, foldLook]}
     >
-      <View
-        onLayout={rememberHeight}
-        style={fullHeight > 0 && looks.measuredInside}
-      >
+      <View onLayout={rememberSize} style={isMoving && looks.measuredInside}>
         {children}
       </View>
     </Animated.View>
@@ -78,17 +98,14 @@ export function Fold({ open: isOpen, children }: FoldProps) {
 
 const FOLD_MILLISECONDS = 260
 
-function describeFold({ openness, fullHeight, isOpen }: FoldMoment) {
-  if (fullHeight == 0) {
-    return { height: pickFirstHeight(isOpen), opacity: openness }
-  }
-
+function describeFold(openness: Animated.Value, fullSize: InsideSize) {
   const height = openness.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, fullHeight],
+    outputRange: [0, fullSize.height],
   })
 
-  return { height, opacity: openness }
+  // The inside is out of the flow while it moves, so it can't hold the width.
+  return { height, minWidth: fullSize.width, opacity: openness }
 }
 
 function pickFirstHeight(isOpen: boolean) {
