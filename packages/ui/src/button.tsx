@@ -8,6 +8,7 @@ import {
 } from 'react'
 import {
   type GestureResponderEvent,
+  type KeyDownEvent,
   Platform,
   Pressable,
   type StyleProp,
@@ -335,6 +336,17 @@ export function Button({
     if (Platform.OS == 'web') {
       buttonNode.current?.focus()
     }
+  }
+
+  // The question goes, and nothing behind it, such as a dialog, closes with it.
+  function keepByEscape(event: KeyDownEvent) {
+    if (isAsking == false || event.nativeEvent.key != 'Escape') {
+      return
+    }
+
+    event.preventDefault()
+    event.stopPropagation()
+    keepAsItWas()
   }
 
   // Null and false mean that nothing is unread now, and a mark may still shrink
@@ -730,6 +742,7 @@ export function Button({
         accessibilityState={{ disabled: isDisabled, busy: isBusy || undefined }}
         {...describeDisabled(isDisabled, isLocked)}
         hitSlop={readTouchMargin(chosenSize.height)}
+        onKeyDown={keepByEscape}
         onPress={handlePress}
         onPressIn={handlePressIn}
         ref={buttonNode}
@@ -756,6 +769,7 @@ export function Button({
             accessibilityLabel={answerWords.no}
             accessibilityRole="button"
             hitSlop={readTouchMargin(chosenSize.height)}
+            onKeyDown={keepByEscape}
             onPress={keepAsItWas}
             style={[
               looks.secondChoice,

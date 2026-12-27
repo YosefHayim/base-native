@@ -13,8 +13,12 @@ import {
   View,
 } from 'react-native'
 
-import { readSeenEdges } from './button-note-edges'
-import { type ButtonNotePlace, placeButtonNote } from './button-note-place'
+import {
+  type ButtonNotePlace,
+  GAP_BELOW,
+  placeButtonNote,
+} from './button-note-place'
+import { readRoomEdges } from './button-note-room'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { useIsRightToLeft } from './moving-marker'
@@ -48,7 +52,7 @@ export function ButtonNote({
   const button = useRef<ViewInstance>(null)
   const note = useRef<ViewInstance>(null)
   const [place, setPlace] = useState<ButtonNotePlace | null>(null)
-  const [noteWidth, setNoteWidth] = useState(0)
+  const [noteSize, setNoteSize] = useState({ width: 0, height: 0 })
   const [arrival] = useState(function createArrival() {
     return new Animated.Value(0)
   })
@@ -59,11 +63,15 @@ export function ButtonNote({
       const buttonFrame = button.current?.getBoundingClientRect()
       const noteFrame = note.current?.getBoundingClientRect()
 
-      if (buttonFrame == null || noteFrame == null) {
+      if (button.current == null || buttonFrame == null || noteFrame == null) {
         return
       }
 
-      const edges = readSeenEdges(button.current, screenWidth)
+      const edges = readRoomEdges({
+        button: button.current,
+        noteWidth: noteFrame.width,
+        screenWidth,
+      })
       const roomForNote = edges.right - edges.left - SCREEN_MARGIN * 2
 
       // In a narrow card the words need more lines, so they are measured again.
@@ -81,13 +89,19 @@ export function ButtonNote({
 
       const overhang = Math.max(reach - buttonFrame.width, 0)
 
-      setNoteWidth(Math.ceil(noteFrame.width))
+      setNoteSize({
+        width: Math.ceil(noteFrame.width),
+        height: Math.ceil(noteFrame.height),
+      })
       setPlace(
         placeButtonNote({
           noteWidth: noteFrame.width,
+          noteHeight: noteFrame.height,
           buttonWidth: buttonFrame.width + overhang,
           roomAtStart: distanceToStart - SCREEN_MARGIN,
           roomAtEnd: distanceToEnd - overhang - SCREEN_MARGIN,
+          roomAbove: buttonFrame.top - edges.top,
+          roomBelow: edges.bottom - buttonFrame.bottom,
         }),
       )
     },
@@ -130,18 +144,27 @@ export function ButtonNote({
     }
 
     // Wide enough for the words that were measured, or for fewer in a card.
-    const width = Math.min(noteWidth, mostWidth)
+    const width = Math.min(noteSize.width, mostWidth)
 
-    if (place.side == 'below') {
-      return { top: buttonHeight + 2, start: place.shift, width }
-    }
+    switch (place.side) {
+      case 'below':
+        return { top: buttonHeight + GAP_BELOW, start: place.shift, width }
 
-    return {
-      top: lowerBy,
-      start: place.shift,
-      width,
-      height: buttonHeight,
-      justifyContent: 'center' as const,
+      case 'above':
+        return {
+          top: -noteSize.height - GAP_BELOW,
+          start: place.shift,
+          width,
+        }
+
+      case 'beside':
+        return {
+          top: lowerBy,
+          start: place.shift,
+          width,
+          height: buttonHeight,
+          justifyContent: 'center' as const,
+        }
     }
   }
 

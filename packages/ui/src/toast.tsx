@@ -1408,8 +1408,8 @@ function pickToastOpening(variant: ToastVariant): ToastOpening {
   }
 }
 
-// It starts in the color of its button. A button without a color of its own, or
-// one as light as the page, has a line around it, and so has its drop.
+// It starts in the color of its button. A drop almost as light as the page gets
+// a clear line around it, or nobody would see it fly.
 function pickFlightColors({ buttonColor, isDestructive, design }: FlightLook) {
   let toastColor = design.card
   let toastEdge = design.border
@@ -1427,7 +1427,16 @@ function pickFlightColors({ buttonColor, isDestructive, design }: FlightLook) {
   if (isPlain) {
     return {
       button: design.card,
-      buttonEdge: design.border,
+      buttonEdge: design.ring,
+      toast: toastColor,
+      toastEdge,
+    }
+  }
+
+  if (buttonColor == design.secondary || buttonColor == design.accent) {
+    return {
+      button: buttonColor,
+      buttonEdge: design.ring,
       toast: toastColor,
       toastEdge,
     }

@@ -15,7 +15,7 @@ import {
   Pressable,
   type StyleProp,
   StyleSheet,
-  type View,
+  View,
   type ViewStyle,
 } from 'react-native'
 import { readButtonTouch } from './button-touch'
@@ -219,11 +219,15 @@ export function Toggle({
           />
         )}
 
-        {isLiquid == false && isFillShown && (
+        {/* Hidden and not taken away while the shared fill travels, or its fade
+        would stop halfway and leave the color on the old choice. */}
+        {isLiquid == false && (
           <Animated.View
             pointerEvents="none"
-            style={[looks.fill, { opacity: fill }]}
-          />
+            style={[looks.fillRoom, { opacity: fill }]}
+          >
+            <View style={[looks.fill, isFillShown == false && looks.unseen]} />
+          </Animated.View>
         )}
         <ToggleLabel>{children}</ToggleLabel>
       </Pressable>
@@ -279,13 +283,19 @@ function describeLooks(design: Design) {
       borderWidth: OUTLINE_BORDER_WIDTH,
       borderColor: design.border,
     },
-    fill: {
+    fillRoom: {
       position: 'absolute',
       top: 0,
       right: 0,
       bottom: 0,
       left: 0,
+    },
+    fill: {
+      flex: 1,
       backgroundColor: design.secondary,
+    },
+    unseen: {
+      opacity: 0,
     },
     label: {
       color: design.foreground,

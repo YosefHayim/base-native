@@ -1,40 +1,20 @@
-import type { SeenEdges } from './button-note-edges'
+import type { PossibleCutter } from './button-note-edges'
+import type { MeasuredView } from './button-note-room'
 
-interface PageElement {
-  parentElement: PageElement | null
-  getBoundingClientRect: () => { left: number; right: number }
+declare const document: { body: MeasuredView; documentElement: MeasuredView }
+
+declare function getComputedStyle(element: MeasuredView): {
+  overflowX: string
+  overflowY: string
 }
 
-declare function getComputedStyle(element: PageElement): { overflowX: string }
-
-// Between the closest edges that cut off what leaves them: those of a card, a
-// scrolling list or the window.
-export function readSeenEdges(button: unknown, screenWidth: number): SeenEdges {
-  let left = 0
-  let right = screenWidth
-
-  if (isPageElement(button) == false) {
-    return { left, right }
+// The page itself only scrolls.
+export function canCutOff({ parent }: PossibleCutter): boolean {
+  if (parent == document.body || parent == document.documentElement) {
+    return false
   }
 
-  let parent = button.parentElement
+  const { overflowX, overflowY } = getComputedStyle(parent)
 
-  while (parent != null) {
-    if (getComputedStyle(parent).overflowX != 'visible') {
-      const frame = parent.getBoundingClientRect()
-
-      left = Math.max(left, frame.left)
-      right = Math.min(right, frame.right)
-    }
-
-    parent = parent.parentElement
-  }
-
-  return { left, right }
-}
-
-function isPageElement(button: unknown): button is PageElement {
-  return (
-    typeof button == 'object' && button != null && 'parentElement' in button
-  )
+  return overflowX != 'visible' || overflowY != 'visible'
 }

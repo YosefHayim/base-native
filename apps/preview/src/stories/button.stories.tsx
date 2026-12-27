@@ -20,6 +20,13 @@ const looks = StyleSheet.create({
   start: {
     alignItems: 'flex-start',
   },
+  tightCard: {
+    width: 200,
+    paddingTop: 48,
+    paddingHorizontal: 12,
+    paddingBottom: 8,
+    overflow: 'hidden',
+  },
 })
 
 function ignorePress() {}
@@ -239,6 +246,25 @@ export const AsksInAClassicAppToo: Story = {
   play: confirmDeletion,
 }
 
+function workInAClassicApp() {
+  return (
+    <DesignProvider design={classicDesign}>
+      <Button entrance="none" label={copy.payLabel} status="loading" />
+    </DesignProvider>
+  )
+}
+
+async function keepsItsPlate({ canvas }: PlayStep) {
+  await expect(canvas.getByRole('button')).toHaveStyle({
+    backgroundColor: 'rgb(0, 0, 0)',
+  })
+}
+
+export const ClassicButtonKeepsItsPlateWhileItWorks: Story = {
+  render: workInAClassicApp,
+  play: keepsItsPlate,
+}
+
 function askFromRightToLeft() {
   return (
     <DirectionProvider direction="rtl">
@@ -314,6 +340,60 @@ export const KeepsEverythingAfterNo: Story = {
     onPress: recordPress,
   },
   play: keepPhoto,
+}
+
+async function leaveWithEscape({ args, canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.deleteLabel }))
+  await canvas.findByRole('button', { name: copy.deleteNo })
+  await userEvent.keyboard('{Escape}')
+
+  await expect(canvas.queryByRole('button', { name: copy.deleteNo })).toBeNull()
+  await expect(args.onPress).not.toHaveBeenCalled()
+}
+
+export const EscapeTakesTheQuestionBack: Story = {
+  args: {
+    confirm: DELETE_QUESTION,
+    label: copy.deleteLabel,
+    onPress: recordPress,
+  },
+  play: leaveWithEscape,
+}
+
+function showInATightCard() {
+  return (
+    <View style={looks.tightCard} testID="card">
+      <Button
+        disabled
+        disabledReason={copy.lockedReason}
+        entrance="none"
+        label={copy.shareLabel}
+      />
+    </View>
+  )
+}
+
+async function readReasonInTheCard({ canvas, userEvent }: PlayStep) {
+  const card = canvas.getByTestId('card').getBoundingClientRect()
+
+  await userEvent.click(canvas.getByRole('button', { name: copy.shareLabel }))
+  await waitFor(function showsTheWholeReason() {
+    const reasons = canvas.getAllByText(copy.lockedReason)
+    const frames = reasons.map(function readFrame(reason) {
+      return reason.getBoundingClientRect()
+    })
+
+    return expect(
+      frames.some(function isInTheCard({ top, bottom, height }) {
+        return height > 10 && top >= card.top && bottom <= card.bottom
+      }),
+    ).toBe(true)
+  })
+}
+
+export const CardDoesNotCutOffTheReason: Story = {
+  render: showInATightCard,
+  play: readReasonInTheCard,
 }
 
 async function askWhyItIsLocked({ args, canvas, userEvent }: PlayStep) {
