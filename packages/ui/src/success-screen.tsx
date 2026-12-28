@@ -86,11 +86,8 @@ export function SuccessScreen({
       }
       insets={insets}
       line={line}
-      picture={
-        picture ?? (
-          <Illustration entrance="none" style={looks.drawing} subject="done" />
-        )
-      }
+      picture={picture ?? <Illustration entrance="none" subject="done" />}
+      placement="middle"
       style={style}
       title={title}
     >
@@ -186,12 +183,6 @@ function joinSentences(title: string, line: string | undefined) {
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    // The drawing has empty room around it. Without that room it starts where
-    // the title starts.
-    drawing: {
-      alignSelf: 'flex-start',
-      marginStart: -32,
-    },
     ways: {
       gap: 4,
     },

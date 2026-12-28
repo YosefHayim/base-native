@@ -13,6 +13,7 @@ import { githubUrl } from './docs-urls'
 import { HoverLink } from './hover-link'
 import { PageThemeToggle } from './page-theme-toggle'
 import { usePageTheme } from './use-page-theme'
+import { useSceneWhenIdle } from './use-scene-when-idle'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
 import { narrowestWindowWithMenu } from './window-widths'
@@ -190,12 +191,17 @@ function SearchButton() {
 
 function ThemeSwitcher() {
   const pageTheme = usePageTheme()
+  const scene = useSceneWhenIdle()
   const labels = { light: en.themeDark, dark: en.themeLight }
 
   return (
     <View style={looks.pressArea}>
-      <View style={looks.plate} />
-      <PageThemeToggle label={labels[pageTheme]} style={looks.themeToggle} />
+      {scene == null && <View style={looks.themePlate} />}
+      <PageThemeToggle
+        label={labels[pageTheme]}
+        spread={scene ?? 'none'}
+        style={looks.themeToggle}
+      />
     </View>
   )
 }
@@ -329,6 +335,16 @@ const looks = StyleSheet.create({
     color: design.mutedForeground,
     fontSize: 11,
     fontWeight: '500',
+  },
+  // The button of the skeleton, until the skeleton itself is there.
+  themePlate: {
+    position: 'absolute',
+    width: 37.5,
+    height: 37.5,
+    borderWidth: 1.5,
+    borderRadius: 18.75,
+    borderColor: design.switchTrack,
+    backgroundColor: design.background,
   },
   themeToggle: {
     position: 'absolute',

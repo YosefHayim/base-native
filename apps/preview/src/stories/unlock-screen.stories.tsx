@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react-native'
+import type { Decorator, Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet, View } from 'react-native'
 import { expect, fn } from 'storybook/test'
 import { UnlockScreen } from 'touchmade/unlock-screen'
 
@@ -85,6 +86,64 @@ async function sayThereIsNoConnection(step: PlayStep) {
   await step.canvas.findAllByText(
     'That didn’t go through. Check your connection and try again.',
   )
+}
+
+async function lockSoon() {
+  return { message: LONG_WARNING }
+}
+
+// The warning is longer than the line it replaces.
+async function keepTheNameInItsPlace(step: PlayStep) {
+  const name = step.canvas.getByRole('heading')
+
+  // Nobody presses before the first drawing is measured.
+  await new Promise(function waitForTheFirstLayout(goOn) {
+    setTimeout(goOn, 100)
+  })
+
+  const nameTop = name.getBoundingClientRect().top
+
+  if (step.args.kind == 'pin') {
+    await pressDigits(step, copy.otherPin)
+  } else {
+    await step.userEvent.click(
+      step.canvas.getByRole('button', { name: 'Use Face ID' }),
+    )
+  }
+
+  await step.canvas.findAllByText(LONG_WARNING)
+  expect(nameTop).toBeGreaterThan(100)
+  expect(name.getBoundingClientRect().top).toBeCloseTo(nameTop, 0)
+}
+
+const LONG_WARNING =
+  'That isn’t right. After two more tries this app stays locked for one hour, and only your password opens it.'
+
+const onAPhone: Decorator = function showOnAPhone(ShowStory) {
+  return (
+    <View style={looks.phone}>
+      <ShowStory />
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  phone: {
+    width: 390,
+    height: 844,
+  },
+})
+
+export const LongWarning: Story = {
+  decorators: [onAPhone],
+  args: { onUnlock: fn(lockSoon) },
+  play: keepTheNameInItsPlace,
+}
+
+export const LongWarningForAFace: Story = {
+  decorators: [onAPhone],
+  args: { kind: 'face', asksAtOnce: false, onUnlock: fn(lockSoon) },
+  play: keepTheNameInItsPlace,
 }
 
 export const RightPin: Story = { play: typeRightPin }

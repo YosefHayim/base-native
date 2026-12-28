@@ -16,6 +16,7 @@ import {
   useLooks,
   useVibration,
 } from './design-provider'
+import type { SceneChoice, ThemeChange } from './scene-choice'
 import { drawSunAndMoon } from './sun-and-moon'
 import { Text } from './text'
 import type { ThemeSpread } from './theme-spreads'
@@ -41,14 +42,18 @@ const englishWords = {
   darkThemeIsOn: 'Dark theme is on',
 }
 
+export type { SceneChoice, ThemeChange } from './scene-choice'
 export { THEME_SPREADS, type ThemeSpread } from './theme-spreads'
 export type { ThemeMode } from './use-theme-spread'
 
 interface ThemeToggleProps {
   label: string
   colorMode: ThemeMode
-  onColorModeChange: (themeMode: ThemeMode) => void
-  spread?: ThemeSpread
+  // With change.isOnlyShown a hand still holds the rope of a scene: show the
+  // theme, but don't save it yet.
+  onColorModeChange: (themeMode: ThemeMode, change?: ThemeChange) => void
+  // The name of an effect, or a whole scene such as skeletonScene.
+  spread?: ThemeSpread | SceneChoice
   duration?: number
   lightLabel?: string
   darkLabel?: string
@@ -81,12 +86,14 @@ export function ThemeToggle({
     dark: words.darkThemeIsOn,
   }
 
-  const { buttonRef, changeTheme, layer } = useThemeSpread({
+  const { isButtonDrawnByScene, ...themeSpread } = useThemeSpread({
     colorMode,
     onColorModeChange,
     spread,
     duration,
   })
+  const { buttonRef, changeTheme, layer, pullHandlers } = themeSpread
+  const scene = pickScene(spread)
 
   function handlePress() {
     vibrate('tick')
@@ -101,10 +108,12 @@ export function ThemeToggle({
         aria-describedby={stateLabelId}
         onPress={handlePress}
         ref={buttonRef}
-        style={[looks.hit, style]}
+        style={[looks.hit, scene != null && looks.sceneHit, style]}
         {...describeStateOnPhone(stateLabels[colorMode])}
+        {...pullHandlers}
       >
-        <SunAndMoon colorMode={colorMode} />
+        {scene == null && <SunAndMoon colorMode={colorMode} />}
+        {isButtonDrawnByScene == false && scene?.showRestingButton(colorMode)}
         <Text id={stateLabelId} style={looks.stateLabel}>
           {stateLabels[colorMode]}
         </Text>
@@ -122,6 +131,14 @@ function describeStateOnPhone(stateLabel: string) {
   }
 
   return { accessibilityValue: { text: stateLabel } }
+}
+
+function pickScene(spread: ThemeSpread | SceneChoice | undefined) {
+  if (spread == null || typeof spread == 'string') {
+    return null
+  }
+
+  return spread
 }
 
 function SunAndMoon({ colorMode }: SunAndMoonProps) {
@@ -203,6 +220,8 @@ function SunAndMoon({ colorMode }: SunAndMoonProps) {
 
 const TURN_MILLISECONDS = 520
 const SETTLE_MILLISECONDS = 100
+const SCENE_BUTTON_SIZE = 44
+const NO_COLOR = 'transparent'
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -215,6 +234,14 @@ function describeLooks(design: Design) {
       borderWidth: 1,
       borderColor: design.border,
       backgroundColor: design.background,
+    },
+    // A scene brings its own round button.
+    sceneHit: {
+      width: SCENE_BUTTON_SIZE,
+      height: SCENE_BUTTON_SIZE,
+      borderWidth: 0,
+      borderRadius: SCENE_BUTTON_SIZE / 2,
+      backgroundColor: NO_COLOR,
     },
     stateLabel: {
       display: 'none',

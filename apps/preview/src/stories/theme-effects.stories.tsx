@@ -49,6 +49,15 @@ async function findBox(canvas: PlayStep['canvas'], spread: string) {
   })
 }
 
+// The scenes come first, so the plain effects start below the screen.
+async function scrollToBox(canvas: PlayStep['canvas'], spread: string) {
+  const box = await findBox(canvas, spread)
+
+  box.scrollIntoView()
+
+  return box
+}
+
 function readDrawing(box: HTMLElement): string {
   const pages = [...box.querySelectorAll('[data-theme-scope]')]
 
@@ -60,7 +69,7 @@ function readDrawing(box: HTMLElement): string {
 }
 
 async function watchWithoutPressing({ canvas }: PlayStep) {
-  const box = await findBox(canvas, 'circle')
+  const box = await scrollToBox(canvas, 'circle')
   const drawings = new Set<string>()
 
   const watching = setInterval(function rememberDrawing() {
@@ -74,11 +83,15 @@ async function watchWithoutPressing({ canvas }: PlayStep) {
 }
 
 async function pauseAndPlay({ canvas, userEvent }: PlayStep) {
-  const box = await findBox(canvas, 'none')
+  const box = await scrollToBox(canvas, 'none')
 
   await userEvent.click(
     canvas.getByRole('button', { name: copy.showcasePause }),
   )
+
+  // The press moved the page up to its button.
+  box.scrollIntoView()
+  await wait(aFewFrames)
 
   const pausedDrawing = readDrawing(box)
 
@@ -86,6 +99,7 @@ async function pauseAndPlay({ canvas, userEvent }: PlayStep) {
   await expect(readDrawing(box)).toBe(pausedDrawing)
 
   await userEvent.click(canvas.getByRole('button', { name: copy.showcasePlay }))
+  box.scrollIntoView()
   await waitFor(
     function moveAgain() {
       return expect(readDrawing(box)).not.toBe(pausedDrawing)
@@ -111,7 +125,7 @@ async function stayStillBelowTheScreen({ canvas }: PlayStep) {
 }
 
 async function startAtTheRight({ canvas }: PlayStep) {
-  const box = await findBox(canvas, 'soft-circle')
+  const box = await scrollToBox(canvas, 'soft-circle')
 
   await waitFor(
     function lightFromTheToggle() {
