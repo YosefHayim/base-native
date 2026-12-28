@@ -39,6 +39,8 @@ jobs:
         run: pnpm --filter preview build:site
 
       - name: Keep the files that pages opened before this deploy still need
+        # A live site that doesn't answer must not stop the new one from going online.
+        continue-on-error: true
         run: node apps/preview/built-site/keep-earlier-files.mjs
 
       - uses: actions/configure-pages@v6.0.0
