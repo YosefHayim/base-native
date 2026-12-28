@@ -70,6 +70,11 @@ export function GettingStartedScreen() {
         <CodeBox sample={copy.wordsCode} />
       </Step>
 
+      <Step line={copy.agentLine} title={copy.agentTitle}>
+        <CodeBox sample={copy.agentCommand} />
+        <Text style={looks.line}>{copy.agentAskLine}</Text>
+      </Step>
+
       <View style={looks.ending}>
         <Button
           entrance="none"

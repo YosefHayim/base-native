@@ -1,0 +1,158 @@
+# Put a screen together
+
+## A whole screen from the list
+
+It fills its parent, draws its own title and scrolls by itself. Don't put it in a `ScrollView`, and give it `insets`, or the camera covers its title:
+
+```tsx
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { SuccessScreen } from './components/ui/success-screen'
+
+interface BookedPageProps {
+  onDone: () => void
+}
+
+export function BookedPage({ onDone }: BookedPageProps) {
+  const insets = useSafeAreaInsets()
+
+  return (
+    <SuccessScreen
+      insets={insets}
+      title="Your haircut is booked"
+      onDone={onDone}
+    />
+  )
+}
+```
+
+It doesn't navigate: `onDone`, `onBack` and the others tell your app to. Change its sentences with `words`. Every sentence must be true in your app, so "We sent you an email" only stays when you send one.
+
+## Your own page
+
+```tsx
+import { useState } from 'react'
+import {
+  KeyboardAvoidingView,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { Button } from './components/ui/button'
+import type { Design } from './components/ui/design'
+import { useLooks } from './components/ui/design-provider'
+import { Text } from './components/ui/text'
+import { TextField } from './components/ui/text-field'
+
+interface NamePageProps {
+  onSave: (name: string) => void
+}
+
+export function NamePage({ onSave }: NamePageProps) {
+  const insets = useSafeAreaInsets()
+  const looks = useLooks(describeLooks)
+  const [name, setName] = useState('')
+
+  function saveName() {
+    onSave(name)
+  }
+
+  return (
+    <KeyboardAvoidingView
+      behavior="padding"
+      style={[looks.page, { paddingTop: insets.top }]}
+    >
+      <ScrollView
+        contentContainerStyle={looks.content}
+        keyboardShouldPersistTaps="handled"
+      >
+        <Text accessibilityRole="header" style={looks.title}>
+          Your name
+        </Text>
+        <TextField
+          label="Name"
+          placeholder="Noa Levi"
+          value={name}
+          onChangeText={setName}
+        />
+      </ScrollView>
+
+      <View style={[looks.footer, { paddingBottom: insets.bottom + 16 }]}>
+        <Button
+          disabled={name == ''}
+          label="Save"
+          size="lg"
+          onPress={saveName}
+        />
+      </View>
+    </KeyboardAvoidingView>
+  )
+}
+
+function describeLooks(design: Design) {
+  return StyleSheet.create({
+    page: {
+      flex: 1,
+      backgroundColor: design.background,
+    },
+    content: {
+      width: '100%',
+      maxWidth: 560,
+      alignSelf: 'center',
+      padding: 20,
+      gap: 24,
+    },
+    title: {
+      color: design.foreground,
+      fontSize: design.pageTitleSize,
+      fontWeight: '600',
+    },
+    footer: {
+      paddingHorizontal: 20,
+      paddingTop: 12,
+      borderTopWidth: 1,
+      borderTopColor: design.border,
+    },
+  })
+}
+```
+
+`describeLooks` stands outside the component, because its styles are kept per design.
+
+## Rules for every screen
+
+- **Space:** 20 at the sides, 24 between sections, 8 to 12 inside one. Use `gap`, not margins. A section title has `design.titleSize`.
+- **Light and dark:** a page paints its own `design.background`. The text on it is `design.foreground` or `design.mutedForeground`. Text on `design.primary` is `design.primaryForeground`. Never write a fixed color.
+- **Your own words** use `Text` from `components/ui/text`, so they have the font of the design.
+- **Icons:** `Icon` takes the name of a color, such as `color="mutedForeground"`.
+- **One main button** on a screen. The others are `outline`, `secondary` or `ghost`.
+- **Every request** has a waiting, a failed and an empty state.
+- **Keyboard:** `keyboardShouldPersistTaps="handled"` on a `ScrollView` with fields, or the first press on a button only closes the keyboard. A long form goes into a `keyboard-form`.
+- **Screen readers:** fill in every `label`, also where it isn't shown. A title of your own has `accessibilityRole="header"`.
+- **Less motion:** the components follow the phone. For a movement of your own, ask `useReducedMotion()` from `components/ui/use-reduced-motion`.
+- **Dates and money:** write them with `Intl` and the language of the app. Prices are whole cents where the text of a component says so.
+- **A date for a component**, such as `minDate`, is a `Date` in the time of the phone, not a text.
+
+## Right to left
+
+Use `start` and `end`, never `left` and `right`: `paddingStart`, `marginEnd`, `borderStartWidth`. A phone in Hebrew or Arabic turns the app around by itself. The web needs the `direction` component inside the `DesignProvider`. Give it the height of the window, or the page shrinks to its content:
+
+```tsx
+import type { ReactNode } from 'react'
+import { useWindowDimensions } from 'react-native'
+import { DirectionProvider } from './components/ui/direction'
+
+interface HebrewAppProps {
+  children: ReactNode
+}
+
+export function HebrewApp({ children }: HebrewAppProps) {
+  const { height } = useWindowDimensions()
+
+  return (
+    <DirectionProvider direction="rtl" entrance="none" style={{ height }}>
+      {children}
+    </DirectionProvider>
+  )
+}
+```

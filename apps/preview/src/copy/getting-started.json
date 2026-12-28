@@ -26,5 +26,9 @@
   "wordsTitle": "Words in your language",
   "wordsLine": "The controls say a few words of their own, such as Close. Translate them once, in the same place as the dates. Each control you add brings its words into this list, so your editor offers exactly the words you need. The Design page has a button that copies all of them.",
   "wordsCode": "const german = createLanguage({\n  locale: 'de-DE',\n  words: {\n    shared: { close: 'Schließen', search: 'Suchen' },\n    multiSelect: {\n      nothingFound: 'Nichts gefunden',\n      chosenCount(count) {\n        return `${count} gewählt`\n      },\n    },\n  },\n})",
+  "agentTitle": "Use it with an AI agent",
+  "agentLine": "This teaches Claude Code, Cursor, Codex and other agents to find the right control, add it and build a screen from it. Run it in your app. The agent then uses it by itself.",
+  "agentCommand": "npx skills add YosefHayim/touchmade",
+  "agentAskLine": "Then say what you need, such as: Build a screen where a customer books a haircut. They choose a person, a day and a time, and then they pay.",
   "browse": "Browse the controls"
 }
