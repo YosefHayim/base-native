@@ -4,6 +4,7 @@ import { type AccessStatus, readAccessProblem } from './access-rules'
 import { photographVideo } from './local-files.web'
 import { stopStream } from './stop-stream'
 import { useIsAway } from './use-is-away'
+import { useListeningTurn } from './use-listening-turn'
 import type { CameraSide } from './use-live-camera'
 
 // The camera of this computer or phone. It is on only while somebody can see its
@@ -13,11 +14,24 @@ export function useLiveCamera(side: CameraSide) {
   const video = useRef<HTMLVideoElement>(null)
   const [status, setStatus] = useState<AccessStatus>('asking')
   const [tryCount, setTryCount] = useState(0)
+  // A sound or a recording started somewhere else.
+  const [isTurnOver, setIsTurnOver] = useState(false)
+  const isFilming = status == 'asking' || status == 'ready'
+
+  useListeningTurn(
+    isFilming && isTurnOver == false,
+    function giveTheTurnAway() {
+      // Behind another screen it only rests, and comes back by itself.
+      if (isAway == false) {
+        setIsTurnOver(true)
+      }
+    },
+  )
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: another try starts the camera again.
   useEffect(
     function startCamera() {
-      if (isAway) {
+      if (isAway || isTurnOver) {
         return
       }
 
@@ -59,8 +73,14 @@ export function useLiveCamera(side: CameraSide) {
         stopStream(stream)
       }
     },
-    [side, tryCount, isAway],
+    [side, tryCount, isAway, isTurnOver],
   )
+
+  let shownStatus = status
+
+  if (isTurnOver) {
+    shownStatus = 'busy'
+  }
 
   let look = looks.picture
 
@@ -70,7 +90,7 @@ export function useLiveCamera(side: CameraSide) {
   }
 
   return {
-    status,
+    status: shownStatus,
 
     picture: (
       <video
@@ -83,6 +103,7 @@ export function useLiveCamera(side: CameraSide) {
     ),
 
     tryAgain() {
+      setIsTurnOver(false)
       setTryCount(tryCount + 1)
     },
 

@@ -1,19 +1,20 @@
 import { onOtherWindowPlays, tellOtherWindows } from './other-windows'
 
-export interface PlayingTurn {
+export interface SoundTurn {
   stop: () => void
 }
 
-let currentTurn: PlayingTurn | null = null
+let currentTurn: SoundTurn | null = null
 
 function stopCurrentTurn() {
   currentTurn?.stop()
   currentTurn = null
 }
 
-// Only one thing plays: whatever starts stops what played before it. The phone
-// on a component page is a window of its own, so windows tell each other too.
-export function takeTurn(turn: PlayingTurn) {
+// Only one thing plays or listens: whatever starts stops what was on before it.
+// The phone on a component page is a window of its own, so windows tell each
+// other too.
+export function takeTurn(turn: SoundTurn) {
   if (currentTurn == turn) {
     return
   }
@@ -24,13 +25,13 @@ export function takeTurn(turn: PlayingTurn) {
   tellOtherWindows()
 }
 
-export function giveUpTurn(turn: PlayingTurn) {
+export function giveUpTurn(turn: SoundTurn) {
   if (currentTurn == turn) {
     currentTurn = null
   }
 }
 
-// Before a recording or under a ringing phone, in this window and the others.
+// Under a ringing phone, in this window and the others.
 export function silenceSounds() {
   const silence = { stop() {} }
 

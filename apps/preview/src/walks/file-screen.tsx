@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Platform, StyleSheet, Text, View } from 'react-native'
 import { design as lightDesign } from 'touchmade/design'
 import { useDesign } from 'touchmade/design-provider'
@@ -13,12 +13,7 @@ import { ScreenButton } from 'touchmade/screen-button'
 import { ScreenFrame, type ScreenInsets } from 'touchmade/screen-frame'
 import { VideoPlayer } from 'touchmade/video-player'
 
-import {
-  findInPages,
-  LINES_ON_A_PAGE,
-  type SentFile,
-  splitIntoPages,
-} from './file-rules'
+import { findInPages, LINES_ON_A_PAGE, type SentFile } from './file-rules'
 import { localFiles } from './local-files'
 import { messagesWords, pictureWords } from './messages-data'
 import { PdfPages } from './pdf-pages'
@@ -190,6 +185,7 @@ const MARGIN = 52
 const LETTER_SIZE = 11
 const LETTER_WIDTH = LETTER_SIZE * 0.6
 const LINE_HEIGHT = 16
+const noPages: readonly string[] = []
 
 interface TextScreenProps {
   file: SentFile
@@ -198,8 +194,17 @@ interface TextScreenProps {
 }
 
 function TextScreen({ file, insets, onBack }: TextScreenProps) {
+  const design = useDesign()
   const [search, setSearch] = useState('')
-  const pages = splitIntoPages(file.text ?? '')
+  const { pages = noPages, isFirstPart = false } = file
+  const papers = useMemo(
+    function describePapers() {
+      return pages.map(function describePage(_page, position) {
+        return { id: String(position), ...PAPER }
+      })
+    },
+    [pages],
+  )
 
   const hits = findInPages(pages, search).map(function placeHit(
     { pageNumber, lineNumber, start },
@@ -243,12 +248,15 @@ function TextScreen({ file, insets, onBack }: TextScreenProps) {
       insets={insets}
       onBack={onBack}
     >
+      {isFirstPart && (
+        <Text style={[looks.firstPart, { color: design.mutedForeground }]}>
+          {messagesWords.firstPart}
+        </Text>
+      )}
       <DocumentViewer
         description={describeFile(file)}
         hits={hits}
-        pages={pages.map(function describePage(_page, position) {
-          return { id: String(position), ...PAPER }
-        })}
+        pages={papers}
         renderPage={drawPage}
         search={search}
         title={file.name}
@@ -271,6 +279,11 @@ const looks = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 15,
     textAlign: 'center',
+  },
+  firstPart: {
+    paddingBottom: 12,
+    fontSize: 14,
+    lineHeight: 20,
   },
   foot: {
     alignSelf: 'center',

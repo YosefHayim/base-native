@@ -11,6 +11,7 @@ import {
 import { localFiles } from './local-files'
 import { fileProblemWords } from './messages-data'
 import { describeFile, pickIconKind } from './sent-files'
+import { isWholeNote, type KeptPart } from './sound-rules'
 import type { HeardSound } from './use-voice-recorder'
 
 interface Draft {
@@ -28,24 +29,26 @@ interface Problem {
 }
 
 // The files that wait to be sent, for each conversation. They only live in this
-// browser, and all of them are let go when the app closes.
+// browser. A removed one is let go at once, and all others when the app closes.
 export function useAttachments() {
   const [drafts, setDrafts] = useState<readonly Draft[]>([])
   const [problem, setProblem] = useState<Problem | null>(null)
   const openedFiles = useRef<SentFile[]>([])
   const isClosed = useRef(false)
   const fileCount = useRef(0)
+  const removedDraftIds = useRef<string[]>([])
 
   useEffect(function letGoAtTheEnd() {
-    const files = openedFiles.current
     isClosed.current = false
 
     return function letGoOfAll() {
       isClosed.current = true
 
-      for (const file of files) {
+      for (const file of openedFiles.current) {
         localFiles.release(file)
       }
+
+      openedFiles.current = []
     }
   }, [])
 
@@ -65,8 +68,21 @@ export function useAttachments() {
     openedFiles.current.push(file)
   }
 
+  function letGo(file: SentFile) {
+    openedFiles.current = openedFiles.current.filter(function isOther({ id }) {
+      return id != file.id
+    })
+    localFiles.release(file)
+  }
+
   async function openDraft(draftId: string, file: FileFacts) {
     const openedFile = await localFiles.open(file, draftId)
+
+    // Somebody took it out again before it was open.
+    if (removedDraftIds.current.includes(draftId)) {
+      localFiles.release(openedFile)
+      return
+    }
 
     keep(openedFile)
     setDrafts(function fillIn(current) {
@@ -131,6 +147,7 @@ export function useAttachments() {
     add,
     createId,
     keep,
+    letGo,
 
     // Some browsers record a sound that they can't take apart again. The wave
     // then shows what was heard while recording.
@@ -142,7 +159,36 @@ export function useAttachments() {
       return { ...heard, ...file, kind: 'voice' }
     },
 
+    // The whole recording is let go, because only the kept part is sent. Nothing
+    // when this browser can't cut it.
+    async cutNote(note: SentFile, part: KeptPart) {
+      if (isWholeNote(note, part)) {
+        return note
+      }
+
+      const keptNote = await localFiles.cutNote(note, part)
+
+      if (keptNote == null) {
+        return null
+      }
+
+      letGo(note)
+      keep(keptNote)
+
+      return keptNote
+    },
+
     remove(draftId: string) {
+      const removedDraft = drafts.find(function isRemoved({ id }) {
+        return id == draftId
+      })
+
+      removedDraftIds.current.push(draftId)
+
+      if (removedDraft?.file != null) {
+        letGo(removedDraft.file)
+      }
+
       setDrafts(function removeOne(current) {
         return current.filter(function isOther({ id }) {
           return id != draftId

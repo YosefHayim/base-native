@@ -60,6 +60,47 @@ export function changePageVisibility(visibility: 'visible' | 'hidden') {
   document.dispatchEvent(new Event('visibilitychange'))
 }
 
+interface OpenedFile {
+  address: string
+  file: Blob
+}
+
+// Every address that the browser gives to a file, and every one it gets back.
+export function rememberFileAddresses() {
+  const opened: OpenedFile[] = []
+  const released: string[] = []
+
+  return {
+    opened,
+    released,
+
+    start() {
+      const open = URL.createObjectURL
+      const release = URL.revokeObjectURL
+
+      opened.length = 0
+      released.length = 0
+
+      URL.createObjectURL = function rememberOpened(file: Blob) {
+        const address = open.call(URL, file)
+
+        opened.push({ address, file })
+
+        return address
+      }
+      URL.revokeObjectURL = function rememberReleased(address) {
+        released.push(address)
+        release.call(URL, address)
+      }
+
+      return function giveBack() {
+        URL.createObjectURL = open
+        URL.revokeObjectURL = release
+      }
+    },
+  }
+}
+
 export async function isGoneFromFront(
   { canvasElement }: WalkStep,
   role: Role,

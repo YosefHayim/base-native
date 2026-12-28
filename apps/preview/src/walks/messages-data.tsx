@@ -9,7 +9,7 @@ import { NoaInHerStudio, YouAtHome } from '@/docs/call-pictures-example'
 import { facesByName } from '@/docs/example-people'
 import { BowlPicture } from '@/docs/shop-pictures'
 
-import type { SentFile } from './file-rules'
+import { type SentFile, splitIntoPages } from './file-rules'
 import copy from './messages.json'
 
 // Everything that a server would send. Replace this file with your own.
@@ -100,7 +100,7 @@ const drawnFiles: readonly SentFile[] = [
     ending: 'txt',
     byteCount: copy.exampleFiles.file.size,
     address: '',
-    text: copy.exampleFiles.file.text,
+    ...splitIntoPages(copy.exampleFiles.file.text),
   },
 ]
 

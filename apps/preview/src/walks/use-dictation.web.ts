@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { silenceSounds } from '@/sound/one-at-a-time'
-
 import {
   type DictationProblem,
   joinHeardParts,
@@ -63,6 +61,8 @@ declare global {
 const QUIET_LEVEL = 0.15
 const HEARD_LEVEL = 0.8
 const HEARD_MILLISECONDS = 220
+// As long as the button of the kit takes a press for a tap.
+const SHORTEST_HOLD_MILLISECONDS = 350
 
 function findSpeechListener() {
   return window.SpeechRecognition ?? window.webkitSpeechRecognition
@@ -130,6 +130,45 @@ export function useDictation({
     }, HEARD_MILLISECONDS)
   }
 
+  // Keeps what was heard. Let go while the words still load, nobody is heard.
+  function stop() {
+    newestStart.current += 1
+    setStatus(function endLoading(current) {
+      if (current == 'loading') {
+        return 'off'
+      }
+
+      return current
+    })
+    listener.current?.stop()
+  }
+
+  // The field hides while the words load. The browser then ends the press on its
+  // button, though the finger is still down, so the page waits for the finger.
+  function stopWhenLetGo() {
+    const startedAt = performance.now()
+    const waiting = new AbortController()
+
+    function endPress() {
+      waiting.abort()
+
+      if (performance.now() - startedAt >= SHORTEST_HOLD_MILLISECONDS) {
+        stop()
+      }
+    }
+
+    function forgetPress() {
+      waiting.abort()
+    }
+
+    const { signal } = waiting
+
+    window.addEventListener('pointerup', endPress, { signal })
+    window.addEventListener('pointercancel', endPress, { signal })
+    // Started with a key, no finger was down. A later press is another one.
+    window.addEventListener('pointerdown', forgetPress, { signal })
+  }
+
   async function prepareAndListen() {
     const startNumber = newestStart.current + 1
 
@@ -160,7 +199,6 @@ export function useDictation({
 
     // Pressed twice, it still listens once.
     listener.current?.abort()
-    silenceSounds()
 
     const speech = new SpeechListenerOfBrowser()
 
@@ -213,6 +251,7 @@ export function useDictation({
         return
       }
 
+      stopWhenLetGo()
       prepareAndListen()
     },
 
@@ -221,9 +260,7 @@ export function useDictation({
       prepareAndListen()
     },
 
-    stop() {
-      listener.current?.stop()
-    },
+    stop,
 
     close() {
       const speech = listener.current

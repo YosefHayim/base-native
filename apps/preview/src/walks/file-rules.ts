@@ -17,8 +17,9 @@ export interface SentFile {
   picture?: string | undefined
   width?: number | undefined
   height?: number | undefined
-  // The letters in a text file.
-  text?: string | undefined
+  // The pages of a text file, and whether they are only its first part.
+  pages?: readonly string[] | undefined
+  isFirstPart?: boolean | undefined
   // The sound of a voice note, from 0 to 1.
   levels?: number[] | undefined
   seconds?: number | undefined
@@ -41,6 +42,11 @@ const MEGABYTE = 1024 * 1024
 
 export const MOST_BYTES = 100 * MEGABYTE
 export const MOST_FILES = 10
+
+// More of a text would keep a phone busy for seconds. The rest is in the file.
+export const MOST_TEXT_BYTES = 200 * 1024
+const MOST_PAGES = 100
+const MOST_FOUND = 500
 
 // A chat that passes programs on also passes viruses on.
 const PROGRAM_ENDINGS = [
@@ -163,6 +169,11 @@ export function findInPages(pages: readonly string[], search: string) {
 
       while (start != -1) {
         found.push({ pageNumber: pageIndex + 1, lineNumber, start })
+
+        if (found.length == MOST_FOUND) {
+          return found
+        }
+
         start = line.indexOf(wanted, start + wanted.length)
       }
     }
@@ -171,22 +182,30 @@ export function findInPages(pages: readonly string[], search: string) {
   return found
 }
 
-// Cuts a text into lines and pages, as a printer would.
+// Cuts a text into lines and pages, as a printer would, and stops when there are
+// more than anybody reads here.
 export function splitIntoPages(text: string) {
-  const lines: string[] = []
   const pages: string[] = []
+  let pageLines: string[] = []
 
   for (const line of text.split('\n')) {
-    lines.push(...splitLongLine(line))
+    for (const shortLine of splitLongLine(line)) {
+      if (pageLines.length == LINES_ON_A_PAGE) {
+        pages.push(pageLines.join('\n'))
+        pageLines = []
+      }
+
+      if (pages.length == MOST_PAGES) {
+        return { pages, isFirstPart: true }
+      }
+
+      pageLines.push(shortLine)
+    }
   }
 
-  while (lines.length > 0) {
-    const pageLines = lines.splice(0, LINES_ON_A_PAGE)
+  pages.push(pageLines.join('\n'))
 
-    pages.push(pageLines.join('\n'))
-  }
-
-  return pages
+  return { pages, isFirstPart: false }
 }
 
 function splitLongLine(line: string) {

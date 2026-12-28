@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 
+import { takeTurn } from '@/sound/one-at-a-time'
 import { MessagesWalk } from '@/walks/messages-walk'
 
 import {
@@ -294,6 +295,117 @@ export const DictatedWordsStayInOneChat: Story = {
   args: { startsAt: 'inbox' },
   beforeEach: connectFakeHearing,
   play: dictateInTwoChats,
+}
+
+function connectHearingAndMicrophone() {
+  const giveHearingBack = connectFakeHearing()
+  const devices = navigator.mediaDevices
+  const realQuestion = devices.getUserMedia
+
+  devices.getUserMedia = async function hearSilence() {
+    return new AudioContext().createMediaStreamDestination().stream
+  }
+
+  return function giveBack() {
+    devices.getUserMedia = realQuestion
+    giveHearingBack()
+  }
+}
+
+async function recordAfterDictating(step: PlayStep) {
+  await startDictating(step)
+  await expect(endHearing).not.toHaveBeenCalled()
+  await pressInFront(step, 'Record a voice message')
+
+  await waitFor(async function hearsNothing() {
+    await expect(endHearing).toHaveBeenCalled()
+  })
+  await findInFront(step, 'button', 'Stop recording')
+
+  // What the browser still sends then is written nowhere.
+  readHearing().onresult({ results: [[{ transcript: 'out of sight' }]] })
+  await pressInFront(step, 'Stop recording')
+  await pressInFront(step, 'Send')
+  await expect(await findInFront(step, 'textbox', 'Message')).toHaveValue('')
+}
+
+export const ARecordingEndsTheListening: Story = {
+  beforeEach: connectHearingAndMicrophone,
+  play: recordAfterDictating,
+}
+
+async function playWhileDictating(step: PlayStep) {
+  await startDictating(step)
+  await expect(endHearing).not.toHaveBeenCalled()
+  takeTurn({ stop() {} })
+  await waitFor(async function hearsNothing() {
+    await expect(endHearing).toHaveBeenCalled()
+  })
+  await expect(await findInFront(step, 'button', 'Dictate')).toBeVisible()
+}
+
+export const ASoundThatStartsEndsTheListening: Story = {
+  beforeEach: connectFakeHearing,
+  play: playWhileDictating,
+}
+
+// Longer than a tap.
+const HOLD_MILLISECONDS = 700
+
+async function letGoWhileWordsLoad(step: PlayStep) {
+  let finishAsking = function notAskedYet(_answer: string) {}
+
+  await startDictating(step)
+  await pressInFront(step, 'Stop dictating')
+  await findInFront(step, 'button', 'Dictate')
+  askForWords.mockReturnValue(
+    new Promise(function think(answer) {
+      finishAsking = answer
+    }),
+  )
+
+  const button = await findInFront(step, 'button', 'Dictate')
+
+  await step.userEvent.pointer({ keys: '[MouseLeft>]', target: button })
+  await waitFor(async function browserLooksForWords() {
+    await expect(askForWords).toHaveBeenCalledTimes(2)
+  })
+  await new Promise(function holdOn(finish) {
+    setTimeout(finish, HOLD_MILLISECONDS)
+  })
+  await step.userEvent.pointer({ keys: '[/MouseLeft]', target: button })
+  finishAsking('available')
+
+  await expect(await findInFront(step, 'textbox', 'Message')).toBeVisible()
+  await expect(startHearing).toHaveBeenCalledTimes(1)
+}
+
+async function letGoWhileListening(step: PlayStep) {
+  await startDictating(step)
+  await pressInFront(step, 'Stop dictating')
+
+  const button = await findInFront(step, 'button', 'Dictate')
+
+  await step.userEvent.pointer({ keys: '[MouseLeft>]', target: button })
+  await waitFor(async function hearsAgain() {
+    await expect(startHearing).toHaveBeenCalledTimes(2)
+  })
+  await new Promise(function holdOn(finish) {
+    setTimeout(finish, HOLD_MILLISECONDS)
+  })
+  await findInFront(step, 'button', 'Stop dictating')
+  await step.userEvent.pointer({ keys: '[/MouseLeft]', target: button })
+  await expect(await findInFront(step, 'button', 'Dictate')).toBeVisible()
+}
+
+export const LettingGoEndsTheListening: Story = {
+  beforeEach: connectFakeHearing,
+  play: letGoWhileListening,
+}
+
+export const LettingGoWhileWordsLoadHearsNothing: Story = {
+  beforeEach: connectFakeHearing,
+  play: letGoWhileWordsLoad,
 }
 
 interface FakeVoice {

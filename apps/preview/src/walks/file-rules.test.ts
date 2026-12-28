@@ -64,10 +64,13 @@ describe('a text on pages', () => {
     const words = Array.from({ length: 900 }, function writeWord(_word, place) {
       return `cup${place}`
     })
-    const pages = splitIntoPages(`${words.join(' ')}\n${'x'.repeat(200)}`)
+    const { pages, isFirstPart } = splitIntoPages(
+      `${words.join(' ')}\n${'x'.repeat(200)}`,
+    )
     const lines = pages.join('\n').split('\n')
     const longestLine = Math.max(...lines.map((line) => line.length))
 
+    expect(isFirstPart).toBe(false)
     expect(pages.length).toBeGreaterThan(1)
     expect(longestLine).toBeLessThanOrEqual(LETTERS_IN_A_LINE)
 
@@ -89,6 +92,17 @@ describe('a text on pages', () => {
   })
 
   test('empty lines and the space before a line stay', () => {
-    expect(splitIntoPages('one\n\n  two')).toEqual(['one\n\n  two'])
+    expect(splitIntoPages('one\n\n  two').pages).toEqual(['one\n\n  two'])
+  })
+
+  test('a text without an end becomes 100 pages, and says there is more', () => {
+    const { pages, isFirstPart } = splitIntoPages('hot\n'.repeat(2_000_000))
+
+    expect(pages).toHaveLength(100)
+    expect(isFirstPart).toBe(true)
+  })
+
+  test('a word that stands everywhere is marked 500 times and not forever', () => {
+    expect(findInPages(['a'.repeat(9000)], 'a')).toHaveLength(500)
   })
 })

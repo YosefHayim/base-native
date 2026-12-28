@@ -366,7 +366,7 @@
     },
     "busy": {
       "title": "The camera is busy",
-      "line": "Another program uses it. Close that one and try again."
+      "line": "Something else uses it, or a sound started. Try again when that is over."
     },
     "unsupported": {
       "title": "No camera in this browser",
@@ -439,6 +439,9 @@
     "hideProblem": "Close this note",
     "record": "Record a voice message",
     "voiceMessage": "Voice message",
+    "cannotCut": "This browser can't cut the note",
+    "cannotCutLine": "Nothing was sent. You can still send all of it.",
+    "sendWhole": "Send all of it",
     "allowMicrophone": "May this page hear you?",
     "allowMicrophoneLine": "Answer the question of your browser. The recording stays here.",
     "writeInstead": "Write instead",
@@ -456,6 +459,7 @@
     "openPhoto": "Open photo",
     "openVideo": "Open video",
     "save": "Save",
+    "firstPart": "Only the first part is shown here. Save the file to read all of it.",
     "tryAgain": "Try again",
     "chooseInstead": "Choose a photo",
     "cannotShow": "This kind of file opens in its own program.",

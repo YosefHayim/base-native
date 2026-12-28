@@ -6,7 +6,12 @@ import { expect, fn, waitFor, within } from 'storybook/test'
 import { MOST_BYTES } from '@/walks/file-rules'
 import { MessagesWalk } from '@/walks/messages-walk'
 
-import { findInFront, isGoneFromFront, pressInFront } from './walk-steps'
+import {
+  findInFront,
+  isGoneFromFront,
+  pressInFront,
+  rememberFileAddresses,
+} from './walk-steps'
 
 const meta = {
   title: 'Walk through files in a message',
@@ -244,6 +249,86 @@ async function letGoOfFiles(step: PlayStep) {
 export const NothingStaysWhenTheAppCloses: Story = {
   render: ClosableWalk,
   play: letGoOfFiles,
+}
+
+const files = rememberFileAddresses()
+
+async function removeAPhoto(step: PlayStep) {
+  await dropFiles(step, [
+    await drawPhoto('blue.jpg', 'navy'),
+    await drawPhoto('red.jpg', 'tomato'),
+  ])
+  await waitFor(async function photosAreReady() {
+    await expect(await findInFront(step, 'button', 'Send')).toBeEnabled()
+  })
+  await pressInFront(step, 'Remove red.jpg')
+  await waitFor(async function onlyOneIsLetGo() {
+    await expect(files.released).toContain(files.opened[1]?.address)
+  })
+  await expect(files.released).not.toContain(files.opened[0]?.address)
+}
+
+export const ARemovedPhotoIsLetGo: Story = {
+  beforeEach: files.start,
+  play: removeAPhoto,
+}
+
+let finishDrawing = function notAskedYet() {}
+
+export const APhotoRemovedWhileItOpensIsLetGo: Story = {
+  beforeEach() {
+    const giveAddressesBack = files.start()
+    const realDecode = Image.prototype.decode
+
+    Image.prototype.decode = function decodeLater() {
+      return new Promise<void>(function wait(finish) {
+        finishDrawing = finish
+      })
+    }
+
+    return function giveBack() {
+      Image.prototype.decode = realDecode
+      giveAddressesBack()
+    }
+  },
+  play: async function finishLater(step) {
+    await dropFiles(step, [await drawPhoto('blue.jpg', 'navy')])
+    await pressInFront(step, 'Remove blue.jpg')
+    await expect(files.released).toEqual([])
+    finishDrawing()
+    await waitFor(async function itIsLetGo() {
+      await expect(files.released).toContain(files.opened[0]?.address)
+    })
+  },
+}
+
+const MEGABYTE = 1024 * 1024
+
+function openLongText(text: string) {
+  return async function openIt(step: PlayStep) {
+    await dropFiles(step, [
+      new File([text], 'kiln.log', { type: 'text/plain' }),
+    ])
+    await waitFor(async function fileIsReady() {
+      await expect(await findInFront(step, 'button', 'Send')).toBeEnabled()
+    })
+    await pressInFront(step, 'Send')
+
+    const startedAt = performance.now()
+
+    await pressInFront(step, /^kiln.log, LOG/)
+    await expect(await step.canvas.findByText(/first part/)).toBeVisible()
+    await expect(performance.now() - startedAt).toBeLessThan(3000)
+    await pressInFront(step, 'Back')
+  }
+}
+
+export const ATextOfOneEndlessLineOpens: Story = {
+  play: openLongText('x'.repeat(9 * MEGABYTE)),
+}
+
+export const ATextOfManyShortLinesOpens: Story = {
+  play: openLongText('1240 C\n'.repeat((15 * MEGABYTE) / 7)),
 }
 
 const looks = StyleSheet.create({

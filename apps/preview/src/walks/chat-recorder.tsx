@@ -6,16 +6,16 @@ import type { Track } from '@/sound/tracks'
 import { useSoundPart } from '@/sound/use-sound-part'
 
 import { AccessNote } from './access-note'
-import type { FileFacts, SentFile } from './file-rules'
+import type { SentFile } from './file-rules'
 import { messagesWords, microphoneProblemWords } from './messages-data'
-import { cutNote } from './sound-rules'
-import { useIsAway } from './use-is-away'
+import type { useAttachments } from './use-attachments'
+import { useListeningTurn } from './use-listening-turn'
 import { type HeardSound, useVoiceRecorder } from './use-voice-recorder'
 
 interface ChatRecorderProps {
   // Whether the finger is still on the button that started it.
   isHeld: boolean
-  openSound: (sound: FileFacts, heard: HeardSound) => Promise<SentFile>
+  attachments: ReturnType<typeof useAttachments>
   onSend: (note: SentFile) => void
   onClose: () => void
 }
@@ -30,17 +30,26 @@ function readTrack({ address, levels = [], seconds = 0 }: SentFile): Track {
 // Records, plays it back, and sends it only then.
 export function ChatRecorder({
   isHeld,
-  openSound,
+  attachments,
   onSend,
   onClose,
 }: ChatRecorderProps) {
   const [note, setNote] = useState<SentFile | null>(null)
+  // Let go when the recorder closes, unless it was sent.
+  const unsentNote = useRef<SentFile | null>(null)
+  const isGone = useRef(false)
   const [trim, setTrim] = useState<VoiceNoteTrim | null>(null)
   const wholeNote = { start: 0, end: note?.seconds ?? 0 }
   const player = useSoundPart({ track: nothingYet, ...(trim ?? wholeNote) })
   const recorder = useVoiceRecorder(async function openRecorded(sound, heard) {
-    const openedNote = await openSound(sound, heard)
+    const openedNote = await attachments.openSound(sound, heard)
 
+    if (isGone.current) {
+      attachments.letGo(openedNote)
+      return
+    }
+
+    unsentNote.current = openedNote
     setNote(openedNote)
     player.setTrack(readTrack(openedNote))
   })
@@ -56,26 +65,50 @@ export function ChatRecorder({
 
   // A long note takes a moment to open. Sent before that, it goes out then.
   const [sentPart, setSentPart] = useState<VoiceNoteTrim | null>(null)
-  const sendNote = useEffectEvent(function sendNote(
-    openedNote: SentFile,
-    part: VoiceNoteTrim,
-  ) {
-    onSend(cutNote(openedNote, part))
+  const [isUncuttable, setIsUncuttable] = useState(false)
+  const cutNote = useEffectEvent(attachments.cutNote)
+  const sendNote = useEffectEvent(function sendNote(keptNote: SentFile | null) {
+    // Never sent whole without asking: it holds what somebody cut away.
+    if (keptNote == null) {
+      unsentNote.current = note
+      setIsUncuttable(true)
+      return
+    }
+
+    onSend(keptNote)
     onClose()
   })
+  const letGoOfNote = useEffectEvent(function letGoOfNote() {
+    if (unsentNote.current != null) {
+      attachments.letGo(unsentNote.current)
+      unsentNote.current = null
+    }
+  })
+
+  useEffect(function closeRecorder() {
+    isGone.current = false
+
+    return function forgetNote() {
+      isGone.current = true
+      letGoOfNote()
+    }
+  }, [])
 
   useEffect(
     function sendWhenOpen() {
       if (note != null && sentPart != null) {
-        sendNote(note, sentPart)
+        unsentNote.current = null
+        cutNote(note, sentPart).then(function sendKeptPart(keptNote) {
+          sendNote(keptNote)
+        })
       }
     },
     [note, sentPart],
   )
 
-  const isAway = useIsAway()
   const wasHeld = useRef(isHeld)
-  const stopRecording = useEffectEvent(function stopRecording() {
+
+  function stopRecording() {
     // Nothing was said yet, and a late answer of the browser is not used.
     if (status == 'asking') {
       onClose()
@@ -83,21 +116,19 @@ export function ChatRecorder({
     }
 
     stop()
-  })
+  }
 
-  useEffect(
-    function stopWhenAway() {
-      if (isAway) {
-        stopRecording()
-      }
-    },
-    [isAway],
+  const stopHeldRecording = useEffectEvent(stopRecording)
+
+  useListeningTurn(
+    status == 'asking' || (status == 'ready' && isOver == false),
+    stopRecording,
   )
 
   useEffect(
     function stopWhenLetGo() {
       if (wasHeld.current && isHeld == false) {
-        stopRecording()
+        stopHeldRecording()
       }
 
       wasHeld.current = isHeld
@@ -127,6 +158,31 @@ export function ChatRecorder({
             onPress={recorder.tryAgain}
           />
         )}
+      </AccessNote>
+    )
+  }
+
+  if (isUncuttable && note != null) {
+    return (
+      <AccessNote
+        line={messagesWords.cannotCutLine}
+        title={messagesWords.cannotCut}
+      >
+        <Button
+          label={messagesWords.sendWhole}
+          size="sm"
+          onPress={function sendWhole() {
+            unsentNote.current = null
+            onSend(note)
+            onClose()
+          }}
+        />
+        <Button
+          label={messagesWords.writeInstead}
+          size="sm"
+          variant="outline"
+          onPress={onClose}
+        />
       </AccessNote>
     )
   }

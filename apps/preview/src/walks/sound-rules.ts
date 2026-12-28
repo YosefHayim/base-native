@@ -31,12 +31,20 @@ export function readLiveLevel(samples: Float32Array) {
   return Math.min(1, readAverage(samples) * 5)
 }
 
-interface KeptPart {
+export interface KeptPart {
   start: number
   end: number
 }
 
-// The sound itself stays whole. Only the kept part is drawn and played.
+export function isWholeNote(
+  { seconds = 0 }: SentFile,
+  { start, end }: KeptPart,
+) {
+  return start <= 0 && end >= seconds
+}
+
+// Shows and plays only the kept part. The file stays whole, so cut the sound too
+// before a note leaves the app.
 export function cutNote(note: SentFile, { start, end }: KeptPart): SentFile {
   const { levels = [], seconds = 0, startsAt = 0 } = note
 

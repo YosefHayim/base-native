@@ -1,10 +1,14 @@
+import { cutSound } from './cut-sound.web'
 import {
   type FileChoice,
   type FileFacts,
+  MOST_TEXT_BYTES,
   readEnding,
   readFileKind,
   type SentFile,
+  splitIntoPages,
 } from './file-rules'
+import { cutNote, type KeptPart } from './sound-rules'
 import { readSound } from './sound-wave'
 
 // A file is opened from this computer and stays on it.
@@ -53,7 +57,7 @@ export const localFiles = {
     }
 
     if (sentFile.kind == 'text') {
-      return { ...sentFile, text: await file.text() }
+      return { ...sentFile, ...(await readFirstPages(file)) }
     }
 
     if (sentFile.kind == 'photo') {
@@ -75,6 +79,24 @@ export const localFiles = {
     }
 
     return sentFile
+  },
+
+  // The rest of the note is not in the new file, so nobody can hear it later.
+  async cutNote(note: SentFile, part: KeptPart): Promise<SentFile | null> {
+    const sound = await cutSound(note.address, part)
+
+    if (sound == null) {
+      return null
+    }
+
+    return {
+      ...cutNote(note, part),
+      name: sound.name,
+      ending: readEnding(sound.name),
+      byteCount: sound.size,
+      address: URL.createObjectURL(sound),
+      startsAt: 0,
+    }
   },
 
   // The browser keeps a file in its memory until its address is given back.
@@ -107,6 +129,16 @@ export const localFiles = {
 }
 
 const KEEPS_TEXT_MILLISECONDS = 10_000
+
+// Only the start of a long text is read. A letter that was cut in half at its
+// end is left out.
+async function readFirstPages(file: Blob) {
+  const firstPart = await file.slice(0, MOST_TEXT_BYTES).arrayBuffer()
+  const text = new TextDecoder().decode(firstPart, { stream: true })
+  const { pages, isFirstPart } = splitIntoPages(text)
+
+  return { pages, isFirstPart: isFirstPart || file.size > MOST_TEXT_BYTES }
+}
 
 // Not every browser can draw every photo, such as one in HEIC. It then goes as
 // a file.

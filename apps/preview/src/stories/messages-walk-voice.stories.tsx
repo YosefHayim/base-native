@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 
+import { takeTurn } from '@/sound/one-at-a-time'
 import { MessagesWalk } from '@/walks/messages-walk'
 
 import {
@@ -9,6 +10,7 @@ import {
   findInFront,
   isGoneFromFront,
   pressInFront,
+  rememberFileAddresses,
 } from './walk-steps'
 
 const meta = {
@@ -325,6 +327,135 @@ export const AShortHoldRecordsNothing: Story = {
   play: letGoBeforeItStarts,
 }
 
+async function playWhileRecording(step: PlayStep) {
+  await pressInFront(step, RECORD)
+  await findInFront(step, 'button', 'Stop recording')
+  takeTurn({ stop() {} })
+  await isMicrophoneOff()
+  await expect(await findInFront(step, 'button', 'Send')).toBeEnabled()
+}
+
+export const ASoundThatStartsEndsTheRecording: Story = {
+  beforeEach: hearHere,
+  play: playWhileRecording,
+}
+
+async function readSeconds(sound: Blob) {
+  const reader = new AudioContext()
+  const letters = await sound.arrayBuffer()
+  const { duration } = await reader.decodeAudioData(letters)
+
+  await reader.close()
+
+  return duration
+}
+
+async function recordTwoSeconds(step: PlayStep) {
+  await pressInFront(step, RECORD)
+  await step.canvas.findByText('0:02', undefined, { timeout: 5000 })
+  await pressInFront(step, 'Stop recording')
+}
+
+const files = rememberFileAddresses()
+
+function recordWithFiles() {
+  const giveMicrophoneBack = hearHere()
+  const giveAddressesBack = files.start()
+
+  return function giveBack() {
+    giveAddressesBack()
+    giveMicrophoneBack()
+  }
+}
+
+async function sendOnlyTheEnd(step: PlayStep) {
+  await recordTwoSeconds(step)
+
+  const start = await findInFront(step, 'slider', 'Start of the note')
+
+  await waitFor(async function noteIsOpen() {
+    await expect(files.opened).toHaveLength(1)
+  })
+  start.focus()
+  await step.userEvent.keyboard('{ArrowRight>20/}')
+  await pressInFront(step, 'Send')
+  await findInFront(step, 'button', /^You, .*: Voice message$/)
+
+  const [whole, kept] = files.opened
+
+  if (whole == null || kept == null) {
+    throw new Error('The kept part is no file of its own.')
+  }
+
+  const wholeSeconds = await readSeconds(whole.file)
+  const keptSeconds = await readSeconds(kept.file)
+
+  await expect(keptSeconds).toBeLessThan(wholeSeconds - 0.4)
+  await expect(files.released).toEqual([whole.address])
+}
+
+// What was cut away is not in the file, so nobody can hear it later.
+export const ACutNoteLosesWhatWasCutAway: Story = {
+  beforeEach: recordWithFiles,
+  play: sendOnlyTheEnd,
+}
+
+async function deleteTheNote(step: PlayStep) {
+  await recordTwoSeconds(step)
+  await waitFor(async function noteIsOpen() {
+    await expect(files.opened).toHaveLength(1)
+  })
+  await pressInFront(step, 'Delete')
+  await findInFront(step, 'textbox', 'Message')
+  await waitFor(async function noteIsLetGo() {
+    await expect(files.released).toEqual([files.opened[0]?.address])
+  })
+}
+
+export const ADeletedNoteIsLetGo: Story = {
+  beforeEach: recordWithFiles,
+  play: deleteTheNote,
+}
+
+async function sendWithoutACutter(step: PlayStep) {
+  await recordTwoSeconds(step)
+
+  const start = await findInFront(step, 'slider', 'Start of the note')
+
+  await waitFor(async function noteIsOpen() {
+    await expect(files.opened).toHaveLength(1)
+  })
+  start.focus()
+  await step.userEvent.keyboard('{ArrowRight>20/}')
+  await pressInFront(step, 'Send')
+  await expect(await findInFront(step, 'alert')).toHaveTextContent(
+    'Nothing was sent',
+  )
+  await isGoneFromFront(step, 'button', /^You, .*: Voice message$/)
+
+  await pressInFront(step, 'Send all of it')
+  await findInFront(step, 'button', /^You, .*: Voice message$/)
+}
+
+export const ANoteThatCannotBeCutIsNotSentInSecret: Story = {
+  beforeEach() {
+    const giveBackTheRest = recordWithFiles()
+    const RealCutter = window.OfflineAudioContext
+
+    window.OfflineAudioContext = class NoCutter extends RealCutter {
+      override decodeAudioData(): Promise<AudioBuffer> {
+        return Promise.reject(new DOMException('Unknown', 'EncodingError'))
+      }
+    }
+
+    return function giveBack() {
+      window.OfflineAudioContext = RealCutter
+      giveBackTheRest()
+    }
+  },
+  play: sendWithoutACutter,
+}
+
 function filmABlueWall() {
   const wall = document.createElement('canvas')
   const paint = wall.getContext('2d')
@@ -376,6 +507,59 @@ export const AHiddenPageTurnsTheCameraOff: Story = {
     }
   },
   play: hideTheCamera,
+}
+
+async function openCamera(step: PlayStep) {
+  await pressInFront(step, 'Attach a file')
+  await pressInFront(step, 'Camera')
+  await waitFor(async function cameraIsOn() {
+    await expect(await readCameras()).toEqual(['live'])
+  })
+}
+
+const filmHere = connectFakeMicrophone(async function film() {
+  return filmABlueWall()
+})
+
+export const ASoundThatStartsEndsTheCamera: Story = {
+  beforeEach: filmHere,
+  play: async function goOnAfterwards(step) {
+    await openCamera(step)
+    takeTurn({ stop() {} })
+    await waitFor(async function cameraIsOff() {
+      await expect(await readCameras()).toEqual(['ended'])
+    })
+
+    await pressInFront(step, 'Try again')
+    await waitFor(async function cameraIsOnAgain() {
+      await expect(await readCameras()).toEqual(['ended', 'live'])
+    })
+  },
+}
+
+export const TwoFastPressesTakeOnePhoto: Story = {
+  beforeEach: filmHere,
+  play: async function pressTwice(step) {
+    await openCamera(step)
+
+    const shutter = await findInFront(step, 'button', 'Take a picture')
+
+    await waitFor(async function pictureIsThere() {
+      const video = step.canvasElement.querySelector('video')
+
+      await expect(video?.videoWidth).toBeGreaterThan(0)
+    })
+    shutter.click()
+    shutter.click()
+
+    await findInFront(step, 'button', 'Remove photo.jpg')
+    await waitFor(async function photoIsReady() {
+      await expect(await findInFront(step, 'button', 'Send')).toBeEnabled()
+    })
+    await expect(
+      step.canvas.getAllByRole('button', { name: 'Remove photo.jpg' }),
+    ).toHaveLength(1)
+  },
 }
 
 const looks = StyleSheet.create({

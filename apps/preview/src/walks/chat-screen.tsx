@@ -48,6 +48,7 @@ import type { useAttachments } from './use-attachments'
 import type { useChats } from './use-chats'
 import { type DictationAgreement, useDictation } from './use-dictation'
 import { useIsAway } from './use-is-away'
+import { useListeningTurn } from './use-listening-turn'
 import { useReadAloud } from './use-read-aloud'
 
 // What the message field is used for right now.
@@ -94,16 +95,11 @@ export function ChatScreen({
   const readAloud = useReadAloud()
   const isAway = useIsAway()
   const isBusy = activity != 'writing' || dictation.status != 'off'
-  const stopListening = useEffectEvent(dictation.close)
   const tellBusy = useEffectEvent(onBusyChange)
 
-  useEffect(
-    function stopWhenAway() {
-      if (isAway) {
-        stopListening()
-      }
-    },
-    [isAway],
+  useListeningTurn(
+    dictation.status == 'loading' || dictation.status == 'listening',
+    dictation.close,
   )
 
   useEffect(
@@ -257,7 +253,7 @@ export function ChatScreen({
     insteadOfField = (
       <ChatRecorder
         isHeld={isHeld}
-        openSound={attachments.openSound}
+        attachments={attachments}
         onClose={function writeAgain() {
           setActivity('writing')
         }}
