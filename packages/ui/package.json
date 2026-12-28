@@ -278,6 +278,7 @@
     "./octopus-scene": "./src/octopus-scene.ts",
     "./sign-scene": "./src/sign-scene.ts",
     "./letter-scene": "./src/letter-scene.ts",
+    "./clap-scene": "./src/clap-scene.ts",
     "./theme-scene-pages": "./src/theme-scene-pages.tsx",
     "./design": "./src/design.ts",
     "./design-provider": "./src/design-provider.tsx",

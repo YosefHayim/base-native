@@ -28,6 +28,7 @@ const SCENE_APIS: Record<SceneName, string> = {
   octopus: 'spread={octopusScene}',
   sign: 'spread={signScene}',
   letter: 'spread={letterScene}',
+  clap: 'spread={clapScene}',
 }
 
 // Room for the figures that look out of the button. The button of a scene is 44
