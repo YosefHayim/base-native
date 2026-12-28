@@ -43,6 +43,7 @@
     "expo-linking": "59.0.1",
     "expo-router": "59.0.5",
     "expo-video": "~59.0.2",
+    "posthog-js": "1.467.13",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-native": "0.89.1",

@@ -110,7 +110,7 @@ const settingsRules = [
   `#stage-settings{backdrop-filter:blur(24px);animation:settingsEnter .36s ${MOVE}}`,
   '@keyframes settingsEnter{from{opacity:0;transform:translateX(40px)}}',
   '#stage-settings-with-more{mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}',
-  `#stage-glide,#stage-dock{transition:transform .36s ${MOVE}}`,
+  `#stage-glide,#stage-dock{transition:transform .36s ${MOVE},bottom .36s ${MOVE}}`,
   '@media (width >= 960px){#stage-glide{transform:translateX(var(--stage-shift,0px)) scale(var(--stage-scale,1))}#stage-dock{transform:translateX(var(--stage-shift,0px))}}',
   '@media (width >= 960px){#stage-settings-place{top:var(--settings-top,120px);bottom:var(--settings-end,96px)}#stage-settings{position:sticky;top:16px;max-height:var(--settings-height,480px)}}',
   // In a narrow window they get a place of their own above the bar. The stage

@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, View } from 'react-native'
-
 import { BrandIcon } from 'touchmade/brand-icon'
+
+import { statistics } from '@/statistics/statistics'
 
 import en from '../en.json'
 import { CodeText } from './code-box'
@@ -29,6 +30,9 @@ export function CommandLine({ command, isPlain = false }: CommandLineProps) {
         copiedLabel={en.copiedCode}
         label={en.copyCommand}
         sample={command}
+        onCopied={function countCopy() {
+          statistics.count('command_copied', { command })
+        }}
       />
     </View>
   )

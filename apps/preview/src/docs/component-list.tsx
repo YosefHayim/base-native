@@ -14,6 +14,8 @@ import {
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
+import { useEmptySearchCount } from '@/statistics/use-empty-search-count'
+
 import en from '../en.json'
 import { docsColors } from './docs-colors'
 import { type DocsGroup, docsGroups } from './docs-groups'
@@ -62,6 +64,7 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
   const isFiltering = filterText != ''
   const shownGroups = filterGroups(filterText)
 
+  useEmptySearchCount(shownGroups.length == 0)
   useEffect(filterWithSlash, [])
   useEffect(moveWithArrows, [])
   useEffect(goBackToLastPlace, [])

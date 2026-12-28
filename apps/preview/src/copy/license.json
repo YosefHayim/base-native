@@ -1,0 +1,102 @@
+{
+  "title": "License",
+  "searchDescription": "Use the free components anywhere, in paid work too. What one purchase of Booking, our first finished app, will cover, and what you may not pass on.",
+  "description": "Use the free components anywhere, in paid work too. Booking, our first finished app, isn’t for sale yet. One purchase will cover as many apps as you like, but you may not pass its code on.",
+  "changed": "Last changed on 28 December 2026",
+  "uses": {
+    "title": "What you may do",
+    "line": "The column for Booking shows what you may do once it is for sale and you have bought it.",
+    "useColumn": "What you want to do",
+    "componentsColumn": "Components",
+    "bookingColumn": "Booking",
+    "yes": "Yes",
+    "no": "No",
+    "rows": [
+      { "use": "Use it in your own apps", "withBooking": true },
+      { "use": "Use it in apps for clients", "withBooking": true },
+      { "use": "Make as many apps as you like", "withBooking": true },
+      { "use": "Change the code", "withBooking": true },
+      { "use": "Sell the apps you make", "withBooking": true },
+      {
+        "use": "Put the code in a public repository",
+        "withBooking": false
+      },
+      {
+        "use": "Sell the code or give it away, as a template or a kit",
+        "withBooking": false
+      },
+      {
+        "use": "Make a competing product from the code",
+        "withBooking": false
+      }
+    ]
+  },
+  "components": {
+    "title": "The free components",
+    "line": "The library has the MIT license, a short and well-known license for open code. In plain words it says this.",
+    "points": [
+      {
+        "name": "How many projects",
+        "text": "As many as you like, for yourself, for your company and for clients."
+      },
+      {
+        "name": "Templates and kits",
+        "text": "Allowed. You may even sell what you make from the components, code included."
+      },
+      {
+        "name": "Your one duty",
+        "text": "Keep the text of the license with the code when you pass it on, also inside an app. Many apps have a page called Licenses for such texts."
+      },
+      {
+        "name": "Naming us",
+        "text": "Apart from that text, you don’t have to mention Touchmade."
+      },
+      {
+        "name": "No warranty",
+        "text": "The code is free and comes as it is."
+      },
+      {
+        "name": "Parts made by others",
+        "text": "Some parts come from other open projects, such as the flags and the rules for phone numbers. Their licenses are in the library too. A company logo belongs to its company, which has its own rules for using it."
+      }
+    ]
+  },
+  "booking": {
+    "title": "Booking",
+    "line": "Booking isn’t for sale yet. This is what one purchase will give you.",
+    "points": [
+      {
+        "name": "How many apps",
+        "text": "As many as you like. You pay once, not once for every app."
+      },
+      {
+        "name": "Apps for clients",
+        "text": "Included. A client may get the code as part of the app you made for them, but not on its own."
+      },
+      {
+        "name": "What you may change",
+        "text": "Everything."
+      },
+      {
+        "name": "What isn’t allowed",
+        "text": "Selling the code or giving it to others, as a template, as a kit or as a product that competes with Booking."
+      },
+      {
+        "name": "Where you keep it",
+        "text": "In a private place. A public repository would give the code to everybody."
+      },
+      {
+        "name": "The free parts in it",
+        "text": "Components from the free library keep their MIT license, inside Booking too."
+      },
+      {
+        "name": "After a refund",
+        "text": "You can’t get the code any more, and you may no longer use it."
+      }
+    ]
+  },
+  "seller": {
+    "title": "Not sure about your project",
+    "line": "Tell us what you want to make before you start."
+  }
+}

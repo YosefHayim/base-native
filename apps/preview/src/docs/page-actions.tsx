@@ -5,6 +5,8 @@ import { Icon, type IconName } from 'touchmade/icon'
 import { Popover, PopoverContent, PopoverTrigger } from 'touchmade/popover'
 import { QrCode } from 'touchmade/qr-code'
 
+import { statistics } from '@/statistics/statistics'
+
 import en from '../en.json'
 import { AssistantList } from './assistants/assistant-list'
 import { writeClipboardSample } from './copy-code-button'
@@ -150,6 +152,7 @@ function CopyPage({ path }: PageProps) {
 
       await navigator.clipboard.write([pageText])
       setCopyState('copied')
+      statistics.count('page_copied_for_agent')
     } catch (error) {
       console.warn({ error })
       setCopyState('failed')
