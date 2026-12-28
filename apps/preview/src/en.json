@@ -22,6 +22,8 @@
   "copyCommand": "Copy the command",
   "copyFailed": "Copying failed",
   "packageManager": "Package manager",
+  "copyLink": "Copy link",
+  "copyLinkDone": "Link copied",
   "copyPage": "Copy page",
   "copyPageDone": "Page copied",
   "copyPageMore": "More ways to use this page",

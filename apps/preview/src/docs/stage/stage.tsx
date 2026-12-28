@@ -22,6 +22,7 @@ import { CommandLine } from '../command-line'
 import { readStageColor } from '../docs-colors'
 import { Facts } from '../facts'
 import { PageActions } from '../page-actions'
+import { showWordsInAddress, writeSharedLink } from '../page-address'
 import { listPanelSettings } from '../playground-section/drawing'
 import type { Playground } from '../playground-section/playground'
 import { isEntrance, type SettingValues } from '../playground-section/settings'
@@ -37,9 +38,22 @@ import {
   pageStart,
 } from '../window-widths'
 import { readDrawnEdges } from './drawn-size'
+import { EarlyChoices } from './early-choices'
 import { EarlyFit } from './early-fit'
+import { readExampleValues } from './example-values'
 import { createShownControl } from './first-control'
-import { usePhoneChoice } from './phone-choice'
+import {
+  leaveOutDefaults,
+  listAddressNames,
+  noChoices,
+  type PageChoices,
+  writePageChoices,
+} from './page-choices'
+import {
+  type PhoneChoice,
+  savePhoneChoice,
+  usePhoneChoice,
+} from './phone-choice'
 import { SettingsDrawer } from './settings-drawer'
 import {
   enterSettings,
@@ -71,8 +85,13 @@ interface StageProps {
   showcase: ReactNode
   playground: Playground | null
   isSettingsOpen: boolean
+  // What a link chose. The visitor goes on from there.
+  linkedChoices?: PageChoices
   onSettingsToggle: () => void
 }
+
+// The address waits this long, because Safari allows only a few changes of it.
+const SETTLE_MILLISECONDS = 300
 
 // The top of a component page: the component itself in one lit room, and
 // everything around it that changes how it looks.
@@ -85,20 +104,26 @@ export function Stage({
   showcase,
   playground,
   isSettingsOpen,
+  linkedChoices = noChoices,
   onSettingsToggle,
 }: StageProps) {
   const pageTheme = usePageTheme()
+  const savedPhones = usePhoneChoice()
   // The app on a phone shows a component by itself: it is on a phone already.
   const startsOnPhones = Platform.OS == 'web' || playground?.isScreen == true
+  const firstDevice = startsOnPhones ? 'phone' : 'web'
 
-  const [view, setView] = useState<StageView>('preview')
-  const [device, setDevice] = useState<StageDevice>(
-    startsOnPhones ? 'phone' : 'web',
+  const [view, setView] = useState(linkedChoices.view ?? 'preview')
+  const [device, setDevice] = useState(linkedChoices.device ?? firstDevice)
+  const [ownPhones, setOwnPhones] = useState(linkedChoices.phones)
+  const [ownTheme, setOwnTheme] = useState(linkedChoices.theme)
+  const [isRightToLeft, setIsRightToLeft] = useState(
+    linkedChoices.isRightToLeft,
   )
-  const [ownTheme, setOwnTheme] = useState<ThemeMode | null>(null)
-  const [isRightToLeft, setIsRightToLeft] = useState(false)
   const [playCount, setPlayCount] = useState(0)
-  const [changedValues, setChangedValues] = useState<SettingValues>({})
+  const [changedValues, setChangedValues] = useState(
+    linkedChoices.changedValues,
+  )
   const [shownControl] = useState(createShownControl)
 
   const themeMode = ownTheme ?? pageTheme
@@ -106,9 +131,54 @@ export function Stage({
   const { wordsBesideHeight, wordsRef, roomRef, measureWords, measureRoom } =
     useWordsBesideRoom()
 
-  // Other phones and another window also ask for a new arrangement.
-  usePhoneChoice()
+  // Another window also asks for a new arrangement.
   useWindowDimensions()
+
+  useEffect(function followInAddress() {
+    if (Platform.OS != 'web') {
+      return
+    }
+
+    const timer = setTimeout(function showChoices() {
+      showWordsInAddress({
+        path,
+        chosenWords: listChosenWords(),
+        namesOfPage: listAddressNames(playground),
+      })
+    }, SETTLE_MILLISECONDS)
+
+    return function stopTimer() {
+      clearTimeout(timer)
+    }
+  })
+
+  // Only what somebody chose on this page. What they saved for all pages, such
+  // as the dark website, stays their own.
+  function listChosenWords() {
+    let exampleValues: SettingValues = {}
+
+    if (playground != null) {
+      exampleValues = readExampleValues(playground, shownControl.read())
+    }
+
+    const choices = leaveOutDefaults(
+      {
+        view,
+        device,
+        phones: ownPhones,
+        theme: ownTheme,
+        isRightToLeft,
+        changedValues,
+      },
+      { device: firstDevice, exampleValues },
+    )
+
+    return writePageChoices(choices, playground)
+  }
+
+  function readSharedLink() {
+    return writeSharedLink(path, listChosenWords())
+  }
 
   // Whatever changed, it is measured and moved before anybody sees it, but
   // after every part has fitted itself into its room.
@@ -181,6 +251,13 @@ export function Stage({
   function toggleTheme() {
     keepPictureOfTheme(themeMode)
 
+    // Back in the theme of the page, the stage follows the page again.
+    if (themeMode != pageTheme) {
+      setOwnTheme(null)
+
+      return
+    }
+
     if (themeMode == 'dark') {
       setOwnTheme('light')
 
@@ -188,6 +265,11 @@ export function Stage({
     }
 
     setOwnTheme('dark')
+  }
+
+  function choosePhones(nextPhones: PhoneChoice) {
+    setOwnPhones(nextPhones)
+    savePhoneChoice(nextPhones)
   }
 
   function toggleDirection() {
@@ -220,7 +302,7 @@ export function Stage({
   }
 
   return (
-    <ThemeScope themeMode={ownTheme}>
+    <ThemeScope id="stage-theme" themeMode={ownTheme}>
       <DesignProvider {...readOwnColors(ownTheme)}>
         <View id="preview" style={looks.stage}>
           <StageLight />
@@ -269,7 +351,7 @@ export function Stage({
                 >
                   <CommandLine command={installCommand} />
                 </WindowBox>
-                <PageActions path={path} />
+                <PageActions path={path} readSharedLink={readSharedLink} />
               </WindowBox>
             </WindowBox>
 
@@ -284,12 +366,14 @@ export function Stage({
                 style={[looks.objectSide, view == 'code' && looks.hiddenObject]}
               >
                 <StageObject
+                  chosenPhones={ownPhones ?? savedPhones}
                   device={device}
                   playground={playground}
                   showcase={showcase}
                   stageState={stageState}
                   title={title}
                   wordsBesideHeight={wordsBesideHeight}
+                  onPhonesChoose={choosePhones}
                 />
               </View>
 
@@ -344,6 +428,7 @@ export function Stage({
             <View aria-hidden id="stage-pictures" style={looks.pictures} />
           </WindowBox>
 
+          <EarlyChoices addressNames={listAddressNames(playground)} />
           <EarlyFit hasHint={playground?.isScreen == true} />
         </View>
       </DesignProvider>

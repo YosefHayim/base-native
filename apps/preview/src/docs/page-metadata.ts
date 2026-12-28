@@ -50,6 +50,10 @@ export function writeControlMetadata(controlName: string, path: CatalogueHref) {
 
   return {
     ...writeMetadata(page, pictureName),
-    alternates: { types: { 'text/markdown': `${siteUrl}${path}.md` } },
+    alternates: {
+      // One page for search engines, whatever a link chooses on it.
+      canonical: `${siteUrl}${path}`,
+      types: { 'text/markdown': `${siteUrl}${path}.md` },
+    },
   }
 }

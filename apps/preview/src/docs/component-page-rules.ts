@@ -26,13 +26,17 @@ const TIP_LOOK = [
 const signs = '[data-testid=website-signs] a'
 const dockSigns = '#stage-dock [aria-label]:is(button,[role=button])'
 
+const phoneCodeSign = '#stage-phone-code [aria-label]:is(button,[role=button])'
+const allSigns = `:is(${signs},${dockSigns},${phoneCodeSign})`
+
 const tipRules = [
-  `${signs}::after,${dockSigns}::after{${TIP_LOOK}}`,
+  `${allSigns}::after{${TIP_LOOK}}`,
   `${dockSigns}::after{bottom:calc(100% + 10px)}`,
+  `${phoneCodeSign}::after{top:calc(100% + 6px)}`,
   `#docs-top-bar ${signs}::after{top:calc(100% + 2px)}`,
   `#docs-footer ${signs}::after{bottom:calc(100% + 2px)}`,
-  `@media (hover:hover){:is(${signs},${dockSigns}):hover::after{opacity:1;transform:translate(-50%,0)}}`,
-  `:is(${signs},${dockSigns}):focus-visible::after{opacity:1;transform:translate(-50%,0)}`,
+  `@media (hover:hover){${allSigns}:hover::after{opacity:1;transform:translate(-50%,0)}}`,
+  `${allSigns}:focus-visible::after{opacity:1;transform:translate(-50%,0)}`,
 ]
 
 const listRules = [
@@ -68,6 +72,8 @@ const stageRules = [
   '#stage-description{text-wrap:pretty}',
   // The picture of all the stage, which fades when the theme changes.
   '#stage-pictures:has(#preview){z-index:4}',
+  // Until the page knows what its link chose: see early-choices.web.tsx.
+  '[data-waits-for-choices] :is(#stage-middle,#stage-dock){visibility:hidden}',
   // The component arrives once. Later the stage only changes: see
   // stage-movement.web.ts. The switch above the phones can be pressed at once.
   `#preview:not([data-changed]) :is(#stage-object:not(:has(#stage-phones)),#stage-phones){animation:stageEnter .6s ${MOVE}}`,
