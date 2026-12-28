@@ -163,7 +163,7 @@ export function SignInScreen({
       title={words.title}
       onBack={onBack}
     >
-      <View>
+      <View style={looks.form}>
         <ScreenField
           autoCapitalize="none"
           autoComplete="username"
@@ -304,6 +304,9 @@ const TOUCH_SIDE = 44
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
+    form: {
+      gap: 8,
+    },
     eye: {
       width: 50,
       height: 50,
@@ -312,7 +315,7 @@ function describeLooks(design: Design) {
     },
     link: {
       // The line that stays free for a problem already parts it from the field.
-      marginTop: -6,
+      marginTop: -14,
       minHeight: TOUCH_SIDE,
       alignSelf: 'flex-start',
       justifyContent: 'center',
@@ -325,7 +328,7 @@ function describeLooks(design: Design) {
       lineHeight: 21,
     },
     signIn: {
-      marginTop: 12,
+      marginTop: 4,
     },
     // Rests at the bottom of a tall screen, and scrolls with the rest on a short one.
     end: {

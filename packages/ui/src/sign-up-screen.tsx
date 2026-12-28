@@ -362,7 +362,7 @@ function describeLooks(design: Design) {
       fontWeight: '600',
     },
     fields: {
-      gap: 2,
+      gap: 8,
     },
     // Its suggestion can be pressed in front of the next field.
     email: {
