@@ -7,7 +7,7 @@ import {
   listShadowEdge,
   placeShadow,
   type Shadow,
-} from './eclipse-sky'
+} from './astronaut-sky'
 import {
   COVERING_THE_SUN,
   type EclipsePose,
@@ -15,7 +15,7 @@ import {
   pickEclipseStory,
   placeOnScreen,
   poseAstronaut,
-} from './eclipse-story'
+} from './astronaut-story'
 import { makePlayable } from './playable-scene'
 import { drawRoundButton } from './scene-button'
 import { round, writePoint } from './scene-motion'
@@ -38,15 +38,15 @@ const HIDDEN_WHILE_FREEING = 0.6
 
 // A skeleton in a space suit pushes the moon in front of the sun, and the shadow
 // crosses the page. For the light it pushes the moon away again.
-export const eclipseScene = makePlayable({
-  name: 'eclipse',
+export const astronautScene = makePlayable({
+  name: 'astronaut',
   secondsToDark: COVERING_THE_SUN.end,
   secondsToLight: FREEING_THE_SUN.end,
   secondPress: 'turns-back',
-  draw: drawEclipseScene,
+  draw: drawAstronautScene,
 })
 
-function drawEclipseScene(moment: PlacedSceneMoment): ScenePicture {
+function drawAstronautScene(moment: PlacedSceneMoment): ScenePicture {
   const { isGettingDark, promise } = moment
   const seconds = readSeconds(moment)
   let lookingOut = 0

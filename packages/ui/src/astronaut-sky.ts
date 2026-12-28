@@ -1,4 +1,4 @@
-import { findPushDirection, pickEclipseStory } from './eclipse-story'
+import { findPushDirection, pickEclipseStory } from './astronaut-story'
 import { drawOval, mix, readTrack, round, writePoint } from './scene-motion'
 import { type Point, placeOnCircle } from './spread-outlines'
 import type { SceneScreen, SceneShape } from './theme-scene'

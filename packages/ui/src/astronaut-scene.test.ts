@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest'
 
-import { layLine, placeShadow } from './eclipse-sky'
+import { layLine, placeShadow } from './astronaut-sky'
 import {
   type EclipsePose,
   MOON_RADIUS,
   pickEclipseStory,
   placeOnScreen,
   poseAstronaut,
-} from './eclipse-story'
+} from './astronaut-story'
 import { SCENE_BUTTON_RADIUS } from './scene-button'
 import { reachWithArms } from './skeleton-kid'
 import { findBackpack } from './space-suit'
