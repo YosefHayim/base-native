@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -20,8 +27,9 @@ import {
   type ConversationLine,
   type ConversationMessage,
   listConversationLines,
+  readMessageWords,
 } from './conversation-lines'
-import { DraftField } from './conversation-screen-draft'
+import { DraftField, type ShowFieldActions } from './conversation-screen-draft'
 import {
   ConversationMessageRow,
   type MessageActions,
@@ -91,6 +99,12 @@ interface ConversationScreenProps {
   files?: readonly ChatFile[]
   onAttach?: (() => void) | undefined
   onRemoveFile?: ((fileId: string) => void) | undefined
+  // Buttons of your own in the field, such as one to dictate.
+  showFieldActions?: ShowFieldActions | undefined
+  // A line over the field, such as why a file was refused.
+  aboveField?: ReactNode
+  // Takes the place of the field, such as a recorder. The draft stays.
+  insteadOfField?: ReactNode
   onOpenPerson?: (() => void) | undefined
   onCall?: (() => void) | undefined
   onVideoCall?: (() => void) | undefined
@@ -133,6 +147,9 @@ function OneConversation({
   files = NO_FILES,
   onAttach,
   onRemoveFile,
+  showFieldActions,
+  aboveField,
+  insteadOfField,
   onOpenPerson,
   onCall,
   onVideoCall,
@@ -263,7 +280,7 @@ function OneConversation({
   if (newestMessage != null && newsIds.has(newestMessage.id)) {
     spokenNews = words.newestSays(
       readAuthorName(newestMessage, person.name, words),
-      newestMessage.text,
+      readMessageWords(newestMessage),
     )
   }
 
@@ -445,7 +462,7 @@ function OneConversation({
               missedCount={missedCount}
               newestWords={words.newestSays(
                 readAuthorName(newestMessage, person.name, words),
-                newestMessage.text,
+                readMessageWords(newestMessage),
               )}
               words={words}
               onPress={goToNewest}
@@ -471,16 +488,23 @@ function OneConversation({
           />
         )}
 
-        <DraftField
-          defaultDraft={defaultDraft}
-          files={files}
-          input={input}
-          words={words}
-          onAttach={onAttach}
-          onDraftChange={onDraftChange}
-          onRemoveFile={onRemoveFile}
-          onSend={sendMessage}
-        />
+        {aboveField}
+        {insteadOfField}
+
+        {/* Hidden and not gone, so what somebody started to write stays. */}
+        <View style={insteadOfField != null && looks.hiddenField}>
+          <DraftField
+            defaultDraft={defaultDraft}
+            files={files}
+            input={input}
+            showFieldActions={showFieldActions}
+            words={words}
+            onAttach={onAttach}
+            onDraftChange={onDraftChange}
+            onRemoveFile={onRemoveFile}
+            onSend={sendMessage}
+          />
+        </View>
       </View>
     </KeyboardAvoidingView>
   )
@@ -677,7 +701,7 @@ function AnswerBar({ message, title, words, onClose }: AnswerBarProps) {
             {title}
           </Text>
           <Text numberOfLines={1} style={looks.answerText}>
-            {message.text}
+            {readMessageWords(message)}
           </Text>
         </View>
         <Pressable
@@ -944,6 +968,9 @@ function describeLooks(design: Design) {
       gap: 8,
       paddingTop: 8,
       paddingHorizontal: 12,
+    },
+    hiddenField: {
+      display: 'none',
     },
     offline: {
       flexDirection: 'row',

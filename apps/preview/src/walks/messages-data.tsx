@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native'
+import { readMessageWords } from 'touchmade/conversation-lines'
 import type { ConversationMessage } from 'touchmade/conversation-screen'
 import type { InboxConversation } from 'touchmade/inbox-screen'
 
@@ -7,6 +7,7 @@ import profile from '@/copy/profile-screen.json'
 import { NoaInHerStudio, YouAtHome } from '@/docs/call-pictures-example'
 import { BowlPicture } from '@/docs/shop-pictures'
 
+import type { SentFile } from './file-rules'
 import copy from './messages.json'
 
 // Everything that a server would send. Replace this file with your own.
@@ -20,10 +21,14 @@ export interface Person {
   answers: readonly string[]
 }
 
+export interface ChatMessage extends ConversationMessage {
+  files?: readonly SentFile[] | undefined
+}
+
 export interface Chat {
   person: Person
   // The oldest first.
-  messages: readonly ConversationMessage[]
+  messages: readonly ChatMessage[]
   // As the inbox shows it: 09:12 today, and Tue before that.
   time: string
   unreadCount: number
@@ -37,9 +42,12 @@ export interface Chat {
 }
 
 export const messagesWords = copy.words
+export const pictureWords = copy.pictureLabels
+export const fileProblemWords = copy.fileProblems
+export const cameraProblemWords = copy.cameraProblems
 export const today = copy.today
 export const newTime = copy.newTime
-export const exampleFile = copy.file
+export const exampleFiles = copy.exampleFiles
 
 export const NOA = 'noa'
 
@@ -98,13 +106,18 @@ export function readPresence(personId: string) {
 export function writeInboxRow(chat: Chat): InboxConversation {
   const { person, messages, typingNames, draft } = chat
   const newestMessage = messages.at(-1)
+  let lastMessage = ''
+
+  if (newestMessage != null) {
+    lastMessage = readMessageWords(newestMessage)
+  }
 
   return {
     id: person.id,
     name: person.name,
     group: person.isGroup,
     presence: readPresence(person.id),
-    lastMessage: newestMessage?.text ?? '',
+    lastMessage,
     lastAuthor: newestMessage?.author,
     mine: newestMessage?.mine,
     time: chat.time,
@@ -128,20 +141,3 @@ export function showTheirCamera(personId: string) {
 export const yourCamera = <YouAtHome />
 // What the camera at the back of your phone sees.
 export const yourTable = <BowlPicture />
-
-export function SentPhoto() {
-  return (
-    <View style={looks.photo}>
-      <BowlPicture />
-    </View>
-  )
-}
-
-const looks = StyleSheet.create({
-  photo: {
-    width: 200,
-    height: 200,
-    overflow: 'hidden',
-    borderRadius: 14,
-  },
-})

@@ -16,8 +16,11 @@ export interface ConversationMessage {
   status?: ConversationMessageStatus | undefined
   // The id of the message this one answers.
   answerTo?: string | undefined
-  // A picture, a file or a voice note over the words.
+  // A picture, a file or a voice note over the words. The words can then be
+  // empty.
   attachment?: ReactNode
+  // What the attachment is, such as Photo. Stands for a message without words.
+  attachmentLabel?: string | undefined
 }
 
 export interface MessageLine {
@@ -34,6 +37,14 @@ export type ConversationLine =
   | { kind: 'day'; key: string; day: string }
   | { kind: 'unread'; key: string; count: number }
   | MessageLine
+
+export function readMessageWords(message: ConversationMessage) {
+  if (message.text == '') {
+    return message.attachmentLabel ?? ''
+  }
+
+  return message.text
+}
 
 export function listConversationLines(
   messages: readonly ConversationMessage[],

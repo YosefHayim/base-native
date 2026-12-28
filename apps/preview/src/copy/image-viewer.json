@@ -92,8 +92,8 @@
     },
     {
       "name": "stage",
-      "kind": "screen | frame",
-      "notes": "Default screen. frame draws inside the page."
+      "kind": "screen | frame | parent",
+      "notes": "Default screen. frame draws inside the page, and parent fills the box around it, such as a screen of your own."
     },
     {
       "name": "style",

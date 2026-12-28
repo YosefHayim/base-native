@@ -37,7 +37,7 @@
     {
       "name": "messages",
       "kind": "readonly ConversationMessage[]",
-      "notes": "The oldest first. Each has { id, text, day, time, mine?, author?, authorPhoto?, status?, answerTo?, attachment? }. status is 'sending', 'sent', 'read' or 'failed'. Required."
+      "notes": "The oldest first. Each has { id, text, day, time, mine?, author?, authorPhoto?, status?, answerTo?, attachment?, attachmentLabel? }. status is 'sending', 'sent', 'read' or 'failed'. A photo can go without text: attachmentLabel then says what it is. Required."
     },
     {
       "name": "onSend",
@@ -103,6 +103,21 @@
       "name": "onRemoveFile",
       "kind": "(fileId: string) => void",
       "notes": "Shows a cross on each file."
+    },
+    {
+      "name": "showFieldActions",
+      "kind": "(draft: { text, onChangeText }) => ReactNode",
+      "notes": "Your own buttons in the field, such as a microphone. They can read and change the draft."
+    },
+    {
+      "name": "aboveField",
+      "kind": "ReactNode",
+      "notes": "A line over the field, such as why a file was refused."
+    },
+    {
+      "name": "insteadOfField",
+      "kind": "ReactNode",
+      "notes": "Takes the place of the field, such as a recorder. The draft is still there afterwards."
     },
     {
       "name": "onOpenPerson",

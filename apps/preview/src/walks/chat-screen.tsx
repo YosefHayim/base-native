@@ -1,0 +1,248 @@
+import { useEffect, useMemo, useRef } from 'react'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
+import {
+  ActionSheet,
+  ActionSheetCancel,
+  ActionSheetChoice,
+  ActionSheetGroup,
+  ActionSheetPanel,
+} from 'touchmade/action-sheet'
+import { ConversationScreen } from 'touchmade/conversation-screen'
+import { copyText } from 'touchmade/copy-text'
+import { useDesign } from 'touchmade/design-provider'
+import type { CallKind } from 'touchmade/incoming-call-screen'
+import { CloseMark } from 'touchmade/marks'
+import type { ScreenInsets } from 'touchmade/screen-frame'
+
+import { FileDrop } from './file-drop'
+import type { FileChoice, SentFile } from './file-rules'
+import { localFiles } from './local-files'
+import {
+  type Chat,
+  type ChatMessage,
+  messagesWords,
+  readPresence,
+} from './messages-data'
+import { SentFiles } from './sent-files'
+import type { useAttachments } from './use-attachments'
+import type { useChats } from './use-chats'
+
+interface ChatScreenProps {
+  chat: Chat
+  chats: ReturnType<typeof useChats>
+  attachments: ReturnType<typeof useAttachments>
+  insets: ScreenInsets
+  onOpenCamera: () => void
+  onOpenFile: (file: SentFile) => void
+  onOpenPerson: () => void
+  onCall: (personId: string, kind: CallKind) => void
+  onBack: () => void
+}
+
+// One conversation, with everything that can go along with a message.
+export function ChatScreen({
+  chat,
+  chats,
+  attachments,
+  insets,
+  onOpenCamera,
+  onOpenFile,
+  onOpenPerson,
+  onCall,
+  onBack,
+}: ChatScreenProps) {
+  const { person } = chat
+  const { activity, setActivity } = attachments
+  const problem = attachments.readProblem(person.id)
+  const presence = readPresence(person.id)
+  let line: string | undefined = person.line
+
+  if (presence != null) {
+    line = messagesWords.online
+  }
+
+  const latestOpenFile = useRef(onOpenFile)
+
+  useEffect(function rememberOpenFile() {
+    latestOpenFile.current = onOpenFile
+  })
+
+  // Drawn again only when a message changes, and not with every letter.
+  const messages = useMemo(
+    function addFiles() {
+      function openFile(file: SentFile) {
+        latestOpenFile.current(file)
+      }
+
+      return chat.messages.map(function addToMessage(message) {
+        return showFilesOf(message, openFile)
+      })
+    },
+    [chat.messages],
+  )
+
+  async function choose(choice: FileChoice) {
+    const files = await localFiles.choose(choice)
+
+    attachments.add(person.id, files, choice)
+  }
+
+  // A group has no page of its own, and nobody calls six people at once here.
+  const personActions = person.isGroup == false && {
+    onOpenPerson,
+    onCall() {
+      onCall(person.id, 'voice')
+    },
+    onVideoCall() {
+      onCall(person.id, 'video')
+    },
+  }
+
+  return (
+    <FileDrop
+      hint={messagesWords.dropHere}
+      onFiles={function takeFiles(files) {
+        attachments.add(person.id, files, 'file')
+      }}
+    >
+      <ConversationScreen
+        conversationId={person.id}
+        defaultDraft={chat.draft}
+        files={attachments.listDrafts(person.id)}
+        firstUnreadId={chat.firstUnreadId}
+        group={person.isGroup}
+        insets={insets}
+        messages={messages}
+        person={{ name: person.name, line, presence }}
+        typingNames={chat.typingNames}
+        onAttach={function openChoice() {
+          setActivity('choosing')
+        }}
+        onBack={onBack}
+        onCopy={function copyMessage({ text }) {
+          copyText(text)
+        }}
+        onDraftChange={function keepDraft(draft) {
+          chats.saveDraft(person.id, draft)
+        }}
+        onRemoveFile={attachments.remove}
+        onSend={function send(written) {
+          chats.send(chat, written, attachments.take(person.id))
+        }}
+        {...(problem != null && {
+          aboveField: (
+            <ProblemNote words={problem} onClose={attachments.forgetProblem} />
+          ),
+        })}
+        {...personActions}
+      />
+
+      <ActionSheet
+        entrance="none"
+        open={activity == 'choosing'}
+        style={looks.choice}
+        onOpenChange={function closeChoice() {
+          setActivity('writing')
+        }}
+      >
+        <ActionSheetPanel docked={true} style={looks.choiceRoom}>
+          <View style={{ paddingBottom: insets.bottom }}>
+            <ActionSheetGroup
+              description={messagesWords.staysHere}
+              title={messagesWords.attachTitle}
+            >
+              <ActionSheetChoice
+                label={messagesWords.photoOrVideo}
+                onPress={function choosePhoto() {
+                  choose('photo')
+                }}
+              />
+              <ActionSheetChoice
+                label={messagesWords.camera}
+                onPress={onOpenCamera}
+              />
+              <ActionSheetChoice
+                label={messagesWords.file}
+                onPress={function chooseFile() {
+                  choose('file')
+                }}
+              />
+            </ActionSheetGroup>
+            <ActionSheetCancel label={messagesWords.cancel} />
+          </View>
+        </ActionSheetPanel>
+      </ActionSheet>
+    </FileDrop>
+  )
+}
+
+function showFilesOf(
+  { files, ...message }: ChatMessage,
+  onOpen: (file: SentFile) => void,
+) {
+  if (files == null) {
+    return message
+  }
+
+  return { ...message, attachment: <SentFiles files={files} onOpen={onOpen} /> }
+}
+
+interface ProblemNoteProps {
+  words: string
+  onClose: () => void
+}
+
+function ProblemNote({ words, onClose }: ProblemNoteProps) {
+  const design = useDesign()
+
+  return (
+    <View style={[looks.problem, { backgroundColor: design.secondary }]}>
+      <Text
+        role="alert"
+        style={[looks.problemWords, { color: design.foreground }]}
+      >
+        {words}
+      </Text>
+      <Pressable
+        accessibilityLabel={messagesWords.hideProblem}
+        accessibilityRole="button"
+        style={looks.closeProblem}
+        onPress={onClose}
+      >
+        <CloseMark color={design.mutedForeground} />
+      </Pressable>
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  choice: {
+    ...StyleSheet.absoluteFill,
+    pointerEvents: 'box-none',
+  },
+  choiceRoom: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 0,
+    backgroundColor: 'transparent',
+  },
+  problem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 16,
+    borderCurve: 'continuous',
+    paddingStart: 14,
+  },
+  problemWords: {
+    flex: 1,
+    paddingVertical: 10,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  closeProblem: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+})

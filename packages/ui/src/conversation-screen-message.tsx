@@ -2,7 +2,11 @@ import { memo } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import { Avatar, AvatarImage } from './avatar'
 import { Bubble, BubbleContent } from './bubble'
-import type { ConversationMessage, MessageLine } from './conversation-lines'
+import {
+  type ConversationMessage,
+  type MessageLine,
+  readMessageWords,
+} from './conversation-lines'
 import type { ConversationWords } from './conversation-screen-words'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -53,6 +57,8 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
   const { message, isFirstOfAuthor, isLastOfAuthor, isStatusShown } = line
   const isMine = message.mine == true
   const authorName = readAuthorName(message, personName, words)
+  // A photo by itself. Its time then stands for the words, to be pressed.
+  const isWordless = message.text == '' && message.attachment != null
 
   let align: 'start' | 'end' = 'start'
   let variant: 'primary' | 'secondary' = 'secondary'
@@ -98,6 +104,7 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
               looks.plate,
               isMine && isLastOfAuthor && looks.plateLastMine,
               isMine == false && isLastOfAuthor && looks.plateLastTheirs,
+              isWordless && looks.plateWordless,
               message.status == 'sending' && looks.plateSending,
             ]}
           >
@@ -112,14 +119,21 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
             )}
 
             {message.attachment != null && (
-              <View style={looks.attachment}>{message.attachment}</View>
+              <View style={isWordless == false && looks.attachment}>
+                {message.attachment}
+              </View>
             )}
 
             <Pressable
-              accessibilityLabel={`${authorName}, ${message.time}: ${message.text}`}
+              accessibilityLabel={`${authorName}, ${message.time}: ${readMessageWords(message)}`}
               accessibilityRole="button"
               aria-expanded={isChosen}
-              style={looks.textPlace}
+              hitSlop={6}
+              style={[
+                looks.textPlace,
+                isWordless && looks.timePlace,
+                isWordless && isMine && looks.timePlaceMine,
+              ]}
               onLongPress={function chooseMessage() {
                 actions.onChoose(message.id)
               }}
@@ -127,9 +141,14 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
                 actions.onChoose(message.id)
               }}
             >
-              <Text style={[looks.text, isMine && looks.textMine]}>
-                {message.text}
-              </Text>
+              {isWordless && (
+                <Text style={looks.timeInside}>{message.time}</Text>
+              )}
+              {isWordless == false && (
+                <Text style={[looks.text, isMine && looks.textMine]}>
+                  {message.text}
+                </Text>
+              )}
             </Pressable>
           </BubbleContent>
         </Bubble>
@@ -207,7 +226,7 @@ function AnsweredQuote({
   return (
     <Pressable
       accessibilityHint={words.goToAnswered}
-      accessibilityLabel={`${name}: ${message.text}`}
+      accessibilityLabel={`${name}: ${readMessageWords(message)}`}
       accessibilityRole="button"
       style={looks.quote}
       onPress={function goToAnswered() {
@@ -226,7 +245,7 @@ function AnsweredQuote({
           numberOfLines={1}
           style={[looks.quoteText, isMine && looks.quoteTextMine]}
         >
-          {message.text}
+          {readMessageWords(message)}
         </Text>
       </View>
     </Pressable>
@@ -348,12 +367,31 @@ function describeLooks(design: Design) {
       paddingVertical: 10,
       paddingHorizontal: 14,
     },
+    timePlace: {
+      minHeight: 32,
+      paddingVertical: 6,
+      paddingHorizontal: 6,
+    },
+    timePlaceMine: {
+      alignItems: 'flex-end',
+    },
+    timeInside: {
+      color: design.mutedForeground,
+      fontSize: 13,
+      lineHeight: 18,
+      fontVariant: ['tabular-nums'],
+    },
     // The last one of a person points to who said it.
     plateLastMine: {
       borderBottomEndRadius: TAIL_CORNER,
     },
     plateLastTheirs: {
       borderBottomStartRadius: TAIL_CORNER,
+    },
+    // A photo is its own plate.
+    plateWordless: {
+      borderRadius: 0,
+      backgroundColor: design.transparent,
     },
     plateSending: {
       opacity: 0.6,

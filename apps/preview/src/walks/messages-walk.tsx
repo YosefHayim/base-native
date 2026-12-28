@@ -2,11 +2,6 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { Avatar, type AvatarDrawingFamily } from 'touchmade/avatar'
 import { writeCallTime } from 'touchmade/call-rules'
-import {
-  type ChatFile,
-  ConversationScreen,
-} from 'touchmade/conversation-screen'
-import { copyText } from 'touchmade/copy-text'
 import { Icon } from 'touchmade/icon'
 import { InboxScreen } from 'touchmade/inbox-screen'
 import {
@@ -17,19 +12,23 @@ import { ProfileScreen } from 'touchmade/profile-screen'
 import { ScreenFrame, type ScreenInsets } from 'touchmade/screen-frame'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 
+import { CameraScreen } from './camera-screen'
+import { ChatScreen } from './chat-screen'
+import type { SentFile } from './file-rules'
+import { FileScreen } from './file-screen'
+import { localFiles } from './local-files'
 import {
   type Chat,
-  exampleFile,
   listNumbers,
   messagesWords,
   NOA,
-  readPresence,
   writeInboxRow,
 } from './messages-data'
 import { MovingScreen } from './moving-screen'
 import { OngoingCall } from './ongoing-call'
 import { type MovesLike, pickOwnMoves } from './screen-movements'
 import { type ScreenMoves, ScreenStack, useScreenStack } from './screen-stack'
+import { useAttachments } from './use-attachments'
 import { useCall } from './use-call'
 import { useChats } from './use-chats'
 
@@ -38,8 +37,8 @@ type MessagesScreen =
   | { name: 'new-message' }
   | { name: 'conversation'; personId: string }
   | { name: 'profile'; personId: string }
-
-type MessagesMoves = ScreenMoves<MessagesScreen>
+  | { name: 'camera'; personId: string }
+  | { name: 'file'; personId: string; fileId: string }
 
 export type MessagesStart = 'inbox' | 'conversation' | 'incoming-call' | 'call'
 
@@ -76,24 +75,38 @@ export function MessagesWalk({
   const calling = useCall(pickFirstMoment(startsAt), callKind)
   const [isCallOnPicture, setIsCallOnPicture] = useState(false)
   const callsBack = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const isBusy = useRef(false)
 
   const { topScreen } = stack
   const { call } = calling
   let shownPersonId: string | null = null
 
-  if (topScreen?.name == 'conversation') {
+  // A photo or the camera over a conversation still belongs to it.
+  if (
+    topScreen?.name == 'conversation' ||
+    topScreen?.name == 'file' ||
+    topScreen?.name == 'camera'
+  ) {
     shownPersonId = topScreen.personId
   }
 
+  const attachments = useAttachments()
   const chats = useChats({
     shownPersonId,
     onAnswered(personId, answerNumber) {
       if (personId == NOA && answerNumber == ANSWER_BEFORE_CALL) {
         callsBack.current = setTimeout(function ring() {
-          calling.start({ moment: 'ringing', personId, kind: 'voice' })
+          // Nobody is interrupted while they choose a file or take a photo.
+          if (isBusy.current == false) {
+            calling.start({ moment: 'ringing', personId, kind: 'voice' })
+          }
         }, CALLS_AFTER_MILLISECONDS)
       }
     },
+  })
+
+  useEffect(function noticeWork() {
+    isBusy.current = topScreen?.name != 'conversation' || attachments.isWorking
   })
 
   useEffect(function stayQuietAfterwards() {
@@ -103,7 +116,12 @@ export function MessagesWalk({
   }, [])
 
   const isAway = stack.isAtStart == false || calling.isAtStart == false
-  const hasLightSigns = calling.isCovering && isCallOnPicture
+  let hasLightSigns = isDarkScreen(topScreen, chats.chats)
+
+  if (calling.isCovering) {
+    hasLightSigns = isCallOnPicture
+  }
+
   const tellAway = useEffectEvent(onAwayChange)
   const tellLightSigns = useEffectEvent(onLightSignsChange)
 
@@ -164,7 +182,7 @@ export function MessagesWalk({
 
   function showScreen(
     screen: MessagesScreen,
-    moves: MessagesMoves,
+    moves: ScreenMoves<MessagesScreen>,
     screenInsets: ScreenInsets,
   ) {
     function openChat(personId: string) {
@@ -224,13 +242,63 @@ export function MessagesWalk({
       )
     }
 
+    const { personId } = screen
+
+    if (screen.name == 'camera') {
+      return (
+        <CameraScreen
+          insets={insets}
+          onBack={moves.goBack}
+          onChooseInstead={async function choosePhoto() {
+            const photos = await localFiles.choose('photo')
+
+            attachments.add(personId, photos, 'photo')
+            moves.goBack()
+          }}
+          onPhoto={function addPhoto(photo) {
+            attachments.add(personId, [photo], 'photo')
+            moves.goBack()
+          }}
+        />
+      )
+    }
+
+    if (screen.name == 'file') {
+      const file = findFile(chat, screen.fileId)
+
+      if (file == null) {
+        return null
+      }
+
+      return (
+        <FileScreen
+          file={file}
+          insets={insets}
+          photos={listFiles(chat).filter(function isPhoto({ kind }) {
+            return kind == 'photo'
+          })}
+          onBack={moves.goBack}
+        />
+      )
+    }
+
     return (
       <ChatScreen
+        attachments={attachments}
         chat={chat}
         chats={chats}
         insets={insets}
-        moves={moves}
+        onBack={moves.goBack}
         onCall={callPerson}
+        onOpenCamera={function openCamera() {
+          moves.open({ name: 'camera', personId }, 'cover')
+        }}
+        onOpenFile={function openFile(file) {
+          moves.open({ name: 'file', personId, fileId: file.id }, 'cover')
+        }}
+        onOpenPerson={function openPerson() {
+          moves.open({ name: 'profile', personId })
+        }}
       />
     )
   }
@@ -244,7 +312,16 @@ export function MessagesWalk({
       return messagesWords.newMessage
     }
 
-    const personName = chats.find(screen.personId)?.person.name ?? ''
+    if (screen.name == 'camera') {
+      return messagesWords.camera
+    }
+
+    const chat = chats.find(screen.personId)
+    const personName = chat?.person.name ?? ''
+
+    if (screen.name == 'file' && chat != null) {
+      return findFile(chat, screen.fileId)?.name ?? ''
+    }
 
     if (screen.name == 'profile') {
       return `${messagesWords.profile}, ${personName}`
@@ -403,68 +480,47 @@ function describeLength(seconds: number | null) {
   return writeCallTime(seconds)
 }
 
-interface ChatScreenProps {
-  chat: Chat
-  chats: ReturnType<typeof useChats>
-  insets: ScreenInsets
-  moves: MessagesMoves
-  onCall: (personId: string, kind: CallKind) => void
+// Every file of a conversation, the oldest first.
+function listFiles({ messages }: Chat) {
+  const files: SentFile[] = []
+
+  for (const message of messages) {
+    files.push(...(message.files ?? []))
+  }
+
+  return files
 }
 
-function ChatScreen({ chat, chats, insets, moves, onCall }: ChatScreenProps) {
-  const [files, setFiles] = useState<readonly ChatFile[]>([])
-  const { person } = chat
-  let line: string | undefined = person.line
-  const presence = readPresence(person.id)
+function findFile(chat: Chat, fileId: string) {
+  return listFiles(chat).find(function isWanted({ id }) {
+    return id == fileId
+  })
+}
 
-  if (presence != null) {
-    line = messagesWords.online
+// Photos, videos and the camera stand on black.
+function isDarkScreen(
+  screen: MessagesScreen | undefined,
+  chats: readonly Chat[],
+) {
+  if (screen?.name == 'camera') {
+    return true
   }
 
-  // A group has no page of its own, and nobody calls six people at once here.
-  const personActions = person.isGroup == false && {
-    onOpenPerson() {
-      moves.open({ name: 'profile', personId: person.id })
-    },
-    onCall() {
-      onCall(person.id, 'voice')
-    },
-    onVideoCall() {
-      onCall(person.id, 'video')
-    },
+  if (screen?.name != 'file') {
+    return false
   }
 
-  return (
-    <ConversationScreen
-      conversationId={person.id}
-      defaultDraft={chat.draft}
-      files={files}
-      firstUnreadId={chat.firstUnreadId}
-      group={person.isGroup}
-      insets={insets}
-      messages={chat.messages}
-      person={{ name: person.name, line, presence }}
-      typingNames={chat.typingNames}
-      onAttach={function attach() {
-        setFiles([{ ...exampleFile, id: 'photo', status: 'complete' }])
-      }}
-      onBack={moves.goBack}
-      onCopy={function copyMessage({ text }) {
-        copyText(text)
-      }}
-      onDraftChange={function keepDraft(draft) {
-        chats.saveDraft(person.id, draft)
-      }}
-      onRemoveFile={function removeFile() {
-        setFiles([])
-      }}
-      onSend={function send(written) {
-        chats.send(chat, written, files.length > 0)
-        setFiles([])
-      }}
-      {...personActions}
-    />
-  )
+  const chat = chats.find(function isTheirs({ person }) {
+    return person.id == screen.personId
+  })
+
+  if (chat == null) {
+    return false
+  }
+
+  const kind = findFile(chat, screen.fileId)?.kind
+
+  return kind == 'photo' || kind == 'video'
 }
 
 interface PersonScreenProps {

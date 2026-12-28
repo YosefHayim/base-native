@@ -279,12 +279,73 @@
       "answers": ["I'll show you on Thursday", "The next one is yours"]
     }
   ],
-  "file": {
-    "name": "blue-bowls.jpg",
-    "kind": "JPG",
-    "description": "1.2 MB"
+  "exampleFiles": {
+    "photo": {
+      "name": "blue-bowls.jpg",
+      "type": "image/jpeg",
+      "size": 1258291
+    },
+    "file": {
+      "name": "glaze-list.txt",
+      "type": "text/plain",
+      "size": 214,
+      "text": "Glazes for Thursday\n\nBlue bowls, 9 pieces: two thin coats of cobalt\nCups, 12 pieces: white inside, clear outside\nTeapot, 1 piece: ash glaze, only the top half\n\nWipe every foot before it goes into the kiln.\n"
+    }
+  },
+  "fileProblems": {
+    "empty": "this file is empty.",
+    "too-large": "larger than 100 MB. Send a shorter one or a link.",
+    "not-a-photo": "not a photo or a video. Send it as a file.",
+    "program": "a chat doesn't send programs, because they can carry a virus.",
+    "too-many": "Ten files fit in one message."
+  },
+  "cameraProblems": {
+    "refused": {
+      "title": "The camera is off",
+      "line": "This page may not use your camera. Allow it at the address of the page, or choose a photo you already have."
+    },
+    "missing": {
+      "title": "No camera here",
+      "line": "Connect one and try again, or choose a photo you already have."
+    },
+    "busy": {
+      "title": "The camera is busy",
+      "line": "Another program uses it. Close that one and try again."
+    },
+    "unsupported": {
+      "title": "No camera in this browser",
+      "line": "It doesn't let a page use the camera. You can choose a photo you already have."
+    }
+  },
+  "pictureLabels": {
+    "close": "Close",
+    "earlier": "Previous",
+    "later": "Next",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "joinWord": "of",
+    "zoomMark": "×"
   },
   "words": {
+    "attachTitle": "Add to your message",
+    "staysHere": "Everything stays in this browser. Nothing is uploaded, and a reload clears it.",
+    "photoOrVideo": "Photo or video",
+    "camera": "Camera",
+    "file": "File",
+    "cancel": "Cancel",
+    "close": "Close",
+    "dropHere": "Drop it to add it",
+    "hideProblem": "Close this note",
+    "photo": "Photo",
+    "photos": "photos",
+    "video": "Video",
+    "files": "files",
+    "openPhoto": "Open photo",
+    "openVideo": "Open video",
+    "save": "Save",
+    "tryAgain": "Try again",
+    "chooseInstead": "Choose a photo",
+    "cannotShow": "This kind of file opens in its own program.",
     "inbox": "Messages",
     "profile": "Profile",
     "incomingCall": "Incoming call",

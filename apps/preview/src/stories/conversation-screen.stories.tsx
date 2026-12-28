@@ -917,6 +917,94 @@ export const FewUnread: Story = {
   play: openWithoutJump,
 }
 
+const photoMessages: ConversationMessage[] = [
+  {
+    id: 'photo',
+    text: '',
+    day: 'Today',
+    time: '09:20',
+    attachment: <Text>A blue bowl</Text>,
+    attachmentLabel: 'Photo',
+  },
+]
+
+async function answerPhoto({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Noa Levi, 09:20: Photo' }),
+  )
+  await userEvent.click(canvas.getByRole('button', { name: 'Answer' }))
+  await expect(canvas.getByText('Photo')).toBeVisible()
+  await userEvent.keyboard('Lovely{Enter}')
+  await expect(args.onSend).toHaveBeenCalledExactlyOnceWith({
+    text: 'Lovely',
+    answerTo: 'photo',
+  })
+}
+
+export const PhotoWithoutWords: Story = {
+  args: { messages: photoMessages },
+  play: answerPhoto,
+}
+
+function ConversationWithRecorder() {
+  const [isRecording, setIsRecording] = useState(false)
+
+  return (
+    <>
+      <ConversationScreen
+        aboveField={<Text>Nothing leaves this phone</Text>}
+        conversationId="noa"
+        messages={exampleMessages}
+        person={noa}
+        showFieldActions={function showActions({ text, onChangeText }) {
+          return (
+            <Pressable
+              role="button"
+              onPress={function addWord() {
+                onChangeText(`${text} bowl`)
+              }}
+            >
+              <Text>Add a word</Text>
+            </Pressable>
+          )
+        }}
+        onSend={fn()}
+        {...(isRecording && { insteadOfField: <Text>Recording</Text> })}
+      />
+      <Pressable
+        role="button"
+        onPress={function toggleRecording() {
+          setIsRecording(isRecording == false)
+        }}
+      >
+        <Text>Microphone</Text>
+      </Pressable>
+    </>
+  )
+}
+
+async function recordAndComeBack({ canvas, userEvent }: PlayStep) {
+  const field = canvas.getByRole('textbox', { name: 'Message' })
+  const microphone = canvas.getByRole('button', { name: 'Microphone' })
+
+  await userEvent.type(field, 'A blue')
+  await userEvent.click(canvas.getByRole('button', { name: 'Add a word' }))
+  await expect(field).toHaveValue('A blue bowl')
+
+  await userEvent.click(microphone)
+  await expect(canvas.getByText('Recording')).toBeVisible()
+  await expect(field).not.toBeVisible()
+
+  await userEvent.click(microphone)
+  await expect(field).toBeVisible()
+  await expect(field).toHaveValue('A blue bowl')
+}
+
+export const RecorderInTheField: Story = {
+  render: ConversationWithRecorder,
+  play: recordAndComeBack,
+}
+
 export const NotSent: Story = {
   args: { messages: failedMessages },
   play: sendOnceMore,

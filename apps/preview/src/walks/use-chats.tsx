@@ -4,14 +4,15 @@ import type {
   WrittenMessage,
 } from 'touchmade/conversation-screen'
 
+import type { SentFile } from './file-rules'
 import {
   type Chat,
-  exampleFile,
+  type ChatMessage,
   firstChats,
   newTime,
-  SentPhoto,
   today,
 } from './messages-data'
+import { nameFiles } from './sent-files'
 
 const SENT_MILLISECONDS = 700
 const READ_MILLISECONDS = 1500
@@ -76,7 +77,7 @@ export function useChats({ shownPersonId, onAnswered }: ChatsQuestion) {
   // The newest conversation stands first in the inbox.
   function addMessage(
     personId: string,
-    message: Omit<ConversationMessage, 'id' | 'day' | 'time'>,
+    message: Omit<ChatMessage, 'id' | 'day' | 'time'>,
   ) {
     messageCount.current += 1
 
@@ -218,20 +219,18 @@ export function useChats({ shownPersonId, onAnswered }: ChatsQuestion) {
       change(personId, { draft })
     },
 
-    send(chat: Chat, { text, answerTo }: WrittenMessage, hasPhoto = false) {
+    send(
+      chat: Chat,
+      { text, answerTo }: WrittenMessage,
+      files: readonly SentFile[] = [],
+    ) {
       const personId = chat.person.id
-      let words = text
-
-      if (words == '') {
-        words = exampleFile.name
-      }
-
       const messageId = addMessage(personId, {
-        text: words,
+        text,
         answerTo,
         mine: true,
         status: 'sending',
-        attachment: hasPhoto && <SentPhoto />,
+        ...(files.length > 0 && { files, attachmentLabel: nameFiles(files) }),
       })
 
       change(personId, { draft: '' })
