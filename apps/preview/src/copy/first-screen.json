@@ -1,0 +1,69 @@
+{
+  "title": "Your first screen",
+  "searchTitle": "Build a sign up screen in React Native and Expo",
+  "searchDescription": "A whole React Native sign up with Expo Router: name, email and password, a code by email and a done screen, from three copied components.",
+  "lead": "We'll build a whole sign up: name, email and password, then a code by email, then a screen that says it worked. The three screens are finished, so what you write is mostly the part that talks to your server.",
+  "result": {
+    "title": "This is what we're building",
+    "line": "Try to break it. Type the email with a mistake in it, or a password that's too short, or the wrong code.",
+    "hint": "noa@gmial.com is a good mistake. The right code is 204060.",
+    "wrongCode": "That isn't the code we sent",
+    "taken": "This email already has an account",
+    "doneTitle": "You're in",
+    "doneLine": "Your email is confirmed."
+  },
+  "bring": {
+    "title": "Bring the three screens",
+    "line": "I'm starting from a new Expo app, after `npm run reset-project`, which clears the example out. If you don't have one yet, make it first and come back.",
+    "link": "Make a new app",
+    "commands": "cd src\nnpx touchmade add sign-up-screen\nnpx touchmade add email-code-screen\nnpx touchmade add success-screen"
+  },
+  "server": {
+    "title": "Pretend there's a server",
+    "line": "You want to press through it today, and the server can wait. This file answers like one would, after most of a second. Later you replace what's inside these three functions and the screens don't notice.",
+    "file": "src/account.ts",
+    "code": "function waitLikeANetwork() {\n  return new Promise(function wait(finish) {\n    setTimeout(finish, 800)\n  })\n}\n\nexport const account = {\n  async create(newAccount: { email: string }) {\n    await waitLikeANetwork()\n\n    return newAccount.email != 'taken@example.com'\n  },\n\n  async sendCode(email: string) {\n    await waitLikeANetwork()\n    console.log(`Your server sends a code to ${email}`)\n  },\n\n  async checkCode(email: string, code: string) {\n    await waitLikeANetwork()\n    console.log(`Checking the code of ${email}`)\n\n    return code == '204060'\n  },\n}"
+  },
+  "signUp": {
+    "title": "The sign up",
+    "line": "You give the screen one function, `onSignUp`. If it worked, return nothing. If it didn't, return the message and the field it belongs to, and the screen shows it there.",
+    "file": "src/app/index.tsx",
+    "code": "import { router } from 'expo-router'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { account } from '@/account'\nimport { SignUpScreen } from '@/components/ui/sign-up-screen'\n\ninterface NewAccount {\n  name: string\n  email: string\n  password: string\n}\n\nexport default function SignUpPage() {\n  const insets = useSafeAreaInsets()\n\n  async function signUp(newAccount: NewAccount) {\n    const isNew = await account.create(newAccount)\n\n    if (isNew == false) {\n      return { field: 'email', message: 'This email already has an account' }\n    }\n\n    router.push({ pathname: '/code', params: { email: newAccount.email } })\n  }\n\n  return <SignUpScreen insets={insets} onSignUp={signUp} />\n}",
+    "after": "I didn't write anything for a slow or broken connection. While your function runs the button waits and a second press does nothing, and if it throws, the screen says so and keeps what was typed."
+  },
+  "code": {
+    "title": "The code from the email",
+    "line": "The same idea, with `onCheck`. Six digits check themselves, and an iPhone offers the code from the message above the keyboard.",
+    "file": "src/app/code.tsx",
+    "code": "import { router, useLocalSearchParams } from 'expo-router'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { account } from '@/account'\nimport { EmailCodeScreen } from '@/components/ui/email-code-screen'\n\nexport default function CodePage() {\n  const insets = useSafeAreaInsets()\n  const { email } = useLocalSearchParams<{ email: string }>()\n\n  async function checkCode(code: string) {\n    const isRight = await account.checkCode(email, code)\n\n    if (isRight == false) {\n      return { message: \"That isn't the code we sent\" }\n    }\n\n    router.replace('/done')\n  }\n\n  async function sendAgain() {\n    await account.sendCode(email)\n  }\n\n  return (\n    <EmailCodeScreen\n      email={email}\n      insets={insets}\n      onBack={router.back}\n      onCheck={checkCode}\n      onResend={sendAgain}\n    />\n  )\n}"
+  },
+  "done": {
+    "title": "It worked",
+    "line": "A short one, so the person knows it's over. The button leads into your app, and here that's still the start.",
+    "file": "src/app/done.tsx",
+    "code": "import { router } from 'expo-router'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { SuccessScreen } from '@/components/ui/success-screen'\n\nexport default function DonePage() {\n  const insets = useSafeAreaInsets()\n\n  function openApp() {\n    router.replace('/')\n  }\n\n  return (\n    <SuccessScreen\n      insets={insets}\n      line=\"Your email is confirmed.\"\n      title=\"You're in\"\n      onDone={openApp}\n    />\n  )\n}"
+  },
+  "color": {
+    "title": "Your color on all three",
+    "line": "The screens bring their own header, so the one from the router goes. The rest is your brand, once.",
+    "file": "src/app/_layout.tsx",
+    "code": "import { Stack } from 'expo-router'\nimport { createDesign } from '@/components/ui/design'\nimport { DesignProvider } from '@/components/ui/design-provider'\n\nconst design = createDesign({ brand: '#b4532a', corners: 'round' })\n\nexport default function RootLayout() {\n  return (\n    <DesignProvider design={design} colorMode=\"system\">\n      <Stack screenOptions={{ headerShown: false }} />\n    </DesignProvider>\n  )\n}",
+    "after": "Run `npx expo start` and go through it once from the first field to the end. This exact code was built in a new Expo 58 app and a new Expo 59 app, and pressed through in the browser."
+  },
+  "fields": {
+    "title": "When you write a form yourself",
+    "line": "There's one thing the ready screens take care of that catches everybody. While the keyboard is open, the first press inside a `ScrollView` only closes the keyboard, and the button under the finger does nothing. People press again and think your app is slow. One setting fixes it.",
+    "code": "<ScrollView keyboardShouldPersistTaps=\"handled\">\n  <TextField label=\"Name\" value={name} onChangeText={setName} />\n  <Button label=\"Save\" onPress={saveName} />\n</ScrollView>"
+  },
+  "assistant": {
+    "title": "Or let your assistant do it",
+    "lines": [
+      "This same sign up was also made by Claude from one prompt, in 58 seconds. The prompt is on the next page, with the places where it got stuck."
+    ],
+    "link": "With an AI assistant"
+  },
+  "next": {
+    "line": "Sign in, forgot password, the paywall and the checkout work the same way. You give them a function and they do the waiting and the messages.",
+    "link": "See all screens"
+  }
+}

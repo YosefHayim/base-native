@@ -7,6 +7,7 @@ import { CookieSettingsLink } from '@/consent/cookie-settings-link'
 
 import en from '../en.json'
 import { docsColors } from './docs-colors'
+import { guideLinks } from './docs-groups'
 import { githubUrl, npmUrl, siteUrl } from './docs-urls'
 import { kitVersion } from './facts'
 import { HoverLink } from './hover-link'
@@ -38,14 +39,14 @@ const footerGroups: readonly FooterGroup[] = [
       { label: en.topIconsLink, href: '/components/icon' },
       { label: en.footerIllustrations, href: '/components/illustrations' },
       { label: en.footerDesignEditor, href: '/design' },
+      { label: en.footerScreens, href: '/components#screens' },
+      { label: en.footerEntrances, href: '/components/entrance' },
     ],
   },
   {
     title: en.footerStart,
     links: [
-      { label: en.gettingStartedLink, href: '/getting-started' },
-      { label: en.footerScreens, href: '/components#screens' },
-      { label: en.footerEntrances, href: '/components/entrance' },
+      ...guideLinks,
       { label: en.footerAgentText, href: `${siteUrl}/llms.txt` },
     ],
   },
