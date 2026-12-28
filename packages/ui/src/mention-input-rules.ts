@@ -1,9 +1,13 @@
+import type { DrawnPerson } from './people-description'
+
 export interface MentionPerson {
   id: string
   name: string
   // A short line under the name, such as a role.
   note?: string
   photo?: string
+  // How their drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
 }
 
 export interface Mention {

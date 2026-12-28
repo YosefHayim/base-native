@@ -4,8 +4,8 @@ import { type PressedButton, pressedButton } from './pressed-button'
 
 export type ToastVariant =
   | 'default'
-  | 'gray'
-  | 'brand'
+  | 'quiet'
+  | 'accent'
   | 'info'
   | 'success'
   | 'warning'

@@ -14,12 +14,15 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
+import type { DrawnPerson } from './people-description'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 
 export interface CallPerson {
   name: string
   photo?: string | undefined
+  // How their drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
 }
 
 interface ShrinkingRoomProps {
@@ -156,7 +159,12 @@ export function SpeakingFace({ person, isCalling, level }: SpeakingFaceProps) {
       )}
 
       <View style={looks.face}>
-        <Avatar entrance="none" name={person.name} size="xl">
+        <Avatar
+          entrance="none"
+          name={person.name}
+          person={person.person}
+          size="xl"
+        >
           {person.photo != null && <AvatarImage src={person.photo} />}
         </Avatar>
       </View>
@@ -324,7 +332,13 @@ export function SmallCall({
 
   return (
     <View style={looks.smallVoice}>
-      <Avatar blinks={false} entrance="none" name={person.name} size="lg">
+      <Avatar
+        blinks={false}
+        entrance="none"
+        name={person.name}
+        person={person.person}
+        size="lg"
+      >
         {person.photo != null && <AvatarImage src={person.photo} />}
       </Avatar>
       <View style={looks.smallWords}>

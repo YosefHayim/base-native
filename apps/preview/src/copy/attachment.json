@@ -137,7 +137,12 @@
     {
       "name": "AttachmentTrigger children",
       "kind": "ReactNode",
-      "notes": "Content of a press area that covers the whole card."
+      "notes": "Optional. Content of a press area that covers the whole card."
+    },
+    {
+      "name": "AttachmentTrigger label",
+      "kind": "string",
+      "notes": "Name read aloud by screen readers. Pass it when the press area has no words of its own."
     },
     {
       "name": "AttachmentTrigger onPress",

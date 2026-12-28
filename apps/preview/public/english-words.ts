@@ -28,6 +28,17 @@ export const language = createLanguage({
       tryAgain: 'Try again',
       undo: 'Undo',
     },
+    activityFeed: {
+      earlier(count: number) {
+        return `${count} earlier`
+      },
+      newChanges(count: number) {
+        return `${count} new`
+      },
+      showLess: 'Show less',
+      // Only heard, with a screen reader.
+      unread: 'New',
+    },
     addressSearch: {
       address: 'Address',
       startTyping: 'Start typing your street',
@@ -138,8 +149,14 @@ export const language = createLanguage({
     },
     breadcrumb: {
       // Only heard, with a screen reader.
-      breadcrumb: 'breadcrumb',
-      more: 'More',
+      breadcrumb: 'The way to this page',
+      earlierPages(count: number) {
+        if (count == 1) {
+          return '1 earlier page'
+        }
+
+        return `${count} earlier pages`
+      },
     },
     breathPacer: {
       in: 'In',
@@ -247,6 +264,15 @@ export const language = createLanguage({
       joinedDays(dayCount: number) {
         return `1 candle = ${dayCount} days`
       },
+    },
+    cardHeader: {
+      // Only heard, with a screen reader.
+      stateAt(state: string, step: number, stepCount: number) {
+        return `${state}, step ${step} of ${stepCount}`
+      },
+      moreActions: 'More actions',
+      // On the screen, when the app couldn't change the state.
+      notChanged: 'Not changed, please try again',
     },
     cardWallet: {
       putBack: 'Put back',
@@ -927,6 +953,15 @@ export const language = createLanguage({
         return `Remove ${fileName}`
       },
     },
+    filterBar: {
+      addFilter: 'Add a filter',
+      remove: 'Remove',
+      clear: 'Clear',
+      // Between the last two choices, such as "Travel or Food".
+      or(earlier: string, last: string) {
+        return `${earlier} or ${last}`
+      },
+    },
     flashcards: {
       showAnswer: 'Show answer',
       // The two answers of a person who learns: not yet, and yes.
@@ -1021,6 +1056,18 @@ export const language = createLanguage({
       ofStepBefore: 'of the step before',
       leftBeforeThis: 'left before this',
       biggestDrop: 'Biggest drop',
+    },
+    gradientPicker: {
+      canAdd: 'Press the thread to add',
+      canRemove: 'Pull a bead off to remove',
+      letGo: 'Let go to remove it',
+      twoStay: 'Two beads have to stay',
+      // Only heard, with a screen reader.
+      add: 'Add a bead',
+      bead: 'Bead {number}',
+      remove: 'Remove',
+      turn: 'Turn the gradient',
+      round: 'Round, from the middle',
     },
     groupedBars: {
       empty: 'Nothing to show yet',
@@ -1165,6 +1212,21 @@ export const language = createLanguage({
       moveUp: 'Move up',
       moveDown: 'Move down',
     },
+    imagePicker: {
+      choose: 'Choose a photo',
+      light: 'Light',
+      contrast: 'Contrast',
+      color: 'Color',
+      warmth: 'Warmth',
+      pickTool: 'Pick what to change',
+      pickBand: 'Press what looks right',
+      fineTune: 'Slide on the photo to tune',
+      original: 'The photo as it was',
+      failed: "This photo didn't load",
+      // Only heard, with a screen reader.
+      chooseAnother: 'Choose another photo',
+      showOriginal: 'Show the photo as it was',
+    },
     inboxScreen: {
       title: 'Messages',
       compose: 'New message',
@@ -1257,6 +1319,10 @@ export const language = createLanguage({
     indexBar: {
       // Only heard, with a screen reader.
       letters: 'Letters',
+    },
+    inlineCta: {
+      failed: "That didn't work",
+      notNow: 'Not now',
     },
     intervalTimer: {
       prepare: 'Get ready',
@@ -2138,6 +2204,12 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       betweenStations: 'Between stations',
     },
+    ratingBadge: {
+      // Only heard, with a screen reader.
+      ratingOfFive(rating: string) {
+        return `${rating} of 5`
+      },
+    },
     ratingStars: {
       // Only heard, with a screen reader.
       rating: 'Rating',
@@ -2381,6 +2453,31 @@ export const language = createLanguage({
       seatName(seat: string) {
         return `seat ${seat}`
       },
+    },
+    sectionFooter: {
+      changes(count: number) {
+        if (count == 1) {
+          return '1 change'
+        }
+
+        return `${count} changes`
+      },
+      save: 'Save',
+      saved: 'Saved',
+      notSaved: 'Not saved, please try again',
+      // Only heard, with a screen reader.
+      undoAll: 'Undo all changes',
+      undoChange(label: string) {
+        return `Undo ${label}`
+      },
+    },
+    sectionHeader: {
+      // In place of the count, while somebody searches.
+      found(found: number, total: number) {
+        return `${found} of ${total}`
+      },
+      // Only heard, with a screen reader.
+      closeSearch: 'Close search',
     },
     sectionList: {
       // Only heard, with a screen reader.

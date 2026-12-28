@@ -36,11 +36,8 @@ function NarrowPlace() {
       />
       <Countdown endsAt={IN_TWO_DAYS} entrance="none" />
       <PageHeader
-        crumbs={[]}
         description="Fit-out, one of three tasks done"
         entrance="none"
-        layout="simple"
-        picture={null}
         primaryLabel="Mark complete"
         secondaryLabel="Show open tasks"
         title="Library"

@@ -1,6 +1,6 @@
 {
   "title": "Avatar",
-  "showcaseCharacters": "Characters",
+  "showcaseFaces": "People",
   "showcaseAnimals": "Animals",
   "showcaseForms": "Forms",
   "showcaseWorlds": "Worlds",
@@ -38,7 +38,7 @@
   ],
   "drawingsTitle": "Drawings",
   "drawingsNote": "name is all it needs. drawing picks the family.",
-  "charactersApi": "name=\"Inês Costa\"",
+  "peopleApi": "name=\"Inês Costa\"",
   "animalsApi": "drawing=\"animals\"",
   "formsApi": "drawing=\"forms\"",
   "worldsApi": "drawing=\"worlds\"",
@@ -49,6 +49,14 @@
   "extraCount": "+3",
   "badgePerson": "Jonas Berg",
   "picturesTitle": "Photos, letters and groups",
+  "looksTitle": "Looks",
+  "looksNote": "Choose one for the whole app with createDesign({ people: cutPeople }). To leave the soft people out of your app, write import { cutPeople } from './people-cut' and export const defaultPeople: PeopleLook = cutPeople in people-default.ts.",
+  "softName": "Soft",
+  "softApi": "people={softPeople}",
+  "cutName": "Cut",
+  "cutApi": "people={cutPeople}",
+  "inkName": "Ink",
+  "inkApi": "people={inkPeople}",
   "picturesNote": "A photo covers the drawing. When the photo fails, the drawing is there. Letters stay where you write them.",
   "photoName": "Photo that failed",
   "photoApi": "AvatarImage",
@@ -75,13 +83,23 @@
     },
     {
       "name": "Avatar drawing",
-      "kind": "characters | animals | forms | worlds | signals",
-      "notes": "Default characters. Which family to draw when there is a name."
+      "kind": "people | animals | forms | worlds | signals",
+      "notes": "Default people. Which family to draw when there is a name."
+    },
+    {
+      "name": "Avatar person",
+      "kind": "Partial<DrawnPerson>",
+      "notes": "How they look, such as skin, hair, glasses or a head covering. The rest comes from the name, which never guesses a beard, a head covering or an age."
+    },
+    {
+      "name": "Avatar people",
+      "kind": "PeopleLook",
+      "notes": "Default: the design, or else softPeople. How this one person is drawn."
     },
     {
       "name": "Avatar blinks",
       "kind": "boolean",
-      "notes": "Default true. Characters and animals blink now and then. They stay still at sm, and when the phone asks for less motion."
+      "notes": "Default true. People blink now and then at xl, animals from md. Nobody blinks when the phone asks for less motion."
     },
     {
       "name": "Avatar children",
@@ -111,7 +129,7 @@
     {
       "name": "Avatar entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "notes": "Default: the design, or else none, so it is there together with the name beside it. Plays when it mounts."
     },
     {
       "name": "AvatarImage src",

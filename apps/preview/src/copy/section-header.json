@@ -1,72 +1,74 @@
 {
   "title": "Section header",
-  "description": "The top of one block on a screen: a title, a supporting line, and the controls for that block. A rule along the bottom closes it.",
-  "sectionTitle": "Kitchen roster",
-  "supporting": "People who can change this week's menu.",
-  "secondary": "Export",
-  "primary": "Invite",
-  "confirmation": "The invite form is open.",
-  "searchLabel": "Find someone",
-  "searchPlaceholder": "Name or role",
-  "rangeYear": "This year",
-  "rangeMonth": "This month",
-  "rangeWeek": "This week",
-  "tabEveryone": "Everyone",
-  "tabCooks": "Cooks",
-  "tabGuests": "Guests",
-  "labelTitle": "Allergy notes",
-  "labelDescription": "Write the note before the week closes.",
-  "requiredMark": "*",
-  "labelAction": "Add note",
-  "casesTitle": "Cases",
-  "casesNote": "layout=\"buttons\" places the actions. layout=\"label\" adds the required mark.",
-  "buttonsName": "Buttons",
-  "buttonsApi": "layout=\"buttons\"",
-  "labelName": "Label",
-  "labelApi": "layout=\"label\"",
+  "description": "The name of a section, how much is in it, and one thing to do there. The title steps back into a small line when the search opens or the list moves under it, so it always says where you are.",
   "installCommand": "npx touchmade add section-header",
   "manualImport": "import { SectionHeader } from 'touchmade/section-header'",
-  "codeSample": "import { SectionHeader } from 'touchmade/section-header'\n\nexport function SectionHeaderSample() {\n  return (\n    <SectionHeader\n      actions={[{\n          id: \"Label\",\n          label: \"Name\",\n          variant: \"primary\"\n        }]}\n      layout=\"buttons\"\n      requiredMark=\"Label\"\n      search={{ label: \"Name\", placeholder: \"Type here\" }}\n      description=\"Label\"\n      tabs={[{ id: \"Label\", label: \"Name\" }]}\n      title=\"Title\"\n    />\n  )\n}",
+  "codeSample": "import { useState } from 'react'\nimport { SectionHeader } from 'touchmade/section-header'\n\nconst breads = ['Country loaf', 'Dark rye', 'Rye and walnut']\n\nexport function BreadsHeader() {\n  const [searchText, setSearchText] = useState('')\n\n  const foundBreads = breads.filter(function matchesSearch(bread) {\n    return bread.toLowerCase().includes(searchText.toLowerCase())\n  })\n\n  return (\n    <SectionHeader\n      action={{ label: 'Add bread', icon: 'plus' }}\n      count={breads.length}\n      description=\"Baked every morning\"\n      foundCount={foundBreads.length}\n      onSearchTextChange={setSearchText}\n      searchHint=\"Find a bread\"\n      searchText={searchText}\n      title=\"Breads\"\n    />\n  )\n}",
   "api": [
     {
-      "name": "actions",
-      "kind": "readonly SectionHeaderAction[]",
-      "notes": "Buttons beside the title; search layouts hide them. Required."
-    },
-    {
-      "name": "layout",
-      "kind": "SectionHeaderLayout",
-      "notes": "Chooses buttons, search, tabs or a small label style. Required."
-    },
-    {
-      "name": "requiredMark",
-      "kind": "string | null",
-      "notes": "Red mark beside the title in the label layout. Required."
-    },
-    {
-      "name": "search",
-      "kind": "SectionHeaderSearch | null",
-      "notes": "Label and hint for the field in search layouts. Required."
-    },
-    {
-      "name": "style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "name": "title",
+      "kind": "string",
+      "notes": "What the section is called. Stays on one line. Required."
     },
     {
       "name": "description",
       "kind": "string",
-      "notes": "Smaller line of text under the title. Required."
+      "notes": "A line under the title. Fades out while the title is small."
     },
     {
-      "name": "tabs",
-      "kind": "readonly SectionHeaderTab[] | null",
-      "notes": "Tabs shown below in tab layouts. Required."
+      "name": "count",
+      "kind": "number",
+      "notes": "How many things the section holds, beside the title."
     },
     {
-      "name": "title",
+      "name": "action",
+      "kind": "SectionHeaderAction",
+      "notes": "The one button: a label, and if you like an icon and onPress. On a narrow phone only the icon stays."
+    },
+    {
+      "name": "searchText",
       "kind": "string",
-      "notes": "Main heading text. Required."
+      "notes": "What is typed. Without it the header remembers it by itself. While there is a text, the search is open."
+    },
+    {
+      "name": "onSearchTextChange",
+      "kind": "(searchText: string) => void",
+      "notes": "Called with every letter, and with an empty text on closing. Without it there is no search."
+    },
+    {
+      "name": "searchHint",
+      "kind": "string",
+      "notes": "Shown in the empty field. Default: Search."
+    },
+    {
+      "name": "foundCount",
+      "kind": "number",
+      "notes": "How many match. The count turns into 3 of 24 while somebody searches."
+    },
+    {
+      "name": "searchOpen",
+      "kind": "boolean",
+      "notes": "Opens and closes the search from the app."
+    },
+    {
+      "name": "defaultSearchOpen",
+      "kind": "boolean",
+      "notes": "Default false. Starts with the search open."
+    },
+    {
+      "name": "onSearchOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when the search opens or closes."
+    },
+    {
+      "name": "folded",
+      "kind": "boolean",
+      "notes": "For a header that stays at the top of a list: true once the list has moved under it. The header keeps its height, so the list never jumps."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout, such as room at the sides."
     },
     {
       "name": "entrance",
@@ -74,26 +76,40 @@
       "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ],
-  "showcaseTitle": "Saturday shifts",
-  "showcaseSupporting": "Food bank, 8 May 2027",
-  "showcaseAdd": "Add shift",
-  "showcaseRemove": "Remove",
-  "showcaseShifts": [
-    {
-      "time": "08:00 – 10:00",
-      "person": "Dana Levi"
-    },
-    {
-      "time": "10:00 – 12:00",
-      "person": "Marco Ruiz"
-    },
-    {
-      "time": "12:00 – 14:00",
-      "person": "Priya Nair"
-    },
-    {
-      "time": "14:00 – 16:00",
-      "person": "Tom Okafor"
-    }
-  ]
+  "sectionTitle": "Breads",
+  "sectionNote": "Baked every morning",
+  "searchHint": "Find a bread",
+  "add": "Add bread",
+  "nothingFound": "No bread with that name",
+  "breads": [
+    { "name": "Country loaf", "price": "€6.40", "left": "14 left" },
+    { "name": "Dark rye", "price": "€5.80", "left": "9 left" },
+    { "name": "Seeded spelt", "price": "€6.90", "left": "6 left" },
+    { "name": "Rye and walnut", "price": "€7.20", "left": "4 left" },
+    { "name": "Olive ciabatta", "price": "€4.60", "left": "11 left" },
+    { "name": "Milk bread", "price": "€5.20", "left": "8 left" },
+    { "name": "Potato rosemary", "price": "€6.10", "left": "5 left" },
+    { "name": "Raisin rye", "price": "€6.30", "left": "3 left" }
+  ],
+  "newBread": { "name": "Honey oat", "price": "€5.90", "left": "10 left" },
+  "momentsTitle": "Three moments of one header",
+  "momentsNote": "Nothing is a separate layout. The header moves between them by itself.",
+  "restName": "At rest",
+  "restLine": "What it is, how many, one thing to do",
+  "searchName": "While searching",
+  "searchLine": "The title becomes the label of the field",
+  "searchTyped": "rye",
+  "foldedName": "At the top of a list",
+  "foldedLine": "The same small title, and the list goes on below",
+  "roomTitle": "Where there is room",
+  "roomNote": "From 640 points on, the search opens beside the title and the button stays.",
+  "roomName": "On a tablet or the web",
+  "ordersTitle": "Orders",
+  "ordersNote": "For pickup on Saturday, 8 May 2027",
+  "ordersSearch": "Name or number",
+  "ordersAdd": "New order",
+  "plainName": "Only a title",
+  "plainApi": "title, description",
+  "hoursTitle": "Opening hours",
+  "hoursNote": "Shown on the shop's page"
 }

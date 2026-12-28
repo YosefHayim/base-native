@@ -8,7 +8,7 @@ import {
 
 import copy from '@/copy/comment-thread.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
-import { readComments } from '@/pages/comment-thread-people'
+import { readComments, writer } from '@/pages/comment-thread-people'
 
 const longComments = readComments(copy.longComments)
 
@@ -22,7 +22,7 @@ export function CommentThreadPreview() {
             number={4}
             quote={copy.longQuote}
             style={looks.thread}
-            user={copy.people.noa}
+            user={writer}
           />
         </SampleCase>
 
@@ -34,7 +34,7 @@ export function CommentThreadPreview() {
             quote={copy.longQuote}
             resolvedNote={copy.resolvedPreviewNote}
             style={looks.thread}
-            user={copy.people.noa}
+            user={writer}
           />
         </SampleCase>
       </SampleGroup>
@@ -48,7 +48,7 @@ export function CommentThreadPreview() {
           <CommentThread
             quote={copy.emptyQuote}
             style={looks.thread}
-            user={copy.people.noa}
+            user={writer}
           />
         </SampleCase>
       </SampleGroup>
@@ -101,7 +101,7 @@ function ThreadWithFailure() {
       onRetry={sendAgain}
       quote={copy.failedQuote}
       style={looks.thread}
-      user={copy.people.noa}
+      user={writer}
     />
   )
 }

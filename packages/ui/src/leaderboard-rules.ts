@@ -1,6 +1,10 @@
+import type { DrawnPerson } from './people-description'
+
 export interface LeaderboardPlayer {
   id: string
   name: string
+  // How their drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
   points: number
   // How many places somebody went up, or down below zero, since last time.
   moved?: number

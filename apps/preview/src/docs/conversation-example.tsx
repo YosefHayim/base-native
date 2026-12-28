@@ -10,6 +10,7 @@ import { copyText } from 'touchmade/copy-text'
 import copy from '@/copy/conversation-screen.json'
 
 import { exampleApp } from './example-app'
+import { facesByName } from './example-people'
 
 interface ConversationExampleProps {
   status?: ConversationStatus
@@ -27,6 +28,7 @@ const ANSWER_MILLISECONDS = 4800
 export const noa = {
   name: copy.person,
   line: copy.online,
+  person: facesByName[copy.person],
   presence: 'online',
 } as const
 
@@ -43,7 +45,9 @@ function readMessage(message: MessageCopy): ConversationMessage {
     return { ...message, status: 'read' }
   }
 
-  return { ...message, status: undefined }
+  const { author = '' } = message
+
+  return { ...message, person: facesByName[author], status: undefined }
 }
 
 const failedMessages = exampleMessages.map(function failLast(message) {

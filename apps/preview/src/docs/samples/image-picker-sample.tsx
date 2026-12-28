@@ -1,29 +1,18 @@
-import { StyleSheet, View } from 'react-native'
-import { design } from 'touchmade/design'
 import { ImagePicker } from 'touchmade/image-picker'
 
 import copy from '@/copy/image-picker.json'
 
-import { ClippedSample, clippedSampleWidth } from './clipped-sample'
+import { ClippedSample } from './clipped-sample'
 
 export function ImagePickerSample() {
   return (
     <ClippedSample>
-      <View style={looks.centred}>
-        <ImagePicker entrance="none" labels={copy.labels} />
-      </View>
+      <ImagePicker
+        defaultTool="light"
+        entrance="none"
+        ratio={16 / 9}
+        source={{ uri: copy.forest.uri }}
+      />
     </ClippedSample>
   )
 }
-
-// The picker is wider than the thumbnail and its buttons sit under the picture.
-const centringOffset = (clippedSampleWidth - design.dialogMaxWidth) / 2
-const hiddenPictureTop = -100
-
-const looks = StyleSheet.create({
-  centred: {
-    width: design.dialogMaxWidth,
-    marginStart: centringOffset,
-    marginTop: hiddenPictureTop,
-  },
-})

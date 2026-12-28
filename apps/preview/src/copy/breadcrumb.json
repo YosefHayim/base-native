@@ -1,127 +1,101 @@
 {
   "title": "Breadcrumb",
-  "showcaseTrail": [
+  "description": "The way to this page, always on one line. Pages that don't fit fold into a small pile at the start, and a press opens the whole way down.",
+  "homeFolder": {
+    "id": "home",
+    "label": "Home",
+    "rows": [
+      { "id": "house", "label": "House", "detail": "3 folders" },
+      { "id": "boiler", "label": "Boiler manual.pdf", "detail": "4 MB" },
+      { "id": "keys", "label": "Who has a key.txt", "detail": "1 KB" }
+    ]
+  },
+  "folders": [
     {
-      "name": "Drive",
-      "rows": ["Design", "Invoices 2027.pdf", "Team photo.jpg"]
+      "id": "house",
+      "label": "House",
+      "detail": "3 folders",
+      "rows": [
+        {
+          "id": "renovation",
+          "label": "Renovation 2027",
+          "detail": "26 files"
+        },
+        { "id": "lease", "label": "Lease 2027.pdf", "detail": "820 KB" },
+        { "id": "meters", "label": "Meter readings.csv", "detail": "12 KB" }
+      ]
     },
     {
-      "name": "Design",
-      "rows": ["Brand", "Wireframes.fig"]
+      "id": "renovation",
+      "label": "Renovation 2027",
+      "detail": "26 files",
+      "rows": [
+        { "id": "kitchen", "label": "Kitchen", "detail": "14 files" },
+        { "id": "budget", "label": "Budget.xlsx", "detail": "96 KB" },
+        { "id": "plan", "label": "Floor plan.pdf", "detail": "2 MB" }
+      ]
     },
     {
-      "name": "Brand",
-      "rows": ["Logo.svg", "Colours.pdf", "Voice guide.doc"]
+      "id": "kitchen",
+      "label": "Kitchen",
+      "detail": "14 files",
+      "rows": [
+        { "id": "quotes", "label": "Quotes", "detail": "3 files" },
+        { "id": "tiles", "label": "Tile samples.jpg", "detail": "3 MB" },
+        { "id": "measures", "label": "Measurements.pdf", "detail": "410 KB" }
+      ]
+    },
+    {
+      "id": "quotes",
+      "label": "Quotes",
+      "detail": "3 files",
+      "rows": [
+        { "id": "joiner", "label": "Joiner, 4 May.pdf", "detail": "220 KB" },
+        { "id": "plumber", "label": "Plumber, 9 May.pdf", "detail": "180 KB" },
+        { "id": "worktop", "label": "Worktop, 11 May.pdf", "detail": "305 KB" }
+      ]
     }
   ],
-  "description": "A row of links that shows where you are and lets you go back to any earlier page.",
-  "home": "Home",
-  "components": "Components",
-  "current": "Breadcrumb",
-  "northwind": "Northwind",
-  "harbor": "Harbor studio",
-  "northwindInitials": "NW",
-  "harborInitials": "HS",
+  "showcaseHint": "Press the pile, or open a folder",
+  "roomTitle": "Room",
+  "roomNote": "Nothing to set. The trail measures its place and folds only as much as it must.",
+  "slideName": "Any width",
+  "slideLine": "Move the slider to give the trail less room",
+  "slideLabel": "Width of the trail",
   "trailsTitle": "Trails",
-  "trailsNote": "Choose how the trail looks and which mark separates its steps, and let the last step open an account menu if you need one.",
-  "plainName": "Text",
-  "plainApi": "variant=\"text\"",
-  "lineName": "Line",
-  "lineApi": "variant=\"line\"",
-  "buttonName": "Button",
-  "buttonApi": "variant=\"button\"",
-  "chevronName": "Chevron",
-  "chevronApi": "divider=\"chevron\"\nDropdownMenu",
-  "slashName": "Slash",
-  "slashApi": "divider=\"slash\"\nDropdownMenu",
+  "trailsNote": "The last page is where people are. It is never folded and never a link.",
+  "twoName": "One page above",
+  "twoLine": "Nothing to unfold, so the arrow leads straight back",
+  "longName": "Long name",
+  "longLine": "Everything above folds before this page is cut",
+  "invoices": "Invoices",
+  "invoice": "Invoice 2027-118, spring cleaning",
+  "customers": "Customers",
+  "customer": "Vineyard Alder & Sons",
+  "contract": "Maintenance contract for the harbour warehouse",
   "installCommand": "npx touchmade add breadcrumb",
   "manualImport": "import { Breadcrumb } from 'touchmade/breadcrumb'",
-  "codeSample": "import {\n  Breadcrumb,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from 'touchmade/breadcrumb'\n\nexport function BreadcrumbSample() {\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink>Drive</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbPage>Design</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  )\n}",
+  "codeSample": "import { Breadcrumb } from 'touchmade/breadcrumb'\n\nconst crumbs = [\n  { id: 'home', label: 'Home' },\n  { id: 'house', label: 'House', detail: '3 folders' },\n  { id: 'renovation', label: 'Renovation', detail: '26 files' },\n  { id: 'kitchen', label: 'Kitchen' },\n]\n\nexport function FolderTrail() {\n  function openFolder(id: string) {\n    // Go to the folder with this id.\n  }\n\n  return <Breadcrumb crumbs={crumbs} onCrumbPress={openFolder} />\n}",
   "api": [
     {
-      "name": "Breadcrumb children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
+      "name": "crumbs",
+      "kind": "readonly Crumb[]",
+      "notes": "Every page from the first one to this one: an id, a label, and a detail for the open list if you like. Required."
     },
     {
-      "name": "Breadcrumb style",
+      "name": "onCrumbPress",
+      "kind": "(id: string) => void",
+      "notes": "Called with the page someone wants to go back to."
+    },
+    {
+      "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Extra layout on the outside."
     },
     {
-      "name": "Breadcrumb divider",
-      "kind": "chevron | slash",
-      "notes": "Default chevron."
-    },
-    {
-      "name": "Breadcrumb variant",
-      "kind": "text | line | button",
-      "notes": "Default text."
-    },
-    {
-      "name": "Breadcrumb entrance",
+      "name": "entrance",
       "kind": "EntrancePreset",
       "notes": "Default: the design, or else rise. Plays when it mounts."
-    },
-    {
-      "name": "BreadcrumbList children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "BreadcrumbList style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "BreadcrumbItem children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "BreadcrumbItem style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "BreadcrumbLink children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "BreadcrumbLink onPress",
-      "kind": "() => void",
-      "notes": "Runs when someone presses the link."
-    },
-    {
-      "name": "BreadcrumbLink style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "BreadcrumbPage children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "BreadcrumbPage style",
-      "kind": "StyleProp<TextStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "BreadcrumbSeparator children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "BreadcrumbSeparator style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "BreadcrumbEllipsis style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
     }
   ]
 }

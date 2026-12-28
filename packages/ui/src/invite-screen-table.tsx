@@ -5,11 +5,20 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { Icon } from './icon'
+import type { DrawnPerson } from './people-description'
 import { Text } from './text'
 
+// Who sits at the table. Without a picture, they get their own drawing.
+export interface InviteGuest {
+  name: string
+  picture?: ReactNode
+  // How that drawing looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
+}
+
 interface InviteTableProps {
-  person: { name: string; picture?: ReactNode }
-  joinedFriends: readonly { id: string; name: string; picture?: ReactNode }[]
+  person: InviteGuest
+  joinedFriends: readonly (InviteGuest & { id: string })[]
   onFreeSeat: () => void
 }
 
@@ -33,7 +42,12 @@ export function InviteTable({
     <View aria-hidden={true} style={looks.table}>
       <View style={looks.seat}>
         {person.picture ?? (
-          <Avatar entrance="none" name={person.name} size="xl" />
+          <Avatar
+            entrance="none"
+            name={person.name}
+            person={person.person}
+            size="xl"
+          />
         )}
       </View>
 
@@ -41,7 +55,12 @@ export function InviteTable({
         return (
           <Entrance key={friend.id} preset="pop" style={looks.seat}>
             {friend.picture ?? (
-              <Avatar entrance="none" name={friend.name} size="xl" />
+              <Avatar
+                entrance="none"
+                name={friend.name}
+                person={friend.person}
+                size="xl"
+              />
             )}
           </Entrance>
         )
