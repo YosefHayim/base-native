@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ComponentProps, useState } from 'react'
 import {
   Animated,
   type StyleProp,
@@ -123,8 +123,27 @@ const looks = StyleSheet.create({
   },
 })
 
-const AnimatedPath = Animated.createAnimatedComponent(Path)
-const AnimatedCircle = Animated.createAnimatedComponent(Circle)
+interface NativeSetting {
+  collapsable?: boolean
+}
+
+// Animated adds a setting for phones, and a browser warns about it on a shape.
+function MovingPath({
+  collapsable: _onlyForPhones,
+  ...path
+}: ComponentProps<typeof Path> & NativeSetting) {
+  return <Path {...path} />
+}
+
+function MovingCircle({
+  collapsable: _onlyForPhones,
+  ...circle
+}: ComponentProps<typeof Circle> & NativeSetting) {
+  return <Circle {...circle} />
+}
+
+const AnimatedPath = Animated.createAnimatedComponent(MovingPath)
+const AnimatedCircle = Animated.createAnimatedComponent(MovingCircle)
 
 const MARK_SIZE = 24
 const WORD_HEIGHT = 18
