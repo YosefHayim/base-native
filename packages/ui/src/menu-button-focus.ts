@@ -1,15 +1,15 @@
-import { AccessibilityInfo, Platform, type ViewInstance } from 'react-native'
+import { AccessibilityInfo, type ViewInstance } from 'react-native'
 
-// The keyboard follows on the web, and the screen reader on a phone.
+// The screen reader follows on a phone, and the keyboard on the web.
 export function focusOn(target: ViewInstance | null) {
   if (target == null) {
     return
   }
 
-  if (Platform.OS == 'web') {
-    target.focus()
-    return
-  }
-
   AccessibilityInfo.sendAccessibilityEvent(target, 'focus')
 }
+
+// Only a window of the browser pulls the focus back into itself.
+export function letPageHaveFocus(_cross: unknown, _pageButton: unknown) {}
+
+export function holdFocusInMenu(_cross: unknown) {}

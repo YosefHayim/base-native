@@ -1,8 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { useEffect, useRef, useState } from 'react'
+import {
+  StyleSheet,
+  Text,
+  TextInput,
+  type TextInputInstance,
+  View,
+} from 'react-native'
 import { expect, fn, screen, waitFor, within } from 'storybook/test'
 import { Button } from 'touchmade/button'
+import { Dialog } from 'touchmade/dialog'
 import { DirectionProvider } from 'touchmade/direction'
 import { MenuButton, MenuButtonItem } from 'touchmade/menu-button'
 
@@ -11,7 +18,10 @@ import { MenuButtonPreview } from '@/pages/menu-button-preview'
 import { waitMilliseconds } from '@/stories/drag'
 
 const chooseBook = fn()
+const BOOK_ADDRESS = '/book'
+const FIND_US_ADDRESS = '#find-us'
 const HALF_WAY = 300
+const CLOSING_TIME = 1200
 const ANOTHER_LOOK = 150
 
 const meta = {
@@ -35,6 +45,102 @@ function ShortMenu() {
         <MenuButtonItem label={copy.book} onPress={chooseBook} />
         <MenuButtonItem label={copy.findUs} note={copy.findUsNote} />
       </MenuButton>
+    </View>
+  )
+}
+
+function showLinkMenu() {
+  return (
+    <View style={looks.page}>
+      <MenuButton entrance="none" label={copy.menu}>
+        <MenuButtonItem
+          href={BOOK_ADDRESS}
+          label={copy.book}
+          onPress={chooseBook}
+        />
+        <MenuButtonItem href={FIND_US_ADDRESS} label={copy.findUs} />
+      </MenuButton>
+    </View>
+  )
+}
+
+// The row grows while the thread is still on its way.
+function RowThatGrows() {
+  const [hasNote, setHasNote] = useState(false)
+
+  useEffect(function growOnTheWay() {
+    const growing = setTimeout(function grow() {
+      setHasNote(true)
+    }, HALF_WAY)
+
+    return function stopGrowing() {
+      clearTimeout(growing)
+    }
+  }, [])
+
+  return (
+    <View testID="growing">
+      <Text>{copy.team}</Text>
+      {hasNote && <View style={looks.lateNote} />}
+    </View>
+  )
+}
+
+function showGrowingRowMenu() {
+  return (
+    <View style={looks.page}>
+      <MenuButton entrance="none" label={copy.menu}>
+        <RowThatGrows />
+        <MenuButtonItem label={copy.findUs} note={copy.findUsNote} />
+      </MenuButton>
+    </View>
+  )
+}
+
+function MenuBesideField() {
+  const fieldRef = useRef<TextInputInstance>(null)
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+
+  function writeInField() {
+    fieldRef.current?.focus()
+  }
+
+  function openDialog() {
+    setIsDialogOpen(true)
+  }
+
+  return (
+    <View style={looks.page}>
+      <TextInput accessibilityLabel={copy.brand} ref={fieldRef} />
+
+      <MenuButton entrance="none" label={copy.menu}>
+        <MenuButtonItem label={copy.book} onPress={writeInField} />
+        <MenuButtonItem label={copy.signIn} onPress={openDialog} />
+        <MenuButtonItem label={copy.findUs} note={copy.findUsNote} />
+      </MenuButton>
+
+      <Dialog
+        closeLabel={copy.menu}
+        description={copy.brand}
+        entrance="none"
+        onOpenChange={setIsDialogOpen}
+        open={isDialogOpen}
+        title={copy.giftCards}
+      >
+        <Text>{copy.findUs}</Text>
+      </Dialog>
+    </View>
+  )
+}
+
+function showMenuBesideField() {
+  return <MenuBesideField />
+}
+
+function showLongMenuAtBottom() {
+  return (
+    <View style={looks.bottom}>
+      <LongMenu />
     </View>
   )
 }
@@ -190,6 +296,95 @@ export const ARowRunsAndCloses: Story = {
   },
 }
 
+export const ARowWithAnAddressIsALink: Story = {
+  render: showLinkMenu,
+  play: async function followLinks({ canvas, userEvent }) {
+    chooseBook.mockClear()
+
+    const pageButton = canvas.getByRole('button', { name: copy.menu })
+
+    await userEvent.click(pageButton)
+
+    const bookLink = await screen.findByRole('link', { name: copy.book })
+    const findUsLink = screen.getByRole('link', { name: copy.findUs })
+
+    await waitFor(async function isOpen() {
+      await expect(readLight(findUsLink).opacity).toBe('1')
+    })
+    await expect(bookLink).toHaveAttribute('href', BOOK_ADDRESS)
+
+    // For a new tab the browser needs the click, and the menu stays.
+    await expect(pressLink(bookLink, { metaKey: true })).toBe('browser')
+    await expect(chooseBook).not.toHaveBeenCalled()
+    await expect(pageButton).toHaveAttribute('aria-expanded', 'true')
+
+    await expect(pressLink(bookLink, {})).toBe('app')
+    await expect(chooseBook).toHaveBeenCalledTimes(1)
+    await expectClosed(pageButton)
+
+    await userEvent.click(pageButton)
+
+    const sameLink = await screen.findByRole('link', { name: copy.findUs })
+
+    await waitFor(async function isOpenAgain() {
+      await expect(readLight(sameLink).opacity).toBe('1')
+    })
+    await expect(pressLink(sameLink, {})).toBe('browser')
+    await expectClosed(pageButton)
+  },
+}
+
+export const AGrowingRowMovesTheNext: Story = {
+  render: showGrowingRowMenu,
+  play: async function letRowGrow(step) {
+    await openMenu(step)
+
+    const growing = screen.getByTestId('growing')
+    const nextRow = screen.getByRole('button', { name: findUsWords })
+
+    await waitFor(async function hasRoom() {
+      const { bottom, height } = growing.getBoundingClientRect()
+
+      await expect(height).toBeGreaterThan(LATE_NOTE_HEIGHT)
+      await expect(nextRow.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+        bottom,
+      )
+    })
+  },
+}
+
+export const ARowCanMoveTheFocus: Story = {
+  render: showMenuBesideField,
+  play: async function writeAfterRow(step) {
+    const { pageButton } = await openMenu(step)
+    const field = step.canvas.getByLabelText(copy.brand)
+
+    await step.userEvent.click(screen.getByRole('button', { name: copy.book }))
+    await expect(field).toHaveFocus()
+
+    await waitMilliseconds(CLOSING_TIME)
+    await expect(screen.queryByRole('dialog')).toBeNull()
+    await expect(field).toHaveFocus()
+    await expect(pageButton).toHaveAttribute('aria-expanded', 'false')
+  },
+}
+
+export const ARowOpensADialog: Story = {
+  render: showMenuBesideField,
+  play: async function openFromRow(step) {
+    await openMenu(step)
+    await step.userEvent.click(
+      screen.getByRole('button', { name: copy.signIn }),
+    )
+    await waitMilliseconds(CLOSING_TIME)
+
+    const dialog = screen.getByRole('dialog')
+
+    await expect(within(dialog).getByText(copy.giftCards)).toBeVisible()
+    await expect(dialog.contains(document.activeElement)).toBe(true)
+  },
+}
+
 export const TurnsAroundHalfWay: Story = {
   render: showShortMenu,
   play: async function turnAround({ canvas, userEvent }) {
@@ -209,6 +404,17 @@ export const TurnsAroundHalfWay: Story = {
 
     await waitMilliseconds(ANOTHER_LOOK)
     await expect(readOpenedHeight(menu)).toBeLessThan(heightAtTurn)
+
+    // On its way back it opens again from there, and holds the focus again.
+    await userEvent.click(pageButton)
+    await waitFor(async function isOpenAgain() {
+      const lastRow = screen.getByRole('button', { name: findUsWords })
+
+      await expect(readLight(lastRow).opacity).toBe('1')
+      await expect(buttonInMenu).toHaveFocus()
+    })
+
+    await userEvent.click(buttonInMenu)
     await expectClosed(pageButton)
     await expect(readThreadInButton(pageButton)).toBeVisible()
   },
@@ -232,17 +438,56 @@ export const ALongMenuScrolls: Story = {
       window.innerHeight - 12,
     )
 
+    await expect(readFades()).toEqual(['0', '1'])
+
     lastRow.scrollIntoView()
 
     await waitFor(async function isInWindow() {
       const { bottom } = lastRow.getBoundingClientRect()
 
       await expect(bottom).toBeLessThanOrEqual(window.innerHeight - 12)
+      await expect(readFades()).toEqual(['1', '0'])
     })
 
     await userEvent.keyboard('{Escape}')
     await waitFor(async function isGone() {
       await expect(screen.queryByRole('dialog')).toBeNull()
+    })
+  },
+}
+
+export const OpensUpwardsAtTheBottom: Story = {
+  render: showLongMenuAtBottom,
+  play: async function openUpwards({ canvas, userEvent }) {
+    const pageButton = canvas.getByRole('button', { name: copy.menu })
+
+    await userEvent.click(pageButton)
+
+    const lastRow = await screen.findByRole('button', { name: copy.signIn })
+    const firstRow = screen.getByRole('button', { name: firstCity })
+
+    await waitFor(async function isOpen() {
+      await expect(readLight(firstRow).opacity).toBe('1')
+    })
+
+    const list = findScrollingList(lastRow)
+    const listPlace = list.getBoundingClientRect()
+    const buttonTop = pageButton.getBoundingClientRect().top
+
+    await expect(listPlace.top).toBeGreaterThanOrEqual(12)
+    await expect(listPlace.bottom).toBeLessThanOrEqual(buttonTop)
+    await expect(list.scrollHeight).toBeGreaterThan(list.clientHeight)
+    await expect(firstRow.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      listPlace.top,
+    )
+
+    list.scrollTop = list.scrollHeight
+
+    await waitFor(async function showsLastRow() {
+      const { bottom } = lastRow.getBoundingClientRect()
+
+      await expect(bottom).toBeLessThanOrEqual(listPlace.bottom)
+      await expect(readLight(lastRow).opacity).toBe('1')
     })
   },
 }
@@ -292,6 +537,41 @@ function readOpenedHeight(menu: HTMLElement) {
   return inside?.getBoundingClientRect().height ?? 0
 }
 
+// The top one and then the bottom one.
+function readFades(): string[] {
+  const fades = Array.from(document.querySelectorAll('[role=dialog] rect'))
+
+  return fades.map(function readFade(fade) {
+    const box = fade.closest('svg')?.parentElement ?? fade
+
+    return getComputedStyle(box).opacity
+  })
+}
+
+// Says who opens the page of a pressed link, and keeps the browser here.
+function pressLink(link: HTMLElement, keys: MouseEventInit): string {
+  let opener = 'browser'
+
+  function stayHere(click: Event) {
+    if (click.defaultPrevented) {
+      opener = 'app'
+    }
+
+    click.preventDefault()
+  }
+
+  // The row answers where its window begins, and lets no click pass from there.
+  const menuWindow = link.closest('body > *')
+
+  menuWindow?.addEventListener('click', stayHere)
+  link.dispatchEvent(
+    new MouseEvent('click', { bubbles: true, cancelable: true, ...keys }),
+  )
+  menuWindow?.removeEventListener('click', stayHere)
+
+  return opener
+}
+
 function findScrollingList(row: HTMLElement): HTMLElement {
   const parent = row.parentElement
 
@@ -307,8 +587,18 @@ function findScrollingList(row: HTMLElement): HTMLElement {
 }
 
 const findUsWords = `${copy.findUs} ${copy.findUsNote}`
+const [firstCity = ''] = copy.cities
+const LATE_NOTE_HEIGHT = 80
 
 const looks = StyleSheet.create({
+  lateNote: {
+    height: LATE_NOTE_HEIGHT,
+  },
+  bottom: {
+    justifyContent: 'flex-end',
+    width: '100%',
+    height: '90vh',
+  },
   page: {
     flexDirection: 'row',
     alignItems: 'center',

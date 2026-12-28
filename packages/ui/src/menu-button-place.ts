@@ -40,6 +40,12 @@ interface RowPlace {
   menuHeight: number
 }
 
+interface ScrollPlace {
+  scrolled: number
+  // How much taller the rows are than the menu.
+  hiddenHeight: number
+}
+
 export interface Travel {
   // 0 is closed and 1 is open.
   progress: number
@@ -56,6 +62,7 @@ export const LEAST_TOUCH_SIZE = 44
 export const ROWS_PADDING = 14
 const WINDOW_MARGIN = 12
 const WIDEST_MENU = 400
+const SCROLL_TO_FULL_FADE = 24
 const SECONDS_TO_OPEN = 0.8
 const SECONDS_TO_TURN = 0.05
 const LONGEST_FRAME = 1 / 20
@@ -152,6 +159,17 @@ export function readRowLight(row: RowPlace): number {
   const until = Math.min(rowTop + rowHeight * 1.2, menuHeight)
 
   return glide(openedHeight, { from: until - rowHeight / 2, until })
+}
+
+// From 0 to 1: how much the rows fade at the top and at the bottom. A side with
+// nothing more to scroll to has no fade.
+export function readEdgeFades({ scrolled, hiddenHeight }: ScrollPlace) {
+  const full = { from: 0, until: SCROLL_TO_FULL_FADE }
+
+  return {
+    top: glide(scrolled, full),
+    bottom: glide(hiddenHeight - scrolled, full),
+  }
 }
 
 // Opening and closing are one way, so a press on it turns around where it is.

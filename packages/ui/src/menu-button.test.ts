@@ -6,6 +6,7 @@ import {
   moveTravel,
   placeMenu,
   placeOnStage,
+  readEdgeFades,
   readRowLight,
   type Travel,
 } from './menu-button-place'
@@ -199,17 +200,42 @@ describe('the rows', function describeRows() {
   })
 })
 
+describe('the fade of a long menu', function describeFade() {
+  test('shows only on the side where more rows wait', function fadesOpenSides() {
+    const hiddenHeight = 300
+
+    expect(readEdgeFades({ scrolled: 0, hiddenHeight })).toEqual({
+      top: 0,
+      bottom: 1,
+    })
+    expect(readEdgeFades({ scrolled: 150, hiddenHeight })).toEqual({
+      top: 1,
+      bottom: 1,
+    })
+    expect(readEdgeFades({ scrolled: 300, hiddenHeight })).toEqual({
+      top: 1,
+      bottom: 0,
+    })
+  })
+
+  test('a menu that fits has none', function staysClear() {
+    expect(readEdgeFades({ scrolled: 0, hiddenHeight: 0 })).toEqual({
+      top: 0,
+      bottom: 0,
+    })
+  })
+})
+
 describe('turning around', function describeTurning() {
   function move(start: Travel, goal: number, frames: number) {
-    const passed = [start]
+    let last = start
+    const next = Array.from({ length: frames }, function moveOneFrame() {
+      last = moveTravel({ pose: last, goal, seconds: FRAME_SECONDS })
 
-    for (let frame = 0; frame < frames; frame += 1) {
-      const last = passed.at(-1) ?? start
+      return last
+    })
 
-      passed.push(moveTravel({ pose: last, goal, seconds: FRAME_SECONDS }))
-    }
-
-    return passed
+    return [start, ...next]
   }
 
   test('a press on the way goes back from there, without a jump', function turnsAround() {

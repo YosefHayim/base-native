@@ -2,10 +2,13 @@ import {
   createContext,
   type ReactNode,
   useContext,
+  useEffect,
+  useEffectEvent,
   useRef,
   useState,
 } from 'react'
 import {
+  type GestureResponderEvent,
   Platform,
   Pressable,
   type StyleProp,
@@ -18,7 +21,12 @@ import Svg, { G, Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { focusOn } from './menu-button-focus'
+import { focusOn, letPageHaveFocus } from './menu-button-focus'
+import {
+  describeWebLink,
+  openOnPhone,
+  opensBesidePage,
+} from './menu-button-link'
 import { readScale, readTouchSize } from './menu-button-place'
 import { drawClosedThread, readPenWidth } from './menu-button-thread'
 import { MenuWindow } from './menu-button-window'
@@ -46,6 +54,9 @@ interface MenuButtonProps {
 interface MenuButtonItemProps {
   label: string
   note?: string
+  // Makes a real link of the row on the web. With onPress too, the app opens the
+  // page itself, and the address stays for a new tab.
+  href?: string
   onPress?: () => void
   style?: StyleProp<ViewStyle>
 }
@@ -58,7 +69,15 @@ interface ItemFace {
   pressed: boolean
 }
 
-const sharedCloseMenu = createContext(function closeNothing() {})
+interface ChosenRow {
+  run: () => void
+}
+
+const sharedChooseRow = createContext(function runWithoutMenu(
+  runRow: () => void,
+) {
+  runRow()
+})
 
 // Three lines that are one thread. A press pulls it out: its loop becomes the
 // edge of the menu, and its two ends cross in the button.
@@ -76,13 +95,34 @@ export function MenuButton({
   entrance,
 }: MenuButtonProps) {
   const buttonRef = useRef<ViewInstance>(null)
+  const crossRef = useRef<ViewInstance>(null)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
     onOpenChange,
   )
   const [isThreadAway, setIsThreadAway] = useState(false)
+  const [waitingRow, setWaitingRow] = useState<ChosenRow | null>(null)
   const touchSize = readTouchSize(iconSize)
+  const isWindowOpen = isOpen || isThreadAway
+
+  const runRowOfMenuThatStays = useEffectEvent(
+    function runRowOfMenuThatStays() {
+      if (isOpen) {
+        runWaitingRow()
+      }
+    },
+  )
+
+  // An app that keeps the menu open has no moment after it.
+  useEffect(
+    function runWithoutWaiting() {
+      if (waitingRow != null) {
+        runRowOfMenuThatStays()
+      }
+    },
+    [waitingRow],
+  )
 
   function openMenu() {
     // Safari doesn't focus a button that is pressed, and the window gives the
@@ -94,8 +134,32 @@ export function MenuButton({
     changeOpen(true)
   }
 
-  function closeMenu() {
+  // Pressed on its way back, the menu opens again and forgets the chosen row.
+  function turnMenu(nextOpen: boolean) {
+    if (nextOpen) {
+      setWaitingRow(null)
+    }
+
+    changeOpen(nextOpen)
+  }
+
+  // An iPhone shows no dialog and no sheet while the window of the menu is up. So
+  // on a phone the row waits for it, and a browser runs the row at once.
+  function chooseRow(runRow: () => void) {
     changeOpen(false)
+
+    if (Platform.OS != 'web') {
+      setWaitingRow({ run: runRow })
+      return
+    }
+
+    letPageHaveFocus(crossRef.current, buttonRef.current)
+    runRow()
+  }
+
+  function runWaitingRow() {
+    setWaitingRow(null)
+    waitingRow?.run()
   }
 
   function takeThread() {
@@ -105,8 +169,15 @@ export function MenuButton({
   function putThreadBack() {
     setIsThreadAway(false)
 
-    if (Platform.OS != 'web') {
-      focusOn(buttonRef.current)
+    if (Platform.OS == 'web') {
+      return
+    }
+
+    focusOn(buttonRef.current)
+
+    // Only an iPhone tells when a window is truly gone, and only there it matters.
+    if (Platform.OS != 'ios') {
+      runWaitingRow()
     }
   }
 
@@ -123,24 +194,28 @@ export function MenuButton({
         {isThreadAway == false && <ClosedThread iconSize={iconSize} />}
       </Pressable>
 
-      {(isOpen || isThreadAway) && (
-        <sharedCloseMenu.Provider value={closeMenu}>
+      {(isWindowOpen || waitingRow != null) && (
+        <sharedChooseRow.Provider value={chooseRow}>
           <MenuWindow
             bottomInset={bottomInset}
             buttonRef={buttonRef}
+            crossRef={crossRef}
             gap={gap}
             hasThread={isThreadAway}
             iconSize={iconSize}
+            isHurried={waitingRow != null}
             isOpen={isOpen}
+            isWindowOpen={isWindowOpen}
             label={label}
             onGiveThreadBack={putThreadBack}
-            onOpenChange={changeOpen}
+            onGone={runWaitingRow}
+            onOpenChange={turnMenu}
             onTakeThread={takeThread}
             topInset={topInset}
           >
             {children}
           </MenuWindow>
-        </sharedCloseMenu.Provider>
+        </sharedChooseRow.Provider>
       )}
     </Entrance>
   )
@@ -150,15 +225,40 @@ export function MenuButton({
 export function MenuButtonItem({
   label,
   note,
+  href,
   onPress,
   style,
 }: MenuButtonItemProps) {
   const rowLooks = useLooks(describeRowLooks)
-  const closeMenu = useContext(sharedCloseMenu)
+  const chooseRow = useContext(sharedChooseRow)
+  let role: 'button' | 'link' = 'button'
 
-  function choose() {
-    closeMenu()
-    onPress?.()
+  if (href != null) {
+    role = 'link'
+  }
+
+  function choose(event: GestureResponderEvent) {
+    if (href != null && opensBesidePage(event)) {
+      return
+    }
+
+    // The app opens the page itself, so the browser must not.
+    if (onPress != null) {
+      event.preventDefault()
+    }
+
+    chooseRow(runRow)
+  }
+
+  function runRow() {
+    if (onPress != null) {
+      onPress()
+      return
+    }
+
+    if (href != null) {
+      openOnPhone(href)
+    }
   }
 
   function pickRowLook({ pressed }: ItemFace) {
@@ -166,7 +266,12 @@ export function MenuButtonItem({
   }
 
   return (
-    <Pressable accessibilityRole="button" onPress={choose} style={pickRowLook}>
+    <Pressable
+      {...describeWebLink(href)}
+      accessibilityRole={role}
+      onPress={choose}
+      style={pickRowLook}
+    >
       <Text style={rowLooks.name}>{label}</Text>
       {note != null && <Text style={rowLooks.note}>{note}</Text>}
     </Pressable>

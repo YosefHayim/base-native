@@ -64,7 +64,7 @@
     {
       "name": "children",
       "kind": "ReactNode",
-      "notes": "The rows: MenuButtonItem, or anything else. MenuButtonItem takes label, note and onPress, and closes the menu."
+      "notes": "The rows: MenuButtonItem, or anything else. MenuButtonItem takes label, note, href and onPress, and closes the menu. With href it is a real link on the web. With onPress too, your app opens the page, and a phone needs that for a page inside the app. On a phone the row runs once the menu is gone, so it can open a dialog or a sheet."
     },
     {
       "name": "open",

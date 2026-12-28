@@ -9,10 +9,12 @@ import {
   View,
 } from 'react-native'
 import type { Direction } from './direction'
+import { EDGE_ROOM, MenuFade } from './menu-button-fade'
 import {
   type MenuPlace,
   placeOnStage,
   ROWS_PADDING,
+  readEdgeFades,
   readRowLight,
 } from './menu-button-place'
 import { glide, MENU_CORNER, type ThreadPicture } from './menu-button-thread'
@@ -33,6 +35,7 @@ interface MenuRowsProps {
 interface MenuRowProps {
   children: ReactNode
   height: number | undefined
+  isMoving: boolean
   light: number
   onMeasure: (height: number) => void
 }
@@ -83,6 +86,13 @@ export function MenuRows({
     until: 0.6,
   })
 
+  const rows = Children.toArray(children)
+  const rowsHeight = addRowHeights(rowHeights, rows.length)
+  const fades = readEdgeFades({
+    scrolled,
+    hiddenHeight: rowsHeight + ROWS_PADDING * 2 - place.height,
+  })
+
   function rememberScroll(event: NativeSyntheticEvent<NativeScrollEvent>) {
     setScrolled(event.nativeEvent.contentOffset.y)
   }
@@ -122,19 +132,19 @@ export function MenuRows({
         contentContainerStyle={looks.rows}
         dir={direction}
         onScroll={rememberScroll}
-        scrollEventThrottle={32}
+        scrollEventThrottle={16}
         style={[
           LIST_LOOK,
           describePhoneDirection(direction),
           {
             left: listLeft,
-            top: openMenu.top - opening.top,
+            top: openMenu.top - opening.top + EDGE_ROOM,
             width: listWidth,
-            height: openMenu.height,
+            height: openMenu.height - EDGE_ROOM * 2,
           },
         ]}
       >
-        {Children.toArray(children).map(function showRow(row, order) {
+        {rows.map(function showRow(row, order) {
           function measureRow(height: number) {
             onMeasureRow(order, height)
           }
@@ -142,6 +152,7 @@ export function MenuRows({
           return (
             <MenuRow
               height={rowHeights[order]}
+              isMoving={isMoving}
               // biome-ignore lint/suspicious/noArrayIndexKey: a row is only known by its place
               key={order}
               light={readLight(order)}
@@ -152,23 +163,36 @@ export function MenuRows({
           )
         })}
       </ScrollView>
+
+      <MenuFade side="top" strength={fades.top} />
+      <MenuFade side="bottom" strength={fades.bottom} />
     </View>
   )
 }
 
 // Keeps its height while it is too narrow for its words, so no row below jumps.
-function MenuRow({ children, height, light, onMeasure }: MenuRowProps) {
+function MenuRow({
+  children,
+  height,
+  isMoving,
+  light,
+  onMeasure,
+}: MenuRowProps) {
   function measure(event: LayoutChangeEvent) {
     onMeasure(event.nativeEvent.layout.height)
   }
 
   return (
     <View
-      style={{
-        height,
-        opacity: light,
-        transform: [{ translateY: (light - 1) * ROW_RISE }],
-      }}
+      style={[
+        // A row that grows on the way doesn't cover the next one.
+        isMoving && looks.movingRow,
+        {
+          height,
+          opacity: light,
+          transform: [{ translateY: (light - 1) * ROW_RISE }],
+        },
+      ]}
     >
       <View onLayout={measure}>{children}</View>
     </View>
@@ -221,6 +245,9 @@ const looks = StyleSheet.create({
   },
   rows: {
     paddingHorizontal: ROWS_INSET,
-    paddingVertical: ROWS_PADDING,
+    paddingVertical: ROWS_PADDING - EDGE_ROOM,
+  },
+  movingRow: {
+    overflow: 'hidden',
   },
 })

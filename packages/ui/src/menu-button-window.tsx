@@ -25,7 +25,7 @@ import {
   isAnchorGone,
   type PanelSize,
 } from './floating-panel-rules'
-import { focusOn } from './menu-button-focus'
+import { focusOn, holdFocusInMenu, letPageHaveFocus } from './menu-button-focus'
 import {
   isTravelDone,
   type MenuPlace,
@@ -55,7 +55,12 @@ interface MenuWindowProps {
   label: string
   children: ReactNode
   buttonRef: RefObject<ViewInstance | null>
+  // The same button in this window, where the ends of the thread cross.
+  crossRef: RefObject<ViewInstance | null>
   isOpen: boolean
+  isWindowOpen: boolean
+  // A chosen row waits until the menu is gone.
+  isHurried: boolean
   iconSize: number
   gap: number
   topInset: number
@@ -65,6 +70,8 @@ interface MenuWindowProps {
   // The window draws the thread from now on, or no longer.
   onTakeThread: () => void
   onGiveThreadBack: () => void
+  // Only an iPhone calls this.
+  onGone: () => void
 }
 
 interface MenuVeilProps {
@@ -83,7 +90,10 @@ export function MenuWindow({
   label,
   children,
   buttonRef,
+  crossRef,
   isOpen,
+  isWindowOpen,
+  isHurried,
   iconSize,
   gap,
   topInset,
@@ -92,9 +102,10 @@ export function MenuWindow({
   hasThread,
   onTakeThread,
   onGiveThreadBack,
+  onGone,
 }: MenuWindowProps) {
   const barRoom = useModalRoom()
-  const crossRef = useRef<ViewInstance>(null)
+  const newestRowHeights = useRef<Record<number, number>>({})
   const [isShown, setIsShown] = useState(false)
   const [stage, setStage] = useState<PanelSize>({ width: 0, height: 0 })
   const [button, setButton] = useState<AnchorFrame | null>(null)
@@ -108,14 +119,20 @@ export function MenuWindow({
   const isReady = canStart || hasThread
   let goal = 0
 
+  let pace = 1
+
   if (isReady && isOpen) {
     goal = 1
   }
 
+  if (isHurried) {
+    pace = HURRIED_PACE
+  }
+
   const { progress } = useMovingPose<Travel>({
     restingPose: { progress: goal, speed: 0 },
-    movePose: function moveThread(frame) {
-      return moveTravel({ ...frame, goal })
+    movePose: function moveThread({ pose, seconds }) {
+      return moveTravel({ pose, goal, seconds: seconds * pace })
     },
     isStill: function isThere(travel) {
       return isTravelDone(travel, goal)
@@ -151,7 +168,18 @@ export function MenuWindow({
     return { left, top, width, height }
   }
 
+  function shareFocus() {
+    if (isOpen) {
+      holdFocusInMenu(crossRef.current)
+      return
+    }
+
+    letPageHaveFocus(crossRef.current, buttonRef.current)
+  }
+
   const followButton = useEffectEvent(function followButton() {
+    shareFocus()
+
     const frame = readButtonFrame()
 
     if (frame == null) {
@@ -220,8 +248,10 @@ export function MenuWindow({
   }
 
   function rememberRowHeight(order: number, height: number) {
+    newestRowHeights.current[order] = height
+
     // Half open, a row can be too narrow for its words and get another height.
-    // A new row takes it all the same, and is measured again when it stands still.
+    // A new row takes it all the same, a known one waits until the menu stands.
     if (isMoving && rowHeights[order] != null) {
       return
     }
@@ -230,6 +260,19 @@ export function MenuWindow({
       return { ...knownHeights, [order]: height }
     })
   }
+
+  // A row that grew on the way has no other moment that tells its height.
+  useEffect(
+    function takeNewestRowHeights() {
+      if (isMoving) {
+        return
+      }
+
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- the heights come from the drawn rows
+      setRowHeights({ ...newestRowHeights.current })
+    },
+    [isMoving],
+  )
 
   function showMenu(shownButton: AnchorFrame) {
     const place = placeMenu({
@@ -284,12 +327,13 @@ export function MenuWindow({
       accessibilityLabel={label}
       animationType="none"
       navigationBarTranslucent={barRoom.coversBars}
+      onDismiss={onGone}
       onRequestClose={goBack}
       onShow={rememberShown}
       statusBarTranslucent={barRoom.coversBars}
       supportedOrientations={ALL_ORIENTATIONS}
       transparent
-      visible
+      visible={isWindowOpen}
     >
       <View
         accessibilityViewIsModal
@@ -387,6 +431,7 @@ function isSameFrame(one: AnchorFrame, other: AnchorFrame): boolean {
 }
 
 const ALL_ORIENTATIONS: ('portrait' | 'landscape')[] = ['portrait', 'landscape']
+const HURRIED_PACE = 2
 const ROOM_ABOVE_MENU = 4
 const VEIL_BESIDE_MENU = 0.72
 
