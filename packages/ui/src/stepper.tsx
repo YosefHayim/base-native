@@ -262,32 +262,6 @@ export function Stepper({
     playAmountChange()
   }
 
-  function handleTypeAmount(nextTypedAmount: string) {
-    const draftAmount = readTypedStepperAmount(nextTypedAmount)
-    const isDraftMissing = draftAmount == null
-
-    if (isDraftMissing) {
-      setTypedAmount(nextTypedAmount)
-
-      return
-    }
-
-    const isBelowLeast = draftAmount < min
-    const isAboveMost = draftAmount > max
-    const isOutside = isBelowLeast || isAboveMost
-
-    if (isOutside == false) {
-      setTypedAmount(nextTypedAmount)
-
-      return
-    }
-
-    const nextAmount = clampStepperAmount(draftAmount, min, max, step)
-
-    setTypedAmount(String(nextAmount))
-    changeAmount(nextAmount)
-  }
-
   function handleFocusAmount() {
     setIsAmountFocused(true)
   }
@@ -435,7 +409,7 @@ export function Stepper({
             underlineColorAndroid="transparent"
             value={amountLabel}
             onBlur={handleBlurAmount}
-            onChangeText={handleTypeAmount}
+            onChangeText={setTypedAmount}
             onFocus={handleFocusAmount}
           />
 
