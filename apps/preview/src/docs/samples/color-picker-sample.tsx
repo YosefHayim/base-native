@@ -13,8 +13,8 @@ export function ColorPickerSample() {
     <ClippedSample sampleWidth={colorPickerWidth}>
       <ColorPicker
         entrance="none"
-        defaultValue={copy.fieldSwatch.name}
-        swatches={fieldSwatches}
+        defaultValue={copy.lampSwatch.name}
+        swatches={lampSwatches}
       >
         <ColorPickerField />
         <ColorPickerHueSlider label={copy.hueLabel} />
@@ -24,4 +24,4 @@ export function ColorPickerSample() {
 }
 
 const colorPickerWidth = 320
-const fieldSwatches = [copy.fieldSwatch]
+const lampSwatches = [copy.lampSwatch]

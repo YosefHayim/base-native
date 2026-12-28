@@ -1,5 +1,13 @@
 declare module 'react-dom/server' {
   import type { ReactNode } from 'react'
 
-  export function renderToStaticMarkup(drawing: ReactNode): string
+  interface BuiltPageOptions {
+    // Goes in front of every id that useId makes.
+    identifierPrefix?: string
+  }
+
+  export function renderToStaticMarkup(
+    drawing: ReactNode,
+    options?: BuiltPageOptions,
+  ): string
 }

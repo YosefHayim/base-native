@@ -4,14 +4,16 @@ import { SharePanel } from 'touchmade/share-sheet'
 
 import copy from '@/copy/share-sheet.json'
 
+import { giveFace } from '../example-people'
+
 export function ShareSheetSample() {
   return (
     <View aria-hidden={true} inert={true} style={looks.sample}>
       <SharePanel
         people={[
-          { id: 'noa', name: copy.noa },
-          { id: 'omar', name: copy.omar },
-          { id: 'maya', name: copy.maya },
+          giveFace({ id: 'noa', name: copy.noa }),
+          giveFace({ id: 'omar', name: copy.omar }),
+          giveFace({ id: 'maya', name: copy.maya }),
         ]}
         title={copy.recipe}
       />

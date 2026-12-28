@@ -6,6 +6,7 @@ import { ScreenRow } from 'touchmade/screen-row'
 
 import copy from '@/copy/dashboard-screen.json'
 import { exampleApp } from '@/docs/example-app'
+import { facesByName } from '@/docs/example-people'
 
 export type StudioLead = 'tasks' | 'money' | 'guests'
 
@@ -144,7 +145,11 @@ function ProfileButton() {
       accessibilityRole="button"
       style={looks.profile}
     >
-      <ScreenPicture name={copy.person} side={40} />
+      <ScreenPicture
+        name={copy.person}
+        person={facesByName[copy.person]}
+        side={40}
+      />
     </Pressable>
   )
 }

@@ -2,31 +2,24 @@ import { FilterBar } from 'touchmade/filter-bar'
 
 import copy from '@/copy/filter-bar.json'
 
-import { createPlayground } from '../playground-section/playground'
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
 
 export const filterBarPlayground = createPlayground({
-  control: FilterBar.Root,
+  control: FilterBar,
   apiRows: copy.api,
   importsByPath: { 'touchmade/filter-bar': { FilterBar } },
   start: (
-    <FilterBar.Root>
-      <FilterBar.Clause
-        fieldLabel={copy.fieldStatus}
-        operatorLabel={copy.operatorIs}
-        pickedLabel={copy.pickedOpen}
-        removeLabel={copy.removeFilter}
-        onRemove={keepFilter}
-      />
-      <FilterBar.Date label={copy.dateRange} />
-    </FilterBar.Root>
+    <FilterBar
+      filters={copy.showcaseFilters}
+      onValueChange={changesSetting('value')}
+      subject={copy.showcaseSubject}
+      value={copy.showcaseChoices}
+    />
   ),
-  alsoTries: [
-    'Clause fieldLabel',
-    'Clause operatorLabel',
-    'Clause pickedLabel',
-    'Date label',
-  ],
+  dataTypes: { value: 'FilterChoices' },
+  leavesOut: ['value'],
   isWide: true,
 })
-
-function keepFilter() {}

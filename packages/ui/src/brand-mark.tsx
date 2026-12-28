@@ -1,4 +1,4 @@
-import { type ComponentProps, useState } from 'react'
+import { useState } from 'react'
 import {
   Animated,
   type StyleProp,
@@ -6,9 +6,10 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import Svg, { Circle, G, Path } from 'react-native-svg'
+import Svg, { G, Path } from 'react-native-svg'
 
 import { useDesign } from './design-provider'
+import { MovingCircle, MovingPath } from './moving-drawing'
 import { useTimeScale } from './use-reduced-motion'
 
 interface BrandWordProps {
@@ -96,18 +97,13 @@ function PressedLetter({ press }: PressedLetterProps) {
 
   return (
     <>
-      <AnimatedPath
+      <MovingPath
         d={ring}
         fill="none"
         stroke={design.foreground}
         strokeWidth={104}
       />
-      <AnimatedCircle
-        cx={262}
-        cy={fingertipY}
-        fill={design.foreground}
-        r={86}
-      />
+      <MovingCircle cx={262} cy={fingertipY} fill={design.foreground} r={86} />
     </>
   )
 }
@@ -122,28 +118,6 @@ const looks = StyleSheet.create({
     overflow: 'visible',
   },
 })
-
-interface NativeSetting {
-  collapsable?: boolean
-}
-
-// Animated adds a setting for phones, and a browser warns about it on a shape.
-function MovingPath({
-  collapsable: _onlyForPhones,
-  ...path
-}: ComponentProps<typeof Path> & NativeSetting) {
-  return <Path {...path} />
-}
-
-function MovingCircle({
-  collapsable: _onlyForPhones,
-  ...circle
-}: ComponentProps<typeof Circle> & NativeSetting) {
-  return <Circle {...circle} />
-}
-
-const AnimatedPath = Animated.createAnimatedComponent(MovingPath)
-const AnimatedCircle = Animated.createAnimatedComponent(MovingCircle)
 
 const MARK_SIZE = 24
 const WORD_HEIGHT = 18

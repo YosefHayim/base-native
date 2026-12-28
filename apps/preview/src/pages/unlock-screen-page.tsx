@@ -4,6 +4,7 @@ import { UnlockScreen } from 'touchmade/unlock-screen'
 import copy from '@/copy/unlock-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { exampleApp, waitLikeANetwork } from '@/docs/example-app'
+import { giveFace } from '@/docs/example-people'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -58,7 +59,7 @@ function LockedApp() {
     <UnlockScreen
       key={visitNumber}
       kind="pin"
-      person={{ name: copy.person }}
+      person={giveFace({ name: copy.person })}
       onNotMe={exampleApp.opensAnotherScreen}
       onUnlock={checkPin}
       onUsePassword={exampleApp.opensAnotherScreen}

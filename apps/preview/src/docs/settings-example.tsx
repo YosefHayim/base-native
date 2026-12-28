@@ -10,6 +10,7 @@ import {
 import copy from '@/copy/settings-screen.json'
 
 import { exampleApp } from './example-app'
+import { noa } from './example-people'
 
 interface SettingsExampleProps {
   // Keeps what was changed while another screen is open.
@@ -54,7 +55,7 @@ export function useExampleSettings() {
 // The settings of an app for potters. Everything on it can be changed.
 export function SettingsExample({
   settings,
-  person = copy.person,
+  person = { ...copy.person, person: noa },
   words = {},
   insets = { top: 0, bottom: 0 },
   onPassword = exampleApp.opensAnotherScreen,

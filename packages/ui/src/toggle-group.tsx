@@ -298,6 +298,8 @@ export function ToggleGroupItem({
     <Toggle
       {...face}
       disabled={isChoiceDisabled}
+      // The group comes in as one.
+      entrance="none"
       pressed={isPressed}
       size={chosenSize}
       style={choiceLook}

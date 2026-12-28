@@ -1,8 +1,5 @@
 import { StyleSheet, View } from 'react-native'
-import {
-  SectionHeader,
-  type SectionHeaderAction,
-} from 'touchmade/section-header'
+import { SectionHeader } from 'touchmade/section-header'
 
 import copy from '@/copy/section-header.json'
 
@@ -16,13 +13,11 @@ export function SectionHeaderSample() {
     >
       <View style={looks.page}>
         <SectionHeader
-          actions={headerActions}
+          action={{ label: copy.add, icon: 'plus' }}
+          count={copy.breads.length}
+          description={copy.sectionNote}
           entrance="none"
-          layout="buttons"
-          requiredMark={null}
-          search={null}
-          description="Who can edit the menu."
-          tabs={null}
+          onSearchTextChange={ignoreSearch}
           title={copy.sectionTitle}
         />
       </View>
@@ -30,7 +25,9 @@ export function SectionHeaderSample() {
   )
 }
 
-const headerSampleWidth = 320
+function ignoreSearch() {}
+
+const headerSampleWidth = 280
 const headerSampleHeight = 168
 
 const looks = StyleSheet.create({
@@ -39,8 +36,3 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
 })
-
-const headerActions = [
-  { id: 'export', label: copy.secondary, variant: 'secondary' },
-  { id: 'invite', label: copy.primary, variant: 'primary' },
-] satisfies readonly SectionHeaderAction[]

@@ -185,7 +185,7 @@
     {
       "name": "user",
       "kind": "CommentAuthor",
-      "notes": "Who is reading. Their own comments can be changed. Without it the thread can only be read."
+      "notes": "Who is reading: id, name, and picture or person, which is how their drawn face looks, as in Avatar. Their own comments can be changed. Without it the thread can only be read."
     },
     {
       "name": "resolved",

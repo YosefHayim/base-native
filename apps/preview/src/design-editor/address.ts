@@ -10,6 +10,7 @@ import {
   fontChoices,
   languageChoices,
   numbersChoices,
+  peopleChoices,
   selectionChoices,
   shadowsChoices,
   speedChoices,
@@ -26,6 +27,7 @@ export interface DesignAddress {
   mode?: AddressWord
   font?: AddressWord
   shadows?: AddressWord
+  people?: AddressWord
   entrance?: AddressWord
   numbers?: AddressWord
   selection?: AddressWord
@@ -74,6 +76,11 @@ export function readDesignAddress(address: DesignAddress): DesignSettings {
       word: address.shadows,
       choices: shadowsChoices,
       otherwise: usual.shadows,
+    }),
+    people: readChoice({
+      word: address.people,
+      choices: peopleChoices,
+      otherwise: usual.people,
     }),
     entrance: readChoice({
       word: address.entrance,
@@ -129,6 +136,7 @@ export function writeDesignAddress(settings: DesignSettings) {
     mode: leaveOutDefault(settings, 'colorMode'),
     font: leaveOutDefault(settings, 'font'),
     shadows: leaveOutDefault(settings, 'shadows'),
+    people: leaveOutDefault(settings, 'people'),
     entrance: leaveOutDefault(settings, 'entrance'),
     numbers: leaveOutDefault(settings, 'numbers'),
     selection: leaveOutDefault(settings, 'selection'),

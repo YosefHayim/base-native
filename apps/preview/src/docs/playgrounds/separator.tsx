@@ -7,7 +7,7 @@ import copy from '@/copy/separator.json'
 import { createPlayground } from '../playground-section/playground'
 
 const looks = {
-  notes: { width: 220, gap: 12 },
+  bill: { width: 220, gap: 12 },
 }
 
 export const separatorPlayground = createPlayground({
@@ -19,10 +19,10 @@ export const separatorPlayground = createPlayground({
     'react-native': { View },
   },
   start: (
-    <View style={looks.notes}>
-      <Label>{copy.earlierLabel}</Label>
+    <View style={looks.bill}>
+      <Label>{copy.aboveLine}</Label>
       <Separator />
-      <Label>{copy.pinnedLabel}</Label>
+      <Label>{copy.belowLine}</Label>
     </View>
   ),
 })

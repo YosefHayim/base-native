@@ -6,6 +6,7 @@ import { design } from 'touchmade/design'
 import { ShareSheet } from 'touchmade/share-sheet'
 
 import copy from '@/copy/share-sheet.json'
+import { giveFace } from '@/docs/example-people'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
 // The cake's own colors: a photograph keeps them in light and in dark.
@@ -73,7 +74,7 @@ export function ShareSheetShowcase() {
       return sendTo(name)
     }
 
-    return { id: name, name, onPress: send }
+    return giveFace({ id: name, name, onPress: send })
   })
 
   return (

@@ -77,7 +77,19 @@ function returnsZeroWhenProgressIsFull() {
   expect(fillShift).toBe(0)
 }
 
+function comesFromTheRight() {
+  const trackWidth = 200
+  const clampedProgress = 40
+  const isRightToLeft = true
+
+  const fillShift = readFillShift(trackWidth, clampedProgress, isRightToLeft)
+
+  expect(fillShift).toBe(120)
+}
+
 function describeReadFillShift() {
+  test('fills from the right when the app reads that way', comesFromTheRight)
+
   test(
     'returns -120 when the track is 200 and progress is 40',
     returnsNegativeOneTwenty,

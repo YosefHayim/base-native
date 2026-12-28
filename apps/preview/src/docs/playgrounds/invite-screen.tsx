@@ -4,6 +4,7 @@ import copy from '@/copy/invite-screen.json'
 import en from '@/en.json'
 
 import { exampleApp, listAnswers } from '../example-app'
+import { giveFace } from '../example-people'
 import { createPlayground } from '../playground-section/playground'
 
 const refuseShare = exampleApp.saysNo({ message: copy.cannotShare })
@@ -23,7 +24,7 @@ export const inviteScreenPlayground = createPlayground({
       code={copy.code}
       friends={copy.friends}
       link={copy.link}
-      person={{ name: copy.person }}
+      person={giveFace({ name: copy.person })}
       onShare={exampleApp.saysYes}
     />
   ),
@@ -38,4 +39,5 @@ export const inviteScreenPlayground = createPlayground({
     },
     onBack: opensScreen,
   },
+  dataTypes: { person: 'InviteGuest' },
 })

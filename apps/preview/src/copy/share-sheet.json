@@ -57,7 +57,7 @@
     {
       "name": "people",
       "kind": "SharePerson[]",
-      "notes": "Each with id, name and optionally picture and onPress. A promise from onPress shows Sending until it ends. A long row swipes on phones and goes on in a second line on the web."
+      "notes": "Each with id, name and optionally picture, person and onPress. person draws their face, as in Avatar, in place of the initials. A promise from onPress shows Sending until it ends. A long row swipes on phones and goes on in a second line on the web."
     },
     {
       "name": "targets",

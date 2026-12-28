@@ -14,6 +14,7 @@ import profileCopy from '@/copy/edit-profile-screen.json'
 import copy from '@/copy/settings-screen.json'
 import { docsColors } from '@/docs/docs-colors'
 import { exampleApp } from '@/docs/example-app'
+import { noa } from '@/docs/example-people'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { SettingsExample, useExampleSettings } from '@/docs/settings-example'
 import {
@@ -86,6 +87,7 @@ export function SettingsFlow() {
             person={{
               name: profile.name,
               line: copy.person.line,
+              person: noa,
               onPress: openProfile,
             }}
             settings={settings}
@@ -99,6 +101,7 @@ export function SettingsFlow() {
         return (
           <EditProfileScreen
             defaultProfile={profile}
+            person={noa}
             onBack={openSettings}
             onCheckUserName={checkExampleUserName}
             onSave={saveProfile}

@@ -1,57 +1,77 @@
 {
   "title": "Section footer",
-  "description": "The closing row of a section. A line sits on top, and the actions stay on the right. Inside a card, the row uses the card's padding.",
-  "leave": "Leave it",
-  "keep": "Keep this",
-  "keptNote": "Kept just now",
-  "earlier": "Go back",
-  "review": "Read it",
-  "actionsCaption": "On a page",
-  "cardCaption": "Inside a card",
-  "casesTitle": "Cases",
-  "casesNote": "card stays off on a page. Turn it on when the row sits in a card.",
-  "pageApi": "card={false}",
-  "cardApi": "card",
+  "description": "The end of a form that saves as a whole. A bar rises with the first change, shows it from old to new, and takes back any one of them. While nothing is changed, there is only a quiet note.",
   "installCommand": "npx touchmade add section-footer",
   "manualImport": "import { SectionFooter } from 'touchmade/section-footer'",
-  "codeSample": "import { Button } from 'touchmade/button'\nimport { SectionFooter } from 'touchmade/section-footer'\n\nexport function SectionFooterSample() {\n  return (\n    <SectionFooter.Root>\n      <SectionFooter.Actions>\n        <Button label=\"Save\" />\n      </SectionFooter.Actions>\n    </SectionFooter.Root>\n  )\n}",
+  "codeSample": "import { useState } from 'react'\nimport { View } from 'react-native'\nimport { SectionFooter } from 'touchmade/section-footer'\nimport { Stepper } from 'touchmade/stepper'\n\nexport function LoavesForm() {\n  const [savedLoaves, setSavedLoaves] = useState(24)\n  const [loaves, setLoaves] = useState(24)\n  const changes = []\n\n  if (loaves != savedLoaves) {\n    changes.push({\n      id: 'loaves',\n      label: 'Country loaf',\n      from: `${savedLoaves}`,\n      to: `${loaves}`,\n    })\n  }\n\n  function undoChanges() {\n    setLoaves(savedLoaves)\n  }\n\n  async function saveLoaves() {\n    // Send the number to your server here.\n    setSavedLoaves(loaves)\n  }\n\n  return (\n    <View>\n      <Stepper onValueChange={setLoaves} value={loaves} />\n      <SectionFooter\n        changes={changes}\n        note=\"Nothing to save\"\n        onSave={saveLoaves}\n        onUndo={undoChanges}\n      />\n    </View>\n  )\n}",
   "api": [
     {
-      "name": "Root children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
+      "name": "changes",
+      "kind": "readonly SectionFooterChange[]",
+      "notes": "What isn't saved yet: id, label, to, and from unless it is new. The bar is up while there is one. Required."
     },
     {
-      "name": "Root card",
-      "kind": "boolean",
-      "notes": "Default false."
+      "name": "onUndo",
+      "kind": "(changeIds: readonly string[]) => void",
+      "notes": "Called with the changes to take back: one, or all of them. Required."
     },
     {
-      "name": "Root style",
+      "name": "onSave",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Saves everything. The button waits for it. Return { message } when it didn't work. Required."
+    },
+    {
+      "name": "note",
+      "kind": "string",
+      "notes": "Stands there while nothing is changed, such as who saved last."
+    },
+    {
+      "name": "saveLabel",
+      "kind": "string",
+      "notes": "Default: Save."
+    },
+    {
+      "name": "savedLabel",
+      "kind": "string",
+      "notes": "Shown for a moment after it worked. Default: Saved."
+    },
+    {
+      "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "Extra layout on the outside."
     },
     {
-      "name": "Root entrance",
+      "name": "entrance",
       "kind": "EntrancePreset",
       "notes": "Default: the design, or else rise. Plays when it mounts."
-    },
-    {
-      "name": "Actions children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "Actions style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
     }
   ],
-  "showcaseTitle": "Public profile",
-  "showcaseLabel": "Display name",
-  "showcaseName": "Maya Stein",
-  "showcaseCancel": "Cancel",
-  "showcaseSave": "Save",
-  "showcaseSaved": "All saved",
-  "showcaseEdited": "Not saved"
+  "bakeTitle": "Bake for Saturday",
+  "bakeNote": "8 May 2027",
+  "country": "Country loaf",
+  "rye": "Dark rye",
+  "preorders": "Pre-orders",
+  "open": "Open",
+  "closed": "Closed",
+  "savedBefore": "Saved by Noa on 4 May 2027",
+  "savedNow": "Saved by you just now",
+  "casesTitle": "What it says",
+  "casesNote": "The changes are yours: compare what is typed with what is saved, and pass the difference.",
+  "oneName": "One change",
+  "oneApi": "changes",
+  "priceLabel": "Price",
+  "priceBefore": "€5.80",
+  "priceAfter": "€6.20",
+  "newName": "Something new",
+  "newApi": "to, without from",
+  "photoLabel": "Photo",
+  "photoAfter": "rye-morning.jpg",
+  "failedName": "When it doesn't work",
+  "failedApi": "return { message }",
+  "failedLine": "Fails once, then works",
+  "failedMessage": "No connection. Your changes are still here",
+  "bringBack": "Change it again",
+  "hoursLabel": "Closes",
+  "hoursBefore": "15:00",
+  "hoursAfter": "16:00"
 }

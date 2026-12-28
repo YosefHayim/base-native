@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, Text, View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
 import { design } from 'touchmade/design'
+import { DirectionProvider } from 'touchmade/direction'
 import { Progress } from 'touchmade/progress'
 
 import copy from '@/copy/progress.json'
@@ -37,4 +39,27 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
 export const Forty: Story = {}
+
+export const RightToLeft: Story = {
+  render: function showRightToLeft() {
+    return (
+      <DirectionProvider direction="rtl">
+        <ProgressStory />
+      </DirectionProvider>
+    )
+  },
+  play: async function fillsFromTheRight({ canvas }: PlayStep) {
+    const track = canvas.getByRole('progressbar')
+
+    await waitFor(function checkFilledSide() {
+      const fill = track.firstElementChild?.getBoundingClientRect()
+      const { left, right, width } = track.getBoundingClientRect()
+
+      expect(fill?.left).toBeCloseTo(left + width * 0.6, 0)
+      expect(fill?.right).toBeGreaterThan(right)
+    })
+  },
+}

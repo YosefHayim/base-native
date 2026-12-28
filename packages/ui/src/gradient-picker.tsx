@@ -1,458 +1,589 @@
-import { type ReactElement, useId, useState } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
-import Svg, {
-  Defs,
-  LinearGradient,
-  RadialGradient,
-  Rect,
-  Stop,
-} from 'react-native-svg'
-import { Button } from './button'
+import { useState } from 'react'
+import {
+  type GestureResponderEvent,
+  type LayoutChangeEvent,
+  Platform,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from 'react-native'
+import Svg, { Circle } from 'react-native-svg'
 import type { Design } from './design'
-import { prepareLooks, useDesign, useLooks } from './design-provider'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import {
+  type BoxPoint,
+  colorBead,
+  createBeadAt,
+  FEWEST_BEADS,
+  findWidestGap,
+  type Gradient,
+  type GradientBead,
+  layThread,
+  moveBead,
+  readBeadTurn,
+  readPointOnThread,
+  readSideways,
+  readThreadPoint,
+  readTurn,
+  removeBead,
+  TURN_STEP,
+} from './gradient-picker-beads'
+import { GradientDrawing } from './gradient-picker-fill'
+import { useSpringyPull, useSwingingThread } from './gradient-picker-swing'
+import { Bead, BeadThread, type PulledBead } from './gradient-picker-thread'
+import { Icon } from './icon'
+import { PickerButton, ROOM_AROUND_PLATE } from './picker-button'
 import { Text } from './text'
+import { useWords } from './use-words'
 
-type GradientKind = 'linear' | 'radial'
+export type {
+  Gradient,
+  GradientBead,
+  GradientShape,
+} from './gradient-picker-beads'
+export { writeCssGradient } from './gradient-picker-beads'
+export { GradientFill } from './gradient-picker-fill'
 
-interface GradientStop {
-  color: string
-  id: string
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    gradientPicker: GradientPickerLabels
+  }
 }
 
-interface PlacedStop {
-  color: string
-  id: string
-  offset: number
+export interface GradientPickerLabels {
+  // One line under the gradient. It says what can be done next.
+  canAdd: string
+  canRemove: string
+  letGo: string
+  twoStay: string
+  add: string
+  // {number} is its place in the row of beads.
+  bead: string
+  remove: string
+  turn: string
+  round: string
 }
 
-interface GradientPickerCopy {
-  addStop: string
-  colors: readonly string[]
-  linear: string
-  radial: string
-  removeStop: string
-  stopCountLabel: string
-  stopsHeading: string
+export interface GradientColor {
+  label: string
+  // Written like #2563eb.
+  value: string
 }
 
 interface GradientPickerProps {
-  copy: GradientPickerCopy
-  defaultKind: GradientKind
+  // What a bead can be painted with.
+  colors: readonly GradientColor[]
+  value?: Gradient
+  defaultValue?: Gradient
+  onValueChange?: (gradient: Gradient) => void
+  // Width divided by height.
+  ratio?: number
+  disabled?: boolean
+  labels?: Partial<GradientPickerLabels>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
-interface GradientPaintProps {
-  kind: GradientKind
-  paintId: string
-  stops: readonly PlacedStop[]
+interface HeldBead {
+  id: string
+  startPlace: number
+  // How far the finger is beside the thread, in points.
+  beside: number
+  // The finger went too far, so the bead comes off when it is let go.
+  isOff: boolean
 }
 
-interface GradientPreviewProps {
-  kind: GradientKind
-  paintId: string
-  stops: readonly PlacedStop[]
+interface ColorChoiceProps {
+  color: GradientColor
+  isChosen: boolean
+  disabled: boolean
+  onChoose: (color: string) => void
 }
 
-interface StopSwatchProps {
-  color: string
+const englishWords = {
+  canAdd: 'Press the thread to add',
+  canRemove: 'Pull a bead off to remove',
+  letGo: 'Let go to remove it',
+  twoStay: 'Two beads have to stay',
+  // Only heard, with a screen reader.
+  add: 'Add a bead',
+  bead: 'Bead {number}',
+  remove: 'Remove',
+  turn: 'Turn the gradient',
+  round: 'Round, from the middle',
 }
 
-interface StopLineProps {
-  stop: PlacedStop
-}
-
-function showPaintStop(stop: PlacedStop) {
-  return <Stop key={stop.id} offset={stop.offset} stopColor={stop.color} />
-}
-
-function createGradientPaint(paint: GradientPaintProps): ReactElement {
-  const paintStops = paint.stops.map(showPaintStop)
-
-  switch (paint.kind) {
-    case 'linear': {
-      const gradientStart = 0
-      const gradientEnd = 1
-
-      return (
-        <LinearGradient
-          id={paint.paintId}
-          x1={gradientStart}
-          x2={gradientEnd}
-          y1={gradientStart}
-          y2={gradientEnd}
-        >
-          {paintStops}
-        </LinearGradient>
-      )
-    }
-
-    case 'radial': {
-      const radialCenter = '50%'
-
-      return (
-        <RadialGradient
-          cx={radialCenter}
-          cy={radialCenter}
-          id={paint.paintId}
-          r={radialCenter}
-        >
-          {paintStops}
-        </RadialGradient>
-      )
-    }
-  }
-}
-
-function GradientPreview({ kind, paintId, stops }: GradientPreviewProps) {
-  const looks = useLooks(describeLooks)
-  const paint = createGradientPaint({ kind, paintId, stops })
-  const paintRef = `url(#${paintId})`
-
-  return (
-    <View style={looks.previewFrame}>
-      <Svg height={FULL_STRETCH} width={FULL_STRETCH}>
-        <Defs>{paint}</Defs>
-        <Rect fill={paintRef} height={FULL_STRETCH} width={FULL_STRETCH} />
-      </Svg>
-    </View>
-  )
-}
-
-function StopSwatch({ color }: StopSwatchProps) {
-  const design = useDesign()
-  const cornerRadius = 4
-  const swatchStrokeWidth = 1
-
-  return (
-    <Svg height={SWATCH_SIDE} width={SWATCH_SIDE}>
-      <Rect
-        fill={color}
-        height={SWATCH_SIDE}
-        rx={cornerRadius}
-        stroke={design.border}
-        strokeWidth={swatchStrokeWidth}
-        width={SWATCH_SIDE}
-      />
-    </Svg>
-  )
-}
-
-function StopLine({ stop }: StopLineProps) {
-  const looks = useLooks(describeLooks)
-  const offsetLabel = readOffsetLabel(stop.offset)
-
-  return (
-    <View style={looks.stopLine}>
-      <StopSwatch color={stop.color} />
-      <Text style={looks.color}>{stop.color}</Text>
-      <Text style={looks.offset}>{offsetLabel}</Text>
-    </View>
-  )
-}
-
-function showStopLine(stop: PlacedStop) {
-  return <StopLine key={stop.id} stop={stop} />
-}
+// The thread is tied to the edges of the box, and the beads keep clear of them.
+const EDGE_REACH = 1
+const BEAD_REACH = 0.76
+// A bead that is pulled further than this from the thread comes off.
+const COMES_OFF_AFTER = 52
 
 export function GradientPicker({
-  copy,
-  defaultKind,
+  colors,
+  value,
+  defaultValue,
+  onValueChange,
+  ratio = 8 / 5,
+  disabled = false,
+  labels,
   style,
   entrance,
 }: GradientPickerProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
+  const words = useWords('gradientPicker', englishWords, labels)
+  const vibrate = useVibration()
 
-  function createStops() {
-    return createOpeningStops(copy.colors)
+  const [storedGradient, setStoredGradient] = useState(function createFirst() {
+    return defaultValue ?? createGradient(colors)
+  })
+  const gradient = value ?? storedGradient
+  const [chosenId, setChosenId] = useState(gradient.beads[0]?.id ?? '')
+  const [held, setHeld] = useState<HeldBead | null>(null)
+  const [lastPulledId, setLastPulledId] = useState('')
+  const [box, setBox] = useState({ width: 0, height: 0 })
+
+  const thread = useSwingingThread(layThread(gradient, BEAD_REACH))
+  const tiedThread = useSwingingThread(layThread(gradient, EDGE_REACH))
+  const angle = readTurn(gradient.angle)
+  const canRemove = gradient.beads.length > FEWEST_BEADS
+  const chosenBead = findBead(chosenId)
+  const beside = useSpringyPull(readShownPull(), held != null)
+
+  function findBead(beadId: string) {
+    return gradient.beads.find(function hasId(bead) {
+      return bead.id == beadId
+    })
   }
 
-  const [stops, setStops] = useState<readonly GradientStop[]>(createStops)
-  const [kind, setKind] = useState(defaultKind)
-
-  function addStop() {
-    function appendStop(currentStops: readonly GradientStop[]) {
-      const nextColor = readNextColor(currentStops, copy.colors)
-      const nextStop = createStop(nextColor)
-
-      return currentStops.concat([nextStop])
+  // Two beads have to stay, so the last two only give a little.
+  function readShownPull() {
+    if (held == null) {
+      return 0
     }
 
-    setStops(appendStop)
+    if (canRemove) {
+      return held.beside
+    }
+
+    return (held.beside * 24) / (Math.abs(held.beside) + 48)
   }
 
-  function removeStop() {
-    setStops(dropLastStop)
+  function changeGradient(nextGradient: Gradient) {
+    if (disabled) {
+      return
+    }
+
+    setStoredGradient(nextGradient)
+    onValueChange?.(nextGradient)
   }
 
-  function switchKind() {
-    setKind(flipKind)
+  function changeBeads(beads: readonly GradientBead[]) {
+    changeGradient({ ...gradient, beads })
   }
 
-  const placed = placeStops(stops)
-  const stopCountText = String(stops.length)
-  const kindLabel = readKindLabel(kind, copy.linear, copy.radial)
-  const reactId = useId()
-  const paintId = readPaintId(reactId)
+  function rememberBox(event: LayoutChangeEvent) {
+    const { width, height } = event.nativeEvent.layout
+
+    setBox({ width, height })
+  }
+
+  function addBeadAt(place: number) {
+    const bead = createBeadAt(gradient.beads, place)
+
+    vibrate('tick')
+    changeBeads([...gradient.beads, bead])
+    setChosenId(bead.id)
+  }
+
+  function addUnderFinger(event: GestureResponderEvent) {
+    const { locationX, locationY } = event.nativeEvent
+    const hasFinger = locationX > 0 || locationY > 0
+
+    if (hasFinger == false || box.width == 0) {
+      addBeadAt(findWidestGap(gradient.beads))
+      return
+    }
+
+    const finger = { x: locationX, y: locationY }
+
+    addBeadAt(readThreadPoint({ finger, thread, box }).place)
+  }
+
+  function chooseBead(beadId: string) {
+    setChosenId(beadId)
+  }
+
+  function dragBead(beadId: string, moved: BoxPoint) {
+    const bead = findBead(beadId)
+
+    if (bead == null) {
+      return
+    }
+
+    const startPlace = held?.startPlace ?? bead.place
+    const startPoint = readPointOnThread(thread, startPlace)
+    const finger = {
+      x: startPoint.x * box.width + moved.x,
+      y: startPoint.y * box.height + moved.y,
+    }
+    const { place, beside: nextBeside } = readThreadPoint({
+      finger,
+      thread,
+      box,
+    })
+    const isOff = canRemove && Math.abs(nextBeside) > COMES_OFF_AFTER
+
+    if (isOff != (held?.isOff ?? false)) {
+      vibrate('tick')
+    }
+
+    setLastPulledId(beadId)
+    setHeld({ id: beadId, startPlace, beside: nextBeside, isOff })
+
+    if (place != bead.place) {
+      changeBeads(moveBead(gradient.beads, beadId, place))
+    }
+  }
+
+  function dropBead() {
+    setHeld(null)
+
+    if (held?.isOff == true) {
+      takeOff(held.id)
+    }
+  }
+
+  function takeOff(beadId: string) {
+    const beadsLeft = removeBead(gradient.beads, beadId)
+
+    changeBeads(beadsLeft)
+    setChosenId(beadsLeft[0]?.id ?? '')
+  }
+
+  function placeBead(beadId: string, place: number) {
+    changeBeads(moveBead(gradient.beads, beadId, place))
+  }
+
+  function paintChosen(color: string) {
+    vibrate('tick')
+    changeBeads(colorBead(gradient.beads, chosenId, color))
+  }
+
+  // From round, the first press only brings the straight thread back.
+  function turn() {
+    vibrate('tick')
+
+    if (gradient.shape == 'round') {
+      changeGradient({ ...gradient, shape: 'straight' })
+      return
+    }
+
+    changeGradient({ ...gradient, angle: readTurn(angle + TURN_STEP) })
+  }
+
+  function changeShape() {
+    vibrate('tick')
+
+    if (gradient.shape == 'round') {
+      changeGradient({ ...gradient, shape: 'straight' })
+      return
+    }
+
+    changeGradient({ ...gradient, shape: 'round' })
+  }
+
+  function readLine() {
+    if (held?.isOff == true) {
+      return words.letGo
+    }
+
+    if (canRemove) {
+      return words.canRemove
+    }
+
+    if (Math.abs(held?.beside ?? 0) > COMES_OFF_AFTER) {
+      return words.twoStay
+    }
+
+    return words.canAdd
+  }
+
+  function readPulledBead(): PulledBead | null {
+    if (lastPulledId == '') {
+      return null
+    }
+
+    const sideways = readSideways(thread, box)
+
+    return {
+      id: held?.id ?? lastPulledId,
+      shift: { x: sideways.x * beside, y: sideways.y * beside },
+      isOff: held?.isOff ?? false,
+    }
+  }
+
+  // While a bead hangs in the air, the gradient already shows itself without it.
+  function readShownGradient() {
+    if (held?.isOff == true) {
+      return { ...gradient, beads: removeBead(gradient.beads, held.id) }
+    }
+
+    return gradient
+  }
+
+  const pulled = readPulledBead()
 
   return (
-    <Entrance preset={entrance} style={[looks.frame, style]}>
-      <View style={looks.panel}>
-        <GradientPreview kind={kind} paintId={paintId} stops={placed} />
+    <Entrance preset={entrance} style={[looks.picker, style]}>
+      <View
+        dir="ltr"
+        onLayout={rememberBox}
+        style={[
+          { aspectRatio: ratio },
+          isPhone && FROM_THE_LEFT,
+          disabled && looks.disabled,
+        ]}
+      >
+        <Pressable
+          accessibilityLabel={words.add}
+          accessibilityRole="button"
+          accessibilityState={{ disabled }}
+          disabled={disabled}
+          onPress={addUnderFinger}
+          style={looks.plate}
+        >
+          <View pointerEvents="none" style={looks.plateFill}>
+            <GradientDrawing thread={thread} value={readShownGradient()} />
+          </View>
+        </Pressable>
 
-        <View style={looks.toolbar}>
-          <Button
-            label={kindLabel}
-            onPress={switchKind}
-            size="sm"
-            variant="outline"
-          />
-        </View>
+        <BeadThread
+          beads={gradient.beads}
+          box={box}
+          pulled={pulled}
+          thread={thread}
+          tiedThread={tiedThread}
+        />
 
-        <View style={looks.headingLine}>
-          <Text style={looks.heading}>{copy.stopsHeading}</Text>
-          <Text accessibilityLabel={copy.stopCountLabel} style={looks.count}>
-            {stopCountText}
-          </Text>
-        </View>
+        {gradient.beads.map(function showBead(bead, index) {
+          return (
+            <Bead
+              bead={bead}
+              disabled={disabled}
+              isChosen={bead.id == chosenId}
+              key={bead.id}
+              label={words.bead.replace('{number}', String(index + 1))}
+              onChoose={chooseBead}
+              onDrag={dragBead}
+              onDrop={dropBead}
+              onPlaceChange={placeBead}
+              onRemove={takeOff}
+              pulled={pulled}
+              removeLabel={words.remove}
+              thread={thread}
+              turn={readBeadTurn(thread, ratio)}
+            />
+          )
+        })}
+      </View>
 
-        <View style={looks.stopList}>{placed.map(showStopLine)}</View>
+      <View accessibilityRole="radiogroup" style={looks.colors}>
+        {colors.map(function showColor(color) {
+          return (
+            <ColorChoice
+              color={color}
+              disabled={disabled}
+              isChosen={isSameColor(color.value, chosenBead?.color)}
+              key={color.value}
+              onChoose={paintChosen}
+            />
+          )
+        })}
+      </View>
 
-        <View style={looks.actions}>
-          <Button
-            label={copy.addStop}
-            onPress={addStop}
-            size="sm"
-            variant="outline"
-          />
+      <View style={looks.footer}>
+        <Text accessibilityLiveRegion="polite" style={looks.line}>
+          {readLine()}
+        </Text>
 
-          <Button
-            label={copy.removeStop}
-            onPress={removeStop}
-            size="sm"
-            variant="outline"
-          />
-        </View>
+        <PickerButton disabled={disabled} label={words.turn} onPress={turn}>
+          <View style={{ transform: [{ rotate: `${angle}deg` }] }}>
+            <Icon
+              color={design.foreground}
+              height={20}
+              name="arrow-up"
+              width={20}
+            />
+          </View>
+        </PickerButton>
+
+        <PickerButton
+          disabled={disabled}
+          label={words.round}
+          on={gradient.shape == 'round'}
+          onPress={changeShape}
+        >
+          <RoundSign color={design.foreground} />
+        </PickerButton>
       </View>
     </Entrance>
   )
 }
 
-const previewWidth = 280
-const previewHeight = 140
-const previewBorderWidth = 1
+function ColorChoice({
+  color,
+  isChosen,
+  disabled,
+  onChoose,
+}: ColorChoiceProps) {
+  const looks = useLooks(describeLooks)
+
+  function chooseThis() {
+    onChoose(color.value)
+  }
+
+  return (
+    <Pressable
+      accessibilityLabel={color.label}
+      accessibilityRole="radio"
+      accessibilityState={{ checked: isChosen, disabled }}
+      aria-checked={isChosen}
+      disabled={disabled}
+      onPress={chooseThis}
+      style={looks.colorTouch}
+    >
+      <View style={[looks.colorRing, isChosen && looks.chosenColorRing]}>
+        <View style={[looks.color, { backgroundColor: color.value }]} />
+      </View>
+    </Pressable>
+  )
+}
+
+interface RoundSignProps {
+  color: string
+}
+
+function RoundSign({ color }: RoundSignProps) {
+  return (
+    <Svg height={20} viewBox="0 0 20 20" width={20}>
+      <Circle
+        cx={10}
+        cy={10}
+        fill="none"
+        r={7.5}
+        stroke={color}
+        strokeWidth={1.5}
+      />
+      <Circle cx={10} cy={10} fill={color} r={2} />
+    </Svg>
+  )
+}
+
+function createGradient(colors: readonly GradientColor[]): Gradient {
+  const [first, second] = colors
+
+  if (first == null || second == null) {
+    throw new Error('GradientPicker needs at least two colors')
+  }
+
+  return {
+    shape: 'straight',
+    angle: 90,
+    beads: [
+      { id: 'bead-1', color: first.value, place: 0 },
+      { id: 'bead-2', color: second.value, place: 1 },
+    ],
+  }
+}
+
+function isSameColor(color: string, otherColor = '') {
+  return color.toLowerCase() == otherColor.toLowerCase()
+}
+
+// A gradient is a picture. It isn't mirrored where reading starts at the right.
+const FROM_THE_LEFT = { direction: 'ltr' } as const
+const isPhone = Platform.OS != 'web'
+
+// Keeps white and black apart from the page, in light and dark.
+const COLOR_EDGE = 'rgba(128, 128, 128, 0.3)'
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    frame: {
+    picker: {
       width: '100%',
-      maxWidth: previewWidth,
-    },
-    panel: {
-      width: '100%',
+      maxWidth: 480,
       gap: design.dialogGap,
     },
-    previewFrame: {
-      width: '100%',
-      height: previewHeight,
+    plate: {
+      flex: 1,
       borderRadius: design.radiusLarge,
+      borderCurve: 'continuous',
+    },
+    plateFill: {
+      flex: 1,
       overflow: 'hidden',
-      borderWidth: previewBorderWidth,
-      borderColor: design.border,
+      borderRadius: design.radiusLarge,
+      borderCurve: 'continuous',
+      boxShadow: 'inset 0 0 0 0.5px rgba(0, 0, 0, 0.16)',
     },
-    toolbar: {
+    disabled: {
+      opacity: design.disabledOpacity,
+    },
+    colors: {
       flexDirection: 'row',
+      flexWrap: 'wrap',
+      marginHorizontal: -6,
+      marginVertical: -4,
+    },
+    colorTouch: {
+      width: 44,
+      height: 44,
       alignItems: 'center',
-      justifyContent: 'space-between',
+      justifyContent: 'center',
+      borderRadius: 22,
     },
-    headingLine: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+    colorRing: {
+      padding: 3,
+      borderWidth: 2,
+      borderColor: design.transparent,
+      borderRadius: 20,
     },
-    count: {
-      color: design.mutedForeground,
-      fontSize: design.labelSize,
-    },
-    heading: {
-      color: design.foreground,
-      fontSize: design.labelSize,
-      fontWeight: '500',
-    },
-    stopList: {
-      gap: design.actionGap,
-    },
-    stopLine: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: design.actionGap,
+    chosenColorRing: {
+      borderColor: design.primaryInk,
     },
     color: {
-      flex: 1,
-      color: design.foreground,
-      fontSize: design.labelSize,
-      fontVariant: ['tabular-nums'],
+      width: 26,
+      height: 26,
+      borderRadius: 13,
+      borderWidth: 1,
+      borderColor: COLOR_EDGE,
     },
-    offset: {
-      color: design.mutedForeground,
-      fontSize: design.labelSize,
-      fontVariant: ['tabular-nums'],
-    },
-    actions: {
+    footer: {
       flexDirection: 'row',
-      gap: design.actionGap,
+      alignItems: 'center',
+      marginEnd: -ROOM_AROUND_PLATE,
+      marginVertical: -6,
+    },
+    line: {
+      flex: 1,
+      color: design.mutedForeground,
+      fontSize: 14,
+      lineHeight: 20,
     },
   })
 
   return looks
-}
-
-function createStopId(): string {
-  nextStopNumber += 1
-
-  return `stop-${nextStopNumber}`
-}
-
-function createStop(color: string): GradientStop {
-  const id = createStopId()
-
-  return {
-    color,
-    id,
-  }
-}
-
-function createOpeningStops(colors: readonly string[]): GradientStop[] {
-  const firstColorIndex = 0
-  const openingStopCount = 2
-  const openingColors = colors.slice(firstColorIndex, openingStopCount)
-
-  return openingColors.map(createStop)
-}
-
-function readNextColor(
-  stops: readonly GradientStop[],
-  colors: readonly string[],
-): string {
-  const paletteCount = colors.length
-
-  const isPaletteEmpty = paletteCount == 0
-
-  if (isPaletteEmpty) {
-    throw new Error('gradient colors are missing')
-  }
-
-  const wrappedIndex = stops.length % paletteCount
-  const nextColor = colors[wrappedIndex]
-
-  const isColorMissing = nextColor == null
-
-  if (isColorMissing) {
-    throw new Error('gradient color is missing')
-  }
-
-  return nextColor
-}
-
-function readOffset(index: number, lastIndex: number): number {
-  const singleStopOffset = 0
-
-  const isSingleStop = lastIndex <= singleStopOffset
-
-  if (isSingleStop) {
-    return singleStopOffset
-  }
-
-  return index / lastIndex
-}
-
-function placeStops(stops: readonly GradientStop[]): PlacedStop[] {
-  function placeOne(stop: GradientStop, index: number): PlacedStop {
-    const lastIndexOffset = 1
-    const lastIndex = stops.length - lastIndexOffset
-    const offset = readOffset(index, lastIndex)
-
-    return {
-      color: stop.color,
-      id: stop.id,
-      offset,
-    }
-  }
-
-  return stops.map(placeOne)
-}
-
-function dropLastStop(
-  currentStops: readonly GradientStop[],
-): readonly GradientStop[] {
-  const isDropBlocked = canDropStop(currentStops.length) == false
-
-  if (isDropBlocked) {
-    return currentStops
-  }
-
-  const droppedStopCount = 1
-  const keptCount = currentStops.length - droppedStopCount
-  const firstKeptIndex = 0
-
-  return currentStops.slice(firstKeptIndex, keptCount)
-}
-
-function flipKind(currentKind: GradientKind): GradientKind {
-  const isLinear = currentKind == 'linear'
-
-  if (isLinear) {
-    return 'radial'
-  }
-
-  return 'linear'
-}
-
-function readKindLabel(
-  kind: GradientKind,
-  linear: string,
-  radial: string,
-): string {
-  switch (kind) {
-    case 'linear':
-      return linear
-
-    case 'radial':
-      return radial
-  }
-}
-
-function readOffsetLabel(offset: number): string {
-  const percentScale = 100
-  const scaled = offset * percentScale
-  const percent = Math.round(scaled)
-
-  return `${percent}%`
-}
-
-function readPaintId(reactId: string): string {
-  // useId includes colons, which break a paint url.
-  const compactId = reactId.replaceAll(':', '')
-
-  return `gradient-${compactId}`
-}
-
-const FULL_STRETCH = '100%'
-const SWATCH_SIDE = 20
-
-let nextStopNumber = 0
-
-export function canDropStop(stopCount: number): boolean {
-  const minimumStopCount = 2
-
-  const isAtMinimum = stopCount <= minimumStopCount
-
-  if (isAtMinimum) {
-    return false
-  }
-
-  return true
 }
 
 prepareLooks(describeLooks)

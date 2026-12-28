@@ -1,0 +1,209 @@
+{
+  "title": "Chip group",
+  "description": "Pick one or several from a set of chips that wrap or scroll. A chip stays as wide when it is chosen, so nothing moves under your finger.",
+  "showcaseTitle": "Places to work",
+  "showcaseLine": "12 cafés and libraries in Porto",
+  "openLabel": "Open",
+  "openTimes": [
+    { "value": "any", "label": "Any time" },
+    { "value": "early", "label": "Before 8" },
+    { "value": "evening", "label": "After 20" },
+    { "value": "weekend", "label": "On weekends" }
+  ],
+  "needsLabel": "What you need",
+  "needs": [
+    { "value": "wifi", "label": "Wi-Fi" },
+    { "value": "power", "label": "Power" },
+    { "value": "quiet", "label": "Quiet" },
+    { "value": "food", "label": "Lunch" },
+    { "value": "garden", "label": "Garden" },
+    { "value": "calls", "label": "Room for calls" },
+    { "value": "bikes", "label": "Bike rack" },
+    { "value": "printer", "label": "Printer" }
+  ],
+  "places": [
+    {
+      "id": "alfama",
+      "open": ["early", "weekend"],
+      "has": ["wifi", "power", "food"]
+    },
+    {
+      "id": "bolhao",
+      "open": ["early"],
+      "has": ["wifi", "power", "food", "bikes"]
+    },
+    {
+      "id": "casa",
+      "open": ["evening", "weekend"],
+      "has": ["wifi", "food", "garden"]
+    },
+    {
+      "id": "douro",
+      "open": ["early", "evening"],
+      "has": ["wifi", "power", "quiet", "calls"]
+    },
+    { "id": "estufa", "open": ["weekend"], "has": ["wifi", "quiet", "garden"] },
+    {
+      "id": "foz",
+      "open": ["evening", "weekend"],
+      "has": ["wifi", "food", "bikes"]
+    },
+    {
+      "id": "graca",
+      "open": ["early", "weekend"],
+      "has": ["wifi", "power", "quiet", "printer"]
+    },
+    {
+      "id": "horta",
+      "open": ["early", "weekend"],
+      "has": ["wifi", "power", "garden", "food"]
+    },
+    { "id": "ilha", "open": ["evening"], "has": ["wifi", "power", "calls"] },
+    {
+      "id": "jardim",
+      "open": ["weekend"],
+      "has": ["wifi", "power", "quiet", "food", "garden"]
+    },
+    {
+      "id": "livraria",
+      "open": ["evening", "weekend"],
+      "has": ["power", "quiet", "printer"]
+    },
+    {
+      "id": "matriz",
+      "open": ["early", "evening"],
+      "has": ["wifi", "power", "quiet", "calls", "bikes"]
+    }
+  ],
+  "showOne": "Show 1 place",
+  "showMany": "Show {count} places",
+  "showNone": "No place has all of it",
+  "previewTitle": "One, several, or a few at most",
+  "previewNote": "At the limit the chosen chips answer a press, because one of them has to go.",
+  "limitName": "Three at most",
+  "limitApi": "limit={3}",
+  "limitLabel": "What should we suggest?",
+  "interests": [
+    { "value": "walks", "label": "Walks" },
+    { "value": "food", "label": "Food" },
+    { "value": "music", "label": "Music" },
+    { "value": "books", "label": "Books" },
+    { "value": "gardens", "label": "Gardens" },
+    { "value": "sea", "label": "Sea" }
+  ],
+  "scrollName": "One line",
+  "scrollApi": "layout=\"scroll\"",
+  "scrollLabel": "Recipes",
+  "recipes": [
+    { "value": "all", "label": "All" },
+    { "value": "breakfast", "label": "Breakfast" },
+    { "value": "soup", "label": "Soup" },
+    { "value": "pasta", "label": "Pasta" },
+    { "value": "bread", "label": "Bread" },
+    { "value": "salad", "label": "Salad" },
+    { "value": "dessert", "label": "Dessert" }
+  ],
+  "oneName": "One of a few",
+  "oneApi": "type=\"single\"",
+  "oneLabel": "Shoe size",
+  "sizes": [
+    { "value": "38", "label": "38" },
+    { "value": "39", "label": "39" },
+    { "value": "40", "label": "40" },
+    { "value": "41", "label": "41", "disabled": true },
+    { "value": "42", "label": "42" }
+  ],
+  "smallName": "Small, without a title",
+  "smallApi": "size=\"sm\" showLabel={false}",
+  "smallLabel": "Messages",
+  "messages": [
+    { "value": "unread", "label": "Unread", "count": 4 },
+    { "value": "files", "label": "With files", "count": 18 },
+    { "value": "flagged", "label": "Flagged", "count": 2 }
+  ],
+  "installCommand": "npx touchmade add chip-group",
+  "manualImport": "import { ChipGroup } from 'touchmade/chip-group'",
+  "codeSample": "import { useState } from 'react'\nimport { ChipGroup } from 'touchmade/chip-group'\n\nexport function PlaceFilters() {\n  const [needs, setNeeds] = useState(['wifi'])\n\n  return (\n    <>\n      <ChipGroup\n        chips={[\n          { value: 'wifi', label: 'Wi-Fi', icon: 'wifi', count: 11 },\n          { value: 'power', label: 'Power', icon: 'plug', count: 9 },\n          { value: 'garden', label: 'Garden', icon: 'leaf', count: 4 },\n          { value: 'bikes', label: 'Bike rack', icon: 'bike', count: 3 },\n        ]}\n        label=\"What you need\"\n        onValueChange={setNeeds}\n        type=\"multiple\"\n        value={needs}\n        visibleCount={2}\n      />\n\n      <ChipGroup\n        chips={[\n          { value: 'any', label: 'Any time' },\n          { value: 'early', label: 'Before 8' },\n          { value: 'evening', label: 'After 20' },\n        ]}\n        defaultValue=\"any\"\n        label=\"Open\"\n        layout=\"scroll\"\n        type=\"single\"\n      />\n    </>\n  )\n}",
+  "api": [
+    {
+      "name": "type",
+      "kind": "'single' | 'multiple'",
+      "notes": "One chip or several. Required."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The title of the group. Required."
+    },
+    {
+      "name": "chips",
+      "kind": "ChipGroupChip[]",
+      "notes": "Each has value and label, and optionally icon, count and disabled. Required."
+    },
+    {
+      "name": "value",
+      "kind": "string | string[]",
+      "notes": "What is chosen, held by your app. A list when the type is 'multiple'."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | string[]",
+      "notes": "What is chosen at first when the group holds it itself."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(value: string | string[]) => void",
+      "notes": "Someone chose or let go. A list when the type is 'multiple'."
+    },
+    {
+      "name": "limit",
+      "kind": "number",
+      "notes": "How many can be chosen at most. Shows the count beside the title. Only for 'multiple'."
+    },
+    {
+      "name": "layout",
+      "kind": "'wrap' | 'scroll'",
+      "notes": "On as many lines as it needs, or on one line that scrolls. Default 'wrap'."
+    },
+    {
+      "name": "visibleCount",
+      "kind": "number",
+      "notes": "How many chips show before \"3 more\". A chosen chip is never hidden. Only for 'wrap'."
+    },
+    {
+      "name": "size",
+      "kind": "'sm' | 'md' | 'lg'",
+      "notes": "How high the chips are. The place to touch stays 44 high. Default 'md'."
+    },
+    {
+      "name": "showLabel",
+      "kind": "boolean",
+      "notes": "Off, the title is only heard with a screen reader. Default true."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Dims all chips and keeps them as they are. Default false."
+    },
+    {
+      "name": "fadeColor",
+      "kind": "string",
+      "notes": "The color behind a line that scrolls, for the soft ends on a phone. Default the page."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<ChipGroupWords>",
+      "notes": "Other words for more, fewer, chosenCount and limitReached."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Without it, the entrance of your design."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}

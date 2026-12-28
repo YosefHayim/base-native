@@ -3,6 +3,7 @@ import { Button } from 'touchmade/button'
 import { ShareSheet } from 'touchmade/share-sheet'
 
 import copy from '@/copy/share-sheet.json'
+import { giveFace } from '@/docs/example-people'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 export function ShareSheetPreview() {
@@ -35,8 +36,8 @@ function PeopleExample() {
         onOpenChange={setIsOpen}
         open={isOpen}
         people={[
-          { id: 'noa', name: copy.noa },
-          { id: 'omar', name: copy.omar },
+          giveFace({ id: 'noa', name: copy.noa }),
+          giveFace({ id: 'omar', name: copy.omar }),
         ]}
         targets={[
           { id: 'messages', label: copy.messages, icon: 'chat' },

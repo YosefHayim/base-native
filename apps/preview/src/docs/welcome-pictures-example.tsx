@@ -4,6 +4,7 @@ import { OfflineOutbox, type OutboxItem } from 'touchmade/offline-outbox'
 
 import boardCopy from '@/copy/team-board.json'
 import copy from '@/copy/welcome-screen.json'
+import { facesByName } from '@/docs/example-people'
 import { TeamBoard } from '@/docs/team-board-example'
 
 const waitingItems: OutboxItem[] = copy.waiting.map(function toItem(waiting) {
@@ -41,7 +42,12 @@ export function PeoplePicture() {
             {names.map(function showPerson(name) {
               return (
                 <View key={name} style={looks.person}>
-                  <Avatar entrance="pop" name={name} size="xl" />
+                  <Avatar
+                    entrance="pop"
+                    name={name}
+                    person={facesByName[name]}
+                    size="xl"
+                  />
                 </View>
               )
             })}
