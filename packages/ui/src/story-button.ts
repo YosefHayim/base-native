@@ -1,5 +1,5 @@
-import { drawRoundButton } from './scene-button'
-import { readShare, round, settle, shake } from './scene-motion'
+import { drawRoundButton, SCENE_BUTTON_RADIUS } from './scene-button'
+import { readShare, settle, shake } from './scene-motion'
 import type { PlacedSceneMoment, SceneArt } from './theme-scene'
 
 interface StoryButton {
@@ -53,31 +53,46 @@ export function drawStoryButton(
   const squeezed = left + cameHome
   const newShare = readShare(seconds, changesAt, changesAt + CHANGE_SECONDS)
 
-  const shapes = drawRoundButton({
+  const look = {
     place: button,
     turned: moonShare,
     isMirrored,
     wide: 1 + squeezed * 0.12,
     high: 1 - squeezed * 0.16,
     rotation: (1 - changed) * newShare * 40,
-  })
+  }
 
   if (newShare == 1) {
+    const shapes = drawRoundButton(look)
+
     return [{ place: 'over-both', theme: newTheme, shapes }]
   }
 
-  const oldButton: SceneArt = { place: 'over-both', theme: oldTheme, shapes }
+  const oldButton: SceneArt = {
+    place: 'over-both',
+    theme: oldTheme,
+    shapes: drawRoundButton(look),
+  }
 
-  if (newShare == 0) {
+  if (newShare < 0.05) {
     return [oldButton]
   }
 
-  // The new one fades in above the old one, so the button is never empty.
+  // The new one grows in front of the old one. If it faded in, both signs would
+  // be grey on grey for a moment, and the button would look empty.
+  const high = look.high * newShare
+  const middle = {
+    x: button.x,
+    y: button.y - SCENE_BUTTON_RADIUS * (look.high - high),
+  }
   const newButton: SceneArt = {
     place: 'over-both',
     theme: newTheme,
-    shapes: shapes.map(function fadeIn(shape) {
-      return { ...shape, opacity: round(newShare) }
+    shapes: drawRoundButton({
+      ...look,
+      place: middle,
+      wide: look.wide * newShare,
+      high,
     }),
   }
 

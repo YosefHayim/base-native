@@ -16,6 +16,7 @@ import { signScene } from './sign-scene'
 import { skaterScene } from './skater-scene'
 import { skeletonScene } from './skeleton-scene'
 import { swallowScene } from './swallow-scene'
+import { tableclothScene } from './tablecloth-scene'
 import { zipScene } from './zip-scene'
 
 // All scenes, for a page that shows them. An app imports only the one it plays,
@@ -25,6 +26,7 @@ export const THEME_SCENES: readonly PlayableScene[] = [
   samuraiScene,
   ninjaScene,
   recordScene,
+  tableclothScene,
   screwScene,
   swallowScene,
   airCushionScene,

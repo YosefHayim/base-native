@@ -270,6 +270,7 @@
     "./samurai-scene": "./src/samurai-scene.ts",
     "./ninja-scene": "./src/ninja-scene.ts",
     "./record-scene": "./src/record-scene.ts",
+    "./tablecloth-scene": "./src/tablecloth-scene.ts",
     "./screw-scene": "./src/screw-scene.ts",
     "./swallow-scene": "./src/swallow-scene.ts",
     "./air-cushion-scene": "./src/air-cushion-scene.ts",

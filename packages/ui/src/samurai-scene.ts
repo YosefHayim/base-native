@@ -24,7 +24,7 @@ import {
   STORY_TO_DARK,
   STORY_TO_LIGHT,
 } from './samurai-story'
-import { drawRoundButton, SCENE_BUTTON_RADIUS } from './scene-button'
+import { SCENE_BUTTON_RADIUS } from './scene-button'
 import {
   clamp,
   drawLine,
@@ -33,13 +33,11 @@ import {
   mixPoints,
   moveAlongAngle,
   readShare,
-  round,
-  settle,
-  shake,
   slowDown,
   writePoint,
 } from './scene-motion'
 import { drawPolygon, type Point } from './spread-outlines'
+import { drawStoryButton, pickThemes } from './story-button'
 import {
   layPages,
   type PagePiece,
@@ -72,7 +70,7 @@ function drawSamuraiScene(moment: PlacedSceneMoment): ScenePicture {
 
   const cuts: SceneArt = {
     place: 'over-both',
-    theme: pickOldTheme(moment),
+    theme: pickThemes(moment).oldTheme,
     shapes: [
       ...drawLightInCuts(seconds, moment),
       ...drawStrikes(seconds, story, moment),
@@ -103,22 +101,6 @@ function readSeconds({ action }: PlacedSceneMoment, story: SamuraiStory) {
   }
 
   return 0
-}
-
-function pickOldTheme({ isGettingDark }: PlacedSceneMoment) {
-  if (isGettingDark) {
-    return 'light'
-  }
-
-  return 'dark'
-}
-
-function pickNewTheme({ isGettingDark }: PlacedSceneMoment) {
-  if (isGettingDark) {
-    return 'dark'
-  }
-
-  return 'light'
 }
 
 // The page
@@ -464,72 +446,22 @@ function drawButton(
   story: SamuraiStory,
   moment: PlacedSceneMoment,
 ): SceneArt[] {
-  const { button, isGettingDark, isMirrored } = moment
-  const changesAt = findChangeAtButton(moment)
-  const changed = readShare(seconds, changesAt, changesAt + 0.12)
-  const turned = settle({
-    secondsSince: seconds - changesAt,
-    calming: 9,
-    swingsPerSecond: 1.6,
-  })
-  let moonShare = Math.min(turned, 1)
-
-  if (isGettingDark == false) {
-    moonShare = 1 - moonShare
-  }
-
-  const pushed = shake({
-    secondsSince: seconds,
-    calming: 11,
-    swingsPerSecond: 3.4,
-  })
-  const caught = shake({
-    secondsSince: seconds - story.home.end + 0.06,
-    calming: 16,
-    swingsPerSecond: 5,
-  })
-  const squeezed = (pushed + caught) * readShare(story.end, seconds, story.end)
-  const isOver = seconds >= story.end
-
-  const shapes = [
-    ...drawRoundButton({
-      place: button,
-      turned: finish(moonShare, isOver, Number(isGettingDark)),
-      isMirrored,
-      wide: finish(1 + squeezed * 0.12, isOver, 1),
-      high: finish(1 - squeezed * 0.16, isOver, 1),
-      rotation: finish((1 - turned) * changed * 40, isOver, 0),
-    }),
-    ...drawBandOnButton(seconds, moment),
-  ]
-
-  if (changed == 0) {
-    return [{ place: 'over-both', theme: pickOldTheme(moment), shapes }]
-  }
-
-  if (changed == 1) {
-    return [{ place: 'over-both', theme: pickNewTheme(moment), shapes }]
-  }
-
-  // The new one fades in above the old one, so the button is never empty.
-  return [
-    { place: 'over-both', theme: pickOldTheme(moment), shapes },
+  const button = drawStoryButton(
     {
-      place: 'over-both',
-      theme: pickNewTheme(moment),
-      shapes: shapes.map(function fadeIn(shape) {
-        return { ...shape, opacity: round(changed) }
-      }),
+      seconds,
+      changesAt: findChangeAtButton(moment),
+      homeAt: story.home.end - 0.06,
+      end: story.end,
     },
-  ]
-}
-
-function finish(moving: number, isOver: boolean, resting: number): number {
-  if (isOver) {
-    return resting
+    moment,
+  )
+  const band: SceneArt = {
+    place: 'over-both',
+    theme: pickThemes(moment).oldTheme,
+    shapes: drawBandOnButton(seconds, moment),
   }
 
-  return moving
+  return [...button, band]
 }
 
 function findChangeAtButton(moment: PlacedSceneMoment): number {
