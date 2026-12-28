@@ -77,10 +77,10 @@ async function turnToTheBack({ canvas, userEvent }: PlayStep) {
 
 async function readOnly({ canvas }: PlayStep) {
   await expect(
-    canvas.getByRole('button', { name: 'Left shoulder, Strong' }),
+    await canvas.findByRole('button', { name: 'Left shoulder, Strong' }),
   ).toBeDisabled()
   await expect(
-    canvas.getByRole('button', { name: 'Joelho esquerdo, Médio' }),
+    await canvas.findByRole('button', { name: 'Joelho esquerdo, Médio' }),
   ).toBeEnabled()
 }
 

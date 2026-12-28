@@ -4,7 +4,7 @@ import { MobileAppStoreButtonsPage } from '@/pages/mobile-app-store-buttons-page
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'App store buttons',
+    'Mobile app store buttons',
     '/components/mobile-app-store-buttons',
     copy.description,
   )

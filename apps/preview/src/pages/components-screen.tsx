@@ -12,6 +12,13 @@ import { listGroupEntries } from '@/docs/docs-groups'
 import { PageTitle } from '@/docs/page-title'
 import en from '@/en.json'
 
+// As many as the largest window shows before anybody scrolls.
+const FIRST_CARD_COUNT = 15
+
+const firstEntries = componentGroups
+  .flatMap(listGroupEntries)
+  .slice(0, FIRST_CARD_COUNT)
+
 interface GalleryCellProps {
   entry: CatalogueLiveEntry
 }
@@ -29,7 +36,7 @@ export function ComponentsScreen() {
 
   return (
     <View style={looks.page}>
-      <PageTitle title={en.componentsTitle} />
+      <PageTitle title={writeWithComponentCount(en.componentsSearchTitle)} />
 
       <View style={looks.heading}>
         <Text aria-level={1} role="heading" style={looks.title}>
@@ -71,7 +78,10 @@ function GalleryCell({ entry }: GalleryCellProps) {
 
   return (
     <View style={[looks.cell, pickCellWidth(viewport.width)]}>
-      <CatalogueCard entry={entry} />
+      <CatalogueCard
+        entry={entry}
+        isDrawnFromStart={firstEntries.includes(entry)}
+      />
     </View>
   )
 }

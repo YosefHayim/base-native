@@ -4,7 +4,7 @@ import { SocialButtonPage } from '@/pages/social-button-page'
 
 export function generateMetadata() {
   return writeControlMetadata(
-    'Social button',
+    'Social buttons',
     '/components/social-button',
     copy.description,
   )
