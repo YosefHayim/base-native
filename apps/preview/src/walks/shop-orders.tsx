@@ -1,14 +1,12 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { englishCheckoutScreenWords } from 'touchmade/checkout-screen-words'
 import type { Design } from 'touchmade/design'
-import { useDesign, useLooks } from 'touchmade/design-provider'
-import { Icon, type IconName } from 'touchmade/icon'
-import { OrderSummary } from 'touchmade/order-summary'
+import { useLooks } from 'touchmade/design-provider'
 import { readOrderTotal } from 'touchmade/order-summary-sums'
 import {
   type OrderArrival,
   type OrderCourier,
+  type OrderLink,
   OrderTrackingScreen,
 } from 'touchmade/order-tracking-screen'
 import { type ReceiptLine, ReceiptPrinter } from 'touchmade/receipt-printer'
@@ -33,11 +31,8 @@ import {
   reasons,
   type ShopReturn,
   SmallPhoto,
-  shopCurrency,
-  shopLocale,
   shopWords,
   writeAmount,
-  writePhotoLines,
 } from './shop-data'
 import { readMoneyBack, writeOrderAmounts } from './shop-rules'
 
@@ -89,7 +84,8 @@ export function PaidScreen({
 interface TrackingScreenProps extends OrderScreenProps {
   onLookAgain: () => Promise<void>
   onWrite: () => void
-  onOpenOrder: () => void
+  onOpenReceipt: () => void
+  onSendBack: () => void
   onBack: () => void
 }
 
@@ -98,7 +94,8 @@ export function TrackingScreen({
   insets,
   onLookAgain,
   onWrite,
-  onOpenOrder,
+  onOpenReceipt,
+  onSendBack,
   onBack,
 }: TrackingScreenProps) {
   const { stopPlace, deliveryId, arrivedOn } = order
@@ -122,6 +119,12 @@ export function TrackingScreen({
       insets={insets}
       map={courier != null && <DeliveryMapPicture />}
       orderNumber={order.id}
+      receipt={{
+        title: shopWords.receipt,
+        line: shopWords.receiptLine,
+        onPress: onOpenReceipt,
+      }}
+      returns={writeReturns(order, onSendBack)}
       stops={listStops(route, stopPlace)}
       things={order.items.map(function showThing(item) {
         return {
@@ -131,9 +134,7 @@ export function TrackingScreen({
           picture: item.picture,
         }
       })}
-      words={{ help: shopWords.receiptAndReturns }}
       onBack={onBack}
-      onHelp={onOpenOrder}
       onMessage={onWrite}
       {...(arrivedOn == null && { updatedAt: route.times[stopPlace] })}
       {...(hasArrived(order) == false && { onRefresh: onLookAgain })}
@@ -144,85 +145,20 @@ export function TrackingScreen({
   )
 }
 
-interface OrderDetailsProps extends OrderScreenProps {
-  onOpenReceipt: () => void
-  onSendBack: () => void
-  onBack: () => void
-}
+function writeReturns(order: Order, onSendBack: () => void): OrderLink {
+  const title = shopWords.sendBack
 
-export function OrderDetails({
-  order,
-  insets,
-  onOpenReceipt,
-  onSendBack,
-  onBack,
-}: OrderDetailsProps) {
-  const { sentBack } = order
-  const amounts = writeOrderAmounts(order, order.deliveryId)
-  const canSendBack = hasArrived(order) && sentBack == null
-  let sendBackLine = shopWords.sendBackLine
+  if (order.sentBack != null) {
+    const amount = writeAmount(order.sentBack.cents)
+
+    return { title, line: shopWords.sentBack.replace('{amount}', amount) }
+  }
 
   if (hasArrived(order) == false) {
-    sendBackLine = shopWords.sendBackLater
+    return { title, line: shopWords.sendBackLater }
   }
 
-  if (sentBack != null) {
-    sendBackLine = shopWords.sentBack.replace(
-      '{amount}',
-      writeAmount(sentBack.cents),
-    )
-  }
-
-  return (
-    <ScreenFrame
-      insets={insets}
-      line={shopWords.orderedOn.replace('{date}', order.orderedOn)}
-      title={shopWords.order.replace('{number}', order.id)}
-      onBack={onBack}
-    >
-      <ScreenRowGroup>
-        <ScreenRow
-          line={shopWords.receiptLine}
-          sign={<RowSign name="receipt" />}
-          title={shopWords.receipt}
-          onPress={onOpenReceipt}
-        />
-        <ScreenRow
-          line={sendBackLine}
-          sign={<RowSign name="undo" />}
-          title={shopWords.sendBack}
-          {...(canSendBack && { onPress: onSendBack })}
-        />
-      </ScreenRowGroup>
-
-      <OrderSummary
-        {...amounts}
-        currency={shopCurrency}
-        defaultOpen={true}
-        entrance="none"
-        folding="always"
-        labels={{ countPieces: countThings }}
-        lines={writePhotoLines(order.items)}
-        locale={shopLocale}
-        variant="ghost"
-      />
-    </ScreenFrame>
-  )
-}
-
-// The same words as in the checkout.
-function countThings(pieces: number) {
-  if (pieces == 1) {
-    return englishCheckoutScreenWords.onePiece
-  }
-
-  return englishCheckoutScreenWords.pieces.replace('{count}', String(pieces))
-}
-
-function RowSign({ name }: { name: IconName }) {
-  const design = useDesign()
-
-  return <Icon color={design.foreground} height={22} name={name} width={22} />
+  return { title, line: shopWords.sendBackLine, onPress: onSendBack }
 }
 
 interface ReceiptScreenProps extends OrderScreenProps {

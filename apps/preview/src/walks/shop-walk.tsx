@@ -32,7 +32,6 @@ import {
 } from './shop-data'
 import { ShopFront } from './shop-front'
 import {
-  OrderDetails,
   PaidScreen,
   ReceiptScreen,
   SendBackScreen,
@@ -52,7 +51,7 @@ type ShopScreen =
   | { name: 'address' | 'delivery' | 'payment' }
   | { name: 'product'; productId: string }
   | { name: 'paid' | 'tracking' | 'courier'; orderId: string }
-  | { name: 'order' | 'receipt' | 'send-back' | 'sent-back'; orderId: string }
+  | { name: 'receipt' | 'send-back' | 'sent-back'; orderId: string }
 
 type ShopMoves = ScreenMoves<ShopScreen>
 type OrderScreenName = Extract<ShopScreen, { orderId: string }>['name']
@@ -298,7 +297,8 @@ export function ShopWalk({
             onLookAgain={function lookAgain() {
               return shop.lookAgain(order)
             }}
-            onOpenOrder={openNext('order')}
+            onOpenReceipt={openNext('receipt')}
+            onSendBack={openNext('send-back')}
             onWrite={openNext('courier')}
           />
         )
@@ -318,16 +318,6 @@ export function ShopWalk({
           />
         )
       }
-
-      case 'order':
-        return (
-          <OrderDetails
-            {...frame}
-            onBack={moves.goBack}
-            onOpenReceipt={openNext('receipt')}
-            onSendBack={openNext('send-back')}
-          />
-        )
 
       case 'receipt':
         return <ReceiptScreen {...frame} onBack={moves.goBack} />
@@ -439,9 +429,6 @@ function nameScreen(screen: ShopScreen): string {
 
     case 'tracking':
       return shopWords.tracking.replace('{number}', screen.orderId)
-
-    case 'order':
-      return shopWords.order.replace('{number}', screen.orderId)
   }
 }
 
@@ -474,6 +461,7 @@ function Cart({
       locale={shopLocale}
       onBack={onBack}
       onCheckCoupon={shop.checkCoupon}
+      onCouponChange={shop.changeCoupon}
       onCheckout={function checkOut(cart) {
         shop.startCheckout(cart)
         onCheckout()

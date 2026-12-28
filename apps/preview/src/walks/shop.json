@@ -46,8 +46,6 @@
     "orderLabel": "Order",
     "follow": "Follow your order",
     "backToShop": "Back to the shop",
-    "receiptAndReturns": "Receipt and returns",
-    "orderedOn": "Ordered on {date}",
     "receipt": "Receipt",
     "receiptLine": "Everything you paid, to the cent",
     "delivery": "Delivery",

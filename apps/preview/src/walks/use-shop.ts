@@ -103,6 +103,7 @@ export function useShop(startsAt: ShopStart) {
     recentSearches,
     chosenValues,
     changeItems: setKeptItems,
+    changeCoupon: setCoupon,
     changePayment: setPayment,
     typeAddress: setTypedAddress,
     chooseAddress: setAddressId,
@@ -136,17 +137,7 @@ export function useShop(startsAt: ShopStart) {
     ): Promise<CouponAnswer> {
       await waitLikeANetwork()
 
-      const answer = answerCoupon(code, lines)
-
-      if (answer.status == 'applied') {
-        setCoupon({ code, savings: answer.savings })
-      }
-
-      if (answer.status != 'applied' && code == coupon?.code) {
-        setCoupon(null)
-      }
-
-      return answer
+      return answerCoupon(code, lines)
     },
 
     startCheckout(cart: CheckedOutCart) {
@@ -157,7 +148,6 @@ export function useShop(startsAt: ShopStart) {
         orderId = String(Number(orderId) + 1)
       }
 
-      setCoupon(cart.coupon)
       setCheckout({ orderId, items: cart.items, coupon: cart.coupon })
     },
 

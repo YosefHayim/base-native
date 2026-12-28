@@ -121,7 +121,6 @@ async function walkToTheEnd(step: PlayStep) {
   await press(step, 'Look again')
   await seesText(step, 'Mairead left it beside the plant.')
 
-  await press(step, 'Receipt and returns')
   await press(step, /^Receipt/)
   await seesTitle(step, 'Receipt')
   await seesText(step, '-€13.00')
@@ -137,7 +136,6 @@ async function walkToTheEnd(step: PlayStep) {
   await press(step, 'Done')
   await seesText(step, '€68.40 is on its way back to you')
 
-  await press(step, 'Back')
   await press(step, 'Back')
   await press(step, 'Back to the shop')
   await seesTitle(step, 'Harbour Clay')
@@ -179,6 +177,17 @@ export const TheLastOneIsAddedOnce: Story = {
   args: { startsAt: 'shop' },
   play: buyFromTheShelf,
 }
+
+async function takeTheCouponOut(step: PlayStep) {
+  await applyCoupon(step)
+  await press(step, 'Remove KILN10')
+
+  await press(step, 'Back')
+  await press(step, 'Open your cart, 3 things')
+  await expect(await findInFront(step, 'button', 'Add a coupon')).toBeVisible()
+}
+
+export const ARemovedCouponStaysAway: Story = { play: takeTheCouponOut }
 
 async function openEmptyCart(step: PlayStep) {
   await press(step, 'Open your cart')
