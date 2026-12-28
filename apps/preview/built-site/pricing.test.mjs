@@ -58,6 +58,14 @@ async function openPricing(viewport) {
   return page
 }
 
+// A phone changes from its picture to the live screen. Its place stays, and the
+// row never stands still for a usual press.
+async function pressTheFirstPhone(page) {
+  await page
+    .locator('.pricing-place', { hasText: 'Book your visit in a minute' })
+    .click({ force: true })
+}
+
 function readFocusedId(page) {
   return async function readId() {
     return page.evaluate(function readFocused() {
@@ -218,7 +226,7 @@ function describePricing() {
       }
     }
 
-    await page.getByText('Book your visit in a minute').click({ force: true })
+    await pressTheFirstPhone(page)
     await walkTo('Choose a service')
     await openPhone.getByRole('button', { name: 'Color and cut' }).click()
     await walkTo('Confirm and pay')
@@ -413,7 +421,7 @@ function describePricing() {
   test('Continue inside a phone takes the keyboard to the next phone', async function keepsFocus() {
     const page = await openPricing(laptop)
 
-    await page.getByText('Book your visit in a minute').click({ force: true })
+    await pressTheFirstPhone(page)
     await page
       .locator('.pricing-place[data-open=true]')
       .getByRole('button', { name: 'Book a visit' })
