@@ -202,12 +202,12 @@ export function PaywallScreen({
       <ScreenFrame
         backLabel={words.close}
         backSign="close"
-        footer={isLow == false && footer}
         insets={insets}
         picture={picture}
         title={title}
         onBack={onClose}
         {...(line != null && { line })}
+        {...(isLow == false && { footer })}
       >
         <View style={[looks.parts, isShortPhone && looks.shortParts]}>
           <View style={[looks.benefits, isShortPhone && looks.shortBenefits]}>

@@ -31,6 +31,7 @@ export type { VideoSurfaceProps } from './video-surface'
 
 const englishWords = {
   // Only heard, with a screen reader.
+  play: 'Play',
   mute: 'Mute',
   unmute: 'Unmute',
   seek: 'Seek',
@@ -201,6 +202,7 @@ function Poster({
   thumbnailUrl: string | null
 }) {
   const looks = useLooks(describeLooks)
+  const words = useWords('videoPlayer', englishWords)
 
   if (isVisible == false) {
     return null
@@ -209,7 +211,12 @@ function Poster({
   const posterLook = pickPosterLook(size, looks)
 
   return (
-    <Pressable accessibilityRole="button" style={posterLook} onPress={onPlay}>
+    <Pressable
+      accessibilityLabel={words.play}
+      accessibilityRole="button"
+      style={posterLook}
+      onPress={onPlay}
+    >
       <PosterImage thumbnailUrl={thumbnailUrl} />
       <PosterVeil isVisible={showVeil} />
       <PlayButton mark="play" size="lg" />
@@ -351,6 +358,7 @@ function SpeedButton({
 function ControlBar({
   currentSeconds,
   durationSeconds,
+  hasPlayButton,
   isMuted,
   isPlaying,
   onFullscreen,
@@ -368,6 +376,7 @@ function ControlBar({
   volume: number
   currentSeconds: number
   durationSeconds: number
+  hasPlayButton: boolean
   isMuted: boolean
   isPlaying: boolean
   onFullscreen: () => void
@@ -396,7 +405,9 @@ function ControlBar({
   const isLengthKnown = Number.isFinite(durationSeconds) && durationSeconds > 0
   const showsLength = showsTime && isLengthKnown
 
-  const playButton = <PlayButton mark={mark} size="sm" onPress={onPlay} />
+  const playButton = hasPlayButton && (
+    <PlayButton mark={mark} size="sm" onPress={onPlay} />
+  )
 
   const seekLine = (
     <>
@@ -629,6 +640,8 @@ export function VideoPlayer({
           <ControlBar
             currentSeconds={currentSeconds}
             durationSeconds={durationSeconds}
+            // The poster already has the large one.
+            hasPlayButton={showsPoster == false}
             isMuted={isMuted}
             isPlaying={isPlaying}
             playbackRate={playbackRate}
