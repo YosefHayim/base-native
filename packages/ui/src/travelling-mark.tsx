@@ -88,6 +88,7 @@ interface TravellingMarkRoomProps extends MarkLook, ViewProps {
   // Over its stops instead of behind their words. Stops that give the mark their
   // words in its own color need this.
   inFront?: boolean
+  ref?: NodeRef
   style?: StyleProp<ViewStyle>
 }
 

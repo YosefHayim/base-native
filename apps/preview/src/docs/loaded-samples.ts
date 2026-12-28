@@ -5,6 +5,7 @@ import type { CatalogueHref } from './catalogue'
 type SamplesByHref = Readonly<Record<CatalogueHref, ComponentType>>
 
 const samplesOnTheirWay = new Map<string, Promise<ComponentType>>()
+const lostSamples = new Set<string>()
 const samplesThatArrived = new Map<string, ComponentType>()
 
 export const loadedSamples = {
@@ -32,6 +33,16 @@ export const loadedSamples = {
 
     return sampleOnItsWay
   },
+
+  // For a new try. A lost sample isn't asked for again without this, or a page
+  // without a connection would never stop asking.
+  forgetLost() {
+    for (const href of lostSamples) {
+      samplesOnTheirWay.delete(href)
+    }
+
+    lostSamples.clear()
+  },
 }
 
 async function loadSample(href: CatalogueHref) {
@@ -44,8 +55,7 @@ async function loadSample(href: CatalogueHref) {
 
     return Sample
   } catch (error) {
-    // Asked for again the next time.
-    samplesOnTheirWay.delete(href)
+    lostSamples.add(href)
 
     throw error
   }

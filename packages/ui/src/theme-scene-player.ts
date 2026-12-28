@@ -9,6 +9,7 @@ import {
   type SceneMoment,
   type ScenePromise,
   type SceneScreen,
+  type SquarePainter,
   type ThemeScene,
 } from './theme-scene'
 
@@ -41,6 +42,7 @@ export interface SceneStage {
 export interface OpenPagesRequest {
   newTheme: ThemeOfScene
   furtherCopies: { old: number; new: number }
+  squarePainter?: SquarePainter | undefined
   // True while a hand still holds the rope. The app must not save this theme.
   isOnlyShown: boolean
 }
@@ -221,6 +223,7 @@ export function createScenePlayer({
     return stage.openPages({
       newTheme: pickOtherTheme(theme),
       furtherCopies: scene.furtherCopies ?? { old: 0, new: 0 },
+      squarePainter: scene.squarePainter,
       isOnlyShown,
     })
   }

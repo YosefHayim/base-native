@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router'
 import { useEffect } from 'react'
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
 import { design } from 'touchmade/design'
@@ -9,8 +10,14 @@ import {
 import { CatalogueCard } from '@/docs/catalogue-card'
 import { type ComponentGroup, componentGroups } from '@/docs/component-groups'
 import { listGroupEntries } from '@/docs/docs-groups'
+import { useSamplesTogether } from '@/docs/gallery-sample'
 import { PageTitle } from '@/docs/page-title'
 import en from '@/en.json'
+
+// As many as the largest window shows before anybody scrolls.
+const FIRST_CARD_COUNT = 15
+
+const firstEntries = listFirstEntries(componentGroups)
 
 interface GalleryCellProps {
   entry: CatalogueLiveEntry
@@ -18,19 +25,30 @@ interface GalleryCellProps {
 }
 
 export function ComponentsScreen() {
-  useEffect(function scrollToLinkedGroup() {
-    if (typeof document == 'undefined') {
-      return
-    }
+  // What stands behind the # in the address.
+  const { '#': linkedId = '' } = useLocalSearchParams<{ '#'?: string }>()
+  const entriesShownFirst = listEntriesShownFirst(linkedId)
 
-    const groupId = window.location.hash.slice(1)
+  useSamplesTogether(
+    entriesShownFirst.map(function readHref(entry) {
+      return entry.href
+    }),
+  )
 
-    document.getElementById(groupId)?.scrollIntoView({ block: 'start' })
-  }, [])
+  useEffect(
+    function scrollToLinkedGroup() {
+      if (typeof document == 'undefined') {
+        return
+      }
+
+      document.getElementById(linkedId)?.scrollIntoView({ block: 'start' })
+    },
+    [linkedId],
+  )
 
   return (
     <View style={looks.page}>
-      <PageTitle title={en.componentsTitle} />
+      <PageTitle title={writeWithComponentCount(en.componentsSearchTitle)} />
 
       <View style={looks.heading}>
         <Text aria-level={1} role="heading" style={looks.title}>
@@ -41,16 +59,48 @@ export function ComponentsScreen() {
         </Text>
       </View>
 
-      {componentGroups.map(showGroup)}
+      {componentGroups.map(function showGroup(group) {
+        return (
+          <GallerySection
+            key={group.id}
+            entriesShownFirst={entriesShownFirst}
+            group={group}
+          />
+        )
+      })}
     </View>
   )
 }
 
-function showGroup(group: ComponentGroup, groupPosition: number) {
+function listFirstEntries(groups: readonly ComponentGroup[]) {
+  return groups.flatMap(listGroupEntries).slice(0, FIRST_CARD_COUNT)
+}
+
+// A link such as /components#screens opens the page at that group.
+function listEntriesShownFirst(linkedId: string) {
+  const linkedPosition = componentGroups.findIndex(function isLinked(group) {
+    return group.id == linkedId
+  })
+
+  if (linkedPosition == -1) {
+    return firstEntries
+  }
+
+  const linkedAndLaterGroups = componentGroups.slice(linkedPosition)
+
+  return listFirstEntries(linkedAndLaterGroups)
+}
+
+interface GallerySectionProps {
+  group: ComponentGroup
+  entriesShownFirst: readonly CatalogueLiveEntry[]
+}
+
+function GallerySection({ group, entriesShownFirst }: GallerySectionProps) {
   const entries = listGroupEntries(group)
 
   return (
-    <View key={group.id} id={group.id} style={looks.group}>
+    <View id={group.id} style={looks.group}>
       <View style={looks.groupHeading}>
         <Text aria-level={2} role="heading" style={looks.groupTitle}>
           {group.title}
@@ -59,12 +109,12 @@ function showGroup(group: ComponentGroup, groupPosition: number) {
       </View>
 
       <View style={looks.grid}>
-        {entries.map(function showCard(entry, position) {
+        {entries.map(function showCard(entry) {
           return (
             <GalleryCell
               key={entry.href}
               entry={entry}
-              isShownFirst={groupPosition == 0 && position < CARDS_SHOWN_FIRST}
+              isShownFirst={entriesShownFirst.includes(entry)}
             />
           )
         })}
@@ -78,7 +128,11 @@ function GalleryCell({ entry, isShownFirst }: GalleryCellProps) {
 
   return (
     <View style={[looks.cell, pickCellWidth(viewport.width)]}>
-      <CatalogueCard entry={entry} isShownFirst={isShownFirst} />
+      <CatalogueCard
+        entry={entry}
+        isFarDown={firstEntries.includes(entry) == false}
+        isShownFirst={isShownFirst}
+      />
     </View>
   )
 }
@@ -96,9 +150,6 @@ function pickCellWidth(windowWidth: number) {
 }
 
 const cellGap = 8
-
-// As many as a large window shows below the heading.
-const CARDS_SHOWN_FIRST = 9
 
 const looks = StyleSheet.create({
   page: {

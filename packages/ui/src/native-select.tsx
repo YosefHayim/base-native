@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react'
 import {
-  Modal,
+  type KeyDownEvent,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -21,18 +21,14 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { FloatingPanel } from './floating-panel'
 import { ChevronDownMark } from './marks'
+import { opensPanel } from './panel-keys'
+import { PanelRow } from './panel-row'
 import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
 
 export type NativeSelectSize = 'sm' | 'md'
-
-interface TriggerFrame {
-  height: number
-  left: number
-  top: number
-  width: number
-}
 
 interface NativeSelectShare {
   isSelectDisabled: boolean
@@ -102,30 +98,22 @@ export function NativeSelectOption({
   const isSelected = share.selectedChoice == choice
   const isOptionBlocked = readIsOptionBlocked(share.isSelectDisabled, disabled)
   const selectedLook = pickSelectedLook(isSelected, looks)
-  const blockedLook = pickBlockedLook(isOptionBlocked, looks)
 
   function handleOptionPress() {
-    const isPressBlocked = isOptionBlocked
-
-    if (isPressBlocked) {
-      return
-    }
-
     share.choose(choice)
     share.closeList()
   }
 
   return (
-    <Pressable
-      accessibilityState={{ disabled: isOptionBlocked, selected: isSelected }}
-      aria-selected={isSelected}
+    <PanelRow
       disabled={isOptionBlocked}
-      role="option"
-      style={[looks.row, selectedLook, blockedLook, style]}
+      isChosen={isSelected}
       onPress={handleOptionPress}
+      role="option"
+      style={[selectedLook, style]}
     >
       <PlainWords style={looks.optionWords}>{children}</PlainWords>
-    </Pressable>
+    </PanelRow>
   )
 }
 
@@ -161,15 +149,12 @@ export function NativeSelect({
   const anchorNode = useRef<ViewInstance | null>(null)
   const [isListOpen, setIsListOpen] = useState(false)
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
-  const [triggerFrame, setTriggerFrame] = useState<TriggerFrame | null>(null)
 
   const selectedChoice = readSelectedChoice(controlledChoice, storedChoice)
   const chosenLabel = readChosenLabel(children, selectedChoice)
   const sizeLook = pickSizeLook(size, looks)
   const borderLook = pickBorderLook(invalid, looks)
   const blockedLook = pickBlockedLook(disabled, looks)
-  const placedList = readPlacedList(triggerFrame)
-  const isListShown = readIsListShown(isListOpen, placedList)
 
   function choose(choice: string) {
     const isUncontrolled = controlledChoice == null
@@ -187,50 +172,8 @@ export function NativeSelect({
     onValueChange(choice)
   }
 
-  function handleRequestClose() {
+  function closeList() {
     setIsListOpen(false)
-  }
-
-  // measureInWindow passes left, top, width, and height as four numbers.
-  function publishWindowFrame(
-    windowLeft: number,
-    windowTop: number,
-    windowWidth: number,
-    windowHeight: number,
-  ) {
-    const nextFrame = {
-      height: windowHeight,
-      left: windowLeft,
-      top: windowTop,
-      width: windowWidth,
-    }
-
-    function keepTriggerFrame(previousFrame: TriggerFrame | null) {
-      const isSameFrame = readIsSameFrame(previousFrame, nextFrame)
-
-      if (isSameFrame) {
-        return previousFrame
-      }
-
-      return nextFrame
-    }
-
-    setTriggerFrame(keepTriggerFrame)
-  }
-
-  function measureAnchor() {
-    const node = anchorNode.current
-    const isMissingNode = node == null
-
-    if (isMissingNode) {
-      return
-    }
-
-    node.measureInWindow(publishWindowFrame)
-  }
-
-  function handleAnchorLayout() {
-    measureAnchor()
   }
 
   function handleTriggerPress() {
@@ -240,26 +183,29 @@ export function NativeSelect({
       return
     }
 
-    measureAnchor()
     setIsListOpen(true)
+  }
+
+  function openWithKeys(event: KeyDownEvent) {
+    const { key } = event.nativeEvent
+
+    if (opensPanel(key) || key == ' ') {
+      event.preventDefault()
+      setIsListOpen(true)
+    }
   }
 
   const share: NativeSelectShare = {
     isSelectDisabled: disabled,
     selectedChoice,
     choose,
-    closeList: handleRequestClose,
+    closeList,
   }
 
   return (
     <Entrance preset={entrance}>
       <sharedNativeSelect.Provider value={share}>
-        <View
-          ref={anchorNode}
-          collapsable={false}
-          style={looks.anchor}
-          onLayout={handleAnchorLayout}
-        >
+        <View ref={anchorNode} collapsable={false} style={looks.anchor}>
           <Pressable
             accessibilityLabel={nameWithChoice(label, chosenLabel)}
             accessibilityRole="combobox"
@@ -267,6 +213,7 @@ export function NativeSelect({
             aria-expanded={isListOpen}
             disabled={disabled}
             style={[looks.trigger, sizeLook, borderLook, blockedLook, style]}
+            onKeyDown={openWithKeys}
             onPress={handleTriggerPress}
           >
             <PlainWords style={looks.chosen}>{chosenLabel}</PlainWords>
@@ -274,28 +221,25 @@ export function NativeSelect({
           </Pressable>
         </View>
 
-        <Modal
-          animationType="fade"
-          transparent
-          visible={isListShown}
-          onRequestClose={handleRequestClose}
+        <FloatingPanel
+          anchorRef={anchorNode}
+          canShrink
+          isAsWideAsAnchor
+          isOpen={isListOpen}
+          keys="list"
+          label={label}
+          onClose={closeList}
+          role="listbox"
+          scrolls
         >
-          <View style={looks.frame}>
-            <Pressable style={looks.backdrop} onPress={handleRequestClose} />
-
-            <View accessibilityViewIsModal style={[looks.list, placedList]}>
-              {children}
-            </View>
-          </View>
-        </Modal>
+          {children}
+        </FloatingPanel>
       </sharedNativeSelect.Provider>
     </Entrance>
   )
 }
 
 const FIELD_BORDER_WIDTH = 1
-
-const listLayer = 1
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -330,22 +274,6 @@ function describeLooks(design: Design) {
       color: design.foreground,
       fontSize: design.labelSize,
     },
-    frame: {
-      ...StyleSheet.absoluteFill,
-    },
-    backdrop: {
-      ...StyleSheet.absoluteFill,
-      backgroundColor: design.transparent,
-    },
-    list: {
-      zIndex: listLayer,
-      alignSelf: 'flex-start',
-      overflow: 'hidden',
-      borderWidth: FIELD_BORDER_WIDTH,
-      borderColor: design.border,
-      borderRadius: design.radiusMedium,
-      backgroundColor: design.background,
-    },
     group: {
       flexDirection: 'column',
     },
@@ -354,12 +282,6 @@ function describeLooks(design: Design) {
       fontSize: design.labelSize,
       paddingHorizontal: design.fieldPaddingHorizontal,
       paddingVertical: design.actionGap,
-    },
-    row: {
-      minHeight: design.controlHeight,
-      justifyContent: 'center',
-      paddingHorizontal: design.fieldPaddingHorizontal,
-      backgroundColor: design.transparent,
     },
     rowSelected: {
       backgroundColor: design.accent,
@@ -416,90 +338,6 @@ function pickSelectedLook(isSelected: boolean, looks: Looks) {
   }
 
   return null
-}
-
-function readListTop(frameTop: number, frameHeight: number) {
-  const listGap = 4
-
-  return frameTop + frameHeight + listGap
-}
-
-function placeList(
-  alignedLeft: number,
-  alignedTop: number,
-  triggerWidth: number,
-): ViewStyle {
-  return {
-    position: 'absolute',
-    top: alignedTop,
-    left: alignedLeft,
-    minWidth: triggerWidth,
-  }
-}
-
-function readPlacedList(frame: TriggerFrame | null): ViewStyle | null {
-  const isFrameMissing = frame == null
-
-  if (isFrameMissing) {
-    return null
-  }
-
-  const alignedTop = readListTop(frame.top, frame.height)
-
-  return placeList(frame.left, alignedTop, frame.width)
-}
-
-function readIsListShown(isOpen: boolean, placedList: ViewStyle | null) {
-  const isClosed = isOpen == false
-
-  if (isClosed) {
-    return false
-  }
-
-  const isUnplaced = placedList == null
-
-  if (isUnplaced) {
-    return false
-  }
-
-  return true
-}
-
-function readIsSameFrame(
-  previousFrame: TriggerFrame | null,
-  nextFrame: TriggerFrame,
-) {
-  const isMissingFrame = previousFrame == null
-
-  if (isMissingFrame) {
-    return false
-  }
-
-  const isLeftDifferent = previousFrame.left != nextFrame.left
-
-  if (isLeftDifferent) {
-    return false
-  }
-
-  const isTopDifferent = previousFrame.top != nextFrame.top
-
-  if (isTopDifferent) {
-    return false
-  }
-
-  const isWidthDifferent = previousFrame.width != nextFrame.width
-
-  if (isWidthDifferent) {
-    return false
-  }
-
-  const isHeightDifferent = previousFrame.height != nextFrame.height
-
-  if (isHeightDifferent) {
-    return false
-  }
-
-  return true
 }
 
 function readSelectedChoice(

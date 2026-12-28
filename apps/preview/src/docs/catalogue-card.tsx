@@ -9,9 +9,14 @@ import { HoverLink } from './hover-link'
 interface CatalogueCardProps {
   entry: CatalogueLiveEntry
   isShownFirst: boolean
+  isFarDown: boolean
 }
 
-export function CatalogueCard({ entry, isShownFirst }: CatalogueCardProps) {
+export function CatalogueCard({
+  entry,
+  isShownFirst,
+  isFarDown,
+}: CatalogueCardProps) {
   return (
     <HoverLink
       accessibilityLabel={entry.name}
@@ -19,7 +24,11 @@ export function CatalogueCard({ entry, isShownFirst }: CatalogueCardProps) {
       hoveredStyle={looks.hoveredCard}
       style={looks.card}
     >
-      <GallerySample href={entry.href} isShownFirst={isShownFirst} />
+      <GallerySample
+        href={entry.href}
+        isFarDown={isFarDown}
+        isShownFirst={isShownFirst}
+      />
 
       <View style={looks.caption}>
         <Text numberOfLines={1} style={looks.name}>

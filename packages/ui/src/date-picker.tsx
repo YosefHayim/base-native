@@ -20,6 +20,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useLocale } from './locale'
 import { ChevronDownMark } from './marks'
+import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
 import type { Clock, TimePickerLabels } from './time-picker-words'
 import { useIsInBuiltPage } from './use-is-in-built-page'
@@ -153,7 +154,7 @@ function DateFieldColumn({
     <View style={looks.column}>
       <View ref={field} collapsable={false} style={looks.fieldRow}>
         <Pressable
-          accessibilityLabel={labels.openCalendar}
+          accessibilityLabel={nameWithChoice(labels.openCalendar, fieldText)}
           accessibilityRole="button"
           accessibilityState={{ expanded: isCalendarOpen }}
           onPress={onFieldPress}
@@ -277,7 +278,7 @@ function PresetSection({
       />
 
       <Text
-        accessibilityLabel={labels.presetCaption}
+        accessibilityLabel={nameWithChoice(labels.presetCaption, presetLabel)}
         accessibilityLiveRegion="polite"
         style={looks.presetCaption}
       >

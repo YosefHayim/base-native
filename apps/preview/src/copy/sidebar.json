@@ -140,6 +140,31 @@
       "notes": "Extra layout on the root."
     },
     {
+      "name": "SidebarInput value",
+      "kind": "string",
+      "notes": "Text in the field. Leave out to let it manage itself."
+    },
+    {
+      "name": "SidebarInput defaultValue",
+      "kind": "string",
+      "notes": "Text in the field at first."
+    },
+    {
+      "name": "SidebarInput onChangeText",
+      "kind": "(typed: string) => void",
+      "notes": "Runs with the typed text after each change."
+    },
+    {
+      "name": "SidebarInput placeholder",
+      "kind": "string",
+      "notes": "Hint shown while the field is empty."
+    },
+    {
+      "name": "SidebarInput accessibilityLabel",
+      "kind": "string",
+      "notes": "Name of the field, for a screen reader."
+    },
+    {
       "name": "SidebarInput style",
       "kind": "StyleProp<TextStyle>",
       "notes": "Extra layout on the root."

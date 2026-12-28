@@ -1,10 +1,10 @@
 {
   "title": "Resizable",
-  "description": "Panels that share a row or a column. Drag the grip to move the split. Each panel stays at or above its minimum size.",
+  "description": "Panels that share a row or a column. Drag the grip, press it, or use the arrow keys to move the split. Each panel stays at or above its minimum size.",
   "leadingPanel": "One",
   "trailingPanel": "Two",
   "panelsTitle": "Panels",
-  "panelsNote": "Drag the grip. Each panel stays at or above its minimum size.",
+  "panelsNote": "Drag the grip, or press it for one step. Each panel stays at or above its minimum size.",
   "splitName": "Horizontal",
   "splitApi": "orientation=\"horizontal\"\nwithHandle",
   "installCommand": "npx touchmade add resizable",
@@ -55,6 +55,11 @@
       "name": "ResizableHandle withHandle",
       "kind": "boolean",
       "notes": "Default false."
+    },
+    {
+      "name": "ResizableHandle label",
+      "kind": "string",
+      "notes": "What a screen reader calls it. Default Panel size."
     },
     {
       "name": "ResizableHandle style",

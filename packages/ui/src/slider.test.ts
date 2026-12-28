@@ -5,6 +5,8 @@ import {
   readSliderThumbs,
   readThumbAfterAction,
   readThumbAfterKey,
+  readThumbDrag,
+  replaceThumb,
 } from './slider'
 
 function returnsThePassedThumbs() {
@@ -130,5 +132,89 @@ describe('the slider with a keyboard', function describeKeys() {
 
   test('another key is left to the page', function leavesOtherKeys() {
     expect(press('Tab')).toBeNull()
+  })
+})
+
+test('a slider whose steps stop short still reaches its end', function reachesTheEnd() {
+  expect(clampThumb(10, 0, 10, 3)).toBe(10)
+})
+
+test('one step back from the highest number skips no step', function stepsBack() {
+  const short = { min: 0, max: 10, step: 3 }
+
+  expect(
+    readThumbAfterAction({ ...short, thumb: 10, action: 'decrement' }),
+  ).toBe(9)
+  expect(
+    readThumbAfterAction({ ...short, thumb: 9, action: 'decrement' }),
+  ).toBe(6)
+  expect(
+    readThumbAfterAction({ ...short, thumb: 9, action: 'increment' }),
+  ).toBe(10)
+})
+
+test('a number between two steps goes to the next one', function goesToTheNext() {
+  const short = { thumb: 5, min: 0, max: 10, step: 3 }
+
+  expect(readThumbAfterAction({ ...short, action: 'increment' })).toBe(6)
+  expect(readThumbAfterAction({ ...short, action: 'decrement' })).toBe(3)
+})
+
+test('a small step is never skipped or repeated', function countsSmallSteps() {
+  const small = { min: 0, max: 1, step: 0.1 }
+
+  expect(
+    readThumbAfterAction({ ...small, thumb: 0.3, action: 'increment' }),
+  ).toBe(0.4)
+  expect(
+    readThumbAfterAction({ ...small, thumb: 0.3, action: 'decrement' }),
+  ).toBe(0.2)
+  expect(
+    readThumbAfterAction({ ...small, thumb: 0.7, action: 'decrement' }),
+  ).toBe(0.6)
+})
+
+test('small steps send the number that belongs to the step', function sendsShortNumbers() {
+  expect(clampThumb(0.3, 0, 1, 0.1)).toBe(0.3)
+  expect(clampThumb(0.7, 0, 1, 0.1)).toBe(0.7)
+  expect(clampThumb(0.15, 0.05, 1, 0.1)).toBe(0.15)
+})
+
+describe('a slider with two thumbs', function describeTwoThumbs() {
+  function dragTo(
+    across: number,
+    thumbs: readonly number[],
+    thumbIndex: number | null = null,
+  ) {
+    return readThumbDrag({
+      isRightToLeft: false,
+      thumbs,
+      min: 0,
+      max: 100,
+      step: 1,
+      orientation: 'horizontal',
+      trackLayout: { width: 100, height: 20 },
+      pointer: { across, down: 0 },
+      thumbIndex,
+    })
+  }
+
+  test('a thumb stops at the other one', function stopsAtTheOther() {
+    expect(replaceThumb([20, 50], 0, 70)).toEqual([50, 50])
+    expect(replaceThumb([20, 50], 1, 10)).toEqual([20, 20])
+    expect(dragTo(70, [20, 50], 0)?.nextThumbs).toEqual([50, 50])
+  })
+
+  test('one thumb goes anywhere on the slider', function goesAnywhere() {
+    expect(replaceThumb([20], 0, 70)).toEqual([70])
+  })
+
+  test('thumbs on one spot part the way the finger goes', function partTheWayItGoes() {
+    expect(dragTo(70, [0, 0])?.nextThumbs).toEqual([0, 70])
+    expect(dragTo(30, [50, 50])?.nextThumbs).toEqual([30, 50])
+  })
+
+  test('a finger resting on both thumbs picks neither yet', function waitsForAWay() {
+    expect(dragTo(50, [50, 50])).toBeNull()
   })
 })

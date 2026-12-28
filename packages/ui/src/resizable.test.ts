@@ -8,6 +8,10 @@ vi.mock('react', async function keepReactWithPlainState(importOriginal) {
   const react = await importOriginal<typeof import('react')>()
 
   function useState(initial: unknown) {
+    if (typeof initial == 'function') {
+      return [initial(), vi.fn()]
+    }
+
     return [initial, vi.fn()]
   }
 

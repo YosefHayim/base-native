@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   Animated,
   Easing,
@@ -53,11 +53,20 @@ export function HoldButton({
 
   const [width, setWidth] = useState(0)
   const [pressedQuestion, setPressedQuestion] = useState<string | null>(null)
-  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const [heldQuestion, setHeldQuestion] = useState<string | null>(null)
   const fingerStart = useRef({ pageX: 0, pageY: 0 })
   const hasFingerPressed = useRef(false)
 
+  const holdMilliseconds = pickHoldMilliseconds(risk)
   const isAskingAgain = pressedQuestion == question
+
+  // A hold belongs to the question it began with, so another one ends it.
+  const isHolding = heldQuestion == question
+
+  if (heldQuestion != null && isHolding == false) {
+    setHeldQuestion(null)
+  }
+
   const colors = pickHoldColors(risk, design)
   const label = pickLabel()
 
@@ -82,12 +91,32 @@ export function HoldButton({
   useEffect(
     function followQuestion() {
       return function endHold() {
-        clearTimeout(holdTimer.current)
-        holdTimer.current = undefined
         emptyHold(progress, timeScale)
       }
     },
     [question, progress, timeScale],
+  )
+
+  // The app may have changed what happens while the button was held.
+  const approveHold = useEffectEvent(function approveHold() {
+    approve()
+  })
+
+  // The clock decides, not the movement: where movement is off, one tap would
+  // be enough.
+  useEffect(
+    function approveAfterHolding() {
+      if (isHolding == false) {
+        return
+      }
+
+      const holdTimer = setTimeout(approveHold, holdMilliseconds)
+
+      return function stopHold() {
+        clearTimeout(holdTimer)
+      }
+    },
+    [isHolding, holdMilliseconds],
   )
 
   function pickLabel() {
@@ -99,20 +128,19 @@ export function HoldButton({
   }
 
   function letGo() {
-    clearTimeout(holdTimer.current)
-    holdTimer.current = undefined
+    setHeldQuestion(null)
     emptyHold(progress, timeScale)
   }
 
   function approve() {
+    // One question takes one answer, also when the app refuses it.
+    setPressedQuestion(null)
     letGo()
     vibrate('success')
     onApprove()
   }
 
   function startHolding() {
-    const holdMilliseconds = pickHoldMilliseconds(risk)
-
     // Not hurried by reduced motion: the filling shows how long is left.
     const filling = Animated.timing(progress, {
       toValue: 1,
@@ -122,11 +150,7 @@ export function HoldButton({
     })
 
     filling.start()
-
-    // The clock decides, not the movement: where movement is off, one tap would
-    // be enough.
-    clearTimeout(holdTimer.current)
-    holdTimer.current = setTimeout(approve, holdMilliseconds)
+    setHeldQuestion(question)
   }
 
   function handleTouchStart(event: GestureResponderEvent) {
@@ -137,8 +161,6 @@ export function HoldButton({
   }
 
   function handleTouchMove(event: GestureResponderEvent) {
-    const isHolding = holdTimer.current != null
-
     if (isHolding && hasSlidAway(fingerStart.current, event.nativeEvent)) {
       letGo()
     }

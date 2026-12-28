@@ -18,12 +18,14 @@ import { PageEnd, SimilarComponents } from './page-end'
 import { PageTitle } from './page-title'
 import { listPanelSettings } from './playground-section/drawing'
 import type { Playground } from './playground-section/playground'
+import { writeSearchTitle } from './search-words'
 import { SectionBar } from './section-bar'
 import { glideToSection } from './section-glide'
 import { DevicePiece } from './stage/device-window'
 import { hasChoices } from './stage/page-choices'
 import { Stage } from './stage/stage'
 import { useLinkedChoices } from './stage/use-linked-choices'
+import { ComponentStructuredData } from './structured-data'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
 import {
@@ -94,7 +96,8 @@ export function ComponentPage(props: ComponentPageProps) {
 
   return (
     <View id="component-page" style={looks.page}>
-      <PageTitle title={title} />
+      <PageTitle title={writeSearchTitle(title, pathname)} />
+      <ComponentStructuredData path={pathname} title={title} />
 
       <Stage
         // The built stage makes room for the one that the link chose.

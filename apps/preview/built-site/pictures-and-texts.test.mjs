@@ -132,7 +132,12 @@ function describePicturesAndTexts() {
     expect(listedTexts).toHaveLength(componentNames.length)
 
     for (const name of componentNames) {
-      expect(list, name).toContain(`](${siteUrl}/components/${name}.md): `)
+      const text = readBuiltFile(`/components/${name}.md`)
+      const pageTitle = text.split('\n')[0].replace('# ', '')
+
+      expect(list, name).toContain(
+        `- [${pageTitle}](${siteUrl}/components/${name}.md): `,
+      )
     }
   })
 }

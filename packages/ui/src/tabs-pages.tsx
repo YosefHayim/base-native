@@ -26,6 +26,7 @@ import {
   type PagesPlace,
   readPagePosition,
   readScrollOfPage,
+  writeTabId,
 } from './tabs-page-rules'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -46,6 +47,7 @@ export interface TabPage {
 
 interface TabsPagesProps {
   pages: readonly TabPage[]
+  tabsId: string
   selectedPage: number
   // Follows the finger, so the marker in the list can follow it too.
   position: Animated.Value
@@ -56,6 +58,7 @@ interface TabsPagesProps {
 
 interface PageFrameProps {
   page: TabPage
+  tabsId: string
   width: number
   fillsHeight: boolean
   isRightToLeft: boolean
@@ -71,6 +74,7 @@ const SETTLED_AFTER_MILLISECONDS = 120
 
 export function TabsPages({
   pages,
+  tabsId,
   selectedPage,
   position,
   fillsHeight,
@@ -285,6 +289,7 @@ export function TabsPages({
         isRightToLeft={isRightToLeft}
         isSelected={isSelected}
         page={page}
+        tabsId={tabsId}
         width={pageWidth}
         onMeasure={rememberHeight}
       />
@@ -356,6 +361,7 @@ export function TabsPages({
 
 function PageFrame({
   page,
+  tabsId,
   width,
   fillsHeight,
   isRightToLeft,
@@ -373,8 +379,10 @@ function PageFrame({
     <View
       accessibilityElementsHidden={isSelected == false}
       aria-hidden={isSelected == false}
+      aria-labelledby={writeTabId(tabsId, page.tab)}
       importantForAccessibility={pickImportance(isSelected)}
       inert={isSelected == false}
+      role="tabpanel"
       {...(isRightToLeft && describeDirection('rtl'))}
       style={[
         pickWidth(width),

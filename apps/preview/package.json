@@ -31,7 +31,8 @@
     "storybook": "storybook dev --port 6006 --host 127.0.0.1",
     "storybook:native": "STORYBOOK_ENABLED=true expo start --host localhost --port 8091",
     "test": "vitest run",
-    "test:built-site": "pnpm build:site && vitest run --config built-site/vitest.config.mts",
+    "test:built-site": "pnpm build:site && vitest run --config built-site/vitest.config.mts --project rules",
+    "test:movement": "pnpm build:site && vitest run --config built-site/vitest.config.mts --project movement",
     "test:storybook": "vitest run --project=storybook",
     "typecheck": "tsc --noEmit"
   },

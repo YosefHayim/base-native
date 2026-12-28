@@ -315,6 +315,7 @@ export function MessageScrollerViewport({
 
   return (
     <ScrollView
+      keyboardShouldPersistTaps="handled"
       ref={scrollerRef}
       scrollEventThrottle={scrollFrameMilliseconds}
       showsHorizontalScrollIndicator={false}

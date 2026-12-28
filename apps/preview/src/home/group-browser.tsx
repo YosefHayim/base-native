@@ -10,12 +10,13 @@ import {
 import { type ComponentGroup, componentGroups } from '@/docs/component-groups'
 import { docsColors } from '@/docs/docs-colors'
 import { listGroupEntries } from '@/docs/docs-groups'
-import { GallerySample } from '@/docs/gallery-sample'
+import { GallerySample, useSamplesTogether } from '@/docs/gallery-sample'
 import { HoverLink } from '@/docs/hover-link'
 import { WindowBox } from '@/docs/window-box'
 import type { WindowLook } from '@/docs/window-look'
 
 import { FrontSection } from './front-section'
+import { GroupLossBoundary } from './group-loss-boundary'
 import { ShownDesign } from './shown-design'
 import { mediumWindow, narrowWindow } from './window-widths'
 
@@ -67,7 +68,11 @@ export function GroupBrowser({ shownDesign }: GroupBrowserProps) {
 
         <ShownDesign design={shownDesign}>
           {chosenGroups.map(function showGroup(group) {
-            return <GroupTiles key={group.id} group={group} />
+            return (
+              <GroupLossBoundary key={group.id}>
+                <GroupTiles group={group} />
+              </GroupLossBoundary>
+            )
           })}
         </ShownDesign>
       </WindowBox>
@@ -113,6 +118,12 @@ function GroupName({ group, isChosen, onChoose }: GroupNameProps) {
 function GroupTiles({ group }: { group: ComponentGroup }) {
   const entries = listGroupEntries(group)
   const shownEntries = entries.slice(0, shownAtOnce)
+
+  useSamplesTogether(
+    shownEntries.map(function readHref(entry) {
+      return entry.href
+    }),
+  )
 
   const wholeGroupLabel = copy.wholeGroup
     .replace('{count}', String(entries.length))

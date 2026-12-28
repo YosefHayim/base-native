@@ -1,5 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { Text } from 'react-native'
 import { expect } from 'storybook/test'
+import {
+  type ColorChannels,
+  ColorPicker,
+  ColorPickerAlphaSlider,
+  ColorPickerHueSlider,
+  ColorPickerSwatches,
+  formatColor,
+} from 'touchmade/color-picker'
 
 import copy from '@/copy/color-picker.json'
 import { ColorPickerShowcase } from '@/pages/color-picker-showcase'
@@ -23,6 +33,43 @@ function showMarker() {
 
 function showLamp() {
   return <LampColor />
+}
+
+function ReportedColor() {
+  const [heardColor, setHeardColor] = useState('nothing yet')
+
+  function hearColor(color: ColorChannels) {
+    setHeardColor(String(formatColor(color, 'hsl')))
+  }
+
+  return (
+    <ColorPicker
+      defaultValue="Pine"
+      entrance="none"
+      onValueChange={hearColor}
+      swatches={copy.showcaseSwatches}
+    >
+      <ColorPickerSwatches />
+      <ColorPickerHueSlider label={copy.hueLabel} />
+      <ColorPickerAlphaSlider label={copy.alphaLabel} />
+      <Text>The app heard {heardColor}</Text>
+    </ColorPicker>
+  )
+}
+
+const [, harbour] = copy.showcaseSwatches
+
+// The app keeps the color, and this one never changes its mind.
+function ColorOfTheApp() {
+  return (
+    <ColorPicker
+      entrance="none"
+      {...(harbour != null && { value: harbour })}
+      swatches={copy.showcaseSwatches}
+    >
+      <ColorPickerSwatches />
+    </ColorPicker>
+  )
 }
 
 const meta = {
@@ -90,6 +137,42 @@ async function readThePressedSwatch({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText('#1F6F5C')).toBeVisible()
   await userEvent.click(canvas.getByRole('button', { name: 'Harbour' }))
   await expect(canvas.getByText('#24527A')).toBeVisible()
+}
+
+async function hearEveryColor({ canvas, userEvent }: PlayStep) {
+  await waitForFirstLayout()
+  await userEvent.click(canvas.getByRole('button', { name: 'Plum' }))
+  await expect(
+    canvas.getByText('The app heard hsl(297, 31%, 33%)'),
+  ).toBeVisible()
+
+  canvas.getByRole('slider', { name: copy.hueLabel }).focus()
+  await userEvent.keyboard('{Home}')
+  await expect(canvas.getByText('The app heard hsl(0, 31%, 33%)')).toBeVisible()
+
+  canvas.getByRole('slider', { name: copy.alphaLabel }).focus()
+  await userEvent.keyboard('{Home}')
+  await expect(
+    canvas.getByText('The app heard hsla(0, 31%, 33%, 0)'),
+  ).toBeVisible()
+}
+
+async function keepTheColorOfTheApp({ canvas, userEvent }: PlayStep) {
+  const harbourSwatch = canvas.getByRole('button', { name: 'Harbour' })
+
+  await expect(harbourSwatch).toHaveAttribute('aria-selected', 'true')
+  await userEvent.click(canvas.getByRole('button', { name: 'Plum' }))
+  await expect(harbourSwatch).toHaveAttribute('aria-selected', 'true')
+}
+
+export const TheAppHearsEveryColor: Story = {
+  render: ReportedColor,
+  play: hearEveryColor,
+}
+
+export const TheAppDecidesTheColor: Story = {
+  render: ColorOfTheApp,
+  play: keepTheColorOfTheApp,
 }
 
 export const PressedSwatchIsWritten: Story = {

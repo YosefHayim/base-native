@@ -1,5 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet, View } from 'react-native'
 import { expect } from 'storybook/test'
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxItem,
+} from 'touchmade/combobox'
+import { type Direction, DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/combobox.json'
 import { ComboboxPreview } from '@/pages/combobox-preview'
@@ -63,3 +71,60 @@ export const PresetValue: Story = {
   render: ComboboxShowcase,
   play: showsThePresetLabel,
 }
+
+function ComboboxReading({ direction }: { direction: Direction }) {
+  return (
+    <DirectionProvider direction={direction} entrance="none">
+      <View style={looks.field} testID={direction}>
+        <Combobox entrance="none">
+          <ComboboxInput placeholder={copy.filterHint} />
+
+          <ComboboxContent>
+            <ComboboxItem value="apple">{copy.apple}</ComboboxItem>
+          </ComboboxContent>
+        </Combobox>
+      </View>
+    </DirectionProvider>
+  )
+}
+
+// The room between the arrow and the end of the field the words run towards.
+function readArrowRoom({ canvas }: PlayStep, direction: Direction) {
+  const room = canvas.getByTestId(direction)
+  const input = room.querySelector('input')
+  const arrow = room.querySelector('[role="button"], button')
+  const field = input?.parentElement
+
+  if (arrow == null || field == null) {
+    throw new Error('The combobox has no arrow', { cause: direction })
+  }
+
+  const fieldBox = field.getBoundingClientRect()
+  const arrowBox = arrow.getBoundingClientRect()
+
+  if (direction == 'rtl') {
+    return Math.round(arrowBox.left - fieldBox.left)
+  }
+
+  return Math.round(fieldBox.right - arrowBox.right)
+}
+
+async function keepsTheSameRoomBesideTheArrow(step: PlayStep) {
+  await expect(readArrowRoom(step, 'rtl')).toBe(readArrowRoom(step, 'ltr'))
+}
+
+export const BothDirections: Story = {
+  render: function showBothDirections() {
+    return (
+      <View>
+        <ComboboxReading direction="ltr" />
+        <ComboboxReading direction="rtl" />
+      </View>
+    )
+  },
+  play: keepsTheSameRoomBesideTheArrow,
+}
+
+const looks = StyleSheet.create({
+  field: { width: 280 },
+})
