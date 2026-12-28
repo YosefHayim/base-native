@@ -310,9 +310,8 @@ function sampleCurve({ start, leaves, arrives, end }: Curve): Point[] {
     x: end.x - arrives.x * reach,
     y: end.y - arrives.y * reach,
   }
-  const points: Point[] = []
 
-  for (let step = 0; step <= CURVE_STEPS; step += 1) {
+  return Array.from({ length: CURVE_STEPS + 1 }, function placePoint(_, step) {
     const share = step / CURVE_STEPS
     const firstHalf = betweenPoints(start, afterStart, share)
     const middle = betweenPoints(afterStart, beforeEnd, share)
@@ -320,8 +319,6 @@ function sampleCurve({ start, leaves, arrives, end }: Curve): Point[] {
     const early = betweenPoints(firstHalf, middle, share)
     const late = betweenPoints(middle, lastHalf, share)
 
-    points.push(betweenPoints(early, late, share))
-  }
-
-  return points
+    return betweenPoints(early, late, share)
+  })
 }
