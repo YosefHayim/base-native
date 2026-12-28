@@ -28,6 +28,7 @@ const nobodyAsked: MyPlace = { search: 'not-asked', place: null }
 
 let shownPlace: MyPlace | null = null
 let questionCount = 0
+let lastForgottenQuestion = 0
 const followers = new Set<() => void>()
 
 // Every component on the page follows the same place, and so do the pages in
@@ -59,6 +60,11 @@ export const myPlace = {
       // An answer that comes late is still an answer.
       navigator.geolocation.getCurrentPosition(
         function rememberPlace({ coords }) {
+          if (question <= lastForgottenQuestion) {
+            answer(null)
+            return
+          }
+
           const place = roundToStreetBlock(coords, Date.now())
 
           placeMemory.keep(place)
@@ -82,6 +88,7 @@ export const myPlace = {
   },
 
   forget() {
+    lastForgottenQuestion = questionCount
     placeMemory.forget()
     show(nobodyAsked)
   },

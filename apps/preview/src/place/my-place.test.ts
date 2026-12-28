@@ -85,6 +85,16 @@ test('the wait ends by itself, and a late yes still counts', async () => {
   expect(notes.get(MY_PLACE)).toContain('38.714')
 })
 
+test('a yes to a question from before forgetting is not kept', async () => {
+  useBrowser()
+
+  myPlace.ask()
+  myPlace.forget()
+  sayYes({ coords: lisbon })
+
+  expect(notes.size).toBe(0)
+})
+
 test('a page without a safe connection never asks', async () => {
   useBrowser()
   vi.stubGlobal('isSecureContext', false)
