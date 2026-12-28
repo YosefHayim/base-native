@@ -1,3 +1,5 @@
+import { writeDuration } from './duration-text'
+
 export interface VoiceNoteTrim {
   start: number
   end: number
@@ -79,10 +81,6 @@ export function readLatestLevels(levels: number[], barCount: number) {
   return [...silence, ...latest]
 }
 
-export function formatSeconds(seconds: number) {
-  const wholeSeconds = Math.floor(Math.max(seconds, 0))
-  const minutes = Math.floor(wholeSeconds / 60)
-  const rest = String(wholeSeconds % 60).padStart(2, '0')
-
-  return `${minutes}:${rest}`
+export function formatSeconds(seconds: number): string {
+  return writeDuration(seconds)
 }

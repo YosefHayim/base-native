@@ -1,3 +1,5 @@
+import { writeDuration } from './duration-text'
+
 export interface CameraZoomStep {
   // What the camera of the app takes. Expo's camera counts from 0 to 1.
   value: number
@@ -67,9 +69,5 @@ export function slideWhileFilming({
 }
 
 export function formatFilmedTime(seconds: number): string {
-  const wholeSeconds = Math.floor(seconds)
-  const minutes = Math.floor(wholeSeconds / 60)
-  const restSeconds = String(wholeSeconds % 60).padStart(2, '0')
-
-  return `${minutes}:${restSeconds}`
+  return writeDuration(seconds)
 }
