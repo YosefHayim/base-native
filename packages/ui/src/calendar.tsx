@@ -492,6 +492,7 @@ function CalendarPages({
     return (
       <CalendarDayGrid
         createKeyboard={createPageKeyboard}
+        isShown={isShown}
         limits={limits}
         mode={mode}
         month={shownPage.month}

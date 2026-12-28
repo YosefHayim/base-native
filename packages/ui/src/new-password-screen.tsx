@@ -8,6 +8,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import { Announcement } from './announcement'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
@@ -112,7 +113,6 @@ export function NewPasswordScreen({
 
     if (foundProblem == null) {
       setIsSaved(true)
-      AccessibilityInfo.announceForAccessibility(words.savedTitle)
     }
 
     return foundProblem
@@ -139,13 +139,13 @@ export function NewPasswordScreen({
           onDone != null && <ScreenButton label={words.goOn} onPress={onDone} />
         }
         insets={insets}
+        line={words.savedLine}
         picture={<SavedSign />}
+        placement="middle"
         style={style}
         title={words.savedTitle}
       >
-        <Text accessibilityLiveRegion="polite" style={looks.savedLine}>
-          {words.savedLine}
-        </Text>
+        <Announcement words={`${words.savedTitle}. ${words.savedLine}`} />
       </ScreenFrame>
     )
   }
@@ -224,13 +224,6 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       borderRadius: SIGN_SIDE / 2,
       backgroundColor: design.primary,
-    },
-    // Belongs to the title, so it stands closer than the parts of a form.
-    savedLine: {
-      marginTop: -20,
-      color: design.mutedForeground,
-      fontSize: 16,
-      lineHeight: 23,
     },
   })
 

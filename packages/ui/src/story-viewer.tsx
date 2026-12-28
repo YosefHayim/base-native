@@ -60,15 +60,8 @@ import {
   useTimeScale,
 } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { neverScrolls, scrollsUpAndDown } from './web-touches'
 import { WindowTop } from './window-top'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
 
 export { StoryRings, type StoryRingsSize } from './story-viewer-rings'
 
@@ -955,13 +948,11 @@ function describeLooks(design: Design) {
       overflow: 'hidden',
       borderRadius: 'inherit',
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
       backgroundColor: design.viewerBackground,
     },
-    wholeTouch: {
-      touchAction: 'none',
-    },
+    wholeTouch: neverScrolls,
     buttons: {
       position: 'absolute',
       top: HEADING_TOP,

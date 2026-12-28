@@ -19,6 +19,7 @@ import {
 } from './identity-check-screen-words'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenMoment } from './screen-moment'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
 import { Text } from './text'
 import type { IdentityPictures } from './use-identity-pictures'
@@ -275,9 +276,12 @@ export function AnswerPage(props: AnswerPageProps) {
   switch (review.status) {
     case 'waiting':
       return (
-        <AnswerFrame {...props} line={review.line} title={words.waiting}>
-          <DocumentStack document={document} isBeingChecked={true} />
-        </AnswerFrame>
+        <AnswerFrame
+          {...props}
+          line={review.line}
+          picture={<DocumentStack document={document} isBeingChecked={true} />}
+          title={words.waiting}
+        />
       )
 
     case 'accepted':
@@ -290,10 +294,11 @@ export function AnswerPage(props: AnswerPageProps) {
             )
           }
           line={review.line}
+          picture={
+            <DocumentStack document={document} mark={<AcceptedMark />} />
+          }
           title={words.accepted}
-        >
-          <DocumentStack document={document} mark={<AcceptedMark />} />
-        </AnswerFrame>
+        />
       )
 
     case 'rejected':
@@ -380,8 +385,10 @@ function RejectedPage({ review, ...props }: RejectedPageProps) {
 interface AnswerFrameProps extends AnswerPageProps {
   title: string
   line: string | undefined
+  picture?: ReactNode
   button?: ReactNode
-  children: ReactNode
+  // The reasons, when pictures are needed again.
+  children?: ReactNode
 }
 
 function AnswerFrame({
@@ -391,12 +398,14 @@ function AnswerFrame({
   review,
   title,
   line,
+  picture,
   button,
   children,
   onBack,
 }: AnswerFrameProps) {
   const looks = useLooks(describeLooks)
-  const isAboutPictures = review.status == 'rejected'
+  // Reasons are a list to read. Every other answer is one moment.
+  const hasReasons = review.status == 'rejected' && review.problems.length > 0
   let news = title
 
   if (line != null) {
@@ -412,11 +421,19 @@ function AnswerFrame({
       pageId={review.status}
       onBack={onBack}
     >
-      <Entrance key={review.status} preset={movement} style={looks.page}>
+      <Entrance
+        key={review.status}
+        preset={movement}
+        style={[looks.page, hasReasons == false && looks.wholeRoom]}
+      >
         <Announcement words={news} />
-        {isAboutPictures == false && children}
-        <Heading line={line} title={title} />
-        {isAboutPictures && children}
+
+        {hasReasons == false && (
+          <ScreenMoment line={line} picture={picture} title={title} />
+        )}
+
+        {hasReasons && <Heading line={line} title={title} />}
+        {hasReasons && children}
       </Entrance>
     </ScreenFrame>
   )
@@ -487,6 +504,9 @@ function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     page: {
       gap: 28,
+    },
+    wholeRoom: {
+      flexGrow: 1,
     },
     heading: {
       gap: 8,

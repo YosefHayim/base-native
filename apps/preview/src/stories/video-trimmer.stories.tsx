@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+import { expect, fn, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 import { VideoTrimmer } from 'touchmade/video-trimmer'
 
@@ -154,6 +154,36 @@ async function playOnlyThePart({ canvas, userEvent }: PlayStep) {
     await expect(canvas.getByTestId('position')).toHaveTextContent('10.00')
   })
   await expect(canvas.getByRole('button', { name: 'Pause' })).toBeVisible()
+}
+
+const keepRange = fn()
+
+function showUntouched() {
+  return (
+    <VideoTrimmer
+      duration={30}
+      entrance="none"
+      frameRate={25}
+      label="Clip"
+      maxLength={12}
+      onValueChange={keepRange}
+    />
+  )
+}
+
+// An app that saves without a touch has to save what the screen shows.
+async function hearAboutTheCut() {
+  await waitFor(function isTold() {
+    return expect(keepRange).toHaveBeenCalledExactlyOnceWith({
+      start: 0,
+      end: 12,
+    })
+  })
+}
+
+export const TooLongIsCutAndTold: Story = {
+  render: showUntouched,
+  play: hearAboutTheCut,
 }
 
 export const Showcase: Story = {}

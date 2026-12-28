@@ -16,6 +16,7 @@ import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useTimeScale } from './use-reduced-motion'
+import { neverScrolls } from './web-touches'
 
 interface CameraShutterProps {
   label: string
@@ -325,7 +326,7 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       borderRadius: SHUTTER_SIDE / 2,
       cursor: 'pointer',
-      touchAction: 'none',
+      ...neverScrolls,
       userSelect: 'none',
     },
     disabled: {

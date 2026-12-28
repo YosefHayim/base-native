@@ -105,7 +105,7 @@ function KindsSample() {
               entrance="none"
               key={variant}
               label={label}
-              variant="outline"
+              variant="secondary"
               onPress={callToast}
             />
           )

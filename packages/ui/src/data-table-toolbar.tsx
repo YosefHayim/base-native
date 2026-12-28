@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import {
   Pressable,
   type PressableInstance,
-  type PressableStateCallbackType,
   ScrollView,
   type StyleProp,
   StyleSheet,
@@ -50,8 +49,9 @@ interface ToolButtonProps {
   buttonRef?: React.RefObject<PressableInstance | null>
 }
 
-interface HoverFace extends PressableStateCallbackType {
-  hovered?: boolean
+interface HoverFace {
+  pressed: boolean
+  hovered?: boolean | undefined
 }
 
 // While rows are chosen, what can be done with them takes the place of the

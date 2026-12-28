@@ -627,7 +627,8 @@ export function SortableGrid<Item extends SortableGridItem>({
     }
   }
 
-  // Enter opens a photo where the app opens photos. Space always lifts it.
+  // Enter opens a photo where the app opens photos, and so does the press of a
+  // screen reader. Space always lifts it.
   function answerPressKey(item: Item, key: string) {
     if (key == 'Enter' && lift == null && onItemPress != null) {
       onItemPress(item)
@@ -711,7 +712,7 @@ export function SortableGrid<Item extends SortableGridItem>({
 
     function handleWebClick(event: GestureResponderEvent) {
       if (isScreenReaderClick(event.nativeEvent)) {
-        liftOrPutDown(id)
+        answerPressKey(item, 'Enter')
       }
     }
 

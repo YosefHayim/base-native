@@ -13,6 +13,7 @@ import { MovingNumber } from './moving-number'
 import { Text } from './text'
 import { useMarkerChoices } from './use-marker-choices'
 import { useRadioKeys } from './use-radio-keys'
+import { scrollsUpAndDown } from './web-touches'
 
 interface ThinkingBarsProps {
   level: ThinkingLevel
@@ -238,7 +239,7 @@ function describeLooks(design: Design) {
     levels: {
       flex: 1,
       flexDirection: 'row',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     level: {

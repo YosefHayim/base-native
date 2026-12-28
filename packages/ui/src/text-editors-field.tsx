@@ -77,7 +77,7 @@ export function EditorField({ style }: EditorFieldProps) {
   const lineByLineLook = {
     color: design.foreground,
     unicodeBidi: 'plaintext',
-  }
+  } as const
 
   const seeThroughLook = {
     color: design.transparent,

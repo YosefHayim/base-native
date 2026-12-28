@@ -55,16 +55,9 @@ import { useMovingPose } from './use-moving-pose'
 import { useRightToLeft } from './use-right-to-left'
 import { useSelectionMotion } from './use-selection-motion'
 import { useWords } from './use-words'
+import { neverScrolls } from './web-touches'
 
 export type { BubblePlace } from './floating-bubble-rules'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so the page doesn't scroll while the bubble is dragged.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
 
 interface FloatingBubbleWords {
   otherSide: string
@@ -608,7 +601,7 @@ function describeLooks(design: Design) {
       position: 'absolute',
       left: 0,
       top: 0,
-      touchAction: 'none',
+      ...neverScrolls,
     },
     body: {
       boxShadow: design.panelShadow,

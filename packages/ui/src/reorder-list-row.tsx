@@ -20,16 +20,9 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
+import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
 export type ReorderListLayout = 'handle' | 'row'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, which then leaves a drag that starts on the handle to the list.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
 
 export interface ReorderRowActions {
   followFinger: (top: number) => void
@@ -313,7 +306,7 @@ function describeLooks(design: Design) {
     },
     wholeGrip: {
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     content: {
@@ -333,7 +326,7 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusExtraLarge,
       outlineOffset: -5,
       cursor: 'pointer',
-      touchAction: 'none',
+      ...neverScrolls,
       userSelect: 'none',
     },
     gap: {

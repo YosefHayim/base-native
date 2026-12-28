@@ -8,6 +8,7 @@ import { ChipGroup } from 'touchmade/chip-group'
 import { LiveChart } from 'touchmade/live-chart'
 import { Picture } from 'touchmade/picture'
 import { ScreenChoices } from 'touchmade/screen-choices'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 import { TimeSlots } from 'touchmade/time-slots'
 
 import chipCopy from '@/copy/chip-group.json'
@@ -137,19 +138,24 @@ function readFill(part: Element | null | undefined) {
 
 const NO_FILL = 'rgba(0, 0, 0, 0)'
 
+function countFilledParts(control: Element | null | undefined) {
+  const parts = [control, ...(control?.querySelectorAll('*') ?? [])]
+  const filledParts = parts.filter(function isFilled(part) {
+    const fill = readFill(part)
+
+    return fill != NO_FILL && fill != 'missing'
+  })
+
+  return filledParts.length
+}
+
 // Its words are white, so without a fill nobody could read them.
 function fillsTheChosenOne(example: ReactElement) {
   return function seeItsFill({ canvasElement }: PlayStep) {
     const page = openBuiltPage(canvasElement, example, PAGE_WIDTH)
     const chosen = page.querySelector('[role="radio"][aria-checked="true"]')
-    const parts = [chosen, ...(chosen?.querySelectorAll('*') ?? [])]
-    const fills = parts.map(readFill)
 
-    expect(
-      fills.some(function isFilled(fill) {
-        return fill != NO_FILL && fill != 'missing'
-      }),
-    ).toBe(true)
+    expect(countFilledParts(chosen)).toBeGreaterThan(0)
 
     page.remove()
   }
@@ -360,6 +366,27 @@ export const ChosenFilterIsFilled: Story = {
       onChoose={chooseNothing}
     />,
   ),
+}
+
+export const ChosenTabHasItsPlate: Story = {
+  play: function seePlate({ canvasElement }: PlayStep) {
+    const page = openBuiltPage(
+      canvasElement,
+      <Tabs defaultValue="week" entrance="none">
+        <TabsList>
+          <TabsTrigger value="week">{chipCopy.openLabel}</TabsTrigger>
+          <TabsTrigger value="month">{chipCopy.needsLabel}</TabsTrigger>
+        </TabsList>
+      </Tabs>,
+      PAGE_WIDTH,
+    )
+    const [week, month] = page.querySelectorAll('[role="tab"]')
+
+    expect(countFilledParts(week)).toBe(1)
+    expect(countFilledParts(month)).toBe(0)
+
+    page.remove()
+  },
 }
 
 export const ChosenToolIsFilled: Story = { play: fillsTheChosenTool }

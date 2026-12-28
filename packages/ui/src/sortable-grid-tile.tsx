@@ -26,6 +26,7 @@ import { Text } from './text'
 import { isKeyboardFocus } from './undo-focus'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
+import { scrollsUpAndDown } from './web-touches'
 
 export interface GridTileActions {
   followFinger: (point: GridPoint) => void
@@ -436,7 +437,7 @@ function describeLooks(design: Design) {
     },
     movable: {
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
     },
     content: {
       flex: 1,

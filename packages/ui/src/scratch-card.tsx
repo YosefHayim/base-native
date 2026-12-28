@@ -43,6 +43,7 @@ import {
 } from './scratch-card-grid'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { neverScrolls } from './web-touches'
 
 const englishWords = {
   scratchHere: 'Scratch here',
@@ -59,16 +60,11 @@ declare module './language' {
 export type { ScratchCardVariant } from './scratch-card-foil'
 export type { ScratchPoint } from './scratch-card-grid'
 
-// React Native's types leave out inert, which keeps the keyboard out, and
-// touchAction, which stops the page from scrolling under the finger. React
-// Native Web gives both to the browser.
+// React Native's types leave out inert, which keeps the keyboard out. React
+// Native Web gives it to the browser.
 declare module 'react-native' {
   interface ViewProps {
     inert?: boolean
-  }
-
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
   }
 }
 
@@ -412,7 +408,7 @@ function describeLooks(design: Design) {
       overflow: 'hidden',
       borderRadius: design.radiusExtraLarge,
       borderCurve: 'continuous',
-      touchAction: 'none',
+      ...neverScrolls,
       userSelect: 'none',
     },
     foil: {

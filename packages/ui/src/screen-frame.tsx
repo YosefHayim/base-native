@@ -15,6 +15,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
+import { ScreenMoment } from './screen-moment'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
 import { useSharedWords } from './use-words'
@@ -40,6 +41,11 @@ interface ScreenFrameProps {
   onBack?: (() => void) | undefined
   // Stands at the end of the bar, such as Skip or Edit.
   action?: ReactNode
+  // The middle is for empty, offline, failed and finished moments. Forms, lists
+  // and texts to read start at the top.
+  placement?: 'start' | 'middle'
+  // In the middle: true once the words grew, so the title doesn't move up.
+  keepsPlace?: boolean | undefined
   // When it changes, the screen starts at its top again.
   pageId?: string
   insets?: ScreenInsets | undefined
@@ -64,6 +70,8 @@ export function ScreenFrame({
   backSign = 'back',
   onBack,
   action,
+  placement = 'start',
+  keepsPlace,
   pageId,
   insets = NO_INSETS,
   style,
@@ -73,9 +81,12 @@ export function ScreenFrame({
   const scrollView = useRef<ScrollViewInstance>(null)
   const heights = useRef({ room: 0, content: 0, scrolled: 0 })
   const [hasMoreBelow, setHasMoreBelow] = useState(false)
-
-  // Screens with steps keep it, so a title never jumps when "back" appears.
-  const needsBar = onBack != null || action != null || pageId != null
+  const [screenSize, setScreenSize] = useState('')
+  const isMoment = placement == 'middle'
+  // Screens with steps keep it, so a title never jumps when "back" appears. An
+  // empty bar would push a moment out of the middle.
+  const hasStepsBar = isMoment == false && pageId != null
+  const hasBar = onBack != null || action != null || hasStepsBar
 
   const lookBelow = useCallback(function lookBelow() {
     const { room, content, scrolled } = heights.current
@@ -93,6 +104,14 @@ export function ScreenFrame({
     },
     [pageId, lookBelow],
   )
+
+  function measureScreen({ nativeEvent }: LayoutChangeEvent) {
+    const { width, height } = nativeEvent.layout
+
+    if (keepsPlace != null) {
+      setScreenSize(`${width} × ${height}`)
+    }
+  }
 
   function measureRoom({ nativeEvent }: LayoutChangeEvent) {
     heights.current.room = nativeEvent.layout.height
@@ -115,8 +134,9 @@ export function ScreenFrame({
     <KeyboardAvoidingView
       behavior="padding"
       style={[looks.screen, { paddingTop: insets.top }, style]}
+      onLayout={measureScreen}
     >
-      {needsBar && (
+      {hasBar && (
         <View style={looks.bar}>
           {onBack != null && (
             <BackButton label={words.back} sign={backSign} onPress={onBack} />
@@ -126,7 +146,7 @@ export function ScreenFrame({
       )}
 
       <ScrollView
-        contentContainerStyle={looks.content}
+        contentContainerStyle={[looks.content, isMoment && looks.momentContent]}
         keyboardShouldPersistTaps="handled"
         ref={scrollView}
         scrollEventThrottle={16}
@@ -135,9 +155,21 @@ export function ScreenFrame({
         onLayout={measureRoom}
         onScroll={followScroll}
       >
-        {picture}
+        {isMoment && (
+          <ScreenMoment
+            keepsPlace={keepsPlace}
+            screenSize={screenSize}
+            line={line}
+            picture={picture}
+            title={title}
+          >
+            {children}
+          </ScreenMoment>
+        )}
 
-        {title != null && (
+        {isMoment == false && picture}
+
+        {isMoment == false && title != null && (
           <View style={looks.heading}>
             <Text accessibilityRole="header" style={looks.title}>
               {title}
@@ -146,7 +178,7 @@ export function ScreenFrame({
           </View>
         )}
 
-        {children}
+        {isMoment == false && children}
       </ScrollView>
 
       {footer != null && (
@@ -229,6 +261,10 @@ function describeLooks(design: Design) {
       paddingTop: 12,
       paddingBottom: 24,
       paddingHorizontal: SIDE_GAP,
+    },
+    // The same room above and below, or the middle isn't the middle.
+    momentContent: {
+      paddingBottom: 12,
     },
     heading: {
       gap: 8,

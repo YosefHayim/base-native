@@ -7,6 +7,8 @@ import {
   View,
 } from 'react-native'
 
+import { scrollsUpAndDown } from './web-touches'
+
 interface TouchPlace {
   x: number
   y: number
@@ -91,15 +93,9 @@ export function ScatterTouchArea({
 
   return (
     <View
-      style={[StyleSheet.absoluteFill, looks.area]}
+      style={[StyleSheet.absoluteFill, scrollsUpAndDown]}
       {...(Platform.OS == 'web' && pointerMoves)}
       {...(Platform.OS != 'web' && touchMoves)}
     />
   )
 }
-
-const looks = StyleSheet.create({
-  area: {
-    touchAction: 'pan-y',
-  },
-})

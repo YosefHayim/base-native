@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import type { CopyForApp } from './copy-text'
 import { useVibration } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { PictureCover } from './identity-check-cover'
@@ -11,7 +12,6 @@ import {
   type TwoFactorStep,
   type TwoFactorWay,
 } from './two-factor-rules'
-import type { CopyForApp } from './two-factor-screen-key'
 import {
   CodePage,
   DonePage,
@@ -64,7 +64,8 @@ interface TwoFactorScreenProps {
     | ((phone: string) => ScreenAnswer | Promise<ScreenAnswer>)
     | undefined
   onCheckCode: (check: TwoFactorCheck) => Promise<TwoFactorOn | ScreenProblem>
-  // A phone has no clipboard without a package, so the app copies.
+  // A phone has no clipboard without a package, so the app copies. Without it
+  // a phone shows no copy buttons. A browser copies by itself.
   onCopy?: CopyForApp | undefined
   onSaveCodes?: SaveRecoveryCodes | undefined
   onDone: () => void

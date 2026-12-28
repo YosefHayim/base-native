@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, fn } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 import { SortableGrid, type SortableGridItem } from 'touchmade/sortable-grid'
 
@@ -162,6 +162,42 @@ async function removeAndAdd({ canvas, userEvent }: PlayStep) {
 
   await userEvent.click(canvas.getByRole('button', { name: 'Add, 3 of 5' }))
   await expect(rooms).toHaveTextContent('Kitchen, Sauna, Bedroom, Attic')
+}
+
+const openPhoto = fn()
+
+function showRoomsThatOpen() {
+  return (
+    <View style={looks.column}>
+      <SortableGrid
+        entrance="none"
+        items={FIRST_ROOMS}
+        label="Rooms"
+        onItemPress={openPhoto}
+      />
+    </View>
+  )
+}
+
+// A screen reader presses without a pointer, and the browser counts no click.
+async function openWithAScreenReader({ canvas }: PlayStep) {
+  await waitForFirstLayout()
+
+  const sauna = canvas.getByRole('button', { name: 'Sauna, 2 of 4' })
+
+  sauna.dispatchEvent(
+    new PointerEvent('click', { bubbles: true, detail: 0, pointerType: '' }),
+  )
+
+  await expect(openPhoto).toHaveBeenCalledExactlyOnceWith(FIRST_ROOMS[1])
+  await expect(
+    canvas.getByRole('button', { name: 'Sauna, 2 of 4' }),
+  ).toBeVisible()
+}
+
+export const ScreenReaderOpensAPhoto: Story = {
+  render: showRoomsThatOpen,
+  play: openWithAScreenReader,
 }
 
 export const Showcase: Story = {}

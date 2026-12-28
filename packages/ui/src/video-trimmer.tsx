@@ -26,6 +26,7 @@ import { FilmHandle, HANDLE_WIDTH, Playhead } from './video-trimmer-handle'
 import {
   fitRange,
   type GrabbedPart,
+  isCutToFit,
   isSameRange,
   keepInRange,
   moveHandle,
@@ -44,6 +45,7 @@ import {
   englishVideoTrimmerWords,
   type VideoTrimmerWords,
 } from './video-trimmer-words'
+import { scrollsUpAndDown } from './web-touches'
 
 export type { TrimRange }
 export type VideoTrimmerLabels = VideoTrimmerWords
@@ -129,6 +131,23 @@ export function VideoTrimmer({
   const knownPosition = position ?? storedPosition ?? range.start
   const shownPosition = keepInRange(knownPosition, range)
   const oneFrame = 1 / frameRate
+
+  const isCut = isLengthKnown && isCutToFit(givenRange, range, frameRate)
+
+  const tellAboutCut = useEffectEvent(function tellAboutCut() {
+    onValueChange?.(range)
+  })
+
+  // The app would save the whole video while the screen shows a part of it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new cut has to be told as well
+  useEffect(
+    function tellWhatIsShown() {
+      if (isCut) {
+        tellAboutCut()
+      }
+    },
+    [isCut, range.start, range.end],
+  )
 
   function changePlaying(nextPlaying: boolean) {
     setStoredPlaying(nextPlaying)
@@ -567,7 +586,7 @@ function describeLooks(design: Design) {
       paddingHorizontal: HANDLE_WIDTH,
       cursor: 'pointer',
       // The page still scrolls when a finger goes up or down here.
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     locked: {

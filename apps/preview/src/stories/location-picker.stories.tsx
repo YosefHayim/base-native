@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect } from 'storybook/test'
+import { View } from 'react-native'
+import { expect, fn, waitFor } from 'storybook/test'
+import { LocationPicker, type MapPoint } from 'touchmade/location-picker'
 
 import copy from '@/copy/location-picker.json'
 import { LocationPickerShowcase } from '@/pages/location-picker-showcase'
@@ -43,6 +45,57 @@ async function moveWithTheArrows({ canvas, userEvent }: PlayStep) {
   await expect(
     canvas.getByRole('button', { name: copy.showcaseConfirm }),
   ).toHaveAttribute('aria-disabled', 'true')
+}
+
+const start = { latitude: 41.14, longitude: -8.61 }
+const myPlace = { latitude: 41.2, longitude: -8.7 }
+const keepPoint = fn()
+
+let answerLate: (point: MapPoint) => void = function answerNobody() {}
+
+function findMyPlaceLate() {
+  return new Promise<MapPoint>(function waitForTheAnswer(resolve) {
+    answerLate = resolve
+  })
+}
+
+async function findNoAddress() {
+  return null
+}
+
+function showSlowPhone() {
+  return (
+    <LocationPicker
+      defaultValue={start}
+      entrance="none"
+      onFindAddress={findNoAddress}
+      onFindMyPlace={findMyPlaceLate}
+      onValueChange={keepPoint}
+    >
+      <View />
+    </LocationPicker>
+  )
+}
+
+async function moveBeforeTheAnswer({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Go to my place' }))
+  canvas.getByRole('application').focus()
+  await userEvent.keyboard('{ArrowUp}')
+  await expect(keepPoint).toHaveBeenCalledTimes(1)
+
+  answerLate(myPlace)
+  await waitFor(function stopsLooking() {
+    return expect(
+      canvas.getByRole('button', { name: 'Go to my place' }),
+    ).not.toHaveAttribute('aria-disabled', 'true')
+  })
+
+  await expect(keepPoint).toHaveBeenCalledTimes(1)
+}
+
+export const LateAnswerLeavesTheChosenPlace: Story = {
+  render: showSlowPhone,
+  play: moveBeforeTheAnswer,
 }
 
 export const DeliveringToMyPlace: Story = {

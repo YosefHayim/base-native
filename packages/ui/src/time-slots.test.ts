@@ -130,6 +130,16 @@ describe('a day without room', function describeFullDay() {
   })
 })
 
+test('a time with no place left can not be booked', function closesFullTime() {
+  const [full, open] = placeSlots(
+    [at('2027-03-16T09:00', { left: 0 }), at('2027-03-16T10:00', { left: 1 })],
+    LONDON,
+  )
+
+  expect(full).toMatchObject({ isFree: false })
+  expect(open).toMatchObject({ isFree: true })
+})
+
 test('only three places or fewer are called few', function namesFew() {
   expect(hasFewLeft(at('2027-03-16T09:00', { left: 3 }))).toBe(true)
   expect(hasFewLeft(at('2027-03-16T09:00', { left: 4 }))).toBe(false)
