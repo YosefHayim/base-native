@@ -93,10 +93,13 @@ function describeAnswers() {
 
   test('the text for assistants has the answers of its page', function tellsAssistants() {
     for (const { name, answers } of listAnsweredComponents()) {
+      const { goodFor, betterElsewhere, realData } = answers
       const text = readFileSync(`${builtFolder}/components/${name}.md`, 'utf8')
 
-      for (const words of answers.goodFor.split(NAME_MARK)) {
-        expect(text, name).toContain(words)
+      for (const answer of [goodFor, betterElsewhere, realData]) {
+        for (const words of answer.split(NAME_MARK)) {
+          expect(text, name).toContain(words)
+        }
       }
 
       for (const linkedName of Object.keys(answers.links)) {
