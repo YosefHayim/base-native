@@ -28,6 +28,6 @@ test('the first steps say how many components need no other package', function c
   })
 
   expect(copy.needsLine).toContain(
-    ` ${standaloneComponents.length} of the ${components.length} controls need nothing else.`,
+    ` ${standaloneComponents.length} of the ${components.length} components need nothing else.`,
   )
 })

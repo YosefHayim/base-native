@@ -5,8 +5,6 @@ import gettingStarted from '@/copy/getting-started.json'
 import yourCode from '@/copy/your-code.json'
 import componentFacts from '@/docs/component-facts.json'
 
-const everyFact = Object.values(componentFacts.byInstallCommand)
-
 test.each([
   { guide: 'getting started', command: gettingStarted.addCommand },
   { guide: 'the first sign up', command: firstScreen.bring.commands },
@@ -24,14 +22,4 @@ test.each([
   for (const addCommand of addCommands) {
     expect(componentFacts.byInstallCommand).toHaveProperty([addCommand])
   }
-})
-
-test('getting started counts the components as they are today', () => {
-  const aloneFacts = everyFact.filter(function needsNothingElse(facts) {
-    return facts.needsSvg == false
-  })
-
-  expect(gettingStarted.needsLine).toContain(
-    `${aloneFacts.length} of the ${everyFact.length} components`,
-  )
 })
