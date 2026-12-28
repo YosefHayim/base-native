@@ -1,9 +1,8 @@
 import copy from '@/copy/sign-up-screen.json'
+import { AccountPhone } from '@/docs/account-phone'
 import { ComponentPage } from '@/docs/component-page'
-import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
-import { AccountFlow } from './account-flow'
 import { SignUpScreenPreview } from './sign-up-screen-preview'
 
 export function SignUpScreenPage() {
@@ -17,11 +16,7 @@ export function SignUpScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={
-        <ScreenPhone hint={copy.hint}>
-          <AccountFlow startsAt="sign-up" />
-        </ScreenPhone>
-      }
+      showcase={<AccountPhone startsAt="sign-up" />}
       title={copy.title}
     >
       <SignUpScreenPreview />

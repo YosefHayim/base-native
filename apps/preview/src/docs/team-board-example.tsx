@@ -100,10 +100,16 @@ function listBoardQuestions(words: BoardWords): Question[] {
 interface TeamBoardProps {
   answers: QuestionAnswers
   words?: BoardWords
+  // Who works with it, the one who opened it first.
+  names?: readonly string[]
 }
 
 // Grey lines where nothing is known yet. Every answer replaces some of them.
-export function TeamBoard({ answers, words = copy.english }: TeamBoardProps) {
+export function TeamBoard({
+  answers,
+  words = copy.english,
+  names = copy.people,
+}: TeamBoardProps) {
   const looks = useLooks(describeLooks)
   const { use, people, team, columns, experience } = answers
 
@@ -115,7 +121,7 @@ export function TeamBoard({ answers, words = copy.english }: TeamBoardProps) {
   })
 
   const peopleCount = Number(people ?? 0)
-  const shownPeople = copy.people.slice(0, Math.min(peopleCount, 4))
+  const shownPeople = names.slice(0, Math.min(peopleCount, 4))
   const hiddenCount = peopleCount - shownPeople.length
   const isNewHere = typeof experience == 'number' && experience <= 2
 
@@ -165,7 +171,12 @@ export function TeamBoard({ answers, words = copy.english }: TeamBoardProps) {
             {shownColumns.map(function showCell(column) {
               return (
                 <Entrance key={column} preset="grow" style={looks.cell}>
-                  <BoardCell column={column} row={place} words={words} />
+                  <BoardCell
+                    column={column}
+                    names={names}
+                    row={place}
+                    words={words}
+                  />
                 </Entrance>
               )
             })}
@@ -218,12 +229,13 @@ interface BoardCellProps {
   column: BoardColumn
   row: number
   words: BoardWords
+  names: readonly string[]
 }
 
-function BoardCell({ column, row, words }: BoardCellProps) {
+function BoardCell({ column, row, words, names }: BoardCellProps) {
   const looks = useLooks(describeLooks)
   const { statuses, dueDates, prices, places } = words
-  const person = copy.people[row % copy.people.length] ?? ''
+  const person = names[row % names.length] ?? ''
   const statusPlace = row % statuses.length
   const status = statuses[statusPlace]
   const isDone = statusPlace == DONE_PLACE

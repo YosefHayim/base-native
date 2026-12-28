@@ -30,6 +30,8 @@ export interface PhoneGround {
   kind: 'phone'
   device: PhoneKind
   phoneWidth: number
+  // The room of this phone, with the free space on both sides of it.
+  slotWidth: number
   // One hint stands below both phones, so the stage shows it.
   onHint: (device: PhoneKind, hint: string | undefined) => void
 }

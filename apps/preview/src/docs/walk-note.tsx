@@ -10,25 +10,40 @@ export interface WalkNoteWords {
   onStartAgain: (() => void) | null
 }
 
-export const WALK_NOTE_HEIGHT = 40
+interface WalkNoteProps extends WalkNoteWords {
+  // Two phones beside each other leave little room for each note.
+  isNarrow?: boolean
+}
 
-// Stands below a device and has room for two lines, so a new hint moves nothing.
+export const WALK_NOTE_HEIGHT = 42
+
+// Stands below a device and has room for every hint, so a new one moves nothing.
 // The button is there from the start, for the same reason.
-export function WalkNote({ hint, onStartAgain }: WalkNoteWords) {
+export function WalkNote({
+  hint,
+  onStartAgain,
+  isNarrow = false,
+}: WalkNoteProps) {
   const isAtStart = onStartAgain == null
+  let mostLines = 2
+
+  if (isNarrow) {
+    mostLines = 3
+  }
 
   return (
     <View style={looks.note}>
       <Text
         accessibilityLiveRegion="polite"
-        numberOfLines={2}
-        style={looks.hint}
+        numberOfLines={mostLines}
+        style={[looks.hint, isNarrow && looks.smallHint]}
       >
         {hint}
       </Text>
 
       <View inert={isAtStart} style={isAtStart && looks.resting}>
         <StartAgain
+          hidesWords={isNarrow}
           onPress={function startAgain() {
             onStartAgain?.()
           }}
@@ -53,6 +68,10 @@ const looks = StyleSheet.create({
     color: readStageColor('stageWords'),
     fontSize: 13,
     lineHeight: 20,
+  },
+  smallHint: {
+    fontSize: 12,
+    lineHeight: 14,
   },
   resting: {
     opacity: 0.45,

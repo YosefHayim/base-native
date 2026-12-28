@@ -1,7 +1,6 @@
 {
   "title": "Privacy choices screen",
   "description": "One switch per purpose in plain words. A line above the buttons names every company that gets something, and changes with each switch, so people see what a yes does before they save it.",
-  "hint": "Switch something on and watch the line above the buttons. Nothing is on before somebody says yes.",
   "savedOn": "2027-01-18T10:00:00",
   "purposes": {
     "orders": {

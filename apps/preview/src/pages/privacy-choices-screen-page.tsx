@@ -1,8 +1,8 @@
 import copy from '@/copy/privacy-choices-screen.json'
+import { AccountPhone } from '@/docs/account-phone'
 import { ComponentPage } from '@/docs/component-page'
 import { describeWords } from '@/docs/screen-words'
 import { PrivacyChoicesScreenPreview } from '@/pages/privacy-choices-screen-preview'
-import { PrivacyChoicesScreenShowcase } from '@/pages/privacy-choices-screen-showcase'
 
 export function PrivacyChoicesScreenPage() {
   return (
@@ -18,7 +18,7 @@ export function PrivacyChoicesScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={<PrivacyChoicesScreenShowcase />}
+      showcase={<AccountPhone startsAt="privacy" />}
       title={copy.title}
     >
       <PrivacyChoicesScreenPreview />

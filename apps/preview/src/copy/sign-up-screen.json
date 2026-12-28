@@ -1,7 +1,6 @@
 {
   "title": "Sign up screen",
   "description": "A new account in three fields. It repairs a mistyped email and shows a good password growing.",
-  "hint": "Try it: type noa@gmial.com as the email. Any account works, and the right code is 204060.",
   "states": {
     "typing": "Typing",
     "typingLine": "A mistyped email gets repaired in one press",

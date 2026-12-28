@@ -9,9 +9,7 @@ import boardCopy from '@/copy/team-board.json'
 import { exampleApp } from '@/docs/example-app'
 import type { ScreenStep } from '@/docs/played-screen'
 import { ScreenState, ScreenStates } from '@/docs/screen-states'
-import { boardQuestions } from '@/docs/team-board-example'
-
-import { drawBoard } from './first-days-flow'
+import { boardQuestions, TeamBoard } from '@/docs/team-board-example'
 
 const { finishedAnswers } = boardCopy
 const { owner, status } = boardCopy.english.columns
@@ -94,7 +92,9 @@ function ExampleQuestions(answering: ExampleQuestionsProps) {
     <QuestionsScreen
       {...answering}
       autoFocus={false}
-      preview={drawBoard}
+      preview={function drawBoard(answers) {
+        return <TeamBoard answers={answers} />
+      }}
       questions={boardQuestions}
       words={copy.boardWords}
     />

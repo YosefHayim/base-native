@@ -14,6 +14,10 @@ import {
 import { StartAgain } from './start-again'
 import { WalkNote, type WalkNoteWords } from './walk-note'
 
+// Below this the words of Start again would push the hint away.
+const NARROWEST_ROOM_FOR_NOTE = 300
+const GAP_BETWEEN_NOTES = 16
+
 interface ScreenPhoneProps {
   // What to try on it, such as the password that works.
   hint?: string | undefined
@@ -125,7 +129,8 @@ function PhoneOnStage({
   onStartAgain,
   children,
 }: PhoneOnStageProps) {
-  const { device, phoneWidth, onHint } = ground
+  const { device, phoneWidth, slotWidth, onHint } = ground
+  const besidePhone = (slotWidth - GAP_BETWEEN_NOTES - phoneWidth) / 2
   let shownHint = hint
 
   if (hint != null && onStartAgain != null) {
@@ -156,8 +161,16 @@ function PhoneOnStage({
       </PhoneStage>
 
       {walkNote != null && (
-        <View style={[looks.belowPhone, looks.noteBelowPhone]}>
-          <WalkNote {...walkNote} />
+        <View
+          style={[
+            looks.belowPhone,
+            { left: -besidePhone, right: -besidePhone },
+          ]}
+        >
+          <WalkNote
+            {...walkNote}
+            isNarrow={slotWidth < NARROWEST_ROOM_FOR_NOTE}
+          />
         </View>
       )}
 
@@ -238,12 +251,6 @@ const looks = StyleSheet.create({
     right: 0,
     alignItems: 'center',
     marginTop: 32,
-  },
-  // The note may be a little wider than its phone, but never reaches the one
-  // beside it.
-  noteBelowPhone: {
-    left: -18,
-    right: -18,
   },
   place: {
     alignItems: 'center',

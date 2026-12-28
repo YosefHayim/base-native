@@ -1,7 +1,6 @@
 {
   "title": "Ask permission screen",
   "description": "Shows what people get before the phone asks them for a permission. For anything but notifications there is only the Continue button, because Apple rejects apps that offer a way around the phone's question.",
-  "hint": "Press Continue. The example phone was told no, so you see the way back through Settings.",
   "states": {
     "notifications": "Notifications",
     "notificationsLine": "Everything people would get in a normal week",

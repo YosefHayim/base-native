@@ -115,6 +115,7 @@ export function Phones({
               kind: 'phone',
               device: kind,
               phoneWidth,
+              slotWidth,
               onHint: tellHint,
             }}
           >

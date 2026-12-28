@@ -1,7 +1,6 @@
 {
   "title": "Sign in screen",
   "description": "The whole screen, for any backend. Your app gets the email and the password, and answers with nothing or with what is wrong.",
-  "hint": "Try it: the right password is bread-and-butter, the right code is 204060. Every link opens the next screen.",
   "states": {
     "typing": "Typing",
     "typingLine": "Nothing is judged yet",
