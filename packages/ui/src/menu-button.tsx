@@ -99,10 +99,11 @@ export function MenuButton({
   const [isThreadAway, setIsThreadAway] = useState(false)
   const touchSize = readTouchSize(iconSize)
   const isWindowOpen = isOpen || isThreadAway
-  const { isRowWaiting, keepRow, needsWindow, runKeptRow } = useChosenRow({
-    isOpen,
-    isWindowOpen,
-  })
+  const { forgetRow, isRowWaiting, keepRow, needsWindow, runKeptRow } =
+    useChosenRow({
+      isOpen,
+      isWindowOpen,
+    })
 
   function openMenu() {
     // Safari doesn't focus a button that is pressed, and the window gives the
@@ -112,6 +113,16 @@ export function MenuButton({
     }
 
     changeOpen(true)
+  }
+
+  // The cross, a press beside the menu, Escape and Back. A row still waits in an
+  // open menu only if the app kept it open, and this close isn't meant for it.
+  function changeByHand(nextOpen: boolean) {
+    if (isOpen) {
+      forgetRow()
+    }
+
+    changeOpen(nextOpen)
   }
 
   // A browser runs the row at once, so it can still open a new tab.
@@ -167,7 +178,7 @@ export function MenuButton({
             label={label}
             onGiveThreadBack={putThreadBack}
             onGone={runKeptRow}
-            onOpenChange={changeOpen}
+            onOpenChange={changeByHand}
             onTakeThread={takeThread}
             topInset={topInset}
           >

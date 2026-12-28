@@ -65,15 +65,25 @@ export function useChosenRow({ isOpen, isWindowOpen }: MenuState) {
     [canRunRow],
   )
 
+  const runRowOfClosingMenu = useEffectEvent(function runRowOfClosingMenu() {
+    // The app kept the menu open after the choice, so nobody waits for it now.
+    if (isOpen && isRowWaiting) {
+      return
+    }
+
+    runKeptRow()
+  })
+
   // The app can take the button away while the menu closes. The row was chosen
   // all the same.
   useEffect(function watchForLeaving() {
     return function runBeforeLeaving() {
-      runRowNow()
+      runRowOfClosingMenu()
     }
   }, [])
 
   return {
+    forgetRow,
     isRowWaiting,
     keepRow,
     needsWindow: isWindowOpen || isWaitingForIPhone,

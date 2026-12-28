@@ -40,6 +40,8 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 interface AppControls {
   setIsOpen: (isOpen: boolean) => void
   setIsOnPage: (isOnPage: boolean) => void
+  // How often this open menu has asked to be closed.
+  closeRequests: number
 }
 
 interface MenuOfAppProps {
@@ -153,8 +155,20 @@ function MenuOfApp({ answer }: MenuOfAppProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [isOnPage, setIsOnPage] = useState(true)
 
+  const closeRequests = useRef(0)
+
   function answerChange(nextOpen: boolean) {
-    answer(nextOpen, { setIsOpen, setIsOnPage })
+    closeRequests.current += 1
+
+    if (nextOpen) {
+      closeRequests.current = 0
+    }
+
+    answer(nextOpen, {
+      setIsOpen,
+      setIsOnPage,
+      closeRequests: closeRequests.current,
+    })
   }
 
   function openFromApp() {
@@ -203,6 +217,41 @@ function takeMenuAway(nextOpen: boolean, controls: AppControls) {
       controls.setIsOnPage(false)
     }, ANOTHER_LOOK)
   }
+}
+
+// The app keeps the menu open after a choice, and closes it when asked again.
+function ignoreChoice(nextOpen: boolean, controls: AppControls) {
+  if (nextOpen || controls.closeRequests > 1) {
+    controls.setIsOpen(nextOpen)
+  }
+}
+
+function leaveWithOpenMenu(nextOpen: boolean, controls: AppControls) {
+  if (nextOpen) {
+    controls.setIsOpen(true)
+    return
+  }
+
+  setTimeout(function leavePage() {
+    controls.setIsOnPage(false)
+  }, HALF_WAY)
+}
+
+function replaceMenuAtOnce(nextOpen: boolean, controls: AppControls) {
+  controls.setIsOpen(nextOpen)
+  controls.setIsOnPage(nextOpen)
+}
+
+function showMenuThatStaysOpen() {
+  return <MenuOfApp answer={ignoreChoice} />
+}
+
+function showMenuOnPageThatIsLeft() {
+  return <MenuOfApp answer={leaveWithOpenMenu} />
+}
+
+function showMenuThatIsReplaced() {
+  return <MenuOfApp answer={replaceMenuAtOnce} />
 }
 
 function showMenuOfLateApp() {
@@ -399,14 +448,8 @@ export const ClosesByAPressBeside: Story = {
   render: showShortMenu,
   play: async function pressBeside(step) {
     const { menu, pageButton } = await openMenu(step)
-    const { bottom } = menu.getBoundingClientRect()
-    const beside = document.elementFromPoint(20, bottom - 20)
 
-    if (beside == null) {
-      throw new Error('Nothing stands beside the menu')
-    }
-
-    await step.userEvent.click(beside)
+    await step.userEvent.click(findBesideMenu(menu))
     await expectClosed(pageButton)
   },
 }
@@ -562,6 +605,63 @@ export const AnAppThatOpensAgainForgetsTheRow: Story = {
     await waitMilliseconds(ANOTHER_LOOK)
     await step.userEvent.click(appButton)
     await expectForgottenRow(step)
+  },
+}
+
+export const ClosingAMenuThatStayedOpenForgetsTheRow: Story = {
+  render: showMenuThatStaysOpen,
+  beforeEach: actAsPhone('ios'),
+  play: async function closeByHand(step) {
+    await chooseBookRow(step)
+    await expectForgottenRow(step)
+
+    await chooseBookRow(step)
+    await step.userEvent.keyboard('{Escape}')
+    await waitMilliseconds(CLOSING_TIME)
+    await expect(screen.queryByRole('dialog')).toBeNull()
+    await expect(chooseBook).not.toHaveBeenCalled()
+
+    const { menu } = await chooseBookRow(step)
+
+    await step.userEvent.click(findBesideMenu(menu))
+    await waitMilliseconds(CLOSING_TIME)
+    await expect(screen.queryByRole('dialog')).toBeNull()
+    await expect(chooseBook).not.toHaveBeenCalled()
+  },
+}
+
+export const LeavingWithAnOpenMenuForgetsTheRow: Story = {
+  render: showMenuOnPageThatIsLeft,
+  beforeEach: actAsPhone('ios'),
+  play: async function leavePage(step) {
+    await chooseBookRow(step)
+    await waitMilliseconds(CLOSING_TIME)
+    await expect(screen.queryByRole('dialog')).toBeNull()
+    await expect(chooseBook).not.toHaveBeenCalled()
+  },
+}
+
+export const APressBesideAClosingMenuKeepsTheRow: Story = {
+  render: showShortMenu,
+  beforeEach: actAsPhone('ios'),
+  play: async function pressTwice(step) {
+    const { menu } = await openMenu(step)
+    const beside = findBesideMenu(menu)
+
+    await step.userEvent.click(screen.getByRole('button', { name: copy.book }))
+    await step.userEvent.click(beside)
+    await expectRunAfterWindow()
+  },
+}
+
+export const ARowRunsWhenItsMenuIsReplacedAtOnce: Story = {
+  render: showMenuThatIsReplaced,
+  beforeEach: actAsPhone('ios'),
+  play: async function replaceMenu(step) {
+    await openMenu(step)
+    await step.userEvent.click(screen.getByRole('button', { name: copy.book }))
+    await waitMilliseconds(CLOSING_TIME)
+    await expect(chooseBook).toHaveBeenCalledTimes(1)
   },
 }
 
@@ -727,6 +827,17 @@ function readOpenedHeight(menu: HTMLElement) {
   const inside = menu.querySelector('path')
 
   return inside?.getBoundingClientRect().height ?? 0
+}
+
+function findBesideMenu(menu: HTMLElement): Element {
+  const { bottom } = menu.getBoundingClientRect()
+  const beside = document.elementFromPoint(20, bottom - 20)
+
+  if (beside == null) {
+    throw new Error('Nothing stands beside the menu')
+  }
+
+  return beside
 }
 
 // The top one and then the bottom one.
