@@ -25,8 +25,6 @@ const WAYS_TO_CHOOSE_A_MOVEMENT = [
 ]
 
 const CONTROLS_WITH_THEIR_OWN_MOVEMENT = [
-  // Stands there in its first frame, like the name beside it in a list.
-  'avatar.tsx',
   // Draws the fade that the app or the control asked for.
   'moving-number-piece.tsx',
   // Rolling is what this control is for, not a way to show a number.

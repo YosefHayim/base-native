@@ -64,7 +64,7 @@ function BlinkingPicture({ person, detail }: SoftPersonPictureProps) {
           ]}
         >
           <Svg height="100%" viewBox={WHOLE_BUST} width="100%">
-            <PersonPaints paints={paints} person={person} />
+            <PersonPaints paints={paints} person={person} used={['skin']} />
             <G transform={leanHead(person)}>
               <G x={person.turn}>
                 <ClosedEyes detail="most" paints={paints} person={person} />

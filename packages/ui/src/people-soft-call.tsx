@@ -22,7 +22,7 @@ import {
   TalkingLowerLip,
   TalkingUpperLip,
 } from './people-soft-mouth'
-import { PersonPaints, usePaints } from './people-soft-paints'
+import { type PaintName, PersonPaints, usePaints } from './people-soft-paints'
 import {
   AgeLines,
   Beard,
@@ -45,6 +45,7 @@ import {
   Skull,
 } from './people-soft-parts'
 import { readSoftPerson, type SoftPerson } from './people-soft-person'
+import { listUsedPaints } from './people-soft-used-paints'
 
 const FRAMES: Record<CallFrame, PersonFrame> = {
   screen: { left: 30, top: -50, width: 190, height: 383 },
@@ -52,6 +53,19 @@ const FRAMES: Record<CallFrame, PersonFrame> = {
 }
 
 const BODY_RISE = -7
+
+const PAINTS_OF_THE_HEAD: readonly PaintName[] = [
+  'ear',
+  'skin',
+  'skinShade',
+  'bounce',
+  'glow',
+  'dusk',
+  'blush',
+  'faceOnly',
+  'stubble',
+  'beard',
+]
 
 // The same drawing as the still portrait, cut into layers that move a little
 // against each other. That turns the head.
@@ -157,7 +171,12 @@ export function SoftPersonOnCall({
       onLayout={measureRoom}
     >
       <Animated.View style={[looks.whole, headLook]}>
-        <Layer frame={frame} parts={[HairBehind]} person={person} />
+        <Layer
+          frame={frame}
+          parts={[HairBehind]}
+          person={person}
+          uses={['cover', 'hairBack']}
+        />
       </Animated.View>
 
       <Animated.View style={[looks.whole, bodyLook]}>
@@ -165,43 +184,90 @@ export function SoftPersonOnCall({
           frame={{ ...frame, top: frame.top - BODY_RISE }}
           parts={[Neck, Clothes]}
           person={person}
+          uses={['neck', 'neckShade', 'cloth', 'clothEdge']}
         />
       </Animated.View>
 
       <Animated.View style={[looks.whole, headLook]}>
-        <Layer frame={frame} parts={[Skull, Beard]} person={person} />
+        <Layer
+          frame={frame}
+          parts={[Skull, Beard]}
+          person={person}
+          uses={PAINTS_OF_THE_HEAD}
+        />
 
         <Animated.View style={[looks.whole, faceLook]}>
           <Layer
             frame={frame}
             parts={[EyeSockets, AgeLines, EyeWhites]}
             person={person}
+            uses={['dusk', 'eyeWhite']}
           />
           <Moving look={gazeLook}>
-            <Layer frame={frame} parts={[Irises]} person={person} />
+            <Layer
+              frame={frame}
+              parts={[Irises]}
+              person={person}
+              uses={['eyesOnly', 'iris']}
+            />
           </Moving>
-          <Layer frame={frame} parts={[EyeLids, Brows, Nose]} person={person} />
+          <Layer
+            frame={frame}
+            parts={[EyeLids, Brows, Nose]}
+            person={person}
+            uses={['hairSheen', 'dusk', 'glow']}
+          />
 
           <Moving look={mouthLook}>
             <Moving look={lowerLipLook}>
-              <Layer frame={frame} parts={[TalkingLowerLip]} person={person} />
+              <Layer
+                frame={frame}
+                parts={[TalkingLowerLip]}
+                person={person}
+                uses={['lowerLip']}
+              />
             </Moving>
             <Moving look={openedMouthLook}>
-              <Layer frame={frame} parts={[OpenedMouth]} person={person} />
+              <Layer
+                frame={frame}
+                parts={[OpenedMouth]}
+                person={person}
+                uses={[]}
+              />
             </Moving>
             <Moving look={glintLook}>
-              <Layer frame={frame} parts={[LipGlint]} person={person} />
+              <Layer
+                frame={frame}
+                parts={[LipGlint]}
+                person={person}
+                uses={['dusk', 'glow']}
+              />
             </Moving>
-            <Layer frame={frame} parts={[TalkingUpperLip]} person={person} />
+            <Layer
+              frame={frame}
+              parts={[TalkingUpperLip]}
+              person={person}
+              uses={['upperLip']}
+            />
           </Moving>
 
           {hasLids && (
             <>
               <Moving look={{ opacity: showHalfClosedEyes(closedness) }}>
-                <Layer frame={frame} parts={[HalfClosedEyes]} person={person} />
+                <Layer
+                  frame={frame}
+                  parts={[HalfClosedEyes]}
+                  person={person}
+                  uses={['skin']}
+                />
               </Moving>
               <Moving look={{ opacity: showClosedEyes(closedness) }}>
-                <Layer frame={frame} parts={[ClosedEyes]} person={person} />
+                <Layer
+                  frame={frame}
+                  parts={[ClosedEyes]}
+                  person={person}
+                  uses={['skin']}
+                />
               </Moving>
             </>
           )}
@@ -212,10 +278,11 @@ export function SoftPersonOnCall({
             frame={frame}
             parts={[CoverShadow, HairInFront, Cover]}
             person={person}
+            uses={['faceOnly', 'hair', 'hairSheen', 'cover']}
           />
         </Moving>
         <Moving look={faceLook}>
-          <Layer frame={frame} parts={[Glasses]} person={person} />
+          <Layer frame={frame} parts={[Glasses]} person={person} uses={[]} />
         </Moving>
       </Animated.View>
     </View>
@@ -236,10 +303,17 @@ interface LayerProps {
   frame: PersonFrame
   // From the bottom to the top.
   parts: readonly ((props: PartProps) => ReactNode)[]
+  // Every paint that one of the parts may use.
+  uses: readonly PaintName[]
 }
 
-function Layer({ person, frame, parts }: LayerProps) {
+function Layer({ person, frame, parts, uses }: LayerProps) {
   const paints = usePaints()
+  const usedPaints = listUsedPaints(person, 'all').filter(
+    function isInThisLayer(name) {
+      return uses.includes(name)
+    },
+  )
 
   return (
     <Svg
@@ -249,7 +323,7 @@ function Layer({ person, frame, parts }: LayerProps) {
       viewBox={writeViewBox(frame)}
       width="100%"
     >
-      <PersonPaints paints={paints} person={person} />
+      <PersonPaints paints={paints} person={person} used={usedPaints} />
       {parts.map(function drawPart(Part) {
         return (
           <Part detail="all" key={Part.name} paints={paints} person={person} />

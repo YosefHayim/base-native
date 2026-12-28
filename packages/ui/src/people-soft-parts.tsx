@@ -40,6 +40,7 @@ import {
 import { readLipStrength } from './people-soft-mouth'
 import { type Paints, paintWith } from './people-soft-paints'
 import type { SoftPerson } from './people-soft-person'
+import { hasVisibleEars } from './people-soft-used-paints'
 
 // On 24 points a crease or a lash is only dirt, so a small face leaves it out.
 // A list needs most, and only a large portrait shows all.
@@ -133,9 +134,7 @@ export function Clothes({ person, paints, detail }: PartProps) {
 
 export function Skull({ person, paints, detail }: PartProps) {
   const head = HEAD_OUTLINES[person.headShape]
-  const hasEars =
-    person.cover != 'hijab' &&
-    HAIR_OUTLINES[person.hairStyle].hidesEars == false
+  const hasEars = hasVisibleEars(person)
 
   return (
     <>

@@ -21,6 +21,7 @@ import {
   Skull,
 } from './people-soft-parts'
 import type { SoftPerson } from './people-soft-person'
+import { listUsedPaints } from './people-soft-used-paints'
 
 export interface SoftPersonPictureProps {
   person: SoftPerson
@@ -43,7 +44,11 @@ export function SoftPersonPicture({ person, detail }: SoftPersonPictureProps) {
 
   return (
     <Svg height="100%" viewBox={frame} width="100%">
-      <PersonPaints paints={paints} person={person} />
+      <PersonPaints
+        paints={paints}
+        person={person}
+        used={listUsedPaints(person, detail)}
+      />
       <Rect
         fill={paintWith(paints.backdrop)}
         height={240}

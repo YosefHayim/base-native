@@ -291,7 +291,8 @@ export type MotionSpeed = 'calm' | 'normal' | 'quick' | 'off'
 export type SelectionMotion = 'liquid' | 'classic'
 
 export interface DesignMotion {
-  entrance: EntrancePreset
+  // Null until the app chooses: controls then rise, and an avatar stands still.
+  entrance: EntrancePreset | null
   // Null until the app chooses: each number then moves in its usual way.
   numbers: NumberEffect | null
   selection: SelectionMotion
@@ -310,7 +311,7 @@ export interface FontPerWeight {
 }
 
 const usualMotion: DesignMotion = {
-  entrance: 'rise',
+  entrance: null,
   numbers: null,
   selection: 'liquid',
   speed: 'normal',

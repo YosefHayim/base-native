@@ -36,10 +36,10 @@ export function useBlinking(): Blinking {
       const stopBlinking = blinkWhileInView({
         findIsInView(answer) {
           face.current?.measureInWindow(
-            function compareWithWindow(_left, top, _width, height) {
-              const windowHeight = Dimensions.get('window').height
+            function compareWithWindow(left, top, width, height) {
+              const place = { left, top, width, height }
 
-              answer(top + height > 0 && top < windowHeight)
+              answer(isInWindow(place, Dimensions.get('window')))
             },
           )
         },
@@ -66,6 +66,26 @@ export function useBlinking(): Blinking {
   )
 
   return { face, closedness, hasLids }
+}
+
+interface WindowSize {
+  width: number
+  height: number
+}
+
+interface FacePlace extends WindowSize {
+  left: number
+  top: number
+}
+
+// A list scrolls up and down, a row of stories sideways.
+export function isInWindow(face: FacePlace, screen: WindowSize): boolean {
+  const isBetweenTopAndBottom =
+    face.top + face.height > 0 && face.top < screen.height
+  const isBetweenTheSides =
+    face.left + face.width > 0 && face.left < screen.width
+
+  return isBetweenTopAndBottom && isBetweenTheSides
 }
 
 function moveLids(

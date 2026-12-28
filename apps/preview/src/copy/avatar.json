@@ -129,7 +129,7 @@
     {
       "name": "Avatar entrance",
       "kind": "EntrancePreset",
-      "notes": "Default none, so it is there together with the name beside it. Plays when it mounts."
+      "notes": "Default: the design, or else none, so it is there together with the name beside it. Plays when it mounts."
     },
     {
       "name": "AvatarImage src",

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
-import { blinkWhileInView } from './people-blink'
+import { blinkWhileInView, isInWindow } from './people-blink'
 
 const LONGEST_PAUSE = 6500
 
@@ -27,6 +27,25 @@ test('a person who scrolled out of view does not blink', function checkHidden() 
 
   expect(drawLids).not.toHaveBeenCalled()
   expect(blink).not.toHaveBeenCalled()
+})
+
+const phone = { width: 390, height: 844 }
+
+test.each([
+  { side: 'above', left: 20, top: -90 },
+  { side: 'below', left: 20, top: 850 },
+  { side: 'to the left', left: -90, top: 200 },
+  { side: 'to the right', left: 400, top: 200 },
+])('a face $side of the window is not in view', function checkOutside(place) {
+  const face = { ...place, width: 80, height: 80 }
+
+  expect(isInWindow(face, phone)).toBe(false)
+})
+
+test('a face that is half in the window is in view', function checkHalf() {
+  const face = { left: -40, top: 804, width: 80, height: 80 }
+
+  expect(isInWindow(face, phone)).toBe(true)
 })
 
 test('the lids are drawn once, before the first blink', function checkLids() {

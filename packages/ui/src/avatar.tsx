@@ -44,7 +44,8 @@ interface AvatarProps {
   presence?: Presence
   // Said after the name, in place of the English word.
   presenceLabel?: string
-  // Left out, it is there in the first frame, like the name beside it.
+  // Left out, it enters as the design says. Without that it is there in the
+  // first frame, like the name beside it.
   entrance?: EntrancePreset
 }
 
@@ -152,13 +153,15 @@ export function Avatar({
   size = 'md',
   presence,
   presenceLabel,
-  entrance = 'none',
+  entrance,
 }: AvatarProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const presenceWords = usePresenceWords()
   const chosenSize = pickAvatarPlate(size, looks)
   const avatarLook = joinViewLook([looks.avatar, chosenSize], style)
+
+  const chosenEntrance = entrance ?? design.motion.entrance
 
   // Nobody sees a blink on 24 pixels, so a long list saves the work.
   const isLargeEnoughToBlink = size != 'sm'
@@ -183,7 +186,10 @@ export function Avatar({
   // The drawing lies at the bottom, so a photo or letters cover it.
   return (
     <SharedAvatarSize.Provider value={size}>
-      <Entrance preset={entrance} style={[looks.avatar, chosenSize]}>
+      <Entrance
+        preset={chosenEntrance ?? 'none'}
+        style={[looks.avatar, chosenSize]}
+      >
         <View aria-label={spokenName} role={avatarRole} style={avatarLook}>
           {name != null && (
             <View style={looks.drawing}>

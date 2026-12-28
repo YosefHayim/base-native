@@ -90,7 +90,15 @@ function seldomGivesTwoPeopleOneFace() {
     return JSON.stringify(person)
   })
 
-  expect(new Set(faces).size).toBeGreaterThan(manyNames.length * 0.95)
+  expect(manyNames).toHaveLength(180)
+  expect(new Set(faces).size).toBeGreaterThanOrEqual(178)
+}
+
+function givesEverybodyNamelessOneFace() {
+  const nameless = describePerson('')
+
+  expect(describePerson('   ')).toEqual(nameless)
+  expect(nameless.glasses).toBe('none')
 }
 
 function takesWhatTheAppKnows() {
@@ -108,6 +116,7 @@ function describeFacesFromNames() {
   )
   test('gives every script many skin tones', givesEveryScriptManySkinTones)
   test('seldom gives two people one face', seldomGivesTwoPeopleOneFace)
+  test('gives everybody nameless one quiet face', givesEverybodyNamelessOneFace)
   test('takes what the app knows over the name', takesWhatTheAppKnows)
 }
 

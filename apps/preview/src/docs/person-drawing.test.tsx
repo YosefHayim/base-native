@@ -44,6 +44,17 @@ test('an avatar is seen in its first frame, like the name beside it', function c
   expect(firstFrame).not.toContain('opacity:0')
 })
 
+test('an avatar enters as the app chose for everything', function checkEntrance() {
+  const popDesign = createDesign({ motion: { entrance: 'pop' } })
+  const firstFrame = renderToStaticMarkup(
+    <DesignProvider design={popDesign}>
+      <Avatar name="Maya Levin" />
+    </DesignProvider>,
+  )
+
+  expect(firstFrame).toContain('scale(0.6)')
+})
+
 test.each([24, 32, 40, 47])(
   'a person of %i points never blinks',
   function checkSmall(size) {

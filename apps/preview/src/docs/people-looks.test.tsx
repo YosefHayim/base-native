@@ -81,31 +81,41 @@ const plainPerson: DrawnPerson = {
   lean: 0,
 }
 
-// What a friend is known by, on any size.
-const strikingFeatures = {
+// Seen on any size, in a list and in a call.
+const featuresSeenEverywhere = {
   skin: SKINS,
+  faceShape: FACE_SHAPES,
+  brows: BROWS,
+  nose: NOSES,
   hair: HAIRS,
   hairColor: HAIR_COLORS,
   facialHair: FACIAL_HAIRS,
   headCovering: HEAD_COVERINGS,
   glasses: GLASSES,
+  clothes: CLOTHES,
   clothesColor: CLOTH_COLORS,
+  hasEarrings: [false, true],
+  hasMakeup: [false, true],
+}
+
+// On 24 points a look may leave these out.
+const smallFeatures = {
+  eyeShape: EYE_SHAPES,
+  eyeColor: EYE_COLORS,
+  hasFreckles: [false, true],
+  hasAgeLines: [false, true],
+}
+
+// In a call the mouth talks, and the room is the background.
+const stillFeatures = {
+  expression: EXPRESSIONS,
+  background: PERSON_BACKGROUNDS,
 }
 
 const everyFeature = {
-  ...strikingFeatures,
-  faceShape: FACE_SHAPES,
-  eyeShape: EYE_SHAPES,
-  eyeColor: EYE_COLORS,
-  brows: BROWS,
-  nose: NOSES,
-  expression: EXPRESSIONS,
-  clothes: CLOTHES,
-  background: PERSON_BACKGROUNDS,
-  hasEarrings: [false, true],
-  hasFreckles: [false, true],
-  hasMakeup: [false, true],
-  hasAgeLines: [false, true],
+  ...featuresSeenEverywhere,
+  ...smallFeatures,
+  ...stillFeatures,
 }
 
 type Drawing = (person: DrawnPerson) => ReactNode
@@ -128,6 +138,24 @@ function listChoicesDrawnAlike(
   }
 
   return alike
+}
+
+function readBetween(markup: string, start: string, end: string) {
+  const pieces = markup.split(start).slice(1)
+
+  return pieces.map(function readUntilEnd(piece) {
+    return piece.split(end)[0]
+  })
+}
+
+function listPaintIds(markup: string) {
+  return readBetween(markup, ' id="', '"').toSorted()
+}
+
+function listUsedPaintIds(markup: string) {
+  const usedIds = new Set(readBetween(markup, 'url(#', ')'))
+
+  return Array.from(usedIds).toSorted()
 }
 
 for (const look of LOOKS) {
@@ -159,13 +187,15 @@ for (const look of LOOKS) {
     })
 
     test('are still known in a small avatar', function checkSmallAvatar() {
-      expect(listChoicesDrawnAlike(drawSmallAvatar, strikingFeatures)).toEqual(
-        [],
-      )
+      const features = { ...featuresSeenEverywhere, ...stillFeatures }
+
+      expect(listChoicesDrawnAlike(drawSmallAvatar, features)).toEqual([])
     })
 
     test('are still known in a call', function checkCall() {
-      expect(listChoicesDrawnAlike(drawOnCall, strikingFeatures)).toEqual([])
+      const features = { ...featuresSeenEverywhere, ...smallFeatures }
+
+      expect(listChoicesDrawnAlike(drawOnCall, features)).toEqual([])
     })
 
     test('are never cut off in the picture of a call', function checkFraming() {
@@ -176,6 +206,26 @@ for (const look of LOOKS) {
       expect(call).not.toContain('slice')
     })
 
+    test('never lose a color, and carry none they do not use', function checkPaints() {
+      for (const [feature, choices] of Object.entries(everyFeature)) {
+        for (const choice of choices) {
+          const person = { ...plainPerson, [feature]: choice }
+
+          for (const draw of [drawSmallAvatar, drawAvatar, drawPortrait]) {
+            const face = renderToStaticMarkup(draw(person))
+
+            expect(listUsedPaintIds(face)).toEqual(listPaintIds(face))
+          }
+
+          const call = renderToStaticMarkup(drawOnCall(person))
+
+          expect(listPaintIds(call)).toEqual(
+            expect.arrayContaining(listUsedPaintIds(call)),
+          )
+        }
+      }
+    })
+
     test('never share a color with a neighbor in a list', function checkIds() {
       const list = renderToStaticMarkup(
         <>
@@ -183,12 +233,7 @@ for (const look of LOOKS) {
           {drawAvatar(describePerson('Maya Levin'))}
         </>,
       )
-      const ids = list
-        .split(' id="')
-        .slice(1)
-        .map(function readId(rest) {
-          return rest.split('"')[0]
-        })
+      const ids = readBetween(list, ' id="', '"')
 
       expect(new Set(ids).size).toBe(ids.length)
     })

@@ -100,10 +100,12 @@ export function Head({ person, detail, boldness }: PartProps) {
           <Stop offset="0.1" stopColor={skinTone.shade} stopOpacity={0.2} />
           <Stop offset="0.9" stopColor={skinTone.shade} stopOpacity={0.8} />
         </LinearGradient>
-        <RadialGradient id={cheekId}>
-          <Stop offset="0" stopColor={skinTone.lips} stopOpacity={0.32} />
-          <Stop offset="1" stopColor={skinTone.lips} stopOpacity={0} />
-        </RadialGradient>
+        {detail > 1 && (
+          <RadialGradient id={cheekId}>
+            <Stop offset="0" stopColor={skinTone.lips} stopOpacity={0.32} />
+            <Stop offset="1" stopColor={skinTone.lips} stopOpacity={0} />
+          </RadialGradient>
+        )}
       </Defs>
       {person.showsEar && (
         <>
