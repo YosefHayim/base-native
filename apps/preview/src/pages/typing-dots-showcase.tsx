@@ -13,6 +13,7 @@ import { design } from 'touchmade/design'
 import { TypingDots, type TypingPerson } from 'touchmade/typing-dots'
 
 import copy from '@/copy/typing-dots.json'
+import { facesByName, giveFace } from '@/docs/example-people'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
 interface ChatLine {
@@ -127,7 +128,13 @@ function showLine(line: ChatLine) {
 
   return (
     <View key={line.text} style={looks.theirs}>
-      <Avatar blinks={false} entrance="none" name={line.name} size="sm" />
+      <Avatar
+        blinks={false}
+        entrance="none"
+        name={line.name}
+        person={facesByName[line.name]}
+        size="sm"
+      />
       <View style={looks.theirWords}>
         <Bubble entrance="fade" style={looks.theirBubble} variant="muted">
           <BubbleContent>{line.text}</BubbleContent>
@@ -146,8 +153,8 @@ function planAnswers(answers: readonly ChatLine[]): ChatMoment[] {
     return []
   }
 
-  const firstWriter = { name: String(first.name) }
-  const secondWriter = { name: String(second.name) }
+  const firstWriter = giveFace({ name: String(first.name) })
+  const secondWriter = giveFace({ name: String(second.name) })
 
   return [
     { after: 700, writers: [firstWriter], line: null },

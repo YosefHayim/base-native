@@ -4,6 +4,7 @@ import copy from '@/copy/incoming-call-screen.json'
 import en from '@/en.json'
 
 import { exampleApp, listAnswers } from '../example-app'
+import { giveFace } from '../example-people'
 import { createPlayground } from '../playground-section/playground'
 
 const opensScreen = {
@@ -22,7 +23,7 @@ export const incomingCallScreenPlayground = createPlayground({
     <IncomingCallScreen
       callId="noa-calls"
       note="Second call today"
-      person={{ name: 'Noa Levi' }}
+      person={giveFace({ name: 'Noa Levi' })}
       onAccept={refuse}
       onCallBack={exampleApp.opensAnotherScreen}
       onClose={exampleApp.opensAnotherScreen}
@@ -45,4 +46,5 @@ export const incomingCallScreenPlayground = createPlayground({
     onClose: opensScreen,
     onSilence: opensScreen,
   },
+  dataTypes: { person: 'CallPerson' },
 })

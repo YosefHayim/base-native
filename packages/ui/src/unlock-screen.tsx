@@ -33,7 +33,7 @@ import type { Feeling } from './vibration'
 
 export type UnlockKind = 'face' | 'fingerprint' | 'passkey' | 'pin'
 
-interface UnlockPerson {
+export interface UnlockPerson {
   name: string
   // Without a picture, the person gets their own drawing.
   picture?: ReactNode

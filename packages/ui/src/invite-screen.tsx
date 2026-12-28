@@ -24,6 +24,7 @@ export interface InvitedFriend extends InviteGuest {
   line?: string
 }
 
+export type { InviteGuest } from './invite-screen-table'
 export type { InviteWords } from './invite-screen-words'
 
 interface InviteScreenProps {

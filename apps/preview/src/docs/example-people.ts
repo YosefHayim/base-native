@@ -41,6 +41,225 @@ export const you: Partial<DrawnPerson> = {
   lean: 2,
 }
 
+const daan: Partial<DrawnPerson> = {
+  skin: 'porcelain',
+  faceShape: 'long',
+  eyeShape: 'calm',
+  eyeColor: 'blue',
+  brows: 'straight',
+  nose: 'long',
+  expression: 'smile',
+  hair: 'sideParting',
+  hairColor: 'blond',
+  facialHair: 'short',
+  glasses: 'none',
+  clothes: 'roundNeck',
+  clothesColor: 'navy',
+  background: 'mist',
+}
+
+const mila: Partial<DrawnPerson> = {
+  skin: 'fair',
+  faceShape: 'round',
+  eyeShape: 'open',
+  eyeColor: 'green',
+  nose: 'round',
+  expression: 'smile',
+  hair: 'waves',
+  hairColor: 'red',
+  glasses: 'none',
+  clothes: 'rollNeck',
+  clothesColor: 'moss',
+  background: 'sand',
+  hasFreckles: true,
+}
+
+const omer: Partial<DrawnPerson> = {
+  skin: 'honey',
+  faceShape: 'round',
+  eyeShape: 'open',
+  brows: 'full',
+  nose: 'round',
+  expression: 'smile',
+  hair: 'shortCurls',
+  hairColor: 'darkBrown',
+  facialHair: 'short',
+  glasses: 'round',
+  clothes: 'apron',
+  clothesColor: 'moss',
+  background: 'sage',
+}
+
+const maya: Partial<DrawnPerson> = {
+  skin: 'tan',
+  faceShape: 'oval',
+  eyeShape: 'almond',
+  nose: 'straight',
+  expression: 'laugh',
+  hair: 'curls',
+  hairColor: 'black',
+  glasses: 'none',
+  clothes: 'roundNeck',
+  clothesColor: 'clay',
+  background: 'stone',
+  hasEarrings: true,
+}
+
+const ines: Partial<DrawnPerson> = {
+  skin: 'honey',
+  faceShape: 'long',
+  eyeShape: 'calm',
+  nose: 'long',
+  expression: 'smile',
+  hair: 'long',
+  hairColor: 'darkBrown',
+  glasses: 'none',
+  clothes: 'collar',
+  clothesColor: 'linen',
+  background: 'mist',
+  hasMakeup: true,
+}
+
+const lena: Partial<DrawnPerson> = {
+  skin: 'porcelain',
+  faceShape: 'oval',
+  eyeShape: 'open',
+  eyeColor: 'blue',
+  nose: 'straight',
+  expression: 'smile',
+  hair: 'bob',
+  hairColor: 'blond',
+  glasses: 'square',
+  clothes: 'collar',
+  clothesColor: 'slate',
+  background: 'sage',
+}
+
+const tomas: Partial<DrawnPerson> = {
+  skin: 'tan',
+  faceShape: 'square',
+  eyeShape: 'calm',
+  brows: 'full',
+  nose: 'straight',
+  expression: 'smile',
+  hair: 'crop',
+  hairColor: 'black',
+  facialHair: 'moustache',
+  glasses: 'none',
+  clothes: 'apron',
+  clothesColor: 'linen',
+  background: 'sand',
+}
+
+// How the people in the examples look, wherever their name appears. Whoever is
+// not here has the neutral face that a name gives.
+export const facesByName: Readonly<
+  Record<string, Partial<DrawnPerson> | undefined>
+> = {
+  Noa: noa,
+  'Noa Levi': noa,
+  You: you,
+  Daan: daan,
+  'Daan de Wit': daan,
+  Mila: mila,
+  'Mila Novak': mila,
+  Omer: omer,
+  'Omer Katz': omer,
+  Maya: maya,
+  'Maya Cohen': maya,
+  Inês: ines,
+  'Inês Duarte': ines,
+  Lena: lena,
+  'Lena Brandt': lena,
+  'Tomás Ortega': tomas,
+  'Tomás Reis': tomas,
+  'Daniel Roth': {
+    skin: 'fair',
+    faceShape: 'square',
+    hair: 'thinning',
+    hairColor: 'grey',
+    glasses: 'round',
+    expression: 'calm',
+    hasAgeLines: true,
+    clothes: 'collar',
+    clothesColor: 'navy',
+  },
+  'Jonas Weber': {
+    skin: 'fair',
+    hair: 'crop',
+    hairColor: 'brown',
+    facialHair: 'stubble',
+    headCovering: 'beanie',
+    headCoveringColor: 'wine',
+    clothesColor: 'ink',
+  },
+  'Jonas Lind': {
+    skin: 'porcelain',
+    hair: 'sweptBack',
+    hairColor: 'grey',
+    facialHair: 'long',
+    hasAgeLines: true,
+    clothes: 'collar',
+    clothesColor: 'slate',
+  },
+  'José Prat': {
+    skin: 'tan',
+    hair: 'thinning',
+    hairColor: 'black',
+    facialHair: 'moustache',
+    clothes: 'collar',
+    clothesColor: 'clay',
+  },
+  'Mei Tanaka': {
+    skin: 'fair',
+    hair: 'bob',
+    hairColor: 'black',
+    eyeShape: 'almond',
+    glasses: 'round',
+    clothes: 'roundNeck',
+    clothesColor: 'wine',
+  },
+  'Nadia Osei': {
+    skin: 'deep',
+    hair: 'afro',
+    hairColor: 'black',
+    expression: 'laugh',
+    hasEarrings: true,
+    clothes: 'collar',
+    clothesColor: 'linen',
+  },
+  'Noa Peretz': {
+    skin: 'honey',
+    hair: 'curls',
+    hairColor: 'brown',
+    glasses: 'none',
+    expression: 'smile',
+    clothes: 'rollNeck',
+    clothesColor: 'navy',
+  },
+  'Priya Nair': {
+    skin: 'brown',
+    hair: 'long',
+    hairColor: 'black',
+    eyeShape: 'almond',
+    hasEarrings: true,
+    hasMakeup: true,
+    clothesColor: 'wine',
+  },
+  'Sem Bakker': {
+    skin: 'deep',
+    hair: 'crop',
+    hairColor: 'black',
+    headCovering: 'cap',
+    headCoveringColor: 'navy',
+    clothesColor: 'linen',
+  },
+}
+
+export function giveFace<Named extends { name: string }>(named: Named) {
+  return { ...named, person: facesByName[named.name] }
+}
+
 interface ExamplePerson {
   name: string
   person: Partial<DrawnPerson>
