@@ -1,7 +1,9 @@
 import type { DictationProblem } from './dictation-rules'
 
-// Asking comes once, before the first word is heard.
-export type DictationStatus = 'off' | 'asking' | 'listening' | DictationProblem
+// Asking comes once, before the first word is heard. Loading is for the words of
+// the language, which a browser may have to get first.
+export type DictationStatus =
+  'off' | 'asking' | 'loading' | 'listening' | DictationProblem
 
 export interface Dictation {
   isSupported: boolean

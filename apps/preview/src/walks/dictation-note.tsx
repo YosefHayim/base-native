@@ -8,7 +8,7 @@ interface DictationNoteProps {
   dictation: Dictation
 }
 
-// Says where the sound may go before the first word, and why nothing is heard.
+// Says where the sound stays before the first word, and why nothing is heard.
 // While it listens, the message field is there instead.
 export function DictationNote({ dictation }: DictationNoteProps) {
   const { status, agree, close } = dictation
@@ -37,6 +37,17 @@ export function DictationNote({ dictation }: DictationNoteProps) {
           size="sm"
           onPress={agree}
         />
+        {writeInstead}
+      </AccessNote>
+    )
+  }
+
+  if (status == 'loading') {
+    return (
+      <AccessNote
+        line={messagesWords.loadingWordsLine}
+        title={messagesWords.loadingWords}
+      >
         {writeInstead}
       </AccessNote>
     )

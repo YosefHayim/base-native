@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { joinHeardParts, readDictationProblem } from './dictation-rules'
+import { silenceSounds } from '@/sound/one-at-a-time'
+
+import {
+  type DictationProblem,
+  joinHeardParts,
+  readDictationProblem,
+} from './dictation-rules'
 import type { Dictation, DictationStatus } from './use-dictation'
 import { useIsInBrowser } from './use-is-in-browser'
 
@@ -18,6 +24,8 @@ interface SpeechListener extends EventTarget {
   continuous: boolean
   interimResults: boolean
   lang: string
+  // Without it, a browser may send the sound to its maker.
+  processLocally: boolean
   onresult: ((event: HeardEvent) => void) | null
   onerror: ((event: HearingErrorEvent) => void) | null
   onend: (() => void) | null
@@ -26,10 +34,25 @@ interface SpeechListener extends EventTarget {
   abort: () => void
 }
 
+interface HearingQuestion {
+  langs: string[]
+  processLocally: true
+}
+
+// A browser that can hear by itself has both questions. The others are left
+// alone, because they send the sound away.
+interface SpeechListenerMaker {
+  new (): SpeechListener
+  available?: (
+    question: HearingQuestion,
+  ) => Promise<'available' | 'downloadable' | 'downloading' | 'unavailable'>
+  install?: (question: HearingQuestion) => Promise<boolean>
+}
+
 declare global {
   interface Window {
-    SpeechRecognition?: new () => SpeechListener
-    webkitSpeechRecognition?: new () => SpeechListener
+    SpeechRecognition?: SpeechListenerMaker
+    webkitSpeechRecognition?: SpeechListenerMaker
   }
 }
 
@@ -42,7 +65,33 @@ function findSpeechListener() {
 }
 
 function canListen() {
-  return findSpeechListener() != null
+  return findSpeechListener()?.available != null
+}
+
+// The words of a language come to the browser once. No sound goes the other way.
+async function readyToHearHere(): Promise<'ready' | DictationProblem> {
+  const browser = findSpeechListener()
+  const question: HearingQuestion = {
+    langs: [navigator.language],
+    processLocally: true,
+  }
+  const knowledge = await browser?.available?.(question)
+
+  if (knowledge == 'available') {
+    return 'ready'
+  }
+
+  if (knowledge == null || knowledge == 'unavailable') {
+    return 'unsupported'
+  }
+
+  const isLoaded = await browser?.install?.(question)
+
+  if (isLoaded) {
+    return 'ready'
+  }
+
+  return 'offline'
 }
 
 export function useDictation(): Dictation {
@@ -54,9 +103,13 @@ export function useDictation(): Dictation {
   const quieting = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   // Until the page is loaded again.
   const hasAgreed = useRef(false)
+  // Goes up with every start and every end. Whoever closes it while the words
+  // still load isn't heard afterwards.
+  const newestStart = useRef(0)
 
   useEffect(function stopAtTheEnd() {
     return function letGo() {
+      newestStart.current += 1
       clearTimeout(quieting.current)
       listener.current?.abort()
       listener.current = null
@@ -72,6 +125,26 @@ export function useDictation(): Dictation {
     }, HEARD_MILLISECONDS)
   }
 
+  async function prepareAndListen() {
+    const startNumber = newestStart.current + 1
+
+    newestStart.current = startNumber
+    setStatus('loading')
+
+    const answer = await readyToHearHere()
+
+    if (newestStart.current != startNumber) {
+      return
+    }
+
+    if (answer != 'ready') {
+      setStatus(answer)
+      return
+    }
+
+    listen()
+  }
+
   function listen() {
     const SpeechListenerOfBrowser = findSpeechListener()
 
@@ -80,8 +153,13 @@ export function useDictation(): Dictation {
       return
     }
 
+    // Pressed twice, it still listens once.
+    listener.current?.abort()
+    silenceSounds()
+
     const speech = new SpeechListenerOfBrowser()
 
+    speech.processLocally = true
     speech.continuous = true
     speech.interimResults = true
     speech.lang = navigator.language
@@ -99,6 +177,7 @@ export function useDictation(): Dictation {
 
       if (problem != null) {
         listener.current = null
+        speech.abort()
         setStatus(problem)
       }
     }
@@ -129,12 +208,12 @@ export function useDictation(): Dictation {
         return
       }
 
-      listen()
+      prepareAndListen()
     },
 
     agree() {
       hasAgreed.current = true
-      listen()
+      prepareAndListen()
     },
 
     stop() {
@@ -144,6 +223,7 @@ export function useDictation(): Dictation {
     close() {
       const speech = listener.current
 
+      newestStart.current += 1
       listener.current = null
       speech?.abort()
       setStatus('off')

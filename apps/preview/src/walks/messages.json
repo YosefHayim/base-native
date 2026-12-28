@@ -406,11 +406,11 @@
     },
     "offline": {
       "title": "Nothing was heard",
-      "line": "Your browser needs the internet to turn speech into words. Try again when you are online."
+      "line": "Your browser couldn't load the words of your language. Try again when you are online."
     },
     "unsupported": {
       "title": "This browser can't dictate",
-      "line": "It doesn't know your language, or it has no dictation."
+      "line": "It can't turn your language into words on this computer, and this page sends your voice nowhere."
     }
   },
   "reportReasons": [
@@ -443,8 +443,10 @@
     "allowMicrophoneLine": "Answer the question of your browser. The recording stays here.",
     "writeInstead": "Write instead",
     "dictate": "Write by speaking?",
-    "dictateLine": "Some browsers send what you say to their maker to turn it into words.",
+    "dictateLine": "Your browser turns what you say into words by itself. The sound stays on this computer.",
     "startDictating": "Start",
+    "loadingWords": "One moment",
+    "loadingWordsLine": "Your browser loads the words of your language.",
     "readAloud": "Read aloud",
     "stopReading": "Stop reading",
     "photo": "Photo",
