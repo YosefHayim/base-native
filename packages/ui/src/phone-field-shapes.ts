@@ -34,7 +34,7 @@ const SHORT_SWEDISH_AREAS = [
 //
 // Copyright (C) 2009 The Libphonenumber Authors. Licensed under the Apache
 // License 2.0. Keep this note and the full license text with these numbers:
-// https://github.com/YosefHayim/touchmade/blob/main/packages/ui/licenses/libphonenumber.txt
+// https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/libphonenumber.txt
 // Taken from Google's resources/PhoneNumberMetadata.xml in December 2026 and
 // changed: only these countries, and written as shapes and first digits.
 export const PHONE_SHAPES: Readonly<Record<string, readonly PhoneShape[]>> = {

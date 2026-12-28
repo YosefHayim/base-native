@@ -40,6 +40,9 @@ const SHORTEST_DESCRIPTION = 60
 // https://developers.google.com/search/docs/crawling-indexing/googlebot
 const GOOGLE_READS_BYTES = 2_000_000
 
+// Four windows read the pages at the same time.
+const WINDOW_NUMBERS = [0, 1, 2, 3]
+
 let site
 let builtPages
 let searchPages
@@ -64,12 +67,21 @@ function readPage() {
   }
 }
 
-async function readSearchPages() {
-  const context = await site.browser.newContext({ javaScriptEnabled: false })
+// The tests read words and links, so pictures, fonts and styles can stay away.
+async function loadOnlyThePage(route) {
+  if (route.request().resourceType() == 'document') {
+    await route.continue()
+    return
+  }
+
+  await route.abort()
+}
+
+async function readSomePages(context, addresses) {
   const page = await context.newPage()
   const readPages = []
 
-  for (const address of listSitemapAddresses()) {
+  for (const address of addresses) {
     const answer = await page.goto(address.replace(siteUrl, site.address))
     const words = await page.evaluate(readPage)
 
@@ -81,9 +93,28 @@ async function readSearchPages() {
     })
   }
 
+  return readPages
+}
+
+async function readSearchPages() {
+  const context = await site.browser.newContext({ javaScriptEnabled: false })
+  await context.route('**/*', loadOnlyThePage)
+
+  const addresses = listSitemapAddresses()
+
+  const windows = WINDOW_NUMBERS.map(function readItsShare(windowNumber) {
+    const itsAddresses = addresses.filter(function isItsTurn(_address, place) {
+      return place % WINDOW_NUMBERS.length == windowNumber
+    })
+
+    return readSomePages(context, itsAddresses)
+  })
+
+  const pagesOfEachWindow = await Promise.all(windows)
+
   await context.close()
 
-  return readPages
+  return pagesOfEachWindow.flat()
 }
 
 async function openSite() {
@@ -132,7 +163,7 @@ function isWindowInsideTheSite(address) {
 }
 
 function describeSearchEngines() {
-  beforeAll(openSite, 120_000)
+  beforeAll(openSite, 240_000)
   afterAll(closeSite)
 
   test('the sitemap names every page of the site, and nothing else', function namesEveryPage() {

@@ -3,7 +3,7 @@
 // Rectangles: country-flag-icons, Copyright (c) 2020 @catamphetamine.
 // Squares and circles: square-flags, Copyright (c) 2023 Ben Darlow, made from
 // circle-flags, Copyright (c) 2026 HatScripts, whose regional flags are widened here.
-// The full license texts: https://github.com/YosefHayim/touchmade/tree/main/packages/ui/licenses
+// The full license texts: https://github.com/touchmade/touchmade/tree/main/packages/ui/licenses
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { SvgXml } from 'react-native-svg'
 import type { Design } from './design'
