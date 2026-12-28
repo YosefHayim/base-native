@@ -6,6 +6,7 @@ import { DatePickerShowcase } from '@/pages/date-picker-showcase'
 export function DatePickerPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       previewPath="/preview/date-picker"
       reference={{

@@ -1,0 +1,122 @@
+{
+  "title": "Terms",
+  "searchDescription": "What you may expect from touchmade.dev: free components without an account, and Booking, our first finished app, which isn’t for sale yet.",
+  "description": "The website and the components are free, and you need no account. Our first finished app, Booking, isn’t for sale yet. When it is, you pay once and have {refundDays} days to change your mind.",
+  "changed": "Last changed on 28 December 2026",
+  "seller": {
+    "title": "Who is behind Touchmade",
+    "line": "One person runs Touchmade and answers for it. Write to us about anything on this page."
+  },
+  "website": {
+    "title": "Using the website",
+    "line": "Everything here is free to read and to try.",
+    "points": [
+      {
+        "name": "The components",
+        "text": "You may use them in your own apps and in paid work. The license page has the details."
+      },
+      {
+        "name": "The examples",
+        "text": "Names, prices and messages in the examples are made up. Some example pictures come from Unsplash and MDN, and not from us."
+      },
+      {
+        "name": "Mistakes",
+        "text": "A page can be wrong or out of date. Please tell us when you find one."
+      },
+      {
+        "name": "Not allowed",
+        "text": "Breaking into the website, overloading it on purpose, or using it to harm somebody."
+      },
+      {
+        "name": "Links to others",
+        "text": "Some links lead to other websites, such as GitHub and npm. Their own terms count there."
+      }
+    ]
+  },
+  "buying": {
+    "title": "Buying Booking",
+    "line": "Booking isn’t for sale yet, so you can’t buy anything here today. These are the rules for the day it is.",
+    "points": [
+      {
+        "name": "What it is",
+        "text": "A finished booking app that you get as code. You change it and make your own app from it."
+      },
+      {
+        "name": "The price",
+        "text": "{firstPrice} for the first buyers and {laterPrice} later, in US dollars. You pay once. There is no subscription."
+      },
+      {
+        "name": "Who you pay",
+        "text": "Polar Software, Inc., a company in the United States. It sells you our app, takes the payment and gives you the invoice."
+      },
+      {
+        "name": "Tax",
+        "text": "Polar works out the tax of your country and pays it to the state. It can come on top of the price."
+      },
+      {
+        "name": "Two agreements",
+        "text": "Polar’s buyer terms count for the payment. This page and the license page count for the app, and that part is between you and us."
+      },
+      {
+        "name": "Changing your mind",
+        "text": "Write to us within {refundDays} days and you get your money back, without giving a reason."
+      },
+      {
+        "name": "Who helps you",
+        "text": "Write to {email} about the app, and to {polarEmail} about a payment or an invoice."
+      },
+      {
+        "name": "The waiting list",
+        "text": "It isn’t open yet. When it is, you are only on it after you press the link in our email. Every email we send you will have a link to leave."
+      }
+    ]
+  },
+  "problems": {
+    "title": "When something goes wrong",
+    "line": "Write to us first and tell us what happened.",
+    "points": [
+      {
+        "name": "Free components",
+        "text": "You get them as they are, and we don’t promise that they fit your app. Try them out before you publish."
+      },
+      {
+        "name": "Booking",
+        "text": "It has to do what its page says. If it doesn’t, we repair it. If we can’t do that in a reasonable time, you can have part of the price back, or all of it."
+      },
+      {
+        "name": "Bought for yourself",
+        "text": "You keep every right that the law of your country gives to private buyers. Nothing on this page takes one away."
+      },
+      {
+        "name": "Bought for a business",
+        "text": "If we cause you a loss, we pay at most what you paid for the app, and nothing for profit you missed."
+      },
+      {
+        "name": "Without a limit",
+        "text": "We pay for all harm that we cause on purpose or by being grossly careless, for injuries, and wherever the law allows no limit."
+      }
+    ]
+  },
+  "law": {
+    "title": "Which law counts",
+    "line": "The law of Israel counts for what is between you and us.",
+    "points": [
+      {
+        "name": "Private buyers",
+        "text": "The laws that protect buyers in the country where you live count too, and you can go to a court there."
+      },
+      {
+        "name": "Businesses",
+        "text": "The courts in Israel decide."
+      },
+      {
+        "name": "Polar",
+        "text": "Its buyer terms have rules of their own: the law of Delaware, and a private arbitrator in place of a court. You can refuse the arbitrator by writing to {polarEmail} within 30 days of your first purchase."
+      }
+    ]
+  },
+  "changes": {
+    "title": "When these terms change",
+    "line": "The date at the top changes with them. For an app you have already bought, the terms from the day you bought it go on counting."
+  }
+}

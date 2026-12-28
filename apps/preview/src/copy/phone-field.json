@@ -1,6 +1,6 @@
 {
   "title": "Phone field",
-  "description": "A phone number with its country. It groups the digits as that country does, and understands a pasted +49 151 12345678.",
+  "description": "A phone number input with its country. It groups the digits as that country does, and understands a pasted +49 151 12345678.",
   "showcaseTitle": "What is your number?",
   "showcaseNote": "We text you a code. Try pasting a number with + from another country.",
   "showcaseLabel": "Mobile number",
@@ -39,6 +39,16 @@
   "installCommand": "npx touchmade add phone-field",
   "manualImport": "import { PhoneField } from 'touchmade/phone-field'",
   "codeSample": "import { useState } from 'react'\nimport { PhoneField } from 'touchmade/phone-field'\n\nexport function MobileField() {\n  const [mobileNumber, setMobileNumber] = useState('')\n\n  return (\n    <PhoneField\n      defaultCountry=\"DE\"\n      label=\"Mobile number\"\n      value={mobileNumber}\n      onValueChange={setMobileNumber}\n    />\n  )\n}",
+  "answers": {
+    "goodFor": "You ask for a phone number and your customers come from more than one country. Somebody who pastes +49 or 0049 in front of the number gets the right country without looking for it in the list.",
+    "betterElsewhere": "If all your customers live in one country, a `Text field` with the number keyboard is enough and the country button is only in the way. The field also doesn't tell you if a number is real. To check it while people type, add `libphonenumber-js` and pass what it says as `error`.",
+    "realData": "The value is one text such as `+4915112345678`. SMS services like Twilio want the number in that form (they call it E.164), so you can save it and send it as it is. On your server check it with `isPossiblePhoneNumber` from libphonenumber-js, which looks at the length. Its author prefers it to the stricter `isValidPhoneNumber`, because the rules for numbers change and an old copy of the library would refuse real ones. To know that the number belongs to this person, send a code and let them type it into the `Input OTP`.",
+    "links": {
+      "Text field": "/components/text-field",
+      "libphonenumber-js": "https://www.npmjs.com/package/libphonenumber-js",
+      "Input OTP": "/components/input-otp"
+    }
+  },
   "api": [
     {
       "name": "label",

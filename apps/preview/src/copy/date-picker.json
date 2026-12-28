@@ -30,6 +30,16 @@
   "installCommand": "npx touchmade add date-picker",
   "manualImport": "import { DatePicker } from 'touchmade/date-picker'",
   "codeSample": "import { useState } from 'react'\nimport { DatePicker } from 'touchmade/date-picker'\n\nexport function DatePickerSample() {\n  const [visit, setVisit] = useState<Date | null>(null)\n\n  return (\n    <DatePicker\n      labels={{\n        openCalendar: \"Open calendar\",\n        placeholder: \"Pick a day\",\n        timeLabel: \"Time\",\n        startCaption: \"Start\",\n        endCaption: \"End\",\n        emptyDay: \"No day yet\",\n        today: \"Today\",\n        lastSevenDays: \"Last 7 days\",\n        lastThirtyDays: \"Last 30 days\",\n        presetCaption: \"Chosen preset\",\n        noPreset: \"None\"\n      }}\n      mode=\"date-time\"\n      onValueChange={setVisit}\n      value={visit}\n    />\n  )\n}",
+  "answers": {
+    "goodFor": "You need a day, a day with a time, or the first and the last day of a trip, and your app has its own look or also runs in a browser. The picker is the same everywhere, on iPhone, Android and the web. With `minDate` and `maxDate` people can't choose a day you don't offer, and for a report there are buttons for the last 7 and 30 days.",
+    "betterElsewhere": "If you want the picker people already know from their phone, take that one. `Expo UI` has the real one of iOS and of Android, but not one for the web. When only some times are free, like at a hairdresser, use `Time slots`, because here people can choose any time of the day. The time is always the one of the phone, so take Time slots for a meeting in another time zone too.",
+    "realData": "You get a normal `Date`. For a trip `onRangeChange` gives you `{ from, to }`, and `to` is null until the last day is chosen. The usual mistake is to save a day with `toISOString()`. Midnight on 18 March in Berlin is still 17 March in UTC, so your server keeps the wrong day. Send the day as text, and add a time when you read it back, because `new Date('2027-03-18')` means midnight in UTC, and in New York that's still the evening before. For a day with a time `toISOString()` is fine.",
+    "realDataCode": "export function writeDay(day: Date) {\n  const month = String(day.getMonth() + 1).padStart(2, '0')\n  const date = String(day.getDate()).padStart(2, '0')\n\n  return `${day.getFullYear()}-${month}-${date}`\n}\n\nexport function readDay(writtenDay: string) {\n  return new Date(`${writtenDay}T00:00`)\n}",
+    "links": {
+      "Expo UI": "https://docs.expo.dev/versions/latest/sdk/ui/drop-in-replacements/datetimepicker/",
+      "Time slots": "/components/time-slots"
+    }
+  },
   "api": [
     {
       "name": "labels",

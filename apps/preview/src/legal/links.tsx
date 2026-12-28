@@ -1,0 +1,51 @@
+import type { Href } from 'expo-router'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+
+import { HoverLink } from '@/docs/hover-link'
+
+export interface LegalLink {
+  label: string
+  href: Href
+}
+
+export function LegalLinks({ links }: { links: readonly LegalLink[] }) {
+  return (
+    <View style={looks.links}>
+      {links.map(function showLink({ label, href }) {
+        return (
+          <HoverLink
+            key={label}
+            hoveredStyle={looks.hovered}
+            href={href}
+            style={looks.link}
+          >
+            <Text style={looks.label}>{label}</Text>
+          </HoverLink>
+        )
+      })}
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  links: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    columnGap: 20,
+  },
+  link: {
+    minHeight: 24,
+    justifyContent: 'center',
+    borderRadius: 4,
+  },
+  label: {
+    color: design.foreground,
+    fontSize: 15,
+    lineHeight: 24,
+    textDecorationLine: 'underline',
+  },
+  hovered: {
+    opacity: 0.6,
+  },
+})

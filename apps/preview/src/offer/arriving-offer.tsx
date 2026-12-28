@@ -1,7 +1,10 @@
 import { useEffect, useEffectEvent, useRef } from 'react'
 
+import { statistics } from '@/statistics/statistics'
+import { takeInvitation } from '@/support/visit-invitation'
+
 import { addSecond, chooseOfferPlace, startVisit } from './arrival-rules'
-import { isPageBusy } from './busy-page'
+import { isConsentOpen, isPageBusy } from './busy-page'
 import { offerMemory } from './device-memory'
 import type { SavedAnswer } from './save-email'
 import { ShownOffer } from './shown-offer'
@@ -19,6 +22,7 @@ export function ArrivingOffer({ pathname, saveEmail }: ArrivingOfferProps) {
   const offer = useOffer(saveAndRemember)
   const visit = useRef(startVisit(pathname))
   const isWaiting = offer.presence == 'away'
+  const isOpen = offer.presence == 'open'
 
   async function saveAndRemember(email: string) {
     const answer = await saveEmail(email)
@@ -34,8 +38,9 @@ export function ArrivingOffer({ pathname, saveEmail }: ArrivingOfferProps) {
   }
 
   const countSecond = useEffectEvent(function countSecond() {
-    // A page in a hidden tab isn't being used.
-    if (document.hidden) {
+    // A page in a hidden tab isn't being used, and the question about cookies
+    // goes first.
+    if (document.hidden || isConsentOpen()) {
       return
     }
 
@@ -48,6 +53,11 @@ export function ArrivingOffer({ pathname, saveEmail }: ArrivingOfferProps) {
       now: Date.now(),
       isPageBusy: isPageBusy(),
     })
+
+    // Whoever was asked for support in this visit gets no ticket as well.
+    if (place == 'nowhere' || takeInvitation('ticket') == false) {
+      return
+    }
 
     if (place == 'tab') {
       offer.showTab(memory.savedEmail)
@@ -73,6 +83,15 @@ export function ArrivingOffer({ pathname, saveEmail }: ArrivingOfferProps) {
       }
     },
     [isWaiting],
+  )
+
+  useEffect(
+    function countOpenedOffer() {
+      if (isOpen) {
+        statistics.count('offer_opened')
+      }
+    },
+    [isOpen],
   )
 
   return <ShownOffer offer={{ ...offer, close: closeAndRemember }} />

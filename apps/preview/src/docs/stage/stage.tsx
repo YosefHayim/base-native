@@ -18,6 +18,8 @@ import { design } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
+import { statistics } from '@/statistics/statistics'
+
 import { CommandLine } from '../command-line'
 import { readStageColor } from '../docs-colors'
 import { Facts } from '../facts'
@@ -220,6 +222,11 @@ export function Stage({
       setPlayCount(playCount + 1)
     }
 
+    // Once for each setting, however long somebody types or drags.
+    if (settingId in changedValues == false) {
+      statistics.count('setting_changed', { setting: settingId })
+    }
+
     setChangedValues(function keepOtherChanges(currentValues) {
       return { ...currentValues, [settingId]: nextValue }
     })
@@ -304,6 +311,10 @@ export function Stage({
       keepPictureOfStage(themeMode)
       setOwnDevice(nextDevice)
       setView('preview')
+    }
+
+    if (nextDevice != device) {
+      statistics.count('device_switched', { device: nextDevice })
     }
   }
 
