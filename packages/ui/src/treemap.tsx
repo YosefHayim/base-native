@@ -597,6 +597,8 @@ function describeLooks(design: Design) {
     // Hides the fine lines behind the name. With the same wash on top it looks
     // like the area itself.
     nameCover: {
+      // Under the ring of the part, which would be hidden otherwise.
+      zIndex: -1,
       maxWidth: '100%',
       marginTop: 3 - NAME_PADDING,
       paddingTop: NAME_PADDING - 3,

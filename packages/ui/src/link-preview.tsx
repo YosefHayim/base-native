@@ -128,11 +128,13 @@ export function LinkPreview({
         {...(isPressable && press)}
       >
         {isWide && (
-          <Fold open={hasPicture}>
-            <View style={looks.widePicture}>
-              <PreviewPicture onFail={forgetPicture} picture={picture} />
-            </View>
-          </Fold>
+          <View style={looks.underTheRing}>
+            <Fold open={hasPicture}>
+              <View style={looks.widePicture}>
+                <PreviewPicture onFail={forgetPicture} picture={picture} />
+              </View>
+            </Fold>
+          </View>
         )}
 
         <View style={looks.row}>
@@ -255,6 +257,11 @@ function describeLooks(design: Design) {
       // The card cuts off what stands outside of it, and cuts its corners.
       borderRadius: design.radiusPanel,
       ...drawInsideRing(design.radiusPanel),
+    },
+    // The picture would hide the ring of the keys otherwise.
+    underTheRing: {
+      width: '100%',
+      zIndex: -1,
     },
     widePicture: {
       width: '100%',
