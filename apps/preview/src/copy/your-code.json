@@ -1,0 +1,104 @@
+{
+  "title": "Your code and updates",
+  "searchTitle": "Change and update copied React Native components",
+  "searchDescription": "What npx touchmade add copies into your React Native project, how to change a component, and what an update does with a file you edited.",
+  "lead": "The command copies files and then it's done. It doesn't watch your project and it doesn't come back later. So this page is about the time after that: where things are, how you change them, and how you get my fixes without losing your own.",
+  "lands": {
+    "title": "What lands in your project",
+    "lines": [
+      "`npx touchmade add button` makes a folder `components/ui` where you're standing and puts {files} files in it. One is the button. The others are small things it leans on, like the text and the way it moves, and your next component uses the same ones.",
+      "It's the TypeScript I wrote, nothing is compiled or squeezed. Read it, and commit it with the rest of your code."
+    ],
+    "folder": "components/ui",
+    "yourFiles": "The ones you'll open",
+    "smallFiles": "The ones they lean on",
+    "mainFiles": [
+      "button.tsx",
+      "design.ts",
+      "design-provider.tsx",
+      "language.ts"
+    ],
+    "helperFiles": [
+      "text.tsx",
+      "entrance.tsx",
+      "vibration.ts",
+      "use-reduced-motion.ts"
+    ],
+    "moreFiles": "and {count} more"
+  },
+  "change": {
+    "title": "Changing something",
+    "line": "First ask yourself where the change should show. In one place, in all of the app, or on every button. Each has its own spot, and most of the time it's not the file.",
+    "chooseLabel": "Where the change shows",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "remind": "Email me a receipt",
+    "ways": {
+      "place": {
+        "label": "One place",
+        "line": "Use `style`, where you use the component. Only this Save button became wide.",
+        "file": "your screen",
+        "code": "<Button\n  label=\"Save changes\"\n  style={{ alignSelf: 'stretch' }}\n  onPress={saveChanges}\n/>"
+      },
+      "app": {
+        "label": "The whole app",
+        "line": "Use the design. Colors, corners and spacing live there, so the buttons and the switch changed together.",
+        "file": "src/app/_layout.tsx",
+        "code": "const design = createDesign({\n  brand: '#0a7a4a',\n  corners: 'square',\n})"
+      },
+      "component": {
+        "label": "Every button",
+        "line": "Now you open the file. I made this one 56 high instead of the usual height, and both buttons grew while the switch stayed as it was.",
+        "file": "components/ui/button.tsx",
+        "code": "sizeMedium: {\n  height: 56,\n  paddingHorizontal: design.buttonPaddingHorizontal,\n},"
+      }
+    }
+  },
+  "update": {
+    "title": "When there's a new version",
+    "lines": [
+      "Nothing in your app changes until you ask for it. When you want the new button, commit what you have and run the same command again, with `@latest`."
+    ],
+    "command": "npx touchmade@latest add button",
+    "chooseLabel": "What the command does with a file",
+    "cases": {
+      "missing": {
+        "label": "New file",
+        "line": "A file you don't have yet is written, and you see its name.",
+        "output": "src/components/ui/button-status.tsx"
+      },
+      "changed": {
+        "label": "Different file",
+        "line": "It stays exactly as it is. The command can't know if you changed it or if it's just from an older version, it only sees that it's different, so it leaves that to you.",
+        "output": "Kept 1 file that is different from this version:\nsrc/components/ui/button.tsx\n\nYou changed them, or they come from an older version.\nTo take the new ones: npx touchmade add button --replace"
+      },
+      "replace": {
+        "label": "With --replace",
+        "line": "Now it takes the new version of every file this component uses, also the ones you changed. Your commit from before still has your lines.",
+        "output": "$ npx touchmade@latest add button --replace\nsrc/components/ui/button.tsx"
+      }
+    },
+    "after": [
+      "Then look at `git diff`. If you had changed a line, you see it there in red, and you put it back or decide that you don't need it any more.",
+      "One thing to know: components share files. If you add a new screen next to files from an older version and keep the old ones, TypeScript can tell you that a setting like `placement` doesn't exist. Then a shared file is too old for the new screen. Run the command with `--replace` and it's gone."
+    ],
+    "link": "See what changed in each version"
+  },
+  "remove": {
+    "title": "Taking one out",
+    "lines": [
+      "Delete its file and let TypeScript look for whoever still uses it. The small files next to it can stay, because your other components may need them, and what nobody imports doesn't end up in your app."
+    ],
+    "command": "npx tsc --noEmit",
+    "after": "And if you installed the `touchmade` package at some point, you can remove it whenever you like. Your copies don't need it."
+  },
+  "package": {
+    "title": "If you'd rather not own it",
+    "lines": [
+      "You can also use it like a normal package. Install it, import from `touchmade/button`, and updates come through npm. You give up changing the file for that.",
+      "Pick one way for the whole app. A copied button doesn't see a design that comes from the package, so half of your app would stay in the old color."
+    ],
+    "command": "npm install touchmade",
+    "code": "import { Button } from 'touchmade/button'\nimport { DesignProvider } from 'touchmade/design-provider'"
+  }
+}

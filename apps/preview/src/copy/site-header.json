@@ -10,20 +10,42 @@
     "reminder": "Remind me",
     "guests": "Guests",
     "looks": {
-      "clay": { "title": "Clay and round", "line": "Warm and friendly" },
-      "green": { "title": "Green and square", "line": "Sharp and calm" },
+      "clay": {
+        "color": "Clay",
+        "title": "Clay and round",
+        "line": "Warm and friendly"
+      },
+      "green": {
+        "color": "Green",
+        "title": "Green and square",
+        "line": "Sharp and calm"
+      },
       "violet": {
+        "color": "Violet",
         "title": "Violet and roomy",
         "line": "More air around things"
       },
-      "ink": { "title": "Ink and compact", "line": "More on every screen" }
+      "ink": {
+        "color": "Ink",
+        "title": "Ink and compact",
+        "line": "More on every screen"
+      }
     }
   },
   "icons": {
     "sets": {
-      "icons": { "title": "Icons", "line": "One line, for every screen" },
-      "brands": { "title": "Brand marks", "line": "Each in its own colors" },
-      "flags": { "title": "Flags", "line": "Every country, sharp at any size" },
+      "icons": {
+        "title": "Icons",
+        "line": "One line, for every screen"
+      },
+      "brands": {
+        "title": "Brand marks",
+        "line": "Each in its own colors"
+      },
+      "flags": {
+        "title": "Flags",
+        "line": "Every country, sharp at any size"
+      },
       "files": {
         "title": "File icons",
         "line": "A sign for every kind of file"
@@ -36,16 +58,34 @@
   },
   "start": {
     "steps": {
+      "why": {
+        "title": "Why Touchmade",
+        "line": "The reason, and when not to use it"
+      },
       "install": {
-        "title": "Get started",
+        "title": "Getting started",
         "line": "From an empty app to a button"
       },
-      "agents": {
-        "title": "For agents",
-        "line": "The whole kit as plain text"
+      "firstScreen": {
+        "title": "Your first screen",
+        "line": "A whole sign up, step by step"
       },
-      "github": { "title": "GitHub", "line": "Read the source, ask, report" },
-      "npm": { "title": "npm", "line": "The package behind the command" }
+      "withAi": {
+        "title": "With an AI assistant",
+        "line": "What to say to it, and what came out"
+      },
+      "yourCode": {
+        "title": "Your code and updates",
+        "line": "Change it, update it, take it out"
+      },
+      "github": {
+        "title": "GitHub",
+        "line": "Read the source, ask, report"
+      },
+      "npm": {
+        "title": "npm",
+        "line": "The package behind the command"
+      }
     },
     "commandTitle": "Your first component",
     "commandLine": "Copies the button into your app",

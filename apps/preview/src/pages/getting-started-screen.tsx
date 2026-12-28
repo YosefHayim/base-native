@@ -1,147 +1,189 @@
-import { useRouter } from 'expo-router'
-import type { ReactNode } from 'react'
+import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { Button } from 'touchmade/button'
-import { design } from 'touchmade/design'
+import { createDesign, design } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
+import { Switch } from 'touchmade/switch'
 
 import copy from '@/copy/getting-started.json'
-import { CodeBox } from '@/docs/code-box'
-import { docsColors } from '@/docs/docs-colors'
-import { InstallSection } from '@/docs/install-section'
-import { PageTitle } from '@/docs/page-title'
+import { CommandLine, PackageManagers } from '@/docs/command-line'
+import componentFacts from '@/docs/component-facts.json'
+import { docsColors, pickCodeFont } from '@/docs/docs-colors'
+import { githubUrl } from '@/docs/docs-urls'
+import { GuidePage } from '@/docs/guide/guide-page'
+import { GuideScene } from '@/docs/guide/guide-scene'
+import {
+  GuideCode,
+  GuideFile,
+  GuideLink,
+  GuideSection,
+  GuideText,
+} from '@/docs/guide/guide-text'
+import {
+  type PackageManager,
+  writeInstallCommand,
+} from '@/docs/install-command'
+import { usePageTheme } from '@/docs/use-page-theme'
 
-interface StepProps {
-  title: string
-  line: string
-  children: ReactNode
-}
+const ERRORS_ID = 'errors'
+
+const sections = [
+  { id: 'app', title: copy.needsTitle },
+  { id: 'add', title: copy.addTitle },
+  { id: 'use', title: copy.useTitle },
+  { id: 'phone', title: copy.phoneTitle },
+  { id: 'color', title: copy.ownTitle },
+  { id: 'monorepo', title: copy.monorepoTitle },
+  { id: 'languages', title: copy.languagesTitle },
+  { id: ERRORS_ID, title: copy.errorsTitle },
+]
+
+// The same choices as in the code beside it.
+const blueDesign = createDesign({
+  brand: '#2563eb',
+  corners: 'round',
+  density: 'roomy',
+})
+
+const buttonFacts = componentFacts.byInstallCommand['npx touchmade add button']
+const firstTime = copy.firstTime.replace('{files}', String(buttonFacts.files))
 
 export function GettingStartedScreen() {
-  const router = useRouter()
-
-  function handleBrowse() {
-    router.push('/components')
-  }
+  const [chosenManager, setChosenManager] = useState<PackageManager>('npm')
 
   return (
-    <View style={looks.page}>
-      <PageTitle title={copy.searchTitle} />
-
-      <View style={looks.heading}>
-        <Text aria-level={1} role="heading" style={looks.title}>
-          {copy.title}
-        </Text>
-        <Text style={looks.line}>{copy.description}</Text>
-      </View>
-
-      <Step line={copy.needsLine} title={copy.needsTitle}>
-        <CodeBox sample={copy.needsCommand} />
-      </Step>
-
-      <Step line={copy.addLine} title={copy.addTitle}>
-        <InstallSection
-          manualImport={copy.addImport}
-          npmCommand={copy.addCommand}
+    <GuidePage
+      lead={copy.lead}
+      searchTitle={copy.searchTitle}
+      sections={sections}
+      title={copy.title}
+    >
+      <GuideSection id="app" step={1} title={copy.needsTitle}>
+        <GuideText lines={[copy.newLine]} />
+        <GuideCode sample={copy.newCommand} />
+        <GuideText lines={[copy.needsLine]} />
+        <CommandLine command={copy.needsCommand} />
+        <GuideLink
+          href={`/getting-started#${ERRORS_ID}`}
+          label={copy.errorsLink}
         />
-        <Text style={looks.line}>{copy.filesLine}</Text>
-        <CodeBox sample={copy.files} />
-      </Step>
+      </GuideSection>
 
-      <Step line={copy.useLine} title={copy.useTitle}>
-        <View style={looks.live}>
+      <GuideSection id="add" step={2} title={copy.addTitle}>
+        <GuideText lines={[copy.addLine]} />
+        <PackageManagers chosen={chosenManager} onChoose={setChosenManager} />
+        <CommandLine
+          command={writeInstallCommand(copy.addCommand, chosenManager)}
+        />
+        <GuideText lines={[firstTime, copy.filesLine]} />
+        <GuideCode sample={copy.files} />
+        <GuideText lines={[copy.assistantLine]} />
+        <GuideLink href="/with-ai" label={copy.assistantLink} />
+      </GuideSection>
+
+      <GuideSection id="use" step={3} title={copy.useTitle}>
+        <GuideText lines={[copy.useLine]} />
+        <GuideFile code={copy.useCode} name={copy.useFile} />
+        <GuideScene
+          caption={copy.useCaption}
+          href="/components/button"
+          id="start-button"
+        >
           <Button entrance="none" label={copy.useLabel} />
-        </View>
-        <CodeBox sample={copy.useCode} />
-      </Step>
+        </GuideScene>
+      </GuideSection>
 
-      <Step line={copy.ownLine} title={copy.ownTitle}>
-        <CodeBox sample={copy.ownCode} />
-      </Step>
+      <GuideSection id="phone" step={4} title={copy.phoneTitle}>
+        <CommandLine command={copy.phoneCommand} />
+        <GuideText lines={copy.phoneLines} />
+      </GuideSection>
 
-      <Step line={copy.fieldsLine} title={copy.fieldsTitle}>
-        <CodeBox sample={copy.fieldsCode} />
-      </Step>
+      <GuideSection id="color" step={5} title={copy.ownTitle}>
+        <GuideText lines={[copy.ownLine]} />
+        <GuideFile code={copy.ownCode} name={copy.ownFile} />
+        <BlueControls />
+      </GuideSection>
 
-      <Step line={copy.datesLine} title={copy.datesTitle}>
-        <CodeBox sample={copy.datesCode} />
-      </Step>
+      <GuideSection id="monorepo" title={copy.monorepoTitle}>
+        <GuideText lines={copy.monorepoLines} />
+      </GuideSection>
 
-      <Step line={copy.wordsLine} title={copy.wordsTitle}>
-        <CodeBox sample={copy.wordsCode} />
-      </Step>
+      <GuideSection id="languages" title={copy.languagesTitle}>
+        <GuideText lines={[copy.datesLine]} />
+        <GuideCode sample={copy.datesCode} />
+        <GuideText lines={[copy.wordsLine]} />
+        <GuideCode sample={copy.wordsCode} />
+      </GuideSection>
 
-      <View style={looks.ending}>
-        <Button
-          entrance="none"
-          label={copy.browse}
-          size="lg"
-          onPress={handleBrowse}
-        />
-      </View>
-    </View>
+      <GuideSection id={ERRORS_ID} title={copy.errorsTitle}>
+        <GuideText lines={[copy.errorsLine]} />
+        <View>{copy.errors.map(showError)}</View>
+        <GuideLink href="/your-code#update" label={copy.keptLink} />
+        <GuideText lines={[copy.problemLine]} />
+        <GuideLink href={`${githubUrl}/issues/new`} label={copy.problemLink} />
+      </GuideSection>
+    </GuidePage>
   )
 }
 
-function Step({ title, line, children }: StepProps) {
+// The button from before and a switch, in the colors of the code above them.
+function BlueControls() {
+  const pageTheme = usePageTheme()
+  const [isOn, setIsOn] = useState(true)
+
   return (
-    <View style={looks.step}>
-      <View style={looks.stepHeading}>
-        <Text aria-level={2} role="heading" style={looks.stepTitle}>
-          {title}
-        </Text>
-        <Text style={looks.line}>{line}</Text>
-      </View>
-      {children}
+    <GuideScene caption={copy.ownLink} href="/design" id="start-colors">
+      <DesignProvider colorMode={pageTheme} design={blueDesign}>
+        <View style={looks.controls}>
+          <Switch
+            checked={isOn}
+            entrance="none"
+            label={copy.ownSwitch}
+            onCheckedChange={setIsOn}
+          />
+          <Button entrance="none" label={copy.useLabel} />
+        </View>
+      </DesignProvider>
+    </GuideScene>
+  )
+}
+
+interface InstallError {
+  id: string
+  message: string
+  meaning: string
+  // Empty where there is nothing to run.
+  command: string
+}
+
+function showError({ id, message, meaning, command }: InstallError) {
+  return (
+    <View key={id} style={looks.error}>
+      <Text selectable style={looks.message}>
+        {message}
+      </Text>
+      <GuideText lines={[meaning]} />
+      {command != '' && <GuideCode sample={command} />}
     </View>
   )
 }
 
 const looks = StyleSheet.create({
-  page: {
-    width: '100%',
-    maxWidth: 1000,
-    alignItems: 'flex-start',
-    gap: 60,
-  },
-  heading: {
-    gap: 12,
-  },
-  title: {
-    color: design.foreground,
-    fontSize: 40,
-    fontWeight: '600',
-    letterSpacing: -1.2,
-    lineHeight: 46,
-  },
-  line: {
-    color: design.mutedForeground,
-    fontSize: 16,
-    lineHeight: 26,
-  },
-  step: {
-    width: '100%',
-    maxWidth: 760,
-    gap: 16,
-  },
-  stepHeading: {
-    gap: 6,
-  },
-  stepTitle: {
-    color: design.foreground,
-    fontSize: 24,
-    fontWeight: '600',
-    letterSpacing: -0.5,
-  },
-  live: {
+  controls: {
+    flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 48,
-    borderWidth: 1,
-    borderColor: docsColors.hairline,
-    borderRadius: 16,
-    borderCurve: 'continuous',
-    backgroundColor: docsColors.stage,
+    gap: 28,
   },
-  ending: {
-    alignItems: 'flex-start',
+  error: {
+    gap: 14,
+    paddingVertical: 28,
+    borderTopWidth: 1,
+    borderTopColor: docsColors.hairline,
+  },
+  message: {
+    color: design.destructive,
+    fontFamily: pickCodeFont(),
+    fontSize: 13.5,
+    lineHeight: 22,
   },
 })
