@@ -160,6 +160,38 @@ function describePageWeight() {
     await page.close()
   }, 30000)
 
+  test('on the next page, a similar component wakes up before it can be seen', async function wakesUpInTime() {
+    const { page } = await openPage('/components/button')
+
+    await page.evaluate(function pressLink() {
+      document.querySelector('a[href="/components/slider"]').click()
+    })
+    await expect
+      .poll(function readTitle() {
+        return page.locator('#docs-scroller #stage-title').innerText()
+      })
+      .toBe('Slider')
+    await page.evaluate(function stopAboveFirstCard() {
+      const scroller = document.getElementById('docs-scroller')
+      const cards = document.getElementById('similar-components')
+      const { top } = cards.getBoundingClientRect()
+
+      scroller.scrollBy(0, top - window.innerHeight - 100)
+    })
+    await expect
+      .poll(function countAwake() {
+        return page.evaluate(countAwakeSamples)
+      })
+      .toBeGreaterThan(0)
+
+    const { y: topOfCards } = await page
+      .locator('#similar-components')
+      .boundingBox()
+
+    expect(topOfCards).toBeGreaterThan(phone.height)
+    await page.close()
+  }, 30000)
+
   test('the way to all components ends once the first of them are there', async function showsFirstSamples() {
     const { page } = await openPage('/components/button')
 

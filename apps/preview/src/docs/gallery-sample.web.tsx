@@ -40,6 +40,9 @@ export function GallerySample({
         return
       }
 
+      // The page scrolls inside this element, not in the window.
+      const scroller = place.current.closest('[role=main]')
+
       const observer = new IntersectionObserver(
         function noticeVisitor(entries) {
           const isNear = entries.some(function isInside(entry) {
@@ -51,7 +54,7 @@ export function GallerySample({
             showSample()
           }
         },
-        { rootMargin: NEAR },
+        { root: scroller, rootMargin: NEAR },
       )
 
       async function showSample() {
