@@ -37,12 +37,12 @@
     {
       "name": "leadingButtons",
       "kind": "readonly SwipeButton[]",
-      "notes": "Menus revealed when the line slides right. Default none."
+      "notes": "Menus revealed when the line slides right. A press on the line opens them too, after the trailing ones. Default none."
     },
     {
       "name": "trailingButtons",
       "kind": "readonly SwipeButton[]",
-      "notes": "Menus revealed when the line slides left. Default none."
+      "notes": "Menus revealed when the line slides left, or with a press on it. The next press closes them. Default none."
     },
     {
       "name": "rest",

@@ -93,7 +93,7 @@
     {
       "name": "gesture",
       "kind": "slide | hold",
-      "notes": "Default slide. Hold fills in 1.2 seconds while it is pressed."
+      "notes": "Default slide. Hold fills in 1.2 seconds while it is pressed. Holding the track beside the plate of a slide does the same."
     },
     {
       "name": "variant",

@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { StyleSheet, View } from 'react-native'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import { expect, fireEvent, fn, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 import { SwipeAction, type SwipeRest } from 'touchmade/swipe-action'
 
 import copy from '@/copy/swipe-action.json'
 import { SwipeActionPreview } from '@/pages/swipe-action-preview'
+import { dragSlowly, waitMilliseconds } from '@/stories/drag'
 
 const meta = {
   title: 'Swipe action',
@@ -17,7 +19,10 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+type Canvas = PlayStep['canvas']
 
+// The row measures itself after its first paint.
+const MEASURE_MILLISECONDS = 300
 const ROW_WIDTH = 320
 const PULL_DISTANCE = 90
 const TAKING_DISTANCE = 20
@@ -67,13 +72,6 @@ function waitTwoFrames() {
   })
 }
 
-// The row measures itself after its first paint.
-function waitForTheMeasure() {
-  return new Promise(function afterTheMeasure(resolve) {
-    setTimeout(resolve, 300)
-  })
-}
-
 async function pullTheRowToTheLeft(step: PlayStep) {
   const words = step.canvas.getByText(copy.shutTitle)
   const box = words.getBoundingClientRect()
@@ -81,7 +79,7 @@ async function pullTheRowToTheLeft(step: PlayStep) {
   const taken = { ...start, clientX: start.clientX - TAKING_DISTANCE }
   const end = { ...taken, clientX: taken.clientX - PULL_DISTANCE }
 
-  await waitForTheMeasure()
+  await waitMilliseconds(MEASURE_MILLISECONDS)
 
   await fireEvent.mouseDown(words, { button: 0, buttons: 1, ...start })
   await waitTwoFrames()
@@ -100,10 +98,89 @@ async function pullTheRowToTheLeft(step: PlayStep) {
 }
 
 async function showsTheLastButtons(step: PlayStep) {
-  await waitForTheMeasure()
+  await waitMilliseconds(MEASURE_MILLISECONDS)
 
   await waitFor(async function showTheLastButton() {
     await expect(readOverhang(step, copy.delete)).toEqual(INSIDE_THE_ROW)
+  })
+}
+
+function MemoRow() {
+  const [pressedName, setPressedName] = useState('nothing')
+
+  return (
+    <View>
+      <SwipeAction
+        description="2:14"
+        entrance="none"
+        leadingButtons={[{ name: 'pin', label: 'Pin' }]}
+        onButtonPress={setPressedName}
+        title="Garden ideas"
+        trailingButtons={[{ name: 'delete', label: 'Delete' }]}
+      />
+      <Text>Pressed {pressedName}</Text>
+    </View>
+  )
+}
+
+function showMemoRow() {
+  return <MemoRow />
+}
+
+function findRow(canvas: Canvas) {
+  return canvas.getByRole('button', { name: 'Garden ideas 2:14' })
+}
+
+async function deleteWithSinglePresses({ canvas, userEvent }: PlayStep) {
+  await expect(canvas.queryByRole('button', { name: 'Delete' })).toBeNull()
+
+  await userEvent.click(findRow(canvas))
+  await userEvent.click(canvas.getByRole('button', { name: 'Delete' }))
+  await expect(canvas.getByText('Pressed delete')).toBeVisible()
+  await expect(canvas.queryByRole('button', { name: 'Delete' })).toBeNull()
+
+  // The other side opens the next time.
+  await userEvent.click(findRow(canvas))
+  await expect(canvas.queryByRole('button', { name: 'Delete' })).toBeNull()
+  await userEvent.click(canvas.getByRole('button', { name: 'Pin' }))
+  await expect(canvas.getByText('Pressed pin')).toBeVisible()
+}
+
+async function deleteWithTheKeyboard({ canvas, userEvent }: PlayStep) {
+  const row = findRow(canvas)
+
+  await userEvent.tab()
+  await expect(row).toHaveFocus()
+
+  // The hidden buttons are not on the way.
+  await userEvent.tab()
+  await expect(document.body).toHaveFocus()
+
+  row.focus()
+  await userEvent.keyboard('{Enter}')
+  await expect(row).toHaveAttribute('aria-expanded', 'true')
+
+  await userEvent.tab()
+  await expect(canvas.getByRole('button', { name: 'Delete' })).toHaveFocus()
+
+  await userEvent.keyboard('{Enter}')
+  await expect(canvas.getByText('Pressed delete')).toBeVisible()
+  await expect(row).toHaveFocus()
+}
+
+async function swipeOpen({ canvas, userEvent }: PlayStep) {
+  await waitMilliseconds(100)
+
+  const row = findRow(canvas)
+
+  await dragSlowly(row, -200)
+  // A browser sends a click after every drag that ends on the same row.
+  row.click()
+  await expect(canvas.getByRole('button', { name: 'Delete' })).toBeVisible()
+
+  await userEvent.click(row)
+  await waitFor(function isShut() {
+    expect(row).toHaveAttribute('aria-expanded', 'false')
   })
 }
 
@@ -121,6 +198,21 @@ export const RightToLeftOpen: Story = {
     return <RightToLeftRow defaultRest="trailing" />
   },
   play: showsTheLastButtons,
+}
+
+export const OpenedWithAPress: Story = {
+  render: showMemoRow,
+  play: deleteWithSinglePresses,
+}
+
+export const OpenedWithTheKeyboard: Story = {
+  render: showMemoRow,
+  play: deleteWithTheKeyboard,
+}
+
+export const OpenedWithASwipe: Story = {
+  render: showMemoRow,
+  play: swipeOpen,
 }
 
 const looks = StyleSheet.create({

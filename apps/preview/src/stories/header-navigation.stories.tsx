@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { Text, View } from 'react-native'
 import { expect, screen, waitFor } from 'storybook/test'
 import { HeaderNavigation } from 'touchmade/header-navigation'
 
@@ -41,6 +43,47 @@ function DualTierHeader() {
   return <HeaderNavigation {...harborHeader} layout="dualTier" />
 }
 
+function HeaderOfAnApp() {
+  const [page, setPage] = useState('nothing yet')
+
+  function openLink(linkName: string) {
+    setPage(linkName)
+  }
+
+  function openSublink(sublinkName: string, linkName: string) {
+    setPage(`${linkName}, ${sublinkName}`)
+  }
+
+  return (
+    <View>
+      <HeaderNavigation
+        {...harborHeader}
+        layout="dualTier"
+        onSublinkChange={openSublink}
+        onValueChange={openLink}
+      />
+      <Text>The app opens {page}</Text>
+    </View>
+  )
+}
+
+function HeaderAtAPlace() {
+  return (
+    <HeaderNavigation
+      {...harborHeader}
+      layout="dualTier"
+      sublink={copy.doneTasks}
+      value={copy.tasks}
+    />
+  )
+}
+
+function HeaderOutsideTheMenu() {
+  return (
+    <HeaderNavigation {...harborHeader} layout="dualTier" value="Settings" />
+  )
+}
+
 const meta = {
   title: 'Header navigation',
   component: SimpleHeader,
@@ -74,6 +117,60 @@ async function pressTheSecondLink({ canvas, userEvent }: PlayStep) {
 
     await expect(tasksLink).toBeVisible()
   })
+}
+
+async function openPages({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('link', { name: copy.calendar }))
+  await expect(canvas.getByText(`The app opens ${copy.calendar}`)).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('link', { name: copy.week }))
+  await expect(
+    canvas.getByText(`The app opens ${copy.calendar}, ${copy.week}`),
+  ).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('button', { name: copy.menu }))
+  await userEvent.click(
+    await screen.findByRole('menuitem', { name: copy.notes }),
+  )
+  await expect(canvas.getByText(`The app opens ${copy.notes}`)).toBeVisible()
+}
+
+async function staysWhereTheAppIs({ canvas, userEvent }: PlayStep) {
+  const currentPage = canvas.getByLabelText(copy.currentCaption)
+  const doneTasks = canvas.getByRole('link', { name: copy.doneTasks })
+
+  await expect(currentPage).toHaveTextContent(copy.tasks)
+  await expect(doneTasks).toHaveAttribute('aria-selected', 'true')
+
+  await userEvent.click(canvas.getByRole('link', { name: copy.openTasks }))
+  await userEvent.click(canvas.getByRole('link', { name: copy.calendar }))
+  await expect(currentPage).toHaveTextContent(copy.tasks)
+  await expect(doneTasks).toHaveAttribute('aria-selected', 'true')
+}
+
+async function markNoLink({ canvas }: PlayStep) {
+  const currentPage = canvas.getByLabelText(copy.currentCaption)
+
+  await expect(currentPage).toHaveTextContent('Settings')
+
+  for (const link of canvas.getAllByRole('link')) {
+    await expect(link).toHaveAttribute('aria-selected', 'false')
+  }
+}
+
+export const PageOutsideTheMenu: Story = {
+  render: HeaderOutsideTheMenu,
+  play: markNoLink,
+}
+
+export const TheAppHearsEveryLink: Story = {
+  render: HeaderOfAnApp,
+  play: openPages,
+}
+
+export const TheAppDecidesThePlace: Story = {
+  render: HeaderAtAPlace,
+  play: staysWhereTheAppIs,
 }
 
 export const Simple: Story = {
