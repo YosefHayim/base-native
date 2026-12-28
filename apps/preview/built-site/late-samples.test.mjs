@@ -167,6 +167,11 @@ function describeLateSamples() {
     await message.waitFor({ state: 'detached' })
 
     expect(await browser.evaluate(countEmptyCards)).toBe(0)
+
+    await browser.getByRole('button', { name: 'Chat,' }).click()
+    await browser.locator('a[href="/components#chat"]').waitFor()
+
+    expect(await browser.evaluate(countEmptyCards)).toBe(0)
     await page.close()
   }, 40000)
 

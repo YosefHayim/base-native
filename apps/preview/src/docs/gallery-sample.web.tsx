@@ -34,9 +34,10 @@ export function GallerySample({
     },
   )
 
-  const isAwaited = isShownFirst && wasBuiltAhead == false
+  // Only on arrival: a card that already stands there never makes a page wait.
+  const [isAwaited] = useState(isShownFirst && wasBuiltAhead == false)
 
-  if (Sample == null && isAwaited) {
+  if (isAwaited) {
     use(loadedSamples.load(href))
   }
 

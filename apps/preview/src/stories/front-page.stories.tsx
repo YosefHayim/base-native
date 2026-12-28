@@ -21,6 +21,9 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 const COBALT = 'rgb(43, 80, 226)'
 const FERN = 'rgb(28, 122, 77)'
 
+// Each sample is a script of its own, and a busy computer takes a while.
+const SAMPLES_ARE_LOADED = { timeout: 10_000 }
+
 const factsDesign = createDesign(firstDesignChoices)
 
 function showFacts() {
@@ -55,7 +58,7 @@ async function restylesTheComponents({ canvas, userEvent }: PlayStep) {
   await expect(browseLink).toHaveStyle({ backgroundColor: siteColor })
 }
 
-async function showsTheChosenGroup({ canvas, userEvent }: PlayStep) {
+async function showsTheChosenGroup({ canvas }: PlayStep) {
   await expect(
     await canvas.findByRole('link', { name: 'Text field' }),
   ).toBeVisible()
@@ -66,10 +69,16 @@ async function showsTheChosenGroup({ canvas, userEvent }: PlayStep) {
     },
   })
 
-  await userEvent.click(overlaysButton)
+  // React's test mode around userEvent never finishes a wait for samples.
+  overlaysButton.click()
 
-  await expect(overlaysButton).toHaveAttribute('aria-pressed', 'true')
-  await expect(canvas.getByRole('link', { name: 'Dialog' })).toBeVisible()
+  await waitFor(function isMarked() {
+    expect(overlaysButton).toHaveAttribute('aria-pressed', 'true')
+  })
+  // The last group stays until the samples of this one are loaded.
+  await expect(
+    await canvas.findByRole('link', { name: 'Dialog' }, SAMPLES_ARE_LOADED),
+  ).toBeVisible()
   await expect(canvas.queryByRole('link', { name: 'Text field' })).toBeNull()
 }
 
