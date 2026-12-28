@@ -159,6 +159,48 @@ async function changeCartThenSettings({ canvas, userEvent }: PlayStep) {
 
 export const SettingsKeepWhatWasDone: Story = { play: changeCartThenSettings }
 
+async function openSettingsWithKeys({ canvas, userEvent }: PlayStep) {
+  await canvas.findAllByText('Speckled bowl', {}, LONGEST_WAIT)
+
+  const settingsButton = findSettingsButton()
+
+  settingsButton.focus()
+  await userEvent.keyboard('{Enter}')
+
+  const settings = await canvas.findByRole('complementary')
+
+  await waitFor(function goIntoTheSettings() {
+    expect(settings).toHaveFocus()
+  })
+
+  await userEvent.tab()
+  await expect(settings).toContainElement(focusedPart())
+
+  // A digit belongs to the settings now, and not to the sections of the page.
+  await userEvent.keyboard('3')
+  await expect(
+    within(findPart('section-bar')).getByRole('link', {
+      name: en.sectionPreview,
+    }),
+  ).toHaveAttribute('aria-current', 'true')
+
+  await userEvent.keyboard('{Escape}')
+  await expect(canvas.queryByRole('complementary')).not.toBeInTheDocument()
+  await expect(settingsButton).toHaveFocus()
+}
+
+function focusedPart() {
+  if (document.activeElement instanceof HTMLElement) {
+    return document.activeElement
+  }
+
+  return null
+}
+
+export const SettingsOpenAndCloseWithKeys: Story = {
+  play: openSettingsWithKeys,
+}
+
 function hasDeviceInSight() {
   const stage = findPart('stage-inner')
   const devices = [...stage.querySelectorAll('[data-testid=device]')]

@@ -1,6 +1,7 @@
 import {
   type ComponentRef,
   type ReactNode,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -40,6 +41,11 @@ import { EarlyFit } from './early-fit'
 import { createShownControl } from './first-control'
 import { usePhoneChoice } from './phone-choice'
 import { SettingsDrawer } from './settings-drawer'
+import {
+  enterSettings,
+  goBackToSettingsButton,
+  listenForEscape,
+} from './settings-focus'
 import { StageCode } from './stage-code'
 import { StageDock, type StageView } from './stage-dock'
 import { StageLight } from './stage-light'
@@ -97,7 +103,8 @@ export function Stage({
 
   const themeMode = ownTheme ?? pageTheme
   const hasSettingsShown = isSettingsOpen && playground != null
-  const wordsBesideRoom = useWordsBesideRoom()
+  const { wordsBesideHeight, wordsRef, roomRef, measureWords, measureRoom } =
+    useWordsBesideRoom()
 
   // Other phones and another window also ask for a new arrangement.
   usePhoneChoice()
@@ -149,7 +156,22 @@ export function Stage({
     }
 
     onSettingsToggle()
+
+    if (hasSettingsShown == false) {
+      requestAnimationFrame(enterSettings)
+    }
   }
+
+  useEffect(function closeSettingsWithEscape() {
+    if (hasSettingsShown == false) {
+      return
+    }
+
+    return listenForEscape(function leaveSettings() {
+      toggleSettings()
+      goBackToSettingsButton()
+    })
+  })
 
   function playAgain() {
     keepPictureOfStage(themeMode)
@@ -210,10 +232,10 @@ export function Stage({
           >
             <WindowBox
               id={device == 'phone' ? 'stage-heading-beside' : 'stage-heading'}
-              ref={wordsBesideRoom.wordsRef}
+              ref={wordsRef}
               style={looks.heading}
               windowLooks={headingLooks}
-              onLayout={wordsBesideRoom.measureWords}
+              onLayout={measureWords}
             >
               <View id="stage-words" style={looks.words}>
                 <WindowText
@@ -252,10 +274,10 @@ export function Stage({
             </WindowBox>
 
             <View
-              ref={wordsBesideRoom.roomRef}
+              ref={roomRef}
               id="stage-middle"
               style={looks.middle}
-              onLayout={wordsBesideRoom.measureRoom}
+              onLayout={measureRoom}
             >
               <View
                 inert={view == 'code'}
@@ -267,7 +289,7 @@ export function Stage({
                   showcase={showcase}
                   stageState={stageState}
                   title={title}
-                  wordsBesideHeight={wordsBesideRoom.height}
+                  wordsBesideHeight={wordsBesideHeight}
                 />
               </View>
 
@@ -276,7 +298,7 @@ export function Stage({
                   id="stage-code-side"
                   style={[
                     looks.objectSide,
-                    { marginTop: wordsBesideRoom.height },
+                    { marginTop: wordsBesideHeight },
                     hasSettingsShown && looks.codeBesideSettings,
                   ]}
                   windowLooks={codeSideLooks}
@@ -375,7 +397,7 @@ function useWordsBesideRoom() {
   })
 
   return {
-    height: Math.max(0, wordsBottom - roomTop),
+    wordsBesideHeight: Math.max(0, wordsBottom - roomTop),
     wordsRef,
     roomRef,
     measureWords: function measureWords({ nativeEvent }: LayoutChangeEvent) {
