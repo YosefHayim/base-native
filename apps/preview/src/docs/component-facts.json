@@ -43,7 +43,7 @@
     },
     "npx touchmade add approval-card": {
       "files": 66,
-      "kilobytes": 297,
+      "kilobytes": 298,
       "needsSvg": true
     },
     "npx touchmade add article-screen": {
@@ -1323,7 +1323,7 @@
     },
     "npx touchmade add sortable-grid": {
       "files": 77,
-      "kilobytes": 344,
+      "kilobytes": 345,
       "needsSvg": true
     },
     "npx touchmade add source-peek": {
@@ -1438,7 +1438,7 @@
     },
     "npx touchmade add tear-ticket": {
       "files": 25,
-      "kilobytes": 127,
+      "kilobytes": 128,
       "needsSvg": true
     },
     "npx touchmade add text-editors": {
