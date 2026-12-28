@@ -1,0 +1,57 @@
+import { PrivacyChoicesScreen } from 'touchmade/privacy-choices-screen'
+
+import copy from '@/copy/privacy-choices-screen.json'
+import en from '@/en.json'
+
+import { exampleApp, listAnswers } from '../example-app'
+import { createPlayground } from '../playground-section/playground'
+import { examplePurposes } from '../privacy-choices-example'
+
+const opensScreen = {
+  type: 'handler',
+  handler: exampleApp.opensAnotherScreen,
+} as const
+
+export const privacyChoicesScreenPlayground = createPlayground({
+  control: PrivacyChoicesScreen,
+  apiRows: copy.api,
+  importsByPath: {
+    'touchmade/privacy-choices-screen': { PrivacyChoicesScreen },
+  },
+  isScreen: true,
+  start: (
+    <PrivacyChoicesScreen
+      purposes={examplePurposes}
+      onSave={exampleApp.saysYes}
+    />
+  ),
+  leavesOut: ['locale', 'savedIds'],
+  kinds: {
+    words: {
+      type: 'examples',
+      examples: {
+        [en.wordsEnglish]: undefined,
+        [en.wordsGerman]: copy.german,
+      },
+    },
+    savedOn: {
+      type: 'examples',
+      examples: {
+        [copy.playground.never]: undefined,
+        [copy.playground.before]: new Date(copy.savedOn),
+      },
+    },
+    onSave: {
+      type: 'examples',
+      examples: listAnswers(exampleApp.saysNo({ message: copy.saveRefused })),
+    },
+    onRetry: {
+      type: 'examples',
+      examples: listAnswers(exampleApp.saysNo({ message: copy.stillClosed })),
+    },
+    onBack: opensScreen,
+    onDone: opensScreen,
+    onPolicy: opensScreen,
+  },
+  dataTypes: { purposes: 'PrivacyPurpose[]' },
+})

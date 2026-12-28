@@ -1,0 +1,162 @@
+{
+  "title": "Time slots",
+  "description": "Choose a day, then a free time. The marks under a day say whether the morning, afternoon or evening still has room.",
+  "statesTitle": "What a day can show",
+  "statesNote": "Few places left, a day that is full, and times that are still loading.",
+  "fewName": "Few places left",
+  "fewApi": "slots={[{ start, left: 2 }]}",
+  "fullName": "A full day leads to the next free one",
+  "fullApi": "slots={[{ start, taken: true }]}",
+  "loadingName": "While the times load",
+  "loadingApi": "<TimeSlots loading minDate={first} maxDate={last} />",
+  "failedName": "The times didn't load",
+  "failedApi": "<TimeSlots failed onTryAgain={loadAgain} />",
+  "showcaseTitle": "Portuguese with Inês Duarte",
+  "showcaseLine": "50 minutes, video call",
+  "showcaseBook": "Book {time}",
+  "showcaseChoose": "Choose a time",
+  "showcaseBookedTitle": "Lesson booked",
+  "showcaseBookedLine": "{time}. Inês sends you the link by email.",
+  "showcaseChange": "Change the time",
+  "timeZones": [
+    { "id": "Europe/Berlin", "name": "Berlin" },
+    { "id": "Europe/Lisbon", "name": "Lisbon" },
+    { "id": "America/New_York", "name": "New York" }
+  ],
+  "lessonDays": [
+    {
+      "date": "2027-03-15",
+      "free": [],
+      "taken": ["09:00", "10:00", "14:00", "18:00"]
+    },
+    {
+      "date": "2027-03-16",
+      "free": ["08:00", "10:00", "13:30", "18:30", "19:30"],
+      "taken": ["09:00", "14:30"]
+    },
+    {
+      "date": "2027-03-17",
+      "free": ["18:00", "19:00"],
+      "taken": ["08:00", "09:00", "10:00"]
+    },
+    {
+      "date": "2027-03-18",
+      "free": ["08:00", "09:00", "14:00", "15:00"],
+      "taken": ["16:00"]
+    },
+    { "date": "2027-03-19", "free": ["09:30"], "taken": ["08:30", "13:00"] },
+    {
+      "date": "2027-03-22",
+      "free": ["08:00", "09:00", "10:00", "13:30", "18:30"],
+      "taken": []
+    },
+    {
+      "date": "2027-03-23",
+      "free": ["14:00", "15:00", "18:00", "19:00"],
+      "taken": ["09:00"]
+    },
+    { "date": "2027-03-24", "free": [], "taken": ["09:00", "10:00", "18:00"] },
+    {
+      "date": "2027-03-25",
+      "free": ["08:00", "13:30", "14:30", "19:30"],
+      "taken": []
+    },
+    { "date": "2027-03-26", "free": ["09:00", "10:00"], "taken": ["14:00"] }
+  ],
+  "playgroundDay": "2027-03-16",
+  "installCommand": "npx touchmade add time-slots",
+  "manualImport": "import { TimeSlots } from 'touchmade/time-slots'",
+  "codeSample": "import { useState } from 'react'\nimport { TimeSlots } from 'touchmade/time-slots'\n\nconst slots = [\n  { start: new Date('2027-03-16T08:00:00Z') },\n  { start: new Date('2027-03-16T09:00:00Z'), taken: true },\n  { start: new Date('2027-03-16T18:30:00Z'), left: 2 },\n  { start: new Date('2027-03-18T14:00:00Z') },\n]\n\nexport function TimeSlotsSample() {\n  const [start, setStart] = useState<Date | null>(null)\n\n  return <TimeSlots slots={slots} value={start} onValueChange={setStart} />\n}",
+  "api": [
+    {
+      "name": "slots",
+      "kind": "{ start: Date; left?: number; taken?: boolean }[]",
+      "notes": "Every time, free or taken. start is the moment itself. With left, three or fewer places are written on the time, and 0 counts as taken. Required."
+    },
+    {
+      "name": "value",
+      "kind": "Date | null",
+      "notes": "The start of the chosen time, when the app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "Date | null",
+      "notes": "The time chosen at first. None by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(start: Date) => void",
+      "notes": "Told when another time is chosen."
+    },
+    {
+      "name": "defaultDay",
+      "kind": "Date",
+      "notes": "The day that is open at first. By default the one of the chosen time, or else the first with a free time."
+    },
+    {
+      "name": "onDayChange",
+      "kind": "(day: Date) => void",
+      "notes": "Told when another day is opened, for an app that loads its times day by day."
+    },
+    {
+      "name": "minDate",
+      "kind": "Date",
+      "notes": "The first day in the row. By default the day of the first time."
+    },
+    {
+      "name": "maxDate",
+      "kind": "Date",
+      "notes": "The last day in the row. By default the day of the last time."
+    },
+    {
+      "name": "timeZones",
+      "kind": "{ id: string; name: string }[]",
+      "notes": "Places whose time can be shown, such as Europe/Lisbon with the name Lisbon. One is only named, more can be chosen from. None by default."
+    },
+    {
+      "name": "timeZone",
+      "kind": "string",
+      "notes": "The id of the shown time zone, when the app holds it. By default the first of timeZones, or else the one of the phone."
+    },
+    {
+      "name": "onTimeZoneChange",
+      "kind": "(id: string) => void",
+      "notes": "Told when another place is chosen."
+    },
+    {
+      "name": "clock",
+      "kind": "12 | 24",
+      "notes": "By default the usual clock of the language."
+    },
+    {
+      "name": "loading",
+      "kind": "boolean",
+      "notes": "Shows grey times instead of real ones. false by default."
+    },
+    {
+      "name": "failed",
+      "kind": "boolean",
+      "notes": "Says that the times didn't load. false by default."
+    },
+    {
+      "name": "onTryAgain",
+      "kind": "() => void",
+      "notes": "Adds a button to load the times again."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<TimeSlotsWords>",
+      "notes": "Other words, such as morning or nextFree. The app's words by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it arrives. The one of the app by default."
+    }
+  ]
+}
