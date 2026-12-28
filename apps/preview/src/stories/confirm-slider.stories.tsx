@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
-import { Button, StyleSheet, View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
+import { Button, StyleSheet, Text, View } from 'react-native'
+import { expect, fireEvent, waitFor } from 'storybook/test'
 import { ConfirmSlider } from 'touchmade/confirm-slider'
 
 import copy from '@/copy/confirm-slider.json'
@@ -159,8 +159,104 @@ async function askAgainForANewPrice({ canvas, userEvent }: PlayStep) {
   })
 }
 
+// The bank refuses every payment, so the slider never becomes confirmed.
+function RefusedBill() {
+  const [payments, setPayments] = useState(0)
+
+  function askTheBank() {
+    setPayments(payments + 1)
+  }
+
+  return (
+    <View style={looks.bill}>
+      <ConfirmSlider
+        confirmed={false}
+        confirmedLabel={copy.showcase.paid}
+        label={REFUSED_BILL}
+        onConfirm={askTheBank}
+      />
+      <Text>{`Asked the bank: ${payments}`}</Text>
+    </View>
+  )
+}
+
+function showRefusedBill() {
+  return <RefusedBill />
+}
+
+async function payOnceForOneQuestion({ canvas, userEvent }: PlayStep) {
+  const payButton = canvas.getByRole('button', { name: REFUSED_BILL })
+
+  await userEvent.click(payButton)
+  await waitMilliseconds(LONGER_THAN_A_DOUBLE_PRESS)
+  await userEvent.click(payButton)
+  await expect(await canvas.findByText('Asked the bank: 1')).toBeVisible()
+  await expect(payButton).toHaveAccessibleName(REFUSED_BILL)
+
+  // This press asks a new question.
+  await waitMilliseconds(LONGER_THAN_A_DOUBLE_PRESS)
+  await userEvent.click(payButton)
+  await expect(payButton).toHaveAccessibleName(PRESS_AGAIN)
+  await expect(canvas.getByText('Asked the bank: 1')).toBeVisible()
+}
+
+// Some people double-click slowly, and systems allow half a second.
+async function doublePressSlowly({ canvas, userEvent }: PlayStep) {
+  const payButton = canvas.getByRole('button', { name: REFUSED_BILL })
+
+  await userEvent.click(payButton)
+  await waitMilliseconds(SLOW_DOUBLE_PRESS)
+  await userEvent.pointer({ target: payButton, keys: '[MouseLeft>]' })
+  await waitMilliseconds(LONG_SECOND_PRESS)
+  await userEvent.pointer({ target: payButton, keys: '[/MouseLeft]' })
+
+  await expect(payButton).toHaveAccessibleName(PRESS_AGAIN)
+  await expect(canvas.getByText('Asked the bank: 0')).toBeVisible()
+}
+
+async function slideThereAndBack(payButton: HTMLElement, fromTheStart: number) {
+  const box = payButton.getBoundingClientRect()
+  const clientX = box.left + fromTheStart
+  const clientY = box.top + box.height / 2
+  const start = { buttons: 1, clientX, clientY }
+  const touched = document.elementFromPoint(clientX, clientY)
+
+  if (touched == null) {
+    throw new Error('The slider is not on the screen.')
+  }
+
+  fireEvent.mouseDown(touched, start)
+  await waitMilliseconds(BETWEEN_MOVES)
+  fireEvent.mouseMove(touched, { ...start, clientX: clientX + 60 })
+  await waitMilliseconds(BETWEEN_MOVES)
+  fireEvent.mouseMove(touched, { ...start, clientX: clientX + 2 })
+  await waitMilliseconds(BETWEEN_MOVES)
+  fireEvent.mouseUp(touched, { ...start, clientX: clientX + 2 })
+}
+
+// Somebody who slides back has changed their mind.
+async function slideBackWhileItAsks({ canvas, userEvent }: PlayStep) {
+  const payButton = canvas.getByRole('button', { name: REFUSED_BILL })
+
+  await userEvent.click(payButton)
+  await waitMilliseconds(LONGER_THAN_A_DOUBLE_PRESS)
+  await expect(payButton).toHaveAccessibleName(PRESS_AGAIN)
+
+  await slideThereAndBack(payButton, ON_THE_PLATE)
+  await slideThereAndBack(payButton, BESIDE_THE_PLATE)
+
+  await waitMilliseconds(BETWEEN_MOVES)
+  await expect(canvas.getByText('Asked the bank: 0')).toBeVisible()
+}
+
+const REFUSED_BILL = 'Slide to pay €12.00'
 const PRESS_AGAIN = 'Press again to confirm'
-const LONGER_THAN_A_DOUBLE_PRESS = 500
+const LONGER_THAN_A_DOUBLE_PRESS = 700
+const SLOW_DOUBLE_PRESS = 450
+const LONG_SECOND_PRESS = 250
+const BETWEEN_MOVES = 32
+const ON_THE_PLATE = 24
+const BESIDE_THE_PLATE = 120
 const LONGER_THAN_A_HOLD = 1600
 const LONG_WAIT = { timeout: 8000 }
 
@@ -173,6 +269,21 @@ export const PayBill: Story = { play: payByHoldingEnter }
 export const PayWithoutSliding: Story = { play: payWithTwoPresses }
 
 export const RestingThumb: Story = { play: restOnTheBill }
+
+export const OnePaymentForOneQuestion: Story = {
+  render: showRefusedBill,
+  play: payOnceForOneQuestion,
+}
+
+export const SlowDoublePress: Story = {
+  render: showRefusedBill,
+  play: doublePressSlowly,
+}
+
+export const SlidThereAndBack: Story = {
+  render: showRefusedBill,
+  play: slideBackWhileItAsks,
+}
 
 export const PriceChangedInBetween: Story = {
   render: function showGrowingBill() {
