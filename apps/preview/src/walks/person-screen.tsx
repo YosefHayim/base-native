@@ -8,6 +8,7 @@ import {
   ActionSheetPanel,
 } from 'touchmade/action-sheet'
 import { Avatar, type AvatarDrawingFamily } from 'touchmade/avatar'
+import { design } from 'touchmade/design'
 import { Icon, type IconName } from 'touchmade/icon'
 import type { CallKind } from 'touchmade/incoming-call-screen'
 import { PhotoGrid } from 'touchmade/photo-grid'
@@ -250,6 +251,7 @@ export function PersonScreen({
     <View style={looks.whole}>
       <ProfileScreen
         drawing={drawing}
+        flyingPictureId={id}
         insets={insets}
         numbers={listNumbers(id)}
         person={{ name, line, ...(userName != null && { userName }) }}
@@ -328,6 +330,6 @@ const looks = StyleSheet.create({
     width: '100%',
     height: '100%',
     borderRadius: 0,
-    backgroundColor: 'transparent',
+    backgroundColor: design.transparent,
   },
 })

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Platform, StyleSheet, Text, View } from 'react-native'
+import { design as lightDesign } from 'touchmade/design'
 import { useDesign } from 'touchmade/design-provider'
 import {
   type DocumentHit,
@@ -278,7 +279,8 @@ const looks = StyleSheet.create({
     paddingHorizontal: 24,
   },
   paper: {
-    color: '#1d1d1f',
+    // The paper is white in the dark too, so the words on it stay black.
+    color: lightDesign.foreground,
     fontFamily: Platform.select({
       android: 'monospace',
       default: 'Menlo',

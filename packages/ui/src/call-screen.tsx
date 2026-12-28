@@ -79,6 +79,9 @@ interface CallScreenProps {
   onEnd: () => void
   onCallAgain?: (() => void) | undefined
   onClose?: (() => void) | undefined
+  // Inside of a FlyingPictureRoom, their picture flies from and to other
+  // screens that show one with this id.
+  flyingPictureId?: string | undefined
   words?: Partial<CallWords> | undefined
   insets?: ScreenInsets | undefined
   style?: StyleProp<ViewStyle>
@@ -109,6 +112,7 @@ export function CallScreen({
   onEnd,
   onCallAgain,
   onClose,
+  flyingPictureId,
   words: ownWords,
   insets = NO_INSETS,
   style,
@@ -272,6 +276,7 @@ export function CallScreen({
           <View style={looks.middle}>
             {hasBigVideo == false && (
               <SpeakingFace
+                flyingPictureId={flyingPictureId}
                 isCalling={status == 'calling'}
                 level={theirLevel}
                 person={person}

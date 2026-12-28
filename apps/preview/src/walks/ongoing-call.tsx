@@ -134,6 +134,7 @@ export function OngoingCall({
 
   return (
     <CallScreen
+      flyingPictureId={person.id}
       insets={insets}
       muted={isMuted}
       person={{ name: person.name }}

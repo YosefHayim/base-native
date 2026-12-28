@@ -3,7 +3,6 @@ import {
   useEffect,
   useEffectEvent,
   useMemo,
-  useRef,
   useState,
 } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
@@ -22,6 +21,7 @@ import {
   type MessageTool,
 } from 'touchmade/conversation-screen'
 import { copyText } from 'touchmade/copy-text'
+import { design as lightDesign } from 'touchmade/design'
 import { useDesign } from 'touchmade/design-provider'
 import { DictationButton } from 'touchmade/dictation-button'
 import type { CallKind } from 'touchmade/incoming-call-screen'
@@ -43,7 +43,7 @@ import {
   readPresence,
 } from './messages-data'
 import { RecordButton } from './record-button'
-import { SentFiles } from './sent-files'
+import { OpenSentFile, SentFiles } from './sent-files'
 import type { useAttachments } from './use-attachments'
 import type { useChats } from './use-chats'
 import type { Dictation } from './use-dictation'
@@ -109,22 +109,10 @@ export function ChatScreen({
     line = messagesWords.online
   }
 
-  const latestOpenFile = useRef(onOpenFile)
-
-  useEffect(function rememberOpenFile() {
-    latestOpenFile.current = onOpenFile
-  })
-
   // Drawn again only when a message changes, and not with every letter.
   const messages = useMemo(
     function addFiles() {
-      function openFile(file: SentFile) {
-        latestOpenFile.current(file)
-      }
-
-      return chat.messages.map(function addToMessage(message) {
-        return showFilesOf(message, openFile)
-      })
+      return chat.messages.map(showFilesOf)
     },
     [chat.messages],
   )
@@ -262,65 +250,71 @@ export function ChatScreen({
         attachments.add(person.id, files, 'file')
       }}
     >
-      <ConversationScreen
-        conversationId={person.id}
-        defaultDraft={chat.draft}
-        files={attachments.listDrafts(person.id)}
-        firstUnreadId={chat.firstUnreadId}
-        group={person.isGroup}
-        insets={insets}
-        messages={messages}
-        person={{ name: person.name, line, presence }}
-        typingNames={chat.typingNames}
-        listMessageTools={listTools}
-        showFieldActions={showFieldTools}
-        onAttach={function openChoice() {
-          setActivity('choosing')
-        }}
-        onBack={onBack}
-        onCopy={function copyMessage({ text }) {
-          copyText(text)
-        }}
-        onDraftChange={function keepDraft(draft) {
-          chats.saveDraft(person.id, draft)
-        }}
-        onReact={function react(messageId, emoji) {
-          chats.react({ personId: person.id, messageId }, emoji)
-        }}
-        onRemoveFile={attachments.remove}
-        onSend={function send(written) {
-          dictation.close()
-          chats.send(chat, written, attachments.take(person.id))
-        }}
-        {...(problem != null && {
-          aboveField: (
-            <ProblemNote words={problem} onClose={attachments.forgetProblem} />
-          ),
-        })}
-        insteadOfField={insteadOfField}
-        {...(isSearching && {
-          insteadOfBar: (
-            <ChatSearch
-              foundCount={foundIds.length}
-              place={foundPlace}
-              search={search}
-              onClose={function stopSearching() {
-                setSearch('')
-                setFoundPlace(0)
-                onSearchEnd()
-              }}
-              onPlaceChange={setFoundPlace}
-              onSearchChange={function searchAgain(nextSearch) {
-                setSearch(nextSearch)
-                setFoundPlace(0)
-              }}
-            />
-          ),
-          shownMessageId: foundIds[foundPlace],
-        })}
-        onOpenPerson={onOpenPerson}
-        {...callActions}
-      />
+      <OpenSentFile value={onOpenFile}>
+        <ConversationScreen
+          conversationId={person.id}
+          defaultDraft={chat.draft}
+          files={attachments.listDrafts(person.id)}
+          firstUnreadId={chat.firstUnreadId}
+          flyingPictureId={person.id}
+          group={person.isGroup}
+          insets={insets}
+          messages={messages}
+          person={{ name: person.name, line, presence }}
+          typingNames={chat.typingNames}
+          listMessageTools={listTools}
+          showFieldActions={showFieldTools}
+          onAttach={function openChoice() {
+            setActivity('choosing')
+          }}
+          onBack={onBack}
+          onCopy={function copyMessage({ text }) {
+            copyText(text)
+          }}
+          onDraftChange={function keepDraft(draft) {
+            chats.saveDraft(person.id, draft)
+          }}
+          onReact={function react(messageId, emoji) {
+            chats.react({ personId: person.id, messageId }, emoji)
+          }}
+          onRemoveFile={attachments.remove}
+          onSend={function send(written) {
+            dictation.close()
+            chats.send(chat, written, attachments.take(person.id))
+          }}
+          {...(problem != null && {
+            aboveField: (
+              <ProblemNote
+                words={problem}
+                onClose={attachments.forgetProblem}
+              />
+            ),
+          })}
+          insteadOfField={insteadOfField}
+          {...(isSearching && {
+            insteadOfBar: (
+              <ChatSearch
+                foundCount={foundIds.length}
+                place={foundPlace}
+                search={search}
+                onClose={function stopSearching() {
+                  setSearch('')
+                  setFoundPlace(0)
+                  onSearchEnd()
+                }}
+                onPlaceChange={setFoundPlace}
+                onSearchChange={function searchAgain(nextSearch) {
+                  setSearch(nextSearch)
+                  setFoundPlace(0)
+                }}
+              />
+            ),
+            shownMessageId: foundIds[foundPlace],
+          })}
+          onOpenPerson={onOpenPerson}
+          {...callActions}
+        />
+      </OpenSentFile>
 
       <ActionSheet
         entrance="none"
@@ -361,15 +355,12 @@ export function ChatScreen({
   )
 }
 
-function showFilesOf(
-  { files, ...message }: ChatMessage,
-  onOpen: (file: SentFile) => void,
-) {
+function showFilesOf({ files, ...message }: ChatMessage) {
   if (files == null) {
     return message
   }
 
-  return { ...message, attachment: <SentFiles files={files} onOpen={onOpen} /> }
+  return { ...message, attachment: <SentFiles files={files} /> }
 }
 
 interface ProblemNoteProps {
@@ -409,7 +400,7 @@ const looks = StyleSheet.create({
     width: '100%',
     height: '100%',
     borderRadius: 0,
-    backgroundColor: 'transparent',
+    backgroundColor: lightDesign.transparent,
   },
   problem: {
     flexDirection: 'row',

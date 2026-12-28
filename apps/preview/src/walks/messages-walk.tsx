@@ -1,7 +1,11 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { Avatar, type AvatarDrawingFamily } from 'touchmade/avatar'
 import { writeCallTime } from 'touchmade/call-rules'
+import {
+  FlyingPictureRoom,
+  FlyingPictureScreen,
+} from 'touchmade/flying-picture'
 import { InboxScreen } from 'touchmade/inbox-screen'
 import {
   type CallKind,
@@ -21,7 +25,7 @@ import { MovingScreen } from './moving-screen'
 import { OngoingCall } from './ongoing-call'
 import { PersonScreen } from './person-screen'
 import { PortraitScreen } from './portrait-screen'
-import { type MovesLike, pickOwnMoves } from './screen-movements'
+import { type MovesLike, pickOwnMoves, pickPace } from './screen-movements'
 import { type ScreenMoves, ScreenStack, useScreenStack } from './screen-stack'
 import { SharedScreen } from './shared-screen'
 import { useAttachments } from './use-attachments'
@@ -221,6 +225,7 @@ export function MessagesWalk({
       return (
         <InboxScreen
           conversations={shownChats.map(writeInboxRow)}
+          flyingPictures={true}
           insets={insets}
           onArchive={chats.archive}
           onCompose={function compose() {
@@ -527,13 +532,24 @@ export function MessagesWalk({
   }
 
   return (
-    <View style={looks.app}>
+    <FlyingPictureRoom
+      milliseconds={pickPace(movesLike, 'push', false).milliseconds}
+      style={looks.app}
+    >
       <ScreenStack
         insets={insets}
         isCovered={calling.isCovering}
         movesLike={movesLike}
         nameScreen={nameScreen}
-        showScreen={showScreen}
+        showScreen={function showWithPictures(screen, moves, screenInsets) {
+          return (
+            <FlyingPictureScreen
+              inFront={screen == topScreen && calling.isCovering == false}
+            >
+              {showScreen(screen, moves, screenInsets)}
+            </FlyingPictureScreen>
+          )
+        }}
         stack={stack}
       />
 
@@ -550,10 +566,15 @@ export function MessagesWalk({
           onGone={calling.forget}
           onLeaving={call.focusPressed}
         >
-          {showCall()}
+          <FlyingPictureScreen
+            inFront={calling.isCovering}
+            style={looks.overTheApp}
+          >
+            {showCall()}
+          </FlyingPictureScreen>
         </MovingScreen>
       )}
-    </View>
+    </FlyingPictureRoom>
   )
 }
 
@@ -685,5 +706,9 @@ const looks = StyleSheet.create({
     minHeight: 0,
     width: '100%',
     overflow: 'hidden',
+  },
+  // The app is used beside a small call.
+  overTheApp: {
+    pointerEvents: 'box-none',
   },
 })

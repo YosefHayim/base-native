@@ -145,6 +145,11 @@
       "notes": "Someone pressed the name in the bar."
     },
     {
+      "name": "flyingPictureId",
+      "kind": "string",
+      "notes": "The picture flies here from the screen before, and back, when both have the same id, such as the id of the person. Off by default. Put FlyingPictureRoom from flying-picture around your screens, and FlyingPictureScreen with inFront around each of them. The screen before has to stay there, as every navigator keeps it. With less motion the screen simply opens."
+    },
+    {
       "name": "onCall",
       "kind": "() => void",
       "notes": "Shows the phone in the bar."

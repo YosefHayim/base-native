@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native'
 import type { AvatarDrawingFamily } from 'touchmade/avatar'
 import { useDesign } from 'touchmade/design-provider'
+import { FlyingPicture } from 'touchmade/flying-picture'
 import { ImageViewer } from 'touchmade/image-viewer'
 import type { ScreenInsets } from 'touchmade/screen-frame'
 import { ScreenPicture } from 'touchmade/screen-picture'
@@ -49,11 +50,13 @@ export function PortraitScreen({
             label: person.name,
             drawing: (
               <View style={looks.middle}>
-                <ScreenPicture
-                  drawing={drawing}
-                  name={person.name}
-                  side={PORTRAIT_SIDE}
-                />
+                <FlyingPicture id={person.id} side={PORTRAIT_SIDE}>
+                  <ScreenPicture
+                    drawing={drawing}
+                    name={person.name}
+                    side={PORTRAIT_SIDE}
+                  />
+                </FlyingPicture>
               </View>
             ),
           },

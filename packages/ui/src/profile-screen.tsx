@@ -12,6 +12,7 @@ import {
 import type { AvatarDrawingFamily } from './avatar'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { FlyingPicture } from './flying-picture'
 import { Icon, type IconName } from './icon'
 import type { SharedWords } from './language'
 import { MovingNumber, type NumberEffect } from './moving-number'
@@ -74,6 +75,9 @@ interface ProfileScreenProps {
   drawing?: AvatarDrawingFamily | undefined
   // Makes the picture a button that shows it large.
   onOpenPicture?: (() => void) | undefined
+  // Inside of a FlyingPictureRoom, the picture flies from and to other screens
+  // that show one with this id.
+  flyingPictureId?: string | undefined
   numbers?: readonly ProfileNumber[]
   numberEffect?: NumberEffect
   sections?: readonly ProfileSection[]
@@ -92,6 +96,7 @@ export function ProfileScreen({
   picture,
   drawing,
   onOpenPicture,
+  flyingPictureId,
   numbers = [],
   numberEffect,
   sections = [],
@@ -144,12 +149,14 @@ export function ProfileScreen({
   }
 
   const roundPicture = (
-    <ScreenPicture
-      drawing={drawing}
-      name={person.name}
-      picture={picture}
-      side={PICTURE_SIDE}
-    />
+    <FlyingPicture id={flyingPictureId} side={PICTURE_SIDE}>
+      <ScreenPicture
+        drawing={drawing}
+        name={person.name}
+        picture={picture}
+        side={PICTURE_SIDE}
+      />
+    </FlyingPicture>
   )
 
   return (

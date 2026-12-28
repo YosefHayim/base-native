@@ -1,3 +1,4 @@
+import { createContext, useContext } from 'react'
 import { Image, Pressable, StyleSheet, View } from 'react-native'
 import {
   Attachment,
@@ -189,13 +190,18 @@ export function nameFiles(files: readonly SentFile[]) {
   }
 }
 
+// The conversation says what happens, so its messages can stay as they are.
+export const OpenSentFile = createContext(function openNothing(
+  _file: SentFile,
+) {})
+
 interface SentFilesProps {
   files: readonly SentFile[]
-  onOpen: (file: SentFile) => void
 }
 
 // What went along with a message: photos large, everything else as a card.
-export function SentFiles({ files, onOpen }: SentFilesProps) {
+export function SentFiles({ files }: SentFilesProps) {
+  const onOpen = useContext(OpenSentFile)
   const pictures = files.filter(isPhotoOrVideo)
   const otherFiles = files.filter(function isOther(file) {
     return isPhotoOrVideo(file) == false
@@ -348,14 +354,14 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 24,
-    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    backgroundColor: design.viewerControl,
   },
   fileCard: {
     width: PICTURE_WIDTH,
     borderRadius: 16,
   },
   fileSign: {
-    backgroundColor: 'transparent',
+    backgroundColor: design.transparent,
   },
   fileWords: {
     flex: 1,

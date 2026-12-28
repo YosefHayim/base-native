@@ -21,6 +21,7 @@ import {
   type AvatarDrawingFamily,
   AvatarImage,
   type Presence,
+  pickAvatarSize,
 } from './avatar'
 import type { ChatFile, ChatInputInstance } from './chat-input'
 import {
@@ -43,6 +44,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { FlyingPicture } from './flying-picture'
 import { Icon, type IconName } from './icon'
 import { CloseMark, EllipsisMark } from './marks'
 import { ScreenButton } from './screen-button'
@@ -123,6 +125,9 @@ interface ConversationScreenProps {
   onVideoCall?: (() => void) | undefined
   onRetry?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
   onBack?: (() => void) | undefined
+  // Inside of a FlyingPictureRoom, the picture flies from and to other screens
+  // that show one with this id.
+  flyingPictureId?: string | undefined
   words?: Partial<ConversationWords> | undefined
   insets?: ScreenInsets | undefined
   style?: StyleProp<ViewStyle>
@@ -172,6 +177,7 @@ function OneConversation({
   onVideoCall,
   onRetry,
   onBack,
+  flyingPictureId,
   words: ownWords,
   insets = NO_INSETS,
   style,
@@ -431,6 +437,7 @@ function OneConversation({
           person={person}
           typingNames={typingNames}
           words={words}
+          flyingPictureId={flyingPictureId}
           onBack={onBack}
           onCall={onCall}
           onOpenPerson={onOpenPerson}
@@ -564,6 +571,7 @@ interface ConversationBarProps {
   onOpenPerson: (() => void) | undefined
   onCall: (() => void) | undefined
   onVideoCall: (() => void) | undefined
+  flyingPictureId: string | undefined
 }
 
 function ConversationBar({
@@ -576,8 +584,10 @@ function ConversationBar({
   onOpenPerson,
   onCall,
   onVideoCall,
+  flyingPictureId,
 }: ConversationBarProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const { name, photo } = person
   let { line, presence } = person
@@ -615,16 +625,21 @@ function ConversationBar({
         onPress={onOpenPerson}
       >
         <View aria-hidden={true}>
-          <Avatar
-            blinks={false}
-            drawing={drawing}
-            entrance="none"
-            name={name}
-            size="lg"
-            {...(presence != null && { presence })}
+          <FlyingPicture
+            id={flyingPictureId}
+            side={pickAvatarSize('lg', design)}
           >
-            {photo != null && <AvatarImage src={photo} />}
-          </Avatar>
+            <Avatar
+              blinks={false}
+              drawing={drawing}
+              entrance="none"
+              name={name}
+              size="lg"
+              {...(presence != null && { presence })}
+            >
+              {photo != null && <AvatarImage src={photo} />}
+            </Avatar>
+          </FlyingPicture>
         </View>
         <View style={looks.personWords}>
           <Text numberOfLines={1} style={looks.personName}>

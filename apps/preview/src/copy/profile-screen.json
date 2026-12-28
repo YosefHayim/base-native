@@ -113,6 +113,11 @@
       "notes": "Makes the picture a button, for the photo at full size."
     },
     {
+      "name": "flyingPictureId",
+      "kind": "string",
+      "notes": "The picture flies here from the screen before, and back. Off by default. The conversation screen says how to set it up."
+    },
+    {
       "name": "onEdit",
       "kind": "() => void",
       "notes": "Shows Edit in the bar, and offers to add a line when there is none."
