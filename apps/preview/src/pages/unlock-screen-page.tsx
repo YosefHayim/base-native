@@ -5,6 +5,7 @@ import copy from '@/copy/unlock-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { exampleApp, waitLikeANetwork } from '@/docs/example-app'
 import { giveFace } from '@/docs/example-people'
+import { unlockScreenPlayground } from '@/docs/playgrounds/unlock-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -14,6 +15,7 @@ export function UnlockScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={unlockScreenPlayground}
       previewPath="/preview/unlock-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('UnlockWords', copy.words)],

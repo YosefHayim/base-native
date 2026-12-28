@@ -1,6 +1,8 @@
 import { Image, View } from 'react-native'
 import { AudioPlayer } from 'touchmade/audio-player'
+import { Lyrics } from 'touchmade/lyrics'
 import { MiniPlayer } from 'touchmade/mini-player'
+import { TabBar } from 'touchmade/tab-bar'
 
 import audioCopy from '@/copy/audio-player.json'
 import copy from '@/copy/mini-player.json'
@@ -16,6 +18,7 @@ const filledSquare = { width: '100%', height: '100%' } as const
 export const miniPlayerPlayground = createPlayground({
   control: MiniPlayer,
   apiRows: copy.api,
+  otherKitParts: [Lyrics, TabBar],
   importsByPath: {
     'touchmade/audio-player': { AudioPlayer },
     'touchmade/mini-player': { MiniPlayer },

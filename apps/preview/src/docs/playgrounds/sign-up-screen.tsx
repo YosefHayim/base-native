@@ -1,3 +1,7 @@
+import { EmailCodeScreen } from 'touchmade/email-code-screen'
+import { ForgotPasswordScreen } from 'touchmade/forgot-password-screen'
+import { NewPasswordScreen } from 'touchmade/new-password-screen'
+import { SignInScreen } from 'touchmade/sign-in-screen'
 import { SignUpScreen } from 'touchmade/sign-up-screen'
 
 import copy from '@/copy/sign-up-screen.json'
@@ -18,6 +22,12 @@ const opensScreen = {
 export const signUpScreenPlayground = createPlayground({
   control: SignUpScreen,
   apiRows: copy.api,
+  otherKitParts: [
+    EmailCodeScreen,
+    ForgotPasswordScreen,
+    NewPasswordScreen,
+    SignInScreen,
+  ],
   importsByPath: { 'touchmade/sign-up-screen': { SignUpScreen } },
   isScreen: true,
   start: (

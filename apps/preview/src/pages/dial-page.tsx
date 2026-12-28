@@ -1,5 +1,6 @@
 import copy from '@/copy/dial.json'
 import { ComponentPage } from '@/docs/component-page'
+import { dialPlayground } from '@/docs/playgrounds/dial'
 import { DialPreview } from '@/pages/dial-preview'
 import { DialShowcase } from '@/pages/dial-showcase'
 
@@ -7,6 +8,7 @@ export function DialPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={dialPlayground}
       previewPath="/preview/dial"
       reference={{
         apiRows: copy.api,

@@ -1,4 +1,5 @@
 import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { ChatInput } from 'touchmade/chat-input'
 import {
   Message,
   MessageAvatar,
@@ -14,6 +15,7 @@ import { createPlayground } from '../playground-section/playground'
 export const messagePlayground = createPlayground({
   control: Message,
   apiRows: copy.api,
+  otherKitParts: [ChatInput],
   importsByPath: {
     'touchmade/bubble': { Bubble, BubbleContent },
     'touchmade/message': {

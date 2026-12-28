@@ -1,4 +1,13 @@
+import { Avatar } from 'touchmade/avatar'
+import { EmailCodeScreen } from 'touchmade/email-code-screen'
+import { Entrance } from 'touchmade/entrance'
+import { ForgotPasswordScreen } from 'touchmade/forgot-password-screen'
+import { NewPasswordScreen } from 'touchmade/new-password-screen'
+import { OfflineOutbox } from 'touchmade/offline-outbox'
 import { type Question, QuestionsScreen } from 'touchmade/questions-screen'
+import { SignInScreen } from 'touchmade/sign-in-screen'
+import { SignUpScreen } from 'touchmade/sign-up-screen'
+import { WelcomeScreen } from 'touchmade/welcome-screen'
 
 import copy from '@/copy/questions-screen.json'
 import en from '@/en.json'
@@ -37,6 +46,17 @@ const questions: Question[] = [
 export const questionsScreenPlayground = createPlayground({
   control: QuestionsScreen,
   apiRows: copy.api,
+  otherKitParts: [
+    WelcomeScreen,
+    EmailCodeScreen,
+    ForgotPasswordScreen,
+    NewPasswordScreen,
+    SignInScreen,
+    SignUpScreen,
+    Avatar,
+    OfflineOutbox,
+    Entrance,
+  ],
   importsByPath: { 'touchmade/questions-screen': { QuestionsScreen } },
   isScreen: true,
   start: <QuestionsScreen questions={questions} onDone={exampleApp.saysYes} />,

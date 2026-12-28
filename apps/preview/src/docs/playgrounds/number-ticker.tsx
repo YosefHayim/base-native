@@ -1,6 +1,7 @@
 import { View } from 'react-native'
 import { Button } from 'touchmade/button'
 import { NumberTicker } from 'touchmade/number-ticker'
+import { Progress } from 'touchmade/progress'
 
 import copy from '@/copy/number-ticker.json'
 
@@ -16,6 +17,7 @@ const numberAndButton = { width: 200, gap: 16 }
 export const numberTickerPlayground = createPlayground({
   control: NumberTicker,
   apiRows: copy.api,
+  otherKitParts: [Progress],
   importsByPath: {
     'touchmade/button': { Button },
     'touchmade/number-ticker': { NumberTicker },

@@ -4,6 +4,7 @@ import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import copy from '@/copy/dashboard-screen.json'
 import { ComponentPage } from '@/docs/component-page'
+import { dashboardScreenPlayground } from '@/docs/playgrounds/dashboard-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -14,6 +15,7 @@ export function DashboardScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={dashboardScreenPlayground}
       previewPath="/preview/dashboard-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('DashboardWords', copy.words)],

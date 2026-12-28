@@ -1,5 +1,6 @@
 import copy from '@/copy/forgot-password-screen.json'
 import { ComponentPage } from '@/docs/component-page'
+import { forgotPasswordScreenPlayground } from '@/docs/playgrounds/forgot-password-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -10,6 +11,7 @@ export function ForgotPasswordScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={forgotPasswordScreenPlayground}
       previewPath="/preview/forgot-password-screen"
       reference={{
         apiRows: [

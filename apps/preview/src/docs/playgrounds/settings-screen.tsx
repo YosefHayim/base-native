@@ -1,4 +1,11 @@
+import { DeleteAccountScreen } from 'touchmade/delete-account-screen'
+import { EditProfileScreen } from 'touchmade/edit-profile-screen'
+import { NewPasswordScreen } from 'touchmade/new-password-screen'
+import { ProfileScreen } from 'touchmade/profile-screen'
+import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 import { SettingsScreen } from 'touchmade/settings-screen'
+import { SignInScreen } from 'touchmade/sign-in-screen'
+import { StreakMap } from 'touchmade/streak-map'
 
 import copy from '@/copy/settings-screen.json'
 import en from '@/en.json'
@@ -13,6 +20,16 @@ const noaAccount = giveFace(copy.person)
 export const settingsScreenPlayground = createPlayground({
   control: SettingsScreen,
   apiRows: copy.api,
+  otherKitParts: [
+    DeleteAccountScreen,
+    EditProfileScreen,
+    NewPasswordScreen,
+    SignInScreen,
+    ProfileScreen,
+    ScreenRow,
+    ScreenRowGroup,
+    StreakMap,
+  ],
   importsByPath: { 'touchmade/settings-screen': { SettingsScreen } },
   isScreen: true,
   start: (

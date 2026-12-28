@@ -1,5 +1,6 @@
 import copy from '@/copy/welcome-screen.json'
 import { ComponentPage } from '@/docs/component-page'
+import { welcomeScreenPlayground } from '@/docs/playgrounds/welcome-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -10,6 +11,7 @@ export function WelcomeScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={welcomeScreenPlayground}
       previewPath="/preview/welcome-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('WelcomeWords', copy.words)],

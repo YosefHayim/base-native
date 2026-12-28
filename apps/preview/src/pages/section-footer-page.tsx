@@ -1,5 +1,6 @@
 import copy from '@/copy/section-footer.json'
 import { ComponentPage } from '@/docs/component-page'
+import { sectionFooterPlayground } from '@/docs/playgrounds/section-footer'
 import { SectionFooterPreview } from '@/pages/section-footer-preview'
 import { SectionFooterShowcase } from '@/pages/section-footer-showcase'
 
@@ -7,6 +8,7 @@ export function SectionFooterPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={sectionFooterPlayground}
       previewPath="/preview/section-footer"
       reference={{
         apiRows: copy.api,

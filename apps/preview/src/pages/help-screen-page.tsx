@@ -5,6 +5,7 @@ import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 
 import copy from '@/copy/help-screen.json'
 import { ComponentPage } from '@/docs/component-page'
+import { helpScreenPlayground } from '@/docs/playgrounds/help-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -14,6 +15,7 @@ export function HelpScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={helpScreenPlayground}
       previewPath="/preview/help-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('HelpWords', copy.words)],

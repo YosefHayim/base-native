@@ -4,6 +4,7 @@ import { ProblemScreen } from 'touchmade/problem-screen'
 import copy from '@/copy/problem-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { waitLikeANetwork } from '@/docs/example-app'
+import { problemScreenPlayground } from '@/docs/playgrounds/problem-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -13,6 +14,7 @@ export function ProblemScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={problemScreenPlayground}
       previewPath="/preview/problem-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('ProblemWords', copy.words)],

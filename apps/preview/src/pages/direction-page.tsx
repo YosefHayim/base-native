@@ -1,5 +1,6 @@
 import copy from '@/copy/direction.json'
 import { ComponentPage } from '@/docs/component-page'
+import { directionPlayground } from '@/docs/playgrounds/direction'
 import { DirectionPreview } from '@/pages/direction-preview'
 import { DirectionShowcase } from '@/pages/direction-showcase'
 
@@ -7,6 +8,7 @@ export function DirectionPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={directionPlayground}
       previewPath="/preview/direction"
       reference={{
         apiRows: copy.api,

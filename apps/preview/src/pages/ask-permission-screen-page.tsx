@@ -4,6 +4,7 @@ import { AskPermissionScreen } from 'touchmade/ask-permission-screen'
 import copy from '@/copy/ask-permission-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { waitLikeANetwork } from '@/docs/example-app'
+import { askPermissionScreenPlayground } from '@/docs/playgrounds/ask-permission-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -16,6 +17,7 @@ export function AskPermissionScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={askPermissionScreenPlayground}
       previewPath="/preview/ask-permission-screen"
       reference={{
         apiRows: [

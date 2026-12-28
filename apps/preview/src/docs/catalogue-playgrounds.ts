@@ -325,6 +325,7 @@ import { wheelPickerPlayground } from './playgrounds/wheel-picker'
 // Confetti has no settings to try: an app fires it from its own code.
 type CataloguePlaygrounds = Readonly<Record<CatalogueHref, Playground | null>>
 
+// For the tests, which go through all of them. A page imports only its own.
 export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/accordion': accordionPlayground,
   '/components/action-sheet': actionSheetPlayground,

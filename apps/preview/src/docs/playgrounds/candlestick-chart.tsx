@@ -1,4 +1,5 @@
 import { CandlestickChart } from 'touchmade/candlestick-chart'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/candlestick-chart.json'
 
@@ -9,6 +10,7 @@ const chartWidth = { width: 280 }
 export const candlestickChartPlayground = createPlayground({
   control: CandlestickChart,
   apiRows: copy.api,
+  otherKitParts: [Tabs, TabsList, TabsTrigger],
   importsByPath: {
     'touchmade/candlestick-chart': { CandlestickChart },
   },

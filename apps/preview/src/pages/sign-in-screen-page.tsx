@@ -1,5 +1,6 @@
 import copy from '@/copy/sign-in-screen.json'
 import { ComponentPage } from '@/docs/component-page'
+import { signInScreenPlayground } from '@/docs/playgrounds/sign-in-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -10,6 +11,7 @@ export function SignInScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={signInScreenPlayground}
       previewPath="/preview/sign-in-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('SignInWords', copy.words)],

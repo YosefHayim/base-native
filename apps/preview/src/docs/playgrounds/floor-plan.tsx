@@ -1,4 +1,5 @@
 import { FloorPlan } from 'touchmade/floor-plan'
+import { Slider } from 'touchmade/slider'
 
 import copy from '@/copy/floor-plan.json'
 
@@ -12,6 +13,7 @@ const planWidth = { width: 300, maxWidth: '100%' } as const
 export const floorPlanPlayground = createPlayground({
   control: FloorPlan,
   apiRows: copy.api,
+  otherKitParts: [Slider],
   importsByPath: {
     'touchmade/floor-plan': { FloorPlan },
   },

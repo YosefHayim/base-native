@@ -1,5 +1,6 @@
 import copy from '@/copy/email-code-screen.json'
 import { ComponentPage } from '@/docs/component-page'
+import { emailCodeScreenPlayground } from '@/docs/playgrounds/email-code-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -10,6 +11,7 @@ export function EmailCodeScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={emailCodeScreenPlayground}
       previewPath="/preview/email-code-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('EmailCodeWords', copy.words)],

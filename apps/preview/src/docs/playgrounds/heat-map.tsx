@@ -1,4 +1,5 @@
 import { HeatMap } from 'touchmade/heat-map'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/heat-map.json'
 
@@ -9,6 +10,7 @@ const mapWidth = { width: 280 }
 export const heatMapPlayground = createPlayground({
   control: HeatMap,
   apiRows: copy.api,
+  otherKitParts: [Tabs, TabsList, TabsTrigger],
   importsByPath: {
     'touchmade/heat-map': { HeatMap },
   },

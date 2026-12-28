@@ -1,5 +1,6 @@
 import copy from '@/copy/journey-line.json'
 import { ComponentPage } from '@/docs/component-page'
+import { journeyLinePlayground } from '@/docs/playgrounds/journey-line'
 import { JourneyLinePreview } from '@/pages/journey-line-preview'
 import { JourneyLineShowcase } from '@/pages/journey-line-showcase'
 
@@ -7,6 +8,7 @@ export function JourneyLinePage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={journeyLinePlayground}
       previewPath="/preview/journey-line"
       reference={{
         apiRows: copy.api,

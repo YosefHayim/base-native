@@ -1,5 +1,6 @@
 import copy from '@/copy/project-timeline.json'
 import { ComponentPage } from '@/docs/component-page'
+import { projectTimelinePlayground } from '@/docs/playgrounds/project-timeline'
 import { ProjectTimelinePreview } from '@/pages/project-timeline-preview'
 import { ProjectTimelineShowcase } from '@/pages/project-timeline-showcase'
 
@@ -7,6 +8,7 @@ export function ProjectTimelinePage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={projectTimelinePlayground}
       previewPath="/preview/project-timeline"
       reference={{
         apiRows: copy.api,

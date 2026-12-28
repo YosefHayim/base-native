@@ -1,5 +1,6 @@
 import copy from '@/copy/edit-profile-screen.json'
 import { ComponentPage } from '@/docs/component-page'
+import { editProfileScreenPlayground } from '@/docs/playgrounds/edit-profile-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -10,6 +11,7 @@ export function EditProfileScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={editProfileScreenPlayground}
       previewPath="/preview/edit-profile-screen"
       reference={{
         apiRows: [

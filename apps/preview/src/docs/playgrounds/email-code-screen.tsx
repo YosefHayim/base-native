@@ -1,4 +1,8 @@
 import { EmailCodeScreen } from 'touchmade/email-code-screen'
+import { ForgotPasswordScreen } from 'touchmade/forgot-password-screen'
+import { NewPasswordScreen } from 'touchmade/new-password-screen'
+import { SignInScreen } from 'touchmade/sign-in-screen'
+import { SignUpScreen } from 'touchmade/sign-up-screen'
 
 import copy from '@/copy/email-code-screen.json'
 
@@ -10,6 +14,12 @@ const refuseCode = exampleApp.saysNo({ message: copy.wrongCode })
 export const emailCodeScreenPlayground = createPlayground({
   control: EmailCodeScreen,
   apiRows: copy.api,
+  otherKitParts: [
+    ForgotPasswordScreen,
+    NewPasswordScreen,
+    SignInScreen,
+    SignUpScreen,
+  ],
   importsByPath: { 'touchmade/email-code-screen': { EmailCodeScreen } },
   isScreen: true,
   start: (

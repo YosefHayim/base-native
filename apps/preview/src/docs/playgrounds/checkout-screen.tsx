@@ -1,4 +1,15 @@
+import { CartScreen } from 'touchmade/cart-screen'
 import { CheckoutScreen, type PaymentAnswer } from 'touchmade/checkout-screen'
+import { OrderTrackingScreen } from 'touchmade/order-tracking-screen'
+import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from 'touchmade/table'
 
 import shop from '@/copy/buying-flow.json'
 import copy from '@/copy/checkout-screen.json'
@@ -81,6 +92,18 @@ const [visa, mastercard] = shop.payments
 export const checkoutScreenPlayground = createPlayground({
   control: CheckoutScreen,
   apiRows: copy.api,
+  otherKitParts: [
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+    CartScreen,
+    OrderTrackingScreen,
+    ScreenRow,
+    ScreenRowGroup,
+  ],
   importsByPath: { 'touchmade/checkout-screen': { CheckoutScreen } },
   isScreen: true,
   start: (

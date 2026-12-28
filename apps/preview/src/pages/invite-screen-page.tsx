@@ -5,6 +5,7 @@ import copy from '@/copy/invite-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { exampleApp, waitLikeANetwork } from '@/docs/example-app'
 import { noa } from '@/docs/example-people'
+import { inviteScreenPlayground } from '@/docs/playgrounds/invite-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -14,6 +15,7 @@ export function InviteScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={inviteScreenPlayground}
       previewPath="/preview/invite-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('InviteWords', copy.words)],

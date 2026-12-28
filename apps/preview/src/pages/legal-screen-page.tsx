@@ -10,6 +10,7 @@ import helpCopy from '@/copy/help-screen.json'
 import copy from '@/copy/legal-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { waitLikeANetwork } from '@/docs/example-app'
+import { legalScreenPlayground } from '@/docs/playgrounds/legal-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -21,6 +22,7 @@ export function LegalScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={legalScreenPlayground}
       previewPath="/preview/legal-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('LegalWords', copy.words)],

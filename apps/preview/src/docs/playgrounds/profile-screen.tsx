@@ -1,5 +1,7 @@
+import { EditProfileScreen } from 'touchmade/edit-profile-screen'
 import { ProfileScreen } from 'touchmade/profile-screen'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
+import { StreakMap } from 'touchmade/streak-map'
 
 import copy from '@/copy/profile-screen.json'
 import en from '@/en.json'
@@ -18,6 +20,7 @@ const noaProfile = giveFace(copy.person)
 export const profileScreenPlayground = createPlayground({
   control: ProfileScreen,
   apiRows: copy.api,
+  otherKitParts: [EditProfileScreen, StreakMap],
   importsByPath: {
     'touchmade/profile-screen': { ProfileScreen },
     'touchmade/screen-row': { ScreenRow, ScreenRowGroup },

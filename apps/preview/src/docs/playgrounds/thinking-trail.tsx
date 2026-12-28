@@ -1,3 +1,4 @@
+import { Entrance } from 'touchmade/entrance'
 import { type ThinkingStep, ThinkingTrail } from 'touchmade/thinking-trail'
 
 import copy from '@/copy/thinking-trail.json'
@@ -38,6 +39,7 @@ const trailWidth = { width: 280, maxWidth: '100%' } as const
 export const thinkingTrailPlayground = createPlayground({
   control: ThinkingTrail,
   apiRows: copy.api,
+  otherKitParts: [Entrance],
   importsByPath: {
     'touchmade/thinking-trail': { ThinkingTrail },
   },

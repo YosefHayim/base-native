@@ -7,6 +7,7 @@ import copy from '@/copy/incoming-call-screen.json'
 import { noaCalling } from '@/docs/call-pictures-example'
 import { ComponentPage } from '@/docs/component-page'
 import { exampleApp, waitLikeANetwork } from '@/docs/example-app'
+import { incomingCallScreenPlayground } from '@/docs/playgrounds/incoming-call-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -16,6 +17,7 @@ export function IncomingCallScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={incomingCallScreenPlayground}
       previewPath="/preview/incoming-call-screen"
       reference={{
         apiRows: [

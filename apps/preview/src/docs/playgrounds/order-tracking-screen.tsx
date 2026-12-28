@@ -1,4 +1,7 @@
+import { CartScreen } from 'touchmade/cart-screen'
+import { CheckoutScreen } from 'touchmade/checkout-screen'
 import { OrderTrackingScreen } from 'touchmade/order-tracking-screen'
+import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 
 import shop from '@/copy/buying-flow.json'
 import copy from '@/copy/order-tracking-screen.json'
@@ -16,6 +19,7 @@ const opensScreen = {
 export const orderTrackingScreenPlayground = createPlayground({
   control: OrderTrackingScreen,
   apiRows: copy.api,
+  otherKitParts: [CartScreen, CheckoutScreen, ScreenRow, ScreenRowGroup],
   importsByPath: {
     'touchmade/order-tracking-screen': { OrderTrackingScreen },
   },

@@ -1,5 +1,6 @@
 import copy from '@/copy/language-picker.json'
 import { ComponentPage } from '@/docs/component-page'
+import { languagePickerPlayground } from '@/docs/playgrounds/language-picker'
 import { LanguagePickerPreview } from '@/pages/language-picker-preview'
 import { LanguagePickerShowcase } from '@/pages/language-picker-showcase'
 
@@ -7,6 +8,7 @@ export function LanguagePickerPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={languagePickerPlayground}
       previewPath="/preview/language-picker"
       reference={{
         apiRows: copy.api,

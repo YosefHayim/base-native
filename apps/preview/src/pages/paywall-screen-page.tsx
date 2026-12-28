@@ -6,6 +6,7 @@ import legalCopy from '@/copy/legal-screen.json'
 import copy from '@/copy/paywall-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { waitLikeANetwork } from '@/docs/example-app'
+import { paywallScreenPlayground } from '@/docs/playgrounds/paywall-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -17,6 +18,7 @@ export function PaywallScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={paywallScreenPlayground}
       previewPath="/preview/paywall-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('PaywallWords', copy.words)],

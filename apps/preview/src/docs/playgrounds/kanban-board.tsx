@@ -1,3 +1,4 @@
+import { Avatar } from 'touchmade/avatar'
 import { KanbanBoard } from 'touchmade/kanban-board'
 
 import copy from '@/copy/kanban-board.json'
@@ -10,6 +11,7 @@ import {
 export const kanbanBoardPlayground = createPlayground({
   control: KanbanBoard,
   apiRows: copy.api,
+  otherKitParts: [Avatar],
   importsByPath: { 'touchmade/kanban-board': { KanbanBoard } },
   start: (
     <KanbanBoard

@@ -1,4 +1,5 @@
 import { Chart } from 'touchmade/chart'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/chart.json'
 
@@ -26,6 +27,7 @@ const series = [
 export const chartPlayground = createPlayground({
   control: Chart,
   apiRows: copy.api,
+  otherKitParts: [Tabs, TabsList, TabsTrigger],
   importsByPath: { 'touchmade/chart': { Chart } },
   start: <Chart series={series} type="area" />,
 })

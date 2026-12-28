@@ -1,5 +1,9 @@
 import { Button } from 'touchmade/button'
-import { ButtonGroup } from 'touchmade/button-group'
+import {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+} from 'touchmade/button-group'
 
 import copy from '@/copy/button-group.json'
 
@@ -8,6 +12,7 @@ import { createPlayground } from '../playground-section/playground'
 export const buttonGroupPlayground = createPlayground({
   control: ButtonGroup,
   apiRows: copy.api,
+  otherKitParts: [ButtonGroupSeparator, ButtonGroupText],
   importsByPath: {
     'touchmade/button': { Button },
     'touchmade/button-group': { ButtonGroup },

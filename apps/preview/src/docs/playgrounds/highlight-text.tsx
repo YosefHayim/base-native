@@ -1,4 +1,5 @@
 import { HighlightText } from 'touchmade/highlight-text'
+import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/highlight-text.json'
 
@@ -9,6 +10,7 @@ const largeWords = { fontSize: 20, lineHeight: 30 }
 export const highlightTextPlayground = createPlayground({
   control: HighlightText,
   apiRows: copy.api,
+  otherKitParts: [TextField],
   importsByPath: {
     'touchmade/highlight-text': { HighlightText },
   },

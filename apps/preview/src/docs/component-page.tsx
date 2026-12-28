@@ -6,9 +6,6 @@ import { design } from 'touchmade/design'
 import en from '../en.json'
 import { ApiList } from './api-list'
 import type { ApiRow } from './api-parts'
-import { catalogueEntries, pickLiveEntries } from './catalogue'
-import { cataloguePlaygrounds } from './catalogue-playgrounds'
-import { catalogueSamples } from './catalogue-samples'
 import { CodeText } from './code-box'
 import { CopyCodeButton } from './copy-code-button'
 import { useIsInDevice } from './device-page'
@@ -47,8 +44,10 @@ interface ComponentPageProps {
   title: string
   description: string
   previewPath: string
+  // None for a component without settings.
+  playground: Playground | null
   reference: ComponentReference
-  showcase?: ReactNode
+  showcase: ReactNode
   children: ReactNode
 }
 
@@ -61,19 +60,16 @@ const pageSections = [
 ]
 
 export function ComponentPage(props: ComponentPageProps) {
-  const { title, reference, showcase, children } = props
+  const { title, playground, reference, showcase, children } = props
   const pathname = usePathname()
   const isInDevice = useIsInDevice()
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
-  const entry = findEntry(pathname)
-  const playground = entry && cataloguePlaygrounds[entry.href]
-  const linkedChoices = useLinkedChoices(playground ?? null)
-  const shownPiece = showcase ?? <GallerySample />
+  const linkedChoices = useLinkedChoices(playground)
   const sourceFileName = reference.installCommand.split(' ').at(-1)
 
   if (isInDevice) {
-    return <DevicePiece playground={playground ?? null} showcase={shownPiece} />
+    return <DevicePiece playground={playground} showcase={showcase} />
   }
 
   function toggleSettings() {
@@ -101,8 +97,8 @@ export function ComponentPage(props: ComponentPageProps) {
         isSettingsOpen={isSettingsOpen}
         linkedChoices={linkedChoices}
         path={pathname}
-        playground={playground ?? null}
-        showcase={shownPiece}
+        playground={playground}
+        showcase={showcase}
         title={title}
         onSettingsToggle={toggleSettings}
       />
@@ -159,13 +155,7 @@ export function ComponentPage(props: ComponentPageProps) {
   )
 }
 
-function findEntry(pathname: string) {
-  return pickLiveEntries(catalogueEntries).find(function hasPath(entry) {
-    return entry.href == pathname
-  })
-}
-
-function listTriableNames(playground: Playground | null | undefined) {
+function listTriableNames(playground: Playground | null) {
   if (playground == null) {
     return []
   }
@@ -173,22 +163,6 @@ function listTriableNames(playground: Playground | null | undefined) {
   return listPanelSettings(playground).map(function readName(setting) {
     return setting.name
   })
-}
-
-function GallerySample() {
-  const shownEntry = findEntry(usePathname())
-
-  if (shownEntry == null) {
-    return null
-  }
-
-  const Sample = catalogueSamples[shownEntry.href]
-
-  return (
-    <View style={looks.gallerySample}>
-      <Sample />
-    </View>
-  )
 }
 
 interface PageSectionBlockProps {
@@ -280,20 +254,6 @@ const looks = StyleSheet.create({
     position: 'absolute',
     top: 12,
     end: 14,
-  },
-  gallerySample: {
-    width: '100%',
-    maxWidth: 320,
-    minHeight: 200,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-    borderWidth: 1,
-    borderColor: docsColors.hairline,
-    borderRadius: 24,
-    borderCurve: 'continuous',
-    backgroundColor: design.background,
-    boxShadow: docsColors.sheetShadow,
   },
 })
 

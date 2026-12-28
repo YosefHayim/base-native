@@ -1,3 +1,4 @@
+import { Badge } from 'touchmade/badge'
 import { DetailList } from 'touchmade/detail-list'
 
 import copy from '@/copy/detail-list.json'
@@ -9,6 +10,7 @@ const listWidth = { width: 280 }
 export const detailListPlayground = createPlayground({
   control: DetailList,
   apiRows: copy.api,
+  otherKitParts: [Badge],
   importsByPath: {
     'touchmade/detail-list': { DetailList },
   },

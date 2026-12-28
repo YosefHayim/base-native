@@ -1,5 +1,8 @@
 import { EditProfileScreen } from 'touchmade/edit-profile-screen'
 import { describePerson } from 'touchmade/people-from-name'
+import { ProfileScreen } from 'touchmade/profile-screen'
+import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
+import { StreakMap } from 'touchmade/streak-map'
 
 import copy from '@/copy/edit-profile-screen.json'
 import en from '@/en.json'
@@ -42,6 +45,7 @@ runsLine(findTaken, {
 export const editProfileScreenPlayground = createPlayground({
   control: EditProfileScreen,
   apiRows: copy.api,
+  otherKitParts: [ProfileScreen, ScreenRow, ScreenRowGroup, StreakMap],
   importsByPath: { 'touchmade/edit-profile-screen': { EditProfileScreen } },
   isScreen: true,
   start: (

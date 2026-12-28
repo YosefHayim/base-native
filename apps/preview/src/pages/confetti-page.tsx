@@ -7,6 +7,7 @@ export function ConfettiPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={null}
       previewPath="/preview/confetti"
       reference={{
         apiRows: copy.api,

@@ -79,6 +79,7 @@ export function ExampleWithSettings({
 
 interface SettingsPlan {
   playgroundParts: ReadonlyMap<unknown, ImportedName>
+  kitParts: ReadonlySet<unknown>
   controlName: string
   panelSettings: readonly Setting[]
   heldSettings: readonly HeldSetting[]
@@ -106,6 +107,7 @@ function planSettings(playground: Playground): SettingsPlan {
 
   return {
     playgroundParts: listImportedNames(playground),
+    kitParts: listKitParts(playground),
     controlName: readControlName(playground),
     panelSettings,
     heldSettings,
@@ -152,16 +154,15 @@ function readPartNumber(drawPart: DrawPart) {
 
 function isWrittenForThisWebsite(
   part: unknown,
-  playgroundParts: ReadonlyMap<unknown, unknown>,
+  kitParts: ReadonlySet<unknown>,
 ): part is DrawPart {
   if (typeof part != 'function') {
     return false
   }
 
   const isClass = part.prototype?.isReactComponent != null
-  const isFromKit = playgroundParts.has(part) || listKitParts().has(part)
 
-  return isClass == false && isFromKit == false
+  return isClass == false && kitParts.has(part) == false
 }
 
 function useAdjustedDrawing(drawing: ReactNode): ReactNode {
@@ -216,7 +217,7 @@ function adjustDrawing({
   hasFirstControl,
 }: DrawingToAdjust) {
   const { playground, changedValues, onChange, settingsPlan } = settings
-  const { playgroundParts, controlName, panelSettings } = settingsPlan
+  const { playgroundParts, kitParts, controlName, panelSettings } = settingsPlan
   const { heldSettings, namesForOneControl } = settingsPlan
   const controls: DrawnElement[] = []
 
@@ -282,7 +283,7 @@ function adjustDrawing({
   function adjustElement(element: DrawnElement, position: number) {
     const ownKey = element.key ?? position
 
-    if (isWrittenForThisWebsite(element.type, playgroundParts)) {
+    if (isWrittenForThisWebsite(element.type, kitParts)) {
       const partNumber = readPartNumber(element.type)
 
       return (

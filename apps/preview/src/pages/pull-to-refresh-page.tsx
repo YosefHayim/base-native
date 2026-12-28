@@ -1,5 +1,6 @@
 import copy from '@/copy/pull-to-refresh.json'
 import { ComponentPage } from '@/docs/component-page'
+import { pullToRefreshPlayground } from '@/docs/playgrounds/pull-to-refresh'
 import { PullToRefreshPreview } from '@/pages/pull-to-refresh-preview'
 import { PullToRefreshShowcase } from '@/pages/pull-to-refresh-showcase'
 
@@ -8,6 +9,7 @@ export function PullToRefreshPage() {
     <ComponentPage
       showcase={<PullToRefreshShowcase />}
       description={copy.description}
+      playground={pullToRefreshPlayground}
       previewPath="/preview/pull-to-refresh"
       reference={{
         apiRows: copy.api,

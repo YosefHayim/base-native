@@ -1,6 +1,14 @@
 import { Avatar, AvatarGroup } from 'touchmade/avatar'
 import { Badge } from 'touchmade/badge'
+import { EmailCodeScreen } from 'touchmade/email-code-screen'
+import { Entrance } from 'touchmade/entrance'
+import { ForgotPasswordScreen } from 'touchmade/forgot-password-screen'
 import { Illustration } from 'touchmade/illustration'
+import { NewPasswordScreen } from 'touchmade/new-password-screen'
+import { OfflineOutbox } from 'touchmade/offline-outbox'
+import { QuestionsScreen } from 'touchmade/questions-screen'
+import { SignInScreen } from 'touchmade/sign-in-screen'
+import { SignUpScreen } from 'touchmade/sign-up-screen'
 import { Table, TableBody, TableCell, TableRow } from 'touchmade/table'
 import { type WelcomePage, WelcomeScreen } from 'touchmade/welcome-screen'
 
@@ -65,6 +73,16 @@ const pagesWithoutPictures: WelcomePage[] = [boardWords, peopleWords]
 export const welcomeScreenPlayground = createPlayground({
   control: WelcomeScreen,
   apiRows: copy.api,
+  otherKitParts: [
+    QuestionsScreen,
+    EmailCodeScreen,
+    ForgotPasswordScreen,
+    NewPasswordScreen,
+    SignInScreen,
+    SignUpScreen,
+    OfflineOutbox,
+    Entrance,
+  ],
   importsByPath: {
     'touchmade/avatar': { Avatar, AvatarGroup },
     'touchmade/badge': { Badge },
