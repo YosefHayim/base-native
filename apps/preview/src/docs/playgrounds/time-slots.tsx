@@ -36,4 +36,5 @@ export const timeSlotsPlayground = createPlayground({
     />
   ),
   leavesOut: ['defaultValue', 'defaultDay', 'timeZone', 'labels'],
+  writesDatesInUtc: true,
 })
