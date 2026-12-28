@@ -23,6 +23,8 @@ import { Text } from './text'
 import { ToastWindow } from './toast-window'
 import { useWindowBackButton } from './use-back-button'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
+import { WindowBackdrop } from './window-backdrop'
+import { focusWindow } from './window-focus'
 import { WindowTop } from './window-top'
 
 type DialogLayout = 'stacked' | 'horizontal'
@@ -236,6 +238,7 @@ export function Dialog({
   return (
     <Entrance preset={entrance}>
       <Modal
+        accessibilityLabel={title}
         animationType="none"
         navigationBarTranslucent={room.coversBars}
         statusBarTranslucent={room.coversBars}
@@ -253,14 +256,15 @@ export function Dialog({
           ]}
         >
           <Animated.View style={[looks.scrim, { opacity: fade }]}>
-            <Pressable
-              accessible={false}
+            <WindowBackdrop
               style={looks.scrimPress}
               onPress={handleRequestClose}
             />
           </Animated.View>
           <ToastWindow card={cardPlaces}>
             <Animated.View
+              ref={focusWindow}
+              tabIndex={-1}
               style={[
                 looks.card,
                 cardArrangement,
@@ -326,6 +330,7 @@ function describeLooks(design: Design) {
       borderColor: design.border,
       backgroundColor: design.card,
       boxShadow: design.dialogShadow,
+      outlineWidth: 0,
     },
     heading: {
       flexDirection: 'row',

@@ -85,9 +85,19 @@
       "notes": "Lays the steps across or down, and picks their look. Required."
     },
     {
+      "name": "value",
+      "kind": "string",
+      "notes": "Id of the current step. Leave out to let it manage itself."
+    },
+    {
       "name": "defaultValue",
       "kind": "string",
-      "notes": "Id of the step that is current at first. Required."
+      "notes": "Id of the step that is current at first. Without it, the first one."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(stepId: string) => void",
+      "notes": "Runs with the step's id when someone presses it."
     },
     {
       "name": "steps",

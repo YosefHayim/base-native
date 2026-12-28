@@ -1,9 +1,16 @@
-import { createContext, type ReactNode, useContext, useState } from 'react'
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useRef,
+  useState,
+} from 'react'
 import {
   Pressable,
   type StyleProp,
   StyleSheet,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
@@ -16,6 +23,7 @@ import {
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
+import { useArrowKeys } from './use-arrow-keys'
 
 export type RadioGroupOrientation = 'vertical' | 'horizontal'
 
@@ -92,6 +100,9 @@ export function RadioGroup({
   const vibrate = useVibration()
   const [storedChoice, setStoredChoice] = useState(defaultValue ?? null)
   const selectedChoice = controlledChoice ?? storedChoice
+  const groupRef = useRef<ViewInstance | null>(null)
+
+  useArrowKeys({ groupRef, stopRole: 'radio', axis: 'both' })
 
   function pickChoice(choice: string) {
     if (choice != selectedChoice) {
@@ -132,6 +143,7 @@ export function RadioGroup({
           inFront={true}
           markStyle={looks.travellingDot}
           radius={design.switchThumb / 4}
+          ref={groupRef}
           style={[looks.group, chosenGroupLook, style]}
         >
           {children}

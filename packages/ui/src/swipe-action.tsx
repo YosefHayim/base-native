@@ -5,7 +5,9 @@ import {
   type LayoutChangeEvent,
   PanResponder,
   type PanResponderGestureState,
+  Platform,
   Pressable,
+  type PressableInstance,
   type StyleProp,
   StyleSheet,
   View,
@@ -16,6 +18,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export type SwipeRest = 'shut' | 'leading' | 'trailing'
 
@@ -48,6 +51,8 @@ export interface SwipeRelease {
 }
 
 interface SwipeSession {
+  // Which way on the screen uncovers the first buttons: 1 right, -1 left.
+  direction: 1 | -1
   shownRest: SwipeRest
   leadingWidth: number
   trailingWidth: number
@@ -110,12 +115,17 @@ export function SwipeAction({
 }: SwipeActionProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
+  const isRightToLeft = useRightToLeft()
+  const direction = pickSwipeDirection(isRightToLeft)
   const sessionRef = useRef<SwipeSession | null>(null)
   const grantRef = useRef<SwipeGrant | null>(null)
   const dragRef = useRef(false)
   const liveOffsetRef = useRef(0)
   const aimedOffsetRef = useRef(0)
   const hasPlacedRef = useRef(false)
+  const faceRef = useRef<PressableInstance>(null)
+  const wasSwipedRef = useRef(false)
+  const lastPressedOpenRef = useRef<SwipeRest>('shut')
 
   function createOffset() {
     return new Animated.Value(0)
@@ -239,6 +249,7 @@ export function SwipeAction({
         liveOffsetRef.current = stoppedOffset
       })
       dragRef.current = true
+      wasSwipedRef.current = true
       grantRef.current = {
         across: event.nativeEvent.pageX,
         offset: liveOffsetRef.current,
@@ -260,7 +271,8 @@ export function SwipeAction({
         return
       }
 
-      const delta = event.nativeEvent.pageX - grant.across
+      const movedAcross = event.nativeEvent.pageX - grant.across
+      const delta = movedAcross * session.direction
       const nextOffset = clampSwipeOffset(
         grant.offset + delta,
         session.leadingWidth,
@@ -336,6 +348,7 @@ export function SwipeAction({
   useLayoutEffect(
     function rememberSwipeSession() {
       sessionRef.current = {
+        direction,
         shownRest,
         leadingWidth,
         trailingWidth,
@@ -348,6 +361,7 @@ export function SwipeAction({
       }
     },
     [
+      direction,
       isControlled,
       leadingWidth,
       offset,
@@ -424,23 +438,64 @@ export function SwipeAction({
     setTrailingWidth(event.nativeEvent.layout.width)
   }
 
-  function closeFromPress(session: SwipeSession) {
+  function changeRest(session: SwipeSession, nextRest: SwipeRest) {
     const isControlledSession = session.isControlled
 
     if (isControlledSession) {
-      sendSessionRest(session, 'shut')
+      sendSessionRest(session, nextRest)
       return
     }
 
-    const shutOffset = 0
+    const target = pickRestOffset(
+      nextRest,
+      session.leadingWidth,
+      session.trailingWidth,
+    )
 
-    aimedOffsetRef.current = shutOffset
-    glideFace(session.offset, shutOffset, session.timeScale)
-    session.setHeldRest('shut')
-    sendSessionRest(session, 'shut')
+    aimedOffsetRef.current = target
+    glideFace(session.offset, target, session.timeScale)
+    session.setHeldRest(nextRest)
+    sendSessionRest(session, nextRest)
   }
 
-  function showSwipeButton(button: SwipeButton) {
+  function forgetSwipe() {
+    wasSwipedRef.current = false
+  }
+
+  // A row with buttons on both sides opens the other side the next time.
+  function pickSideToOpen(): SwipeRest {
+    if (hasTrailingButtons == false) {
+      return 'leading'
+    }
+
+    if (hasLeadingButtons && lastPressedOpenRef.current == 'trailing') {
+      return 'leading'
+    }
+
+    return 'trailing'
+  }
+
+  // The way to the buttons for keys, and for a hand that cannot swipe.
+  function handleFacePress() {
+    const session = sessionRef.current
+
+    // In a browser a swipe ends with a click as well.
+    if (session == null || wasSwipedRef.current) {
+      return
+    }
+
+    if (shownRest != 'shut') {
+      changeRest(session, 'shut')
+      return
+    }
+
+    const sideToOpen = pickSideToOpen()
+
+    lastPressedOpenRef.current = sideToOpen
+    changeRest(session, sideToOpen)
+  }
+
+  function showSwipeButton(button: SwipeButton, isReachable: boolean) {
     const variant = pickButtonVariant(button.variant)
     const plate = pickButtonPlate(variant, looks)
     const labelLook = pickButtonLabel(variant, looks)
@@ -468,12 +523,18 @@ export function SwipeAction({
         pressMenu(button.name)
       }
 
-      closeFromPress(session)
+      changeRest(session, 'shut')
+
+      // The button is hidden now, so the keys go on from the row.
+      if (Platform.OS == 'web') {
+        faceRef.current?.focus()
+      }
     }
 
     return (
       <Pressable
         accessibilityRole="button"
+        disabled={isReachable == false}
         key={button.name}
         onPress={handlePressMenuButton}
         style={pickPressedLook}
@@ -483,11 +544,19 @@ export function SwipeAction({
     )
   }
 
+  function showLeadingButton(button: SwipeButton) {
+    return showSwipeButton(button, shownRest == 'leading')
+  }
+
+  function showTrailingButton(button: SwipeButton) {
+    return showSwipeButton(button, shownRest == 'trailing')
+  }
+
   const trackLook = {
-    transform: [{ translateX: trackShift }],
+    transform: [{ translateX: Animated.multiply(trackShift, direction) }],
   }
   const wordLook = {
-    transform: [{ translateX: wordShift }],
+    transform: [{ translateX: Animated.multiply(wordShift, direction) }],
   }
   const dragHandlers = pickPanHandlers(pan)
   const shellLook = [looks.shell, style]
@@ -499,19 +568,40 @@ export function SwipeAction({
     <Entrance preset={entrance} style={shellLook}>
       <View onLayout={handleClipLayout} style={clipLook}>
         <Animated.View style={[looks.track, trackLook]}>
-          <View onLayout={handleLeadingLayout} style={looks.leadingStrip}>
-            {leadingButtons.map(showSwipeButton)}
+          <View
+            aria-hidden={shownRest != 'leading'}
+            onLayout={handleLeadingLayout}
+            style={looks.leadingStrip}
+          >
+            {leadingButtons.map(showLeadingButton)}
           </View>
 
           <View {...dragHandlers} style={faceLook}>
-            <Animated.View style={[looks.words, wordLook]}>
-              <Text style={looks.title}>{title}</Text>
-              <Text style={looks.detail}>{description}</Text>
-            </Animated.View>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ expanded: shownRest != 'shut' }}
+              aria-expanded={shownRest != 'shut'}
+              disabled={
+                hasLeadingButtons == false && hasTrailingButtons == false
+              }
+              onPress={handleFacePress}
+              onPressIn={forgetSwipe}
+              ref={faceRef}
+              style={looks.facePress}
+            >
+              <Animated.View style={[looks.words, wordLook]}>
+                <Text style={looks.title}>{title}</Text>
+                <Text style={looks.detail}>{description}</Text>
+              </Animated.View>
+            </Pressable>
           </View>
 
-          <View onLayout={handleTrailingLayout} style={looks.trailingStrip}>
-            {trailingButtons.map(showSwipeButton)}
+          <View
+            aria-hidden={shownRest != 'trailing'}
+            onLayout={handleTrailingLayout}
+            style={looks.trailingStrip}
+          >
+            {trailingButtons.map(showTrailingButton)}
           </View>
         </Animated.View>
       </View>
@@ -593,6 +683,12 @@ function describeLooks(design: Design) {
       overflow: 'hidden',
       zIndex: FACE_LAYER,
       backgroundColor: design.background,
+    },
+    // The mark of the keyboard stays inside the row.
+    facePress: {
+      flexGrow: 1,
+      borderRadius: design.radiusMedium,
+      outlineOffset: -3,
     },
     words: {
       width: FULL_STRETCH,
@@ -807,6 +903,15 @@ function pickPanHandlers(pan: ReturnType<typeof PanResponder.create> | null) {
   }
 
   return pan.panHandlers
+}
+
+// The row is laid out from the side the words start on, so it slides that way.
+function pickSwipeDirection(isRightToLeft: boolean) {
+  if (isRightToLeft) {
+    return -1
+  }
+
+  return 1
 }
 
 function sendSessionRest(session: SwipeSession, nextRest: SwipeRest) {

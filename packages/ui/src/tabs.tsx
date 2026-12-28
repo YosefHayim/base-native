@@ -1,6 +1,6 @@
 // Follows the open source component of Untitled UI under the MIT License.
 // Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
-// https://github.com/YosefHayim/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
+// https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
 import {
   Children,
   createContext,
@@ -9,6 +9,7 @@ import {
   type ReactNode,
   useContext,
   useEffect,
+  useId,
   useRef,
   useState,
 } from 'react'
@@ -21,6 +22,7 @@ import {
   type StyleProp,
   StyleSheet,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
@@ -33,6 +35,7 @@ import {
   readRestingGoal,
 } from './moving-marker-shape'
 import { SwipedTabsMarker, TabsMarker } from './tabs-marker'
+import { writeTabId } from './tabs-page-rules'
 import { type TabPage, TabsPages } from './tabs-pages'
 import { Text } from './text'
 import { UnreadCount } from './unread-count'
@@ -41,6 +44,7 @@ import {
   englishUnreadCountWords,
   readUnreadLabel,
 } from './unread-count-words'
+import { useArrowKeys } from './use-arrow-keys'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 import { useSelectionMotion } from './use-selection-motion'
 import { useWords } from './use-words'
@@ -65,6 +69,7 @@ interface SwipedPages {
 }
 
 interface TabsShared {
+  tabsId: string
   selectedTab: string | null
   selectTab: (nextTab: string) => void
   orientation: TabsOrientation
@@ -200,6 +205,7 @@ export function Tabs({
 }: TabsProps) {
   const looks = useLooks(describeLooks)
   const isRightToLeft = useIsRightToLeft()
+  const tabsId = useId()
   const startingTab = readStartingTab(defaultValue)
   const [keptTab, setKeptTab] = useState(startingTab)
   const [disabledTabs, setDisabledTabs] = useState<readonly string[]>([])
@@ -261,6 +267,7 @@ export function Tabs({
       selectTab,
       selectedTab,
       swipedPages: null,
+      tabsId,
     }
 
     return (
@@ -278,6 +285,7 @@ export function Tabs({
     selectTab,
     selectedTab: selectedTab ?? pageTabs[0] ?? null,
     swipedPages: { tabs: pageTabs, position },
+    tabsId,
   }
   const isFilling = isFillingItsParent(style)
   const pagesFillHeight = isFilling || hasOwnHeight(style)
@@ -295,6 +303,7 @@ export function Tabs({
               pages={pages}
               position={position}
               selectedPage={selectedPage}
+              tabsId={tabsId}
               onSelectTab={selectTab}
             />
           </View>
@@ -520,6 +529,14 @@ export function TabsList({
   const selectionMotion = useSelectionMotion()
   const [frames, setFrames] = useState<TriggerFrames>({})
   const [passedTab, setPassedTab] = useState<string | null>(null)
+  const listRef = useRef<ViewInstance | null>(null)
+
+  useArrowKeys({
+    groupRef: listRef,
+    stopRole: 'tab',
+    axis: pickArrowAxis(shared.orientation),
+  })
+
   const direction = pickListDirection(shared.orientation, looks)
   const chrome = pickListChrome(variant, looks)
   const extraLook = style ?? null
@@ -571,6 +588,7 @@ export function TabsList({
       <View
         accessibilityRole="tablist"
         key={String(isRightToLeft)}
+        ref={listRef}
         style={listLook}
       >
         <MarkerLane>
@@ -589,6 +607,16 @@ export function TabsList({
       </View>
     </TabsListSelection.Provider>
   )
+}
+
+function pickArrowAxis(orientation: TabsOrientation) {
+  switch (orientation) {
+    case 'horizontal':
+      return 'sideways'
+
+    case 'vertical':
+      return 'down'
+  }
 }
 
 export function TabsTrigger({
@@ -701,6 +729,7 @@ export function TabsTrigger({
       accessibilityRole="tab"
       accessibilityState={{ disabled: isDisabled, selected: isSelected }}
       disabled={isDisabled}
+      nativeID={writeTabId(shared.tabsId, triggerTab)}
       onLayout={handleTriggerLayout}
       style={pickPressableLook}
       onPress={handleTriggerPress}
@@ -763,7 +792,15 @@ export function TabsContent({
   const extraLook = style ?? null
   const panelLook = [looks.panel, extraLook, { opacity }]
 
-  return <Animated.View style={panelLook}>{children}</Animated.View>
+  return (
+    <Animated.View
+      aria-labelledby={writeTabId(shared.tabsId, panelTab)}
+      role="tabpanel"
+      style={panelLook}
+    >
+      {children}
+    </Animated.View>
+  )
 }
 const listInset = 3
 const lineListGap = 4

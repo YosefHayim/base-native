@@ -5,13 +5,15 @@ import type { CatalogueLiveEntry } from './catalogue'
 import { catalogueSamples } from './catalogue-samples'
 import { docsColors } from './docs-colors'
 import { HoverLink } from './hover-link'
+import { LateSample } from './samples/late-sample'
 import { SampleFrame } from './samples/sample-frame'
 
 interface CatalogueCardProps {
   entry: CatalogueLiveEntry
+  isDrawnFromStart: boolean
 }
 
-export function CatalogueCard({ entry }: CatalogueCardProps) {
+export function CatalogueCard({ entry, isDrawnFromStart }: CatalogueCardProps) {
   const Sample = catalogueSamples[entry.href]
 
   return (
@@ -22,7 +24,12 @@ export function CatalogueCard({ entry }: CatalogueCardProps) {
       style={looks.card}
     >
       <SampleFrame>
-        <Sample />
+        {isDrawnFromStart && <Sample />}
+        {isDrawnFromStart == false && (
+          <LateSample>
+            <Sample />
+          </LateSample>
+        )}
       </SampleFrame>
 
       <View style={looks.caption}>

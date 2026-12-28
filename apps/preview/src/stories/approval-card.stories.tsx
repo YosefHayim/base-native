@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
+import { Text } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { ApprovalCard, type ApprovalValue } from 'touchmade/approval-card'
 import { Button } from 'touchmade/button'
@@ -229,6 +230,88 @@ async function sendAgainDuringHold(step: PlayStep) {
   }, LONG_WAIT)
 }
 
+// The app refuses every answer, so the card goes on waiting.
+function RefusingApp() {
+  const [answers, setAnswers] = useState(0)
+
+  function refuse() {
+    setAnswers(answers + 1)
+  }
+
+  return (
+    <>
+      <ApprovalCard
+        changes={copy.showcaseChanges}
+        onValueChange={refuse}
+        title={copy.showcaseTitle}
+        value="waiting"
+      />
+      <Text>{`Answers: ${answers}`}</Text>
+    </>
+  )
+}
+
+function showRefusingApp() {
+  return <RefusingApp />
+}
+
+async function answerOnceForOneQuestion({ canvas }: PlayStep) {
+  const hold = canvas.getByRole('button', HOLD)
+
+  hold.click()
+  await waitFor(function expectQuestion() {
+    expect(hold).toHaveAccessibleName('Press again')
+  })
+  hold.click()
+  await canvas.findByText('Answers: 1')
+
+  // This press asks a new question.
+  hold.click()
+  await waitFor(function expectNewQuestion() {
+    expect(hold).toHaveAccessibleName('Press again')
+  })
+  await expect(canvas.getByText('Answers: 1')).toBeVisible()
+}
+
+// The same question, but the app now does something else with the answer.
+function AppThatTakesOver() {
+  const [reader, setReader] = useState('Nobody')
+  const [approvedBy, setApprovedBy] = useState('')
+
+  function takeOver() {
+    setReader('Rosa')
+  }
+
+  function approve() {
+    setApprovedBy(reader)
+  }
+
+  return (
+    <>
+      <ApprovalCard
+        changes={copy.showcaseChanges}
+        onValueChange={approve}
+        title={copy.showcaseTitle}
+        value="waiting"
+      />
+      <Text>{`Told: ${approvedBy}`}</Text>
+      <Button label="Take over" onPress={takeOver} />
+    </>
+  )
+}
+
+function showAppThatTakesOver() {
+  return <AppThatTakesOver />
+}
+
+async function takeOverDuringHold(step: PlayStep) {
+  await holdHalfway(step)
+  step.canvas.getByRole('button', { name: 'Take over' }).click()
+
+  await step.canvas.findByText('Told: Rosa', {}, LONG_WAIT)
+  await step.userEvent.pointer({ keys: '[/MouseLeft]' })
+}
+
 function showPreview() {
   return <ApprovalCardPreview />
 }
@@ -241,6 +324,16 @@ export const Declined: Story = { play: decline }
 
 export const PressedByAScreenReader: Story = {
   play: pressTwiceWithAScreenReader,
+}
+
+export const OneAnswerForOneQuestion: Story = {
+  render: showRefusingApp,
+  play: answerOnceForOneQuestion,
+}
+
+export const TheNewestAppIsTold: Story = {
+  render: showAppThatTakesOver,
+  play: takeOverDuringHold,
 }
 
 export const ExpiredDuringHold: Story = {

@@ -21,11 +21,11 @@
   ],
   "homepage": "https://touchmade.dev",
   "bugs": {
-    "url": "https://github.com/YosefHayim/touchmade/issues"
+    "url": "https://github.com/touchmade/touchmade/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YosefHayim/touchmade.git",
+    "url": "git+https://github.com/touchmade/touchmade.git",
     "directory": "packages/ui"
   },
   "license": "MIT",
@@ -305,6 +305,11 @@
     "./theme-toggle": "./src/theme-toggle.tsx",
     "./theme-scenes": "./src/theme-scenes.ts",
     "./skeleton-scene": "./src/skeleton-scene.ts",
+    "./archer-scene": "./src/archer-scene.ts",
+    "./samurai-scene": "./src/samurai-scene.ts",
+    "./ninja-scene": "./src/ninja-scene.ts",
+    "./record-scene": "./src/record-scene.ts",
+    "./tablecloth-scene": "./src/tablecloth-scene.ts",
     "./screw-scene": "./src/screw-scene.ts",
     "./swallow-scene": "./src/swallow-scene.ts",
     "./air-cushion-scene": "./src/air-cushion-scene.ts",
@@ -316,6 +321,10 @@
     "./octopus-scene": "./src/octopus-scene.ts",
     "./sign-scene": "./src/sign-scene.ts",
     "./letter-scene": "./src/letter-scene.ts",
+    "./clap-scene": "./src/clap-scene.ts",
+    "./fishing-scene": "./src/fishing-scene.ts",
+    "./astronaut-scene": "./src/astronaut-scene.ts",
+    "./pixels-scene": "./src/pixels-scene.ts",
     "./theme-scene-pages": "./src/theme-scene-pages.tsx",
     "./design": "./src/design.ts",
     "./design-provider": "./src/design-provider.tsx",

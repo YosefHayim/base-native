@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   Animated,
   Easing,
@@ -36,11 +36,13 @@ declare module './language' {
 }
 
 interface ConfirmSliderWords {
+  pressAgain: string
   holdEnter: string
   doubleTap: string
 }
 
 const englishWords = {
+  pressAgain: 'Press again to confirm',
   // Only heard, with a screen reader.
   holdEnter: 'Press and hold Enter to confirm',
   doubleTap: 'Double tap to confirm',
@@ -60,8 +62,14 @@ interface ConfirmSliderProps {
   variant?: ConfirmSliderVariant
   disabled?: boolean
   hint?: string
+  pressAgainLabel?: string
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
+}
+
+interface PressQuestion {
+  label: string
+  canBeAsked: boolean
 }
 
 interface SlideMove {
@@ -99,26 +107,42 @@ export function ConfirmSlider({
   variant = 'primary',
   disabled = false,
   hint,
+  pressAgainLabel,
   style,
   entrance,
 }: ConfirmSliderProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const words = useWords('confirmSlider', englishWords)
+  const words = useWords('confirmSlider', englishWords, {
+    pressAgain: pressAgainLabel,
+  })
   const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const timeScale = useTimeScale()
 
   const [storedConfirmed, setStoredConfirmed] = useState(false)
   const [plateWidth, setPlateWidth] = useState(0)
+  const press = useRef({ pageX: 0, pageY: 0, hasMoved: false, answers: false })
   const dragStart = useRef({ pageX: 0, progress: 0 })
   const hasFingerPressed = useRef(false)
-  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const [heldLabel, setHeldLabel] = useState<string | null>(null)
 
   const isConfirmed = confirmed ?? storedConfirmed
   const isAtEnd = busy || isConfirmed
   const isLocked = disabled || isAtEnd
   const isSlide = gesture == 'slide'
+
+  // A hold belongs to the words it began with, so a new price ends it.
+  const isHolding = isLocked == false && heldLabel == label
+
+  if (heldLabel != null && isHolding == false) {
+    setHeldLabel(null)
+  }
+
+  const question = usePressQuestion({
+    label,
+    canBeAsked: isSlide && isLocked == false,
+  })
 
   const [progress] = useState(function createProgress() {
     return new Animated.Value(readRestingProgress(isAtEnd))
@@ -148,20 +172,36 @@ export function ConfirmSlider({
 
   useEffect(
     function followState() {
-      if (isLocked) {
-        clearTimeout(holdTimer.current)
+      if (isHolding) {
+        return
       }
 
       movePlateToRest({ progress, isAtEnd, timeScale })
     },
-    [isLocked, isAtEnd, progress, timeScale],
+    [isHolding, isAtEnd, progress, timeScale],
   )
 
-  useEffect(function stopHoldWhenGone() {
-    return function stopHold() {
-      clearTimeout(holdTimer.current)
-    }
-  }, [])
+  // The app may have changed what happens while the button was held.
+  const confirmHold = useEffectEvent(function confirmHold() {
+    confirm()
+  })
+
+  // The clock decides, not the movement: where movement is off, one tap would
+  // be enough.
+  useEffect(
+    function confirmAfterHolding() {
+      if (isHolding == false) {
+        return
+      }
+
+      const holdTimer = setTimeout(confirmHold, HOLD_MILLISECONDS)
+
+      return function stopHold() {
+        clearTimeout(holdTimer)
+      }
+    },
+    [isHolding],
+  )
 
   function pickLabel() {
     if (busy) {
@@ -172,11 +212,15 @@ export function ConfirmSlider({
       return confirmedLabel
     }
 
+    if (question.isAsked) {
+      return words.pressAgain
+    }
+
     return label
   }
 
   function letGo() {
-    clearTimeout(holdTimer.current)
+    setHeldLabel(null)
     movePlateToRest({ progress, isAtEnd, timeScale })
   }
 
@@ -185,6 +229,8 @@ export function ConfirmSlider({
       return
     }
 
+    // One question takes one answer, also when the app refuses it.
+    question.takeBack()
     vibrate('success')
     setStoredConfirmed(true)
     letGo()
@@ -204,16 +250,54 @@ export function ConfirmSlider({
     })
 
     filling.start()
+    setHeldLabel(label)
+  }
 
-    // The clock decides, not the movement: where movement is off, one tap would
-    // be enough.
-    clearTimeout(holdTimer.current)
-    holdTimer.current = setTimeout(confirm, HOLD_MILLISECONDS)
+  function startPress(event: GestureResponderEvent) {
+    const { pageX, pageY } = event.nativeEvent
+    const answers = question.canBeAnswered()
+
+    press.current = { pageX, pageY, hasMoved: false, answers }
+  }
+
+  // Once it has moved it is a slide, also when the finger comes back.
+  function watchPress(event: GestureResponderEvent) {
+    const { pageX, pageY } = event.nativeEvent
+    const movedAcross = pageX - press.current.pageX
+    const movedDown = pageY - press.current.pageY
+
+    if (Math.hypot(movedAcross, movedDown) >= SMALLEST_MOVE) {
+      press.current.hasMoved = true
+    }
+  }
+
+  function finishPress(event: GestureResponderEvent) {
+    watchPress(event)
+
+    if (press.current.hasMoved) {
+      return
+    }
+
+    if (question.isAsked == false) {
+      vibrate('tick')
+      question.ask()
+      return
+    }
+
+    if (press.current.answers) {
+      confirm()
+    }
+  }
+
+  function leave() {
+    question.takeBack()
+    letGo()
   }
 
   function startSliding(event: GestureResponderEvent) {
     const { pageX } = event.nativeEvent
 
+    startPress(event)
     dragStart.current = { pageX, progress: 0 }
 
     progress.stopAnimation(function rememberProgress(stoppedProgress) {
@@ -233,6 +317,7 @@ export function ConfirmSlider({
   function slide(event: GestureResponderEvent) {
     const nextProgress = readProgress(event)
 
+    watchPress(event)
     progress.setValue(nextProgress)
   }
 
@@ -245,6 +330,7 @@ export function ConfirmSlider({
     }
 
     letGo()
+    finishPress(event)
   }
 
   function canTakeTouch() {
@@ -258,6 +344,16 @@ export function ConfirmSlider({
     onResponderRelease: finishSliding,
     onResponderTerminate: letGo,
     onResponderTerminationRequest: keepTouch,
+  }
+
+  // For a hand that cannot drag, two presses confirm as well. Holding does not: a
+  // thumb that rests on a payment must not pay it.
+  const pressTouches = {
+    onStartShouldSetResponder: canTakeTouch,
+    onResponderGrant: startPress,
+    onResponderMove: watchPress,
+    onResponderRelease: finishPress,
+    onResponderTerminationRequest: giveTouchToScrolling,
   }
 
   const holdTouches = {
@@ -325,7 +421,7 @@ export function ConfirmSlider({
         accessibilityState={{ busy, disabled: isLocked }}
         accessible={true}
         onAccessibilityAction={confirm}
-        onBlur={letGo}
+        onBlur={leave}
         onKeyDown={handleKeyDown}
         onKeyUp={letGo}
         style={[
@@ -337,6 +433,7 @@ export function ConfirmSlider({
         ]}
         tabIndex={0}
         {...(Platform.OS == 'web' && webClicks)}
+        {...(isSlide && pressTouches)}
         {...(isSlide == false && holdTouches)}
       >
         <View style={wordsLooks}>
@@ -394,6 +491,56 @@ export function ConfirmSlider({
       </View>
     </Entrance>
   )
+}
+
+// Asks for a second press. The question belongs to the words it was asked about,
+// so a new price takes it back.
+function usePressQuestion({ label, canBeAsked }: PressQuestion) {
+  const [askedLabel, setAskedLabel] = useState<string | null>(null)
+  const isDoublePressOver = useRef(false)
+  const isAsked = canBeAsked && askedLabel == label
+
+  if (askedLabel != null && isAsked == false) {
+    setAskedLabel(null)
+  }
+
+  useEffect(
+    function waitForTheAnswer() {
+      isDoublePressOver.current = false
+
+      if (isAsked == false) {
+        return
+      }
+
+      const answerTimer = setTimeout(function takeAnswers() {
+        isDoublePressOver.current = true
+      }, DOUBLE_PRESS_MILLISECONDS)
+
+      const questionTimer = setTimeout(function takeBackQuestion() {
+        setAskedLabel(null)
+      }, QUESTION_MILLISECONDS)
+
+      return function stopWaiting() {
+        clearTimeout(answerTimer)
+        clearTimeout(questionTimer)
+      }
+    },
+    [isAsked],
+  )
+
+  return {
+    isAsked,
+    ask() {
+      setAskedLabel(label)
+    },
+    takeBack() {
+      isDoublePressOver.current = false
+      setAskedLabel(null)
+    },
+    canBeAnswered() {
+      return isDoublePressOver.current
+    },
+  }
 }
 
 function PlateMark({
@@ -463,6 +610,14 @@ function pickTurn(isMotionReduced: boolean) {
 }
 
 const HOLD_MILLISECONDS = 1200
+
+// Systems count two clicks within 500 as one double click.
+const DOUBLE_PRESS_MILLISECONDS = 600
+const QUESTION_MILLISECONDS = 5000
+
+// A finger never holds quite still while it presses.
+const SMALLEST_MOVE = 8
+
 const RETURN_MILLISECONDS = 220
 const TURN_MILLISECONDS = 800
 

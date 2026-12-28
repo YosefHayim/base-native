@@ -15,6 +15,7 @@ import {
 } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import { writeLabelId } from './spoken-name'
 import { Text } from './text'
 
 type CheckboxChecked = boolean | 'indeterminate'
@@ -24,6 +25,8 @@ type CheckboxMark = 'empty' | 'checked' | 'mixed'
 interface CheckboxProps {
   // What a screen reader says. Nothing is shown.
   label?: string
+  // A Label with the same htmlFor names the checkbox. An iPhone needs label.
+  id?: string
   checked?: CheckboxChecked
   onCheckedChange?: (checked: boolean) => void
   disabled?: boolean
@@ -34,6 +37,7 @@ interface CheckboxProps {
 
 export function Checkbox({
   label,
+  id,
   checked = false,
   onCheckedChange,
   disabled = false,
@@ -126,7 +130,9 @@ export function Checkbox({
         accessibilityRole="checkbox"
         accessibilityState={{ checked: accessibilityChecked, disabled }}
         aria-checked={accessibilityChecked}
+        aria-labelledby={writeLabelId(id)}
         disabled={disabled}
+        nativeID={id}
         style={chosenBoxLook}
         onPress={handleCheckboxPress}
       >

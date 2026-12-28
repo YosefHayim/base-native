@@ -1,6 +1,6 @@
 // Follows the open source component of Untitled UI under the MIT License.
 // Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
-// https://github.com/YosefHayim/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
+// https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
 import {
   createContext,
   type ReactElement,
@@ -14,6 +14,7 @@ import {
   type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
+  type TextInputProps,
   type TextStyle,
   useWindowDimensions,
   View,
@@ -184,7 +185,15 @@ interface SidebarInsetProps {
   style?: StyleProp<ViewStyle>
 }
 
-interface SidebarInputProps {
+interface SidebarInputProps
+  extends Pick<
+    TextInputProps,
+    | 'value'
+    | 'defaultValue'
+    | 'onChangeText'
+    | 'placeholder'
+    | 'accessibilityLabel'
+  > {
   style?: StyleProp<TextStyle>
 }
 
@@ -660,10 +669,17 @@ export function SidebarInset({ children, style }: SidebarInsetProps) {
   return <View style={[looks.inset, style]}>{children}</View>
 }
 
-export function SidebarInput({ style }: SidebarInputProps) {
+export function SidebarInput({ style, ...writing }: SidebarInputProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
 
-  return <TextInput style={[looks.input, style]} />
+  return (
+    <TextInput
+      placeholderTextColor={design.mutedForeground}
+      style={[looks.input, style]}
+      {...writing}
+    />
+  )
 }
 
 export function SidebarHeader({ children, style }: SidebarHeaderProps) {

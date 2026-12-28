@@ -1,4 +1,11 @@
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useId,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   Easing,
@@ -140,6 +147,13 @@ export function TearTicket({
 
   const grab = useRef({ pageX: 0, pageY: 0, progress: 0 })
   const cameLooseAt = useRef<{ x: number; y: number } | null>(null)
+  const hasHandTorn = useRef(false)
+  const [isHeldStill, setIsHeldStill] = useState(false)
+
+  // A ticket that is locked or torn under the finger ends the hold.
+  if (isHeldStill && (isTorn || disabled)) {
+    setIsHeldStill(false)
+  }
 
   const isSideBySide = layout == 'horizontal'
   const isStubFirst = isSideBySide && isRightToLeft
@@ -176,6 +190,27 @@ export function TearTicket({
     [isTorn, motion, timeScale],
   )
 
+  // The app may have changed what happens while the stub was held.
+  const tearAfterHold = useEffectEvent(function tearAfterHold() {
+    tearByHand()
+  })
+
+  // Held still it comes off too, for a hand that cannot pull.
+  useEffect(
+    function tearAfterHolding() {
+      if (isHeldStill == false) {
+        return
+      }
+
+      const holdTimer = setTimeout(tearAfterHold, HOLD_MILLISECONDS)
+
+      return function stopHold() {
+        clearTimeout(holdTimer)
+      }
+    },
+    [isHeldStill],
+  )
+
   function tearOff() {
     if (isTorn || disabled) {
       return
@@ -201,12 +236,28 @@ export function TearTicket({
     motion.fall.stopAnimation()
     grab.current = { pageX, pageY, progress: tearProgress }
     cameLooseAt.current = null
+    hasHandTorn.current = false
     setIsHeld(true)
+    setIsHeldStill(true)
+  }
+
+  // An app may refuse, and then the same finger must not ask again.
+  function tearByHand() {
+    if (hasHandTorn.current) {
+      return
+    }
+
+    hasHandTorn.current = true
+    tearOff()
   }
 
   function pullStub(event: GestureResponderEvent) {
     const x = event.nativeEvent.pageX - grab.current.pageX
     const y = event.nativeEvent.pageY - grab.current.pageY
+
+    if (Math.hypot(x, y) > STILL_REACH) {
+      setIsHeldStill(false)
+    }
 
     if (cameLooseAt.current != null) {
       motion.hand.setValue({
@@ -232,7 +283,7 @@ export function TearTicket({
 
     if (progress == 1) {
       cameLooseAt.current = { x, y }
-      tearOff()
+      tearByHand()
     }
   }
 
@@ -241,9 +292,15 @@ export function TearTicket({
 
     cameLooseAt.current = null
     setIsHeld(false)
+    setIsHeldStill(false)
 
     if (isLoose && isTorn) {
       dropStub(motion, timeScale).start()
+      return
+    }
+
+    // It came off while it was held, and is already falling.
+    if (isTorn) {
       return
     }
 
@@ -256,12 +313,12 @@ export function TearTicket({
     bringStubBack(motion, timeScale)
 
     if (isLoose == false && tearProgress >= FAR_ENOUGH) {
-      tearOff()
+      tearByHand()
     }
   }
 
   function handleKeyDown(event: KeyDownEvent) {
-    const { key } = event.nativeEvent
+    const { key, repeat } = event.nativeEvent
 
     if (key != 'Enter' && key != ' ') {
       return
@@ -269,7 +326,10 @@ export function TearTicket({
 
     // The space bar would also scroll the page.
     event.preventDefault()
-    tearOff()
+
+    if (repeat != true) {
+      tearOff()
+    }
   }
 
   function handleWebClick(event: GestureResponderEvent) {
@@ -511,6 +571,10 @@ const FALL_MILLISECONDS = 620
 const SETTLE_MILLISECONDS = 520
 const STAMP_MILLISECONDS = 220
 const HINT_MILLISECONDS = 160
+
+const HOLD_MILLISECONDS = 1200
+// Even a finger that rests trembles this much, in points.
+const STILL_REACH = 6
 
 const FAR_ENOUGH = 0.6
 const TAP_LIMIT = 0.04

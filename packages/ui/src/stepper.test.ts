@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { clampStepperAmount } from './stepper'
+import { clampStepperAmount, readNextAmount } from './stepper'
 
 function returnsTheLeastAmountWhenBelowIt() {
   const amount = clampStepperAmount(-2, 0, 10, 1)
@@ -97,3 +97,44 @@ function describeClampStepperAmount() {
 }
 
 describe('clampStepperAmount', describeClampStepperAmount)
+
+test('the stepper stops at the highest number', function reachesTheHighest() {
+  const amount = clampStepperAmount(10, 0, 10, 3)
+
+  expect(amount).toBe(10)
+})
+
+test('minus at the highest number skips no step', function stepsBack() {
+  const short = { leastAmount: 0, mostAmount: 10, amountStep: 3 }
+
+  expect(readNextAmount({ ...short, amount: 10, direction: 'down' })).toBe(9)
+  expect(readNextAmount({ ...short, amount: 9, direction: 'down' })).toBe(6)
+  expect(readNextAmount({ ...short, amount: 9, direction: 'up' })).toBe(10)
+})
+
+test('a number between two steps goes to the next one', function goesToTheNext() {
+  const short = { amount: 5, leastAmount: 0, mostAmount: 10, amountStep: 3 }
+
+  expect(readNextAmount({ ...short, direction: 'up' })).toBe(6)
+  expect(readNextAmount({ ...short, direction: 'down' })).toBe(3)
+})
+
+test('a small step is never skipped or repeated', function countsSmallSteps() {
+  const small = { leastAmount: 0, mostAmount: 1, amountStep: 0.1 }
+
+  expect(readNextAmount({ ...small, amount: 0.3, direction: 'up' })).toBe(0.4)
+  expect(readNextAmount({ ...small, amount: 0.3, direction: 'down' })).toBe(0.2)
+  expect(readNextAmount({ ...small, amount: 0.7, direction: 'down' })).toBe(0.6)
+})
+
+test('a stepper without a step stays where it is', function staysPut() {
+  const flat = { amount: 4, leastAmount: 0, mostAmount: 10, amountStep: 0 }
+
+  expect(readNextAmount({ ...flat, direction: 'up' })).toBe(4)
+})
+
+test('steps that start on a half stay on the half', function keepsTheHalf() {
+  const amount = clampStepperAmount(1.5, 0.5, 10, 1)
+
+  expect(amount).toBe(1.5)
+})

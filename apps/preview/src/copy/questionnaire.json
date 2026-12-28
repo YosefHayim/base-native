@@ -114,6 +114,21 @@
       "notes": "What the control draws."
     },
     {
+      "name": "QuestionnaireChoices value",
+      "kind": "string",
+      "notes": "The picked answer. Leave out to let it manage itself."
+    },
+    {
+      "name": "QuestionnaireChoices defaultValue",
+      "kind": "string",
+      "notes": "The answer that is picked at first."
+    },
+    {
+      "name": "QuestionnaireChoices onValueChange",
+      "kind": "(picked: string) => void",
+      "notes": "Runs with the value of the picked answer."
+    },
+    {
       "name": "QuestionnaireChoices style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."

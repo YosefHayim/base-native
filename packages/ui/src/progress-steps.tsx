@@ -28,7 +28,11 @@ type ProgressStepStatus = 'complete' | 'current' | 'upcoming'
 interface ProgressStepsProps {
   currentLead: string
   layout: ProgressStepsLayout
-  defaultValue: string
+  // Id of the current step, when the app keeps it.
+  value?: string
+  // Without it, the first step.
+  defaultValue?: string
+  onValueChange?: (stepId: string) => void
   steps: readonly ProgressStep[]
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -328,16 +332,20 @@ function CurrentReadout({ currentLead, currentStep }: CurrentReadoutProps) {
 export function ProgressSteps({
   currentLead,
   layout,
+  value,
   defaultValue,
+  onValueChange,
   steps,
   style,
   entrance,
 }: ProgressStepsProps) {
   const looks = useLooks(describeLooks)
-  const [currentId, setCurrentId] = useState(defaultValue)
+  const [storedId, setStoredId] = useState(defaultValue ?? steps[0]?.id)
+  const currentId = value ?? storedId
 
   function chooseStep(stepId: string) {
-    setCurrentId(stepId)
+    setStoredId(stepId)
+    onValueChange?.(stepId)
   }
 
   const currentIndex = readStepIndex(steps, currentId)
@@ -546,7 +554,10 @@ function readEarlierStatus(
   return readStepStatus(earlierIndex, currentIndex)
 }
 
-function readStepIndex(steps: readonly ProgressStep[], stepId: string): number {
+function readStepIndex(
+  steps: readonly ProgressStep[],
+  stepId: string | undefined,
+): number {
   function hasSameId(step: ProgressStep): boolean {
     const isSameStep = step.id == stepId
 

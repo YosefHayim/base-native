@@ -3,6 +3,7 @@ import {
   type ReactNode,
   useContext,
   useEffect,
+  useId,
   useRef,
   useState,
 } from 'react'
@@ -24,6 +25,8 @@ import { Text } from './text'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { useFadeScale, useReducedMotion } from './use-reduced-motion'
+import { WindowBackdrop } from './window-backdrop'
+import { focusWindow } from './window-focus'
 import { WindowTop } from './window-top'
 
 const ACTION_SHEET_MOTION_MILLISECONDS = 200
@@ -69,6 +72,10 @@ export function pickActionSheetPress(
 interface ActionSheetOpen {
   isOpen: boolean
   changeOpen: (nextOpen: boolean) => void
+  // What a screen reader calls the sheet.
+  sheetTitle: string | null
+  nameSheet: (title: string | null) => void
+  triggerId: string
 }
 
 interface ActionSheetProps {
@@ -93,10 +100,15 @@ export function ActionSheet({
     defaultOpen,
     onOpenChange,
   )
+  const [sheetTitle, setSheetTitle] = useState<string | null>(null)
+  const triggerId = useId()
 
   const openFlags: ActionSheetOpen = {
     isOpen,
     changeOpen,
+    sheetTitle,
+    nameSheet: setSheetTitle,
+    triggerId,
   }
 
   return (
@@ -132,6 +144,7 @@ export function ActionSheetTrigger({
       <Pressable
         accessibilityLabel={label}
         accessibilityRole="button"
+        nativeID={openFlags.triggerId}
         onPress={handleTriggerPress}
       >
         {children}
@@ -143,6 +156,7 @@ export function ActionSheetTrigger({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
+      nativeID={openFlags.triggerId}
       onPress={handleTriggerPress}
       style={style}
     >
@@ -189,7 +203,7 @@ function ActionSheetDock({ children, style }: ActionSheetDockProps) {
 
   return (
     <View style={[looks.dockedFrame, style]}>
-      <Pressable onPress={handleMaskPress} style={looks.mask} />
+      <WindowBackdrop onPress={handleMaskPress} style={looks.mask} />
       <View pointerEvents="box-none" style={looks.panel}>
         {children}
       </View>
@@ -282,10 +296,18 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
     inputRange: [0, 1],
     outputRange: [pickPanelTravel(isMotionReduced), 0],
   })
+  let namedBy: string | undefined
+
+  // Without a title the sheet is called like the button that opened it.
+  if (openFlags.sheetTitle == null) {
+    namedBy = openFlags.triggerId
+  }
 
   return (
     <Modal
+      accessibilityLabel={openFlags.sheetTitle ?? undefined}
       animationType="none"
+      aria-labelledby={namedBy}
       navigationBarTranslucent={room.coversBars}
       statusBarTranslucent={room.coversBars}
       transparent
@@ -293,10 +315,13 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
       onRequestClose={goBack}
     >
       <Animated.View style={[looks.overlayFrame, { opacity: fade }]}>
-        <Pressable onPress={handleMaskPress} style={looks.mask} />
+        <WindowBackdrop onPress={handleMaskPress} style={looks.mask} />
         <Animated.View
           accessibilityViewIsModal
+          onAccessibilityEscape={handleRequestClose}
           pointerEvents="box-none"
+          ref={focusWindow}
+          tabIndex={-1}
           style={[
             looks.panel,
             {
@@ -378,7 +403,23 @@ interface ActionSheetHeadingTitleProps {
 
 function ActionSheetHeadingTitle({ title }: ActionSheetHeadingTitleProps) {
   const looks = useLooks(describeLooks)
+  const { nameSheet } = useActionSheetOpen()
   const isTitleMissing = title == null
+
+  useEffect(
+    function nameSheetAfterTitle() {
+      if (title == null) {
+        return
+      }
+
+      nameSheet(title)
+
+      return function forgetName() {
+        nameSheet(null)
+      }
+    },
+    [title, nameSheet],
+  )
 
   if (isTitleMissing) {
     return null
@@ -549,6 +590,7 @@ function describeLooks(design: Design) {
       gap: design.actionGap,
       paddingHorizontal: design.dialogGap,
       paddingBottom: design.dialogGap,
+      outlineWidth: 0,
     },
     group: {
       width: '100%',
