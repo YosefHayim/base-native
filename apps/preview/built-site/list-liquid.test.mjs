@@ -256,10 +256,14 @@ describe('the highlight of the list', { timeout: 30_000 }, () => {
     const page = await openList({ hasTouch: true })
 
     await findRow(page, 'toggle').evaluate(function touch(row) {
+      const { left, top } = row.getBoundingClientRect()
+
       row.dispatchEvent(
         new PointerEvent('pointermove', {
           bubbles: true,
           pointerType: 'touch',
+          clientX: left + 20,
+          clientY: top + 10,
         }),
       )
     })
