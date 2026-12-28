@@ -7,15 +7,31 @@ import {
   reachWithTwoBones,
   writePoint,
 } from './scene-motion'
-import type { KidPose } from './skeleton-kid'
 import type { Point } from './spread-outlines'
 import type { SceneShape } from './theme-scene'
 
+// Where his hands and feet go. He has no face, so this is all he needs.
+export interface StickPose {
+  scale: number
+  // In radians, away from upright.
+  lean: number
+  headTilt: number
+  // Where the middle of his back is pushed to, at scale 1. Without it, his back
+  // bends a little against the way he leans.
+  backBend?: Point
+  pelvis: Point
+  neck: Point
+  leftHand: Point
+  rightHand: Point
+  leftFoot: Point
+  rightFoot: Point
+}
+
 interface StickJoints {
   head: Point
+  headRadius: number
   neck: Point
   shoulders: Point
-  // The body bends here a little, against the way it leans.
   waist: Point
   hips: Point
   leftArm: Limb
@@ -27,7 +43,7 @@ interface StickJoints {
 // All lengths are at scale 1. He stands about 47 high: the head is a seventh of
 // that, the line a twentieth.
 const STICK_LINE = 2.5
-export const STICK_HEAD_RADIUS = 3.8
+const HEAD_RADIUS = 3.8
 
 const STICK_BONES = { arm: 13, leg: 12 }
 
@@ -45,8 +61,8 @@ const POLES = {
   rightKnee: { x: 1, y: -0.35, depth: 0.7 },
 }
 
-export function findStickJoints(kid: KidPose): StickJoints {
-  const { scale, lean, headTilt } = kid
+export function findStickJoints(kid: StickPose): StickJoints {
+  const { scale, lean, headTilt, backBend = { x: lean * 6, y: 0 } } = kid
   const armLength = STICK_BONES.arm * scale
   const legLength = STICK_BONES.leg * scale
 
@@ -57,9 +73,13 @@ export function findStickJoints(kid: KidPose): StickJoints {
 
   return {
     head: moveAlongAngle(neck, -headTilt, -HEAD_ABOVE_NECK * scale),
+    headRadius: HEAD_RADIUS * scale,
     neck,
     shoulders,
-    waist: { x: middle.x + lean * 6 * scale, y: middle.y },
+    waist: {
+      x: middle.x + backBend.x * scale,
+      y: middle.y + backBend.y * scale,
+    },
     hips,
     leftArm: reachWithTwoBones({
       start: shoulders,
@@ -88,16 +108,14 @@ export function findStickJoints(kid: KidPose): StickJoints {
   }
 }
 
-// Takes the pose of the skeleton kid and gives back the same two layers. Draw it
-// once on each page, and he changes his color where the new theme passes.
-export function drawStickFigure(kid: KidPose): {
+// The hands are a layer of their own, so they can hold something.
+export function drawStickFigure(kid: StickPose): {
   body: SceneShape[]
   hands: SceneShape[]
 } {
   const joints = findStickJoints(kid)
-  const { head, neck, waist, hips, leftArm, rightArm } = joints
+  const { head, headRadius, neck, waist, hips, leftArm, rightArm } = joints
   const strokeWidth = STICK_LINE * kid.scale
-  const headRadius = STICK_HEAD_RADIUS * kid.scale
   const fistRadius = strokeWidth * 0.62
 
   const back = `M${writePoint(hips)}Q${writePoint(waist)} ${writePoint(neck)}L${writePoint(head)}`

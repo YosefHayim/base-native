@@ -1,4 +1,4 @@
-import { findEyes, type KidHand, type LyingKid } from './clapping-kid'
+import type { LyingKid } from './clapping-kid'
 import { findDrawingSize } from './figure-parts'
 import { type MoonLook, type MoonPlace, placeOnMoon } from './moon-bed'
 import { SCENE_BUTTON_RADIUS } from './scene-button'
@@ -25,33 +25,38 @@ interface ClapStory {
   // From clapping to what the hands do afterwards.
   handsAtRest: Track
   headLift: Track
-  eyesOpen: Track
-  mouthOpen: Track
   moonEyes: Track
   sunny: Track
   rays: Track
 }
 
 const HANDS_TOUCH = {
-  left: { x: 16.4, y: -14.9, turn: 45 },
-  right: { x: 14.8, y: -16.5, turn: 45 },
+  left: { x: 12.6, y: -13.4 },
+  right: { x: 10.8, y: -15 },
 }
 
+// He swings his arms as far apart as they go.
 const HANDS_OPEN = {
-  left: { x: 21, y: -5, turn: 82 },
-  right: { x: 9.5, y: -29, turn: 6 },
+  left: { x: 21.5, y: -3 },
+  right: { x: -9, y: -17.5 },
 }
 
-// One hand on the belly, the other one over the head.
+// One hand on the belly, the other one below the head.
 const HANDS_ASLEEP = {
-  left: { x: 10.5, y: 1.4, turn: 96 },
-  right: { x: -3, y: -25, turn: -74 },
+  left: { x: 7, y: 5 },
+  right: { x: -9.5, y: 3.6 },
 }
 
-// Between the two palms.
-const TOUCH = { x: 18, y: -18 }
+// The day is too bright, so both hands go up in front of the head.
+const HANDS_AGAINST_SUN = {
+  left: { x: -0.6, y: -5 },
+  right: { x: -5, y: -7 },
+}
 
-const FIGURE_SCALE = 2.1
+// Between the two hands.
+const TOUCH = { x: 12.4, y: -15 }
+
+const FIGURE_SCALE = 2.9
 const SMALLEST_SHARE = 0.3
 
 // How much room the moon needs around its middle, with its rays and a raised hand.
@@ -95,27 +100,6 @@ export const FALLING_ASLEEP: ClapStory = {
     [1.3, 10],
     [1.62, -5],
   ],
-  eyesOpen: [
-    [0.56, 1],
-    [0.6, 0.1, 'even'],
-    [0.7, 0.1],
-    [0.74, 1.1, 'even'],
-    [1.06, 1.1],
-    [1.1, 0.1, 'even'],
-    [1.2, 0.1],
-    [1.24, 1, 'even'],
-    [1.36, 0.8],
-    [1.5, 0.1],
-  ],
-  mouthOpen: [
-    [0.54, 0],
-    [0.64, 0.6],
-    [0.86, 0.2],
-    [1.13, 0.8],
-    [1.28, 0.1],
-    [1.42, 1.1],
-    [1.62, 0],
-  ],
   moonEyes: [
     [1.2, 1],
     [1.5, 0.3],
@@ -152,9 +136,9 @@ export const WAKING_UP: ClapStory = {
     [1.4, 0],
     [1.54, 1],
     [1.8, 1],
-    // One eye looks out between the hands.
-    [1.88, 0.84],
-    [1.96, 0.84],
+    // He looks out from behind them for a moment.
+    [1.88, 0.6],
+    [1.96, 0.6],
     [2.04, 1],
   ],
   headLift: [
@@ -166,33 +150,6 @@ export const WAKING_UP: ClapStory = {
     [1.36, 24, 'slow-down'],
     [1.56, 4],
     [1.88, 8],
-  ],
-  eyesOpen: [
-    [0.54, 0.1],
-    [0.6, 0.62, 'even'],
-    [0.68, 0.62],
-    [0.72, 0.1, 'even'],
-    [0.84, 0.1],
-    [0.94, 0.62, 'even'],
-    [1.18, 0.62],
-    [1.22, 0.1, 'even'],
-    [1.29, 0.1],
-    [1.33, 1.25, 'even'],
-    [1.46, 1.25],
-    [1.52, 0.1, 'even'],
-    [1.84, 0.1],
-    [1.88, 0.9, 'even'],
-    [1.96, 0.9],
-    [2, 0.1, 'even'],
-  ],
-  mouthOpen: [
-    [0.44, 0.1],
-    [0.58, 0.9],
-    [0.74, 0],
-    [1.28, 0.1],
-    [1.36, 1.2],
-    [1.6, 0.8],
-    [1.9, 0.2],
   ],
   moonEyes: [
     [0.82, 0],
@@ -295,75 +252,30 @@ export function poseKid({
   isGettingDark,
   seconds,
   footSwing,
-  lookingOut,
 }: {
   isGettingDark: boolean
   seconds: number
   footSwing: number
-  lookingOut: number
 }): LyingKid {
   const story = pickClapStory(isGettingDark)
   const headLift = readTrack(story.headLift, seconds)
-  const backLift = Math.max(headLift, 0) * 0.3
   const pushed = pushMoon(seconds - story.secondClap)
-
-  const kid = {
-    headLift,
-    backLift,
-    footSwing: footSwing + pushed * 34,
-    look: { x: 0.8, y: -0.5 },
-    eyesOpen: Math.max(readTrack(story.eyesOpen, seconds), 0.7 * lookingOut),
-    mouthOpen: readTrack(story.mouthOpen, seconds),
-    hairLift: clamp(pushed * 1.4, -1, 1),
-  }
-  const hands = placeHands({ isGettingDark, seconds, headLift, backLift })
-
-  return { ...kid, leftHand: hands.left, rightHand: hands.right }
-}
-
-export function placeHands({
-  isGettingDark,
-  seconds,
-  headLift,
-  backLift,
-}: {
-  isGettingDark: boolean
-  seconds: number
-  headLift: number
-  backLift: number
-}): { left: KidHand; right: KidHand } {
-  const story = pickClapStory(isGettingDark)
   const open = readTrack(story.openHands, seconds)
   const atRest = readTrack(story.handsAtRest, seconds)
-  let resting = HANDS_ASLEEP
+  const leftClap = mixPoints(HANDS_TOUCH.left, HANDS_OPEN.left, open)
+  const rightClap = mixPoints(HANDS_TOUCH.right, HANDS_OPEN.right, open)
+  let handsAtRest = HANDS_ASLEEP
 
   if (isGettingDark == false) {
-    const eyes = findEyes({ headLift, backLift })
-
-    resting = {
-      left: { ...eyes.left, turn: -44 },
-      right: { ...eyes.right, turn: -24 },
-    }
+    handsAtRest = HANDS_AGAINST_SUN
   }
 
   return {
-    left: mixHands(
-      mixHands(HANDS_TOUCH.left, HANDS_OPEN.left, open),
-      resting.left,
-      atRest,
-    ),
-    right: mixHands(
-      mixHands(HANDS_TOUCH.right, HANDS_OPEN.right, open),
-      resting.right,
-      atRest,
-    ),
-  }
-}
-
-function mixHands(from: KidHand, to: KidHand, share: number): KidHand {
-  return {
-    ...mixPoints(from, to, share),
-    turn: mix(from.turn, to.turn, share),
+    headLift,
+    backLift: Math.max(headLift, 0) * 0.6,
+    footSwing: footSwing + pushed * 34,
+    leftHand: mixPoints(leftClap, handsAtRest.left, atRest),
+    rightHand: mixPoints(rightClap, handsAtRest.right, atRest),
   }
 }
 

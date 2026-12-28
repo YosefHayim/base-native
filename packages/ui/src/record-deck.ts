@@ -1,3 +1,4 @@
+import { type SeenBoard, seeOnBoard } from './figure-on-pages'
 import {
   clamp,
   drawLine,
@@ -9,7 +10,6 @@ import {
 } from './scene-motion'
 import { drawPolygon, type Point } from './spread-outlines'
 import type {
-  PageBoard,
   PageCut,
   PageName,
   PagePiece,
@@ -32,7 +32,7 @@ export interface PageRecord {
 }
 
 export const LABEL_COLOR = '#f59e0b'
-export const NEEDLE_ANGLE = 62
+const NEEDLE_ANGLE = 62
 
 const LINE = 1.5
 const GROOVE_COLOR = '#71717a'
@@ -122,7 +122,7 @@ export function layRecord(
   return [newDisc, { page: 'old', cut, board }]
 }
 
-export function pickUpperSide({ rotation, halfTurns }: PageRecord): PageName {
+function pickUpperSide({ rotation, halfTurns }: PageRecord): PageName {
   const isOnOtherSide = Math.round(halfTurns) % 2 == 1
 
   if (isOnOtherSide || rotation >= 360) {
@@ -136,7 +136,7 @@ export function pickUpperSide({ rotation, halfTurns }: PageRecord): PageName {
 function describeFlight(
   { middle, rotation, halfTurns, flight }: PageRecord,
   screen: SceneScreen,
-): PageBoard {
+): SeenBoard {
   const { radius } = findDeck(screen)
   const lean = (halfTurns - Math.round(halfTurns)) * -180
 
@@ -220,7 +220,7 @@ export function drawRecord(
     return []
   }
 
-  const { middle, rotation } = record
+  const { middle } = record
   const radius = readRadius(record, screen)
   const labelRadius = findDeck(screen).radius * 0.17
   const board = describeFlight(record, screen)
@@ -233,12 +233,12 @@ export function drawRecord(
     return drawRing(radius * share)
   })
   const dots = [...Array(48).keys()].map(function drawDot(order) {
-    const dot = placeOnRecord(middle, radius, order * 7.5 + rotation)
+    const dot = placeOnRecord(middle, radius, order * 7.5)
 
     return drawOval(seeOnBoard(board, dot), 1.6, 1.6)
   })
   const mark = [0.42, 0.78].map(function placeEnd(share) {
-    const end = placeOnRecord(middle, labelRadius * share, rotation)
+    const end = placeOnRecord(middle, labelRadius * share, 0)
 
     return seeOnBoard(board, end)
   })
@@ -276,7 +276,7 @@ export function drawRecord(
 const GROOVES = [0.92, 0.82, 0.72, 0.62, 0.52, 0.42, 0.32]
 const DEGREES_IN_RING = 6
 
-function listSeenRing(board: PageBoard, distance: number): Point[] {
+function listSeenRing(board: SeenBoard, distance: number): Point[] {
   return [...Array(360 / DEGREES_IN_RING).keys()].map(
     function placeCorner(order) {
       const corner = placeOnRecord(board.pin, distance, order * DEGREES_IN_RING)
@@ -284,22 +284,6 @@ function listSeenRing(board: PageBoard, distance: number): Point[] {
       return seeOnBoard(board, corner)
     },
   )
-}
-
-// Where a place of the leaning record is seen, like the browser shows the page.
-function seeOnBoard(
-  { pin, y, lean, viewingDistance = 0 }: PageBoard,
-  place: Point,
-): Point {
-  const angle = (lean * Math.PI) / 180
-  const down = place.y - pin.y
-  const towardsEye = down * Math.sin(angle)
-  const nearness = viewingDistance / (viewingDistance - towardsEye)
-
-  return {
-    x: pin.x + (place.x - pin.x) * nearness,
-    y: pin.y + (y + down * Math.cos(angle)) * nearness,
-  }
 }
 
 // The light of the lamp stays where it is while the record turns below it.

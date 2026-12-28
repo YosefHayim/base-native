@@ -59,12 +59,8 @@ const CROUCHING: KidStance = {
   torsoShare: 0.86,
   leftHand: { x: -9, y: -2 },
   rightHand: { x: 9, y: -2 },
-  leftFoot: { x: -8, y: 12, toeAngle: -1.4 },
-  rightFoot: { x: 8, y: 12, toeAngle: 1.4 },
-  look: { x: 0, y: 0 },
-  eyesOpen: 1,
-  mouthOpen: 0,
-  hairLift: 0,
+  leftFoot: { x: -8, y: 12 },
+  rightFoot: { x: 8, y: 12 },
 }
 
 // He runs along the edge of the screen that is nearer to the button. On the upper
@@ -78,7 +74,7 @@ function findEdge({ button, height }: SceneScreen) {
 }
 
 function findNinjaScale({ width, height }: SceneScreen): number {
-  return Math.min(Math.max(Math.min(width, height) / 190, 1.75), 3.4)
+  return Math.min(Math.max(Math.min(width, height) / 150, 2), 4.4)
 }
 
 export function placeRunningNinja(
@@ -99,25 +95,37 @@ export function placeRunningNinja(
     ],
     seconds,
   )
-  const stance = poseRunner(seconds, edge.rolled)
-  const lowestFoot = Math.max(stance.leftFoot.y, stance.rightFoot.y) + 1.6
+  let runsTo = -1
 
+  // With the head down, left and right change places.
+  if (edge.rolled == 180) {
+    runsTo = 1
+  }
+
+  const stance = poseRunner(seconds, runsTo)
+  const lowestFoot = Math.max(stance.leftFoot.y, stance.rightFoot.y) + 1
   const onEdge = {
     x: mix(screen.button.x, findRunEnd(screen), run),
     y: edge.y + edge.into * lowestFoot * scale,
   }
-  let wind = { x: 26, y: -4 }
 
-  if (edge.rolled == 180) {
-    wind = { x: -26, y: -4 }
-  }
+  // When he stops, his scarf flies on for a moment.
+  const scarfBehind = readTrack(
+    [
+      [RUN.end - 0.04, 27],
+      [RUN.end + 0.08, -20, 'slow-down'],
+      [VANISHES_AT, -4],
+    ],
+    seconds,
+  )
 
   return {
     pelvis: mixPoints(screen.button, onEdge, out),
     scale: mix(0.42, scale, out),
     rolled: mix(0, edge.rolled, out),
     stance,
-    wind,
+    glance: runsTo * out,
+    wind: { x: -runsTo * scarfBehind, y: -4 },
     wavePhase: seconds * 26,
   }
 }
@@ -126,49 +134,42 @@ function findRunEnd({ width }: SceneScreen): number {
   return Math.max(width * 0.11, 46)
 }
 
-// Both feet go around, half a round apart. The kid leans towards where it runs.
-function poseRunner(seconds: number, rolled: number): KidStance {
-  let runsTo = -1
-
-  // With the head down, left and right change places.
-  if (rolled == 180) {
-    runsTo = 1
-  }
-
+// Both feet go around, half a round apart. He leans towards where he runs: -1 is
+// to the left, 1 to the right.
+function poseRunner(seconds: number, runsTo: number): KidStance {
   const running =
     readShare(seconds, RUN.start - 0.08, RUN.start) *
     (1 - readShare(seconds, RUN.end - 0.08, RUN.end))
   const step = seconds * STEPS_PER_SECOND * Math.PI * 2
-  const reach = Math.sin(step) * 12 * running
+  const reach = Math.sin(step) * 16 * running
   const throwing = readThrowingShare(seconds)
-  const stopped = readShare(seconds, RUN.end, RUN.end + 0.06)
+
+  // He skids to a stop on his heels, leans back, and throws one arm up.
+  const stopped = slowDown(readShare(seconds, RUN.end - 0.03, RUN.end + 0.06))
 
   return {
     ...CROUCHING,
-    lean: -runsTo * 0.5 * running,
-    headTilt: runsTo * 0.22 * running - runsTo * 0.1 * stopped,
-    torsoShare: mix(0.86, 1, running),
-    leftHand: {
-      x: mix(-9, -runsTo * 15, running),
-      y: mix(-2, -10, running),
-    },
+    lean: -runsTo * 0.8 * running + runsTo * 0.4 * stopped,
+    headTilt: runsTo * 0.5 * running - runsTo * 0.2 * stopped,
+    torsoShare: mix(0.86, 1.04, running),
+    leftHand: mixPoints(
+      { x: mix(-9, -runsTo * 17, running), y: mix(-2, -13, running) },
+      { x: -runsTo * 13, y: -10 },
+      stopped,
+    ),
     rightHand: mixPoints(
-      { x: mix(9, -runsTo * 11, running), y: mix(-2, -15, running) },
-      { x: runsTo * 17, y: -20 },
-      throwing,
+      { x: mix(9, -runsTo * 14, running), y: mix(-2, -18, running) },
+      { x: runsTo * (24 - 16 * stopped), y: -20 - 20 * stopped },
+      Math.max(throwing, stopped),
     ),
     leftFoot: {
-      x: mix(-8, reach, running),
-      y: mix(12, 17 - Math.max(Math.cos(step), 0) * 8, running),
-      toeAngle: runsTo * 1.3,
+      x: mix(-8, reach, running) + runsTo * 9 * stopped,
+      y: mix(12, 16.5 - Math.max(Math.cos(step), 0) * 9, running),
     },
     rightFoot: {
-      x: mix(8, -reach, running),
-      y: mix(12, 17 - Math.max(-Math.cos(step), 0) * 8, running),
-      toeAngle: runsTo * 1.3,
+      x: mix(8, -reach, running) + runsTo * 9 * stopped,
+      y: mix(12, 16.5 - Math.max(-Math.cos(step), 0) * 9, running),
     },
-    look: { x: runsTo * 0.8 * running, y: 0.5 * stopped },
-    eyesOpen: 1 + 0.25 * stopped,
   }
 }
 
@@ -180,7 +181,7 @@ function readThrowingShare(seconds: number): number {
   return Math.max(...shares)
 }
 
-export function findStarPlaces({ width, height }: SceneScreen): Point[] {
+function findStarPlaces({ width, height }: SceneScreen): Point[] {
   return THROWS.map(function findPlace({ across, down }) {
     return { x: across * width, y: down * height }
   })

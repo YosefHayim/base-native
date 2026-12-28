@@ -11,9 +11,9 @@ import {
   smoothen,
   type Track,
 } from './scene-motion'
-import { findNeck, findShoulder, type KidPose } from './skeleton-kid'
-import { findBackpack } from './space-suit'
+import { findNeck } from './skeleton-kid'
 import type { Point } from './spread-outlines'
+import { findStickJoints, type StickPose } from './stick-figure'
 import type { SceneScreen } from './theme-scene'
 
 interface EclipseStory {
@@ -43,11 +43,10 @@ interface EclipseStory {
   shadowLeaves: Track
   turn: Track
   poses: PoseMoment[]
-  thrust: Track
+  // How hard he kicks with his legs, like a swimmer.
+  kicks: Track
   corona: Track
-  visor: Track
-  eyesOpen: Track
-  mouthOpen: Track
+  glassDark: Track
 }
 
 // Everything is measured from the pelvis, as if it floated upright and pushed to
@@ -73,7 +72,7 @@ export interface EclipseMoment {
 
 export interface EclipsePose {
   // The kid is drawn upright around 0, and placed as a whole.
-  kid: KidPose
+  kid: StickPose
   place: Point
   turn: number
   side: number
@@ -81,8 +80,7 @@ export interface EclipsePose {
   moon: Point
   moonSize: number
   moonIsSolid: number
-  thrust: number
-  visor: number
+  glassDark: number
   corona: number
   lineLength: number
   isBehindButton: boolean
@@ -92,43 +90,47 @@ export interface EclipsePose {
 const FLOATING: FloatingPose = {
   lean: 0,
   headTilt: 0.05,
-  leftHand: { x: -15, y: -17 },
-  rightHand: { x: 16, y: -14 },
-  leftFoot: { x: -7, y: 15 },
-  rightFoot: { x: 7, y: 14 },
+  leftHand: { x: -19, y: -23 },
+  rightHand: { x: 19, y: -19 },
+  leftFoot: { x: -12, y: 15 },
+  rightFoot: { x: 9, y: 16 },
 }
 
+// Stretched out from his hands to his toes.
 const PUSHING: FloatingPose = {
-  lean: -0.7,
-  headTilt: 0.05,
-  leftHand: { x: 29.2, y: -19 },
-  rightHand: { x: 29.5, y: -8 },
-  leftFoot: { x: -15, y: 9 },
-  rightFoot: { x: -9, y: 15.5 },
+  lean: -1,
+  headTilt: 0.5,
+  leftHand: { x: 34, y: -19 },
+  rightHand: { x: 34.4, y: -8 },
+  leftFoot: { x: -21, y: 4 },
+  rightFoot: { x: -20, y: 11 },
 }
 
-// Its knees come up before it pushes with all its strength.
+// His knees come up before he pushes with all his strength.
 const CROUCHING: FloatingPose = {
   ...PUSHING,
-  leftFoot: { x: -9, y: 7 },
-  rightFoot: { x: 1, y: 12 },
+  lean: -0.75,
+  headTilt: 0.2,
+  leftFoot: { x: -5, y: 7 },
+  rightFoot: { x: 6, y: 11 },
 }
 
+// He flies backwards with his arms and legs still pointing at the moon.
 const LETTING_GO: FloatingPose = {
-  lean: 0.12,
-  headTilt: -0.12,
-  leftHand: { x: 17, y: -18 },
-  rightHand: { x: 23, y: -27 },
-  leftFoot: { x: 1, y: 17 },
-  rightFoot: { x: 13, y: 11 },
+  lean: 0.45,
+  headTilt: -0.4,
+  leftHand: { x: 13, y: -22 },
+  rightHand: { x: 14, y: -32 },
+  leftFoot: { x: 16, y: 13 },
+  rightFoot: { x: 20, y: 3 },
 }
 
-const KID_SCALE = 1.55
+const KID_SCALE = 1.9
 export const MOON_RADIUS = 23
 const TO_RADIANS = Math.PI / 180
 
 // Where the middle of the moon is while both hands are on it, from the pelvis.
-const MOON_IN_HANDS = { x: 44.6, y: -13.5 }
+const MOON_IN_HANDS = { x: 45.6, y: -13.5 }
 
 export const COVERING_THE_SUN: EclipseStory = {
   side: 1,
@@ -182,7 +184,7 @@ export const COVERING_THE_SUN: EclipseStory = {
     [2.08, LETTING_GO],
     [2.3, FLOATING],
   ],
-  thrust: [
+  kicks: [
     [0.1, 0],
     [0.16, 0.7],
     [0.34, 0],
@@ -201,26 +203,7 @@ export const COVERING_THE_SUN: EclipseStory = {
     [2.02, 0.9],
     [2.24, 0],
   ],
-  visor: [[0, 0]],
-  eyesOpen: [
-    [0.62, 1],
-    [0.7, 1.2],
-    [0.86, 1],
-    [0.94, 0.1, 'even'],
-    [1.36, 0.1],
-    [1.42, 1, 'even'],
-    [1.7, 1.3],
-    [2.1, 1.2],
-    [2.16, 0.1, 'even'],
-  ],
-  mouthOpen: [
-    [0.6, 0.1],
-    [0.7, 0.6],
-    [0.9, 0],
-    [1.5, 0.2],
-    [1.7, 1],
-    [2.2, 0.5],
-  ],
+  glassDark: [[0, 0]],
 }
 
 export const FREEING_THE_SUN: EclipseStory = {
@@ -274,7 +257,7 @@ export const FREEING_THE_SUN: EclipseStory = {
     [1.36, LETTING_GO],
     [1.8, FLOATING],
   ],
-  thrust: [
+  kicks: [
     [0.1, 0],
     [0.16, 0.6],
     [0.3, 0],
@@ -289,27 +272,11 @@ export const FREEING_THE_SUN: EclipseStory = {
     [1.5, 0.9],
     [1.95, 0],
   ],
-  visor: [
+  glassDark: [
     [1.02, 0],
     [1.14, 1, 'slow-down'],
     [1.84, 1],
     [1.96, 0],
-  ],
-  eyesOpen: [
-    [0.62, 1],
-    [0.7, 0.1, 'even'],
-    [0.96, 0.1],
-    [1.02, 1.3, 'even'],
-    [1.12, 0.1, 'even'],
-    [1.86, 0.1],
-    [1.94, 1, 'even'],
-  ],
-  mouthOpen: [
-    [0.6, 0.1],
-    [0.7, 0],
-    [1, 0.9],
-    [1.2, 0.6],
-    [2, 0.6],
   ],
 }
 
@@ -343,8 +310,7 @@ export function poseAstronaut(moment: EclipseMoment): EclipsePose {
       readTrack(story.moonIsButton, seconds),
     ),
     moonIsSolid: readTrack(story.moonIsSolid, seconds),
-    thrust: readTrack(story.thrust, seconds),
-    visor: readTrack(story.visor, seconds),
+    glassDark: readTrack(story.glassDark, seconds),
     corona: readTrack(story.corona, seconds),
     lineLength: readLineLength(moment, story, sun),
     isBehindButton: seconds < 0.26 || seconds > story.goesBehindButtonAt,
@@ -544,18 +510,15 @@ function readLineLength(
   const stoppedMoment = { ...moment, seconds: lineIsTightAt }
   const size = findDrawingSize(moment.screen)
   const stoppedKid = poseKid(stoppedMoment, story, KID_SCALE * size)
-  const stoppedBackpack = placeOnScreen(
+  const stoppedHips = placeOnScreen(
     {
       place: findFarthestPlace(moment, story),
       turn: readTrack(story.turn, lineIsTightAt),
       side: story.side,
     },
-    findBackpack(stoppedKid),
+    findStickJoints(stoppedKid).hips,
   )
-  const shortLine = Math.hypot(
-    stoppedBackpack.x - sun.x,
-    stoppedBackpack.y - sun.y,
-  )
+  const shortLine = Math.hypot(stoppedHips.x - sun.x, stoppedHips.y - sun.y)
 
   const woundUp = readTrack(
     [
@@ -587,43 +550,28 @@ function poseKid(
   { seconds, clockSeconds }: EclipseMoment,
   story: EclipseStory,
   scale: number,
-): KidPose {
+): StickPose {
   const pose = readPose(story.poses, seconds)
+  const { lean, headTilt, leftFoot, rightFoot } = pose
   const pelvis = { x: 0, y: 0 }
-  const body = { lean: pose.lean, scale, torsoShare: 1 }
-  const neck = findNeck(pelvis, body)
-  const paddle = Math.sin((seconds + clockSeconds) * 5) * 1.2
+  const floating = Math.sin((seconds + clockSeconds) * 5) * 1.2
+  const kicking = Math.sin(seconds * 34) * 5.5 * readTrack(story.kicks, seconds)
+  const step = floating + kicking
 
   function enlarge({ x, y }: Point): Point {
     return { x: x * scale, y: y * scale }
   }
 
-  const leftFoot = enlarge({ x: pose.leftFoot.x + paddle, y: pose.leftFoot.y })
-  const rightFoot = enlarge({
-    x: pose.rightFoot.x - paddle,
-    y: pose.rightFoot.y,
-  })
-
   return {
-    ...body,
+    scale,
+    lean,
+    headTilt,
     pelvis,
-    neck,
-    headTilt: pose.headTilt,
-    leftShoulder: findShoulder(neck, body, -1),
-    rightShoulder: findShoulder(neck, body, 1),
+    neck: findNeck(pelvis, { lean, scale, torsoShare: 1 }),
     leftHand: enlarge(pose.leftHand),
     rightHand: enlarge(pose.rightHand),
-    leftFoot: { ...leftFoot, toeAngle: pose.lean - 0.5 },
-    rightFoot: { ...rightFoot, toeAngle: pose.lean + 0.6 },
-    lowestY: Number.MAX_SAFE_INTEGER,
-    clipHalfWidth: Number.MAX_SAFE_INTEGER,
-    isInTheAir: true,
-    look: { x: 0.8, y: -0.2 },
-    eyesOpen: readTrack(story.eyesOpen, seconds),
-    mouthOpen: readTrack(story.mouthOpen, seconds),
-    hairLift: 0.6,
-    isHandOpen: false,
-    handSize: 1,
+    leftFoot: enlarge({ x: leftFoot.x + step * 0.4, y: leftFoot.y + step }),
+    rightFoot: enlarge({ x: rightFoot.x - step * 0.4, y: rightFoot.y - step }),
   }
 }
 

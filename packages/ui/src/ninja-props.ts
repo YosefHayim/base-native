@@ -11,7 +11,7 @@ import {
 import type { Point } from './spread-outlines'
 import type { SceneShape } from './theme-scene'
 
-export interface PropPlace extends Point {
+interface PropPlace extends Point {
   scale: number
   // In degrees.
   angle: number
@@ -59,17 +59,6 @@ export function drawLog(place: PropPlace): SceneShape[] {
       { path: LOG_TWIG, fill: '#a4703f' },
       { path: LOG_LEAF, fill: '#5fae6e' },
       { path: LOG_SCARF, fill: SCARF_COLOR },
-    ],
-    place,
-  )
-}
-
-export function drawLostSandal(place: PropPlace): SceneShape[] {
-  return placeProp(
-    [
-      { path: SANDAL, fill: '#e0b15a' },
-      { path: SANDAL_STRAW, stroke: '#b98a35', strokeWidth: 0.7 },
-      { path: SANDAL_STRAPS, stroke: SCARF_COLOR, strokeWidth: 1.8 },
     ],
     place,
   )
@@ -212,11 +201,6 @@ const LOG_TWIG = 'M7.6 4.6L13 0.6L14.4 2.2L8 8Z'
 const LOG_LEAF = 'M13.6 1Q14 -4.6 19 -5Q19.6 0 13.6 1Z'
 const LOG_SCARF =
   'M-8.6 -7.4Q0 -3 8.6 -7.4V-3.4Q0 1 -8.6 -3.4ZM-8 -6L-15 -9L-13.4 -5L-16.6 -2L-8 -3.6Z'
-
-const SANDAL =
-  'M-5 -10Q-5.6 -15 0 -15Q5.6 -15 5 -10L4 9Q3.6 13 0 13Q-3.6 13 -4 9Z'
-const SANDAL_STRAW = 'M-3.6 -8H3.6M-3.4 -4H3.4M-3 0H3M-3 4H3M-2.6 8H2.6'
-const SANDAL_STRAPS = 'M-4.4 -1Q-3 -7 0 -10.6Q3 -7 4.4 -1'
 
 const BUNDLE =
   'M0 -6C8 -7 11.6 -1 11 4.4C10.4 10 5 11.4 0 11.4C-5 11.4 -10.4 10 -11 4.4C-11.6 -1 -8 -7 0 -6Z'

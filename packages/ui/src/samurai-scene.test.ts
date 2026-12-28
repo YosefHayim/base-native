@@ -14,7 +14,7 @@ import {
   STORY_TO_DARK,
   STORY_TO_LIGHT,
 } from './samurai-story'
-import { reachWithArms } from './skeleton-kid'
+import { findStickJoints } from './stick-figure'
 import { type PlacedSceneMoment, RESTING_PROMISE } from './theme-scene'
 
 const SCREENS = [
@@ -60,7 +60,7 @@ test('the right hand never lets go of the sword', function holdsSword() {
 
         if (samurai != null) {
           const grip = findSwordHand(samurai)
-          const hand = reachWithArms(poseSamurai(samurai)).right.end
+          const hand = findStickJoints(poseSamurai(samurai)).rightArm.end
           const gap = Math.hypot(hand.x - grip.x, hand.y - grip.y)
 
           expect(gap / samurai.scale, `${seconds}`).toBeLessThan(1)

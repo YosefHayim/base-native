@@ -15,7 +15,7 @@ import {
 } from './ninja-to-light'
 import { SCENE_BUTTON_RADIUS } from './scene-button'
 import { drawOval } from './scene-motion'
-import { reachWithArms } from './skeleton-kid'
+import { findStickJoints } from './stick-figure'
 import { type PlacedSceneMoment, RESTING_PROMISE } from './theme-scene'
 
 const SCREENS = [
@@ -131,10 +131,11 @@ test('the whole night ends up in his hands', function gathersNight() {
       throw new Error('He should hold the night now')
     }
 
-    const { left, right } = reachWithArms(placeKid(ninja.stance, ninja))
+    const kid = placeKid(ninja.stance, ninja)
+    const { leftArm, rightArm } = findStickJoints(kid)
     const reach = 13 * ninja.scale
 
-    for (const { end } of [left, right]) {
+    for (const { end } of [leftArm, rightArm]) {
       expect(Math.hypot(end.x - held.x, end.y - held.y)).toBeLessThan(reach)
     }
   }
@@ -176,7 +177,7 @@ test('the sign on the button changes once, and never back', function changesOnce
   }
 })
 
-test('the hood on the button always has eyes', function hasEyes() {
+test('the hood on the button always has its slit', function hasSlit() {
   for (const screen of SCREENS) {
     for (const [isGettingDark, length] of [
       [true, NIGHT_SECONDS],
@@ -193,8 +194,13 @@ test('the hood on the button always has eyes', function hasEyes() {
             return clip != null
           })
 
-        // The sign is always drawn. The hood above it brings its own eyes.
-        expect(hood.length == 0 || hood.length > 4).toBe(true)
+        if (hood.length > 0) {
+          const slit = hood.at(-1)
+
+          expect(hood.length).toBe(3)
+          expect(slit?.fill).toBe('page')
+          expect(slit?.opacity).toBe(1)
+        }
       }
     }
   }

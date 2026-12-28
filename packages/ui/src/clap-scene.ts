@@ -18,12 +18,13 @@ import {
   readMoonLook,
   WAKING_UP,
 } from './clap-story'
-import { drawClappingKid } from './clapping-kid'
+import { lieDown } from './clapping-kid'
 import { findDrawingSize } from './figure-parts'
 import { drawMoonBed, type MoonPlace, placeOnMoon } from './moon-bed'
 import { makePlayable } from './playable-scene'
 import { drawRoundButton } from './scene-button'
 import { readShare, readTrack, round, shake, writePoint } from './scene-motion'
+import { drawStickFigure } from './stick-figure'
 import type {
   PagePiece,
   PlacedSceneMoment,
@@ -39,7 +40,7 @@ const STAR = '#ffd979'
 const LOOKS_OUT = 0.3
 const PROMISE_ENDS_AT = 0.3
 
-// A skeleton lies in the moon and claps twice, like for a lamp that listens. The
+// He lies in the moon and claps twice, like for a lamp that listens. The
 // light hears the first clap and goes with the second one.
 export const clapScene = makePlayable({
   name: 'clap',
@@ -68,9 +69,9 @@ function drawClapScene(moment: PlacedSceneMoment): ScenePicture {
   const kid = poseKid({
     isGettingDark,
     seconds,
-    lookingOut: promise.calm * Number(seconds < PROMISE_ENDS_AT),
     footSwing: 12 * Math.sin((seconds + promise.clockSeconds) * 4.4),
   })
+  const { body, hands } = drawStickFigure(lieDown(moon, kid))
   const look = readMoonLook(story, seconds)
 
   function drawAll(color: SceneColor, stars: SceneShape[]): SceneShape[] {
@@ -83,7 +84,8 @@ function drawClapScene(moment: PlacedSceneMoment): ScenePicture {
       ...stars,
       ...drawMoonBed(moon, { ...look, color }),
       ...sparks,
-      ...drawClappingKid(moon, kid),
+      ...body,
+      ...hands,
       ...button,
     ]
   }

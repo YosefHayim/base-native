@@ -1,3 +1,4 @@
+import { drawAstronaut } from './astronaut-figure'
 import {
   drawCorona,
   drawHalfShadow,
@@ -19,7 +20,7 @@ import {
 import { makePlayable } from './playable-scene'
 import { drawRoundButton } from './scene-button'
 import { round, writePoint } from './scene-motion'
-import { drawAstronaut, drawJets, findBackpack } from './space-suit'
+import { findStickJoints } from './stick-figure'
 import {
   layPages,
   type PageCut,
@@ -36,8 +37,8 @@ const PROMISE_ENDS_AT = 0.3
 const HIDDEN_WHILE_COVERING = 1.72
 const HIDDEN_WHILE_FREEING = 0.6
 
-// A skeleton in a space suit pushes the moon in front of the sun, and the shadow
-// crosses the page. For the light it pushes the moon away again.
+// An astronaut pushes the moon in front of the sun, and the shadow crosses the
+// page. For the light he pushes the moon away again.
 export const astronautScene = makePlayable({
   name: 'astronaut',
   secondsToDark: COVERING_THE_SUN.end,
@@ -173,13 +174,13 @@ function drawSpace(
 
   const clock = seconds + promise.clockSeconds
   const line = drawSafetyLine(
-    layLine(sun, placeOnScreen(pose, findBackpack(kid)), {
+    layLine(sun, placeOnScreen(pose, findStickJoints(kid).hips), {
       length: lineLength,
       seconds: clock,
     }),
     size,
   )
-  const astronaut = placeAstronaut(pose, clock)
+  const astronaut = placeAstronaut(pose)
   const corona = drawCorona({
     middle: sun,
     size,
@@ -208,19 +209,11 @@ function readSign(isGettingDark: boolean, seconds: number): number {
 }
 
 // The whole kid is turned as one, so its limbs never flip while it tumbles.
-function placeAstronaut(pose: EclipsePose, seconds: number): SceneShape[] {
-  const { kid, place, turn, side, visor, thrust } = pose
-  const whole = `translate(${writePoint(place)}) rotate(${round(turn)}) scale(${side} 1)`
-  const shapes = [
-    ...drawJets(kid, thrust, seconds),
-    ...drawAstronaut(kid, visor),
-  ]
+function placeAstronaut(pose: EclipsePose): SceneShape[] {
+  const { kid, place, turn, side, glassDark } = pose
+  const transform = `translate(${writePoint(place)}) rotate(${round(turn)}) scale(${side} 1)`
 
-  return shapes.map(function placeShape(shape) {
-    if (shape.transform == null) {
-      return { ...shape, transform: whole }
-    }
-
-    return { ...shape, transform: `${whole} ${shape.transform}` }
+  return drawAstronaut(kid, glassDark).map(function placeShape(shape) {
+    return { ...shape, transform }
   })
 }

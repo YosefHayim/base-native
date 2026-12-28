@@ -10,7 +10,7 @@ import {
   RECORD_TO_DARK,
   RECORD_TO_LIGHT,
 } from './record-story'
-import { reachWithArms } from './skeleton-kid'
+import { findStickJoints } from './stick-figure'
 
 const SCREENS = [
   { width: 320, height: 568, button: { x: 284, y: 36 } },
@@ -42,7 +42,7 @@ test('his hand never slips on the record while he holds it', function holdsRecor
 
         if (isHolding && discJockey != null) {
           const { place } = findHandOnRecord(seconds, story, screen)
-          const hand = reachWithArms(poseDiscJockey(discJockey)).right.end
+          const hand = findStickJoints(poseDiscJockey(discJockey)).rightArm.end
           const gap = Math.hypot(hand.x - place.x, hand.y - place.y)
 
           expect(gap / discJockey.scale, `${seconds}`).toBeLessThan(1.5)

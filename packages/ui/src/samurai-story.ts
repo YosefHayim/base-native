@@ -41,113 +41,110 @@ const TUCKED: KidStance = {
   torsoShare: 0.9,
   leftHand: { x: -7, y: 1 },
   rightHand: { x: 2, y: -4 },
-  leftFoot: { x: -8, y: 9, toeAngle: -1.2 },
-  rightFoot: { x: 6, y: 10, toeAngle: 1.2 },
-  look: { x: -0.6, y: 0.5 },
-  eyesOpen: 1,
-  mouthOpen: 0,
-  hairLift: 0,
+  leftFoot: { x: -8, y: 9 },
+  rightFoot: { x: 6, y: 10 },
 }
 
 const LANDED: KidStance = {
   ...TUCKED,
-  lean: -0.05,
-  headTilt: 0.06,
+  lean: -0.35,
+  headTilt: 0.3,
   torsoShare: 0.76,
-  leftFoot: { x: -12, y: 8, toeAngle: -1.5 },
-  rightFoot: { x: 12, y: 8, toeAngle: 1.5 },
+  leftFoot: { x: -14, y: 7 },
+  rightFoot: { x: 11, y: 7 },
 }
 
-// Knees wide, one hand on the sheath, one on the sword, eyes closed.
+// Low and forward, one hand on the sheath and one on the sword.
 const HELD_BREATH: KidStance = {
   ...LANDED,
-  lean: -0.1,
-  headTilt: -0.1,
+  lean: -0.62,
+  headTilt: 0.5,
   torsoShare: 0.96,
-  leftHand: { x: -5.5, y: -1.6 },
-  leftFoot: { x: -11.5, y: 12, toeAngle: -1.5 },
-  rightFoot: { x: 11.5, y: 12, toeAngle: 1.5 },
-  look: { x: -0.3, y: 0.3 },
-  eyesOpen: 0,
+  leftHand: { x: -7, y: -2 },
+  leftFoot: { x: -17, y: 10.5 },
+  rightFoot: { x: 11, y: 10.5 },
 }
 
+// A long step into the cut, with the free arm thrown back.
 const CUT_TO_THE_RIGHT: KidStance = {
   ...HELD_BREATH,
-  lean: 0.26,
-  headTilt: 0.14,
-  torsoShare: 1.04,
-  leftHand: { x: -9, y: -4 },
-  rightHand: { x: 23, y: -20 },
-  leftFoot: { x: -13, y: 12, toeAngle: -1.5 },
-  look: { x: 0.8, y: -0.3 },
-  eyesOpen: 1,
+  lean: -0.5,
+  headTilt: 0.35,
+  torsoShare: 1.08,
+  leftHand: { x: -17, y: -16 },
+  rightHand: { x: 30, y: -23 },
+  leftFoot: { x: -19, y: 9.5 },
+  rightFoot: { x: 14, y: 9.5 },
 }
 
 const CUT_DOWN: KidStance = {
   ...CUT_TO_THE_RIGHT,
-  lean: 0.34,
-  torsoShare: 0.9,
-  rightHand: { x: 21, y: 1 },
-  look: { x: 0.7, y: 0.6 },
+  lean: -0.85,
+  headTilt: 0.7,
+  torsoShare: 0.95,
+  leftHand: { x: -13, y: -20 },
+  rightHand: { x: 29, y: -2 },
 }
 
+// The last cut goes up, and carries him along until he stands still.
 const SWORD_BEHIND_HEAD: KidStance = {
   ...CUT_TO_THE_RIGHT,
-  lean: -0.16,
-  headTilt: -0.08,
-  leftHand: { x: -10, y: -5 },
-  rightHand: { x: 14, y: -32 },
-  look: { x: -0.7, y: 0 },
+  lean: 0.12,
+  headTilt: -0.1,
+  leftHand: { x: 14, y: -13 },
+  rightHand: { x: 9, y: -41 },
+  leftFoot: { x: -13, y: 12.5 },
+  rightFoot: { x: 13, y: 12.5 },
 }
 
 const BACK_TO_SHEATH: KidStance = {
   ...HELD_BREATH,
-  lean: -0.04,
-  headTilt: -0.14,
+  lean: -0.12,
+  headTilt: 0.1,
   torsoShare: 1,
   rightHand: { x: 20, y: -15 },
+  leftFoot: { x: -10, y: 15.5 },
+  rightFoot: { x: 9, y: 15.5 },
 }
 
 const PROUD: KidStance = {
   ...BACK_TO_SHEATH,
-  lean: 0,
-  headTilt: 0.08,
-  torsoShare: 1.03,
-  look: { x: 0.3, y: 0 },
-  eyesOpen: 1,
+  lean: 0.08,
+  headTilt: -0.1,
+  torsoShare: 1.08,
+  leftFoot: { x: -8, y: 16.5 },
+  rightFoot: { x: 7, y: 16.5 },
 }
 
 const SWORD_ABOVE_HEAD: KidStance = {
   ...HELD_BREATH,
-  lean: 0,
-  headTilt: 0,
-  torsoShare: 1.04,
-  leftHand: { x: -3, y: -40 },
-  rightHand: { x: 2, y: -39 },
-  leftFoot: { x: -7, y: 16.5, toeAngle: -1.4 },
-  rightFoot: { x: 7, y: 16.5, toeAngle: 1.4 },
-  look: { x: 0, y: -0.4 },
-  eyesOpen: 0,
+  lean: 0.14,
+  headTilt: -0.12,
+  torsoShare: 1.08,
+  leftHand: { x: -7, y: -40 },
+  rightHand: { x: -3, y: -42 },
+  leftFoot: { x: -9, y: 16 },
+  rightFoot: { x: 9, y: 16 },
 }
 
 const CUT_STRAIGHT_DOWN: KidStance = {
   ...SWORD_ABOVE_HEAD,
-  torsoShare: 0.8,
-  leftHand: { x: 1, y: -1 },
-  rightHand: { x: 4, y: 1 },
-  leftFoot: { x: -12, y: 11, toeAngle: -1.5 },
-  rightFoot: { x: 12, y: 11, toeAngle: 1.5 },
-  look: { x: 0, y: 0.7 },
-  eyesOpen: 1,
+  lean: -0.75,
+  headTilt: 0.6,
+  torsoShare: 0.9,
+  leftHand: { x: 16, y: 0 },
+  rightHand: { x: 20, y: -1 },
+  leftFoot: { x: -19, y: 9 },
+  rightFoot: { x: 13, y: 9 },
 }
 
 const BOW: KidStance = {
   ...PROUD,
-  lean: -0.1,
-  headTilt: -0.34,
-  torsoShare: 0.74,
-  look: { x: -0.4, y: 0.9 },
-  eyesOpen: 0,
+  lean: -1.15,
+  headTilt: 0.95,
+  torsoShare: 1,
+  leftFoot: { x: -4, y: 17 },
+  rightFoot: { x: 4, y: 17 },
 }
 
 // Three quick cuts, a long silence, and the last piece falls with the click.
@@ -276,8 +273,8 @@ export const STORY_TO_LIGHT: SamuraiStory = {
     [0.4, SHEATH_ANGLE - 360],
     [0.56, -90],
     [0.69, -96],
-    [0.77, 74, 'slow-down'],
-    [0.86, 78],
+    [0.77, 14, 'slow-down'],
+    [0.86, 18],
     [0.92, 150],
     [1, 2, 'slow-down'],
     [1.08, -4],
@@ -351,7 +348,7 @@ export function findStage({ width, height }: SceneScreen) {
   return {
     x: Math.round(width * 0.42),
     ground: height * 0.64,
-    scale: clamp(Math.min(width, height) / 155, 1.9, 4.6),
+    scale: clamp(Math.min(width, height) / 125, 2.3, 6),
   }
 }
 
@@ -369,7 +366,7 @@ export function placeSamurai(
 
   const stage = findStage(screen)
   const stance = readStance(story.stances, seconds)
-  const lowestFoot = Math.max(stance.leftFoot.y, stance.rightFoot.y) + 2.6
+  const lowestFoot = Math.max(stance.leftFoot.y, stance.rightFoot.y)
   const standing = { x: stage.x, y: stage.ground - lowestFoot * stage.scale }
   const gone = readDistanceFromButton(seconds, story)
 

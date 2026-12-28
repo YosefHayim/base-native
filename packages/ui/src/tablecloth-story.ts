@@ -32,121 +32,117 @@ export interface TableclothStory {
   flame: Track
   hatInHand: Track
   hatAngleInHand: number
-  capeSwing: Track
-  // The small cloth that is left in his hand.
+  // The small cloth that is left in his hand, and how it swings in degrees.
   clothInHand: Track
+  clothSwing: Track
   stances: StanceStory
 }
 
-const HAT_ON_BUTTON_SCALE = 0.92
-const TOP_OF_HEAD = 36
+export const HAT_ON_BUTTON_SCALE = 1.8
+const TOP_OF_HEAD = 27
 
 const CALM: KidStance = {
   lean: 0,
   headTilt: 0.04,
   torsoShare: 1,
-  leftHand: { x: -13, y: -3 },
-  rightHand: { x: 13, y: -3 },
-  leftFoot: { x: -4.6, y: 18, toeAngle: -1.45 },
-  rightFoot: { x: 4.6, y: 18, toeAngle: 1.45 },
-  look: { x: 0.3, y: 0 },
-  eyesOpen: 1,
-  mouthOpen: 0.3,
-  hairLift: 0,
+  leftHand: { x: -9, y: -1 },
+  rightHand: { x: 10, y: -3 },
+  leftFoot: { x: -4.6, y: 18 },
+  rightFoot: { x: 4.6, y: 18 },
 }
 
 const PRESENTING: KidStance = {
   ...CALM,
-  lean: 0.06,
-  headTilt: 0.12,
-  rightHand: { x: 22, y: -22 },
-  look: { x: 0.9, y: -0.1 },
-  mouthOpen: 0.7,
+  lean: 0.12,
+  headTilt: 0.1,
+  leftHand: { x: -7, y: -4 },
+  rightHand: { x: 22, y: -26 },
+  leftFoot: { x: -8, y: 17 },
+  rightFoot: { x: 8, y: 17 },
 }
 
-// Both hands in the cloth, knees bent, eyes on what stands on it.
+// Both hands in the cloth, low in his knees.
 const GRIPPING: KidStance = {
   ...CALM,
-  lean: -0.2,
-  headTilt: -0.04,
-  torsoShare: 0.9,
-  leftHand: { x: 9, y: -9 },
-  rightHand: { x: 19, y: -14 },
-  leftFoot: { x: -9, y: 15, toeAngle: -1.45 },
-  rightFoot: { x: 9, y: 15, toeAngle: 1.45 },
-  look: { x: 0.8, y: 0.2 },
-  mouthOpen: 0,
+  lean: -0.6,
+  headTilt: 0.35,
+  torsoShare: 0.95,
+  leftHand: { x: 21, y: -7 },
+  rightHand: { x: 24, y: -10 },
+  leftFoot: { x: -13, y: 12 },
+  rightFoot: { x: 11, y: 12 },
 }
 
+// The pull throws him far back, over one leg.
 const PULLED: KidStance = {
   ...GRIPPING,
-  lean: 0.42,
-  headTilt: 0.1,
-  torsoShare: 1,
-  leftHand: { x: -28, y: -10 },
-  rightHand: { x: -17, y: -5 },
-  leftFoot: { x: -13, y: 14, toeAngle: -1.45 },
-  rightFoot: { x: 9, y: 16, toeAngle: 1.45 },
-  look: { x: 0.9, y: 0 },
-  eyesOpen: 1.12,
+  lean: 0.75,
+  headTilt: -0.4,
+  torsoShare: 1.05,
+  leftHand: { x: -31, y: -21 },
+  rightHand: { x: -24, y: -4 },
+  leftFoot: { x: -14, y: 11 },
+  rightFoot: { x: 18, y: 13 },
 }
 
 // He doesn't dare to move while the tower sways.
 const NOT_BREATHING: KidStance = {
   ...PULLED,
-  lean: 0.26,
-  headTilt: 0.16,
-  leftHand: { x: -21, y: -12 },
-  rightHand: { x: 11, y: -18 },
-  mouthOpen: 0.8,
+  lean: 0.4,
+  headTilt: 0.1,
+  leftHand: { x: -28, y: -17 },
+  rightHand: { x: 12, y: -23 },
 }
 
 const RELIEVED: KidStance = {
   ...PRESENTING,
-  torsoShare: 1.05,
-  leftHand: { x: -20, y: -18 },
+  lean: 0.05,
   headTilt: -0.05,
-  look: { x: 0, y: 0 },
-  mouthOpen: 1,
+  torsoShare: 1.1,
+  leftHand: { x: -21, y: -30 },
+  rightHand: { x: 20, y: -33 },
 }
 
+// A deep bow, with the hat far out at one side and the wand at the other.
 const BOWING: KidStance = {
   ...CALM,
-  lean: -0.1,
-  headTilt: 0.42,
-  torsoShare: 0.66,
-  leftHand: { x: -23, y: -7 },
-  rightHand: { x: 3, y: -4 },
-  look: { x: 0.2, y: 1.2 },
-  eyesOpen: 0,
+  lean: -1.05,
+  headTilt: 0.9,
+  leftHand: { x: -9, y: -20 },
+  rightHand: { x: 27, y: 1 },
+  leftFoot: { x: -5, y: 17 },
+  rightFoot: { x: 4, y: 17 },
 }
 
 const SHOWS_EMPTY_HAT: KidStance = {
   ...CALM,
-  headTilt: -0.12,
-  leftHand: { x: -13, y: -8 },
-  rightHand: { x: 15, y: -22 },
-  look: { x: -0.7, y: 0.6 },
+  lean: 0.12,
+  headTilt: -0.15,
+  leftHand: { x: -16, y: -9 },
+  rightHand: { x: 15, y: -28 },
+  leftFoot: { x: -8, y: 17 },
+  rightFoot: { x: 8, y: 17 },
 }
 
-const REACHES_INTO_HAT: KidStance = {
+// The wand taps on the hat, with his whole body behind it.
+const TAPS_HAT: KidStance = {
   ...SHOWS_EMPTY_HAT,
-  lean: 0.1,
-  torsoShare: 0.92,
-  headTilt: -0.22,
-  rightHand: { x: -10, y: -10 },
-  look: { x: -0.7, y: 1 },
-  mouthOpen: 0,
+  lean: 0.3,
+  headTilt: -0.35,
+  torsoShare: 0.9,
+  leftHand: { x: -17, y: -4 },
+  rightHand: { x: -4, y: -13 },
+  leftFoot: { x: -12, y: 13 },
+  rightFoot: { x: 10, y: 13 },
 }
 
 const THROWS_CLOTH_UP: KidStance = {
   ...SHOWS_EMPTY_HAT,
-  lean: -0.12,
-  torsoShare: 1.06,
-  headTilt: 0.1,
-  rightHand: { x: 25, y: -33 },
-  look: { x: 0.4, y: -1 },
-  mouthOpen: 1,
+  lean: -0.22,
+  headTilt: 0.15,
+  torsoShare: 1.1,
+  leftHand: { x: -13, y: -9 },
+  rightHand: { x: 19, y: -39 },
 }
 
 // One snap, and the light page is gone. Two cups and a candle still stand there,
@@ -195,16 +191,11 @@ export const TABLECLOTH_TO_DARK: TableclothStory = {
     [1.93, 0],
   ],
   hatAngleInHand: -62,
-  capeSwing: [
-    [0.44, 0],
-    [0.76, -3],
-    [0.86, -3],
-    [0.96, 10, 'slow-down'],
-    [1.14, -5],
-    [1.34, 1],
-    [1.64, 0],
-    [1.74, -4],
-    [1.94, 0],
+  clothSwing: [
+    [0.96, 34, 'slow-down'],
+    [1.14, -20],
+    [1.34, 9],
+    [1.6, 0],
   ],
   clothInHand: [
     [0.98, 0],
@@ -275,22 +266,13 @@ export const TABLECLOTH_TO_LIGHT: TableclothStory = {
     [1.9, 0],
   ],
   hatAngleInHand: -180,
-  capeSwing: [
-    [0.44, 0],
-    [0.86, 2],
-    [0.98, -8, 'slow-down'],
-    [1.2, 5],
-    [1.42, 0],
-    [1.66, -3],
-    [1.9, 0],
-  ],
   clothInHand: [[0, 0]],
   stances: [
     { second: 0.44, stance: CALM },
     { second: 0.6, stance: SHOWS_EMPTY_HAT, pace: 'slow-down' },
     { second: 0.68, stance: SHOWS_EMPTY_HAT },
-    { second: 0.8, stance: REACHES_INTO_HAT },
-    { second: 0.87, stance: REACHES_INTO_HAT },
+    { second: 0.8, stance: TAPS_HAT },
+    { second: 0.87, stance: TAPS_HAT },
     { second: 0.98, stance: THROWS_CLOTH_UP, pace: 'slow-down' },
     { second: 1.36, stance: THROWS_CLOTH_UP },
     { second: 1.48, stance: RELIEVED },
@@ -311,7 +293,7 @@ export function pickTableclothStory(isGettingDark: boolean): TableclothStory {
 
 // He stands at the left, and the tower at the right of him.
 export function findTable({ width, height }: SceneScreen) {
-  const scale = clamp(Math.min(width, height) / 148, 2, 5)
+  const scale = clamp(Math.min(width, height) / 125, 2.4, 6)
   const x = Math.round(width * 0.33)
 
   return {
@@ -346,7 +328,6 @@ export function placeMagician(
     stance,
     hatInHand: readTrack(story.hatInHand, seconds),
     hatAngleInHand: story.hatAngleInHand,
-    capeSwing: readTrack(story.capeSwing, seconds),
   }
 }
 
@@ -396,7 +377,7 @@ export function placeTower(
 
   return {
     foot: { x: towerX, y: ground },
-    scale: scale * 1.06,
+    scale: scale * 0.9,
     lean: story.sway.strength * swaying,
     grown: [
       readTrack(story.cupGrown, seconds),

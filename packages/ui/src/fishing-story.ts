@@ -7,8 +7,9 @@ import {
 } from './fishing-rod'
 import { SCENE_BUTTON_RADIUS } from './scene-button'
 import { clamp, mix, mixPoints, readTrack, type Track } from './scene-motion'
-import { findNeck, findShoulder, type KidPose } from './skeleton-kid'
+import { findNeck } from './skeleton-kid'
 import type { Point } from './spread-outlines'
+import type { StickPose } from './stick-figure'
 import type { SceneScreen } from './theme-scene'
 
 interface FishingStory {
@@ -28,8 +29,6 @@ interface FishingStory {
   farEdge: Track
   // From here the page is free and shoots up. Until then the hook carries it.
   tornFreeAt: number
-  eyesOpen: Track
-  mouthOpen: Track
   headTilt: Track
 }
 
@@ -42,7 +41,7 @@ export interface FishingMoment {
 }
 
 export interface FishingPose {
-  kid: KidPose
+  kid: StickPose
   rod: FishingRod
   line: Line
   // The button is the stool, and gives way under the weight.
@@ -56,7 +55,7 @@ export interface FishingPose {
 }
 
 const SITS_AT = 0.32
-const FISHER_SCALE = 1.9
+const FISHER_SCALE = 2.3
 const ROD_LENGTH = 64
 const LINE_AT_TIP = 12
 const BELOW_SCREEN = 18
@@ -131,37 +130,6 @@ export const FISHING_THE_NIGHT: FishingStory = {
     [2, -0.08, 'speed-up'],
   ],
   tornFreeAt: 1.8,
-  eyesOpen: [
-    [0.58, 1],
-    [0.74, 0.7],
-    [0.79, 0.7],
-    [0.83, 1.3, 'even'],
-    [0.96, 1.2],
-    [1, 0.1, 'even'],
-    [1.1, 0.1],
-    [1.14, 1.1, 'even'],
-    [1.24, 1],
-    [1.28, 0.1, 'even'],
-    [1.42, 0.1],
-    [1.46, 1.1, 'even'],
-    [1.55, 1],
-    [1.59, 0.1, 'even'],
-    [1.74, 0.1],
-    [1.78, 1.2, 'even'],
-    [2, 1.25],
-    [2.08, 0.1, 'even'],
-  ],
-  mouthOpen: [
-    [0.78, 0],
-    [0.84, 0.9],
-    [1, 0.1],
-    [1.12, 0.6],
-    [1.28, 0.1],
-    [1.44, 0.7],
-    [1.6, 0.1],
-    [1.82, 1.1],
-    [2.04, 0.3],
-  ],
   headTilt: [
     [0.6, -0.08],
     [0.78, -0.14],
@@ -225,30 +193,6 @@ export const FISHING_THE_SUN: FishingStory = {
     [2, -0.08, 'speed-up'],
   ],
   tornFreeAt: 1.7,
-  eyesOpen: [
-    [0.56, 0.8],
-    [0.68, 0.5],
-    [0.74, 0.1],
-    [0.98, 0.1],
-    [1.02, 1.3, 'even'],
-    [1.2, 1.2],
-    [1.26, 0.6],
-    [1.6, 0.5],
-    [1.7, 0.1, 'even'],
-    [1.92, 0.1],
-    [2, 0.8, 'even'],
-  ],
-  mouthOpen: [
-    [0.5, 0],
-    [0.64, 0.8],
-    [0.76, 0],
-    [0.98, 0],
-    [1.03, 1],
-    [1.24, 0.2],
-    [1.38, 0.6],
-    [1.7, 0.5],
-    [2, 0.4],
-  ],
   headTilt: [
     [0.56, -0.06],
     [0.72, -0.3],
@@ -282,7 +226,7 @@ export function poseFisher(moment: FishingMoment): FishingPose {
 
   const pelvis = {
     x: stool.x,
-    y: stool.y - SCENE_BUTTON_RADIUS - 1.5 * scale + (1 - out) * 32,
+    y: stool.y - SCENE_BUTTON_RADIUS + 2.6 * scale + (1 - out) * 32,
   }
 
   const heave = readTrack(story.heave, seconds)
@@ -291,9 +235,8 @@ export function poseFisher(moment: FishingMoment): FishingPose {
   const tip = findRodTip(rod)
   const line = hangLine({ moment, story, tip, weight })
 
-  const leanBack = mix(0.22, -0.42, Math.min(heave, 1.25))
-  const body = { lean: leanBack, scale, torsoShare: 1 }
-  const neck = findNeck(pelvis, body)
+  const body = { lean: mix(0.45, -0.6, Math.min(heave, 1.25)), scale }
+  const neck = findNeck(pelvis, { ...body, torsoShare: 1 })
 
   return {
     rod,
@@ -315,21 +258,10 @@ export function poseFisher(moment: FishingMoment): FishingPose {
       ...body,
       pelvis,
       neck,
-      headTilt: readTrack(story.headTilt, seconds) + heave * 0.1,
-      leftShoulder: findShoulder(neck, body, -1),
-      rightShoulder: findShoulder(neck, body, 1),
+      headTilt: readTrack(story.headTilt, seconds) * 1.6,
       leftHand: rod.grip,
       rightHand: findBackGrip(rod),
       ...dangleFeet(moment, { pelvis, scale, out }),
-      lowestY: Number.MAX_SAFE_INTEGER,
-      clipHalfWidth: Number.MAX_SAFE_INTEGER,
-      isInTheAir: false,
-      look: { x: -0.8, y: lookAtHook(line, screen) },
-      eyesOpen: readTrack(story.eyesOpen, seconds),
-      mouthOpen: readTrack(story.mouthOpen, seconds),
-      hairLift: clamp(heave - 0.4, -1, 1) * weight,
-      isHandOpen: false,
-      handSize: 1,
     },
   }
 }
@@ -389,7 +321,7 @@ function holdRod({
     bend = 62 * weight
   }
 
-  const grip = mixPoints({ x: -19, y: -4.5 }, { x: -15.5, y: -9.5 }, heave)
+  const grip = mixPoints({ x: -20, y: -9 }, { x: -11.5, y: -15 }, heave)
   const lineOut = readTrack(story.lineOut, seconds)
 
   return {
@@ -433,16 +365,16 @@ function hangLine({
   }
 }
 
-function lookAtHook({ hook }: Line, { height }: SceneScreen): number {
-  return clamp(hook.y / height, 0, 1)
-}
-
-// Behind the button the feet are spread, so no leg runs through it.
+// Behind the button the feet are spread, so no leg runs through it. With every
+// heave they fly up.
 function dangleFeet(
   { seconds, isGettingDark, clockSeconds }: FishingMoment,
   { pelvis, scale, out }: { pelvis: Point; scale: number; out: number },
 ) {
-  const { end } = pickFishingStory(isGettingDark)
+  const story = pickFishingStory(isGettingDark)
+  const { end } = story
+  const heave = clamp(readTrack(story.heave, seconds), 0, 1.2)
+  const kicked = heave * readTrack(story.weight, seconds)
   const dangling = readTrack(
     [
       [SITS_AT, 0],
@@ -458,14 +390,12 @@ function dangleFeet(
 
   return {
     leftFoot: {
-      x: pelvis.x + mix(-spread, -9.5 + swing, dangling) * scale,
-      y: pelvis.y + mix(tucked, 12, dangling) * scale,
-      toeAngle: -1.2,
+      x: pelvis.x + mix(-spread, -11 + swing - 9 * kicked, dangling) * scale,
+      y: pelvis.y + mix(tucked, 13 - 11 * kicked, dangling) * scale,
     },
     rightFoot: {
-      x: pelvis.x + mix(spread, 9 + swing, dangling) * scale,
-      y: pelvis.y + mix(tucked, 12.4, dangling) * scale,
-      toeAngle: 1.1,
+      x: pelvis.x + mix(spread, 9 + swing + 3 * kicked, dangling) * scale,
+      y: pelvis.y + mix(tucked, 14 - 6 * kicked, dangling) * scale,
     },
   }
 }

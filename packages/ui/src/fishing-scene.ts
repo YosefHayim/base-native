@@ -19,8 +19,8 @@ import {
   shake,
   writePoint,
 } from './scene-motion'
-import { drawKid } from './skeleton-kid'
 import { type Point, placeOnCircle } from './spread-outlines'
+import { drawStickFigure } from './stick-figure'
 import {
   layPages,
   type PlacedSceneMoment,
@@ -40,8 +40,8 @@ const SUN_LINE = '#d98a14'
 const SUN_FLIES_AT = 1.78
 const SUN_LANDS_AT = 1.98
 
-// A skeleton sits on the button and fishes. Something heavy bites, and with three
-// heaves it pulls up the whole night, or the sun.
+// He sits on the button and fishes. Something heavy bites, and with three heaves
+// he pulls up the whole night, or the sun.
 export const fishingScene = makePlayable({
   name: 'fishing',
   secondsToDark: FISHING_THE_NIGHT.end,
@@ -218,7 +218,7 @@ function drawFisher(
     return button
   }
 
-  const { body, hands } = drawKid(pose.kid)
+  const { body, hands } = drawStickFigure(pose.kid)
   let line: SceneShape[] = []
 
   if (pose.rod.length > SHORTEST_ROD) {

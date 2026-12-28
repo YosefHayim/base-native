@@ -49,76 +49,72 @@ const TUCKED: KidStance = {
   torsoShare: 0.9,
   leftHand: { x: -9, y: -8 },
   rightHand: { x: 9, y: -8 },
-  leftFoot: { x: -7, y: 10, toeAngle: -1.2 },
-  rightFoot: { x: 6, y: 11, toeAngle: 1.2 },
-  look: { x: -0.5, y: 0.4 },
-  eyesOpen: 1,
-  mouthOpen: 0.6,
-  hairLift: 0,
+  leftFoot: { x: -7, y: 10 },
+  rightFoot: { x: 6, y: 11 },
 }
 
+// He takes hold of the record, low between both feet.
 const READY: KidStance = {
   ...TUCKED,
-  lean: -0.1,
-  headTilt: 0.06,
-  torsoShare: 0.94,
-  leftHand: { x: -12, y: -14 },
+  lean: -0.14,
+  headTilt: 0.05,
+  torsoShare: 0.98,
+  leftHand: { x: -14, y: -14 },
   rightHand: { x: 13, y: -20 },
-  leftFoot: { x: -7, y: 16, toeAngle: -1.5 },
-  rightFoot: { x: 8, y: 16, toeAngle: 1.5 },
-  look: { x: 0.8, y: -0.5 },
-  mouthOpen: 0,
+  leftFoot: { x: -13, y: 14 },
+  rightFoot: { x: 8, y: 14 },
 }
 
+// The push carries his whole body along.
 const FLUNG: KidStance = {
   ...READY,
-  lean: 0.16,
-  headTilt: -0.16,
-  torsoShare: 1,
-  rightHand: { x: 5, y: -2 },
-  look: { x: 0.7, y: -0.8 },
-  mouthOpen: 0.7,
+  lean: -0.6,
+  headTilt: 0.45,
+  torsoShare: 1.08,
+  leftHand: { x: -13, y: -20 },
+  rightHand: { x: 27, y: -8 },
+  leftFoot: { x: -18, y: 12 },
+  rightFoot: { x: 9, y: 12 },
 }
 
-// Down with the slap on the record, with his eyes closed: now only the music.
+// Down with the slap on the record: now only the music.
 const SLAPPED: KidStance = {
   ...READY,
-  lean: -0.14,
-  headTilt: 0.2,
-  torsoShare: 0.82,
-  leftFoot: { x: -8, y: 14, toeAngle: -1.5 },
-  rightFoot: { x: 9, y: 14, toeAngle: 1.5 },
-  eyesOpen: 0,
+  lean: -0.4,
+  headTilt: 0.62,
+  torsoShare: 0.85,
+  leftFoot: { x: -12, y: 11 },
+  rightFoot: { x: 11, y: 11 },
 }
 
 const NOD_UP: KidStance = {
   ...SLAPPED,
-  lean: -0.02,
-  headTilt: -0.12,
-  torsoShare: 0.98,
-  leftFoot: { x: -8, y: 16.4, toeAngle: -1.5 },
-  rightFoot: { x: 9, y: 16.4, toeAngle: 1.5 },
+  lean: -0.08,
+  headTilt: -0.32,
+  torsoShare: 1.04,
+  leftFoot: { x: -10, y: 16 },
+  rightFoot: { x: 9, y: 16 },
 }
 
+// On one leg, with both arms in the air.
 const PARTY: KidStance = {
   ...FLUNG,
-  lean: -0.08,
-  headTilt: 0.14,
-  torsoShare: 1.04,
-  leftHand: { x: -25, y: -26 },
-  rightHand: { x: 24, y: -30 },
-  leftFoot: { x: -9, y: 15, toeAngle: -1.4 },
-  rightFoot: { x: 7, y: 17, toeAngle: 1.4 },
-  look: { x: 0.2, y: -0.6 },
-  mouthOpen: 1,
+  lean: 0.16,
+  headTilt: -0.2,
+  torsoShare: 1.1,
+  leftHand: { x: -16, y: -36 },
+  rightHand: { x: 15, y: -40 },
+  leftFoot: { x: -3, y: 18.5 },
+  rightFoot: { x: 14, y: 8 },
 }
 
 const LOOKING_UP: KidStance = {
   ...PARTY,
-  headTilt: 0.02,
-  look: { x: 0.4, y: -1.2 },
-  mouthOpen: 0.5,
-  hairLift: 0.6,
+  lean: 0.28,
+  headTilt: -0.4,
+  rightHand: { x: 13, y: -38 },
+  leftFoot: { x: -10, y: 16 },
+  rightFoot: { x: 9, y: 16 },
 }
 
 // He pushes the record. It turns half dark and half light, stops with a jerk,
@@ -305,7 +301,7 @@ export function placeDiscJockey(
   const { middle, radius } = findDeck(screen)
   const { width, height, button } = screen
   const stance = readStance(story.stances, seconds)
-  const largeScale = clamp(Math.min(width, height) / 140, 2, 6)
+  const largeScale = clamp(Math.min(width, height) / 125, 2.4, 6.6)
   const ground = middle.y + radius * 0.93 + 16.5 * largeScale
   const lowestFoot = Math.max(stance.leftFoot.y, stance.rightFoot.y)
   const standing = {

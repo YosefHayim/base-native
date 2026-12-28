@@ -1,4 +1,4 @@
-import { drawEyesInTheDark } from './ninja-figure'
+import { drawSlit } from './ninja-figure'
 import {
   drawNightTrick,
   isButtonInNight,
@@ -162,7 +162,7 @@ function isButtonOnNewPage(
   return isButtonInDay(seconds, moment)
 }
 
-// A black hood slides over the button like an eyelid, and two eyes look out.
+// A black hood slides over the button like an eyelid, and he looks out of its slit.
 function drawHoodOnButton(
   hood: number,
   seconds: number,
@@ -203,13 +203,10 @@ function drawHoodOnButton(
   const hoodWithEyes: SceneShape[] = [
     { path: drawOval(button, radius + 1.5, radius + 1.5), fill: 'page' },
     { path: drawOval(button, radius, radius), fill: 'ink' },
-    ...drawEyesInTheDark({
-      middle: { x: button.x, y: button.y },
-      scale: 1.28,
-      holeOpen: Math.max(blink, 0.14),
-      look,
-      eyesOpen: 1,
-    }),
+    drawSlit(
+      { middle: button, reach: radius * 0.62, glance: look.x },
+      Math.max(blink, 0.14),
+    ),
   ]
 
   return hoodWithEyes.map(function cutToHood(shape) {

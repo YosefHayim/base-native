@@ -1,4 +1,5 @@
-import { drawDiscJockey, drawHeadphoneParts } from './disc-jockey'
+import { drawDiscJockey, HEADPHONES } from './disc-jockey'
+import { drawOnEveryPage } from './figure-on-pages'
 import { makePlayable } from './playable-scene'
 import {
   drawDeckAround,
@@ -7,6 +8,7 @@ import {
   findDeck,
   LABEL_COLOR,
   layRecord,
+  type PageRecord,
 } from './record-deck'
 import {
   pickRecordStory,
@@ -37,10 +39,11 @@ import type {
 } from './theme-scene'
 
 const LINE = 1.5
-const HEADPHONES_ON_BUTTON = 1.5
+const HEADPHONES_ON_BUTTON = 4.8
+const DECK_CHANGES_IN = 0.14
 
-// A skeleton with headphones plays the page like a record: to the dark it
-// scratches, to the light it turns the record over.
+// A DJ plays the page like a record: to the dark he scratches, to the light he
+// turns the record over.
 export const recordScene = makePlayable({
   name: 'record',
   secondsToDark: RECORD_TO_DARK.end,
@@ -55,7 +58,8 @@ function drawRecordScene(moment: PlacedSceneMoment): ScenePicture {
   const record = placeRecord(seconds, story, moment)
   const discJockey = placeDiscJockey(seconds, story, moment)
   const { oldTheme, newTheme } = pickThemes(moment)
-  const changed = readShare(seconds, story.changesAt, story.changesAt + 0.14)
+  const { changesAt } = story
+  const changed = readShare(seconds, changesAt, changesAt + DECK_CHANGES_IN)
 
   const deck: SceneArt = {
     place: 'over-both',
@@ -74,13 +78,19 @@ function drawRecordScene(moment: PlacedSceneMoment): ScenePicture {
       ...drawJerk(seconds, story, moment),
     ],
   }
-  const figure: SceneArt = { place: 'over-both', theme: 'light', shapes: [] }
+  const pieces = layRecord(record, moment)
+  const figure: SceneArt[] = []
 
   if (discJockey != null) {
-    figure.shapes = [
+    const shapes = [
       ...drawDiscJockey(discJockey),
       ...drawNotes(seconds, story, moment),
     ]
+
+    figure.push(
+      ...drawOnDeck(shapes, record, moment),
+      ...drawOnEveryPage(shapes, pieces, moment),
+    )
   }
 
   const headphones: SceneArt = {
@@ -94,19 +104,40 @@ function drawRecordScene(moment: PlacedSceneMoment): ScenePicture {
   )
 
   const picture: ScenePicture = {
-    pieces: layRecord(record, moment),
+    pieces,
     art: [deck, recordArt],
     backdrop: { theme: oldTheme, color: 'fill' },
   }
 
   // He comes out from behind the button, and then plays in front of it.
   if (discJockey != null && discJockey.scale > 1.4) {
-    picture.art.push(...button, headphones, figure)
+    picture.art.push(...button, headphones, ...figure)
   } else {
-    picture.art.push(figure, ...button, headphones)
+    picture.art.push(...figure, ...button, headphones)
   }
 
   return picture
+}
+
+// Beside the round record he stands in front of the deck.
+function drawOnDeck(
+  shapes: SceneShape[],
+  record: PageRecord,
+  moment: PlacedSceneMoment,
+): SceneArt[] {
+  const story = pickRecordStory(moment.isGettingDark)
+  const deckHasChangedAt = story.changesAt + DECK_CHANGES_IN / 2
+  const { oldTheme, newTheme } = pickThemes(moment)
+
+  if (record.roundness == 0) {
+    return []
+  }
+
+  if (readSeconds(moment, story) > deckHasChangedAt) {
+    return [{ place: 'over-both', theme: newTheme, shapes }]
+  }
+
+  return [{ place: 'over-both', theme: oldTheme, shapes }]
 }
 
 function readSeconds({ action }: PlacedSceneMoment, { end }: RecordStory) {
@@ -192,15 +223,8 @@ function drawNoteAt(
   const look = { transform, opacity: round(opacity) }
 
   return [
-    { path: `${heads}${stems}`, stroke: 'page', strokeWidth: 6, ...look },
     { path: stems, stroke: 'ink', strokeWidth: 2.6, ...look },
-    {
-      path: heads,
-      fill: LABEL_COLOR,
-      stroke: 'ink',
-      strokeWidth: 1.6,
-      ...look,
-    },
+    { path: heads, fill: LABEL_COLOR, ...look },
   ]
 }
 
@@ -221,12 +245,10 @@ function drawHeadphonesOnButton(
 
   const beat = Math.sin(promise.clockSeconds * 11)
   const lift = (1 - share) * -14
-  const place = { x: button.x, y: button.y + 17 + lift + beat * promise.calm }
+  const place = { x: button.x, y: button.y + 1 + lift + beat * promise.calm }
   const transform = `translate(${writePoint(place)}) rotate(${round(beat * 4 * promise.calm)}) scale(${HEADPHONES_ON_BUTTON})`
 
-  return drawHeadphoneParts(LINE / HEADPHONES_ON_BUTTON).map(
-    function placeOnButton(shape) {
-      return { ...shape, transform, opacity: round(clamp(share, 0, 1)) }
-    },
-  )
+  return HEADPHONES.map(function placeOnButton(shape) {
+    return { ...shape, transform, opacity: round(clamp(share, 0, 1)) }
+  })
 }

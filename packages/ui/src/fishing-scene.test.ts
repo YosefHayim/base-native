@@ -3,8 +3,8 @@ import { describe, expect, test } from 'vitest'
 import { bendRod, findBackGrip } from './fishing-rod'
 import { findHangingPoint, fishingScene } from './fishing-scene'
 import { type FishingPose, pickFishingStory, poseFisher } from './fishing-story'
-import { reachWithArms } from './skeleton-kid'
 import type { Point } from './spread-outlines'
+import { findStickJoints } from './stick-figure'
 import { drawScene, RESTING_PROMISE, type SceneScreen } from './theme-scene'
 
 const PICTURES_PER_SECOND = 120
@@ -68,16 +68,16 @@ describe.each(STORIES)(
     test('both hands hold the rod while the line is out, one behind the other', function holdsTheRod() {
       for (const seconds of listSeconds(HOLDS_FROM, end - 0.4)) {
         const { kid, rod } = poseAt(story, seconds)
-        const arms = reachWithArms(kid)
+        const { leftArm, rightArm } = findStickJoints(kid)
         const palmWidth = 2 * 2.3 * kid.scale
 
-        expect(measure(arms.left.end, rod.grip), `${seconds}`).toBeLessThan(0.5)
+        expect(measure(leftArm.end, rod.grip), `${seconds}`).toBeLessThan(0.5)
         expect(
-          measure(arms.right.end, findBackGrip(rod)),
+          measure(rightArm.end, findBackGrip(rod)),
           `${seconds}`,
         ).toBeLessThan(0.5)
         expect(
-          measure(arms.left.end, arms.right.end),
+          measure(leftArm.end, rightArm.end),
           `${seconds}`,
         ).toBeGreaterThan(palmWidth * 1.3)
       }

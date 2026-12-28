@@ -58,12 +58,8 @@ const IN_THE_LIGHT: KidStance = {
   torsoShare: 1.04,
   leftHand: { x: -13, y: -3 },
   rightHand: { x: 15, y: -8 },
-  leftFoot: { x: -4, y: 19, toeAngle: 0 },
-  rightFoot: { x: 5, y: 18, toeAngle: 0 },
-  look: { x: 0, y: 0 },
-  eyesOpen: 1,
-  mouthOpen: 0,
-  hairLift: 0,
+  leftFoot: { x: -4, y: 19 },
+  rightFoot: { x: 5, y: 18 },
 }
 
 const LANDED: KidStance = {
@@ -73,8 +69,8 @@ const LANDED: KidStance = {
   torsoShare: 0.84,
   leftHand: { x: -17, y: -6 },
   rightHand: { x: 19, y: -7 },
-  leftFoot: { x: -12, y: 9, toeAngle: 0 },
-  rightFoot: { x: 11, y: 9, toeAngle: 0 },
+  leftFoot: { x: -12, y: 9 },
+  rightFoot: { x: 11, y: 9 },
 }
 
 const REACHING_BACK: KidStance = {
@@ -84,8 +80,8 @@ const REACHING_BACK: KidStance = {
   torsoShare: 1,
   leftHand: { x: -8, y: -26 },
   rightHand: { x: 21, y: -14 },
-  leftFoot: { x: -11, y: 15.5, toeAngle: 0 },
-  rightFoot: { x: 10, y: 15.5, toeAngle: 0 },
+  leftFoot: { x: -11, y: 15.5 },
+  rightFoot: { x: 10, y: 15.5 },
 }
 
 const AIMING: KidStance = {
@@ -93,8 +89,8 @@ const AIMING: KidStance = {
   lean: 0.02,
   headTilt: 0.14,
   leftHand: { x: -20, y: -8 },
-  leftFoot: { x: -13, y: 15, toeAngle: 0 },
-  rightFoot: { x: 12, y: 15, toeAngle: 0 },
+  leftFoot: { x: -13, y: 15 },
+  rightFoot: { x: 12, y: 15 },
 }
 
 // He sinks into the shot while he holds his breath.
@@ -102,8 +98,8 @@ const HOLDING: KidStance = {
   ...AIMING,
   lean: 0.08,
   torsoShare: 0.95,
-  leftFoot: { x: -14, y: 13, toeAngle: 0 },
-  rightFoot: { x: 13, y: 13, toeAngle: 0 },
+  leftFoot: { x: -14, y: 13 },
+  rightFoot: { x: 13, y: 13 },
 }
 
 const THROWN_BACK: KidStance = {
@@ -112,7 +108,7 @@ const THROWN_BACK: KidStance = {
   headTilt: -0.12,
   torsoShare: 1.03,
   leftHand: { x: -27, y: -14 },
-  leftFoot: { x: -14, y: 13, toeAngle: 0 },
+  leftFoot: { x: -14, y: 13 },
 }
 
 const WATCHING: KidStance = {
@@ -130,8 +126,8 @@ const ABOUT_TO_JUMP: KidStance = {
   torsoShare: 0.82,
   leftHand: { x: -15, y: 2 },
   rightHand: { x: 18, y: -4 },
-  leftFoot: { x: -11, y: 9, toeAngle: 0 },
-  rightFoot: { x: 10, y: 9, toeAngle: 0 },
+  leftFoot: { x: -11, y: 9 },
+  rightFoot: { x: 10, y: 9 },
 }
 
 const FIST_UP: KidStance = {
@@ -141,8 +137,8 @@ const FIST_UP: KidStance = {
   torsoShare: 1.08,
   leftHand: { x: -9, y: -43 },
   rightHand: { x: 19, y: -9 },
-  leftFoot: { x: -8, y: 17, toeAngle: 0 },
-  rightFoot: { x: 7, y: 14, toeAngle: 0 },
+  leftFoot: { x: -8, y: 17 },
+  rightFoot: { x: 7, y: 14 },
 }
 
 const STANDING_WITH_FIST: KidStance = {
@@ -152,8 +148,8 @@ const STANDING_WITH_FIST: KidStance = {
   torsoShare: 1,
   leftHand: { x: -11, y: -38 },
   rightHand: { x: 18, y: -6 },
-  leftFoot: { x: -7, y: 18, toeAngle: 0 },
-  rightFoot: { x: 7, y: 18, toeAngle: 0 },
+  leftFoot: { x: -7, y: 18 },
+  rightFoot: { x: 7, y: 18 },
 }
 
 const ROLLED_UP: KidStance = {
@@ -163,22 +159,22 @@ const ROLLED_UP: KidStance = {
   torsoShare: 0.72,
   leftHand: { x: -9, y: 4 },
   rightHand: { x: 13, y: 1 },
-  leftFoot: { x: -5, y: 7, toeAngle: 0 },
-  rightFoot: { x: 7, y: 6, toeAngle: 0 },
+  leftFoot: { x: -5, y: 7 },
+  rightFoot: { x: 7, y: 6 },
 }
 
 const AIMING_IN_THE_AIR: KidStance = {
   ...AIMING,
   lean: 0.1,
   torsoShare: 1.02,
-  leftFoot: { x: -14, y: 15, toeAngle: 0 },
-  rightFoot: { x: 9, y: 7, toeAngle: 0 },
+  leftFoot: { x: -14, y: 15 },
+  rightFoot: { x: 9, y: 7 },
 }
 
 const THROWN_BACK_IN_THE_AIR: KidStance = {
   ...THROWN_BACK,
-  leftFoot: { x: -10, y: 14, toeAngle: 0 },
-  rightFoot: { x: 14, y: 8, toeAngle: 0 },
+  leftFoot: { x: -10, y: 14 },
+  rightFoot: { x: 14, y: 8 },
 }
 
 // Low, with one leg far behind, one arm back and the bow far out.
@@ -189,8 +185,8 @@ const LANDED_IN_A_LUNGE: KidStance = {
   torsoShare: 0.8,
   leftHand: { x: -17, y: -12 },
   rightHand: { x: 30, y: -10 },
-  leftFoot: { x: -19, y: 8, toeAngle: 0 },
-  rightFoot: { x: 11, y: 8, toeAngle: 0 },
+  leftFoot: { x: -19, y: 8 },
+  rightFoot: { x: 11, y: 8 },
 }
 
 const RESTING_IN_A_LUNGE: KidStance = {

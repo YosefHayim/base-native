@@ -1,3 +1,4 @@
+import { drawOnEveryPage } from './figure-on-pages'
 import { placeKid } from './kid-stance'
 import {
   drawMagician,
@@ -14,8 +15,8 @@ import {
   round,
   writePoint,
 } from './scene-motion'
-import { findBoneLine, reachWithArms } from './skeleton-kid'
 import type { Point } from './spread-outlines'
+import { findStickJoints } from './stick-figure'
 import { drawStoryButton, pickThemes } from './story-button'
 import {
   cutBehindHem,
@@ -27,6 +28,7 @@ import {
 import {
   findHatOnButton,
   findTable,
+  HAT_ON_BUTTON_SCALE,
   pickTableclothStory,
   placeFlyingHat,
   placeMagician,
@@ -44,8 +46,6 @@ import {
   type ScenePicture,
   type SceneShape,
 } from './theme-scene'
-
-const HAT_ON_BUTTON = 0.92
 
 // A magician pulls the page away like a tablecloth, and what stood on it still
 // stands. He brings the light back out of his empty hat.
@@ -67,22 +67,36 @@ function drawTableclothScene(moment: PlacedSceneMoment): ScenePicture {
     moment,
   )
 
+  const { pieces } = cloth
+  const { oldTheme } = pickThemes(moment)
+
   const stage: SceneArt = {
     place: 'over-both',
     theme: 'light',
     shapes: [
       ...drawShadows(seconds, story, moment),
       ...drawTeaTower(placeTower(seconds, story, moment)),
-      ...drawOnStage(magician, seconds, story, moment),
     ],
   }
-  const hat: SceneArt = {
+  const figure = drawOnStage(magician, seconds, story, moment)
+  const smallCloth: SceneArt = {
     place: 'over-both',
-    theme: 'light',
-    shapes: drawHatAlone(magician, seconds, story, moment),
+    theme: oldTheme,
+    shapes: drawClothInHand(magician, seconds, story),
   }
+  const hat = drawHatAlone(magician, seconds, story, moment)
 
-  return { pieces: cloth.pieces, art: [cloth.art, stage, ...button, hat] }
+  return {
+    pieces,
+    art: [
+      cloth.art,
+      stage,
+      ...drawOnEveryPage(figure, pieces, moment),
+      smallCloth,
+      ...button,
+      ...drawOnEveryPage(hat, pieces, moment),
+    ],
+  }
 }
 
 function readSeconds({ action }: PlacedSceneMoment, { end }: TableclothStory) {
@@ -152,7 +166,9 @@ function findHandsAtRest(
     return moment.button
   }
 
-  return reachWithArms(placeKid(magician.stance, magician)).right.end
+  const kid = placeKid(magician.stance, magician)
+
+  return findStickJoints(kid).rightArm.end
 }
 
 function findOpenHat(
@@ -227,10 +243,7 @@ function drawOnStage(
     return []
   }
 
-  const shapes = [
-    ...drawMagician(magician),
-    ...drawClothInHand(magician, seconds, story),
-  ]
+  const shapes = drawMagician(magician)
   const isStanding = readTrack(story.risen, seconds) >= 1
 
   if (isStanding) {
@@ -275,21 +288,22 @@ function drawShadows(
 
 // All that is left of the page: a small cloth over his hand.
 function drawClothInHand(
-  magician: Magician,
+  magician: Magician | null,
   seconds: number,
-  { clothInHand }: TableclothStory,
+  { clothInHand, clothSwing }: TableclothStory,
 ): SceneShape[] {
   const grown = readTrack(clothInHand, seconds)
 
-  if (grown < 0.03) {
+  if (magician == null || grown < 0.03) {
     return []
   }
 
-  const hand = reachWithArms(placeKid(magician.stance, magician)).left.end
+  const kid = placeKid(magician.stance, magician)
+  const hand = findStickJoints(kid).leftArm.end
   const size = magician.scale * grown
-  const swing = magician.capeSwing * 3
+  const swing = readTrack(clothSwing, seconds)
   const transform = `translate(${writePoint(hand)}) rotate(${round(swing)}) scale(${round(size)})`
-  const strokeWidth = findBoneLine(magician.scale) / size
+  const strokeWidth = 1.5 / size
 
   return [
     {
@@ -349,7 +363,7 @@ function drawHatAlone(
   return drawTopHat({
     x: place.x,
     y: place.y - greeting * 4 * promise.calm,
-    scale: HAT_ON_BUTTON * share,
+    scale: HAT_ON_BUTTON_SCALE * share,
     angle: -10 * greeting * promise.calm,
   })
 }

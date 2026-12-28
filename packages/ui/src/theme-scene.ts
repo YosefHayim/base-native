@@ -26,6 +26,8 @@ export interface SceneArt {
   place: 'on-old-page' | 'on-new-page' | 'over-both'
   theme: SceneTheme
   shapes: SceneShape[]
+  // Only seen inside of this outline, for a drawing on a page that moves.
+  seenInside?: Point[]
 }
 
 // The part of the upper page that is left. A phone can only cut along a line or
@@ -249,6 +251,9 @@ export function drawScene(
     pieces: picture.pieces.map(function mirror(piece) {
       return mirrorPiece(piece, width)
     }),
+    art: picture.art.map(function mirror(art) {
+      return mirrorArt(art, width)
+    }),
     artTransform: `translate(${width} 0) scale(-1 1)`,
   }
 }
@@ -300,6 +305,19 @@ function mirrorAction(action: SceneAction, width: number): SceneAction {
   }
 
   return { ...action, x: width - action.x }
+}
+
+// The shapes are turned around by the art transform, their outline is not.
+function mirrorArt(art: SceneArt, width: number): SceneArt {
+  if (art.seenInside == null) {
+    return art
+  }
+
+  const seenInside = art.seenInside.map(function mirrorCorner(corner) {
+    return mirrorPoint(corner, width)
+  })
+
+  return { ...art, seenInside }
 }
 
 function mirrorPiece(piece: PagePiece, width: number): PagePiece {
@@ -358,6 +376,18 @@ function mirrorPhoneCut(cut: PageCut['phoneCut'], width: number) {
   }
 
   return { ...cut, middle: mirrorPoint(cut.middle, width), turn: -cut.turn }
+}
+
+export function drawArtOutline(
+  { place, seenInside }: SceneArt,
+  picture: ScenePicture,
+  size: Pick<SceneScreen, 'width' | 'height'>,
+): string | null {
+  if (seenInside != null) {
+    return drawPolygon(seenInside)
+  }
+
+  return drawPageOutline(place, picture, size)
 }
 
 // Where the drawings of a page may show: not where the upper page covers them.

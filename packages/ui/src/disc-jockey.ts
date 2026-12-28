@@ -3,20 +3,20 @@ import { LABEL_COLOR } from './record-deck'
 import {
   drawOval,
   mixPoints,
+  moveAlongAngle,
   round,
   toDegrees,
   writePoint,
 } from './scene-motion'
-import {
-  drawKid,
-  findBoneLine,
-  type KidPose,
-  placeOnHead,
-} from './skeleton-kid'
 import type { Point } from './spread-outlines'
+import {
+  drawStickFigure,
+  findStickJoints,
+  type StickPose,
+} from './stick-figure'
 import type { SceneShape } from './theme-scene'
 
-// A hand of the kid that has work to do somewhere on the screen.
+// A hand that has work to do somewhere on the screen.
 interface HandAtWork {
   place: Point
   // 0 is the hand of the stance, 1 the place of the work.
@@ -30,57 +30,48 @@ export interface DiscJockey extends KidPlace {
   isListening: number
 }
 
-export function poseDiscJockey(disc: DiscJockey): KidPose {
-  const { stance, rightHand, isListening } = disc
+const CUP_ACROSS = 4.6
+
+export function poseDiscJockey(disc: DiscJockey): StickPose {
+  const { stance, rightHand, isListening, scale } = disc
   const kid = placeKid(stance, disc)
-  const headphone = placeOnHead(kid.neck, kid, { x: -16.5, y: -8.6 })
+  const { head } = findStickJoints(kid)
+  const towardsCup = -Math.PI / 2 - kid.headTilt
+  const cup = moveAlongAngle(head, towardsCup, (CUP_ACROSS + 1.8) * scale)
 
   return {
     ...kid,
     rightHand: mixPoints(kid.rightHand, rightHand.place, rightHand.share),
-    leftHand: mixPoints(kid.leftHand, headphone, isListening),
+    leftHand: mixPoints(kid.leftHand, cup, isListening),
   }
 }
 
 export function drawDiscJockey(discJockey: DiscJockey): SceneShape[] {
   const kid = poseDiscJockey(discJockey)
-  const { body, hands } = drawKid(kid)
-
-  return [...body, ...drawHeadphones(kid), ...hands]
-}
-
-function drawHeadphones(kid: KidPose): SceneShape[] {
+  const { body, hands } = drawStickFigure(kid)
+  const { head } = findStickJoints(kid)
   const turn = round(toDegrees(kid.headTilt))
-  const transform = `translate(${writePoint(kid.neck)}) rotate(${turn}) scale(${round(kid.scale)})`
+  const transform = `translate(${writePoint(head)}) rotate(${turn}) scale(${round(kid.scale)})`
 
-  return drawHeadphoneParts(findBoneLine(kid.scale) / kid.scale).map(
-    function placeOnSkull(shape) {
-      return { ...shape, transform }
-    },
-  )
+  const headphones = HEADPHONES.map(function placeOnHead(shape) {
+    return { ...shape, transform }
+  })
+
+  return [...body, ...headphones, ...hands]
 }
 
-// Drawn around a head that stands on 0 0, like the skull of the kid.
-export function drawHeadphoneParts(line: number): SceneShape[] {
-  const cups = [-13.6, 13.6]
-    .map(function drawCup(x) {
-      return drawOval({ x, y: -11 }, 3.4, 5.4)
-    })
-    .join('')
-  const rings = [-13.2, 13.2]
-    .map(function drawRing(x) {
-      return drawOval({ x, y: -11 }, 1.2, 3)
-    })
-    .join('')
+const CUPS = [-CUP_ACROSS, CUP_ACROSS]
+  .map(function drawCup(x) {
+    return drawOval({ x, y: 0.3 }, 1.7, 2.8)
+  })
+  .join('')
 
-  return [
-    { path: BAND, stroke: 'page', strokeWidth: 3.2 + line * 4 },
-    { path: cups, fill: 'page', stroke: 'page', strokeWidth: line * 3 },
-    { path: BAND, stroke: 'ink', strokeWidth: 3.2 },
-    { path: BAND, stroke: LABEL_COLOR, strokeWidth: 3.2 - line * 2 },
-    { path: cups, fill: LABEL_COLOR, stroke: 'ink', strokeWidth: line },
-    { path: rings, fill: 'ink' },
-  ]
-}
-
-const BAND = 'M-13.4 -14C-13.4 -29.6 13.4 -29.6 13.4 -14'
+// Drawn around the middle of a head at scale 1.
+export const HEADPHONES: SceneShape[] = [
+  {
+    path: 'M-4.7 -0.6C-4.7 -7.4 4.7 -7.4 4.7 -0.6',
+    stroke: LABEL_COLOR,
+    strokeWidth: 1.5,
+  },
+  { path: CUPS, fill: LABEL_COLOR },
+]

@@ -1,4 +1,3 @@
-import { drawStickerEdge } from './figure-parts'
 import {
   drawLine,
   drawOval,
@@ -97,7 +96,7 @@ export function drawRod(rod: FishingRod): SceneShape[] {
   const knob = moveAlongAngle(reel, rod.reeled * Math.PI * 2, 3.2 * size)
   const ink = { stroke: 'ink', strokeWidth: LINE_WIDTH * size } as const
 
-  const shapes: SceneShape[] = [
+  return [
     { path: drawLine(points), ...ink },
     {
       path: drawLine([handleEnd, ...thickPart]),
@@ -109,11 +108,6 @@ export function drawRod(rod: FishingRod): SceneShape[] {
       fill: ORANGE,
       ...ink,
     },
-  ]
-
-  return [
-    ...drawStickerEdge(shapes, LINE_WIDTH * size),
-    ...shapes,
     {
       path: drawOval(knob, KNOB_RADIUS * size, KNOB_RADIUS * size),
       fill: 'page',
@@ -128,15 +122,13 @@ export function drawFishingLine(line: Line, size: number): SceneShape[] {
     y: mix(tip.y, hook.y, 0.55),
   }
   const place = `translate(${writePoint(hook)}) scale(${round(size)})`
-  const thread: SceneShape = {
-    path: `M${writePoint(tip)}Q${writePoint(bend)} ${writePoint(hook)}`,
-    stroke: 'ink',
-    strokeWidth: round(1.1 * size),
-  }
 
   return [
-    ...drawStickerEdge([thread], 0.9 * size),
-    thread,
+    {
+      path: `M${writePoint(tip)}Q${writePoint(bend)} ${writePoint(hook)}`,
+      stroke: 'ink',
+      strokeWidth: round(1.1 * size),
+    },
     { path: HOOK, transform: place, stroke: 'page', strokeWidth: 4.4 },
     { path: HOOK, transform: place, stroke: ORANGE, strokeWidth: 2.2 },
   ]

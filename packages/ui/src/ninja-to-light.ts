@@ -1,6 +1,17 @@
-import { type KidStance, readStance, type StanceStory } from './kid-stance'
-import { drawEyesInTheDark, drawNinja, type Ninja } from './ninja-figure'
-import { drawBundle, drawLostSandal, drawPuff } from './ninja-props'
+import {
+  type KidStance,
+  placeKid,
+  readStance,
+  type StanceStory,
+} from './kid-stance'
+import {
+  drawNinja,
+  drawSlit,
+  findNinjaSlit,
+  type Ninja,
+  SCARF_COLOR,
+} from './ninja-figure'
+import { drawBundle, drawPuff } from './ninja-props'
 import {
   drawLine,
   drawOval,
@@ -12,6 +23,8 @@ import {
   smoothen,
 } from './scene-motion'
 import type { Point } from './spread-outlines'
+import { findStickJoints } from './stick-figure'
+import { drawTail } from './stick-parts'
 import {
   layPages,
   type PageCut,
@@ -26,7 +39,8 @@ interface Glance {
   down: number
   opens: number
   closes: number
-  look: Point
+  // -1 looks to the left at the end, 1 to the right.
+  looksTo: number
 }
 
 export const DAY_SECONDS = 2.3
@@ -37,14 +51,14 @@ const GLANCES: readonly Glance[] = [
     down: 0.3,
     opens: 0.2,
     closes: 0.38,
-    look: { x: 1, y: 0.3 },
+    looksTo: 1,
   },
   {
     across: 0.74,
     down: 0.66,
     opens: 0.36,
     closes: 0.54,
-    look: { x: -1, y: -0.4 },
+    looksTo: -1,
   },
 ]
 // The third time he stays, takes the night in both hands and pulls.
@@ -52,8 +66,8 @@ const COMES_CLOSER_AT = 0.52
 const PULLS = { start: 0.8, end: 1.2 }
 const LATEST_CORNER = 0.4
 const VANISHES_AT = 1.72
-const SANDAL_FALLS_AT = 1.86
-const SANDAL_IS_GONE_AT = 2.24
+const SCARF_FALLS_AT = 1.76
+const SCARF_IS_GONE_AT = 2.24
 const POINTS_ON_EACH_SIDE = 14
 
 const REACHING: KidStance = {
@@ -62,48 +76,45 @@ const REACHING: KidStance = {
   torsoShare: 1,
   leftHand: { x: -13, y: -8 },
   rightHand: { x: 13, y: -8 },
-  leftFoot: { x: -7, y: 17, toeAngle: -1.4 },
-  rightFoot: { x: 7, y: 17, toeAngle: 1.4 },
-  look: { x: 0, y: 0 },
-  eyesOpen: 1,
-  mouthOpen: 0,
-  hairLift: 0,
+  leftFoot: { x: -7, y: 17 },
+  rightFoot: { x: 7, y: 17 },
 }
 
+// He pulls with his whole weight, deep in his knees.
 const HOLDING: KidStance = {
   ...REACHING,
-  torsoShare: 0.9,
+  torsoShare: 0.82,
   leftHand: { x: -8, y: -3 },
   rightHand: { x: 8, y: -3 },
-  leftFoot: { x: -9, y: 14, toeAngle: -1.4 },
-  rightFoot: { x: 9, y: 14, toeAngle: 1.4 },
+  leftFoot: { x: -16, y: 10 },
+  rightFoot: { x: 16, y: 10 },
 }
 
+// Suddenly it is day, and he stands bolt upright.
 const CAUGHT: KidStance = {
   ...HOLDING,
-  torsoShare: 1.04,
-  leftFoot: { x: -5, y: 18, toeAngle: -1.4 },
-  rightFoot: { x: 5, y: 18, toeAngle: 1.4 },
-  eyesOpen: 1.25,
+  torsoShare: 1.12,
+  leftFoot: { x: -3, y: 18.5 },
+  rightFoot: { x: 3, y: 18.5 },
 }
+
+const LOOKS_LEFT: KidStance = { ...CAUGHT, lean: 0.12, headTilt: -0.3 }
+const LOOKS_RIGHT: KidStance = { ...CAUGHT, lean: -0.12, headTilt: 0.3 }
 
 const DAY_STANCES: StanceStory = [
   { second: PULLS.start, stance: REACHING },
   { second: 1.1, stance: HOLDING, pace: 'slow-down' },
   { second: 1.2, stance: HOLDING },
-  { second: 1.28, stance: CAUGHT, pace: 'overshoot' },
-  { second: 1.36, stance: { ...CAUGHT, look: { x: -1.3, y: 0 } } },
-  { second: 1.46, stance: { ...CAUGHT, look: { x: -1.3, y: 0 } } },
-  { second: 1.53, stance: { ...CAUGHT, look: { x: 1.3, y: 0 } } },
-  { second: 1.62, stance: { ...CAUGHT, look: { x: 1.3, y: 0 } } },
-  {
-    second: 1.7,
-    stance: { ...HOLDING, look: { x: 0, y: 0.6 }, eyesOpen: 0.7 },
-  },
+  { second: 1.3, stance: CAUGHT, pace: 'overshoot' },
+  { second: 1.37, stance: LOOKS_LEFT, pace: 'overshoot' },
+  { second: 1.46, stance: LOOKS_LEFT },
+  { second: 1.53, stance: LOOKS_RIGHT, pace: 'overshoot' },
+  { second: 1.62, stance: LOOKS_RIGHT },
+  { second: 1.7, stance: HOLDING },
 ]
 
 function findDayPlace({ width, height }: SceneScreen) {
-  const scale = Math.min(Math.max(Math.min(width, height) / 150, 2.1), 4.4)
+  const scale = Math.min(Math.max(Math.min(width, height) / 125, 2.4), 5.6)
 
   return { x: width * 0.47, y: height * 0.52, scale }
 }
@@ -134,6 +145,17 @@ export function placeCaughtNinja(
     scale,
     rolled: 0,
     stance,
+    glance: readTrack(
+      [
+        [1.3, 0],
+        [1.36, -1],
+        [1.46, -1],
+        [1.52, 1],
+        [1.62, 1],
+        [1.7, 0],
+      ],
+      seconds,
+    ),
     wind: {
       x: readTrack(
         [
@@ -156,26 +178,29 @@ export function placeCaughtNinja(
   }
 }
 
-// On the dark page he can't be seen. There are only his eyes, then his hands.
+// The first two are closer than he is, so they look larger.
+const SLIT_REACH = 4
+
+// On the dark page he can't be seen. There is only his slit, then his hands.
 export function drawEyesOfNight(
   seconds: number,
   screen: SceneScreen,
 ): SceneShape[] {
   const { width, height } = screen
   const place = findDayPlace(screen)
-  const scale = place.scale * 0.9
 
   const glances = GLANCES.flatMap(function drawGlance(glance) {
     const opened = readShare(seconds, glance.opens, glance.opens + 0.05)
     const closed = readShare(seconds, glance.closes - 0.05, glance.closes)
 
-    return drawEyesInTheDark({
-      middle: { x: glance.across * width, y: glance.down * height },
-      scale,
-      holeOpen: smoothen(opened) * (1 - smoothen(closed)),
-      look: glance.look,
-      eyesOpen: 1,
-    })
+    return drawSlit(
+      {
+        middle: { x: glance.across * width, y: glance.down * height },
+        reach: SLIT_REACH * place.scale,
+        glance: mix(-glance.looksTo, glance.looksTo, smoothen(opened)),
+      },
+      smoothen(opened) * (1 - smoothen(closed)),
+    )
   })
 
   const comesCloser = readShare(
@@ -184,46 +209,37 @@ export function drawEyesOfNight(
     COMES_CLOSER_AT + 0.07,
   )
 
-  if (comesCloser == 0 || seconds >= PULLS.end) {
+  const ninja = placeCaughtNinja(Math.max(seconds, PULLS.start), screen)
+
+  if (comesCloser == 0 || ninja == null || seconds >= PULLS.end) {
     return glances
   }
 
-  const ownEyes = drawEyesInTheDark({
-    middle: { x: place.x, y: place.y - 26.6 * place.scale },
-    scale: place.scale,
-    holeOpen: smoothen(comesCloser),
-    look: { x: 0, y: 0 },
-    eyesOpen: readTrack(
-      [
-        [0.62, 1],
-        [0.66, 0.1],
-        [0.7, 1],
-      ],
-      seconds,
-    ),
-  })
+  const blink = readTrack(
+    [
+      [0.62, 1],
+      [0.66, 0.1],
+      [0.7, 1],
+    ],
+    seconds,
+  )
+  const ownSlit = drawSlit(findNinjaSlit(ninja), smoothen(comesCloser) * blink)
 
-  return [...glances, ...ownEyes, ...drawGrabbingHands(seconds, screen)]
+  return [...glances, ownSlit, ...drawGrabbingHands(seconds, ninja)]
 }
 
-function drawGrabbingHands(seconds: number, screen: SceneScreen): SceneShape[] {
-  const { x, y, scale } = findDayPlace(screen)
+function drawGrabbingHands(seconds: number, ninja: Ninja): SceneShape[] {
   const share = slowDown(readShare(seconds, 0.68, 0.76))
-  const size = 2.8 * scale * share
+  const size = 1.6 * ninja.scale * share
 
   if (size == 0) {
     return []
   }
 
-  return [-13, 13].map(function drawHand(across): SceneShape {
-    const hand = { x: x + across * scale, y: y - 8 * scale }
+  const { leftArm, rightArm } = findStickJoints(placeKid(ninja.stance, ninja))
 
-    return {
-      path: drawOval(hand, size, size),
-      fill: 'page',
-      stroke: 'ink',
-      strokeWidth: 1.5,
-    }
+  return [leftArm.end, rightArm.end].map(function drawHand(hand): SceneShape {
+    return { path: drawOval(hand, size, size), fill: 'page' }
   })
 }
 
@@ -359,27 +375,34 @@ export function drawDayTrick(
 
   shapes.push(...drawHeldBundle(seconds, screen))
 
-  const isSandalThere = seconds >= VANISHES_AT && seconds < SANDAL_IS_GONE_AT
-
-  if (isSandalThere) {
-    const falling = readShare(seconds, SANDAL_FALLS_AT, SANDAL_IS_GONE_AT)
-    const hop = 10 * scale * Math.sin(Math.min(falling * 2.6, 1) * Math.PI)
-    const fall = screen.height - place.y + 40 * scale
-
-    shapes.push(
-      ...drawLostSandal({
-        x: place.x + falling * 22 * scale,
-        y: place.y - hop + falling ** 2 * fall,
-        scale: scale * 0.75,
-        angle: 70 + falling * 260,
-      }),
-    )
+  if (seconds >= VANISHES_AT && seconds < SCARF_IS_GONE_AT) {
+    shapes.push(drawLostScarf(seconds, screen))
   }
 
   const puffShare = readShare(seconds, VANISHES_AT - 0.06, VANISHES_AT + 0.38)
   const puffMiddle = { x: place.x, y: place.y - 10 * scale }
 
   return [...shapes, ...drawPuff(puffMiddle, 30 * scale, puffShare)]
+}
+
+// He is gone, and his scarf sails down where he stood.
+function drawLostScarf(seconds: number, screen: SceneScreen): SceneShape {
+  const { x, y, scale } = findDayPlace(screen)
+  const falling = readShare(seconds, SCARF_FALLS_AT, SCARF_IS_GONE_AT)
+  const swing = Math.sin(falling * Math.PI * 3)
+  const fall = screen.height - y + 44 * scale
+
+  return drawTail({
+    knot: {
+      x: x + (swing * 9 - 8) * scale,
+      y: y - 20 * scale + falling ** 2 * fall,
+    },
+    wind: { x: 19, y: 5 * swing },
+    phase: seconds * 14,
+    scale,
+    width: 2,
+    color: SCARF_COLOR,
+  })
 }
 
 function drawHeldBundle(seconds: number, screen: SceneScreen): SceneShape[] {
@@ -402,10 +425,12 @@ function drawHeldBundle(seconds: number, screen: SceneScreen): SceneShape[] {
 
   return drawBundle({
     ...held,
-    scale: scale * size,
+    scale: scale * size * BUNDLE_SIZE,
     angle: mix(-20, 0, grown),
   })
 }
+
+const BUNDLE_SIZE = 0.78
 
 // When the edge of the night has passed the button.
 export function isButtonInDay(seconds: number, screen: SceneScreen): boolean {

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
+import { findHelmet } from './astronaut-figure'
 import { layLine, placeShadow } from './astronaut-sky'
 import {
   type EclipsePose,
@@ -9,9 +10,8 @@ import {
   poseAstronaut,
 } from './astronaut-story'
 import { SCENE_BUTTON_RADIUS } from './scene-button'
-import { reachWithArms } from './skeleton-kid'
-import { findBackpack } from './space-suit'
 import type { Point } from './spread-outlines'
+import { findStickJoints } from './stick-figure'
 import type { SceneScreen } from './theme-scene'
 
 const PICTURES_PER_SECOND = 120
@@ -65,9 +65,9 @@ function findShadowAt(story: OneStory, seconds: number) {
 
 function layLineAt(story: OneStory, seconds: number): Point[] {
   const pose = poseAt(story, seconds)
-  const backpack = placeOnScreen(pose, findBackpack(pose.kid))
+  const hips = placeOnScreen(pose, findStickJoints(pose.kid).hips)
 
-  return layLine(pose.sun, backpack, { length: pose.lineLength, seconds })
+  return layLine(pose.sun, hips, { length: pose.lineLength, seconds })
 }
 
 describe.each(STORIES)(
@@ -79,10 +79,10 @@ describe.each(STORIES)(
     test('it pushes the moon with both hands, and they stay at its edge', function pushesWithBothHands() {
       for (const seconds of listSeconds(touchesAt, letsGoAt)) {
         const pose = poseAt(story, seconds)
-        const arms = reachWithArms(pose.kid)
+        const { leftArm, rightArm } = findStickJoints(pose.kid)
         const palm = 2.3 * pose.kid.scale
 
-        for (const hand of [arms.left.end, arms.right.end]) {
+        for (const hand of [leftArm.end, rightArm.end]) {
           const distance = measure(placeOnScreen(pose, hand), pose.moon)
           const fromEdge = distance - MOON_RADIUS * pose.moonSize
 
@@ -116,13 +116,9 @@ describe.each(STORIES)(
     test('on its way home the kid is behind the button before it reaches it', function neverHidesTheButton() {
       for (const seconds of listSeconds(lineIsTightAt, end)) {
         const pose = poseAt(story, seconds)
-        const { neck, scale } = pose.kid
-        const helmet = placeOnScreen(pose, {
-          x: neck.x,
-          y: neck.y - 13 * scale,
-        })
-        const gap =
-          measure(helmet, pose.sun) - 17.6 * scale - SCENE_BUTTON_RADIUS
+        const { middle, radius } = findHelmet(pose.kid)
+        const helmet = placeOnScreen(pose, middle)
+        const gap = measure(helmet, pose.sun) - radius - SCENE_BUTTON_RADIUS
 
         if (pose.isBehindButton == false) {
           expect(gap, `${seconds}`).toBeGreaterThan(-8)
@@ -159,11 +155,11 @@ describe.each(STORIES)(
       for (const seconds of listSeconds(touchesAt, end - 0.1)) {
         const pose = poseAt(story, seconds)
         const line = layLineAt(story, seconds)
-        const backpack = placeOnScreen(pose, findBackpack(pose.kid))
+        const hips = placeOnScreen(pose, findStickJoints(pose.kid).hips)
 
         expect(line[0]).toEqual(pose.sun)
-        expect(measure(line.at(-1) ?? pose.sun, backpack)).toBeLessThan(0.001)
-        expect(measure(pose.sun, backpack), `${seconds}`).toBeLessThan(
+        expect(measure(line.at(-1) ?? pose.sun, hips)).toBeLessThan(0.001)
+        expect(measure(pose.sun, hips), `${seconds}`).toBeLessThan(
           pose.lineLength * 1.02,
         )
       }

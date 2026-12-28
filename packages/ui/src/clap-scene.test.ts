@@ -4,8 +4,8 @@ import { clapScene } from './clap-scene'
 import { findTouch, pickClapStory, placeMoon, poseKid } from './clap-story'
 import { lieDown } from './clapping-kid'
 import { SCENE_BUTTON_RADIUS } from './scene-button'
-import { reachWithArms } from './skeleton-kid'
 import type { Point } from './spread-outlines'
+import { findStickJoints } from './stick-figure'
 import {
   drawScene,
   PAGES_ARE_OPEN_AT,
@@ -48,11 +48,11 @@ function findBody(screen: OneStory, seconds: number) {
   const { isGettingDark } = screen
   const story = pickClapStory(isGettingDark)
   const moon = placeMoon({ screen, story, seconds, lookingOut: 0 })
-  const kid = poseKid({ isGettingDark, seconds, footSwing: 0, lookingOut: 0 })
+  const kid = poseKid({ isGettingDark, seconds, footSwing: 0 })
   const pose = lieDown(moon, kid)
-  const arms = reachWithArms(pose)
+  const { leftArm, rightArm } = findStickJoints(pose)
 
-  return { moon, pose, left: arms.left.end, right: arms.right.end }
+  return { moon, pose, left: leftArm.end, right: rightArm.end }
 }
 
 function showPieces(screen: OneStory, seconds: number): PagePiece[] {

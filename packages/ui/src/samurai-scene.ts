@@ -1,4 +1,4 @@
-import { drawRibbon } from './flying-ribbon'
+import { drawOnEveryPage } from './figure-on-pages'
 import { makePlayable } from './playable-scene'
 import {
   type Cut,
@@ -13,6 +13,7 @@ import {
 import {
   BAND_COLOR,
   drawSamurai,
+  drawSlashTrail,
   findSwordHand,
   type Samurai,
 } from './samurai-figure'
@@ -37,6 +38,7 @@ import {
   writePoint,
 } from './scene-motion'
 import { drawPolygon, type Point } from './spread-outlines'
+import { drawTail } from './stick-parts'
 import { drawStoryButton, pickThemes } from './story-button'
 import {
   layPages,
@@ -47,7 +49,7 @@ import {
   type SceneShape,
 } from './theme-scene'
 
-// A skeleton with a headband cuts the page. Nothing happens, a thin line of light
+// A samurai cuts the page. Nothing happens, a thin line of light
 // runs along the cuts, and only then the page comes apart.
 export const samuraiScene = makePlayable({
   name: 'samurai',
@@ -76,23 +78,24 @@ function drawSamuraiScene(moment: PlacedSceneMoment): ScenePicture {
       ...drawStrikes(seconds, story, moment),
     ],
   }
-  const figure: SceneArt = {
-    place: 'over-both',
-    theme: 'light',
-    shapes: [
+  const pieces = layCutPage(seconds, story, moment)
+  const figure = drawOnEveryPage(
+    [
+      ...drawSlash(seconds, story, moment),
       ...drawSamuraiOutside(samurai, seconds, moment),
       ...drawClick(samurai, seconds, story),
       ...drawBandEnds(seconds, moment),
     ],
-  }
-  const pieces = layCutPage(seconds, story, moment)
+    pieces,
+    moment,
+  )
 
   // He comes out from behind the button, and then stands in front of it.
   if (samurai != null && samurai.scale > findStage(moment).scale * 0.6) {
-    return { pieces, art: [cuts, ...button, figure] }
+    return { pieces, art: [cuts, ...button, ...figure] }
   }
 
-  return { pieces, art: [cuts, figure, ...button] }
+  return { pieces, art: [cuts, ...figure, ...button] }
 }
 
 function readSeconds({ action }: PlacedSceneMoment, story: SamuraiStory) {
@@ -284,6 +287,32 @@ function drawSamuraiOutside(
   return [...drawGround(samurai, seconds, moment), ...drawSamurai(samurai)]
 }
 
+// While he strikes, the blade leaves a short trail behind it.
+function drawSlash(
+  seconds: number,
+  story: SamuraiStory,
+  moment: PlacedSceneMoment,
+): SceneShape[] {
+  const isStriking = story.strikes.some(function isNow({ start, end }) {
+    return seconds > start && seconds < end + TRAIL_SECONDS
+  })
+
+  if (isStriking == false) {
+    return []
+  }
+
+  const trail = [...Array(TRAIL_STEPS).keys()].flatMap(function lookBack(step) {
+    const secondsAgo = (step / (TRAIL_STEPS - 1)) * TRAIL_SECONDS
+
+    return placeSamurai(seconds - secondsAgo, story, moment) ?? []
+  })
+
+  return [drawSlashTrail(trail)]
+}
+
+const TRAIL_SECONDS = 0.05
+const TRAIL_STEPS = 8
+
 // A flat shadow, and two short puffs of dust when he lands.
 function drawGround(
   { pelvis }: Samurai,
@@ -385,25 +414,16 @@ function drawBandEnds(
 
   const { button, promise } = moment
   const phase = promise.clockSeconds * 7 + seconds * 20
-  const ribbon = {
+  const tail = {
     knot: { x: button.x - 14, y: button.y - 9 },
-    wave: 3.4,
-    width: 5,
+    scale: share,
+    width: 3.4,
     color: BAND_COLOR,
-    lineWidth: LINE,
   } as const
 
   return [
-    drawRibbon({
-      ...ribbon,
-      wind: { x: -20 * share, y: 13 * share },
-      phase: phase + 1.4,
-    }),
-    drawRibbon({
-      ...ribbon,
-      wind: { x: -30 * share, y: 3 * share },
-      phase,
-    }),
+    drawTail({ ...tail, wind: { x: -20, y: 13 }, phase: phase + 1.4 }),
+    drawTail({ ...tail, wind: { x: -30, y: 3 }, phase }),
   ]
 }
 
@@ -432,8 +452,6 @@ function drawBandOnButton(
     {
       path: band,
       fill: BAND_COLOR,
-      stroke: 'ink',
-      strokeWidth: LINE,
       opacity: share,
     },
   ]

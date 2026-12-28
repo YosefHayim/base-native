@@ -8,12 +8,11 @@ import {
   round,
   writePoint,
 } from './scene-motion'
-import type { KidPose } from './skeleton-kid'
 import type { Point } from './spread-outlines'
 import {
   drawStickFigure,
   findStickJoints,
-  STICK_HEAD_RADIUS,
+  type StickPose,
 } from './stick-figure'
 import type { SceneColor, SceneShape } from './theme-scene'
 
@@ -53,7 +52,7 @@ const TIPS_COME_TOGETHER = 4
 const BOW_LINE = 1.2
 const STRING_LINE = 0.55
 
-export function poseArcher(archer: Archer): KidPose {
+export function poseArcher(archer: Archer): StickPose {
   const { stance, aim, aiming, scale } = archer
   const upwards = Math.max(aim, 0) * aiming
 
@@ -84,7 +83,7 @@ export function poseArcher(archer: Archer): KidPose {
   }
 }
 
-export function findBow({ rightHand }: KidPose, archer: Archer): Bow {
+export function findBow({ rightHand }: StickPose, archer: Archer): Bow {
   const { aim, aiming, drawn, scale, carriedAngle } = archer
   const angle = mix(carriedAngle, aim, aiming)
   const nockDistance = (STRING_AT_REST + DRAW_LENGTH * drawn) * scale
@@ -167,17 +166,16 @@ function drawBow(
 // A band around his head with two loose ends. They hang back to where his head
 // was a moment ago.
 export function drawHeadband(
-  kid: KidPose,
+  kid: StickPose,
   headBefore: Point,
   { color, phase }: { color: SceneColor; phase: number },
 ): SceneShape[] {
   const { scale, headTilt } = kid
-  const { head } = findStickJoints(kid)
+  const { head, headRadius } = findStickJoints(kid)
   const across = Math.PI / 2 - headTilt
-  const radius = STICK_HEAD_RADIUS * scale
   const middle = moveAlongAngle(head, -headTilt, -1.2 * scale)
-  const knot = moveAlongAngle(middle, across, -radius * 0.94)
-  const front = moveAlongAngle(middle, across, radius * 0.94)
+  const knot = moveAlongAngle(middle, across, -headRadius * 0.94)
+  const front = moveAlongAngle(middle, across, headRadius * 0.94)
 
   const left = {
     x: clamp((headBefore.x - head.x) / scale, -9, 9),
