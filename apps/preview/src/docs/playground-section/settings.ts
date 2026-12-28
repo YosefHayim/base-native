@@ -32,12 +32,6 @@ interface SettingsSource {
 // The key is the setting's id: "TabsList variant".
 export type SettingValues = Readonly<Record<string, unknown>>
 
-interface MountedDrawing {
-  settings: readonly Setting[]
-  values: SettingValues
-  startCount: number
-}
-
 const CHOICE_SEPARATOR = ' | '
 const TYPE_NAMES = ['string', 'number', 'boolean', 'null', 'undefined']
 const LOWERCASE_LETTERS = 'abcdefghijklmnopqrstuvwxyz'
@@ -50,11 +44,10 @@ export function createSettingId(partName: string, settingName: string) {
 }
 
 // A control reads these settings once, so it starts over when one changes.
-export function writeMountKey({
-  settings,
-  values,
-  startCount,
-}: MountedDrawing) {
+export function writeMountKey(
+  settings: readonly Setting[],
+  values: SettingValues,
+) {
   const readOnceSettings = settings.filter(function isReadOnce(setting) {
     return isEntrance(setting) || setting.name.startsWith('default')
   })
@@ -63,7 +56,7 @@ export function writeMountKey({
     return values[setting.id]
   })
 
-  return JSON.stringify([startCount, readOnceValues])
+  return JSON.stringify(readOnceValues)
 }
 
 export function isEntrance(setting: Setting) {

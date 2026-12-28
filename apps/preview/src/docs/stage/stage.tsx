@@ -1,0 +1,525 @@
+import {
+  type ComponentRef,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
+import {
+  type LayoutChangeEvent,
+  Platform,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native'
+import { design } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
+import type { ThemeMode } from 'touchmade/theme-toggle'
+
+import { CommandLine } from '../command-line'
+import { readStageColor } from '../docs-colors'
+import { Facts } from '../facts'
+import { PageActions } from '../page-actions'
+import { listPanelSettings } from '../playground-section/drawing'
+import type { Playground } from '../playground-section/playground'
+import { isEntrance, type SettingValues } from '../playground-section/settings'
+import { ThemeScope } from '../theme-scope'
+import { usePageTheme } from '../use-page-theme'
+import { WindowBox, WindowText } from '../window-box'
+import type { WindowLook } from '../window-look'
+import {
+  narrowestWindowWithRow,
+  narrowestWindowWithTopLinks,
+  pageSide,
+  pageSideLooks,
+  pageStart,
+} from '../window-widths'
+import { readDrawnEdges } from './drawn-size'
+import { EarlyFit } from './early-fit'
+import { createShownControl } from './first-control'
+import { usePhoneChoice } from './phone-choice'
+import { SettingsDrawer } from './settings-drawer'
+import {
+  enterSettings,
+  goBackToSettingsButton,
+  listenForEscape,
+} from './settings-focus'
+import { StageCode } from './stage-code'
+import { StageDock, type StageView } from './stage-dock'
+import { StageLight } from './stage-light'
+import {
+  arrangeSettings,
+  bringInNewStage,
+  keepPictureOfSettings,
+  keepPictureOfStage,
+  keepPictureOfTheme,
+  keepPlacesBelow,
+  showStageAboveSettings,
+} from './stage-movement'
+import { StageObject } from './stage-object'
+import type { StageDevice, StageState } from './stage-state'
+
+interface StageProps {
+  title: string
+  description: string
+  // Without the address of the site, such as "/components/button".
+  path: string
+  installCommand: string
+  codeSample: string
+  showcase: ReactNode
+  playground: Playground | null
+  isSettingsOpen: boolean
+  onSettingsToggle: () => void
+}
+
+// The top of a component page: the component itself in one lit room, and
+// everything around it that changes how it looks.
+export function Stage({
+  title,
+  description,
+  path,
+  installCommand,
+  codeSample,
+  showcase,
+  playground,
+  isSettingsOpen,
+  onSettingsToggle,
+}: StageProps) {
+  const pageTheme = usePageTheme()
+  // The app on a phone shows a component by itself: it is on a phone already.
+  const startsOnPhones = Platform.OS == 'web' || playground?.isScreen == true
+
+  const [view, setView] = useState<StageView>('preview')
+  const [device, setDevice] = useState<StageDevice>(
+    startsOnPhones ? 'phone' : 'web',
+  )
+  const [ownTheme, setOwnTheme] = useState<ThemeMode | null>(null)
+  const [isRightToLeft, setIsRightToLeft] = useState(false)
+  const [playCount, setPlayCount] = useState(0)
+  const [changedValues, setChangedValues] = useState<SettingValues>({})
+  const [shownControl] = useState(createShownControl)
+
+  const themeMode = ownTheme ?? pageTheme
+  const hasSettingsShown = isSettingsOpen && playground != null
+  const { wordsBesideHeight, wordsRef, roomRef, measureWords, measureRoom } =
+    useWordsBesideRoom()
+
+  // Other phones and another window also ask for a new arrangement.
+  usePhoneChoice()
+  useWindowDimensions()
+
+  // Whatever changed, it is measured and moved before anybody sees it, but
+  // after every part has fitted itself into its room.
+  useLayoutEffect(function moveBeforeDrawing() {
+    queueMicrotask(function moveStage() {
+      bringInNewStage()
+      arrangeSettings(hasSettingsShown)
+    })
+  })
+
+  useLayoutEffect(
+    function keepStageInView() {
+      if (hasSettingsShown) {
+        showStageAboveSettings()
+      }
+    },
+    [hasSettingsShown],
+  )
+
+  function changeSetting(settingId: string, nextValue: unknown) {
+    // The chosen entrance was pressed again, to see it once more.
+    if (
+      changedValues[settingId] == nextValue &&
+      isEntranceOf(playground, settingId)
+    ) {
+      setPlayCount(playCount + 1)
+    }
+
+    setChangedValues(function keepOtherChanges(currentValues) {
+      return { ...currentValues, [settingId]: nextValue }
+    })
+  }
+
+  // Everything on the stage is as it was at first.
+  function resetSettings() {
+    playAgain()
+    setChangedValues({})
+  }
+
+  function toggleSettings() {
+    keepPlacesBelow()
+
+    if (hasSettingsShown) {
+      keepPictureOfSettings(themeMode)
+    }
+
+    onSettingsToggle()
+
+    if (hasSettingsShown == false) {
+      requestAnimationFrame(enterSettings)
+    }
+  }
+
+  useEffect(function closeSettingsWithEscape() {
+    if (hasSettingsShown == false) {
+      return
+    }
+
+    return listenForEscape(function leaveSettings() {
+      toggleSettings()
+      goBackToSettingsButton()
+    })
+  })
+
+  function playAgain() {
+    keepPictureOfStage(themeMode)
+    setPlayCount(playCount + 1)
+  }
+
+  function toggleTheme() {
+    keepPictureOfTheme(themeMode)
+
+    if (themeMode == 'dark') {
+      setOwnTheme('light')
+
+      return
+    }
+
+    setOwnTheme('dark')
+  }
+
+  function toggleDirection() {
+    keepPictureOfStage(themeMode)
+    setIsRightToLeft(isRightToLeft == false)
+  }
+
+  function changeView(nextView: StageView) {
+    if (nextView != view) {
+      keepPictureOfStage(themeMode)
+      setView(nextView)
+    }
+  }
+
+  function changeDevice(nextDevice: StageDevice) {
+    if (nextDevice != device || view == 'code') {
+      keepPictureOfStage(themeMode)
+      setDevice(nextDevice)
+      setView('preview')
+    }
+  }
+
+  const stageState: StageState = {
+    themeMode,
+    direction: isRightToLeft ? 'rtl' : 'ltr',
+    playCount,
+    changedValues,
+    shownControl,
+    onChange: changeSetting,
+  }
+
+  return (
+    <ThemeScope themeMode={ownTheme}>
+      <DesignProvider {...readOwnColors(ownTheme)}>
+        <View id="preview" style={looks.stage}>
+          <StageLight />
+
+          <WindowBox
+            id="stage-inner"
+            style={looks.inner}
+            windowLooks={innerLooks}
+          >
+            <WindowBox
+              id={device == 'phone' ? 'stage-heading-beside' : 'stage-heading'}
+              ref={wordsRef}
+              style={looks.heading}
+              windowLooks={headingLooks}
+              onLayout={measureWords}
+            >
+              <View id="stage-words" style={looks.words}>
+                <WindowText
+                  aria-level={1}
+                  id="stage-title"
+                  role="heading"
+                  style={looks.title}
+                  windowLooks={titleLooks}
+                >
+                  {title}
+                </WindowText>
+                <Text
+                  id="stage-description"
+                  style={looks.description}
+                  testID="description"
+                >
+                  {description}
+                </Text>
+                <Facts installCommand={installCommand} place="heading" />
+              </View>
+
+              <WindowBox
+                id="stage-actions"
+                style={looks.actions}
+                windowLooks={actionsLooks}
+              >
+                <WindowBox
+                  id="stage-command"
+                  style={looks.command}
+                  windowLooks={commandLooks}
+                >
+                  <CommandLine command={installCommand} />
+                </WindowBox>
+                <PageActions path={path} />
+              </WindowBox>
+            </WindowBox>
+
+            <View
+              ref={roomRef}
+              id="stage-middle"
+              style={looks.middle}
+              onLayout={measureRoom}
+            >
+              <View
+                inert={view == 'code'}
+                style={[looks.objectSide, view == 'code' && looks.hiddenObject]}
+              >
+                <StageObject
+                  device={device}
+                  playground={playground}
+                  showcase={showcase}
+                  stageState={stageState}
+                  title={title}
+                  wordsBesideHeight={wordsBesideHeight}
+                />
+              </View>
+
+              {view == 'code' && (
+                <WindowBox
+                  id="stage-code-side"
+                  style={[
+                    looks.objectSide,
+                    { marginTop: wordsBesideHeight },
+                    hasSettingsShown && looks.codeBesideSettings,
+                  ]}
+                  windowLooks={codeSideLooks}
+                >
+                  <StageCode
+                    changedValues={changedValues}
+                    codeSample={codeSample}
+                    fileName={`${path.split('/').at(-1)}-sample.tsx`}
+                    installCommand={installCommand}
+                    playground={playground}
+                    shownControl={shownControl}
+                  />
+                </WindowBox>
+              )}
+            </View>
+
+            {hasSettingsShown && (
+              <SettingsDrawer
+                changedValues={changedValues}
+                playground={playground}
+                shownControl={shownControl}
+                onChange={changeSetting}
+                onReset={resetSettings}
+              />
+            )}
+
+            <StageDock
+              device={device}
+              hasSettings={playground != null}
+              isDark={themeMode == 'dark'}
+              isRightToLeft={isRightToLeft}
+              isSettingsOpen={isSettingsOpen}
+              view={view}
+              onDarkToggle={toggleTheme}
+              onDeviceChange={changeDevice}
+              onDirectionToggle={toggleDirection}
+              onPlayAgain={playAgain}
+              onSettingsToggle={toggleSettings}
+              onViewChange={changeView}
+            />
+
+            {/* What just left the stage, while it fades. */}
+            <View aria-hidden id="stage-pictures" style={looks.pictures} />
+          </WindowBox>
+
+          <EarlyFit hasHint={playground?.isScreen == true} />
+        </View>
+      </DesignProvider>
+    </ThemeScope>
+  )
+}
+
+// Until somebody presses the moon, the stage uses the colors of the page. They
+// stand in the built page, so the first drawing already has them.
+function readOwnColors(ownTheme: ThemeMode | null) {
+  if (ownTheme == null) {
+    return {}
+  }
+
+  return { colorMode: ownTheme }
+}
+
+function isEntranceOf(playground: Playground | null, settingId: string) {
+  if (playground == null) {
+    return false
+  }
+
+  const setting = listPanelSettings(playground).find(function hasId({ id }) {
+    return id == settingId
+  })
+
+  return setting != null && isEntrance(setting)
+}
+
+// How far the words reach down into the room of the component. In narrow windows
+// they stand above it, and the answer is zero.
+function useWordsBesideRoom() {
+  const wordsRef = useRef<ComponentRef<typeof View>>(null)
+  const roomRef = useRef<ComponentRef<typeof View>>(null)
+  const [wordsBottom, setWordsBottom] = useState(0)
+  const [roomTop, setRoomTop] = useState(0)
+
+  function keepEdges(nextWordsBottom: number, nextRoomTop: number) {
+    setWordsBottom(nextWordsBottom)
+    setRoomTop(nextRoomTop)
+  }
+
+  // Known before the drawing is seen, so the phones don't move aside later.
+  useLayoutEffect(function measureBeforeDrawing() {
+    const words = readDrawnEdges(wordsRef.current)
+    const room = readDrawnEdges(roomRef.current)
+
+    if (words != null && room != null) {
+      keepEdges(words.bottom, room.top)
+    }
+  })
+
+  return {
+    wordsBesideHeight: Math.max(0, wordsBottom - roomTop),
+    wordsRef,
+    roomRef,
+    measureWords: function measureWords({ nativeEvent }: LayoutChangeEvent) {
+      setWordsBottom(nativeEvent.layout.y + nativeEvent.layout.height)
+    },
+    measureRoom: function measureRoom({ nativeEvent }: LayoutChangeEvent) {
+      setRoomTop(nativeEvent.layout.y)
+    },
+  }
+}
+
+const looks = StyleSheet.create({
+  stage: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 640,
+    backgroundColor: readStageColor('wall'),
+  },
+  inner: {
+    flexGrow: 1,
+    gap: 20,
+    paddingStart: pageStart,
+    paddingEnd: pageSide,
+    paddingTop: 28,
+    paddingBottom: 24,
+  },
+  heading: {
+    zIndex: 3,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: 32,
+    pointerEvents: 'box-none',
+  },
+  words: {
+    flexShrink: 1,
+    minWidth: 0,
+    maxWidth: 640,
+  },
+  title: {
+    color: design.foreground,
+    fontSize: 38,
+    fontWeight: '600',
+    letterSpacing: -1.2,
+    lineHeight: 42,
+  },
+  description: {
+    maxWidth: 600,
+    marginTop: 8,
+    color: readStageColor('stageWords'),
+    fontSize: 15,
+    lineHeight: 23,
+  },
+  actions: {
+    flexShrink: 0,
+    maxWidth: 420,
+    gap: 8,
+  },
+  command: {
+    minWidth: 0,
+  },
+  middle: {
+    zIndex: 1,
+    flexGrow: 1,
+  },
+  objectSide: {
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  // On the web it keeps its place and its size, so nothing in it starts over.
+  hiddenObject: Platform.select({
+    web: { opacity: 0 },
+    default: { display: 'none' },
+  }),
+  codeBesideSettings: {
+    paddingEnd: 336,
+  },
+  pictures: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    start: 0,
+    end: 0,
+    zIndex: 1,
+    pointerEvents: 'none',
+  },
+})
+
+const innerLooks: WindowLook[] = [
+  ...pageSideLooks,
+  {
+    below: narrowestWindowWithRow,
+    look: { gap: 16, paddingTop: 24, paddingBottom: 16 },
+  },
+]
+
+const headingLooks: WindowLook[] = [
+  {
+    below: narrowestWindowWithTopLinks,
+    look: { flexDirection: 'column', alignItems: 'stretch', gap: 16 },
+  },
+]
+
+const titleLooks: WindowLook[] = [
+  { below: narrowestWindowWithRow, look: { fontSize: 32, lineHeight: 38 } },
+]
+
+const actionsLooks: WindowLook[] = [
+  {
+    below: narrowestWindowWithTopLinks,
+    look: { flexDirection: 'row', flexWrap: 'wrap', maxWidth: '100%' },
+  },
+]
+
+const commandLooks: WindowLook[] = [
+  {
+    below: narrowestWindowWithTopLinks,
+    look: { flexGrow: 1, flexShrink: 1, flexBasis: 260 },
+  },
+  { below: narrowestWindowWithRow, look: { flexBasis: '100%' } },
+]
+
+const codeSideLooks: WindowLook[] = [
+  { below: narrowestWindowWithTopLinks, look: { paddingInlineEnd: 0 } },
+]

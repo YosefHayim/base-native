@@ -3,16 +3,20 @@ import { describe, expect, test } from 'vitest'
 import { listBrandIconNames } from './brand-icon-registry'
 import { listSocialPlatforms } from './social-button'
 
-const STORE_BRANDS: readonly string[] = [
+const BRANDS_WITHOUT_ACCOUNTS: readonly string[] = [
   'appgallery',
+  'bun',
   'galaxy-store',
   'google-play',
+  'npm',
+  'pnpm',
+  'yarn',
 ]
 
 function listsEverySocialPlatform() {
   const platforms = listSocialPlatforms()
   const expected = listBrandIconNames().filter(function isSocial(name) {
-    return STORE_BRANDS.includes(name) == false
+    return BRANDS_WITHOUT_ACCOUNTS.includes(name) == false
   })
 
   expect([...platforms].sort()).toEqual([...expected].sort())
@@ -21,5 +25,8 @@ function listsEverySocialPlatform() {
 }
 
 describe('listSocialPlatforms', function describeListSocialPlatforms() {
-  test('lists every brand except the app stores', listsEverySocialPlatform)
+  test(
+    'lists every brand except the app stores and the package managers',
+    listsEverySocialPlatform,
+  )
 })

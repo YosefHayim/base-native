@@ -3,6 +3,8 @@ import { EventCalendar } from 'touchmade/event-calendar'
 
 import copy from '@/copy/event-calendar.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { WindowBox } from '@/docs/window-box'
+import type { WindowLook } from '@/docs/window-look'
 import {
   familyEvents,
   studioEvents,
@@ -14,13 +16,19 @@ export function EventCalendarPreview() {
     <SampleBoard>
       <SampleGroup note={copy.monthNote} title={copy.monthTitle}>
         <SampleCase api={copy.monthApi} name={copy.monthName} span="full">
-          <EventCalendar
-            defaultEvents={studioEvents}
-            defaultView="month"
-            entrance="none"
-            now={studioNow}
-            weekStartsOn="monday"
-          />
+          <WindowBox
+            id="wide-month"
+            style={looks.month}
+            windowLooks={monthLooks}
+          >
+            <EventCalendar
+              defaultEvents={studioEvents}
+              defaultView="month"
+              entrance="none"
+              now={studioNow}
+              weekStartsOn="monday"
+            />
+          </WindowBox>
         </SampleCase>
       </SampleGroup>
 
@@ -50,8 +58,19 @@ export function EventCalendarPreview() {
   )
 }
 
+// The calendar is taller as soon as it knows that it is wide. Its room is there
+// from the start, so nothing below it moves.
 const looks = StyleSheet.create({
+  month: {
+    minHeight: 660,
+  },
   day: {
     height: 600,
   },
 })
+
+const narrowestWindowWithWideMonth = 666
+
+const monthLooks: WindowLook[] = [
+  { below: narrowestWindowWithWideMonth, look: { minHeight: 0 } },
+]

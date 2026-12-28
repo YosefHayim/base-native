@@ -35,7 +35,13 @@ const SOCIAL_ICON_SIDE = 20
 
 export type SocialPlatform = Exclude<
   BrandIconName,
-  'appgallery' | 'galaxy-store' | 'google-play'
+  | 'appgallery'
+  | 'bun'
+  | 'galaxy-store'
+  | 'google-play'
+  | 'npm'
+  | 'pnpm'
+  | 'yarn'
 >
 
 export type SocialButtonVariant = 'brand' | 'color' | 'gray'

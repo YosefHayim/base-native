@@ -1,17 +1,22 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native'
-import Svg, { Circle, G, Path, Rect } from 'react-native-svg'
 import { design } from 'touchmade/design'
 import { canUseNativeDriver } from 'touchmade/native-driver'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/home.json'
-
-import { type ColorStop, Glass, GroundShadow, Metal } from './device-light'
+import { CameraLens } from '@/devices/camera-lens'
+import { DeviceBody } from '@/devices/device-body'
+import { aluminium, titanium } from '@/devices/device-colors'
+import { type DeviceDrawing, DeviceSideLayer } from '@/devices/device-frame'
+import { DeviceShadow } from '@/devices/device-shadow'
+import { AndroidSigns, IphoneSigns } from '@/devices/phone-signs'
 
 interface PhoneDeviceProps {
   // Seen from the front, without a visible side.
   isStraight: boolean
+  // 1 is a phone of PHONE_WIDTH. The metal is drawn for the size it gets.
+  scale?: number
   // The app draws under the status bar and the home line too.
   isFull?: boolean
   // The time, the signs and the home line are white, for a dark picture.
@@ -19,28 +24,13 @@ interface PhoneDeviceProps {
   children: ReactNode
 }
 
-interface PhoneKey {
-  name: string
-  side: 'left' | 'right'
-  top: number
-  height: number
-}
-
 interface PhoneBodyProps {
   isStraight: boolean
+  scale: number
   children: ReactNode
   // Which way it is turned: 1 shows its left side, -1 its right side.
   turnDirection: 1 | -1
-  radius: number
-  screenInset: number
-  metal: PhoneMetal
-  keys: readonly PhoneKey[]
-}
-
-interface PhoneMetal {
-  light: string
-  middle: string
-  dark: string
+  drawing: DeviceDrawing
 }
 
 export const PHONE_WIDTH = 282
@@ -55,19 +45,54 @@ const FAR_AWAY = 1900
 const EDGE_LAYERS = [9, 8, 7, 6, 5, 4, 3, 2, 1]
 const EDGE_STEP = 0.9
 
+const iphone: DeviceDrawing = {
+  shape: { width: PHONE_WIDTH, height: PHONE_HEIGHT, radius: 47 },
+  border: 10,
+  metal: titanium,
+  rimTimes: 1,
+  keys: [
+    { name: 'action', side: 'left', start: 116, length: 24 },
+    { name: 'volume up', side: 'left', start: 162, length: 46 },
+    { name: 'volume down', side: 'left', start: 220, length: 46 },
+    { name: 'side', side: 'right', start: 182, length: 74 },
+  ],
+  antennas: [
+    { side: 'left', start: 74 },
+    { side: 'right', start: 74 },
+    { side: 'left', start: PHONE_HEIGHT - 76 },
+    { side: 'right', start: PHONE_HEIGHT - 76 },
+  ],
+}
+
+const android: DeviceDrawing = {
+  shape: { width: PHONE_WIDTH, height: PHONE_HEIGHT, radius: 33 },
+  border: 8,
+  metal: aluminium,
+  rimTimes: 0.9,
+  keys: [
+    { name: 'volume', side: 'right', start: 132, length: 82 },
+    { name: 'side', side: 'right', start: 232, length: 42 },
+  ],
+  antennas: [
+    { side: 'top', start: 60 },
+    { side: 'left', start: 54 },
+    { side: 'right', start: PHONE_HEIGHT - 56 },
+    { side: 'bottom', start: PHONE_WIDTH - 62 },
+  ],
+}
+
 export function IphoneDevice({
   isStraight,
+  scale = 1,
   isFull = false,
   hasLightSigns = false,
   children,
 }: PhoneDeviceProps) {
   return (
     <PhoneBody
+      drawing={iphone}
       isStraight={isStraight}
-      keys={iphoneKeys}
-      metal={iphoneMetal}
-      radius={52}
-      screenInset={10}
+      scale={scale}
       turnDirection={1}
     >
       <View
@@ -83,7 +108,7 @@ export function IphoneDevice({
         <IphoneSigns color={pickSignColor(hasLightSigns)} />
       </View>
       <View style={looks.island}>
-        <Camera side={11} />
+        <CameraLens side={12} />
       </View>
 
       {children}
@@ -100,17 +125,16 @@ export function IphoneDevice({
 
 export function AndroidDevice({
   isStraight,
+  scale = 1,
   isFull = false,
   hasLightSigns = false,
   children,
 }: PhoneDeviceProps) {
   return (
     <PhoneBody
+      drawing={android}
       isStraight={isStraight}
-      keys={androidKeys}
-      metal={androidMetal}
-      radius={40}
-      screenInset={8}
+      scale={scale}
       turnDirection={-1}
     >
       <View
@@ -126,7 +150,7 @@ export function AndroidDevice({
         <AndroidSigns color={pickSignColor(hasLightSigns)} />
       </View>
       <View style={looks.lens}>
-        <Camera side={12} />
+        <CameraLens side={12} />
       </View>
 
       {children}
@@ -152,18 +176,14 @@ function pickSignColor(hasLightSigns: boolean) {
 
 function PhoneBody({
   isStraight,
+  scale,
   children,
   turnDirection,
-  radius,
-  screenInset,
-  metal,
-  keys,
+  drawing,
 }: PhoneBodyProps) {
   const [isUsed, setIsUsed] = useState(false)
   const facing = useFacing(isUsed, isStraight)
-
-  const screenWidth = PHONE_WIDTH - screenInset * 2
-  const screenHeight = PHONE_HEIGHT - screenInset * 2
+  const { width, height, radius } = drawing.shape
 
   const turn = facing.interpolate({
     inputRange: [0, 1],
@@ -183,21 +203,6 @@ function PhoneBody({
     ],
   }
 
-  const frameLook = {
-    padding: screenInset,
-    borderRadius: radius,
-    boxShadow: writeRim(metal),
-  }
-
-  // One pixel over the screen and one over the frame.
-  const screenEdgeLook = {
-    top: screenInset - 1,
-    bottom: screenInset - 1,
-    left: screenInset - 1,
-    right: screenInset - 1,
-    borderRadius: radius - screenInset + 1,
-  }
-
   function startUsing() {
     setIsUsed(true)
   }
@@ -208,47 +213,39 @@ function PhoneBody({
 
   return (
     <View
-      style={looks.phone}
       onBlur={stopUsing}
       onFocus={startUsing}
       onPointerEnter={startUsing}
       onPointerLeave={stopUsing}
     >
-      <GroundShadow />
+      <DeviceShadow
+        height={height * scale}
+        radius={radius * scale}
+        width={width * scale}
+      />
 
-      <Animated.View style={[looks.phone, turnLook]}>
-        {EDGE_LAYERS.map(function showLayer(layer) {
-          const slide = facing.interpolate({
-            inputRange: [0, 1],
-            outputRange: [-layer * EDGE_STEP * turnDirection, 0],
-          })
+      {/* Even a turn of nothing would make the letters softer. */}
+      <Animated.View style={isStraight == false && turnLook}>
+        {isStraight == false &&
+          EDGE_LAYERS.map(function showLayer(layer) {
+            const slide = facing.interpolate({
+              inputRange: [0, 1],
+              outputRange: [-layer * EDGE_STEP * turnDirection, 0],
+            })
 
-          return (
-            <Animated.View
-              key={layer}
-              style={[looks.layer, { transform: [{ translateX: slide }] }]}
-            >
-              <Metal
-                height={PHONE_HEIGHT}
-                radius={radius}
-                stops={shadeMetal(metal)}
-                width={PHONE_WIDTH}
-              />
-            </Animated.View>
-          )
-        })}
+            return (
+              <Animated.View
+                key={layer}
+                style={[looks.layer, { transform: [{ translateX: slide }] }]}
+              >
+                <DeviceSideLayer drawing={drawing} />
+              </Animated.View>
+            )
+          })}
 
-        {keys.map(function showKey(key) {
-          return <SideKey key={key.name} metal={metal} phoneKey={key} />
-        })}
-
-        <View style={[looks.frame, frameLook]}>
-          <View style={[looks.screen, { borderRadius: radius - screenInset }]}>
-            {children}
-            <Glass height={screenHeight} width={screenWidth} />
-          </View>
-          <View style={[looks.screenEdge, screenEdgeLook]} />
-        </View>
+        <DeviceBody drawing={drawing} scale={scale}>
+          <View style={looks.screen}>{children}</View>
+        </DeviceBody>
       </Animated.View>
     </View>
   )
@@ -278,161 +275,17 @@ function useFacing(isUsed: boolean, isStraight: boolean) {
   return facing
 }
 
-interface SideKeyProps {
-  phoneKey: PhoneKey
-  metal: PhoneMetal
-}
-
-function SideKey({ phoneKey, metal }: SideKeyProps) {
-  const keyLook = {
-    top: phoneKey.top,
-    height: phoneKey.height,
-    [phoneKey.side]: -3,
-    borderColor: metal.dark,
-    backgroundColor: metal.light,
-  }
-
-  return <View style={[looks.key, keyLook]} />
-}
-
-// Dark glass with a small blue reflection.
-function Camera({ side }: { side: number }) {
-  return (
-    <Svg aria-hidden height={side} viewBox="0 0 12 12" width={side}>
-      <Circle cx="6" cy="6" fill={LENS_GLASS} r="6" />
-      <Circle cx="6" cy="6" fill={LENS_BLUE} r="3.2" />
-      <Circle cx="4.500" cy="4" fill={LENS_SPARK} r="1.200" />
-    </Svg>
-  )
-}
-
-interface PhoneSignsProps {
-  color: string
-}
-
-// Signal, Wi-Fi and battery as iOS draws them.
-function IphoneSigns({ color }: PhoneSignsProps) {
-  return (
-    <Svg aria-hidden height={10} viewBox="0 0 66 12" width={56}>
-      <G fill={color}>
-        <Rect height="4" rx="1" width="3" x="0" y="8" />
-        <Rect height="6" rx="1" width="3" x="4.6" y="6" />
-        <Rect height="8.5" rx="1" width="3" x="9.2" y="3.5" />
-        <Rect height="11" rx="1" width="3" x="13.8" y="1" />
-        <Path d="M29.5 2.6c2.2 0 4.2.9 5.700 2.300l1.100-1.200A9.900 9.900 0 0 0 29.500 1a9.900 9.900 0 0 0-6.800 2.700l1.100 1.200a8.300 8.300 0 0 1 5.700-2.300Z" />
-        <Path d="M29.500 6.300c1.200 0 2.300.5 3.100 1.200l1.100-1.200a6.200 6.200 0 0 0-8.400 0l1.100 1.200a4.600 4.600 0 0 1 3.100-1.200Z" />
-        <Path d="M29.500 9.100c-.6 0-1.100.2-1.500.6l1.500 1.800 1.500-1.800c-.4-.4-.9-.6-1.500-.6Z" />
-        <Rect height="7" rx="1.8" width="16" x="43.5" y="2.5" />
-        <Rect height="4" opacity="0.45" rx="0.8" width="1.5" x="63" y="4" />
-      </G>
-      <Rect
-        fill="none"
-        height="10.5"
-        opacity="0.45"
-        rx="3.2"
-        stroke={color}
-        width="20"
-        x="41.5"
-        y="0.75"
-      />
-    </Svg>
-  )
-}
-
-// Wi-Fi, signal and battery as Android draws them.
-function AndroidSigns({ color }: PhoneSignsProps) {
-  return (
-    <Svg aria-hidden height={13} viewBox="0 0 50 13" width={50}>
-      <G fill={color}>
-        <Path d="M8 12 0 3.200a12.500 12.500 0 0 1 16 0Z" />
-        <Path d="M33 1v11H21Z" />
-        <Path d="M41 2.500h1.500V1h3v1.500H47a1 1 0 0 1 1 1V11a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V3.500a1 1 0 0 1 1-1Z" />
-      </G>
-    </Svg>
-  )
-}
-
-const iphoneMetal = { light: '#d9d5ce', middle: '#9c978f', dark: '#57534d' }
-const androidMetal = { light: '#8d9299', middle: '#4b4f56', dark: '#212429' }
-
-const iphoneKeys: PhoneKey[] = [
-  { name: 'action', side: 'left', top: 116, height: 26 },
-  { name: 'volume up', side: 'left', top: 164, height: 48 },
-  { name: 'volume down', side: 'left', top: 224, height: 48 },
-  { name: 'side', side: 'right', top: 184, height: 78 },
-]
-
-const androidKeys: PhoneKey[] = [
-  { name: 'side', side: 'right', top: 150, height: 42 },
-  { name: 'volume', side: 'right', top: 214, height: 84 },
-]
-
-function shadeMetal({ light, middle, dark }: PhoneMetal): ColorStop[] {
-  return [
-    { at: 0, color: light },
-    { at: 0.06, color: middle },
-    { at: 0.3, color: dark },
-    { at: 0.55, color: middle },
-    { at: 0.88, color: dark },
-    { at: 1, color: middle },
-  ]
-}
-
-// A polished rim, then the black border around the glass.
-function writeRim({ light, middle, dark }: PhoneMetal): string {
-  return [
-    `inset 0px 0px 0px 1.5px ${light}`,
-    `inset 0px 0px 0px 3px ${middle}`,
-    `inset 0px 0px 0px 4px ${dark}`,
-    'inset 0px 0px 3px 4px rgba(0, 0, 0, 0.9)',
-    '0px 40px 60px -30px rgba(10, 12, 20, 0.5)',
-  ].join(', ')
-}
-
-const LENS_GLASS = '#0a0d17'
-const LENS_BLUE = '#1b2340'
-const LENS_SPARK = '#6f86c9'
-const FRAME_BLACK = '#050506'
 const HOLE_BLACK = '#000000'
 
 const looks = StyleSheet.create({
-  phone: {
-    width: PHONE_WIDTH,
-    height: PHONE_HEIGHT,
-  },
   layer: {
     position: 'absolute',
     top: 0,
     left: 0,
-    width: PHONE_WIDTH,
-    height: PHONE_HEIGHT,
-  },
-  key: {
-    position: 'absolute',
-    width: 5,
-    borderWidth: 1,
-    borderRadius: 2,
-  },
-  frame: {
-    width: PHONE_WIDTH,
-    height: PHONE_HEIGHT,
-    borderCurve: 'continuous',
-    backgroundColor: FRAME_BLACK,
   },
   screen: {
     flex: 1,
-    overflow: 'hidden',
-    borderCurve: 'continuous',
     backgroundColor: design.background,
-  },
-  // Browsers cut the straight and the round part of a screen between two pixels
-  // differently, which left a step in its edge. This line covers it.
-  screenEdge: {
-    position: 'absolute',
-    borderWidth: 2,
-    borderColor: FRAME_BLACK,
-    borderCurve: 'continuous',
-    pointerEvents: 'none',
   },
   status: {
     flexDirection: 'row',
@@ -485,21 +338,21 @@ const looks = StyleSheet.create({
     position: 'absolute',
     top: 11,
     zIndex: 1,
-    width: 76,
+    width: 80,
     height: 24,
     alignItems: 'flex-end',
     alignSelf: 'center',
     justifyContent: 'center',
-    paddingEnd: 8,
+    paddingEnd: 6,
     borderRadius: 12,
     backgroundColor: HOLE_BLACK,
   },
   lens: {
     position: 'absolute',
-    top: 12,
+    top: 11,
     zIndex: 1,
-    width: 18,
-    height: 18,
+    width: 17,
+    height: 17,
     alignItems: 'center',
     alignSelf: 'center',
     justifyContent: 'center',

@@ -1,42 +1,50 @@
 import { usePathname } from 'expo-router'
 import { type ReactNode, useState } from 'react'
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from 'react-native'
+import { ScrollView, StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
 
-import en from '../en.json'
+import { ComponentList } from './component-list'
+import { useIsInDevice } from './device-page'
 import { docsColors } from './docs-colors'
 import { DocsFooter } from './docs-footer'
-import { type DocsGroup, type DocsLink, docsGroups } from './docs-groups'
-import { DocsNavLink } from './docs-nav-link'
+import { componentLinks } from './docs-groups'
 import { DocsPageBody } from './docs-page-body'
 import { DocsTopBar, topBarHeight } from './docs-top-bar'
 import { PageArrivalContext, usePageArrival } from './page-arrival'
 import { PageWait } from './page-wait'
+import { SCROLLER_ID } from './section-glide'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
-import { narrowestWindowWithMenu } from './window-widths'
-
-const sideMenuWidth = 248
+import {
+  narrowestWindowWithList,
+  narrowestWindowWithRow,
+  pageSide,
+  pageStart,
+} from './window-widths'
 
 interface DocsShellProps {
   children: ReactNode
 }
 
 export function DocsShell({ children }: DocsShellProps) {
+  // On the phone or the tablet of the stage there is only the component.
+  if (useIsInDevice()) {
+    return children
+  }
+
+  return <WebsiteFrame>{children}</WebsiteFrame>
+}
+
+function WebsiteFrame({ children }: DocsShellProps) {
   const pathname = usePathname()
   const { isPageLoading, reportArrival } = usePageArrival()
   const [menuOpenedOn, setMenuOpenedOn] = useState<string | null>(null)
 
-  const viewport = useWindowDimensions()
-  const isNarrow = viewport.width < narrowestWindowWithMenu
-  const isMenuOpen = isNarrow && menuOpenedOn == pathname
+  const isMenuOpen = menuOpenedOn == pathname
   const isFrontPage = pathname == '/'
+  const isComponentPage = componentLinks.some(function leadsHere(link) {
+    return link.href == pathname
+  })
 
   function handleMenuToggle() {
     if (isMenuOpen) {
@@ -57,30 +65,30 @@ export function DocsShell({ children }: DocsShellProps) {
           onMenuToggle={handleMenuToggle}
         />
 
-        <View style={looks.columns}>
+        <View style={looks.belowTopBar}>
           {isFrontPage && (
             <ScrollView id="front-page" role="main" style={looks.frontPage}>
               {children}
+              <DocsFooter isBesideList={false} />
             </ScrollView>
           )}
 
           {isFrontPage == false && (
-            <>
-              <WindowBox
-                id="docs-side-menu"
-                style={looks.sideMenu}
-                windowLooks={sideMenuLooks}
-              >
-                <DocsMenu rowHeight="mouse" />
-              </WindowBox>
+            <ScrollView
+              key={pathname}
+              contentContainerStyle={looks.pageColumn}
+              id={SCROLLER_ID}
+              keyboardShouldPersistTaps="handled"
+              role="main"
+              style={looks.page}
+            >
+              {isComponentPage && (
+                <DocsPageBody isPageLoading={isPageLoading}>
+                  {children}
+                </DocsPageBody>
+              )}
 
-              <ScrollView
-                key={pathname}
-                contentContainerStyle={looks.pageColumn}
-                keyboardShouldPersistTaps="handled"
-                role="main"
-                style={looks.page}
-              >
+              {isComponentPage == false && (
                 <WindowBox
                   id="docs-page"
                   style={looks.pagePadding}
@@ -90,57 +98,22 @@ export function DocsShell({ children }: DocsShellProps) {
                     {children}
                   </DocsPageBody>
                 </WindowBox>
+              )}
 
-                {isPageLoading == false && <DocsFooter />}
-              </ScrollView>
-            </>
+              {isPageLoading == false && <DocsFooter isBesideList={true} />}
+            </ScrollView>
           )}
 
-          {isMenuOpen && (
-            <View style={[looks.narrowMenu, isFrontPage && looks.belowTopBar]}>
-              <DocsMenu rowHeight="finger" />
-            </View>
-          )}
+          <View style={[looks.overPage, isFrontPage && looks.belowFloatingBar]}>
+            <ComponentList isDrawer={isFrontPage} isDrawerOpen={isMenuOpen} />
+          </View>
 
-          <WindowBox
-            id="docs-page-wait"
-            style={[looks.wait, isFrontPage == false && looks.besideSideMenu]}
-            windowLooks={waitLooks}
-          >
+          <View style={looks.wait}>
             <PageWait isPageLoading={isPageLoading} />
-          </WindowBox>
+          </View>
         </View>
       </View>
     </PageArrivalContext>
-  )
-}
-
-interface DocsMenuProps {
-  rowHeight: 'mouse' | 'finger'
-}
-
-function DocsMenu({ rowHeight }: DocsMenuProps) {
-  function showGroup(group: DocsGroup) {
-    return (
-      <View key={group.title} style={looks.group}>
-        <Text style={looks.groupTitle}>{group.title}</Text>
-        {group.links.map(showLink)}
-      </View>
-    )
-  }
-
-  function showLink(link: DocsLink) {
-    return <DocsNavLink key={link.href} link={link} rowHeight={rowHeight} />
-  }
-
-  return (
-    <ScrollView
-      accessibilityLabel={en.mainMenu}
-      contentContainerStyle={looks.menuGroups}
-      role="navigation"
-    >
-      {docsGroups.map(showGroup)}
-    </ScrollView>
   )
 }
 
@@ -150,39 +123,9 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: design.background,
   },
-  columns: {
+  belowTopBar: {
     flex: 1,
     minHeight: 0,
-    flexDirection: 'row',
-  },
-  sideMenu: {
-    width: sideMenuWidth,
-    borderEndWidth: 1,
-    borderEndColor: docsColors.hairline,
-  },
-  narrowMenu: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    start: 0,
-    end: 0,
-    backgroundColor: design.background,
-  },
-  menuGroups: {
-    paddingHorizontal: 14,
-    paddingTop: 24,
-    paddingBottom: 48,
-    gap: 28,
-  },
-  group: {
-    gap: 1,
-  },
-  groupTitle: {
-    color: design.foreground,
-    fontSize: 13,
-    fontWeight: '600',
-    paddingHorizontal: 10,
-    paddingBottom: 6,
   },
   page: {
     flex: 1,
@@ -193,8 +136,8 @@ const looks = StyleSheet.create({
   },
   pagePadding: {
     width: '100%',
-    alignItems: 'center',
-    paddingHorizontal: 48,
+    paddingStart: pageStart,
+    paddingEnd: pageSide,
     paddingTop: 48,
     paddingBottom: 80,
   },
@@ -202,7 +145,15 @@ const looks = StyleSheet.create({
     flex: 1,
     backgroundColor: docsColors.page,
   },
-  belowTopBar: {
+  overPage: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    start: 0,
+    end: 0,
+    pointerEvents: 'box-none',
+  },
+  belowFloatingBar: {
     top: topBarHeight,
   },
   wait: {
@@ -213,22 +164,15 @@ const looks = StyleSheet.create({
     end: 0,
     pointerEvents: 'none',
   },
-  besideSideMenu: {
-    start: sideMenuWidth,
-  },
 })
-
-const waitLooks: WindowLook[] = [
-  { below: narrowestWindowWithMenu, look: { insetInlineStart: 0 } },
-]
-
-const sideMenuLooks: WindowLook[] = [
-  { below: narrowestWindowWithMenu, look: { display: 'none' } },
-]
 
 const pagePaddingLooks: WindowLook[] = [
   {
-    below: narrowestWindowWithMenu,
-    look: { paddingInline: 20, paddingTop: 32, paddingBottom: 56 },
+    below: narrowestWindowWithList,
+    look: { paddingInlineStart: pageSide },
+  },
+  {
+    below: narrowestWindowWithRow,
+    look: { paddingInline: 16, paddingTop: 32, paddingBottom: 56 },
   },
 ]

@@ -1,12 +1,7 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-import {
-  AndroidDevice,
-  IphoneDevice,
-  PHONE_HEIGHT,
-  PHONE_WIDTH,
-} from '@/home/phone-device'
+import { AndroidDevice, IphoneDevice, PHONE_WIDTH } from '@/home/phone-device'
 
 import { WindowPhone } from './window-phone'
 
@@ -70,8 +65,19 @@ export function PhoneStage({
     transform: [{ scale: screenScale }],
   }
 
+  let scale = 1
+
+  if (width != null) {
+    scale = width / PHONE_WIDTH
+  }
+
   const phone = (
-    <Device hasLightSigns={hasLightSigns} isFull={isFull} isStraight={true}>
+    <Device
+      hasLightSigns={hasLightSigns}
+      isFull={isFull}
+      isStraight={true}
+      scale={scale}
+    >
       <View style={looks.room}>
         <View style={[looks.screen, screenLook]}>{children}</View>
       </View>
@@ -82,23 +88,10 @@ export function PhoneStage({
     return <WindowPhone>{phone}</WindowPhone>
   }
 
-  const deviceScale = width / PHONE_WIDTH
-
-  return (
-    <View style={{ width, height: PHONE_HEIGHT * deviceScale }}>
-      <View style={[looks.device, { transform: [{ scale: deviceScale }] }]}>
-        {phone}
-      </View>
-    </View>
-  )
+  return phone
 }
 
 const looks = StyleSheet.create({
-  device: {
-    width: PHONE_WIDTH,
-    height: PHONE_HEIGHT,
-    transformOrigin: 'top left',
-  },
   room: {
     flex: 1,
   },
