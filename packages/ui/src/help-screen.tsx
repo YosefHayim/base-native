@@ -22,6 +22,7 @@ import {
 import { Icon } from './icon'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenMoment } from './screen-moment'
 import { Text, TextInput } from './text'
 import { useWords } from './use-words'
 
@@ -156,8 +157,11 @@ export function HelpScreen({
       <SearchField words={words} typed={typed} onType={setTyped} />
 
       {isSearching && (
-        <View>
-          <View accessibilityLiveRegion="polite">
+        <View style={isNothingFound && looks.wholeRoom}>
+          <View
+            accessibilityLiveRegion="polite"
+            style={isNothingFound && looks.wholeRoom}
+          >
             {isNothingFound == false && (
               <Text style={looks.topic}>
                 {words.answers(foundQuestions.length)}
@@ -165,12 +169,11 @@ export function HelpScreen({
             )}
 
             {isNothingFound && (
-              <View style={looks.nothing}>
-                <Text style={looks.nothingTitle}>
-                  {words.noAnswers(search)}
-                </Text>
-                <Text style={looks.nothingLine}>{words.noAnswersLine}</Text>
-              </View>
+              <ScreenMoment
+                line={words.noAnswersLine}
+                size="small"
+                title={words.noAnswers(search)}
+              />
             )}
           </View>
 
@@ -599,21 +602,8 @@ function describeLooks(design: Design) {
       fontSize: 15,
       fontWeight: '600',
     },
-    nothing: {
-      gap: 8,
-      paddingTop: 8,
-    },
-    nothingTitle: {
-      color: design.foreground,
-      fontSize: 20,
-      fontWeight: '600',
-      letterSpacing: -0.3,
-      lineHeight: 27,
-    },
-    nothingLine: {
-      color: design.mutedForeground,
-      fontSize: 16,
-      lineHeight: 24,
+    wholeRoom: {
+      flexGrow: 1,
     },
     passedOn: {
       color: design.mutedForeground,

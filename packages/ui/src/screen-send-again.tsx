@@ -21,6 +21,8 @@ interface ScreenSendAgainProps {
   words: ScreenSendAgainWords
   secondsLeft: number
   isSending: boolean
+  // For a screen whose words stand in the middle.
+  isCentered?: boolean
   onSendAgain: () => void
   onOtherEmail?: (() => void) | undefined
 }
@@ -35,6 +37,7 @@ export function ScreenSendAgain({
   words,
   secondsLeft,
   isSending,
+  isCentered = false,
   onSendAgain,
   onOtherEmail,
 }: ScreenSendAgainProps) {
@@ -44,7 +47,7 @@ export function ScreenSendAgain({
   const canSendAgain = isCounting == false && isSending == false
 
   return (
-    <View style={looks.row}>
+    <View style={[looks.row, isCentered && looks.centeredRow]}>
       {isCounting && isSending == false && (
         <View style={looks.link}>
           <Text style={looks.counting}>
@@ -96,6 +99,9 @@ function describeLooks(design: Design) {
       flexWrap: 'wrap',
       justifyContent: 'space-between',
       columnGap: 24,
+    },
+    centeredRow: {
+      justifyContent: 'center',
     },
     link: {
       minHeight: 44,
