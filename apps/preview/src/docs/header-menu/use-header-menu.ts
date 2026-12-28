@@ -51,6 +51,8 @@ export function useHeaderMenu() {
   const waitingName = useRef<MenuName | null>(null)
   // After a press on a link, the panel stays away until the mouse has left.
   const isResting = useRef(false)
+  // Its first link takes the focus as soon as the panel is drawn.
+  const isEntering = useRef(false)
 
   async function loadPanels() {
     if (loadedPanels == null) {
@@ -175,15 +177,9 @@ export function useHeaderMenu() {
     walkWithArrows(event)
   })
 
-  async function openAndEnter(name: MenuName) {
-    await loadPanels()
+  function openAndEnter(name: MenuName) {
+    isEntering.current = true
     openMenu(name, true)
-    // The panel is drawn before its first link can take the focus.
-    requestAnimationFrame(function waitForDrawing() {
-      requestAnimationFrame(function enterPanel() {
-        document.querySelector<HTMLElement>(`#menu-panel-${name} a`)?.focus()
-      })
-    })
   }
 
   const prepare = useEffectEvent(function prepare() {
@@ -243,14 +239,21 @@ export function useHeaderMenu() {
   }, [])
 
   useLayoutEffect(
-    function measurePanel() {
+    function placeDrawnPanel() {
       if (menu.isOpen == false || menu.name == null || panels == null) {
         return
       }
 
       setPlace(readPlace(menu.name))
+
+      if (isEntering.current) {
+        isEntering.current = false
+        document
+          .querySelector<HTMLElement>(`#menu-panel-${menu.name} a`)
+          ?.focus({ preventScroll: true })
+      }
     },
-    [menu.isOpen, menu.name, panels],
+    [menu, panels],
   )
 
   return { menu, panels, place, pressButton }

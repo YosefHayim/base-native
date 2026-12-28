@@ -22,7 +22,7 @@ export const headerMenuRules = [
   `.menu-plate[data-gliding=true]{transition:transform .36s ${MOVE},width .36s ${MOVE},height .36s ${MOVE},opacity .16s,visibility .16s}`,
   '@keyframes menuPlate{from{opacity:0;margin-top:-6px}}',
   '.menu-panel{transition:opacity .12s,visibility .12s}',
-  `.menu-panel[data-open=true]{visibility:visible;opacity:1;animation:menuPanel .3s ${MOVE}}`,
+  `.menu-panel[data-open=true]{visibility:visible;opacity:1;transition:none;animation:menuPanel .3s ${MOVE}}`,
   '@keyframes menuPanel{from{opacity:0;transform:translateY(6px)}}',
   // Without this the mouse would leave the menu between a word and its panel.
   '.menu-panel[data-open=true]::before{content:"";position:absolute;inset:-14px 0 auto;height:14px}',

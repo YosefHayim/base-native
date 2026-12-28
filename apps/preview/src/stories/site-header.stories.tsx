@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, waitFor, within } from 'storybook/test'
+import { expect, screen, waitFor, within } from 'storybook/test'
 
 import ButtonRoute from '@/app/(docs)/components/button'
 import copy from '@/copy/site-header.json'
@@ -114,10 +114,10 @@ async function searchAssistants({ canvas, userEvent }: PlayStep) {
   await canvas.findByRole('heading', { level: 1, name: 'Button' })
   await userEvent.click(canvas.getByRole('button', { name: en.copyPageMore }))
 
-  const search = canvas.getByRole('searchbox', {
+  const search = await screen.findByRole('searchbox', {
     name: copy.assistants.search,
   })
-  const rows = within(canvas.getByTestId('assistant-rows'))
+  const rows = within(screen.getByTestId('assistant-rows'))
 
   await expect(rows.getByText('Claude')).toBeInTheDocument()
 
