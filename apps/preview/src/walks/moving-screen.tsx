@@ -23,6 +23,7 @@ import {
   type ScreenMovement,
   type ScreenRoom,
 } from './screen-movements'
+import { InFrontContext } from './use-is-away'
 import { useSwipeBack } from './use-swipe-back'
 
 interface MovingScreenProps {
@@ -213,7 +214,7 @@ export function MovingScreen({
       ]}
       {...swipe}
     >
-      {children}
+      <InFrontContext value={isBehind == false}>{children}</InFrontContext>
 
       {shade != null && (
         <Animated.View

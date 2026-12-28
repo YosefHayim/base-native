@@ -3,10 +3,13 @@ import { useEffect, useRef, useState } from 'react'
 import { type AccessStatus, readAccessProblem } from './access-rules'
 import { photographVideo } from './local-files.web'
 import { stopStream } from './stop-stream'
+import { useIsAway } from './use-is-away'
 import type { CameraSide } from './use-live-camera'
 
-// The camera of this computer or phone. It is on only while its screen is open.
+// The camera of this computer or phone. It is on only while somebody can see its
+// screen.
 export function useLiveCamera(side: CameraSide) {
+  const isAway = useIsAway()
   const video = useRef<HTMLVideoElement>(null)
   const [status, setStatus] = useState<AccessStatus>('asking')
   const [tryCount, setTryCount] = useState(0)
@@ -14,6 +17,10 @@ export function useLiveCamera(side: CameraSide) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: another try starts the camera again.
   useEffect(
     function startCamera() {
+      if (isAway) {
+        return
+      }
+
       let stream: MediaStream | null = null
       let isGone = false
 
@@ -52,7 +59,7 @@ export function useLiveCamera(side: CameraSide) {
         stopStream(stream)
       }
     },
-    [side, tryCount],
+    [side, tryCount, isAway],
   )
 
   let look = looks.picture

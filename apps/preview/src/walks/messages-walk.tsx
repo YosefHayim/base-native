@@ -33,7 +33,6 @@ import { SharedScreen } from './shared-screen'
 import { useAttachments } from './use-attachments'
 import { useCall } from './use-call'
 import { useChats } from './use-chats'
-import { useDictation } from './use-dictation'
 
 type MessagesScreen =
   | { name: 'inbox' }
@@ -97,7 +96,8 @@ export function MessagesWalk({
   }
 
   const attachments = useAttachments()
-  const dictation = useDictation()
+  const [isChatBusy, setIsChatBusy] = useState(false)
+  const [hasAgreed, setHasAgreed] = useState(false)
   const chats = useChats({
     shownPersonId,
     onAnswered(personId, answerNumber) {
@@ -114,9 +114,7 @@ export function MessagesWalk({
 
   useEffect(function noticeWork() {
     isBusy.current =
-      topScreen?.name != 'conversation' ||
-      attachments.isWorking ||
-      dictation.status != 'off'
+      topScreen?.name != 'conversation' || attachments.hasDrafts || isChatBusy
   })
 
   useEffect(function stayQuietAfterwards() {
@@ -383,11 +381,17 @@ export function MessagesWalk({
     return (
       <ChatScreen
         attachments={attachments}
-        dictation={dictation}
+        dictationAgreement={{
+          hasAgreed,
+          onAgree() {
+            setHasAgreed(true)
+          },
+        }}
         chat={chat}
         chats={chats}
         insets={insets}
         onBack={moves.goBack}
+        onBusyChange={setIsChatBusy}
         onCall={callPerson}
         onOpenCamera={function openCamera() {
           moves.open({ name: 'camera', personId }, 'cover')

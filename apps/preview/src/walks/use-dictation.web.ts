@@ -7,7 +7,11 @@ import {
   joinHeardParts,
   readDictationProblem,
 } from './dictation-rules'
-import type { Dictation, DictationStatus } from './use-dictation'
+import type {
+  Dictation,
+  DictationAgreement,
+  DictationStatus,
+} from './use-dictation'
 import { useIsInBrowser } from './use-is-in-browser'
 
 interface HeardEvent extends Event {
@@ -94,15 +98,16 @@ async function readyToHearHere(): Promise<'ready' | DictationProblem> {
   return 'offline'
 }
 
-export function useDictation(): Dictation {
+export function useDictation({
+  hasAgreed,
+  onAgree,
+}: DictationAgreement): Dictation {
   const isSupported = useIsInBrowser(canListen)
   const [status, setStatus] = useState<DictationStatus>('off')
   const [heardWords, setHeardWords] = useState('')
   const [level, setLevel] = useState(0)
   const listener = useRef<SpeechListener | null>(null)
   const quieting = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  // Until the page is loaded again.
-  const hasAgreed = useRef(false)
   // Goes up with every start and every end. Whoever closes it while the words
   // still load isn't heard afterwards.
   const newestStart = useRef(0)
@@ -203,7 +208,7 @@ export function useDictation(): Dictation {
     level,
 
     start() {
-      if (hasAgreed.current == false) {
+      if (hasAgreed == false) {
         setStatus('asking')
         return
       }
@@ -212,7 +217,7 @@ export function useDictation(): Dictation {
     },
 
     agree() {
-      hasAgreed.current = true
+      onAgree()
       prepareAndListen()
     },
 

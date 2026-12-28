@@ -9,6 +9,7 @@ import { AccessNote } from './access-note'
 import type { FileFacts, SentFile } from './file-rules'
 import { messagesWords, microphoneProblemWords } from './messages-data'
 import { cutNote } from './sound-rules'
+import { useIsAway } from './use-is-away'
 import { type HeardSound, useVoiceRecorder } from './use-voice-recorder'
 
 interface ChatRecorderProps {
@@ -72,8 +73,26 @@ export function ChatRecorder({
     [note, sentPart],
   )
 
+  const isAway = useIsAway()
   const wasHeld = useRef(isHeld)
-  const stopRecording = useEffectEvent(stop)
+  const stopRecording = useEffectEvent(function stopRecording() {
+    // Nothing was said yet, and a late answer of the browser is not used.
+    if (status == 'asking') {
+      onClose()
+      return
+    }
+
+    stop()
+  })
+
+  useEffect(
+    function stopWhenAway() {
+      if (isAway) {
+        stopRecording()
+      }
+    },
+    [isAway],
+  )
 
   useEffect(
     function stopWhenLetGo() {

@@ -4,7 +4,12 @@ import { expect, fn, waitFor } from 'storybook/test'
 
 import { MessagesWalk } from '@/walks/messages-walk'
 
-import { findInFront, pressInFront } from './walk-steps'
+import {
+  changePageVisibility,
+  findInFront,
+  isGoneFromFront,
+  pressInFront,
+} from './walk-steps'
 
 const meta = {
   title: 'Walk through speech in a message',
@@ -222,17 +227,154 @@ export const NoDictationThatSendsTheSoundAway: Story = {
   play: offersNoDictation,
 }
 
+async function startDictating(step: PlayStep) {
+  await pressInFront(step, 'Dictate')
+  await pressInFront(step, 'Start')
+  await waitFor(async function hearsHere() {
+    await expect(startHearing).toHaveBeenCalledTimes(1)
+  })
+}
+
+async function dictateUnderAProfile(step: PlayStep) {
+  await startDictating(step)
+  await expect(endHearing).not.toHaveBeenCalled()
+  await pressInFront(step, /^Noa Levi ?Online/)
+  await waitFor(async function hearsNothing() {
+    await expect(endHearing).toHaveBeenCalled()
+  })
+}
+
+export const AProfileOverTheChatEndsTheListening: Story = {
+  beforeEach: connectFakeHearing,
+  play: dictateUnderAProfile,
+}
+
+async function dictateInAHiddenPage(step: PlayStep) {
+  await startDictating(step)
+  await expect(endHearing).not.toHaveBeenCalled()
+  changePageVisibility('hidden')
+  await waitFor(async function hearsNothing() {
+    await expect(endHearing).toHaveBeenCalled()
+  })
+}
+
+export const AHiddenPageEndsTheListening: Story = {
+  beforeEach() {
+    const giveHearingBack = connectFakeHearing()
+
+    return function showAgain() {
+      changePageVisibility('visible')
+      giveHearingBack()
+    }
+  },
+  play: dictateInAHiddenPage,
+}
+
+async function dictateInTwoChats(step: PlayStep) {
+  await pressInFront(step, /^Studio friends/)
+  await findInFront(step, 'textbox', 'Message')
+  await pressInFront(step, /^Studio friends/)
+  await pressInFront(step, /^Omer Katz/)
+  await pressInFront(step, 'Message')
+  await startDictating(step)
+  readHearing().onresult({ results: [[{ transcript: 'only for Omer' }]] })
+
+  const field = await findInFront(step, 'textbox', 'Message')
+
+  await waitFor(function wordsArrive() {
+    expect(field).toHaveValue('Only for Omer')
+  })
+
+  const fieldBelow = step.canvasElement.querySelector('[inert] textarea')
+
+  await expect(fieldBelow).toHaveValue('')
+}
+
+export const DictatedWordsStayInOneChat: Story = {
+  args: { startsAt: 'inbox' },
+  beforeEach: connectFakeHearing,
+  play: dictateInTwoChats,
+}
+
+interface FakeVoice {
+  localService: boolean
+  lang: string
+}
+
 const speak = fn()
+const voiceAtHome: FakeVoice = { localService: true, lang: 'en-GB' }
+const voiceOnline: FakeVoice = { localService: false, lang: 'en-US' }
+
+// Speaks to the test. The real one refuses voices that it doesn't know.
+class FakeUtterance extends EventTarget {
+  voice: FakeVoice | null = null
+  lang = ''
+  text: string
+
+  constructor(text: string) {
+    super()
+    this.text = text
+  }
+}
+
+function connectVoices(voices: readonly FakeVoice[]) {
+  return function replaceVoices() {
+    const browserVoice = window.speechSynthesis
+    const RealUtterance = window.SpeechSynthesisUtterance
+
+    speak.mockReset()
+    Object.assign(browserVoice, {
+      speak,
+      getVoices() {
+        return voices
+      },
+    })
+    Object.assign(window, { SpeechSynthesisUtterance: FakeUtterance })
+
+    return function giveBack() {
+      Reflect.deleteProperty(browserVoice, 'speak')
+      Reflect.deleteProperty(browserVoice, 'getVoices')
+      window.SpeechSynthesisUtterance = RealUtterance
+    }
+  }
+}
+
+async function offersNoReading(step: PlayStep) {
+  await pressInFront(step, /Nine\. The tenth/)
+  await findInFront(step, 'button', /^Copy/)
+  await isGoneFromFront(step, 'button', 'Read aloud')
+}
+
+export const AnOnlineVoiceIsNeverOffered: Story = {
+  beforeEach: connectVoices([voiceOnline]),
+  play: offersNoReading,
+}
+
+export const VoicesThatComeLaterAreOfferedThen: Story = {
+  beforeEach: connectVoices([]),
+  play: async function waitForAVoice(step) {
+    await offersNoReading(step)
+
+    Object.assign(window.speechSynthesis, {
+      getVoices() {
+        return [voiceAtHome]
+      },
+    })
+    window.speechSynthesis.dispatchEvent(new Event('voiceschanged'))
+    await expect(await findInFront(step, 'button', 'Read aloud')).toBeVisible()
+  },
+}
 
 async function readAMessage(step: PlayStep) {
   await pressInFront(step, /Nine\. The tenth/)
   await pressInFront(step, 'Read aloud')
 
-  const speech: SpeechSynthesisUtterance = speak.mock.calls[0]?.[0]
+  const speech: FakeUtterance = speak.mock.calls[0]?.[0]
 
   await expect(speech.text).toBe(
     'Nine. The tenth is now a very good pen holder.',
   )
+  await expect(speech.voice).toBe(voiceAtHome)
   await expect(await findInFront(step, 'button', 'Stop reading')).toBeVisible()
 
   speech.dispatchEvent(new Event('end'))
@@ -240,16 +382,7 @@ async function readAMessage(step: PlayStep) {
 }
 
 export const AMessageIsReadAloud: Story = {
-  beforeEach() {
-    const realSpeak = window.speechSynthesis.speak
-
-    speak.mockReset()
-    window.speechSynthesis.speak = speak
-
-    return function giveBack() {
-      window.speechSynthesis.speak = realSpeak
-    }
-  },
+  beforeEach: connectVoices([voiceOnline, voiceAtHome]),
   play: readAMessage,
 }
 

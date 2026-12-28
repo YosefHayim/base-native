@@ -4,7 +4,12 @@ import { expect, fn, waitFor } from 'storybook/test'
 
 import { MessagesWalk } from '@/walks/messages-walk'
 
-import { findInFront, isGoneFromFront, pressInFront } from './walk-steps'
+import {
+  changePageVisibility,
+  findInFront,
+  isGoneFromFront,
+  pressInFront,
+} from './walk-steps'
 
 const meta = {
   title: 'Walk through voice messages',
@@ -209,6 +214,168 @@ export const ALateYesAfterLeavingRecordsNothing: Story = {
     })
   }),
   play: leaveBeforeTheAnswer,
+}
+
+const hearHere = connectFakeMicrophone(async function hearTone() {
+  return hearATone()
+})
+
+async function isMicrophoneOff() {
+  await waitFor(async function microphoneIsOff() {
+    await expect(await readMicrophone()).toBe('ended')
+  })
+}
+
+function coverWith(button: string | RegExp) {
+  return async function coverWhileRecording(step: PlayStep) {
+    await pressInFront(step, RECORD)
+    await findInFront(step, 'button', 'Stop recording')
+    await pressInFront(step, button)
+    await isMicrophoneOff()
+  }
+}
+
+export const AProfileOverTheChatTurnsTheMicrophoneOff: Story = {
+  beforeEach: hearHere,
+  play: async function comeBackToTheNote(step) {
+    await coverWith(/^Noa Levi ?Online/)(step)
+
+    // What was said until then waits to be heard or sent.
+    await pressInFront(step, 'Back')
+    await expect(await findInFront(step, 'button', 'Send')).toBeEnabled()
+  },
+}
+
+export const ACallOverTheChatTurnsTheMicrophoneOff: Story = {
+  beforeEach: hearHere,
+  play: coverWith('Video call'),
+}
+
+export const APhotoOverTheChatTurnsTheMicrophoneOff: Story = {
+  beforeEach: hearHere,
+  play: coverWith('blue-bowl.jpg'),
+}
+
+export const AHiddenPageTurnsTheMicrophoneOff: Story = {
+  beforeEach() {
+    const giveMicrophoneBack = hearHere()
+
+    return function showAgain() {
+      changePageVisibility('visible')
+      giveMicrophoneBack()
+    }
+  },
+  play: async function lookAtAnotherTab(step) {
+    await pressInFront(step, RECORD)
+    await findInFront(step, 'button', 'Stop recording')
+    changePageVisibility('hidden')
+    await isMicrophoneOff()
+
+    changePageVisibility('visible')
+    await expect(await findInFront(step, 'button', 'Send')).toBeEnabled()
+    await expect(askForMicrophone).toHaveBeenCalledOnce()
+  },
+}
+
+async function openAnotherChatWhileRecording(step: PlayStep) {
+  await pressInFront(step, /^Studio friends/)
+  await pressInFront(step, RECORD)
+  await findInFront(step, 'button', 'Stop recording')
+  await pressInFront(step, /^Studio friends/)
+  await pressInFront(step, /^Omer Katz/)
+  await pressInFront(step, 'Message')
+
+  await expect(await findInFront(step, 'button', RECORD)).toBeVisible()
+  await expect(await findInFront(step, 'textbox', 'Message')).toBeVisible()
+  await isMicrophoneOff()
+  await expect(askForMicrophone).toHaveBeenCalledOnce()
+}
+
+export const AnotherChatNeverRecordsWithoutAPress: Story = {
+  args: { startsAt: 'inbox' },
+  beforeEach: hearHere,
+  play: openAnotherChatWhileRecording,
+}
+
+const HOLD_MILLISECONDS = 400
+
+async function letGoBeforeItStarts(step: PlayStep) {
+  const button = await findInFront(step, 'button', RECORD)
+
+  await step.userEvent.pointer({ keys: '[MouseLeft>]', target: button })
+  await waitFor(
+    async function browserAsks() {
+      await expect(askForMicrophone).toHaveBeenCalledOnce()
+    },
+    { timeout: HOLD_MILLISECONDS * 5 },
+  )
+  window.dispatchEvent(new PointerEvent('pointerup'))
+  answerLater(hearATone())
+
+  await isMicrophoneOff()
+  await expect(await findInFront(step, 'textbox', 'Message')).toBeVisible()
+}
+
+export const AShortHoldRecordsNothing: Story = {
+  beforeEach: connectFakeMicrophone(function askSlowly() {
+    return new Promise(function wait(answer) {
+      answerLater = answer
+    })
+  }),
+  play: letGoBeforeItStarts,
+}
+
+function filmABlueWall() {
+  const wall = document.createElement('canvas')
+  const paint = wall.getContext('2d')
+
+  paint?.fillRect(0, 0, wall.width, wall.height)
+
+  return wall.captureStream()
+}
+
+async function readCameras() {
+  const cameras: MediaStream[] = await Promise.all(
+    askForMicrophone.mock.results.map(function readAnswer({ value }) {
+      return value
+    }),
+  )
+
+  return cameras.map(function readState(camera) {
+    return camera.getTracks()[0]?.readyState
+  })
+}
+
+async function hideTheCamera(step: PlayStep) {
+  await pressInFront(step, 'Attach a file')
+  await pressInFront(step, 'Camera')
+  await waitFor(async function cameraIsOn() {
+    await expect(await readCameras()).toEqual(['live'])
+  })
+
+  changePageVisibility('hidden')
+  await waitFor(async function cameraIsOff() {
+    await expect(await readCameras()).toEqual(['ended'])
+  })
+
+  changePageVisibility('visible')
+  await waitFor(async function cameraIsOnAgain() {
+    await expect(await readCameras()).toEqual(['ended', 'live'])
+  })
+}
+
+export const AHiddenPageTurnsTheCameraOff: Story = {
+  beforeEach() {
+    const giveCameraBack = connectFakeMicrophone(async function film() {
+      return filmABlueWall()
+    })()
+
+    return function showAgain() {
+      changePageVisibility('visible')
+      giveCameraBack()
+    }
+  },
+  play: hideTheCamera,
 }
 
 const looks = StyleSheet.create({

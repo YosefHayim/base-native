@@ -19,9 +19,15 @@ export interface Dictation {
   close: () => void
 }
 
+// Somebody agrees once for all chats, until the page is loaded again.
+export interface DictationAgreement {
+  hasAgreed: boolean
+  onAgree: () => void
+}
+
 // The keyboard of a phone has its own microphone. A button in your app needs a
 // package for speech, and this is where it goes.
-export function useDictation(): Dictation {
+export function useDictation(_agreement: DictationAgreement): Dictation {
   return {
     isSupported: false,
     status: 'off',

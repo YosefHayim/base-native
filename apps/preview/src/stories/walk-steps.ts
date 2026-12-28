@@ -51,6 +51,15 @@ export async function pressInFront(
   await step.userEvent.click(await findInFront(step, role, name))
 }
 
+// As when somebody looks at another tab, or locks the phone.
+export function changePageVisibility(visibility: 'visible' | 'hidden') {
+  Object.defineProperty(document, 'visibilityState', {
+    configurable: true,
+    value: visibility,
+  })
+  document.dispatchEvent(new Event('visibilitychange'))
+}
+
 export async function isGoneFromFront(
   { canvasElement }: WalkStep,
   role: Role,

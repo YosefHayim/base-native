@@ -46,14 +46,20 @@ import { RecordButton } from './record-button'
 import { OpenSentFile, SentFiles } from './sent-files'
 import type { useAttachments } from './use-attachments'
 import type { useChats } from './use-chats'
-import type { Dictation } from './use-dictation'
+import { type DictationAgreement, useDictation } from './use-dictation'
+import { useIsAway } from './use-is-away'
 import { useReadAloud } from './use-read-aloud'
+
+// What the message field is used for right now.
+type FieldActivity = 'writing' | 'choosing' | 'recording'
 
 interface ChatScreenProps {
   chat: Chat
   chats: ReturnType<typeof useChats>
   attachments: ReturnType<typeof useAttachments>
-  dictation: Dictation
+  dictationAgreement: DictationAgreement
+  // Somebody does more here than write, so nothing may interrupt them.
+  onBusyChange: (isBusy: boolean) => void
   isSearching: boolean
   onSearchEnd: () => void
   insets: ScreenInsets
@@ -69,7 +75,8 @@ export function ChatScreen({
   chat,
   chats,
   attachments,
-  dictation,
+  dictationAgreement,
+  onBusyChange,
   isSearching,
   onSearchEnd,
   insets,
@@ -80,19 +87,39 @@ export function ChatScreen({
   onBack,
 }: ChatScreenProps) {
   const { person, isBlocked } = chat
-  const { activity, setActivity } = attachments
+  // Each chat has its own, because another one can lie over it.
+  const [activity, setActivity] = useState<FieldActivity>('writing')
   const [isHeld, setIsHeld] = useState(false)
+  const dictation = useDictation(dictationAgreement)
   const readAloud = useReadAloud()
-  const stopWorking = useEffectEvent(function stopWorking() {
-    dictation.close()
-    setActivity('writing')
-  })
+  const isAway = useIsAway()
+  const isBusy = activity != 'writing' || dictation.status != 'off'
+  const stopListening = useEffectEvent(dictation.close)
+  const tellBusy = useEffectEvent(onBusyChange)
 
-  useEffect(function goQuietWhenLeaving() {
-    return function goQuiet() {
-      stopWorking()
+  useEffect(
+    function stopWhenAway() {
+      if (isAway) {
+        stopListening()
+      }
+    },
+    [isAway],
+  )
+
+  useEffect(
+    function followWork() {
+      if (isAway == false) {
+        tellBusy(isBusy)
+      }
+    },
+    [isAway, isBusy],
+  )
+
+  function startRecording() {
+    if (isAway == false) {
+      setActivity('recording')
     }
-  }, [])
+  }
 
   const [search, setSearch] = useState('')
   const [foundPlace, setFoundPlace] = useState(0)
@@ -164,12 +191,10 @@ export function ChatScreen({
               setIsHeld(isDown)
 
               if (isDown) {
-                setActivity('recording')
+                startRecording()
               }
             }}
-            onTap={function record() {
-              setActivity('recording')
-            }}
+            onTap={startRecording}
           />
         )}
       </>

@@ -22,9 +22,6 @@ interface Draft {
   file: SentFile | null
 }
 
-// What the message field is used for right now.
-export type FieldActivity = 'writing' | 'choosing' | 'recording'
-
 interface Problem {
   personId: string
   words: string
@@ -35,7 +32,6 @@ interface Problem {
 export function useAttachments() {
   const [drafts, setDrafts] = useState<readonly Draft[]>([])
   const [problem, setProblem] = useState<Problem | null>(null)
-  const [activity, setActivity] = useState<FieldActivity>('writing')
   const openedFiles = useRef<SentFile[]>([])
   const isClosed = useRef(false)
   const fileCount = useRef(0)
@@ -131,10 +127,7 @@ export function useAttachments() {
   }
 
   return {
-    activity,
-    setActivity,
-    // Somebody is busy with more than words, so nothing may interrupt them.
-    isWorking: activity != 'writing' || drafts.length > 0,
+    hasDrafts: drafts.length > 0,
     add,
     createId,
     keep,
