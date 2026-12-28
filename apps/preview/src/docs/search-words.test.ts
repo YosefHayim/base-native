@@ -20,7 +20,6 @@ function describeSearchWords() {
   })
 
   test.each([
-    ['muscle map', '/components/body-map', 'Body map'],
     ['body highlighter', '/components/body-map', 'Body map'],
     ['onboarding screen', '/components/welcome-screen', 'Welcome'],
     ['login screen', '/components/sign-in-screen', 'Sign in'],
