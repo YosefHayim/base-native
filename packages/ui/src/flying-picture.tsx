@@ -265,10 +265,7 @@ function PictureOnItsWay({
   }
 
   return (
-    <View
-      aria-hidden={true}
-      style={[looks.sky, Platform.OS != 'web' && looks.measuredFromLeft]}
-    >
+    <View aria-hidden={true} style={[looks.sky, looks.measuredFromLeft]}>
       <Animated.View
         style={[
           looks.picture,
@@ -310,10 +307,12 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     pointerEvents: 'none',
   },
-  // In an app that reads from right to left, left would mean right.
-  measuredFromLeft: {
-    direction: 'ltr',
-  },
+  // In an app that reads from right to left, left would mean right. A browser
+  // never swaps them.
+  measuredFromLeft: Platform.select<ViewStyle>({
+    web: {},
+    default: { direction: 'ltr' },
+  }),
   flying: {
     position: 'absolute',
     top: 0,
