@@ -2,13 +2,7 @@ import type { ThemeMode } from 'touchmade/theme-toggle'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { effectClock, LONGEST_STEP_MILLISECONDS } from './clock'
-import {
-  calmDown,
-  type EffectMoment,
-  type LeftOutMovement,
-  MOVE_MILLISECONDS,
-  readEffectMoment,
-} from './loop'
+import { readEffectMoment } from './loop'
 import { isPageEffectPlaying } from './page-effect'
 import { readStartTime } from './wall'
 
@@ -126,33 +120,24 @@ describe('the clock of all theme effects', function describeClock() {
     expect(readLastStep(firstBox.drawnAt)).toBe(0)
   })
 
-  test('while an effect plays over the whole page the boxes rest, then go on without a jump', function playOnPage() {
-    const startTime = -MOVE_MILLISECONDS / 2
-    const leftOut: LeftOutMovement = { newTheme: null }
-    const shown: EffectMoment[] = []
-
-    function drawBox(clockMilliseconds: number, isPagePlaying: boolean) {
-      const moment = readEffectMoment(clockMilliseconds % 100, startTime)
-
-      shown.push(calmDown(moment, leftOut, isPagePlaying))
-    }
-
-    effectClock.follow(drawBox)
+  test('while an effect plays over the whole page every box stands still, then goes on from there', function playOnPage() {
+    effectClock.follow(firstBox.drawBox)
     showNextFrame(1000)
-    pageEffect.mockReturnValue(true)
     showNextFrame(1016)
+
+    const drawnBefore = [...firstBox.drawnAt]
+
+    pageEffect.mockReturnValue(true)
+    showNextFrame(1032)
     showNextFrame(1800)
+    showNextFrame(3200)
+
+    expect(firstBox.drawnAt).toEqual(drawnBefore)
+
     pageEffect.mockReturnValue(false)
-    showNextFrame(1816)
-    effectClock.leave(drawBox)
+    showNextFrame(3216)
 
-    const [first, beforeEffect, whileEffect, afterEffect] = shown
-
-    expect(first?.progress).toBeLessThan(1)
-    expect(beforeEffect?.progress).toBeLessThan(1)
-    expect(whileEffect).toEqual({ newTheme: 'dark', progress: 1 })
-    expect(afterEffect).toEqual(whileEffect)
-    expect(shown).toHaveLength(4)
+    expect(readLastStep(firstBox.drawnAt)).toBe(16)
   })
 
   test.each([2, 3])(
