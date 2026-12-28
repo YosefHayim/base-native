@@ -10,7 +10,7 @@ import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 
 import { keepEarlierFiles } from '../../built-site/keep-earlier-files.mjs'
 
@@ -22,7 +22,22 @@ const liveFolder = join(playFolder, 'live')
 let server
 let liveAddress
 
+// The live site never answers for the first, and with an error for the second.
+const SILENT_FILE = '/_expo/static/js/silent.js'
+const BROKEN_FILE = '/_expo/static/js/broken.js'
+
 async function sendLiveFile(request, response) {
+  if (request.url == SILENT_FILE) {
+    return
+  }
+
+  if (request.url == BROKEN_FILE) {
+    response.writeHead(500)
+    response.end()
+
+    return
+  }
+
   try {
     const file = await readFile(join(liveFolder, request.url))
 
@@ -51,6 +66,7 @@ async function openLiveSite() {
 }
 
 function closeLiveSite() {
+  server.closeAllConnections()
   server.close()
   rmSync(playFolder, { recursive: true, force: true })
 }
@@ -86,5 +102,50 @@ describe('a deploy of the website', function describeDeploy() {
 
     expect(existsSync(join(third, '_expo/static/js/second.js'))).toBe(true)
     expect(existsSync(join(third, '_expo/static/js/first.js'))).toBe(false)
+  })
+
+  test('keeps all other files when one is silent and one is broken', async function keepsTheOthers() {
+    const readableFiles = Array.from({ length: 45 }, function name(_, number) {
+      return `_expo/static/js/page-${number}.js`
+    })
+    const listedFiles = [
+      SILENT_FILE.slice(1),
+      BROKEN_FILE.slice(1),
+      ...readableFiles,
+    ]
+
+    for (const path of readableFiles) {
+      writeBuiltFile(liveFolder, path)
+    }
+
+    writeFileSync(
+      join(liveFolder, 'built-files.json'),
+      JSON.stringify(listedFiles),
+    )
+
+    const folder = join(playFolder, 'fourth')
+    const report = vi.spyOn(console, 'info')
+
+    writeBuiltFile(folder, '_expo/static/js/fourth.js')
+    await keepEarlierFiles({ folder, liveAddress, longestWait: 300 })
+
+    const lostFiles = readableFiles.filter(function isLost(path) {
+      return existsSync(join(folder, path)) == false
+    })
+
+    expect(lostFiles).toEqual([])
+    expect(report).toHaveBeenCalledWith('Kept 45 of 47 files of the live site.')
+  })
+
+  test('leaves its own list for the next deploy when the live site is silent', async function leavesList() {
+    const folder = join(playFolder, 'fifth')
+
+    writeBuiltFile(folder, '_expo/static/js/fifth.js')
+
+    const closedAddress = 'http://127.0.0.1:1'
+    const attempt = keepEarlierFiles({ folder, liveAddress: closedAddress })
+
+    await expect(attempt).rejects.toThrow()
+    expect(existsSync(join(folder, 'built-files.json'))).toBe(true)
   })
 })
