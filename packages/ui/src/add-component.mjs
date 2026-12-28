@@ -9,6 +9,9 @@ import {
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+// Names below it only share a few letters by chance.
+const LOWEST_LIKENESS_TO_SUGGEST = 0.45
+
 function pickComponentFile(name, sourceDirectory) {
   // Keeps names like button and context-menu, and rejects paths.
   const isPlainName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)
@@ -184,47 +187,93 @@ function readCopyState(filePath, destination) {
 }
 
 function printUsage() {
-  console.error('usage: touchmade add <name> [--replace]')
+  console.error('usage: touchmade add <name> <name> … [--replace]')
 }
 
 function readSourceDirectory() {
   return dirname(fileURLToPath(import.meta.url))
 }
 
-function runAdd(name, isReplacing) {
-  const destinationDirectory = join(process.cwd(), 'components', 'ui')
+function copyEveryComponent(names, isReplacing) {
+  const written = []
+  // Two components can share a file that was kept, and it is listed once.
+  const kept = new Set()
 
-  try {
+  for (const name of names) {
     const added = copyComponentFiles({
       sourceDirectory: readSourceDirectory(),
       name,
-      destinationDirectory,
+      destinationDirectory: join(process.cwd(), 'components', 'ui'),
       isReplacing,
     })
-    const isUnknown = added == null
 
-    if (isUnknown) {
-      return { status: 'unknown' }
+    written.push(...added.written)
+
+    for (const keptFile of added.kept) {
+      kept.add(keptFile)
     }
-
-    return { status: 'written', written: added.written, kept: added.kept }
-  } catch (error) {
-    console.error({ error })
-
-    return { status: 'failed' }
   }
+
+  return { written, kept: [...kept] }
 }
 
-function readExitCode(outcome) {
-  switch (outcome.status) {
-    case 'written':
-      return 0
+function listPublishedNames() {
+  const packageFile = join(readSourceDirectory(), '..', 'package.json')
+  const packageDetails = JSON.parse(readFileSync(packageFile, 'utf8'))
 
-    case 'unknown':
-      return 2
+  return Object.keys(packageDetails.exports).map(function readName(path) {
+    return path.replace('./', '')
+  })
+}
 
-    case 'failed':
-      return 1
+// "card" becomes "c", "a", "r", "d", "ca", "ar" and "rd". The single letters
+// find "crad", the pairs keep names apart that only use the same letters.
+function listLettersAndPairs(name) {
+  const letters = [...name.toLowerCase()]
+  const pairs = letters
+    .map(function joinWithNextLetter(letter, position) {
+      return `${letter}${letters[position + 1]}`
+    })
+    .slice(0, -1)
+
+  return [...letters, ...pairs]
+}
+
+// About 1 for the same name, 0 for a name without one letter in common.
+function measureLikeness(typedName, publishedName) {
+  const typedParts = listLettersAndPairs(typedName)
+  const publishedParts = listLettersAndPairs(publishedName)
+  const sharedParts = typedParts.filter(function isShared(part) {
+    return publishedParts.includes(part)
+  })
+
+  return (2 * sharedParts.length) / (typedParts.length + publishedParts.length)
+}
+
+function listClosestNames(typedName) {
+  return listPublishedNames()
+    .map(function addLikeness(name) {
+      return { name, likeness: measureLikeness(typedName, name) }
+    })
+    .filter(function isAlike({ likeness }) {
+      return likeness > LOWEST_LIKENESS_TO_SUGGEST
+    })
+    .sort(function putClosestFirst(first, second) {
+      return second.likeness - first.likeness
+    })
+    .slice(0, 3)
+    .map(function readName({ name }) {
+      return name
+    })
+}
+
+function printUnknownName(name) {
+  const closestNames = listClosestNames(name)
+
+  console.error(`unknown component "${name}"`)
+
+  if (closestNames.length > 0) {
+    console.error(`Closest names: ${closestNames.join(', ')}`)
   }
 }
 
@@ -232,15 +281,17 @@ function printFile(filePath) {
   console.log(filePath)
 }
 
-function printKept(name, kept) {
+function printKept(names, kept) {
   if (kept.length == 0) {
     return
   }
 
+  const allNames = names.join(' ')
+
   console.log(`\nKept ${countFiles(kept)} different from this version:`)
   kept.forEach(printFile)
   console.log('\nYou changed them, or they come from an older version.')
-  console.log(`To take the new ones: npx touchmade add ${name} --replace`)
+  console.log(`To take the new ones: npx touchmade add ${allNames} --replace`)
 }
 
 function countFiles(files) {
@@ -252,47 +303,48 @@ function countFiles(files) {
 }
 
 function runCli() {
-  const command = process.argv[2]
-  const name = process.argv[3]
-  const isAdd = command == 'add'
+  const [command, ...wordsAfterCommand] = process.argv.slice(2)
+  const names = wordsAfterCommand.filter(function isName(word) {
+    return word != '' && word.startsWith('--') == false
+  })
 
-  if (isAdd == false) {
+  if (command != 'add' || names.length == 0) {
     printUsage()
     process.exit(2)
   }
 
-  const isNameMissing = name == null
+  const unknownOption = wordsAfterCommand.find(function isUnknown(word) {
+    return word.startsWith('--') && word != '--replace'
+  })
 
-  if (isNameMissing) {
+  if (unknownOption != null) {
+    console.error(`unknown option "${unknownOption}", nothing was copied`)
     printUsage()
     process.exit(2)
   }
 
-  const isNameEmpty = name == ''
+  const unknownNames = names.filter(function isUnknown(name) {
+    return pickComponentFile(name, readSourceDirectory()) == null
+  })
 
-  if (isNameEmpty) {
-    printUsage()
-    process.exit(2)
-  }
-
-  const isReplacing = process.argv.includes('--replace')
-  const outcome = runAdd(name, isReplacing)
-  const isUnknown = outcome.status == 'unknown'
-
-  if (isUnknown) {
-    console.error(`unknown component "${name}"`)
+  if (unknownNames.length > 0) {
+    unknownNames.forEach(printUnknownName)
+    console.error('\nNothing was copied.')
     console.error('All names: https://touchmade.dev/components')
     process.exit(2)
   }
 
-  const isWritten = outcome.status == 'written'
+  const isReplacing = wordsAfterCommand.includes('--replace')
 
-  if (isWritten) {
-    outcome.written.forEach(printFile)
-    printKept(name, outcome.kept)
+  try {
+    const { written, kept } = copyEveryComponent(names, isReplacing)
+
+    written.forEach(printFile)
+    printKept(names, kept)
+  } catch (error) {
+    console.error({ error })
+    process.exit(1)
   }
-
-  process.exit(readExitCode(outcome))
 }
 
 function isCli() {

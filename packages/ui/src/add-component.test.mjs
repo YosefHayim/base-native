@@ -1,5 +1,6 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -507,7 +508,145 @@ function saysAKeptFileCanBeFromAnOlderVersion() {
   }
 }
 
+function runCliInANewApp(cliWords, checkApp) {
+  const root = mkdtempSync(join(tmpdir(), 'touchmade-cli-'))
+  const cliPath = join(sourceDirectory, 'add-component.mjs')
+
+  try {
+    const outcome = spawnSync(process.execPath, [cliPath, ...cliWords], {
+      cwd: root,
+      encoding: 'utf8',
+    })
+
+    checkApp(outcome, join(root, 'components', 'ui'))
+  } finally {
+    rmSync(root, { recursive: true })
+  }
+}
+
+function copiesEveryNameInOneCommand() {
+  const cliWords = ['add', 'button', 'card', 'day-ring']
+
+  runCliInANewApp(cliWords, function hasAllThree(outcome, copiedFolder) {
+    expect(outcome.status).toBe(0)
+
+    for (const fileName of ['button.tsx', 'card.tsx', 'day-ring.tsx']) {
+      const copy = join(copiedFolder, fileName)
+      const printedLines = outcome.stdout.split('\n')
+      const linesWithTheCopy = printedLines.filter(function namesTheCopy(line) {
+        return line.endsWith(join('components', 'ui', fileName))
+      })
+
+      expect(existsSync(copy)).toBe(true)
+      expect(linesWithTheCopy).toHaveLength(1)
+    }
+  })
+}
+
+function copiesNothingWhenOneNameIsWrong() {
+  const cliWords = ['add', 'button', 'crad', 'day-rign']
+
+  runCliInANewApp(cliWords, function hasNoFiles(outcome, copiedFolder) {
+    expect(outcome.status).toBe(2)
+    expect(outcome.stderr).toContain('unknown component "crad"')
+    expect(outcome.stderr).toContain('unknown component "day-rign"')
+    expect(outcome.stderr).toContain('Nothing was copied')
+    expect(existsSync(copiedFolder)).toBe(false)
+  })
+}
+
+function copiesNothingWhenAnOptionIsUnknown() {
+  const cliWords = ['add', 'button', '--replcae']
+
+  runCliInANewApp(cliWords, function hasNoFiles(outcome, copiedFolder) {
+    expect(outcome.status).toBe(2)
+    expect(outcome.stderr).toContain('unknown option "--replcae"')
+    expect(outcome.stderr).toContain('[--replace]')
+    expect(existsSync(copiedFolder)).toBe(false)
+  })
+}
+
+function replacesEveryNamedFileAndListsAKeptFileOnce() {
+  const root = mkdtempSync(join(tmpdir(), 'touchmade-cli-'))
+  const cliPath = join(sourceDirectory, 'add-component.mjs')
+  const copiedFolder = join(root, 'components', 'ui')
+  const designCopy = join(copiedFolder, 'design.ts')
+  const addTwo = [cliPath, 'add', 'button', 'switch']
+
+  try {
+    mkdirSync(copiedFolder, { recursive: true })
+    writeFileSync(designCopy, '// my own brand\n')
+
+    const messages = execFileSync(process.execPath, addTwo, {
+      cwd: root,
+      encoding: 'utf8',
+    })
+
+    expect(messages).toContain('Kept 1 file')
+    expect(messages).toContain('npx touchmade add button switch --replace')
+    expect(readFileSync(designCopy, 'utf8')).toBe('// my own brand\n')
+
+    execFileSync(process.execPath, [...addTwo, '--replace'], { cwd: root })
+
+    expect(readFileSync(designCopy, 'utf8')).toContain('createDesign')
+  } finally {
+    rmSync(root, { recursive: true })
+  }
+}
+
+test.each([
+  { typed: 'buton', meant: 'button' },
+  { typed: 'crad', meant: 'card' },
+  { typed: 'swtich', meant: 'switch' },
+  { typed: 'Button', meant: 'button' },
+  { typed: 'datepicker', meant: 'date-picker' },
+  { typed: 'DatePicker', meant: 'date-picker' },
+  { typed: 'field-text', meant: 'text-field' },
+  { typed: 'checkboxes', meant: 'checkbox' },
+  { typed: 'button,card', meant: 'button' },
+])('someone who types $typed is pointed to $meant', ({ typed, meant }) => {
+  runCliInANewApp(['add', typed], function namesTheMeantOne(outcome) {
+    const suggestionLine = outcome.stderr
+      .split('\n')
+      .find(function isSuggestion(line) {
+        return line.startsWith('Closest names: ')
+      })
+    const closestNames = suggestionLine
+      ?.replace('Closest names: ', '')
+      .split(', ')
+
+    expect(outcome.status).toBe(2)
+    expect(closestNames).toContain(meant)
+    expect(closestNames.length).toBeLessThanOrEqual(3)
+  })
+})
+
+function suggestsNothingWhenNoNameIsAlike() {
+  runCliInANewApp(['add', 'xyz'], function onlyLinksToAllNames(outcome) {
+    expect(outcome.status).toBe(2)
+    expect(outcome.stderr).not.toContain('Closest names')
+    expect(outcome.stderr).toContain('https://touchmade.dev/components')
+  })
+}
+
 describe('CLI', function describeCli() {
+  test('copies every name of one command', copiesEveryNameInOneCommand)
+  test(
+    'copies nothing when one of the names is wrong',
+    copiesNothingWhenOneNameIsWrong,
+  )
+  test(
+    'copies nothing when it does not know an option',
+    copiesNothingWhenAnOptionIsUnknown,
+  )
+  test(
+    'suggests nothing when no name is alike',
+    suggestsNothingWhenNoNameIsAlike,
+  )
+  test(
+    'replaces the files of every name, and lists a file it kept once',
+    replacesEveryNamedFileAndListsAKeptFileOnce,
+  )
   test('runs through an npm-style symlink', runsTheCliThroughASymlink)
   test('says which of your files it kept', saysWhichFilesItKept)
   test(

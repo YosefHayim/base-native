@@ -13,6 +13,15 @@ const NEW_EXPO_APPS = [
     },
   },
   {
+    // "npx create-expo-app --template default@sdk-59" still brings these.
+    expo: '59, as its first template makes it,',
+    versions: {
+      react: '19.3.0',
+      'react-native': '0.89.0',
+      'react-native-svg': '15.16.2',
+    },
+  },
+  {
     expo: '59',
     versions: {
       react: '19.3.0',

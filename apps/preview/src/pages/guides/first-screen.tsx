@@ -63,8 +63,6 @@ export function FirstScreenGuide() {
         <GuideText lines={[copy.code.line]} />
         <GuideFile code={copy.code.code} name={copy.code.file} />
         <GuideText lines={[copy.code.after]} />
-        {/* Goes away when 4.0.0 is on npm. */}
-        <GuideText lines={[copy.code.mistakeInVersion3]} />
       </GuideSection>
 
       <GuideSection id="done" step={5} title={copy.done.title}>
