@@ -95,7 +95,7 @@ async function dragTopCard({ canvas }: PlayStep, distance: number) {
 }
 
 async function throwOnlyWhenFar(step: PlayStep) {
-  await dragTopCard(step, 30)
+  await dragTopCard(step, 20)
   await findCard(step, 'a conta. Show answer.')
   await expect(step.canvas.getByText('0 of 5 known')).toBeVisible()
 

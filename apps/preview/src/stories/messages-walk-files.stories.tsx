@@ -315,9 +315,15 @@ function openLongText(text: string) {
     await pressInFront(step, 'Send')
 
     await pressInFront(step, /^kiln.log, LOG/)
-    await expect(
-      await step.canvas.findByText(/first part/, undefined, { timeout: 8000 }),
-    ).toBeVisible()
+
+    const partNote = await step.canvas.findByText(/first part/, undefined, {
+      timeout: 8000,
+    })
+
+    // The page of the file fades in.
+    await waitFor(async function fileIsSeen() {
+      await expect(partNote).toBeVisible()
+    })
     await pressInFront(step, 'Back')
   }
 }
