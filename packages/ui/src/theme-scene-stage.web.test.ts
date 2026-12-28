@@ -150,6 +150,30 @@ test('leaving the page while its pictures are taken leaves nothing standing stil
   expect(app.theme).toBe('light')
 })
 
+test('a page that cannot be painted still changes its theme', async function playsWithoutPixels() {
+  const complaints = vi.spyOn(console, 'error').mockImplementation(doNothing)
+  const browser = openBrowser()
+  const { app, theatre } = openTheatre()
+
+  // This browser has no canvas at all.
+  const opening = theatre.openPages({
+    newTheme: 'dark',
+    furtherCopies: NO_COPIES,
+    isOnlyShown: false,
+
+    listPixelSizes() {
+      return [4, 8]
+    },
+  })
+
+  await vi.advanceTimersByTimeAsync(10)
+  await browser.takePictures()
+
+  expect(await opening).toBe(true)
+  expect(app.theme).toBe('dark')
+  complaints.mockRestore()
+})
+
 test('a rope that rolled up before the pictures were taken leaves the old theme', async function rollsUpEarly() {
   const browser = openBrowser()
   const { app, theatre } = openTheatre()
