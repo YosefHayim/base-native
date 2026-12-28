@@ -1,10 +1,14 @@
 import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
 import type { AppDesign } from './design'
 import { useAppDesign } from './design-provider'
-import type { PageCanvas, PagePart } from './page-painting'
-import { drawPageSquares, type PagePixels, readPagePixels } from './page-pixels'
 import type { Point } from './spread-outlines'
-import { placePieces, type ScenePicture, type SceneScreen } from './theme-scene'
+import {
+  type PagePixels,
+  placePieces,
+  type ScenePicture,
+  type SceneScreen,
+  type SquarePainter,
+} from './theme-scene'
 import {
   describePiece,
   HIDDEN_PAGE,
@@ -44,6 +48,9 @@ interface PointerPress {
 type PointerListener = (event: PointerPress) => void
 
 interface PageElement {
+  // Only a canvas has a size of its own.
+  width?: number
+  height?: number
   id: string
   innerHTML: string
   localName: string
@@ -142,6 +149,7 @@ export function createTheatre(
   let stillColors: PageElement | null = null
   let openPages: OpenPages | null = null
   let pixels: { old: PagePixels | null; new: PagePixels | null } = NO_PIXELS
+  let squarePainter: SquarePainter | undefined
   let opening: Opening | null = null
   // Only while a rope shows a theme that the app hasn't saved.
   let themeBeforeRope: ThemeOfScene | null = null
@@ -265,39 +273,36 @@ export function createTheatre(
   }
 
   function showSquares({ picture, screen }: SceneFrame) {
-    if (squareCanvas == null || picture.squares == null) {
+    if (
+      squareCanvas == null ||
+      squarePainter == null ||
+      picture.squares == null
+    ) {
       return
     }
 
-    // The browser gives a canvas more than it gives other elements.
-    const canvas = squareCanvas as unknown as PageCanvas
+    const { width, height } = screen
 
     // A new size also empties a canvas, so it's only set when it changed.
-    if (canvas.width != screen.width || canvas.height != screen.height) {
-      canvas.width = screen.width
-      canvas.height = screen.height
-      canvas.style['display'] = 'block'
+    if (squareCanvas.width != width || squareCanvas.height != height) {
+      Object.assign(squareCanvas, { width, height })
+      squareCanvas.style['display'] = 'block'
     }
 
-    drawPageSquares(canvas, picture.squares, pixels)
+    squarePainter.drawSquares(squareCanvas, picture.squares, pixels)
   }
 
-  function readPixels(
-    theme: ThemeOfScene,
-    listPixelSizes: OpenPagesRequest['listPixelSizes'],
-  ) {
-    if (listPixelSizes == null) {
+  function readPixels(theme: ThemeOfScene): PagePixels | null {
+    if (squarePainter == null) {
       return null
     }
 
     try {
-      return readPagePixels({
-        // The browser gives more than what this file asks of an element.
-        parts: listPageParts() as unknown as PagePart[],
+      return squarePainter.readPage({
+        parts: listPageParts(),
         width: window.innerWidth,
         height: window.innerHeight,
         background: latest.current.appDesign[theme].background,
-        pixelSizes: listPixelSizes(window.innerWidth),
       })
     } catch (error) {
       // The scene goes on with plain squares, and the theme still changes.
@@ -409,6 +414,7 @@ export function createTheatre(
     const ownOpening: Opening = { isCancelled: false, answer: null }
 
     opening = ownOpening
+    squarePainter = request.squarePainter
     themeBeforeRope = null
 
     if (request.isOnlyShown) {
@@ -422,7 +428,7 @@ export function createTheatre(
 
   // The page may be left at any await in here. After that nothing may start.
   async function takeBothPictures(
-    { newTheme, furtherCopies, listPixelSizes, isOnlyShown }: OpenPagesRequest,
+    { newTheme, furtherCopies, isOnlyShown }: OpenPagesRequest,
     ownOpening: Opening,
   ): Promise<boolean> {
     const { changeAppTheme, readAppTheme } = latest.current.settings
@@ -442,7 +448,7 @@ export function createTheatre(
     copies.old = makeCopies(furtherCopies.old, function copyOldPage() {
       return copyPage(oldTheme)
     })
-    pixels = { old: readPixels(oldTheme, listPixelSizes), new: null }
+    pixels = { old: readPixels(oldTheme), new: null }
 
     const movement = document.startViewTransition?.(
       async function showNewTheme() {
@@ -460,7 +466,7 @@ export function createTheatre(
         copies.new = makeCopies(furtherCopies.new, function copyNewPage() {
           return copyPage(newTheme)
         })
-        pixels = { ...pixels, new: readPixels(newTheme, listPixelSizes) }
+        pixels = { ...pixels, new: readPixels(newTheme) }
       },
     )
 

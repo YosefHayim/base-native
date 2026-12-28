@@ -2,6 +2,7 @@ import type { ViewInstance } from 'react-native'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 import { createDesign } from './design'
+import { pixelsScene } from './pixels-scene'
 import type { ScenePlayer, ThemeOfScene } from './theme-scene-player'
 import { createTheatre } from './theme-scene-stage.web'
 
@@ -160,10 +161,7 @@ test('a page that cannot be painted still changes its theme', async function pla
     newTheme: 'dark',
     furtherCopies: NO_COPIES,
     isOnlyShown: false,
-
-    listPixelSizes() {
-      return [4, 8]
-    },
+    squarePainter: pixelsScene.squarePainter,
   })
 
   await vi.advanceTimersByTimeAsync(10)

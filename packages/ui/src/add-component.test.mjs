@@ -172,6 +172,25 @@ function bringsOnlyTheThemeSceneYouPick() {
   }
 }
 
+function bringsThePainterOnlyForPixels() {
+  const scenesWithPainter = Object.keys(packageDetails.exports)
+    .map(function readControlName(publishedPath) {
+      return basename(publishedPath)
+    })
+    .filter(function isThemeScene(controlName) {
+      return controlName.endsWith('-scene')
+    })
+    .filter(function bringsPainter(sceneName) {
+      const files = listComponentFiles(sourceDirectory, sceneName)
+
+      return files.some(function isPartOfPainter(filePath) {
+        return basename(filePath).startsWith('page-p')
+      })
+    })
+
+  expect(scenesWithPainter).toEqual(['pixels-scene'])
+}
+
 function listsTheFileThatOnlyTheWebUses() {
   const files = listComponentFiles(sourceDirectory, 'cross-fade')
   const names = files?.map(function readName(filePath) {
@@ -191,6 +210,10 @@ describe('listComponentFiles', function describeListComponentFiles() {
   test(
     'the theme toggle brings no scene and nothing that plays one, and a theme scene brings only itself',
     bringsOnlyTheThemeSceneYouPick,
+  )
+  test(
+    'only the pixel scene brings the files that paint a page',
+    bringsThePainterOnlyForPixels,
   )
   test(
     'also lists the file that takes its place on the web',

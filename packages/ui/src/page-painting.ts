@@ -1,9 +1,9 @@
 import { paintSign, readLength, type SignElement } from './page-painting-signs'
+import { paintWords, paintWordsOfField } from './page-painting-words'
 
 export interface PageCanvas {
   width: number
   height: number
-  style: Record<string, string>
   getContext: (kind: '2d') => PageBrush | null
 }
 
@@ -16,9 +16,13 @@ export interface PageBrush {
   strokeStyle: string
   lineWidth: number
   globalAlpha: number
+  // Older Safaris have none.
+  filter?: string
   font: string
   letterSpacing: string
   textBaseline: string
+  textAlign: string
+  direction: string
   imageSmoothingEnabled: boolean
   imageSmoothingQuality: string
   save: () => void
@@ -40,7 +44,7 @@ export interface PageBrush {
   drawImage: (picture: object, ...boxes: number[]) => void
 }
 
-interface PartBox {
+export interface PartBox {
   left: number
   top: number
   width: number
@@ -52,10 +56,16 @@ export interface PagePart {
   nodeType: number
   localName: string
   childNodes: Iterable<PagePart>
+  previousElementSibling: PagePart | null
   textContent: string | null
-  // Only fields have words of their own.
+  // Only fields have a kind and words of their own.
+  type?: string
   value?: string
   placeholder?: string
+  scrollLeft?: number
+  scrollTop?: number
+  // Only details can be closed.
+  open?: boolean
   // Only pictures have a size of their own.
   naturalWidth?: number
   naturalHeight?: number
@@ -71,16 +81,13 @@ interface PageToPaint {
   background: string
 }
 
-interface TextRange {
-  setStart: (text: PagePart, place: number) => void
-  setEnd: (text: PagePart, place: number) => void
-  getBoundingClientRect: () => PartBox
+export interface PartLook {
+  box: PartBox
+  style: Record<string, string>
+  brush: PageBrush
 }
 
-declare const document: {
-  createElement: (name: 'canvas') => PageCanvas
-  createRange: () => TextRange
-}
+declare const document: { createElement: (name: 'canvas') => PageCanvas }
 
 declare const window: { innerWidth: number; innerHeight: number }
 
@@ -88,6 +95,7 @@ declare function getComputedStyle(part: PagePart): Record<string, string>
 
 // Every browser keeps its picture of the page to itself. So this paints the page
 // once more from what the page says about itself: boxes, words, signs, pictures.
+// What nobody sees on the page, such as a password, must not be painted either.
 export function paintPage(page: PageToPaint): PageCanvas | null {
   const painting = document.createElement('canvas')
   const brush = painting.getContext('2d')
@@ -116,23 +124,22 @@ function paintPart(part: PagePart, brush: PageBrush) {
     return
   }
 
-  const style = getComputedStyle(part)
+  const style = readStyle(part)
+  const isBlurred = style['filter']?.includes('blur(') == true
+  const canBlur = brush.filter != null
 
-  if (style['display'] == 'none') {
-    return
-  }
-
-  // An image of React Native is a clear picture on top of a painted box.
-  if (part.localName == 'img') {
-    paintPicture(part, box, brush)
-
+  if (isUnseen(style) || (isBlurred && canBlur == false)) {
     return
   }
 
   brush.save()
   brush.globalAlpha *= readLength(style['opacity'], 1)
 
-  if (style['visibility'] != 'hidden') {
+  if (isBlurred) {
+    brush.filter = style['filter'] ?? 'none'
+  }
+
+  if (style['visibility'] == 'visible') {
     paintOwnLook(part, { box, style, brush })
   }
 
@@ -143,10 +150,47 @@ function paintPart(part: PagePart, brush: PageBrush) {
   brush.restore()
 }
 
-interface PartLook {
-  box: PartBox
-  style: Record<string, string>
-  brush: PageBrush
+// An image of React Native is a see-through picture after a box with the same
+// picture. The box says how it looks.
+function readStyle(part: PagePart): Record<string, string> {
+  const style = getComputedStyle(part)
+  const boxBefore = part.previousElementSibling
+
+  if (part.localName != 'img' || style['opacity'] != '0' || boxBefore == null) {
+    return style
+  }
+
+  const styleOfBox = getComputedStyle(boxBefore)
+
+  if (styleOfBox['backgroundImage']?.startsWith('url')) {
+    return styleOfBox
+  }
+
+  return style
+}
+
+function isUnseen(style: Record<string, string>): boolean {
+  const { display, clip = 'auto', clipPath = 'none' } = style
+
+  const isCutAway = CLIPS_THAT_HIDE.some(function hides(hidingClip) {
+    return clipPath.startsWith(hidingClip)
+  })
+
+  return display == 'none' || clip != 'auto' || isCutAway || isBackOfCard(style)
+}
+
+// The 11th number of a matrix in space is below zero when a part looks away.
+function isBackOfCard(style: Record<string, string>): boolean {
+  const { backfaceVisibility, transform = '' } = style
+
+  if (
+    backfaceVisibility != 'hidden' ||
+    transform.startsWith('matrix3d') == false
+  ) {
+    return false
+  }
+
+  return Number(transform.split(',')[10]) < 0
 }
 
 function paintOwnLook(part: PagePart, look: PartLook) {
@@ -158,6 +202,10 @@ function paintOwnLook(part: PagePart, look: PartLook) {
     case 'svg':
       // The browser's own types for a sign differ from those of a box.
       paintSign(part as unknown as SignElement, brush)
+      break
+
+    case 'img':
+      paintPicture(part, box, brush)
       break
 
     case 'canvas':
@@ -190,6 +238,15 @@ function paintBox({ box, style, brush }: PartLook) {
   brush.fill()
 
   if (borderWidth > 0 && style['borderTopWidth'] == style['borderLeftWidth']) {
+    // A brush paints half of its width on each side of the line.
+    brush.beginPath()
+    brush.roundRect(
+      left + borderWidth / 2,
+      top + borderWidth / 2,
+      Math.max(width - borderWidth, 0),
+      Math.max(height - borderWidth, 0),
+      Math.max(Math.min(roundness, longestRoundness) - borderWidth / 2, 0),
+    )
     brush.strokeStyle = style['borderTopColor'] ?? 'transparent'
     brush.lineWidth = borderWidth
     brush.stroke()
@@ -197,7 +254,7 @@ function paintBox({ box, style, brush }: PartLook) {
     paintSingleBorders({ box, style, brush })
   }
 
-  if (style['overflowX'] != 'visible') {
+  if (style['overflowX'] != 'visible' || style['overflowY'] != 'visible') {
     brush.clip()
   }
 }
@@ -226,8 +283,8 @@ function paintChildren(
 ) {
   const childParts: { child: PagePart; order: number }[] = []
 
-  for (const child of part.childNodes) {
-    if (child.nodeType == TEXT_NODE && style['visibility'] != 'hidden') {
+  for (const child of listSeenChildren(part, style)) {
+    if (child.nodeType == TEXT_NODE && style['visibility'] == 'visible') {
       paintWords(child, style, brush)
     }
 
@@ -247,71 +304,23 @@ function paintChildren(
   }
 }
 
-// The browser knows where it put each word. A line break is never inside one.
-function paintWords(
-  text: PagePart,
+function listSeenChildren(
+  part: PagePart,
   style: Record<string, string>,
-  brush: PageBrush,
-) {
-  const words = (text.textContent ?? '').split(' ')
-  const range = document.createRange()
-  let place = 0
+): PagePart[] {
+  const children = [...part.childNodes]
 
-  pickWordLook(style, brush)
-
-  const { fontBoundingBoxAscent } = brush.measureText('x')
-
-  for (const word of words) {
-    const wordEnd = place + word.length
-
-    if (word.trim() != '') {
-      range.setStart(text, place)
-      range.setEnd(text, wordEnd)
-
-      const { left, top } = range.getBoundingClientRect()
-
-      brush.fillText(
-        writeWord(word, style['textTransform']),
-        left,
-        top + fontBoundingBoxAscent,
-      )
-    }
-
-    place = wordEnd + 1
-  }
-}
-
-function writeWord(word: string, change: string | undefined) {
-  if (change == 'uppercase') {
-    return word.toUpperCase()
+  if (style['contentVisibility'] == 'hidden') {
+    return []
   }
 
-  return word
-}
-
-function paintWordsOfField(field: PagePart, { box, style, brush }: PartLook) {
-  let words = field.value ?? ''
-
-  if (words == '') {
-    words = field.placeholder ?? ''
+  if (part.localName == 'details' && part.open == false) {
+    return children.filter(function isHeading({ localName }) {
+      return localName == 'summary'
+    })
   }
 
-  pickWordLook(style, brush)
-  brush.textBaseline = 'middle'
-  brush.fillText(
-    words,
-    box.left + readLength(style['paddingLeft'], 0),
-    box.top + box.height / 2,
-  )
-  brush.textBaseline = 'alphabetic'
-}
-
-function pickWordLook(style: Record<string, string>, brush: PageBrush) {
-  const { fontStyle, fontWeight, fontSize, fontFamily, letterSpacing } = style
-
-  brush.font = `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`
-  brush.letterSpacing = `${readLength(letterSpacing, 0)}px`
-  brush.fillStyle = style['color'] ?? 'transparent'
+  return children
 }
 
 // Fills its box and is cut where it is too long, as most pictures of a page are.
@@ -353,3 +362,6 @@ function isOutsideWindow({ left, top, width, height }: PartBox) {
 
 const ELEMENT_NODE = 1
 const TEXT_NODE = 3
+
+// The usual ways to keep words for screen readers only.
+const CLIPS_THAT_HIDE = ['inset(50%', 'inset(100%']

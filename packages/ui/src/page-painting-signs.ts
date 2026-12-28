@@ -56,22 +56,25 @@ function paintShape(
   const path = writeShapePath(shape)
   const matrix = shape.getScreenCTM()
 
-  if (path == null || matrix == null) {
+  if (path == null || matrix == null || style['visibility'] != 'visible') {
     return
   }
 
   const outline = new Path2D(path)
   const { fill = 'none', stroke = 'none' } = style
+  const strength = brush.globalAlpha
 
   brush.save()
   brush.transform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f)
 
   if (isPlainColor(fill)) {
+    brush.globalAlpha = strength * readLength(style['fillOpacity'], 1)
     brush.fillStyle = fill
     brush.fill(outline)
   }
 
   if (isPlainColor(stroke)) {
+    brush.globalAlpha = strength * readLength(style['strokeOpacity'], 1)
     brush.strokeStyle = stroke
     brush.lineWidth = readLength(style['strokeWidth'], 1)
     brush.stroke(outline)

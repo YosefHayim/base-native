@@ -1,3 +1,8 @@
+import {
+  drawPageSquares,
+  type ReadablePage,
+  readPagePixels,
+} from './page-pixels'
 import { drawPixelButton } from './pixels-button'
 import {
   findPageEdge,
@@ -34,7 +39,16 @@ export const pixelsScene = makePlayable({
   secondsToLight: SCENE_SECONDS,
   secondPress: 'turns-back',
   draw: drawPixelsScene,
-  listPixelSizes,
+
+  squarePainter: {
+    readPage(page: ReadablePage) {
+      const pixelSizes = listPixelSizes(page.width)
+
+      return readPagePixels(page, pixelSizes)
+    },
+
+    drawSquares: drawPageSquares,
+  },
 })
 
 function drawPixelsScene(moment: PlacedSceneMoment): ScenePicture {

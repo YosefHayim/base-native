@@ -1,29 +1,23 @@
 import { type PageCanvas, type PagePart, paintPage } from './page-painting'
-import type { PageSquare } from './theme-scene'
+import type { PageSquare, PageToRead } from './theme-scene'
 
-interface PageToRead {
+export interface ReadablePage extends PageToRead {
   parts: readonly PagePart[]
-  width: number
-  height: number
-  background: string
-  // From the smallest to the largest, each twice as large as the one before.
-  pixelSizes: readonly number[]
 }
 
 // One small canvas for each size of pixels. Every pixel in it has the middle
 // color of the place it stands for.
-export type PagePixels = ReadonlyMap<number, PageCanvas>
+type PagePixels = ReadonlyMap<number, PageCanvas>
 
 declare const document: { createElement: (name: 'canvas') => PageCanvas }
 
 // The page is painted finer than its smallest pixels and then halved again and
-// again, because a browser finds the exact middle color only for a half.
-export function readPagePixels({
-  pixelSizes,
-  width,
-  height,
-  ...page
-}: PageToRead): PagePixels | null {
+// again, because a browser finds the exact middle color only for a half. So the
+// sizes go from the smallest to the largest, each twice as large as the last.
+export function readPagePixels(
+  { width, height, ...page }: ReadablePage,
+  pixelSizes: readonly number[],
+): PagePixels | null {
   const smallestSize = Math.min(...pixelSizes)
   const largestSize = Math.max(...pixelSizes)
 

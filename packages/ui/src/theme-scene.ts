@@ -83,7 +83,7 @@ export type PageName = 'old' | 'new'
 // A square of a page, seen in pixels. Only a browser can show a page like this.
 export interface PageSquare {
   page: PageName
-  // One of the pixelSizes of its scene. As large as the square, it has one color.
+  // One of the sizes that its painter read. As large as the square, it has one color.
   pixelSize: number
   left: number
   top: number
@@ -232,10 +232,32 @@ export interface ThemeScene {
   // How often each page is there beyond the first time. Every further one costs a
   // whole page, so a phone should need very few.
   furtherCopies?: { old: number; new: number }
-  // For a scene with squares: from the smallest pixels to the largest, each twice
-  // as large as the one before. The largest is also the size of a square.
-  listPixelSizes?: (width: number) => number[]
+  // Only for a scene with squares.
+  squarePainter?: SquarePainter
 }
+
+// Paints a page in squares. The scene that needs one brings it, so that an app
+// without this scene doesn't have to carry it.
+export interface SquarePainter {
+  // Null where the browser can't paint.
+  readPage(page: PageToRead): PagePixels | null
+  drawSquares(
+    canvas: object,
+    squares: readonly PageSquare[],
+    pages: Record<PageName, PagePixels | null>,
+  ): void
+}
+
+export interface PageToRead {
+  // Elements of the page, as the browser gives them.
+  parts: readonly object[]
+  width: number
+  height: number
+  background: string
+}
+
+// One picture of the page for each size of pixels.
+export type PagePixels = ReadonlyMap<number, object>
 
 export interface PlacedScenePicture extends ScenePicture {
   // Every scene is written for a button at the right. This turns its drawings
