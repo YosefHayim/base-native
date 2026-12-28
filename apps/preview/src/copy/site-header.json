@@ -10,13 +10,26 @@
     "reminder": "Remind me",
     "guests": "Guests",
     "looks": {
-      "clay": { "title": "Clay and round", "line": "Warm and friendly" },
-      "green": { "title": "Green and square", "line": "Sharp and calm" },
+      "clay": {
+        "color": "Clay",
+        "title": "Clay and round",
+        "line": "Warm and friendly"
+      },
+      "green": {
+        "color": "Green",
+        "title": "Green and square",
+        "line": "Sharp and calm"
+      },
       "violet": {
+        "color": "Violet",
         "title": "Violet and roomy",
         "line": "More air around things"
       },
-      "ink": { "title": "Ink and compact", "line": "More on every screen" }
+      "ink": {
+        "color": "Ink",
+        "title": "Ink and compact",
+        "line": "More on every screen"
+      }
     }
   },
   "icons": {
@@ -36,9 +49,21 @@
   },
   "start": {
     "steps": {
+      "why": {
+        "title": "Why Touchmade",
+        "line": "The reason, and when not to use it"
+      },
       "install": {
-        "title": "Get started",
+        "title": "Getting started",
         "line": "From an empty app to a button"
+      },
+      "firstScreen": {
+        "title": "Your first screen",
+        "line": "A whole sign up, step by step"
+      },
+      "yourCode": {
+        "title": "Your code and updates",
+        "line": "Change it, update it, take it out"
       },
       "agents": {
         "title": "For agents",

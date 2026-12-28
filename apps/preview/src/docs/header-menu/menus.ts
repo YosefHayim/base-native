@@ -1,5 +1,7 @@
 import en from '@/en.json'
 
+import { guideLinks } from '../docs-groups'
+
 export type MenuName = 'components' | 'design' | 'icons' | 'start'
 
 export interface Menu {
@@ -36,6 +38,12 @@ export const menus: readonly Menu[] = [
 export function isMenuOfPage(menu: Menu, pathname: string) {
   if (menu.name == 'components') {
     return pathname.startsWith('/components') && pathname != '/components/icon'
+  }
+
+  if (menu.name == 'start') {
+    return guideLinks.some(function leadsHere(guide) {
+      return guide.href == pathname
+    })
   }
 
   return pathname == menu.href

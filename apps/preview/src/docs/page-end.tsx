@@ -109,7 +109,7 @@ interface NeighborLinkProps {
   direction: 'previous' | 'next'
 }
 
-function NeighborLink({ neighbor, direction }: NeighborLinkProps) {
+export function NeighborLink({ neighbor, direction }: NeighborLinkProps) {
   const isNext = direction == 'next'
   const directionWord = isNext ? en.nextControl : en.previousControl
 

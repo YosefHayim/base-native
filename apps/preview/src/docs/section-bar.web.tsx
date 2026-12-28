@@ -152,7 +152,7 @@ function SectionLink({
   )
 }
 
-function useCurrentSection(sections: readonly PageSection[]) {
+export function useCurrentSection(sections: readonly PageSection[]) {
   const [currentId, setCurrentId] = useState(sections[0]?.id ?? '')
   // While the page glides, the marker is already on its way to the same place.
   const isGliding = useRef(false)

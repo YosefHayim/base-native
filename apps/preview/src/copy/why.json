@@ -1,0 +1,108 @@
+{
+  "title": "Why Touchmade",
+  "searchTitle": "Why another React Native component library",
+  "searchDescription": "React Native components you copy into your Expo app and own. Why I made them, and when Expo UI, Paper, gluestack or Tamagui fits you better.",
+  "lead": "You start an app, and the first weeks go into a date field, a sign up screen and a button that shows it's waiting. Touchmade is those parts, already finished. One command puts the file in your project and from there you change it like any other file.",
+  "date": {
+    "title": "Say you need a field for a date",
+    "before": [
+      "React Native doesn't come with one, so you look for a package. Now you have a calendar that looks like Android settings inside an iPhone app, or the phone's own picker, which looks different on every phone.",
+      "So you build it yourself, and it works. Then somebody opens it in Hebrew, where the week starts on Sunday and everything runs from the right. Somebody else has dark mode on, and somebody uses a screen reader and hears \"button, button, button\"."
+    ],
+    "chooseVisitor": "Who opens the calendar",
+    "visitors": {
+      "london": "In London",
+      "telAviv": "In Tel Aviv",
+      "atNight": "At night"
+    },
+    "caption": "The same calendar each time, the app only says who's looking",
+    "after": [
+      "That was one field. A normal app also has a sign up, a code by email, a paywall, a checkout, and something to show when there's no internet. In the next app you build all of it again.",
+      "I did the slow part once, for each of them, so you can start with the thing that's special about your app."
+    ],
+    "link": "See all {count} components"
+  },
+  "looking": {
+    "title": "What I looked for and couldn't find",
+    "lines": [
+      "I wanted a kit that needs only React and React Native. The ones I found brought something of their own with them: a Material look, Tailwind classes, or a compiler that has to understand your styles before the app builds.",
+      "All of these are fine if you picked them. If you didn't, you first set up somebody else's tool, and a month later you're reading its source to find out why your icon sits four pixels too high.",
+      "So this one is written with what your app already has, `StyleSheet` and `Animated`. {alone} of the {count} components need nothing else. The rest draw their icons and charts with `react-native-svg`, which you'll probably install anyway."
+    ]
+  },
+  "yours": {
+    "title": "The file is really yours",
+    "lines": [
+      "When a kit sits in `node_modules` and its button is almost right, you can wrap it, fork it, or open an issue and wait. Here you open `button.tsx`, change the line and save.",
+      "And you're not tied to me. Copy a sign up into a new app, remove `touchmade` from the project, and the app still builds, because everything the screen needs was copied with it."
+    ],
+    "link": "What is copied, and what an update does"
+  },
+  "looks": {
+    "title": "It shouldn't look like my app either",
+    "lines": [
+      "A popular kit gives you a finished look, and you recognize it in every second app. Press a color here. It's the same card and the same files each time, and only the design around them changes."
+    ],
+    "pick": "Pick a design",
+    "dinner": "Dinner on Friday",
+    "place": "Table by the window, 20:30",
+    "guests": "Guests",
+    "remind": "Remind me",
+    "book": "Book the table",
+    "caption": "Make your own colors on the design page",
+    "more": [
+      "Some parts are here only because the usual one is boring. In most fitness apps you type your height into a number field, and here you pull a tape measure. A ticket is something you tear, so it tears."
+    ],
+    "height": "Your height",
+    "heightUnit": "cm",
+    "tapeCaption": "Pull the tape",
+    "ticketCaption": "Tear the ticket"
+  },
+  "others": {
+    "title": "When you should take something else",
+    "lines": [
+      "Touchmade is young and I build it alone. It works with Expo 58 and 59 and nothing older, and it doesn't have years of other people's apps behind it. If one of these sounds like you, go there, they're good."
+    ],
+    "kits": [
+      {
+        "name": "Expo UI",
+        "address": "https://docs.expo.dev/versions/latest/sdk/ui/",
+        "when": "Your app should look exactly like the phone it runs on",
+        "strength": "It draws real SwiftUI on the iPhone and real Jetpack Compose on Android, and Expo makes it."
+      },
+      {
+        "name": "React Native Reusables",
+        "address": "https://reactnativereusables.com",
+        "when": "You think in Tailwind classes and know shadcn/ui from the web",
+        "strength": "It brings shadcn/ui to React Native with Nativewind or Uniwind, and you own the code there too."
+      },
+      {
+        "name": "gluestack-ui",
+        "address": "https://gluestack.io",
+        "when": "One codebase has to serve a Next.js site and an app",
+        "strength": "You copy the components, they're styled with Tailwind, and they work with React server components."
+      },
+      {
+        "name": "React Native Paper",
+        "address": "https://reactnativepaper.com",
+        "when": "You want Material Design",
+        "strength": "It follows Google's guidelines closely, and Callstack has kept it going for years."
+      },
+      {
+        "name": "Tamagui",
+        "address": "https://tamagui.dev",
+        "when": "Your website and your app share most of their code, and the website has to be fast",
+        "strength": "Its compiler turns your styles into plain CSS while building, and you can add it later."
+      }
+    ],
+    "checked": "Checked on their own pages on December 28, 2026. If something changed since, tell me and I'll fix it.",
+    "report": "Open an issue"
+  },
+  "cost": {
+    "title": "What it costs you",
+    "lines": [
+      "No money. The license is MIT, so you can use it in an app you sell and in work for a client.",
+      "What it does cost is that the code is now yours to look after. If I fix something in the calendar next month, it doesn't arrive by itself, you go and take it. I prefer it like that. An app people already use shouldn't change because I published something on a Tuesday."
+    ]
+  }
+}
