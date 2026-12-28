@@ -8,6 +8,9 @@ const NO_COLOR = 'rgba(0, 0, 0, 0)'
 const TALLEST_BLOCK = 60
 const SMALLEST_PART = 3
 
+// A picture above this size would be one heavy grey slab, so it is a card too.
+const LARGEST_GREY_PICTURE = 120
+
 // Letters fill about this much of their line.
 const LETTERS_IN_LINE = 0.62
 const LETTER_CORNER = 6
@@ -39,7 +42,7 @@ function readElement(element: Element, reading: Reading) {
   }
 
   if (DRAWN_TAGS.includes(element.tagName.toLowerCase())) {
-    addPart({ kind: 'block', element, look, reading })
+    addPart({ kind: pickKindOfPicture(element), element, look, reading })
 
     return
   }
@@ -67,6 +70,16 @@ function readElement(element: Element, reading: Reading) {
       addLines(child, reading)
     }
   }
+}
+
+function pickKindOfPicture(picture: Element): Part['kind'] {
+  const { width, height } = picture.getBoundingClientRect()
+
+  if (width > LARGEST_GREY_PICTURE && height > LARGEST_GREY_PICTURE) {
+    return 'frame'
+  }
+
+  return 'block'
 }
 
 interface ShapeToAdd {

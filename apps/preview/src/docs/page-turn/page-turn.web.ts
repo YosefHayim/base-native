@@ -46,6 +46,13 @@ interface PageTurn {
 
 let currentTurn: PageTurn | null = null
 let nextStep: ReturnType<typeof setTimeout> | undefined
+let nextFrame = 0
+
+// Another press may come at any moment, even just before the page turns.
+function cancelNextStep() {
+  clearTimeout(nextStep)
+  cancelAnimationFrame(nextFrame)
+}
 
 // The old page still stands when this is called, for the last time.
 export function keepOldPage() {
@@ -61,7 +68,7 @@ export function keepOldPage() {
     return
   }
 
-  clearTimeout(nextStep)
+  cancelNextStep()
 
   const partsPlace = currentTurn?.partsPlace ?? null
 
@@ -84,7 +91,7 @@ export function waitForPage(page: AskedPage) {
     return
   }
 
-  clearTimeout(nextStep)
+  cancelNextStep()
 
   const turn = currentTurn
 
@@ -106,7 +113,7 @@ export function showPageIsLost(page: AskedPage) {
     return
   }
 
-  clearTimeout(nextStep)
+  cancelNextStep()
   showWait(currentTurn, page)
   changeMoment(currentTurn, 'lost')
 }
@@ -116,19 +123,15 @@ export function bringInNewPage(page: AskedPage) {
     return
   }
 
-  clearTimeout(nextStep)
+  cancelNextStep()
 
   const turn = currentTurn
   const arrivedAt = performance.now()
   const comesAt = planArrival({ askedAt: turn.askedAt, arrivedAt })
 
   function turnThePage() {
-    requestAnimationFrame(function afterNewPageIsDrawn() {
-      const isStillAskedFor = currentTurn == turn
-
-      if (isStillAskedFor) {
-        showNewPage(turn, page)
-      }
+    nextFrame = requestAnimationFrame(function afterNewPageIsDrawn() {
+      showNewPage(turn, page)
     })
   }
 
