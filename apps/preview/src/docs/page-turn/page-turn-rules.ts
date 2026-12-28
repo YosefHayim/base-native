@@ -1,6 +1,5 @@
 // The last page as a picture, and its parts while the next page is on its way.
-const TONE =
-  'light-dark(color-mix(in srgb,var(--tm-foreground) 9%,var(--tm-background)),color-mix(in srgb,var(--tm-foreground) 14%,var(--tm-background)))'
+const TONE = 'color-mix(in srgb,var(--tm-foreground) 11%,var(--tm-background))'
 
 export const pageTurnRules = [
   '#page-turn{position:fixed;inset:0;overflow:hidden;pointer-events:none}',
