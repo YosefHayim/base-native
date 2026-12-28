@@ -11,13 +11,13 @@
     "stylesheet",
     "react"
   ],
-  "homepage": "https://github.com/YosefHayim/touchmade",
+  "homepage": "https://github.com/touchmade/touchmade",
   "bugs": {
-    "url": "https://github.com/YosefHayim/touchmade/issues"
+    "url": "https://github.com/touchmade/touchmade/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YosefHayim/touchmade.git"
+    "url": "git+https://github.com/touchmade/touchmade.git"
   },
   "license": "MIT",
   "author": "YosefHayim",
