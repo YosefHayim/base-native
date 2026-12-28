@@ -11,6 +11,7 @@ import { MovingMarker, useIsRightToLeft } from './moving-marker'
 import { Text } from './text'
 import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
 import { useSelectionMotion } from './use-selection-motion'
+import { scrollsUpAndDown } from './web-touches'
 
 interface PhotoToolsProps {
   tool: PhotoTool | null
@@ -60,7 +61,7 @@ export function PhotoTools({
     <View
       accessibilityRole="toolbar"
       key={String(isRightToLeft)}
-      style={looks.track}
+      style={[looks.track, scrollsUpAndDown]}
       {...(canCarryMarker && marker.touches)}
     >
       {marker.goal != null && (
@@ -137,7 +138,6 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusMedium + TRACK_PADDING,
       borderCurve: 'continuous',
       backgroundColor: design.secondary,
-      touchAction: 'pan-y',
     },
     tool: {
       // A longer word gets more room, so all four fit on the narrowest phone.

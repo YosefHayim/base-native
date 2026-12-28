@@ -14,14 +14,7 @@ import {
   slideAmount,
   writeAmount,
 } from './image-picker-amounts'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { scrollsUpAndDown } from './web-touches'
 
 interface PhotoSlideAreaProps {
   // Such as "Light". Nothing until a tool is chosen, and then only holding works.
@@ -189,7 +182,13 @@ export function PhotoSlideArea({
   }
 
   if (label == null) {
-    return <View {...touches} aria-hidden={true} style={looks.area} />
+    return (
+      <View
+        {...touches}
+        aria-hidden={true}
+        style={[looks.area, scrollsUpAndDown]}
+      />
+    )
   }
 
   return (
@@ -208,7 +207,7 @@ export function PhotoSlideArea({
       accessible
       onAccessibilityAction={handleAccessibilityAction}
       onKeyDown={handleKeyDown}
-      style={looks.area}
+      style={[looks.area, scrollsUpAndDown]}
       tabIndex={0}
     />
   )
@@ -222,7 +221,6 @@ const looks = StyleSheet.create({
     left: 0,
     right: 0,
     cursor: 'pointer',
-    touchAction: 'pan-y',
     userSelect: 'none',
   },
 })

@@ -17,14 +17,7 @@ import {
   type Thread,
 } from './gradient-picker-beads'
 import { Icon } from './icon'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves a bead does not scroll the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { neverScrolls } from './web-touches'
 
 export interface PulledBead {
   id: string
@@ -254,6 +247,7 @@ export function Bead({
       onStartShouldSetResponder={canTakeTouch}
       style={[
         looks.touch,
+        neverScrolls,
         { left: writeShare(point.x), top: writeShare(point.y) },
         isPulled && {
           transform: [
@@ -341,7 +335,6 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: TOUCH_SIDE / 2,
     cursor: 'pointer',
-    touchAction: 'none',
     userSelect: 'none',
   },
   frontTouch: {
