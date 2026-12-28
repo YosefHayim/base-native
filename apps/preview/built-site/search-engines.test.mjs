@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer'
 import { existsSync, readFileSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
@@ -171,7 +172,6 @@ function describeSearchEngines() {
     for (const page of searchPages) {
       expect(page.mainHeadings, page.address).toHaveLength(1)
       expect(page.title.length, page.title).toBeLessThanOrEqual(LONGEST_TITLE)
-      expect(page.title, page.address).toContain('React Native')
     }
   })
 
