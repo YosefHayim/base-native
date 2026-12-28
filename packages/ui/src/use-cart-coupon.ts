@@ -14,6 +14,7 @@ interface CartCouponSettings {
   // False without a connection, or while the cart loads.
   canAsk: boolean
   onCheckCoupon: CheckCoupon | undefined
+  onCouponChange: ((coupon: Coupon | null) => void) | undefined
   refusedMessage: string
 }
 
@@ -28,6 +29,7 @@ export function useCartCoupon({
   lines,
   canAsk,
   onCheckCoupon,
+  onCouponChange,
   refusedMessage,
 }: CartCouponSettings) {
   const linesKey = writeLinesKey(lines)
@@ -49,6 +51,11 @@ export function useCartCoupon({
   // The next connection gets a new try.
   if (canAsk == false && failedKey != null) {
     setFailedKey(null)
+  }
+
+  function changeCoupon(nextCoupon: Coupon | null) {
+    setCoupon(nextCoupon)
+    onCouponChange?.(nextCoupon)
   }
 
   const countAgain = useEffectEvent(async function countAgain() {
@@ -81,12 +88,17 @@ export function useCartCoupon({
 
     if (answer.status == 'applied') {
       const { savings, description } = answer
+      const isTheSame =
+        savings == coupon.savings && description == coupon.description
 
-      setCoupon(writeCoupon({ code: coupon.code, savings, description }))
+      if (isTheSame == false) {
+        changeCoupon(writeCoupon({ code: coupon.code, savings, description }))
+      }
+
       return
     }
 
-    setCoupon(null)
+    changeCoupon(null)
     setLostMessage(answer.message ?? refusedMessage)
   })
 
@@ -140,7 +152,7 @@ export function useCartCoupon({
 
   return {
     coupon,
-    setCoupon,
+    changeCoupon,
     isCounting,
     isUnchecked,
     lostMessage,

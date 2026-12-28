@@ -1,7 +1,22 @@
-import { type ReactNode, useEffect, useState } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
+import {
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewInstance,
+  type ViewStyle,
+} from 'react-native'
+
 import { Announcement } from './announcement'
 import { CopyButton } from './copy-button'
+import type { CopyHandler } from './copy-text'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Illustration } from './illustration'
@@ -40,7 +55,7 @@ interface SuccessScreenProps {
   // A second, quiet way on, such as opening the booking.
   onMore?: (() => void) | undefined
   // A phone has no clipboard without a package, so the app copies.
-  onCopy?: ((value: string) => void | Promise<void>) | undefined
+  onCopy?: CopyHandler | undefined
   words?: Partial<SuccessWords> | undefined
   picture?: ReactNode
   insets?: ScreenInsets | undefined
@@ -72,60 +87,95 @@ export function SuccessScreen({
   const words = useWords('successScreen', englishWords, ownWords)
   const looks = useLooks(describeLooks)
   const spokenWords = useWordsAfterArriving(joinSentences(title, line))
+  const { screen, isLow, measure } = useLowScreen()
 
   return (
-    <ScreenFrame
-      footer={
-        <View style={looks.ways}>
-          <ScreenButton label={words.done} onPress={onDone} />
+    <View ref={screen} style={[looks.screen, style]} onLayout={measure}>
+      <ScreenFrame
+        footer={
+          <View style={looks.ways}>
+            <ScreenButton label={words.done} onPress={onDone} />
 
-          {onMore != null && (
-            <ScreenButton label={words.more} variant="quiet" onPress={onMore} />
-          )}
-        </View>
-      }
-      insets={insets}
-      line={line}
-      picture={
-        picture ?? (
-          <Illustration entrance="none" style={looks.drawing} subject="done" />
-        )
-      }
-      style={style}
-      title={title}
-    >
-      {facts.length > 0 && (
-        <View style={looks.facts}>
-          {facts.map(function showFact(fact) {
-            return (
-              <Fact
-                key={fact.label}
-                fact={fact}
-                words={words}
-                onCopy={onCopy}
+            {onMore != null && (
+              <ScreenButton
+                label={words.more}
+                variant="quiet"
+                onPress={onMore}
               />
-            )
-          })}
-        </View>
-      )}
+            )}
+          </View>
+        }
+        insets={insets}
+        line={line}
+        picture={picture ?? <DoneDrawing isSmall={isLow} />}
+        title={title}
+      >
+        {facts.length > 0 && (
+          <View style={looks.facts}>
+            {facts.map(function showFact(fact) {
+              return (
+                <Fact
+                  key={fact.label}
+                  fact={fact}
+                  words={words}
+                  onCopy={onCopy}
+                />
+              )
+            })}
+          </View>
+        )}
 
-      <Announcement words={spokenWords} />
-    </ScreenFrame>
+        <Announcement words={spokenWords} />
+      </ScreenFrame>
+    </View>
   )
+}
+
+// Lower than this, the large drawing would push the news out of sight.
+const LOW_SCREEN = 480
+
+// A browser window on a laptop, or a phone on its side. Known before the first
+// picture, so nothing jumps.
+function useLowScreen() {
+  const screen = useRef<ViewInstance>(null)
+  const [isLow, setIsLow] = useState(false)
+
+  const measure = useCallback(function measure() {
+    const height = screen.current?.offsetHeight ?? 0
+
+    setIsLow(height > 0 && height < LOW_SCREEN)
+  }, [])
+
+  useLayoutEffect(measure, [measure])
+
+  return { screen, isLow, measure }
+}
+
+function DoneDrawing({ isSmall }: { isSmall: boolean }) {
+  const looks = useLooks(describeLooks)
+
+  if (isSmall) {
+    return (
+      <Illustration
+        entrance="none"
+        size="sm"
+        style={looks.smallDrawing}
+        subject="done"
+      />
+    )
+  }
+
+  return <Illustration entrance="none" style={looks.drawing} subject="done" />
 }
 
 interface FactProps {
   fact: SuccessFact
   words: SuccessWords
-  onCopy: ((value: string) => void | Promise<void>) | undefined
+  onCopy: CopyHandler | undefined
 }
 
 function Fact({ fact, words, onCopy }: FactProps) {
   const looks = useLooks(describeLooks)
-
-  function giveToApp(copiedText: string) {
-    return onCopy?.(copiedText)
-  }
 
   return (
     <View style={looks.fact}>
@@ -145,7 +195,7 @@ function Fact({ fact, words, onCopy }: FactProps) {
           style={looks.copyButton}
           text={fact.value}
           variant="icon"
-          onCopy={giveToApp}
+          {...(onCopy != null && { onCopy })}
         />
       )}
     </View>
@@ -191,6 +241,15 @@ function describeLooks(design: Design) {
     drawing: {
       alignSelf: 'flex-start',
       marginStart: -32,
+    },
+    smallDrawing: {
+      alignSelf: 'flex-start',
+      marginTop: -12,
+      marginBottom: -20,
+      marginStart: -18,
+    },
+    screen: {
+      flex: 1,
     },
     ways: {
       gap: 4,

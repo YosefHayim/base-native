@@ -8,10 +8,16 @@ interface BrowserClipboardHost {
   }
 }
 
+// Your app copies the text. False says that nothing was copied, as copyText
+// itself does, so it can be handed over as it is.
+export type CopyHandler = (
+  text: string,
+) => void | Promise<void> | Promise<boolean>
+
 // React Native has no clipboard of its own, so on a phone the app copies in onCopy.
 export async function copyText(
   text: string,
-  onCopy?: (text: string) => void | Promise<void>,
+  onCopy?: CopyHandler,
 ): Promise<boolean> {
   const host: object = globalThis
 
@@ -31,9 +37,9 @@ export async function copyText(
   }
 
   try {
-    await onCopy(text)
+    const didCopy = await onCopy(text)
 
-    return true
+    return didCopy != false
   } catch (error) {
     console.error({ error })
 

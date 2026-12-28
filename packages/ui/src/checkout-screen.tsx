@@ -1,8 +1,15 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
-import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
+import {
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewInstance,
+  type ViewStyle,
+} from 'react-native'
 
 import { Announcement } from './announcement'
 import type { CheckoutPayment, PaymentAnswer } from './checkout-payment'
+import { focusLostByPressing } from './checkout-screen-focus'
 import { writeCheckoutNews } from './checkout-screen-news'
 import { CheckoutPay } from './checkout-screen-pay'
 import { CheckoutProblem } from './checkout-screen-problem'
@@ -10,6 +17,7 @@ import {
   type CheckoutWords,
   englishCheckoutScreenWords,
 } from './checkout-screen-words'
+import type { CopyHandler } from './copy-text'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
@@ -69,7 +77,7 @@ interface CheckoutScreenProps {
   onDone: () => void
   onTrack?: (() => void) | undefined
   // A phone has no clipboard without a package, so the app copies.
-  onCopy?: ((orderNumber: string) => void) | undefined
+  onCopy?: CopyHandler | undefined
   onRetry?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
   onBack?: (() => void) | undefined
   note?: string | undefined
@@ -125,6 +133,7 @@ function CheckoutOfOrder({
     onCheckPayment,
     onPaymentChange,
   })
+  const { newsRef, followPress } = useFocusAfterPress(payment.status)
   // Nobody leaves while the money is on its way.
   useBackButton(payment.status == 'paying', stayHere)
 
@@ -173,6 +182,7 @@ function CheckoutOfOrder({
     }
 
     setOfflineProblem(null)
+    followPress()
     pay(total)
   }
 
@@ -201,34 +211,30 @@ function CheckoutOfOrder({
       },
     }
 
-    if (onTrack != null) {
-      return (
-        <SuccessScreen
-          facts={facts}
-          insets={insets}
-          line={words.paidLine}
-          style={style}
-          title={words.paid}
-          // The parcel is what people want to see next, so it leads.
-          words={{ ...successWords, done: words.track }}
-          onCopy={onCopy}
-          onDone={onTrack}
-          onMore={onDone}
-        />
-      )
+    const goodNews = {
+      facts,
+      insets,
+      line: words.paidLine,
+      title: words.paid,
+      onCopy,
     }
 
     return (
-      <SuccessScreen
-        facts={facts}
-        insets={insets}
-        line={words.paidLine}
-        style={style}
-        title={words.paid}
-        words={successWords}
-        onCopy={onCopy}
-        onDone={onDone}
-      />
+      <View ref={newsRef} style={[looks.paid, style]}>
+        {onTrack == null && (
+          <SuccessScreen {...goodNews} words={successWords} onDone={onDone} />
+        )}
+
+        {/* The parcel is what people want to see next, so it leads. */}
+        {onTrack != null && (
+          <SuccessScreen
+            {...goodNews}
+            words={{ ...successWords, done: words.track }}
+            onDone={onTrack}
+            onMore={onDone}
+          />
+        )}
+      </View>
     )
   }
 
@@ -294,7 +300,11 @@ function CheckoutOfOrder({
           payment={payment}
           problem={shownProblem}
           words={words}
-          onCheckAgain={check}
+          newsRef={newsRef}
+          onCheckAgain={function checkOnceMore() {
+            followPress()
+            check()
+          }}
           onOtherPayment={onPayment}
           onPay={payNow}
         />
@@ -364,6 +374,28 @@ function CheckoutOfOrder({
       <Announcement words={news} />
     </ScreenFrame>
   )
+}
+
+// The pressed button waits or goes away, and the focus would go with it. Only
+// after a press: a checkout that opens leaves the focus where it is.
+function useFocusAfterPress(status: CheckoutPayment['status']) {
+  const newsRef = useRef<ViewInstance>(null)
+  const wasPressed = useRef(false)
+
+  useEffect(
+    function focusWhatHappened() {
+      if (wasPressed.current && status != 'ready') {
+        focusLostByPressing(newsRef.current)
+      }
+    },
+    [status],
+  )
+
+  function followPress() {
+    wasPressed.current = true
+  }
+
+  return { newsRef, followPress }
 }
 
 // Somebody who already moves the finger needs this long to see a new amount.
@@ -520,6 +552,9 @@ function LoadingCheckout({ label }: LoadingCheckoutProps) {
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
+    paid: {
+      flex: 1,
+    },
     rows: {
       marginTop: -8,
       borderBottomWidth: 1,
