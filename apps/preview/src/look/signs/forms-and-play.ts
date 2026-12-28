@@ -86,34 +86,30 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: arriveFrom({ y: -3 }),
   },
   'tags-input': {
-    still: [
-      field,
-      box({ x: 5, y: 9.5, width: 4.5, height: 5, corner: 2.25 }),
-      box({ x: 11.25, y: 9.5, width: 4.5, height: 5, corner: 2.25 }),
-    ],
-    moving: [line('M18.25 9.5v5')],
+    still: [line('M2.75 7h7.5l5 5-5 5h-7.5z'), dot(6.5, 12)],
+    moving: [line('M17.75 5.5h3.5M19.5 5.5v13M17.75 18.5h3.5')],
     movement: shimmer,
   },
   'wheel-picker': {
-    still: [box({ x: 3, y: 9, width: 18, height: 6, corner: 2.5 })],
-    moving: [
-      line('M6 6c3.75-2.5 8.25-2.5 12 0'),
-      line('M8 12h8'),
-      line('M6 18c3.75 2.5 8.25 2.5 12 0'),
-    ],
+    still: [box({ x: 2.75, y: 8.5, width: 18.5, height: 7, corner: 3 })],
+    moving: [line('M7.5 4h9'), line('M7.5 20h9')],
     movement: slide({ y: 2 }),
   },
   'input-group': {
-    still: [field, line('M9 6.5v11')],
-    moving: [dot(5.9, 12), line('M12.5 12h5')],
+    still: [
+      box({ x: 2.75, y: 6.5, width: 18.5, height: 11, corner: 2 }),
+      line('M10.5 6.5v11'),
+    ],
+    moving: [line('M4.75 12h3.75M6.625 10.125v3.75')],
     movement: shimmer,
   },
   'input-otp': {
     moving: [
-      box({ x: 2.75, y: 8.5, width: 5, height: 7, corner: 1.5 }),
-      dot(5.25, 12),
-      box({ x: 9.5, y: 8.5, width: 5, height: 7, corner: 1.5 }),
-      box({ x: 16.25, y: 8.5, width: 5, height: 7, corner: 1.5 }),
+      dot(5, 9.5),
+      dot(12, 9.5),
+      line('M2.75 15.5h4.5'),
+      line('M9.75 15.5h4.5'),
+      line('M16.75 15.5h4.5'),
     ],
     movement: wave,
   },
@@ -142,13 +138,9 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: growFrom({ x: 12, y: 14.5 }),
   },
   label: {
-    still: [
-      box({ x: 3.5, y: 7, width: 17, height: 14, corner: 3 }),
-      line('M7.5 13.5h9M7.5 17h5'),
-    ],
-    moving: [box({ x: 9.5, y: 3, width: 5, height: 6.5, corner: 1.75 })],
-    movement: slide({ y: -1.5 }),
-    isInFront: true,
+    still: [line('M3 19L8.5 5 14 19M5 14.5h7')],
+    moving: [line('M18.25 4.5v7M15.25 6.25l6 3.5M21.25 6.25l-6 3.5')],
+    movement: turn(60, { x: 18.25, y: 8 }),
   },
   form: {
     still: [
@@ -185,11 +177,12 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
   },
   'gradient-picker': {
     still: [
-      box({ x: 2.75, y: 4, width: 18.5, height: 7, corner: 2.5 }),
-      line('M9 4v7M14.25 4v7M17.75 4v7'),
-      line('M6.5 14l2.25 3a2.75 2.75 0 1 1-4.5 0z'),
+      box({ x: 2.75, y: 3.5, width: 18.5, height: 9, corner: 2.5 }),
+      line('M7 3.5v9M11.25 3.5v9M16.75 3.5v9'),
+      line('M7 12.5v3'),
+      circle(7, 18, 2.5),
     ],
-    moving: [line('M17.5 14l2.25 3a2.75 2.75 0 1 1-4.5 0z')],
+    moving: [line('M16.75 12.5v3'), circle(16.75, 18, 2.5)],
     movement: slide({ x: -5 }),
   },
   rating: {
@@ -208,9 +201,13 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: draw,
   },
   'text-editors': {
-    still: [line('M6 15L12 3l6 12M8.25 10.75h7.5')],
-    moving: [box({ x: 3.5, y: 18, width: 17, height: 3.25, corner: 1.5 })],
-    movement: growFrom({ x: 3.5, y: 19.5 }, 0.2),
+    still: [
+      line(
+        'M3.5 5H8a3.25 3.25 0 0 1 0 6.5H3.5M8 11.5h.5a3.75 3.75 0 0 1 0 7.5h-5V5',
+      ),
+    ],
+    moving: [line('M16 5h5M13.5 19h5M18.5 5L16 19')],
+    movement: slide({ x: 1.5 }),
   },
   'mood-slider': {
     still: [line('M2.75 12h18.5')],
@@ -229,22 +226,18 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: tearOff(10, { x: 1 }),
   },
   'time-zone-ribbon': {
-    still: [
-      circle(12, 9, 6.25),
-      line('M5.75 9h12.5'),
-      line('M12 2.75c-3.5 3.5-3.5 9 0 12.5 3.5-3.5 3.5-9 0-12.5z'),
-    ],
-    moving: [line('M4 18.25v3M8 18.25v3M12 18.25v3M16 18.25v3M20 18.25v3')],
-    movement: slide({ x: -4 }),
+    still: [circle(7.5, 8, 4.75), line('M7.5 5.75V8h2')],
+    moving: [circle(16.5, 16, 4.75), line('M16.5 13.75V16h-2')],
+    movement: growFrom({ x: 16.5, y: 16 }),
   },
   'price-tug': {
-    still: [line('M2.75 8.5v7M21.25 8.5v7')],
+    still: [line('M2.75 4h18.5')],
     moving: [
-      line('M6.5 7.5h7l4 4.5-4 4.5h-7z'),
-      line('M2.75 12H6.5M17.5 12h3.75'),
-      dot(13, 12),
+      line('M12 4v4.5'),
+      line('M12 8.5l5.5 5V21h-11v-7.5z'),
+      dot(12, 14.5),
     ],
-    movement: slide({ x: 1.5 }),
+    movement: slide({ x: 3 }),
   },
   'pill-pack': {
     still: [line('M9 9l6 6')],
@@ -279,12 +272,11 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
   },
   'choice-card': {
     still: [
-      box({ x: 3, y: 5.5, width: 15.5, height: 15.5, corner: 3 }),
-      line('M7 13h7M7 17h4'),
+      box({ x: 2.75, y: 4, width: 8.25, height: 16, corner: 2.5 }),
+      box({ x: 13, y: 4, width: 8.25, height: 16, corner: 2.5 }),
     ],
-    moving: [circle(17.5, 6.5, 3.75), dot(17.5, 6.5)],
-    movement: growFrom({ x: 17.5, y: 6.5 }),
-    isInFront: true,
+    moving: [line('M4.75 12l1.75 1.75L9 10.5')],
+    movement: slide({ x: 10.25 }),
   },
   'password-field': {
     still: [field],
@@ -292,10 +284,11 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: shimmer,
   },
   'cascade-picker': {
-    still: [box({ x: 2.75, y: 3.5, width: 6, height: 17, corner: 2 })],
+    still: [line('M2.75 6h6M2.75 12h6M2.75 18h6')],
     moving: [
-      line('M10.75 9.25L13.25 12l-2.5 2.75'),
-      box({ x: 15.25, y: 3.5, width: 6, height: 17, corner: 2 }),
+      line('M11 9l3 3-3 3'),
+      line('M16.25 9.5h5'),
+      line('M16.25 14.5h5'),
     ],
     movement: arriveFrom({ x: -3 }),
   },
@@ -305,14 +298,11 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
   },
   'week-strip': {
     still: [
-      box({ x: 2.75, y: 7.5, width: 4.5, height: 9, corner: 2 }),
-      box({ x: 16.75, y: 7.5, width: 4.5, height: 9, corner: 2 }),
+      box({ x: 3.5, y: 4.5, width: 17, height: 16.5, corner: 3.5 }),
+      line('M3.5 9.5h17M8 2.75v3.5M16 2.75v3.5'),
     ],
-    moving: [
-      box({ x: 9.25, y: 4.5, width: 5.5, height: 15, corner: 2.75 }),
-      dot(12, 15.5),
-    ],
-    movement: slide({ y: -1.5 }),
+    moving: [box({ x: 6.5, y: 13, width: 11, height: 4.5, corner: 2.25 })],
+    movement: slide({ y: 1 }),
   },
   'price-range': {
     still: [line('M2.75 17.5h18.5')],
@@ -416,10 +406,10 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
   },
   'month-picker': {
     still: [
-      box({ x: 3.5, y: 4.5, width: 17, height: 16.5, corner: 3.5 }),
-      line('M3.5 9.5h17M8 2.75v3.5M16 2.75v3.5'),
+      box({ x: 7.25, y: 4.5, width: 9.5, height: 16, corner: 2.5 }),
+      line('M7.25 10h9.5M10 2.75v3.5M14 2.75v3.5'),
     ],
-    moving: [line('M10 12.75l-2.5 2.5 2.5 2.5M14 12.75l2.5 2.5-2.5 2.5')],
+    moving: [line('M4.5 9.5l-1.75 3 1.75 3M19.5 9.5l1.75 3-1.75 3')],
     movement: slide({ x: 2 }),
   },
   'language-picker': {
@@ -468,15 +458,19 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: slide({ y: -2 }),
   },
   'pull-to-refresh': {
-    moving: readKitShapes('refresh'),
-    movement: turn(95),
+    still: [line('M7.5 15.5l4.5 4.5 4.5-4.5M12 20v-6')],
+    moving: [line('M16 7a4 4 0 1 1-1.25-2.9M15.75 2.75v2.5h-2.5')],
+    movement: turn(95, { x: 12, y: 7 }),
   },
   'live-pill': {
     still: [
-      box({ x: 2.75, y: 6, width: 18.5, height: 12, corner: 6 }),
-      dot(7.5, 12),
+      box({ x: 7, y: 8.5, width: 10, height: 7, corner: 3.5 }),
+      dot(12, 12),
     ],
-    moving: [line('M11.25 10.5v3'), line('M14.25 9v6'), line('M17.25 10.5v3')],
+    moving: [
+      line('M4.5 7.5c-2.25 2.5-2.25 6.5 0 9'),
+      line('M19.5 7.5c2.25 2.5 2.25 6.5 0 9'),
+    ],
     movement: wave,
   },
   'offline-outbox': {
@@ -487,9 +481,13 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: draw,
   },
   'permission-preview': {
-    still: [box({ x: 5.5, y: 2.75, width: 13, height: 18.5, corner: 3.5 })],
-    moving: [circle(12, 10, 2.75), line('M12 12.75v4')],
-    movement: turn(90, { x: 12, y: 10 }),
+    still: [
+      line('M3.5 8.5c4.5-6.5 12.5-6.5 17 0-4.5 6.5-12.5 6.5-17 0z'),
+      box({ x: 2.75, y: 16.5, width: 8.25, height: 4.5, corner: 2.25 }),
+      box({ x: 13, y: 16.5, width: 8.25, height: 4.5, corner: 2.25 }),
+    ],
+    moving: [circle(12, 8.5, 2)],
+    movement: slide({ x: 3 }),
   },
   'notification-stack': {
     still: [
@@ -632,9 +630,8 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: growFrom({ x: 12, y: 19.5 }),
   },
   'interval-timer': {
-    still: [circle(12, 13.5, 7.75), line('M9.5 2.75h5M12 2.75v3')],
-    moving: [line('M12 9.5v4h4')],
-    movement: turn(95, { x: 12, y: 13.5 }),
+    moving: [line('M2.75 17H7V7h5v10h5V7h4.25')],
+    movement: draw,
   },
 
   icon: {
