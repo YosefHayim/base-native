@@ -209,6 +209,21 @@ async function moveTheSplitWithPresses({ canvas, userEvent }: PlayStep) {
   await expect(split).toHaveAttribute('aria-valuenow', '25')
 }
 
+// Alt and an arrow go back a page, Cmd and an arrow go to the end of the page.
+async function leaveShortcutsToTheBrowser({ canvas }: PlayStep) {
+  const split = canvas.getByRole('separator', { name: SPLIT_NAME })
+
+  for (const held of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+    const isLeftToTheBrowser = fireEvent.keyDown(split, {
+      key: 'ArrowRight',
+      ...held,
+    })
+
+    await expect(isLeftToTheBrowser).toBe(true)
+    await expect(split).toHaveAttribute('aria-valuenow', '50')
+  }
+}
+
 async function dragTheSplitThereAndBack({ canvas }: PlayStep) {
   const split = canvas.getByRole('separator', { name: SPLIT_NAME })
   const box = split.getBoundingClientRect()
@@ -240,6 +255,11 @@ export const MovedWithTheKeyboard: Story = {
 export const MovedWithPresses: Story = {
   render: showNamedSplit,
   play: moveTheSplitWithPresses,
+}
+
+export const ShortcutsOfTheBrowser: Story = {
+  render: showNamedSplit,
+  play: leaveShortcutsToTheBrowser,
 }
 
 export const DraggedThereAndBack: Story = {

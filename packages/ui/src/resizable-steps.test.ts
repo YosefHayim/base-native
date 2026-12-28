@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'vitest'
 
-import { readKeyPercent, readPressPercent } from './resizable-steps'
+import {
+  describeSplitSize,
+  readKeyPercent,
+  readPressPercent,
+} from './resizable-steps'
 
 const reach = { percent: 50, smallest: 20, largest: 75 }
 
@@ -49,6 +53,16 @@ describe('moving a split without dragging', function describeSplitSteps() {
 
     expect(readKeyPercent({ ...across, key: 'Home' })).toBe(20)
     expect(readKeyPercent({ ...across, key: 'End' })).toBe(75)
+  })
+
+  // An iPhone would say 55% for 50 between 20 and 75.
+  test('a phone says the size as it is seen', function sayTheSize() {
+    expect(describeSplitSize(reach, 'ios')).toEqual({ 'aria-valuetext': '50%' })
+    expect(describeSplitSize(reach, 'web')).toEqual({
+      'aria-valuemax': 75,
+      'aria-valuemin': 20,
+      'aria-valuenow': 50,
+    })
   })
 
   test('presses go on at the smallest size after the largest', function pressAround() {

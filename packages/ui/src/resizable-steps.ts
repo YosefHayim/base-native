@@ -46,6 +46,22 @@ export function readKeyPercent({
   }
 }
 
+// An iPhone says a number as its share of the way from the smallest to the
+// largest, so a phone gets the size as words.
+export function describeSplitSize(reach: SplitReach, platform: string) {
+  const percent = Math.round(reach.percent)
+
+  if (platform != 'web') {
+    return { 'aria-valuetext': `${percent}%` }
+  }
+
+  return {
+    'aria-valuemax': Math.round(reach.largest),
+    'aria-valuemin': Math.round(reach.smallest),
+    'aria-valuenow': percent,
+  }
+}
+
 // Every press makes the panel one step larger. After the largest size it starts
 // again at the smallest, so presses alone reach every step.
 export function readPressPercent(reach: SplitReach): number {

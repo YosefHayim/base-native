@@ -26,6 +26,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { GripMark } from './marks'
 import {
+  describeSplitSize,
   type ResizableOrientation,
   readKeyPercent,
   readPressPercent,
@@ -386,7 +387,12 @@ export function ResizableHandle({
   }
 
   function moveByKey(event: KeyDownEvent) {
-    const { key } = event.nativeEvent
+    const { key, altKey, ctrlKey, metaKey } = event.nativeEvent
+
+    // Alt and an arrow go back a page, so these belong to the browser.
+    if (altKey || ctrlKey || metaKey) {
+      return
+    }
 
     if (key == 'Enter') {
       foldOrBringBack()
@@ -535,9 +541,6 @@ export function ResizableHandle({
       ]}
       accessibilityLabel={words.panelSize}
       accessible
-      aria-valuemax={Math.round(reach.largest)}
-      aria-valuemin={Math.round(reach.smallest)}
-      aria-valuenow={Math.round(reach.percent)}
       focusable
       hitSlop={design.buttonPaddingHorizontal}
       onAccessibilityAction={moveByScreenReader}
@@ -545,6 +548,7 @@ export function ResizableHandle({
       style={[looks.handle, handleLook, style]}
       tabIndex={0}
       {...describeSplitterRole(shared.orientation)}
+      {...describeSplitSize(reach, Platform.OS)}
       {...readPanHandlers(pan)}
     >
       {/* A 1px line is too thin to grab, and web ignores hitSlop. */}
