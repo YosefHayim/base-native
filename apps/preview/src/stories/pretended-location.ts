@@ -1,5 +1,6 @@
 import { spyOn } from 'storybook/test'
 
+import { placeMemory } from '@/place/device-memory'
 import { myPlace } from '@/place/my-place'
 
 // The middle of Lisbon, for a browser that says yes.
@@ -22,6 +23,18 @@ const refusal: GeolocationPositionError = {
   TIMEOUT: 3,
 }
 
+// The stories run in several windows at once, and all windows share one memory.
+// So a story knows a place only when it is about one.
+export function startWithoutPlace() {
+  const memory = spyOn(placeMemory, 'read')
+
+  memory.mockReturnValue(null)
+
+  return function giveMemoryBack() {
+    memory.mockRestore()
+  }
+}
+
 export function pretendToBeInLisbon() {
   return answerWith(function sayYes(tellPlace) {
     tellPlace({ coords: middleOfLisbon, timestamp: 0, toJSON: writeNothing })
@@ -37,6 +50,7 @@ export function pretendToRefuse() {
 function answerWith(answer: Geolocation['getCurrentPosition']) {
   const question = spyOn(navigator.geolocation, 'getCurrentPosition')
 
+  spyOn(placeMemory, 'read').mockRestore()
   myPlace.forget()
   question.mockImplementation(answer)
 
