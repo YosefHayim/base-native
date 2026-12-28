@@ -36,5 +36,5 @@ export const headerMenuRules = [
   `@media (width >= ${narrowestWindowWithTopLinks}px){#docs-list [data-testid=group-sign]{display:none}}`,
   `@media (width < ${narrowestWindowWithTopLinks}px){#docs-list [aria-expanded]{height:44px;gap:10px}}`,
   // The signs and names of the entries stand below those of their group.
-  `@media (width < ${narrowestWindowWithTopLinks}px){#docs-list [role=group] a{gap:11px;padding-inline-start:38px}}`,
+  `@media (width < ${narrowestWindowWithTopLinks}px){#docs-list [role=group] a{gap:11px!important;padding-inline-start:38px!important}}`,
 ]
