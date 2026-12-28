@@ -23,13 +23,17 @@ const looks = StyleSheet.create({
     gap: design.captionGap,
   },
   bubble: {
-    paddingHorizontal: design.buttonPaddingSmall,
+    paddingHorizontal: design.fieldPaddingHorizontal,
     paddingVertical: design.captionGap,
     borderRadius: design.radiusMedium,
-    backgroundColor: design.primary,
+    borderWidth: 1,
+    borderColor: design.border,
+    backgroundColor: design.background,
+    boxShadow: design.panelShadow,
   },
   bubbleLabel: {
-    color: design.primaryForeground,
+    color: design.foreground,
     fontSize: design.labelSize,
+    fontWeight: '500',
   },
 })
