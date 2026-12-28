@@ -95,7 +95,8 @@ And 40 [moving illustrations](https://touchmade.dev/components/illustrations) fo
 ## Good to know
 
 - Works in apps made with Expo 58 or Expo 59 (React 19.3 and React Native 0.88 or 0.89). About four in five of the controls draw with [react-native-svg](https://github.com/software-mansion/react-native-svg), so your app needs it for those: `npx expo install react-native-svg`.
-- `npx touchmade add <name>` also copies the files a control needs. It keeps files you changed and lists them. `--replace` takes the new version instead.
+- `npx touchmade add button card` copies both, with the files they need. It keeps files you changed and lists them. `--replace` takes the new version instead.
+- Coming from version 3? [What changed](https://github.com/touchmade/touchmade/blob/main/packages/ui/CHANGELOG.md) says what breaks and what to write instead.
 - Prefer to keep a control in the package? Import it: `import { Button } from 'touchmade/button'`. Then the design comes from `touchmade/design` and `touchmade/design-provider` too.
 - `brand` is written as `#rrggbb`. `corners` is `square`, `soft` or `round`. `density` is `compact`, `regular` or `roomy`. An Expo app turns dark only with `"userInterfaceStyle": "automatic"` in its `app.json`.
 - Controls share their names: `value` and `onValueChange`, `open` and `onOpenChange`, `variant`, `size`, `label`, `style`. A text field has `onChangeText`, a switch has `checked` and `onCheckedChange`.
