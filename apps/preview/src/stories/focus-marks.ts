@@ -12,12 +12,13 @@ const TEXT_BOXES = [
   'input[type=search]',
   'input[type=tel]',
   'input[type=url]',
-  'input:not([type])',
 ]
 const EVERYTHING_FOR_THE_KEYS = ['button', 'a[href]', '[tabindex="0"]']
 
 // How many frames around the words can show that somebody types there.
 const FRAMES_AROUND_A_FIELD = 5
+// Something larger is a part of the page, and it can move for another reason.
+const MOST_ROOM_AROUND_A_FIELD = 200
 
 // What the web accessibility rules (WCAG AA) ask of a line that shows a control.
 const VISIBLE_LINE_CONTRAST = 3
@@ -334,10 +335,11 @@ function listFrames(field: HTMLElement) {
     frames.push(field)
   }
 
+  const tallestFrame = field.offsetHeight + MOST_ROOM_AROUND_A_FIELD
   let frame = field.parentElement
 
   for (let depth = 0; depth < FRAMES_AROUND_A_FIELD; depth += 1) {
-    if (frame == null || frame == document.body) {
+    if (frame == null || frame.offsetHeight > tallestFrame) {
       break
     }
 
