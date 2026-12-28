@@ -1,24 +1,23 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { ExpoRoot } from 'expo-router'
-import Head from 'expo-router/head'
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
 import { expect, screen, waitFor, within } from 'storybook/test'
 
-import RootLayout from '@/app/_layout'
-import DocsLayout from '@/app/(docs)/_layout'
 import ButtonRoute from '@/app/(docs)/components/button'
 import ButtonGroupRoute from '@/app/(docs)/components/button-group'
 
 import en from '../en.json'
+import { WebsiteWindow } from './website-window'
 
 const LONGEST_GLIDE = { timeout: 3000 }
 
 const meta = {
   title: 'Component page',
-  component: WebsiteWithTwoPages,
+  component: WebsiteWindow,
+  args: {
+    height: 700,
+    pages: { button: ButtonRoute, 'button-group': ButtonGroupRoute },
+  },
   beforeEach: forgetLastSection,
-} satisfies Meta<typeof WebsiteWithTwoPages>
+} satisfies Meta<typeof WebsiteWindow>
 
 export default meta
 
@@ -30,46 +29,6 @@ function forgetLastSection() {
   const addressWithoutSection = window.location.pathname
 
   window.history.replaceState(null, '', addressWithoutSection)
-}
-
-// The real website around two real pages.
-function WebsiteWithTwoPages() {
-  const [siteFiles] = useState(createSiteFiles)
-
-  return (
-    <View style={looks.window}>
-      <ExpoRoot
-        context={siteFiles}
-        location="/components/button"
-        wrapper={Head.Provider}
-      />
-    </View>
-  )
-}
-
-function createSiteFiles() {
-  const files = new Map()
-
-  files.set('./_layout.tsx', { default: RootLayout })
-  files.set('./(docs)/_layout.tsx', { default: DocsLayout })
-  files.set('./(docs)/components/button.tsx', { default: ButtonRoute })
-  files.set('./(docs)/components/button-group.tsx', {
-    default: ButtonGroupRoute,
-  })
-
-  function openFile(address: string) {
-    return files.get(address)
-  }
-
-  return Object.assign(openFile, {
-    id: 'site-files',
-    keys() {
-      return [...files.keys()]
-    },
-    resolve(address: string) {
-      return address
-    },
-  })
 }
 
 function startsWith(firstWords: string) {
@@ -203,9 +162,3 @@ async function readWaysToUseThePage({ canvas, userEvent }: PlayStep) {
 }
 
 export const PageGoesToAnAgent: Story = { play: readWaysToUseThePage }
-
-const looks = StyleSheet.create({
-  window: {
-    height: 700,
-  },
-})

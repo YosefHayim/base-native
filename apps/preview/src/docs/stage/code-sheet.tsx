@@ -21,6 +21,8 @@ interface CodeSheetProps {
   installCommand: string
   fileName: string
   sample: string
+  // The code before any change, written the same way as the changed one.
+  unchangedSample: string
 }
 
 // The code stands where the component stood. A line that a setting changes is
@@ -29,14 +31,20 @@ export function CodeSheet({
   installCommand,
   fileName,
   sample,
+  unchangedSample,
 }: CodeSheetProps) {
   const [chosenManager, setChosenManager] = useState<PackageManager>('npm')
+  const [firstSample] = useState(sample)
   const [shown, setShown] = useState({ sample, changedLines: [] as number[] })
 
   if (sample != shown.sample) {
-    const changedLines = findChangedLines(shown.sample, sample)
+    let sampleBefore = shown.sample
 
-    setShown({ sample, changedLines })
+    if (sampleBefore == firstSample) {
+      sampleBefore = unchangedSample
+    }
+
+    setShown({ sample, changedLines: findChangedLines(sampleBefore, sample) })
   }
 
   return (

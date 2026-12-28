@@ -18,11 +18,13 @@ import {
 } from './phone-choice'
 import { placePhones } from './phone-places'
 import { ShownPiece } from './shown-piece'
+import { LEAST_TIMES_ON_PHONE, phoneRoom } from './stage-sizes'
 import {
   ScreenGroundContext,
   type StageRoom,
   type StageState,
 } from './stage-state'
+import { useWasBuiltAhead } from './use-was-built-ahead'
 
 interface PhonesProps {
   title: string
@@ -30,6 +32,7 @@ interface PhonesProps {
   playground: Playground | null
   stageState: StageState
   room: StageRoom
+  isRoomKnown: boolean
   // How far the title and the command box reach down beside the phones.
   wordsBesideHeight: number
 }
@@ -42,10 +45,6 @@ const phoneSegments: Segment<PhoneChoice>[] = [
 
 const phoneKinds: PhoneKind[] = ['iphone', 'android']
 
-const SWITCH_HEIGHT = 50
-const GAP_BELOW_SWITCH = 14
-const HINT_HEIGHT = 40
-const GAP_ABOVE_HINT = 32
 const ROOM_FOR_SHADOW = 16
 // How far the shadow of a phone can be seen below it.
 const SHADOW_HEIGHT = 80
@@ -59,17 +58,21 @@ export function Phones({
   playground,
   stageState,
   room,
+  isRoomKnown,
   wordsBesideHeight,
 }: PhonesProps) {
+  const wasBuiltAhead = useWasBuiltAhead()
   const [hint, setHint] = useState<string | undefined>()
   const [chosenAt, setChosenAt] = useState(0)
   const choice = usePhoneChoice()
 
-  const phonesTop = SWITCH_HEIGHT + GAP_BELOW_SWITCH
+  const isWaiting = wasBuiltAhead && isRoomKnown == false
+  const phonesTop = phoneRoom.switchHeight + phoneRoom.gapBelowSwitch
   let phonesHeight = room.height - phonesTop - ROOM_FOR_SHADOW
 
-  if (hint != null) {
-    phonesHeight = room.height - phonesTop - HINT_HEIGHT - GAP_ABOVE_HINT
+  // EarlyFit has counted with the drawing of the built page, without a hint.
+  if (hint != null && isWaiting == false) {
+    phonesHeight = room.height - phoneRoom.heightAroundPhones
   }
 
   const { phoneWidth, phoneHeight, rowWidth, places } = placePhones({
@@ -110,7 +113,8 @@ export function Phones({
           >
             {/* Some screens bring a switch of their own above the phone. */}
             <FittedPiece
-              leastTimes={0.7}
+              isRoomKnown={isWaiting == false}
+              leastTimes={LEAST_TIMES_ON_PHONE}
               mostTimes={1}
               room={{ width: slotWidth, height: phoneHeight }}
             >
@@ -124,14 +128,16 @@ export function Phones({
         )}
 
         {playground?.isScreen != true && (
-          <PhoneStage device={kind} width={phoneWidth}>
-            <DeviceWindow
-              playground={playground}
-              showcase={showcase}
-              stageState={stageState}
-              title={`${title}, ${phoneNames[kind]}`}
-            />
-          </PhoneStage>
+          <View dir={stageState.direction}>
+            <PhoneStage device={kind} width={phoneWidth}>
+              <DeviceWindow
+                playground={playground}
+                showcase={showcase}
+                stageState={stageState}
+                title={`${title}, ${phoneNames[kind]}`}
+              />
+            </PhoneStage>
+          </View>
         )}
       </GlidingPhone>
     )
@@ -160,14 +166,15 @@ export function Phones({
           },
           isSliding && looks.slidingRow,
         ]}
+        {...(isWaiting && { testID: 'waiting-phones' })}
       >
         <View style={{ width: rowWidth, height: phonesHeight }}>
           {phoneKinds.map(showPhone)}
         </View>
       </View>
 
-      {hint != null && (
-        <Text numberOfLines={2} style={looks.hint}>
+      {hint != null && isWaiting == false && (
+        <Text id="stage-phone-hint" numberOfLines={2} style={looks.hint}>
           {hint}
         </Text>
       )}
@@ -188,9 +195,9 @@ const looks = StyleSheet.create({
   // The same surface as the bar at the front of the stage.
   switch: {
     zIndex: 1,
-    height: SWITCH_HEIGHT,
+    height: phoneRoom.switchHeight,
     justifyContent: 'center',
-    marginBottom: GAP_BELOW_SWITCH,
+    marginBottom: phoneRoom.gapBelowSwitch,
     padding: 4,
     borderWidth: 1,
     borderColor: docsColors.hairline,
@@ -206,9 +213,9 @@ const looks = StyleSheet.create({
     overflow: 'scroll',
   },
   hint: {
-    height: HINT_HEIGHT,
+    height: phoneRoom.hintHeight,
     maxWidth: 420,
-    marginTop: GAP_ABOVE_HINT,
+    marginTop: phoneRoom.gapAboveHint,
     color: readStageColor('stageWords'),
     fontSize: 13,
     lineHeight: 20,

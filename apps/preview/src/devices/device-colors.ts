@@ -73,6 +73,7 @@ export const lightMetalColors = {
   windowEdge: 'rgba(18, 20, 32, 0.16)',
   windowRim: 'rgba(255, 255, 255, 0.95)',
   windowInside: 'rgba(255, 255, 255, 0.4)',
+  windowFoot: 'rgba(255, 255, 255, 0.4)',
   windowSign: '#5d6069',
   windowQuietSign: '#b4b7be',
 }
@@ -146,9 +147,10 @@ export const darkMetalColors: typeof lightMetalColors = {
   windowBar: '#26272c',
   windowField: '#18191d',
   windowLine: 'rgba(0, 0, 0, 0.5)',
-  windowEdge: 'rgba(0, 0, 0, 0.7)',
-  windowRim: 'rgba(255, 255, 255, 0.2)',
-  windowInside: 'rgba(255, 255, 255, 0.11)',
+  windowEdge: '#3c3f45',
+  windowRim: '#dfe2e8',
+  windowInside: '#6d7179',
+  windowFoot: '#4a4d54',
   windowSign: '#b9bcc6',
   windowQuietSign: '#5b5e67',
 }

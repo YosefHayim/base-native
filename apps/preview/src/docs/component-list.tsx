@@ -206,11 +206,13 @@ function ListGroup({ group, isOpen }: ListGroupProps) {
       </Pressable>
 
       <View accessibilityLabel={group.title} role="group">
-        <View style={looks.links}>
-          {hasLinks &&
-            group.links.map(function showLink(link) {
-              return <DocsNavLink key={link.href} link={link} />
-            })}
+        <View style={looks.foldingPart}>
+          <View style={looks.links} testID="group-links">
+            {hasLinks &&
+              group.links.map(function showLink(link) {
+                return <DocsNavLink key={link.href} link={link} />
+              })}
+          </View>
         </View>
       </View>
     </View>
@@ -362,7 +364,8 @@ const looks = StyleSheet.create({
     flex: 1,
   },
   groups: {
-    padding: 8,
+    gap: 4,
+    padding: 10,
     paddingBottom: 36,
   },
   empty: {
@@ -395,11 +398,18 @@ const looks = StyleSheet.create({
     fontSize: 12,
     fontVariant: ['tabular-nums'],
   },
-  links: {
+  foldingPart: {
     minHeight: 0,
     overflow: 'hidden',
+  },
+  // The line at the start is as long as the entries, and no plate touches
+  // another one.
+  links: {
+    gap: 3,
+    marginTop: 6,
+    marginBottom: 12,
     marginStart: 15,
-    paddingStart: 7,
+    paddingStart: 8,
     borderStartWidth: 1,
     borderStartColor: docsColors.hairline,
   },

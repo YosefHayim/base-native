@@ -28,7 +28,7 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 const counterPlayground = createPlayground({
   control: CounterScreen,
   apiRows: [],
-  importsByPath: {},
+  importsByPath: { 'components/counter-screen': { CounterScreen } },
   isScreen: true,
   start: <CounterScreen />,
 })

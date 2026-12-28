@@ -4,6 +4,7 @@ import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import type { PhoneKind } from '../phone-stage'
 import type { SettingValues } from '../playground-section/settings'
+import type { ShownControl } from './first-control'
 
 // Everything the bar at the front of the stage and the settings can change.
 export interface StageState {
@@ -11,8 +12,9 @@ export interface StageState {
   direction: Direction
   // Goes up with every "Play again", so the component starts over.
   playCount: number
-  isTryingSettings: boolean
   changedValues: SettingValues
+  // Learns what the example gives its control, for the settings and the code.
+  shownControl: ShownControl
   onChange: (settingId: string, nextValue: unknown) => void
 }
 

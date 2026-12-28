@@ -1,10 +1,5 @@
-import { type ReactNode, useState } from 'react'
-import {
-  type LayoutChangeEvent,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from 'react-native'
+import type { ReactNode } from 'react'
+import { StyleSheet, useWindowDimensions, View } from 'react-native'
 
 import { BrowserDevice } from '@/devices/browser-device'
 import { TabletDevice, tabletDrawings } from '@/devices/tablet-device'
@@ -19,11 +14,20 @@ import { FittedPiece } from './fitted-piece'
 import { Phones } from './phones'
 import { ShownPiece } from './shown-piece'
 import {
+  FILLED_PART,
+  GUESSED_ROOM,
+  HEIGHT_AROUND_ROOM,
+  LEAST_TIMES_FREE,
+  LOWEST_ROOM,
+  MOST_TIMES_FREE,
+} from './stage-sizes'
+import {
   ScreenGroundContext,
   type StageDevice,
   type StageRoom,
   type StageState,
 } from './stage-state'
+import { useDrawnSize } from './use-drawn-size'
 
 interface StageObjectProps {
   title: string
@@ -35,12 +39,6 @@ interface StageObjectProps {
   wordsBesideHeight: number
 }
 
-// Air above and below what stands on the stage by itself.
-const FILLED_PART = 0.9
-
-// The header, the words above the component and the two bars below it.
-const HEIGHT_AROUND_ROOM = 354
-
 // Where the shadow of a tablet or a browser falls.
 const ROOM_FOR_SHADOW = 16
 
@@ -48,28 +46,22 @@ const windowGround = { kind: 'window' } as const
 
 export function StageObject(props: StageObjectProps) {
   const { playground, device } = props
-  const [room, setRoom] = useState<StageRoom>({ width: 1000, height: 560 })
+  const { size: measuredRoom, viewRef, measure } = useDrawnSize()
 
   const isScreen = playground?.isScreen == true
   const isOnDevice = device != 'web' || isScreen
 
-  function measureRoom(layoutEvent: LayoutChangeEvent) {
-    const { width, height } = layoutEvent.nativeEvent.layout
-
-    // While the code is shown, the room is hidden and has no size.
-    if (width > 0 && height > 0) {
-      setRoom({ width, height })
-    }
-  }
-
   return (
     <WindowBox
       id={isOnDevice ? 'stage-room-of-device' : 'stage-room'}
+      ref={viewRef}
       style={isOnDevice ? looks.roomOfDevice : looks.room}
       windowLooks={isOnDevice ? deviceRoomLooks : []}
-      onLayout={measureRoom}
+      onLayout={measure}
     >
+      {/* All of it glides aside together when the settings need the room. */}
       <View
+        id="stage-glide"
         style={[
           isOnDevice ? looks.middle : looks.freeObject,
           device == 'phone' && looks.belowSwitch,
@@ -80,7 +72,11 @@ export function StageObject(props: StageObjectProps) {
           id="stage-object"
           style={[looks.object, isOnDevice == false && looks.freeObject]}
         >
-          <Piece {...props} room={room} />
+          <Piece
+            {...props}
+            isRoomKnown={measuredRoom != null}
+            room={measuredRoom ?? GUESSED_ROOM}
+          />
         </View>
       </View>
     </WindowBox>
@@ -89,6 +85,7 @@ export function StageObject(props: StageObjectProps) {
 
 interface PieceProps extends StageObjectProps {
   room: StageRoom
+  isRoomKnown: boolean
 }
 
 function Piece({
@@ -99,10 +96,12 @@ function Piece({
   stageState,
   wordsBesideHeight,
   room,
+  isRoomKnown,
 }: PieceProps) {
   if (device == 'phone') {
     return (
       <Phones
+        isRoomKnown={isRoomKnown}
         wordsBesideHeight={wordsBesideHeight}
         playground={playground}
         room={room}
@@ -115,14 +114,16 @@ function Piece({
 
   if (device == 'tablet') {
     return (
-      <Tablet room={room}>
-        <DeviceWindow
-          playground={playground}
-          showcase={showcase}
-          stageState={stageState}
-          title={`${title}, ${en.stageTablet}`}
-        />
-      </Tablet>
+      <View dir={stageState.direction}>
+        <Tablet room={room}>
+          <DeviceWindow
+            playground={playground}
+            showcase={showcase}
+            stageState={stageState}
+            title={`${title}, ${en.stageTablet}`}
+          />
+        </Tablet>
+      </View>
     )
   }
 
@@ -148,7 +149,11 @@ function Piece({
     )
   }
 
-  return <FreePiece room={room}>{piece}</FreePiece>
+  return (
+    <FreePiece isRoomKnown={isRoomKnown} room={room}>
+      {piece}
+    </FreePiece>
+  )
 }
 
 interface DrawnDeviceProps {
@@ -156,29 +161,35 @@ interface DrawnDeviceProps {
   children: ReactNode
 }
 
+interface FreePieceProps extends DrawnDeviceProps {
+  isRoomKnown: boolean
+}
+
 // A component without a device around it. The stage grows with a tall one, so
 // the room to fit it in is counted from the window.
-function FreePiece({ room, children }: DrawnDeviceProps) {
+function FreePiece({ room, isRoomKnown, children }: FreePieceProps) {
   const viewport = useWindowDimensions()
-  const seenHeight = Math.max(440, viewport.height - HEIGHT_AROUND_ROOM)
+  const freeHeight = viewport.height - HEIGHT_AROUND_ROOM
+  const seenHeight = Math.max(LOWEST_ROOM, freeHeight)
   const fittedRoom = {
     width: room.width,
     height: seenHeight * FILLED_PART,
   }
 
+  let mostTimes = MOST_TIMES_FREE
+  let leastTimes = LEAST_TIMES_FREE
+
   if (viewport.width < narrowestWindowWithTopLinks) {
-    return (
-      <FittedPiece isWide={true} mostTimes={1} room={fittedRoom}>
-        {children}
-      </FittedPiece>
-    )
+    mostTimes = 1
+    leastTimes = 1
   }
 
   return (
     <FittedPiece
+      isRoomKnown={isRoomKnown}
       isWide={true}
-      leastTimes={0.8}
-      mostTimes={1.2}
+      leastTimes={leastTimes}
+      mostTimes={mostTimes}
       room={fittedRoom}
     >
       {children}

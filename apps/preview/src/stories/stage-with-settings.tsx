@@ -1,12 +1,19 @@
+import type { ReactNode } from 'react'
+
 import type { Playground } from '@/docs/playground-section/playground'
 import { Stage } from '@/docs/stage/stage'
 
 interface StageWithSettingsProps {
   playground: Playground
+  // The example of the page. Without one the plain component stands there.
+  showcase?: ReactNode
 }
 
 // The stage of a component page after a press on "Settings".
-export function StageWithSettings({ playground }: StageWithSettingsProps) {
+export function StageWithSettings({
+  playground,
+  showcase,
+}: StageWithSettingsProps) {
   return (
     <Stage
       codeSample=""
@@ -15,7 +22,7 @@ export function StageWithSettings({ playground }: StageWithSettingsProps) {
       isSettingsOpen={true}
       path="/components/shown"
       playground={playground}
-      showcase={null}
+      showcase={showcase ?? playground.start}
       title="Shown component"
       onSettingsToggle={keepSettingsOpen}
     />

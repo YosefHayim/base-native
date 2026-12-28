@@ -6,6 +6,9 @@ import { buttonPlayground } from '@/docs/playgrounds/button'
 import { dialogPlayground } from '@/docs/playgrounds/dialog'
 import { switchPlayground } from '@/docs/playgrounds/switch'
 import { tagsInputPlayground } from '@/docs/playgrounds/tags-input'
+import { DialogShowcase } from '@/pages/dialog-showcase'
+import { SwitchShowcase } from '@/pages/switch-showcase'
+import { TagsInputShowcase } from '@/pages/tags-input-showcase'
 
 import en from '../en.json'
 import { StageWithSettings } from './stage-with-settings'
@@ -33,9 +36,9 @@ async function changeThenReset({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByText(en.playgroundReset))
 
   await expect(label).toHaveValue(en.dialogSave)
-  await expect(
-    canvas.getByRole('button', { name: en.dialogSave }),
-  ).toBeVisible()
+  await waitFor(function showTheFirstButton() {
+    expect(canvas.getByRole('button', { name: en.dialogSave })).toBeVisible()
+  })
 }
 
 export const ChangeThenReset: Story = {
@@ -73,16 +76,20 @@ async function addATagThenReset({ canvas, userEvent }: PlayStep) {
   })
 
   await userEvent.click(canvas.getByText(en.playgroundReset))
-  await expect(canvas.queryByText('zebra')).toBeNull()
+  await waitFor(function removeTheNewTag() {
+    expect(canvas.queryByText('zebra')).toBeNull()
+  })
 }
 
 export const UseTheControlThenReset: Story = {
-  args: { playground: tagsInputPlayground },
+  args: { playground: tagsInputPlayground, showcase: <TagsInputShowcase /> },
   play: addATagThenReset,
 }
 
 async function pressOnStageAndInPanel({ canvas, userEvent }: PlayStep) {
-  const [stageSwitch, panelSwitch] = canvas.getAllByRole('switch')
+  const settings = canvas.getByRole('complementary')
+  const [stageSwitch] = canvas.getAllByRole('switch')
+  const [panelSwitch] = within(settings).getAllByRole('switch')
 
   if (stageSwitch == null || panelSwitch == null) {
     throw new Error('The switch is missing on the stage or in the panel.')
@@ -100,17 +107,21 @@ async function pressOnStageAndInPanel({ canvas, userEvent }: PlayStep) {
 }
 
 export const StageAndPanelStayInStep: Story = {
-  args: { playground: switchPlayground },
+  args: { playground: switchPlayground, showcase: <SwitchShowcase /> },
   play: pressOnStageAndInPanel,
 }
 
 async function openAndCloseOnStage({ canvas, userEvent }: PlayStep) {
-  await userEvent.click(canvas.getByRole('button', { name: copy.open }))
+  await userEvent.click(
+    canvas.getByRole('button', { name: copy.showcase.publish }),
+  )
 
   const dialog = await screen.findByRole('dialog')
-  const shareButton = within(dialog).getByRole('button', { name: copy.save })
+  const publishButton = within(dialog).getByRole('button', {
+    name: copy.showcase.publish,
+  })
 
-  await userEvent.click(shareButton)
+  await userEvent.click(publishButton)
 
   await waitFor(async function hideTheDialog() {
     await expect(screen.queryByRole('dialog')).toBeNull()
@@ -118,6 +129,6 @@ async function openAndCloseOnStage({ canvas, userEvent }: PlayStep) {
 }
 
 export const DialogOpensOnStage: Story = {
-  args: { playground: dialogPlayground },
+  args: { playground: dialogPlayground, showcase: <DialogShowcase /> },
   play: openAndCloseOnStage,
 }

@@ -7,6 +7,7 @@ import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/theme-toggle.json'
 import { docsColors } from '@/docs/docs-colors'
+import { PageThemeToggle } from '@/docs/page-theme-toggle'
 import { effectClock } from '@/theme-effects/clock'
 import { EffectBox } from '@/theme-effects/effect-box'
 import { readStartTime } from '@/theme-effects/wall'
@@ -38,6 +39,7 @@ export function ThemeToggleShowcase() {
   return (
     <View style={looks.showcase}>
       <View style={looks.top}>
+        <PageThemeToggle label={copy.themeLabel} />
         <Text style={looks.hint}>{copy.showcaseHint}</Text>
         {isMotionReduced == false && (
           <PauseButton isPaused={isPaused} onPress={togglePause} />

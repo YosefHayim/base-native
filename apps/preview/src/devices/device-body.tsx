@@ -36,7 +36,7 @@ export function DeviceBody({ drawing, scale, children }: DeviceBodyProps) {
   }
 
   return (
-    <View style={bodyLook}>
+    <View style={bodyLook} testID="device">
       <DeviceKeys drawing={drawing} scale={scale} />
       <View style={[looks.screen, screenLook]}>
         <View style={[looks.content, contentLook]}>{children}</View>

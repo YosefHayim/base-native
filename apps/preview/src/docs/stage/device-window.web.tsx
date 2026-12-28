@@ -5,10 +5,11 @@ import { design } from 'touchmade/design'
 import { writeDevicePageAddress } from '../device-page'
 import { AppGround } from './app-ground'
 import type { DevicePieceProps, DeviceWindowProps } from './device-window'
+import { createShownControl } from './first-control'
 import { adoptValue, packValues, unpackValues } from './sent-values'
 import type { StageState } from './stage-state'
 
-interface SentState extends Omit<StageState, 'changedValues'> {
+interface SentState extends Omit<StageState, 'changedValues' | 'shownControl'> {
   sentValues: ReturnType<typeof packValues>
 }
 
@@ -56,7 +57,9 @@ export function DeviceWindow({
       }
 
       deviceWindow.touchmadeStageState = {
-        ...stageState,
+        themeMode: stageState.themeMode,
+        direction: stageState.direction,
+        playCount: stageState.playCount,
         sentValues: packValues(playground, stageState.changedValues),
         onChange: changeFromDevice,
       }
@@ -114,6 +117,7 @@ export function DeviceWindow({
 // What the window above loads: only the component, on the ground of an app.
 export function DevicePiece({ showcase, playground }: DevicePieceProps) {
   const [sentState, setSentState] = useState(readSentState)
+  const [shownControl] = useState(createShownControl)
   const themeMode = sentState?.themeMode
 
   useEffect(function followStage() {
@@ -152,6 +156,7 @@ export function DevicePiece({ showcase, playground }: DevicePieceProps) {
       showcase={showcase}
       stageState={{
         ...stageState,
+        shownControl,
         changedValues: unpackValues(playground, sentValues),
       }}
     />
