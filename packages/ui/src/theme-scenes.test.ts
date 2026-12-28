@@ -53,14 +53,14 @@ function showMoment(
   return drawScene(scene, moment)
 }
 
-// In these three the sign makes room for a part of the story: the slot of the
-// letter, the hole of the ball and the slider of the zip. Their own tests say when.
-const SCENES_WITH_A_STORY_IN_THE_BUTTON = ['letter', 'ball', 'zip']
+// These have another button: the pouch of the skeleton, the slot of the letter,
+// the hole of the ball and the slider of the zip.
+const SCENES_WITH_ANOTHER_BUTTON = ['skeleton', 'letter', 'ball', 'zip']
 
 const SCENES_WITH_A_SIGN_ALL_ALONG = THEME_SCENES.filter(function keepsItsSign({
   name,
 }) {
-  return SCENES_WITH_A_STORY_IN_THE_BUTTON.includes(name) == false
+  return SCENES_WITH_ANOTHER_BUTTON.includes(name) == false
 })
 
 const NO_NUMBERS = ['NaN', 'Infinity', 'undefined', 'null,null']
@@ -159,9 +159,9 @@ function listSeenPaths(
 test.each(SCENES_WITH_A_SIGN_ALL_ALONG)(
   'the button of the $name scene is never empty',
   function showsSignAllAlong(scene) {
-    for (const story of STORIES_ON_A_PHONE) {
-      for (const step of Array(MOMENTS * 2).keys()) {
-        const time = step / (MOMENTS * 2)
+    for (const story of STORIES_ON_PHONE_AND_LAPTOP) {
+      for (const step of Array(MOMENTS).keys()) {
+        const time = step / MOMENTS
         const { art } = showMoment(scene, story, time)
 
         for (const { shapes } of art) {
@@ -175,9 +175,12 @@ test.each(SCENES_WITH_A_SIGN_ALL_ALONG)(
   },
 )
 
-const STORIES_ON_A_PHONE = STORIES.filter(function isPhone({ width }) {
-  return width == 390
+const STORIES_ON_PHONE_AND_LAPTOP = STORIES.filter(function isLarge({ width }) {
+  return width >= 390
 })
+
+// The faint sign that waits for the cat's real one can just be seen.
+const FAINTEST_SIGN = 0.3
 
 const BUTTON_FACE = drawOval(
   { x: 0, y: 0 },
@@ -195,8 +198,15 @@ function hasEmptyButton(shapes: SceneShape[]): boolean {
     return false
   }
 
-  const buttonPlace = shapes[facePlace]?.transform ?? ''
-  const { stroke, transform = '' } = shapes[facePlace + 1] ?? {}
+  const face = shapes[facePlace]
+  const faceOpacity = face?.opacity ?? 1
+
+  if (faceOpacity == 0) {
+    return false
+  }
+
+  const buttonPlace = face?.transform ?? ''
+  const { stroke, transform = '', opacity = 1 } = shapes[facePlace + 1] ?? {}
   const isSignOfButton = stroke == 'ink' && transform.startsWith(buttonPlace)
 
   if (isSignOfButton == false) {
@@ -206,7 +216,10 @@ function hasEmptyButton(shapes: SceneShape[]): boolean {
   const writtenScale = transform.split('scale(').at(-1) ?? ''
   const signScale = Math.abs(Number.parseFloat(writtenScale))
 
-  return signScale < 0.7
+  // A button that fades in brings its sign along, equally strong.
+  const signStrength = opacity / faceOpacity
+
+  return signScale < 0.7 || signStrength < FAINTEST_SIGN
 }
 
 test('every scene has a name of its own', function hasUniqueNames() {

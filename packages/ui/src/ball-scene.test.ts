@@ -11,7 +11,10 @@ import {
   showPlatePoint,
 } from './ball-plate'
 import { ballScene } from './ball-scene'
+import { SCENE_BUTTON_RADIUS } from './scene-button'
+import { drawOval } from './scene-motion'
 import type { Point } from './spread-outlines'
+import { drawSunAndMoon } from './sun-and-moon'
 import { drawScene, type PageBoard, RESTING_PROMISE } from './theme-scene'
 
 const FRAME_SECONDS = 1 / 60
@@ -60,6 +63,12 @@ function seeOnBoard(board: PageBoard, spot: Point): Point {
 
   return { x: pin.x + turnedAcross * scale, y: pin.y + leanedDown * scale }
 }
+
+const BUTTON_FACE = drawOval(
+  { x: 0, y: 0 },
+  SCENE_BUTTON_RADIUS,
+  SCENE_BUTTON_RADIUS,
+)
 
 describe.each(STORIES)('the ball in %o', function describePress(story) {
   const moments = listMoments(story)
@@ -139,7 +148,8 @@ describe.each(STORIES)('the ball in %o', function describePress(story) {
       return seconds > 0.4 && seconds < BALL_HOME_SECONDS - 0.2
     })
 
-    expect(awayMoments.length).toBeGreaterThan(20)
+    const comingSign = drawSunAndMoon(Number(story.isGettingDark)).disc
+    let seenButtons = 0
 
     for (const { seconds } of awayMoments) {
       const { art } = drawScene(ballScene, {
@@ -149,18 +159,20 @@ describe.each(STORIES)('the ball in %o', function describePress(story) {
       })
 
       for (const { shapes } of art) {
-        const hasButton = shapes.some(function isFace({ fill }) {
-          return fill == 'fill'
-        })
-        const hasSign = shapes.some(function isSign({ stroke }) {
-          return stroke == 'ink'
+        const facePlace = shapes.findIndex(function isFace({ path }) {
+          return path == BUTTON_FACE
         })
 
-        if (hasButton) {
-          expect(hasSign, `${seconds}`).toBe(true)
+        if (facePlace != -1) {
+          seenButtons += 1
+
+          // An open hole would be drawn between the button and its sign.
+          expect(shapes[facePlace + 1]?.path, `${seconds}`).toBe(comingSign)
         }
       }
     }
+
+    expect(seenButtons).toBeGreaterThan(20)
   })
 
   test('starts in its hole and comes back into it', function comesHome() {
