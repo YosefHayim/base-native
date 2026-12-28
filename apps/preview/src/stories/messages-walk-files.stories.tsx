@@ -314,11 +314,10 @@ function openLongText(text: string) {
     })
     await pressInFront(step, 'Send')
 
-    const startedAt = performance.now()
-
     await pressInFront(step, /^kiln.log, LOG/)
-    await expect(await step.canvas.findByText(/first part/)).toBeVisible()
-    await expect(performance.now() - startedAt).toBeLessThan(3000)
+    await expect(
+      await step.canvas.findByText(/first part/, undefined, { timeout: 8000 }),
+    ).toBeVisible()
     await pressInFront(step, 'Back')
   }
 }

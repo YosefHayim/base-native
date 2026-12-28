@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 
 import { takeTurn } from '@/sound/one-at-a-time'
+import { useFilmsTakeTurns } from '@/sound/use-films-take-turns'
 import { MessagesWalk } from '@/walks/messages-walk'
 
 import {
@@ -459,10 +460,11 @@ export const ANoteThatCannotBeCutIsNotSentInSecret: Story = {
 function filmABlueWall() {
   const wall = document.createElement('canvas')
   const paint = wall.getContext('2d')
+  const picture = wall.captureStream()
 
   paint?.fillRect(0, 0, wall.width, wall.height)
 
-  return wall.captureStream()
+  return picture
 }
 
 async function readCameras() {
@@ -537,8 +539,52 @@ export const ASoundThatStartsEndsTheCamera: Story = {
   },
 }
 
-export const TwoFastPressesTakeOnePhoto: Story = {
+// As on the website, where every film on the page takes its turn.
+function WalkAmongFilms(args: PlayStep['args']) {
+  useFilmsTakeTurns()
+
+  return <MessagesWalk {...args} />
+}
+
+export const ThePictureOfTheCameraIsNoFilm: Story = {
+  render: WalkAmongFilms,
   beforeEach: filmHere,
+  play: async function goOnFilming(step) {
+    await openCamera(step)
+    await waitFor(async function pictureMoves() {
+      const video = step.canvasElement.querySelector('video')
+
+      await expect(video?.currentTime).toBeGreaterThan(0)
+    })
+    await expect(await readCameras()).toEqual(['live'])
+    await expect(
+      await findInFront(step, 'button', 'Take a picture'),
+    ).toBeEnabled()
+  },
+}
+
+const DEVELOP_MILLISECONDS = 300
+
+// The picture of a real camera is larger, and takes a moment to become a photo.
+function filmWithALargeCamera() {
+  const giveCameraBack = filmHere()
+  const canvas = HTMLCanvasElement.prototype
+  const developAtOnce = canvas.toBlob
+
+  canvas.toBlob = function developLater(onPhoto, type, quality) {
+    setTimeout(() => {
+      developAtOnce.call(this, onPhoto, type, quality)
+    }, DEVELOP_MILLISECONDS)
+  }
+
+  return function giveBack() {
+    canvas.toBlob = developAtOnce
+    giveCameraBack()
+  }
+}
+
+export const TwoFastPressesTakeOnePhoto: Story = {
+  beforeEach: filmWithALargeCamera,
   play: async function pressTwice(step) {
     await openCamera(step)
 
@@ -549,12 +595,12 @@ export const TwoFastPressesTakeOnePhoto: Story = {
 
       await expect(video?.videoWidth).toBeGreaterThan(0)
     })
-    shutter.click()
-    shutter.click()
+    await step.userEvent.dblClick(shutter)
 
     await findInFront(step, 'button', 'Remove photo.jpg')
-    await waitFor(async function photoIsReady() {
-      await expect(await findInFront(step, 'button', 'Send')).toBeEnabled()
+    // A second photo would come a little later than the first.
+    await new Promise(function waitForAnother(finish) {
+      setTimeout(finish, DEVELOP_MILLISECONDS)
     })
     await expect(
       step.canvas.getAllByRole('button', { name: 'Remove photo.jpg' }),
