@@ -7,6 +7,7 @@ import { BodyMapShowcase } from '@/pages/body-map-showcase'
 export function BodyMapPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       playground={bodyMapPlayground}
       previewPath="/preview/body-map"

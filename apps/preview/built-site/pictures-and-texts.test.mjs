@@ -25,6 +25,10 @@ const pages = [
   { path: '/components/index', address: '/components', picture: 'site' },
   { path: '/design', address: '/design', picture: 'site' },
   { path: '/getting-started', address: '/getting-started', picture: 'site' },
+  { path: '/privacy', address: '/privacy', picture: 'site' },
+  { path: '/terms', address: '/terms', picture: 'site' },
+  { path: '/license', address: '/license', picture: 'site' },
+  { path: '/refunds', address: '/refunds', picture: 'site' },
   ...componentNames.map(function describePage(name) {
     return {
       path: `/components/${name}`,

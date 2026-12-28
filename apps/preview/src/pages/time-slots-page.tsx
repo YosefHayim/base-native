@@ -7,6 +7,7 @@ import { TimeSlotsShowcase } from '@/pages/time-slots-showcase'
 export function TimeSlotsPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       playground={timeSlotsPlayground}
       previewPath="/preview/time-slots"

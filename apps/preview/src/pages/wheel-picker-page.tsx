@@ -7,6 +7,7 @@ import { WheelPickerShowcase } from '@/pages/wheel-picker-showcase'
 export function WheelPickerPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       playground={wheelPickerPlayground}
       previewPath="/preview/wheel-picker"

@@ -7,6 +7,7 @@ import { ReorderListShowcase } from '@/pages/reorder-list-showcase'
 export function ReorderListPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       playground={reorderListPlayground}
       previewPath="/preview/reorder-list"

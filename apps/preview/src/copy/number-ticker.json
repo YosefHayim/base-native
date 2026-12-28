@@ -1,6 +1,6 @@
 {
   "title": "Number ticker",
-  "description": "A number whose digits roll to the new value. Use it for an amount that changes while someone looks at it.",
+  "description": "An animated counter: the digits roll to the new value. Use it for an amount that changes while someone looks at it.",
   "effectsTitle": "Number effects",
   "effectsNote": "Six ways to move, side by side. Other controls with a live number take the same numberEffect.",
   "effectsNext": "Change all six",
@@ -45,6 +45,16 @@
   "installCommand": "npx touchmade add number-ticker",
   "manualImport": "import { NumberTicker } from 'touchmade/number-ticker'",
   "codeSample": "import { useState } from 'react'\nimport { View } from 'react-native'\nimport { Button } from 'touchmade/button'\nimport { NumberTicker } from 'touchmade/number-ticker'\n\nexport function RaisedAmount() {\n  const [raised, setRaised] = useState(48250)\n\n  function give() {\n    setRaised(raised + 25)\n  }\n\n  return (\n    <View>\n      <NumberTicker value={raised} />\n      <Button label=\"Give $25\" onPress={give} />\n    </View>\n  )\n}",
+  "answers": {
+    "goodFor": "The number changes while people look at it, like the total of a cart when they add one more. The digits roll up when the number grows and down when it falls, so people see what happened without reading both numbers.",
+    "betterElsewhere": "A roll takes 0.7 seconds. A stopwatch or a price that changes several times a second never comes to rest, so write those with a normal `Text`. In a table with fifty prices it's too much movement as well. To count down to a moment use our `Countdown`. For a running clock there's `number-flow-react-native`, which has one ready and needs Reanimated.",
+    "realData": "Pass the plain number from your server and let `format` write it. Most servers send money in cents, so divide it there. The formatter stands outside of the component, so it's made once and not again at every change. If your server sends updates all the time, keep the latest one and show it about once a second.",
+    "realDataCode": "import { NumberTicker } from 'touchmade/number-ticker'\n\nconst euros = new Intl.NumberFormat('en-IE', {\n  style: 'currency',\n  currency: 'EUR',\n})\n\nfunction writeEuros(amountInCents: number) {\n  return euros.format(amountInCents / 100)\n}\n\ninterface BalanceProps {\n  amountInCents: number\n}\n\nexport function Balance({ amountInCents }: BalanceProps) {\n  return <NumberTicker format={writeEuros} value={amountInCents} />\n}",
+    "links": {
+      "Countdown": "/components/countdown",
+      "number-flow-react-native": "https://www.npmjs.com/package/number-flow-react-native"
+    }
+  },
   "api": [
     {
       "name": "value",

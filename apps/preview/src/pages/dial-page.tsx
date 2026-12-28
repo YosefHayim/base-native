@@ -7,6 +7,7 @@ import { DialShowcase } from '@/pages/dial-showcase'
 export function DialPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       playground={dialPlayground}
       previewPath="/preview/dial"

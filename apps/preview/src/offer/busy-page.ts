@@ -14,6 +14,11 @@ const BUSY_PARTS = [
 ]
 
 const OFFER = '.offer'
+const CONSENT = '.consent-card'
+
+export function isConsentOpen(): boolean {
+  return document.querySelector(CONSENT) != null
+}
 
 export function isPageBusy(): boolean {
   if (isPageEffectPlaying()) {

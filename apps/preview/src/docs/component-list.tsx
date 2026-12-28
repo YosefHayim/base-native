@@ -14,6 +14,8 @@ import {
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
+import { useEmptySearchCount } from '@/statistics/use-empty-search-count'
+
 import en from '../en.json'
 import { docsColors } from './docs-colors'
 import { type DocsGroup, docsGroups } from './docs-groups'
@@ -30,6 +32,7 @@ import {
   useOpenGroups,
 } from './open-groups'
 import { isForThePage } from './page-keys'
+import { isNamed } from './search-words'
 import { WebsiteSigns } from './website-signs'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
@@ -63,6 +66,7 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
   const isFiltering = filterText != ''
   const shownGroups = filterGroups(filterText)
 
+  useEmptySearchCount(shownGroups.length == 0)
   useEffect(filterWithSlash, [])
   useEffect(moveWithArrows, [])
   useEffect(goBackToLastPlace, [])
@@ -284,7 +288,7 @@ function filterGroups(typedText: string): DocsGroup[] {
 
   const filteredGroups = docsGroups.map(function filterLinks(group) {
     const links = group.links.filter(function mentionsText(link) {
-      return link.label.toLowerCase().includes(searchedText)
+      return isNamed(link, searchedText)
     })
 
     return { ...group, links }

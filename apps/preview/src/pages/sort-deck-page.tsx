@@ -7,6 +7,7 @@ import { SortDeckShowcase } from '@/pages/sort-deck-showcase'
 export function SortDeckPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       playground={sortDeckPlayground}
       previewPath="/preview/sort-deck"

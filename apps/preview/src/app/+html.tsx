@@ -12,6 +12,9 @@ import {
   applyStoredThemeEarly,
   createPageStyleSheet,
 } from '@/docs/theme-document'
+import { PROJECT_KEY_NAME } from '@/statistics/project-key'
+import { PROJECT_KEY } from '@/statistics/settings'
+import { SUPPORT_PAGE, SUPPORT_PAGE_NAME } from '@/support/support-page'
 
 // Only the build reads this file, so no visitor loads all the samples.
 loadedSamples.addAll(catalogueSamples)
@@ -37,6 +40,8 @@ export default function BuiltPage({ children }: BuiltPageProps) {
           content="width=device-width, initial-scale=1, shrink-to-fit=no"
         />
         <ScrollViewStyleReset />
+        <meta content={PROJECT_KEY} name={PROJECT_KEY_NAME} />
+        <meta content={SUPPORT_PAGE} name={SUPPORT_PAGE_NAME} />
         {headNodes}
         <link href={`${siteUrl}/llms.txt`} rel="describedby" />
         <style id="tm-design">{createPageStyleSheet()}</style>

@@ -7,6 +7,7 @@ import { PriceRangeShowcase } from '@/pages/price-range-showcase'
 export function PriceRangePage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       playground={priceRangePlayground}
       previewPath="/preview/price-range"

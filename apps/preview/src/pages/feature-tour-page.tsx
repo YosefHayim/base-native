@@ -7,6 +7,7 @@ import { FeatureTourShowcase } from '@/pages/feature-tour-showcase'
 export function FeatureTourPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       playground={featureTourPlayground}
       previewPath="/preview/feature-tour"

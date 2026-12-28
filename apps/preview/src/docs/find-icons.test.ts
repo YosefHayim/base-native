@@ -26,6 +26,19 @@ function findsANameTypedWithASpace() {
   ])
 }
 
+function findsTheCookieByWhatItIsUsedFor() {
+  const groupsWithCookie: readonly IconGroup[] = [
+    ...groups,
+    { name: 'world', iconNames: ['cookie', 'sun'] },
+  ]
+
+  for (const word of ['cookie', 'consent', 'privacy', 'tracking']) {
+    expect(findIcons(groupsWithCookie, word), word).toEqual([
+      { name: 'world', iconNames: ['cookie'] },
+    ])
+  }
+}
+
 function findsNothingForAnUnknownWord() {
   expect(findIcons(groups, 'unicorn')).toEqual([])
 }
@@ -41,6 +54,10 @@ function describeFindIcons() {
   )
   test('ignores capitals and outer spaces', ignoresCapitalsAndOuterSpaces)
   test('finds a name typed with a space', findsANameTypedWithASpace)
+  test(
+    'finds the cookie by what it is used for',
+    findsTheCookieByWhatItIsUsedFor,
+  )
   test('finds nothing for an unknown word', findsNothingForAnUnknownWord)
   test('shows every icon before typing', showsEveryIconBeforeTyping)
 }

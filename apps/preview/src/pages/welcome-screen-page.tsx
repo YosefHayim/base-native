@@ -10,6 +10,7 @@ import { WelcomeScreenPreview } from './welcome-screen-preview'
 export function WelcomeScreenPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       playground={welcomeScreenPlayground}
       previewPath="/preview/welcome-screen"

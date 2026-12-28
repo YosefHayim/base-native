@@ -7,6 +7,7 @@ import { ConfirmSliderShowcase } from '@/pages/confirm-slider-showcase'
 export function ConfirmSliderPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       playground={confirmSliderPlayground}
       previewPath="/preview/confirm-slider"

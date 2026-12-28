@@ -10,6 +10,7 @@ import { SignInScreenPreview } from './sign-in-screen-preview'
 export function SignInScreenPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       playground={signInScreenPlayground}
       previewPath="/preview/sign-in-screen"

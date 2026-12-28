@@ -1,0 +1,173 @@
+{
+  "title": "Privacy",
+  "description": "What this website counts, what it keeps in your browser, and who else sees your visit.",
+  "changed": "Last changed on 28 December 2026",
+  "responsible": {
+    "title": "Who is responsible",
+    "line": "Touchmade runs touchmade.dev and decides what happens with your data. Write to us about anything on this page."
+  },
+  "counting": {
+    "title": "Counting visits, only after your OK",
+    "line": "Before you press OK nothing is counted, and nothing is kept in your browser for it. A No changes nothing on the website.",
+    "points": [
+      {
+        "name": "Visits",
+        "text": "The pages you open and when, your browser, your device and its system, screen size, language and time zone. Of the website you came from only its name, such as google.com, never the page. Of a campaign link only its short words, such as newsletter, and never its part for searched words."
+      },
+      {
+        "name": "What gets used",
+        "text": "Which command you copied, which device you chose, the name of each setting you changed but not what you set, that you copied a page, and that a search found nothing. Each with the time, the page, your browser, your device and its system."
+      },
+      {
+        "name": "The number in your browser",
+        "text": "The note we ask about, called touchmade-visitor. It holds a random number and nothing else, so two visits with the same browser count as one visitor. We say Cookie settings because everybody knows the word, but a cookie goes to the website with every page, and this number goes only to PostHog, with each count."
+      },
+      {
+        "name": "The number of each visit",
+        "text": "It tells which counts belong together. It goes to PostHog too, but is never saved in your browser: a new page load gets a new one."
+      },
+      {
+        "name": "A short test",
+        "text": "After your OK the program of PostHog writes a note called __mplssupport__ and removes it at once, to see if your browser keeps notes. It says nothing about you and is sent to nobody."
+      },
+      {
+        "name": "Never",
+        "text": "What you type, recordings of your screen, your name, or anything for ads."
+      },
+      {
+        "name": "Why",
+        "text": "To see which pages and components help, and to decide what to build next."
+      },
+      {
+        "name": "Legal ground",
+        "text": "Your consent, Article 6(1)(a) of the GDPR. You are free to say No, and no law asks you to give us this data."
+      },
+      {
+        "name": "Who gets it",
+        "text": "PostHog Inc., a company in the United States that counts for us, and the companies it works with, such as Amazon for the servers. Your internet address reaches it, as with every website, but is not kept with the counts."
+      },
+      {
+        "name": "Where it is kept",
+        "text": "In the United States, so outside the European Union. PostHog is certified under the EU-U.S. Data Privacy Framework."
+      },
+      {
+        "name": "How long",
+        "text": "The counts for about 1 year. Your OK ends after 6 months, and nothing is counted from then on. At your next visit the number is removed, and we ask again."
+      },
+      {
+        "name": "Taking it back",
+        "text": "Press Cookie settings at the end of any page, then No. The counting stops and the number is removed at once. What was counted before stays until its year is over."
+      },
+      {
+        "name": "Deleting it",
+        "text": "The counts carry a random number instead of your name. Write to us before you take your OK back, and we help you find that number, so we can delete everything that belongs to it."
+      },
+      {
+        "name": "Browsers that say No",
+        "text": "If your browser asks websites not to track you, that is a No. You are not asked and not counted."
+      }
+    ]
+  },
+  "keeping": {
+    "title": "What your browser remembers without asking",
+    "line": "These notes keep the website the way you left it. They stay in your browser and are sent to nobody. Clear the data of this website in your browser to remove them.",
+    "points": [
+      {
+        "name": "Light or dark",
+        "text": "The look you chose, until you remove it."
+      },
+      {
+        "name": "iPhone or Android",
+        "text": "The phones you chose to see, until you remove it."
+      },
+      {
+        "name": "Phone, tablet or website",
+        "text": "What you last chose to see a component on, until you remove it."
+      },
+      {
+        "name": "Your answer about cookies",
+        "text": "What you answered and when, so you are not asked on every page. It counts for 6 months."
+      },
+      {
+        "name": "The list of components",
+        "text": "Which groups are open and how far you scrolled, until you close the tab."
+      },
+      {
+        "name": "Closed news",
+        "text": "Which messages of the bar at the top you closed, so they stay closed, until you remove it."
+      },
+      {
+        "name": "Your last assistant",
+        "text": "The name of the AI assistant you last chose for a page, so it stands first in the list, until you remove it."
+      },
+      {
+        "name": "Your location",
+        "text": "Only after you press Use my location and your browser asks you. The place, rounded to about 100 meters, how exact it is, and when. It counts for 30 days, and Forget my location removes it at once."
+      },
+      {
+        "name": "When you forgot your location",
+        "text": "Only the moment, so other open windows forget it too, until you remove it."
+      }
+    ],
+    "supportPoint": {
+      "name": "The question for support",
+      "text": "That you were asked once, so nobody asks you again."
+    }
+  },
+  "hosting": {
+    "title": "Bringing you the website",
+    "line": "Two companies bring these pages to you. Like every web server, they see your internet address, your browser and the page you ask for.",
+    "points": [
+      {
+        "name": "GitHub",
+        "text": "Keeps the files of the website on GitHub Pages. It logs internet addresses for security."
+      },
+      {
+        "name": "Cloudflare",
+        "text": "Delivers the pages and keeps attacks away. Your browser may also tell it when a connection failed."
+      },
+      {
+        "name": "Legal ground",
+        "text": "Our legitimate interest in a website that is safe and can be reached, Article 6(1)(f) of the GDPR."
+      },
+      {
+        "name": "Where and how long",
+        "text": "Both are companies in the United States and take part in the EU-U.S. Data Privacy Framework. They decide how long they keep their logs. We only see totals."
+      }
+    ]
+  },
+  "pictures": {
+    "title": "Example pictures from other websites",
+    "line": "Some component pages show example pictures or a film from Unsplash and from MDN, a website of Mozilla. When you open such a page, they see your internet address and your browser. The ground is our legitimate interest in showing a component with real pictures, Article 6(1)(f) of the GDPR."
+  },
+  "rights": {
+    "title": "Your rights",
+    "line": "Write to {email}. We answer within one month, and it costs nothing.",
+    "points": [
+      {
+        "name": "See it",
+        "text": "Ask what we have about you, and get a copy that you can take elsewhere."
+      },
+      {
+        "name": "Correct or delete it",
+        "text": "Ask us to correct what is wrong, or to delete it."
+      },
+      {
+        "name": "Limit it or object",
+        "text": "Ask us to stop using it for a while, or say that you don't agree with a use that rests on our legitimate interest."
+      },
+      {
+        "name": "Take back your OK",
+        "text": "At any time, under Cookie settings."
+      },
+      {
+        "name": "Complain",
+        "text": "Tell the data protection authority of your country, or the Privacy Protection Authority in Israel."
+      },
+      {
+        "name": "No automatic decisions",
+        "text": "No computer decides anything about you here."
+      }
+    ]
+  }
+}

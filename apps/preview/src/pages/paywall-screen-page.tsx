@@ -17,6 +17,7 @@ type OpenScreen = 'paywall' | 'terms' | 'privacy' | 'paid'
 export function PaywallScreenPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       playground={paywallScreenPlayground}
       previewPath="/preview/paywall-screen"
