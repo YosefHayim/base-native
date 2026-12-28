@@ -20,6 +20,8 @@ const DEGREES_PER_POINT_NORTH = 0.000_008_1
 const DEGREES_PER_POINT_EAST = 0.000_010_4
 const POINTS_PER_HOUSE = 9
 
+export const METERS_PER_POINT = 0.9
+
 export const TOWN_REACH = 600
 export const TOWN_TURN = -9
 export const RIVER_HALF_WIDTH = 34
@@ -73,12 +75,6 @@ export async function findTownAddress(point: MapPoint): Promise<PickedAddress> {
   }
 
   return { title, description: copy.cityNorth }
-}
-
-export async function findMyPlaceInTown() {
-  await waitLikeANetwork()
-
-  return MY_PLACE
 }
 
 function isInPark({ x, y }: TownSpot): boolean {

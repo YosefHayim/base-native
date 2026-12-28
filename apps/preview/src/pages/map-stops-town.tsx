@@ -8,18 +8,22 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import Svg, { G, Path, Rect, Text as SvgText } from 'react-native-svg'
+import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg'
 import { design } from 'touchmade/design'
 import type { MapStop, MapStopsView } from 'touchmade/map-stops'
 import { MapStopPin } from 'touchmade/map-stops'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
 
 import copy from '@/copy/map-stops.json'
-
-interface TownSpot {
-  x: number
-  y: number
-}
+import {
+  METERS_PER_POINT,
+  pickNeighborhood,
+  START_ID,
+  type TownSpot,
+  type TownSpots,
+} from '@/pages/map-stops-around-you'
+import { PLACE_BLUE, PlaceDot } from '@/place/place-dot'
+import type { RememberedPlace } from '@/place/remembered-place'
 
 const TOWN_WIDTH = 420
 const TOWN_HEIGHT = 560
@@ -40,7 +44,7 @@ const PARK_GREEN = '#6fa978'
 const WATER_BLUE = '#6f9fce'
 
 // Every stop stands on a crossing, so the way between two follows the streets.
-const SPOTS: Readonly<Record<string, TownSpot>> = {
+const VELDEN: TownSpots = {
   hotel: { x: 148, y: 362 },
   bakery: { x: 214, y: 300 },
   museum: { x: 272, y: 118 },
@@ -49,15 +53,23 @@ const SPOTS: Readonly<Record<string, TownSpot>> = {
 }
 
 export function readWalkingMinutes(from: MapStop, to: MapStop): number {
-  const start = readSpot(from.id)
-  const end = readSpot(to.id)
+  const start = readSpot(VELDEN, from.id)
+  const end = readSpot(VELDEN, to.id)
   const distance = Math.abs(end.x - start.x) + Math.abs(end.y - start.y)
 
   return Math.round(distance / POINTS_PER_MINUTE)
 }
 
+interface TownMapProps {
+  view: MapStopsView
+  spots: TownSpots
+  // Where somebody really is. They stand on the first stop.
+  myPlace: RememberedPlace | null
+}
+
 // A drawn town in place of the map of an app.
-function TownMap({ stops, value, onValueChange, coveredBottom }: MapStopsView) {
+function TownMap({ view: stopsView, spots, myPlace }: TownMapProps) {
+  const { stops, value, onValueChange, coveredBottom } = stopsView
   const [size, setSize] = useState({ width: 290, height: 480 })
   const openHeight = size.height - coveredBottom
   const wholeWay = Math.min(openHeight / 330, size.width / 296)
@@ -79,7 +91,7 @@ function TownMap({ stops, value, onValueChange, coveredBottom }: MapStopsView) {
   }
 
   const route = stops.map(function readStopSpot(planned) {
-    return readSpot(planned.stop.id)
+    return readSpot(spots, planned.stop.id)
   })
 
   return (
@@ -87,14 +99,18 @@ function TownMap({ stops, value, onValueChange, coveredBottom }: MapStopsView) {
       <Animated.View aria-hidden={true} style={[looks.middle, place]}>
         {/* A map is never mirrored, and neither is the lettering on it. */}
         <View dir="ltr" style={looks.drawing}>
-          <TownDrawing route={route} />
+          <TownDrawing
+            route={route}
+            withinMeters={myPlace?.withinMeters ?? 0}
+          />
         </View>
       </Animated.View>
 
       {stops.map(function renderPin(planned) {
         const { stop, position } = planned
-        const spot = turnSpot(readSpot(stop.id))
+        const spot = turnSpot(readSpot(spots, stop.id))
         const isChosen = stop.id == value
+        const isMyPlace = myPlace != null && stop.id == START_ID
 
         const translateX = Animated.add(
           size.width / 2,
@@ -125,7 +141,10 @@ function TownMap({ stops, value, onValueChange, coveredBottom }: MapStopsView) {
               onPress={choose}
               style={looks.pin}
             >
-              <MapStopPin chosen={isChosen} number={position} />
+              {isMyPlace && <PlaceDot chosen={isChosen} />}
+              {isMyPlace == false && (
+                <MapStopPin chosen={isChosen} number={position} />
+              )}
             </Pressable>
           </Animated.View>
         )
@@ -135,15 +154,26 @@ function TownMap({ stops, value, onValueChange, coveredBottom }: MapStopsView) {
 }
 
 export function renderTown(view: MapStopsView) {
-  return <TownMap {...view} />
+  return <TownMap myPlace={null} spots={VELDEN} view={view} />
+}
+
+export function createTownAround(place: RememberedPlace) {
+  const spots = pickNeighborhood(place)
+
+  return function renderTownAroundYou(view: MapStopsView) {
+    return <TownMap myPlace={place} spots={spots} view={view} />
+  }
 }
 
 interface TownDrawingProps {
   route: readonly TownSpot[]
+  // How far around the first stop somebody can really be.
+  withinMeters: number
 }
 
-function TownDrawing({ route }: TownDrawingProps) {
+function TownDrawing({ route, withinMeters }: TownDrawingProps) {
   const way = drawWay(route)
+  const [start = TOWN_MIDDLE] = route
 
   return (
     <Svg
@@ -204,6 +234,15 @@ function TownDrawing({ route }: TownDrawingProps) {
         >
           {copy.mainStreet}
         </SvgText>
+        {withinMeters > 0 && (
+          <Circle
+            cx={start.x}
+            cy={start.y}
+            fill={PLACE_BLUE}
+            fillOpacity={0.2}
+            r={withinMeters / METERS_PER_POINT}
+          />
+        )}
         <Rect
           fill={design.mutedForeground}
           fillOpacity={0.28}
@@ -271,8 +310,8 @@ function useMovingView({ scale, middle }: MapView) {
   return shown
 }
 
-function readSpot(id: string): TownSpot {
-  return SPOTS[id] ?? TOWN_MIDDLE
+function readSpot(spots: TownSpots, id: string): TownSpot {
+  return spots[id] ?? TOWN_MIDDLE
 }
 
 function turnSpot({ x, y }: TownSpot): TownSpot {

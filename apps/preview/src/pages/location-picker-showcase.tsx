@@ -1,22 +1,27 @@
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
-import { LocationPicker, type PickedLocation } from 'touchmade/location-picker'
+import {
+  LocationPicker,
+  type MapPoint,
+  type PickedLocation,
+} from 'touchmade/location-picker'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/location-picker.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
-import {
-  findMyPlaceInTown,
-  findTownAddress,
-  START_POINT,
-} from '@/pages/location-picker-streets'
+import { createTownAroundYou } from '@/pages/location-picker-around-you'
+import { findTownAddress, START_POINT } from '@/pages/location-picker-streets'
 import { renderTown } from '@/pages/location-picker-town'
+import { myPlace, useMyPlace } from '@/place/my-place'
+import type { RememberedPlace } from '@/place/remembered-place'
+import { UseMyLocation } from '@/place/use-my-location'
 
 const labels = { confirm: copy.showcaseConfirm }
 
 export function LocationPickerShowcase() {
-  const [point, setPoint] = useState(START_POINT)
+  const { place } = useMyPlace()
   const [chosen, setChosen] = useState<PickedLocation | null>(null)
 
   function changeAgain() {
@@ -45,19 +50,55 @@ export function LocationPickerShowcase() {
     <ShowcaseSheet view="map">
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
 
-      <LocationPicker
-        entrance="none"
-        labels={labels}
+      <UseMyLocation reason={copy.placeReason} />
+
+      <PickerInTown
+        // Another town starts from its own place again.
+        key={place?.savedAt}
+        place={place}
         onConfirm={setChosen}
-        onFindAddress={findTownAddress}
-        onFindMyPlace={findMyPlaceInTown}
-        onValueChange={setPoint}
-        style={looks.picker}
-        value={point}
-      >
-        {renderTown}
-      </LocationPicker>
+      />
     </ShowcaseSheet>
+  )
+}
+
+interface PickerInTownProps {
+  place: RememberedPlace | null
+  onConfirm: (location: PickedLocation) => void
+}
+
+function PickerInTown({ place, onConfirm }: PickerInTownProps) {
+  const [town] = useState(function openTown() {
+    if (place == null) {
+      return {
+        findAddress: findTownAddress,
+        renderMap: renderTown,
+        start: START_POINT,
+      }
+    }
+
+    return { ...createTownAroundYou(place), start: place }
+  })
+  const [point, setPoint] = useState<MapPoint>(town.start)
+
+  // The first press asks the browser. After a yes it only goes back there.
+  async function findMyPlace() {
+    return place ?? myPlace.ask()
+  }
+
+  return (
+    <LocationPicker
+      entrance="none"
+      labels={labels}
+      onConfirm={onConfirm}
+      onFindAddress={town.findAddress}
+      onFindMyPlace={findMyPlace}
+      onValueChange={setPoint}
+      style={looks.picker}
+      value={point}
+    >
+      {town.renderMap}
+    </LocationPicker>
   )
 }
 

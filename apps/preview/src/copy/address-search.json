@@ -4,6 +4,7 @@
   "sampleLabel": "Deliver to",
   "sampleTyped": "12 carter",
   "showcaseTry": "Try “12 carter apt 4b”, or a street that is not there.",
+  "placeReason": "Puts the nearest address first.",
   "deliver": "Deliver here",
   "delivered": "Saved",
   "unfinished": "Finish the address",
@@ -12,6 +13,7 @@
       "id": "carter-street",
       "title": "12 Carter Street",
       "description": "Portland, OR 97204",
+      "place": { "latitude": 45.518, "longitude": -122.676 },
       "address": {
         "street": "12 Carter Street",
         "city": "Portland",
@@ -24,6 +26,7 @@
       "id": "carter-avenue",
       "title": "12 Carter Avenue",
       "description": "Denver, CO 80211",
+      "place": { "latitude": 39.766, "longitude": -105.02 },
       "address": {
         "street": "12 Carter Avenue",
         "city": "Denver",
@@ -36,6 +39,7 @@
       "id": "carter-hill",
       "title": "128 Carter Hill Road",
       "description": "Montgomery, AL 36106",
+      "place": { "latitude": 32.354, "longitude": -86.268 },
       "address": {
         "street": "128 Carter Hill Road",
         "city": "Montgomery",
@@ -48,6 +52,7 @@
       "id": "linden",
       "title": "48 Linden Street",
       "description": "Brooklyn, NY 11221",
+      "place": { "latitude": 40.691, "longitude": -73.927 },
       "address": {
         "street": "48 Linden Street",
         "city": "Brooklyn",
@@ -60,6 +65,7 @@
       "id": "harbor",
       "title": "310 Harbor View Drive",
       "description": "Seattle, WA 98126",
+      "place": { "latitude": 47.546, "longitude": -122.374 },
       "address": {
         "street": "310 Harbor View Drive",
         "city": "Seattle",
@@ -134,7 +140,7 @@
     {
       "name": "onSearch",
       "kind": "(search: string) => Promise<AddressSuggestion[]>",
-      "notes": "Asks your address service, after a short pause in typing. A suggestion has id, title, description and, when you know it already, address. An apartment in the typed words is left out. Required."
+      "notes": "Asks your address service, after a short pause in typing. A suggestion has id, title, description, distance for the end of its row and, when you know it already, address. An apartment in the typed words is left out. Required."
     },
     {
       "name": "onPick",

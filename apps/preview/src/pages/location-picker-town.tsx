@@ -13,7 +13,12 @@ import { design } from 'touchmade/design'
 import type { LocationPickerMap } from 'touchmade/location-picker'
 import { useTimeScale } from 'touchmade/use-reduced-motion'
 
+import { PLACE_BLUE, PlaceDot } from '@/place/place-dot'
+import type { RememberedPlace } from '@/place/remembered-place'
+
 import {
+  METERS_PER_POINT,
+  MY_PLACE,
   PARK,
   RIVER_HALF_WIDTH,
   readPoint,
@@ -53,8 +58,18 @@ const NAME_PLACES: readonly TownSpot[] = [
 const QUAY_NORTH = 130
 const QUAY_SOUTH = 300
 
+interface TownMapProps extends LocationPickerMap {
+  // Somebody who is really there, with how exactly that is known.
+  myPlace?: RememberedPlace
+}
+
 // A drawn town in place of the map of an app.
-export function TownMap({ point, onMoveStart, onMoveEnd }: LocationPickerMap) {
+export function TownMap({
+  point,
+  onMoveStart,
+  onMoveEnd,
+  myPlace,
+}: TownMapProps) {
   const timeScale = useTimeScale()
   const spot = useRef(readSpot(point))
   const drag = useRef<TownDrag | null>(null)
@@ -180,6 +195,7 @@ export function TownMap({ point, onMoveStart, onMoveEnd }: LocationPickerMap) {
         <View dir="ltr" style={looks.drawing}>
           <TownDrawing />
         </View>
+        {myPlace != null && <PlaceInTown place={myPlace} />}
       </Animated.View>
     </View>
   )
@@ -187,6 +203,29 @@ export function TownMap({ point, onMoveStart, onMoveEnd }: LocationPickerMap) {
 
 export function renderTown(map: LocationPickerMap) {
   return <TownMap {...map} />
+}
+
+interface PlaceInTownProps {
+  place: RememberedPlace
+}
+
+function PlaceInTown({ place }: PlaceInTownProps) {
+  const { x, y } = readSpot(MY_PLACE)
+  const radius = Math.min(place.withinMeters / METERS_PER_POINT, TOWN_REACH)
+  const ringPlace = {
+    left: x - radius,
+    top: y - radius,
+    width: radius * 2,
+    height: radius * 2,
+    borderRadius: radius,
+  }
+
+  return (
+    <View dir="ltr" style={[looks.ring, ringPlace]}>
+      <View style={looks.ringColor} />
+      <PlaceDot />
+    </View>
+  )
 }
 
 function TownDrawing() {
@@ -395,5 +434,16 @@ const looks = StyleSheet.create({
     left: -TOWN_REACH,
     width: TOWN_REACH * 2,
     height: TOWN_REACH * 2,
+  },
+  ring: {
+    position: 'absolute',
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ringColor: {
+    ...StyleSheet.absoluteFill,
+    opacity: 0.2,
+    backgroundColor: PLACE_BLUE,
   },
 })

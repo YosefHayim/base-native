@@ -39,7 +39,7 @@ const listRules = [
   `#docs-list{transition:opacity .24s,transform .3s ${MOVE},visibility .3s}`,
   '#docs-list-groups{scrollbar-width:none;mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}',
   `#docs-list [role=group]{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s ${MOVE},visibility .28s}`,
-  '#docs-list [aria-expanded=true]+[role=group]{grid-template-rows:1fr;visibility:visible}',
+  '#docs-list [aria-expanded=true]+[role=group]{grid-template-rows:1fr;visibility:inherit}',
   `#docs-list [data-testid=group-arrow]{transition:transform .24s ${MOVE}}`,
   '#docs-list [aria-expanded=true]>[data-testid=group-arrow]{transform:rotate(90deg)}',
   '[dir=rtl] #docs-list [aria-expanded=false]>[data-testid=group-arrow]{transform:scaleX(-1)}',

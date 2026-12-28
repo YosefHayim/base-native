@@ -31,6 +31,7 @@ export interface NeedleField {
   secondsUnheard: number
   // 1 while the voice shows: the resting needles step back.
   softness: number
+  restingTurn: number
 }
 
 // Where a needle wants to be.
@@ -69,9 +70,13 @@ const QUIET_WAVE = 0.3
 const SECONDS_TO_SPREAD = 0.5
 
 // A complete still picture, without playing how the needles got there.
-export function createNeedleField(state: VoiceOrbState): NeedleField {
+export function createNeedleField(
+  state: VoiceOrbState,
+  pointsTo = 0,
+): NeedleField {
   const field: NeedleField = {
     needles: createNeedles(),
+    restingTurn: readRestingTurn(pointsTo),
     state,
     stateBefore: state,
     secondsInState: 0,
@@ -94,6 +99,11 @@ export function createNeedleField(state: VoiceOrbState): NeedleField {
   }
 
   return field
+}
+
+// A compass counts its degrees from the top, a needle from the right.
+export function readRestingTurn(pointsTo: number): number {
+  return NORTH + (pointsTo * Math.PI) / 180
 }
 
 // An even field: every second row is moved by half a step.
@@ -202,7 +212,7 @@ function aimNeedle(
 ): NeedleAim {
   switch (pickShownState(field, needle)) {
     case 'idle':
-      return aimNorth(needle, seconds)
+      return aimAtRest(field, needle, seconds)
 
     case 'listening':
       return aimAtVoice(field, needle, seconds)
@@ -234,14 +244,18 @@ function pickShownState(field: NeedleField, needle: Needle): VoiceOrbState {
   return field.state
 }
 
-// All rest to the north, and now and then a breath of wind passes.
-function aimNorth(needle: Needle, seconds: number): NeedleAim {
+// All rest the same way, and now and then a breath of wind passes.
+function aimAtRest(
+  field: NeedleField,
+  needle: Needle,
+  seconds: number,
+): NeedleAim {
   const windPlace = needle.right * 1.6 + needle.down * 0.7 - seconds * 0.75
   const gust = (0.5 + 0.5 * Math.sin(windPlace)) ** 5
   const flutter = Math.sin(needle.down * 5 + needle.right * 3 - seconds * 1.7)
 
   return {
-    turn: NORTH + gust * (0.42 + flutter * 0.12),
+    turn: field.restingTurn + gust * (0.42 + flutter * 0.12),
     strength: 0.3 + gust * 0.12,
     glow: 0,
   }

@@ -1,30 +1,60 @@
+import { createContext, useContext, useMemo } from 'react'
 import Svg, { Path } from 'react-native-svg'
 
-import { createNeedleField, moveNeedles } from './compass-field-needles'
+import {
+  createNeedleField,
+  moveNeedles,
+  type NeedleField,
+  readRestingTurn,
+} from './compass-field-needles'
 import { drawNeedles, SHEET_SIDE } from './compass-field-picture'
 import { useDesign } from './design-provider'
-import { useLivingPicture } from './use-living-picture'
+import { type SceneMoment, useLivingPicture } from './use-living-picture'
 import {
   type DrawingProps,
   VoiceDrawingFrame,
   type VoiceDrawingProps,
 } from './voice-drawing'
 
-export type { VoiceOrbSize } from './voice-drawing'
-export type { VoiceOrbState } from './voice-orb-motion'
+import type { VoiceOrbState } from './voice-orb-motion'
 
-const needleDrawing = {
-  createScene: createNeedleField,
-  moveScene: moveNeedles,
-  drawScene: drawNeedles,
+export type { VoiceOrbSize } from './voice-drawing'
+export type { VoiceOrbState }
+
+interface CompassFieldProps extends VoiceDrawingProps {
+  // Where the needles rest, in degrees: 0 is up, 90 is right.
+  pointsTo?: number
 }
 
-export function CompassField(props: VoiceDrawingProps) {
-  return <VoiceDrawingFrame {...props} Drawing={NeedleDrawing} />
+const PointsToContext = createContext(0)
+
+export function CompassField({ pointsTo = 0, ...props }: CompassFieldProps) {
+  return (
+    <PointsToContext value={pointsTo}>
+      <VoiceDrawingFrame {...props} Drawing={NeedleDrawing} />
+    </PointsToContext>
+  )
 }
 
 function NeedleDrawing({ state, level, size, area }: DrawingProps) {
   const design = useDesign()
+  const pointsTo = useContext(PointsToContext)
+  const needleDrawing = useMemo(
+    function describeDrawing() {
+      return {
+        createScene(firstState: VoiceOrbState) {
+          return createNeedleField(firstState, pointsTo)
+        },
+        // The needles keep their weight, so they swing over to a new place.
+        moveScene(field: NeedleField, moment: SceneMoment) {
+          field.restingTurn = readRestingTurn(pointsTo)
+          moveNeedles(field, moment)
+        },
+        drawScene: drawNeedles,
+      }
+    },
+    [pointsTo],
+  )
   const picture = useLivingPicture(needleDrawing, { state, level, size, area })
 
   return (
