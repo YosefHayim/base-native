@@ -1,4 +1,4 @@
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
   Animated,
   type GestureResponderEvent,
@@ -9,6 +9,7 @@ import {
   type StyleProp,
   StyleSheet,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
@@ -29,6 +30,7 @@ import {
   willReply,
 } from './swipe-reply-pull'
 import { Text } from './text'
+import { watchHeldClicks } from './thumb-menu-page'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 import { scrollsUpAndDown } from './web-touches'
@@ -56,6 +58,9 @@ interface SwipeReplyProps {
   align?: 'start' | 'end'
   // The moment a small tick in the hand belongs to.
   onReady?: () => void
+  // Without it, your screen needs another way to reply for a mouse and a
+  // keyboard.
+  showButton?: boolean
   disabled?: boolean
   style?: StyleProp<ViewStyle>
 }
@@ -66,6 +71,7 @@ export function SwipeReply({
   label,
   align = 'start',
   onReady,
+  showButton: hasButton = true,
   disabled = false,
   style,
 }: SwipeReplyProps) {
@@ -77,6 +83,14 @@ export function SwipeReply({
   const [isButtonShown, setIsButtonShown] = useState(false)
   const [isReady, setIsReady] = useState(false)
   const firstTouch = useRef({ pageX: 0, pageY: 0 })
+  const wasPulled = useRef(false)
+  const place = useRef<ViewInstance>(null)
+
+  // A mouse that lets go of a pulled message presses it too.
+  useEffect(function blockPressAfterPull() {
+    return watchHeldClicks(place.current, wasPulled)
+  }, [])
+
   const [pull] = useState(function createPull() {
     return new Animated.Value(0)
   })
@@ -95,6 +109,7 @@ export function SwipeReply({
     const { pageX, pageY } = event.nativeEvent
 
     firstTouch.current = { pageX, pageY }
+    wasPulled.current = false
 
     return false
   }
@@ -123,6 +138,7 @@ export function SwipeReply({
     const pulled = readPulled(event)
     const isNowReady = willReply(pulled)
 
+    wasPulled.current = true
     pull.setValue(pulled)
     hideButton()
 
@@ -186,6 +202,7 @@ export function SwipeReply({
 
   return (
     <View
+      ref={place}
       accessibilityActions={[{ name: 'reply', label }]}
       onAccessibilityAction={onReply}
       style={[looks.outside, style]}
@@ -220,22 +237,24 @@ export function SwipeReply({
         {children}
       </Animated.View>
 
-      <Pressable
-        accessibilityLabel={label}
-        accessibilityRole="button"
-        disabled={disabled}
-        onBlur={hideButton}
-        onFocus={showButton}
-        onPress={onReply}
-        style={[
-          looks.button,
-          align == 'start' && looks.buttonAtEnd,
-          align == 'end' && looks.buttonAtStart,
-          isButtonShown && disabled == false && looks.buttonShown,
-        ]}
-      >
-        <Icon color={design.mutedForeground} name="undo" width={MARK_ICON} />
-      </Pressable>
+      {hasButton && (
+        <Pressable
+          accessibilityLabel={label}
+          accessibilityRole="button"
+          disabled={disabled}
+          onBlur={hideButton}
+          onFocus={showButton}
+          onPress={onReply}
+          style={[
+            looks.button,
+            align == 'start' && looks.buttonAtEnd,
+            align == 'end' && looks.buttonAtStart,
+            isButtonShown && disabled == false && looks.buttonShown,
+          ]}
+        >
+          <Icon color={design.mutedForeground} name="undo" width={MARK_ICON} />
+        </Pressable>
+      )}
     </View>
   )
 }

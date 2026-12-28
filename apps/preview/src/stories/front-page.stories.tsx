@@ -1,16 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, spyOn, waitFor, within } from 'storybook/test'
-import { createDesign } from 'touchmade/design'
+import { expect, fireEvent, spyOn, waitFor, within } from 'storybook/test'
 
 import copy from '@/copy/home.json'
-import { firstDesignChoices } from '@/home/design-bar'
-import { Facts } from '@/home/facts'
-import { HomeScreen } from '@/pages/home-screen'
+import { Booking } from '@/front-page/booking'
+import { FrontPage } from '@/front-page/front-page'
+import words from '@/front-page/words.json'
 
 const meta = {
   title: 'Front page',
-  component: HomeScreen,
-} satisfies Meta<typeof HomeScreen>
+  component: FrontPage,
+} satisfies Meta<typeof FrontPage>
 
 export default meta
 
@@ -19,58 +18,26 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const COBALT = 'rgb(43, 80, 226)'
-const FERN = 'rgb(28, 122, 77)'
-
-const factsDesign = createDesign(firstDesignChoices)
-
-function showFacts() {
-  return <Facts choices={firstDesignChoices} shownDesign={factsDesign} />
-}
+const FERN = 'rgb(20, 122, 75)'
 
 async function restylesTheComponents({ canvas, userEvent }: PlayStep) {
-  const bookStay = await canvas.findByRole('button', { name: copy.book })
-  const moveButtons = canvas.getAllByRole('button', {
-    name: copy.bankMove,
-    hidden: true,
-  })
-  const browseLink = canvas.getByRole('link', { name: copy.browse })
+  const start = await canvas.findByRole('button', { name: words.ending.label })
+  const browseLink = canvas.getByRole('link', { name: words.browse })
   const siteColor = getComputedStyle(browseLink).backgroundColor
 
-  await expect(bookStay).toHaveStyle({ backgroundColor: COBALT })
+  await expect(start).toHaveStyle({ backgroundColor: COBALT })
 
   await userEvent.click(canvas.getByRole('button', { name: 'Fern' }))
-  await userEvent.click(
-    canvas.getByRole('button', { name: copy.squareCorners }),
-  )
+  await userEvent.click(canvas.getByRole('button', { name: 'Square corners' }))
 
-  await expect(bookStay).toHaveStyle({
-    backgroundColor: FERN,
-    borderTopLeftRadius: '0px',
+  await waitFor(function wearsTheNewDesign() {
+    expect(start).toHaveStyle({
+      backgroundColor: FERN,
+      borderTopLeftRadius: '0px',
+    })
   })
-
-  for (const moveButton of moveButtons) {
-    await expect(moveButton).toHaveStyle({ backgroundColor: FERN })
-  }
 
   await expect(browseLink).toHaveStyle({ backgroundColor: siteColor })
-}
-
-async function showsTheChosenGroup({ canvas, userEvent }: PlayStep) {
-  await expect(
-    await canvas.findByRole('link', { name: 'Text field' }),
-  ).toBeVisible()
-
-  const overlaysButton = canvas.getByRole('button', {
-    name: function isOverlaysGroup(spokenName) {
-      return spokenName.startsWith('Overlays, ')
-    },
-  })
-
-  await userEvent.click(overlaysButton)
-
-  await expect(overlaysButton).toHaveAttribute('aria-pressed', 'true')
-  await expect(canvas.getByRole('link', { name: 'Dialog' })).toBeVisible()
-  await expect(canvas.queryByRole('link', { name: 'Text field' })).toBeNull()
 }
 
 async function copiesTheCommand({ canvas, userEvent }: PlayStep) {
@@ -83,7 +50,8 @@ async function copiesTheCommand({ canvas, userEvent }: PlayStep) {
     },
   )
 
-  const copyLabel = copy.copyCommand.replace('{command}', copy.installCommand)
+  const { command } = words.ending
+  const copyLabel = copy.copyCommand.replace('{command}', command)
   const copyButtons = await canvas.findAllByRole('button', { name: copyLabel })
 
   for (const copyButton of copyButtons) {
@@ -94,20 +62,33 @@ async function copiesTheCommand({ canvas, userEvent }: PlayStep) {
     })
   }
 
-  await expect(copiedTexts).toEqual([copy.installCommand, copy.installCommand])
+  await expect(copiedTexts).toEqual([command, command])
 }
 
-async function widensTheSwitchWithItsCode({ canvas, userEvent }: PlayStep) {
-  const ownSwitch = await canvas.findByRole('switch', { name: copy.fileSwitch })
+async function widensTheSwitchWithItsCode({ canvas }: PlayStep) {
+  const ownSwitch = await canvas.findByRole('switch', {
+    name: words.code.switchLabel,
+  })
   const firstWidth = ownSwitch.offsetWidth
+  const slider = canvas.getByRole('slider', { name: words.code.changeLabel })
 
-  await userEvent.click(canvas.getByRole('button', { name: '64' }))
+  // The slider answers once it knows how long it is.
+  await waitFor(function moveSlider() {
+    fireEvent.keyDown(slider, { key: 'ArrowRight' })
+    expect(ownSwitch.offsetWidth).toBeGreaterThan(firstWidth)
+  })
 
-  await expect(ownSwitch.offsetWidth).toBeGreaterThan(firstWidth)
-  await expect(canvas.getByText('64', { selector: 'span' })).toBeVisible()
+  const code = ownSwitch.closest('section')
+
+  await expect(code).toHaveTextContent(
+    `const TRACK_WIDTH = ${ownSwitch.offsetWidth}`,
+  )
 }
 
 async function movesMoneyOnEveryDevice({ canvas }: PlayStep) {
+  await canvas.findByText(copy.devicesLine)
+  document.getElementById('front-stage')?.scrollIntoView()
+
   await expect(await canvas.findAllByText('€8,240')).toHaveLength(3)
 
   const [moveOnLaptop, moveOnIphone] = canvas.getAllByRole('button', {
@@ -122,37 +103,61 @@ async function movesMoneyOnEveryDevice({ canvas }: PlayStep) {
   await expect(await canvas.findAllByText('€8,140')).toHaveLength(3)
 }
 
-async function keepsScenesFromScreenReaders({ canvas, userEvent }: PlayStep) {
-  const facts = await canvas.findByRole('list')
+async function correctsAnUnfinishedEmail({ canvas, userEvent }: PlayStep) {
+  const field = await canvas.findByRole('textbox', { name: words.news.field })
+  const form = field.closest('form')
 
-  await userEvent.tab()
-  await expect(facts.contains(document.activeElement)).toBe(false)
-
-  await expect(within(facts).getAllByRole('listitem')).toHaveLength(6)
-
-  for (const role of ['slider', 'switch', 'button']) {
-    await expect(within(facts).queryAllByRole(role)).toHaveLength(0)
-
-    const sceneControls = within(facts).getAllByRole(role, { hidden: true })
-
-    for (const sceneControl of sceneControls) {
-      sceneControl.focus()
-      await expect(sceneControl).not.toHaveFocus()
-    }
+  if (form == null) {
+    throw new Error('The field for the email stands in no form.')
   }
+
+  const answers = within(form)
+
+  await userEvent.type(field, '{Enter}')
+  await expect(await answers.findByText(words.news.answers.empty)).toBeVisible()
+
+  await userEvent.type(field, 'maya@example')
+  await userEvent.keyboard('{Enter}')
+  await expect(
+    await answers.findByText(words.news.answers['wrong-email']),
+  ).toBeVisible()
+  await expect(field).toHaveFocus()
 }
 
-export const AlreadyTakenCareOf: Story = {
-  render: showFacts,
-  play: keepsScenesFromScreenReaders,
+async function tellsWhereToLook({ canvas, userEvent }: PlayStep) {
+  spyOn(window, 'fetch').mockResolvedValue(new Response('{}', { status: 202 }))
+
+  const field = await canvas.findByRole('textbox', { name: words.news.field })
+
+  await userEvent.type(field, 'maya@example.com{Enter}')
+
+  await expect(
+    await canvas.findByText('maya@example.com', { exact: false }),
+  ).toBeVisible()
+  await expect(
+    canvas.queryByText(words.news.answers.failed),
+  ).not.toBeInTheDocument()
 }
 
-export const DesignBarRestylesTheComponents: Story = {
+async function saysThatTheListIsFull({ canvas, userEvent }: PlayStep) {
+  spyOn(window, 'fetch').mockResolvedValue(new Response('{}', { status: 503 }))
+
+  const field = await canvas.findByRole('textbox', { name: words.news.field })
+
+  await userEvent.type(field, 'maya@example.com{Enter}')
+
+  await expect(
+    await canvas.findByText(words.news.answers['full-today']),
+  ).toBeVisible()
+  await expect(field).toHaveValue('maya@example.com')
+}
+
+function showBooking() {
+  return <Booking />
+}
+
+export const DesignControlRestylesTheComponents: Story = {
   play: restylesTheComponents,
-}
-
-export const ChosenGroupShowsItsComponents: Story = {
-  play: showsTheChosenGroup,
 }
 
 export const CopyButtonCopiesTheCommand: Story = {
@@ -165,4 +170,19 @@ export const WiderSwitchChangesItsCode: Story = {
 
 export const MovedMoneyShowsOnEveryDevice: Story = {
   play: movesMoneyOnEveryDevice,
+}
+
+export const UnfinishedEmailCanBeCorrected: Story = {
+  render: showBooking,
+  play: correctsAnUnfinishedEmail,
+}
+
+export const JoiningTellsToCheckTheInbox: Story = {
+  render: showBooking,
+  play: tellsWhereToLook,
+}
+
+export const FullListKeepsTheTypedEmail: Story = {
+  render: showBooking,
+  play: saysThatTheListIsFull,
 }

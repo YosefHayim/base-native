@@ -301,6 +301,90 @@ async function sayItOnAPhone({ canvas, userEvent }: PlayStep) {
   ])
 }
 
+// The page around everything doesn't count: from there, Tab starts at the top.
+async function focusStandsAt(words: HTMLElement) {
+  await waitFor(function focusArrived() {
+    expect(document.activeElement).not.toBe(document.body)
+    expect(document.activeElement).toContainElement(words)
+  })
+}
+
+// The pressed button can't hold the focus while it waits. Whoever pays with the
+// keyboard goes on at the words that say what happened, and not at the top.
+async function goOnAtTheRefusal({ canvas, userEvent, args }: PlayStep) {
+  canvas.getByRole('button', { name: 'Pay €80.90' }).focus()
+  await userEvent.keyboard('{Enter}')
+
+  const refusal = await canvas.findByText('Not enough on it', DRAWN)
+
+  await focusStandsAt(refusal)
+
+  await userEvent.tab()
+  await expect(canvas.getByRole('button', { name: 'Pay €80.90' })).toHaveFocus()
+
+  await userEvent.tab()
+  await userEvent.keyboard('{Enter}')
+  await expect(args.onPayment).toHaveBeenCalledTimes(1)
+}
+
+async function goOnAtTheQuestion({ canvas, userEvent }: PlayStep) {
+  canvas.getByRole('button', { name: 'Pay €80.90' }).focus()
+  await userEvent.keyboard('{Enter}')
+
+  const question = await canvas.findByText(
+    'We lost the connection while you paid',
+    DRAWN,
+  )
+
+  await focusStandsAt(question)
+}
+
+async function goOnAtTheGoodNews({ canvas, userEvent }: PlayStep) {
+  canvas.getByRole('button', { name: 'Pay €80.90' }).focus()
+  await userEvent.keyboard('{Enter}')
+
+  const goodNews = await canvas.findByRole('heading', {
+    name: 'Paid. Thank you!',
+  })
+
+  await focusStandsAt(goodNews)
+}
+
+async function leaveTheFocusAlone({ canvas }: PlayStep) {
+  await expect(await canvas.findByText('Not enough on it', DRAWN)).toBeVisible()
+  await expect(document.activeElement).toBe(document.body)
+}
+
+export const FocusAfterARefusal: Story = {
+  args: {
+    onPay: fn(async function decline() {
+      return { status: 'declined', message: 'Not enough on it' } as const
+    }),
+  },
+  play: goOnAtTheRefusal,
+}
+
+export const FocusAfterALostConnection: Story = {
+  args: { onPay: fn(loseConnection), onCheckPayment: fn(loseConnection) },
+  play: goOnAtTheQuestion,
+}
+
+export const FocusAfterPaying: Story = { play: goOnAtTheGoodNews }
+
+// The page around it keeps the focus until somebody presses here.
+export const OpensWithARefusal: Story = {
+  args: {
+    defaultPaymentState: {
+      status: 'declined',
+      orderId: shop.orderId,
+      attempt: 1,
+      total: 8090,
+      message: 'Not enough on it',
+    },
+  },
+  play: leaveTheFocusAlone,
+}
+
 export const Paying: Story = { play: payExactlyWhatTheButtonSays }
 
 export const FoundPaidLater: Story = {

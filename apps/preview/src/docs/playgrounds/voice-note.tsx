@@ -23,5 +23,5 @@ export const voiceNotePlayground = createPlayground({
   kinds: {
     seconds: { type: 'number', least: 2, most: 120, step: 1 },
   },
-  leavesOut: ['position', 'playing'],
+  leavesOut: ['maxSeconds', 'position', 'playing'],
 })

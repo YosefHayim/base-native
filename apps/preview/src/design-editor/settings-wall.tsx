@@ -8,7 +8,7 @@ import { ComponentWall } from '@/home/component-wall'
 import type { DesignSettings } from './settings'
 import { SettingsScope } from './settings-scope'
 
-// The wall of the front page, in the chosen settings.
+// Many components side by side, in the chosen settings.
 export function SettingsWall({ settings }: { settings: DesignSettings }) {
   return (
     <SettingsScope settings={settings}>

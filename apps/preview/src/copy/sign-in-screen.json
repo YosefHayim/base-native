@@ -1,7 +1,6 @@
 {
   "title": "Sign in screen",
   "description": "A whole login screen, for any backend. Your app gets the email and the password, and answers with nothing or with what is wrong.",
-  "hint": "Try it: the right password is bread-and-butter, the right code is 204060. Every link opens the next screen.",
   "states": {
     "typing": "Typing",
     "typingLine": "Nothing is judged yet",
@@ -109,7 +108,7 @@
     "emailMissing": "Default Type your email.",
     "emailIncomplete": "Default Check your email, it looks unfinished.",
     "passwordMissing": "Default Type your password.",
-    "failed": "When onSignIn throws. Default We couldn't sign you in. Check your connection and try again."
+    "failed": "When onSignIn throws. Default That didn't work. Check your connection."
   },
   "email": "noa.levi@example.com",
   "unfinishedEmail": "noa.levi",

@@ -11,6 +11,8 @@ export const legalFacts = {
   // The longest that sending the money back may take in Europe and in Israel.
   payBackDays: 14,
   firstPrice: '$99',
+  // So many people pay the first price, everybody after them the later one.
+  firstBuyers: 10,
   laterPrice: '$149',
 }
 
@@ -21,5 +23,6 @@ export function writeFacts(text: string) {
     .replaceAll('{refundDays}', `${legalFacts.refundDays}`)
     .replaceAll('{payBackDays}', `${legalFacts.payBackDays}`)
     .replaceAll('{firstPrice}', legalFacts.firstPrice)
+    .replaceAll('{firstBuyers}', `${legalFacts.firstBuyers}`)
     .replaceAll('{laterPrice}', legalFacts.laterPrice)
 }

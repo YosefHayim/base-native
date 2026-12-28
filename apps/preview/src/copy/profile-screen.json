@@ -62,7 +62,6 @@
   },
   "title": "Profile screen",
   "description": "A person's own page: picture, name, a few numbers and your sections. While you scroll, the picture gets small and moves into the bar.",
-  "hint": "Scroll, and the picture moves into the bar. Press Edit, change the name and save: it comes back with the new one.",
   "states": {
     "own": "Own page",
     "ownLine": "Edit and share show with their callbacks",
@@ -101,6 +100,21 @@
       "name": "picture",
       "kind": "ReactNode",
       "notes": "A photo of any size, cut round at 80. Without it, the name gets its own drawing."
+    },
+    {
+      "name": "drawing",
+      "kind": "people | animals | forms | worlds | signals",
+      "notes": "What is drawn without a photo. Use forms for a group. Default people."
+    },
+    {
+      "name": "onOpenPicture",
+      "kind": "() => void",
+      "notes": "Makes the picture a button, for the photo at full size."
+    },
+    {
+      "name": "flyingPictureId",
+      "kind": "string",
+      "notes": "The picture flies here from the screen before, and back. Off by default. The conversation screen says how to set it up."
     },
     {
       "name": "onEdit",

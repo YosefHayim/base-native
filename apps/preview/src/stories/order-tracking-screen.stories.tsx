@@ -72,6 +72,48 @@ async function sayNothingAboutTheParcel({ canvas }: PlayStep) {
   await expect(canvas.getByRole('button', { name: 'Try again' })).toBeVisible()
 }
 
+const openReceipt = fn()
+const openReturns = fn()
+
+async function findReceiptAndReturns({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Receipt, Everything you paid' }),
+  )
+  await expect(openReceipt).toHaveBeenCalledTimes(1)
+
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Send something back' }),
+  )
+  await expect(openReturns).toHaveBeenCalledTimes(1)
+}
+
+// It can't be sent back yet, and the line says from when on.
+async function sayWhyNothingGoesBack({ canvas }: PlayStep) {
+  await expect(canvas.getByText('As soon as it arrived')).toBeVisible()
+  await expect(
+    canvas.queryByRole('button', { name: 'Send something back' }),
+  ).toBeNull()
+}
+
+export const ReceiptAndReturns: Story = {
+  args: {
+    receipt: {
+      title: 'Receipt',
+      line: 'Everything you paid',
+      onPress: openReceipt,
+    },
+    returns: { title: 'Send something back', onPress: openReturns },
+  },
+  play: findReceiptAndReturns,
+}
+
+export const NotToBeReturnedYet: Story = {
+  args: {
+    returns: { title: 'Send something back', line: 'As soon as it arrived' },
+  },
+  play: sayWhyNothingGoesBack,
+}
+
 export const UnknownStop: Story = {
   args: { currentStopId: 'customs' },
   play: claimNothingUnknown,

@@ -80,6 +80,7 @@ export function WelcomeScreen({
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const pageScroller = useRef<ScrollViewInstance>(null)
+  const placeWhenHidden = useRef<number | null>(null)
 
   const firstOffset = readPageOffset(0)
   const offsetPerPage = readPageOffset(1) - firstOffset
@@ -94,6 +95,7 @@ export function WelcomeScreen({
   )
 
   let wordsTravel = WORDS_TRAVEL
+  let opacityOfOtherWords = 0
 
   if (isRightToLeft) {
     wordsTravel = -WORDS_TRAVEL
@@ -101,6 +103,8 @@ export function WelcomeScreen({
 
   if (isMotionReduced) {
     wordsTravel = 0
+    // The next page is there at once, and its words must be there with it.
+    opacityOfOtherWords = 1
   }
 
   useEffect(
@@ -132,8 +136,22 @@ export function WelcomeScreen({
     return (pages.length - 1 - place) * pageWidth
   }
 
-  function rememberWidth(event: LayoutChangeEvent) {
-    setPageWidth(event.nativeEvent.layout.width)
+  function rememberWidth({ nativeEvent }: LayoutChangeEvent) {
+    const { width } = nativeEvent.layout
+
+    // A browser measures a hidden screen as nothing at all, and reads the end
+    // of a slide on it as the first page.
+    if (width == 0) {
+      placeWhenHidden.current = shownPlace
+      return
+    }
+
+    setPageWidth(width)
+
+    if (placeWhenHidden.current != null) {
+      scrolled.setValue(readPageOffset(placeWhenHidden.current))
+      placeWhenHidden.current = null
+    }
   }
 
   function turnTo(place: number) {
@@ -195,6 +213,7 @@ export function WelcomeScreen({
               place={place}
               turned={turned}
               width={pageWidth}
+              opacityOfOtherWords={opacityOfOtherWords}
               wordsTravel={wordsTravel}
               onTurnTo={turnTo}
             />
@@ -233,6 +252,8 @@ interface PageProps {
   width: number
   // How many pages were turned, with every step in between.
   turned: Animated.AnimatedDivision
+  // The words of every page but the one in sight.
+  opacityOfOtherWords: number
   wordsTravel: number
   onTurnTo: (place: number) => void
 }
@@ -243,6 +264,7 @@ function Page({
   place,
   width,
   turned,
+  opacityOfOtherWords,
   wordsTravel,
   onTurnTo,
 }: PageProps) {
@@ -276,7 +298,7 @@ function Page({
   const wordsLook = {
     opacity: turned.interpolate({
       inputRange: [place - 0.7, place, place + 0.7],
-      outputRange: [0, 1, 0],
+      outputRange: [opacityOfOtherWords, 1, opacityOfOtherWords],
       extrapolate: 'clamp',
     }),
     transform: [

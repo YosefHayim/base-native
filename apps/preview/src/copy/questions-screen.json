@@ -1,7 +1,6 @@
 {
   "title": "Questions screen",
   "description": "What an app wants to know at the start, one question at a time. Draw a small preview, and people watch their app take shape while they answer.",
-  "hint": "Answer and watch the board. More than one person adds a question, and Back keeps every answer.",
   "states": {
     "opening": "Opening",
     "openingLine": "The preview is empty until the first answer",
@@ -161,8 +160,6 @@
     "ready": "Your board is ready",
     "start": "Open my board"
   },
-  "homeLine": "This is where your app begins, already set up.",
-  "again": "Start again",
   "refused": "That name is taken. Go back and choose another one.",
   "plainQuestions": {
     "goalTitle": "What brings you here?",

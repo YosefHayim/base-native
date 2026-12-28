@@ -1,12 +1,6 @@
 {
   "title": "Legal screen",
   "description": "Terms, a privacy policy, or anything else people agree to. A plain sentence stands above every part, so they know what they agree to. The texts here are examples: a lawyer must replace them before your app goes live.",
-  "hint": "Read it in short, press a part to open all of it, or press Contents to jump. The text is an example that a lawyer must replace.",
-  "termsChoice": "Terms",
-  "privacyChoice": "Privacy policy",
-  "agreed": "You agreed",
-  "agreedLine": "Your app got the answer and can open its next screen.",
-  "readAgain": "Read them again",
   "states": {
     "short": "In short",
     "shortLine": "One sentence for every part",

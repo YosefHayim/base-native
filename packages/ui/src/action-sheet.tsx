@@ -191,35 +191,34 @@ interface ActionSheetDockProps {
 function ActionSheetDock({ children, style }: ActionSheetDockProps) {
   const looks = useLooks(describeLooks)
   const openFlags = useActionSheetOpen()
-  const isClosed = openFlags.isOpen == false
+  const { fade, isMounted, panelTravel } = useSlidingPanel(openFlags.isOpen)
 
   function handleMaskPress() {
     openFlags.changeOpen(false)
   }
 
-  if (isClosed) {
+  if (isMounted == false) {
     return null
   }
 
   return (
-    <View style={[looks.dockedFrame, style]}>
+    <Animated.View
+      inert={openFlags.isOpen == false}
+      style={[looks.dockedFrame, style, { opacity: fade }]}
+    >
       <WindowBackdrop onPress={handleMaskPress} style={looks.mask} />
-      <View pointerEvents="box-none" style={looks.panel}>
+      <Animated.View
+        pointerEvents="box-none"
+        style={[looks.panel, { transform: [{ translateY: panelTravel }] }]}
+      >
         {children}
-      </View>
-    </View>
+      </Animated.View>
+    </Animated.View>
   )
 }
 
-interface ActionSheetOverlayProps {
-  children: ReactNode
-  style: StyleProp<ViewStyle> | undefined
-}
-
-function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
-  const looks = useLooks(describeLooks)
-  const openFlags = useActionSheetOpen()
-  const isOpen = openFlags.isOpen
+// Comes up from below and goes back there. It stays drawn until it is gone.
+function useSlidingPanel(isOpen: boolean) {
   const isMotionReduced = useReducedMotion()
   const fadeScale = useFadeScale()
 
@@ -282,6 +281,24 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
     [isOpen, isMounted, fade, fadeScale],
   )
 
+  const panelTravel = fade.interpolate({
+    inputRange: [0, 1],
+    outputRange: [pickPanelTravel(isMotionReduced), 0],
+  })
+
+  return { fade, isMounted, panelTravel }
+}
+
+interface ActionSheetOverlayProps {
+  children: ReactNode
+  style: StyleProp<ViewStyle> | undefined
+}
+
+function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
+  const looks = useLooks(describeLooks)
+  const openFlags = useActionSheetOpen()
+  const { fade, isMounted, panelTravel } = useSlidingPanel(openFlags.isOpen)
+
   function handleMaskPress() {
     openFlags.changeOpen(false)
   }
@@ -292,10 +309,6 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
 
   const goBack = useWindowBackButton(isMounted, handleRequestClose)
   const room = useModalRoom()
-  const panelTravel = fade.interpolate({
-    inputRange: [0, 1],
-    outputRange: [pickPanelTravel(isMotionReduced), 0],
-  })
   let namedBy: string | undefined
 
   // Without a title the sheet is called like the button that opened it.

@@ -91,6 +91,9 @@ interface LegendEntry {
 }
 
 const CLOSE_ZOOM = 1.9
+
+// Seats grow a little in a wide window, and no further.
+const LARGEST_FIT = 1.15
 const DRAG_START = 6
 const OVERVIEW_WIDTH = 84
 const STAGE_HEIGHT = 34
@@ -160,7 +163,7 @@ export function SeatMap({
   let fit = 1
 
   if (windowWidth > 0) {
-    fit = Math.min(1.15, windowWidth / plan.width)
+    fit = Math.min(LARGEST_FIT, windowWidth / plan.width)
   }
 
   const scale = fit * zoom
@@ -476,6 +479,16 @@ export function SeatMap({
     zoomLabel = words.wholeRoom
   }
 
+  // The room has its height before its width is known, so nothing below it moves.
+  let windowPlace: ViewStyle = {
+    aspectRatio: plan.width / plan.height,
+    maxHeight: plan.height * LARGEST_FIT,
+  }
+
+  if (windowWidth > 0) {
+    windowPlace = { height: windowSize.height }
+  }
+
   const planPlace = {
     left: shift.left,
     top: shift.top,
@@ -491,7 +504,7 @@ export function SeatMap({
         // A seating plan is a picture of a room, so it is never mirrored.
         dir="ltr"
         onLayout={rememberWidth}
-        style={[looks.window, { height: windowSize.height }, pickTouchStyle()]}
+        style={[looks.window, windowPlace, pickTouchStyle()]}
         onMoveShouldSetResponder={isPinchOrPan}
         onMoveShouldSetResponderCapture={isPinchOrPan}
         onResponderMove={moveAround}

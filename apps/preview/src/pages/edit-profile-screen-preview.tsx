@@ -3,10 +3,9 @@ import { EditProfileScreen } from 'touchmade/edit-profile-screen'
 import copy from '@/copy/edit-profile-screen.json'
 import { exampleApp } from '@/docs/example-app'
 import { noa } from '@/docs/example-people'
+import { checkExampleUserName } from '@/docs/example-user-names'
 import type { ScreenStep } from '@/docs/played-screen'
 import { ScreenState, ScreenStates } from '@/docs/screen-states'
-
-import { checkExampleUserName } from './profile-flow'
 
 const typeTakenUserName: ScreenStep[] = [
   { typeInto: 'User name', words: copy.typedUserName },

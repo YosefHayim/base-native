@@ -4,6 +4,7 @@ import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import type { PhoneKind } from '../phone-stage'
 import type { SettingValues } from '../playground-section/settings'
+import type { WalkNoteWords } from '../walk-note'
 import type { ShownControl } from './first-control'
 
 // Everything the bar at the front of the stage and the settings can change.
@@ -16,6 +17,8 @@ export interface StageState {
   // Learns what the example gives its control, for the settings and the code.
   shownControl: ShownControl
   onChange: (settingId: string, nextValue: unknown) => void
+  // The tablet is a window of its own, so this reaches it with the state.
+  onNoteChange?: (note: WalkNoteWords | null) => void
 }
 
 export type StageDevice = 'phone' | 'tablet' | 'web'
@@ -29,12 +32,23 @@ export interface PhoneGround {
   kind: 'phone'
   device: PhoneKind
   phoneWidth: number
+  // The room of this phone, with the free space on both sides of it.
+  slotWidth: number
   // One hint stands below both phones, so the stage shows it.
-  onHint: (hint: string | undefined) => void
+  onHint: (device: PhoneKind, hint: string | undefined) => void
+}
+
+export interface WindowGround {
+  kind: 'window'
+  device: 'tablet' | 'web'
+  // The browser around the app has a back button of its own.
+  onBackChange?: (goBack: (() => void) | null) => void
+  // What a walk says below the window.
+  onNoteChange: StageState['onNoteChange']
 }
 
 // What a whole app screen stands on: a phone of the stage, or a window that is
 // already the screen of a device.
-type ScreenGround = PhoneGround | { kind: 'window' }
+type ScreenGround = PhoneGround | WindowGround
 
 export const ScreenGroundContext = createContext<ScreenGround | null>(null)

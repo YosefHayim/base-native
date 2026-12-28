@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
 
-import { type PlayingTurn, takeTurn } from './one-at-a-time'
+import { type SoundTurn, takeTurn } from './one-at-a-time'
 
-const turnsOfFilms = new WeakMap<HTMLMediaElement, PlayingTurn>()
+const turnsOfFilms = new WeakMap<HTMLMediaElement, SoundTurn>()
 
-function findTurn(film: HTMLMediaElement): PlayingTurn {
+function findTurn(film: HTMLMediaElement): SoundTurn {
   const knownTurn = turnsOfFilms.get(film)
 
   if (knownTurn != null) {
@@ -23,7 +23,8 @@ function findTurn(film: HTMLMediaElement): PlayingTurn {
 }
 
 function takeTurnOfFilm({ target }: Event) {
-  if (target instanceof HTMLMediaElement) {
+  // The picture of a camera is no film, and has a turn of its own.
+  if (target instanceof HTMLMediaElement && target.srcObject == null) {
     takeTurn(findTurn(target))
   }
 }

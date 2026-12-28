@@ -75,9 +75,14 @@ interface CallScreenProps {
   // A small window in a corner of the app that lies behind the call.
   small?: boolean
   onSmallChange?: ((small: boolean) => void) | undefined
+  // Makes the name a button. Make the call small here, so the page is seen.
+  onOpenPerson?: (() => void) | undefined
   onEnd: () => void
   onCallAgain?: (() => void) | undefined
   onClose?: (() => void) | undefined
+  // Inside of a FlyingPictureRoom, their picture flies from and to other
+  // screens that show one with this id.
+  flyingPictureId?: string | undefined
   words?: Partial<CallWords> | undefined
   insets?: ScreenInsets | undefined
   style?: StyleProp<ViewStyle>
@@ -104,9 +109,11 @@ export function CallScreen({
   onFlipCamera,
   small: heldSmall,
   onSmallChange,
+  onOpenPerson,
   onEnd,
   onCallAgain,
   onClose,
+  flyingPictureId,
   words: ownWords,
   insets = NO_INSETS,
   style,
@@ -252,7 +259,12 @@ export function CallScreen({
                 hasBigVideo && looks.onPicture,
               ]}
             >
-              {person.name}
+              {onOpenPerson == null && person.name}
+              {onOpenPerson != null && (
+                <Text accessibilityRole="button" onPress={onOpenPerson}>
+                  {person.name}
+                </Text>
+              )}
             </Text>
             <Text style={[looks.line, hasBigVideo && looks.onPicture]}>
               {line}
@@ -265,6 +277,7 @@ export function CallScreen({
           <View style={looks.middle}>
             {hasBigVideo == false && (
               <SpeakingFace
+                flyingPictureId={flyingPictureId}
                 isCalling={status == 'calling'}
                 level={theirLevel}
                 person={person}

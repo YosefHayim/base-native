@@ -302,6 +302,7 @@
     "./color-picker": "./src/color-picker.tsx",
     "./brand-mark": "./src/brand-mark.tsx",
     "./entrance": "./src/entrance.tsx",
+    "./flying-picture": "./src/flying-picture.tsx",
     "./theme-toggle": "./src/theme-toggle.tsx",
     "./theme-scenes": "./src/theme-scenes.ts",
     "./skeleton-scene": "./src/skeleton-scene.ts",

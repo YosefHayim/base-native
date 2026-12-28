@@ -114,6 +114,16 @@
       "notes": "Shows Flip in place of Speaker while your camera is on."
     },
     {
+      "name": "onOpenPerson",
+      "kind": "() => void",
+      "notes": "Makes the name a button. Make the call small and open the person's page."
+    },
+    {
+      "name": "flyingPictureId",
+      "kind": "string",
+      "notes": "Their picture flies here from the conversation, and back. Off by default. The conversation screen says how to set it up."
+    },
+    {
       "name": "small",
       "kind": "boolean",
       "notes": "A small window in a corner. Everything behind it can be used. Without it the screen remembers it."

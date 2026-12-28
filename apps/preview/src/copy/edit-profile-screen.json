@@ -35,7 +35,6 @@
   "justTaken": "Someone just took this one",
   "title": "Edit profile screen",
   "description": "Name, user name, a few words and a picture. It checks the user name while someone types, offers free ones, and asks once before changes get lost.",
-  "hint": "Type noa.levi as the user name: it is taken, and two free ones can be pressed. Or press back after a change.",
   "states": {
     "taken": "User name taken",
     "takenLine": "A press on a free one fills it in",
@@ -83,6 +82,11 @@
       "name": "person",
       "kind": "Partial<DrawnPerson>",
       "notes": "How that drawing looks, as in Avatar."
+    },
+    {
+      "name": "flyingPictureId",
+      "kind": "string",
+      "notes": "The picture flies here from the screen before, and back. Off by default. The conversation screen says how to set it up."
     },
     {
       "name": "aboutLength",

@@ -1,0 +1,200 @@
+{
+  "headline": "Build your app",
+  "headlineEnd": "from finished parts",
+  "introduction": "{components} components for React Native and Expo, and {screens} of them are whole screens. You copy the code into your project, it’s yours to change, and it’s free.",
+  "browse": "Browse components",
+  "buttonCommand": "npx touchmade add button",
+
+  "scene": {
+    "dayRow": "Components in the light design",
+    "nightRow": "Components in the dark design",
+    "open": "Try {name}",
+    "switchLabel": "Switch",
+    "sliderLabel": "Range",
+    "pay": "Slide to pay €48",
+    "paid": "Paid",
+    "codeLabel": "Code from your phone",
+    "code": "4821",
+    "card": {
+      "company": "Northwind",
+      "holder": "Maya Levin",
+      "lastDigits": "4821",
+      "expiry": "08 / 29"
+    },
+    "year": {
+      "title": "Orders in 2026",
+      "total": "3,240",
+      "area": "Area",
+      "bars": "Bars",
+      "line": "Line",
+      "series": [
+        {
+          "name": "Shop",
+          "readings": [
+            { "label": "Jan", "amount": 90 },
+            { "label": "Feb", "amount": 110 },
+            { "label": "Mar", "amount": 105 },
+            { "label": "Apr", "amount": 140 },
+            { "label": "May", "amount": 172 },
+            { "label": "Jun", "amount": 160 },
+            { "label": "Jul", "amount": 148 },
+            { "label": "Aug", "amount": 185 },
+            { "label": "Sep", "amount": 214 },
+            { "label": "Oct", "amount": 236 },
+            { "label": "Nov", "amount": 280 },
+            { "label": "Dec", "amount": 330 }
+          ]
+        },
+        {
+          "name": "Market",
+          "readings": [
+            { "label": "Jan", "amount": 60 },
+            { "label": "Feb", "amount": 72 },
+            { "label": "Mar", "amount": 70 },
+            { "label": "Apr", "amount": 84 },
+            { "label": "May", "amount": 88 },
+            { "label": "Jun", "amount": 96 },
+            { "label": "Jul", "amount": 80 },
+            { "label": "Aug", "amount": 92 },
+            { "label": "Sep", "amount": 100 },
+            { "label": "Oct", "amount": 104 },
+            { "label": "Nov", "amount": 108 },
+            { "label": "Dec", "amount": 116 }
+          ]
+        }
+      ]
+    },
+    "people": [
+      "Maya Levin",
+      "Omar Haddad",
+      "Elena Rossi",
+      "Kim Sorel",
+      "Jonas Weir",
+      "Priya Nair"
+    ]
+  },
+
+  "design": {
+    "group": "Change the design of everything",
+    "hint": "Press any part to try it",
+    "colors": [
+      { "name": "Cobalt", "color": "#2b50e2" },
+      { "name": "Violet", "color": "#7a3ff2" },
+      { "name": "Rose", "color": "#d6246e" },
+      { "name": "Clay", "color": "#c2410c" },
+      { "name": "Fern", "color": "#147a4b" },
+      { "name": "Ink", "color": "#18181b" }
+    ],
+    "ownColor": "Your own color",
+    "corners": [
+      { "corners": "square", "name": "Square corners" },
+      { "corners": "soft", "name": "Soft corners" },
+      { "corners": "round", "name": "Round corners" }
+    ],
+    "toDark": "Change to dark",
+    "toLight": "Change to light"
+  },
+
+  "forward": {
+    "previous": "Previous part",
+    "next": "Next part",
+    "close": "Put it back",
+    "page": "See the props and examples"
+  },
+
+  "names": {
+    "title": "All {components} by name",
+    "browse": "Browse all of them"
+  },
+
+  "code": {
+    "title": "One command copies the source",
+    "titleEnd": "and from then on it’s your code",
+    "line": "There’s no package to wait for. Change a number in the file and your app changes with it.",
+    "command": "npx touchmade add switch",
+    "folder": "components/ui",
+    "facts": "{folder}, {files} files, {kilobytes} KB",
+    "changeLabel": "TRACK_WIDTH",
+    "switchLabel": "Your switch"
+  },
+
+  "ready": {
+    "title": "{screens} whole screens",
+    "titleEnd": "with the error states already drawn",
+    "line": "One inbox in four moments that are easy to forget. They’re in the files, so you connect your data and move on.",
+    "list": "All screens",
+    "states": {
+      "loading": "Still loading",
+      "empty": "Nothing there yet",
+      "offline": "No connection",
+      "failed": "The server didn’t answer"
+    }
+  },
+
+  "questions": {
+    "title": "What people ask first",
+    "list": [
+      {
+        "question": "Does it work with my Expo version?",
+        "answer": "With Expo SDK 58 and 59, yes. The same files run on iPhone, Android and the web."
+      },
+      {
+        "question": "What happens to my changes when you update a component?",
+        "answer": "Nothing. Run the command again and it leaves the files you changed alone."
+      },
+      {
+        "question": "Is dark mode done?",
+        "answer": "Yes. Set your brand color once and both modes use it. The two rows at the top are the same kit in light and in dark."
+      },
+      {
+        "question": "What about screen readers and people who turn motion off?",
+        "answer": "Roles and states are set for VoiceOver and TalkBack, and the animations follow the phone’s setting."
+      },
+      {
+        "question": "Can I use it in an app I sell?",
+        "answer": "Yes, also in work for clients. It’s under the MIT license."
+      },
+      {
+        "question": "So what costs money?",
+        "answer": "Whole apps built with these parts. Booking is the first one, and we are still making it. It will cost {firstPrice} for the first {firstBuyers} buyers, then {laterPrice}."
+      }
+    ]
+  },
+
+  "booking": {
+    "title": "A whole booking app",
+    "titleEnd": "for people who work by appointment",
+    "line": "The client’s app, the owner’s app and the server behind them. We are still making it.",
+    "firstPriceLine": "For the first {firstBuyers} buyers",
+    "laterPriceLine": "Then, for everybody after them",
+    "join": "Join the waiting list",
+    "pricing": "Try its screens",
+    "clientApp": "The client’s app",
+    "ownerApp": "The owner’s app"
+  },
+
+  "news": {
+    "title": "Get an email the day you can buy Booking",
+    "line": "We are still making it. You get three emails: one to confirm, one when you are on the list, and one the day you can buy it.",
+    "field": "Your email",
+    "placeholder": "name@example.com",
+    "join": "Put me on the list",
+    "sending": "Sending",
+    "answers": {
+      "open": " ",
+      "empty": "Type your email first.",
+      "wrong-email": "That address isn’t complete. It should look like name@example.com.",
+      "sending": " ",
+      "check-inbox": "Check your inbox. If {email} is new here, we send it a link to join the list.",
+      "too-many": "That was one try too many. Wait a minute and try again.",
+      "full-today": "The list takes no more people today. Try again tomorrow.",
+      "failed": "That didn’t go through. Your address is still in the field, so just try again."
+    }
+  },
+
+  "ending": {
+    "title": "Start with a button",
+    "command": "npx touchmade add button",
+    "label": "Get started"
+  }
+}

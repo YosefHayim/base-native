@@ -193,6 +193,77 @@ async function keepCouponAfterServerError({ canvas }: PlayStep) {
   await expect(await canvas.findByText('€42.90')).toBeVisible()
 }
 
+// The app keeps the coupon while the cart is closed, so it hears every change.
+async function tellTheAppAboutTheCoupon({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Add a coupon' }))
+  await userEvent.type(
+    canvas.getByRole('textbox', { name: 'Coupon code' }),
+    'HALF',
+  )
+  await userEvent.click(canvas.getByRole('button', { name: 'Apply' }))
+  await waitFor(function wasApplied() {
+    return expect(args.onCouponChange).toHaveBeenLastCalledWith({
+      code: 'HALF',
+      savings: 1520,
+    })
+  })
+
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'One more: Speckled bowl' }),
+  )
+  await waitFor(function wasCountedAgain() {
+    return expect(args.onCouponChange).toHaveBeenLastCalledWith({
+      code: 'HALF',
+      savings: 2280,
+    })
+  })
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Remove HALF' }))
+  await waitFor(function wasRemoved() {
+    return expect(args.onCouponChange).toHaveBeenLastCalledWith(null)
+  })
+  await expect(args.onCouponChange).toHaveBeenCalledTimes(3)
+}
+
+async function tellTheAppAboutTheLostCoupon({
+  canvas,
+  userEvent,
+  args,
+}: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'One less: Speckled bowl' }),
+  )
+  await waitFor(function wasLost() {
+    return expect(args.onCouponChange).toHaveBeenCalledExactlyOnceWith(null)
+  }, LONG_WAIT)
+}
+
+const LONG_WAIT = { timeout: 4000 }
+
+export const CouponToldToTheApp: Story = {
+  args: {
+    defaultItems: [{ ...bowl, quantity: 2 }],
+    onCouponChange: fn(),
+    onCheckCoupon: fn(function takeHalfOfTheBowls(_code, lines) {
+      const [bowls] = lines
+      const quantity = bowls?.quantity ?? 0
+
+      return { status: 'applied' as const, savings: quantity * 760 }
+    }),
+  },
+  play: tellTheAppAboutTheCoupon,
+}
+
+export const LostCouponToldToTheApp: Story = {
+  args: {
+    defaultItems: [{ ...bowl, quantity: 2 }],
+    defaultCoupon: { code: shop.coupon, savings: 760 },
+    onCheckCoupon: exampleShop.checkCoupon,
+    onCouponChange: fn(),
+  },
+  play: tellTheAppAboutTheLostCoupon,
+}
+
 export const CouponOffline: Story = {
   args: {
     defaultItems: [bowl],

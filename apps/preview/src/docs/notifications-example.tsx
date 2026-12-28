@@ -148,13 +148,10 @@ function pickFirstNotifications(allRead: boolean) {
 }
 
 // A list that keeps what people do with it.
-export function NotificationsExample({
-  defaultFilter = 'all',
-  status = 'ready',
+export function useExampleNotifications({
   allRead = false,
-  words: ownWords,
   onAnswer = exampleApp.saysYes,
-}: NotificationsExampleProps) {
+}: Pick<NotificationsExampleProps, 'allRead' | 'onAnswer'> = {}) {
   const [notifications, setNotifications] = useState(function pickFirst() {
     return pickFirstNotifications(allRead)
   })
@@ -202,24 +199,39 @@ export function NotificationsExample({
     )
   }
 
-  function open(notificationId: string) {
-    changeRead([notificationId], true)
+  return {
+    notifications: keptNotifications,
+    answer,
+    changeRead,
+    remove,
+    bringBack,
   }
+}
+
+export function NotificationsExample({
+  defaultFilter = 'all',
+  status = 'ready',
+  words: ownWords,
+  ...firstList
+}: NotificationsExampleProps) {
+  const list = useExampleNotifications(firstList)
 
   return (
     <NotificationsScreen
       defaultFilter={defaultFilter}
       kinds={exampleKinds}
-      notifications={keptNotifications}
+      notifications={list.notifications}
       now={exampleNow}
       status={status}
       words={ownWords}
-      onAnswer={answer}
-      onOpen={open}
-      onReadChange={changeRead}
-      onRemove={remove}
+      onAnswer={list.answer}
+      onOpen={function open(notificationId) {
+        list.changeRead([notificationId], true)
+      }}
+      onReadChange={list.changeRead}
+      onRemove={list.remove}
       onSettings={exampleApp.opensAnotherScreen}
-      onUndoRemove={bringBack}
+      onUndoRemove={list.bringBack}
     />
   )
 }

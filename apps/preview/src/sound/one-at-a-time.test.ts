@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest'
 
-import { giveUpTurn, takeTurn } from './one-at-a-time'
+import { giveUpTurn, silenceSounds, takeTurn } from './one-at-a-time'
 
 function createTurn() {
   return { stop: vi.fn() }
@@ -35,6 +35,16 @@ test('a sound that was paused is left alone by the next one', function rests() {
   takeTurn(film)
 
   expect(song.stop).not.toHaveBeenCalled()
+})
+
+test('a recording or a call silences what plays, once', function silences() {
+  const song = createTurn()
+
+  takeTurn(song)
+  silenceSounds()
+  silenceSounds()
+
+  expect(song.stop).toHaveBeenCalledTimes(1)
 })
 
 test('an old sound that ends does not take the turn of the new', function ends() {

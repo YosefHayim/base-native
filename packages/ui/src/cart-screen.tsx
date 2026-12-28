@@ -68,6 +68,9 @@ interface CartScreenProps {
   defaultCoupon?: Coupon | null
   // Asked for a new code, and again after every change of the cart.
   onCheckCoupon?: CheckCoupon | undefined
+  // After it was added, taken out or counted again. Keep it, and give it back
+  // as defaultCoupon when the cart opens the next time.
+  onCouponChange?: ((coupon: Coupon | null) => void) | undefined
   onCheckout: (cart: CheckedOutCart) => ScreenAnswer | Promise<ScreenAnswer>
   onOpenItem?: ((itemId: string) => void) | undefined
   // The way out of an empty cart.
@@ -92,6 +95,7 @@ export function CartScreen({
   freeDeliveryFrom,
   defaultCoupon = null,
   onCheckCoupon,
+  onCouponChange,
   onCheckout,
   onOpenItem,
   onShop,
@@ -124,7 +128,7 @@ export function CartScreen({
   const lines = listCartLines(items)
   const {
     coupon,
-    setCoupon,
+    changeCoupon,
     isCounting,
     isUnchecked,
     lostMessage,
@@ -135,6 +139,7 @@ export function CartScreen({
     lines,
     canAsk: status == 'ready',
     onCheckCoupon,
+    onCouponChange,
     refusedMessage: words.couponRefused,
   })
   let countedCoupon = coupon
@@ -395,7 +400,7 @@ export function CartScreen({
               labels={couponLabels}
               value={coupon}
               onCheck={checkCode}
-              onValueChange={setCoupon}
+              onValueChange={changeCoupon}
             />
           )}
         </CartSums>

@@ -53,7 +53,7 @@
     {
       "name": "pictures",
       "kind": "readonly ViewerPicture[]",
-      "notes": "Required. Each picture has an address and a label."
+      "notes": "Required. Each picture has an address and a label. Give it a drawing to show something that your app draws itself, in the place of the address."
     },
     {
       "name": "labels",
@@ -92,8 +92,8 @@
     },
     {
       "name": "stage",
-      "kind": "screen | frame",
-      "notes": "Default screen. frame draws inside the page."
+      "kind": "screen | frame | parent",
+      "notes": "Default screen. frame draws inside the page, and parent fills the box around it, such as a screen of your own."
     },
     {
       "name": "style",

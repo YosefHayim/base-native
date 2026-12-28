@@ -25,8 +25,12 @@ async function tapALine({ canvas, userEvent }: PlayStep) {
     canvas.getAllByRole('button', { name: sungLine })[0],
   ).toHaveAttribute('aria-current', 'true')
 
+  const sung = canvas.getAllByRole('button', { name: sungLine })[0]
   const violin = canvas.getByRole('button', { name: violinLine })
 
+  await waitFor(async function startsInTheMiddle() {
+    await expect(readDistanceFromMiddle(canvas, sung)).toBeLessThan(4)
+  })
   await userEvent.click(violin)
 
   await expect(violin).toHaveAttribute('aria-current', 'true')

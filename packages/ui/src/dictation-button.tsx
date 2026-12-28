@@ -110,6 +110,7 @@ export function DictationButton({
   const textBefore = useRef(text)
   const writtenText = useRef(text)
   const hasStarted = useRef(false)
+  const isTakenOver = useRef(false)
   const press = useRef({
     startedAt: 0,
     wasListening: false,
@@ -136,19 +137,26 @@ export function DictationButton({
     if (isListening && hasStarted.current == false) {
       textBefore.current = text
       writtenText.current = text
+      isTakenOver.current = false
     }
 
     hasStarted.current = isListening
 
-    // Somebody who starts typing or sends the message has taken over.
-    if (isListening && text != writtenText.current) {
+    if (isListening == false || isTakenOver.current) {
+      return
+    }
+
+    // Somebody who starts typing or sends the message has taken over. An app
+    // can need a moment to stop, and what it still hears then is left out.
+    if (text != writtenText.current) {
+      isTakenOver.current = true
       changeListening(false)
     }
   })
 
   useEffect(
     function writeHeardWords() {
-      if (isListening == false || heardWords == '') {
+      if (isListening == false || isTakenOver.current || heardWords == '') {
         return
       }
 

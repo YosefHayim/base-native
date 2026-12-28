@@ -11,6 +11,7 @@ import {
 import { Announcement } from './announcement'
 import { Avatar } from './avatar'
 import { CopyButton } from './copy-button'
+import type { CopyForApp } from './copy-text'
 import { CrossFade } from './cross-fade'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -36,6 +37,7 @@ import {
 import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenRow, ScreenRowGroup } from './screen-row'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
 import { Timeline } from './timeline'
@@ -84,6 +86,14 @@ export interface DeliveryProof {
   line: string
 }
 
+// A row that leads to a screen of your app. Without onPress it only tells
+// something, such as from when on things can go back.
+export interface OrderLink {
+  title: string
+  line?: string
+  onPress?: () => void
+}
+
 interface OrderTrackingScreenProps {
   orderNumber: string
   arrival: OrderArrival
@@ -100,13 +110,16 @@ interface OrderTrackingScreenProps {
   map?: ReactNode
   proof?: DeliveryProof | undefined
   things?: readonly TrackedThing[]
+  // They stand below the things.
+  receipt?: OrderLink | undefined
+  returns?: OrderLink | undefined
   // Already written, such as 14:05.
   updatedAt?: string | undefined
   onRefresh?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
   onRetry?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
   onHelp?: (() => void) | undefined
   // A phone has no clipboard without a package, so the app copies.
-  onCopy?: ((orderNumber: string) => void) | undefined
+  onCopy?: CopyForApp | undefined
   onBack?: (() => void) | undefined
   words?: Partial<OrderTrackingWords> | undefined
   insets?: ScreenInsets | undefined
@@ -128,6 +141,8 @@ export function OrderTrackingScreen({
   map,
   proof,
   things = NO_THINGS,
+  receipt,
+  returns,
   updatedAt,
   onRefresh,
   onRetry,
@@ -300,10 +315,35 @@ export function OrderTrackingScreen({
         })}
       </View>
 
+      {(receipt != null || returns != null) && (
+        <ScreenRowGroup>
+          {receipt != null && <LinkRow link={receipt} sign="receipt" />}
+          {returns != null && <LinkRow link={returns} sign="undo" />}
+        </ScreenRowGroup>
+      )}
+
       <Announcement
         words={`${arrivesWord} ${arrival.title}. ${currentStop?.title ?? ''}`}
       />
     </ScreenFrame>
+  )
+}
+
+interface LinkRowProps {
+  link: OrderLink
+  sign: IconName
+}
+
+function LinkRow({ link, sign }: LinkRowProps) {
+  const design = useDesign()
+
+  return (
+    <ScreenRow
+      {...link}
+      sign={
+        <Icon color={design.foreground} height={22} name={sign} width={22} />
+      }
+    />
   )
 }
 

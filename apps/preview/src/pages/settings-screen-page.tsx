@@ -1,8 +1,8 @@
 import copy from '@/copy/settings-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { describeWords } from '@/docs/screen-words'
+import { SettingsPhone } from '@/docs/settings-phone'
 
-import { SettingsFlow } from './settings-flow'
 import { SettingsScreenPreview } from './settings-screen-preview'
 
 export function SettingsScreenPage() {
@@ -16,7 +16,7 @@ export function SettingsScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={<SettingsFlow />}
+      showcase={<SettingsPhone startsAt="settings" />}
       title={copy.title}
     >
       <SettingsScreenPreview />

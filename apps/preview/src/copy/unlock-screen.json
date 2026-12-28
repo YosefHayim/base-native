@@ -1,7 +1,6 @@
 {
   "title": "Unlock screen",
   "description": "Coming back with a face, a fingerprint, a passkey or a PIN. The ring around the person is the lock: it fills with every digit and closes when it is really them.",
-  "hint": "Try it: the right PIN is 2580. Any other one shows what a mistake looks like.",
   "person": "Noa",
   "rightPin": "2580",
   "otherPin": "1111",

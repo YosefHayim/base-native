@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, fn } from 'storybook/test'
+import { copyText } from 'touchmade/copy-text'
 import { SuccessScreen } from 'touchmade/success-screen'
 
 import copy from '@/copy/success-screen.json'
@@ -63,6 +64,31 @@ async function readTheWholeAddress({ canvas }: PlayStep) {
 
     await expect(valueEnd).toBeLessThanOrEqual(buttonEnd)
   }
+}
+
+// A low window, such as a browser on a laptop or a phone on its side.
+async function readTheNewsWithoutScrolling({ canvas }: PlayStep) {
+  const line = canvas.getByText(copy.booked.line, { ignore: '[aria-live]' })
+  const doneButton = canvas.getByRole('button', { name: 'Done' })
+  const lineEnd = line.getBoundingClientRect().bottom
+  const buttonStart = doneButton.getBoundingClientRect().top
+
+  await expect(lineEnd).toBeLessThanOrEqual(buttonStart)
+}
+
+export const LowWindow: Story = {
+  args: {
+    facts: copy.booked.facts,
+    onMore: fn(),
+    style: { height: 320, flexGrow: 0, flexShrink: 0, flexBasis: 'auto' },
+  },
+  play: readTheNewsWithoutScrolling,
+}
+
+// The kit's own copyText fits as it is.
+export const CopiesWithCopyText: Story = {
+  args: { facts: copy.booked.facts, onCopy: copyText },
+  play: findOneCopyButton,
 }
 
 export const Booked: Story = {

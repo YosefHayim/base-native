@@ -1,9 +1,8 @@
 import copy from '@/copy/sign-in-screen.json'
+import { AccountPhone } from '@/docs/account-phone'
 import { ComponentPage } from '@/docs/component-page'
-import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
-import { AccountFlow } from './account-flow'
 import { SignInScreenPreview } from './sign-in-screen-preview'
 
 export function SignInScreenPage() {
@@ -18,11 +17,7 @@ export function SignInScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={
-        <ScreenPhone hint={copy.hint}>
-          <AccountFlow startsAt="sign-in" />
-        </ScreenPhone>
-      }
+      showcase={<AccountPhone startsAt="sign-in" />}
       title={copy.title}
     >
       <SignInScreenPreview />

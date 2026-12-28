@@ -1,7 +1,6 @@
 {
   "title": "Sign up screen",
   "description": "A new account in three fields. It repairs a mistyped email and shows a good password growing.",
-  "hint": "Try it: type noa@gmial.com as the email. Any account works, and the right code is 204060.",
   "states": {
     "typing": "Typing",
     "typingLine": "A mistyped email gets repaired in one press",
@@ -105,7 +104,7 @@
     "emailIncomplete": "Default Check your email, it looks unfinished.",
     "passwordMissing": "Default Choose a password.",
     "passwordWeak": "Default This password needs a little more.",
-    "failed": "When onSignUp throws. Default We couldn't create your account. Check your connection and try again."
+    "failed": "When onSignUp throws. Default That didn't work. Check your connection."
   },
   "name": "Noa Levi",
   "email": "noa.levi@example.com",
@@ -114,8 +113,8 @@
   "takenEmail": "dan@example.com",
   "password": "bread-and-butter",
   "shortPassword": "bread",
-  "taken": "This email already has an account. Sign in instead",
+  "taken": "This email has an account. Sign in instead",
   "nameMissing": "Type your name",
   "passwordWeak": "This password needs a little more",
-  "failed": "We couldn't create your account. Check your connection and try again."
+  "failed": "That didn't work. Check your connection"
 }

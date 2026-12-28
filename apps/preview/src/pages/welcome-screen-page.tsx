@@ -1,9 +1,8 @@
 import copy from '@/copy/welcome-screen.json'
+import { AccountPhone } from '@/docs/account-phone'
 import { ComponentPage } from '@/docs/component-page'
-import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
-import { FirstDaysFlow } from './first-days-flow'
 import { WelcomeScreenPreview } from './welcome-screen-preview'
 
 export function WelcomeScreenPage() {
@@ -18,11 +17,7 @@ export function WelcomeScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={
-        <ScreenPhone hint={copy.hint}>
-          <FirstDaysFlow startsAt="welcome" />
-        </ScreenPhone>
-      }
+      showcase={<AccountPhone startsAt="welcome" />}
       title={copy.title}
     >
       <WelcomeScreenPreview />

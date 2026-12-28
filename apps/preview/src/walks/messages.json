@@ -1,0 +1,508 @@
+{
+  "newTime": "09:31",
+  "today": "Today",
+  "people": [
+    {
+      "id": "studio",
+      "line": "Maya, Omer, Noa and you",
+      "memberIds": ["maya", "omer", "noa"],
+      "unreadCount": 3,
+      "messages": [
+        {
+          "id": "stand",
+          "text": "We got stand 14, right beside the bakery",
+          "day": "Today",
+          "time": "08:31",
+          "author": "Maya"
+        },
+        {
+          "id": "smell",
+          "text": "Nobody will look at our bowls. They'll smell the bread.",
+          "day": "Today",
+          "time": "08:33",
+          "author": "Omer"
+        },
+        {
+          "id": "full",
+          "text": "Then we sell bowls to people with bread",
+          "day": "Today",
+          "time": "08:34",
+          "mine": true,
+          "answerTo": "smell"
+        },
+        {
+          "id": "table",
+          "text": "I have a table and a cloth",
+          "day": "Today",
+          "time": "08:40",
+          "author": "Maya"
+        },
+        {
+          "id": "apron",
+          "text": "And an apron for everybody",
+          "attachmentLabel": "Photo",
+          "sharedFiles": ["apron"],
+          "reactions": [
+            { "emoji": "❤️", "count": 2 },
+            { "emoji": "😂", "count": 1 }
+          ],
+          "day": "Today",
+          "time": "08:40",
+          "author": "Maya"
+        },
+        {
+          "id": "van",
+          "text": "And I have the van until six",
+          "day": "Today",
+          "time": "08:41",
+          "author": "Omer"
+        },
+        {
+          "id": "warm",
+          "text": "The kiln is still warm, don't open it before noon",
+          "day": "Today",
+          "time": "09:26",
+          "author": "Maya"
+        }
+      ],
+      "answers": ["Good, then I'll bring the coffee", "See you at the kiln"]
+    },
+    {
+      "id": "noa",
+      "userName": "@noa.clay",
+      "line": "Cups, bowls and the odd teapot. I share a gas kiln with six people in Haifa.",
+      "unreadCount": 2,
+      "messages": [
+        {
+          "id": "warm",
+          "text": "Is the kiln still warm?",
+          "day": "Monday",
+          "time": "17:20"
+        },
+        {
+          "id": "until-noon",
+          "text": "Until noon tomorrow. I'd leave it closed.",
+          "day": "Monday",
+          "time": "17:24",
+          "mine": true
+        },
+        {
+          "id": "patience",
+          "text": "Good, I can be patient. Sometimes.",
+          "day": "Monday",
+          "time": "17:25"
+        },
+        {
+          "id": "colours",
+          "text": "",
+          "attachmentLabel": "2 photos",
+          "sharedFiles": ["blue-bowl", "tall-vase"],
+          "day": "Monday",
+          "time": "17:31"
+        },
+        {
+          "id": "colours-words",
+          "text": "Like these two, but deeper",
+          "day": "Monday",
+          "time": "17:31"
+        },
+        {
+          "id": "recipe",
+          "text": "The recipe:",
+          "attachmentLabel": "glaze-list.txt",
+          "sharedFiles": ["glaze-list"],
+          "day": "Monday",
+          "time": "17:40",
+          "mine": true
+        },
+        {
+          "id": "blue",
+          "text": "Your blue bowls came out beautifully",
+          "day": "Today",
+          "time": "08:58",
+          "mine": true
+        },
+        {
+          "id": "all-ten",
+          "text": "All ten? None of them cracked?",
+          "day": "Today",
+          "time": "09:04"
+        },
+        {
+          "id": "nine",
+          "text": "Nine. The tenth is now a very good pen holder.",
+          "reactions": [{ "emoji": "😂", "count": 1 }],
+          "day": "Today",
+          "time": "09:06",
+          "mine": true
+        },
+        {
+          "id": "thursday",
+          "text": "Shall we glaze the others on Thursday?",
+          "day": "Today",
+          "time": "09:12"
+        },
+        {
+          "id": "coffee",
+          "text": "I'll bring the good coffee",
+          "day": "Today",
+          "time": "09:12"
+        }
+      ],
+      "answers": [
+        "Perfect. Ten o'clock?",
+        "Let me call you, that's quicker",
+        "Haha, deal"
+      ]
+    },
+    {
+      "id": "omer",
+      "userName": "@omer.katz",
+      "line": "Throws ten bowls before breakfast. All of them blue.",
+      "unreadCount": 1,
+      "messages": [
+        {
+          "id": "order",
+          "text": "What did the restaurant order in the end?",
+          "day": "Today",
+          "time": "08:20",
+          "mine": true
+        },
+        {
+          "id": "ten",
+          "text": "Ten bowls, all the same blue",
+          "day": "Today",
+          "time": "08:47"
+        }
+      ],
+      "answers": [
+        "I'll have them on Friday",
+        "And one more, in case I drop one"
+      ]
+    },
+    {
+      "id": "lena",
+      "userName": "@lena.brandt",
+      "line": "Owns a flower shop and never enough vases.",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "market",
+          "text": "We met at the market, I bought the tall vase",
+          "day": "Tuesday",
+          "time": "15:02"
+        },
+        {
+          "id": "price",
+          "text": "How much is the small vase?",
+          "day": "Tuesday",
+          "time": "15:03"
+        }
+      ],
+      "answers": ["Yes, please keep it!", "I'll come by on Saturday"]
+    },
+    {
+      "id": "clay",
+      "line": "Stoneware, porcelain and glazes since 1984.",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "order",
+          "text": "Could the 40 kg arrive before Thursday?",
+          "day": "Tuesday",
+          "time": "10:15",
+          "mine": true
+        },
+        {
+          "id": "leaves",
+          "text": "Your 40 kg of stoneware leave today",
+          "day": "Tuesday",
+          "time": "11:40"
+        }
+      ],
+      "answers": ["Our driver calls you an hour before", "With pleasure"]
+    },
+    {
+      "id": "daniel",
+      "userName": "@daniel.roth",
+      "line": "Runs the restaurant on the corner.",
+      "unreadCount": 1,
+      "messages": [
+        {
+          "id": "plates",
+          "text": "The plates are here. My cooks fight over them.",
+          "day": "Monday",
+          "time": "12:10"
+        },
+        {
+          "id": "thanks",
+          "text": "Then nobody may drop one",
+          "day": "Monday",
+          "time": "12:14",
+          "mine": true
+        },
+        {
+          "id": "invoice",
+          "text": "Could you send me the invoice again?",
+          "day": "Monday",
+          "time": "16:05"
+        }
+      ],
+      "answers": ["Thank you, paid this afternoon", "Come and eat with us soon"]
+    },
+    {
+      "id": "ines",
+      "userName": "@ines.duarte",
+      "line": "Prints on everything that is flat.",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "where",
+          "text": "Where do I find you on Sunday?",
+          "day": "Sunday",
+          "time": "09:20"
+        },
+        {
+          "id": "stand",
+          "text": "See you at the market, stand 14",
+          "day": "Sunday",
+          "time": "09:41",
+          "mine": true
+        }
+      ],
+      "answers": ["I'll bring the new prints", "Save me a cup"]
+    },
+    {
+      "id": "jonas",
+      "userName": "@jonas.weber",
+      "line": "Tall vases, mostly blue. Teaches on Tuesdays.",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "glaze",
+          "text": "Do you have any of the blue glaze left? The one from https://touchmade.dev",
+          "day": "Saturday",
+          "time": "13:30"
+        },
+        {
+          "id": "ready",
+          "text": "The glaze is ready, come by whenever you like",
+          "day": "Saturday",
+          "time": "14:02",
+          "mine": true
+        }
+      ],
+      "answers": ["Tomorrow after class?", "You save my week"]
+    },
+    {
+      "id": "maya",
+      "userName": "@maya.cohen",
+      "line": "Teapots. Only teapots.",
+      "unreadCount": 0,
+      "messages": [
+        {
+          "id": "lid",
+          "text": "Does the new lid fit?",
+          "day": "2 January",
+          "time": "18:15",
+          "mine": true
+        },
+        {
+          "id": "fits",
+          "text": "It fits! Third try",
+          "day": "2 January",
+          "time": "18:22"
+        }
+      ],
+      "answers": ["I'll show you on Thursday", "The next one is yours"]
+    }
+  ],
+  "answersTo": {
+    "photo": [
+      "Oh, I like this one",
+      "Beautiful. Can I show it to the others?",
+      "More of these, please"
+    ],
+    "voice": [
+      "Just listened. Yes, let's do it like that",
+      "Good to hear your voice",
+      "Heard it. I'll write you tonight"
+    ],
+    "file": ["Got it, I'll read it tonight", "Thanks, saved it"]
+  },
+  "exampleFiles": {
+    "photo": {
+      "name": "blue-bowls.jpg",
+      "type": "image/jpeg",
+      "size": 1258291
+    },
+    "sound": {
+      "name": "voice-note.m4a",
+      "type": "audio/mp4",
+      "size": 48210
+    },
+    "file": {
+      "name": "glaze-list.txt",
+      "type": "text/plain",
+      "size": 214,
+      "text": "Glazes for Thursday\n\nBlue bowls, 9 pieces: two thin coats of cobalt\nCups, 12 pieces: white inside, clear outside\nTeapot, 1 piece: ash glaze, only the top half\n\nWipe every foot before it goes into the kiln.\n"
+    }
+  },
+  "fileProblems": {
+    "empty": "this file is empty.",
+    "too-large": "larger than 100 MB. Send a shorter one or a link.",
+    "not-a-photo": "not a photo or a video. Send it as a file.",
+    "program": "a chat doesn't send programs, because they can carry a virus.",
+    "too-many": "Ten files fit in one message."
+  },
+  "cameraProblems": {
+    "refused": {
+      "title": "The camera is off",
+      "line": "This page may not use your camera. Allow it at the address of the page, or choose a photo you already have."
+    },
+    "missing": {
+      "title": "No camera here",
+      "line": "Connect one and try again, or choose a photo you already have."
+    },
+    "busy": {
+      "title": "The camera is busy",
+      "line": "Something else uses it, or a sound started. Try again when that is over."
+    },
+    "unsupported": {
+      "title": "No camera in this browser",
+      "line": "It doesn't let a page use the camera. You can choose a photo you already have."
+    }
+  },
+  "microphoneProblems": {
+    "refused": {
+      "title": "The microphone is off",
+      "line": "This page may not use your microphone. Allow it at the address of the page and try again."
+    },
+    "missing": {
+      "title": "No microphone here",
+      "line": "Connect one and try again."
+    },
+    "busy": {
+      "title": "The microphone is busy",
+      "line": "Another program uses it. Close that one and try again."
+    },
+    "unsupported": {
+      "title": "This browser can't record",
+      "line": "You can send a sound that you already have as a file."
+    }
+  },
+  "dictationProblems": {
+    "refused": {
+      "title": "The microphone is off",
+      "line": "This page may not use your microphone. Allow it at the address of the page and try again."
+    },
+    "missing": {
+      "title": "No microphone here",
+      "line": "Connect one and try again."
+    },
+    "busy": {
+      "title": "The microphone is busy",
+      "line": "Another program uses it. Close that one and try again."
+    },
+    "offline": {
+      "title": "Nothing was heard",
+      "line": "Your browser couldn't load the words of your language. Try again when you are online."
+    },
+    "unsupported": {
+      "title": "This browser can't dictate",
+      "line": "It can't turn your language into words on this computer, and this page sends your voice nowhere."
+    }
+  },
+  "reportReasons": [
+    "Unwanted messages",
+    "Pretends to be somebody else",
+    "Something hurtful"
+  ],
+  "pictureLabels": {
+    "close": "Close",
+    "earlier": "Previous",
+    "later": "Next",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "joinWord": "of",
+    "zoomMark": "×"
+  },
+  "words": {
+    "attachTitle": "Add to your message",
+    "staysHere": "Everything stays in this browser. Nothing is uploaded, and a reload clears it.",
+    "photoOrVideo": "Photo or video",
+    "camera": "Camera",
+    "file": "File",
+    "cancel": "Cancel",
+    "close": "Close",
+    "dropHere": "Drop it to add it",
+    "hideProblem": "Close this note",
+    "record": "Record a voice message",
+    "voiceMessage": "Voice message",
+    "cannotCut": "This browser can't cut the note",
+    "cannotCutLine": "Nothing was sent. You can still send all of it.",
+    "sendWhole": "Send all of it",
+    "allowMicrophone": "May this page hear you?",
+    "allowMicrophoneLine": "Answer the question of your browser. The recording stays here.",
+    "writeInstead": "Write instead",
+    "dictate": "Write by speaking?",
+    "dictateLine": "Your browser turns what you say into words by itself. The sound stays on this computer.",
+    "startDictating": "Start",
+    "loadingWords": "One moment",
+    "loadingWordsLine": "Your browser loads the words of your language.",
+    "readAloud": "Read aloud",
+    "stopReading": "Stop reading",
+    "photo": "Photo",
+    "photos": "photos",
+    "video": "Video",
+    "files": "files",
+    "openPhoto": "Open photo",
+    "openVideo": "Open video",
+    "save": "Save",
+    "firstPart": "Only the first part is shown here. Save the file to read all of it.",
+    "tryAgain": "Try again",
+    "chooseInstead": "Choose a photo",
+    "cannotShow": "This kind of file opens in its own program.",
+    "inbox": "Messages",
+    "profile": "Profile",
+    "incomingCall": "Incoming call",
+    "newMessage": "New message",
+    "newMessageLine": "Who is it for?",
+    "online": "Online",
+    "talkTo": "Get in touch",
+    "write": "Message",
+    "members": "In this group",
+    "shared": "Photos, files and links",
+    "everythingShared": "Everything you shared",
+    "sharedPhotos": "Photos",
+    "sharedFiles": "Files",
+    "sharedLinks": "Links",
+    "noPhotos": "No photos yet. What you send each other is kept here.",
+    "noFiles": "No files yet. What you send each other is kept here.",
+    "noLinks": "No links yet. They come here from your messages.",
+    "conversation": "Conversation",
+    "searchChat": "Search in the conversation",
+    "endSearch": "End the search",
+    "nothingFound": "Nothing found",
+    "foundOf": "of",
+    "olderFound": "Older",
+    "newerFound": "Newer",
+    "mute": "Mute",
+    "muteLine": "New messages come without a sound",
+    "trouble": "Something wrong?",
+    "block": "Block",
+    "blockLine": "They can't write to you or call you, and they aren't told.",
+    "unblock": "Unblock",
+    "blocked": "You blocked this person",
+    "blockedLine": "They can't write to you or call you",
+    "report": "Report",
+    "reportLine": "What is wrong? In your app, this goes to your team.",
+    "reported": "Reported",
+    "reportedLine": "Thank you. In this example it stays here.",
+    "call": "Voice call",
+    "videoCall": "Video call",
+    "noAnswer": "No answer",
+    "missedCall": "Missed call",
+    "callNote": "About Thursday"
+  }
+}

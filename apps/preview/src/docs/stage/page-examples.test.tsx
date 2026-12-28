@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from 'react'
+import type { ComponentType, PropsWithChildren, ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { DirectionProvider } from 'touchmade/direction'
 import { expect, test, vi } from 'vitest'
@@ -76,12 +76,44 @@ function withSettings(playground: Playground, example: ReactNode) {
   )
 }
 
+function FrameWithFoot({ children }: PropsWithChildren) {
+  return (
+    <section>
+      {children}
+      <hr />
+    </section>
+  )
+}
+
+test('an example without keys brings no warning about them', function drawFrame() {
+  const warn = vi.spyOn(console, 'error').mockImplementation(keepSettings)
+  const playground = cataloguePlaygrounds['/components/button']
+
+  if (playground == null) {
+    throw new Error('The button has no settings.')
+  }
+
+  renderToStaticMarkup(
+    withSettings(
+      playground,
+      <FrameWithFoot>
+        <hr />
+        <hr />
+      </FrameWithFoot>,
+    ),
+  )
+
+  expect(warn).not.toHaveBeenCalled()
+  warn.mockRestore()
+})
+
 const LONGEST_RUN = 300_000
 
 test(
   'every example stays the same until a setting is changed',
   async function compareExamples() {
     const changedPages: string[] = []
+    const warn = vi.spyOn(console, 'error').mockImplementation(keepSettings)
 
     for (const [address, playground] of Object.entries(cataloguePlaygrounds)) {
       if (playground == null) {
@@ -97,7 +129,14 @@ test(
       }
     }
 
+    const keyWarnings = warn.mock.calls.filter(function isAboutKeys([words]) {
+      return String(words).includes('unique "key"')
+    })
+
+    warn.mockRestore()
+
     expect(changedPages).toEqual([])
+    expect(keyWarnings).toEqual([])
   },
   LONGEST_RUN,
 )

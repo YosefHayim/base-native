@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { type ComponentProps, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { expect, fn, waitFor } from 'storybook/test'
+import { expect, fireEvent, fn, waitFor } from 'storybook/test'
 import {
   type ConversationMessage,
   ConversationScreen,
@@ -853,6 +853,158 @@ export const ManyUnread: Story = {
   },
 }
 
+function ConversationBehindAButton() {
+  const [isOpen, setIsOpen] = useState(false)
+
+  if (isOpen) {
+    return (
+      <View style={looks.lowRoom}>
+        <ConversationScreen
+          conversationId="noa"
+          firstUnreadId="thursday"
+          messages={exampleMessages}
+          person={noa}
+          onSend={ignoreMessage}
+        />
+      </View>
+    )
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={function openConversation() {
+        setIsOpen(true)
+      }}
+    >
+      <Text>Open</Text>
+    </Pressable>
+  )
+}
+
+function ignoreMessage() {}
+
+const LOOKED_AT_MILLISECONDS = 700
+
+function waitForNextFrame() {
+  return new Promise(function nextFrame(finish) {
+    requestAnimationFrame(finish)
+  })
+}
+
+// Everything new fits on the screen, so it opens at the newest message.
+async function openWithoutJump({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Open' }))
+
+  const unreadLine = await canvas.findByText('2 new messages')
+  const scroller = findScroller(unreadLine)
+  const seenPlaces = new Set<number>()
+  const openedAt = performance.now()
+
+  while (performance.now() - openedAt < LOOKED_AT_MILLISECONDS) {
+    await waitForNextFrame()
+
+    if (getComputedStyle(scroller).opacity == '1') {
+      seenPlaces.add(Math.round(scroller.scrollTop))
+    }
+  }
+
+  await expect([...seenPlaces]).toEqual([0])
+}
+
+export const FewUnread: Story = {
+  render: ConversationBehindAButton,
+  play: openWithoutJump,
+}
+
+const photoMessages: ConversationMessage[] = [
+  {
+    id: 'photo',
+    text: '',
+    day: 'Today',
+    time: '09:20',
+    attachment: <Text>A blue bowl</Text>,
+    attachmentLabel: 'Photo',
+  },
+]
+
+async function answerPhoto({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Noa Levi, 09:20: Photo' }),
+  )
+  await userEvent.click(canvas.getByRole('button', { name: 'Answer' }))
+  await expect(canvas.getByText('Photo')).toBeVisible()
+  await userEvent.keyboard('Lovely{Enter}')
+  await expect(args.onSend).toHaveBeenCalledExactlyOnceWith({
+    text: 'Lovely',
+    answerTo: 'photo',
+  })
+}
+
+export const PhotoWithoutWords: Story = {
+  args: { messages: photoMessages },
+  play: answerPhoto,
+}
+
+function ConversationWithRecorder() {
+  const [isRecording, setIsRecording] = useState(false)
+
+  return (
+    <>
+      <ConversationScreen
+        aboveField={<Text>Nothing leaves this phone</Text>}
+        conversationId="noa"
+        messages={exampleMessages}
+        person={noa}
+        showFieldActions={function showActions({ text, onChangeText }) {
+          return (
+            <Pressable
+              role="button"
+              onPress={function addWord() {
+                onChangeText(`${text} bowl`)
+              }}
+            >
+              <Text>Add a word</Text>
+            </Pressable>
+          )
+        }}
+        onSend={fn()}
+        {...(isRecording && { insteadOfField: <Text>Recording</Text> })}
+      />
+      <Pressable
+        role="button"
+        onPress={function toggleRecording() {
+          setIsRecording(isRecording == false)
+        }}
+      >
+        <Text>Microphone</Text>
+      </Pressable>
+    </>
+  )
+}
+
+async function recordAndComeBack({ canvas, userEvent }: PlayStep) {
+  const field = canvas.getByRole('textbox', { name: 'Message' })
+  const microphone = canvas.getByRole('button', { name: 'Microphone' })
+
+  await userEvent.type(field, 'A blue')
+  await userEvent.click(canvas.getByRole('button', { name: 'Add a word' }))
+  await expect(field).toHaveValue('A blue bowl')
+
+  await userEvent.click(microphone)
+  await expect(canvas.getByText('Recording')).toBeVisible()
+  await expect(field).not.toBeVisible()
+
+  await userEvent.click(microphone)
+  await expect(field).toBeVisible()
+  await expect(field).toHaveValue('A blue bowl')
+}
+
+export const RecorderInTheField: Story = {
+  render: ConversationWithRecorder,
+  play: recordAndComeBack,
+}
+
 export const NotSent: Story = {
   args: { messages: failedMessages },
   play: sendOnceMore,
@@ -877,6 +1029,89 @@ export const Empty: Story = {
   args: { messages: [] },
 }
 
+const THURSDAY = 'Shall we glaze the others on Thursday?'
+
+async function giveOneSign({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(canvas.getByText(THURSDAY))
+  await userEvent.click(canvas.getByRole('button', { name: 'React: Love it' }))
+  await expect(args.onReact).toHaveBeenCalledExactlyOnceWith('thursday', '❤️')
+  await expect(
+    canvas.queryByRole('button', { name: 'React: Love it' }),
+  ).toBeNull()
+
+  await userEvent.click(canvas.getByRole('button', { name: '👍 2, yours' }))
+  await expect(args.onReact).toHaveBeenLastCalledWith('thursday', '👍')
+}
+
+export const Reactions: Story = {
+  args: {
+    messages: exampleMessages.map(function addSigns(message) {
+      if (message.text != THURSDAY) {
+        return message
+      }
+
+      return { ...message, reactions: [{ emoji: '👍', count: 2, mine: true }] }
+    }),
+    onReact: fn(),
+  },
+  play: giveOneSign,
+}
+
+async function pullToAnswer({ canvas }: PlayStep) {
+  const message = canvas.getByText(THURSDAY)
+  const { left, top } = message.getBoundingClientRect()
+  const start = { clientX: left + 20, clientY: top + 10, buttons: 1 }
+
+  fireEvent.mouseDown(message, start)
+
+  for (const moved of [20, 50, 100]) {
+    fireEvent.mouseMove(message, { ...start, clientX: start.clientX + moved })
+  }
+
+  fireEvent.mouseUp(message, { ...start, clientX: start.clientX + 100 })
+  // A browser says this too when a mouse lets go.
+  fireEvent.click(message)
+
+  await expect(await canvas.findByText('Answer to Noa Levi')).toBeVisible()
+  await expect(canvas.queryByRole('button', { name: 'Answer' })).toBeNull()
+  await expect(canvas.getByRole('textbox', { name: 'Message' })).toHaveFocus()
+}
+
+export const AnswerByPulling: Story = {
+  play: pullToAnswer,
+}
+
+async function searchInsteadOfName({ canvas }: PlayStep) {
+  await expect(canvas.getByText('Search stands here')).toBeVisible()
+  await expect(canvas.queryByRole('button', { name: 'Video call' })).toBeNull()
+
+  const oldest = canvas.getByText(exampleMessages[0]?.text ?? '')
+
+  await waitFor(function oldestIsInSight() {
+    const room = canvas.getByTestId('room').getBoundingClientRect()
+    const place = oldest.getBoundingClientRect()
+
+    expect(place.top).toBeGreaterThan(room.top)
+    expect(place.bottom).toBeLessThan(room.bottom)
+  })
+}
+
+export const FoundMessage: Story = {
+  args: {
+    insteadOfBar: <Text>Search stands here</Text>,
+    shownMessageId: exampleMessages[0]?.id,
+    onVideoCall: fn(),
+  },
+  render: function showInALowRoom(args) {
+    return (
+      <View style={looks.lowRoom} testID="room">
+        <ConversationScreen {...args} />
+      </View>
+    )
+  },
+  play: searchInsteadOfName,
+}
+
 export const RightToLeft: Story = {
   render: function showRightToLeft(args) {
     return (
@@ -891,5 +1126,8 @@ const looks = StyleSheet.create({
   room: {
     width: 360,
     height: 720,
+  },
+  lowRoom: {
+    height: 440,
   },
 })

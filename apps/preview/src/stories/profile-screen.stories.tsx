@@ -98,6 +98,23 @@ export const NewProfile: Story = {
   play: addTheFirstWords,
 }
 
+const openPicture = fn()
+
+async function openThePhoto({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Open the photo' }))
+  await expect(openPicture).toHaveBeenCalledOnce()
+}
+
+export const PhotoOpens: Story = {
+  beforeEach: function forgetPresses() {
+    openPicture.mockClear()
+  },
+  render: function showPhotoThatOpens() {
+    return <ProfileScreen person={copy.newPerson} onOpenPicture={openPicture} />
+  },
+  play: openThePhoto,
+}
+
 export const SomeoneElse: Story = {
   render: function showSomeoneElse() {
     return <ProfileScreen person={copy.newPerson} />
