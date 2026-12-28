@@ -1,0 +1,33 @@
+import type { DictationProblem } from './dictation-rules'
+
+// Asking comes once, before the first word is heard.
+export type DictationStatus = 'off' | 'asking' | 'listening' | DictationProblem
+
+export interface Dictation {
+  isSupported: boolean
+  status: DictationStatus
+  // Everything since it started, also what may still change.
+  heardWords: string
+  level: number
+  start: () => void
+  agree: () => void
+  // Keeps what was heard.
+  stop: () => void
+  // Forgets what is still coming.
+  close: () => void
+}
+
+// The keyboard of a phone has its own microphone. A button in your app needs a
+// package for speech, and this is where it goes.
+export function useDictation(): Dictation {
+  return {
+    isSupported: false,
+    status: 'off',
+    heardWords: '',
+    level: 0,
+    start() {},
+    agree() {},
+    stop() {},
+    close() {},
+  }
+}

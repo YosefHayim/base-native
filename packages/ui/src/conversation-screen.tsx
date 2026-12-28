@@ -33,6 +33,7 @@ import { DraftField, type ShowFieldActions } from './conversation-screen-draft'
 import {
   ConversationMessageRow,
   type MessageActions,
+  type MessageTool,
   readAuthorName,
 } from './conversation-screen-message'
 import {
@@ -57,6 +58,8 @@ import { useWords } from './use-words'
 
 export type { ChatFile } from './chat-input'
 export type { ConversationMessage } from './conversation-lines'
+export type { FieldDraft } from './conversation-screen-draft'
+export type { MessageTool } from './conversation-screen-message'
 export type { ConversationWords } from './conversation-screen-words'
 
 export type ConversationStatus = 'ready' | 'loading' | 'offline' | 'failed'
@@ -94,6 +97,10 @@ interface ConversationScreenProps {
   onSend: (written: WrittenMessage) => void
   onResend?: ((messageId: string) => void) | undefined
   onCopy?: ((message: ConversationMessage) => void) | undefined
+  // More to do with a pressed message, such as reading it aloud.
+  listMessageTools?:
+    | ((message: ConversationMessage) => readonly MessageTool[])
+    | undefined
   // Shows the button over the oldest message.
   onLoadEarlier?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
   files?: readonly ChatFile[]
@@ -143,6 +150,7 @@ function OneConversation({
   onSend,
   onResend,
   onCopy,
+  listMessageTools,
   onLoadEarlier,
   files = NO_FILES,
   onAttach,
@@ -318,12 +326,20 @@ function OneConversation({
       })
     }
 
+    const isChosen = chosenId == message.id
+    let moreTools: readonly MessageTool[] | undefined
+
+    if (isChosen) {
+      moreTools = listMessageTools?.(message)
+    }
+
     return (
       <ConversationMessageRow
         actions={actions}
         answered={answeredMessage}
         entrance={pickEntrance(newsIds.has(message.id))}
-        isChosen={chosenId == message.id}
+        isChosen={isChosen}
+        moreTools={moreTools}
         isGroup={isGroup}
         isPointedAt={pointedId == message.id}
         line={line}

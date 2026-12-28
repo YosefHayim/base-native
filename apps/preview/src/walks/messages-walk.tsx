@@ -31,6 +31,7 @@ import { type ScreenMoves, ScreenStack, useScreenStack } from './screen-stack'
 import { useAttachments } from './use-attachments'
 import { useCall } from './use-call'
 import { useChats } from './use-chats'
+import { useDictation } from './use-dictation'
 import { silenceSounds } from './use-sound-player'
 
 type MessagesScreen =
@@ -92,6 +93,7 @@ export function MessagesWalk({
   }
 
   const attachments = useAttachments()
+  const dictation = useDictation()
   const chats = useChats({
     shownPersonId,
     onAnswered(personId, answerNumber) {
@@ -107,7 +109,10 @@ export function MessagesWalk({
   })
 
   useEffect(function noticeWork() {
-    isBusy.current = topScreen?.name != 'conversation' || attachments.isWorking
+    isBusy.current =
+      topScreen?.name != 'conversation' ||
+      attachments.isWorking ||
+      dictation.status != 'off'
   })
 
   useEffect(function stayQuietAfterwards() {
@@ -298,6 +303,7 @@ export function MessagesWalk({
     return (
       <ChatScreen
         attachments={attachments}
+        dictation={dictation}
         chat={chat}
         chats={chats}
         insets={insets}

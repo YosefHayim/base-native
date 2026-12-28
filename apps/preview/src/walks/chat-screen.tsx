@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import {
   ActionSheet,
@@ -7,14 +14,21 @@ import {
   ActionSheetGroup,
   ActionSheetPanel,
 } from 'touchmade/action-sheet'
-import { ConversationScreen } from 'touchmade/conversation-screen'
+import {
+  type ConversationMessage,
+  ConversationScreen,
+  type FieldDraft,
+  type MessageTool,
+} from 'touchmade/conversation-screen'
 import { copyText } from 'touchmade/copy-text'
 import { useDesign } from 'touchmade/design-provider'
+import { DictationButton } from 'touchmade/dictation-button'
 import type { CallKind } from 'touchmade/incoming-call-screen'
 import { CloseMark } from 'touchmade/marks'
 import type { ScreenInsets } from 'touchmade/screen-frame'
 
 import { ChatRecorder } from './chat-recorder'
+import { DictationNote } from './dictation-note'
 import { FileDrop } from './file-drop'
 import type { FileChoice, SentFile } from './file-rules'
 import { localFiles } from './local-files'
@@ -28,11 +42,14 @@ import { RecordButton } from './record-button'
 import { SentFiles } from './sent-files'
 import type { useAttachments } from './use-attachments'
 import type { useChats } from './use-chats'
+import type { Dictation } from './use-dictation'
+import { useReadAloud } from './use-read-aloud'
 
 interface ChatScreenProps {
   chat: Chat
   chats: ReturnType<typeof useChats>
   attachments: ReturnType<typeof useAttachments>
+  dictation: Dictation
   insets: ScreenInsets
   onOpenCamera: () => void
   onOpenFile: (file: SentFile) => void
@@ -46,6 +63,7 @@ export function ChatScreen({
   chat,
   chats,
   attachments,
+  dictation,
   insets,
   onOpenCamera,
   onOpenFile,
@@ -56,6 +74,18 @@ export function ChatScreen({
   const { person } = chat
   const { activity, setActivity } = attachments
   const [isHeld, setIsHeld] = useState(false)
+  const readAloud = useReadAloud()
+  const stopWorking = useEffectEvent(function stopWorking() {
+    dictation.close()
+    setActivity('writing')
+  })
+
+  useEffect(function goQuietWhenLeaving() {
+    return function goQuiet() {
+      stopWorking()
+    }
+  }, [])
+
   const problem = attachments.readProblem(person.id)
   const presence = readPresence(person.id)
   let line: string | undefined = person.line
@@ -101,6 +131,97 @@ export function ChatScreen({
     },
   }
 
+  function showFieldTools({ text, onChangeText }: FieldDraft) {
+    return (
+      <>
+        {dictation.isSupported && (
+          <DictationButton
+            entrance="none"
+            heardWords={dictation.heardWords}
+            hidesWhileTyping={true}
+            level={dictation.level}
+            listening={dictation.status == 'listening'}
+            text={text}
+            onChangeText={onChangeText}
+            onListeningChange={function listenOrStop(isListening) {
+              if (isListening) {
+                dictation.start()
+                return
+              }
+
+              dictation.stop()
+            }}
+          />
+        )}
+
+        {/* Written words are sent as words. */}
+        {text == '' && (
+          <RecordButton
+            onHeldChange={function recordWhileHeld(isDown) {
+              setIsHeld(isDown)
+
+              if (isDown) {
+                setActivity('recording')
+              }
+            }}
+            onTap={function record() {
+              setActivity('recording')
+            }}
+          />
+        )}
+      </>
+    )
+  }
+
+  function listTools({ id, text }: ConversationMessage): MessageTool[] {
+    if (readAloud.isSupported == false || text == '') {
+      return []
+    }
+
+    if (readAloud.readId == id) {
+      return [
+        {
+          id: 'read-aloud',
+          icon: 'pause',
+          label: messagesWords.stopReading,
+          onPress: readAloud.stop,
+        },
+      ]
+    }
+
+    return [
+      {
+        id: 'read-aloud',
+        icon: 'volume',
+        label: messagesWords.readAloud,
+        onPress() {
+          readAloud.read(id, text)
+        },
+      },
+    ]
+  }
+
+  let insteadOfField: ReactNode
+
+  if (dictation.status != 'off' && dictation.status != 'listening') {
+    insteadOfField = <DictationNote dictation={dictation} />
+  }
+
+  if (activity == 'recording') {
+    insteadOfField = (
+      <ChatRecorder
+        isHeld={isHeld}
+        openSound={attachments.openSound}
+        onClose={function writeAgain() {
+          setActivity('writing')
+        }}
+        onSend={function sendNote(note) {
+          chats.send(chat, { text: '', answerTo: undefined }, [note])
+        }}
+      />
+    )
+  }
+
   return (
     <FileDrop
       hint={messagesWords.dropHere}
@@ -118,27 +239,8 @@ export function ChatScreen({
         messages={messages}
         person={{ name: person.name, line, presence }}
         typingNames={chat.typingNames}
-        showFieldActions={function showFieldTools({ text }) {
-          // Words are sent as words.
-          if (text != '') {
-            return null
-          }
-
-          return (
-            <RecordButton
-              onHeldChange={function recordWhileHeld(isDown) {
-                setIsHeld(isDown)
-
-                if (isDown) {
-                  setActivity('recording')
-                }
-              }}
-              onTap={function record() {
-                setActivity('recording')
-              }}
-            />
-          )
-        }}
+        listMessageTools={listTools}
+        showFieldActions={showFieldTools}
         onAttach={function openChoice() {
           setActivity('choosing')
         }}
@@ -151,6 +253,7 @@ export function ChatScreen({
         }}
         onRemoveFile={attachments.remove}
         onSend={function send(written) {
+          dictation.close()
           chats.send(chat, written, attachments.take(person.id))
         }}
         {...(problem != null && {
@@ -158,20 +261,7 @@ export function ChatScreen({
             <ProblemNote words={problem} onClose={attachments.forgetProblem} />
           ),
         })}
-        {...(activity == 'recording' && {
-          insteadOfField: (
-            <ChatRecorder
-              isHeld={isHeld}
-              openSound={attachments.openSound}
-              onClose={function writeAgain() {
-                setActivity('writing')
-              }}
-              onSend={function sendNote(note) {
-                chats.send(chat, { text: '', answerTo: undefined }, [note])
-              }}
-            />
-          ),
-        })}
+        insteadOfField={insteadOfField}
         {...personActions}
       />
 

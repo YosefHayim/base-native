@@ -46,6 +46,7 @@ export const pictureWords = copy.pictureLabels
 export const fileProblemWords = copy.fileProblems
 export const cameraProblemWords = copy.cameraProblems
 export const microphoneProblemWords = copy.microphoneProblems
+export const dictationProblemWords = copy.dictationProblems
 export const today = copy.today
 export const newTime = copy.newTime
 export const exampleFiles = copy.exampleFiles

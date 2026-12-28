@@ -75,6 +75,11 @@
       "notes": "Shows Copy under a pressed message. A phone has no clipboard without a package, so the app copies."
     },
     {
+      "name": "listMessageTools",
+      "kind": "(message: ConversationMessage) => MessageTool[]",
+      "notes": "Your own buttons under a pressed message, each with an id, a label, an icon and onPress, such as Read aloud."
+    },
+    {
       "name": "onLoadEarlier",
       "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
       "notes": "Shows the button over the oldest message. What is being read doesn't move when older messages come in. When it fails, the screen says so and offers to try again."

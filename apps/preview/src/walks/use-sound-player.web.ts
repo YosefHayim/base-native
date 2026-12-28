@@ -9,6 +9,10 @@ const playing: { audio: HTMLAudioElement | null } = { audio: null }
 
 export function silenceSounds() {
   playing.audio?.pause()
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel()
+  }
 }
 
 // Plays one part of a sound of this browser.

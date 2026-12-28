@@ -26,6 +26,14 @@ export interface MessageActions {
   canResend: boolean
 }
 
+// Something of your own that can be done with a pressed message.
+export interface MessageTool {
+  id: string
+  label: string
+  icon: IconName
+  onPress: () => void
+}
+
 interface ConversationMessageRowProps {
   line: MessageLine
   // The message this one answers, once it is loaded.
@@ -35,6 +43,7 @@ interface ConversationMessageRowProps {
   isGroup: boolean
   // Pressed, so what can be done with it stands below.
   isChosen: boolean
+  moreTools: readonly MessageTool[] | undefined
   // Somebody was just brought here from an answer.
   isPointedAt: boolean
   entrance: EntrancePreset | undefined
@@ -48,6 +57,7 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
   personName,
   isGroup,
   isChosen,
+  moreTools = [],
   isPointedAt,
   entrance,
   words,
@@ -172,6 +182,16 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
                 }}
               />
             )}
+            {moreTools.map(function showTool({ id, icon, label, onPress }) {
+              return (
+                <ToolButton
+                  key={id}
+                  icon={icon}
+                  label={label}
+                  onPress={onPress}
+                />
+              )
+            })}
           </View>
         )}
 
@@ -442,6 +462,7 @@ function describeLooks(design: Design) {
     },
     tools: {
       flexDirection: 'row',
+      flexWrap: 'wrap',
       alignItems: 'center',
       gap: 4,
       paddingStart: 14,

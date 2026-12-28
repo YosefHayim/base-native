@@ -340,6 +340,28 @@
       "line": "You can send a sound that you already have as a file."
     }
   },
+  "dictationProblems": {
+    "refused": {
+      "title": "The microphone is off",
+      "line": "This page may not use your microphone. Allow it at the address of the page and try again."
+    },
+    "missing": {
+      "title": "No microphone here",
+      "line": "Connect one and try again."
+    },
+    "busy": {
+      "title": "The microphone is busy",
+      "line": "Another program uses it. Close that one and try again."
+    },
+    "offline": {
+      "title": "Nothing was heard",
+      "line": "Your browser needs the internet to turn speech into words. Try again when you are online."
+    },
+    "unsupported": {
+      "title": "This browser can't dictate",
+      "line": "It doesn't know your language, or it has no dictation."
+    }
+  },
   "pictureLabels": {
     "close": "Close",
     "earlier": "Previous",
@@ -364,6 +386,11 @@
     "allowMicrophone": "May this page hear you?",
     "allowMicrophoneLine": "Answer the question of your browser. The recording stays here.",
     "writeInstead": "Write instead",
+    "dictate": "Write by speaking?",
+    "dictateLine": "Some browsers send what you say to their maker to turn it into words.",
+    "startDictating": "Start",
+    "readAloud": "Read aloud",
+    "stopReading": "Stop reading",
     "photo": "Photo",
     "photos": "photos",
     "video": "Video",
