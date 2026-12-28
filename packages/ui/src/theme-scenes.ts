@@ -2,6 +2,7 @@ import { airCushionScene } from './air-cushion-scene'
 import { ballScene } from './ball-scene'
 import { catScene } from './cat-scene'
 import { clapScene } from './clap-scene'
+import { fishingScene } from './fishing-scene'
 import { letterScene } from './letter-scene'
 import { ninjaScene } from './ninja-scene'
 import { octopusScene } from './octopus-scene'
@@ -33,4 +34,5 @@ export const THEME_SCENES: readonly PlayableScene[] = [
   signScene,
   letterScene,
   clapScene,
+  fishingScene,
 ]

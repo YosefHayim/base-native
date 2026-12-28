@@ -31,6 +31,7 @@ const SCENE_APIS: Record<SceneName, string> = {
   sign: 'spread={signScene}',
   letter: 'spread={letterScene}',
   clap: 'spread={clapScene}',
+  fishing: 'spread={fishingScene}',
 }
 
 // Room for the figures that look out of the button. The button of a scene is 44
