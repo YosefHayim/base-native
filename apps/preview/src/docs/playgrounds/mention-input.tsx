@@ -2,6 +2,7 @@ import { MentionInput } from 'touchmade/mention-input'
 
 import copy from '@/copy/mention-input.json'
 
+import { giveFace } from '../example-people'
 import { createPlayground } from '../playground-section/playground'
 
 const fieldWidth = { width: 300 }
@@ -19,7 +20,7 @@ export const mentionInputPlayground = createPlayground({
         { id: 'noa', name: 'Noa Levi', note: 'Design' },
         { id: 'daan', name: 'Daan de Wit', note: 'Site manager' },
         { id: 'jose', name: 'José Prat', note: 'Electrics' },
-      ]}
+      ].map(giveFace)}
       placeholder={copy.placeholder}
       side="bottom"
       style={fieldWidth}
@@ -27,6 +28,7 @@ export const mentionInputPlayground = createPlayground({
   ),
   kinds: { maxLines: { type: 'number', least: 1, most: 8, step: 1 } },
   leavesOut: ['value', 'defaultValue'],
+  dataTypes: { people: 'MentionPerson[]' },
 })
 
 function ignoreMessage() {}

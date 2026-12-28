@@ -1,0 +1,180 @@
+{
+  "title": "Privacy choices screen",
+  "description": "One switch per purpose in plain words. A line above the buttons names every company that gets something, and changes with each switch, so people see what a yes does before they save it.",
+  "hint": "Switch something on and watch the line above the buttons. Nothing is on before somebody says yes.",
+  "savedOn": "2027-01-18T10:00:00",
+  "purposes": {
+    "orders": {
+      "title": "Take and send your orders",
+      "line": "Your cart, your address and your payment",
+      "necessaryBecause": "Without them nothing would arrive.",
+      "keeps": ["Name", "Address", "What you ordered"],
+      "keptFor": "7 years, because the tax office asks for it",
+      "sharedWith": ["Parcelry"]
+    },
+    "signIn": {
+      "title": "Keep you signed in",
+      "line": "A key on this phone",
+      "necessaryBecause": "Without it you would sign in on every page.",
+      "keeps": ["A random number"],
+      "keptFor": "Until you sign out"
+    },
+    "visits": {
+      "title": "See what helps",
+      "line": "We count which pages people open, so we repair the ones nobody finds.",
+      "keeps": ["Pages you open", "Kind of phone"],
+      "keptFor": "13 months",
+      "sharedWith": ["Tallywell"]
+    },
+    "ideas": {
+      "title": "Show you things you may like",
+      "line": "From what you looked at and bought here.",
+      "keeps": ["Things you looked at", "Things you bought"],
+      "keptFor": "6 months"
+    },
+    "ads": {
+      "title": "Show our ads elsewhere",
+      "line": "Other apps learn that you were here.",
+      "keeps": ["The number your phone has for ads"],
+      "keptFor": "90 days",
+      "sharedWith": ["Adlane", "Tallywell"]
+    }
+  },
+  "playground": {
+    "never": "Never chose",
+    "before": "On 18 January"
+  },
+  "saveRefused": "Your sign in ran out. Sign in again and save once more.",
+  "stillClosed": "We are repairing this. Try again at 10:00.",
+  "states": {
+    "chosen": "Two switched on",
+    "chosenLine": "The line names who gets something",
+    "details": "What exactly",
+    "detailsLine": "What is kept, for how long, for whom",
+    "saved": "Saved",
+    "savedLine": "And how to change it later",
+    "later": "Changing it later",
+    "laterLine": "Says when it was chosen",
+    "notSaved": "It didn't save",
+    "notSavedLine": "The switches stay as they were set",
+    "offline": "Offline",
+    "offlineLine": "Readable, and saved once back",
+    "loading": "Loading",
+    "loadingLine": "The shape of what comes",
+    "failed": "Didn't load",
+    "failedLine": "Says what counts until then",
+    "nothing": "Nothing to choose",
+    "nothingLine": "No question when there is none"
+  },
+  "installCommand": "npx touchmade add privacy-choices-screen",
+  "manualImport": "import { PrivacyChoicesScreen } from 'touchmade/privacy-choices-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport {\n  PrivacyChoicesScreen,\n  type PrivacyPurpose,\n} from 'touchmade/privacy-choices-screen'\n\nconst purposes: PrivacyPurpose[] = [\n  {\n    id: 'visits',\n    title: 'See what helps',\n    line: 'We count which pages people open.',\n    keeps: ['Pages you open', 'Kind of phone'],\n    keptFor: '13 months',\n    sharedWith: ['Tallywell'],\n  },\n  {\n    id: 'orders',\n    title: 'Take and send your orders',\n    line: 'Your cart, your address and your payment',\n    necessaryBecause: 'Without them nothing would arrive.',\n    sharedWith: ['Parcelry'],\n  },\n]\n\ninterface PrivacyPageProps {\n  // Nothing before the first answer, and then the ids that got a yes.\n  savedIds: string[] | undefined\n  saveChoices: (acceptedIds: string[]) => Promise<void>\n  leave: () => void\n}\n\nexport function PrivacyPage({\n  savedIds,\n  saveChoices,\n  leave,\n}: PrivacyPageProps) {\n  const insets = useSafeAreaInsets()\n\n  return (\n    <PrivacyChoicesScreen\n      insets={insets}\n      purposes={purposes}\n      savedIds={savedIds}\n      onDone={leave}\n      onSave={saveChoices}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "purposes",
+      "kind": "readonly PrivacyPurpose[]",
+      "notes": "Each has { id, title, line, necessaryBecause?, keeps?, keptFor?, sharedWith? }. With necessaryBecause it is always on and says why. Required."
+    },
+    {
+      "name": "onSave",
+      "kind": "(acceptedIds: string[]) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Gets the ids that got a yes, never the necessary ones. An empty list is a no to everything. Return nothing when it worked, or { message }. Required."
+    },
+    {
+      "name": "savedIds",
+      "kind": "readonly string[]",
+      "notes": "The ids that got a yes before. Leave it out for somebody who never chose, then everything starts off."
+    },
+    {
+      "name": "savedOn",
+      "kind": "Date",
+      "notes": "Says under the title when somebody chose."
+    },
+    {
+      "name": "status",
+      "kind": "'ready' | 'loading' | 'offline' | 'failed'",
+      "notes": "Default ready."
+    },
+    {
+      "name": "onDone",
+      "kind": "() => void",
+      "notes": "Shows Done once the choice is saved."
+    },
+    {
+      "name": "onPolicy",
+      "kind": "() => void",
+      "notes": "Shows the way to the privacy policy."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Shows Try again when the status is failed."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button. Leave it out when somebody has to answer first."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "Such as de-DE, for the date. Default is the app's language."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<PrivacyChoicesWords>",
+      "notes": "Every text on the screen that isn't yours. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    }
+  ],
+  "words": {
+    "back": "The spoken name of the arrow. Default Back.",
+    "title": "Default Your privacy.",
+    "line": "Under the title, for somebody who never chose.",
+    "chosenOn": "Under the title when savedOn is set. {date} becomes the date.",
+    "sharedWithNobody": "Above the buttons when no company gets anything.",
+    "sharedWith": "Above the buttons. {companies} becomes their names.",
+    "alwaysOn": "Over the necessary ones, and said for the lock. Default Always on.",
+    "details": "Opens the details of a purpose. Default What exactly.",
+    "keeps": "Over what is kept.",
+    "keptFor": "Over how long it is kept.",
+    "goesTo": "Over the companies that get it.",
+    "staysHere": "Instead of the companies when there are none. Default Nobody.",
+    "onlyNecessary": "Says no to the rest and saves. Default Only necessary.",
+    "acceptAll": "Says yes to all and saves. Default Accept all.",
+    "saveChoice": "Comes as soon as a switch changed. Default Save my choice.",
+    "saved": "Default Your choice is saved.",
+    "changeLater": "Under it.",
+    "done": "Default Done.",
+    "policy": "Default Read the privacy policy.",
+    "nothingToChoose": "Under the title when every purpose is necessary.",
+    "goOn": "The only button then. Default Continue.",
+    "loadingChoices": "What a screen reader says while it loads.",
+    "offline": "Without a connection, and when somebody saves then.",
+    "failedTitle": "Default Your choices didn't load.",
+    "failedLine": "Under it.",
+    "tryAgain": "Default Try again.",
+    "failed": "When your onSave or onRetry throws."
+  },
+  "german": {
+    "title": "Deine Daten",
+    "line": "Du entscheidest, was wir behalten dürfen. Vorher ist nichts eingeschaltet.",
+    "sharedWithNobody": "Nur wir sehen es",
+    "sharedWith": "Geht auch an {companies}",
+    "alwaysOn": "Immer eingeschaltet",
+    "details": "Was genau",
+    "onlyNecessary": "Nur notwendige",
+    "acceptAll": "Alle erlauben",
+    "saveChoice": "Auswahl speichern",
+    "policy": "Datenschutzerklärung lesen"
+  }
+}

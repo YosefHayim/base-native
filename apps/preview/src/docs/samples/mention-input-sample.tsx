@@ -3,12 +3,14 @@ import { MentionInput } from 'touchmade/mention-input'
 
 import copy from '@/copy/mention-input.json'
 
+import { giveFace } from '../example-people'
+
 export function MentionInputSample() {
   return (
     <MentionInput
       defaultValue={copy.filled}
       label={copy.fieldLabel}
-      people={copy.people}
+      people={copy.people.map(giveFace)}
       style={looks.field}
     />
   )

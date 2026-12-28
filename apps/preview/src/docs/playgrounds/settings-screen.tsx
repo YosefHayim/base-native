@@ -4,8 +4,11 @@ import copy from '@/copy/settings-screen.json'
 import en from '@/en.json'
 
 import { exampleApp } from '../example-app'
+import { giveFace } from '../example-people'
 import { kilnFacts } from '../kiln-facts'
 import { createPlayground } from '../playground-section/playground'
+
+const noaAccount = giveFace(copy.person)
 
 export const settingsScreenPlayground = createPlayground({
   control: SettingsScreen,
@@ -15,7 +18,7 @@ export const settingsScreenPlayground = createPlayground({
   start: (
     <SettingsScreen
       groups={kilnFacts}
-      person={copy.person}
+      person={noaAccount}
       version={copy.version}
       onBack={exampleApp.opensAnotherScreen}
     />
@@ -24,7 +27,7 @@ export const settingsScreenPlayground = createPlayground({
     person: {
       type: 'examples',
       examples: {
-        [copy.person.name]: copy.person,
+        [copy.person.name]: noaAccount,
         [copy.withoutPerson]: undefined,
       },
     },
@@ -37,5 +40,5 @@ export const settingsScreenPlayground = createPlayground({
     },
     onBack: { type: 'handler', handler: exampleApp.opensAnotherScreen },
   },
-  dataTypes: { groups: 'SettingsGroup[]' },
+  dataTypes: { groups: 'SettingsGroup[]', person: 'SettingsPerson' },
 })

@@ -103,6 +103,36 @@ export type CatalogueHref =
   | '/components/file-browser'
   | '/components/comment-thread'
   | '/components/document-viewer'
+  | '/components/chip-group'
+  | '/components/stacked-meter'
+  | '/components/picture'
+  | '/components/sortable-grid'
+  | '/components/video-trimmer'
+  | '/components/time-slots'
+  | '/components/month-picker'
+  | '/components/language-picker'
+  | '/components/floating-toolbar'
+  | '/components/morph-button'
+  | '/components/floating-bubble'
+  | '/components/glow-border'
+  | '/components/tilt-card'
+  | '/components/rotating-words'
+  | '/components/scroll-fade'
+  | '/components/scroll-progress'
+  | '/components/split-view'
+  | '/components/notifications-screen'
+  | '/components/privacy-choices-screen'
+  | '/components/two-factor-screen'
+  | '/components/gauge'
+  | '/components/live-chart'
+  | '/components/scatter-chart'
+  | '/components/treemap'
+  | '/components/product-options'
+  | '/components/review-summary'
+  | '/components/model-selector'
+  | '/components/flashcards'
+  | '/components/interval-timer'
+  | '/components/location-picker'
   | '/components/section-list'
   | '/components/pill-pack'
   | '/components/body-map'
@@ -184,6 +214,7 @@ export type CatalogueHref =
   | '/components/marker'
   | '/components/marquee'
   | '/components/masked-field'
+  | '/components/menu-button'
   | '/components/menubar'
   | '/components/message'
   | '/components/message-scroller'
@@ -441,6 +472,36 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('File browser', '/components/file-browser'),
   createLiveCard('Comment thread', '/components/comment-thread'),
   createLiveCard('Document viewer', '/components/document-viewer'),
+  createLiveCard('Chip group', '/components/chip-group'),
+  createLiveCard('Stacked meter', '/components/stacked-meter'),
+  createLiveCard('Image', '/components/picture'),
+  createLiveCard('Sortable grid', '/components/sortable-grid'),
+  createLiveCard('Video trimmer', '/components/video-trimmer'),
+  createLiveCard('Time slots', '/components/time-slots'),
+  createLiveCard('Month picker', '/components/month-picker'),
+  createLiveCard('Language picker', '/components/language-picker'),
+  createLiveCard('Floating toolbar', '/components/floating-toolbar'),
+  createLiveCard('Morph button', '/components/morph-button'),
+  createLiveCard('Floating bubble', '/components/floating-bubble'),
+  createLiveCard('Glow border', '/components/glow-border'),
+  createLiveCard('Tilt card', '/components/tilt-card'),
+  createLiveCard('Rotating words', '/components/rotating-words'),
+  createLiveCard('Scroll fade', '/components/scroll-fade'),
+  createLiveCard('Scroll progress', '/components/scroll-progress'),
+  createLiveCard('Split view', '/components/split-view'),
+  createLiveCard('Notifications', '/components/notifications-screen'),
+  createLiveCard('Privacy choices', '/components/privacy-choices-screen'),
+  createLiveCard('Two-factor sign-in', '/components/two-factor-screen'),
+  createLiveCard('Gauge', '/components/gauge'),
+  createLiveCard('Live chart', '/components/live-chart'),
+  createLiveCard('Scatter chart', '/components/scatter-chart'),
+  createLiveCard('Treemap', '/components/treemap'),
+  createLiveCard('Product options', '/components/product-options'),
+  createLiveCard('Review summary', '/components/review-summary'),
+  createLiveCard('Model selector', '/components/model-selector'),
+  createLiveCard('Flashcards', '/components/flashcards'),
+  createLiveCard('Interval timer', '/components/interval-timer'),
+  createLiveCard('Location picker', '/components/location-picker'),
   createLiveCard('Section list', '/components/section-list'),
   createLiveCard('Pill pack', '/components/pill-pack'),
   createLiveCard('Body map', '/components/body-map'),
@@ -522,6 +583,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Marker', '/components/marker'),
   createLiveCard('Marquee', '/components/marquee'),
   createLiveCard('Masked field', '/components/masked-field'),
+  createLiveCard('Menu button', '/components/menu-button'),
   createLiveCard('Menubar', '/components/menubar'),
   createLiveCard('Message', '/components/message'),
   createLiveCard('Message scroller', '/components/message-scroller'),

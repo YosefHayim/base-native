@@ -1,0 +1,127 @@
+{
+  "title": "Live chart",
+  "description": "A line whose values keep coming. It slides at an even speed, stands still while somebody reads, shows where the connection was gone, and stays quick with thousands of values.",
+  "sampleLabel": "Power on the pedals",
+  "showcaseTitle": "Evening ride",
+  "showcaseSubtitle": "Power on the pedals, four values a second",
+  "showcaseLose": "Lose the connection",
+  "showcaseReconnect": "Connect again",
+  "watts": "{amount} W",
+  "casesTitle": "Cases",
+  "casesNote": "Only the last piece of the line is drawn again when a value comes. Everything older is only pushed along.",
+  "manyName": "5,000 values, ten more a second",
+  "manyApi": "seconds={500}",
+  "manyLabel": "Vibration of a machine, in millimeters per second",
+  "manyUnit": "{amount} mm/s",
+  "beatName": "A scale that always shows the same span",
+  "beatApi": "min max",
+  "beatLabel": "Pulse",
+  "beatUnit": "{amount} bpm",
+  "lostName": "Without a connection",
+  "lostApi": "connected={false}",
+  "lostLabel": "Water level of the river",
+  "lostUnit": "{amount} cm",
+  "firstName": "Before the first value",
+  "firstApi": "points={[]}",
+  "firstLabel": "Temperature of the oven",
+  "playPoints": [
+    { "time": 0, "value": 182 },
+    { "time": 2000, "value": 195 },
+    { "time": 4000, "value": 204 },
+    { "time": 6000, "value": 199 },
+    { "time": 8000, "value": 221 },
+    { "time": 10000, "value": 236 },
+    { "time": 12000, "value": 228 },
+    { "time": 20000, "value": 208 },
+    { "time": 22000, "value": 214 },
+    { "time": 24000, "value": 226 },
+    { "time": 26000, "value": 219 },
+    { "time": 28000, "value": 231 },
+    { "time": 30000, "value": 224 }
+  ],
+  "installCommand": "npx touchmade add live-chart",
+  "manualImport": "import { LiveChart } from 'touchmade/live-chart'",
+  "codeSample": "import { useEffect, useState } from 'react'\nimport { LiveChart, type LivePoint } from 'touchmade/live-chart'\n\nfunction writeDegrees(amount: number) {\n  return `${amount.toFixed(1)} °C`\n}\n\nexport function Example() {\n  const [points, setPoints] = useState<LivePoint[]>([])\n  const [connected, setConnected] = useState(true)\n\n  useEffect(function listen() {\n    const socket = new WebSocket('wss://example.com/oven')\n\n    socket.onopen = function rememberOpen() {\n      setConnected(true)\n    }\n\n    socket.onclose = function rememberClose() {\n      setConnected(false)\n    }\n\n    socket.onmessage = function addPoint(message) {\n      const point = { time: Date.now(), value: Number(message.data) }\n\n      setPoints(function addToEnd(earlierPoints) {\n        return [...earlierPoints.slice(-4999), point]\n      })\n    }\n\n    return function stopListening() {\n      socket.close()\n    }\n  }, [])\n\n  return (\n    <LiveChart\n      connected={connected}\n      formatValue={writeDegrees}\n      label=\"Temperature of the oven\"\n      points={points}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What the chart shows, for screen readers. Required."
+    },
+    {
+      "name": "points",
+      "kind": "readonly LivePoint[]",
+      "notes": "From the oldest to the newest, each with time (milliseconds, such as Date.now()) and value. Null as a value is a moment without one. Add new points at the end, drop old ones at the start, and don't change one that was already shown. Required."
+    },
+    {
+      "name": "seconds",
+      "kind": "number",
+      "notes": "How much time the chart shows. Default 60."
+    },
+    {
+      "name": "paused",
+      "kind": "boolean",
+      "notes": "Holds the chart from outside. New values wait and are counted."
+    },
+    {
+      "name": "defaultPaused",
+      "kind": "boolean",
+      "notes": "How it starts when it holds this itself. Default false."
+    },
+    {
+      "name": "onPausedChange",
+      "kind": "(nextPaused: boolean) => void",
+      "notes": "Called when somebody presses the pause button."
+    },
+    {
+      "name": "connected",
+      "kind": "boolean",
+      "notes": "False says that the connection is lost and empties the dot at the end of the line. Default true."
+    },
+    {
+      "name": "gapAfter",
+      "kind": "number",
+      "notes": "After so many seconds without a value the line has a gap. Default: a twentieth of seconds, or longer when the values come slower than that."
+    },
+    {
+      "name": "min",
+      "kind": "number",
+      "notes": "The scale always reaches down to here. Default: it follows the values."
+    },
+    {
+      "name": "max",
+      "kind": "number",
+      "notes": "The scale always reaches up to here. Default: it follows the values."
+    },
+    {
+      "name": "color",
+      "kind": "string",
+      "notes": "Color of the line. Default: the accent of the design."
+    },
+    {
+      "name": "formatValue",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the large value and what a screen reader says. Default: the plain number."
+    },
+    {
+      "name": "formatTick",
+      "kind": "(amount: number) => string",
+      "notes": "Writes the numbers beside the plot. Default: short, such as 12K."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<LiveChartWords>",
+      "notes": "Replaces the English words: live, paused, connectionLost, noData, now, pause, goOn, empty, and the functions timeAgo and newValues."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Moves the chart when it mounts."
+    }
+  ]
+}

@@ -49,6 +49,9 @@ interface ShowMoreProps {
   moreLabel?: string
   lessLabel?: string
   fadeColor?: string
+  // Until the content is measured, whether it is probably too long. The button
+  // is then there from the first frame and pushes nothing down later.
+  seemsLong?: boolean
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -89,6 +92,7 @@ export function ShowMore({
   moreLabel,
   lessLabel,
   fadeColor,
+  seemsLong = false,
   style,
   entrance,
 }: ShowMoreProps) {
@@ -109,7 +113,11 @@ export function ShowMore({
 
   const lineHeight = readLineHeight(design) * phoneText.fontScale
   const shortHeight = readShortHeight({ lines, lineHeight, height })
-  const isCut = isContentCut({ fullHeight, shortHeight })
+  let isCut = isContentCut({ fullHeight, shortHeight })
+
+  if (fullHeight == NOT_MEASURED && isOpen == false) {
+    isCut = seemsLong
+  }
 
   const shownHeight = openProgress.interpolate({
     inputRange: [CLOSED, OPENED],

@@ -42,6 +42,7 @@ import { chatInputPlayground } from './playgrounds/chat-input'
 import { checkEmailScreenPlayground } from './playgrounds/check-email-screen'
 import { checkboxPlayground } from './playgrounds/checkbox'
 import { checkoutScreenPlayground } from './playgrounds/checkout-screen'
+import { chipGroupPlayground } from './playgrounds/chip-group'
 import { choiceCardPlayground } from './playgrounds/choice-card'
 import { codeBlockPlayground } from './playgrounds/code-block'
 import { codeScannerPlayground } from './playgrounds/code-scanner'
@@ -95,15 +96,20 @@ import { fileIconPlayground } from './playgrounds/file-icon'
 import { fileUploadPlayground } from './playgrounds/file-upload'
 import { filterBarPlayground } from './playgrounds/filter-bar'
 import { flagPlayground } from './playgrounds/flag'
+import { flashcardsPlayground } from './playgrounds/flashcards'
 import { flipCardPlayground } from './playgrounds/flip-card'
+import { floatingBubblePlayground } from './playgrounds/floating-bubble'
 import { floatingButtonPlayground } from './playgrounds/floating-button'
+import { floatingToolbarPlayground } from './playgrounds/floating-toolbar'
 import { flockPlayground } from './playgrounds/flock'
 import { floorPlanPlayground } from './playgrounds/floor-plan'
 import { foldedPaperPlayground } from './playgrounds/folded-paper'
 import { forgotPasswordScreenPlayground } from './playgrounds/forgot-password-screen'
 import { formPlayground } from './playgrounds/form'
 import { funnelChartPlayground } from './playgrounds/funnel-chart'
+import { gaugePlayground } from './playgrounds/gauge'
 import { glassPlayground } from './playgrounds/glass'
+import { glowBorderPlayground } from './playgrounds/glow-border'
 import { gradientPickerPlayground } from './playgrounds/gradient-picker'
 import { groupedBarsPlayground } from './playgrounds/grouped-bars'
 import { habitGardenPlayground } from './playgrounds/habit-garden'
@@ -126,6 +132,7 @@ import { indexBarPlayground } from './playgrounds/index-bar'
 import { inlineCtaPlayground } from './playgrounds/inline-cta'
 import { inputGroupPlayground } from './playgrounds/input-group'
 import { inputOtpPlayground } from './playgrounds/input-otp'
+import { intervalTimerPlayground } from './playgrounds/interval-timer'
 import { inviteScreenPlayground } from './playgrounds/invite-screen'
 import { itemPlayground } from './playgrounds/item'
 import { journeyLinePlayground } from './playgrounds/journey-line'
@@ -133,14 +140,17 @@ import { kanbanBoardPlayground } from './playgrounds/kanban-board'
 import { kbdPlayground } from './playgrounds/kbd'
 import { keyboardFormPlayground } from './playgrounds/keyboard-form'
 import { labelPlayground } from './playgrounds/label'
+import { languagePickerPlayground } from './playgrounds/language-picker'
 import { leaderboardPlayground } from './playgrounds/leaderboard'
 import { legalScreenPlayground } from './playgrounds/legal-screen'
 import { lessonPathPlayground } from './playgrounds/lesson-path'
 import { linkPreviewPlayground } from './playgrounds/link-preview'
 import { listFooterPlayground } from './playgrounds/list-footer'
 import { listenerPlayground } from './playgrounds/listener'
+import { liveChartPlayground } from './playgrounds/live-chart'
 import { livePillPlayground } from './playgrounds/live-pill'
 import { loadingCoverPlayground } from './playgrounds/loading-cover'
+import { locationPickerPlayground } from './playgrounds/location-picker'
 import { lyricsPlayground } from './playgrounds/lyrics'
 import { mapStopsPlayground } from './playgrounds/map-stops'
 import { markdownPlayground } from './playgrounds/markdown'
@@ -150,6 +160,7 @@ import { maskedFieldPlayground } from './playgrounds/masked-field'
 import { masonryPlayground } from './playgrounds/masonry'
 import { memoryShelfPlayground } from './playgrounds/memory-shelf'
 import { mentionInputPlayground } from './playgrounds/mention-input'
+import { menuButtonPlayground } from './playgrounds/menu-button'
 import { menubarPlayground } from './playgrounds/menubar'
 import { mercuryPlayground } from './playgrounds/mercury'
 import { messagePlayground } from './playgrounds/message'
@@ -157,8 +168,11 @@ import { messageScrollerPlayground } from './playgrounds/message-scroller'
 import { metricPlayground } from './playgrounds/metric'
 import { miniPlayerPlayground } from './playgrounds/mini-player'
 import { mobileAppStoreButtonsPlayground } from './playgrounds/mobile-app-store-buttons'
+import { modelSelectorPlayground } from './playgrounds/model-selector'
 import { moneyFieldPlayground } from './playgrounds/money-field'
+import { monthPickerPlayground } from './playgrounds/month-picker'
 import { moodSliderPlayground } from './playgrounds/mood-slider'
+import { morphButtonPlayground } from './playgrounds/morph-button'
 import { movingBackgroundPlayground } from './playgrounds/moving-background'
 import { multiSelectPlayground } from './playgrounds/multi-select'
 import { nativeSelectPlayground } from './playgrounds/native-select'
@@ -167,6 +181,7 @@ import { navigationMenuPlayground } from './playgrounds/navigation-menu'
 import { newPasswordScreenPlayground } from './playgrounds/new-password-screen'
 import { noticeBarPlayground } from './playgrounds/notice-bar'
 import { notificationStackPlayground } from './playgrounds/notification-stack'
+import { notificationsScreenPlayground } from './playgrounds/notifications-screen'
 import { numberFieldPlayground } from './playgrounds/number-field'
 import { numberKeypadPlayground } from './playgrounds/number-keypad'
 import { numberTickerPlayground } from './playgrounds/number-ticker'
@@ -184,6 +199,7 @@ import { permissionPreviewPlayground } from './playgrounds/permission-preview'
 import { phoneFieldPlayground } from './playgrounds/phone-field'
 import { photoGridPlayground } from './playgrounds/photo-grid'
 import { photoPilePlayground } from './playgrounds/photo-pile'
+import { picturePlayground } from './playgrounds/picture'
 import { pieChartPlayground } from './playgrounds/pie-chart'
 import { pillPackPlayground } from './playgrounds/pill-pack'
 import { planComparisonPlayground } from './playgrounds/plan-comparison'
@@ -192,7 +208,9 @@ import { pollPlayground } from './playgrounds/poll'
 import { popoverPlayground } from './playgrounds/popover'
 import { priceRangePlayground } from './playgrounds/price-range'
 import { priceTugPlayground } from './playgrounds/price-tug'
+import { privacyChoicesScreenPlayground } from './playgrounds/privacy-choices-screen'
 import { problemScreenPlayground } from './playgrounds/problem-screen'
+import { productOptionsPlayground } from './playgrounds/product-options'
 import { profileScreenPlayground } from './playgrounds/profile-screen'
 import { progressPlayground } from './playgrounds/progress'
 import { progressStepsPlayground } from './playgrounds/progress-steps'
@@ -211,12 +229,17 @@ import { receiptPrinterPlayground } from './playgrounds/receipt-printer'
 import { reorderListPlayground } from './playgrounds/reorder-list'
 import { replyActionsPlayground } from './playgrounds/reply-actions'
 import { resizablePlayground } from './playgrounds/resizable'
+import { reviewSummaryPlayground } from './playgrounds/review-summary'
+import { rotatingWordsPlayground } from './playgrounds/rotating-words'
 import { runSplitsPlayground } from './playgrounds/run-splits'
 import { sandPlatePlayground } from './playgrounds/sand-plate'
 import { savedCardsPlayground } from './playgrounds/saved-cards'
 import { savingsJarPlayground } from './playgrounds/savings-jar'
+import { scatterChartPlayground } from './playgrounds/scatter-chart'
 import { scratchCardPlayground } from './playgrounds/scratch-card'
 import { scrollAreaPlayground } from './playgrounds/scroll-area'
+import { scrollFadePlayground } from './playgrounds/scroll-fade'
+import { scrollProgressPlayground } from './playgrounds/scroll-progress'
 import { searchBarPlayground } from './playgrounds/search-bar'
 import { searchScreenPlayground } from './playgrounds/search-screen'
 import { seatMapPlayground } from './playgrounds/seat-map'
@@ -240,10 +263,13 @@ import { skeletonPlayground } from './playgrounds/skeleton'
 import { sliderPlayground } from './playgrounds/slider'
 import { socialButtonPlayground } from './playgrounds/social-button'
 import { sortDeckPlayground } from './playgrounds/sort-deck'
+import { sortableGridPlayground } from './playgrounds/sortable-grid'
 import { sourcePeekPlayground } from './playgrounds/source-peek'
 import { speedDialPlayground } from './playgrounds/speed-dial'
 import { spinnerPlayground } from './playgrounds/spinner'
 import { splitButtonPlayground } from './playgrounds/split-button'
+import { splitViewPlayground } from './playgrounds/split-view'
+import { stackedMeterPlayground } from './playgrounds/stacked-meter'
 import { stepperPlayground } from './playgrounds/stepper'
 import { stickerPeelPlayground } from './playgrounds/sticker-peel'
 import { storyViewerPlayground } from './playgrounds/story-viewer'
@@ -267,7 +293,9 @@ import { textareaPlayground } from './playgrounds/textarea'
 import { themeTogglePlayground } from './playgrounds/theme-toggle'
 import { thinkingTrailPlayground } from './playgrounds/thinking-trail'
 import { thumbMenuPlayground } from './playgrounds/thumb-menu'
+import { tiltCardPlayground } from './playgrounds/tilt-card'
 import { timePickerPlayground } from './playgrounds/time-picker'
+import { timeSlotsPlayground } from './playgrounds/time-slots'
 import { timeZoneRibbonPlayground } from './playgrounds/time-zone-ribbon'
 import { timelinePlayground } from './playgrounds/timeline'
 import { toastPlayground } from './playgrounds/toast'
@@ -276,7 +304,9 @@ import { toggleGroupPlayground } from './playgrounds/toggle-group'
 import { tooltipPlayground } from './playgrounds/tooltip'
 import { tracePlayground } from './playgrounds/trace'
 import { treeViewPlayground } from './playgrounds/tree-view'
+import { treemapPlayground } from './playgrounds/treemap'
 import { trendLinePlayground } from './playgrounds/trend-line'
+import { twoFactorScreenPlayground } from './playgrounds/two-factor-screen'
 import { typewriterPlayground } from './playgrounds/typewriter'
 import { typingDotsPlayground } from './playgrounds/typing-dots'
 import { undoButtonPlayground } from './playgrounds/undo-button'
@@ -284,6 +314,7 @@ import { unlockScreenPlayground } from './playgrounds/unlock-screen'
 import { utilityButtonsPlayground } from './playgrounds/utility-buttons'
 import { videoFeedPlayground } from './playgrounds/video-feed'
 import { videoPlayerPlayground } from './playgrounds/video-player'
+import { videoTrimmerPlayground } from './playgrounds/video-trimmer'
 import { voiceNotePlayground } from './playgrounds/voice-note'
 import { voiceOrbPlayground } from './playgrounds/voice-orb'
 import { waveProgressPlayground } from './playgrounds/wave-progress'
@@ -421,6 +452,36 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/file-browser': fileBrowserPlayground,
   '/components/comment-thread': commentThreadPlayground,
   '/components/document-viewer': documentViewerPlayground,
+  '/components/chip-group': chipGroupPlayground,
+  '/components/stacked-meter': stackedMeterPlayground,
+  '/components/picture': picturePlayground,
+  '/components/sortable-grid': sortableGridPlayground,
+  '/components/video-trimmer': videoTrimmerPlayground,
+  '/components/time-slots': timeSlotsPlayground,
+  '/components/month-picker': monthPickerPlayground,
+  '/components/language-picker': languagePickerPlayground,
+  '/components/floating-toolbar': floatingToolbarPlayground,
+  '/components/morph-button': morphButtonPlayground,
+  '/components/floating-bubble': floatingBubblePlayground,
+  '/components/glow-border': glowBorderPlayground,
+  '/components/tilt-card': tiltCardPlayground,
+  '/components/rotating-words': rotatingWordsPlayground,
+  '/components/scroll-fade': scrollFadePlayground,
+  '/components/scroll-progress': scrollProgressPlayground,
+  '/components/split-view': splitViewPlayground,
+  '/components/notifications-screen': notificationsScreenPlayground,
+  '/components/privacy-choices-screen': privacyChoicesScreenPlayground,
+  '/components/two-factor-screen': twoFactorScreenPlayground,
+  '/components/gauge': gaugePlayground,
+  '/components/live-chart': liveChartPlayground,
+  '/components/scatter-chart': scatterChartPlayground,
+  '/components/treemap': treemapPlayground,
+  '/components/product-options': productOptionsPlayground,
+  '/components/review-summary': reviewSummaryPlayground,
+  '/components/model-selector': modelSelectorPlayground,
+  '/components/flashcards': flashcardsPlayground,
+  '/components/interval-timer': intervalTimerPlayground,
+  '/components/location-picker': locationPickerPlayground,
   '/components/section-list': sectionListPlayground,
   '/components/floating-button': floatingButtonPlayground,
   '/components/floor-plan': floorPlanPlayground,
@@ -451,6 +512,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/masked-field': maskedFieldPlayground,
   '/components/masonry': masonryPlayground,
   '/components/memory-shelf': memoryShelfPlayground,
+  '/components/menu-button': menuButtonPlayground,
   '/components/menubar': menubarPlayground,
   '/components/message': messagePlayground,
   '/components/message-scroller': messageScrollerPlayground,

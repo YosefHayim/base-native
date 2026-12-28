@@ -10,6 +10,8 @@ const DARK_BADGE = 'dark' as const
 const LIGHT_BADGE = 'light' as const
 const NO_ENTRANCE = 'none' as const
 const FULL_SCORE = 5
+const NEARLY_FULL_SCORE = 4.8
+const PARTLY_LIT_SCORE = 3.4
 
 type BadgeKind = typeof DARK_BADGE | typeof LIGHT_BADGE
 
@@ -60,7 +62,7 @@ function BadgeSample({ kind }: BadgeSampleProps) {
           description={copy.badgeSubtitle}
           title={copy.badgeTitle}
           variant={LIGHT_BADGE}
-          value={FULL_SCORE}
+          value={PARTLY_LIT_SCORE}
         />
       </View>
     )
@@ -71,7 +73,7 @@ function BadgeSample({ kind }: BadgeSampleProps) {
       entrance={NO_ENTRANCE}
       description={copy.badgeSubtitle}
       title={copy.badgeTitle}
-      value={FULL_SCORE}
+      value={NEARLY_FULL_SCORE}
     />
   )
 }

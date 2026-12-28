@@ -11,6 +11,10 @@ import {
 } from 'touchmade/design'
 import type { EntrancePreset } from 'touchmade/entrance'
 import type { NumberEffect } from 'touchmade/moving-number'
+import { cutPeople } from 'touchmade/people-cut'
+import { inkPeople } from 'touchmade/people-ink'
+import type { PeopleLook } from 'touchmade/people-look'
+import { softPeople } from 'touchmade/people-soft'
 
 import type { EditorLanguage } from './languages'
 
@@ -19,6 +23,7 @@ export type EditorFont = 'phone' | 'Georgia' | 'Courier New'
 export type EditorVibration = 'off' | 'on'
 // Usual leaves it to each control: a poll counts and a stepper stands still.
 export type EditorNumbers = 'usual' | NumberEffect
+export type EditorPeople = 'soft' | 'cut' | 'ink'
 
 export interface DesignSettings {
   // Without a brand the kit is black on light and white on dark.
@@ -28,6 +33,7 @@ export interface DesignSettings {
   colorMode: ColorMode
   font: EditorFont
   shadows: Shadows
+  people: EditorPeople
   entrance: EntrancePreset
   numbers: EditorNumbers
   selection: SelectionMotion
@@ -43,6 +49,7 @@ export const defaultSettings: DesignSettings = {
   colorMode: 'system',
   font: 'phone',
   shadows: 'soft',
+  people: 'soft',
   entrance: 'rise',
   numbers: 'usual',
   selection: 'liquid',
@@ -68,6 +75,12 @@ export const fontChoices: readonly EditorFont[] = [
   'Courier New',
 ]
 export const shadowsChoices: readonly Shadows[] = ['none', 'soft', 'deep']
+export const peopleChoices: readonly EditorPeople[] = ['soft', 'cut', 'ink']
+export const peopleLooks: Record<EditorPeople, PeopleLook> = {
+  soft: softPeople,
+  cut: cutPeople,
+  ink: inkPeople,
+}
 export const numbersChoices: readonly EditorNumbers[] = [
   'usual',
   'none',
@@ -98,7 +111,7 @@ export const vibrationChoices: readonly EditorVibration[] = ['off', 'on']
 
 // What a reader has to write in createDesign: only what isn't the default.
 export function pickDesignChoices(settings: DesignSettings): DesignChoices {
-  const { brand, corners, density, font, shadows } = settings
+  const { brand, corners, density, font, shadows, people } = settings
   const motion = pickMotionChoices(settings)
   const choices: DesignChoices = {}
 
@@ -120,6 +133,10 @@ export function pickDesignChoices(settings: DesignSettings): DesignChoices {
 
   if (shadows != defaultSettings.shadows) {
     choices.shadows = shadows
+  }
+
+  if (people != defaultSettings.people) {
+    choices.people = peopleLooks[people]
   }
 
   if (Object.keys(motion).length > 0) {

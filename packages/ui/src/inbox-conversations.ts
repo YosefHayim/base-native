@@ -1,8 +1,12 @@
+import type { DrawnPerson } from './people-description'
+
 export interface InboxConversation {
   id: string
   // The person, or the name of the group.
   name: string
   photo?: string | undefined
+  // How their drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
   group?: boolean | undefined
   presence?: 'online' | 'busy' | 'away' | 'offline' | undefined
   lastMessage: string

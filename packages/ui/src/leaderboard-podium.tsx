@@ -134,7 +134,12 @@ function PodiumPerson({
       <Animated.View
         style={[looks.face, { transform: [{ scale: stand.size }] }]}
       >
-        <Avatar entrance="none" name={player.name} size="xl" />
+        <Avatar
+          entrance="none"
+          name={player.name}
+          person={player.person}
+          size="xl"
+        />
       </Animated.View>
       <Animated.View style={[looks.nameAndPoints, { opacity: stand.words }]}>
         <Text numberOfLines={1} style={looks.name}>

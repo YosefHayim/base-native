@@ -1,186 +1,243 @@
 {
   "title": "Filter bar",
+  "description": "Filters that read as one sentence. Each choice is a word in it: press a word to change it, or add a phrase at the end.",
   "showcaseTitle": "Team expenses",
-  "showcaseMonths": ["March", "April"],
-  "showcaseField": "Type",
-  "showcasePicked": "Travel",
-  "showcaseAddFilter": "Travel only",
+  "showcaseSubject": "Expenses",
+  "showcaseFilters": [
+    {
+      "id": "month",
+      "label": "Month",
+      "lead": "in",
+      "required": true,
+      "options": [
+        { "value": "march", "label": "March" },
+        { "value": "april", "label": "April" }
+      ]
+    },
+    {
+      "id": "type",
+      "label": "Type",
+      "lead": "that are",
+      "multiple": true,
+      "options": [
+        { "value": "travel", "label": "travel" },
+        { "value": "food", "label": "food" },
+        { "value": "tools", "label": "tools" }
+      ]
+    },
+    {
+      "id": "payer",
+      "label": "Paid by",
+      "lead": "paid by",
+      "options": [
+        { "value": "noa", "label": "Noa" },
+        { "value": "daniel", "label": "Daniel" }
+      ]
+    }
+  ],
+  "showcaseChoices": { "month": ["march"], "type": ["travel"] },
+  "showcaseEmpty": "Nothing fits. Change a word above.",
   "showcaseTotal": "Total",
   "showcaseExpenses": [
     {
       "name": "Train to Berlin",
-      "month": "March",
-      "category": "Travel",
+      "month": "march",
+      "type": "travel",
+      "payer": "noa",
       "amount": 420
     },
     {
       "name": "Hotel, two nights",
-      "month": "March",
-      "category": "Travel",
+      "month": "march",
+      "type": "travel",
+      "payer": "daniel",
       "amount": 980
     },
     {
       "name": "Design software",
-      "month": "March",
-      "category": "Tools",
+      "month": "march",
+      "type": "tools",
+      "payer": "noa",
       "amount": 210
     },
     {
       "name": "Airport taxi",
-      "month": "April",
-      "category": "Travel",
+      "month": "april",
+      "type": "travel",
+      "payer": "noa",
       "amount": 165
     },
     {
       "name": "Team lunch",
-      "month": "April",
-      "category": "Food",
+      "month": "april",
+      "type": "food",
+      "payer": "daniel",
       "amount": 340
     }
   ],
-  "description": "A row for search, tabs, and filters. Each clause names a field, an operator, and a choice, and a press removes it.",
-  "searchLabel": "Search",
-  "searchPlaceholder": "Search orders",
-  "chipOpen": "Open",
-  "tabAll": "All",
-  "tabOpen": "Open",
-  "tabDone": "Done",
-  "dateRange": "Jan 6 – Feb 2",
-  "sevenDays": "7 days",
-  "thirtyDays": "30 days",
-  "twelveMonths": "12 months",
-  "statusMenu": "Status",
-  "ownerMenu": "Owner",
-  "statusOpen": "Open",
-  "statusDone": "Done",
-  "ownerAda": "Ada Lovelace",
-  "ownerGrace": "Grace Hopper",
-  "addFilter": "Add filter",
-  "fieldStatus": "Status",
-  "fieldOwner": "Owner",
-  "operatorIs": "is",
-  "pickedOpen": "Open",
-  "pickedAda": "Ada Lovelace",
-  "removeFilter": "Remove filter",
-  "removeMark": "×",
-  "filters": "Filters",
-  "emptyLine": "Nothing is filtered yet.",
-  "appliedCount": "2",
-  "searchTitle": "Search",
-  "searchNote": "A search field sits in the content slot and a chip sits in the actions slot.",
-  "searchName": "Search",
-  "searchApi": "FilterBar.Content\nFilterBar.Actions",
-  "installCommand": "npx touchmade add filter-bar",
-  "manualImport": "import { FilterBar } from 'touchmade/filter-bar'",
-  "codeSample": "import { FilterBar } from 'touchmade/filter-bar'\n\nexport function FilterBarSample() {\n  return (\n    <FilterBar.Root>\n      <FilterBar.Clause\n        fieldLabel=\"Status\"\n        operatorLabel=\"is\"\n        pickedLabel=\"Open\"\n        removeLabel=\"Remove filter\"\n        onRemove={function removeFilter() {}}\n      />\n    </FilterBar.Root>\n  )\n}",
-  "api": [
+  "sentencesTitle": "One sentence",
+  "sentencesNote": "The filters keep their order, so the sentence reads well whatever is chosen first.",
+  "homesName": "Starts with nothing chosen",
+  "homesApi": "subject=\"Homes\"\nsummary=\"6 homes\"",
+  "homesSubject": "Homes",
+  "homesFilters": [
     {
-      "name": "Root children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
+      "id": "city",
+      "label": "City",
+      "lead": "in",
+      "multiple": true,
+      "options": [
+        { "value": "haifa", "label": "Haifa" },
+        { "value": "jaffa", "label": "Jaffa" },
+        { "value": "acre", "label": "Acre" }
+      ]
     },
     {
-      "name": "Root style",
+      "id": "rooms",
+      "label": "Rooms",
+      "lead": "with",
+      "options": [
+        { "value": "2", "label": "2 rooms" },
+        { "value": "3", "label": "3 rooms" },
+        { "value": "4", "label": "4 rooms" }
+      ]
+    },
+    {
+      "id": "extra",
+      "label": "Also with",
+      "lead": "and",
+      "options": [
+        { "value": "balcony", "label": "a balcony" },
+        { "value": "parking", "label": "parking" }
+      ]
+    }
+  ],
+  "homes": [
+    { "city": "haifa", "rooms": "3", "extra": "balcony" },
+    { "city": "haifa", "rooms": "4", "extra": "parking" },
+    { "city": "haifa", "rooms": "2", "extra": "balcony" },
+    { "city": "jaffa", "rooms": "3", "extra": "balcony" },
+    { "city": "jaffa", "rooms": "2", "extra": "parking" },
+    { "city": "acre", "rooms": "3", "extra": "parking" }
+  ],
+  "oneHome": "1 home",
+  "manyHomes": "homes",
+  "hebrewName": "In Hebrew",
+  "hebrewApi": "labels={{ or: joinInHebrew }}\nDirectionProvider",
+  "hebrewSubject": "תורים",
+  "hebrewFilters": [
+    {
+      "id": "day",
+      "label": "יום",
+      "lead": "ביום",
+      "multiple": true,
+      "options": [
+        { "value": "sunday", "label": "ראשון" },
+        { "value": "tuesday", "label": "שלישי" },
+        { "value": "thursday", "label": "חמישי" }
+      ]
+    },
+    {
+      "id": "doctor",
+      "label": "רופאה",
+      "lead": "אצל",
+      "options": [
+        { "value": "levi", "label": "ד״ר לוי" },
+        { "value": "amar", "label": "ד״ר עמר" }
+      ]
+    }
+  ],
+  "hebrewChoices": { "day": ["sunday", "tuesday"], "doctor": ["levi"] },
+  "hebrewAdd": "הוספת סינון",
+  "hebrewRemove": "הסרה",
+  "hebrewClear": "ניקוי",
+  "hebrewOr": "או",
+  "aloneTitle": "A filter by itself",
+  "aloneNote": "FilterClause is one filter with a cross, for a table or a search that shows a row of them.",
+  "aloneName": "Under a search",
+  "aloneApi": "FilterClause",
+  "aloneClauses": [
+    { "field": "Status", "operator": "is", "picked": "Unpaid" },
+    { "field": "Amount", "operator": "over", "picked": "$500" }
+  ],
+  "aloneRemove": "Remove filter",
+  "aloneAgain": "Bring them back",
+  "installCommand": "npx touchmade add filter-bar",
+  "manualImport": "import { FilterBar } from 'touchmade/filter-bar'",
+  "codeSample": "import { useState } from 'react'\nimport { type FilterChoices, FilterBar } from 'touchmade/filter-bar'\n\nconst filters = [\n  {\n    id: 'month',\n    label: 'Month',\n    lead: 'in',\n    required: true,\n    options: [\n      { value: 'march', label: 'March' },\n      { value: 'april', label: 'April' },\n    ],\n  },\n  {\n    id: 'type',\n    label: 'Type',\n    lead: 'that are',\n    multiple: true,\n    options: [\n      { value: 'travel', label: 'travel' },\n      { value: 'food', label: 'food' },\n    ],\n  },\n]\n\nexport function ExpenseFilters() {\n  const [choices, setChoices] = useState<FilterChoices>({ month: ['march'] })\n\n  return (\n    <FilterBar\n      filters={filters}\n      onValueChange={setChoices}\n      subject=\"Expenses\"\n      value={choices}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "FilterBar subject",
+      "kind": "string",
+      "notes": "What the sentence is about, such as Expenses. Required."
+    },
+    {
+      "name": "FilterBar filters",
+      "kind": "readonly Filter[]",
+      "notes": "Each has an id, a label, the lead words in front of the choice, and options with a value and a label. multiple allows several choices, required can't be removed. They are written in this order. Required."
+    },
+    {
+      "name": "FilterBar value",
+      "kind": "FilterChoices",
+      "notes": "The chosen values by filter id, such as { month: ['march'] }. A filter that is not in it waits under the plus."
+    },
+    {
+      "name": "FilterBar defaultValue",
+      "kind": "FilterChoices",
+      "notes": "Default nothing. Where it starts when the bar keeps the choices itself."
+    },
+    {
+      "name": "FilterBar onValueChange",
+      "kind": "(choices: FilterChoices) => void",
+      "notes": "Runs with all choices after one is changed, added or removed."
+    },
+    {
+      "name": "FilterBar summary",
+      "kind": "string",
+      "notes": "What is left, such as 3 expenses. Shown under the sentence, and a screen reader says every change."
+    },
+    {
+      "name": "FilterBar labels",
+      "kind": "Partial<FilterBarLabels>",
+      "notes": "The words addFilter, remove and clear, and or, which joins the last two choices."
+    },
+    {
+      "name": "FilterBar style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
     },
     {
-      "name": "Root entrance",
+      "name": "FilterBar entrance",
       "kind": "EntrancePreset",
       "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
-      "name": "Content children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "Content style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "Actions children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "Actions style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "Clause fieldLabel",
+      "name": "FilterClause fieldLabel",
       "kind": "string",
       "notes": "Name of the thing being filtered. Required."
     },
     {
-      "name": "Clause operatorLabel",
+      "name": "FilterClause operatorLabel",
       "kind": "string",
       "notes": "Word linking the name and value, such as \"is\". Required."
     },
     {
-      "name": "Clause pickedLabel",
+      "name": "FilterClause pickedLabel",
       "kind": "string",
       "notes": "The value chosen for this filter. Required."
     },
     {
-      "name": "Clause removeLabel",
+      "name": "FilterClause removeLabel",
       "kind": "string",
       "notes": "Name read aloud for the remove button. Required."
     },
     {
-      "name": "Clause onRemove",
+      "name": "FilterClause onRemove",
       "kind": "() => void",
       "notes": "Runs when someone presses the remove button. Required."
     },
     {
-      "name": "Clause style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "Date label",
-      "kind": "string",
-      "notes": "Words on the date button. Required."
-    },
-    {
-      "name": "Date onPress",
-      "kind": "() => void",
-      "notes": "Runs when someone presses the date button."
-    },
-    {
-      "name": "Date style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "Period label",
-      "kind": "string",
-      "notes": "Words on the time period button. Required."
-    },
-    {
-      "name": "Period selected",
-      "kind": "boolean",
-      "notes": "Marks this time period as the chosen one. Required."
-    },
-    {
-      "name": "Period onPress",
-      "kind": "() => void",
-      "notes": "Runs when someone presses this time period. Required."
-    },
-    {
-      "name": "Period style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "Menu children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "Menu style",
+      "name": "FilterClause style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the root."
     }

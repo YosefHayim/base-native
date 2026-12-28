@@ -1,0 +1,113 @@
+{
+  "title": "Rotating words",
+  "description": "One word of a sentence changes, and the sentence makes room for it. A screen reader hears the whole sentence once.",
+  "showcaseSentence": "A table for {word} tonight",
+  "showcaseWords": ["two", "the family", "a birthday", "one"],
+  "showcaseStop": "Stop here",
+  "showcaseGoOn": "Go on",
+  "showcasePlaces": [
+    {
+      "word": "two",
+      "places": ["Taverna Lume, 19:30", "Kelder 9, 20:15"]
+    },
+    {
+      "word": "the family",
+      "places": ["Oma Jans, 18:00", "The Long Table, 18:45"]
+    },
+    {
+      "word": "a birthday",
+      "places": ["Roof Garden Noord, 20:00", "Casa Pilar, 21:00"]
+    },
+    {
+      "word": "one",
+      "places": ["Bar Sota, 19:00", "Noodle Counter, 19:10"]
+    }
+  ],
+  "sampleSentence": "Made for {word}",
+  "sampleWords": ["mornings", "walks", "rainy days"],
+  "roomTitle": "The sentence makes room",
+  "roomNote": "Words on the same line slide. The longest sentence keeps its height from the start, so nothing below jumps.",
+  "startName": "In the middle of a sentence",
+  "startApi": "sentence=\"Send {word} in seconds.\"",
+  "startSentence": "Send {word} in seconds.",
+  "startWords": ["a photo", "an invoice", "a voice message", "money"],
+  "centerName": "Centered, at the end",
+  "centerApi": "align=\"center\"",
+  "centerSentence": "One app for {word}",
+  "centerWords": ["school", "the football club", "grandparents"],
+  "rightToLeftName": "Right to left",
+  "rightToLeftApi": "<DirectionProvider direction=\"rtl\">",
+  "rightToLeftSentence": "מצאו שולחן ל{word}, עוד הערב",
+  "rightToLeftWords": ["זוג", "כל המשפחה", "יום הולדת"],
+  "waysTitle": "Ways to change",
+  "waysNote": "The mouse on the sentence stops it, so there is time to read.",
+  "fadeName": "Only fading",
+  "fadeApi": "effect=\"fade\"\nsize=\"md\"",
+  "fadeSentence": "Your parcel is {word}",
+  "fadeWords": ["packed", "on its way", "almost there"],
+  "endName": "Ends at the last word",
+  "endApi": "loop={false}",
+  "endSentence": "Dinner is {word}",
+  "endWords": ["planned", "cooking", "ready"],
+  "again": "Again",
+  "installCommand": "npx touchmade add rotating-words",
+  "manualImport": "import { RotatingWords } from 'touchmade/rotating-words'",
+  "codeSample": "import { RotatingWords } from 'touchmade/rotating-words'\n\nconst GUESTS = ['two', 'the family', 'a birthday']\n\nexport function WelcomeTitle() {\n  return (\n    <RotatingWords\n      sentence=\"A table for {word} tonight\"\n      words={GUESTS}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "sentence",
+      "kind": "string",
+      "notes": "The sentence, with {word} where the words change. A translation can put it anywhere. Required."
+    },
+    {
+      "name": "words",
+      "kind": "readonly string[]",
+      "notes": "The words that take turns, each one only once in the list. Required."
+    },
+    {
+      "name": "pause",
+      "kind": "number",
+      "notes": "Default 2200. Milliseconds each word stays."
+    },
+    {
+      "name": "loop",
+      "kind": "boolean",
+      "notes": "Starts over after the last word. On by default. Turned off, the last word stays."
+    },
+    {
+      "name": "paused",
+      "kind": "boolean",
+      "notes": "Keeps the word that is there now. Off by default."
+    },
+    {
+      "name": "onWordChange",
+      "kind": "(word: string) => void",
+      "notes": "Runs when the next word comes, for a picture that changes with it."
+    },
+    {
+      "name": "effect",
+      "kind": "rise | fade",
+      "notes": "Default rise. The new word comes from below."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "Default lg, a headline."
+    },
+    {
+      "name": "align",
+      "kind": "start | center",
+      "notes": "Default start."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says instead of the sentence with all of its words."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "title": "Month picker",
+  "description": "Choose a month, a span of months or a year. A span shows where it would end before the last month is pressed.",
+  "statesTitle": "What it can pick",
+  "statesNote": "One month, a whole year, a span with a longest length, and each of them in a field.",
+  "monthName": "One month",
+  "monthApi": "<MonthPicker value={month} onValueChange={setMonth} />",
+  "yearName": "A year",
+  "yearApi": "<MonthPicker mode=\"year\" />",
+  "mostName": "Six months at most",
+  "mostApi": "<MonthPicker mode=\"range\" mostMonths={6} />",
+  "fieldName": "In a field",
+  "fieldApi": "<MonthPicker layout=\"field\" label=\"Month\" />",
+  "fieldMonth": "Card expires",
+  "fieldSpan": "Period of the report",
+  "fieldYear": "Tax year",
+  "showcaseTitle": "Rental income",
+  "showcaseAddress": "Rua das Flores 14, Porto",
+  "showcaseReceived": "Received",
+  "showcaseEmpty": "Choose months to see what came in",
+  "showcaseMonths": [
+    { "month": "2026-09", "amount": 940 },
+    { "month": "2026-10", "amount": 940 },
+    { "month": "2026-11", "amount": 940 },
+    { "month": "2026-12", "amount": 1180 },
+    { "month": "2027-01", "amount": 980 },
+    { "month": "2027-02", "amount": 980 },
+    { "month": "2027-03", "amount": 980 },
+    { "month": "2027-04", "amount": 490 },
+    { "month": "2027-05", "amount": 980 },
+    { "month": "2027-06", "amount": 980 },
+    { "month": "2027-07", "amount": 1240 },
+    { "month": "2027-08", "amount": 1240 }
+  ],
+  "installCommand": "npx touchmade add month-picker",
+  "manualImport": "import { MonthPicker } from 'touchmade/month-picker'",
+  "codeSample": "import { useState } from 'react'\nimport { MonthPicker } from 'touchmade/month-picker'\n\nexport function MonthPickerSample() {\n  const [month, setMonth] = useState(new Date(2027, 2, 1))\n\n  return <MonthPicker value={month} onValueChange={setMonth} />\n}",
+  "api": [
+    {
+      "name": "mode",
+      "kind": "'month' | 'range' | 'year'",
+      "notes": "One month, a span of months or a year. 'month' by default."
+    },
+    {
+      "name": "value",
+      "kind": "Date | { from: Date | null; to: Date | null } | null",
+      "notes": "What is chosen, when the app holds it. With mode range it is a span."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "Date | { from: Date | null; to: Date | null } | null",
+      "notes": "What is chosen at first. Nothing by default."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(month: Date) => void",
+      "notes": "Told the first day of the month or year. With mode range it is a span from the first day of one month to the last day of another, and to is null until the second press."
+    },
+    {
+      "name": "layout",
+      "kind": "'inline' | 'field'",
+      "notes": "Open on the page, or behind a field. 'inline' by default."
+    },
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words above the field."
+    },
+    {
+      "name": "placeholder",
+      "kind": "string",
+      "notes": "What an empty field says. 'Choose a month' by default."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Closes the field. false by default."
+    },
+    {
+      "name": "invalid",
+      "kind": "boolean",
+      "notes": "Marks the field as wrong. false by default."
+    },
+    {
+      "name": "defaultMonth",
+      "kind": "Date",
+      "notes": "The year that is open while nothing is chosen. This year by default."
+    },
+    {
+      "name": "minDate",
+      "kind": "Date",
+      "notes": "The first day that counts. Its whole month can be chosen. No limit by default."
+    },
+    {
+      "name": "maxDate",
+      "kind": "Date",
+      "notes": "The last day that counts. No limit by default."
+    },
+    {
+      "name": "mostMonths",
+      "kind": "number",
+      "notes": "The longest span, with mode range. No limit by default."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<MonthPickerWords>",
+      "notes": "Other words, such as chooseLastMonth. The app's words by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it arrives. The one of the app by default."
+    }
+  ]
+}

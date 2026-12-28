@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/search-bar.json'
 import { SearchBarPreview } from '@/pages/search-bar-preview'
@@ -98,6 +99,36 @@ export const Cancel: Story = {
 
 export const Keyboard: Story = {
   play: reachCancelByKeyboard,
+}
+
+export const RightToLeft: Story = {
+  render: function showRightToLeft() {
+    return (
+      <DirectionProvider direction="rtl">
+        <SearchBarShowcase />
+      </DirectionProvider>
+    )
+  },
+  play: async function mirrorField({ canvas, userEvent }: PlayStep) {
+    const field = findRecipeField(canvas)
+
+    await userEvent.type(field, 'curry')
+
+    const clearButton = canvas.getByRole('button', { name: 'Clear search' })
+    const { left, right } = field.getBoundingClientRect()
+    const clearPlace = clearButton.getBoundingClientRect()
+    const fieldLook = getComputedStyle(field)
+    const roomAtTheLeft = Number.parseFloat(fieldLook.paddingLeft)
+    const roomAtTheRight = Number.parseFloat(fieldLook.paddingRight)
+
+    // The cross stands at the left now, and no letter may run under it.
+    await expect(clearPlace.left).toBeCloseTo(left, 0)
+    await expect(roomAtTheLeft).toBeGreaterThanOrEqual(clearPlace.width)
+    await expect(roomAtTheRight).toBeLessThan(clearPlace.width)
+    await expect(right).toBeGreaterThan(clearPlace.right)
+    // English words stand at the right too, next to the magnifier.
+    await expect(fieldLook.textAlign).toBe('right')
+  },
 }
 
 export const Submit: Story = {

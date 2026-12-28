@@ -3,19 +3,21 @@ import { CommentThread } from 'touchmade/comment-thread'
 
 import copy from '@/copy/comment-thread.json'
 
+import { giveFace } from '../example-people'
+
 export function CommentThreadSample() {
   return (
     <CommentThread
       defaultComments={[
         {
           id: 'question',
-          author: copy.people.ines,
+          author: giveFace(copy.people.ines),
           text: copy.sampleComment,
           timeLabel: '09:12',
         },
         {
           id: 'answer',
-          author: copy.people.tomas,
+          author: giveFace(copy.people.tomas),
           text: copy.sampleAnswer,
           timeLabel: '09:40',
         },
