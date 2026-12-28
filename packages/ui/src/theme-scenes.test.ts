@@ -175,6 +175,37 @@ test.each(SCENES_WITH_A_SIGN_ALL_ALONG)(
   },
 )
 
+// The billboard's button is painted on a post, which is seen from its edge for a
+// moment while it turns.
+const SCENES_WITH_A_LOOSE_BUTTON = SCENES_WITH_A_SIGN_ALL_ALONG.filter(
+  function isNotOnPost({ name }) {
+    return name != 'sign'
+  },
+)
+
+test.each(SCENES_WITH_A_LOOSE_BUTTON)(
+  'the button of the $name scene is there all along',
+  function showsButtonAllAlong(scene) {
+    for (const story of STORIES_ON_PHONE_AND_LAPTOP) {
+      for (const step of Array(MOMENTS).keys()) {
+        const time = step / MOMENTS
+        const { art } = showMoment(scene, story, time)
+
+        const drawnPaths = art.flatMap(function listPaths({ shapes }) {
+          return shapes.map(function pickPath({ path }) {
+            return path
+          })
+        })
+
+        expect(
+          drawnPaths.includes(BUTTON_FACE),
+          `${time} ${JSON.stringify(story)}`,
+        ).toBe(true)
+      }
+    }
+  },
+)
+
 const STORIES_ON_PHONE_AND_LAPTOP = STORIES.filter(function isLarge({ width }) {
   return width >= 390
 })
