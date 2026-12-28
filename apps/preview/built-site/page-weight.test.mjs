@@ -22,14 +22,15 @@ async function closeSite() {
   await site.close()
 }
 
+// Every component has a text for assistants. An address that moved has none.
 async function listComponentNames() {
   const fileNames = await readdir(`${builtFolder}/components`)
-  const pages = fileNames.filter(function isPage(fileName) {
-    return fileName.endsWith('.html') && fileName != 'index.html'
+  const texts = fileNames.filter(function isText(fileName) {
+    return fileName.endsWith('.md')
   })
 
-  return pages.map(function removeEnding(fileName) {
-    return fileName.replace('.html', '')
+  return texts.map(function removeEnding(fileName) {
+    return fileName.replace('.md', '')
   })
 }
 

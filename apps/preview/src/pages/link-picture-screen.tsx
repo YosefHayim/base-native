@@ -58,7 +58,11 @@ interface ComponentPictureProps {
 }
 
 function ComponentPicture({ componentName, entry }: ComponentPictureProps) {
-  const Sample = use(loadedSamples.load(entry.href))
+  use(loadedSamples.load(entry.href))
+
+  const [Sample] = useState(function readLoadedSample() {
+    return loadedSamples.find(entry.href)
+  })
   const [sampleHeight, setSampleHeight] = useState(0)
 
   // A sample of a screen is the upper part of a phone, so it stands on the edge.
@@ -86,7 +90,7 @@ function ComponentPicture({ componentName, entry }: ComponentPictureProps) {
         ]}
         onLayout={measureSample}
       >
-        <Sample />
+        {Sample != null && <Sample />}
       </View>
     </PictureFrame>
   )
