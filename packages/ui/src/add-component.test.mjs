@@ -555,6 +555,17 @@ function copiesNothingWhenOneNameIsWrong() {
   })
 }
 
+function copiesNothingWhenAnOptionIsUnknown() {
+  const cliWords = ['add', 'button', '--replcae']
+
+  runCliInANewApp(cliWords, function hasNoFiles(outcome, copiedFolder) {
+    expect(outcome.status).toBe(2)
+    expect(outcome.stderr).toContain('unknown option "--replcae"')
+    expect(outcome.stderr).toContain('[--replace]')
+    expect(existsSync(copiedFolder)).toBe(false)
+  })
+}
+
 function replacesEveryNamedFileAndListsAKeptFileOnce() {
   const root = mkdtempSync(join(tmpdir(), 'touchmade-cli-'))
   const cliPath = join(sourceDirectory, 'add-component.mjs')
@@ -623,6 +634,10 @@ describe('CLI', function describeCli() {
   test(
     'copies nothing when one of the names is wrong',
     copiesNothingWhenOneNameIsWrong,
+  )
+  test(
+    'copies nothing when it does not know an option',
+    copiesNothingWhenAnOptionIsUnknown,
   )
   test(
     'suggests nothing when no name is alike',

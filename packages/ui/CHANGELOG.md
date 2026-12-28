@@ -2,7 +2,7 @@
 
 ## 4.0.0
 
-31 new components, 15 layouts drawn anew, and one command that copies as many components as you name. Most components keep their names and props. The ones that don't are listed below, with what to write instead.
+31 new components, new layouts for others such as the breadcrumb and the filter bar, and one command that copies as many components as you name. Most components keep their names and props. The 13 with a new layout that don't are listed below, with what to write instead.
 
 ### How to update
 
@@ -59,6 +59,7 @@ Nothing here concerns you if you don't use the component, or if you keep the fil
 |                       | `planName`, `priceLine`, `cardLine`, `fileName`                          | The components `plan-comparison`, `saved-cards` and `order-summary`                    |
 |                       | `layout`                                                                 | Remove it                                                                              |
 | Activity feed         | `ActivityFeedItem` as children                                           | `items`, a list. Each has a `title` and `changes`                                      |
+|                       | `personName`, `action`, `timeLabel`, `unread` of an item                 | The same names, on each entry of `changes`                                             |
 |                       | `message`, `unreadLabel` of an item                                      | `note` of a change, and the word `activityFeed.unread`                                 |
 |                       | `fileName`, `fileKind` of an item                                        | `content`, with an `Attachment` and a `FileIcon`                                       |
 |                       | `layout`, `showConnector`                                                | Remove them                                                                            |
@@ -66,7 +67,9 @@ Nothing here concerns you if you don't use the component, or if you keep the fil
 |                       | `FilterBar.Clause`                                                       | `FilterClause`                                                                         |
 |                       | `FilterBar.Date`                                                         | The component `date-picker`                                                            |
 |                       | `FilterBar.Content`, `FilterBar.Actions`                                 | A `View`                                                                               |
-| Message               | `MessageComposer`                                                        | `ChatInput`. It grows by itself, and `onSecondaryPress` is `onAttach`                  |
+| Message               | `MessageComposer`                                                        | `ChatInput`                                                                            |
+|                       | `fieldLabel`, `secondaryLabel`, `onSecondaryPress` of it                 | `label`, `attachLabel`, `onAttach`                                                     |
+|                       | `layout` of it                                                           | Remove it, the field grows by itself                                                   |
 | Image picker          | `labels.sampleUrl`, `labels.photoLabel`                                  | `source`, `label`                                                                      |
 |                       | `nextQuarterTurn`, and the labels for cropping and turning               | The component `image-cropper`                                                          |
 |                       | Labels for exposure, highlights and shadows                              | `labels.light`                                                                         |
@@ -103,10 +106,10 @@ Nothing here concerns you if you don't use the component, or if you keep the fil
 ### New in the components you know
 
 - `npx touchmade add button card` copies both. In 3.0.0 it copied only the first and said nothing about the other
-- A name that doesn't exist stops the command before anything is copied, and it answers with the closest names
+- A name that doesn't exist stops the command before anything is copied, and it answers with the closest names. An option it doesn't know, such as `--replcae`, stops it too
 - A button can ask before it acts, and say why it failed or why it is disabled
 - The theme button can bring the new theme with a small scene, such as an archer, a cat or a falling page. You copy only the scene you use
-- Drawn people can be described, with hair, skin and clothes, in the avatar and in 13 other components
+- Drawn people can be described, with hair, skin and clothes, in the avatar and in 18 other components
 - 20 more logos, among them Claude, ChatGPT, Gemini, Cursor, npm and pnpm, and a cookie icon
 - Color picker, image picker, gradient picker, filter bar, progress steps and the choices of a questionnaire tell your app what was chosen
 - The audio player has a volume, and the video player shows a video that you draw yourself

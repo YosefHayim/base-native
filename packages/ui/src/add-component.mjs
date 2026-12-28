@@ -313,6 +313,16 @@ function runCli() {
     process.exit(2)
   }
 
+  const unknownOption = wordsAfterCommand.find(function isUnknown(word) {
+    return word.startsWith('--') && word != '--replace'
+  })
+
+  if (unknownOption != null) {
+    console.error(`unknown option "${unknownOption}", nothing was copied`)
+    printUsage()
+    process.exit(2)
+  }
+
   const unknownNames = names.filter(function isUnknown(name) {
     return pickComponentFile(name, readSourceDirectory()) == null
   })
