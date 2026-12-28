@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { listComponentFiles } from '../../../packages/ui/src/add-component.mjs'
@@ -97,9 +98,15 @@ export function writeComponentFacts() {
     return [command, describeCommand(command)]
   })
 
+  const switchFiles = listCopiedFiles(`${ADD_COMMAND}switch`)
+
   const facts = {
     kitVersion: kit.version,
     byInstallCommand: Object.fromEntries(commands),
+    // The front page shows them by name.
+    switchFiles: switchFiles.map(function readFileName(file) {
+      return basename(file)
+    }),
   }
 
   return `${JSON.stringify(facts, null, 2)}\n`

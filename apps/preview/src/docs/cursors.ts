@@ -64,6 +64,10 @@ const readable = `:is(input,textarea,p,pre,code,[role=main] [dir=auto]:not(${pre
 
 const pulled = '[role=slider]'
 
+// Stands on the root while somebody pulls. With :has() instead, the browser
+// looks at the whole page again each time anything in it is added or moved.
+const PULLING = 'data-pulling'
+
 // Every part inherits the arrow. A later cursor wins over an earlier one.
 const cursorDrawings: CursorDrawing[] = [
   {
@@ -106,7 +110,7 @@ const cursorDrawings: CursorDrawing[] = [
     ),
     hotSpot: '16 16',
     fallback: 'grabbing',
-    where: `:root:has(${pulled}:active),:root:has(${pulled}:active) :not([style*="-resize"])`,
+    where: `:root[${PULLING}],:root[${PULLING}] :not([style*="-resize"])`,
   },
   {
     name: 'wider',
@@ -203,4 +207,21 @@ export function installCursors() {
   cursorStyle.id = STYLE_ID
   cursorStyle.textContent = writeCursorRules()
   document.head.append(cursorStyle)
+  document.addEventListener('pointerdown', closeHand, true)
+  document.addEventListener('pointerup', openHandAgain, true)
+  document.addEventListener('pointercancel', openHandAgain, true)
+}
+
+function closeHand(event: PointerEvent) {
+  const { target } = event
+  const isOnPulledPart =
+    target instanceof Element && target.closest(pulled) != null
+
+  if (isOnPulledPart) {
+    document.documentElement.setAttribute(PULLING, '')
+  }
+}
+
+function openHandAgain() {
+  document.documentElement.removeAttribute(PULLING)
 }
