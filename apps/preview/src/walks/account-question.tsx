@@ -28,7 +28,8 @@ interface PhoneQuestionProps {
   question: Question | null
 }
 
-const OPEN_MILLISECONDS = 220
+// Opening takes as long as closing.
+export const QUESTION_MILLISECONDS = 220
 
 // The small window in which a phone itself asks, such as for notifications.
 export function PhoneQuestion({ question }: PhoneQuestionProps) {
@@ -53,7 +54,7 @@ export function PhoneQuestion({ question }: PhoneQuestionProps) {
 
       const fading = Animated.timing(presence, {
         toValue: Number(isOpen),
-        duration: OPEN_MILLISECONDS * timeScale,
+        duration: QUESTION_MILLISECONDS * timeScale,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: canUseNativeDriver(),
       })

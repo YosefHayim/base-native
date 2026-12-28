@@ -36,7 +36,9 @@ export interface ScreenMoves<Screen> {
   goBack: () => void
 }
 
-interface LeavingRules<Screen> {
+interface StackSettings<Screen> {
+  // How the first screens would have opened, so they leave the same way.
+  firstMovement?: ScreenMovement
   // False keeps a screen that the back button of a phone or a browser, or a pull
   // from the edge, would close. The buttons on the screen itself still work.
   canLeave?: (screen: Screen) => boolean
@@ -48,7 +50,7 @@ interface LeavingRules<Screen> {
 // when the app starts somewhere deeper.
 export function useScreenStack<Screen>(
   firstScreens: readonly Screen[],
-  { canLeave, onStay }: LeavingRules<Screen> = {},
+  { firstMovement = 'push', canLeave, onStay }: StackSettings<Screen> = {},
 ) {
   const [stack, setStack] = useState<StackState<OpenScreen<Screen>>>(
     function openFirstScreens() {
@@ -56,7 +58,7 @@ export function useScreenStack<Screen>(
         return {
           id: place,
           screen,
-          movement: 'push' as const,
+          movement: firstMovement,
           motion: createMotion(true),
           focusPressed() {},
         }

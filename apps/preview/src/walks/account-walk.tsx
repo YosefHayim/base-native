@@ -28,7 +28,11 @@ import { welcomePages } from '@/docs/welcome-pictures-example'
 
 import copy from './account.json'
 import { writeHint } from './account-hints'
-import { PhoneQuestion, type Question } from './account-question'
+import {
+  PhoneQuestion,
+  QUESTION_MILLISECONDS,
+  type Question,
+} from './account-question'
 import { type AccountStart, readFirstName } from './account-rules'
 import {
   AccountSettings,
@@ -43,7 +47,11 @@ import {
   listFirstScreens,
   nameScreen,
 } from './account-steps'
-import { type MovesLike, pickOwnMoves } from './screen-movements'
+import {
+  type MovesLike,
+  pickOwnMoves,
+  type ScreenMovement,
+} from './screen-movements'
 import { type ScreenMoves, ScreenStack, useScreenStack } from './screen-stack'
 import { useAccount } from './use-account'
 
@@ -82,7 +90,14 @@ export function AccountWalk({
   // Leaves the recovery codes, once somebody has said that they want to.
   const leaveCodes = useRef(function nothingToLeave() {})
 
+  let firstMovement: ScreenMovement = 'push'
+
+  if (startsAt == 'unlock') {
+    firstMovement = 'cover'
+  }
+
   const stack = useScreenStack<AccountScreen>(listFirstScreens(startsAt), {
+    firstMovement,
     canLeave({ name }) {
       if (name == 'two-factor') {
         return hasOpenCodes == false
@@ -166,7 +181,8 @@ export function AccountWalk({
         ...copy.phoneQuestion,
         onAnswer(isAllowed) {
           setQuestion(null)
-          finish(isAllowed)
+          // The next screen comes once the question has faded away.
+          setTimeout(finish, QUESTION_MILLISECONDS, isAllowed)
         },
       })
     })

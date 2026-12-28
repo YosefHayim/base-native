@@ -55,6 +55,8 @@ export function WalkNote({
 
 const looks = StyleSheet.create({
   note: {
+    // The note belongs to the page, also when its phone runs right to left.
+    direction: 'ltr',
     maxWidth: '100%',
     height: WALK_NOTE_HEIGHT,
     flexDirection: 'row',
