@@ -43,7 +43,7 @@
     },
     "npx touchmade add approval-card": {
       "files": 66,
-      "kilobytes": 298,
+      "kilobytes": 299,
       "needsSvg": true
     },
     "npx touchmade add article-screen": {
@@ -273,7 +273,7 @@
     },
     "npx touchmade add confirm-slider": {
       "files": 22,
-      "kilobytes": 95,
+      "kilobytes": 96,
       "needsSvg": true
     },
     "npx touchmade add context-menu": {
@@ -768,7 +768,7 @@
     },
     "npx touchmade add map-stops": {
       "files": 35,
-      "kilobytes": 168,
+      "kilobytes": 169,
       "needsSvg": true
     },
     "npx touchmade add markdown": {
@@ -1013,7 +1013,7 @@
     },
     "npx touchmade add pill-pack": {
       "files": 27,
-      "kilobytes": 129,
+      "kilobytes": 130,
       "needsSvg": true
     },
     "npx touchmade add plan-comparison": {
@@ -1138,7 +1138,7 @@
     },
     "npx touchmade add reorder-list": {
       "files": 29,
-      "kilobytes": 137,
+      "kilobytes": 138,
       "needsSvg": true
     },
     "npx touchmade add reply-actions": {
@@ -1363,7 +1363,7 @@
     },
     "npx touchmade add sticker-peel": {
       "files": 29,
-      "kilobytes": 142,
+      "kilobytes": 143,
       "needsSvg": true
     },
     "npx touchmade add story-viewer": {
@@ -1438,7 +1438,7 @@
     },
     "npx touchmade add tear-ticket": {
       "files": 25,
-      "kilobytes": 128,
+      "kilobytes": 129,
       "needsSvg": true
     },
     "npx touchmade add text-editors": {
