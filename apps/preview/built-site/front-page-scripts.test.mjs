@@ -3,6 +3,8 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { openBuiltSite } from './open-built-site.mjs'
 
 const laptop = { width: 1440, height: 900 }
+// Shows more parts than the build has drawn.
+const wideWindow = { width: 1920, height: 900 }
 const SCRIPT_FOLDER = '**/_expo/static/js/web'
 const TIME_TO_OPEN = 1000
 
@@ -26,8 +28,8 @@ async function closeSite() {
   await site.close()
 }
 
-async function openEmptyPage() {
-  const page = await site.browser.newPage({ viewport: laptop })
+async function openEmptyPage(viewport) {
+  const page = await site.browser.newPage({ viewport })
 
   await page.addInitScript(function noteShifts() {
     window.shiftedBy = 0
@@ -100,7 +102,7 @@ function describeLateScripts() {
   test.each(lateParts)(
     '$name keeps its place while its script loads, and comes forward once it can be used',
     async function opensWhenItIsThere({ name, files }) {
-      const page = await openEmptyPage()
+      const page = await openEmptyPage(laptop)
       const { promise: isReleased, resolve: release } = Promise.withResolvers()
 
       await page.route(files, async function sendLater(route) {
@@ -132,7 +134,7 @@ function describeLateScripts() {
   )
 
   test('a part whose script is lost keeps its place, and the next press asks for it again', async function asksAgain() {
-    const page = await openEmptyPage()
+    const page = await openEmptyPage(laptop)
     const [{ name, files }] = lateParts
 
     await page.route(files, function loseFile(route) {
@@ -154,7 +156,7 @@ function describeLateScripts() {
   }, 30_000)
 
   test('from another page, the rows arrive with their parts, also after "Try again"', async function arrivesComplete() {
-    const page = await openEmptyPage()
+    const page = await openEmptyPage(wideWindow)
     const [{ files }] = lateParts
 
     await page.goto(`${site.address}/components/button`)
