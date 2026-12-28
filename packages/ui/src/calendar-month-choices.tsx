@@ -1,3 +1,4 @@
+import { type ComponentRef, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { CalendarCell, type CellKeyboard } from './calendar-cell'
@@ -103,9 +104,11 @@ function MonthChoice({
   onPress,
 }: MonthChoiceProps) {
   const looks = useLooks(describeLooks)
+  const cellRef = useRef<ComponentRef<typeof View>>(null)
 
   return (
     <CalendarCell
+      cellRef={cellRef}
       isChosen={isShown}
       isDisabled={isDisabled}
       keyboard={keyboard}

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, fn } from 'storybook/test'
+import { StyleSheet, View } from 'react-native'
+import { expect, fn, waitFor } from 'storybook/test'
 import { CheckEmailScreen } from 'touchmade/check-email-screen'
 
 import copy from '@/copy/check-email-screen.json'
@@ -49,6 +50,42 @@ async function showWhichEmailToUse({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getAllByText(copy.mail.subject)).toHaveLength(1)
 }
 
+// The newest email takes the first place, and the older ones go down.
+async function keepTheTitleInItsPlace({ canvas, userEvent }: PlayStep) {
+  const title = canvas.getByRole('heading', { name: 'Check your email' })
+  const titleTop = title.getBoundingClientRect().top
+  const firstMail = canvas.getByText(copy.mail.subject)
+  const firstMailTop = firstMail.getBoundingClientRect().top
+
+  expect(titleTop).toBeGreaterThan(100)
+
+  // Nobody presses before the first drawing is measured.
+  await new Promise(function waitForTheFirstLayout(goOn) {
+    setTimeout(goOn, 100)
+  })
+
+  for (const mailCount of [2, 3]) {
+    await userEvent.click(canvas.getByRole('button', { name: 'Send it again' }))
+    await waitFor(function showsEveryMail() {
+      return expect(canvas.getAllByText(copy.mail.sender)).toHaveLength(
+        mailCount,
+      )
+    })
+
+    expect(title.getBoundingClientRect().top).toBeCloseTo(titleTop, 0)
+
+    // It drops in, so it needs a moment to arrive.
+    await waitFor(function standsFirst() {
+      const newestMail = canvas.getByText(copy.mail.subject)
+
+      return expect(newestMail.getBoundingClientRect().top).toBeCloseTo(
+        firstMailTop,
+        0,
+      )
+    }, LONG_WAIT)
+  }
+}
+
 async function waitBeforeSendingAgain({ canvas }: PlayStep) {
   await expect(canvas.getByText('Send again in 0:01')).toBeVisible()
   await canvas.findByRole('button', { name: 'Send it again' }, LONG_WAIT)
@@ -71,6 +108,19 @@ export const OpenMail: Story = { play: openMail }
 
 export const SendAgain: Story = { play: showWhichEmailToUse }
 
+export const ManyEmails: Story = {
+  decorators: [
+    function onAPhone(ShowStory) {
+      return (
+        <View style={looks.phone}>
+          <ShowStory />
+        </View>
+      )
+    },
+  ],
+  play: keepTheTitleInItsPlace,
+}
+
 export const CountsDown: Story = {
   args: { resendSeconds: 1 },
   play: waitBeforeSendingAgain,
@@ -85,3 +135,10 @@ export const NoConnection: Story = {
   args: { onResend: fn(loseConnection) },
   play: sayThereIsNoConnection,
 }
+
+const looks = StyleSheet.create({
+  phone: {
+    width: 390,
+    height: 844,
+  },
+})
