@@ -18,6 +18,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useModalRoom } from './modal-room'
+import { nameWithChoice } from './spoken-name'
 import { readStatusBarHeight } from './status-bar-height'
 import { Text } from './text'
 import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
@@ -494,7 +495,7 @@ export function HeaderNavigation({
             <Text style={looks.productName}>{productName}</Text>
 
             <Text
-              accessibilityLabel={currentCaption}
+              accessibilityLabel={nameWithChoice(currentCaption, currentName)}
               accessibilityLiveRegion="polite"
               style={looks.currentCaption}
             >

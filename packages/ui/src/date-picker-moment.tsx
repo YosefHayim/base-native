@@ -10,6 +10,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { ChevronDownMark } from './marks'
+import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
 import { TimeField } from './time-picker-field'
 import { TimeWheels } from './time-picker-wheels'
@@ -122,12 +123,14 @@ export function MomentFields({
     setOpenPart('none')
   }
 
+  const dayText = writeDayOrHint(day, { writeDay, hint: labels.placeholder })
+
   return (
     <View style={looks.column}>
       <View ref={fields} collapsable={false} style={looks.fields}>
         {mode == 'date-time' && (
           <Pressable
-            accessibilityLabel={labels.openCalendar}
+            accessibilityLabel={nameWithChoice(labels.openCalendar, dayText)}
             accessibilityRole="button"
             accessibilityState={{ expanded: openPart == 'calendar' }}
             onPress={toggleCalendar}
@@ -137,7 +140,7 @@ export function MomentFields({
               numberOfLines={1}
               style={[looks.dayWords, day == null && looks.placeholder]}
             >
-              {writeDayOrHint(day, { writeDay, hint: labels.placeholder })}
+              {dayText}
             </Text>
             <ChevronDownMark color={design.mutedForeground} />
           </Pressable>

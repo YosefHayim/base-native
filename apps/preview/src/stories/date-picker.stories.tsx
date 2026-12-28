@@ -57,7 +57,9 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 async function pickADay({ canvas, userEvent }: PlayStep) {
-  const field = canvas.getByRole('button', { name: copy.labels.openCalendar })
+  const field = canvas.getByRole('button', {
+    name: 'Open calendar, Pick a day',
+  })
   const fieldText = canvas.getByText(copy.labels.placeholder)
 
   await expect(fieldText).toHaveTextContent(copy.labels.placeholder)
@@ -88,7 +90,7 @@ async function pickADay({ canvas, userEvent }: PlayStep) {
 }
 
 async function applyLastSevenDays({ canvas, userEvent }: PlayStep) {
-  const presetCaption = canvas.getByLabelText(copy.labels.presetCaption)
+  const presetCaption = canvas.getByLabelText('Chosen preset, None')
 
   await expect(presetCaption).toHaveTextContent(copy.labels.noPreset)
 
@@ -141,16 +143,15 @@ async function pickADayAndATime({ canvas, userEvent }: PlayStep) {
   await userEvent.type(time, '9:00{Enter}')
   await expect(visit).toHaveTextContent('none')
 
-  await userEvent.click(
-    canvas.getByRole('button', { name: copy.labels.openCalendar }),
-  )
+  const day = canvas.getByRole('button', { name: 'Open calendar, Pick a day' })
+
+  await userEvent.click(day)
   await userEvent.click(screen.getByRole('button', { name: 'March 9, 2027' }))
 
   await expect(visit).toHaveTextContent('Mar 09 2027 09:00')
 
-  await userEvent.click(
-    canvas.getByRole('button', { name: copy.labels.openCalendar }),
-  )
+  await expect(day).toHaveAccessibleName(`Open calendar, ${day.textContent}`)
+  await userEvent.click(day)
   await userEvent.click(screen.getByRole('button', { name: 'March 8, 2027' }))
 
   await expect(visit).toHaveTextContent('Mar 08 2027 10:30')
