@@ -289,7 +289,16 @@ export function ReorderList<Item extends ReorderListItem>({
       return
     }
 
-    if (isCarriedByFinger && wasOnlyPressed()) {
+    const isOnlyPressed = isCarriedByFinger && wasOnlyPressed()
+
+    // The next touch on a whole row may be the start of scrolling, so only a
+    // handle waits for the press that says where the row goes.
+    if (isOnlyPressed && layout == 'row') {
+      bringBack()
+      return
+    }
+
+    if (isOnlyPressed) {
       drag.current = null
       setStoredLift({ ...lift, way: 'presses' })
       return

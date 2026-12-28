@@ -145,6 +145,26 @@ async function moveWithPresses({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText('Picked up Beach, 3 of 3')).toBeInTheDocument()
 }
 
+// A finger that rests on a row and lets go has moved nothing. The next touch may
+// be the start of scrolling, so it must not place a row.
+async function heldRowFallsBack({ canvas, userEvent }: PlayStep) {
+  await waitForHeights()
+
+  const flat = within(canvas.getByRole('list', { name: copy.rowLabel }))
+  const light = findHandle(flat, 'Morning light')
+  const lastRow = flat.getAllByRole('button').at(-1) as HTMLElement
+
+  await userEvent.pointer({ keys: '[MouseLeft>]', target: light })
+  await canvas.findByText('Picked up Morning light, 1 of 4')
+  await userEvent.pointer({ keys: '[/MouseLeft]', target: light })
+  await canvas.findByText('Morning light is back at 1 of 4')
+
+  await userEvent.click(lastRow)
+  await expect(findHandle(flat, 'Morning light')).toHaveAccessibleName(
+    'Morning light, 1 of 4',
+  )
+}
+
 async function dragWholeRow({ canvas, userEvent }: PlayStep) {
   await waitForHeights()
 
@@ -345,6 +365,11 @@ export const MoveWithTheKeys: Story = { play: moveWithTheKeys }
 export const QuickPress: Story = {
   render: showExamples,
   play: quickPressMovesNothing,
+}
+
+export const HeldRowLetGo: Story = {
+  render: showExamples,
+  play: heldRowFallsBack,
 }
 
 export const WholeRow: Story = { render: showExamples, play: dragWholeRow }

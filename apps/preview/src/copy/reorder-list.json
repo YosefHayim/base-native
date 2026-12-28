@@ -148,7 +148,7 @@
     {
       "name": "layout",
       "kind": "handle | row",
-      "notes": "Where to take a row: at its handle, or anywhere after a short hold. Without a drag, press the row this way and then its new place. Default handle."
+      "notes": "Where to take a row: at its handle, or anywhere after a short hold. Without a drag, press a handle and then the handle of its new place. Default handle."
     },
     {
       "name": "maxHeight",
