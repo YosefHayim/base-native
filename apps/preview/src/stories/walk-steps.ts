@@ -11,6 +11,7 @@ type Role =
   | 'group'
   | 'heading'
   | 'img'
+  | 'radio'
   | 'searchbox'
   | 'slider'
   | 'textbox'

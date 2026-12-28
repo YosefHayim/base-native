@@ -62,7 +62,6 @@
   },
   "title": "Profile screen",
   "description": "A person's own page: picture, name, a few numbers and your sections. While you scroll, the picture gets small and moves into the bar.",
-  "hint": "Scroll, and the picture moves into the bar. Press Edit, change the name and save: it comes back with the new one.",
   "states": {
     "own": "Own page",
     "ownLine": "Edit and share show with their callbacks",

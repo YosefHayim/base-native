@@ -1,5 +1,4 @@
-import { ExamplePaywall } from '@/pages/paywall-screen-preview'
-
+import { ExamplePaywall } from '../paywall-example'
 import { ScreenSample } from './screen-sample'
 
 export function PaywallScreenSample() {

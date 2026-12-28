@@ -1,3 +1,5 @@
+import { Share } from 'react-native'
+
 import {
   type FileChoice,
   type FileFacts,
@@ -34,4 +36,9 @@ export const localFiles = {
   release(_file: SentFile) {},
 
   save(_file: SentFile) {},
+
+  // The share sheet of a phone can put a text into a file.
+  async saveText(title: string, message: string) {
+    await Share.share({ title, message })
+  },
 }

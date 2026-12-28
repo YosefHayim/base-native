@@ -6,6 +6,7 @@ import {
   useState,
 } from 'react'
 import type { ScreenInsets } from 'touchmade/screen-frame'
+import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import type { MovesLike } from '@/walks/screen-movements'
 
@@ -22,6 +23,8 @@ interface WalkSettings {
   // For a walk that needs another hint on every screen, such as a code to type.
   // Call it before the first drawing, in a layout effect.
   onHintChange: (hint: string) => void
+  // For an app that has its own light and dark. Null follows the page.
+  onThemeChange: (themeMode: ThemeMode | null) => void
 }
 
 interface WalkPhoneProps {
@@ -40,6 +43,7 @@ export function WalkPhone({ hint, showWalk }: WalkPhoneProps) {
   const [isAway, setIsAway] = useState(false)
   const [hasLightSigns, setHasLightSigns] = useState(false)
   const [walkHint, setWalkHint] = useState<string | undefined>(undefined)
+  const [themeMode, setThemeMode] = useState<ThemeMode | null>(null)
   let insets = FULL_PHONE_INSETS
   let movesLike: MovesLike = 'iphone'
 
@@ -68,6 +72,7 @@ export function WalkPhone({ hint, showWalk }: WalkPhoneProps) {
       hasLightSigns={hasLightSigns}
       hint={hint}
       isFull={true}
+      themeMode={themeMode}
       walkHint={walkHint}
       {...(isAway && { onStartAgain: startAgain })}
     >
@@ -82,6 +87,7 @@ export function WalkPhone({ hint, showWalk }: WalkPhoneProps) {
           onLightSignsChange: setHasLightSigns,
           onAwayChange: setIsAway,
           onHintChange: setWalkHint,
+          onThemeChange: setThemeMode,
         })}
       </Fragment>
     </ScreenPhone>

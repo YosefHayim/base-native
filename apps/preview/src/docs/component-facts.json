@@ -397,8 +397,8 @@
       "needsSvg": true
     },
     "npx touchmade add edit-profile-screen": {
-      "files": 52,
-      "kilobytes": 214,
+      "files": 57,
+      "kilobytes": 232,
       "needsSvg": true
     },
     "npx touchmade add editable-text": {
@@ -1247,8 +1247,8 @@
       "needsSvg": false
     },
     "npx touchmade add settings-screen": {
-      "files": 50,
-      "kilobytes": 209,
+      "files": 55,
+      "kilobytes": 228,
       "needsSvg": true
     },
     "npx touchmade add shape-loader": {

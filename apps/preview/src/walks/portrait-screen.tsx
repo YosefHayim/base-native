@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 import type { AvatarDrawingFamily } from 'touchmade/avatar'
 import { useDesign } from 'touchmade/design-provider'
@@ -9,7 +10,9 @@ import { ScreenPicture } from 'touchmade/screen-picture'
 import { type Person, pictureWords } from './messages-data'
 
 interface PortraitScreenProps {
-  person: Person
+  person: Pick<Person, 'id' | 'name' | 'isGroup'>
+  // A photo of any size. Without it, the name gets its own drawing.
+  picture?: ReactNode
   insets: ScreenInsets
   onBack: () => void
 }
@@ -19,6 +22,7 @@ const PORTRAIT_SIDE = 300
 // The photo of a person or a group, large and on black.
 export function PortraitScreen({
   person,
+  picture,
   insets,
   onBack,
 }: PortraitScreenProps) {
@@ -54,6 +58,7 @@ export function PortraitScreen({
                   <ScreenPicture
                     drawing={drawing}
                     name={person.name}
+                    picture={picture}
                     side={PORTRAIT_SIDE}
                   />
                 </FlyingPicture>

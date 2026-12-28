@@ -93,7 +93,20 @@ export const localFiles = {
     link.download = name
     link.click()
   },
+
+  async saveText(name: string, text: string) {
+    const address = URL.createObjectURL(new Blob([text]))
+    const link = document.createElement('a')
+
+    link.href = address
+    link.download = name
+    link.click()
+    // The browser still reads the text right after the press.
+    setTimeout(URL.revokeObjectURL, KEEPS_TEXT_MILLISECONDS, address)
+  },
 }
+
+const KEEPS_TEXT_MILLISECONDS = 10_000
 
 // Not every browser can draw every photo, such as one in HEIC. It then goes as
 // a file.

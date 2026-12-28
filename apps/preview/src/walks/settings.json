@@ -1,0 +1,199 @@
+{
+  "screens": {
+    "settings": "Settings",
+    "profile": "Your profile",
+    "portrait": "Your photo",
+    "editProfile": "Edit your profile",
+    "firing": "A firing",
+    "notifications": "Notifications",
+    "notice": "What happened",
+    "privacy": "Privacy choices",
+    "legal": "Terms and privacy",
+    "help": "Help",
+    "feedback": "Write to the team",
+    "invite": "Invite friends",
+    "password": "New password",
+    "paywall": "Get Kiln Plus",
+    "plan": "Kiln Plus",
+    "deleteAccount": "Delete your account",
+    "signIn": "Sign in"
+  },
+  "hints": {
+    "settings": "Everything here opens or changes something. Search for dark and choose it: the phone follows",
+    "profile": "Press the photo, a firing or Edit",
+    "portrait": "Close it, and the photo goes back to its place",
+    "editProfile": "Choose a photo of yours. It stays in this browser and is gone after a reload",
+    "firing": "The curve belongs to Kiln Plus. Nothing is charged here",
+    "firingWithPlus": "Touch the curve to read the heat",
+    "notifications": "Answer Omer in the row, or open the kiln that cooled down",
+    "notice": "Back leads to the list, and this one is read now",
+    "privacy": "Change a switch and save it. The settings remember",
+    "legal": "An example text. A lawyer has to replace it",
+    "help": "Search for cancel, open an answer, then write to us",
+    "feedback": "What you searched for is written already",
+    "feedbackEmpty": "Move the face and write a few words",
+    "invite": "Share the link, and see who comes in",
+    "password": "Eight letters or more. Nothing is kept",
+    "paywall": "Try a plan. Nothing is charged",
+    "plan": "Change the plan or stop it. Nothing is charged",
+    "deleteAccount": "Choose a reason, or hold the button. Signing in brings everything back",
+    "signIn": "Any password opens it again"
+  },
+  "groups": {
+    "plus": "Your plan",
+    "people": "Friends and help"
+  },
+  "rows": {
+    "plus": "Kiln Plus",
+    "plusLine": "Curves, messages and all your kilns",
+    "noPlus": "Not yet",
+    "notifications": "Everything that happened",
+    "unread": "{count} new",
+    "allRead": "All read",
+    "privacy": "What we may keep",
+    "privacyChosen": "Chosen by you",
+    "changedToday": "Changed today",
+    "invite": "Invite friends",
+    "joined": "{count} here",
+    "help": "Help",
+    "helpAlsoCalled": ["support", "questions"],
+    "feedback": "Write to the team",
+    "terms": "Terms of use",
+    "termsChanged": "2 parts are new",
+    "termsAgreed": "You agreed",
+    "policy": "Privacy policy"
+  },
+  "plan": {
+    "title": "Kiln Plus",
+    "plan": "Plan",
+    "year": "Yearly, €39.00",
+    "month": "Monthly, €4.99",
+    "freeUntil": "Free until",
+    "nextPayment": "Next payment",
+    "note": "This is an example, so nothing is charged.",
+    "stop": "Stop Kiln Plus",
+    "freeUntilValue": "Free until {date}",
+    "active": "Active"
+  },
+  "firings": [
+    {
+      "id": "1",
+      "kiln": "Kiln 2",
+      "warmest": "1,240 °C",
+      "duration": "11 hours",
+      "heat": [20, 180, 420, 600, 780, 930, 1060, 1170, 1240, 1180, 860, 38]
+    },
+    {
+      "id": "2",
+      "kiln": "Kiln 1",
+      "warmest": "1,060 °C",
+      "duration": "9 hours",
+      "heat": [20, 120, 310, 520, 700, 860, 980, 1060, 990, 610]
+    },
+    {
+      "id": "3",
+      "kiln": "Kiln 1",
+      "warmest": "1,280 °C",
+      "duration": "12 hours",
+      "heat": [
+        20, 160, 390, 570, 740, 900, 1030, 1140, 1220, 1280, 1210, 900, 240
+      ]
+    }
+  ],
+  "firing": {
+    "kiln": "Kiln",
+    "warmest": "Warmest",
+    "duration": "Took",
+    "day": "Opened",
+    "curve": "The heat, hour by hour",
+    "seeCurve": "See the curve",
+    "curveLine": "Every firing keeps its curve with Kiln Plus.",
+    "hour": "{hour} h",
+    "degrees": "{amount} °C"
+  },
+  "notice": {
+    "when": "When",
+    "from": "From"
+  },
+  "toasts": {
+    "photo": "Your new photo is in",
+    "profileLink": "The address of your profile is copied",
+    "inviteLink": "Your link is copied. Send it to a friend",
+    "notCopied": "This browser didn't let us copy",
+    "plus": "Kiln Plus is on",
+    "plusOff": "Kiln Plus is off",
+    "keepPlus": "Keep it",
+    "undo": "Undo",
+    "noEmails": "No more emails from us",
+    "terms": "You agreed to the new terms",
+    "review": "Your app opens its page in the store here",
+    "copy": "Your copy is ready",
+    "copyFailed": "The copy couldn't be made here"
+  },
+  "store": {
+    "title": "Kiln Plus",
+    "year": "€39.00 a year, first 7 days free. This is an example, so nothing is charged.",
+    "month": "€4.99 a month. This is an example, so nothing is charged.",
+    "yes": "Get it",
+    "no": "Not now"
+  },
+  "privacy": {
+    "purposes": [
+      {
+        "id": "signed-in",
+        "title": "Keep you signed in",
+        "line": "A key on this phone",
+        "necessaryBecause": "Without it you would sign in every time.",
+        "keeps": ["A random number"],
+        "keptFor": "Until you sign out"
+      },
+      {
+        "id": "firings",
+        "title": "Keep your firings",
+        "line": "So you find every curve again",
+        "necessaryBecause": "Without it your profile would be empty.",
+        "keeps": ["Your pieces", "The heat of your kilns"],
+        "keptFor": "Until you delete your account"
+      },
+      {
+        "id": "crashes",
+        "title": "Repair what breaks",
+        "line": "When the app closes by itself, we learn where it happened.",
+        "keeps": ["Kind of phone", "The last screen"],
+        "keptFor": "90 days",
+        "sharedWith": ["Tallywell"]
+      },
+      {
+        "id": "ideas",
+        "title": "Show you glazes you may like",
+        "line": "From what you fired before.",
+        "keeps": ["Your glazes"],
+        "keptFor": "6 months"
+      }
+    ]
+  },
+  "invitation": {
+    "link": "kiln.example/noa",
+    "code": "NOA-482",
+    "justNow": "Joined just now"
+  },
+  "profileLink": "kiln.example/@{userName}",
+  "lookedFor": "I looked for “{search}” in the help and didn't find it.",
+  "losses": [
+    { "id": "pieces", "count": 148, "label": "pieces with their photos" },
+    { "id": "firings", "count": 31, "label": "firings with their curves" },
+    { "id": "followers", "count": 1204, "label": "people who follow you" }
+  ],
+  "reasons": {
+    "emails": "Too many emails",
+    "lessEmails": "Turn off all emails instead",
+    "private": "I worry about my data",
+    "seePrivacy": "Choose what we keep instead",
+    "missing": "Something is missing",
+    "tellTeam": "Tell the team instead",
+    "unused": "I don't use it"
+  },
+  "deletedOn": "2027-04-11T12:00:00",
+  "copyLine": "One file, straight to you",
+  "dataFile": "kiln-noa.json"
+}

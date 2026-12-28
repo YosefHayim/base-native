@@ -1,11 +1,5 @@
 import { useState } from 'react'
-import type { ScreenInsets } from 'touchmade/screen-frame'
-import {
-  type SettingsGroup,
-  type SettingsPerson,
-  SettingsScreen,
-  type SettingsWords,
-} from 'touchmade/settings-screen'
+import { type SettingsRow, SettingsScreen } from 'touchmade/settings-screen'
 
 import copy from '@/copy/settings-screen.json'
 
@@ -14,13 +8,6 @@ import { exampleApp } from './example-app'
 interface SettingsExampleProps {
   // Keeps what was changed while another screen is open.
   settings: ReturnType<typeof useExampleSettings>
-  person?: SettingsPerson
-  words?: Partial<SettingsWords>
-  insets?: ScreenInsets
-  onPassword?: () => void
-  onSignOut?: () => void
-  onDelete?: () => void
-  onBack?: () => void
 }
 
 async function refuseSound() {
@@ -51,131 +38,125 @@ export function useExampleSettings() {
   }
 }
 
-// The settings of an app for potters. Everything on it can be changed.
-export function SettingsExample({
-  settings,
-  person = copy.person,
-  words = {},
-  insets = { top: 0, bottom: 0 },
-  onPassword = exampleApp.opensAnotherScreen,
-  onSignOut = exampleApp.opensAnotherScreen,
-  onDelete = exampleApp.opensAnotherScreen,
-  onBack = exampleApp.opensAnotherScreen,
-}: SettingsExampleProps) {
-  const groups: SettingsGroup[] = [
+// The rows that change something right where they stand. An app adds its own.
+export function listSettingRows(
+  settings: ReturnType<typeof useExampleSettings>,
+) {
+  const look: SettingsRow[] = [
     {
-      id: 'look',
-      title: copy.groups.look,
-      rows: [
-        {
-          ...copy.appearance,
-          kind: 'choice',
-          id: 'appearance',
-          icon: 'moon',
-          chosenId: settings.appearance,
-          onChoose: settings.setAppearance,
-        },
-        {
-          ...copy.language,
-          kind: 'choice',
-          id: 'language',
-          icon: 'globe',
-          chosenId: settings.language,
-          onChoose: settings.setLanguage,
-        },
-      ],
+      ...copy.appearance,
+      kind: 'choice',
+      id: 'appearance',
+      icon: 'moon',
+      chosenId: settings.appearance,
+      onChoose: settings.setAppearance,
     },
     {
-      id: 'news',
-      title: copy.groups.news,
-      note: copy.groups.newsNote,
-      rows: [
-        {
-          ...copy.firing,
-          kind: 'switch',
-          id: 'firing',
-          icon: 'flame',
-          checked: settings.isFiringOn,
-          onChange: settings.setIsFiringOn,
-        },
-        {
-          ...copy.summary,
-          kind: 'switch',
-          id: 'summary',
-          icon: 'mail',
-          checked: settings.isSummaryOn,
-          onChange: settings.setIsSummaryOn,
-        },
-        {
-          ...copy.sound,
-          kind: 'switch',
-          id: 'sound',
-          icon: 'volume',
-          checked: false,
-          onChange: refuseSound,
-        },
-      ],
-    },
-    {
-      id: 'privacy',
-      title: copy.groups.privacy,
-      rows: [
-        {
-          ...copy.visible,
-          kind: 'switch',
-          id: 'visible',
-          icon: 'eye',
-          checked: settings.isVisible,
-          onChange: settings.setIsVisible,
-        },
-        {
-          ...copy.faceId,
-          kind: 'switch',
-          id: 'face-id',
-          icon: 'fingerprint',
-          checked: settings.isFaceIdOn,
-          onChange: settings.setIsFaceIdOn,
-        },
-      ],
-    },
-    {
-      id: 'account',
-      title: copy.groups.account,
-      rows: [
-        {
-          ...copy.password,
-          kind: 'link',
-          id: 'password',
-          icon: 'key',
-          onPress: onPassword,
-        },
-        { ...copy.storage, kind: 'value', id: 'storage', icon: 'cloud' },
-        {
-          kind: 'action',
-          id: 'sign-out',
-          title: copy.signOut,
-          icon: 'log-out',
-          onPress: onSignOut,
-        },
-        {
-          kind: 'danger',
-          id: 'delete-account',
-          title: copy.deleteAccount,
-          icon: 'delete',
-          onPress: onDelete,
-        },
-      ],
+      ...copy.language,
+      kind: 'choice',
+      id: 'language',
+      icon: 'globe',
+      chosenId: settings.language,
+      onChoose: settings.setLanguage,
     },
   ]
 
+  const news: SettingsRow[] = [
+    {
+      ...copy.firing,
+      kind: 'switch',
+      id: 'firing',
+      icon: 'flame',
+      checked: settings.isFiringOn,
+      onChange: settings.setIsFiringOn,
+    },
+    {
+      ...copy.summary,
+      kind: 'switch',
+      id: 'summary',
+      icon: 'mail',
+      checked: settings.isSummaryOn,
+      onChange: settings.setIsSummaryOn,
+    },
+    {
+      ...copy.sound,
+      kind: 'switch',
+      id: 'sound',
+      icon: 'volume',
+      checked: false,
+      onChange: refuseSound,
+    },
+  ]
+
+  const privacy: SettingsRow[] = [
+    {
+      ...copy.visible,
+      kind: 'switch',
+      id: 'visible',
+      icon: 'eye',
+      checked: settings.isVisible,
+      onChange: settings.setIsVisible,
+    },
+    {
+      ...copy.faceId,
+      kind: 'switch',
+      id: 'face-id',
+      icon: 'fingerprint',
+      checked: settings.isFaceIdOn,
+      onChange: settings.setIsFaceIdOn,
+    },
+  ]
+
+  return { look, news, privacy }
+}
+
+// The settings of an app for potters. Everything on it can be changed.
+export function SettingsExample({ settings }: SettingsExampleProps) {
+  const { look, news, privacy } = listSettingRows(settings)
+
   return (
     <SettingsScreen
-      groups={groups}
-      insets={insets}
-      person={person}
+      groups={[
+        { id: 'look', title: copy.groups.look, rows: look },
+        {
+          id: 'news',
+          title: copy.groups.news,
+          note: copy.groups.newsNote,
+          rows: news,
+        },
+        { id: 'privacy', title: copy.groups.privacy, rows: privacy },
+        {
+          id: 'account',
+          title: copy.groups.account,
+          rows: [
+            {
+              ...copy.password,
+              kind: 'link',
+              id: 'password',
+              icon: 'key',
+              onPress: exampleApp.opensAnotherScreen,
+            },
+            { ...copy.storage, kind: 'value', id: 'storage', icon: 'cloud' },
+            {
+              kind: 'action',
+              id: 'sign-out',
+              title: copy.signOut,
+              icon: 'log-out',
+              onPress: exampleApp.opensAnotherScreen,
+            },
+            {
+              kind: 'danger',
+              id: 'delete-account',
+              title: copy.deleteAccount,
+              icon: 'delete',
+              onPress: exampleApp.opensAnotherScreen,
+            },
+          ],
+        },
+      ]}
+      person={copy.person}
       version={copy.version}
-      words={words}
-      onBack={onBack}
+      onBack={exampleApp.opensAnotherScreen}
     />
   )
 }

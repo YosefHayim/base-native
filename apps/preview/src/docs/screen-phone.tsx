@@ -1,6 +1,7 @@
 import { type ReactNode, useContext, useLayoutEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
+import type { ThemeMode } from 'touchmade/theme-toggle'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 
 import en from '@/en.json'
@@ -12,6 +13,7 @@ import {
   type WindowGround,
 } from './stage/stage-state'
 import { StartAgain } from './start-again'
+import { ThemeScope } from './theme-scope'
 import { WalkNote, type WalkNoteWords } from './walk-note'
 
 // Below this the words of Start again would push the hint away.
@@ -27,6 +29,8 @@ interface ScreenPhoneProps {
   onStartAgain?: () => void
   // Changes with the screens of a walk, and stays beside that button.
   walkHint?: string | undefined
+  // The phone and its app can be dark on a light page. Null follows the page.
+  themeMode?: ThemeMode | null
   children: ReactNode
 }
 
@@ -38,6 +42,7 @@ export function ScreenPhone({
   hasLightSigns = false,
   onStartAgain,
   walkHint,
+  themeMode = null,
   children,
 }: ScreenPhoneProps) {
   const ground = useContext(ScreenGroundContext)
@@ -53,6 +58,7 @@ export function ScreenPhone({
         hasLightSigns={hasLightSigns}
         hint={hint}
         isFull={isFull}
+        themeMode={themeMode}
         walkNote={walkNote}
         onStartAgain={onStartAgain}
       >
@@ -64,7 +70,7 @@ export function ScreenPhone({
   if (ground.kind == 'window') {
     return (
       <WindowOnStage ground={ground} walkNote={walkNote}>
-        {children}
+        <ThemeScope themeMode={themeMode}>{children}</ThemeScope>
       </WindowOnStage>
     )
   }
@@ -75,6 +81,7 @@ export function ScreenPhone({
       hasLightSigns={hasLightSigns}
       hint={hint}
       isFull={isFull}
+      themeMode={themeMode}
       walkNote={walkNote}
       onStartAgain={onStartAgain}
     >
@@ -116,6 +123,7 @@ interface PhoneOnStageProps {
   walkNote: WalkNoteWords | null
   isFull: boolean
   hasLightSigns: boolean
+  themeMode: ThemeMode | null
   onStartAgain: (() => void) | undefined
   children: ReactNode
 }
@@ -126,6 +134,7 @@ function PhoneOnStage({
   walkNote,
   isFull,
   hasLightSigns,
+  themeMode,
   onStartAgain,
   children,
 }: PhoneOnStageProps) {
@@ -151,14 +160,16 @@ function PhoneOnStage({
 
   return (
     <View>
-      <PhoneStage
-        device={device}
-        hasLightSigns={hasLightSigns}
-        isFull={isFull}
-        width={phoneWidth}
-      >
-        {children}
-      </PhoneStage>
+      <ThemeScope themeMode={themeMode}>
+        <PhoneStage
+          device={device}
+          hasLightSigns={hasLightSigns}
+          isFull={isFull}
+          width={phoneWidth}
+        >
+          {children}
+        </PhoneStage>
+      </ThemeScope>
 
       {walkNote != null && (
         <View
@@ -188,6 +199,7 @@ interface PhoneWithSwitchProps {
   walkNote: WalkNoteWords | null
   isFull: boolean
   hasLightSigns: boolean
+  themeMode: ThemeMode | null
   onStartAgain: (() => void) | undefined
   children: ReactNode
 }
@@ -197,6 +209,7 @@ function PhoneWithSwitch({
   walkNote,
   isFull,
   hasLightSigns,
+  themeMode,
   onStartAgain,
   children,
 }: PhoneWithSwitchProps) {
@@ -222,9 +235,15 @@ function PhoneWithSwitch({
         <ToggleGroupItem value="android">{en.screenAndroid}</ToggleGroupItem>
       </ToggleGroup>
 
-      <PhoneStage device={device} hasLightSigns={hasLightSigns} isFull={isFull}>
-        {children}
-      </PhoneStage>
+      <ThemeScope themeMode={themeMode}>
+        <PhoneStage
+          device={device}
+          hasLightSigns={hasLightSigns}
+          isFull={isFull}
+        >
+          {children}
+        </PhoneStage>
+      </ThemeScope>
 
       {walkNote != null && <WalkNote {...walkNote} />}
       {walkNote == null && onStartAgain != null && (

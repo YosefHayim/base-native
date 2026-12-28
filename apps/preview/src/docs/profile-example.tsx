@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Icon } from 'touchmade/icon'
 import {
   type ProfilePerson,
@@ -12,8 +13,13 @@ import copy from '@/copy/profile-screen.json'
 
 interface ProfileExampleProps {
   person?: ProfilePerson
+  picture?: ReactNode
+  flyingPictureId?: string
   words?: Partial<ProfileWords>
   insets?: ScreenInsets
+  onOpenPicture?: () => void
+  // Without it, the firings are only shown.
+  onOpenFiring?: (firingId: string) => void
   onBack?: () => void
   onEdit?: () => void
   onShare?: () => void
@@ -27,18 +33,24 @@ function doNothing() {}
 // A potter's own page: how often she works, what came out of the kiln, where she is.
 export function ProfileExample({
   person = copy.person,
+  picture,
+  flyingPictureId,
   words,
   insets,
+  onOpenPicture,
+  onOpenFiring,
   onBack = doNothing,
   onEdit = doNothing,
   onShare = doNothing,
 }: ProfileExampleProps) {
   return (
     <ProfileScreen
+      flyingPictureId={flyingPictureId}
       insets={insets}
       numberEffect="count"
       numbers={copy.numbers}
       person={person}
+      picture={picture}
       sections={[
         {
           id: 'days',
@@ -59,7 +71,11 @@ export function ProfileExample({
                     line={firing.line}
                     title={firing.title}
                     value={firing.value}
-                    onPress={doNothing}
+                    {...(onOpenFiring != null && {
+                      onPress() {
+                        onOpenFiring(firing.id)
+                      },
+                    })}
                   />
                 )
               })}
@@ -78,7 +94,6 @@ export function ProfileExample({
               <ScreenRow
                 sign={<Icon height={22} name="globe" width={22} />}
                 title={copy.about.rows[1]?.title ?? ''}
-                onPress={doNothing}
               />
               <ScreenRow
                 sign={<Icon height={22} name="calendar" width={22} />}
@@ -91,6 +106,7 @@ export function ProfileExample({
       words={words}
       onBack={onBack}
       onEdit={onEdit}
+      onOpenPicture={onOpenPicture}
       onShare={onShare}
     />
   )

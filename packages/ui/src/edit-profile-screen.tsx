@@ -13,6 +13,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { FlyingPicture } from './flying-picture'
 import type { SharedWords } from './language'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
@@ -93,6 +94,9 @@ interface EditProfileScreenProps {
   defaultProfile?: EditedProfile
   // A photo of any size, cut round. Without it, the name gets its own drawing.
   picture?: ReactNode
+  // Inside of a FlyingPictureRoom, the picture flies from and to other screens
+  // that show one with this id.
+  flyingPictureId?: string | undefined
   aboutLength?: number
   words?: Partial<EditProfileWords>
   insets?: ScreenInsets
@@ -106,6 +110,7 @@ interface EditProfileScreenProps {
 export function EditProfileScreen({
   defaultProfile = EMPTY_PROFILE,
   picture,
+  flyingPictureId,
   aboutLength = 160,
   words: ownWords,
   insets,
@@ -328,12 +333,15 @@ export function EditProfileScreen({
       title={words.title}
       onBack={backAction}
     >
-      <PictureButton
-        label={words.choosePicture}
-        name={drawnName}
-        picture={picture}
-        onPress={onChoosePicture}
-      />
+      <PictureButton label={words.choosePicture} onPress={onChoosePicture}>
+        <FlyingPicture id={flyingPictureId} side={PICTURE_SIDE}>
+          <ScreenPicture
+            name={drawnName}
+            picture={picture}
+            side={PICTURE_SIDE}
+          />
+        </FlyingPicture>
+      </PictureButton>
 
       <View style={looks.fields}>
         <ScreenField
@@ -380,16 +388,16 @@ export function EditProfileScreen({
 
 interface PictureButtonProps {
   label: string
-  name: string
-  picture: ReactNode
+  // The picture.
+  children: ReactNode
   onPress: (() => void) | undefined
 }
 
-function PictureButton({ label, name, picture, onPress }: PictureButtonProps) {
+function PictureButton({ label, children, onPress }: PictureButtonProps) {
   const looks = useLooks(describeLooks)
 
   if (onPress == null) {
-    return <ScreenPicture name={name} picture={picture} side={PICTURE_SIDE} />
+    return children
   }
 
   function pickPictureLook({ pressed }: PressableStateCallbackType) {
@@ -403,7 +411,7 @@ function PictureButton({ label, name, picture, onPress }: PictureButtonProps) {
       style={pickPictureLook}
       onPress={onPress}
     >
-      <ScreenPicture name={name} picture={picture} side={PICTURE_SIDE} />
+      {children}
       <Text style={looks.pictureWords}>{label}</Text>
     </Pressable>
   )

@@ -1,7 +1,6 @@
 {
   "title": "Paywall screen",
   "description": "Plans, a trial and the real days people pay on. It keeps to the store rules: the full price is the clearest thing, with restore, terms and privacy in reach.",
-  "hint": "Choose a plan and watch the days change. Terms and Privacy open the real screens.",
   "states": {
     "trial": "A free trial",
     "trialLine": "The reminder and the first payment, on their real days",
@@ -120,9 +119,6 @@
     "failed": "When onSubscribe or onRestore throws. Default That didn't go through, and nothing was charged. Try again."
   },
   "cardRefused": "Your card was refused, and nothing was charged",
-  "paidTitle": "You have Kiln Plus",
-  "paidLine": "Here your own app goes on.",
-  "startOver": "Show the paywall again",
   "offer": "Get Kiln Plus",
   "offerLine": "It watches the heat, so you can go home.",
   "benefits": [

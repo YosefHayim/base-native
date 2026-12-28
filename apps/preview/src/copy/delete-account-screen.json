@@ -1,7 +1,6 @@
 {
   "title": "Delete account screen",
   "description": "Apple wants every app with accounts to let people delete theirs inside the app. This one shows what goes with it: the numbers run down while you hold.",
-  "hint": "Hold the button and watch the numbers. Let go early and they all come back.",
   "losses": [
     { "id": "recipes", "count": 214, "label": "recipes you saved" },
     { "id": "photos", "count": 1386, "label": "photos from dinners" },
