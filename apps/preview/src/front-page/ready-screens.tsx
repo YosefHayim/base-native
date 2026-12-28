@@ -1,4 +1,4 @@
-import { InboxScreen, type InboxStatus } from 'touchmade/inbox-screen'
+import type { InboxStatus } from 'touchmade/inbox-screen'
 
 import {
   type CatalogueLiveEntry,
@@ -6,12 +6,11 @@ import {
   pickLiveEntries,
 } from '@/docs/catalogue'
 import { componentGroups } from '@/docs/component-groups'
-import { exampleApp } from '@/docs/example-app'
 import { HoverLink } from '@/docs/hover-link'
-import { exampleConversations } from '@/docs/inbox-example'
 import { writeWithKitCounts } from '@/docs/kit-counts'
 import { PhoneStage } from '@/docs/phone-stage'
 
+import { LateInbox } from './late-inbox'
 import { WhenNear } from './when-near'
 import words from './words.json'
 
@@ -62,12 +61,7 @@ export function ReadyScreens() {
             <figure key={name}>
               <WhenNear style={{ width: PHONE_SIDE, height: PHONE_HEIGHT }}>
                 <PhoneStage device="iphone" width={PHONE_SIDE}>
-                  <InboxScreen
-                    conversations={pickConversations(isEmpty)}
-                    status={status}
-                    onCompose={exampleApp.opensAnotherScreen}
-                    onOpen={exampleApp.opensAnotherScreen}
-                  />
+                  <LateInbox isEmpty={isEmpty} status={status} />
                 </PhoneStage>
               </WhenNear>
               <figcaption>{name}</figcaption>
@@ -90,11 +84,3 @@ export function ReadyScreens() {
 }
 
 const PHONE_HEIGHT = 554
-
-function pickConversations(isEmpty: boolean) {
-  if (isEmpty) {
-    return []
-  }
-
-  return exampleConversations
-}

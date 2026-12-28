@@ -18,6 +18,28 @@ const lateParts = [
   { name: 'Profile screen', files: `${SCRIPT_FOLDER}/profile-phone-*` },
 ]
 
+const waysToLeave = [
+  {
+    wayToLeave: 'pressed Escape',
+    leave(page) {
+      return page.keyboard.press('Escape')
+    },
+  },
+  {
+    wayToLeave: 'went on with Tab',
+    leave(page) {
+      return page.keyboard.press('Tab')
+    },
+  },
+  {
+    wayToLeave: 'scrolled down',
+    async leave(page) {
+      await page.mouse.move(700, 200)
+      await page.mouse.wheel(0, 500)
+    },
+  },
+]
+
 let site
 
 async function openSite() {
@@ -133,7 +155,54 @@ function describeLateScripts() {
     30_000,
   )
 
-  test('a part whose script is lost keeps its place, and the next press asks for it again', async function asksAgain() {
+  test.each(waysToLeave)(
+    'a part that was still loading stays in its row after somebody $wayToLeave',
+    async function staysAfterLeaving({ leave }) {
+      const page = await openEmptyPage(laptop)
+      const { promise: isReleased, resolve: release } = Promise.withResolvers()
+      const [{ name, files }] = lateParts
+
+      await page.route(files, async function sendLater(route) {
+        await isReleased
+        await route.continue()
+      })
+      await openFrontPage(page)
+      await pressPart(page, name)
+
+      const slot = page.getByRole('button', { name: `Try ${name}` })
+      const wait = slot.locator('[data-wait]')
+
+      await wait.waitFor()
+      expect(await slot.getAttribute('aria-busy')).toBe('true')
+
+      await leave(page)
+      await wait.waitFor({ state: 'detached' })
+      release()
+      await waitUntilAlive(slot)
+      await page.waitForTimeout(TIME_TO_OPEN)
+
+      expect(await page.getByRole('dialog', { name }).count()).toBe(0)
+      await page.close()
+    },
+    30_000,
+  )
+
+  test('a press on a part whose script is lost leads to the page of its component', async function leadsToItsPage() {
+    const page = await openEmptyPage(laptop)
+    const [{ name, files }] = lateParts
+
+    await page.route(files, function answerThatItIsGone(route) {
+      return route.fulfill({ status: 404, body: '' })
+    })
+    await openFrontPage(page)
+    await page.waitForTimeout(TIME_TO_OPEN)
+    await pressPart(page, name)
+    await page.waitForURL('**/components/checkout-screen')
+    await page.locator('#docs-scroller #stage-title').waitFor()
+    await page.close()
+  }, 30_000)
+
+  test('a press on a part whose script was lost asks for it again', async function asksAgain() {
     const page = await openEmptyPage(laptop)
     const [{ name, files }] = lateParts
 
@@ -141,17 +210,10 @@ function describeLateScripts() {
       return route.abort()
     })
     await openFrontPage(page)
-    await pressPart(page, name)
     await page.waitForTimeout(TIME_TO_OPEN)
-
-    const stage = page.getByRole('dialog', { name })
-
-    expect(await stage.count()).toBe(0)
-    expect(await page.locator('h1').count()).toBe(1)
-
     await page.unroute(files)
     await pressPart(page, name)
-    await waitUntilAlive(stage)
+    await waitUntilAlive(page.getByRole('dialog', { name }))
     await page.close()
   }, 30_000)
 

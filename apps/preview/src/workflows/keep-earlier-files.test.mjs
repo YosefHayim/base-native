@@ -22,12 +22,13 @@ const liveFolder = join(playFolder, 'live')
 let server
 let liveAddress
 
-// The live site never answers for the first, and with an error for the second.
-const SILENT_FILE = '/_expo/static/js/silent.js'
+// The live site never answers for these, and with an error for the other one.
+const SILENT_FILES = '/_expo/static/js/silent'
+const SILENT_FILE = `${SILENT_FILES}.js`
 const BROKEN_FILE = '/_expo/static/js/broken.js'
 
 async function sendLiveFile(request, response) {
-  if (request.url == SILENT_FILE) {
+  if (request.url.startsWith(SILENT_FILES)) {
     return
   }
 
@@ -135,6 +136,25 @@ describe('a deploy of the website', function describeDeploy() {
 
     expect(lostFiles).toEqual([])
     expect(report).toHaveBeenCalledWith('Kept 45 of 47 files of the live site.')
+  })
+
+  test('gives up on a silent live site before the deploy runs out of time', async function givesUp() {
+    const silentFiles = Array.from({ length: 200 }, function name(_, number) {
+      return `${SILENT_FILES.slice(1)}-${number}.js`
+    })
+
+    writeFileSync(
+      join(liveFolder, 'built-files.json'),
+      JSON.stringify(silentFiles),
+    )
+
+    const folder = join(playFolder, 'silent')
+    const report = vi.spyOn(console, 'info')
+
+    writeBuiltFile(folder, '_expo/static/js/own.js')
+    await keepEarlierFiles({ folder, liveAddress, longestTime: 300 })
+
+    expect(report).toHaveBeenCalledWith('Kept 0 of 200 files of the live site.')
   })
 
   test('leaves its own list for the next deploy when the live site is silent', async function leavesList() {

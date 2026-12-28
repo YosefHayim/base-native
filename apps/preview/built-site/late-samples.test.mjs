@@ -63,6 +63,18 @@ function countEmptyCards(place) {
   }).length
 }
 
+// React leaves its marks on every element that it looks after. A picture from
+// the build has none.
+function countCardsThatWork(place) {
+  const samples = [...place.querySelectorAll('[data-testid=gallery-sample]')]
+
+  return samples.filter(function isAlive({ firstElementChild }) {
+    return Object.keys(firstElementChild ?? {}).some(function isMark(name) {
+      return name.startsWith('__react')
+    })
+  }).length
+}
+
 function describeLateSamples() {
   beforeAll(openSite)
   afterAll(closeSite)
@@ -91,6 +103,34 @@ function describeLateSamples() {
 
     expect(await message.count()).toBe(0)
     expect(await allComponents.evaluate(countEmptyCards)).toBe(0)
+    await page.close()
+  }, 40000)
+
+  test('opened directly without its samples, all components say so, keep their pictures, and come after "Try again"', async function saysSoOnDirectVisit() {
+    const page = await site.browser.newPage({
+      viewport: { width: 1280, height: 900 },
+    })
+
+    await loseSampleFiles(page)
+    await page.goto(`${site.address}/components`)
+
+    const message = page.locator('#page-wait').getByRole('alert')
+    const allComponents = page.locator('#docs-page:has(#forms)')
+
+    await message.waitFor()
+
+    expect(await message.innerText()).toContain("didn't load")
+    expect(await allComponents.evaluate(countEmptyCards)).toBe(0)
+
+    await page.unroute(SAMPLE_FILES)
+    await message.getByRole('button', { name: 'Try again' }).click()
+    await expect
+      .poll(function countLivingCards() {
+        return allComponents.evaluate(countCardsThatWork)
+      })
+      .toBeGreaterThan(0)
+
+    expect(await message.count()).toBe(0)
     await page.close()
   }, 40000)
 

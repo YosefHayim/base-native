@@ -23,6 +23,7 @@ export function createLateParts<
   const partsThatArrived = new Map<string, ComponentType<Props>>()
   const lostParts = new Set<Name>()
   const arrivalListeners = new Set<() => void>()
+  const lossListeners = new Set<(name: Name) => void>()
 
   async function keepPart(name: Name) {
     try {
@@ -37,6 +38,10 @@ export function createLateParts<
       return Part
     } catch (error) {
       lostParts.add(name)
+
+      for (const noticeLoss of lossListeners) {
+        noticeLoss(name)
+      }
 
       throw error
     }
@@ -92,6 +97,14 @@ export function createLateParts<
 
       return function stopFollowing() {
         arrivalListeners.delete(noticeArrival)
+      }
+    },
+
+    followLosses(noticeLoss: (name: Name) => void) {
+      lossListeners.add(noticeLoss)
+
+      return function stopFollowing() {
+        lossListeners.delete(noticeLoss)
       }
     },
 

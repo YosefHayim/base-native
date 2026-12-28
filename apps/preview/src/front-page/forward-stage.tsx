@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
+import { Spinner } from 'touchmade/spinner'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import { docsColors } from '@/docs/docs-colors'
@@ -23,6 +24,8 @@ interface ForwardStageProps {
   // The part that stands in the middle, or the last one, while it goes back.
   part: RowPart | null
   isOpen: boolean
+  // The next part was asked for, but its script isn't there yet.
+  isWaiting: boolean
   themeMode: ThemeMode
   middleRef: RefObject<HTMLDivElement | null>
   wayBackRef: RefObject<HTMLDivElement | null>
@@ -49,6 +52,7 @@ function watchNothing() {
 export function ForwardStage({
   part,
   isOpen,
+  isWaiting,
   themeMode,
   middleRef,
   wayBackRef,
@@ -209,6 +213,12 @@ export function ForwardStage({
       </button>
 
       <div ref={middleRef} id="forward-middle" />
+
+      {isOpen && isWaiting && (
+        <div data-wait="">
+          <Spinner size="lg" />
+        </div>
+      )}
 
       <button
         aria-label={words.forward.next}

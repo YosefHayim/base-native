@@ -5,6 +5,7 @@ import {
   memo,
   useState,
 } from 'react'
+import { Spinner } from 'touchmade/spinner'
 import { sharedHeadingLevel } from 'touchmade/text'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
@@ -34,6 +35,8 @@ interface RowSlotProps extends PlacedPart {
   chosen: ChosenPart
   // The keyboard enters a row at one part and walks on with the arrows.
   isReachable: boolean
+  // Pressed, but its script isn't there yet.
+  isAwaited: boolean
 }
 
 interface RowSlotAgainProps extends Omit<PlacedPart, 'isShownFirst'> {
@@ -117,6 +120,7 @@ export function RowSlot({
   part,
   themeMode,
   isReachable,
+  isAwaited,
   isAwake,
   isShownFirst,
 }: RowSlotProps) {
@@ -131,6 +135,7 @@ export function RowSlot({
     // The row hears the keys and presses for all of its parts.
     // biome-ignore lint/a11y/useSemanticElements: no buttons inside a <button>
     <div
+      aria-busy={isAwaited}
       aria-label={words.scene.open.replace('{name}', part.name)}
       data-part={chosen.partIndex}
       data-side={chosen.side}
@@ -147,6 +152,11 @@ export function RowSlot({
         showcaseId={`${SHOWCASE_ID_START}${slotId}`}
         themeMode={themeMode}
       />
+      {isAwaited && (
+        <div data-wait="">
+          <Spinner size="lg" />
+        </div>
+      )}
     </div>
   )
 }
