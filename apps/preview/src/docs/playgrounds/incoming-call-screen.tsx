@@ -3,6 +3,7 @@ import { IncomingCallScreen } from 'touchmade/incoming-call-screen'
 import copy from '@/copy/incoming-call-screen.json'
 import en from '@/en.json'
 
+import { messagesKitParts } from '@/walks/messages-kit-parts'
 import { exampleApp, listAnswers } from '../example-app'
 import { giveFace } from '../example-people'
 import { createPlayground } from '../playground-section/playground'
@@ -17,6 +18,7 @@ const refuse = exampleApp.saysNo({ message: copy.busy })
 export const incomingCallScreenPlayground = createPlayground({
   control: IncomingCallScreen,
   apiRows: copy.api,
+  otherKitParts: messagesKitParts,
   importsByPath: { 'touchmade/incoming-call-screen': { IncomingCallScreen } },
   isScreen: true,
   start: (

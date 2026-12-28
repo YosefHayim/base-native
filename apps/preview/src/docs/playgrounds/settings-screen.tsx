@@ -6,9 +6,9 @@ import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 import { SettingsScreen } from 'touchmade/settings-screen'
 import { SignInScreen } from 'touchmade/sign-in-screen'
 import { StreakMap } from 'touchmade/streak-map'
-
 import copy from '@/copy/settings-screen.json'
 import en from '@/en.json'
+import { settingsKitParts } from '@/walks/settings-kit-parts'
 
 import { exampleApp } from '../example-app'
 import { giveFace } from '../example-people'
@@ -21,6 +21,7 @@ export const settingsScreenPlayground = createPlayground({
   control: SettingsScreen,
   apiRows: copy.api,
   otherKitParts: [
+    ...settingsKitParts,
     DeleteAccountScreen,
     EditProfileScreen,
     NewPasswordScreen,

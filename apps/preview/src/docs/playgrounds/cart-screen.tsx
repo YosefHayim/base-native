@@ -2,10 +2,10 @@ import { CartScreen } from 'touchmade/cart-screen'
 import { CheckoutScreen } from 'touchmade/checkout-screen'
 import { OrderTrackingScreen } from 'touchmade/order-tracking-screen'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
-
 import shop from '@/copy/buying-flow.json'
 import copy from '@/copy/cart-screen.json'
 import en from '@/en.json'
+import { shopKitParts } from '@/walks/shop-kit-parts'
 
 import { exampleApp, listAnswers } from '../example-app'
 import { createPlayground, runsLine } from '../playground-section/playground'
@@ -36,6 +36,7 @@ export const cartScreenPlayground = createPlayground({
   control: CartScreen,
   apiRows: copy.api,
   otherKitParts: [
+    ...shopKitParts,
     CheckoutScreen,
     OrderTrackingScreen,
     ScreenRow,

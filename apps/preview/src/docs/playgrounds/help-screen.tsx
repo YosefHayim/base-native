@@ -1,8 +1,8 @@
 import { HelpScreen } from 'touchmade/help-screen'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
-
 import copy from '@/copy/help-screen.json'
 import en from '@/en.json'
+import { settingsKitParts } from '@/walks/settings-kit-parts'
 
 import { exampleApp } from '../example-app'
 import { createPlayground } from '../playground-section/playground'
@@ -15,7 +15,7 @@ const opensScreen = {
 export const helpScreenPlayground = createPlayground({
   control: HelpScreen,
   apiRows: copy.api,
-  otherKitParts: [ScreenRow, ScreenRowGroup],
+  otherKitParts: [...settingsKitParts, ScreenRow, ScreenRowGroup],
   importsByPath: { 'touchmade/help-screen': { HelpScreen } },
   isScreen: true,
   start: (

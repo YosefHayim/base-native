@@ -10,10 +10,10 @@ import {
   TableHeader,
   TableRow,
 } from 'touchmade/table'
-
 import shop from '@/copy/buying-flow.json'
 import copy from '@/copy/checkout-screen.json'
 import en from '@/en.json'
+import { shopKitParts } from '@/walks/shop-kit-parts'
 
 import { exampleApp } from '../example-app'
 import { createPlayground, runsLine } from '../playground-section/playground'
@@ -93,6 +93,7 @@ export const checkoutScreenPlayground = createPlayground({
   control: CheckoutScreen,
   apiRows: copy.api,
   otherKitParts: [
+    ...shopKitParts,
     Table,
     TableBody,
     TableCell,

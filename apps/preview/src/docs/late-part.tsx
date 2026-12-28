@@ -1,7 +1,7 @@
 import {
   type ComponentType,
-  type CSSProperties,
   type Dispatch,
+  type HTMLAttributes,
   type RefObject,
   type SetStateAction,
   use,
@@ -76,15 +76,14 @@ export function useLatePartsTogether<
   }
 }
 
-interface BuiltPictureProps<Name extends string, Props extends object> {
+// The rest describes the element that the part itself will stand in too.
+interface BuiltPictureProps<Name extends string, Props extends object>
+  extends HTMLAttributes<HTMLDivElement> {
   parts: LateParts<Name, Props>
   name: Name
   // Whether somebody sees it, or will soon.
   isNear: boolean
   placeRef?: RefObject<HTMLDivElement | null>
-  testId?: string
-  className?: string
-  style?: CSSProperties
   onArrival: Dispatch<SetStateAction<ComponentType<Props> | null>>
 }
 
@@ -94,10 +93,8 @@ export function BuiltPicture<Name extends string, Props extends object>({
   name,
   isNear,
   placeRef,
-  testId,
-  className,
-  style,
   onArrival,
+  ...place
 }: BuiltPictureProps<Name, Props>) {
   useEffect(
     function loadWhenNear() {
@@ -132,13 +129,11 @@ export function BuiltPicture<Name extends string, Props extends object>({
 
   return (
     <div
-      className={className}
-      data-testid={testId}
+      {...place}
       ref={placeRef}
       suppressHydrationWarning
       // biome-ignore lint/security/noDangerouslySetInnerHtml: always empty, so React keeps what the build drew.
       dangerouslySetInnerHTML={PICTURE_OF_THE_BUILD}
-      style={style}
     />
   )
 }

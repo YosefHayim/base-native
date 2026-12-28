@@ -65,12 +65,12 @@ function SamplePicture({ href, isFarDown, onArrival }: SamplePictureProps) {
 
   return (
     <BuiltPicture
+      data-testid="gallery-sample"
       isNear={isNear}
       name={href}
       parts={loadedSamples}
       placeRef={place}
       style={samplePlace}
-      testId="gallery-sample"
       onArrival={onArrival}
     />
   )

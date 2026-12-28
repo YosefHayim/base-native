@@ -11,9 +11,9 @@ import { SignInScreen } from 'touchmade/sign-in-screen'
 import { SignUpScreen } from 'touchmade/sign-up-screen'
 import { Table, TableBody, TableCell, TableRow } from 'touchmade/table'
 import { type WelcomePage, WelcomeScreen } from 'touchmade/welcome-screen'
-
 import copy from '@/copy/welcome-screen.json'
 import en from '@/en.json'
+import { accountKitParts } from '@/walks/account-kit-parts'
 
 import { exampleApp } from '../example-app'
 import { createPlayground } from '../playground-section/playground'
@@ -74,6 +74,7 @@ export const welcomeScreenPlayground = createPlayground({
   control: WelcomeScreen,
   apiRows: copy.api,
   otherKitParts: [
+    ...accountKitParts,
     QuestionsScreen,
     EmailCodeScreen,
     ForgotPasswordScreen,

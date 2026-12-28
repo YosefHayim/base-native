@@ -3,6 +3,7 @@ import { FeedbackScreen } from 'touchmade/feedback-screen'
 import copy from '@/copy/feedback-screen.json'
 import en from '@/en.json'
 
+import { settingsKitParts } from '@/walks/settings-kit-parts'
 import { exampleApp, listAnswers } from '../example-app'
 import { createPlayground } from '../playground-section/playground'
 
@@ -19,6 +20,7 @@ const opensScreen = {
 export const feedbackScreenPlayground = createPlayground({
   control: FeedbackScreen,
   apiRows: copy.api,
+  otherKitParts: settingsKitParts,
   importsByPath: { 'touchmade/feedback-screen': { FeedbackScreen } },
   isScreen: true,
   start: (

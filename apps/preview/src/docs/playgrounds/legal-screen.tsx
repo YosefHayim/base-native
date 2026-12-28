@@ -1,8 +1,8 @@
 import { HelpScreen } from 'touchmade/help-screen'
 import { LegalScreen } from 'touchmade/legal-screen'
-
 import copy from '@/copy/legal-screen.json'
 import en from '@/en.json'
+import { settingsKitParts } from '@/walks/settings-kit-parts'
 
 import { exampleApp, listAnswers } from '../example-app'
 import { createPlayground } from '../playground-section/playground'
@@ -17,7 +17,7 @@ const opensScreen = {
 export const legalScreenPlayground = createPlayground({
   control: LegalScreen,
   apiRows: copy.api,
-  otherKitParts: [HelpScreen],
+  otherKitParts: [...settingsKitParts, HelpScreen],
   importsByPath: { 'touchmade/legal-screen': { LegalScreen } },
   isScreen: true,
   start: (

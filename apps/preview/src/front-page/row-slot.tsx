@@ -13,7 +13,6 @@ import { SharedShowcaseId } from '@/docs/showcase-sheet'
 
 import { loadedRowParts } from './loaded-row-parts'
 import type { RowPart, RowSide } from './row-part'
-import type { RowPartName } from './row-part-loaders'
 import words from './words.json'
 
 export interface ChosenPart {
@@ -47,8 +46,7 @@ interface PartCarrierProps extends PlacedPart {
 }
 
 interface LivePartProps extends Pick<PlacedPart, 'isAwake' | 'isShownFirst'> {
-  name: RowPartName
-  height: number
+  part: RowPart
   showcaseId: string
 }
 
@@ -76,15 +74,14 @@ function writePartSize({ width, height, scale = 1 }: RowPart): PartSize {
 // Drawn again only by itself, never because something around it changed. The
 // title of a screen stands below the headings of the page.
 const LivePart = memo(function LivePart({
-  name,
-  height,
+  part,
   showcaseId,
   isAwake,
   isShownFirst,
 }: LivePartProps) {
   const { Part, showPart } = useLatePart({
     parts: loadedRowParts,
-    name,
+    name: part.name,
     isShownFirst,
     isLeftOut: false,
   })
@@ -93,10 +90,12 @@ const LivePart = memo(function LivePart({
     return (
       <BuiltPicture
         key="picture"
+        data-body=""
+        data-look={part.look}
         isNear={isAwake}
-        name={name}
+        name={part.name}
         parts={loadedRowParts}
-        style={{ minHeight: height }}
+        style={{ minHeight: part.height }}
         onArrival={showPart}
       />
     )
@@ -105,7 +104,7 @@ const LivePart = memo(function LivePart({
   return (
     <sharedHeadingLevel.Provider value={3}>
       <SharedShowcaseId.Provider value={showcaseId}>
-        <div key="part">
+        <div key="part" data-body="" data-look={part.look}>
           <Part />
         </div>
       </SharedShowcaseId.Provider>
@@ -205,15 +204,12 @@ function PartCarrier({
     >
       {wasAwake && (
         <Activity mode={pickActivityMode(isAwake)}>
-          <div data-body="" data-look={part.look}>
-            <LivePart
-              height={part.height}
-              isAwake={isAwake}
-              isShownFirst={isShownFirst}
-              name={part.name}
-              showcaseId={showcaseId}
-            />
-          </div>
+          <LivePart
+            isAwake={isAwake}
+            isShownFirst={isShownFirst}
+            part={part}
+            showcaseId={showcaseId}
+          />
         </Activity>
       )}
     </div>

@@ -8,9 +8,9 @@ import { type Question, QuestionsScreen } from 'touchmade/questions-screen'
 import { SignInScreen } from 'touchmade/sign-in-screen'
 import { SignUpScreen } from 'touchmade/sign-up-screen'
 import { WelcomeScreen } from 'touchmade/welcome-screen'
-
 import copy from '@/copy/questions-screen.json'
 import en from '@/en.json'
+import { accountKitParts } from '@/walks/account-kit-parts'
 
 import { exampleApp, listAnswers } from '../example-app'
 import { createPlayground } from '../playground-section/playground'
@@ -47,6 +47,7 @@ export const questionsScreenPlayground = createPlayground({
   control: QuestionsScreen,
   apiRows: copy.api,
   otherKitParts: [
+    ...accountKitParts,
     WelcomeScreen,
     EmailCodeScreen,
     ForgotPasswordScreen,
