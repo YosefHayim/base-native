@@ -1,4 +1,4 @@
-import { View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import { useThemeSpread } from 'touchmade/use-theme-spread'
 
@@ -7,12 +7,65 @@ import { PageThemeToggle } from '@/docs/page-theme-toggle'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 import { storeThemeMode } from '@/docs/theme-document'
 import { usePageTheme } from '@/docs/use-page-theme'
+import {
+  SCENE_NAMES,
+  type SceneName,
+  useAllScenes,
+} from '@/theme-effects/use-all-scenes'
 
 const buttonLabels = { light: copy.ownDark, dark: copy.ownLight }
 
+const SCENE_APIS: Record<SceneName, string> = {
+  skeleton: 'spread={skeletonScene}',
+  screw: 'spread={screwScene}',
+  swallow: 'spread={swallowScene}',
+  'air-cushion': 'spread={airCushionScene}',
+  ball: 'spread={ballScene}',
+  zip: 'spread={zipScene}',
+  skater: 'spread={skaterScene}',
+  cat: 'spread={catScene}',
+  penguin: 'spread={penguinScene}',
+  octopus: 'spread={octopusScene}',
+  sign: 'spread={signScene}',
+  letter: 'spread={letterScene}',
+}
+
+// Room for the figures that look out of the button. The button of a scene is 44
+// high, so nothing moves when the scenes arrive.
+const looks = StyleSheet.create({
+  sceneRoom: {
+    minHeight: 32 + 44 + 12,
+    paddingTop: 32,
+    paddingBottom: 12,
+  },
+})
+
 export function ThemeTogglePreview() {
+  const findScene = useAllScenes()
+
   return (
     <SampleBoard>
+      <SampleGroup note={copy.sceneNote} title={copy.sceneTitle}>
+        {SCENE_NAMES.map(function showScene(name) {
+          const scene = findScene(name)
+
+          return (
+            <SampleCase
+              key={name}
+              api={SCENE_APIS[name]}
+              name={copy.sceneNames[name]}
+              span="half"
+            >
+              <View style={looks.sceneRoom}>
+                {scene != null && (
+                  <PageThemeToggle label={copy.themeLabel} spread={scene} />
+                )}
+              </View>
+            </SampleCase>
+          )
+        })}
+      </SampleGroup>
+
       <SampleGroup note={copy.startNote} title={copy.startTitle}>
         <SampleCase api={copy.circleApi} name={copy.circleName} span="third">
           <PageThemeToggle label={copy.themeLabel} spread="circle" />

@@ -6,9 +6,15 @@ import {
   useRef,
   useState,
 } from 'react'
-import { I18nManager, Platform, type ViewInstance } from 'react-native'
+import {
+  type GestureResponderEvent,
+  I18nManager,
+  Platform,
+  type ViewInstance,
+} from 'react-native'
 import { useAppDesign } from './design-provider'
 import { useDirection } from './direction'
+import type { SceneChoice, SceneControls, ThemeChange } from './scene-choice'
 import { readStatusBarHeight } from './status-bar-height'
 import { canSpreadOverPage, spreadOverPage } from './theme-page-spread'
 import { ThemeSpreadLayer } from './theme-spread-layer'
@@ -19,8 +25,9 @@ export type ThemeMode = 'light' | 'dark'
 
 interface ThemeSpreadSettings {
   colorMode: ThemeMode
-  onColorModeChange: (themeMode: ThemeMode) => void
-  spread?: ThemeSpread | undefined
+  onColorModeChange: (themeMode: ThemeMode, change?: ThemeChange) => void
+  // The name of an effect, or a whole scene such as skeletonScene.
+  spread?: ThemeSpread | SceneChoice | undefined
   duration?: number | undefined
 }
 
@@ -28,6 +35,9 @@ interface ThemeSpreadParts {
   buttonRef: RefObject<ViewInstance | null>
   changeTheme: () => void
   layer: ReactNode
+  // Only for a button that a scene draws itself, like the ThemeToggle.
+  isButtonDrawnByScene: boolean
+  pullHandlers: object
 }
 
 // One press that has not reached the screen yet.
@@ -45,15 +55,18 @@ interface CoveringPress {
 export function useThemeSpread({
   colorMode,
   onColorModeChange,
-  spread = 'none',
-  duration = 800,
+  spread: chosenSpread = 'none',
+  duration,
 }: ThemeSpreadSettings): ThemeSpreadParts {
   const appDesign = useAppDesign()
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
-  const spreadMilliseconds = duration * timeScale
+  const spreadMilliseconds = (duration ?? USUAL_MILLISECONDS) * timeScale
   const isRightToLeft = useIsRightToLeft()
   const buttonRef = useRef<ViewInstance>(null)
+  const { spread, scene } = splitChoice(chosenSpread)
+  const sceneControls = useRef<SceneControls>(null)
+  const [isButtonDrawnByScene, setIsButtonDrawnByScene] = useState(false)
   const waitingPress = useRef<ThemePress | null>(null)
   const latestOnColorModeChange = useRef(onColorModeChange)
   const [covering, setCovering] = useState<CoveringPress | null>(null)
@@ -85,6 +98,12 @@ export function useThemeSpread({
   }, [])
 
   function changeTheme() {
+    if (sceneControls.current?.canPlay) {
+      sceneControls.current.play()
+
+      return
+    }
+
     const button = buttonRef.current
 
     // Without the button there is no place to start from.
@@ -172,26 +191,79 @@ export function useThemeSpread({
     setCovering(null)
   }
 
-  if (covering == null || spread == 'none') {
-    return { buttonRef, changeTheme, layer: null }
+  function startTouch(event: GestureResponderEvent) {
+    sceneControls.current?.startTouch(event)
   }
 
-  const { press, start } = covering
-  const coveringDesign = appDesign[press.newMode]
+  function moveTouch(event: GestureResponderEvent) {
+    sceneControls.current?.moveTouch(event)
+  }
+
+  function endTouch() {
+    sceneControls.current?.endTouch()
+  }
+
+  // The button itself answers every touch, so the pull reads the plain touches.
+  let pullHandlers: object = {
+    cancelable: false,
+    onTouchStart: startTouch,
+    onTouchMove: moveTouch,
+    onTouchEnd: endTouch,
+    onTouchCancel: endTouch,
+  }
+
+  // In a browser the scene listens to the button by itself.
+  if (Platform.OS == 'web') {
+    pullHandlers = {}
+  }
+
+  let scenePlayer: ReactNode = null
+
+  if (scene != null && isMotionReduced == false) {
+    // eslint-disable-next-line react-hooks/refs -- only read while a scene plays
+    scenePlayer = scene.showPlayer({
+      buttonRef,
+      colorMode,
+      controlsRef: sceneControls,
+      duration,
+      isOnStage: isButtonDrawnByScene,
+      onColorModeChange,
+      onStageChange: setIsButtonDrawnByScene,
+    })
+  }
 
   const layer = (
-    <ThemeSpreadLayer
-      key={press.newMode}
-      color={coveringDesign.background}
-      milliseconds={spreadMilliseconds}
-      spread={spread}
-      start={start}
-      onCovered={press.tellApp}
-      onGone={removeLayer}
-    />
+    <>
+      {scenePlayer}
+
+      {covering != null && spread != 'none' && (
+        <ThemeSpreadLayer
+          key={covering.press.newMode}
+          color={appDesign[covering.press.newMode].background}
+          milliseconds={spreadMilliseconds}
+          spread={spread}
+          start={covering.start}
+          onCovered={covering.press.tellApp}
+          onGone={removeLayer}
+        />
+      )}
+    </>
   )
 
-  return { buttonRef, changeTheme, layer }
+  return { buttonRef, changeTheme, isButtonDrawnByScene, layer, pullHandlers }
+}
+
+// Where a scene can't play, for example without ThemeScenePages on a phone, the
+// new theme fades in.
+function splitChoice(spread: ThemeSpread | SceneChoice): {
+  spread: ThemeSpread
+  scene: SceneChoice | null
+} {
+  if (typeof spread == 'string') {
+    return { spread, scene: null }
+  }
+
+  return { spread: 'fade', scene: spread }
 }
 
 // A phone follows its own language, the web follows the DirectionProvider.
@@ -214,6 +286,8 @@ function pickOtherMode(themeMode: ThemeMode): ThemeMode {
 }
 
 function doNothing() {}
+
+const USUAL_MILLISECONDS = 800
 
 // Some apps save the choice first, or refuse it. The page never waits longer.
 const LONGEST_WAIT_MILLISECONDS = 300

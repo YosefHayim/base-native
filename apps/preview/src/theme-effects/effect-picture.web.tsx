@@ -7,7 +7,13 @@ import { ThemeScope } from '@/docs/theme-scope'
 import { effectClock } from './clock'
 import { drawEffect } from './draw-effect'
 import type { EffectPictureProps } from './effect-picture'
-import { type EffectMoment, HALFWAY_TO_DARK, readEffectMoment } from './loop'
+import {
+  calmDown,
+  type EffectMoment,
+  HALFWAY_TO_DARK,
+  type LeftOutMovement,
+  readEffectMoment,
+} from './loop'
 import { ReadingScreen } from './reading-screen'
 import { READING_SCREEN } from './reading-screen-size'
 
@@ -17,6 +23,7 @@ export function EffectPicture({ spread, startTime }: EffectPictureProps) {
   const pictureRef = useRef<HTMLDivElement>(null)
   const lightRef = useRef<HTMLDivElement>(null)
   const darkRef = useRef<HTMLDivElement>(null)
+  const leftOut = useRef<LeftOutMovement>({ newTheme: null })
 
   useEffect(
     function playEffect() {
@@ -43,8 +50,12 @@ export function EffectPicture({ spread, startTime }: EffectPictureProps) {
         return
       }
 
-      function drawBox(clockMilliseconds: number) {
-        const moment = readEffectMoment(clockMilliseconds, startTime)
+      function drawBox(clockMilliseconds: number, isPagePlaying: boolean) {
+        const moment = calmDown(
+          readEffectMoment(clockMilliseconds, startTime),
+          leftOut.current,
+          isPagePlaying,
+        )
         const isResting =
           shownMoment?.newTheme == moment.newTheme &&
           shownMoment.progress == moment.progress

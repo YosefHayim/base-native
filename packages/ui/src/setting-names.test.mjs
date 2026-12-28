@@ -38,6 +38,7 @@ const wrappersAndIcons = [
   'IllustrationIcon',
   'Text',
   'TextInput',
+  'ThemeScenePages',
 ]
 
 const wrapperAndIconEndings = ['Mark', 'Portal', 'Provider']
