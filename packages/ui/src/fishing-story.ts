@@ -1,7 +1,7 @@
 import { findDrawingSize } from './figure-parts'
 import {
   type FishingRod,
-  findCrank,
+  findBackGrip,
   findRodTip,
   type Line,
 } from './fishing-rod'
@@ -319,7 +319,7 @@ export function poseFisher(moment: FishingMoment): FishingPose {
       leftShoulder: findShoulder(neck, body, -1),
       rightShoulder: findShoulder(neck, body, 1),
       leftHand: rod.grip,
-      rightHand: findCrank(rod),
+      rightHand: findBackGrip(rod),
       ...dangleFeet(moment, { pelvis, scale, out }),
       lowestY: Number.MAX_SAFE_INTEGER,
       clipHalfWidth: Number.MAX_SAFE_INTEGER,
@@ -389,7 +389,7 @@ function holdRod({
     bend = 62 * weight
   }
 
-  const grip = mixPoints({ x: -10.5, y: -5.5 }, { x: -7, y: -10.5 }, heave)
+  const grip = mixPoints({ x: -19, y: -4.5 }, { x: -15.5, y: -9.5 }, heave)
   const lineOut = readTrack(story.lineOut, seconds)
 
   return {
@@ -400,7 +400,7 @@ function holdRod({
       ROD_LENGTH *
       findDrawingSize(screen) *
       readTrack(story.rodLength, seconds),
-    cranked: (1 - lineOut) * 3 + 0.4,
+    reeled: (1 - lineOut) * 3 + 0.4,
     size: findDrawingSize(screen),
   }
 }

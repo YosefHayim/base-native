@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { bendRod, findCrank } from './fishing-rod'
+import { bendRod, findBackGrip } from './fishing-rod'
 import { findHangingPoint, fishingScene } from './fishing-scene'
 import { type FishingPose, pickFishingStory, poseFisher } from './fishing-story'
 import { reachWithArms } from './skeleton-kid'
@@ -65,16 +65,21 @@ describe.each(STORIES)(
   function describeStory(story) {
     const { bite, end } = pickFishingStory(story.isGettingDark)
 
-    test('both hands hold the rod while the line is out', function holdsTheRod() {
+    test('both hands hold the rod while the line is out, one behind the other', function holdsTheRod() {
       for (const seconds of listSeconds(HOLDS_FROM, end - 0.4)) {
         const { kid, rod } = poseAt(story, seconds)
         const arms = reachWithArms(kid)
+        const palmWidth = 2 * 2.3 * kid.scale
 
         expect(measure(arms.left.end, rod.grip), `${seconds}`).toBeLessThan(0.5)
         expect(
-          measure(arms.right.end, findCrank(rod)),
+          measure(arms.right.end, findBackGrip(rod)),
           `${seconds}`,
         ).toBeLessThan(0.5)
+        expect(
+          measure(arms.left.end, arms.right.end),
+          `${seconds}`,
+        ).toBeGreaterThan(palmWidth * 1.3)
       }
     })
 

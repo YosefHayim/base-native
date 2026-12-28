@@ -1,4 +1,4 @@
-import { drawFishingLine, drawRod } from './fishing-rod'
+import { drawFishingLine, drawRod, SHORTEST_ROD } from './fishing-rod'
 import {
   FISHING_THE_NIGHT,
   FISHING_THE_SUN,
@@ -221,7 +221,7 @@ function drawFisher(
   const { body, hands } = drawKid(pose.kid)
   let line: SceneShape[] = []
 
-  if (pose.rod.length > 12) {
+  if (pose.rod.length > SHORTEST_ROD) {
     line = drawFishingLine(pose.line, pose.size)
   }
 

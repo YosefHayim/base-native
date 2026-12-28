@@ -19,8 +19,8 @@ export interface FishingRod {
   // How far the weight bends it from the grip to the tip, in degrees.
   bend: number
   length: number
-  // How far the crank has turned, in full turns.
-  cranked: number
+  // How far the reel has turned, in full turns.
+  reeled: number
   // How large everything is drawn. 1 on a phone.
   size: number
 }
@@ -32,13 +32,16 @@ export interface Line {
   slack: number
 }
 
+export const SHORTEST_ROD = 22
+
 const PARTS = 14
-const HANDLE = 13
-const REEL_FROM_GRIP = 8
-const REEL_RADIUS = 5
-const CRANK = 6.5
+const BETWEEN_HANDS = 17
+const REEL_FROM_GRIP = 12
+const REEL_BELOW_ROD = 6.5
+const REEL_RADIUS = 6.5
+const KNOB_RADIUS = 1.8
 const LINE_WIDTH = 1.5
-const HOOK_COLOR = '#d4683f'
+const ORANGE = '#d4683f'
 
 const TO_RADIANS = Math.PI / 180
 
@@ -67,29 +70,31 @@ export function findRodTip(rod: FishingRod): Point {
   return bendRod(rod).at(-1) ?? rod.grip
 }
 
-// The second hand turns the crank of the reel.
-export function findCrank(rod: FishingRod): Point {
-  const reel = findReel(rod)
-
-  return moveAlongAngle(reel, rod.cranked * Math.PI * 2, CRANK * rod.size)
+// The second hand holds the rod further back.
+export function findBackGrip({ grip, angle, size }: FishingRod): Point {
+  return stepAlongRod(grip, angle + 180, BETWEEN_HANDS * size)
 }
 
-function findReel(rod: FishingRod): Point {
-  return stepAlongRod(rod.grip, rod.angle + 180, REEL_FROM_GRIP * rod.size)
+// The reel hangs below the rod, in front of both hands.
+function findReel({ grip, angle, size }: FishingRod): Point {
+  const onRod = stepAlongRod(grip, angle, REEL_FROM_GRIP * size)
+
+  return stepAlongRod(onRod, angle + 90, REEL_BELOW_ROD * size)
 }
 
 export function drawRod(rod: FishingRod): SceneShape[] {
-  const { grip, angle, size } = rod
+  const { size } = rod
 
-  if (rod.length < 4) {
+  // Pushed together it is hidden in the hands.
+  if (rod.length <= SHORTEST_ROD) {
     return []
   }
 
   const points = bendRod(rod)
-  const handleEnd = stepAlongRod(grip, angle + 180, HANDLE * size)
+  const handleEnd = findBackGrip(rod)
   const thickPart = points.slice(0, Math.ceil(PARTS / 2))
   const reel = findReel(rod)
-  const crank = findCrank(rod)
+  const knob = moveAlongAngle(reel, rod.reeled * Math.PI * 2, 3.2 * size)
   const ink = { stroke: 'ink', strokeWidth: LINE_WIDTH * size } as const
 
   const shapes: SceneShape[] = [
@@ -97,17 +102,23 @@ export function drawRod(rod: FishingRod): SceneShape[] {
     {
       path: drawLine([handleEnd, ...thickPart]),
       ...ink,
-      strokeWidth: round(LINE_WIDTH * size * 1.9),
+      strokeWidth: round(LINE_WIDTH * size * 2.2),
     },
     {
       path: drawOval(reel, REEL_RADIUS * size, REEL_RADIUS * size),
-      fill: 'page',
+      fill: ORANGE,
       ...ink,
     },
-    { path: drawLine([reel, crank]), ...ink },
   ]
 
-  return [...drawStickerEdge(shapes, LINE_WIDTH * size), ...shapes]
+  return [
+    ...drawStickerEdge(shapes, LINE_WIDTH * size),
+    ...shapes,
+    {
+      path: drawOval(knob, KNOB_RADIUS * size, KNOB_RADIUS * size),
+      fill: 'page',
+    },
+  ]
 }
 
 export function drawFishingLine(line: Line, size: number): SceneShape[] {
@@ -127,7 +138,7 @@ export function drawFishingLine(line: Line, size: number): SceneShape[] {
     ...drawStickerEdge([thread], 0.9 * size),
     thread,
     { path: HOOK, transform: place, stroke: 'page', strokeWidth: 4.4 },
-    { path: HOOK, transform: place, stroke: HOOK_COLOR, strokeWidth: 2.2 },
+    { path: HOOK, transform: place, stroke: ORANGE, strokeWidth: 2.2 },
   ]
 }
 
