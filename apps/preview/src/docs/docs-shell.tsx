@@ -11,6 +11,7 @@ import { componentLinks, docsGroups } from './docs-groups'
 import { DocsTopBar, topBarHeight } from './docs-top-bar'
 import { ListPreview } from './list-preview/list-preview'
 import { PreviewRoom, useIsInPreviewRoom } from './list-preview/preview-room'
+import { NewsBar } from './news/news-bar'
 import { PageArrivalContext, usePageArrival } from './page-arrival'
 import { PagePreparationContext, usePreparePage } from './page-preparation'
 import { PageTurnLayer, usePageTurn } from './page-turn/use-page-turn'
@@ -85,6 +86,8 @@ function WebsiteFrame({ children }: DocsShellProps) {
   return (
     <PageArrivalContext value={reportNews}>
       <PagePreparationContext value={preparePage}>
+        <NewsBar />
+
         <View style={looks.shell}>
           <DocsTopBar
             isFloating={isFrontPage}

@@ -5,34 +5,42 @@ import { VoiceNote, type VoiceNoteTrim } from 'touchmade/voice-note'
 
 import copy from '@/copy/voice-note.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { tracks } from '@/sound/tracks'
+import { useSoundPart } from '@/sound/use-sound-part'
 
 interface ChatNoteProps {
   label: string
-  seconds: number
+  part: VoiceNoteTrim
   isYours: boolean
 }
 
 interface SentNote {
   id: number
-  seconds: number
+  part: VoiceNoteTrim
 }
 
-const TICK_MILLISECONDS = 100
-const RECEIVED_SECONDS = 14
+const { whistledNote } = tracks
+const wholeNote = { start: 0, end: whistledNote.seconds }
+// The levels of a track were measured this often.
+const LEVELS_IN_A_SECOND = 8
 
 export function VoiceNoteShowcase() {
   const [isRecording, setIsRecording] = useState(false)
-  const [ticks, setTicks] = useState(0)
+  const [heardLevels, setHeardLevels] = useState(0)
+  const [trim, setTrim] = useState(wholeNote)
   const [sentNotes, setSentNotes] = useState<SentNote[]>([])
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [position, setPosition] = useState(0)
 
-  const heard = copy.showcaseLevels
-  const seconds = (ticks * TICK_MILLISECONDS) / 1000
-  const levels = Array.from(Array(ticks).keys(), function hearTick(tick) {
-    return heard[tick % heard.length] ?? 0
+  const seconds = Math.min(
+    heardLevels / LEVELS_IN_A_SECOND,
+    whistledNote.seconds,
+  )
+  const sound = useSoundPart({
+    track: whistledNote,
+    start: trim.start,
+    end: Math.min(trim.end, seconds),
   })
 
+  // This recorder hears the whistled tune, and never asks for a microphone.
   useEffect(
     function listenWhileRecording() {
       if (isRecording == false) {
@@ -40,10 +48,10 @@ export function VoiceNoteShowcase() {
       }
 
       const listening = setInterval(function hearMore() {
-        setTicks(function addTick(before) {
-          return before + 1
+        setHeardLevels(function hearOneLevel(before) {
+          return Math.min(before + 1, whistledNote.levels.length)
         })
-      }, TICK_MILLISECONDS)
+      }, 1000 / LEVELS_IN_A_SECOND)
 
       return function stopListening() {
         clearInterval(listening)
@@ -52,34 +60,11 @@ export function VoiceNoteShowcase() {
     [isRecording],
   )
 
-  useEffect(
-    function moveWhilePlaying() {
-      if (isPlaying == false) {
-        return
-      }
-
-      const playing = setTimeout(function playOn() {
-        const next = position + TICK_MILLISECONDS / 1000
-
-        if (next >= seconds) {
-          setIsPlaying(false)
-          setPosition(0)
-          return
-        }
-
-        setPosition(next)
-      }, TICK_MILLISECONDS)
-
-      return function pausePlaying() {
-        clearTimeout(playing)
-      }
-    },
-    [isPlaying, position, seconds],
-  )
-
   function startListening() {
-    setTicks(0)
-    setPosition(0)
+    sound.setIsPlaying(false)
+    sound.setPosition(0)
+    setTrim(wholeNote)
+    setHeardLevels(0)
     setIsRecording(true)
   }
 
@@ -87,10 +72,9 @@ export function VoiceNoteShowcase() {
     setIsRecording(false)
   }
 
-  function addSentNote(trim: VoiceNoteTrim) {
-    const sent = { id: sentNotes.length, seconds: trim.end - trim.start }
-
-    setSentNotes([...sentNotes, sent])
+  function addSentNote(part: VoiceNoteTrim) {
+    sound.setIsPlaying(false)
+    setSentNotes([...sentNotes, { id: sentNotes.length, part }])
   }
 
   return (
@@ -108,7 +92,7 @@ export function VoiceNoteShowcase() {
         <ChatNote
           isYours={false}
           label={copy.showcaseReceived}
-          seconds={RECEIVED_SECONDS}
+          part={wholeNote}
         />
 
         {sentNotes.slice(-2).map(function showSentNote(sent) {
@@ -117,56 +101,43 @@ export function VoiceNoteShowcase() {
               isYours={true}
               key={sent.id}
               label={copy.showcaseYours}
-              seconds={sent.seconds}
+              part={sent.part}
             />
           )
         })}
       </View>
 
-      <VoiceNote
-        levels={levels}
-        onCancel={stopListening}
-        onPlayingChange={setIsPlaying}
-        onSeek={setPosition}
-        onSend={addSentNote}
-        onStart={startListening}
-        onStop={stopListening}
-        playing={isPlaying}
-        position={position}
-        seconds={seconds}
-      />
+      <View style={looks.recorder}>
+        <VoiceNote
+          levels={whistledNote.levels.slice(0, heardLevels)}
+          onCancel={stopListening}
+          onPlayingChange={sound.setIsPlaying}
+          onSeek={sound.setPosition}
+          onSend={addSentNote}
+          onStart={startListening}
+          onStop={stopListening}
+          onTrimChange={setTrim}
+          playing={sound.isPlaying}
+          position={sound.position}
+          seconds={seconds}
+        />
+        <Text style={looks.day}>{copy.showcaseRecorderNote}</Text>
+      </View>
     </ShowcaseSheet>
   )
 }
 
-function ChatNote({ label, seconds, isYours }: ChatNoteProps) {
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [position, setPosition] = useState(0)
-
-  useEffect(
-    function moveWhilePlaying() {
-      if (isPlaying == false) {
-        return
-      }
-
-      const playing = setTimeout(function playOn() {
-        const next = position + TICK_MILLISECONDS / 1000
-
-        if (next >= seconds) {
-          setIsPlaying(false)
-          setPosition(0)
-          return
-        }
-
-        setPosition(next)
-      }, TICK_MILLISECONDS)
-
-      return function pausePlaying() {
-        clearTimeout(playing)
-      }
-    },
-    [isPlaying, position, seconds],
+function ChatNote({ label, part, isYours }: ChatNoteProps) {
+  const { start, end } = part
+  const sound = useSoundPart({ track: whistledNote, start, end })
+  const levels = whistledNote.levels.slice(
+    Math.floor(start * LEVELS_IN_A_SECOND),
+    Math.ceil(end * LEVELS_IN_A_SECOND),
   )
+
+  function seekInPart(place: number) {
+    sound.setPosition(start + place)
+  }
 
   return (
     <View
@@ -176,12 +147,12 @@ function ChatNote({ label, seconds, isYours }: ChatNoteProps) {
     >
       <VoiceNote
         layout="note"
-        levels={copy.showcaseLevels}
-        onPlayingChange={setIsPlaying}
-        onSeek={setPosition}
-        playing={isPlaying}
-        position={position}
-        seconds={seconds}
+        levels={levels}
+        onPlayingChange={sound.setIsPlaying}
+        onSeek={seekInPart}
+        playing={sound.isPlaying}
+        position={sound.position - start}
+        seconds={end - start}
       />
     </View>
   )
@@ -220,5 +191,8 @@ const looks = StyleSheet.create({
   },
   yours: {
     alignSelf: 'flex-end',
+  },
+  recorder: {
+    gap: 10,
   },
 })

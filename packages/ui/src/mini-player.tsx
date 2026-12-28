@@ -73,6 +73,8 @@ interface MiniPlayerProps {
   children: ReactNode
   playing: boolean
   onPlayingChange: (playing: boolean) => void
+  // Play was pressed, and the sound is still on its way.
+  loading?: boolean
   position?: number
   seconds?: number
   onNext?: () => void
@@ -126,6 +128,7 @@ export function MiniPlayer({
   children,
   playing,
   onPlayingChange,
+  loading = false,
   position,
   seconds = 0,
   onNext,
@@ -807,12 +810,14 @@ export function MiniPlayer({
               <Pressable
                 accessibilityLabel={playWords}
                 accessibilityRole="button"
+                aria-busy={playing && loading}
                 disabled={isOpen}
                 onPress={togglePlaying}
                 style={pickButtonLook}
               >
                 <PlayPauseMark
                   color={design.foreground}
+                  loading={loading}
                   playing={playing}
                   side={28}
                 />
@@ -839,7 +844,7 @@ export function MiniPlayer({
           {position != null && seconds > 0 && (
             <Animated.View style={[looks.progressPlace, { opacity: barLight }]}>
               <BarProgress
-                playing={playing}
+                playing={playing && loading == false}
                 position={position}
                 seconds={seconds}
               />

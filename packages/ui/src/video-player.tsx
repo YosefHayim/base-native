@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
   type GestureResponderEvent,
   Image,
@@ -11,6 +11,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { AspectRatio } from './aspect-ratio'
+import { LoadingMark } from './audio-player-marks'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -20,9 +21,13 @@ import { useWords } from './use-words'
 import {
   type SeekDirection,
   type VideoClock,
+  type VideoPreload,
   VideoSurface,
+  type VideoSurfaceProps,
   type VolumeDirection,
 } from './video-surface'
+
+export type { VideoSurfaceProps } from './video-surface'
 
 const englishWords = {
   // Only heard, with a screen reader.
@@ -52,6 +57,11 @@ interface VideoPlayerProps {
   size?: VideoPlayerSize
   thumbnailUrl?: string
   showThumbnailOverlay?: boolean
+  // How long the film is, for a film that loads nothing before the first press.
+  seconds?: number
+  preload?: VideoPreload
+  // Your own player in place of the browser's, such as expo-video on a phone.
+  renderVideo?: (surface: VideoSurfaceProps) => ReactNode
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
@@ -463,18 +473,23 @@ export function VideoPlayer({
   size = 'md',
   thumbnailUrl,
   videoUrl,
+  seconds = 0,
+  preload = 'metadata',
+  renderVideo,
   style,
   entrance,
 }: VideoPlayerProps) {
+  const design = useDesign()
   const looks = useLooks(describeLooks)
   const [isPlaying, setIsPlaying] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
   const [hasStarted, setHasStarted] = useState(false)
   const [hasEnded, setHasEnded] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
   const [volume, setVolume] = useState(1)
   const [playbackRate, setPlaybackRate] = useState<PlaybackRate>(1)
   const [currentSeconds, setCurrentSeconds] = useState(0)
-  const [durationSeconds, setDurationSeconds] = useState(0)
+  const [durationSeconds, setDurationSeconds] = useState(seconds)
   const [seekSeconds, setSeekSeconds] = useState(0)
   const [seekToken, setSeekToken] = useState(0)
   const [fullscreenAsk, setFullscreenAsk] = useState(0)
@@ -524,16 +539,24 @@ export function VideoPlayer({
 
   function handlePlayFailed() {
     setIsPlaying(false)
+    setIsLoading(false)
+  }
+
+  function handlePaused() {
+    setIsPlaying(false)
   }
 
   function handleTime(clock: VideoClock) {
     setCurrentSeconds(clock.currentSeconds)
-    setDurationSeconds(clock.durationSeconds)
+
+    if (Number.isFinite(clock.durationSeconds) && clock.durationSeconds > 0) {
+      setDurationSeconds(clock.durationSeconds)
+    }
   }
 
-  function handleSeek(seconds: number) {
-    setSeekSeconds(seconds)
-    setCurrentSeconds(seconds)
+  function handleSeek(wantedSeconds: number) {
+    setSeekSeconds(wantedSeconds)
+    setCurrentSeconds(wantedSeconds)
     setSeekToken(function bumpSeek(seen) {
       return seen + 1
     })
@@ -559,28 +582,41 @@ export function VideoPlayer({
     setTrackWidth(width)
   }
 
+  const surface: VideoSurfaceProps = {
+    fullscreenAsk,
+    isMuted,
+    isPlaying,
+    playbackRate,
+    posterUrl,
+    preload,
+    seekSeconds,
+    seekToken,
+    videoUrl,
+    volume,
+    onEnded: handleEnded,
+    onFullscreen: handleFullscreenPress,
+    onLoadingChange: setIsLoading,
+    onPaused: handlePaused,
+    onPlayFailed: handlePlayFailed,
+    onSeekStep: handleSeekStep,
+    onTime: handleTime,
+    onToggleMute: handleMutePress,
+    onTogglePlay: handlePlayPress,
+    onVolumeStep: handleVolumeStep,
+  }
+
   return (
     <Entrance preset={entrance} style={style}>
       <AspectRatio ratio={16 / 9}>
         <View style={looks.stage}>
-          <VideoSurface
-            fullscreenAsk={fullscreenAsk}
-            isMuted={isMuted}
-            isPlaying={isPlaying}
-            playbackRate={playbackRate}
-            seekSeconds={seekSeconds}
-            seekToken={seekToken}
-            videoUrl={videoUrl}
-            volume={volume}
-            onEnded={handleEnded}
-            onFullscreen={handleFullscreenPress}
-            onPlayFailed={handlePlayFailed}
-            onSeekStep={handleSeekStep}
-            onTime={handleTime}
-            onToggleMute={handleMutePress}
-            onTogglePlay={handlePlayPress}
-            onVolumeStep={handleVolumeStep}
-          />
+          {renderVideo?.(surface)}
+          {renderVideo == null && <VideoSurface {...surface} />}
+
+          {isPlaying && isLoading && (
+            <View aria-hidden pointerEvents="none" style={looks.loading}>
+              <LoadingMark color={design.destructiveForeground} side={44} />
+            </View>
+          )}
 
           <Poster
             isVisible={showsPoster}
@@ -623,6 +659,15 @@ function describeLooks(design: Design) {
       backgroundColor: design.scrim,
     },
     poster: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    loading: {
       position: 'absolute',
       top: 0,
       right: 0,

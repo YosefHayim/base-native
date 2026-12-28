@@ -19,6 +19,7 @@ import { docsColors } from './docs-colors'
 import { type DocsGroup, docsGroups } from './docs-groups'
 import { DocsNavLink, scrollListToCurrentPage } from './docs-nav-link'
 import { createFilterWait } from './filter-wait'
+import { GroupSign } from './header-menu/group-sign'
 import { foldGroup, ListLiquid } from './list-liquid/list-liquid'
 import {
   closeGroup,
@@ -240,6 +241,9 @@ function ListGroup({ group, isOpen }: ListGroupProps) {
       >
         <View testID="group-arrow">
           <Icon height={14} name="chevron-right" width={14} />
+        </View>
+        <View testID="group-sign">
+          <GroupSign groupId={group.id} />
         </View>
         <Text style={looks.groupLabel}>{group.title}</Text>
         <Text style={looks.groupCount}>{group.links.length}</Text>

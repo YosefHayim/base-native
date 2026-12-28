@@ -71,6 +71,8 @@ function dropReactNativeAlias(alias: Alias) {
 const config: StorybookConfig = {
   stories: ['../src/stories/**/*.stories.tsx'],
   addons: ['@storybook/addon-vitest'],
+  // The music and the films of the website.
+  staticDirs: [{ from: '../public/media', to: '/media' }],
   framework: {
     name: '@storybook/react-native-web-vite',
     options: {

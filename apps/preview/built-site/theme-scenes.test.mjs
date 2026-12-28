@@ -75,6 +75,10 @@ async function watchScene(sceneName) {
   const page = await site.browser.newPage()
 
   await page.goto(`${site.address}/components/theme-toggle`)
+  await page.waitForLoadState('networkidle')
+
+  // Inside the drawn phones a scene only plays on their screens.
+  await page.getByRole('button', { name: 'Web', exact: true }).click()
 
   // The second one copies the name.
   const box = page.locator(`[role=button][aria-label$=" ${sceneName}"]`).first()

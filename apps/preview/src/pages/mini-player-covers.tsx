@@ -11,7 +11,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
-export type CoverArt = 'windows' | 'ferry' | 'umbrella' | 'lighthouse'
+export type CoverArt = 'windows' | 'ferry' | 'umbrella'
 
 interface CoverProps {
   art: CoverArt
@@ -42,9 +42,6 @@ function CoverDrawing({ art, id }: CoverProps & CoverDrawingProps) {
 
     case 'umbrella':
       return <UmbrellaCover id={id} />
-
-    case 'lighthouse':
-      return <LighthouseCover id={id} />
   }
 }
 
@@ -256,45 +253,6 @@ function UmbrellaCover({ id }: CoverDrawingProps) {
       </G>
       <Circle cx="100" cy="102" fill={`url(#${id}light)`} r="68" />
       <Circle cx="100" cy="102" fill="#ffe9dc" r="4" />
-    </G>
-  )
-}
-
-function LighthouseCover({ id }: CoverDrawingProps) {
-  return (
-    <G>
-      <Defs>
-        <LinearGradient id={`${id}sky`} x1="0" x2="0" y1="0" y2="1">
-          <Stop offset="0" stopColor="#12243f" />
-          <Stop offset="1" stopColor="#3f6a86" />
-        </LinearGradient>
-        <LinearGradient id={`${id}beam`} x1="0" x2="1" y1="0" y2="0">
-          <Stop offset="0" stopColor="#ffe9a8" stopOpacity="0.9" />
-          <Stop offset="1" stopColor="#ffe9a8" stopOpacity="0" />
-        </LinearGradient>
-        <LinearGradient id={`${id}tower`} x1="0" x2="1" y1="0" y2="0">
-          <Stop offset="0" stopColor="#fbf5ea" />
-          <Stop offset="1" stopColor="#b9c3cc" />
-        </LinearGradient>
-      </Defs>
-      <Rect fill={`url(#${id}sky)`} height="200" width="200" />
-      <Path d="M70 58L200 14V96Z" fill={`url(#${id}beam)`} />
-      <Path d="M58 72H82L90 172H50Z" fill={`url(#${id}tower)`} />
-      <Path
-        d="M56 92H84L85.8 114H54.2ZM52.6 134H87.4L89 156H51Z"
-        fill="#d8553f"
-      />
-      <Rect fill="#0d1a2e" height="5" rx="1" width="34" x="53" y="68" />
-      <Rect fill="#ffe9a8" height="17" width="18" x="61" y="51" />
-      <Path d="M57 52L70 38L83 52Z" fill="#d8553f" />
-      <Path d="M0 176Q30 160 62 168T130 172T200 160V200H0Z" fill="#0d1a2e" />
-      <Path
-        d="M96 186H128M140 178H176M20 188H48"
-        stroke="#7fa3b8"
-        strokeLinecap="round"
-        strokeOpacity="0.6"
-        strokeWidth="1.6"
-      />
     </G>
   )
 }

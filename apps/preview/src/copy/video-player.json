@@ -1,8 +1,6 @@
 {
   "title": "Video player",
   "description": "A video with its own controls to play, seek, mute and fill the screen. The large size adds volume and speed.",
-  "sampleUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-  "thumbnailUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
   "small": "Small",
   "medium": "Medium",
   "large": "Large",
@@ -13,7 +11,7 @@
   "largeApi": "size=\"lg\"",
   "installCommand": "npx touchmade add video-player",
   "manualImport": "import { VideoPlayer } from 'touchmade/video-player'",
-  "codeSample": "import { VideoPlayer } from 'touchmade/video-player'\n\nexport function VideoPlayerSample() {\n  return <VideoPlayer videoUrl=\"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4\" />\n}",
+  "codeSample": "import { VideoPlayer } from 'touchmade/video-player'\n\nexport function VideoPlayerSample() {\n  return <VideoPlayer videoUrl=\"https://touchmade.dev/media/marble.mp4\" />\n}",
   "api": [
     {
       "name": "videoUrl",
@@ -36,6 +34,21 @@
       "notes": "Default false. Darkens that picture."
     },
     {
+      "name": "seconds",
+      "kind": "number",
+      "notes": "How long the film is. Shown before the file tells it, such as with preload none."
+    },
+    {
+      "name": "preload",
+      "kind": "none | metadata | auto",
+      "notes": "How much loads before the first press, on the web. none loads nothing. Default metadata, which is enough for the length."
+    },
+    {
+      "name": "renderVideo",
+      "kind": "(surface: VideoSurfaceProps) => ReactNode",
+      "notes": "Your own player below these controls, such as expo-video on a phone. It gets the address, what is wanted, and what to report back. The web has one of its own."
+    },
+    {
       "name": "style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the outside of the player."
@@ -46,6 +59,6 @@
       "notes": "Default: the design, or else rise. Plays when it mounts."
     }
   ],
-  "showcaseLesson": "Lesson 3: Macro flowers",
-  "showcaseLessonLine": "Hold still, focus close and let the light come from the side."
+  "showcaseLesson": "A marble goes for a walk",
+  "showcaseLessonLine": "Fifteen seconds over a switch, a button and a slider. Turn the sound on."
 }
