@@ -144,6 +144,11 @@ function readPointedPiece(link: Element | null): PointedPiece | null {
     return null
   }
 
+  // The card would load the component only to look at it.
+  if (navigator.connection?.saveData == true) {
+    return null
+  }
+
   const listEnd = list.getBoundingClientRect().right
   const cardWidth = measureCardWidth({
     listEnd,

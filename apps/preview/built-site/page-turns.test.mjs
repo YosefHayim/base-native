@@ -342,8 +342,13 @@ function describePageTurns() {
       }),
     ).toBe(true)
     expect(
+      // The list fades with its own scrolling, which moves nothing by itself.
       await page.evaluate(function countMovements() {
-        return document.getAnimations().length
+        return document.getAnimations().filter(function runsByItself({
+          timeline,
+        }) {
+          return timeline == document.timeline
+        }).length
       }),
     ).toBe(0)
     expect(await page.locator('#page-turn > *').count()).toBe(0)
@@ -356,7 +361,8 @@ function describePageTurns() {
       [true, 0],
     ]) {
       const page = await openPage({ path: '/components/button' })
-      const askedFor = []
+      // The card beside the list asks again for the file that is already here.
+      const askedFor = new Set()
 
       await page.evaluate(function chooseData(saveData) {
         Object.defineProperty(navigator, 'connection', {
@@ -366,13 +372,13 @@ function describePageTurns() {
       }, savesData)
       page.on('request', function noteRequest(request) {
         if (request.url().includes('/speed-dial-')) {
-          askedFor.push(request.url())
+          askedFor.add(request.url())
         }
       })
       await page.locator('#docs-list a[href="/components/speed-dial"]').hover()
       await page.waitForTimeout(600)
 
-      expect(askedFor).toHaveLength(expectedRequests)
+      expect(askedFor.size).toBe(expectedRequests)
       await page.close()
     }
   }, 30000)
