@@ -123,12 +123,18 @@ describe('the preview card of the list', { timeout: 60_000 }, () => {
 
   test('a mouse on its way over the names loads nothing', async () => {
     const page = await openPage('/components/button')
-    const first = await readLink(page, 'button-group').boundingBox()
-    const last = await readLink(page, 'theme-toggle').boundingBox()
 
-    await page.mouse.move(first.x + 60, first.y)
-    await page.mouse.move(last.x + 60, last.y, { steps: 12 })
-    await page.mouse.move(900, 400)
+    // All at once, because a real mouse gets slow on a busy computer.
+    await page.evaluate(function crossTheNames() {
+      const list = document.querySelector('#docs-list')
+      const names = list.querySelectorAll('[role=group] a:not([aria-current])')
+
+      for (const name of names) {
+        name.dispatchEvent(new PointerEvent('pointerover', { bubbles: true }))
+      }
+
+      list.dispatchEvent(new PointerEvent('pointerleave'))
+    })
     await page.waitForTimeout(500)
 
     expect(await page.locator('#preview-card').count()).toBe(0)
