@@ -34,6 +34,7 @@ import { Text } from './text'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWeekStart } from './use-week-start'
 import { useWords } from './use-words'
+import { scrollsUpAndDown } from './web-touches'
 import {
   addDays,
   DAYS_IN_WEEK,
@@ -769,7 +770,7 @@ function drawArrow(pointsRight: boolean, ink: string) {
 
 // Lets a finger scroll the page up and down while the strip takes sideways.
 const webTouches: ViewStyle = Platform.select({
-  web: { touchAction: 'pan-y', userSelect: 'none' },
+  web: { ...scrollsUpAndDown, userSelect: 'none' },
   default: {},
 })
 

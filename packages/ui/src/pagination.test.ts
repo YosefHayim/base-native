@@ -30,6 +30,17 @@ vi.mock('./use-words', function readEnglishWords() {
   return { useWords }
 })
 
+// For the same reason nothing glides here: every link draws its own mark.
+vi.mock('./travelling-mark', async function readRestingMark(importOriginal) {
+  const travellingMark = await importOriginal<object>()
+
+  function useMarkStop(isChosen: boolean) {
+    return { stopRef: null, hasOwnMark: isChosen }
+  }
+
+  return { ...travellingMark, useMarkStop }
+})
+
 interface DrawnProps {
   children?: ReactNode
   style?: (press: { pressed: boolean }) => object[]

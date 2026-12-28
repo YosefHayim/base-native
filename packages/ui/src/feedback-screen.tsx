@@ -178,6 +178,7 @@ export function FeedbackScreen({
         }
         insets={insets}
         line={words.sentLine}
+        placement="middle"
         style={style}
         title={words.sentTitle}
       >

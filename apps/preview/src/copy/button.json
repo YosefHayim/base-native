@@ -16,6 +16,26 @@
   "syncLabel": "Sync calendar",
   "syncName": "Icon only",
   "syncApi": "icon={…}\nstatus=\"loading\"",
+  "reasonTitle": "Asks, explains and counts",
+  "reasonNote": "A press can ask once more before it runs. A failed or disabled button says why, and a new count leaves the button as a drop.",
+  "deleteLabel": "Delete photo",
+  "deleteName": "Asks once more, then fails once",
+  "deleteApi": "confirm={{ question, yes, no }}\nfailedReason=\"No connection\"",
+  "deleteQuestion": "Delete it for good?",
+  "deleteYes": "Delete",
+  "deleteNo": "Keep",
+  "deleteDone": "Deleted",
+  "deleteFailedReason": "No connection",
+  "lockedName": "Says why it is disabled",
+  "lockedApi": "disabled\ndisabledReason=\"Choose a photo first\"",
+  "lockedReason": "Choose a photo first",
+  "shareLabel": "Share photo",
+  "choosePhoto": "Choose a photo",
+  "chooseNone": "Choose none",
+  "cartName": "The count changes",
+  "cartApi": "count={count}",
+  "cartLabel": "Add to cart",
+  "cartTakeOut": "Take one out",
   "unreadTitle": "Icons and unread counts",
   "unreadNote": "An icon size shows only the icon, and a screen reader says the label. Above 99 the count is 99+.",
   "inboxLabel": "Inbox",
@@ -53,12 +73,27 @@
     {
       "name": "doneLabel",
       "kind": "string",
-      "notes": "Default Done. Said for done."
+      "notes": "Default Done. Said for done, and shown beside the check when the button is wide enough. Words in place of the label also stand before it in the button's name, so voice control finds what it shows."
     },
     {
       "name": "failedLabel",
       "kind": "string",
       "notes": "Default Failed. Said for failed."
+    },
+    {
+      "name": "failedReason",
+      "kind": "string",
+      "notes": "Why it failed. It stands beside the button, or below it where there is no room. The button then stays failed until the next try."
+    },
+    {
+      "name": "confirm",
+      "kind": "string | { question: string, yes?: string, no?: string }",
+      "notes": "Asked before onPress. The button comes apart into two answers, and onPress runs only for the first one. It asks before every run, also after a failure. The question goes away after ten seconds, when somebody presses or moves the focus elsewhere on the web, and when the label or the question changes. In a list that reuses its rows, give the button a key for each item. Without own words they are the app's Yes and No."
+    },
+    {
+      "name": "disabledReason",
+      "kind": "string",
+      "notes": "Shown when somebody presses the disabled button. It can then be reached with the keyboard and a screen reader, and has a lock in place of its icon."
     },
     {
       "name": "count",

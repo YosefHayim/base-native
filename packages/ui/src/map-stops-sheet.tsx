@@ -15,6 +15,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { pickSheetEnd } from './map-stops-times'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
+import { neverScrolls } from './web-touches'
 
 interface MapStopsSheetProps {
   // Of the whole map.
@@ -268,7 +269,7 @@ function describeLooks(design: Design) {
       height: SHEET_HEADER_HEIGHT,
       paddingHorizontal: 14,
       cursor: 'pointer',
-      touchAction: 'none',
+      ...neverScrolls,
       userSelect: 'none',
     },
     handle: {

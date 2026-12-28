@@ -3,7 +3,6 @@ import {
   Platform,
   Pressable,
   type PressableInstance,
-  type PressableStateCallbackType,
   StyleSheet,
 } from 'react-native'
 import type { Design } from './design'
@@ -83,8 +82,9 @@ export function PanelLine({
 }
 
 // Only a browser knows a mouse that stands over a line.
-interface LineFace extends PressableStateCallbackType {
-  hovered?: boolean
+interface LineFace {
+  pressed: boolean
+  hovered?: boolean | undefined
 }
 
 // The look of a row in every panel, for lines that a person walks to with Tab.

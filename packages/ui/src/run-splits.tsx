@@ -32,6 +32,7 @@ import {
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { scrollsUpAndDown } from './web-touches'
 
 export type { RunPoint } from './run-splits-route'
 
@@ -854,7 +855,7 @@ function describeLooks(design: Design) {
       flexDirection: 'row',
       alignItems: 'flex-end',
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     column: {

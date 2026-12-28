@@ -43,12 +43,15 @@ interface SwipeAwaySettings {
   opacity: Animated.Value
   // Without it there is nothing to dismiss, so the toast stays where it is.
   onSwipeAway: (() => void) | null
+  // A finger that pressed the plate itself, and none of the buttons on it.
+  onTap: (() => void) | null
 }
 
 export function useSwipeAway({
   edge,
   opacity,
   onSwipeAway,
+  onTap,
 }: SwipeAwaySettings) {
   const [across] = useState(createStillOffset)
   const [down] = useState(createStillOffset)
@@ -57,6 +60,7 @@ export function useSwipeAway({
   const [isSwiping, setIsSwiping] = useState(false)
   const startPointRef = useRef<FingerPoint | null>(null)
   const swipeRef = useRef<Swipe | null>(null)
+  const isTapRef = useRef(false)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
 
@@ -70,11 +74,19 @@ export function useSwipeAway({
 
   function rememberStart(event: GestureResponderEvent) {
     startPointRef.current = readFingerPoint(event)
+    isTapRef.current = false
 
     // A mouse that starts on the words selects them, and does not swipe.
     if (isHovered && isOnWords(event)) {
       startPointRef.current = null
     }
+
+    return false
+  }
+
+  // React Native asks the plate only when no button on it took the press.
+  function rememberTap() {
+    isTapRef.current = true
 
     return false
   }
@@ -100,6 +112,7 @@ export function useSwipeAway({
       speed: measureSpeed(axis, move),
       latestPoint: fingerPoint,
     }
+    isTapRef.current = false
 
     return true
   }
@@ -213,6 +226,16 @@ export function useSwipeAway({
 
   function handleTouchEnd() {
     setIsTouched(false)
+
+    if (isTapRef.current) {
+      isTapRef.current = false
+      onTap?.()
+    }
+  }
+
+  function handleTouchCancel() {
+    isTapRef.current = false
+    setIsTouched(false)
   }
 
   function handlePointerEnter(event: PointerEvent) {
@@ -250,8 +273,9 @@ export function useSwipeAway({
       onResponderRelease: endSwipe,
       onResponderTerminate: cancelSwipe,
       onResponderTerminationRequest: refuseToLetGo,
+      onStartShouldSetResponder: rememberTap,
       onStartShouldSetResponderCapture: rememberStart,
-      onTouchCancel: handleTouchEnd,
+      onTouchCancel: handleTouchCancel,
       onTouchEnd: handleTouchEnd,
       onTouchStart: handleTouchStart,
     },
