@@ -352,7 +352,7 @@ function keepsTheLicenseNoteInACopy() {
       }
 
       // The full texts aren't copied, so the note needs their whole address.
-      expect(copy).toContain('https://github.com/YosefHayim/touchmade/')
+      expect(copy).toContain('https://github.com/touchmade/touchmade/')
     }
   } finally {
     rmSync(destinationDirectory, { recursive: true })
