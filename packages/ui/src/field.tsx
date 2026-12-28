@@ -1,14 +1,24 @@
-import { createContext, type ReactNode, useContext } from 'react'
+import {
+  createContext,
+  type ReactNode,
+  type RefObject,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+} from 'react'
 import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { tieNoteToField } from './field-note'
 import { Text } from './text'
 
 type FieldOrientation = 'vertical' | 'horizontal' | 'responsive'
@@ -16,6 +26,8 @@ type FieldLegendVariant = 'legend' | 'label'
 
 interface FieldInvalid {
   isInvalid: boolean
+  // The box around the control, so an error finds the control it is about.
+  fieldRef: RefObject<ViewInstance | null> | null
 }
 
 interface FieldErrorNote {
@@ -121,7 +133,8 @@ export function Field({
   const looks = useLooks(describeLooks)
   const chosenDirection = pickFieldDirection(orientation, looks)
   const disabledLook = pickFieldDisabledLook(disabled, looks)
-  const fieldInvalid: FieldInvalid = { isInvalid: invalid }
+  const fieldRef = useRef<ViewInstance | null>(null)
+  const fieldInvalid: FieldInvalid = { isInvalid: invalid, fieldRef }
   const fieldStyle = [chosenDirection, disabledLook]
 
   return (
@@ -130,6 +143,7 @@ export function Field({
         <View
           accessibilityRole="group"
           accessibilityState={{ disabled }}
+          ref={fieldRef}
           style={fieldStyle}
         >
           {children}
@@ -205,17 +219,35 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
   const messages = listFieldErrorMessages(errors)
   const singleMessage = readSingleMessage(messages)
 
+  const errorId = useId()
+  const { fieldRef } = useContext(sharedFieldInvalid)
+
   const hasChildren = children != null
+  const isThereNoMessage = messages.length == 0
+  const isShown = hasChildren || isThereNoMessage == false
+
+  useEffect(
+    function tieErrorToField() {
+      if (isShown == false) {
+        return
+      }
+
+      return tieNoteToField(fieldRef?.current, errorId)
+    },
+    [isShown, fieldRef, errorId],
+  )
 
   if (hasChildren) {
     return (
-      <Text accessibilityRole="alert" style={[looks.error, markedColor, style]}>
+      <Text
+        accessibilityRole="alert"
+        nativeID={errorId}
+        style={[looks.error, markedColor, style]}
+      >
         {children}
       </Text>
     )
   }
-
-  const isThereNoMessage = messages.length == 0
 
   if (isThereNoMessage) {
     return null
@@ -225,7 +257,11 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
 
   if (isSingleMessage) {
     return (
-      <Text accessibilityRole="alert" style={[looks.error, markedColor, style]}>
+      <Text
+        accessibilityRole="alert"
+        nativeID={errorId}
+        style={[looks.error, markedColor, style]}
+      >
         {singleMessage}
       </Text>
     )
@@ -240,7 +276,11 @@ export function FieldError({ children, errors, style }: FieldErrorProps) {
   }
 
   return (
-    <View accessibilityRole="alert" style={looks.errorColumn}>
+    <View
+      accessibilityRole="alert"
+      nativeID={errorId}
+      style={looks.errorColumn}
+    >
       {messages.map(showFieldErrorLine)}
     </View>
   )
@@ -445,6 +485,9 @@ function readSingleMessage(messages: readonly string[]): string | null {
 }
 
 // A View does not pass color down to its text.
-const sharedFieldInvalid = createContext<FieldInvalid>({ isInvalid: false })
+const sharedFieldInvalid = createContext<FieldInvalid>({
+  isInvalid: false,
+  fieldRef: null,
+})
 
 prepareLooks(describeLooks)

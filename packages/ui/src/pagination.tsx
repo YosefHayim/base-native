@@ -318,6 +318,7 @@ function PaginationControl({
       <Pressable
         accessibilityRole="link"
         accessibilityState={{ selected: isSelected }}
+        aria-current={isSelected && 'page'}
         onPress={handleLinkPress}
         ref={stopRef}
         style={pickPressLook}
@@ -332,6 +333,7 @@ function PaginationControl({
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="link"
       accessibilityState={{ selected: isSelected }}
+      aria-current={isSelected && 'page'}
       onPress={handleLinkPress}
       ref={stopRef}
       style={pickPressLook}
@@ -658,6 +660,7 @@ function JoinedCell({
       accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ selected: isCurrent }}
+      aria-current={isCurrent && 'page'}
       onPress={onPress}
       ref={stopRef}
       style={cellLook}
@@ -688,6 +691,7 @@ function PaginationDotButton({
       accessibilityLabel={pageLabel}
       accessibilityRole="button"
       accessibilityState={{ selected: isCurrent }}
+      aria-current={isCurrent && 'page'}
       onPress={handleDotPress}
       style={looks.dotHit}
     >
@@ -715,6 +719,7 @@ function PaginationLineSegment({
       accessibilityLabel={pageLabel}
       accessibilityRole="button"
       accessibilityState={{ selected: isCurrent }}
+      aria-current={isCurrent && 'page'}
       onPress={handleSegmentPress}
       style={looks.lineHit}
     >
