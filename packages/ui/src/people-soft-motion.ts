@@ -17,16 +17,14 @@ export interface LiveMotion {
   sway: Animated.Value
   nod: Animated.Value
   gaze: Animated.Value
-  closedEyes: Animated.Value
   openMouth: Animated.Value
   narrowMouth: Animated.Value
 }
 
-const CLOSE_MILLISECONDS = 70
 const SYLLABLES_BEFORE_A_BREATH = 9
 
-// She breathes, blinks and looks around, and every pause has another length,
-// so nobody sees a loop.
+// She breathes and looks around, and every pause has another length, so nobody
+// sees a loop.
 export function useLiveMotion(isTalking: boolean): LiveMotion {
   const isMotionReduced = useReducedMotion()
   const [motion] = useState(createMotion)
@@ -41,14 +39,12 @@ export function useLiveMotion(isTalking: boolean): LiveMotion {
       const stopSwaying = wander(motion.sway, pickSway)
       const stopNodding = wander(motion.nod, pickNod)
       const stopLooking = wander(motion.gaze, createGlances())
-      const stopBlinking = wander(motion.closedEyes, createBlinks())
 
       return function standStill() {
         stopBreathing()
         stopSwaying()
         stopNodding()
         stopLooking()
-        stopBlinking()
       }
     },
     [isMotionReduced, motion],
@@ -82,37 +78,16 @@ export function useLiveMotion(isTalking: boolean): LiveMotion {
   return motion
 }
 
-// Only the blink, for a face in a list.
-export function useBlink(): Animated.Value {
-  const isMotionReduced = useReducedMotion()
-  const [closedEyes] = useState(function createClosedEyes() {
-    return new Animated.Value(0)
-  })
-
-  useEffect(
-    function blinkNowAndThen() {
-      if (isMotionReduced) {
-        return undefined
-      }
-
-      return wander(closedEyes, createBlinks())
-    },
-    [closedEyes, isMotionReduced],
-  )
-
-  return closedEyes
-}
-
 // A lid is there or it isn't. Fading it would show the eye through the skin.
-export function showHalfClosedEyes(closedEyes: Animated.Value) {
-  return closedEyes.interpolate({
+export function showHalfClosedEyes(closedness: Animated.Value) {
+  return closedness.interpolate({
     inputRange: [0, 0.2, 0.21, 1],
     outputRange: [0, 0, 1, 1],
   })
 }
 
-export function showClosedEyes(closedEyes: Animated.Value) {
-  return closedEyes.interpolate({
+export function showClosedEyes(closedness: Animated.Value) {
+  return closedness.interpolate({
     inputRange: [0, 0.6, 0.61, 1],
     outputRange: [0, 0, 1, 1],
   })
@@ -124,7 +99,6 @@ function createMotion(): LiveMotion {
     sway: new Animated.Value(0),
     nod: new Animated.Value(0),
     gaze: new Animated.Value(0),
-    closedEyes: new Animated.Value(0),
     openMouth: new Animated.Value(0),
     narrowMouth: new Animated.Value(0),
   }
@@ -222,20 +196,6 @@ function createGlances() {
     }
 
     return { toValue: 0, duration: 110, rest: pickBetween(1900, 5200) }
-  }
-}
-
-function createBlinks() {
-  let isClosed = true
-
-  return function pickBlink(): Move {
-    isClosed = isClosed == false
-
-    if (isClosed) {
-      return { toValue: 1, duration: CLOSE_MILLISECONDS, rest: 45 }
-    }
-
-    return { toValue: 0, duration: 120, rest: pickBetween(1900, 6200) }
   }
 }
 

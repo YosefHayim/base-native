@@ -30,6 +30,7 @@ interface PersonDrawingProps {
 }
 
 const LARGEST_SMALL_AVATAR = 28
+const SMALLEST_WHO_BLINKS = 48
 const LARGEST_AVATAR = 120
 const WIDEST_TILE = 200
 
@@ -55,9 +56,12 @@ export function PersonDrawing({
     Drawing = look.SmallAvatar
   }
 
+  // Nobody sees a small face blink, so a long list saves the work.
+  const isBlinking = blinks && size >= SMALLEST_WHO_BLINKS
+
   return (
     <View aria-hidden pointerEvents="none" style={[looks.whole, style]}>
-      <Drawing blinks={blinks} person={described} />
+      <Drawing blinks={isBlinking} person={described} />
     </View>
   )
 }

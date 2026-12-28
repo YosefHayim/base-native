@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg from 'react-native-svg'
 
-import { useBlinking, useLivePose, useSpokenSound } from './people-cut-motion'
+import { useBlinking } from './people-blink'
+import { useLivePose, useSpokenSound } from './people-cut-motion'
 import {
   ClosedLids,
   EyeWhites,
@@ -23,30 +24,29 @@ import {
 import { type CutPerson, readCutPerson } from './people-cut-person'
 import { LeaningHead, TurnedFace } from './people-cut-picture'
 import { SPOKEN_MOUTHS, type SpokenSound } from './people-cut-speech'
+import {
+  PERSON_IN_PICTURE,
+  type PersonFrame,
+  usePersonFraming,
+  writeViewBox,
+} from './people-framing'
 import type { CallFrame, PersonOnCallProps } from './people-look'
 
-interface CallView {
-  // The part of the drawing that fills the picture.
-  viewBox: string
-  // Where the neck is in it. A head turns there.
-  neck: string
-  // How far a full move goes, in points.
-  reach: number
-}
-
-const CALL_VIEWS: Record<CallFrame, CallView> = {
-  screen: { viewBox: '7 -150 200 440', neck: '46% 71%', reach: 1 },
-  tile: { viewBox: '10 -28 180 253', neck: '50% 76%', reach: 0.35 },
+const FRAMES: Record<CallFrame, PersonFrame> = {
+  screen: { left: 7, top: -60, width: 200, height: 350 },
+  tile: { left: 10, top: -28, width: 180, height: 253 },
 }
 
 // The same cuts as the still picture, in layers that move against each other.
 export function CutPersonOnCall({
   person: described,
-  frame,
+  frame: frameName,
   isTalking,
 }: PersonOnCallProps) {
   const person = readCutPerson(described)
-  const { viewBox, neck, reach } = CALL_VIEWS[frame]
+  const frame = FRAMES[frameName]
+  const { unit, placeOrigin, measureRoom } = usePersonFraming(frame)
+  const viewBox = writeViewBox(frame)
   const pose = useLivePose()
   const { face, closedness, hasLids } = useBlinking()
   const sound = useSpokenSound(isTalking)
@@ -54,13 +54,14 @@ export function CutPersonOnCall({
   // Breathing out lowers the body. Raising it would show an edge under it.
   const sink = pose.breath.interpolate({
     inputRange: [0, 1],
-    outputRange: [2.4 * reach, 0],
+    outputRange: [1.2 * unit, 0],
   })
   const bodyLook = { transform: [{ translateY: sink }] }
+  // A head turns on the neck.
   const headLook = {
-    transformOrigin: neck,
+    transformOrigin: placeOrigin(99, 162),
     transform: [
-      { translateX: moveSideways(pose.turn, 4 * reach) },
+      { translateX: moveSideways(pose.turn, 2 * unit) },
       { translateY: sink },
       {
         rotate: pose.turn.interpolate({
@@ -71,14 +72,20 @@ export function CutPersonOnCall({
     ],
   }
   const faceLook = {
-    transform: [{ translateX: moveSideways(pose.turn, 2.4 * reach) }],
+    transform: [{ translateX: moveSideways(pose.turn, 1.2 * unit) }],
   }
   const gazeLook = {
-    transform: [{ translateX: moveSideways(pose.gaze, 4.6 * reach) }],
+    transform: [{ translateX: moveSideways(pose.gaze, 2.3 * unit) }],
   }
 
   return (
-    <View aria-hidden={true} collapsable={false} ref={face} style={looks.whole}>
+    <View
+      aria-hidden={true}
+      collapsable={false}
+      ref={face}
+      style={looks.whole}
+      onLayout={measureRoom}
+    >
       <Animated.View style={[looks.whole, headLook]}>
         <Layer person={person} viewBox={viewBox}>
           <HairBehind person={person} />
@@ -162,7 +169,7 @@ function Sheet({ viewBox, children }: SheetProps) {
   return (
     <Svg
       height="100%"
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio={PERSON_IN_PICTURE}
       style={looks.whole}
       viewBox={viewBox}
       width="100%"

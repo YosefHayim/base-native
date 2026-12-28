@@ -99,7 +99,7 @@
     {
       "name": "Avatar blinks",
       "kind": "boolean",
-      "notes": "Default true. People and animals blink now and then. They stay still at sm, and when the phone asks for less motion."
+      "notes": "Default true. People blink now and then at xl, animals from md. Nobody blinks when the phone asks for less motion."
     },
     {
       "name": "Avatar children",
@@ -129,7 +129,7 @@
     {
       "name": "Avatar entrance",
       "kind": "EntrancePreset",
-      "notes": "Default: the design, or else rise. Plays when it mounts."
+      "notes": "Default none, so it is there together with the name beside it. Plays when it mounts."
     },
     {
       "name": "AvatarImage src",

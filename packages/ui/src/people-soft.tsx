@@ -1,13 +1,19 @@
-import { Animated, StyleSheet } from 'react-native'
+import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { G } from 'react-native-svg'
 
+import { useBlinking } from './people-blink'
 import type { DrawnPersonProps, PeopleLook } from './people-look'
 import { SoftPersonOnCall } from './people-soft-call'
-import { showClosedEyes, useBlink } from './people-soft-motion'
+import { showClosedEyes } from './people-soft-motion'
 import { PersonPaints, usePaints } from './people-soft-paints'
 import { ClosedEyes } from './people-soft-parts'
-import { readSoftPerson, type SoftPerson } from './people-soft-person'
-import { leanHead, SoftPersonPicture, WHOLE_BUST } from './people-soft-picture'
+import { readSoftPerson } from './people-soft-person'
+import {
+  leanHead,
+  SoftPersonPicture,
+  type SoftPersonPictureProps,
+  WHOLE_BUST,
+} from './people-soft-picture'
 
 // Soft light: heads with volume, all lit by one window on the left.
 export const softPeople: PeopleLook = {
@@ -26,45 +32,47 @@ function SoftSmallAvatar({ person }: DrawnPersonProps) {
 function SoftAvatar({ person, blinks }: DrawnPersonProps) {
   const softPerson = readSoftPerson(person)
 
-  return (
-    <>
-      <SoftPersonPicture detail="most" person={softPerson} />
-      {blinks && <BlinkingLids person={softPerson} />}
-    </>
-  )
+  if (blinks) {
+    return <BlinkingPicture detail="most" person={softPerson} />
+  }
+
+  return <SoftPersonPicture detail="most" person={softPerson} />
 }
 
 function SoftPortrait({ person, blinks }: DrawnPersonProps) {
   const softPerson = readSoftPerson(person)
 
-  return (
-    <>
-      <SoftPersonPicture detail="all" person={softPerson} />
-      {blinks && <BlinkingLids person={softPerson} />}
-    </>
-  )
+  if (blinks) {
+    return <BlinkingPicture detail="all" person={softPerson} />
+  }
+
+  return <SoftPersonPicture detail="all" person={softPerson} />
 }
 
-interface BlinkingLidsProps {
-  person: SoftPerson
-}
-
-function BlinkingLids({ person }: BlinkingLidsProps) {
-  const closedEyes = useBlink()
+function BlinkingPicture({ person, detail }: SoftPersonPictureProps) {
+  const { face, closedness, hasLids } = useBlinking()
   const paints = usePaints()
 
   return (
-    <Animated.View
-      style={[StyleSheet.absoluteFill, { opacity: showClosedEyes(closedEyes) }]}
-    >
-      <Svg height="100%" viewBox={WHOLE_BUST} width="100%">
-        <PersonPaints paints={paints} person={person} />
-        <G transform={leanHead(person)}>
-          <G x={person.turn}>
-            <ClosedEyes detail="most" paints={paints} person={person} />
-          </G>
-        </G>
-      </Svg>
-    </Animated.View>
+    <View collapsable={false} ref={face} style={StyleSheet.absoluteFill}>
+      <SoftPersonPicture detail={detail} person={person} />
+      {hasLids && (
+        <Animated.View
+          style={[
+            StyleSheet.absoluteFill,
+            { opacity: showClosedEyes(closedness) },
+          ]}
+        >
+          <Svg height="100%" viewBox={WHOLE_BUST} width="100%">
+            <PersonPaints paints={paints} person={person} />
+            <G transform={leanHead(person)}>
+              <G x={person.turn}>
+                <ClosedEyes detail="most" paints={paints} person={person} />
+              </G>
+            </G>
+          </Svg>
+        </Animated.View>
+      )}
+    </View>
   )
 }

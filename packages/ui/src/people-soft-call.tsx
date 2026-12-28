@@ -1,11 +1,14 @@
-import { type ComponentProps, type ReactNode, useState } from 'react'
-import {
-  Animated,
-  type LayoutChangeEvent,
-  StyleSheet,
-  View,
-} from 'react-native'
+import type { ComponentProps, ReactNode } from 'react'
+import { Animated, StyleSheet, View } from 'react-native'
 import Svg from 'react-native-svg'
+
+import { useBlinking } from './people-blink'
+import {
+  PERSON_IN_PICTURE,
+  type PersonFrame,
+  usePersonFraming,
+  writeViewBox,
+} from './people-framing'
 import type { CallFrame, PersonOnCallProps } from './people-look'
 import {
   showClosedEyes,
@@ -43,20 +46,11 @@ import {
 } from './people-soft-parts'
 import { readSoftPerson, type SoftPerson } from './people-soft-person'
 
-// The part of the drawing sheet that fills the picture.
-interface SheetFrame {
-  x: number
-  y: number
-  width: number
-  height: number
+const FRAMES: Record<CallFrame, PersonFrame> = {
+  screen: { left: 30, top: -50, width: 190, height: 383 },
+  tile: { left: 47, top: 4, width: 146, height: 205 },
 }
 
-const FRAMES: Record<CallFrame, SheetFrame> = {
-  screen: { x: 30, y: -84, width: 190, height: 417.5 },
-  tile: { x: 47, y: 4, width: 146, height: 205 },
-}
-
-const NECK = { x: 120, y: 168 }
 const BODY_RISE = -7
 
 // The same drawing as the still portrait, cut into layers that move a little
@@ -69,19 +63,8 @@ export function SoftPersonOnCall({
   const person = readSoftPerson(described)
   const frame = FRAMES[frameName]
   const motion = useLiveMotion(isTalking)
-  const [room, setRoom] = useState({ width: 0, height: 0 })
-
-  // The drawing covers the room, as a camera picture does.
-  const unit = Math.max(room.width / frame.width, room.height / frame.height)
-  const sideRoom = (room.width - frame.width * unit) / 2
-  const topRoom = (room.height - frame.height * unit) / 2
-
-  function placeOrigin(sheetX: number, sheetY: number): string {
-    const originX = sideRoom + (sheetX - frame.x) * unit
-    const originY = topRoom + (sheetY - frame.y) * unit
-
-    return `${originX}px ${originY}px`
-  }
+  const { face, closedness, hasLids } = useBlinking()
+  const { unit, placeOrigin, measureRoom } = usePersonFraming(frame)
 
   function moveBetween(value: Animated.Value, range: [number, number]) {
     const [lowest, highest] = range
@@ -92,8 +75,9 @@ export function SoftPersonOnCall({
     })
   }
 
+  // A head turns on the neck.
   const headLook = {
-    transformOrigin: placeOrigin(NECK.x, NECK.y),
+    transformOrigin: placeOrigin(120, 168),
     transform: [
       { translateX: moveBetween(motion.sway, [0, 1.6]) },
       { translateY: moveBetween(motion.breath, [0.9, 0]) },
@@ -164,21 +148,21 @@ export function SoftPersonOnCall({
     transform: [{ translateY: moveBetween(motion.openMouth, [0, 7.4]) }],
   }
 
-  function measureRoom({ nativeEvent }: LayoutChangeEvent) {
-    const { width, height } = nativeEvent.layout
-
-    setRoom({ width, height })
-  }
-
   return (
-    <View aria-hidden style={looks.whole} onLayout={measureRoom}>
+    <View
+      aria-hidden
+      collapsable={false}
+      ref={face}
+      style={looks.whole}
+      onLayout={measureRoom}
+    >
       <Animated.View style={[looks.whole, headLook]}>
         <Layer frame={frame} parts={[HairBehind]} person={person} />
       </Animated.View>
 
       <Animated.View style={[looks.whole, bodyLook]}>
         <Layer
-          frame={{ ...frame, y: frame.y - BODY_RISE }}
+          frame={{ ...frame, top: frame.top - BODY_RISE }}
           parts={[Neck, Clothes]}
           person={person}
         />
@@ -211,12 +195,16 @@ export function SoftPersonOnCall({
             <Layer frame={frame} parts={[TalkingUpperLip]} person={person} />
           </Moving>
 
-          <Moving look={{ opacity: showHalfClosedEyes(motion.closedEyes) }}>
-            <Layer frame={frame} parts={[HalfClosedEyes]} person={person} />
-          </Moving>
-          <Moving look={{ opacity: showClosedEyes(motion.closedEyes) }}>
-            <Layer frame={frame} parts={[ClosedEyes]} person={person} />
-          </Moving>
+          {hasLids && (
+            <>
+              <Moving look={{ opacity: showHalfClosedEyes(closedness) }}>
+                <Layer frame={frame} parts={[HalfClosedEyes]} person={person} />
+              </Moving>
+              <Moving look={{ opacity: showClosedEyes(closedness) }}>
+                <Layer frame={frame} parts={[ClosedEyes]} person={person} />
+              </Moving>
+            </>
+          )}
         </Animated.View>
 
         <Moving look={frontHairLook}>
@@ -245,7 +233,7 @@ function Moving({ look, children }: MovingProps) {
 
 interface LayerProps {
   person: SoftPerson
-  frame: SheetFrame
+  frame: PersonFrame
   // From the bottom to the top.
   parts: readonly ((props: PartProps) => ReactNode)[]
 }
@@ -256,9 +244,9 @@ function Layer({ person, frame, parts }: LayerProps) {
   return (
     <Svg
       height="100%"
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio={PERSON_IN_PICTURE}
       style={looks.whole}
-      viewBox={`${frame.x} ${frame.y} ${frame.width} ${frame.height}`}
+      viewBox={writeViewBox(frame)}
       width="100%"
     >
       <PersonPaints paints={paints} person={person} />

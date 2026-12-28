@@ -22,7 +22,7 @@ import {
 } from './people-soft-parts'
 import type { SoftPerson } from './people-soft-person'
 
-interface SoftPersonPictureProps {
+export interface SoftPersonPictureProps {
   person: SoftPerson
   detail: Detail
 }

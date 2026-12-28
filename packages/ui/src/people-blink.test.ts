@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
-import { blinkWhileInView } from './people-cut-blink'
+import { blinkWhileInView } from './people-blink'
 
 const LONGEST_PAUSE = 6500
 

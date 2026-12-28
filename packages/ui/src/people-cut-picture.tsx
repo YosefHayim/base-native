@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { G, Path, Rect } from 'react-native-svg'
 
-import { useBlinking } from './people-cut-motion'
+import { useBlinking } from './people-blink'
 import {
   ClosedLids,
   EyeWhites,

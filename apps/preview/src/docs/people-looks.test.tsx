@@ -168,6 +168,14 @@ for (const look of LOOKS) {
       expect(listChoicesDrawnAlike(drawOnCall, strikingFeatures)).toEqual([])
     })
 
+    test('are never cut off in the picture of a call', function checkFraming() {
+      const call = renderToStaticMarkup(drawOnCall(plainPerson))
+
+      // All of the frame is in, or the frame is cut until it covers.
+      expect(call).toContain('xMidYMax meet')
+      expect(call).not.toContain('slice')
+    })
+
     test('never share a color with a neighbor in a list', function checkIds() {
       const list = renderToStaticMarkup(
         <>

@@ -21,6 +21,8 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 const PICTURE_THAT_LOADS =
   'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
+const LONGEST_WAIT_FOR_A_BLINK = 8000
+
 function showShowcase() {
   return <AvatarShowcase />
 }
@@ -50,21 +52,32 @@ function showLetters() {
 function showBlinking() {
   return (
     <View>
-      <Avatar entrance="none" name="Maya Levin" size="lg" />
-      <Avatar blinks={false} entrance="none" name="Maya Levin" size="lg" />
-      <Avatar entrance="none" name="Maya Levin" size="sm" />
+      <Avatar name="Maya Levin" size="xl" />
+      <Avatar blinks={false} name="Maya Levin" size="xl" />
+      <Avatar name="Maya Levin" size="lg" />
     </View>
   )
 }
 
-// The closed eyes of a person who blinks are a second drawing on the first.
+// The closed eyes of a person who blinks are a second drawing on the first. It
+// is only there when the first blink is near.
 async function giveOneBlink({ canvas }: PlayStep) {
   const people = canvas.getAllByRole('img', { name: 'Maya Levin' })
-  const drawingCounts = people.map(function countDrawings(person) {
-    return person.querySelectorAll('svg').length
-  })
 
-  await expect(drawingCounts).toEqual([2, 1, 1])
+  function countDrawings() {
+    return people.map(function countOf(person) {
+      return person.querySelectorAll('svg').length
+    })
+  }
+
+  await expect(countDrawings()).toEqual([1, 1, 1])
+
+  await waitFor(
+    async function firstBlinkIsNear() {
+      await expect(countDrawings()).toEqual([2, 1, 1])
+    },
+    { timeout: LONGEST_WAIT_FOR_A_BLINK },
+  )
 }
 
 // Skin, hair and clothes: the same person has the same ones at every size.

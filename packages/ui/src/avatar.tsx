@@ -44,6 +44,7 @@ interface AvatarProps {
   presence?: Presence
   // Said after the name, in place of the English word.
   presenceLabel?: string
+  // Left out, it is there in the first frame, like the name beside it.
   entrance?: EntrancePreset
 }
 
@@ -151,7 +152,7 @@ export function Avatar({
   size = 'md',
   presence,
   presenceLabel,
-  entrance,
+  entrance = 'none',
 }: AvatarProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()

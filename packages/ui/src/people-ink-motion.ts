@@ -12,8 +12,6 @@ export interface Life {
   nod: Animated.Value
   // From -1, to the window, to 1.
   gaze: Animated.Value
-  // From 1, open, to 0.
-  openness: Animated.Value
   // From 0, a closed mouth, to 1.
   voice: Animated.Value
 }
@@ -43,7 +41,6 @@ export function useLife(isTalking: boolean): Life {
         keepMoving(life.lean, listLeanMoves),
         keepMoving(life.nod, listLeanMoves),
         keepMoving(life.gaze, listGazeMoves),
-        keepMoving(life.openness, listBlinkMoves),
       ]
 
       return function rest() {
@@ -51,7 +48,6 @@ export function useLife(isTalking: boolean): Life {
           end()
         }
 
-        life.openness.setValue(1)
         life.gaze.setValue(0)
       }
     },
@@ -77,47 +73,21 @@ export function useLife(isTalking: boolean): Life {
   return life
 }
 
-// Only the blinking, for a portrait that is no video.
-export function useBlinking(): Animated.Value {
-  const isMotionReduced = useReducedMotion()
-  const [openness] = useState(function openEyes() {
-    return new Animated.Value(1)
-  })
-
-  useEffect(
-    function blinkNowAndThen() {
-      if (isMotionReduced) {
-        return undefined
-      }
-
-      const stopBlinking = keepMoving(openness, listBlinkMoves)
-
-      return function openAgain() {
-        stopBlinking()
-        openness.setValue(1)
-      }
-    },
-    [isMotionReduced, openness],
-  )
-
-  return openness
-}
-
 // The open eyes get flat and make place for the closed lids.
-export function readBlinkLooks(openness: Animated.Value) {
+export function readBlinkLooks(closedness: Animated.Value) {
   return {
-    eyesHeight: openness.interpolate({
+    eyesHeight: closedness.interpolate({
       inputRange: [0, 1],
-      outputRange: [0.1, 1],
+      outputRange: [1, 0.1],
     }),
-    eyesOpacity: openness.interpolate({
-      inputRange: [0.15, 0.4],
-      outputRange: [0, 1],
+    eyesOpacity: closedness.interpolate({
+      inputRange: [0.6, 0.85],
+      outputRange: [1, 0],
       extrapolate: 'clamp',
     }),
-    lidsOpacity: openness.interpolate({
-      inputRange: [0.15, 0.4],
-      outputRange: [1, 0],
+    lidsOpacity: closedness.interpolate({
+      inputRange: [0.6, 0.85],
+      outputRange: [0, 1],
       extrapolate: 'clamp',
     }),
   }
@@ -129,7 +99,6 @@ function createLife(): Life {
     lean: new Animated.Value(0),
     nod: new Animated.Value(0),
     gaze: new Animated.Value(0),
-    openness: new Animated.Value(1),
     voice: new Animated.Value(0),
   }
 }
@@ -204,21 +173,6 @@ function listGazeMoves(): Move[] {
     { to: side, milliseconds: 110, wait: pickBetween(2600, 6200) },
     { to: 0, milliseconds: 120, wait: pickBetween(500, 1500) },
   ]
-}
-
-function listBlinkMoves(): Move[] {
-  const blink: Move[] = [
-    { to: 0, milliseconds: 80, wait: pickBetween(1900, 5600) },
-    { to: 1, milliseconds: 150, wait: 40 },
-  ]
-
-  // Now and then twice in a row, as people do.
-  if (Math.random() < 0.18) {
-    blink.push({ to: 0, milliseconds: 80, wait: 120 })
-    blink.push({ to: 1, milliseconds: 150, wait: 30 })
-  }
-
-  return blink
 }
 
 // One sentence of uneven syllables, and then she listens.

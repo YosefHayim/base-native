@@ -1,10 +1,5 @@
-import { type ComponentProps, type ReactNode, useState } from 'react'
-import {
-  Animated,
-  type LayoutChangeEvent,
-  StyleSheet,
-  View,
-} from 'react-native'
+import type { ComponentProps, ReactNode } from 'react'
+import { Animated, StyleSheet, View } from 'react-native'
 import Svg, {
   Defs,
   G,
@@ -14,6 +9,13 @@ import Svg, {
   Stop,
 } from 'react-native-svg'
 
+import { useBlinking } from './people-blink'
+import {
+  PERSON_IN_PICTURE,
+  type PersonFrame,
+  usePersonFraming,
+  writeViewBox,
+} from './people-framing'
 import { DAYLIGHT, EYE_WHITE, MOUTH_COLORS } from './people-ink-colors'
 import { ClosedLids, EyeWhites, Irises, Lids } from './people-ink-eyes'
 import { readHead } from './people-ink-face'
@@ -36,23 +38,14 @@ import { type InkPerson, readInkPerson } from './people-ink-person'
 import { turnFace } from './people-ink-picture'
 import type { CallFrame, PersonOnCallProps } from './people-look'
 
-// The part of the drawing that fills the picture.
-interface SheetFrame {
-  left: number
-  top: number
-  width: number
-  height: number
+interface InkFrame extends PersonFrame {
   boldness: number
 }
 
-const FRAMES: Record<CallFrame, SheetFrame> = {
-  screen: { left: 27, top: -118, width: 182, height: 400, boldness: 0.72 },
+const FRAMES: Record<CallFrame, InkFrame> = {
+  screen: { left: 27, top: -62, width: 182, height: 344, boldness: 0.72 },
   tile: { left: 25, top: -17, width: 158, height: 222, boldness: 1.15 },
 }
-
-const NECK_PLACE = { across: 108, down: 150 }
-const EYE_PLACE = { across: 95, down: 95 }
-const MOUTH_PLACE = { across: 92.6, down: 126.4 }
 
 // The same drawing as the portrait, on sheets that move a little against each
 // other.
@@ -64,26 +57,9 @@ export function InkPersonOnCall({
   const person = readInkPerson(described)
   const frame = FRAMES[frameName]
   const life = useLife(isTalking)
-  const [room, setRoom] = useState({ width: 0, height: 0 })
+  const { face, closedness, hasLids } = useBlinking()
+  const { unit, placeOrigin, measureRoom } = usePersonFraming(frame)
   const part: PartProps = { person, detail: 3, boldness: frame.boldness }
-
-  // One unit of the drawing in points. It covers the room, as a camera does.
-  const unit = Math.max(room.width / frame.width, room.height / frame.height)
-  const sideRoom = (room.width - frame.width * unit) / 2
-  const topRoom = (room.height - frame.height * unit) / 2
-
-  function measureRoom({ nativeEvent }: LayoutChangeEvent) {
-    const { width, height } = nativeEvent.layout
-
-    setRoom({ width, height })
-  }
-
-  function placeOrigin(place: { across: number; down: number }): string {
-    const across = sideRoom + (place.across - frame.left) * unit
-    const down = topRoom + (place.down - frame.top) * unit
-
-    return `${across}px ${down}px`
-  }
 
   function moveBetween(value: Animated.Value, farthest: number) {
     return value.interpolate({
@@ -107,9 +83,10 @@ export function InkPersonOnCall({
     outputRange: [0, 5.4 * unit],
   })
 
-  const blinkLooks = readBlinkLooks(life.openness)
+  const blinkLooks = readBlinkLooks(closedness)
+  // A head turns on the neck.
   const headLook = {
-    transformOrigin: placeOrigin(NECK_PLACE),
+    transformOrigin: placeOrigin(108, 150),
     transform: [
       { translateY: breathLift },
       { translateX: moveBetween(life.nod, 0.9) },
@@ -118,7 +95,13 @@ export function InkPersonOnCall({
   }
 
   return (
-    <View aria-hidden style={looks.whole} onLayout={measureRoom}>
+    <View
+      aria-hidden
+      collapsable={false}
+      ref={face}
+      style={looks.whole}
+      onLayout={measureRoom}
+    >
       <Moving look={headLook}>
         <Sheet frame={frame}>
           <BehindHead {...part} />
@@ -158,7 +141,7 @@ export function InkPersonOnCall({
             <>
               <Moving
                 look={{
-                  transformOrigin: placeOrigin(MOUTH_PLACE),
+                  transformOrigin: placeOrigin(92.6, 126.4),
                   transform: [{ scaleY: life.voice }],
                 }}
               >
@@ -185,7 +168,7 @@ export function InkPersonOnCall({
 
           <Moving
             look={{
-              transformOrigin: placeOrigin(EYE_PLACE),
+              transformOrigin: placeOrigin(95, 95),
               opacity: blinkLooks.eyesOpacity,
               transform: [{ scaleY: blinkLooks.eyesHeight }],
             }}
@@ -207,11 +190,13 @@ export function InkPersonOnCall({
             </Sheet>
           </Moving>
 
-          <Moving look={{ opacity: blinkLooks.lidsOpacity }}>
-            <Sheet frame={frame}>
-              <ClosedLids {...part} />
-            </Sheet>
-          </Moving>
+          {hasLids && (
+            <Moving look={{ opacity: blinkLooks.lidsOpacity }}>
+              <Sheet frame={frame}>
+                <ClosedLids {...part} />
+              </Sheet>
+            </Moving>
+          )}
         </Moving>
 
         <Sheet frame={frame}>
@@ -235,7 +220,7 @@ function Moving({ look, children }: MovingProps) {
 }
 
 interface SheetProps {
-  frame: SheetFrame
+  frame: PersonFrame
   children: ReactNode
 }
 
@@ -243,9 +228,9 @@ function Sheet({ frame, children }: SheetProps) {
   return (
     <Svg
       height="100%"
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio={PERSON_IN_PICTURE}
       style={looks.whole}
-      viewBox={`${frame.left} ${frame.top} ${frame.width} ${frame.height}`}
+      viewBox={writeViewBox(frame)}
       width="100%"
     >
       {children}
