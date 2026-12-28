@@ -273,6 +273,45 @@ async function answerOnceForOneQuestion({ canvas }: PlayStep) {
   await expect(canvas.getByText('Answers: 1')).toBeVisible()
 }
 
+// The same question, but the app now does something else with the answer.
+function AppThatTakesOver() {
+  const [reader, setReader] = useState('Nobody')
+  const [approvedBy, setApprovedBy] = useState('')
+
+  function takeOver() {
+    setReader('Rosa')
+  }
+
+  function approve() {
+    setApprovedBy(reader)
+  }
+
+  return (
+    <>
+      <ApprovalCard
+        changes={copy.showcaseChanges}
+        onValueChange={approve}
+        title={copy.showcaseTitle}
+        value="waiting"
+      />
+      <Text>{`Told: ${approvedBy}`}</Text>
+      <Button label="Take over" onPress={takeOver} />
+    </>
+  )
+}
+
+function showAppThatTakesOver() {
+  return <AppThatTakesOver />
+}
+
+async function takeOverDuringHold(step: PlayStep) {
+  await holdHalfway(step)
+  step.canvas.getByRole('button', { name: 'Take over' }).click()
+
+  await step.canvas.findByText('Told: Rosa', {}, LONG_WAIT)
+  await step.userEvent.pointer({ keys: '[/MouseLeft]' })
+}
+
 function showPreview() {
   return <ApprovalCardPreview />
 }
@@ -290,6 +329,11 @@ export const PressedByAScreenReader: Story = {
 export const OneAnswerForOneQuestion: Story = {
   render: showRefusingApp,
   play: answerOnceForOneQuestion,
+}
+
+export const TheNewestAppIsTold: Story = {
+  render: showAppThatTakesOver,
+  play: takeOverDuringHold,
 }
 
 export const ExpiredDuringHold: Story = {

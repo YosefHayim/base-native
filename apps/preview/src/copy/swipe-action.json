@@ -1,5 +1,5 @@
 {
-  "title": "Swipe action",
+  "title": "Swipe actions",
   "description": "A line that slides to reveal menus on the leading and trailing sides.",
   "boardTitle": "Rest",
   "boardNote": "Release past half the menu stays open. A shorter drag snaps shut. A press runs and closes.",
