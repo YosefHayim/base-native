@@ -51,6 +51,16 @@
   "installCommand": "npx touchmade add scratch-card",
   "manualImport": "import { ScratchCard } from 'touchmade/scratch-card'",
   "codeSample": "import { Text } from 'react-native'\nimport { ScratchCard } from 'touchmade/scratch-card'\n\nexport function CoffeeGift() {\n  return (\n    <ScratchCard label=\"Scratch here\" revealLabel=\"Reveal\">\n      <Text>A free flat white, until 30 April 2027</Text>\n    </ScratchCard>\n  )\n}",
+  "answers": {
+    "goodFor": "A discount after an order or a small gift in a café app. People scratch with a finger, and whoever can't or doesn't feel like it presses the button instead.",
+    "betterElsewhere": "Leave it out for things people need in a hurry, like a door code or a ticket, nobody wants to scratch in front of a closed door. If the cover has to be your own picture, `rn-scratch-card` takes one. It comes with native code, so it doesn't run in Expo Go.",
+    "realData": "Decide the prize on your server before you show the card. What's under the foil is already in the app from the start, and somebody who is curious enough can read it there. Save it when `onReveal` runs, so the card is open the next time and can't be won twice. For a real contest Apple wants the official rules in the app, that's in its `guideline 5.3`.",
+    "realDataCode": "import { Text } from 'react-native'\nimport { ScratchCard } from 'touchmade/scratch-card'\n\ninterface Gift {\n  id: string\n  text: string\n  isOpened: boolean\n}\n\ninterface GiftCardProps {\n  gift: Gift\n  onOpen: (giftId: string) => void\n}\n\nexport function GiftCard({ gift, onOpen }: GiftCardProps) {\n  function saveOpening() {\n    onOpen(gift.id)\n  }\n\n  return (\n    <ScratchCard\n      defaultRevealed={gift.isOpened}\n      label=\"Scratch here\"\n      onReveal={saveOpening}\n      revealLabel=\"Reveal\"\n    >\n      <Text>{gift.text}</Text>\n    </ScratchCard>\n  )\n}",
+    "links": {
+      "rn-scratch-card": "https://www.npmjs.com/package/rn-scratch-card",
+      "guideline 5.3": "https://developer.apple.com/app-store/review/guidelines/#gaming-gambling-and-lotteries"
+    }
+  },
   "api": [
     {
       "name": "children",

@@ -1,0 +1,66 @@
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+
+import copy from '@/copy/your-code.json'
+import { docsColors, pickCodeFont } from '@/docs/docs-colors'
+import { GuideText } from '@/docs/guide/guide-text'
+import { Segments } from '@/docs/segments'
+
+type UpdateCase = 'missing' | 'changed' | 'replace'
+
+const { cases, chooseLabel } = copy.update
+
+const caseSegments = [
+  { name: 'missing', label: cases.missing.label },
+  { name: 'changed', label: cases.changed.label },
+  { name: 'replace', label: cases.replace.label },
+] as const
+
+// What the command prints and does, as it really stands in the terminal.
+export function UpdateCases() {
+  const [chosenCase, setChosenCase] = useState<UpdateCase>('changed')
+  const { line, output } = cases[chosenCase]
+
+  return (
+    <View style={looks.cases}>
+      <Segments
+        chosen={chosenCase}
+        hasLabels={true}
+        isRadioGroup={true}
+        label={chooseLabel}
+        segments={caseSegments}
+        onChoose={setChosenCase}
+      />
+      <View style={looks.terminal}>
+        <Text selectable style={looks.output}>
+          {output}
+        </Text>
+      </View>
+      <GuideText lines={[line]} />
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  cases: {
+    gap: 16,
+    marginTop: 8,
+  },
+  terminal: {
+    minHeight: 158,
+    paddingHorizontal: 20,
+    paddingVertical: 18,
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 16,
+    borderCurve: 'continuous',
+    backgroundColor: docsColors.stage,
+  },
+  output: {
+    color: design.foreground,
+    fontFamily: pickCodeFont(),
+    fontSize: 13,
+    lineHeight: 23,
+  },
+})

@@ -15,7 +15,10 @@ const groups: DocsGroup[] = [
   {
     id: 'forms',
     title: 'Forms',
-    links: [{ href: '/components/switch', label: 'Switch' }],
+    links: [
+      { href: '/components/switch', label: 'Switch' },
+      { href: '/components/tape-measure', label: 'Tape measure' },
+    ],
   },
 ]
 
@@ -34,11 +37,15 @@ function ignoresCapitalsAndOuterSpaces() {
 }
 
 function findsControlsByTheirGroup() {
-  expect(listNames('forms')).toEqual(['Switch'])
+  expect(listNames('forms')).toEqual(['Switch', 'Tape measure'])
+}
+
+function findsControlsByTheNamePeopleType() {
+  expect(listNames('ruler')).toEqual(['Tape measure'])
 }
 
 function listsEverythingBeforeTyping() {
-  expect(listNames('')).toHaveLength(3)
+  expect(listNames('')).toHaveLength(4)
 }
 
 function findsNothingForAnUnknownName() {
@@ -52,6 +59,10 @@ describe('findComponents', function describeFindComponents() {
   )
   test('ignores capitals and outer spaces', ignoresCapitalsAndOuterSpaces)
   test('finds controls by their group', findsControlsByTheirGroup)
+  test(
+    'finds controls by another name that people type',
+    findsControlsByTheNamePeopleType,
+  )
   test('lists everything before typing', listsEverythingBeforeTyping)
   test('finds nothing for an unknown name', findsNothingForAnUnknownName)
 })

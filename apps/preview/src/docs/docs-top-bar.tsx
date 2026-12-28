@@ -183,6 +183,7 @@ function MenuButton({ isMenuOpen, onMenuToggle }: MenuButtonProps) {
         accessibilityLabel={en.closeMenu}
         accessibilityRole="button"
         aria-expanded={true}
+        id="close-list"
         style={looks.pressArea}
         onPress={onMenuToggle}
       >

@@ -6,6 +6,7 @@ import { StreakMapShowcase } from '@/pages/streak-map-showcase'
 export function StreakMapPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       previewPath="/preview/streak-map"
       reference={{

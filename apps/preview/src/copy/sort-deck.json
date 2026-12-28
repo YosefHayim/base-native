@@ -1,6 +1,6 @@
 {
   "title": "Sort deck",
-  "description": "A deck you decide card by card, with a throw to the left, right or up.",
+  "description": "Swipe cards like in Tinder. You decide card by card, with a throw to the left, right or up.",
   "showcaseTitle": "Lisbon offsite, expenses",
   "showcaseApproved": "approved",
   "showcaseSides": { "left": "Reject", "up": "Ask", "right": "Approve" },
@@ -95,6 +95,14 @@
   "installCommand": "npx touchmade add sort-deck",
   "manualImport": "import { SortDeck } from 'touchmade/sort-deck'",
   "codeSample": "import { Text } from 'react-native'\nimport { SortDeck } from 'touchmade/sort-deck'\n\nconst recipes = [\n  { id: 'soup', label: 'Lemon lentil soup', content: <Text>Lemon lentil soup</Text> },\n  { id: 'salad', label: 'Fennel salad', content: <Text>Fennel salad</Text> },\n]\n\nexport function RecipeDeck() {\n  return <SortDeck items={recipes} sides={{ left: 'Skip', right: 'Save' }} />\n}",
+  "answers": {
+    "goodFor": "Somebody has many small decisions to make in a row, like receipts to approve or photos to throw away. There are buttons for people who don't like to swipe, and the last decision can be taken back.",
+    "betterElsewhere": "People see one card at a time, so when they want to compare, a flat against the one before it for example, give them a list. The content of a card can't be pressed. If a card should turn over or open, look at `rn-swiper-list`, it can flip a card but needs Reanimated, Gesture Handler and Worklets.",
+    "realData": "`onDecide` runs once for each card with its id and the side. Save it in the background, waiting for the server after every card gets annoying fast. `onUndo` has the same id and side, so you know what to take back. Only the top few cards are drawn, so a long list is fine, and you can add the next ones to `items` while people are still deciding.",
+    "links": {
+      "rn-swiper-list": "https://www.npmjs.com/package/rn-swiper-list"
+    }
+  },
   "api": [
     {
       "name": "items",

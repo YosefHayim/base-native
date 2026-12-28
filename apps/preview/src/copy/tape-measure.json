@@ -1,6 +1,6 @@
 {
   "title": "Tape measure",
-  "description": "A tape you pull to set a height, a weight or any length.",
+  "description": "A ruler picker you pull like a tape, to set a height, a weight or any length.",
   "showcaseTitle": "How tall are you?",
   "showcaseNote": "Pull the tape to your height.",
   "showcaseLabel": "Your height",
@@ -21,6 +21,16 @@
   "installCommand": "npx touchmade add tape-measure",
   "manualImport": "import { TapeMeasure } from 'touchmade/tape-measure'",
   "codeSample": "import { useState } from 'react'\nimport { TapeMeasure } from 'touchmade/tape-measure'\n\nexport function HeightField() {\n  const [height, setHeight] = useState(172)\n\n  return (\n    <TapeMeasure\n      label=\"Your height\"\n      max={230}\n      min={100}\n      onValueChange={setHeight}\n      unitLabel=\"cm\"\n      value={height}\n    />\n  )\n}",
+  "answers": {
+    "goodFor": "Height and weight when somebody signs up, or how far they jumped today. People roughly know the number, so they pull the tape close to it and then look at the lines for the last bit.",
+    "betterElsewhere": "Somebody who reads 81.4 off a scale types it faster than they pull it, so give them a `Number field`. For a rough amount, like how loud something is, a `Slider` needs less room. If you have to know when the tape comes to rest, `react-native-ruler-picker` has an event for that and this one doesn't. Its last release is from March 2024 and it needs FlashList.",
+    "realData": "Save one unit, centimetres for example, and only change how it's written. `formatValue` turns 70 inches into 5′ 10″ on the large figure. `onValueChange` runs at every line that passes, so keep the number in state and send it when people press Next. Start at the last number you have from them, or somewhere in the middle, because pulling from 100 to 182 is a lot of pulling.",
+    "links": {
+      "Number field": "/components/number-field",
+      "Slider": "/components/slider",
+      "react-native-ruler-picker": "https://www.npmjs.com/package/react-native-ruler-picker"
+    }
+  },
   "api": [
     {
       "name": "value",

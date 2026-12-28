@@ -2,17 +2,33 @@ import { circle } from 'touchmade/icon-shapes'
 
 import { readKitShapes } from './kit-shapes'
 import type { ListSign } from './list-sign'
-import { draw, shimmer, slide } from './movements'
+import { draw, shimmer, slide, turn } from './movements'
 
-// The four pages before the components, by their addresses.
+// The pages before the components, by their addresses.
 export const startSigns: Record<string, ListSign> = {
   '/': {
     moving: readKitShapes('home'),
     movement: draw,
   },
+  '/why': {
+    moving: readKitShapes('coffee'),
+    movement: draw,
+  },
   '/getting-started': {
     moving: readKitShapes('book'),
     movement: draw,
+  },
+  '/first-screen': {
+    moving: readKitShapes('mobile'),
+    movement: draw,
+  },
+  '/with-ai': {
+    moving: readKitShapes('chat'),
+    movement: draw,
+  },
+  '/your-code': {
+    moving: readKitShapes('refresh'),
+    movement: turn(180),
   },
   // Two colors, one over the other.
   '/design': {

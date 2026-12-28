@@ -1,6 +1,6 @@
 {
   "title": "Body map",
-  "description": "Press where it hurts or what you trained, on the front and the back.",
+  "description": "A body highlighter for pain and training. Press where it hurts or what you trained, on the front and the back.",
   "showcaseTitle": "Where does it hurt?",
   "showcaseLine": "Ines reads it before your visit on 9 March",
   "showcaseEmpty": "Press a place. Press it again if it hurts more.",
@@ -36,6 +36,15 @@
   "installCommand": "npx touchmade add body-map",
   "manualImport": "import { BodyMap } from 'touchmade/body-map'",
   "codeSample": "import { useState } from 'react'\nimport { BodyMap, type BodyMapValue } from 'touchmade/body-map'\n\nexport function PainMap() {\n  const [pain, setPain] = useState<BodyMapValue>({ 'right-knee': 3 })\n\n  return (\n    <BodyMap\n      label=\"Where does it hurt?\"\n      onValueChange={setPain}\n      value={pain}\n    />\n  )\n}",
+  "answers": {
+    "goodFor": "Use it when people should show you where it hurts or what they trained, in an app of a physio or a gym for example. They press a knee, press it again if it's worse, and turn the figure to reach the back. Left and right are the person's own, so when the figure faces you its right knee is on your left. With a screen reader every area is a button of its own, with its name and its level.",
+    "betterElsewhere": "The areas are places on the body, like the knee, the shin or the lower back, so you can't mark the biceps apart from the triceps. A gym app that shows single muscles is better off with `react-native-body-highlighter`. It also has a male and a female figure and takes your own colors, but its readme says a screen reader only gets one label for the whole body. If people choose between four or five places, plain checkboxes are quicker to fill in.",
+    "realData": "The value is a small object with only the marked areas in it, such as `{ 'right-knee': 3 }`. An area that is cleared leaves the object, so you can save it as JSON next to the date. To show an old entry, pass it back with `disabled`. People can still turn the figure then, but they can't change it.",
+    "realDataCode": "import { useState } from 'react'\nimport { View } from 'react-native'\nimport { BodyMap, type BodyMapValue } from 'touchmade/body-map'\nimport { Button } from 'touchmade/button'\n\ninterface PainTodayProps {\n  lastPain: BodyMapValue\n  onSave: (pain: BodyMapValue) => void\n}\n\nexport function PainToday({ lastPain, onSave }: PainTodayProps) {\n  const [pain, setPain] = useState(lastPain)\n\n  function savePain() {\n    onSave(pain)\n  }\n\n  return (\n    <View>\n      <BodyMap\n        label=\"Where does it hurt today?\"\n        onValueChange={setPain}\n        value={pain}\n      />\n      <Button label=\"Save\" onPress={savePain} />\n    </View>\n  )\n}",
+    "links": {
+      "react-native-body-highlighter": "https://www.npmjs.com/package/react-native-body-highlighter"
+    }
+  },
   "api": [
     {
       "name": "value",
