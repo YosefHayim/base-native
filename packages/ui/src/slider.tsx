@@ -744,7 +744,17 @@ function moveThumb({ thumb, by, min, max, step }: ThumbMove): number {
     return clampThumb(thumb + by * hundredth, min, max, step)
   }
 
-  return clampThumb(thumb + by * step, min, max, step)
+  // The rest of a small step such as 0.1 must not count as part of a step.
+  const stepsFromMin = Number(((thumb - min) / step).toFixed(6))
+
+  // From a number between two steps, such as a maximum, this is the nearest one.
+  let nextSteps = Math.floor(stepsFromMin) + 1
+
+  if (by == -1) {
+    nextSteps = Math.ceil(stepsFromMin) - 1
+  }
+
+  return clampThumb(min + nextSteps * step, min, max, step)
 }
 
 function readThumbName(

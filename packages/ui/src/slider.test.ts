@@ -139,6 +139,41 @@ test('a slider whose steps stop short still reaches its end', function reachesTh
   expect(clampThumb(10, 0, 10, 3)).toBe(10)
 })
 
+test('one step back from the highest number skips no step', function stepsBack() {
+  const short = { min: 0, max: 10, step: 3 }
+
+  expect(
+    readThumbAfterAction({ ...short, thumb: 10, action: 'decrement' }),
+  ).toBe(9)
+  expect(
+    readThumbAfterAction({ ...short, thumb: 9, action: 'decrement' }),
+  ).toBe(6)
+  expect(
+    readThumbAfterAction({ ...short, thumb: 9, action: 'increment' }),
+  ).toBe(10)
+})
+
+test('a number between two steps goes to the next one', function goesToTheNext() {
+  const short = { thumb: 5, min: 0, max: 10, step: 3 }
+
+  expect(readThumbAfterAction({ ...short, action: 'increment' })).toBe(6)
+  expect(readThumbAfterAction({ ...short, action: 'decrement' })).toBe(3)
+})
+
+test('a small step is never skipped or repeated', function countsSmallSteps() {
+  const small = { min: 0, max: 1, step: 0.1 }
+
+  expect(
+    readThumbAfterAction({ ...small, thumb: 0.3, action: 'increment' }),
+  ).toBe(0.4)
+  expect(
+    readThumbAfterAction({ ...small, thumb: 0.3, action: 'decrement' }),
+  ).toBe(0.2)
+  expect(
+    readThumbAfterAction({ ...small, thumb: 0.7, action: 'decrement' }),
+  ).toBe(0.6)
+})
+
 test('small steps send the number that belongs to the step', function sendsShortNumbers() {
   expect(clampThumb(0.3, 0, 1, 0.1)).toBe(0.3)
   expect(clampThumb(0.7, 0, 1, 0.1)).toBe(0.7)

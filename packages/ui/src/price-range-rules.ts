@@ -44,9 +44,31 @@ export function readPriceShare(price: number, scale: PriceScale): number {
 }
 
 export function snapPrice(price: number, scale: PriceScale): number {
+  // The highest price need not be on a step, so it never snaps away from itself.
+  if (price >= scale.max) {
+    return scale.max
+  }
+
   const steps = Math.round((price - scale.min) / scale.step)
 
   return clampPrice(cleanSum(scale.min + steps * scale.step), scale)
+}
+
+// From a price between two steps, such as a highest price, the first step goes to
+// the nearest one in that direction.
+export function readNextPrice(
+  price: number,
+  steps: number,
+  scale: PriceScale,
+): number {
+  const stepsFromMin = cleanSum((price - scale.min) / scale.step)
+  let nextSteps = Math.floor(stepsFromMin) + steps
+
+  if (steps < 0) {
+    nextSteps = Math.ceil(stepsFromMin) + steps
+  }
+
+  return snapPrice(scale.min + nextSteps * scale.step, scale)
 }
 
 // Adding up steps such as 0.1 leaves a tiny rest that would be shown.

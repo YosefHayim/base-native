@@ -30,6 +30,7 @@ import {
   placeTypedPrice,
   type RangeGrab,
   readActionSteps,
+  readNextPrice,
   readPriceShare,
   settleRange,
 } from './price-range-rules'
@@ -262,7 +263,15 @@ export function PriceRange({
   }
 
   function stepHandle(handle: PriceHandle, steps: number) {
-    changeRange(settleRange({ part: handle, range }, steps * step, scale))
+    let price = highest
+
+    if (handle == 'lowest') {
+      price = lowest
+    }
+
+    const movedPrice = readNextPrice(price, steps, scale) - price
+
+    changeRange(settleRange({ part: handle, range }, movedPrice, scale))
   }
 
   function changeTypedPrice(handle: PriceHandle, price: number) {

@@ -7,6 +7,7 @@ import {
   pickGrabbedPart,
   placeTypedPrice,
   readActionSteps,
+  readNextPrice,
   readTypedPrice,
   settleRange,
 } from './price-range-rules'
@@ -57,6 +58,22 @@ describe('moving the prices', function describeMoving() {
     const grab = { part: 'lowest', range: [100, 200] } as const
 
     expect(settleRange(grab, 26, scale)).toEqual([130, 200])
+  })
+
+  test('one step back from the highest price skips no step', function stepsBack() {
+    const short = { min: 0, max: 10, step: 3 }
+
+    expect(readNextPrice(10, -1, short)).toBe(9)
+    expect(readNextPrice(9, 1, short)).toBe(10)
+    expect(readNextPrice(9, -1, short)).toBe(6)
+    expect(readNextPrice(3, 2, short)).toBe(9)
+  })
+
+  test('steps that stop short still reach the highest price', function reachesTheEnd() {
+    const short = { min: 0, max: 10, step: 3 }
+    const grab = { part: 'highest', range: [0, 9] } as const
+
+    expect(settleRange(grab, 1, short)).toEqual([0, 10])
   })
 
   test('keeps the distance when both prices move together', function keepDistance() {
