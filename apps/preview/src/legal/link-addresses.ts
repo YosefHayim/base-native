@@ -25,6 +25,12 @@ export const buyingLinks: readonly LegalLink[] = [
   polarTermsLink,
 ]
 
+export const beforeBuyingLinks: readonly LegalLink[] = [
+  refundsLink,
+  termsLink,
+  licenseLink,
+]
+
 export const olderTermsLinks: readonly LegalLink[] = [
   {
     label: 'Older versions',

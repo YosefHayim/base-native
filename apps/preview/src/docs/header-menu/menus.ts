@@ -31,6 +31,9 @@ export const menus: readonly Menu[] = [
   },
 ]
 
+// The last word of the header is a link without a panel.
+export const pricingWord = { label: en.pricingLink, href: '/pricing' } as const
+
 // The page of the icons belongs to "Icons", all other components to
 // "Components".
 export function isMenuOfPage(menu: Menu, pathname: string) {

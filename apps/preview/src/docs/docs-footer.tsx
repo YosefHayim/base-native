@@ -44,6 +44,7 @@ const footerGroups: readonly FooterGroup[] = [
     title: en.footerStart,
     links: [
       { label: en.gettingStartedLink, href: '/getting-started' },
+      { label: en.pricingLink, href: '/pricing' },
       { label: en.footerScreens, href: '/components#screens' },
       { label: en.footerEntrances, href: '/components/entrance' },
       { label: en.footerAgentText, href: `${siteUrl}/llms.txt` },
@@ -72,7 +73,7 @@ const footerGroups: readonly FooterGroup[] = [
 ]
 
 interface DocsFooterProps {
-  // The front page has no list beside it.
+  // The front page and the pricing page have no list beside them.
   isBesideList: boolean
 }
 

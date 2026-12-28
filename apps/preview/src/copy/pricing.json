@@ -1,0 +1,414 @@
+{
+  "title": "Pricing",
+  "description": "A finished booking app for React Native and Expo: every screen for clients and the owner, the server and all the code. {firstPrice} once, for as many apps as you like.",
+  "exampleName": "Linden Hair",
+  "colors": [
+    { "id": "blue", "name": "Blue", "hex": "#2b50e2" },
+    { "id": "green", "name": "Green", "hex": "#0f7a55" },
+    { "id": "orange", "name": "Orange", "hex": "#c9481f" },
+    { "id": "plum", "name": "Plum", "hex": "#8a2f72" },
+    { "id": "petrol", "name": "Petrol", "hex": "#0c6a80" },
+    { "id": "rose", "name": "Rose", "hex": "#cf3563" },
+    { "id": "violet", "name": "Violet", "hex": "#6a45d6" },
+    { "id": "coffee", "name": "Coffee", "hex": "#7a4a2c" }
+  ],
+  "waitingList": {
+    "join": "Tell me when it is ready",
+    "emailLabel": "Your email",
+    "emailExample": "you@company.com",
+    "listLine": "We are still making it. You get one email the day you can buy it.",
+    "sending": "Sending",
+    "tryAgain": "Try again",
+    "problems": {
+      "wrong-email": "This address isn’t complete",
+      "too-many": "Too many tries. Wait a minute and press again.",
+      "failed": "That didn’t work. Your address is still here, try again."
+    },
+    "inboxTitle": "Check your inbox",
+    "inboxLine": "Press the link we sent to {email} and you are on the list. Nothing there after a few minutes? Look in your spam folder.",
+    "otherEmail": "Use another address"
+  },
+  "claim": "Every screen a booking app needs",
+  "claimLine": "{count} screens for clients and for the owner, the server and all of the code",
+  "claimPrice": "{firstPrice} once",
+  "rowLabel": "The {count} screens of the app. Arrow keys move along, Enter opens one.",
+  "clientSide": "What clients see",
+  "clientSideLine": "{count} screens, from the first welcome to a visit they move themselves",
+  "ownerSide": "What the owner sees",
+  "ownerSideLine": "{count} screens, from today’s diary to what came in",
+  "nameLabel": "Name of the business",
+  "nameHint": "Your client’s name",
+  "colorsLabel": "Color of the business",
+  "tellMe": "Tell me when it is ready",
+  "tellMeShort": "Tell me",
+  "walk": {
+    "previous": "Previous screen",
+    "next": "Next screen",
+    "close": "Back to the row",
+    "place": "{place} of {count}"
+  },
+  "client": {
+    "welcomeLine": "Book your visit in a minute",
+    "welcomeStart": "Book a visit",
+    "welcomeSignIn": "I have an account",
+    "tour": [
+      {
+        "title": "Your time, without a call",
+        "line": "See what is free and take it, day or night"
+      },
+      {
+        "title": "Plans change",
+        "line": "Move or cancel a visit yourself"
+      },
+      {
+        "title": "Nothing to remember",
+        "line": "We write the day before"
+      }
+    ],
+    "tourReminder": "Tomorrow at {time}",
+    "tourOldTime": "Tuesday 10:00",
+    "tourNewTime": "Thursday {time}",
+    "signUpAgree": "You agree to our",
+    "notifyNext": "Your phone asks next",
+    "notifyTitle": "Shall we remind you?",
+    "notifyLine": "One message the day before, and one when a visit moves",
+    "notifyExampleTitle": "Tomorrow at {time}",
+    "notifyExampleLine": "{service} with {staff}",
+    "now": "now",
+    "email": "kim.sorel@example.com",
+    "hello": "Hi {name}",
+    "chooseService": "What would you like",
+    "minutes": "{minutes} min",
+    "lengthAndPrice": "{minutes} min, {price}",
+    "staffTitle": "With whom?",
+    "anyStaff": "Whoever is free first",
+    "anyStaffLine": "Most times to choose from",
+    "staffFree": "Next free {weekday}",
+    "continue": "Continue",
+    "timeTitle": "Choose a time",
+    "confirmTitle": "Is this right?",
+    "service": "Service",
+    "with": "With",
+    "when": "When",
+    "price": "Price",
+    "payLater": "Pay at your visit",
+    "payNow": "Deposit now",
+    "slideToPay": "Slide to pay {deposit}",
+    "paid": "Paid",
+    "paying": "Paying",
+    "bookedTitle": "See you {weekday}",
+    "bookedLine": "{staff} is waiting for you at {time}",
+    "deposit": "Deposit",
+    "depositPaid": "{deposit} paid",
+    "toCalendar": "Add to calendar",
+    "calendarTitle": "Add to calendar",
+    "calendarAlert": "Remind me",
+    "calendarAlertTime": "2 hours before",
+    "calendarAdd": "Add the visit",
+    "lockTime": "9:41",
+    "reminderTitle": "Tomorrow at {time}",
+    "reminderLine": "{service} with {staff}. Does it still suit you?",
+    "reminderYes": "Yes, I will be there",
+    "reminderNo": "Move it",
+    "visitTitle": "Your visit",
+    "visitDirections": "Directions",
+    "visitAddress": "14 Mill Lane, ground floor",
+    "visitChat": "Write to us",
+    "move": "Move",
+    "cancel": "Cancel",
+    "freeUntil": "Free to move or cancel until {dayBefore} {time}",
+    "moveTitle": "Move your visit",
+    "moveFrom": "Now",
+    "moveTo": "New time",
+    "moveSave": "Move it",
+    "chat": [
+      {
+        "id": "one",
+        "text": "Hello! Could I come ten minutes later on {weekday}?",
+        "time": "10:02",
+        "mine": true
+      },
+      {
+        "id": "two",
+        "text": "Hi Kim, that is no problem. We keep your place.",
+        "time": "10:04",
+        "mine": false
+      },
+      {
+        "id": "three",
+        "text": "Is there parking near you?",
+        "time": "10:05",
+        "mine": true
+      },
+      {
+        "id": "four",
+        "text": "Yes, in the yard behind the house. It is free for you.",
+        "time": "10:06",
+        "mine": false
+      },
+      {
+        "id": "five",
+        "text": "Perfect, see you then",
+        "time": "10:06",
+        "mine": true
+      }
+    ],
+    "chatDay": "Today",
+    "chatAnswer": "Thank you, we will look at it right away.",
+    "reviewTitle": "How was it?",
+    "reviewLine": "{service} with {staff}",
+    "reviewTags": ["On time", "Good advice", "Friendly", "Clean"],
+    "reviewLabel": "Anything {staff} should know",
+    "reviewWritten": "Exactly what I asked for, and no waiting.",
+    "reviewSend": "Send",
+    "profileLine": "Client since August 2026",
+    "profileNumbers": {
+      "visits": "visits",
+      "next": "next visit"
+    },
+    "profileUsual": "Your usual",
+    "profileMore": "More",
+    "profileVisits": "Past visits",
+    "profileSettings": "Settings",
+    "pastTitle": "Past visits",
+    "again": "Again",
+    "past": [
+      { "month": "February", "date": "Feb 4", "service": 0 },
+      { "month": "December", "date": "Dec 17", "service": 1 },
+      { "month": "November", "date": "Nov 5", "service": 0 },
+      { "month": "September", "date": "Sep 24", "service": 0 },
+      { "month": "August", "date": "Aug 13", "service": 0 }
+    ],
+    "cardsTitle": "Your cards",
+    "cardsLine": "Deposits are taken from the chosen card",
+    "privateCard": "Visa",
+    "workCard": "Mastercard",
+    "settingsNews": "Messages",
+    "settingsReminder": "The day before",
+    "settingsMoved": "When a visit moves",
+    "settingsOffers": "Free times this week",
+    "settingsApp": "App",
+    "settingsLanguage": "Language",
+    "settingsFaceId": "Open with Face ID",
+    "settingsAccount": "Account",
+    "settingsPassword": "Change password",
+    "settingsSignOut": "Sign out",
+    "settingsDelete": "Delete account",
+    "withStaff": "with {staff}",
+    "deleteLine": "Your visits and your cards are deleted with it",
+    "leavingReasons": [
+      { "id": "moved", "label": "I moved away" },
+      { "id": "other", "label": "I have a second account" },
+      { "id": "messages", "label": "Too many messages" }
+    ],
+    "losses": {
+      "visits": "Past visits",
+      "cards": "Saved cards"
+    }
+  },
+  "owner": {
+    "tabs": {
+      "diary": "Diary",
+      "clients": "Clients",
+      "takings": "Takings",
+      "more": "More"
+    },
+    "visitCount": "{count} visits",
+    "requestTitle": "Kim booked a visit",
+    "requestLine": "The deposit is paid",
+    "note": "Note from Kim",
+    "noteText": "Ten minutes later if possible",
+    "came": "Slide when done",
+    "cameDone": "Visit finished",
+    "missed": "Kim did not come",
+    "missedLine": "The deposit of {deposit} stays with you",
+    "weekTitle": "This week",
+    "weekLine": "March 17 to 20",
+    "clientsTitle": "Clients",
+    "clientsSearch": "Search clients",
+    "clientVisits": "visits",
+    "clientSpent": "spent",
+    "clientMissed": "missed",
+    "clientNotes": "Notes",
+    "clientNote": "Sensitive to strong scents. Likes the seat by the window.",
+    "clientHistory": "Visits",
+    "clientBook": "Book for Kim",
+    "takingsTitle": "Takings",
+    "takingsPaid": "Paid at the visit",
+    "takingsDeposits": "Deposits",
+    "servicesTitle": "Services and prices",
+    "servicesLine": "Clients see a new price at once",
+    "servicesAdd": "Add a service",
+    "servicesPicture": "Change the picture of {service}",
+    "pictureLine": "Drag the photo until it fits",
+    "pictureSave": "Use this picture",
+    "pictureNoneLine": "Clients see the first letter instead",
+    "pictureNoneSave": "Save without a picture",
+    "pictureOwn": "Choose a photo of your own",
+    "pictureRemove": "Remove the picture",
+    "photoNames": {
+      "cut": "Scissors and a comb",
+      "color": "A bowl of color",
+      "dryer": "A hair dryer",
+      "bottles": "Bottles",
+      "towels": "Towels and a brush",
+      "mirror": "A hand mirror"
+    },
+    "hoursTitle": "Opening hours",
+    "hoursClosed": "Closed",
+    "hours": [
+      { "day": "Monday", "from": "", "to": "" },
+      { "day": "Tuesday", "from": "09:00", "to": "18:00" },
+      { "day": "Wednesday", "from": "09:00", "to": "18:00" },
+      { "day": "Thursday", "from": "09:00", "to": "20:00" },
+      { "day": "Friday", "from": "09:00", "to": "18:00" },
+      { "day": "Saturday", "from": "10:00", "to": "15:00" },
+      { "day": "Sunday", "from": "", "to": "" }
+    ],
+    "daysOffTitle": "Days off",
+    "daysOffLine": "Nobody can book these days",
+    "daysOffSave": "Close these days",
+    "teamTitle": "Team",
+    "teamLine": "Everybody sees their own diary",
+    "teamRoles": ["Owner", "Tuesday to Friday", "Wednesday to Saturday"],
+    "teamInvite": "Invite somebody",
+    "teamRights": "Everybody can",
+    "teamMoves": "Move visits",
+    "teamSeesTakings": "See the takings",
+    "inbox": [
+      {
+        "id": "kim",
+        "name": "Kim Sorel",
+        "lastMessage": "Perfect, see you then",
+        "time": "10:06",
+        "unreadCount": 1
+      },
+      {
+        "id": "jonas",
+        "name": "Jonas Weir",
+        "lastMessage": "I found the entrance, thank you",
+        "time": "09:41",
+        "unreadCount": 0
+      },
+      {
+        "id": "priya",
+        "name": "Priya Nair",
+        "lastMessage": "Can I bring my daughter?",
+        "time": "09:12",
+        "unreadCount": 2
+      },
+      {
+        "id": "rosa",
+        "name": "Rosa Lind",
+        "lastMessage": "See you at ten",
+        "time": "Wed",
+        "unreadCount": 0
+      },
+      {
+        "id": "theo",
+        "name": "Theo Hart",
+        "lastMessage": "Same as last time, please",
+        "time": "Wed",
+        "unreadCount": 0
+      }
+    ]
+  },
+  "names": {
+    "welcome": "Welcome",
+    "tour": "What it does",
+    "notify": "Allow notifications",
+    "sign-up": "Sign up",
+    "email-code": "Email code",
+    "sign-in": "Sign in",
+    "forgot": "Forgot password",
+    "services": "Choose a service",
+    "staff": "Choose a person",
+    "time": "Day and time",
+    "pay": "Confirm and pay",
+    "booked": "Booked",
+    "calendar": "Add to calendar",
+    "reminder": "Reminder",
+    "visit": "Your visit",
+    "move": "Move it",
+    "chat": "Chat",
+    "review": "Review",
+    "profile": "Profile",
+    "past": "Past visits",
+    "cards": "Saved cards",
+    "settings": "Settings",
+    "offline": "No connection",
+    "delete": "Delete account",
+    "diary": "Today",
+    "request": "A visit",
+    "week": "Week",
+    "clients": "Clients",
+    "client": "A client",
+    "inbox": "Messages",
+    "takings": "Takings",
+    "prices": "Services and prices",
+    "picture": "Picture of a service",
+    "hours": "Opening hours",
+    "days-off": "Days off",
+    "team": "Team"
+  },
+  "buy": {
+    "title": "What you get for {firstPrice}",
+    "once": "once",
+    "later": "First buyers, later {laterPrice}",
+    "legalPages": "Before you buy",
+    "lines": [
+      {
+        "icon": "mobile",
+        "title": "{count} screens you don’t have to build",
+        "line": "One app for clients and one for the owner. You start with your client’s name and color"
+      },
+      {
+        "icon": "cloud",
+        "title": "A server that keeps the diary right",
+        "line": "Two clients can’t book the same time, and deposits and reminders run by themselves"
+      },
+      {
+        "icon": "code",
+        "title": "All of the code is yours to change",
+        "line": "TypeScript in a private GitHub repository and as a zip, updates included"
+      },
+      {
+        "icon": "building",
+        "title": "Sell it to every client you have",
+        "line": "Pay one time and use it for as many apps as you like"
+      },
+      {
+        "icon": "undo",
+        "title": "Your money back in the first {refundDays} days",
+        "line": "Write to us, you don’t have to explain"
+      }
+    ]
+  },
+  "questionsTitle": "Before you decide",
+  "questions": [
+    {
+      "question": "Are these the real screens?",
+      "answer": "Yes, they run in your browser and are made of the same free components as the app. Here they work without a server. The app you buy has it."
+    },
+    {
+      "question": "When can I buy it?",
+      "answer": "When it is finished. There is no date yet. Leave your email and we write that day."
+    },
+    {
+      "question": "Can I put it in the stores as it is?",
+      "answer": "Make it your client’s own first, with their name, look and content. Apple refuses bought apps that nobody changed (rule 4.2.6). You publish from your own Apple and Google accounts."
+    },
+    {
+      "question": "How do I check the code before I pay?",
+      "answer": "The components in these screens are free. Add one to your project today and read every line of it."
+    },
+    {
+      "question": "What if I only know web development?",
+      "answer": "It is React and TypeScript, with React Native parts in place of HTML. If you can change one free component in an Expo app, you can change Booking."
+    },
+    {
+      "question": "Who sends me the invoice?",
+      "answer": "Polar. It takes the payment and adds the tax of your country."
+    }
+  ]
+}

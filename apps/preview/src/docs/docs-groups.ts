@@ -9,7 +9,13 @@ import {
 import { type ComponentGroup, componentGroups } from './component-groups'
 
 export interface DocsLink {
-  href: '/' | '/getting-started' | '/design' | '/components' | CatalogueHref
+  href:
+    | '/'
+    | '/getting-started'
+    | '/design'
+    | '/components'
+    | '/pricing'
+    | CatalogueHref
   label: string
 }
 
@@ -56,6 +62,7 @@ export const docsGroups: DocsGroup[] = [
       { href: '/getting-started', label: en.gettingStartedLink },
       { href: '/design', label: en.designLink },
       { href: '/components', label: en.componentsLink },
+      { href: '/pricing', label: en.pricingLink },
     ],
   },
   ...componentDocsGroups,

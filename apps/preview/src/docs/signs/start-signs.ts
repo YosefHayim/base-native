@@ -4,7 +4,7 @@ import { readKitShapes } from './kit-shapes'
 import type { ListSign } from './list-sign'
 import { draw, shimmer, slide } from './movements'
 
-// The four pages before the components, by their addresses.
+// The five pages before the components, by their addresses.
 export const startSigns: Record<string, ListSign> = {
   '/': {
     moving: readKitShapes('home'),
@@ -24,5 +24,9 @@ export const startSigns: Record<string, ListSign> = {
   '/components': {
     moving: readKitShapes('grid'),
     movement: shimmer,
+  },
+  '/pricing': {
+    moving: readKitShapes('coins'),
+    movement: draw,
   },
 }

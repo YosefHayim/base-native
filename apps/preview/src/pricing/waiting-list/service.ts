@@ -1,0 +1,89 @@
+// Where our own backend answers. The only place that names it.
+const BACKEND_ADDRESS = 'https://api.touchmade.dev'
+
+const WRONG_FORM = 400
+const UNKNOWN_CODE = 404
+const TOO_MANY_TRIES = 429
+
+export interface JoinForm {
+  email: string
+  // A field that people never see. Whoever fills it in is a robot, and the
+  // backend saves nothing.
+  robotTrap: string
+}
+
+export type JoinAnswer = 'check-inbox' | 'wrong-email' | 'too-many' | 'failed'
+export type ConfirmAnswer = 'on-the-list' | 'old-link' | 'failed'
+export type LeaveAnswer = 'left' | 'failed'
+
+export const waitingList = {
+  // The backend never tells whether an address was on the list already.
+  async join({ email, robotTrap }: JoinForm): Promise<JoinAnswer> {
+    const status = await send('/waiting-list', {
+      email: email.trim(),
+      appName: 'booking',
+      robotTrap,
+    })
+
+    if (status == WRONG_FORM) {
+      return 'wrong-email'
+    }
+
+    if (status == TOO_MANY_TRIES) {
+      return 'too-many'
+    }
+
+    if (isSuccess(status)) {
+      return 'check-inbox'
+    }
+
+    return 'failed'
+  },
+
+  async confirm(confirmCode: string): Promise<ConfirmAnswer> {
+    const status = await send('/waiting-list/confirm', { confirmCode })
+
+    if (status == WRONG_FORM || status == UNKNOWN_CODE) {
+      return 'old-link'
+    }
+
+    if (isSuccess(status)) {
+      return 'on-the-list'
+    }
+
+    return 'failed'
+  },
+
+  async leave(confirmCode: string): Promise<LeaveAnswer> {
+    const status = await send('/waiting-list/leave', { confirmCode })
+
+    if (isSuccess(status)) {
+      return 'left'
+    }
+
+    return 'failed'
+  },
+}
+
+const NO_ANSWER = 0
+
+async function send(path: string, form: Record<string, string>) {
+  try {
+    const response = await fetch(`${BACKEND_ADDRESS}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form),
+    })
+
+    return response.status
+  } catch (error) {
+    // No connection. The visitor can try again.
+    console.warn({ error })
+
+    return NO_ANSWER
+  }
+}
+
+function isSuccess(status: number) {
+  return status >= 200 && status < 300
+}
