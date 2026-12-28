@@ -29,8 +29,8 @@ async function openPage(browserSettings) {
   return page
 }
 
-// Where the arrow and the name of the open group stand, and the sign and the
-// name of all its entries.
+// Where the open group has its sign and its name, and where all its entries have
+// theirs. A group without a sign of its own begins with its arrow.
 function readRhythm() {
   function readEdges(element) {
     const { left, top, bottom, width } = element.getBoundingClientRect()
@@ -42,10 +42,14 @@ function readRhythm() {
   const group = link.closest('[role=group]')
   const title = group.previousElementSibling
   const links = [...group.querySelectorAll('a')]
+  const shownParts = [...title.children].filter(function isShown(part) {
+    return part.checkVisibility()
+  })
+  const [groupSign, groupName] = shownParts.slice(-3)
 
   return {
-    arrow: readEdges(title.querySelector('[data-testid=group-arrow]')),
-    groupName: readEdges(title.children[1]),
+    groupSign: readEdges(groupSign),
+    groupName: readEdges(groupName),
     entries: links.map(function readEntry(entry) {
       const signs = entry.querySelectorAll('svg')
 
@@ -84,7 +88,7 @@ describe('the list of components', { timeout: 30_000 }, () => {
         await page.waitForTimeout(500)
       }
 
-      const { arrow, groupName, entries } = await page.evaluate(readRhythm)
+      const { groupSign, groupName, entries } = await page.evaluate(readRhythm)
 
       expect(entries.length).toBeGreaterThan(15)
 
@@ -95,8 +99,7 @@ describe('the list of components', { timeout: 30_000 }, () => {
         expect(hasWholeName, entry.name).toBe(true)
         expect(sign.width).toBe(20)
         expect(plate.bottom - plate.top).toBe(32)
-        // Signs stand below the arrow, and names below the name of the group.
-        expect(Math.abs(sign.middle - arrow.middle)).toBeLessThan(0.6)
+        expect(Math.abs(sign.middle - groupSign.middle)).toBeLessThan(0.6)
         expect(Math.abs(label.left - groupName.left)).toBeLessThan(0.6)
 
         if (position > 0) {
