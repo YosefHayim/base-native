@@ -1,89 +1,62 @@
 import { useState } from 'react'
 import { StyleSheet, Text } from 'react-native'
-import { ActivityFeed, ActivityFeedItem } from 'touchmade/activity-feed'
+import { ActivityFeed, type ActivityItem } from 'touchmade/activity-feed'
 import { Button } from 'touchmade/button'
-import { CrossFade } from 'touchmade/cross-fade'
 import { design } from 'touchmade/design'
 
 import copy from '@/copy/activity-feed.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
-interface ApprovalProps {
-  isApproved: boolean
-}
-
 export function ActivityFeedShowcase() {
-  const [isApproved, setIsApproved] = useState(false)
+  const [isChosen, setIsChosen] = useState(false)
 
-  function toggleApproval() {
-    setIsApproved(isApproved == false)
+  function toggleChoice() {
+    setIsChosen(isChosen == false)
   }
-
-  const actionLabel = readActionLabel(isApproved)
 
   return (
     <ShowcaseSheet>
       <Text style={looks.title}>{copy.showcaseTitle}</Text>
 
-      <CrossFade name={String(isApproved)}>
-        <ActivityFeed entrance="none" layout="connected">
-          <ActivityFeedItem
-            action={copy.showcaseFloristAction}
-            fileName={copy.showcaseFloristFile}
-            personName={copy.showcaseFlorist}
-            timeLabel={copy.showcaseFloristTime}
-            unreadLabel={copy.unreadLabel}
-          />
-          <ActivityFeedItem
-            action={copy.showcaseCoupleAction}
-            unread
-            message={copy.showcaseCoupleNote}
-            personName={copy.showcaseCouple}
-            timeLabel={copy.showcaseCoupleTime}
-            unreadLabel={copy.unreadLabel}
-          />
-          {showApproval({ isApproved })}
-        </ActivityFeed>
-      </CrossFade>
+      <ActivityFeed entrance="none" items={listItems(isChosen)} />
 
       <Button
         entrance="none"
-        label={actionLabel}
-        onPress={toggleApproval}
+        label={pickChoiceLabel(isChosen)}
+        onPress={toggleChoice}
         variant="secondary"
       />
     </ShowcaseSheet>
   )
 }
 
-// A function, not a component: the feed gives each direct child its connector.
-function showApproval({ isApproved }: ApprovalProps) {
-  if (isApproved == false) {
-    return null
+function listItems(isChosen: boolean): readonly ActivityItem[] {
+  if (isChosen == false) {
+    return copy.items
   }
 
-  return (
-    <ActivityFeedItem
-      action={copy.showcaseYouAction}
-      personName={copy.showcaseYou}
-      timeLabel={copy.showcaseYouTime}
-      unreadLabel={copy.unreadLabel}
-    />
-  )
+  return copy.items.map(function addChoice(item) {
+    if (item.id == 'paint') {
+      return { ...item, changes: [copy.chosen, ...item.changes] }
+    }
+
+    return item
+  })
+}
+
+function pickChoiceLabel(isChosen: boolean) {
+  if (isChosen) {
+    return copy.showcaseTakeBack
+  }
+
+  return copy.showcaseChoose
 }
 
 const looks = StyleSheet.create({
   title: {
     color: design.foreground,
-    fontSize: design.titleSize,
+    fontSize: 20,
     fontWeight: '600',
+    letterSpacing: -0.3,
   },
 })
-
-function readActionLabel(isApproved: boolean): string {
-  if (isApproved) {
-    return copy.showcaseUndo
-  }
-
-  return copy.showcaseApprove
-}

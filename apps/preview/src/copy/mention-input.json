@@ -44,7 +44,7 @@
     {
       "name": "people",
       "kind": "MentionPerson[]",
-      "notes": "Who can be named: id and name, and if you like a short note and a photo. Required."
+      "notes": "Who can be named: id and name, and if you like a short note and a photo or person, which is how their drawn face looks, as in Avatar. Required."
     },
     {
       "name": "value",

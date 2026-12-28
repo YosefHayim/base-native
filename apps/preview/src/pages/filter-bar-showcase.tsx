@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Button } from 'touchmade/button'
 import { CrossFade } from 'touchmade/cross-fade'
 import { design } from 'touchmade/design'
-import { FilterBar } from 'touchmade/filter-bar'
+import { FilterBar, type FilterChoices } from 'touchmade/filter-bar'
 
 import copy from '@/copy/filter-bar.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
@@ -11,35 +10,42 @@ import { ShowcaseSheet } from '@/docs/showcase-sheet'
 interface Expense {
   name: string
   month: string
-  category: string
+  type: string
+  payer: string
   amount: number
+}
+
+function writeAmount(amount: number) {
+  return `$${amount.toLocaleString('en-US')}`
+}
+
+// A filter that is not in the sentence lets everything through.
+function fits(chosenValues: readonly string[] | undefined, value: string) {
+  return chosenValues == null || chosenValues.includes(value)
 }
 
 function showExpense(expense: Expense) {
   return (
-    <View key={expense.name} style={looks.expense}>
+    <View key={expense.name} style={looks.row}>
       <Text style={looks.name}>{expense.name}</Text>
-      <Text style={looks.amount}>
-        ₪{expense.amount.toLocaleString('en-US')}
-      </Text>
+      <Text style={looks.amount}>{writeAmount(expense.amount)}</Text>
     </View>
   )
 }
 
 export function FilterBarShowcase() {
-  const [month, setMonth] = useState('March')
-  const [hasTravelFilter, setHasTravelFilter] = useState(true)
+  const [choices, setChoices] = useState<FilterChoices>(copy.showcaseChoices)
 
   const shownExpenses = copy.showcaseExpenses.filter(function isShown(expense) {
-    if (expense.month != month) {
-      return false
-    }
+    return (
+      fits(choices['month'], expense.month) &&
+      fits(choices['type'], expense.type) &&
+      fits(choices['payer'], expense.payer)
+    )
+  })
 
-    if (hasTravelFilter) {
-      return expense.category == 'Travel'
-    }
-
-    return true
+  const shownNames = shownExpenses.map(function readName(expense) {
+    return expense.name
   })
 
   let total = 0
@@ -48,89 +54,50 @@ export function FilterBarShowcase() {
     total = total + expense.amount
   }
 
-  function showMonth(monthName: string) {
-    return (
-      <FilterBar.Period
-        key={monthName}
-        selected={month == monthName}
-        label={monthName}
-        onPress={function chooseMonth() {
-          setMonth(monthName)
-        }}
-      />
-    )
-  }
-
-  function removeTravelFilter() {
-    setHasTravelFilter(false)
-  }
-
-  function addTravelFilter() {
-    setHasTravelFilter(true)
-  }
-
   return (
     <ShowcaseSheet>
-      <Text style={looks.title}>{copy.showcaseTitle}</Text>
+      <View style={looks.head}>
+        <Text style={looks.title}>{copy.showcaseTitle}</Text>
 
-      <FilterBar.Root entrance="none">
-        <FilterBar.Content>
-          {copy.showcaseMonths.map(showMonth)}
-        </FilterBar.Content>
-
-        <CrossFade name={String(hasTravelFilter)} style={looks.filterLine}>
-          <View style={looks.filter}>
-            {hasTravelFilter && (
-              <FilterBar.Clause
-                fieldLabel={copy.showcaseField}
-                onRemove={removeTravelFilter}
-                operatorLabel={copy.operatorIs}
-                pickedLabel={copy.showcasePicked}
-                removeLabel={copy.removeFilter}
-              />
-            )}
-
-            {hasTravelFilter == false && (
-              <Button
-                entrance="none"
-                label={copy.showcaseAddFilter}
-                onPress={addTravelFilter}
-                variant="outline"
-              />
-            )}
-          </View>
-        </CrossFade>
-      </FilterBar.Root>
-
-      <CrossFade name={`${month} ${hasTravelFilter}`}>
-        <View style={looks.expenses}>{shownExpenses.map(showExpense)}</View>
-      </CrossFade>
-
-      <View style={looks.total}>
-        <Text style={looks.totalWord}>{copy.showcaseTotal}</Text>
-        <Text style={looks.totalWord}>₪{total.toLocaleString('en-US')}</Text>
+        <FilterBar
+          entrance="none"
+          filters={copy.showcaseFilters}
+          onValueChange={setChoices}
+          subject={copy.showcaseSubject}
+          value={choices}
+        />
       </View>
+
+      <CrossFade name={shownNames.join()}>
+        <View style={looks.expenses}>
+          {shownExpenses.map(showExpense)}
+
+          {shownExpenses.length == 0 && (
+            <Text style={looks.amount}>{copy.showcaseEmpty}</Text>
+          )}
+
+          <View style={[looks.row, looks.total]}>
+            <Text style={looks.totalWord}>{copy.showcaseTotal}</Text>
+            <Text style={looks.totalWord}>{writeAmount(total)}</Text>
+          </View>
+        </View>
+      </CrossFade>
     </ShowcaseSheet>
   )
 }
 
 const looks = StyleSheet.create({
+  head: {
+    gap: 8,
+  },
   title: {
-    color: design.foreground,
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: -0.4,
-  },
-  filterLine: {
-    width: '100%',
-  },
-  filter: {
-    flexDirection: 'row',
+    color: design.mutedForeground,
+    fontSize: 14,
   },
   expenses: {
-    gap: 12,
+    gap: 14,
   },
-  expense: {
+  row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: 12,
@@ -146,9 +113,7 @@ const looks = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   total: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingTop: 16,
+    paddingTop: 14,
     borderTopWidth: 1,
     borderTopColor: design.border,
   },

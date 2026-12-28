@@ -4,6 +4,7 @@ import copy from '@/copy/call-screen.json'
 import en from '@/en.json'
 
 import { exampleApp } from '../example-app'
+import { giveFace } from '../example-people'
 import { createPlayground } from '../playground-section/playground'
 
 const opensScreen = {
@@ -21,7 +22,7 @@ export const callScreenPlayground = createPlayground({
   start: (
     <CallScreen
       connection="good"
-      person={{ name: 'Noa Levi' }}
+      person={giveFace({ name: 'Noa Levi' })}
       theirLevel={0.4}
       yourLevel={0.5}
       onCallAgain={exampleApp.opensAnotherScreen}
@@ -62,4 +63,5 @@ export const callScreenPlayground = createPlayground({
     onSpeakerChange: opensScreen,
     onVideoChange: opensScreen,
   },
+  dataTypes: { person: 'CallPerson' },
 })

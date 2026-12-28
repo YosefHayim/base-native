@@ -4,6 +4,7 @@ import copy from '@/copy/unlock-screen.json'
 import en from '@/en.json'
 
 import { exampleApp, listAnswers } from '../example-app'
+import { giveFace } from '../example-people'
 import { createPlayground } from '../playground-section/playground'
 
 const refusePin = exampleApp.saysNo({ message: copy.wrongPin })
@@ -21,7 +22,7 @@ export const unlockScreenPlayground = createPlayground({
   start: (
     <UnlockScreen
       kind="pin"
-      person={{ name: copy.person }}
+      person={giveFace({ name: copy.person })}
       onNotMe={exampleApp.opensAnotherScreen}
       onUnlock={refusePin}
       onUsePassword={exampleApp.opensAnotherScreen}
@@ -40,4 +41,5 @@ export const unlockScreenPlayground = createPlayground({
     onUsePassword: opensScreen,
     onNotMe: opensScreen,
   },
+  dataTypes: { person: 'UnlockPerson' },
 })

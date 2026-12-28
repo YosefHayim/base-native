@@ -18,6 +18,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import type { SharedWords } from './language'
+import { type DrawnPerson, PersonDrawing } from './person-drawing'
 import { pickTileWidth, readInitials, TILE_WIDTH } from './share-sheet-rules'
 import { Sheet, SheetContent } from './sheet'
 import { Text } from './text'
@@ -28,6 +29,8 @@ export interface SharePerson {
   id: string
   name: string
   picture?: ReactNode
+  // Draws their face, as in Avatar, in place of the initials.
+  person?: Partial<DrawnPerson> | undefined
   onPress?: () => unknown
 }
 
@@ -237,6 +240,16 @@ function PanelBody({
 
       if (face == null) {
         face = <Text style={looks.initials}>{readInitials(person.name)}</Text>
+      }
+
+      if (person.picture == null && person.person != null) {
+        face = (
+          <PersonDrawing
+            name={person.name}
+            person={person.person}
+            size={FACE_SIDE}
+          />
+        )
       }
 
       return (

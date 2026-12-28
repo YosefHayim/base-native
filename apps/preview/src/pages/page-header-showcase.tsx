@@ -1,140 +1,156 @@
 import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { CrossFade } from 'touchmade/cross-fade'
 import { design } from 'touchmade/design'
 import { PageHeader } from 'touchmade/page-header'
 
 import copy from '@/copy/page-header.json'
-import { docsColors } from '@/docs/docs-colors'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { WindowBox } from '@/docs/window-box'
+import type { WindowLook } from '@/docs/window-look'
+import { narrowestTablet } from '@/docs/window-widths'
 
-interface Task {
-  name: string
-  isDone: boolean
-}
+import { MadeiraPicture } from './expanding-card-pictures'
 
 export function PageHeaderShowcase() {
-  const [isAllDone, setIsAllDone] = useState(false)
-  const [isShowingOpenOnly, setIsShowingOpenOnly] = useState(false)
+  const [hasJoined, setHasJoined] = useState(false)
 
-  const tasks = copy.showcaseTasks.map(function applyCompletion(task) {
-    return { name: task.name, isDone: task.isDone || isAllDone }
-  })
-
-  const shownTasks = tasks.filter(function isShown(task) {
-    return isShowingOpenOnly == false || task.isDone == false
-  })
-
-  const supporting = pickSupporting(isAllDone)
-  const primaryLabel = pickPrimaryLabel(isAllDone)
-  const secondaryLabel = pickSecondaryLabel(isShowingOpenOnly)
-
-  function toggleAllDone() {
-    setIsAllDone(isAllDone == false)
-  }
-
-  function toggleOpenOnly() {
-    setIsShowingOpenOnly(isShowingOpenOnly == false)
+  function changeJoined() {
+    setHasJoined(hasJoined == false)
   }
 
   return (
-    <View style={looks.sheet}>
-      <PageHeader
-        crumbs={copy.showcaseCrumbs}
-        entrance="none"
-        layout="simple"
-        onPrimaryPress={toggleAllDone}
-        onSecondaryPress={toggleOpenOnly}
-        picture={null}
-        primaryLabel={primaryLabel}
-        secondaryLabel={secondaryLabel}
-        description={supporting}
-        title={copy.showcaseTitle}
-      />
-
-      <CrossFade name={`${isAllDone} ${isShowingOpenOnly}`}>
-        <View style={looks.tasks}>
-          {shownTasks.map(showTask)}
-
-          {shownTasks.length == 0 && (
-            <Text style={looks.state}>{copy.showcaseNothingOpen}</Text>
-          )}
-        </View>
-      </CrossFade>
-    </View>
+    <ShowcaseSheet>
+      <WindowBox
+        id="page-header-phone"
+        style={looks.phone}
+        windowLooks={phoneLooks}
+      >
+        <PageHeader
+          crumbs={copy.crumbs}
+          description={pickLine(hasJoined)}
+          entrance="none"
+          onPrimaryPress={changeJoined}
+          picture={
+            <View
+              accessibilityLabel={copy.pictureLabel}
+              accessibilityRole="image"
+              style={looks.picture}
+            >
+              <MadeiraPicture place="waterfall" />
+            </View>
+          }
+          primaryLabel={pickAction(hasJoined)}
+          secondaryLabel={copy.share}
+          title={copy.showcaseTitle}
+        >
+          <WalkDay />
+        </PageHeader>
+      </WindowBox>
+    </ShowcaseSheet>
   )
 }
 
-function showTask(task: Task) {
-  return (
-    <View key={task.name} style={looks.task}>
-      <Text style={looks.name}>{task.name}</Text>
-      <Text style={looks.state}>{pickTaskState(task.isDone)}</Text>
-    </View>
-  )
-}
-
-function pickTaskState(isDone: boolean) {
-  if (isDone) {
-    return copy.showcaseDone
-  }
-
-  return copy.showcaseOpen
-}
-
-function pickSupporting(isAllDone: boolean) {
-  if (isAllDone) {
-    return copy.showcaseDoneLine
+function pickLine(hasJoined: boolean) {
+  if (hasJoined) {
+    return copy.showcaseJoinedLine
   }
 
   return copy.showcaseOpenLine
 }
 
-function pickPrimaryLabel(isAllDone: boolean) {
-  if (isAllDone) {
-    return copy.showcaseReopen
+function pickAction(hasJoined: boolean) {
+  if (hasJoined) {
+    return copy.leave
   }
 
-  return copy.showcaseComplete
+  return copy.join
 }
 
-function pickSecondaryLabel(isShowingOpenOnly: boolean) {
-  if (isShowingOpenOnly) {
-    return copy.showcaseShowAll
-  }
+function WalkDay() {
+  return (
+    <View style={looks.page}>
+      <View>
+        <Text style={looks.partTitle}>{copy.planTitle}</Text>
+        {copy.plan.map(function showStop({ time, words }) {
+          return (
+            <View key={time} style={looks.stop}>
+              <Text style={looks.time}>{time}</Text>
+              <Text style={looks.words}>{words}</Text>
+            </View>
+          )
+        })}
+      </View>
 
-  return copy.showcaseShowOpen
+      <View>
+        <Text style={looks.partTitle}>{copy.bringTitle}</Text>
+        {copy.bring.map(function showThing(thing) {
+          return (
+            <View key={thing} style={looks.stop}>
+              <Text style={looks.words}>{thing}</Text>
+            </View>
+          )
+        })}
+      </View>
+
+      <View style={looks.guide}>
+        <Text style={looks.partTitle}>{copy.guideTitle}</Text>
+        <Text style={looks.words}>{copy.guideWords}</Text>
+      </View>
+    </View>
+  )
 }
+
+// The sheet around it is narrower on a phone.
+const phoneLooks: WindowLook[] = [
+  { below: narrowestTablet, look: { marginInline: -18 } },
+]
 
 const looks = StyleSheet.create({
-  sheet: {
-    width: '100%',
+  phone: {
+    height: 560,
     overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: docsColors.hairline,
-    borderRadius: 24,
+    marginVertical: -24,
+    marginInline: -24,
+    borderRadius: 23,
     borderCurve: 'continuous',
-    backgroundColor: design.background,
-    boxShadow: docsColors.sheetShadow,
   },
-  // Holds three rows, so filtering does not move the sheet.
-  tasks: {
-    minHeight: 148,
-    gap: 16,
-    padding: 24,
+  picture: {
+    flex: 1,
   },
-  task: {
+  page: {
+    gap: 28,
+    paddingHorizontal: 20,
+    paddingTop: 4,
+    paddingBottom: 48,
+  },
+  partTitle: {
+    paddingBottom: 8,
+    color: design.foreground,
+    fontSize: 17,
+    fontWeight: '600',
+    letterSpacing: -0.2,
+  },
+  stop: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     gap: 16,
+    paddingVertical: 12,
+    borderTopWidth: 1,
+    borderTopColor: design.border,
   },
-  name: {
+  time: {
+    width: 44,
+    color: design.mutedForeground,
+    fontSize: 15,
+    fontVariant: ['tabular-nums'],
+    lineHeight: 21,
+  },
+  words: {
     flexShrink: 1,
     color: design.foreground,
-    fontSize: 14,
-    fontWeight: '500',
+    fontSize: 15,
+    lineHeight: 21,
   },
-  state: {
-    color: design.mutedForeground,
-    fontSize: 14,
+  guide: {
+    paddingBottom: 60,
   },
 })

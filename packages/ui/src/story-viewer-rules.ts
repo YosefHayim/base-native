@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { ImageSourcePropType } from 'react-native'
+import type { DrawnPerson } from './people-description'
 
 export interface StorySlide {
   id: string
@@ -14,6 +15,8 @@ export interface Story {
   id: string
   name: string
   avatar?: ReactNode
+  // How their drawn face looks without an avatar of your own.
+  person?: Partial<DrawnPerson> | undefined
   note?: string
   slides: readonly StorySlide[]
 }

@@ -1,3 +1,6 @@
+// Follows the open source component of Untitled UI under the MIT License.
+// Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
+// https://github.com/YosefHayim/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
 import { type ComponentRef, type ReactNode, useRef, useState } from 'react'
 import {
   type LayoutChangeEvent,
