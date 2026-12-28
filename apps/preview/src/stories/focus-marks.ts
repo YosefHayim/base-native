@@ -219,28 +219,47 @@ function coversPart(element: Element, part: HTMLElement) {
 // inside is told to stay behind.
 function isRingCovered(part: HTMLElement) {
   const pictures = [...part.querySelectorAll(PICTURES)]
-  const plates = [...part.querySelectorAll('div')].filter(isSolid)
+  const plates = [...part.querySelectorAll('div')].filter(isFilled)
   const covers = [...pictures, ...plates].filter(function covers(cover) {
-    return coversPart(cover, part)
+    return coversRingLine(cover, part)
   })
 
-  return covers.some(function coversTheRing(cover) {
-    let layer: Element | null = cover
+  const layers = [...part.children].filter(function isOverTheRing(layer) {
+    const layerPlace = Number.parseInt(getComputedStyle(layer).zIndex, 10)
+    const isBehind = layerPlace < 0
 
-    while (layer != null && layer != part) {
-      if (Number.parseInt(getComputedStyle(layer).zIndex, 10) < 0) {
-        return false
-      }
+    return isBehind == false
+  })
 
-      layer = layer.parentElement
-    }
-
-    return true
+  return layers.some(function holdsACover(layer) {
+    return covers.some(function isInLayer(cover) {
+      return layer.contains(cover)
+    })
   })
 }
 
-function isSolid(plate: HTMLElement) {
-  return getComputedStyle(plate).backgroundColor.startsWith('rgb(')
+function isFilled(plate: HTMLElement) {
+  const { backgroundColor, backgroundImage } = getComputedStyle(plate)
+
+  return (
+    backgroundColor.startsWith('rgb(') || backgroundImage.startsWith('url(')
+  )
+}
+
+// The line of the ring at the top of the part. A small sign beside the words
+// hides less than half of it.
+function coversRingLine(cover: Element, part: HTMLElement) {
+  const { outlineOffset, outlineWidth } = getComputedStyle(part)
+  const coverBox = cover.getBoundingClientRect()
+  const partBox = part.getBoundingClientRect()
+  const lineBottom = partBox.top - Number.parseFloat(outlineOffset)
+  const lineTop = lineBottom - Number.parseFloat(outlineWidth)
+
+  return (
+    coverBox.width > partBox.width / 2 &&
+    coverBox.top <= lineTop + 0.5 &&
+    coverBox.bottom >= lineBottom
+  )
 }
 
 async function expectMarkAround(field: HTMLElement) {
