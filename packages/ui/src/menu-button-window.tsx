@@ -268,7 +268,6 @@ export function MenuWindow({
         return
       }
 
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- the heights come from the drawn rows
       setRowHeights({ ...newestRowHeights.current })
     },
     [isMoving],
