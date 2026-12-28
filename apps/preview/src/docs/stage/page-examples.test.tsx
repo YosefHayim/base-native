@@ -113,6 +113,7 @@ test(
   'every example stays the same until a setting is changed',
   async function compareExamples() {
     const changedPages: string[] = []
+    const warn = vi.spyOn(console, 'error').mockImplementation(keepSettings)
 
     for (const [address, playground] of Object.entries(cataloguePlaygrounds)) {
       if (playground == null) {
@@ -128,7 +129,14 @@ test(
       }
     }
 
+    const keyWarnings = warn.mock.calls.filter(function isAboutKeys([words]) {
+      return String(words).includes('unique "key"')
+    })
+
+    warn.mockRestore()
+
     expect(changedPages).toEqual([])
+    expect(keyWarnings).toEqual([])
   },
   LONGEST_RUN,
 )
