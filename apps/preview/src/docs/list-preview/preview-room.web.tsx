@@ -27,7 +27,11 @@ import {
 
 const AskContext = createContext<ShowPieceMessage | null>(null)
 
-const windowGround = { kind: 'window' } as const
+const windowGround = {
+  kind: 'window',
+  device: 'web',
+  onNoteChange: undefined,
+} as const
 
 // The card already is a sheet of paper, so the one of the example goes away.
 const roomRules = [

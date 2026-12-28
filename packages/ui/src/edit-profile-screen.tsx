@@ -13,6 +13,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { FlyingPicture } from './flying-picture'
 import type { SharedWords } from './language'
 import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
@@ -97,6 +98,9 @@ interface EditProfileScreenProps {
   picture?: ReactNode
   // How that drawing looks, as in Avatar.
   person?: Partial<DrawnPerson> | undefined
+  // Inside of a FlyingPictureRoom, the picture flies from and to other screens
+  // that show one with this id.
+  flyingPictureId?: string | undefined
   aboutLength?: number
   words?: Partial<EditProfileWords>
   insets?: ScreenInsets
@@ -111,6 +115,7 @@ export function EditProfileScreen({
   defaultProfile = EMPTY_PROFILE,
   picture,
   person,
+  flyingPictureId,
   aboutLength = 160,
   words: ownWords,
   insets,
@@ -334,12 +339,14 @@ export function EditProfileScreen({
       onBack={backAction}
     >
       <PictureButton label={words.choosePicture} onPress={onChoosePicture}>
-        <ScreenPicture
-          name={drawnName}
-          person={person}
-          picture={picture}
-          side={PICTURE_SIDE}
-        />
+        <FlyingPicture id={flyingPictureId} side={PICTURE_SIDE}>
+          <ScreenPicture
+            name={drawnName}
+            person={person}
+            picture={picture}
+            side={PICTURE_SIDE}
+          />
+        </FlyingPicture>
       </PictureButton>
 
       <View style={looks.fields}>

@@ -91,7 +91,7 @@
     {
       "name": "files",
       "kind": "ChatFile[]",
-      "notes": "Shown above the text. Each has id, name, kind (such as pdf), description, and status: uploading, complete or failed. Nothing can be sent until all are complete."
+      "notes": "Shown above the text. Each has id, name, kind (such as pdf), description, and status: uploading, complete or failed. Nothing can be sent until all are complete. A picture, the address of a small one, takes the place of the sign."
     },
     {
       "name": "onAttach",

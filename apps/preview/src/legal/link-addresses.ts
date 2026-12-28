@@ -11,6 +11,7 @@ export const emailLink: LegalLink = {
 const termsLink: LegalLink = { label: 'Terms', href: '/terms' }
 const licenseLink: LegalLink = { label: 'License', href: '/license' }
 const refundsLink: LegalLink = { label: 'Refunds', href: '/refunds' }
+const privacyLink: LegalLink = { label: 'Privacy', href: '/privacy' }
 
 const polarTermsLink: LegalLink = {
   label: 'Polar’s buyer terms',
@@ -23,6 +24,15 @@ export const buyingLinks: readonly LegalLink[] = [
   licenseLink,
   refundsLink,
   polarTermsLink,
+]
+
+export const waitingListLinks: readonly LegalLink[] = [privacyLink]
+
+export const beforeBuyingLinks: readonly LegalLink[] = [
+  privacyLink,
+  refundsLink,
+  termsLink,
+  licenseLink,
 ]
 
 export const olderTermsLinks: readonly LegalLink[] = [

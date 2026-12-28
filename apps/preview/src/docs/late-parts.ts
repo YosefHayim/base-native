@@ -1,8 +1,9 @@
 import type { ComponentType } from 'react'
 
-export type LateParts<Name extends string> = ReturnType<
-  typeof createLateParts<Name>
->
+export type LateParts<
+  Name extends string,
+  Props extends object = object,
+> = ReturnType<typeof createLateParts<Name, Props>>
 
 // "Try again" and leaving a lost page forget the lost parts of every kind.
 const waysToForget: (() => void)[] = []
@@ -14,11 +15,12 @@ export function forgetLostParts() {
 }
 
 // Parts of a page that are scripts of their own. Each is loaded once.
-export function createLateParts<Name extends string>(
-  loadPart: (name: Name) => Promise<ComponentType>,
-) {
-  const partsOnTheirWay = new Map<Name, Promise<ComponentType>>()
-  const partsThatArrived = new Map<string, ComponentType>()
+export function createLateParts<
+  Name extends string,
+  Props extends object = object,
+>(loadPart: (name: Name) => Promise<ComponentType<Props>>) {
+  const partsOnTheirWay = new Map<Name, Promise<ComponentType<Props>>>()
+  const partsThatArrived = new Map<string, ComponentType<Props>>()
   const lostParts = new Set<Name>()
   const arrivalListeners = new Set<() => void>()
 
@@ -75,8 +77,8 @@ export function createLateParts<Name extends string>(
     },
 
     // The build draws every part at once, so a page is complete without scripts.
-    addAll(parts: Readonly<Record<Name, ComponentType>>) {
-      for (const [name, Part] of Object.entries<ComponentType>(parts)) {
+    addAll(parts: Readonly<Record<Name, ComponentType<Props>>>) {
+      for (const [name, Part] of Object.entries<ComponentType<Props>>(parts)) {
         partsThatArrived.set(name, Part)
       }
     },

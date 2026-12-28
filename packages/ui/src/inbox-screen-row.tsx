@@ -12,6 +12,7 @@ import {
 import { Avatar, type AvatarDrawingFamily, AvatarImage } from './avatar'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { FlyingPicture } from './flying-picture'
 import { HighlightText } from './highlight-text'
 import { Icon } from './icon'
 import { type InboxConversation, isUnread } from './inbox-conversations'
@@ -33,10 +34,12 @@ interface InboxRowProps {
     | ((conversationId: string, pinned: boolean) => void)
     | undefined
   onArchive?: ((conversationId: string) => void) | undefined
+  flyingPictureId: string | undefined
 }
 
 export const InboxRow = memo(function InboxRow({
   conversation,
+  flyingPictureId,
   words,
   open,
   onOpenChange,
@@ -180,18 +183,20 @@ export const InboxRow = memo(function InboxRow({
           }}
         >
           <View aria-hidden={true} style={looks.face}>
-            <Avatar
-              blinks={false}
-              drawing={drawing}
-              entrance="none"
-              name={name}
-              person={person}
-              size="lg"
-              style={looks.avatar}
-              {...(presence != null && { presence })}
-            >
-              {photo != null && <AvatarImage src={photo} />}
-            </Avatar>
+            <FlyingPicture id={flyingPictureId} side={INBOX_FACE_SIDE}>
+              <Avatar
+                blinks={false}
+                drawing={drawing}
+                entrance="none"
+                name={name}
+                person={person}
+                size="lg"
+                style={looks.avatar}
+                {...(presence != null && { presence })}
+              >
+                {photo != null && <AvatarImage src={photo} />}
+              </Avatar>
+            </FlyingPicture>
           </View>
 
           <View style={looks.words}>

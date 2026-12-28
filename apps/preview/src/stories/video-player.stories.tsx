@@ -56,6 +56,21 @@ export const Clip: Story = {
   play: pressPlay,
 }
 
+async function countPlaySigns(step: PlayStep) {
+  const { canvas } = step
+
+  await expect(canvas.getAllByRole('button', { name: 'Play' })).toHaveLength(1)
+
+  await pressPlay(step)
+
+  await expect(canvas.getAllByRole('button', { name: 'Pause' })).toHaveLength(1)
+  await expect(canvas.queryByRole('button', { name: 'Play' })).toBeNull()
+}
+
+export const OnePlaySignAtATime: Story = {
+  play: countPlaySigns,
+}
+
 async function pressSeekLine(step: PlayStep) {
   await pressPlay(step)
 

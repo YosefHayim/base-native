@@ -75,9 +75,23 @@ async function reportsAHandlerThatFailed() {
   expect(didCopy).toBe(false)
 }
 
+async function believesAHandlerThatCopiedNothing() {
+  vi.stubGlobal('navigator', {})
+
+  const didCopy = await copyText('pnpm dev', async function copiesNothing() {
+    return false
+  })
+
+  expect(didCopy).toBe(false)
+}
+
 describe('copyText', function describeCopyText() {
   afterEach(removeStandIns)
 
+  test(
+    'does not report a copy when the handler says it copied nothing',
+    believesAHandlerThatCopiedNothing,
+  )
   test('copies to the browser clipboard', copiesToTheBrowserClipboard)
   test(
     'uses the handler when there is no clipboard',

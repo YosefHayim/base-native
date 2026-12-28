@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
+import { legalFacts } from '../src/legal/facts.ts'
 import { openBuiltSite } from './open-built-site.mjs'
 
 // Of the 28 parts, only those that stand beside each other in this window live.
@@ -125,6 +126,124 @@ function keepOutOfPlace(parts) {
 describe('the front page', function describeFrontPage() {
   beforeAll(openSite, 60_000)
   afterAll(closeSite)
+
+  test('the booking section names both prices of the terms, leads to the pricing page and sends one email address', async function showsTheOffer() {
+    const page = await openFrontPage(laptop)
+    const booking = page.locator('#rows-booking')
+    const news = page.locator('#rows-news')
+
+    // Whoever leaves an address can read first what happens with it.
+    const privacyLink = news.getByRole('link', { name: 'Privacy' })
+
+    expect(await privacyLink.getAttribute('href')).toContain('/privacy')
+
+    const sentForms = []
+
+    // Our own server is never asked by a test.
+    await page.route(
+      'https://api.touchmade.dev/**',
+      async function answer(route) {
+        sentForms.push(route.request().postDataJSON())
+        await route.fulfill({
+          status: 202,
+          headers: {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Headers': '*',
+          },
+        })
+      },
+    )
+
+    const offer = await booking.textContent()
+
+    expect(offer).toContain(legalFacts.firstPrice)
+    expect(offer).toContain(`For the first ${legalFacts.firstBuyers} buyers`)
+    expect(offer).toContain(legalFacts.laterPrice)
+    expect(await booking.locator('a[href="/pricing"]').count()).toBe(1)
+
+    await news.locator('input[type=email]').fill('ada@example.com')
+    await news.getByRole('button').last().click()
+    await news.getByText('Check your inbox').waitFor()
+
+    const [joinForm] = sentForms.filter(function isForm(form) {
+      return form != null
+    })
+
+    expect(joinForm).toEqual({
+      email: 'ada@example.com',
+      appName: 'booking',
+      robotTrap: '',
+    })
+    await page.close()
+  }, 30_000)
+
+  test('the first faces stand still while the page still brings the others', async function keepsFacesInPlace() {
+    const page = await site.browser.newPage({ viewport: laptop })
+
+    await page.goto(site.address)
+
+    const { whole, unfinished } = await page.evaluate(function readFirstFace() {
+      const faces = document.querySelectorAll(
+        '[aria-label="Try Avatar"] [role=img]',
+      )
+      const [firstFace] = faces
+      const whole = firstFace.getBoundingClientRect().left
+      const rowPlace = firstFace.closest('[data-slot]')
+      const rowLeft = rowPlace.getBoundingClientRect().left
+
+      // As in a page of which only the first part has arrived.
+      faces[4].closest('[data-body] > div > div').remove()
+      faces[5].closest('[data-body] > div > div').remove()
+
+      return {
+        whole: whole - rowLeft,
+        unfinished:
+          firstFace.getBoundingClientRect().left -
+          rowPlace.getBoundingClientRect().left,
+      }
+    })
+
+    expect(unfinished).toBeCloseTo(whole, 0)
+    await page.close()
+  })
+
+  test('the seat map has its final height from the first moment', async function keepsItsHeight() {
+    const page = await openFrontPage(laptop)
+
+    await page.evaluate(function noteHeights() {
+      const slot = document.querySelector('[aria-label="Try Seat map"]')
+
+      window.seatMapHeights = []
+
+      const heightWatcher = new ResizeObserver(function noteHeight(sizes) {
+        for (const { contentRect } of sizes) {
+          window.seatMapHeights.push(Math.round(contentRect.height))
+        }
+      })
+
+      new MutationObserver(function watchPart() {
+        const part = slot.querySelector('[data-body]')
+
+        if (part != null) {
+          heightWatcher.observe(part)
+        }
+      }).observe(slot, { childList: true, subtree: true })
+    })
+
+    await page.getByRole('button', { name: 'Try Seat map' }).focus()
+    await page
+      .locator('[aria-label="Try Seat map"] [data-body] [aria-pressed]')
+      .first()
+      .waitFor({ state: 'attached' })
+    await page.waitForTimeout(500)
+
+    const heights = await page.evaluate(function readHeights() {
+      return [...new Set(window.seatMapHeights)]
+    })
+
+    expect(heights).toHaveLength(1)
+    await page.close()
+  }, 30_000)
 
   test('the rows can be seen before any code has loaded', async function isBuiltAhead() {
     const page = await site.browser.newPage({

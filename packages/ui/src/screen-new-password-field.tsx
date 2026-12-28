@@ -53,6 +53,7 @@ interface ScreenNewPasswordFieldProps {
   // The words the screen was given. They win over the app's.
   words?: Partial<NewPasswordFieldWords> | undefined
   problem: string | null
+  sendingProblem?: string | null
   autoFocus?: boolean
   ref: Ref<TextInputInstance>
   onChangePassword: (typedPassword: string) => void
@@ -89,6 +90,7 @@ export function ScreenNewPasswordField({
   rules,
   words: ownWords,
   problem,
+  sendingProblem = null,
   autoFocus = false,
   ref,
   onChangePassword,
@@ -116,11 +118,13 @@ export function ScreenNewPasswordField({
         end={
           <EyeButton isShown={isShown} words={words} onPress={toggleShown} />
         }
+        keepsRoomForProblem
         label={label}
         problem={problem}
         ref={ref}
         returnKeyType="go"
         secureTextEntry={!isShown}
+        sendingProblem={sendingProblem}
         spellCheck={false}
         submitBehavior="submit"
         textContentType="newPassword"
@@ -321,8 +325,9 @@ const RING_SIDE = 18
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
+    // The line that stays free for a problem already parts the rules from the field.
     whole: {
-      gap: 12,
+      gap: 6,
     },
     eye: {
       width: 50,

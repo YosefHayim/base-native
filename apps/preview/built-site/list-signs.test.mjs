@@ -150,27 +150,27 @@ describe('the cursors', { timeout: 30_000 }, () => {
     await page.context().close()
   })
 
-  test('no part of a component falls back to a cursor of the system', async () => {
-    function countSystemCursors() {
-      const parts = [...document.querySelectorAll('body *')]
+  // One test for each page: together they were too slow for GitHub's computers.
+  for (const name of ['data-table', 'event-calendar', 'price-range']) {
+    test(`no part of ${name} falls back to a cursor of the system`, async () => {
+      function countSystemCursors() {
+        const parts = [...document.querySelectorAll('body *')]
 
-      return parts.filter(function hasSystemCursor(part) {
-        const { cursor } = getComputedStyle(part)
+        return parts.filter(function hasSystemCursor(part) {
+          const { cursor } = getComputedStyle(part)
 
-        return part.checkVisibility() && cursor.includes('url(') == false
-      }).length
-    }
+          return part.checkVisibility() && cursor.includes('url(') == false
+        }).length
+      }
 
-    const page = await openPage({ viewport: { width: 1440, height: 900 } })
+      const page = await openPage({ viewport: { width: 1440, height: 900 } })
 
-    for (const name of ['data-table', 'event-calendar', 'price-range']) {
       await page.goto(`${site.address}/components/${name}`)
       await page.waitForSelector('#touchmade-cursors', { state: 'attached' })
-      expect(await page.evaluate(countSystemCursors), name).toBe(0)
-    }
-
-    await page.context().close()
-  })
+      expect(await page.evaluate(countSystemCursors)).toBe(0)
+      await page.context().close()
+    })
+  }
 
   const peopleWithOwnCursors = [
     { name: 'more contrast', settings: { contrast: 'more' } },

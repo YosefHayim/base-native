@@ -50,7 +50,7 @@ interface BoughtItem {
 }
 
 // The same things, as the checkout lists them.
-export function writeOrderLines(items: readonly BoughtItem[]) {
+function writeOrderLines(items: readonly BoughtItem[]) {
   return items.map(function writeLine(item) {
     const { id, title, description = '', price, quantity } = item
     const media = showSmallPicture(id)
@@ -123,7 +123,7 @@ interface PricedLine {
   quantity?: number
 }
 
-export function addUpLines(lines: readonly PricedLine[]): number {
+function addUpLines(lines: readonly PricedLine[]): number {
   let cents = 0
 
   for (const { price, quantity = 1 } of lines) {

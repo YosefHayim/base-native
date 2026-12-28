@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -15,17 +22,20 @@ import {
   type AvatarDrawingFamily,
   AvatarImage,
   type Presence,
+  pickAvatarSize,
 } from './avatar'
 import type { ChatFile, ChatInputInstance } from './chat-input'
 import {
   type ConversationLine,
   type ConversationMessage,
   listConversationLines,
+  readMessageWords,
 } from './conversation-lines'
-import { DraftField } from './conversation-screen-draft'
+import { DraftField, type ShowFieldActions } from './conversation-screen-draft'
 import {
   ConversationMessageRow,
   type MessageActions,
+  type MessageTool,
   readAuthorName,
 } from './conversation-screen-message'
 import {
@@ -35,6 +45,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { FlyingPicture } from './flying-picture'
 import { Icon, type IconName } from './icon'
 import { CloseMark, EllipsisMark } from './marks'
 import type { DrawnPerson } from './people-description'
@@ -52,6 +63,8 @@ import { useWords } from './use-words'
 
 export type { ChatFile } from './chat-input'
 export type { ConversationMessage } from './conversation-lines'
+export type { FieldDraft } from './conversation-screen-draft'
+export type { MessageTool } from './conversation-screen-message'
 export type { ConversationWords } from './conversation-screen-words'
 
 export type ConversationStatus = 'ready' | 'loading' | 'offline' | 'failed'
@@ -91,16 +104,35 @@ interface ConversationScreenProps {
   onSend: (written: WrittenMessage) => void
   onResend?: ((messageId: string) => void) | undefined
   onCopy?: ((message: ConversationMessage) => void) | undefined
+  // More to do with a pressed message, such as reading it aloud.
+  listMessageTools?:
+    | ((message: ConversationMessage) => readonly MessageTool[])
+    | undefined
+  // Offers six signs over a pressed message. The same one again takes it back.
+  onReact?: ((messageId: string, emoji: string) => void) | undefined
   // Shows the button over the oldest message.
   onLoadEarlier?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
   files?: readonly ChatFile[]
   onAttach?: (() => void) | undefined
   onRemoveFile?: ((fileId: string) => void) | undefined
+  // Buttons of your own in the field, such as one to dictate.
+  showFieldActions?: ShowFieldActions | undefined
+  // A line over the field, such as why a file was refused.
+  aboveField?: ReactNode
+  // Takes the place of the field, such as a recorder. The draft stays.
+  insteadOfField?: ReactNode
+  // Takes the place of the bar with the name, such as a search.
+  insteadOfBar?: ReactNode
+  // Brings this message into sight and marks it, such as a found one.
+  shownMessageId?: string | undefined
   onOpenPerson?: (() => void) | undefined
   onCall?: (() => void) | undefined
   onVideoCall?: (() => void) | undefined
   onRetry?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
   onBack?: (() => void) | undefined
+  // Inside of a FlyingPictureRoom, the picture flies from and to other screens
+  // that show one with this id.
+  flyingPictureId?: string | undefined
   words?: Partial<ConversationWords> | undefined
   insets?: ScreenInsets | undefined
   style?: StyleProp<ViewStyle>
@@ -134,15 +166,23 @@ function OneConversation({
   onSend,
   onResend,
   onCopy,
+  listMessageTools,
+  onReact,
   onLoadEarlier,
   files = NO_FILES,
   onAttach,
   onRemoveFile,
+  showFieldActions,
+  aboveField,
+  insteadOfField,
+  insteadOfBar,
+  shownMessageId,
   onOpenPerson,
   onCall,
   onVideoCall,
   onRetry,
   onBack,
+  flyingPictureId,
   words: ownWords,
   insets = NO_INSETS,
   style,
@@ -189,10 +229,10 @@ function OneConversation({
 
   // The rows keep the same actions, so they are only drawn again when their own
   // message changes. What the actions need is read when somebody presses.
-  const latest = useRef({ goToMessage, onCopy, resend })
+  const latest = useRef({ goToMessage, onCopy, onReact, resend })
 
   useLayoutEffect(function rememberLatest() {
-    latest.current = { goToMessage, onCopy, resend }
+    latest.current = { goToMessage, onCopy, onReact, resend }
   })
 
   useEffect(
@@ -212,6 +252,15 @@ function OneConversation({
     [pointedId],
   )
 
+  useEffect(
+    function goToShown() {
+      if (shownMessageId != null) {
+        latest.current.goToMessage(shownMessageId)
+      }
+    },
+    [shownMessageId],
+  )
+
   function sendMessage(text: string) {
     onSend({ text, answerTo: answered?.id })
     setAnswered(null)
@@ -219,12 +268,14 @@ function OneConversation({
   }
 
   const canCopy = onCopy != null
+  const canReact = onReact != null
   const canResend = onResend != null
 
   const actions = useMemo(
     function prepareActions(): MessageActions {
       return {
         canCopy,
+        canReact,
         canResend,
         onChoose: function toggleChosen(messageId) {
           setChosenId(function toggle(currentId) {
@@ -248,12 +299,16 @@ function OneConversation({
           latest.current.onCopy?.(message)
           setChosenId(null)
         },
+        onReact: function react(messageId, emoji) {
+          latest.current.onReact?.(messageId, emoji)
+          setChosenId(null)
+        },
         onResend: function resendMessage(messageId) {
           latest.current.resend?.(messageId)
         },
       }
     },
-    [canCopy, canResend],
+    [canCopy, canReact, canResend],
   )
 
   const newestMessage = messages.at(-1)
@@ -268,7 +323,7 @@ function OneConversation({
   if (newestMessage != null && newsIds.has(newestMessage.id)) {
     spokenNews = words.newestSays(
       readAuthorName(newestMessage, person.name, words),
-      newestMessage.text,
+      readMessageWords(newestMessage),
     )
   }
 
@@ -306,14 +361,22 @@ function OneConversation({
       })
     }
 
+    const isChosen = chosenId == message.id
+    let moreTools: readonly MessageTool[] | undefined
+
+    if (isChosen) {
+      moreTools = listMessageTools?.(message)
+    }
+
     return (
       <ConversationMessageRow
         actions={actions}
         answered={answeredMessage}
         entrance={pickEntrance(newsIds.has(message.id))}
-        isChosen={chosenId == message.id}
+        isChosen={isChosen}
+        moreTools={moreTools}
         isGroup={isGroup}
-        isPointedAt={pointedId == message.id}
+        isPointedAt={message.id == pointedId || message.id == shownMessageId}
         line={line}
         personName={person.name}
         words={words}
@@ -370,17 +433,22 @@ function OneConversation({
       keyboardVerticalOffset={-insets.bottom}
       style={[looks.screen, { paddingTop: insets.top }, style]}
     >
-      <ConversationBar
-        isGroup={isGroup}
-        isOffline={status == 'offline'}
-        person={person}
-        typingNames={typingNames}
-        words={words}
-        onBack={onBack}
-        onCall={onCall}
-        onOpenPerson={onOpenPerson}
-        onVideoCall={onVideoCall}
-      />
+      {insteadOfBar}
+
+      {insteadOfBar == null && (
+        <ConversationBar
+          isGroup={isGroup}
+          isOffline={status == 'offline'}
+          person={person}
+          typingNames={typingNames}
+          words={words}
+          flyingPictureId={flyingPictureId}
+          onBack={onBack}
+          onCall={onCall}
+          onOpenPerson={onOpenPerson}
+          onVideoCall={onVideoCall}
+        />
+      )}
 
       {status == 'loading' && <LoadingMessages label={words.loadingMessages} />}
 
@@ -470,7 +538,7 @@ function OneConversation({
               missedCount={missedCount}
               newestWords={words.newestSays(
                 readAuthorName(newestMessage, person.name, words),
-                newestMessage.text,
+                readMessageWords(newestMessage),
               )}
               words={words}
               onPress={goToNewest}
@@ -496,16 +564,23 @@ function OneConversation({
           />
         )}
 
-        <DraftField
-          defaultDraft={defaultDraft}
-          files={files}
-          input={input}
-          words={words}
-          onAttach={onAttach}
-          onDraftChange={onDraftChange}
-          onRemoveFile={onRemoveFile}
-          onSend={sendMessage}
-        />
+        {aboveField}
+        {insteadOfField}
+
+        {/* Hidden and not gone, so what somebody started to write stays. */}
+        <View style={insteadOfField != null && looks.hiddenField}>
+          <DraftField
+            defaultDraft={defaultDraft}
+            files={files}
+            input={input}
+            showFieldActions={showFieldActions}
+            words={words}
+            onAttach={onAttach}
+            onDraftChange={onDraftChange}
+            onRemoveFile={onRemoveFile}
+            onSend={sendMessage}
+          />
+        </View>
       </View>
     </KeyboardAvoidingView>
   )
@@ -521,6 +596,7 @@ interface ConversationBarProps {
   onOpenPerson: (() => void) | undefined
   onCall: (() => void) | undefined
   onVideoCall: (() => void) | undefined
+  flyingPictureId: string | undefined
 }
 
 function ConversationBar({
@@ -533,8 +609,10 @@ function ConversationBar({
   onOpenPerson,
   onCall,
   onVideoCall,
+  flyingPictureId,
 }: ConversationBarProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
   const isRightToLeft = useRightToLeft()
   const { name, photo } = person
   let { line, presence } = person
@@ -572,17 +650,22 @@ function ConversationBar({
         onPress={onOpenPerson}
       >
         <View aria-hidden={true}>
-          <Avatar
-            blinks={false}
-            drawing={drawing}
-            entrance="none"
-            name={name}
-            person={person.person}
-            size="lg"
-            {...(presence != null && { presence })}
+          <FlyingPicture
+            id={flyingPictureId}
+            side={pickAvatarSize('lg', design)}
           >
-            {photo != null && <AvatarImage src={photo} />}
-          </Avatar>
+            <Avatar
+              blinks={false}
+              drawing={drawing}
+              entrance="none"
+              name={name}
+              person={person.person}
+              size="lg"
+              {...(presence != null && { presence })}
+            >
+              {photo != null && <AvatarImage src={photo} />}
+            </Avatar>
+          </FlyingPicture>
         </View>
         <View style={looks.personWords}>
           <Text numberOfLines={1} style={looks.personName}>
@@ -703,7 +786,7 @@ function AnswerBar({ message, title, words, onClose }: AnswerBarProps) {
             {title}
           </Text>
           <Text numberOfLines={1} style={looks.answerText}>
-            {message.text}
+            {readMessageWords(message)}
           </Text>
         </View>
         <Pressable
@@ -970,6 +1053,9 @@ function describeLooks(design: Design) {
       gap: 8,
       paddingTop: 8,
       paddingHorizontal: 12,
+    },
+    hiddenField: {
+      display: 'none',
     },
     offline: {
       flexDirection: 'row',

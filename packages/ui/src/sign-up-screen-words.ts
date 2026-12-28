@@ -59,6 +59,5 @@ export const englishSignUpScreenWords = {
   emailIncomplete: 'Check your email, it looks unfinished',
   passwordMissing: 'Choose a password',
   passwordWeak: 'This password needs a little more',
-  failed:
-    "We couldn't create your account. Check your connection and try again.",
+  failed: "That didn't work. Check your connection",
 }

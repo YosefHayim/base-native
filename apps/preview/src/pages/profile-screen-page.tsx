@@ -1,10 +1,9 @@
 import copy from '@/copy/profile-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { profileScreenPlayground } from '@/docs/playgrounds/profile-screen'
-import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
+import { SettingsPhone } from '@/docs/settings-phone'
 
-import { ProfileFlow } from './profile-flow'
 import { ProfileScreenPreview } from './profile-screen-preview'
 
 export function ProfileScreenPage() {
@@ -19,11 +18,7 @@ export function ProfileScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={
-        <ScreenPhone hint={copy.hint}>
-          <ProfileFlow startsAt="profile" />
-        </ScreenPhone>
-      }
+      showcase={<SettingsPhone startsAt="profile" />}
       title={copy.title}
     >
       <ProfileScreenPreview />

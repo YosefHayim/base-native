@@ -7,6 +7,8 @@ import {
 } from 'touchmade/accordion'
 import { design } from 'touchmade/design'
 
+import { writeFacts } from '@/legal/facts'
+
 import words from './words.json'
 
 const { questions } = words
@@ -30,7 +32,7 @@ export function Questions() {
                 <Text style={looks.question}>{question}</Text>
               </AccordionTrigger>
               <AccordionContent>
-                <Text style={looks.answer}>{answer}</Text>
+                <Text style={looks.answer}>{writeFacts(answer)}</Text>
               </AccordionContent>
             </AccordionItem>
           )

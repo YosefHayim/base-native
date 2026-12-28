@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { View } from 'react-native'
 import { expect, fn } from 'storybook/test'
 import { SignInScreen } from 'touchmade/sign-in-screen'
 
@@ -22,6 +23,9 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+const NO_CONNECTION = "That didn't work. Check your connection"
+const NARROW_PHONE = { width: 360, height: 800 }
 
 async function signInWithReturn({ canvas, userEvent, args }: PlayStep) {
   await userEvent.type(canvas.getByLabelText('Email'), `${copy.email} {Enter}`)
@@ -69,6 +73,31 @@ async function typeAWrongPassword({ canvas, userEvent, args }: PlayStep) {
   await expect(args.onForgotPassword).toHaveBeenCalledWith(copy.email)
 }
 
+// Somebody who presses again must not hit another button.
+async function keepTheButtonInPlace({ canvas, userEvent }: PlayStep) {
+  const signIn = canvas.getByRole('button', { name: 'Sign in' })
+  const topAtRest = signIn.getBoundingClientRect().top
+
+  await userEvent.click(signIn)
+  await expect(canvas.getByText('Type your email')).toBeVisible()
+  await expect(signIn.getBoundingClientRect().top).toBe(topAtRest)
+
+  await userEvent.type(canvas.getByLabelText('Email'), copy.email)
+  await userEvent.type(
+    canvas.getByLabelText('Password'),
+    `${copy.wrongPassword}{Enter}`,
+  )
+  await expect(await canvas.findByText(copy.problem)).toBeVisible()
+  await expect(signIn.getBoundingClientRect().top).toBe(topAtRest)
+
+  await userEvent.type(
+    canvas.getByLabelText('Password'),
+    `${copy.wrongPassword}{Enter}`,
+  )
+  await expect(await canvas.findByText(NO_CONNECTION)).toBeVisible()
+  await expect(signIn.getBoundingClientRect().top).toBe(topAtRest)
+}
+
 async function pressTwiceWhileWaiting({ canvas, userEvent, args }: PlayStep) {
   const password = canvas.getByLabelText('Password')
 
@@ -81,11 +110,7 @@ async function loseTheConnection({ canvas, userEvent }: PlayStep) {
   const password = canvas.getByLabelText('Password')
 
   await userEvent.type(password, `${copy.rightPassword}{Enter}`)
-  await expect(
-    await canvas.findByText(
-      "We couldn't sign you in. Check your connection and try again.",
-    ),
-  ).toBeVisible()
+  await expect(await canvas.findByText(NO_CONNECTION)).toBeVisible()
   await expect(password).toHaveValue(copy.rightPassword)
 }
 
@@ -105,6 +130,28 @@ export const WrongPassword: Story = {
     }),
   },
   play: typeAWrongPassword,
+}
+
+export const ButtonStaysInPlace: Story = {
+  args: {
+    onSignIn: fn(async function answerOnceThenLoseConnection({ password }) {
+      if (password != copy.wrongPassword) {
+        throw new Error('Network request failed')
+      }
+
+      return { field: 'password', message: copy.problem }
+    }),
+  },
+  decorators: [
+    function onAPhone(ShowStory) {
+      return (
+        <View style={NARROW_PHONE}>
+          <ShowStory />
+        </View>
+      )
+    },
+  ],
+  play: keepTheButtonInPlace,
 }
 
 export const Waiting: Story = {

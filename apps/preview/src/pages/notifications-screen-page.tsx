@@ -2,8 +2,8 @@ import copy from '@/copy/notifications-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { notificationsScreenPlayground } from '@/docs/playgrounds/notifications-screen'
 import { describeWords } from '@/docs/screen-words'
+import { SettingsPhone } from '@/docs/settings-phone'
 import { NotificationsScreenPreview } from '@/pages/notifications-screen-preview'
-import { NotificationsScreenShowcase } from '@/pages/notifications-screen-showcase'
 
 export function NotificationsScreenPage() {
   return (
@@ -20,7 +20,7 @@ export function NotificationsScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={<NotificationsScreenShowcase />}
+      showcase={<SettingsPhone startsAt="notifications" />}
       title={copy.title}
     >
       <NotificationsScreenPreview />

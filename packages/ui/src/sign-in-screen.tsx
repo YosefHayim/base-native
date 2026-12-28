@@ -1,7 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
-  AccessibilityInfo,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -80,14 +78,14 @@ export function SignInScreen({
 
   let emailProblem: string | null = null
   let passwordProblem: string | null = null
-  let screenProblem: string | null = null
+  let sendingProblem: string | null = null
 
   if (problem?.field == 'email') {
     emailProblem = problem.message
   } else if (problem?.field == 'password') {
     passwordProblem = problem.message
   } else if (problem != null) {
-    screenProblem = problem.message
+    sendingProblem = problem.message
   }
 
   let forgotWords = words.forgot
@@ -108,11 +106,6 @@ export function SignInScreen({
 
       if (problem.field == 'password') {
         passwordField.current?.focus()
-      }
-
-      // The other systems read a changed message by themselves.
-      if (Platform.OS == 'ios') {
-        AccessibilityInfo.announceForAccessibility(problem.message)
       }
     },
     [problem],
@@ -170,12 +163,13 @@ export function SignInScreen({
       title={words.title}
       onBack={onBack}
     >
-      <View>
+      <View style={looks.form}>
         <ScreenField
           autoCapitalize="none"
           autoComplete="username"
           autoCorrect={false}
           inputMode="email"
+          keepsRoomForProblem
           label={words.email}
           placeholder={words.emailExample}
           problem={emailProblem}
@@ -189,31 +183,31 @@ export function SignInScreen({
           onSubmitEditing={goToPassword}
         />
 
-        <View style={looks.password}>
-          <ScreenField
-            autoCapitalize="none"
-            autoComplete="current-password"
-            autoCorrect={false}
-            end={
-              <EyeButton
-                isShown={isPasswordShown}
-                words={words}
-                onChange={setIsPasswordShown}
-              />
-            }
-            label={words.password}
-            problem={passwordProblem}
-            ref={passwordField}
-            returnKeyType="go"
-            secureTextEntry={isPasswordShown == false}
-            spellCheck={false}
-            submitBehavior="submit"
-            textContentType="password"
-            value={password}
-            onChangeText={typePassword}
-            onSubmitEditing={signIn}
-          />
-        </View>
+        <ScreenField
+          autoCapitalize="none"
+          autoComplete="current-password"
+          autoCorrect={false}
+          end={
+            <EyeButton
+              isShown={isPasswordShown}
+              words={words}
+              onChange={setIsPasswordShown}
+            />
+          }
+          keepsRoomForProblem
+          label={words.password}
+          problem={passwordProblem}
+          ref={passwordField}
+          returnKeyType="go"
+          secureTextEntry={isPasswordShown == false}
+          sendingProblem={sendingProblem}
+          spellCheck={false}
+          submitBehavior="submit"
+          textContentType="password"
+          value={password}
+          onChangeText={typePassword}
+          onSubmitEditing={signIn}
+        />
 
         {onForgotPassword != null && (
           <Pressable
@@ -226,12 +220,6 @@ export function SignInScreen({
             <Text style={looks.linkWords}>{forgotWords}</Text>
           </Pressable>
         )}
-
-        <View accessibilityLiveRegion="polite">
-          {screenProblem != null && (
-            <Text style={looks.problem}>{screenProblem}</Text>
-          )}
-        </View>
 
         <View style={looks.signIn}>
           <ScreenButton
@@ -316,8 +304,8 @@ const TOUCH_SIDE = 44
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    password: {
-      marginTop: 12,
+    form: {
+      gap: 8,
     },
     eye: {
       width: 50,
@@ -326,6 +314,8 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
     },
     link: {
+      // The line that stays free for a problem already parts it from the field.
+      marginTop: -14,
       minHeight: TOUCH_SIDE,
       alignSelf: 'flex-start',
       justifyContent: 'center',
@@ -337,14 +327,8 @@ function describeLooks(design: Design) {
       fontWeight: '600',
       lineHeight: 21,
     },
-    problem: {
-      marginTop: 8,
-      color: design.destructive,
-      fontSize: 15,
-      lineHeight: 21,
-    },
     signIn: {
-      marginTop: 12,
+      marginTop: 4,
     },
     // Rests at the bottom of a tall screen, and scrolls with the rest on a short one.
     end: {

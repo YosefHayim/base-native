@@ -1,10 +1,9 @@
 import copy from '@/copy/questions-screen.json'
+import { AccountPhone } from '@/docs/account-phone'
 import { ComponentPage } from '@/docs/component-page'
 import { questionsScreenPlayground } from '@/docs/playgrounds/questions-screen'
-import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
-import { FirstDaysFlow } from './first-days-flow'
 import { QuestionsScreenPreview } from './questions-screen-preview'
 
 export function QuestionsScreenPage() {
@@ -19,11 +18,7 @@ export function QuestionsScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={
-        <ScreenPhone hint={copy.hint}>
-          <FirstDaysFlow startsAt="questions" />
-        </ScreenPhone>
-      }
+      showcase={<AccountPhone startsAt="questions" />}
       title={copy.title}
     >
       <QuestionsScreenPreview />

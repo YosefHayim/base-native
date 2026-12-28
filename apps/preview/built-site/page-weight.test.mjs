@@ -8,6 +8,10 @@ const phone = { width: 390, height: 844 }
 
 // Before each page loaded only its own parts, this was 2,588 KB for all of them.
 const MOST_KILOBYTES_OF_SCRIPTS = 800
+// The phone at the top of a screen page is a small app of up to 12 screens, and
+// it can be used at once.
+const MOST_KILOBYTES_WITH_AN_APP = 950
+const SCREEN_PAGE_ENDING = '-screen'
 
 const SCRIPT_START = '<script defer="" src="'
 const SCRIPT_FOLDER = '/_expo/static/js/web/'
@@ -66,6 +70,14 @@ async function measurePage(path) {
   return { kilobytes, scriptCount: addresses.length }
 }
 
+function pickLimit(componentName) {
+  if (componentName.endsWith(SCREEN_PAGE_ENDING)) {
+    return MOST_KILOBYTES_WITH_AN_APP
+  }
+
+  return MOST_KILOBYTES_OF_SCRIPTS
+}
+
 // A script is named after the page or the sample it starts with, and ends with
 // letters and numbers that change with every build.
 function readScriptName(address) {
@@ -119,7 +131,9 @@ function describePageWeight() {
         `components/${componentName}`,
       )
 
-      if (scriptCount == 0 || kilobytes > MOST_KILOBYTES_OF_SCRIPTS) {
+      const limit = pickLimit(componentName)
+
+      if (scriptCount == 0 || kilobytes > limit) {
         heavyPages.push(`${componentName}: ${Math.round(kilobytes)} KB`)
       }
     }
@@ -128,7 +142,7 @@ function describePageWeight() {
     expect(heavyPages).toEqual([])
   }, 60000)
 
-  test.each(['index', 'components', 'why'])(
+  test.each(['index', 'components', 'why', 'pricing'])(
     'the page %s stays below the limit too',
     async function staysLight(path) {
       const { kilobytes, scriptCount } = await measurePage(path)

@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
+import { Pressable, Text, TextInput, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
+import { DictationButton } from 'touchmade/dictation-button'
 
 import copy from '@/copy/dictation-button.json'
 import { DictationButtonShowcase } from '@/pages/dictation-button-showcase'
@@ -71,6 +74,54 @@ async function typeByHand({ canvas, userEvent }: PlayStep) {
 
   await userEvent.clear(field)
   await expect(await canvas.findByRole('button', START)).toBeVisible()
+}
+
+// The app that listens needs a moment to end, and sends its last words then.
+function SlowToStop() {
+  const [text, setText] = useState('')
+  const [heardWords, setHeardWords] = useState('two mugs')
+
+  return (
+    <View>
+      <TextInput
+        accessibilityLabel="Order"
+        value={text}
+        onChangeText={setText}
+      />
+      <DictationButton
+        heardWords={heardWords}
+        level={0.5}
+        listening={true}
+        text={text}
+        onChangeText={setText}
+      />
+      <Pressable
+        role="button"
+        onPress={function hearLate() {
+          setHeardWords('two mugs please')
+        }}
+      >
+        <Text>Late words</Text>
+      </Pressable>
+    </View>
+  )
+}
+
+async function typeWhileItEnds({ canvas, userEvent }: PlayStep) {
+  const field = canvas.getByRole('textbox')
+
+  await waitFor(function wordsArrive() {
+    return expect(field).toHaveValue('Two mugs')
+  })
+  await userEvent.type(field, ', blue')
+  await userEvent.click(canvas.getByRole('button', { name: 'Late words' }))
+
+  await expect(field).toHaveValue('Two mugs, blue')
+}
+
+export const TypedWordsAreSafeFromLateOnes: Story = {
+  render: SlowToStop,
+  play: typeWhileItEnds,
 }
 
 export const MakesRoomForTyping: Story = {

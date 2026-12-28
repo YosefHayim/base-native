@@ -1,0 +1,33 @@
+{
+  "title": "Waiting list",
+  "description": "Your place on the waiting list for the booking app",
+  "moments": {
+    "asking": {
+      "title": "Your place on the waiting list",
+      "line": "Join, and we write to you the day you can buy the booking app. Or leave, and we delete your address."
+    },
+    "sending": {
+      "title": "One moment",
+      "line": "We are writing it down"
+    },
+    "on-the-list": {
+      "title": "You are on the list",
+      "line": "We write to you the day you can buy the booking app"
+    },
+    "old-link": {
+      "title": "This link doesn’t work anymore",
+      "line": "A link ends after 7 days if nobody used it, and when somebody leaves the list. Leave your address again and you get a new one."
+    },
+    "failed": {
+      "title": "We couldn’t reach the list",
+      "line": "We don’t know if it worked. Look at your connection and press again."
+    },
+    "left": {
+      "title": "You are off the list",
+      "line": "We deleted your address and won’t write to you"
+    }
+  },
+  "join": "Yes, put me on the list",
+  "leave": "Take me off the list",
+  "backToPricing": "Back to the booking app"
+}

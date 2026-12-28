@@ -156,7 +156,7 @@
       },
       {
         "question": "So what costs money?",
-        "answer": "Finished apps built with these parts. Booking is the first one, and it isn’t out yet."
+        "answer": "Whole apps built with these parts. Booking is the first one, and we are still making it. It will cost {firstPrice} for the first {firstBuyers} buyers, then {laterPrice}."
       }
     ]
   },
@@ -165,18 +165,17 @@
     "title": "A whole booking app",
     "titleEnd": "for people who work by appointment",
     "line": "The client’s app, the owner’s app and the server behind them. We are still making it.",
-    "firstPrice": "$99",
-    "firstPriceLine": "once, for the first buyers",
-    "laterPrice": "$149",
-    "laterPriceLine": "once, later",
+    "firstPriceLine": "For the first {firstBuyers} buyers",
+    "laterPriceLine": "Then, for everybody after them",
     "join": "Join the waiting list",
+    "pricing": "Try its screens",
     "clientApp": "The client’s app",
     "ownerApp": "The owner’s app"
   },
 
   "news": {
-    "title": "Get an email when Booking is ready",
-    "line": "The waiting list hears first, while it’s still $99. You also hear about new sets of components, and nothing else.",
+    "title": "Get an email the day you can buy Booking",
+    "line": "We are still making it. You get three emails: one to confirm, one when you are on the list, and one the day you can buy it.",
     "field": "Your email",
     "placeholder": "name@example.com",
     "join": "Put me on the list",
@@ -184,10 +183,11 @@
     "answers": {
       "open": " ",
       "empty": "Type your email first.",
-      "wrong": "That address isn’t complete. It should look like name@example.com.",
+      "wrong-email": "That address isn’t complete. It should look like name@example.com.",
       "sending": " ",
-      "check-your-inbox": "Check your inbox. If {email} isn’t on the list yet, press the link in our email and it is.",
+      "check-inbox": "Check your inbox. If {email} is new here, we send it a link to join the list.",
       "too-many": "That was one try too many. Wait a minute and try again.",
+      "full-today": "The list takes no more people today. Try again tomorrow.",
       "failed": "That didn’t go through. Your address is still in the field, so just try again."
     }
   },

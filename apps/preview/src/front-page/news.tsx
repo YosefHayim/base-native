@@ -4,20 +4,19 @@ import { Button } from 'touchmade/button'
 import { hasEmailShape } from 'touchmade/email-address'
 import { TextField } from 'touchmade/text-field'
 
+import { waitingListLinks } from '@/legal/link-addresses'
+import { LegalLinks } from '@/legal/links'
+import { type JoinAnswer, waitingList } from '@/pricing/waiting-list/service'
+
 import { NEWS_ID } from './focus-on-news'
-import { type JoinAnswer, joinWaitingList } from './join-waiting-list'
 import words from './words.json'
 
 type NewsState = 'open' | 'empty' | 'sending' | JoinAnswer
 
-interface NewsProps {
-  bookingServer: string
-}
-
 const { news } = words
 
 // One field for the waiting list of the booking app.
-export function News({ bookingServer }: NewsProps) {
+export function News() {
   const [email, setEmail] = useState('')
   const [newsState, setNewsState] = useState<NewsState>('open')
   const robotTrapRef = useRef<HTMLInputElement>(null)
@@ -38,15 +37,14 @@ export function News({ bookingServer }: NewsProps) {
     }
 
     if (hasEmailShape(email) == false) {
-      setNewsState('wrong')
+      setNewsState('wrong-email')
       return
     }
 
     setNewsState('sending')
 
-    const answer = await joinWaitingList({
-      bookingServer,
-      email: email.trim(),
+    const answer = await waitingList.join({
+      email,
       robotTrap: robotTrapRef.current?.value ?? '',
     })
 
@@ -62,9 +60,12 @@ export function News({ bookingServer }: NewsProps) {
     }
   }
 
-  const isRefused = newsState == 'empty' || newsState == 'wrong'
+  const isRefused = newsState == 'empty' || newsState == 'wrong-email'
   const isProblem =
-    isRefused || newsState == 'too-many' || newsState == 'failed'
+    isRefused ||
+    newsState == 'too-many' ||
+    newsState == 'full-today' ||
+    newsState == 'failed'
 
   return (
     <section id={NEWS_ID}>
@@ -105,6 +106,7 @@ export function News({ bookingServer }: NewsProps) {
         <p aria-live="polite" data-problem={isProblem} id="rows-news-answer">
           {news.answers[newsState].replace('{email}', email.trim())}
         </p>
+        <LegalLinks links={waitingListLinks} />
       </form>
     </section>
   )

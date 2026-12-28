@@ -196,7 +196,11 @@ export function createDocsStyleSheet(): string {
     ':focus-visible{outline:2px solid var(--docs-accent)}',
     // :where lets a tile in a clipped frame draw its ring on the inside.
     ':where(:focus-visible){outline-offset:2px}',
-    'input:focus-visible,textarea:focus-visible{outline:none}',
+    // Zero wide, not only hidden: a wide one flashes up when the cursor leaves
+    // while less motion shortens every transition to 1 ms.
+    'input:focus-visible,textarea:focus-visible{outline:0 none}',
+    // An answer takes the keyboard to be read aloud. Nobody can press it.
+    '[role=status]:focus-visible{outline:none}',
     'body{-webkit-font-smoothing:antialiased}',
     // Keeps what the keyboard reaches below the settings bar of the design page.
     '#design-result *{scroll-margin-top:160px}',

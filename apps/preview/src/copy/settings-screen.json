@@ -49,7 +49,6 @@
   "withoutPerson": "Nobody",
   "title": "Settings screen",
   "description": "Every setting as one row of data: switches, choices, links and facts. With nine rows or more a search appears, and it finds the choices inside a row too.",
-  "hint": "Search for dark and choose it: the phone follows. Sound says no and goes back by itself. Your name, the password, sign out and delete all open.",
   "states": {
     "choice": "Choosing",
     "choiceLine": "The choices open in place, without a new screen",
@@ -76,7 +75,7 @@
     {
       "name": "person",
       "kind": "SettingsPerson",
-      "notes": "{ name, line, picture, person, onPress }: whose settings these are. The picture can have any size and is cut round at 56. Without one, person is how their drawn face looks, as in Avatar."
+      "notes": "{ name, line, picture, person, flyingPictureId, onPress }: whose settings these are. The picture can have any size and is cut round at 56. Without one, person is how their drawn face looks, as in Avatar. With flyingPictureId it flies to the profile, as the conversation screen explains."
     },
     {
       "name": "version",

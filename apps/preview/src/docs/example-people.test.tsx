@@ -5,10 +5,8 @@ import { DesignProvider } from 'touchmade/design-provider'
 import type { PeopleLook } from 'touchmade/people-look'
 import { expect, test } from 'vitest'
 
-import { ProfileFlow } from '@/pages/profile-flow'
-import { SettingsFlow } from '@/pages/settings-flow'
-
 import { cataloguePlaygrounds } from './catalogue-playgrounds'
+import { SettingsPhone } from './settings-phone'
 
 interface DescribedProps {
   person: object
@@ -58,13 +56,11 @@ test.each(pagesWithNoa)(
 )
 
 test('Noa keeps her face where her profile leads to other screens', function checkFlows() {
-  expect(writeScreen(<ProfileFlow startsAt="profile" />)).toContain(
-    'bun darkBrown',
-  )
-  expect(writeScreen(<ProfileFlow startsAt="edit" />)).toContain(
-    'bun darkBrown',
-  )
-  expect(writeScreen(<SettingsFlow />)).toContain('bun darkBrown')
+  for (const start of ['settings', 'profile', 'edit-profile'] as const) {
+    const writtenScreen = writeScreen(<SettingsPhone startsAt={start} />)
+
+    expect(writtenScreen).toContain('bun darkBrown')
+  }
 })
 
 test('comments show their writers with the faces their app gave them', function checkWriters() {

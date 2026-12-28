@@ -1,7 +1,6 @@
 {
   "title": "Email code screen",
   "description": "The code from the email. It fills itself from the message, takes a pasted code and sends by itself when it is complete.",
-  "hint": "Try it: the right code is 204060. Any other one shows what a mistake looks like.",
   "states": {
     "typing": "Typing",
     "typingLine": "Sends by itself after the last digit",

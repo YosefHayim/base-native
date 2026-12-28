@@ -1,4 +1,5 @@
 import {
+  cloneElement,
   createContext,
   createElement,
   type ReactNode,
@@ -337,7 +338,7 @@ function adjustDrawing({
 
   function adjustPiece(piece: ReactNode, position = 0): ReactNode {
     if (Array.isArray(piece)) {
-      return piece.map(adjustPiece)
+      return piece.map(adjustPiece).map(nameByPlace)
     }
 
     if (isElement(piece)) {
@@ -348,6 +349,16 @@ function adjustDrawing({
   }
 
   return { drawing: adjustPiece(drawing), controls }
+}
+
+// React takes the copies of an example for a list that was made on the spot, and
+// asks for keys that the example itself doesn't need.
+function nameByPlace(piece: ReactNode, place: number) {
+  if (isElement(piece) && piece.key == null) {
+    return cloneElement(piece, { key: `place ${place}` })
+  }
+
+  return piece
 }
 
 function holdsDrawing(propValue: unknown): propValue is ReactNode {

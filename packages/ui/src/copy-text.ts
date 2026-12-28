@@ -1,6 +1,10 @@
 import { Platform } from 'react-native'
 
-export type CopyForApp = (text: string) => void | Promise<void>
+// Your app copies the text. False says that nothing was copied, as copyText
+// itself does, so it can be handed over as it is.
+export type CopyForApp = (
+  text: string,
+) => void | Promise<void> | Promise<boolean>
 
 interface BrowserClipboardHost {
   navigator: {
@@ -38,9 +42,9 @@ export async function copyText(
   }
 
   try {
-    await onCopy(text)
+    const didCopy = await onCopy(text)
 
-    return true
+    return didCopy != false
   } catch (error) {
     console.error({ error })
 

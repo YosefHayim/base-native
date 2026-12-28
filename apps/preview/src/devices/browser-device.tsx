@@ -1,5 +1,5 @@
 import { type ReactNode, useId } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Svg, {
   Circle,
   Defs,
@@ -20,17 +20,26 @@ interface BrowserDeviceProps {
   title: string
   width: number
   height: number
+  // Leads back through what the page shows. Null while there is no way back.
+  onBack?: (() => void) | null
   children: ReactNode
 }
 
-// A window of a browser on a computer. Its bars are a drawing, and the page
-// below them is real.
+// A window of a browser on a computer. Its bars are a drawing, except for the
+// back button, and the page below them is real.
 export function BrowserDevice({
   title,
   width,
   height,
+  onBack = null,
   children,
 }: BrowserDeviceProps) {
+  let backColor = quietColor
+
+  if (onBack != null) {
+    backColor = signColor
+  }
+
   return (
     <View style={[looks.window, { width, height }]} testID="device">
       <View aria-hidden style={looks.tabs}>
@@ -56,19 +65,32 @@ export function BrowserDevice({
         </View>
       </View>
 
-      <View aria-hidden style={looks.tools}>
-        <Icon color={signColor} height={16} name="arrow-left" width={16} />
-        <Icon color={quietColor} height={16} name="arrow-right" width={16} />
-        <Icon color={signColor} height={15} name="refresh" width={15} />
+      <View style={looks.tools}>
+        <Pressable
+          accessibilityLabel={en.stageBrowserBack}
+          accessibilityRole="button"
+          disabled={onBack == null}
+          hitSlop={10}
+          onPress={function goBack() {
+            onBack?.()
+          }}
+        >
+          <Icon color={backColor} height={16} name="arrow-left" width={16} />
+        </Pressable>
 
-        <View style={looks.address}>
-          <Icon color={signColor} height={12} name="lock" width={12} />
-          <Text numberOfLines={1} style={looks.addressLetters}>
-            {en.stageWebAddress}
-          </Text>
+        <View aria-hidden style={looks.drawnTools}>
+          <Icon color={quietColor} height={16} name="arrow-right" width={16} />
+          <Icon color={signColor} height={15} name="refresh" width={15} />
+
+          <View style={looks.address}>
+            <Icon color={signColor} height={12} name="lock" width={12} />
+            <Text numberOfLines={1} style={looks.addressLetters}>
+              {en.stageWebAddress}
+            </Text>
+          </View>
+
+          <Icon color={signColor} height={16} name="share" width={16} />
         </View>
-
-        <Icon color={signColor} height={16} name="share" width={16} />
       </View>
 
       <View style={looks.page} testID="app-screen">
@@ -252,6 +274,13 @@ const looks = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: readMetalColor('windowLine'),
     backgroundColor: readMetalColor('windowBar'),
+  },
+  drawnTools: {
+    minWidth: 0,
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
   },
   address: {
     height: 28,

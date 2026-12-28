@@ -8,6 +8,7 @@ import {
 
 import { createPartCarrier, type PartCarrier } from './carry-part'
 import { loadedRowParts } from './loaded-row-parts'
+import { followQuestion } from './question-in-front'
 import type { RowMotion } from './row-motion'
 import type { RowSide } from './row-part'
 import { type ChosenPart, writeSlotId } from './row-slot'
@@ -164,9 +165,12 @@ export function useForward(motions: RowMotions) {
         }
       }
 
+      const stopFollowingQuestion = followQuestion(fitWindow)
+
       window.addEventListener('resize', fitWindow)
 
       return function stopFollowing() {
+        stopFollowingQuestion()
         window.removeEventListener('resize', fitWindow)
       }
     },

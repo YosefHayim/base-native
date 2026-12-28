@@ -89,6 +89,11 @@
       "notes": "Default true. Pass false for a field that never shows Cancel."
     },
     {
+      "name": "autoFocus",
+      "kind": "boolean",
+      "notes": "For a search that somebody just opened, so they can type at once. Default false."
+    },
+    {
       "name": "cancelLabel",
       "kind": "string",
       "notes": "Default Cancel. The word beside the field."

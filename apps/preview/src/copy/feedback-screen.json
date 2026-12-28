@@ -1,7 +1,6 @@
 {
   "title": "Feedback screen",
   "description": "How is it going? One face to move and a few words, straight to the people who make the app. For a star rating, use the store's own prompt instead.",
-  "hint": "Move the face: the question under it follows, and everything else stays the same.",
   "message": "The shopping list forgets what I bought",
   "problem": "That’s too long for one message",
   "german": {

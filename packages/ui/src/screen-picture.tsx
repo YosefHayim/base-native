@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-import { Avatar, pickAvatarSize } from './avatar'
+import { Avatar, type AvatarDrawingFamily, pickAvatarSize } from './avatar'
 import { useDesign } from './design-provider'
 import type { DrawnPerson } from './people-description'
 
 interface ScreenPictureProps {
   name: string
+  drawing?: AvatarDrawingFamily | undefined
   // A photo of any size. What stands over the edge is cut off.
   picture?: ReactNode
   person?: Partial<DrawnPerson> | undefined
@@ -16,6 +17,7 @@ interface ScreenPictureProps {
 // The round picture of a person. Without a photo, the name gets its own drawing.
 export function ScreenPicture({
   name,
+  drawing = 'people',
   picture,
   person,
   side,
@@ -32,6 +34,7 @@ export function ScreenPicture({
   return (
     <View style={[looks.place, round]}>
       <Avatar
+        drawing={drawing}
         entrance="none"
         name={name}
         person={person}

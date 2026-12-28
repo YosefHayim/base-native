@@ -1,11 +1,10 @@
 import copy from '@/copy/edit-profile-screen.json'
 import { ComponentPage } from '@/docs/component-page'
 import { editProfileScreenPlayground } from '@/docs/playgrounds/edit-profile-screen'
-import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
+import { SettingsPhone } from '@/docs/settings-phone'
 
 import { EditProfileScreenPreview } from './edit-profile-screen-preview'
-import { ProfileFlow } from './profile-flow'
 
 export function EditProfileScreenPage() {
   return (
@@ -22,11 +21,7 @@ export function EditProfileScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={
-        <ScreenPhone hint={copy.hint}>
-          <ProfileFlow startsAt="edit" />
-        </ScreenPhone>
-      }
+      showcase={<SettingsPhone startsAt="edit-profile" />}
       title={copy.title}
     >
       <EditProfileScreenPreview />

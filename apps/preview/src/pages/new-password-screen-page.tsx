@@ -1,10 +1,9 @@
 import copy from '@/copy/new-password-screen.json'
+import { AccountPhone } from '@/docs/account-phone'
 import { ComponentPage } from '@/docs/component-page'
 import { newPasswordScreenPlayground } from '@/docs/playgrounds/new-password-screen'
-import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
-import { AccountFlow } from './account-flow'
 import { NewPasswordScreenPreview } from './new-password-screen-preview'
 
 export function NewPasswordScreenPage() {
@@ -22,11 +21,7 @@ export function NewPasswordScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={
-        <ScreenPhone hint={copy.hint}>
-          <AccountFlow startsAt="new-password" />
-        </ScreenPhone>
-      }
+      showcase={<AccountPhone startsAt="new-password" />}
       title={copy.title}
     >
       <NewPasswordScreenPreview />

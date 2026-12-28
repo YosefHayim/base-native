@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react'
 import {
+  Image,
   Platform,
   Pressable,
   type PressableStateCallbackType,
@@ -71,6 +72,8 @@ export interface ChatFile {
   kind: string
   description: string
   status: ChatFileStatus
+  // The address of a small picture, shown in the place of the sign.
+  picture?: string | undefined
 }
 
 export interface ChatInputInstance {
@@ -305,7 +308,14 @@ function AttachedFile({
     >
       <AttachmentMedia style={looks.fileMark}>
         {file.status == 'uploading' && <Spinner entrance="none" size="sm" />}
-        {file.status != 'uploading' && (
+        {file.status != 'uploading' && file.picture != null && (
+          <Image
+            aria-hidden={true}
+            source={{ uri: file.picture }}
+            style={looks.filePicture}
+          />
+        )}
+        {file.status != 'uploading' && file.picture == null && (
           <FileIcon entrance="none" kind={file.kind} size="sm" />
         )}
       </AttachmentMedia>
@@ -579,6 +589,11 @@ function describeLooks(design: Design) {
       width: 32,
       height: 32,
       backgroundColor: design.transparent,
+    },
+    filePicture: {
+      width: 32,
+      height: 32,
+      borderRadius: 8,
     },
     fileWords: {
       flex: 1,

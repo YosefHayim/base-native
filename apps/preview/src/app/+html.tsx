@@ -14,6 +14,8 @@ import {
 } from '@/docs/theme-document'
 import { builtRowParts } from '@/front-page/built-row-parts'
 import { loadedRowParts } from '@/front-page/loaded-row-parts'
+import { builtScreens } from '@/pricing/booking-app/built-screens'
+import { loadedScreens } from '@/pricing/booking-app/loaded-screens'
 import { PROJECT_KEY_NAME } from '@/statistics/project-key'
 import { PROJECT_KEY } from '@/statistics/settings'
 import { SUPPORT_PAGE, SUPPORT_PAGE_NAME } from '@/support/support-page'
@@ -21,6 +23,7 @@ import { SUPPORT_PAGE, SUPPORT_PAGE_NAME } from '@/support/support-page'
 // Only the build reads this file, so no visitor loads all of them.
 loadedSamples.addAll(catalogueSamples)
 loadedRowParts.addAll(builtRowParts)
+loadedScreens.addAll(builtScreens)
 
 const showNewsEarly = writeEarlyNewsScript(newsMessages)
 
