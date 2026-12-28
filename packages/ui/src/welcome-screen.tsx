@@ -80,6 +80,7 @@ export function WelcomeScreen({
   const isRightToLeft = useRightToLeft()
   const isMotionReduced = useReducedMotion()
   const pageScroller = useRef<ScrollViewInstance>(null)
+  const placeWhenHidden = useRef<number | null>(null)
 
   const firstOffset = readPageOffset(0)
   const offsetPerPage = readPageOffset(1) - firstOffset
@@ -138,9 +139,18 @@ export function WelcomeScreen({
   function rememberWidth({ nativeEvent }: LayoutChangeEvent) {
     const { width } = nativeEvent.layout
 
-    // A browser measures a hidden screen as nothing at all.
-    if (width > 0) {
-      setPageWidth(width)
+    // A browser measures a hidden screen as nothing at all, and reads the end
+    // of a slide on it as the first page.
+    if (width == 0) {
+      placeWhenHidden.current = shownPlace
+      return
+    }
+
+    setPageWidth(width)
+
+    if (placeWhenHidden.current != null) {
+      scrolled.setValue(readPageOffset(placeWhenHidden.current))
+      placeWhenHidden.current = null
     }
   }
 
