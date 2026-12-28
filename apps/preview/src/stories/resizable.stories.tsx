@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { expect, fireEvent } from 'storybook/test'
+import { expect, fireEvent, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 import {
   ResizableHandle,
@@ -112,15 +112,6 @@ function RightToLeftSplit() {
 }
 
 const DRAGGED_PIXELS = 40
-const MEASURE_WAIT = 200
-
-function waitTwoFrames() {
-  return new Promise(function afterTwoFrames(resolve) {
-    requestAnimationFrame(function afterOneFrame() {
-      requestAnimationFrame(resolve)
-    })
-  })
-}
 
 async function dragTheSplitLeft({ canvas, canvasElement }: PlayStep) {
   const leading = canvas.getByTestId(LEADING_ID)
@@ -131,27 +122,130 @@ async function dragTheSplitLeft({ canvas, canvasElement }: PlayStep) {
     throw new Error('The split has no handle', { cause: canvasElement })
   }
 
-  // The group measures itself after its first paint.
-  await new Promise(function waitForTheMeasure(resolve) {
-    setTimeout(resolve, MEASURE_WAIT)
-  })
-
   const widthBefore = readPanelWidth(leading)
   const box = handle.getBoundingClientRect()
   const start = { clientX: box.x, clientY: box.y + box.height / 2 }
   const end = { ...start, clientX: start.clientX - DRAGGED_PIXELS }
 
   await fireEvent.mouseDown(handle, { button: 0, buttons: 1, ...start })
-  await waitTwoFrames()
-  await fireEvent.mouseMove(handle, { buttons: 1, ...end })
-  await waitTwoFrames()
-  await fireEvent.mouseUp(handle, end)
 
   // The first panel stands on the right, so it grows as the split goes left.
-  await expect(readPanelWidth(leading) - widthBefore).toBeGreaterThan(30)
+  // The group measures itself late, so the mouse goes on until it is followed.
+  await waitFor(async function splitFollowsTheMouse() {
+    await fireEvent.mouseMove(handle, { buttons: 1, ...end })
+    await expect(readPanelWidth(leading) - widthBefore).toBeGreaterThan(30)
+  })
+
+  await fireEvent.mouseUp(handle, end)
+}
+
+const SPLIT_NAME = 'Width of the notes'
+
+function NamedSplit() {
+  return (
+    <ResizablePanelGroup entrance="none" style={looks.frame}>
+      <ResizablePanel defaultSize={50} minSize={25}>
+        <View testID={LEADING_ID}>
+          <Text>{copy.leadingPanel}</Text>
+        </View>
+      </ResizablePanel>
+
+      <ResizableHandle label={SPLIT_NAME} withHandle />
+
+      <ResizablePanel defaultSize={50} minSize={35}>
+        <Text>{copy.trailingPanel}</Text>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  )
+}
+
+function showNamedSplit() {
+  return <NamedSplit />
+}
+
+async function moveTheSplitWithKeys({ canvas, userEvent }: PlayStep) {
+  const split = canvas.getByRole('separator', { name: SPLIT_NAME })
+  const leading = canvas.getByTestId(LEADING_ID)
+  const widthBefore = readPanelWidth(leading)
+
+  await expect(split).toHaveAttribute('aria-orientation', 'vertical')
+  await expect(split).toHaveAttribute('aria-valuemin', '25')
+  await expect(split).toHaveAttribute('aria-valuemax', '65')
+
+  await userEvent.tab()
+  await expect(split).toHaveFocus()
+
+  await userEvent.keyboard('{ArrowRight}')
+  await expect(split).toHaveAttribute('aria-valuenow', '60')
+  await expect(readPanelWidth(leading)).toBeGreaterThan(widthBefore)
+
+  await userEvent.keyboard('{ArrowRight}')
+  await expect(split).toHaveAttribute('aria-valuenow', '65')
+
+  await userEvent.keyboard('{Home}')
+  await expect(split).toHaveAttribute('aria-valuenow', '25')
+
+  await userEvent.keyboard('{End}{ArrowLeft}')
+  await expect(split).toHaveAttribute('aria-valuenow', '55')
+
+  await userEvent.keyboard('{Enter}')
+  await expect(split).toHaveAttribute('aria-valuenow', '25')
+  await userEvent.keyboard('{Enter}')
+  await expect(split).toHaveAttribute('aria-valuenow', '55')
+}
+
+// The first panel stops at 65, because the other one keeps at least 35.
+async function moveTheSplitWithPresses({ canvas, userEvent }: PlayStep) {
+  const split = canvas.getByRole('separator', { name: SPLIT_NAME })
+
+  await userEvent.click(split)
+  await expect(split).toHaveAttribute('aria-valuenow', '60')
+
+  await userEvent.click(split)
+  await expect(split).toHaveAttribute('aria-valuenow', '65')
+
+  // After the largest size it starts again at the smallest.
+  await userEvent.click(split)
+  await expect(split).toHaveAttribute('aria-valuenow', '25')
+}
+
+async function dragTheSplitThereAndBack({ canvas }: PlayStep) {
+  const split = canvas.getByRole('separator', { name: SPLIT_NAME })
+  const box = split.getBoundingClientRect()
+  const start = { clientX: box.x, clientY: box.y + 4 }
+  const end = { ...start, clientX: start.clientX + DRAGGED_PIXELS }
+
+  await fireEvent.mouseDown(split, { button: 0, buttons: 1, ...start })
+  await waitFor(async function splitFollowsTheMouse() {
+    await fireEvent.mouseMove(split, { buttons: 1, ...end })
+    await expect(split).toHaveAttribute('aria-valuenow', '60')
+  })
+  await waitFor(async function splitIsBack() {
+    await fireEvent.mouseMove(split, { buttons: 1, ...start })
+    await expect(split).toHaveAttribute('aria-valuenow', '50')
+  })
+  await fireEvent.mouseUp(split, start)
+
+  // A drag that ends where it began is not a press.
+  await expect(split).toHaveAttribute('aria-valuenow', '50')
 }
 
 export const Horizontal: Story = {}
+
+export const MovedWithTheKeyboard: Story = {
+  render: showNamedSplit,
+  play: moveTheSplitWithKeys,
+}
+
+export const MovedWithPresses: Story = {
+  render: showNamedSplit,
+  play: moveTheSplitWithPresses,
+}
+
+export const DraggedThereAndBack: Story = {
+  render: showNamedSplit,
+  play: dragTheSplitThereAndBack,
+}
 
 export const PanelShownLater: Story = {
   render: function showLatePanel() {

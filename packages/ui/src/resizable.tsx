@@ -10,9 +10,12 @@ import {
   useState,
 } from 'react'
 import {
+  type AccessibilityActionEvent,
   type GestureResponderEvent,
+  type KeyDownEvent,
   type LayoutChangeEvent,
   PanResponder,
+  Platform,
   type StyleProp,
   StyleSheet,
   View,
@@ -22,9 +25,36 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { GripMark } from './marks'
+import {
+  type ResizableOrientation,
+  readKeyPercent,
+  readPressPercent,
+  type SplitReach,
+  STEP_PERCENT,
+} from './resizable-steps'
+import { isKeyboardFocus } from './undo-focus'
 import { useRightToLeft } from './use-right-to-left'
+import { useWords } from './use-words'
 
-type ResizableOrientation = 'horizontal' | 'vertical'
+interface ResizableWords {
+  panelSize: string
+  smaller: string
+  larger: string
+}
+
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    resizable: ResizableWords
+  }
+}
+
+// Only heard, with a screen reader.
+const englishWords = {
+  panelSize: 'Panel size',
+  smaller: 'Smaller panel',
+  larger: 'Larger panel',
+}
 
 interface GroupMeasure {
   width: number
@@ -53,6 +83,7 @@ interface PagePoint {
 
 interface DragGrant extends PagePoint {
   panelSizes: readonly PanelSize[]
+  hasMoved: boolean
 }
 
 interface SplitPair {
@@ -119,6 +150,7 @@ interface HandleSession {
   leadingIndex: number
   trailingIndex: number
   replacePanelSizes: (nextSizes: readonly PanelSize[]) => void
+  stepByPress: () => void
 }
 
 interface SplitClamp {
@@ -154,6 +186,8 @@ interface ResizablePanelProps {
 
 interface ResizableHandleProps {
   withHandle?: boolean
+  // What a screen reader calls it: "Width of the notes".
+  label?: string
   style?: StyleProp<ViewStyle>
 }
 
@@ -307,8 +341,10 @@ export function ResizablePanel({ children, style }: ResizablePanelProps) {
 
 export function ResizableHandle({
   withHandle = false,
+  label,
   style,
 }: ResizableHandleProps) {
+  const words = useWords('resizable', englishWords, { panelSize: label })
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const shared = useResizableShare()
@@ -316,9 +352,74 @@ export function ResizableHandle({
   const isRightToLeft = useRightToLeft()
   const grantRef = useRef<DragGrant | null>(null)
   const sessionRef = useRef<HandleSession | null>(null)
+  const percentBeforeEnter = useRef<number | null>(null)
+  const [isFocused, setIsFocused] = useState(false)
   const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
     null,
   )
+  const reach = readSplitReach(shared.panelSizes, place)
+
+  function moveSplitTo(percent: number) {
+    const nextSizes = slideSplit({
+      panelSizes: shared.panelSizes,
+      leadingIndex: place.leadingIndex,
+      trailingIndex: place.trailingIndex,
+      deltaPercent: percent - reach.percent,
+    })
+
+    shared.replacePanelSizes(nextSizes)
+  }
+
+  function stepByPress() {
+    moveSplitTo(readPressPercent(reach))
+  }
+
+  // Enter makes the panel as small as it gets, and a second Enter brings it back.
+  function foldOrBringBack() {
+    if (Math.round(reach.percent) > Math.round(reach.smallest)) {
+      percentBeforeEnter.current = reach.percent
+      moveSplitTo(reach.smallest)
+      return
+    }
+
+    if (percentBeforeEnter.current != null) {
+      moveSplitTo(percentBeforeEnter.current)
+    }
+  }
+
+  function moveByKey(event: KeyDownEvent) {
+    const { key } = event.nativeEvent
+
+    if (key == 'Enter') {
+      foldOrBringBack()
+      return
+    }
+
+    const keyPercent = readKeyPercent({
+      key,
+      reach,
+      orientation: shared.orientation,
+      isRightToLeft,
+    })
+
+    if (keyPercent == null) {
+      return
+    }
+
+    // The arrow keys would also scroll the page.
+    event.preventDefault()
+    moveSplitTo(keyPercent)
+  }
+
+  function moveByScreenReader(event: AccessibilityActionEvent) {
+    if (event.nativeEvent.actionName == 'increment') {
+      moveSplitTo(reach.percent + STEP_PERCENT)
+    }
+
+    if (event.nativeEvent.actionName == 'decrement') {
+      moveSplitTo(reach.percent - STEP_PERCENT)
+    }
+  }
 
   useLayoutEffect(function connectSplitPan() {
     function claimSplitDrag() {
@@ -344,6 +445,7 @@ export function ResizableHandle({
         across: point.across,
         down: point.down,
         panelSizes: handleSession.panelSizes,
+        hasMoved: false,
       }
     }
 
@@ -364,6 +466,15 @@ export function ResizableHandle({
       }
 
       const point = readPagePoint(event)
+      const movedBy = Math.hypot(
+        point.across - grant.across,
+        point.down - grant.down,
+      )
+
+      if (movedBy >= SMALLEST_MOVE) {
+        grant.hasMoved = true
+      }
+
       const pixelDelta = readPixelDelta(point, grant, handleSession)
       const deltaPercent = readDeltaPercent(
         pixelDelta,
@@ -380,6 +491,13 @@ export function ResizableHandle({
       handleSession.replacePanelSizes(nextSizes)
     }
 
+    // For a hand that cannot drag, a press moves the split as well.
+    function endSplitTouch() {
+      if (grantRef.current?.hasMoved == false) {
+        sessionRef.current?.stepByPress()
+      }
+    }
+
     function keepSplitDrag() {
       return false
     }
@@ -390,6 +508,7 @@ export function ResizableHandle({
         onMoveShouldSetPanResponder: claimSplitDrag,
         onPanResponderGrant: rememberSplitGrant,
         onPanResponderMove: dragSplit,
+        onPanResponderRelease: endSplitTouch,
         onPanResponderTerminationRequest: keepSplitDrag,
       }),
     )
@@ -404,6 +523,7 @@ export function ResizableHandle({
       leadingIndex: place.leadingIndex,
       trailingIndex: place.trailingIndex,
       replacePanelSizes: shared.replacePanelSizes,
+      stepByPress,
     }
   })
 
@@ -411,8 +531,33 @@ export function ResizableHandle({
 
   return (
     <View
+      accessibilityActions={[
+        { name: 'increment', label: words.larger },
+        { name: 'decrement', label: words.smaller },
+      ]}
+      accessibilityLabel={words.panelSize}
+      accessible
+      aria-valuemax={Math.round(reach.largest)}
+      aria-valuemin={Math.round(reach.smallest)}
+      aria-valuenow={Math.round(reach.percent)}
+      focusable
       hitSlop={design.buttonPaddingHorizontal}
-      style={[looks.handle, handleLook, style]}
+      onAccessibilityAction={moveByScreenReader}
+      onBlur={function loseFocus() {
+        setIsFocused(false)
+      }}
+      onFocus={function takeFocus(event) {
+        setIsFocused(isKeyboardFocus(event.target))
+      }}
+      onKeyDown={moveByKey}
+      style={[
+        looks.handle,
+        handleLook,
+        style,
+        isFocused && looks.focusedHandle,
+      ]}
+      tabIndex={0}
+      {...describeSplitterRole(shared.orientation)}
       {...readPanHandlers(pan)}
     >
       {/* A 1px line is too thin to grab, and web ignores hitSlop. */}
@@ -424,7 +569,25 @@ export function ResizableHandle({
     </View>
   )
 }
+
+// A phone knows no splitter, so there it is a control that takes more and less.
+function describeSplitterRole(orientation: ResizableOrientation) {
+  if (Platform.OS != 'web') {
+    return { accessibilityRole: 'adjustable' as const }
+  }
+
+  // The line between two panels in a row stands upright.
+  if (orientation == 'horizontal') {
+    return { role: 'separator' as const, 'aria-orientation': 'vertical' }
+  }
+
+  return { role: 'separator' as const, 'aria-orientation': 'horizontal' }
+}
+
 const HANDLE_THICKNESS = 1
+
+// A finger never holds quite still while it presses.
+const SMALLEST_MOVE = 4
 
 const EMPTY_FLEX = 0
 
@@ -459,6 +622,11 @@ function describeLooks(design: Design) {
       flexGrow: EMPTY_FLEX,
       flexShrink: EMPTY_FLEX,
       backgroundColor: design.border,
+      outlineWidth: 0,
+    },
+    focusedHandle: {
+      backgroundColor: design.focusRing,
+      boxShadow: `0 0 0 1px ${design.focusRing}`,
     },
     handleAcross: {
       width: HANDLE_THICKNESS,
@@ -928,6 +1096,25 @@ function readIndexedPanelSize(
   }
 
   return panelSize
+}
+
+function readSplitReach(
+  panelSizes: readonly PanelSize[],
+  { leadingIndex, trailingIndex }: HandlePlace,
+): SplitReach {
+  const leading = panelSizes[leadingIndex]
+  const trailing = panelSizes[trailingIndex]
+
+  // A handle at the edge has nothing to share.
+  if (leading == null || trailing == null) {
+    return { percent: 0, smallest: 0, largest: 0 }
+  }
+
+  return {
+    percent: leading.percent,
+    smallest: leading.minSize,
+    largest: leading.percent + trailing.percent - trailing.minSize,
+  }
 }
 
 function clampSplit(clamp: SplitClamp): SplitPair {
