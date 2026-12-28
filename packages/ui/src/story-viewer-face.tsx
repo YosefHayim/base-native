@@ -124,13 +124,22 @@ export function StoryFace({
   )
 }
 
+// About how wide it is in a ring. Only the number of details depends on it.
+const STORY_AVATAR_SIZE = 56
+
 export function StoryAvatar({ story }: StoryAvatarProps) {
   if (story.avatar != null) {
     return story.avatar
   }
 
   return (
-    <AvatarDrawing blinks={false} family="characters" personName={story.name} />
+    <AvatarDrawing
+      blinks={false}
+      family="people"
+      person={story.person}
+      personName={story.name}
+      size={STORY_AVATAR_SIZE}
+    />
   )
 }
 

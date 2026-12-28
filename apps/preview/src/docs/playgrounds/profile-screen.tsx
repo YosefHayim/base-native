@@ -5,12 +5,15 @@ import copy from '@/copy/profile-screen.json'
 import en from '@/en.json'
 
 import { exampleApp } from '../example-app'
+import { giveFace } from '../example-people'
 import { createPlayground } from '../playground-section/playground'
 
 const opensScreen = {
   type: 'handler',
   handler: exampleApp.opensAnotherScreen,
 } as const
+
+const noaProfile = giveFace(copy.person)
 
 export const profileScreenPlayground = createPlayground({
   control: ProfileScreen,
@@ -23,7 +26,7 @@ export const profileScreenPlayground = createPlayground({
   start: (
     <ProfileScreen
       numbers={copy.numbers}
-      person={copy.person}
+      person={noaProfile}
       sections={[
         {
           id: 'firings',
@@ -64,7 +67,7 @@ export const profileScreenPlayground = createPlayground({
     person: {
       type: 'examples',
       examples: {
-        [copy.person.name]: copy.person,
+        [copy.person.name]: noaProfile,
         [copy.newPerson.name]: copy.newPerson,
         [copy.longName]: { ...copy.otherPerson, name: copy.longName },
       },
@@ -80,4 +83,5 @@ export const profileScreenPlayground = createPlayground({
     onShare: opensScreen,
     onBack: opensScreen,
   },
+  dataTypes: { person: 'ProfilePerson' },
 })

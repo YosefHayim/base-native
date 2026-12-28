@@ -27,11 +27,7 @@ export function ColorPickerShowcase() {
       >
         <Text style={looks.title}>{copy.showcaseTitle}</Text>
         <ColorPickerField />
-        <ColorPickerSwatches
-          caption={copy.showcaseCaption}
-          layout="strip"
-          size="md"
-        />
+        <ColorPickerSwatches caption={copy.showcaseCaption} />
         <ColorPickerHueSlider label={copy.hueLabel} />
         <ColorPickerFormats labels={formatLabels} />
         <ColorPickerReadout label={copy.colorLabel} />

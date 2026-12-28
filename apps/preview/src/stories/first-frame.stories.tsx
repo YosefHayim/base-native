@@ -13,10 +13,17 @@ import { TimeSlots } from 'touchmade/time-slots'
 
 import chipCopy from '@/copy/chip-group.json'
 import { ScreenPhone } from '@/docs/screen-phone'
+import { ActivityFeedShowcase } from '@/pages/activity-feed-showcase'
+import { BreadcrumbShowcase } from '@/pages/breadcrumb-showcase'
+import { CardHeaderShowcase } from '@/pages/card-header-showcase'
+import { FilterBarShowcase } from '@/pages/filter-bar-showcase'
 import { FloatingToolbarShowcase } from '@/pages/floating-toolbar-showcase'
+import { InlineCtaShowcase } from '@/pages/inline-cta-showcase'
+import { PageHeaderShowcase } from '@/pages/page-header-showcase'
 import { ReviewSummaryShowcase } from '@/pages/review-summary-showcase'
 import { ScatterChartShowcase } from '@/pages/scatter-chart-showcase'
 import { ScrollProgressShowcase } from '@/pages/scroll-progress-showcase'
+import { SectionHeaderShowcase } from '@/pages/section-header-showcase'
 import { Plants } from '@/pages/split-view-plants'
 import { lessonSlots } from '@/pages/time-slots-example'
 import { TreemapShowcase } from '@/pages/treemap-showcase'
@@ -121,7 +128,7 @@ function staysInPlace({ example, width, steady }: FirstFrame) {
       expect(readPlaces()).toEqual(builtPlaces)
     }
 
-    expect(problems).toHaveLength(0)
+    expect(problems.map(String)).toEqual([])
 
     root.unmount()
     page.remove()
@@ -295,6 +302,86 @@ export const HelpfulReviewsStay: Story = {
     example: <ReviewSummaryShowcase />,
     width: PHONE_CARD_WIDTH,
     steady: ['Most helpful praise', 'Most helpful criticism'],
+  }),
+}
+
+export const SectionHeaderStays: Story = {
+  play: staysInPlace({
+    example: <SectionHeaderShowcase />,
+    width: PHONE_CARD_WIDTH,
+    steady: ['Breads', 'Add bread'],
+  }),
+}
+
+export const CardHeaderStays: Story = {
+  play: staysInPlace({
+    example: <CardHeaderShowcase />,
+    width: PHONE_CARD_WIDTH,
+    steady: ['Maya Stein', 'Pickup 14:20'],
+  }),
+}
+
+export const PageHeaderStays: Story = {
+  play: staysInPlace({
+    example: <PageHeaderShowcase />,
+    width: PHONE_CARD_WIDTH,
+    steady: ['Green gorge walk', 'Join'],
+  }),
+}
+
+export const BreadcrumbStays: Story = {
+  play: staysInPlace({
+    example: <BreadcrumbShowcase />,
+    width: PHONE_CARD_WIDTH,
+    steady: ['Kitchen'],
+  }),
+}
+
+export const FilterBarStays: Story = {
+  play: staysInPlace({
+    example: <FilterBarShowcase />,
+    width: PHONE_CARD_WIDTH,
+    steady: ['Team expenses', 'Hotel, two nights', 'Total'],
+  }),
+}
+
+export const SectionHeaderOnATabletStays: Story = {
+  play: staysInPlace({
+    example: <SectionHeaderShowcase />,
+    width: TABLET_WIDTH,
+    steady: ['Breads', 'Add bread'],
+  }),
+}
+
+export const PageHeaderOnATabletStays: Story = {
+  play: staysInPlace({
+    example: <PageHeaderShowcase />,
+    width: TABLET_WIDTH,
+    steady: ['Green gorge walk', 'Join'],
+  }),
+}
+
+export const InlineCtaOnATabletStays: Story = {
+  play: staysInPlace({
+    example: <InlineCtaShowcase />,
+    width: TABLET_WIDTH,
+    steady: ['Tickets open on Monday', 'Remind me'],
+  }),
+}
+
+export const ActivityFeedStays: Story = {
+  play: staysInPlace({
+    example: <ActivityFeedShowcase />,
+    width: PHONE_CARD_WIDTH,
+    steady: ['Living room paint', 'Kitchen tiles', 'Front door lock'],
+  }),
+}
+
+export const InlineCtaStays: Story = {
+  play: staysInPlace({
+    example: <InlineCtaShowcase />,
+    width: PHONE_CARD_WIDTH,
+    steady: ['Tickets open on Monday', 'Remind me'],
   }),
 }
 

@@ -1,249 +1,376 @@
 import { useState } from 'react'
 import {
-  Image,
-  type ImageResizeMode,
+  type ImageSourcePropType,
+  type LayoutChangeEvent,
+  Platform,
+  Pressable,
   type StyleProp,
   StyleSheet,
   View,
   type ViewStyle,
 } from 'react-native'
-import { Button, type ButtonVariant } from './button'
 import type { Design } from './design'
-import { prepareLooks, useLooks } from './design-provider'
+import {
+  prepareLooks,
+  useDesign,
+  useLooks,
+  useVibration,
+} from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { Slider } from './slider'
+import { Icon } from './icon'
+import {
+  BAND_AMOUNTS,
+  fillAmounts,
+  findNearestBand,
+  type PhotoAmounts,
+  type PhotoTool,
+  type SomePhotoAmounts,
+} from './image-picker-amounts'
+import { AdjustedPhoto } from './image-picker-photo'
+import { PhotoScale } from './image-picker-scale'
+import { PhotoSlideArea } from './image-picker-slide'
+import { PhotoStrip, SpreadingBand } from './image-picker-strip'
+import { PhotoTools } from './image-picker-tools'
+import { useIsRightToLeft } from './moving-marker'
+import { PickerButton, ROOM_AROUND_PLATE } from './picker-button'
 import { Text } from './text'
+import { useWords } from './use-words'
 
-type ImageFillMode = (typeof fillModes)[number]
+export type { PhotoAmounts, PhotoTool } from './image-picker-amounts'
+export { AdjustedPhoto } from './image-picker-photo'
 
-type AdjustmentKey = (typeof adjustmentOrder)[number]
-
-interface ImageAdjustments {
-  exposure: number
-  contrast: number
-  saturation: number
-  temperature: number
-  tint: number
-  highlights: number
-  shadows: number
+// The app's list of words knows the words of the controls it uses, and no others.
+declare module './language' {
+  interface WordsOfControls {
+    imagePicker: ImagePickerLabels
+  }
 }
 
-interface ImagePickerLabels {
+export interface ImagePickerLabels {
   choose: string
-  sampleUrl: string
-  photoLabel: string
-  fill: string
-  fit: string
-  crop: string
-  tile: string
-  rotate: string
-  degreeMark: string
-  exposure: string
+  chooseAnother: string
+  light: string
   contrast: string
-  saturation: string
-  temperature: string
-  tint: string
-  highlights: string
-  shadows: string
+  color: string
+  warmth: string
+  showOriginal: string
+  // One line under the photo. It says what can be done next.
+  pickTool: string
+  pickBand: string
+  fineTune: string
+  original: string
+  failed: string
 }
 
 interface ImagePickerProps {
-  labels: ImagePickerLabels
+  // Nothing until the person has chosen a photo.
+  source?: ImageSourcePropType | null
+  // What is on the photo, for a screen reader.
+  label?: string
+  // Opens the photos of the phone. Without it the photo can't be changed.
+  onChoosePhoto?: () => void
+  value?: SomePhotoAmounts
+  defaultValue?: SomePhotoAmounts
+  onValueChange?: (amounts: PhotoAmounts) => void
+  // Starts with the test strip of this tool.
+  defaultTool?: PhotoTool
+  // Width divided by height.
+  ratio?: number
+  disabled?: boolean
+  labels?: Partial<ImagePickerLabels>
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
 }
 
-interface FillModeButtonProps {
-  mode: ImageFillMode
+interface EmptyFrameProps {
   label: string
-  isChosen: boolean
-  onChoose: (mode: ImageFillMode) => void
+  ratio: number
+  disabled: boolean
+  onPress: (() => void) | undefined
 }
 
-interface ImageAdjustmentProps {
-  adjustmentKey: AdjustmentKey
-  adjustmentName: string
-  amount: number
-  onAmountChange: (adjustmentKey: AdjustmentKey, amount: number) => void
+const englishWords = {
+  choose: 'Choose a photo',
+  light: 'Light',
+  contrast: 'Contrast',
+  color: 'Color',
+  warmth: 'Warmth',
+  pickTool: 'Pick what to change',
+  pickBand: 'Press what looks right',
+  fineTune: 'Slide on the photo to tune',
+  original: 'The photo as it was',
+  failed: "This photo didn't load",
+  // Only heard, with a screen reader.
+  chooseAnother: 'Choose another photo',
+  showOriginal: 'Show the photo as it was',
 }
 
-type TurnLook =
-  | Looks['turnUpright']
-  | Looks['turnRight']
-  | Looks['turnHalf']
-  | Looks['turnThreeQuarter']
-
-function FillModeButton({
-  mode,
+export function ImagePicker({
+  source,
   label,
-  isChosen,
-  onChoose,
-}: FillModeButtonProps) {
-  function handleFillPress() {
-    onChoose(mode)
+  onChoosePhoto,
+  value,
+  defaultValue = {},
+  onValueChange,
+  defaultTool,
+  ratio = 4 / 3,
+  disabled = false,
+  labels,
+  style,
+  entrance,
+}: ImagePickerProps) {
+  const looks = useLooks(describeLooks)
+  const design = useDesign()
+  const words = useWords('imagePicker', englishWords, labels)
+  const vibrate = useVibration()
+  const isRightToLeft = useIsRightToLeft()
+
+  const [storedAmounts, setStoredAmounts] = useState(defaultValue)
+  const [tool, setTool] = useState<PhotoTool | null>(defaultTool ?? null)
+  const [isStripOpen, setIsStripOpen] = useState(defaultTool != null)
+  const [isOriginalShown, setIsOriginalShown] = useState(false)
+  const [photoWidth, setPhotoWidth] = useState(0)
+  const [failedSource, setFailedSource] = useState<string | null>(null)
+
+  const amounts = fillAmounts(value ?? storedAmounts)
+  const sourceName = JSON.stringify(source)
+  const hasFailed = source != null && failedSource == sourceName
+
+  if (source == null || hasFailed) {
+    return (
+      <Entrance preset={entrance} style={[looks.picker, style]}>
+        <EmptyFrame
+          disabled={disabled}
+          label={words.choose}
+          onPress={onChoosePhoto}
+          ratio={ratio}
+        />
+        {hasFailed && (
+          <Text accessibilityLiveRegion="polite" style={looks.line}>
+            {words.failed}
+          </Text>
+        )}
+      </Entrance>
+    )
   }
 
-  const variant = pickModeVariant(isChosen)
-
-  return (
-    <Button
-      label={label}
-      onPress={handleFillPress}
-      size="sm"
-      variant={variant}
-    />
-  )
-}
-
-function ImageAdjustment({
-  adjustmentKey,
-  adjustmentName,
-  amount,
-  onAmountChange,
-}: ImageAdjustmentProps) {
-  const looks = useLooks(describeLooks)
-  const lowestAdjustment = -100
-  const highestAdjustment = 100
-
-  function handleSliderChange(nextThumbs: readonly number[]) {
-    const nextAmount = nextThumbs[0]
-    const isMissing = nextAmount == null
-
-    if (isMissing) {
+  function changeAmount(amount: number) {
+    if (tool == null) {
       return
     }
 
-    onAmountChange(adjustmentKey, nextAmount)
+    const nextAmounts = { ...amounts, [tool]: amount }
+
+    setStoredAmounts(nextAmounts)
+    onValueChange?.(nextAmounts)
   }
 
-  const shownAmount = String(amount)
-  const thumbs = [amount]
-
-  return (
-    <View style={looks.adjustment}>
-      <View style={looks.adjustmentHeading}>
-        <Text style={looks.adjustmentName}>{adjustmentName}</Text>
-        <Text style={looks.adjustmentAmount}>{shownAmount}</Text>
-      </View>
-
-      <Slider
-        label={adjustmentName}
-        max={highestAdjustment}
-        min={lowestAdjustment}
-        onValueChange={handleSliderChange}
-        value={thumbs}
-      />
-    </View>
-  )
-}
-
-export function ImagePicker({ labels, style, entrance }: ImagePickerProps) {
-  const looks = useLooks(describeLooks)
-  const neutralAdjustments = createNeutralAdjustments()
-  const [pictureUri, setPictureUri] = useState(labels.sampleUrl)
-  const [quarterTurn, setQuarterTurn] = useState<QuarterTurn>(uprightDegrees)
-  const [fillMode, setFillMode] = useState<ImageFillMode>('fill')
-  const [adjustments, setAdjustments] = useState(neutralAdjustments)
-
-  function handleChoosePress() {
-    setPictureUri(labels.sampleUrl)
+  function pickBand(amount: number) {
+    vibrate('tick')
+    changeAmount(amount)
+    setIsStripOpen(false)
   }
 
-  function handleRotatePress() {
-    const turned = nextQuarterTurn(quarterTurn)
-
-    setQuarterTurn(turned)
+  // The chosen tool opens and closes its strip.
+  function pressTool(pressedTool: PhotoTool) {
+    setIsOriginalShown(false)
+    setTool(pressedTool)
+    setIsStripOpen(pressedTool != tool || isStripOpen == false)
   }
 
-  function chooseFillMode(mode: ImageFillMode) {
-    setFillMode(mode)
+  function toggleOriginal() {
+    setIsOriginalShown(isOriginalShown == false)
   }
 
-  function changeAdjustment(adjustmentKey: AdjustmentKey, amount: number) {
-    function replaceAmount(previous: ImageAdjustments): ImageAdjustments {
-      return replaceAdjustment(previous, adjustmentKey, amount)
+  function rememberWidth(event: LayoutChangeEvent) {
+    setPhotoWidth(event.nativeEvent.layout.width)
+  }
+
+  function rememberFailure() {
+    setFailedSource(sourceName)
+  }
+
+  function readLine() {
+    if (isOriginalShown) {
+      return words.original
     }
 
-    setAdjustments(replaceAmount)
+    if (tool == null) {
+      return words.pickTool
+    }
+
+    if (isStripOpen) {
+      return words.pickBand
+    }
+
+    return words.fineTune
   }
 
-  function showFillMode(mode: ImageFillMode) {
-    const modeLabel = readFillLabel(mode, labels)
-    const isChosen = mode == fillMode
+  let amount = null
+  let toolLabel = null
+  let place = 0
 
-    return (
-      <FillModeButton
-        isChosen={isChosen}
-        key={mode}
-        label={modeLabel}
-        mode={mode}
-        onChoose={chooseFillMode}
-      />
-    )
+  if (tool != null) {
+    amount = amounts[tool]
+    toolLabel = words[tool]
+    place = findNearestBand(amount)
   }
 
-  function showAdjustment(adjustmentKey: AdjustmentKey) {
-    const adjustmentName = labels[adjustmentKey]
-    const amount = adjustments[adjustmentKey]
-
-    return (
-      <ImageAdjustment
-        adjustmentKey={adjustmentKey}
-        adjustmentName={adjustmentName}
-        amount={amount}
-        key={adjustmentKey}
-        onAmountChange={changeAdjustment}
-      />
-    )
+  if (isRightToLeft) {
+    place = BAND_AMOUNTS.length - 1 - place
   }
 
-  const picture = { uri: pictureUri }
-  const resizeMode = readResizeMode(fillMode)
-  const turnLook = pickTurnLook(quarterTurn, looks)
-  const degreeText = `${quarterTurn}${labels.degreeMark}`
-  const fillModeButtons = fillModes.map(showFillMode)
-  const shownAdjustments = adjustmentOrder.map(showAdjustment)
+  const isStripShown = isStripOpen && isOriginalShown == false
 
   return (
     <Entrance preset={entrance} style={[looks.picker, style]}>
-      <View style={looks.picker}>
-        <View style={looks.preview}>
-          <Image
-            accessibilityLabel={labels.photoLabel}
-            resizeMode={resizeMode}
-            source={picture}
-            style={[looks.previewImage, turnLook]}
-          />
-        </View>
-
-        <Button
-          label={labels.choose}
-          onPress={handleChoosePress}
-          variant="outline"
-        />
-
-        <View style={looks.controls}>
-          {fillModeButtons}
-
-          <View style={looks.turn}>
-            <Button
-              label={labels.rotate}
-              onPress={handleRotatePress}
-              size="sm"
-              variant="outline"
+      <View dir="ltr" style={[looks.bench, isPhone && FROM_THE_LEFT]}>
+        <View
+          onLayout={rememberWidth}
+          style={[looks.photo, { aspectRatio: ratio }]}
+        >
+          {tool != null && toolLabel != null && (
+            <PhotoStrip
+              amounts={amounts}
+              disabled={disabled}
+              isOpen={isStripShown}
+              isRightToLeft={isRightToLeft}
+              onPick={pickBand}
+              source={source}
+              tool={tool}
+              toolLabel={toolLabel}
             />
+          )}
 
-            <Text style={looks.degrees}>{degreeText}</Text>
-          </View>
+          <SpreadingBand
+            isSpread={isStripOpen == false}
+            photoWidth={photoWidth}
+            place={place}
+          >
+            <AdjustedPhoto
+              label={label}
+              onError={rememberFailure}
+              source={source}
+              style={looks.wholePhoto}
+              value={amounts}
+            />
+          </SpreadingBand>
+
+          {isOriginalShown && (
+            <AdjustedPhoto
+              source={source}
+              style={looks.wholePhoto}
+              value={{}}
+            />
+          )}
+
+          {isStripShown == false && (
+            <PhotoSlideArea
+              amount={amount ?? 0}
+              disabled={disabled}
+              isRightToLeft={isRightToLeft}
+              label={toolLabel}
+              onAmountChange={changeAmount}
+              onOriginalShownChange={setIsOriginalShown}
+              photoWidth={photoWidth}
+            />
+          )}
         </View>
 
-        <View style={looks.adjustments}>{shownAdjustments}</View>
+        <PhotoScale
+          amount={amount}
+          isRightToLeft={isRightToLeft}
+          photoWidth={photoWidth}
+        />
+      </View>
+
+      <PhotoTools
+        amounts={amounts}
+        disabled={disabled}
+        onToolPress={pressTool}
+        tool={tool}
+        toolLabels={words}
+      />
+
+      <View style={looks.footer}>
+        <Text accessibilityLiveRegion="polite" style={looks.line}>
+          {readLine()}
+        </Text>
+
+        <PickerButton
+          disabled={disabled}
+          label={words.showOriginal}
+          on={isOriginalShown}
+          onPress={toggleOriginal}
+        >
+          <Icon color={design.foreground} height={20} name="eye" width={20} />
+        </PickerButton>
+
+        {onChoosePhoto != null && (
+          <PickerButton
+            disabled={disabled}
+            label={words.chooseAnother}
+            onPress={onChoosePhoto}
+          >
+            <Icon
+              color={design.foreground}
+              height={20}
+              name="picture"
+              width={20}
+            />
+          </PickerButton>
+        )}
       </View>
     </Entrance>
   )
 }
 
-const previewBorderWidth = 1
+// An empty test strip: the five strengths are there, the photo is still missing.
+function EmptyFrame({ label, ratio, disabled, onPress }: EmptyFrameProps) {
+  const looks = useLooks(describeLooks)
+  const design = useDesign()
+
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[looks.photo, { aspectRatio: ratio }, disabled && looks.disabled]}
+    >
+      <View aria-hidden={true} style={looks.emptyBands}>
+        {EMPTY_BAND_STRENGTHS.map(function showEmptyBand(strength) {
+          return (
+            <View
+              key={strength}
+              style={[looks.emptyBand, { opacity: strength }]}
+            />
+          )
+        })}
+      </View>
+
+      <View style={looks.emptyWords}>
+        <View style={looks.emptySign}>
+          <Icon
+            color={design.primaryForeground}
+            height={22}
+            name="picture"
+            width={22}
+          />
+        </View>
+        <Text style={looks.emptyLabel}>{label}</Text>
+      </View>
+    </Pressable>
+  )
+}
+
+// Places on the photo are counted from the left, also where reading starts at
+// the right. A browser listens to `dir`, a phone to the style.
+const FROM_THE_LEFT = { direction: 'ltr' } as const
+const isPhone = Platform.OS != 'web'
+
+const EMPTY_BAND_STRENGTHS = [0.14, 0.1, 0.07, 0.04, 0.02]
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -252,208 +379,72 @@ function describeLooks(design: Design) {
       maxWidth: design.dialogMaxWidth,
       gap: design.dialogGap,
     },
-    preview: {
+    bench: {
+      gap: 10,
+    },
+    photo: {
       width: '100%',
-      aspectRatio: 1,
       overflow: 'hidden',
-      borderWidth: previewBorderWidth,
-      borderColor: design.border,
       borderRadius: design.radiusLarge,
+      borderCurve: 'continuous',
       backgroundColor: design.secondary,
     },
-    previewImage: {
-      width: '100%',
-      height: '100%',
+    wholePhoto: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      left: 0,
+      right: 0,
     },
-    turnUpright: {
-      transform: [{ rotate: '0deg' }],
-    },
-    turnRight: {
-      transform: [{ rotate: '90deg' }],
-    },
-    turnHalf: {
-      transform: [{ rotate: '180deg' }],
-    },
-    turnThreeQuarter: {
-      transform: [{ rotate: '270deg' }],
-    },
-    controls: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      alignItems: 'center',
-      gap: design.actionGap,
-    },
-    turn: {
+    footer: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: design.actionGap,
+      marginEnd: -ROOM_AROUND_PLATE,
+      marginVertical: -6,
     },
-    degrees: {
+    line: {
+      flex: 1,
       color: design.mutedForeground,
-      fontSize: design.labelSize,
-      fontVariant: ['tabular-nums'],
+      fontSize: 14,
+      lineHeight: 20,
     },
-    adjustments: {
-      gap: design.actionGap,
-    },
-    adjustment: {
-      gap: design.captionGap,
-    },
-    adjustmentHeading: {
+    emptyBands: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      end: 0,
       flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
     },
-    adjustmentName: {
+    emptyBand: {
+      flex: 1,
+      backgroundColor: design.foreground,
+    },
+    emptyWords: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 12,
+    },
+    emptySign: {
+      width: 48,
+      height: 48,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 24,
+      backgroundColor: design.primary,
+    },
+    emptyLabel: {
       color: design.foreground,
-      fontSize: design.labelSize,
+      fontSize: design.bodySize,
+      fontWeight: '500',
     },
-    adjustmentAmount: {
-      color: design.mutedForeground,
-      fontSize: design.labelSize,
+    disabled: {
+      opacity: design.disabledOpacity,
     },
   })
 
   return looks
-}
-
-type Looks = ReturnType<typeof describeLooks>
-
-function readResizeMode(fillMode: ImageFillMode): ImageResizeMode {
-  switch (fillMode) {
-    case 'fill':
-      return 'stretch'
-
-    case 'fit':
-      return 'contain'
-
-    case 'crop':
-      return 'cover'
-
-    case 'tile':
-      return 'repeat'
-  }
-}
-
-function readFillLabel(mode: ImageFillMode, labels: ImagePickerLabels): string {
-  switch (mode) {
-    case 'fill':
-      return labels.fill
-
-    case 'fit':
-      return labels.fit
-
-    case 'crop':
-      return labels.crop
-
-    case 'tile':
-      return labels.tile
-  }
-}
-
-function pickModeVariant(isChosen: boolean): ButtonVariant {
-  if (isChosen) {
-    return 'primary'
-  }
-
-  return 'outline'
-}
-
-function pickTurnLook(quarterTurn: QuarterTurn, looks: Looks): TurnLook {
-  switch (quarterTurn) {
-    case uprightDegrees:
-      return looks.turnUpright
-
-    case rightAngleDegrees:
-      return looks.turnRight
-
-    case halfTurnDegrees:
-      return looks.turnHalf
-
-    case threeQuarterDegrees:
-      return looks.turnThreeQuarter
-  }
-}
-
-function createNeutralAdjustments(): ImageAdjustments {
-  return {
-    exposure: NEUTRAL_ADJUSTMENT,
-    contrast: NEUTRAL_ADJUSTMENT,
-    saturation: NEUTRAL_ADJUSTMENT,
-    temperature: NEUTRAL_ADJUSTMENT,
-    tint: NEUTRAL_ADJUSTMENT,
-    highlights: NEUTRAL_ADJUSTMENT,
-    shadows: NEUTRAL_ADJUSTMENT,
-  }
-}
-
-function replaceAdjustment(
-  previous: ImageAdjustments,
-  adjustmentKey: AdjustmentKey,
-  amount: number,
-): ImageAdjustments {
-  switch (adjustmentKey) {
-    case 'exposure':
-      return { ...previous, exposure: amount }
-
-    case 'contrast':
-      return { ...previous, contrast: amount }
-
-    case 'saturation':
-      return { ...previous, saturation: amount }
-
-    case 'temperature':
-      return { ...previous, temperature: amount }
-
-    case 'tint':
-      return { ...previous, tint: amount }
-
-    case 'highlights':
-      return { ...previous, highlights: amount }
-
-    case 'shadows':
-      return { ...previous, shadows: amount }
-  }
-}
-const NEUTRAL_ADJUSTMENT = 0
-
-const fillModes = ['fill', 'fit', 'crop', 'tile'] as const
-
-const adjustmentOrder = [
-  'exposure',
-  'contrast',
-  'saturation',
-  'temperature',
-  'tint',
-  'highlights',
-  'shadows',
-] as const
-
-const uprightDegrees: 0 = 0
-const rightAngleDegrees: 90 = 90
-const halfTurnDegrees: 180 = 180
-const threeQuarterDegrees: 270 = 270
-
-type QuarterTurn =
-  | typeof uprightDegrees
-  | typeof rightAngleDegrees
-  | typeof halfTurnDegrees
-  | typeof threeQuarterDegrees
-
-export function nextQuarterTurn(degrees: QuarterTurn): QuarterTurn {
-  switch (degrees) {
-    case uprightDegrees:
-      return rightAngleDegrees
-
-    case rightAngleDegrees:
-      return halfTurnDegrees
-
-    case halfTurnDegrees:
-      return threeQuarterDegrees
-
-    case threeQuarterDegrees:
-      return uprightDegrees
-  }
 }
 
 prepareLooks(describeLooks)

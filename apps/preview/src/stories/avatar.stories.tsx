@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Animated, View } from 'react-native'
-import { expect, spyOn, waitFor } from 'storybook/test'
+import { View } from 'react-native'
+import { expect, waitFor } from 'storybook/test'
 import { Avatar, AvatarFallback, AvatarImage } from 'touchmade/avatar'
 
 import copy from '@/copy/avatar.json'
@@ -20,6 +20,8 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const PICTURE_THAT_LOADS =
   'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+
+const LONGEST_WAIT_FOR_A_BLINK = 8000
 
 function showShowcase() {
   return <AvatarShowcase />
@@ -50,43 +52,57 @@ function showLetters() {
 function showBlinking() {
   return (
     <View>
-      <Avatar entrance="none" name="Maya Levin" size="lg" />
-      <Avatar blinks={false} entrance="none" name="Maya Levin" size="lg" />
-      <Avatar entrance="none" name="Maya Levin" size="sm" />
+      <Avatar name="Maya Levin" size="xl" />
+      <Avatar blinks={false} name="Maya Levin" size="xl" />
+      <Avatar name="Maya Levin" size="lg" />
     </View>
   )
 }
 
-function watchBlinks() {
-  spyOn(Animated, 'sequence')
-}
-
-// The test browser skips every movement, so this counts who gets one. Each
-// person who blinks has one closing and opening movement of their own.
+// The closed eyes of a person who blinks are a second drawing on the first. It
+// is only there when the first blink is near.
 async function giveOneBlink({ canvas }: PlayStep) {
   const people = canvas.getAllByRole('img', { name: 'Maya Levin' })
 
-  await expect(people).toHaveLength(3)
-  await expect(Animated.sequence).toHaveBeenCalledTimes(1)
+  function countDrawings() {
+    return people.map(function countOf(person) {
+      return person.querySelectorAll('svg').length
+    })
+  }
+
+  await expect(countDrawings()).toEqual([1, 1, 1])
+
+  await waitFor(
+    async function firstBlinkIsNear() {
+      await expect(countDrawings()).toEqual([2, 1, 1])
+    },
+    { timeout: LONGEST_WAIT_FOR_A_BLINK },
+  )
+}
+
+// Skin, hair and clothes: the same person has the same ones at every size.
+function listColors(person: HTMLElement | undefined) {
+  const colorStops = person?.querySelectorAll('svg:first-of-type stop') ?? []
+
+  return Array.from(colorStops).map(function readColor(colorStop) {
+    return colorStop.getAttribute('stop-color')
+  })
 }
 
 async function keepOneDrawingPerPerson({ canvas, userEvent }: PlayStep) {
   const [profile, smallOne] = canvas.getAllByRole('img', { name: 'Maya Levin' })
-  const profileDrawing = profile?.querySelector('svg')
-  const smallDrawing = smallOne?.querySelector('svg')
-  const otherDrawing = canvas
-    .getByRole('img', { name: 'Omar Haddad' })
-    .querySelector('svg')
+  const otherPerson = canvas.getByRole('img', { name: 'Omar Haddad' })
+  const profileColors = listColors(profile)
 
-  await expect(profileDrawing?.innerHTML).toBe(smallDrawing?.innerHTML)
-  await expect(profileDrawing?.innerHTML).not.toBe(otherDrawing?.innerHTML)
+  await expect(profileColors.length).toBeGreaterThan(0)
+  await expect(listColors(smallOne)).toEqual(profileColors)
+  await expect(listColors(otherPerson)).not.toEqual(profileColors)
 
   await userEvent.click(canvas.getByText(copy.showcaseWorlds))
 
   const [profileNow] = canvas.getAllByRole('img', { name: 'Maya Levin' })
-  const drawingNow = profileNow?.querySelector('svg')
 
-  await expect(drawingNow?.innerHTML).not.toBe(smallDrawing?.innerHTML)
+  await expect(listColors(profileNow)).not.toEqual(profileColors)
 }
 
 async function fallBackToDrawing({ canvas }: PlayStep) {
@@ -113,7 +129,6 @@ export const EveryPersonKeepsTheirDrawing: Story = {
 }
 
 export const OnlyLargePeopleWhoMayBlinkDo: Story = {
-  beforeEach: watchBlinks,
   render: showBlinking,
   play: giveOneBlink,
 }

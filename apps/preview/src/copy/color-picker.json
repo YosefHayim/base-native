@@ -4,12 +4,11 @@
   "hueLabel": "Hue",
   "alphaLabel": "Alpha",
   "colorLabel": "Chosen color",
-  "savedLabel": "Saved",
   "hexFormat": "Hex",
   "rgbFormat": "RGB",
   "hslFormat": "HSL",
   "showcaseTitle": "Invoice accent",
-  "showcaseCaption": "Studio colours",
+  "showcaseCaption": "Studio colors",
   "showcaseStartingName": "Pine",
   "showcaseSwatches": [
     {
@@ -68,483 +67,67 @@
       "alpha": 1
     }
   ],
-  "playSwatchName": "Yellow",
-  "casesTitle": "Cases",
-  "casesNote": "One picker holds the field, the hue and alpha sliders, the formats, and the readout.",
-  "fieldName": "Field",
-  "fieldApi": "ColorPickerField\nColorPickerHueSlider\nColorPickerAlphaSlider\nColorPickerFormats\nColorPickerReadout",
-  "fieldSwatch": {
-    "name": "Red",
-    "hex": "#FF0000",
+  "usesTitle": "Only the parts a screen needs",
+  "usesNote": "The parts go into ColorPicker in any order. Leave out the ones nobody asked for.",
+  "calendarName": "Pick a color for a calendar",
+  "calendarApi": "ColorPickerSwatches",
+  "calendarTitle": "Choir",
+  "calendarLine": "Every Tuesday, 7:30 pm",
+  "calendarCaption": "Color in the calendar",
+  "markerName": "Let the words show through",
+  "markerApi": "ColorPickerField\nColorPickerSwatches\nColorPickerAlphaSlider",
+  "markerTitle": "Text marker",
+  "markerStrengthLabel": "Strength",
+  "markerSwatches": [
+    {
+      "name": "Lemon",
+      "hex": "#FFE066",
+      "red": 255,
+      "green": 224,
+      "blue": 102,
+      "hue": 48,
+      "saturation": 100,
+      "lightness": 70,
+      "alpha": 0.6
+    },
+    {
+      "name": "Mint",
+      "hex": "#8CE0B4",
+      "red": 140,
+      "green": 224,
+      "blue": 180,
+      "hue": 149,
+      "saturation": 58,
+      "lightness": 71,
+      "alpha": 0.6
+    },
+    {
+      "name": "Rose",
+      "hex": "#FF9EB5",
+      "red": 255,
+      "green": 158,
+      "blue": 181,
+      "hue": 346,
+      "saturation": 100,
+      "lightness": 81,
+      "alpha": 0.6
+    }
+  ],
+  "lampName": "Set a lamp and read its color",
+  "lampApi": "ColorPickerField\nColorPickerHueSlider\nColorPickerFormats\nColorPickerReadout",
+  "lampTitle": "Lamp in the hall",
+  "lampHueLabel": "Color of the light",
+  "lampSwatch": {
+    "name": "Amber",
+    "hex": "#FFB347",
     "red": 255,
-    "green": 0,
-    "blue": 0,
-    "hue": 0,
+    "green": 179,
+    "blue": 71,
+    "hue": 35,
     "saturation": 100,
-    "lightness": 50,
+    "lightness": 64,
     "alpha": 1
   },
-  "swatchGrid": [
-    {
-      "name": "Ink",
-      "hex": "#000000",
-      "red": 0,
-      "green": 0,
-      "blue": 0,
-      "hue": 0,
-      "saturation": 0,
-      "lightness": 0,
-      "alpha": 1
-    },
-    {
-      "name": "Red",
-      "hex": "#FF0000",
-      "red": 255,
-      "green": 0,
-      "blue": 0,
-      "hue": 0,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Yellow",
-      "hex": "#FFFF00",
-      "red": 255,
-      "green": 255,
-      "blue": 0,
-      "hue": 60,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Green",
-      "hex": "#00FF00",
-      "red": 0,
-      "green": 255,
-      "blue": 0,
-      "hue": 120,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Cyan",
-      "hex": "#00FFFF",
-      "red": 0,
-      "green": 255,
-      "blue": 255,
-      "hue": 180,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Blue",
-      "hex": "#0000FF",
-      "red": 0,
-      "green": 0,
-      "blue": 255,
-      "hue": 240,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Magenta",
-      "hex": "#FF00FF",
-      "red": 255,
-      "green": 0,
-      "blue": 255,
-      "hue": 300,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Snow",
-      "hex": "#FFFFFF",
-      "red": 255,
-      "green": 255,
-      "blue": 255,
-      "hue": 0,
-      "saturation": 0,
-      "lightness": 100,
-      "alpha": 1
-    }
-  ],
-  "savedSwatches": [
-    {
-      "name": "Red",
-      "hex": "#FF0000",
-      "red": 255,
-      "green": 0,
-      "blue": 0,
-      "hue": 0,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Yellow",
-      "hex": "#FFFF00",
-      "red": 255,
-      "green": 255,
-      "blue": 0,
-      "hue": 60,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Green",
-      "hex": "#00FF00",
-      "red": 0,
-      "green": 255,
-      "blue": 0,
-      "hue": 120,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Blue",
-      "hex": "#0000FF",
-      "red": 0,
-      "green": 0,
-      "blue": 255,
-      "hue": 240,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Magenta",
-      "hex": "#FF00FF",
-      "red": 255,
-      "green": 0,
-      "blue": 255,
-      "hue": 300,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    }
-  ],
-  "brandSwatches": [
-    {
-      "name": "Light red",
-      "hex": "#FF8080",
-      "red": 255,
-      "green": 128,
-      "blue": 128,
-      "hue": 0,
-      "saturation": 100,
-      "lightness": 75,
-      "alpha": 1
-    },
-    {
-      "name": "Light yellow",
-      "hex": "#FFFF80",
-      "red": 255,
-      "green": 255,
-      "blue": 128,
-      "hue": 60,
-      "saturation": 100,
-      "lightness": 75,
-      "alpha": 1
-    },
-    {
-      "name": "Light green",
-      "hex": "#80FF80",
-      "red": 128,
-      "green": 255,
-      "blue": 128,
-      "hue": 120,
-      "saturation": 100,
-      "lightness": 75,
-      "alpha": 1
-    },
-    {
-      "name": "Light cyan",
-      "hex": "#80FFFF",
-      "red": 128,
-      "green": 255,
-      "blue": 255,
-      "hue": 180,
-      "saturation": 100,
-      "lightness": 75,
-      "alpha": 1
-    },
-    {
-      "name": "Light blue",
-      "hex": "#8080FF",
-      "red": 128,
-      "green": 128,
-      "blue": 255,
-      "hue": 240,
-      "saturation": 100,
-      "lightness": 75,
-      "alpha": 1
-    }
-  ],
-  "graySwatches": [
-    {
-      "name": "Ink",
-      "hex": "#000000",
-      "red": 0,
-      "green": 0,
-      "blue": 0,
-      "hue": 0,
-      "saturation": 0,
-      "lightness": 0,
-      "alpha": 1
-    },
-    {
-      "name": "Slate",
-      "hex": "#404040",
-      "red": 64,
-      "green": 64,
-      "blue": 64,
-      "hue": 0,
-      "saturation": 0,
-      "lightness": 25,
-      "alpha": 1
-    },
-    {
-      "name": "Gray",
-      "hex": "#808080",
-      "red": 128,
-      "green": 128,
-      "blue": 128,
-      "hue": 0,
-      "saturation": 0,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Silver",
-      "hex": "#BFBFBF",
-      "red": 191,
-      "green": 191,
-      "blue": 191,
-      "hue": 0,
-      "saturation": 0,
-      "lightness": 75,
-      "alpha": 1
-    },
-    {
-      "name": "Snow",
-      "hex": "#FFFFFF",
-      "red": 255,
-      "green": 255,
-      "blue": 255,
-      "hue": 0,
-      "saturation": 0,
-      "lightness": 100,
-      "alpha": 1
-    }
-  ],
-  "paletteSwatches": [
-    {
-      "name": "Dark red",
-      "hex": "#800000",
-      "red": 128,
-      "green": 0,
-      "blue": 0,
-      "hue": 0,
-      "saturation": 100,
-      "lightness": 25,
-      "alpha": 1
-    },
-    {
-      "name": "Olive",
-      "hex": "#808000",
-      "red": 128,
-      "green": 128,
-      "blue": 0,
-      "hue": 60,
-      "saturation": 100,
-      "lightness": 25,
-      "alpha": 1
-    },
-    {
-      "name": "Dark green",
-      "hex": "#008000",
-      "red": 0,
-      "green": 128,
-      "blue": 0,
-      "hue": 120,
-      "saturation": 100,
-      "lightness": 25,
-      "alpha": 1
-    },
-    {
-      "name": "Dark cyan",
-      "hex": "#008080",
-      "red": 0,
-      "green": 128,
-      "blue": 128,
-      "hue": 180,
-      "saturation": 100,
-      "lightness": 25,
-      "alpha": 1
-    },
-    {
-      "name": "Dark blue",
-      "hex": "#000080",
-      "red": 0,
-      "green": 0,
-      "blue": 128,
-      "hue": 240,
-      "saturation": 100,
-      "lightness": 25,
-      "alpha": 1
-    },
-    {
-      "name": "Dark magenta",
-      "hex": "#800080",
-      "red": 128,
-      "green": 0,
-      "blue": 128,
-      "hue": 300,
-      "saturation": 100,
-      "lightness": 25,
-      "alpha": 1
-    },
-    {
-      "name": "Red",
-      "hex": "#FF0000",
-      "red": 255,
-      "green": 0,
-      "blue": 0,
-      "hue": 0,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Yellow",
-      "hex": "#FFFF00",
-      "red": 255,
-      "green": 255,
-      "blue": 0,
-      "hue": 60,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Green",
-      "hex": "#00FF00",
-      "red": 0,
-      "green": 255,
-      "blue": 0,
-      "hue": 120,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Cyan",
-      "hex": "#00FFFF",
-      "red": 0,
-      "green": 255,
-      "blue": 255,
-      "hue": 180,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Blue",
-      "hex": "#0000FF",
-      "red": 0,
-      "green": 0,
-      "blue": 255,
-      "hue": 240,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Magenta",
-      "hex": "#FF00FF",
-      "red": 255,
-      "green": 0,
-      "blue": 255,
-      "hue": 300,
-      "saturation": 100,
-      "lightness": 50,
-      "alpha": 1
-    },
-    {
-      "name": "Light red",
-      "hex": "#FF8080",
-      "red": 255,
-      "green": 128,
-      "blue": 128,
-      "hue": 0,
-      "saturation": 100,
-      "lightness": 75,
-      "alpha": 1
-    },
-    {
-      "name": "Light yellow",
-      "hex": "#FFFF80",
-      "red": 255,
-      "green": 255,
-      "blue": 128,
-      "hue": 60,
-      "saturation": 100,
-      "lightness": 75,
-      "alpha": 1
-    },
-    {
-      "name": "Light green",
-      "hex": "#80FF80",
-      "red": 128,
-      "green": 255,
-      "blue": 128,
-      "hue": 120,
-      "saturation": 100,
-      "lightness": 75,
-      "alpha": 1
-    },
-    {
-      "name": "Light cyan",
-      "hex": "#80FFFF",
-      "red": 128,
-      "green": 255,
-      "blue": 255,
-      "hue": 180,
-      "saturation": 100,
-      "lightness": 75,
-      "alpha": 1
-    },
-    {
-      "name": "Light blue",
-      "hex": "#8080FF",
-      "red": 128,
-      "green": 128,
-      "blue": 255,
-      "hue": 240,
-      "saturation": 100,
-      "lightness": 75,
-      "alpha": 1
-    },
-    {
-      "name": "Light magenta",
-      "hex": "#FF80FF",
-      "red": 255,
-      "green": 128,
-      "blue": 255,
-      "hue": 300,
-      "saturation": 100,
-      "lightness": 75,
-      "alpha": 1
-    }
-  ],
   "installCommand": "npx touchmade add color-picker",
   "manualImport": "import { ColorPicker } from 'touchmade/color-picker'",
   "codeSample": "import {\n  ColorPicker,\n  ColorPickerField,\n  ColorPickerHueSlider,\n  ColorPickerReadout,\n} from 'touchmade/color-picker'\n\nconst pine = {\n  name: 'Pine',\n  hex: '#1F6F5C',\n  red: 31,\n  green: 111,\n  blue: 92,\n  hue: 166,\n  saturation: 56,\n  lightness: 28,\n  alpha: 1,\n}\n\nexport function ColorPickerSample() {\n  return (\n    <ColorPicker defaultValue=\"Pine\" swatches={[pine]}>\n      <ColorPickerField />\n      <ColorPickerHueSlider label=\"Hue\" />\n      <ColorPickerReadout label=\"Chosen color\" />\n    </ColorPicker>\n  )\n}",
@@ -627,17 +210,7 @@
     {
       "name": "ColorPickerSwatches caption",
       "kind": "string | null",
-      "notes": "Heading above the swatches, or null for none. Required."
-    },
-    {
-      "name": "ColorPickerSwatches layout",
-      "kind": "grid | strip",
-      "notes": "Arranges the swatches as a grid or a strip. Required."
-    },
-    {
-      "name": "ColorPickerSwatches size",
-      "kind": "sm | md",
-      "notes": "How big each swatch is. Required."
+      "notes": "Heading above the swatches. Without it, only the swatches show."
     }
   ]
 }

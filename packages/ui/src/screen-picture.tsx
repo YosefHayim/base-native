@@ -3,16 +3,23 @@ import { StyleSheet, View } from 'react-native'
 
 import { Avatar, pickAvatarSize } from './avatar'
 import { useDesign } from './design-provider'
+import type { DrawnPerson } from './people-description'
 
 interface ScreenPictureProps {
   name: string
   // A photo of any size. What stands over the edge is cut off.
   picture?: ReactNode
+  person?: Partial<DrawnPerson> | undefined
   side: number
 }
 
 // The round picture of a person. Without a photo, the name gets its own drawing.
-export function ScreenPicture({ name, picture, side }: ScreenPictureProps) {
+export function ScreenPicture({
+  name,
+  picture,
+  person,
+  side,
+}: ScreenPictureProps) {
   const design = useDesign()
   const round = { width: side, height: side, borderRadius: side / 2 }
 
@@ -27,6 +34,7 @@ export function ScreenPicture({ name, picture, side }: ScreenPictureProps) {
       <Avatar
         entrance="none"
         name={name}
+        person={person}
         size="xl"
         style={{ transform: [{ scale }] }}
       />

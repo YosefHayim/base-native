@@ -91,7 +91,7 @@
     {
       "name": "options",
       "kind": "PollOption[]",
-      "notes": "The answers: id, label, votes, and voters with the names of a few people to show as faces. votes counts everybody except the person who holds the phone. Required."
+      "notes": "The answers: id, label, votes, and voters with a few people to show as faces: a name, or { name, person }, where person is how they look, as in Avatar. votes counts everybody except the person who holds the phone. Required."
     },
     {
       "name": "value",

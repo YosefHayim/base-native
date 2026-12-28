@@ -1,8 +1,12 @@
+import type { DrawnPerson } from './people-description'
+
 export interface CommentAuthor {
   id: string
   name: string
   // The address of a photo. Without one a small face is drawn from the name.
   picture?: string
+  // How that face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
 }
 
 export interface ThreadComment {

@@ -269,7 +269,31 @@ function replacesAChangedCopyWhenAsked() {
   }
 }
 
+const CONTROLS_THAT_FOLLOW_UNTITLED_UI = [
+  'activity-gauge',
+  'badge-group',
+  'date-picker',
+  'empty',
+  'featured-icon',
+  'file-upload',
+  'header-navigation',
+  'mobile-app-store-buttons',
+  'pagination',
+  'sidebar',
+  'social-button',
+  'table',
+  'tabs',
+  'utility-buttons',
+]
+
 const FILES_WITH_WORK_OF_OTHERS = [
+  ...CONTROLS_THAT_FOLLOW_UNTITLED_UI.map(function describeFile(control) {
+    return {
+      control,
+      file: `${control}.tsx`,
+      authors: ['Copyright (c) 2025 Untitled UI'],
+    }
+  }),
   {
     control: 'flag',
     file: 'flag.tsx',
@@ -279,11 +303,6 @@ const FILES_WITH_WORK_OF_OTHERS = [
     control: 'brand-icon',
     file: 'brand-icon-svgs.ts',
     authors: ['Untitled UI', 'Bootstrap Authors', 'VK LLC'],
-  },
-  {
-    control: 'rating-badge',
-    file: 'rating-badge.tsx',
-    authors: ['Untitled UI'],
   },
   {
     control: 'phone-field',
@@ -317,6 +336,43 @@ function keepsTheLicenseNoteInACopy() {
   }
 }
 
+const LICENSES_ADDRESS = 'packages/ui/licenses'
+
+// Some controls bring a file with work of others along, such as a table.
+function bringsOnlyTheNotesItNeeds() {
+  const namesOfFilesWithWorkOfOthers = FILES_WITH_WORK_OF_OTHERS.map(
+    function readFileName({ file }) {
+      return file
+    },
+  )
+
+  for (const path of Object.keys(packageDetails.exports)) {
+    const control = path.replace('./', '')
+    const copiedFiles = listComponentFiles(sourceDirectory, control)
+
+    const filesThatNeedANote = copiedFiles.filter(function needsNote(filePath) {
+      return namesOfFilesWithWorkOfOthers.includes(basename(filePath))
+    })
+    const filesWithANote = copiedFiles.filter(function hasNote(filePath) {
+      return readFileSync(filePath, 'utf8').includes(LICENSES_ADDRESS)
+    })
+
+    expect(filesWithANote, control).toEqual(filesThatNeedANote)
+  }
+}
+
+function namesEveryControlThatFollowsUntitledUi() {
+  const licenseFile = new URL('../licenses/untitled-ui.txt', import.meta.url)
+  const licenseNote = readFileSync(licenseFile, 'utf8')
+
+  for (const control of CONTROLS_THAT_FOLLOW_UNTITLED_UI) {
+    expect(licenseNote).toContain(control)
+  }
+}
+
+// Milliseconds. Two seconds alone, more while other tests run beside it.
+const TIME_TO_READ_EVERY_CONTROL = 30_000
+
 function publishesTheLicenseNotes() {
   expect(packageDetails.files).toContain('licenses')
 }
@@ -325,6 +381,15 @@ describe('license notes', function describeLicenseNotes() {
   test(
     'a copied file names whose work is in it and links to the license',
     keepsTheLicenseNoteInACopy,
+  )
+  test(
+    'a control brings the note of every open source part it needs, and our own bring none',
+    bringsOnlyTheNotesItNeeds,
+    TIME_TO_READ_EVERY_CONTROL,
+  )
+  test(
+    'the full license names every control that follows Untitled UI',
+    namesEveryControlThatFollowsUntitledUi,
   )
   test(
     'the npm package brings the full license notes',

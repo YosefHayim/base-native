@@ -1,89 +1,111 @@
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { CardHeader } from 'touchmade/card-header'
+import { StyleSheet, View } from 'react-native'
+import { CardHeader, type CardHeaderAction } from 'touchmade/card-header'
 import { CrossFade } from 'touchmade/cross-fade'
 import { design } from 'touchmade/design'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/card-header.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
 export function CardHeaderShowcase() {
-  const [isPublished, setIsPublished] = useState(false)
-  const [note, setNote] = useState(copy.showcaseNote)
+  const [orderState, setOrderState] = useState('new')
+  const [note, setNote] = useState(copy.quietNote)
 
-  const badgeLabel = pickBadge(isPublished)
-  const primaryLabel = pickPrimaryLabel(isPublished)
-
-  function togglePublished() {
-    setIsPublished(isPublished == false)
-    setNote(copy.showcaseNote)
+  function changeOrderState(stateId: string) {
+    setOrderState(stateId)
+    setNote(copy.quietNote)
   }
 
-  function showPreview() {
-    setNote(copy.showcasePreviewNote)
+  function openMessage() {
+    setNote(copy.messageNote)
   }
 
-  function runMenuAction(actionId: string) {
-    if (actionId == 'duplicate') {
-      setNote(copy.showcaseDuplicateNote)
-      return
-    }
-
-    setNote(copy.showcaseLinkNote)
+  function printSlip() {
+    setNote(copy.printNote)
   }
+
+  function warnBeforeCancelling() {
+    setNote(copy.cancelNote)
+  }
+
+  const actions: CardHeaderAction[] = [
+    {
+      id: 'message',
+      label: copy.message,
+      icon: 'chat',
+      onPress: openMessage,
+    },
+    { id: 'print', label: copy.print, icon: 'print', onPress: printSlip },
+    {
+      id: 'cancel',
+      label: copy.cancel,
+      icon: 'close-circle',
+      variant: 'destructive',
+      onPress: warnBeforeCancelling,
+    },
+  ]
 
   return (
-    <View style={looks.column}>
+    <ShowcaseSheet>
       <CardHeader
-        badgeLabel={badgeLabel}
+        actions={actions}
+        description={copy.orderNote}
+        detail={copy.orderPickup}
         entrance="none"
-        menuActions={[
-          { id: 'share', label: copy.share },
-          { id: 'duplicate', label: copy.duplicate },
-        ]}
-        onPrimaryPress={togglePublished}
-        onSecondaryPress={showPreview}
-        onMenuActionPress={runMenuAction}
-        overflowLabel={copy.overflow}
-        picture={null}
-        primaryLabel={primaryLabel}
-        secondaryLabel={copy.secondary}
-        description={copy.showcaseSupporting}
-        title={copy.showcaseTitle}
+        onValueChange={changeOrderState}
+        states={copy.orderStates}
+        title={copy.orderTitle}
+        value={orderState}
       />
+
+      <View style={looks.lines}>
+        {copy.orderLines.map(function toLine(line) {
+          return (
+            <View key={line.name} style={looks.line}>
+              <Text style={looks.name}>{line.name}</Text>
+              <Text style={looks.price}>{line.price}</Text>
+            </View>
+          )
+        })}
+      </View>
 
       <View accessibilityLiveRegion="polite">
         <CrossFade name={note}>
           <Text style={looks.note}>{note}</Text>
         </CrossFade>
       </View>
-    </View>
+    </ShowcaseSheet>
   )
 }
 
-function pickBadge(isPublished: boolean) {
-  if (isPublished) {
-    return copy.showcaseLive
-  }
-
-  return copy.showcaseDraft
-}
-
-function pickPrimaryLabel(isPublished: boolean) {
-  if (isPublished) {
-    return copy.showcaseUnpublish
-  }
-
-  return copy.primary
-}
-
 const looks = StyleSheet.create({
-  column: {
-    width: '100%',
+  lines: {
+    borderTopWidth: 1,
+    borderTopColor: design.border,
+  },
+  line: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     gap: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: design.border,
+  },
+  name: {
+    flexShrink: 1,
+    color: design.foreground,
+    fontSize: 15,
+  },
+  price: {
+    color: design.foreground,
+    fontSize: 15,
+    fontVariant: ['tabular-nums'],
   },
   note: {
     color: design.mutedForeground,
     fontSize: 13,
-    textAlign: 'center',
+    lineHeight: 18,
   },
 })

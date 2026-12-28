@@ -88,7 +88,9 @@ interface AttachmentActionProps {
 }
 
 interface AttachmentTriggerProps {
-  children: ReactNode
+  children?: ReactNode
+  // Only heard, with a screen reader, such as "Open the quote".
+  label?: string
   onPress?: () => void
   style?: StyleProp<ViewStyle>
 }
@@ -235,6 +237,7 @@ export function AttachmentAction({
 
 export function AttachmentTrigger({
   children,
+  label,
   onPress,
   style,
 }: AttachmentTriggerProps) {
@@ -252,6 +255,7 @@ export function AttachmentTrigger({
 
   return (
     <Pressable
+      accessibilityLabel={label}
       accessibilityRole="button"
       onPress={handleTriggerPress}
       style={[looks.trigger, style]}

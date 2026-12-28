@@ -6,6 +6,7 @@ import {
 
 import copy from '@/copy/edit-profile-screen.json'
 import { exampleApp } from '@/docs/example-app'
+import { noa } from '@/docs/example-people'
 import { ProfileExample } from '@/docs/profile-example'
 
 interface ProfileFlowProps {
@@ -49,6 +50,7 @@ export function ProfileFlow({ startsAt }: ProfileFlowProps) {
     return (
       <EditProfileScreen
         defaultProfile={profile}
+        person={noa}
         onBack={openProfile}
         onCheckUserName={checkExampleUserName}
         onSave={save}
@@ -62,6 +64,7 @@ export function ProfileFlow({ startsAt }: ProfileFlowProps) {
         name: profile.name,
         userName: `@${profile.userName}`,
         line: profile.about,
+        person: noa,
       }}
       onEdit={openEdit}
     />
