@@ -70,6 +70,9 @@ const stageRules = [
   '#stage-end{background:linear-gradient(180deg,transparent,var(--tm-background))}',
   `#stage-light::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,${encodeURIComponent(GRAIN)}");mix-blend-mode:overlay;opacity:.07}`,
   '#stage-description{text-wrap:pretty}',
+  // Room for three lines, so the phone below stands at the same place on almost
+  // every page.
+  '@media (width < 960px){#stage-description{min-height:3lh}}',
   // The picture of all the stage, which fades when the theme changes.
   '#stage-pictures:has(#preview){z-index:4}',
   // Until the page knows what was chosen: see early-choices.web.tsx. On a slow
@@ -77,10 +80,6 @@ const stageRules = [
   '[data-waits-for-choices] :is(#stage-middle,#stage-dock){visibility:hidden}',
   '[data-waits-for-choices] #stage-beam{animation:stageWait 1.8s ease-in-out .6s infinite alternate}',
   '@keyframes stageWait{to{opacity:.35}}',
-  // The component arrives once. Later the stage only changes: see
-  // stage-movement.web.ts. The switch above the phones can be pressed at once.
-  `#preview:not([data-changed]) :is(#stage-object:not(:has(#stage-phones)),#stage-phones){animation:stageEnter .6s ${MOVE}}`,
-  '@keyframes stageEnter{from{opacity:0;transform:translateY(26px) scale(.985)}}',
   '#stage-code [data-testid=code]{white-space:pre}',
   '#stage-code [data-testid=changed-line]{animation:codeChange 1.8s ease-out forwards}',
   '@keyframes codeChange{0%,45%{opacity:1}100%{opacity:0}}',
@@ -88,6 +87,9 @@ const stageRules = [
   '#stage-middle{display:grid;grid-template:1fr/minmax(0,1fr)}',
   '#stage-middle>*{grid-area:1/1}',
   '#stage-dock{position:sticky;bottom:16px;backdrop-filter:blur(24px) saturate(1.4)}',
+  // In a narrow window it would hide the component, so it stands below it. Only
+  // the settings need it beside them.
+  '@media (width < 640px){#preview:not(:has(#stage-settings-place)) #stage-dock{position:relative;bottom:auto}}',
   `[data-testid=segment-thumb]{transition:transform .34s ${MOVE},width .34s ${MOVE}}`,
   '#stage-phone-switch{backdrop-filter:blur(24px) saturate(1.4)}',
   // Where two phones don't fit, they slide sideways and stop in the middle.

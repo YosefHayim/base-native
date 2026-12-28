@@ -5,11 +5,14 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { design } from 'touchmade/design'
 
 import { DocsShell } from '@/docs/docs-shell'
+import { LostPage } from '@/docs/lost-page'
 import { takeCampaignWords } from '@/docs/page-address'
 import { installDocsDocument } from '@/docs/theme-document'
 import { WebsiteOffer } from '@/offer/website-offer'
 
 installDocsDocument()
+
+export const unstable_settings = { screenErrorBoundary: LostPage }
 
 export default function DocsLayout() {
   useEffect(installDocsDocument, [])
