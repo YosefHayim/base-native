@@ -42,9 +42,12 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     movement: draw,
   },
   metric: {
-    still: [line('M4.5 8.5l4-3v13')],
-    moving: [line('M16.5 18.5v-13M13 9l3.5-3.5L20 9')],
-    movement: slide({ y: -2 }),
+    still: [
+      box({ x: 3.5, y: 3.5, width: 17, height: 17, corner: 3.5 }),
+      line('M7.5 8h5'),
+    ],
+    moving: [line('M7 16.5l3.5-3.5 2.5 2 4-4.5')],
+    movement: draw,
   },
   countdown: {
     moving: readKitShapes('timer'),
@@ -90,11 +93,11 @@ export const dataAndChatSigns: Record<string, ListSign> = {
   },
   'badge-group': {
     still: [
-      box({ x: 2.75, y: 7, width: 18.5, height: 10, corner: 5 }),
-      line('M15.25 12h2.75'),
+      box({ x: 2.75, y: 7.5, width: 9, height: 9, corner: 2.5 }),
+      line('M14 12h2.5'),
     ],
-    moving: [box({ x: 5.25, y: 9.5, width: 7.5, height: 5, corner: 2.5 })],
-    movement: growFrom({ x: 9, y: 12 }),
+    moving: [line('M18.25 9l3 3-3 3')],
+    movement: slide({ x: -2 }),
   },
   tag: {
     moving: readKitShapes('tag'),
@@ -155,23 +158,22 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     movement: arriveFrom({ y: -6 }),
   },
   'sun-path': {
-    still: [line('M3 18h18'), line('M4.5 18c0-5.25 3.5-9 8.5-9.25')],
-    moving: [circle(16.5, 8.75, 3.5)],
-    movement: slide({ x: -9, y: 5 }),
-    isInFront: true,
+    still: [line('M3 18h18')],
+    moving: [
+      line('M7 18a5 5 0 0 1 10 0'),
+      line('M12 6.5v3M4.75 10.5l2.25 2.25M19.25 10.5L17 12.75'),
+    ],
+    movement: arriveFrom({ y: 4 }),
   },
   'journey-line': {
-    still: [
-      circle(5, 18, 2),
-      circle(12, 18, 2),
-      circle(19, 18, 2),
-      line('M7 18h3M14 18h3'),
-    ],
+    still: [line('M8.5 17L6 20.75M15.5 17l2.5 3.75')],
     moving: [
-      box({ x: 7.5, y: 4, width: 9, height: 9, corner: 2 }),
-      line('M12 4v3.5'),
+      box({ x: 5.5, y: 3, width: 13, height: 14, corner: 3.5 }),
+      line('M5.5 10h13'),
+      dot(9, 13.5),
+      dot(15, 13.5),
     ],
-    movement: slide({ x: 4 }),
+    movement: slide({ y: -1.5 }),
   },
   'reorder-list': {
     still: [line('M3.5 7h8.5M3.5 12h8.5M3.5 17h8.5')],
@@ -252,8 +254,11 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     movement: arriveFrom({ y: 2 }),
   },
   'detail-list': {
-    still: [line('M3.5 6h6M3.5 12h6M3.5 18h6')],
-    moving: [line('M14 6h6.5'), line('M17 12h3.5'), line('M15.5 18h5')],
+    still: [
+      box({ x: 3, y: 4, width: 18, height: 16, corner: 3.5 }),
+      line('M3 12h18'),
+    ],
+    moving: [line('M6.5 8h2.5M13 8h4.5'), line('M6.5 16h2.5M13 16h4.5')],
     movement: draw,
   },
   'highlight-text': {
@@ -322,11 +327,13 @@ export const dataAndChatSigns: Record<string, ListSign> = {
   },
   'stacked-meter': {
     still: [
-      box({ x: 4.5, y: 3, width: 9, height: 18, corner: 3.5 }),
-      line('M16.5 5.5h3M16.5 11h3M16.5 17.5h3'),
+      box({ x: 2.75, y: 6, width: 18.5, height: 6, corner: 3 }),
+      dot(5, 17.5),
+      dot(14, 17.5),
+      line('M8 17.5h2.5M17 17.5h2.5'),
     ],
-    moving: [line('M4.5 8h9'), line('M4.5 14h9')],
-    movement: slide({ y: 2.5 }),
+    moving: [line('M10 6v6'), line('M15.5 6v6')],
+    movement: slide({ x: 2 }),
   },
   gauge: {
     still: [line('M3.25 16.5a8.75 8.75 0 0 1 17.5 0'), dot(12, 16.5)],
@@ -440,13 +447,12 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     movement: draw,
   },
   'sand-plate': {
-    still: [box({ x: 3.5, y: 3.5, width: 17, height: 17, corner: 3.5 })],
-    moving: [
-      line(
-        'M7.500 7.500Q12 12.500 16.500 7.500Q11.500 12 16.500 16.500Q12 11.500 7.500 16.500Q12.500 12 7.500 7.500z',
-      ),
+    still: [
+      box({ x: 3, y: 11, width: 18, height: 4, corner: 1.5 }),
+      line('M12 15v5M8 20h8'),
     ],
-    movement: turn(45),
+    moving: [dot(6.5, 7), dot(12, 4.5), dot(17.5, 7)],
+    movement: wave,
   },
   'compass-field': {
     moving: readKitShapes('compass'),
@@ -472,13 +478,9 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     movement: slide({ x: -4, y: 2 }),
   },
   eclipse: {
-    still: [circle(11, 13, 7.5)],
-    moving: [
-      line(
-        'M17.500 2.750c.500 2.500 1.250 3.250 3.750 3.750-2.500.500-3.250 1.250-3.750 3.750-.500-2.500-1.250-3.250-3.750-3.750 2.500-.500 3.250-1.250 3.750-3.750z',
-      ),
-    ],
-    movement: growFrom({ x: 17.5, y: 6.5 }, 0.3),
+    still: [circle(9.5, 9.5, 6.25)],
+    moving: [circle(14.5, 14.5, 6.25)],
+    movement: slide({ x: -5, y: -5 }),
     isInFront: true,
   },
   'folded-paper': {
@@ -492,11 +494,11 @@ export const dataAndChatSigns: Record<string, ListSign> = {
   listener: {
     still: [
       line(
-        'M3.500 16.500C3.500 10 7 5.500 12 5.500s8.500 4.500 8.500 11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z',
+        'M6 9a6.25 6.25 0 0 1 12.5 0c0 5.5-5.5 5.75-5.5 8.75a3.25 3.25 0 0 1-6.5 0',
       ),
     ],
-    moving: [dot(9, 12.5), dot(15, 12.5)],
-    movement: slide({ x: 2 }),
+    moving: [line('M15 9a2.75 2.75 0 0 0-5.5 0v1a2.25 2.25 0 0 1 0 4.5')],
+    movement: draw,
   },
   // A footnote number in square brackets, as sources are marked in a text.
   'source-peek': {
@@ -505,12 +507,8 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     movement: growFrom({ x: 11.5, y: 12 }, 0.4),
   },
   'confidence-text': {
-    still: [line('M3 12h8')],
-    moving: [
-      line('M11 12c4 0 5-6 10-6'),
-      line('M11 12h10'),
-      line('M11 12c4 0 5 6 10 6'),
-    ],
+    still: [line('M4 6h16M4 11.5h16')],
+    moving: [line('M4 18c1.3-2 2.7-2 4 0s2.7 2 4 0 2.7-2 4 0 2.7 2 4 0')],
     movement: wave,
   },
   'voice-note': {
@@ -613,9 +611,9 @@ export const dataAndChatSigns: Record<string, ListSign> = {
 
   // Motion
   entrance: {
-    still: [line('M3.500 7.500h3.500M3 12h5M3.500 16.500h3.500')],
-    moving: [box({ x: 11, y: 6, width: 10, height: 12, corner: 3 })],
-    movement: arriveFrom({ x: -5 }),
+    still: [line('M8 17v3M12 17v4M16 17v3')],
+    moving: [box({ x: 5, y: 3, width: 14, height: 11, corner: 3 })],
+    movement: arriveFrom({ y: 5 }),
   },
   'number-ticker': {
     still: [
@@ -663,13 +661,13 @@ export const dataAndChatSigns: Record<string, ListSign> = {
     movement: turn(15, { x: 9.5, y: 12 }),
   },
   'departure-board': {
-    still: [
-      box({ x: 3, y: 7.5, width: 7.75, height: 12.5, corner: 2 }),
-      box({ x: 13.25, y: 7.5, width: 7.75, height: 12.5, corner: 2 }),
-      line('M7 3.5v4M17 3.5v4'),
+    still: [line('M3 20.5h18')],
+    moving: [
+      line(
+        'M3.5 10.5l2-1 3 2 3.5-1.75-4-4.5 2.5-1.25 5.25 3 2.75-1.25a2 2 0 0 1 1.5 3.75L8 16z',
+      ),
     ],
-    moving: [line('M3 13.75h7.75'), line('M13.25 13.75H21')],
-    movement: slide({ y: 3 }),
+    movement: slide({ x: 2, y: -2 }),
   },
   'moving-background': {
     still: [box({ x: 3.5, y: 4, width: 17, height: 16, corner: 3.5 })],
