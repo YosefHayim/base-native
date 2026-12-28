@@ -37,8 +37,7 @@
     "line": "The same idea, with `onCheck`. Six digits check themselves, and an iPhone offers the code from the message above the keyboard.",
     "file": "src/app/code.tsx",
     "code": "import { Redirect, router } from 'expo-router'\nimport { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport { account } from '@/account'\nimport { EmailCodeScreen } from '@/components/ui/email-code-screen'\n\nexport default function CodePage() {\n  const insets = useSafeAreaInsets()\n  const { email } = account\n\n  if (email == '') {\n    return <Redirect href=\"/\" />\n  }\n\n  async function checkCode(code: string) {\n    const isRight = await account.checkCode(email, code)\n\n    if (isRight == false) {\n      return { message: \"That isn't the code we sent\" }\n    }\n\n    router.replace('/done')\n  }\n\n  async function sendAgain() {\n    await account.sendCode(email)\n  }\n\n  return (\n    <EmailCodeScreen\n      email={email}\n      insets={insets}\n      onBack={router.back}\n      onCheck={checkCode}\n      onResend={sendAgain}\n    />\n  )\n}",
-    "after": "The email waits in `account`, so it never stands in the web address. If somebody opens this page without one, they land back on the sign up.",
-    "mistakeInVersion3": "Version 3.0.0 has a mistake of mine in `email-code-field.tsx`, and in an Expo 58 app the type check stops there. Change `<View dir=\"ltr\"` to `<View {...{ dir: 'ltr' }}` and it goes through. The next version has it right."
+    "after": "The email waits in `account`, so it never stands in the web address. If somebody opens this page without one, they land back on the sign up."
   },
   "done": {
     "title": "It worked",
