@@ -6,6 +6,7 @@ import { Icon } from 'touchmade/icon'
 import copy from '@/copy/home.json'
 import { writeClipboardSample } from '@/docs/copy-code-button'
 import { docsColors, pickCodeFont } from '@/docs/docs-colors'
+import { statistics } from '@/statistics/statistics'
 
 interface CopyCommandProps {
   command: string
@@ -18,6 +19,10 @@ export function CopyCommand({ command }: CopyCommandProps) {
     const didCopy = await writeClipboardSample(command)
 
     setIsCopied(didCopy)
+
+    if (didCopy) {
+      statistics.count('command_copied', { command })
+    }
   }
 
   function forgetCopy() {

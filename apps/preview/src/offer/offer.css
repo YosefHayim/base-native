@@ -44,8 +44,9 @@
   --offer-lift: 146px;
 }
 
-/* The settings of the stage open at the same edge, so the ticket waits. */
-:root:has(#stage-settings) .offer {
+/* The settings of the stage and the question about cookies come at the same
+   edge, so the ticket waits. */
+:root:has(#stage-settings, .consent-card) .offer {
   visibility: hidden;
 }
 
