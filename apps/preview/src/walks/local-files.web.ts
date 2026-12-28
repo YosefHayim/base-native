@@ -8,7 +8,7 @@ import {
   type SentFile,
   splitIntoPages,
 } from './file-rules'
-import { cutNote, type KeptPart } from './sound-rules'
+import type { KeptPart } from './sound-rules'
 import { readSound } from './sound-wave'
 
 // A file is opened from this computer and stays on it.
@@ -81,7 +81,8 @@ export const localFiles = {
     return sentFile
   },
 
-  // The rest of the note is not in the new file, so nobody can hear it later.
+  // The rest of the note is not in the new file, so nobody can hear it later or
+  // see it in the wave.
   async cutNote(note: SentFile, part: KeptPart): Promise<SentFile | null> {
     const sound = await cutSound(note.address, part)
 
@@ -89,13 +90,19 @@ export const localFiles = {
       return null
     }
 
+    const keptWave = await readSound(sound)
+
+    if (keptWave == null) {
+      return null
+    }
+
     return {
-      ...cutNote(note, part),
+      ...note,
+      ...keptWave,
       name: sound.name,
       ending: readEnding(sound.name),
       byteCount: sound.size,
       address: URL.createObjectURL(sound),
-      startsAt: 0,
     }
   },
 

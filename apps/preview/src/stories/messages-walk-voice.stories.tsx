@@ -341,14 +341,60 @@ export const ASoundThatStartsEndsTheRecording: Story = {
   play: playWhileRecording,
 }
 
-async function readSeconds(sound: Blob) {
+const LOW_TONE = 300
+const HIGH_TONE = 1200
+const LOUD = 0.9
+const QUIET = 0.15
+const LOW_SECONDS = 0.7
+
+// Loud and low at first, then quiet and high, so a test hears which part is left.
+function hearTwoTones() {
+  const speaker = new AudioContext()
+  const tone = speaker.createOscillator()
+  const volume = speaker.createGain()
+  const room = speaker.createMediaStreamDestination()
+  const changesAt = speaker.currentTime + LOW_SECONDS
+
+  tone.frequency.value = LOW_TONE
+  tone.frequency.setValueAtTime(HIGH_TONE, changesAt)
+  volume.gain.value = LOUD
+  volume.gain.setValueAtTime(QUIET, changesAt)
+  tone.connect(volume).connect(room)
+  tone.start()
+
+  return room.stream
+}
+
+async function readSamples(sound: Blob) {
   const reader = new AudioContext()
   const letters = await sound.arrayBuffer()
-  const { duration } = await reader.decodeAudioData(letters)
+  const decoded = await reader.decodeAudioData(letters)
 
   await reader.close()
 
-  return duration
+  return {
+    seconds: decoded.duration,
+    samples: decoded.getChannelData(0),
+    samplesInASecond: decoded.sampleRate,
+  }
+}
+
+// A tone goes up through the middle once in every wave.
+async function readTone(sound: Blob, from: number, to: number) {
+  const { samples, samplesInASecond } = await readSamples(sound)
+  const part = samples.slice(from * samplesInASecond, to * samplesInASecond)
+  let waveCount = 0
+  let before = 0
+
+  for (const sample of part) {
+    if (before < 0 && sample >= 0) {
+      waveCount += 1
+    }
+
+    before = sample
+  }
+
+  return waveCount / (to - from)
 }
 
 async function recordTwoSeconds(step: PlayStep) {
@@ -358,15 +404,29 @@ async function recordTwoSeconds(step: PlayStep) {
 }
 
 const files = rememberFileAddresses()
+const hearTwoTonesHere = connectFakeMicrophone(async function hear() {
+  return hearTwoTones()
+})
 
 function recordWithFiles() {
-  const giveMicrophoneBack = hearHere()
+  const giveMicrophoneBack = hearTwoTonesHere()
   const giveAddressesBack = files.start()
 
   return function giveBack() {
     giveAddressesBack()
     giveMicrophoneBack()
   }
+}
+
+const TALL_BAR = 16
+
+// The bars lie beside the slider that moves through the note.
+function readWave(slider: HTMLElement) {
+  const wave = slider.parentElement?.querySelector('[aria-hidden="true"]')
+
+  return Array.from(wave?.children ?? [], function readHeight(bar) {
+    return bar.getBoundingClientRect().height
+  })
 }
 
 async function sendOnlyTheEnd(step: PlayStep) {
@@ -378,7 +438,7 @@ async function sendOnlyTheEnd(step: PlayStep) {
     await expect(files.opened).toHaveLength(1)
   })
   start.focus()
-  await step.userEvent.keyboard('{ArrowRight>20/}')
+  await step.userEvent.keyboard('{ArrowRight>40/}')
   await pressInFront(step, 'Send')
   await findInFront(step, 'button', /^You, .*: Voice message$/)
 
@@ -388,11 +448,22 @@ async function sendOnlyTheEnd(step: PlayStep) {
     throw new Error('The kept part is no file of its own.')
   }
 
-  const wholeSeconds = await readSeconds(whole.file)
-  const keptSeconds = await readSeconds(kept.file)
+  const { seconds } = await readSamples(kept.file)
 
-  await expect(keptSeconds).toBeLessThan(wholeSeconds - 0.4)
+  await expect(await readTone(whole.file, 0.1, 0.4)).toBeLessThan(400)
+  await expect(await readTone(kept.file, 0, 0.2)).toBeGreaterThan(1000)
+  await expect(
+    await readTone(kept.file, seconds - 0.3, seconds),
+  ).toBeGreaterThan(1000)
   await expect(files.released).toEqual([whole.address])
+
+  // The wave is drawn from the kept part alone, so its quiet voice fills it.
+  const heights = readWave(
+    await findInFront(step, 'slider', 'Place in the note'),
+  )
+
+  await expect(Math.min(...heights)).toBeGreaterThan(Math.max(...heights) / 2)
+  await expect(Math.max(...heights)).toBeGreaterThan(TALL_BAR)
 }
 
 // What was cut away is not in the file, so nobody can hear it later.
