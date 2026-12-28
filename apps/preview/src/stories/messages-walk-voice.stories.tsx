@@ -141,6 +141,76 @@ export const RefusedMicrophoneHasAWayOn: Story = {
   play: goOnWithoutMicrophone,
 }
 
+async function failWhileRecordingStarts(step: PlayStep) {
+  await pressInFront(step, RECORD)
+  await expect(await findInFront(step, 'alert')).toHaveTextContent(
+    "This browser can't record",
+  )
+  await expect(await readMicrophone()).toBe('ended')
+}
+
+export const AnErrorTurnsTheMicrophoneOff: Story = {
+  beforeEach() {
+    const giveMicrophoneBack = connectFakeMicrophone(async function hear() {
+      return hearATone()
+    })()
+    const RealRecorder = window.MediaRecorder
+
+    window.MediaRecorder = class BrokenRecorder extends RealRecorder {
+      override start() {
+        throw new DOMException('Broken', 'NotSupportedError')
+      }
+    }
+
+    return function giveBack() {
+      window.MediaRecorder = RealRecorder
+      giveMicrophoneBack()
+    }
+  },
+  play: failWhileRecordingStarts,
+}
+
+async function goOnWithNoneConnected(step: PlayStep) {
+  await pressInFront(step, RECORD)
+  await expect(await findInFront(step, 'alert')).toHaveTextContent(
+    'No microphone here',
+  )
+  await pressInFront(step, 'Write instead')
+  await expect(await findInFront(step, 'textbox', 'Message')).toBeVisible()
+}
+
+export const NoMicrophoneHasAWayOn: Story = {
+  beforeEach: connectFakeMicrophone(async function findNone() {
+    throw new DOMException('None', 'NotFoundError')
+  }),
+  play: goOnWithNoneConnected,
+}
+
+let answerLater = function notAskedYet(_stream: MediaStream) {}
+
+async function leaveBeforeTheAnswer(step: PlayStep) {
+  await pressInFront(step, RECORD)
+  await waitFor(async function browserAsks() {
+    await expect(askForMicrophone).toHaveBeenCalledOnce()
+  })
+  await pressInFront(step, 'Back')
+  await findInFront(step, 'heading', 'Messages')
+  answerLater(hearATone())
+
+  await waitFor(async function microphoneIsOff() {
+    await expect(await readMicrophone()).toBe('ended')
+  })
+}
+
+export const ALateYesAfterLeavingRecordsNothing: Story = {
+  beforeEach: connectFakeMicrophone(function askSlowly() {
+    return new Promise(function wait(answer) {
+      answerLater = answer
+    })
+  }),
+  play: leaveBeforeTheAnswer,
+}
+
 const looks = StyleSheet.create({
   phone: {
     width: 390,

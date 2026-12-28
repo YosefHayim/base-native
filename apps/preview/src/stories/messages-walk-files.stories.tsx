@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { expect, fn, waitFor, within } from 'storybook/test'
 
+import { MOST_BYTES } from '@/walks/file-rules'
 import { MessagesWalk } from '@/walks/messages-walk'
 
 import { findInFront, isGoneFromFront, pressInFront } from './walk-steps'
@@ -163,6 +164,29 @@ async function refuseWithWords(step: PlayStep) {
 
 export const ProgramIsRefusedWithAReason: Story = { play: refuseWithWords }
 
+async function refuseTooLarge(step: PlayStep) {
+  const film = new File(['a film'], 'long-film.mp4', { type: 'video/mp4' })
+
+  // As large as one that nobody wants to wait for in a test.
+  Object.defineProperty(film, 'size', { value: MOST_BYTES + 1 })
+
+  const field = await findInFront(step, 'textbox', 'Message')
+  const transfer = { types: ['Files'], files: [film] }
+  const paste = new Event('paste', { bubbles: true, cancelable: true })
+
+  Object.defineProperty(paste, 'clipboardData', { value: transfer })
+  field.dispatchEvent(paste)
+
+  await expect(await findInFront(step, 'alert')).toHaveTextContent(
+    'long-film.mp4: larger than 100 MB. Send a shorter one or a link.',
+  )
+  await expect(await findInFront(step, 'button', 'Send')).toBeDisabled()
+}
+
+export const AFileTooLargeIsRefusedWithAReason: Story = {
+  play: refuseTooLarge,
+}
+
 function ClosableWalk(args: PlayStep['args']) {
   const [isOpen, setIsOpen] = useState(true)
 
@@ -184,16 +208,36 @@ function ClosableWalk(args: PlayStep['args']) {
 async function letGoOfFiles(step: PlayStep) {
   const released = fn()
   const release = URL.revokeObjectURL
+  const open = URL.createObjectURL
+  const opened: string[] = []
 
   URL.revokeObjectURL = released
+  URL.createObjectURL = function rememberAddress(file) {
+    const address = open.call(URL, file)
+
+    opened.push(address)
+
+    return address
+  }
 
   try {
-    await dropFiles(step, [await drawPhoto('blue.jpg', 'navy')])
-    await findInFront(step, 'button', 'Remove blue.jpg')
+    await dropFiles(step, [
+      await drawPhoto('blue.jpg', 'navy'),
+      await drawPhoto('red.jpg', 'tomato'),
+    ])
+    await findInFront(step, 'button', 'Remove red.jpg')
+    await waitFor(async function photosAreReady() {
+      await expect(await findInFront(step, 'button', 'Send')).toBeEnabled()
+    })
     await pressInFront(step, 'Close the app')
-    await expect(released).toHaveBeenCalled()
+    await expect(opened).toHaveLength(2)
+
+    for (const address of opened) {
+      await expect(released).toHaveBeenCalledWith(address)
+    }
   } finally {
     URL.revokeObjectURL = release
+    URL.createObjectURL = open
   }
 }
 
