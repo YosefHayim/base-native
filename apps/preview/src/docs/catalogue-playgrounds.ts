@@ -160,6 +160,7 @@ import { maskedFieldPlayground } from './playgrounds/masked-field'
 import { masonryPlayground } from './playgrounds/masonry'
 import { memoryShelfPlayground } from './playgrounds/memory-shelf'
 import { mentionInputPlayground } from './playgrounds/mention-input'
+import { menuButtonPlayground } from './playgrounds/menu-button'
 import { menubarPlayground } from './playgrounds/menubar'
 import { mercuryPlayground } from './playgrounds/mercury'
 import { messagePlayground } from './playgrounds/message'
@@ -512,6 +513,7 @@ export const cataloguePlaygrounds: CataloguePlaygrounds = {
   '/components/masked-field': maskedFieldPlayground,
   '/components/masonry': masonryPlayground,
   '/components/memory-shelf': memoryShelfPlayground,
+  '/components/menu-button': menuButtonPlayground,
   '/components/menubar': menubarPlayground,
   '/components/message': messagePlayground,
   '/components/message-scroller': messageScrollerPlayground,

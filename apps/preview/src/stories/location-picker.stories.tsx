@@ -6,6 +6,8 @@ import { LocationPicker, type MapPoint } from 'touchmade/location-picker'
 import copy from '@/copy/location-picker.json'
 import { LocationPickerShowcase } from '@/pages/location-picker-showcase'
 
+import { pretendToBeInLisbon } from './pretended-location'
+
 const meta = {
   title: 'Location picker',
   component: LocationPickerShowcase,
@@ -99,6 +101,7 @@ export const LateAnswerLeavesTheChosenPlace: Story = {
 }
 
 export const DeliveringToMyPlace: Story = {
+  beforeEach: pretendToBeInLisbon,
   play: chooseMyPlace,
 }
 

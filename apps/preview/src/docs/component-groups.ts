@@ -1,6 +1,7 @@
 import type { CatalogueHref } from './catalogue'
 
 export interface ComponentGroup {
+  // Also the name of its drawing in header-menu/group-sign.tsx.
   id: string
   title: string
   line: string
@@ -158,6 +159,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/tab-bar',
       '/components/nav-bar',
       '/components/app-bar',
+      '/components/menu-button',
       '/components/sidebar',
       '/components/header-navigation',
       '/components/navigation-menu',
@@ -196,7 +198,7 @@ export const componentGroups: readonly ComponentGroup[] = [
   {
     id: 'feedback',
     title: 'Feedback',
-    line: 'Saying what happened and what is running',
+    line: 'What happened and what is running',
     hrefs: [
       '/components/toast',
       '/components/alert',

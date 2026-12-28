@@ -5,6 +5,7 @@ import { defineConfig } from 'vitest/config'
 
 const storybookDir = fileURLToPath(new URL('./.storybook', import.meta.url))
 const sourceFolder = fileURLToPath(new URL('./src', import.meta.url))
+const soundFolder = fileURLToPath(new URL('./src/sound', import.meta.url))
 const controlsFolder = fileURLToPath(
   new URL('../../packages/ui/src', import.meta.url),
 )
@@ -18,6 +19,19 @@ export default defineConfig({
       {
         resolve: {
           alias: [
+            // The players of a phone need the phone. These are the website's.
+            {
+              find: './sound-player',
+              replacement: `${soundFolder}/sound-player.web.ts`,
+            },
+            {
+              find: '@/sound/film-player',
+              replacement: `${soundFolder}/film-player.web.tsx`,
+            },
+            {
+              find: '@/sound/feed-film',
+              replacement: `${soundFolder}/feed-film.web.tsx`,
+            },
             { find: 'react-native', replacement: 'react-native-web' },
             { find: 'react-native-svg', replacement: svgStub },
             { find: '@', replacement: sourceFolder },

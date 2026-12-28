@@ -5,11 +5,27 @@ import { listSocialPlatforms } from './social-button'
 
 const BRANDS_WITHOUT_ACCOUNTS: readonly string[] = [
   'appgallery',
+  'bolt',
   'bun',
+  'chatgpt',
+  'claude',
+  'copilot',
+  'cursor',
+  'deepseek',
   'galaxy-store',
+  'gemini',
   'google-play',
+  'grok',
+  'kimi',
+  'lovable',
+  'meta-ai',
+  'mistral',
   'npm',
+  'perplexity',
   'pnpm',
+  'qwen',
+  'v0',
+  'vscode',
   'yarn',
 ]
 
@@ -26,7 +42,7 @@ function listsEverySocialPlatform() {
 
 describe('listSocialPlatforms', function describeListSocialPlatforms() {
   test(
-    'lists every brand except the app stores and the package managers',
+    'lists every brand except the app stores, the package managers and the assistants',
     listsEverySocialPlatform,
   )
 })

@@ -1,0 +1,66 @@
+{
+  "news": "News",
+  "closeNews": "Close the news",
+  "openMenu": "More about {name}",
+  "allComponents": "All {count} components",
+  "design": {
+    "everySetting": "Every setting",
+    "tryTitle": "Your design, on real controls",
+    "book": "Book now",
+    "reminder": "Remind me",
+    "guests": "Guests",
+    "looks": {
+      "clay": { "title": "Clay and round", "line": "Warm and friendly" },
+      "green": { "title": "Green and square", "line": "Sharp and calm" },
+      "violet": {
+        "title": "Violet and roomy",
+        "line": "More air around things"
+      },
+      "ink": { "title": "Ink and compact", "line": "More on every screen" }
+    }
+  },
+  "icons": {
+    "sets": {
+      "icons": { "title": "Icons", "line": "One line, for every screen" },
+      "brands": { "title": "Brand marks", "line": "Each in its own colors" },
+      "flags": { "title": "Flags", "line": "Every country, sharp at any size" },
+      "files": {
+        "title": "File icons",
+        "line": "A sign for every kind of file"
+      },
+      "scenes": {
+        "title": "Illustrations",
+        "line": "For empty screens and errors"
+      }
+    }
+  },
+  "start": {
+    "steps": {
+      "install": {
+        "title": "Get started",
+        "line": "From an empty app to a button"
+      },
+      "agents": {
+        "title": "For agents",
+        "line": "The whole kit as plain text"
+      },
+      "github": { "title": "GitHub", "line": "Read the source, ask, report" },
+      "npm": { "title": "npm", "line": "The package behind the command" }
+    },
+    "commandTitle": "Your first component",
+    "commandLine": "Copies the button into your app",
+    "command": "npx touchmade add button"
+  },
+  "assistants": {
+    "title": "Ask an assistant",
+    "search": "Search assistants",
+    "clear": "Clear the search",
+    "nothingFound": "No assistant called “{name}”",
+    "opensWithQuestion": "Opens with your question",
+    "copiesToo": "Opens, and copies the question too",
+    "copiesFirst": "Copies the question, then opens",
+    "copied": "Copied, paste it there",
+    "copiedToo": "Copied too, in case the box is empty",
+    "opened": "Opened in a new tab"
+  }
+}

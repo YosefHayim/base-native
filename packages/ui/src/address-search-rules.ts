@@ -22,6 +22,8 @@ export interface AddressSuggestion {
   // The street and the number.
   title: string
   description?: string
+  // How far away it is, in your own words. At the end of the row.
+  distance?: string
   // Without it onPick is asked for the address.
   address?: Partial<Address>
 }

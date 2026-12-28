@@ -413,6 +413,12 @@ function writeValue(
   }
 
   if (value instanceof Date) {
+    if (notes.playground.writesDatesInUtc) {
+      const moment = value.toISOString().replace('.000Z', 'Z')
+
+      return [`new Date('${moment}')`]
+    }
+
     const day = [value.getFullYear(), value.getMonth(), value.getDate()]
     const time = [value.getHours(), value.getMinutes()]
 

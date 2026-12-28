@@ -40,6 +40,7 @@ describe('the drawn wave', () => {
   it('puts the newest sound at the end while recording', () => {
     expect(readLatestLevels([0.2, 0.4], 3)).toEqual([0, 0.2, 0.4])
     expect(readLatestLevels([0.1, 0.2, 0.3, 0.4], 3)).toEqual([0.2, 0.3, 0.4])
+    expect(readLatestLevels([0.1, 0.2], 0)).toEqual([])
   })
 })
 

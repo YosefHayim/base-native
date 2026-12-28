@@ -9,26 +9,30 @@ import audioCopy from '@/copy/audio-player.json'
 import lyricsCopy from '@/copy/lyrics.json'
 import copy from '@/copy/mini-player.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
-import { drawSongLevels, drawSpeechLevels } from '@/pages/audio-player-levels'
 import { Cover } from '@/pages/mini-player-covers'
-import { usePretendSound } from '@/pages/mini-player-sound'
+import { tracks } from '@/sound/tracks'
+import { type Sound, useSound } from '@/sound/use-sound'
 
-const songLevels = drawSongLevels(360)
-const talkLevels = drawSpeechLevels(1800)
 const oneSpeed = [1]
-const TALK_SECONDS = 2556
-const HEBREW_SECONDS = 20
+
+// What both players of a song have to know about its sound.
+function describeSound(sound: Sound) {
+  return {
+    loading: sound.isLoading,
+    onPlayingChange: sound.setIsPlaying,
+    playing: sound.isPlaying,
+    position: sound.position,
+    seconds: sound.track.seconds,
+  }
+}
 
 export function MiniPlayerPreview() {
-  const song = usePretendSound({
-    seconds: lyricsCopy.showcaseSeconds,
-    startPosition: 89.4,
-  })
-  const talk = usePretendSound({ seconds: TALK_SECONDS, startPosition: 1240 })
-  const hebrew = usePretendSound({ seconds: HEBREW_SECONDS, startPosition: 6 })
+  const song = useSound({ track: tracks.windows, startPosition: 20.8 })
+  const parts = useSound({ track: tracks.umbrella, startPosition: 21 })
+  const hebrew = useSound({ track: tracks.ferry, startPosition: 6 })
 
   function startHebrewAgain() {
-    hebrew.setPosition(0)
+    hebrew.playTrack(tracks.ferry)
   }
 
   return (
@@ -37,60 +41,52 @@ export function MiniPlayerPreview() {
         <SampleCase api={copy.wordsApi} name={copy.wordsName} span="half">
           <View style={looks.screen}>
             <MiniPlayer
+              {...describeSound(song)}
               cover={<Cover art="windows" />}
               defaultOpen
               defaultPanelOpen
               description={copy.showcaseBand}
-              onPlayingChange={song.setIsPlaying}
               panel={
                 <Lyrics
                   lines={lyricsCopy.showcaseLines}
                   onSeek={song.setPosition}
-                  playing={song.isPlaying}
+                  playing={song.isPlaying && song.isLoading == false}
                   position={song.position}
                   style={looks.lyrics}
                 />
               }
-              playing={song.isPlaying}
-              position={song.position}
-              seconds={lyricsCopy.showcaseSeconds}
               tint="#8a63c9"
-              title={lyricsCopy.showcaseSong}
+              title={copy.showcaseSongs.windows.title}
             >
               <AudioPlayer
-                levels={songLevels}
-                onPlayingChange={song.setIsPlaying}
+                {...describeSound(song)}
+                levels={tracks.windows.levels}
                 onSeek={song.setPosition}
-                playing={song.isPlaying}
-                position={song.position}
-                seconds={lyricsCopy.showcaseSeconds}
+                skipSeconds={5}
                 speeds={oneSpeed}
               />
             </MiniPlayer>
           </View>
         </SampleCase>
 
-        <SampleCase api={copy.talkApi} name={copy.talkName} span="half">
+        <SampleCase api={copy.partsApi} name={copy.partsName} span="half">
           <View style={looks.screen}>
             <MiniPlayer
-              cover={<Cover art="lighthouse" />}
+              {...describeSound(parts)}
+              cover={<Cover art="umbrella" />}
               defaultOpen
-              description={audioCopy.showcaseSeries}
-              onPlayingChange={talk.setIsPlaying}
-              playing={talk.isPlaying}
-              position={talk.position}
-              seconds={TALK_SECONDS}
-              tint="#3f6a86"
-              title={audioCopy.showcaseTitle}
+              description={copy.showcaseBand}
+              tint="#ea6a48"
+              title={copy.showcaseSongs.umbrella.title}
             >
               <AudioPlayer
-                chapters={audioCopy.showcaseChapters}
-                levels={talkLevels}
-                onPlayingChange={talk.setIsPlaying}
-                onSeek={talk.setPosition}
-                playing={talk.isPlaying}
-                position={talk.position}
-                seconds={TALK_SECONDS}
+                {...describeSound(parts)}
+                chapters={audioCopy.songParts}
+                levels={tracks.umbrella.levels}
+                onSeek={parts.setPosition}
+                onSpeedChange={parts.setSpeed}
+                skipSeconds={5}
+                speed={parts.speed}
               />
             </MiniPlayer>
           </View>
@@ -100,37 +96,31 @@ export function MiniPlayerPreview() {
           <View style={looks.screen}>
             <DirectionProvider direction="rtl" style={looks.hebrew}>
               <MiniPlayer
-                cover={<Cover art="umbrella" />}
+                {...describeSound(hebrew)}
+                cover={<Cover art="ferry" />}
                 description={copy.hebrewBand}
                 onNext={startHebrewAgain}
-                onPlayingChange={hebrew.setIsPlaying}
                 openLabel={copy.hebrewOpen}
                 panel={
                   <Lyrics
                     followLabel={lyricsCopy.hebrewFollow}
                     lines={lyricsCopy.hebrewLines}
                     onSeek={hebrew.setPosition}
-                    playing={hebrew.isPlaying}
+                    playing={hebrew.isPlaying && hebrew.isLoading == false}
                     position={hebrew.position}
                     style={looks.lyrics}
                   />
                 }
                 panelLabel={copy.hebrewPanel}
-                playing={hebrew.isPlaying}
-                position={hebrew.position}
-                seconds={HEBREW_SECONDS}
-                tint="#ea6a48"
+                tint="#2f9a94"
                 title={copy.hebrewSong}
               >
                 <AudioPlayer
-                  levels={songLevels}
+                  {...describeSound(hebrew)}
+                  levels={tracks.ferry.levels}
                   onNext={startHebrewAgain}
-                  onPlayingChange={hebrew.setIsPlaying}
                   onPrevious={startHebrewAgain}
                   onSeek={hebrew.setPosition}
-                  playing={hebrew.isPlaying}
-                  position={hebrew.position}
-                  seconds={HEBREW_SECONDS}
                   skipSeconds={0}
                   speeds={oneSpeed}
                 />

@@ -1,30 +1,28 @@
 {
   "title": "Audio player",
-  "description": "A waveform to look through with a finger. Pull the finger away and the wave opens up, so an hour of talk can be searched by the second.",
-  "sampleLabel": "Place in the episode",
-  "showcaseTitle": "The last keeper of Skerry Point",
-  "showcaseSeries": "Lighthouse Hours, episode 14",
-  "showcaseCover": "Cover of Lighthouse Hours",
-  "showcaseChapters": [
-    { "id": "letter", "title": "A letter from the coast guard", "start": 0 },
-    { "id": "stairs", "title": "212 stairs, twice a night", "start": 412 },
-    { "id": "storm", "title": "The winter storm of 1987", "start": 1105 },
-    { "id": "lamp", "title": "Who lights the lamp now", "start": 1920 }
+  "description": "A waveform to look through with a finger. Pull the finger away and the wave opens up, so an hour of talk can be searched by the second. Press play: these songs were made for this page.",
+  "sampleLabel": "Place in the song",
+  "showcaseCover": "Cover of",
+  "songParts": [
+    { "id": "alone", "title": "Bells on their own", "start": 0 },
+    { "id": "drums", "title": "The drums come in", "start": 8.3 },
+    { "id": "tune", "title": "The tune", "start": 16.6 },
+    { "id": "home", "title": "Walking home", "start": 33.1 }
   ],
   "exampleTitle": "Examples",
-  "exampleNote": "The same player for a talk, a song and a short clip.",
-  "songName": "A song",
+  "exampleNote": "The same player for a song in parts, a playlist and a short clip.",
+  "songName": "One of three songs",
   "songApi": "skipSeconds={0}\nspeeds={[1]}\nonPrevious={playPrevious}\nonNext={playNext}",
-  "talkName": "A talk with chapters",
-  "talkApi": "chapters={chapters}\ndefaultPosition={1480}",
+  "partsName": "A song in parts",
+  "partsApi": "chapters={parts}\nskipSeconds={5}",
   "clipName": "A short clip",
-  "clipApi": "speeds={[1, 2]}\nskipSeconds={5}",
+  "clipApi": "speeds={[1, 2]}\nskipSeconds={2}",
   "hebrewName": "Right to left",
   "hebrewApi": "<DirectionProvider direction=\"rtl\">",
-  "hebrewChapters": [
-    { "id": "letter", "title": "מכתב ממשמר החופים", "start": 0 },
-    { "id": "stairs", "title": "212 מדרגות, פעמיים בלילה", "start": 412 },
-    { "id": "storm", "title": "הסערה של חורף 1987", "start": 1105 }
+  "hebrewParts": [
+    { "id": "harbour", "title": "יוצאים מהנמל", "start": 0 },
+    { "id": "sea", "title": "באמצע הים", "start": 13.7 },
+    { "id": "shore", "title": "רואים את החוף", "start": 34.3 }
   ],
   "hebrewHint": "להתרחק לדיוק",
   "hebrewFiner": "עדין יותר",
@@ -78,6 +76,21 @@
       "name": "onPlayingChange",
       "kind": "(playing: boolean) => void",
       "notes": "Runs on play and pause. Start or stop your sound here."
+    },
+    {
+      "name": "loading",
+      "kind": "boolean",
+      "notes": "Play was pressed and the sound is still on its way. The button shows a turning ring and the clock waits. Off by default."
+    },
+    {
+      "name": "volume",
+      "kind": "number",
+      "notes": "From 0, muted, to 1. Shown together with onVolumeChange. Default 1."
+    },
+    {
+      "name": "onVolumeChange",
+      "kind": "(volume: number) => void",
+      "notes": "Adds a mute button and a volume line, and runs with the new volume."
     },
     {
       "name": "speed",
@@ -166,6 +179,13 @@
       "name": "finerLabel",
       "kind": "string",
       "notes": "Stands after the number when the wave is open, as in 4.0× finer. Default finer."
-    }
+    },
+    {
+      "name": "volumeLabel",
+      "kind": "string",
+      "notes": "Name of the volume line. Default Volume."
+    },
+    { "name": "muteLabel", "kind": "string", "notes": "Default Mute." },
+    { "name": "unmuteLabel", "kind": "string", "notes": "Default Unmute." }
   ]
 }

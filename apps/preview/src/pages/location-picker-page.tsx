@@ -1,4 +1,5 @@
 import copy from '@/copy/location-picker.json'
+import placeCopy from '@/copy/my-place.json'
 import { ComponentPage } from '@/docs/component-page'
 import { locationPickerPlayground } from '@/docs/playgrounds/location-picker'
 import { LocationPickerPreview } from '@/pages/location-picker-preview'
@@ -15,6 +16,7 @@ export function LocationPickerPage() {
         codeSample: copy.codeSample,
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
+        installStep: placeCopy.phoneStep,
       }}
       showcase={<LocationPickerShowcase />}
       title={copy.title}

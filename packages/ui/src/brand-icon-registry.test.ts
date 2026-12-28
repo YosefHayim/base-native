@@ -9,6 +9,46 @@ import { BRAND_ICON_PATHS, BRAND_ICON_SVGS } from './brand-icon-svgs'
 type BrandPathKey = keyof typeof BRAND_ICON_PATHS
 
 const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
+  bolt: ['boltPlatePath', 'boltLetterPath'],
+  chatgpt: ['chatgptPath'],
+  claude: ['claudePath'],
+  copilot: [
+    'copilotUpperPath',
+    'copilotUpperPath',
+    'copilotLowerPath',
+    'copilotLowerPath',
+  ],
+  cursor: ['cursorPath'],
+  deepseek: ['deepseekPath'],
+  gemini: ['geminiPath', 'geminiPath', 'geminiPath', 'geminiPath'],
+  grok: ['grokPath'],
+  kimi: ['kimiDotPath', 'kimiLetterPath'],
+  lovable: ['lovablePath'],
+  'meta-ai': [
+    'metaAiTopPath',
+    'metaAiUpperRightPath',
+    'metaAiUpperLeftPath',
+    'metaAiLeftPath',
+    'metaAiRightPath',
+    'metaAiLowerLeftPath',
+    'metaAiLowerRightPath',
+  ],
+  mistral: [
+    'mistralYellowPath',
+    'mistralLightOrangePath',
+    'mistralOrangePath',
+    'mistralDarkOrangePath',
+    'mistralRedPath',
+  ],
+  perplexity: ['perplexityPath'],
+  qwen: ['qwenPath'],
+  v0: ['v0Path'],
+  vscode: [
+    'vscodeOutlinePath',
+    'vscodeUpperPath',
+    'vscodeLowerPath',
+    'vscodeRightPath',
+  ],
   amazon: ['amazonWordPath', 'amazonSmilePath', 'amazonArrowPath'],
   appgallery: ['appGalleryBackPath', 'appGalleryPath'],
   apple: ['applePath'],
@@ -67,10 +107,28 @@ const ONE_COLOR_PATHS: Partial<Record<BrandIconName, string>> = {
   figma: BRAND_ICON_PATHS.figmaOutlinePath,
   'galaxy-store': `${BRAND_ICON_PATHS.galaxyStorePlatePath}${BRAND_ICON_PATHS.galaxyStoreBagPath}`,
   'google-play': BRAND_ICON_PATHS.googlePlayOneColorPath,
+  bolt: BRAND_ICON_PATHS.boltLetterPath,
+  vscode: BRAND_ICON_PATHS.vscodeOutlinePath,
   zoom: `${BRAND_ICON_PATHS.zoomPlatePath}${BRAND_ICON_PATHS.zoomLetterPath}`,
 }
 
 const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
+  bolt: '0 0 16 16',
+  chatgpt: '0 0 24 24',
+  claude: '0 0 24 24',
+  copilot: '0 0 24 24',
+  cursor: '0 0 24 24',
+  deepseek: '0 0 24 24',
+  gemini: '0 0 24 24',
+  grok: '0 0 24 24',
+  kimi: '0 0 24 24',
+  lovable: '0 0 24 24',
+  'meta-ai': '0 0 24 24',
+  mistral: '0 0 24 24',
+  perplexity: '0 0 24 24',
+  qwen: '0 0 24 24',
+  v0: '0 0 24 24',
+  vscode: '0 0 256 254',
   amazon: '0 0 16 16',
   appgallery: '0 0 24 24',
   apple: '0 0 24 24',
@@ -102,11 +160,46 @@ const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
 }
 
 const ONE_COLOR_VIEW_BOXES: Partial<Record<BrandIconName, string>> = {
+  bolt: '3 3 10 10',
   'google-play': '0 0 24 24',
   tiktok: '0 0 24 24',
 }
 
 const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
+  bolt: ['#000000', '#FFFFFF'],
+  chatgpt: [null],
+  claude: ['#D97757'],
+  copilot: [
+    'url(#brand-shade-upper)',
+    'url(#brand-shade-upper-light)',
+    'url(#brand-shade-lower)',
+    'url(#brand-shade-lower-light)',
+  ],
+  cursor: [null],
+  deepseek: ['#4D6BFE'],
+  gemini: [
+    '#3186FF',
+    'url(#brand-shade-green)',
+    'url(#brand-shade-red)',
+    'url(#brand-shade-yellow)',
+  ],
+  grok: [null],
+  kimi: ['#1783FF', null],
+  lovable: ['url(#brand-shade-heart)'],
+  'meta-ai': [
+    'url(#brand-shade-top)',
+    'url(#brand-shade-upper-right)',
+    'url(#brand-shade-upper-left)',
+    'url(#brand-shade-left)',
+    'url(#brand-shade-right)',
+    'url(#brand-shade-lower-left)',
+    'url(#brand-shade-lower-right)',
+  ],
+  mistral: ['#FFD700', '#FFAF00', '#FF8205', '#FA500F', '#E10500'],
+  perplexity: ['#1FB8CD'],
+  qwen: ['#6950EF'],
+  v0: [null],
+  vscode: ['#FFFFFF', '#0065A9', '#007ACC', '#1F9CF0'],
   amazon: [null, '#FF9900', '#FF9900'],
   appgallery: ['#FFFFFF', '#FF0000'],
   apple: [null],
@@ -137,7 +230,7 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   zoom: ['#0B5CFF', '#FFFFFF'],
 }
 
-const PATH_DIGEST = '9a24bcc3'
+const PATH_DIGEST = 'dcf08b2b'
 
 function readViewBox(svg: string): string | null {
   return svg.match(/viewBox="([^"]+)"/)?.[1] ?? null

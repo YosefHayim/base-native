@@ -7,6 +7,7 @@ import type { ReactNode } from 'react'
 import { catalogueSamples } from '@/docs/catalogue-samples'
 import { siteUrl } from '@/docs/docs-urls'
 import { loadedSamples } from '@/docs/loaded-samples'
+import { newsMessages, writeEarlyNewsScript } from '@/docs/news/news'
 import {
   applyStoredThemeEarly,
   createPageStyleSheet,
@@ -14,6 +15,8 @@ import {
 
 // Only the build reads this file, so no visitor loads all the samples.
 loadedSamples.addAll(catalogueSamples)
+
+const showNewsEarly = writeEarlyNewsScript(newsMessages)
 
 interface BuiltPageProps {
   children: ReactNode
@@ -38,6 +41,7 @@ export default function BuiltPage({ children }: BuiltPageProps) {
         <link href={`${siteUrl}/llms.txt`} rel="describedby" />
         <style id="tm-design">{createPageStyleSheet()}</style>
         <script>{applyStoredThemeEarly}</script>
+        <script>{showNewsEarly}</script>
       </head>
       <body {...bodyAttributes}>
         {children}

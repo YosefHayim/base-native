@@ -19,6 +19,9 @@ export interface Playground {
   // Choices that an app imports instead of writing them as a word.
   importedChoices?: Readonly<Record<string, Readonly<Record<string, unknown>>>>
   isWide?: boolean
+  // For dates that are one moment all over the world, such as a booked time.
+  // The code then writes them in UTC, so it reads the same in every time zone.
+  writesDatesInUtc?: boolean
   // A whole app screen, shown on a phone.
   isScreen?: boolean
 }

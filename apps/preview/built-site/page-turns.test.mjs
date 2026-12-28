@@ -137,8 +137,26 @@ function isBuilding({ hasMovingParts }) {
   return hasMovingParts
 }
 
+// For a moment both pages can stand there. Playwright's own reading would then
+// work for seconds on the words of its error, and miss what it waits for.
 function readTitle(page) {
-  return page.locator('#docs-scroller #stage-title').innerText()
+  return page.evaluate(function joinTitles() {
+    const titles = document.querySelectorAll('#docs-scroller #stage-title')
+
+    return [...titles]
+      .map(function readWords(title) {
+        return title.textContent
+      })
+      .join(' and ')
+  })
+}
+
+async function waitForOneTitle(page) {
+  await page.waitForFunction(function hasOneTitle() {
+    const titles = document.querySelectorAll('#docs-scroller #stage-title')
+
+    return titles.length == 1
+  })
 }
 
 function describePageTurns() {
@@ -158,7 +176,7 @@ function describePageTurns() {
           return new URL(page.url()).pathname
         })
         .not.toBe('/components/button')
-      await page.locator('#docs-scroller #stage-title').waitFor()
+      await waitForOneTitle(page)
 
       if (arrivesAt != null) {
         expect(await readTitle(page)).toBe(arrivesAt)
@@ -221,7 +239,7 @@ function describePageTurns() {
     await page.locator('#docs-list a[href="/components/speed-dial"]').click()
     await page.waitForTimeout(400)
     await page.locator('#docs-list a[href="/components/toggle"]').click()
-    await page.locator('#docs-scroller #stage-title').waitFor()
+    await waitForOneTitle(page)
     await expectTurnToEnd(page)
 
     const frames = await readFrames(page)
@@ -247,7 +265,7 @@ function describePageTurns() {
 
     await page.unroute(PAGE_CODE)
     await message.getByRole('button', { name: 'Try again' }).click()
-    await page.locator('#docs-scroller #stage-title').waitFor()
+    await waitForOneTitle(page)
     await expectTurnToEnd(page)
 
     expect(await message.count()).toBe(0)
@@ -342,8 +360,13 @@ function describePageTurns() {
       }),
     ).toBe(true)
     expect(
+      // The list fades with its own scrolling, which moves nothing by itself.
       await page.evaluate(function countMovements() {
-        return document.getAnimations().length
+        return document.getAnimations().filter(function runsByItself({
+          timeline,
+        }) {
+          return timeline == document.timeline
+        }).length
       }),
     ).toBe(0)
     expect(await page.locator('#page-turn > *').count()).toBe(0)
@@ -356,7 +379,8 @@ function describePageTurns() {
       [true, 0],
     ]) {
       const page = await openPage({ path: '/components/button' })
-      const askedFor = []
+      // The card beside the list asks again for the file that is already here.
+      const askedFor = new Set()
 
       await page.evaluate(function chooseData(saveData) {
         Object.defineProperty(navigator, 'connection', {
@@ -366,13 +390,13 @@ function describePageTurns() {
       }, savesData)
       page.on('request', function noteRequest(request) {
         if (request.url().includes('/speed-dial-')) {
-          askedFor.push(request.url())
+          askedFor.add(request.url())
         }
       })
       await page.locator('#docs-list a[href="/components/speed-dial"]').hover()
       await page.waitForTimeout(600)
 
-      expect(askedFor).toHaveLength(expectedRequests)
+      expect(askedFor.size).toBe(expectedRequests)
       await page.close()
     }
   }, 30000)

@@ -12,7 +12,8 @@ import { usePreparationOnRest } from './page-preparation'
 interface HoverLinkProps {
   href: Href
   style: StyleProp<ViewStyle>
-  hoveredStyle: StyleProp<ViewStyle>
+  // The rows of the list share one highlight instead.
+  hoveredStyle?: StyleProp<ViewStyle>
   children: ReactNode
   accessibilityLabel?: string
   // Leads to the page that is open.

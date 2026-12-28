@@ -167,6 +167,8 @@ export function DevicePiece({ showcase, playground }: DevicePieceProps) {
       setSentState(readSentState())
     }
 
+    // The scrollbars of a browser don't belong on it: see scroll-rules.ts.
+    document.documentElement.setAttribute('data-in-device', 'true')
     window.addEventListener(STAGE_EVENT, readAgain)
     window.parent.dispatchEvent(new Event(DEVICE_READY_EVENT))
 

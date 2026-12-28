@@ -6,6 +6,7 @@ import { Popover, PopoverContent, PopoverTrigger } from 'touchmade/popover'
 import { QrCode } from 'touchmade/qr-code'
 
 import en from '../en.json'
+import { AssistantList } from './assistants/assistant-list'
 import { writeClipboardSample } from './copy-code-button'
 import { docsColors } from './docs-colors'
 import { siteUrl } from './docs-urls'
@@ -138,8 +139,7 @@ function CopyPage({ path }: PageProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const textUrl = `${siteUrl}${path}.md`
-  const writtenQuestion = en.assistantQuestion.replace('{address}', textUrl)
-  const question = encodeURIComponent(writtenQuestion)
+  const question = en.assistantQuestion.replace('{address}', textUrl)
 
   async function copyPage() {
     setIsMenuOpen(false)
@@ -178,23 +178,12 @@ function CopyPage({ path }: PageProps) {
             />
           </Pressable>
           <ChoiceLink
-            address={`https://claude.ai/new?q=${question}`}
-            icon="chat"
-            line={en.openAssistantLine}
-            name={en.openClaude}
-          />
-          <ChoiceLink
-            address={`https://chatgpt.com/?q=${question}`}
-            icon="chat"
-            line={en.openAssistantLine}
-            name={en.openChatGpt}
-          />
-          <ChoiceLink
             address={textUrl}
             icon="file-text"
             line={en.viewPlainTextLine}
             name={en.viewPlainText}
           />
+          <AssistantList question={question} />
         </PopoverContent>
       </Popover>
     </View>
@@ -360,7 +349,7 @@ const looks = StyleSheet.create({
     borderStartColor: docsColors.hairline,
   },
   menu: {
-    width: 272,
+    width: 316,
     padding: 6,
   },
   choice: {

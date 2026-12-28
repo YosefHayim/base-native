@@ -37,9 +37,11 @@
   },
   "dependencies": {
     "expo": "59.0.5",
+    "expo-audio": "~59.0.4",
     "expo-constants": "59.0.1",
     "expo-linking": "59.0.1",
     "expo-router": "59.0.5",
+    "expo-video": "~59.0.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-native": "0.89.1",

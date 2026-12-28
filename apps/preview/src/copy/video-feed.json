@@ -5,18 +5,15 @@
   "clips": {
     "sea": {
       "title": "Last light, Lagos",
-      "description": "The wind dropped at eight, so we stayed out until the stars came.",
-      "seconds": 24
+      "description": "The wind dropped at eight, so we stayed out until the stars came."
     },
     "train": {
       "title": "Bern to Brig, window seat",
-      "description": "Two hours, one coffee, no phone. Until this.",
-      "seconds": 38
+      "description": "Two hours, one coffee, no phone. Until this."
     },
     "snow": {
       "title": "First night at the hut",
-      "description": "Forty centimetres by the morning. Nobody went anywhere.",
-      "seconds": 16
+      "description": "Forty centimetres by the morning. Nobody went anywhere."
     }
   },
   "likesBefore": { "sea": 1284, "train": 962, "snow": 12430 },
@@ -24,6 +21,8 @@
   "likeLabel": "Like",
   "commentLabel": "Comments",
   "saveLabel": "Save",
+  "muteLabel": "Mute",
+  "unmuteLabel": "Unmute",
   "partsTitle": "What the app adds",
   "partsNote": "The feed draws around your video. Actions, words and the line are there only when you give them.",
   "bareName": "Only the film",

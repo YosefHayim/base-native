@@ -4,6 +4,7 @@ import { Platform, StyleSheet } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { design } from 'touchmade/design'
 
+import { installCursors } from '@/docs/cursors'
 import { DocsShell } from '@/docs/docs-shell'
 import { LostPage } from '@/docs/lost-page'
 import { takeCampaignWords } from '@/docs/page-address'
@@ -16,6 +17,7 @@ export const unstable_settings = { screenErrorBoundary: LostPage }
 
 export default function DocsLayout() {
   useEffect(installDocsDocument, [])
+  useEffect(installCursors, [])
 
   useEffect(function noticeCampaign() {
     if (Platform.OS != 'web') {

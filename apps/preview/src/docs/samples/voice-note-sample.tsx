@@ -1,16 +1,16 @@
 import { StyleSheet, View } from 'react-native'
 import { VoiceNote } from 'touchmade/voice-note'
 
-import copy from '@/copy/voice-note.json'
+import { tracks } from '@/sound/tracks'
 
 export function VoiceNoteSample() {
   return (
     <View style={looks.sample}>
       <VoiceNote
         defaultState="review"
-        levels={copy.showcaseLevels}
+        levels={tracks.whistledNote.levels}
         position={5}
-        seconds={12}
+        seconds={tracks.whistledNote.seconds}
       />
     </View>
   )

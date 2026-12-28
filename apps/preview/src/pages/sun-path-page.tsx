@@ -1,3 +1,4 @@
+import placeCopy from '@/copy/my-place.json'
 import copy from '@/copy/sun-path.json'
 import { ComponentPage } from '@/docs/component-page'
 import { sunPathPlayground } from '@/docs/playgrounds/sun-path'
@@ -15,6 +16,7 @@ export function SunPathPage() {
         codeSample: copy.codeSample,
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
+        installStep: placeCopy.phoneStep,
       }}
       showcase={<SunPathShowcase />}
       title={copy.title}

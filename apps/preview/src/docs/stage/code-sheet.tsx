@@ -72,11 +72,12 @@ export function CodeSheet({
         />
       </View>
 
-      <ScrollView style={looks.code} tabIndex={0}>
+      <ScrollView style={looks.code} tabIndex={0} testID="code-scroll">
         <ScrollView
           contentContainerStyle={looks.codeWords}
           horizontal
           tabIndex={0}
+          testID="code-scroll"
         >
           {shown.changedLines.map(function markLine(line) {
             return (

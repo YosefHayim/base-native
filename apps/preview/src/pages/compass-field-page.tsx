@@ -1,4 +1,5 @@
 import copy from '@/copy/compass-field.json'
+import placeCopy from '@/copy/my-place.json'
 import { ComponentPage } from '@/docs/component-page'
 import { compassFieldPlayground } from '@/docs/playgrounds/compass-field'
 import { CompassFieldPreview } from '@/pages/compass-field-preview'
@@ -15,6 +16,7 @@ export function CompassFieldPage() {
         codeSample: copy.codeSample,
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
+        installStep: placeCopy.phoneStep,
       }}
       showcase={<CompassFieldShowcase />}
       title={copy.title}

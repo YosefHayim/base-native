@@ -6,13 +6,12 @@ import { Lyrics } from 'touchmade/lyrics'
 import copy from '@/copy/lyrics.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 import { Cover } from '@/pages/mini-player-covers'
-import { usePretendSound } from '@/pages/mini-player-sound'
+import { SoundLine } from '@/sound/sound-line'
+import { tracks } from '@/sound/tracks'
+import { useSound } from '@/sound/use-sound'
 
 export function LyricsShowcase() {
-  const sound = usePretendSound({
-    seconds: copy.showcaseSeconds,
-    startPosition: 45.6,
-  })
+  const sound = useSound({ track: tracks.windows, startPosition: 29.4 })
 
   let label = copy.playLabel
   let sign: IconName = 'play'
@@ -40,7 +39,7 @@ export function LyricsShowcase() {
           <Text numberOfLines={1} style={looks.title}>
             {copy.showcaseSong}
           </Text>
-          <Text style={looks.band}>{copy.showcaseBand}</Text>
+          <SoundLine line={copy.showcaseBand} problem={sound.problem} />
         </View>
         <Pressable
           accessibilityLabel={label}
@@ -56,7 +55,7 @@ export function LyricsShowcase() {
         label={copy.sampleLabel}
         lines={copy.showcaseLines}
         onSeek={sound.setPosition}
-        playing={sound.isPlaying}
+        playing={sound.isPlaying && sound.isLoading == false}
         position={sound.position}
         style={looks.lyrics}
       />
@@ -86,10 +85,6 @@ const looks = StyleSheet.create({
     fontSize: 15,
     fontWeight: '600',
     letterSpacing: -0.2,
-  },
-  band: {
-    color: design.mutedForeground,
-    fontSize: 13,
   },
   play: {
     width: 44,

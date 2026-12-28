@@ -5,6 +5,7 @@ import { findComponents } from './find-components'
 
 const groups: DocsGroup[] = [
   {
+    id: 'actions',
     title: 'Actions',
     links: [
       { href: '/components/floating-button', label: 'Floating button' },
@@ -12,6 +13,7 @@ const groups: DocsGroup[] = [
     ],
   },
   {
+    id: 'forms',
     title: 'Forms',
     links: [{ href: '/components/switch', label: 'Switch' }],
   },

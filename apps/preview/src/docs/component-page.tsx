@@ -13,6 +13,7 @@ import { docsColors } from './docs-colors'
 import { sourceFolderUrl } from './docs-urls'
 import { Facts } from './facts'
 import { InstallSection, type InstallStep } from './install-section'
+import { RoomPiece, useIsInPreviewRoom } from './list-preview/preview-room'
 import { PageEnd, SimilarComponents } from './page-end'
 import { PageTitle } from './page-title'
 import { listPanelSettings } from './playground-section/drawing'
@@ -63,10 +64,17 @@ export function ComponentPage(props: ComponentPageProps) {
   const { title, playground, reference, showcase, children } = props
   const pathname = usePathname()
   const isInDevice = useIsInDevice()
+  const isInPreviewRoom = useIsInPreviewRoom()
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
   const linkedChoices = useLinkedChoices(playground)
   const sourceFileName = reference.installCommand.split(' ').at(-1)
+
+  if (isInPreviewRoom) {
+    const name = props.previewPath.replace('/preview/', '')
+
+    return <RoomPiece name={name}>{showcase}</RoomPiece>
+  }
 
   if (isInDevice) {
     return <DevicePiece playground={playground} showcase={showcase} />
@@ -193,6 +201,7 @@ function UsageSample({ sample }: UsageSampleProps) {
         contentContainerStyle={looks.usageCode}
         style={looks.usagePlace}
         tabIndex={0}
+        testID="code-scroll"
       >
         <CodeText sample={sample} />
       </ScrollView>

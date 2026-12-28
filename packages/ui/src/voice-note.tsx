@@ -20,14 +20,12 @@ import { useWords } from './use-words'
 import { VoiceNoteButton, VoiceNoteMark } from './voice-note-parts'
 import {
   CANCEL_DISTANCE,
-  fitLevels,
   formatSeconds,
   type HoldMove,
   keepBetween,
   keepTrimInside,
   LOCK_DISTANCE,
   readHoldEnd,
-  readLatestLevels,
   type VoiceNoteTrim,
 } from './voice-note-rules'
 import {
@@ -453,11 +451,12 @@ export function VoiceNote({
 
   const track = (
     <VoiceNoteWaveTrack
-      bars={fitLevels(levels, BAR_COUNT)}
       describeSeconds={formatSeconds}
       end={shownTrim.end}
+      levels={levels}
       onSeek={seek}
       onTrim={trimHandler}
+      playing={isPlaying}
       position={shownPosition}
       positionLabel={words.positionInNote}
       seconds={seconds}
@@ -515,7 +514,6 @@ export function VoiceNote({
     )
   }
 
-  const liveBars = readLatestLevels(levels, LIVE_BAR_COUNT)
   let status = ''
 
   if (isRecording) {
@@ -582,9 +580,10 @@ export function VoiceNote({
               </MovingNumber>
               <View style={looks.grow}>
                 <VoiceNoteWave
-                  bars={liveBars}
+                  levels={levels}
                   played={playedWhileRecording}
                   scatter={scatter}
+                  shows="latest"
                 />
               </View>
             </View>
@@ -599,7 +598,7 @@ export function VoiceNote({
         {state == 'idle' && (
           <>
             <View pointerEvents="none" style={looks.fallen}>
-              <VoiceNoteWave bars={liveBars} scatter={scatter} />
+              <VoiceNoteWave levels={levels} scatter={scatter} shows="latest" />
             </View>
             <View style={looks.liveRow}>
               <View style={looks.quietLine} />
@@ -853,8 +852,6 @@ function HoldButton({
 }
 
 const PULL_BEFORE_CANCEL = 0.12
-const BAR_COUNT = 30
-const LIVE_BAR_COUNT = 20
 const GROWN_ROOM = 22
 const PULL_APART = 0.3
 const FALL_MILLISECONDS = 520

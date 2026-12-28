@@ -51,10 +51,9 @@ async function singAlong({ canvas, userEvent }: PlayStep) {
     within(player).getByRole('button', { name: /learning violin/ }),
   )
 
-  await expect(within(player).getByRole('slider')).toHaveAttribute(
-    'aria-valuenow',
-    '77',
-  )
+  await expect(
+    within(player).getByRole('slider', { name: 'Place in the recording' }),
+  ).toHaveAttribute('aria-valuenow', '17')
 }
 
 async function pullUp({ canvas, userEvent }: PlayStep, distance: number) {

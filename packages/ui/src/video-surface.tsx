@@ -10,8 +10,14 @@ export interface VideoClock {
 export type VolumeDirection = 'up' | 'down'
 export type SeekDirection = 'back' | 'forward'
 
+// How much of the film loads before the first press.
+export type VideoPreload = 'none' | 'metadata' | 'auto'
+
 export interface VideoSurfaceProps {
   videoUrl: string
+  // Shown until the first picture of the film is there.
+  posterUrl: string | null
+  preload: VideoPreload
   isPlaying: boolean
   isMuted: boolean
   volume: number
@@ -21,6 +27,9 @@ export interface VideoSurfaceProps {
   fullscreenAsk: number
   onTime: (clock: VideoClock) => void
   onEnded: () => void
+  onLoadingChange: (isLoading: boolean) => void
+  // Something else stopped the film, such as a headphone or another player.
+  onPaused: () => void
   onPlayFailed: () => void
   onTogglePlay: () => void
   onToggleMute: () => void

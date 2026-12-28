@@ -1,5 +1,5 @@
 import { usePathname } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
@@ -19,6 +19,8 @@ import { docsColors } from './docs-colors'
 import { type DocsGroup, docsGroups } from './docs-groups'
 import { DocsNavLink, scrollListToCurrentPage } from './docs-nav-link'
 import { createFilterWait } from './filter-wait'
+import { GroupSign } from './header-menu/group-sign'
+import { foldGroup, ListLiquid } from './list-liquid/list-liquid'
 import {
   closeGroup,
   openGroup,
@@ -161,6 +163,8 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
         style={looks.groupsPlace}
         onScroll={rememberPlace}
       >
+        <ListLiquid />
+
         {shownGroups.length == 0 && (
           <Text style={looks.empty}>{en.listNothingFound}</Text>
         )}
@@ -193,12 +197,31 @@ interface ListGroupProps {
 }
 
 function ListGroup({ group, isOpen }: ListGroupProps) {
-  const [isHovered, setIsHovered] = useState(false)
+  const isPressed = useRef(false)
+  const [hasBeenOpen, setHasBeenOpen] = useState(isOpen)
 
   // On the web the links are always there, so a search engine finds them all.
   const hasLinks = isOpen || Platform.OS == 'web'
 
+  // The signs stay while the group folds, and for the next time.
+  if (isOpen && hasBeenOpen == false) {
+    setHasBeenOpen(true)
+  }
+
+  // Only a press moves the list. The filter and another page open groups too.
+  useLayoutEffect(
+    function foldAfterPress() {
+      if (isPressed.current) {
+        isPressed.current = false
+        foldGroup(group.title, isOpen)
+      }
+    },
+    [group.title, isOpen],
+  )
+
   function toggle() {
+    isPressed.current = true
+
     if (isOpen) {
       closeGroup(group.title)
 
@@ -209,34 +232,35 @@ function ListGroup({ group, isOpen }: ListGroupProps) {
   }
 
   return (
-    <View>
+    <View testID="list-section">
       <Pressable
         aria-expanded={isOpen}
         role="button"
-        style={[looks.groupTitle, isHovered && looks.hoveredTitle]}
-        onHoverIn={function showHover() {
-          setIsHovered(true)
-        }}
-        onHoverOut={function hideHover() {
-          setIsHovered(false)
-        }}
+        style={looks.groupTitle}
         onPress={toggle}
       >
         <View testID="group-arrow">
           <Icon height={14} name="chevron-right" width={14} />
+        </View>
+        <View testID="group-sign">
+          <GroupSign groupId={group.id} />
         </View>
         <Text style={looks.groupLabel}>{group.title}</Text>
         <Text style={looks.groupCount}>{group.links.length}</Text>
       </Pressable>
 
       <View accessibilityLabel={group.title} role="group">
-        <View style={looks.foldingPart}>
-          <View style={looks.links} testID="group-links">
-            {hasLinks &&
-              group.links.map(function showLink(link) {
-                return <DocsNavLink key={link.href} link={link} />
-              })}
-          </View>
+        <View style={looks.links}>
+          {hasLinks &&
+            group.links.map(function showLink(link) {
+              return (
+                <DocsNavLink
+                  key={link.href}
+                  hasSign={hasBeenOpen}
+                  link={link}
+                />
+              )
+            })}
         </View>
       </View>
     </View>
@@ -376,8 +400,8 @@ const looks = StyleSheet.create({
     height: 48,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 9,
-    paddingStart: 16,
+    gap: 10,
+    paddingStart: 22,
     paddingEnd: 10,
     borderBottomWidth: 1,
     borderBottomColor: docsColors.hairline,
@@ -415,8 +439,9 @@ const looks = StyleSheet.create({
   },
   groups: {
     gap: 4,
-    padding: 10,
+    paddingTop: 10,
     paddingBottom: 36,
+    paddingStart: 10,
   },
   empty: {
     paddingHorizontal: 12,
@@ -429,13 +454,10 @@ const looks = StyleSheet.create({
     height: 36,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    paddingStart: 8,
+    gap: 11,
+    paddingStart: 13,
     paddingEnd: 10,
     borderRadius: 10,
-  },
-  hoveredTitle: {
-    backgroundColor: docsColors.fill,
   },
   groupLabel: {
     flex: 1,
@@ -448,20 +470,12 @@ const looks = StyleSheet.create({
     fontSize: 12,
     fontVariant: ['tabular-nums'],
   },
-  foldingPart: {
-    minHeight: 0,
-    overflow: 'hidden',
-  },
-  // The line at the start is as long as the entries, and no plate touches
-  // another one.
+  // The signs stand below the arrow of the group, and the names below its name.
+  // No plate touches another one.
   links: {
     gap: 3,
     marginTop: 6,
     marginBottom: 12,
-    marginStart: 15,
-    paddingStart: 8,
-    borderStartWidth: 1,
-    borderStartColor: docsColors.hairline,
   },
   drawerEnd: {
     display: 'none',

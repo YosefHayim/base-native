@@ -1,0 +1,182 @@
+import { type ReactNode, useEffect, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
+import { MenuButton, MenuButtonItem } from 'touchmade/menu-button'
+
+import copy from '@/copy/menu-button.json'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { installThemeColors } from '@/docs/theme-document'
+
+installThemeColors()
+
+interface SampleBarProps {
+  startsWithButton?: boolean
+  children: ReactNode
+}
+
+interface VisitMenuProps {
+  iconSize?: number
+  onChoose?: (label: string) => void
+}
+
+function SampleBar({ startsWithButton = false, children }: SampleBarProps) {
+  return (
+    <View style={[looks.bar, startsWithButton && looks.barFromStart]}>
+      <Text style={looks.brand}>{copy.brand}</Text>
+      {children}
+    </View>
+  )
+}
+
+function VisitMenu({ iconSize = 24, onChoose }: VisitMenuProps) {
+  function showRow({ label, note }: VisitRow) {
+    function choose() {
+      onChoose?.(label)
+    }
+
+    return (
+      <MenuButtonItem
+        key={label}
+        label={label}
+        onPress={choose}
+        {...(note != null && { note })}
+      />
+    )
+  }
+
+  return (
+    <MenuButton entrance="none" iconSize={iconSize} label={copy.menu}>
+      {visitRows.map(showRow)}
+    </MenuButton>
+  )
+}
+
+function EndSample() {
+  const [openedRow, setOpenedRow] = useState<string | null>(null)
+
+  return (
+    <View style={looks.sample}>
+      <SampleBar>
+        <VisitMenu onChoose={setOpenedRow} />
+      </SampleBar>
+
+      {openedRow != null && (
+        <Text style={looks.opened}>{copy.opened + openedRow}</Text>
+      )}
+    </View>
+  )
+}
+
+function LongSample() {
+  return (
+    <SampleBar>
+      <MenuButton entrance="none" label={copy.menu}>
+        {copy.cities.map(function showCity(city) {
+          return <MenuButtonItem key={city} label={city} />
+        })}
+        <View style={looks.line} />
+        <Button entrance="none" label={copy.signIn} />
+      </MenuButton>
+    </SampleBar>
+  )
+}
+
+export function MenuButtonPreview() {
+  useEffect(installThemeColors, [])
+
+  return (
+    <SampleBoard>
+      <SampleGroup note={copy.sidesNote} title={copy.sidesTitle}>
+        <SampleCase api={copy.endApi} name={copy.endName} span="half">
+          <EndSample />
+        </SampleCase>
+
+        <SampleCase line={copy.startLine} name={copy.startName} span="half">
+          <SampleBar startsWithButton={true}>
+            <VisitMenu />
+          </SampleBar>
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.rowsNote} title={copy.rowsTitle}>
+        <SampleCase line={copy.longLine} name={copy.longName} span="full">
+          <LongSample />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.sizesNote} title={copy.sizesTitle}>
+        <SampleCase api={copy.smallApi} name={copy.smallName} span="third">
+          <SampleBar>
+            <VisitMenu iconSize={18} />
+          </SampleBar>
+        </SampleCase>
+
+        <SampleCase api={copy.usualApi} name={copy.usualName} span="third">
+          <SampleBar>
+            <VisitMenu iconSize={24} />
+          </SampleBar>
+        </SampleCase>
+
+        <SampleCase api={copy.largeApi} name={copy.largeName} span="third">
+          <SampleBar>
+            <VisitMenu iconSize={44} />
+          </SampleBar>
+        </SampleCase>
+      </SampleGroup>
+    </SampleBoard>
+  )
+}
+
+interface VisitRow {
+  label: string
+  note?: string
+}
+
+const visitRows: readonly VisitRow[] = [
+  { label: copy.treatments, note: copy.treatmentsNote },
+  { label: copy.book },
+  { label: copy.team, note: copy.teamNote },
+  { label: copy.giftCards },
+  { label: copy.findUs, note: copy.findUsNote },
+]
+
+const looks = StyleSheet.create({
+  sample: {
+    width: '100%',
+    gap: design.captionGap,
+  },
+  bar: {
+    width: '100%',
+    minHeight: 60,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    paddingStart: 18,
+    paddingEnd: 8,
+    borderRadius: 16,
+    backgroundColor: design.background,
+  },
+  barFromStart: {
+    flexDirection: 'row-reverse',
+    justifyContent: 'flex-end',
+    paddingStart: 8,
+    paddingEnd: 18,
+  },
+  brand: {
+    color: design.foreground,
+    fontSize: 18,
+    fontWeight: '600',
+    letterSpacing: -0.2,
+  },
+  opened: {
+    color: design.mutedForeground,
+    fontSize: design.labelSize,
+  },
+  line: {
+    height: 1,
+    marginVertical: 12,
+    backgroundColor: design.border,
+  },
+})

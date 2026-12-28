@@ -709,6 +709,9 @@ export const sampleLoaders: Record<CatalogueHref, LoadSample> = {
   async '/components/masked-field'() {
     return (await import('./samples/masked-field-sample')).MaskedFieldSample
   },
+  async '/components/menu-button'() {
+    return (await import('./samples/menu-button-sample')).MenuButtonSample
+  },
   async '/components/menubar'() {
     return (await import('./samples/menubar-sample')).MenubarSample
   },

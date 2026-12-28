@@ -1,4 +1,5 @@
 import copy from '@/copy/address-search.json'
+import placeCopy from '@/copy/my-place.json'
 import { ComponentPage } from '@/docs/component-page'
 import { addressSearchPlayground } from '@/docs/playgrounds/address-search'
 import { AddressSearchPreview } from '@/pages/address-search-preview'
@@ -15,6 +16,7 @@ export function AddressSearchPage() {
         codeSample: copy.codeSample,
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
+        installStep: placeCopy.phoneStep,
       }}
       showcase={<AddressSearchShowcase />}
       title={copy.title}

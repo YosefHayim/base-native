@@ -5,12 +5,12 @@ import { design } from 'touchmade/design'
 import copy from '@/copy/alert-dialog.json'
 
 import { FittedSample } from './sample-frame'
-import { StillCard, StillNote, StillTitle } from './still-parts'
+import { StillAlertCard, StillNote, StillTitle } from './still-parts'
 
 export function AlertDialogSample() {
   return (
     <FittedSample sampleHeight={sampleHeight} sampleWidth={sampleWidth}>
-      <StillCard>
+      <StillAlertCard>
         <StillTitle>{copy.dialogTitle}</StillTitle>
         <StillNote>{copy.dialogDescription}</StillNote>
         <View style={looks.actions}>
@@ -27,7 +27,7 @@ export function AlertDialogSample() {
             variant="destructive"
           />
         </View>
-      </StillCard>
+      </StillAlertCard>
     </FittedSample>
   )
 }
