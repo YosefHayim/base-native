@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { createContext, type ReactNode, useContext } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { CrossFade } from 'touchmade/cross-fade'
 import { design } from 'touchmade/design'
@@ -16,11 +16,16 @@ interface ShowcaseSheetProps {
   id?: string
 }
 
+// A page with many finished examples gives each of them a name of its own.
+export const SharedShowcaseId = createContext<string | null>(null)
+
 export function ShowcaseSheet({
   children,
   view,
-  id = 'docs-showcase',
+  id: ownId = 'docs-showcase',
 }: ShowcaseSheetProps) {
+  const id = useContext(SharedShowcaseId) ?? ownId
+
   if (view == null) {
     return (
       <WindowBox
