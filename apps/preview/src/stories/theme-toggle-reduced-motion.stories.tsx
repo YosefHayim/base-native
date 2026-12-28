@@ -1,10 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { useState } from 'react'
+import { type ComponentProps, useState } from 'react'
 import { AccessibilityInfo, Text, View } from 'react-native'
 import { expect, spyOn } from 'storybook/test'
+import { archerScene } from 'touchmade/archer-scene'
 import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
 
 const settingArrivesWithin = 100
+
+type CalmToggleProps = Required<
+  Pick<ComponentProps<typeof ThemeToggle>, 'spread'>
+>
 
 const meta = {
   title: 'Theme toggle with reduced motion',
@@ -21,7 +26,7 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-function CalmToggle() {
+function CalmToggle({ spread }: CalmToggleProps) {
   const [colorMode, setColorMode] = useState<ThemeMode>('light')
 
   return (
@@ -30,7 +35,7 @@ function CalmToggle() {
       <ThemeToggle
         colorMode={colorMode}
         label="Calm"
-        spread="wave"
+        spread={spread}
         onColorModeChange={setColorMode}
       />
     </View>
@@ -50,7 +55,16 @@ async function changeAtOnce({ canvas }: PlayStep) {
     setTimeout(resolve, settingArrivesWithin)
   })
   await expect(document.querySelector('[role=dialog]')).toBeNull()
+  await expect(document.querySelector('#theme-scene')).toBeNull()
   await expect(document.getAnimations()).toEqual([])
 }
 
-export const ChangesAtOnce: Story = { play: changeAtOnce }
+export const ChangesAtOnce: Story = {
+  args: { spread: 'wave' },
+  play: changeAtOnce,
+}
+
+export const ChangesWithoutItsScene: Story = {
+  args: { spread: archerScene },
+  play: changeAtOnce,
+}
