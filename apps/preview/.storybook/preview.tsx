@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { installThemeColors } from '@/docs/theme-document'
+import { startWithoutPlace } from '@/stories/pretended-location'
 
 installThemeColors()
 
@@ -17,6 +18,7 @@ function padStory(Story: () => ReactNode) {
 }
 
 const preview: Preview = {
+  beforeEach: startWithoutPlace,
   decorators: [padStory],
 }
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AppState } from 'react-native'
+import { writeDuration } from './duration-text'
 
 interface ResendWait {
   startedAt: number
@@ -62,10 +63,6 @@ export function readSecondsLeft(wait: ResendWait, waitSeconds: number) {
   return Math.max(0, waitSeconds - secondsPassed)
 }
 
-// 75 seconds read as 1:15.
 export function writeSecondsLeft(secondsLeft: number): string {
-  const minutes = Math.floor(secondsLeft / 60)
-  const seconds = String(secondsLeft % 60)
-
-  return `${minutes}:${seconds.padStart(2, '0')}`
+  return writeDuration(secondsLeft)
 }

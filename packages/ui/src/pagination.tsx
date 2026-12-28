@@ -143,6 +143,14 @@ interface PagePicking {
   currentLabel: string
   onPickPage: ((pageLabel: string) => void) | undefined
   pageLabels: readonly string[]
+  // Three dots stand for the pages between the last two that are shown.
+  hasHiddenPages: boolean
+}
+
+interface LeadingPages {
+  currentLabel: string
+  pageLabels: readonly string[]
+  showsBreak: boolean
 }
 
 interface JoinedMarkProps {
@@ -318,6 +326,7 @@ function PaginationControl({
       <Pressable
         accessibilityRole="link"
         accessibilityState={{ selected: isSelected }}
+        aria-current={isSelected && 'page'}
         onPress={handleLinkPress}
         ref={stopRef}
         style={pickPressLook}
@@ -332,6 +341,7 @@ function PaginationControl({
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="link"
       accessibilityState={{ selected: isSelected }}
+      aria-current={isSelected && 'page'}
       onPress={handleLinkPress}
       ref={stopRef}
       style={pickPressLook}
@@ -569,7 +579,11 @@ function PageLinks({
   }
 
   const isNarrow = useIsNarrowScreen()
-  const leadingLabels = readLeadingLabels(pageLabels, showsBreak)
+  const leadingLabels = readLeadingLabels({
+    currentLabel,
+    pageLabels,
+    showsBreak,
+  })
   const leadingPages = leadingLabels.map(showNumberedPage)
 
   return (
@@ -658,6 +672,7 @@ function JoinedCell({
       accessibilityLabel={label}
       accessibilityRole="button"
       accessibilityState={{ selected: isCurrent }}
+      aria-current={isCurrent && 'page'}
       onPress={onPress}
       ref={stopRef}
       style={cellLook}
@@ -688,6 +703,7 @@ function PaginationDotButton({
       accessibilityLabel={pageLabel}
       accessibilityRole="button"
       accessibilityState={{ selected: isCurrent }}
+      aria-current={isCurrent && 'page'}
       onPress={handleDotPress}
       style={looks.dotHit}
     >
@@ -715,6 +731,7 @@ function PaginationLineSegment({
       accessibilityLabel={pageLabel}
       accessibilityRole="button"
       accessibilityState={{ selected: isCurrent }}
+      aria-current={isCurrent && 'page'}
       onPress={handleSegmentPress}
       style={looks.lineHit}
     >
@@ -739,7 +756,12 @@ export function PaginationNumbered({
 }: PaginationNumberedProps) {
   const looks = useLooks(describeLooks)
   const isNarrow = useIsNarrowScreen()
-  const picking = { currentLabel, onPickPage: onPageChange, pageLabels }
+  const picking = {
+    currentLabel,
+    onPickPage: onPageChange,
+    pageLabels,
+    hasHiddenPages: showsBreak,
+  }
 
   function handlePreviousPress() {
     pickNeighborPage(picking, 'earlier')
@@ -820,7 +842,12 @@ export function PaginationButtonGroup({
 }: PaginationButtonGroupProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
-  const picking = { currentLabel, onPickPage: onPageChange, pageLabels }
+  const picking = {
+    currentLabel,
+    onPickPage: onPageChange,
+    pageLabels,
+    hasHiddenPages: false,
+  }
 
   function handlePreviousPress() {
     pickNeighborPage(picking, 'earlier')
@@ -899,7 +926,12 @@ export function PaginationAdvanced({
 }: PaginationAdvancedProps) {
   const looks = useLooks(describeLooks)
   const justify = pickAdvancedJustify(isCentered)
-  const picking = { currentLabel, onPickPage: onPageChange, pageLabels }
+  const picking = {
+    currentLabel,
+    onPickPage: onPageChange,
+    pageLabels,
+    hasHiddenPages: showsBreak,
+  }
 
   function handlePreviousPress() {
     pickNeighborPage(picking, 'earlier')
@@ -1353,10 +1385,11 @@ function pickLineMark(isCurrent: boolean, looks: Looks): ViewStyle {
   return looks.lineRest
 }
 
-function readLeadingLabels(
-  pageLabels: readonly string[],
-  showsBreak: boolean,
-): readonly string[] {
+export function readLeadingLabels({
+  currentLabel,
+  pageLabels,
+  showsBreak,
+}: LeadingPages): readonly string[] {
   const isBreakHidden = showsBreak == false
 
   if (isBreakHidden) {
@@ -1364,8 +1397,36 @@ function readLeadingLabels(
   }
 
   const lastIndex = pageLabels.length - 1
+  const leadingLabels = pageLabels.slice(0, lastIndex)
 
-  return pageLabels.slice(0, lastIndex)
+  if (pageLabels.includes(currentLabel)) {
+    return leadingLabels
+  }
+
+  if (isBetweenTheEnds(currentLabel, pageLabels) == false) {
+    return leadingLabels
+  }
+
+  // A hidden page is shown with the pages before it, in the same room.
+  const firstPage = Number(pageLabels.at(0))
+  const pageInTheRoom = Number(currentLabel) - leadingLabels.length + 1
+  const firstShownPage = Math.max(firstPage, pageInTheRoom)
+
+  return leadingLabels.map(function toShownPage(_pageLabel, place) {
+    return String(firstShownPage + place)
+  })
+}
+
+// Only numbered pages can be counted through. Other names stay as they are.
+function isBetweenTheEnds(
+  pageLabel: string,
+  pageLabels: readonly string[],
+): boolean {
+  const page = Number(pageLabel)
+  const firstPage = Number(pageLabels.at(0))
+  const lastPage = Number(pageLabels.at(-1))
+
+  return Number.isInteger(page) && page >= firstPage && page <= lastPage
 }
 
 function readTrailingLabel(
@@ -1429,10 +1490,31 @@ function readNeighborLabel(
   return neighborLabel
 }
 
+function readNeighborPage(
+  picking: PagePicking,
+  direction: PageDirection,
+): string | null {
+  const { currentLabel, hasHiddenPages, pageLabels } = picking
+  const isCounted = hasHiddenPages && isBetweenTheEnds(currentLabel, pageLabels)
+
+  if (isCounted == false) {
+    return readNeighborLabel(pageLabels, currentLabel, direction)
+  }
+
+  const neighborNumber = shiftPageIndex(Number(currentLabel), direction)
+  const neighborLabel = String(neighborNumber)
+
+  if (isBetweenTheEnds(neighborLabel, pageLabels) == false) {
+    return null
+  }
+
+  return neighborLabel
+}
+
 // Does nothing before the first page and after the last one.
 function pickNeighborPage(picking: PagePicking, direction: PageDirection) {
-  const { currentLabel, onPickPage, pageLabels } = picking
-  const neighborLabel = readNeighborLabel(pageLabels, currentLabel, direction)
+  const { onPickPage } = picking
+  const neighborLabel = readNeighborPage(picking, direction)
 
   if (neighborLabel == null || onPickPage == null) {
     return

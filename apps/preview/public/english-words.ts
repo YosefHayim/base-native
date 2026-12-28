@@ -466,6 +466,7 @@ export const language = createLanguage({
       dimWhatIsSure: 'Dim what is sure',
     },
     confirmSlider: {
+      pressAgain: 'Press again to confirm',
       // Only heard, with a screen reader.
       holdEnter: 'Press and hold Enter to confirm',
       doubleTap: 'Double tap to confirm',
@@ -2278,6 +2279,11 @@ export const language = createLanguage({
       share: 'Share',
       goodAnswer: 'Good answer',
       badAnswer: 'Bad answer',
+    },
+    resizable: {
+      panelSize: 'Panel size',
+      smaller: 'Smaller panel',
+      larger: 'Larger panel',
     },
     reviewSummary: {
       // {count} is the number as the reader's country writes it.

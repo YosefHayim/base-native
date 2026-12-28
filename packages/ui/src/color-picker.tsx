@@ -11,6 +11,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Slider } from './slider'
+import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
 
 export interface ColorSwatch extends ColorChannels {
@@ -22,7 +23,6 @@ interface ColorPickerShare {
   swatches: readonly ColorSwatch[]
   channels: ColorChannels
   colorFormat: ColorFormat
-  chosenName: string | null
   chooseSwatch: (swatch: ColorSwatch) => void
   chooseFormat: (nextFormat: ColorFormat) => void
   chooseHue: (hue: number) => void
@@ -31,7 +31,11 @@ interface ColorPickerShare {
 
 interface ColorPickerProps {
   children: ReactNode
-  defaultValue: string
+  // The chosen color, when the app keeps it.
+  value?: ColorChannels
+  // Name of the swatch it starts with. Without it, the first one.
+  defaultValue?: string
+  onValueChange?: (color: ColorChannels) => void
   swatches: readonly ColorSwatch[]
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -87,7 +91,9 @@ interface ColorPickerSwatchesProps {
 
 export function ColorPicker({
   children,
+  value,
   defaultValue,
+  onValueChange,
   swatches,
   style,
   entrance,
@@ -95,18 +101,25 @@ export function ColorPicker({
   const looks = useLooks(describeLooks)
 
   function createStartingChannels(): ColorChannels {
+    if (value != null) {
+      return value
+    }
+
     const starting = readStartingSwatch(swatches, defaultValue)
 
     return readChannelsFromSwatch(starting)
   }
 
-  const [channels, setChannels] = useState(createStartingChannels)
+  const [storedChannels, setStoredChannels] = useState(createStartingChannels)
+  const channels = value ?? storedChannels
   const [colorFormat, setColorFormat] = useState<ColorFormat>('hex')
-  const [chosenName, setChosenName] = useState<string | null>(defaultValue)
+  function changeChannels(nextChannels: ColorChannels) {
+    setStoredChannels(nextChannels)
+    onValueChange?.(nextChannels)
+  }
 
   function chooseSwatch(swatch: ColorSwatch) {
-    setChosenName(swatch.name)
-    setChannels(readChannelsFromSwatch(swatch))
+    changeChannels(readChannelsFromSwatch(swatch))
   }
 
   function chooseFormat(nextFormat: ColorFormat) {
@@ -114,46 +127,20 @@ export function ColorPicker({
   }
 
   function chooseHue(hue: number) {
-    function replaceHue(current: ColorChannels): ColorChannels {
-      const rgb = readRgbFromHsl(hue, current.saturation, current.lightness)
+    const { saturation, lightness, alpha } = channels
+    const { red, green, blue } = readRgbFromHsl(hue, saturation, lightness)
 
-      return {
-        red: rgb.red,
-        green: rgb.green,
-        blue: rgb.blue,
-        hue,
-        saturation: current.saturation,
-        lightness: current.lightness,
-        alpha: current.alpha,
-      }
-    }
-
-    setChosenName(null)
-    setChannels(replaceHue)
+    changeChannels({ red, green, blue, hue, saturation, lightness, alpha })
   }
 
   function chooseAlpha(alpha: number) {
-    function replaceAlpha(current: ColorChannels): ColorChannels {
-      return {
-        red: current.red,
-        green: current.green,
-        blue: current.blue,
-        hue: current.hue,
-        saturation: current.saturation,
-        lightness: current.lightness,
-        alpha,
-      }
-    }
-
-    setChosenName(null)
-    setChannels(replaceAlpha)
+    changeChannels({ ...channels, alpha })
   }
 
   const share: ColorPickerShare = {
     swatches,
     channels,
     colorFormat,
-    chosenName,
     chooseSwatch,
     chooseFormat,
     chooseHue,
@@ -304,7 +291,10 @@ export function ColorPickerReadout({ label, style }: ColorPickerReadoutProps) {
   }
 
   return (
-    <Text accessibilityLabel={label} style={[looks.readout, style]}>
+    <Text
+      accessibilityLabel={nameWithChoice(label, colorText)}
+      style={[looks.readout, style]}
+    >
       {colorText}
     </Text>
   )
@@ -319,7 +309,7 @@ function ColorSwatchButton({ swatch }: ColorSwatchButtonProps) {
     share.chooseSwatch(swatch)
   }
 
-  const isChosen = share.chosenName == swatch.name
+  const isChosen = isSameColor(swatch, share.channels)
   const swatchColor = swatch.hex
   const frame = pickSwatchFrame(isChosen, design)
 
@@ -454,7 +444,7 @@ function useColorPicker(): ColorPickerShare {
 
 function readStartingSwatch(
   swatches: readonly ColorSwatch[],
-  startingName: string,
+  startingName = swatches[0]?.name,
 ): ColorSwatch {
   function hasStartingName(swatch: ColorSwatch) {
     return swatch.name == startingName
@@ -481,6 +471,15 @@ function readChannelsFromSwatch(swatch: ColorSwatch): ColorChannels {
     lightness: swatch.lightness,
     alpha: swatch.alpha,
   }
+}
+
+function isSameColor(swatch: ColorSwatch, channels: ColorChannels) {
+  return (
+    swatch.red == channels.red &&
+    swatch.green == channels.green &&
+    swatch.blue == channels.blue &&
+    swatch.alpha == channels.alpha
+  )
 }
 
 function readFieldColor(channels: ColorChannels): string {

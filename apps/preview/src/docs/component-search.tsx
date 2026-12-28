@@ -17,8 +17,10 @@ import en from '../en.json'
 import { writeWithComponentCount } from './catalogue'
 import { docsColors } from './docs-colors'
 import { docsGroups } from './docs-groups'
+import { SIGN_SIZE } from './docs-nav-link'
 import { type FoundComponent, findComponents } from './find-components'
 import { usePreparationOnRest } from './page-preparation'
+import { Sign } from './signs/sign'
 
 interface ComponentSearchProps {
   onClose: () => void
@@ -127,6 +129,7 @@ export function ComponentSearch({ onClose }: ComponentSearchProps) {
           {isNothingFound == false && (
             <ScrollView
               contentContainerStyle={looks.found}
+              id="docs-found"
               keyboardShouldPersistTaps="handled"
               style={looks.results}
             >
@@ -173,11 +176,13 @@ function SearchRow({ component, isHighlighted, onChoose }: SearchRowProps) {
     <Pressable
       ref={keepHighlightedRowVisible}
       accessibilityRole="link"
+      aria-current={isHighlighted}
       style={[looks.row, isMarked && looks.markedRow]}
       onHoverIn={handleHoverIn}
       onHoverOut={handleHoverOut}
       onPress={handlePress}
     >
+      <Sign href={component.link.href} size={SIGN_SIZE} />
       <Text style={looks.rowName}>{component.link.label}</Text>
       <Text style={looks.rowGroup}>{component.groupTitle}</Text>
     </Pressable>
@@ -234,7 +239,7 @@ const looks = StyleSheet.create({
     minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: 12,
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderRadius: design.radiusMedium,
@@ -243,6 +248,7 @@ const looks = StyleSheet.create({
     backgroundColor: design.secondary,
   },
   rowName: {
+    flex: 1,
     color: design.foreground,
     fontSize: design.labelSize,
     fontWeight: '500',

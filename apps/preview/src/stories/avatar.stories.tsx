@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { View } from 'react-native'
+import { useState } from 'react'
+import { Pressable, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import { Avatar, AvatarFallback, AvatarImage } from 'touchmade/avatar'
 
@@ -164,4 +165,45 @@ async function hearPresence({ canvas }: PlayStep) {
 export const PresenceIsSaidOnce: Story = {
   render: showPresence,
   play: hearPresence,
+}
+
+function NewPhotoAfterBrokenOne() {
+  const [address, setAddress] = useState<string>(copy.brokenImageAddress)
+
+  function uploadPhoto() {
+    setAddress(PICTURE_THAT_LOADS)
+  }
+
+  return (
+    <View>
+      <Avatar entrance="none" name="Maya Levin">
+        <AvatarImage src={address} />
+      </Avatar>
+      <Pressable accessibilityRole="button" onPress={uploadPhoto}>
+        <Text>Upload a photo</Text>
+      </Pressable>
+    </View>
+  )
+}
+
+function showNewPhoto() {
+  return <NewPhotoAfterBrokenOne />
+}
+
+async function uploadAfterFailure({ canvas, userEvent }: PlayStep) {
+  const person = canvas.getByRole('img', { name: 'Maya Levin' })
+
+  await waitFor(async function brokenPhotoIsGone() {
+    await expect(person.querySelector('img')).toBeNull()
+  })
+  await userEvent.click(canvas.getByRole('button', { name: 'Upload a photo' }))
+
+  await waitFor(async function newPhotoIsThere() {
+    await expect(person.querySelector('img')).not.toBeNull()
+  })
+}
+
+export const NewPhotoShowsAfterABrokenOne: Story = {
+  render: showNewPhoto,
+  play: uploadAfterFailure,
 }

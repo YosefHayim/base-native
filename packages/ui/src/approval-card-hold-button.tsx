@@ -105,6 +105,8 @@ export function HoldButton({
   }
 
   function approve() {
+    // One question takes one answer, also when the app refuses it.
+    setPressedQuestion(null)
     letGo()
     vibrate('success')
     onApprove()

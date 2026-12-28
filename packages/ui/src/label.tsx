@@ -3,22 +3,25 @@ import { type StyleProp, StyleSheet, type TextStyle } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { writeLabelId } from './spoken-name'
 import { Text } from './text'
 
 interface LabelProps {
   children: ReactNode
   style?: StyleProp<TextStyle>
-  // Text has no htmlFor prop, so this name stays here and is not forwarded.
+  // The id of the switch or checkbox that a screen reader calls by these words.
   htmlFor?: string
   entrance?: EntrancePreset
 }
 
-export function Label({ children, style, entrance }: LabelProps) {
+export function Label({ children, style, htmlFor, entrance }: LabelProps) {
   const looks = useLooks(describeLooks)
 
   return (
     <Entrance preset={entrance}>
-      <Text style={[looks.label, style]}>{children}</Text>
+      <Text nativeID={writeLabelId(htmlFor)} style={[looks.label, style]}>
+        {children}
+      </Text>
     </Entrance>
   )
 }

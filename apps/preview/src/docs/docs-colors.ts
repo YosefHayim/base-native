@@ -3,8 +3,11 @@ import { Platform } from 'react-native'
 import { darkMetalColors, lightMetalColors } from '../devices/device-colors'
 import { componentPageRules } from './component-page-rules'
 import { headerMenuRules } from './header-menu/header-menu-rules'
+import { liquidRules } from './list-liquid/liquid-rules'
 import { newsRules } from './news/news-rules'
 import { pageTurnRules } from './page-turn/page-turn-rules'
+import { scrollRules } from './scroll-rules'
+import { signRules } from './signs/sign-rules'
 
 const lightDocsColors = {
   accent: '#0a7a4a',
@@ -207,6 +210,9 @@ export function createDocsStyleSheet(): string {
     '#front-wall{mask-image:linear-gradient(#000 82%,transparent 98%)}',
     '#front-design-bar{position:sticky;bottom:24px}',
     ...componentPageRules,
+    ...signRules,
+    ...liquidRules,
+    ...scrollRules,
     ...headerMenuRules,
     ...newsRules,
     // Three boxes a row, or two when three would be narrower than 150 pixels.

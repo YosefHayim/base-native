@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import {
   mkdirSync,
   mkdtempSync,
@@ -172,6 +172,25 @@ function bringsOnlyTheThemeSceneYouPick() {
   }
 }
 
+function bringsThePainterOnlyForPixels() {
+  const scenesWithPainter = Object.keys(packageDetails.exports)
+    .map(function readControlName(publishedPath) {
+      return basename(publishedPath)
+    })
+    .filter(function isThemeScene(controlName) {
+      return controlName.endsWith('-scene')
+    })
+    .filter(function bringsPainter(sceneName) {
+      const files = listComponentFiles(sourceDirectory, sceneName)
+
+      return files.some(function isPartOfPainter(filePath) {
+        return basename(filePath).startsWith('page-p')
+      })
+    })
+
+  expect(scenesWithPainter).toEqual(['pixels-scene'])
+}
+
 function listsTheFileThatOnlyTheWebUses() {
   const files = listComponentFiles(sourceDirectory, 'cross-fade')
   const names = files?.map(function readName(filePath) {
@@ -191,6 +210,10 @@ describe('listComponentFiles', function describeListComponentFiles() {
   test(
     'the theme toggle brings no scene and nothing that plays one, and a theme scene brings only itself',
     bringsOnlyTheThemeSceneYouPick,
+  )
+  test(
+    'only the pixel scene brings the files that paint a page',
+    bringsThePainterOnlyForPixels,
   )
   test(
     'also lists the file that takes its place on the web',
@@ -490,5 +513,52 @@ describe('CLI', function describeCli() {
   test(
     'says a kept file can come from an older version',
     saysAKeptFileCanBeFromAnOlderVersion,
+  )
+})
+
+// The lines of the list start with their group in bold.
+function listNamesInReadme(readmeFile) {
+  const readme = readFileSync(new URL(readmeFile, import.meta.url), 'utf8')
+  const groupLines = readme.split('\n').filter(function isGroupLine(line) {
+    return line.startsWith('**') && line.includes('/components/')
+  })
+
+  return groupLines.flatMap(function readNames(line) {
+    const beforeEachAddress = line.split('](').slice(0, -1)
+
+    return beforeEachAddress.map(function readName(part) {
+      return part.slice(part.lastIndexOf('[') + 1)
+    })
+  })
+}
+
+function addsEveryNameInTheReadmes() {
+  for (const readmeFile of ['../../../README.md', '../README.md']) {
+    const names = listNamesInReadme(readmeFile)
+    const namesThatCannotBeAdded = names.filter(function isUnknown(name) {
+      return pickComponentFile(name, sourceDirectory) == null
+    })
+
+    expect(names.length).toBeGreaterThan(300)
+    expect(namesThatCannotBeAdded).toEqual([])
+  }
+}
+
+function repeatsAWrongNameAndPointsToAllNames() {
+  const cliPath = join(sourceDirectory, 'add-component.mjs')
+  const outcome = spawnSync(process.execPath, [cliPath, 'add', 'rating'], {
+    encoding: 'utf8',
+  })
+
+  expect(outcome.status).toBe(2)
+  expect(outcome.stderr).toContain('unknown component "rating"')
+  expect(outcome.stderr).toContain('https://touchmade.dev/components')
+}
+
+describe('names', function describeNames() {
+  test('every name in both READMEs can be added', addsEveryNameInTheReadmes)
+  test(
+    'a wrong name is repeated in the answer, with a link to all names',
+    repeatsAWrongNameAndPointsToAllNames,
   )
 })

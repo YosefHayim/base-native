@@ -1,6 +1,7 @@
 import en from '../en.json'
 import type { CatalogueHref } from './catalogue'
 import { siteUrl } from './docs-urls'
+import { writeSearchDescription, writeSearchTitle } from './search-words'
 
 interface PageFacts {
   title: string
@@ -19,6 +20,7 @@ function writeMetadata(page: PageFacts, pictureName: string) {
   return {
     title: writeTabTitle(page.title),
     description: page.description,
+    alternates: { canonical: `${siteUrl}${page.path}` },
     openGraph: {
       type: 'website',
       siteName: en.productName,
@@ -40,19 +42,24 @@ export function writePageMetadata(page: PageFacts) {
   return writeMetadata(page, 'site')
 }
 
-export function writeControlMetadata(controlName: string, path: CatalogueHref) {
+export function writeControlMetadata(
+  controlName: string,
+  path: CatalogueHref,
+  description: string,
+) {
   const pictureName = path.replace('/components/', '')
   const page = {
-    title: controlName,
-    description: `${controlName} for React Native. Copy it into your app and change it as you like.`,
+    title: writeSearchTitle(controlName, path),
+    description: writeSearchDescription(description),
     path,
   }
 
+  const metadata = writeMetadata(page, pictureName)
+
   return {
-    ...writeMetadata(page, pictureName),
+    ...metadata,
     alternates: {
-      // One page for search engines, whatever a link chooses on it.
-      canonical: `${siteUrl}${path}`,
+      ...metadata.alternates,
       types: { 'text/markdown': `${siteUrl}${path}.md` },
     },
   }

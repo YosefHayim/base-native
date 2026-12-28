@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { StyleSheet, Text } from 'react-native'
+import { StyleSheet } from 'react-native'
 import {
   type Address,
   AddressSearch,
@@ -8,21 +8,36 @@ import {
 } from 'touchmade/address-search'
 import { Button, type ButtonStatus } from 'touchmade/button'
 import { design } from 'touchmade/design'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/address-search.json'
 import { waitLikeANetwork } from '@/docs/example-app'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { useMyPlace } from '@/place/my-place'
+import { UseMyLocation } from '@/place/use-my-location'
 
-import { searchExampleAddresses } from './address-search-service'
+import {
+  searchExampleAddresses,
+  searchNearestAddresses,
+} from './address-search-service'
 
 export function AddressSearchShowcase() {
   const [address, setAddress] = useState<Address | null>(null)
   const [status, setStatus] = useState<ButtonStatus>('idle')
+  const { place } = useMyPlace()
   const isFinished = isFinishedAddress(address)
   let deliverLabel = copy.unfinished
 
   if (isFinished) {
     deliverLabel = copy.deliver
+  }
+
+  function searchAddresses(search: string) {
+    if (place == null) {
+      return searchExampleAddresses(search)
+    }
+
+    return searchNearestAddresses(search, place)
   }
 
   async function saveAddress() {
@@ -33,12 +48,14 @@ export function AddressSearchShowcase() {
 
   return (
     <ShowcaseSheet>
+      <UseMyLocation reason={copy.placeReason} />
+
       <AddressSearch
         attribution={<Text style={looks.quiet}>{copy.attribution}</Text>}
         entrance="none"
         label={copy.sampleLabel}
         value={address}
-        onSearch={searchExampleAddresses}
+        onSearch={searchAddresses}
         onValueChange={setAddress}
       />
 

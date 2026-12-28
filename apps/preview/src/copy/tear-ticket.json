@@ -84,7 +84,7 @@
     {
       "name": "stub",
       "kind": "ReactNode",
-      "notes": "What is on the part that comes off. Its size is the size of the stub. Required."
+      "notes": "What is on the part that comes off, with a pull or by holding it still for 1.2 seconds. Its size is the size of the stub. Required."
     },
     {
       "name": "torn",

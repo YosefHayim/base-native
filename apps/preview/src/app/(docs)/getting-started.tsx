@@ -4,8 +4,8 @@ import { GettingStartedScreen } from '@/pages/getting-started-screen'
 
 export function generateMetadata() {
   return writePageMetadata({
-    title: copy.title,
-    description: copy.description,
+    title: copy.searchTitle,
+    description: copy.searchDescription,
     path: '/getting-started',
   })
 }

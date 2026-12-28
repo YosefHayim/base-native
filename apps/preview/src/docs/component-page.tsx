@@ -16,16 +16,19 @@ import { docsColors } from './docs-colors'
 import { sourceFolderUrl } from './docs-urls'
 import { Facts } from './facts'
 import { InstallSection, type InstallStep } from './install-section'
+import { RoomPiece, useIsInPreviewRoom } from './list-preview/preview-room'
 import { PageEnd, SimilarComponents } from './page-end'
 import { PageTitle } from './page-title'
 import { listPanelSettings } from './playground-section/drawing'
 import type { Playground } from './playground-section/playground'
+import { writeSearchTitle } from './search-words'
 import { SectionBar } from './section-bar'
 import { glideToSection } from './section-glide'
 import { DevicePiece } from './stage/device-window'
 import { hasChoices } from './stage/page-choices'
 import { Stage } from './stage/stage'
 import { useLinkedChoices } from './stage/use-linked-choices'
+import { ComponentStructuredData } from './structured-data'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
 import {
@@ -64,6 +67,7 @@ export function ComponentPage(props: ComponentPageProps) {
   const { title, reference, showcase, children } = props
   const pathname = usePathname()
   const isInDevice = useIsInDevice()
+  const isInPreviewRoom = useIsInPreviewRoom()
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
   const entry = findEntry(pathname)
@@ -71,6 +75,12 @@ export function ComponentPage(props: ComponentPageProps) {
   const linkedChoices = useLinkedChoices(playground ?? null)
   const shownPiece = showcase ?? <GallerySample />
   const sourceFileName = reference.installCommand.split(' ').at(-1)
+
+  if (isInPreviewRoom) {
+    const name = props.previewPath.replace('/preview/', '')
+
+    return <RoomPiece name={name}>{shownPiece}</RoomPiece>
+  }
 
   if (isInDevice) {
     return <DevicePiece playground={playground ?? null} showcase={shownPiece} />
@@ -90,7 +100,8 @@ export function ComponentPage(props: ComponentPageProps) {
 
   return (
     <View id="component-page" style={looks.page}>
-      <PageTitle title={title} />
+      <PageTitle title={writeSearchTitle(title, pathname)} />
+      <ComponentStructuredData path={pathname} title={title} />
 
       <Stage
         // The built stage makes room for the one that the link chose.
@@ -219,6 +230,7 @@ function UsageSample({ sample }: UsageSampleProps) {
         contentContainerStyle={looks.usageCode}
         style={looks.usagePlace}
         tabIndex={0}
+        testID="code-scroll"
       >
         <CodeText sample={sample} />
       </ScrollView>

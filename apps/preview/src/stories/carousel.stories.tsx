@@ -20,7 +20,9 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 async function showTheNextSlide({ canvas, userEvent }: PlayStep) {
-  const currentSlide = canvas.getByLabelText(copy.currentSlide)
+  const currentSlide = canvas.getByLabelText(
+    `${copy.currentSlide}, ${copy.showingFirst}`,
+  )
 
   await expect(currentSlide).toHaveTextContent(copy.showingFirst)
 

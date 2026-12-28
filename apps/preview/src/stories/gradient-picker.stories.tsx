@@ -43,7 +43,7 @@ async function waitForFirstLayout() {
 async function pullABeadOff({ canvas, userEvent }: PlayStep) {
   await waitForFirstLayout()
 
-  const bead = canvas.getByRole('slider', { name: 'Bead 2' })
+  const bead = canvas.getByRole('slider', { name: 'Bead 2, Mulberry' })
   const start = { clientX: 150, clientY: 80, pageX: 150, pageY: 80 }
   const farAway = { ...start, clientX: 210, pageX: 210, clientY: 0, pageY: 0 }
 
@@ -65,12 +65,13 @@ async function addAndPaintWithTheKeyboard({ canvas, userEvent }: PlayStep) {
   canvas.getByRole('button', { name: 'Add a bead' }).focus()
   await userEvent.keyboard('{Enter}')
 
-  const bead = canvas.getByRole('slider', { name: 'Bead 3' })
   const sand = canvas.getByRole('radio', { name: 'Sand' })
 
   await expect(sand).not.toBeChecked()
   await userEvent.click(sand)
   await expect(sand).toBeChecked()
+
+  const bead = canvas.getByRole('slider', { name: 'Bead 3, Sand' })
 
   bead.focus()
   await userEvent.keyboard('{Home}{ArrowRight}')

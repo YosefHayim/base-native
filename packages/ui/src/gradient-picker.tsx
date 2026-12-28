@@ -377,13 +377,18 @@ export function GradientPicker({
         />
 
         {gradient.beads.map(function showBead(bead, index) {
+          const beadName = words.bead.replace('{number}', String(index + 1))
+          const beadColor = colors.find(function isOnBead(color) {
+            return isSameColor(color.value, bead.color)
+          })
+
           return (
             <Bead
               bead={bead}
               disabled={disabled}
               isChosen={bead.id == chosenId}
               key={bead.id}
-              label={words.bead.replace('{number}', String(index + 1))}
+              label={nameBead(beadName, beadColor)}
               onChoose={chooseBead}
               onDrag={dragBead}
               onDrop={dropBead}
@@ -505,6 +510,15 @@ function createGradient(colors: readonly GradientColor[]): Gradient {
       { id: 'bead-2', color: second.value, place: 1 },
     ],
   }
+}
+
+// A new bead can have a color between two others, which has no name.
+function nameBead(beadName: string, beadColor: GradientColor | undefined) {
+  if (beadColor == null) {
+    return beadName
+  }
+
+  return `${beadName}, ${beadColor.label}`
 }
 
 function isSameColor(color: string, otherColor = '') {

@@ -26,6 +26,8 @@ export interface SceneArt {
   place: 'on-old-page' | 'on-new-page' | 'over-both'
   theme: SceneTheme
   shapes: SceneShape[]
+  // Only seen inside of this outline, for a drawing on a page that moves.
+  seenInside?: Point[]
 }
 
 // The part of the upper page that is left. A phone can only cut along a line or
@@ -78,6 +80,20 @@ export interface PageBoard {
 
 export type PageName = 'old' | 'new'
 
+// A square of a page, seen in pixels. Only a browser can show a page like this.
+export interface PageSquare {
+  page: PageName
+  // One of the sizes that its painter read. As large as the square, it has one color.
+  pixelSize: number
+  left: number
+  top: number
+  size: number
+  // 1 fills its place exactly, less leaves a gap around it.
+  grown: number
+  // How far it floats above the page. Then it throws a hard shadow.
+  lift: number
+}
+
 // One look at a page: whole, cut, moved, or first cut and then moved. A page can
 // be there several times, and is seen only from its front.
 export interface PagePiece {
@@ -91,6 +107,8 @@ export interface PagePiece {
 export interface ScenePicture {
   // From the back to the front. A page without a piece isn't seen.
   pieces: PagePiece[]
+  // Above both pages and below the drawings, from the back to the front.
+  squares?: PageSquare[] | undefined
   art: SceneArt[]
   // Seen where no page is.
   backdrop?: { theme: SceneTheme; color: SceneColor }
@@ -175,6 +193,8 @@ export interface SceneScreen {
   width: number
   height: number
   button: Point
+  // True once squares of both pages can be shown in pixels.
+  hasPagePixels?: boolean
 }
 
 export interface SceneMoment extends SceneScreen {
@@ -212,7 +232,32 @@ export interface ThemeScene {
   // How often each page is there beyond the first time. Every further one costs a
   // whole page, so a phone should need very few.
   furtherCopies?: { old: number; new: number }
+  // Only for a scene with squares.
+  squarePainter?: SquarePainter
 }
+
+// Paints a page in squares. The scene that needs one brings it, so that an app
+// without this scene doesn't have to carry it.
+export interface SquarePainter {
+  // Null where the browser can't paint.
+  readPage(page: PageToRead): PagePixels | null
+  drawSquares(
+    canvas: object,
+    squares: readonly PageSquare[],
+    pages: Record<PageName, PagePixels | null>,
+  ): void
+}
+
+export interface PageToRead {
+  // Elements of the page, as the browser gives them.
+  parts: readonly object[]
+  width: number
+  height: number
+  background: string
+}
+
+// One picture of the page for each size of pixels.
+export type PagePixels = ReadonlyMap<number, object>
 
 export interface PlacedScenePicture extends ScenePicture {
   // Every scene is written for a button at the right. This turns its drawings
@@ -248,6 +293,12 @@ export function drawScene(
     ...picture,
     pieces: picture.pieces.map(function mirror(piece) {
       return mirrorPiece(piece, width)
+    }),
+    squares: picture.squares?.map(function mirrorSquare(square) {
+      return { ...square, left: width - square.left - square.size }
+    }),
+    art: picture.art.map(function mirror(art) {
+      return mirrorArt(art, width)
     }),
     artTransform: `translate(${width} 0) scale(-1 1)`,
   }
@@ -300,6 +351,19 @@ function mirrorAction(action: SceneAction, width: number): SceneAction {
   }
 
   return { ...action, x: width - action.x }
+}
+
+// The shapes are turned around by the art transform, their outline is not.
+function mirrorArt(art: SceneArt, width: number): SceneArt {
+  if (art.seenInside == null) {
+    return art
+  }
+
+  const seenInside = art.seenInside.map(function mirrorCorner(corner) {
+    return mirrorPoint(corner, width)
+  })
+
+  return { ...art, seenInside }
 }
 
 function mirrorPiece(piece: PagePiece, width: number): PagePiece {
@@ -358,6 +422,18 @@ function mirrorPhoneCut(cut: PageCut['phoneCut'], width: number) {
   }
 
   return { ...cut, middle: mirrorPoint(cut.middle, width), turn: -cut.turn }
+}
+
+export function drawArtOutline(
+  { place, seenInside }: SceneArt,
+  picture: ScenePicture,
+  size: Pick<SceneScreen, 'width' | 'height'>,
+): string | null {
+  if (seenInside != null) {
+    return drawPolygon(seenInside)
+  }
+
+  return drawPageOutline(place, picture, size)
 }
 
 // Where the drawings of a page may show: not where the upper page covers them.

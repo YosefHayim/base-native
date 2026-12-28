@@ -13,6 +13,11 @@ interface ChosenPageMoment {
   pageCount: number
 }
 
+// A page is called like its tab. A space would split the id in two.
+export function writeTabId(tabsId: string, tab: string): string {
+  return `${tabsId}-${encodeURIComponent(tab)}`
+}
+
 // A finger that rests in the middle must not flip the choice back and forth, so
 // a page is chosen a little after halfway.
 const SHARE_TO_CHOOSE_A_PAGE = 0.6

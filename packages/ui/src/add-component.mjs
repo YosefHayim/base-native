@@ -280,7 +280,8 @@ function runCli() {
   const isUnknown = outcome.status == 'unknown'
 
   if (isUnknown) {
-    console.error('unknown component')
+    console.error(`unknown component "${name}"`)
+    console.error('All names: https://touchmade.dev/components')
     process.exit(2)
   }
 

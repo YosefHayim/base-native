@@ -4,6 +4,7 @@ import {
   createNeedleField,
   moveNeedles,
   type NeedleField,
+  readRestingTurn,
 } from './compass-field-needles'
 import { drawNeedles, SHEET_SIDE } from './compass-field-picture'
 import type { VoiceOrbState } from './voice-orb-motion'
@@ -86,6 +87,17 @@ test('at rest all needles point north, and the voice turns them to itself', func
   play(field, { state: 'listening', level: 0.3, seconds: 2 })
   expect(countNeedlesPointingUp(field)).toBe(0)
 
+  play(field, { state: 'idle', level: 0, seconds: 2.5 })
+  expect(countNeedlesPointingUp(field)).toBe(field.needles.length)
+})
+
+test('at rest all needles point where the app says, and swing over to a new place', function pointsToAPlace() {
+  const field = createNeedleField('idle', 180)
+
+  play(field, { state: 'idle', level: 0, seconds: 1 })
+  expect(countNeedlesPointingUp(field)).toBe(0)
+
+  field.restingTurn = readRestingTurn(0)
   play(field, { state: 'idle', level: 0, seconds: 2.5 })
   expect(countNeedlesPointingUp(field)).toBe(field.needles.length)
 })

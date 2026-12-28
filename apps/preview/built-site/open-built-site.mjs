@@ -37,8 +37,14 @@ async function sendBuiltFile(request, response) {
     response.setHeader('Content-Type', contentTypes[fileEnding] ?? '')
     response.end(file)
   } catch {
-    response.writeHead(404)
-    response.end()
+    const lostPage = await readFile(`${builtFolder}/404.html`).catch(
+      function sendNothing() {
+        return ''
+      },
+    )
+
+    response.writeHead(404, { 'Content-Type': contentTypes.html })
+    response.end(lostPage)
   }
 }
 

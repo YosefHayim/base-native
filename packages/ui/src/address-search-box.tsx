@@ -307,6 +307,7 @@ export function AddressSearchBox({
           return (
             <AddressSearchRow
               description={suggestion.description}
+              distance={suggestion.distance}
               iconName="place"
               isBusy={suggestion.id == pickedId}
               isOutdated={areResultsCurrent == false}

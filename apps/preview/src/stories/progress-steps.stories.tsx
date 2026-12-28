@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { StyleSheet, View } from 'react-native'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
 import { expect, waitFor } from 'storybook/test'
 import {
   type ProgressStep,
@@ -22,6 +23,34 @@ function ProgressStepsStory({ layout }: ProgressStepsStoryProps) {
       layout={layout}
       defaultValue={copy.startingId}
       steps={sampleSteps}
+    />
+  )
+}
+
+function StepsOfAnApp() {
+  const [heardStep, setHeardStep] = useState('nothing yet')
+
+  return (
+    <View>
+      <ProgressSteps
+        currentLead={copy.currentLead}
+        defaultValue={copy.startingId}
+        layout="vertical"
+        onValueChange={setHeardStep}
+        steps={sampleSteps}
+      />
+      <Text>The app heard {heardStep}</Text>
+    </View>
+  )
+}
+
+function StepTheAppDecides() {
+  return (
+    <ProgressSteps
+      currentLead={copy.currentLead}
+      layout="vertical"
+      steps={sampleSteps}
+      value={copy.startingId}
     />
   )
 }
@@ -59,6 +88,28 @@ async function pickTheThirdStep({ canvas, userEvent }: PlayStep) {
   await waitFor(async function showTheCurrentStep() {
     await expect(canvas.getByText(currentReadout)).toBeVisible()
   })
+}
+
+async function hearThePressedStep({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Draft' }))
+  await expect(canvas.getByText('The app heard draft')).toBeVisible()
+}
+
+async function keepTheStepOfTheApp({ canvas, userEvent }: PlayStep) {
+  const firstButton = canvas.getByRole('button', { name: 'Draft' })
+
+  await userEvent.click(firstButton)
+  await expect(firstButton).toHaveAttribute('aria-selected', 'false')
+}
+
+export const TheAppHearsEveryStep: Story = {
+  render: StepsOfAnApp,
+  play: hearThePressedStep,
+}
+
+export const TheAppDecidesTheStep: Story = {
+  render: StepTheAppDecides,
+  play: keepTheStepOfTheApp,
 }
 
 export const Horizontal: Story = {

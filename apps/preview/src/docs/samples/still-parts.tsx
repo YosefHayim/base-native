@@ -27,6 +27,19 @@ export function StillMenu({ children }: StillPartProps) {
   return <View style={looks.menu}>{children}</View>
 }
 
+// The surface of a command list that stays on the page, not of one that opens.
+export function StillList({ children }: StillPartProps) {
+  return <View style={looks.list}>{children}</View>
+}
+
+export function StillDialogCard({ children }: StillPartProps) {
+  return <View style={[looks.card, looks.dialogCard]}>{children}</View>
+}
+
+export function StillAlertCard({ children }: StillPartProps) {
+  return <View style={[looks.card, looks.alertCard]}>{children}</View>
+}
+
 export function StillRow({
   label,
   isHighlighted,
@@ -70,12 +83,29 @@ const looks = StyleSheet.create({
     borderColor: design.border,
     backgroundColor: design.card,
   },
+  dialogCard: {
+    borderRadius: design.radiusExtraLarge,
+    boxShadow: design.dialogShadow,
+  },
+  alertCard: {
+    borderRadius: design.radiusExtraLarge,
+    backgroundColor: design.background,
+    boxShadow: design.dialogShadow,
+  },
   menu: {
+    padding: design.captionGap,
+    borderRadius: design.radiusPanel,
+    borderWidth,
+    borderColor: design.border,
+    backgroundColor: design.background,
+    boxShadow: design.panelShadow,
+  },
+  list: {
     padding: design.captionGap,
     borderRadius: design.radiusMedium,
     borderWidth,
     borderColor: design.border,
-    backgroundColor: design.card,
+    backgroundColor: design.background,
   },
   row: {
     justifyContent: 'center',
