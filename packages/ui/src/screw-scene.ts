@@ -132,7 +132,8 @@ function hangPage(
     y,
     angle,
     lean,
-    corner: BOARD_CORNER,
+    // Lying flat it has the corners of a page again, so nothing looks out behind.
+    corner: BOARD_CORNER * lift,
     edge: { x: -thickness * 0.35, y: thickness, color: EDGE_OF_BOARD },
   }
 }
@@ -211,7 +212,7 @@ function findCaughtBoard(
     x: 0,
     y: 5 * shake({ secondsSince, calming: 9, swingsPerSecond: 4 }),
     lean: 0,
-    lift: Math.min(Math.exp(-secondsSince * 4) * 1.6, 1),
+    lift: Math.min(Math.exp(-secondsSince * 7) * 1.6, 1),
   }
 }
 

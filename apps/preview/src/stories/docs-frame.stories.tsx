@@ -8,10 +8,10 @@ import { expect, waitFor, within } from 'storybook/test'
 import RootLayout from '@/app/_layout'
 import DocsLayout from '@/app/(docs)/_layout'
 import { PageTitle } from '@/docs/page-title'
+import { QUIET_TIME } from '@/docs/page-turn/turn-times'
 
 import en from '../en.json'
 
-const SHORTEST_WAIT_WITH_SPINNER = 200
 const SCROLLED_DOWN = 1200
 const SMALLEST_PRESS_AREA = 44
 
@@ -49,7 +49,7 @@ function DocsWithSlowPage() {
   )
 }
 
-async function waitsInTheMiddle({ canvas, userEvent }: PlayStep) {
+async function waitsAsTheOldPage({ canvas, userEvent }: PlayStep) {
   await canvas.findByText('The page being left')
 
   canvas.getByRole('main').scrollTop = SCROLLED_DOWN
@@ -59,34 +59,31 @@ async function waitsInTheMiddle({ canvas, userEvent }: PlayStep) {
   const pressedAt = performance.now()
 
   await userEvent.click(designLink)
+  await expect(countPictures()).toBe(1)
 
   const spokenWords = await canvas.findByText(en.pageLoading)
   const waitedMilliseconds = performance.now() - pressedAt
   const announcement = spokenWords.closest('[role="status"]')
-  const spinner = announcement?.querySelector('svg')
 
-  await expect(waitedMilliseconds).toBeGreaterThanOrEqual(
-    SHORTEST_WAIT_WITH_SPINNER,
-  )
+  await expect(waitedMilliseconds).toBeGreaterThanOrEqual(QUIET_TIME)
   await expect(announcement).toHaveAttribute('aria-live', 'polite')
   await expect(canvas.getByRole('banner')).toBeVisible()
   await expect(canvas.queryByRole('contentinfo')).toBeNull()
-
-  const seenMiddle = findMiddle(canvas.getByRole('main'))
-  const spinnerMiddle = findMiddle(spinner)
-
-  await expect(spinnerMiddle.across).toBeCloseTo(seenMiddle.across, 0)
-  await expect(spinnerMiddle.down).toBeCloseTo(seenMiddle.down, 0)
 
   await userEvent.click(canvas.getByRole('button', { name: 'Finish loading' }))
 
   const slowPage = await canvas.findByText('The page that was slow')
 
-  await waitFor(function hasFadedIn() {
-    expect(slowPage).toBeVisible()
-  })
+  await expect(slowPage).toBeVisible()
   await expect(canvas.queryByText(en.pageLoading)).toBeNull()
   await expect(canvas.getByRole('contentinfo')).toBeInTheDocument()
+  await waitFor(function oldPageHasGone() {
+    expect(countPictures()).toBe(0)
+  })
+}
+
+function countPictures() {
+  return document.querySelectorAll('.page-picture').length
 }
 
 async function fitsAFinger({ canvas }: PlayStep) {
@@ -102,19 +99,6 @@ async function fitsAFinger({ canvas }: PlayStep) {
 
     await expect(width).toBeGreaterThanOrEqual(SMALLEST_PRESS_AREA)
     await expect(height).toBeGreaterThanOrEqual(SMALLEST_PRESS_AREA)
-  }
-}
-
-function findMiddle(shown: Element | null | undefined) {
-  if (shown == null) {
-    throw new Error('Nothing is shown there.')
-  }
-
-  const edges = shown.getBoundingClientRect()
-
-  return {
-    across: edges.left + edges.width / 2,
-    down: edges.top + edges.height / 2,
   }
 }
 
@@ -190,6 +174,8 @@ const looks = StyleSheet.create({
   },
 })
 
-export const SpinnerInTheMiddle: Story = { play: waitsInTheMiddle }
+export const OldPageStaysUntilTheNewOneIsThere: Story = {
+  play: waitsAsTheOldPage,
+}
 
 export const ButtonsFitAFinger: Story = { play: fitsAFinger }

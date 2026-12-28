@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, spyOn, waitFor, within } from 'storybook/test'
 
 import CartScreenRoute from '@/app/(docs)/components/cart-screen'
+import { saveDeviceChoice } from '@/docs/stage/device-choice'
 import { savePhoneChoice } from '@/docs/stage/phone-choice'
 
 import en from '../en.json'
@@ -18,6 +19,7 @@ const meta = {
   beforeEach: function askForLessMotion() {
     const { matchMedia } = window
 
+    saveDeviceChoice('phone')
     savePhoneChoice('iphone')
     spyOn(window, 'matchMedia').mockImplementation(function answer(question) {
       if (question.includes('prefers-reduced-motion')) {

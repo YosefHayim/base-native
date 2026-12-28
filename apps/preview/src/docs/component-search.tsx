@@ -19,6 +19,7 @@ import { docsColors } from './docs-colors'
 import { docsGroups } from './docs-groups'
 import { SIGN_SIZE } from './docs-nav-link'
 import { type FoundComponent, findComponents } from './find-components'
+import { usePreparationOnRest } from './page-preparation'
 import { Sign } from './signs/sign'
 
 interface ComponentSearchProps {
@@ -143,6 +144,9 @@ export function ComponentSearch({ onClose }: ComponentSearchProps) {
 
 function SearchRow({ component, isHighlighted, onChoose }: SearchRowProps) {
   const [isHovered, setIsHovered] = useState(false)
+  const { startResting, stopResting } = usePreparationOnRest(
+    component.link.href,
+  )
 
   function handlePress() {
     onChoose(component)
@@ -150,10 +154,12 @@ function SearchRow({ component, isHighlighted, onChoose }: SearchRowProps) {
 
   function handleHoverIn() {
     setIsHovered(true)
+    startResting()
   }
 
   function handleHoverOut() {
     setIsHovered(false)
+    stopResting()
   }
 
   function keepHighlightedRowVisible(row: unknown) {

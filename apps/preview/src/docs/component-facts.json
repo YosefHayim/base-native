@@ -806,6 +806,11 @@
       "kilobytes": 447,
       "needsSvg": true
     },
+    "npx touchmade add menu-button": {
+      "files": 36,
+      "kilobytes": 127,
+      "needsSvg": true
+    },
     "npx touchmade add menubar": {
       "files": 49,
       "kilobytes": 202,

@@ -349,6 +349,11 @@ const actionSigns: Record<string, ListSign> = {
     moving: readKitShapes('play'),
     movement: slide({ x: 2 }),
   },
+  'menu-button': {
+    // Its three lines are one thread, so the pen draws them one after the other.
+    moving: [line('M4 7h16'), line('M4 12h16'), line('M4 17h10')],
+    movement: draw,
+  },
   'undo-button': {
     moving: readKitShapes('undo'),
     movement: turn(-25),

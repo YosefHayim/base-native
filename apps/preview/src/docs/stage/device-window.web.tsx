@@ -94,7 +94,11 @@ export function DeviceWindow({
   })
 
   return (
-    <View aria-busy={moment == 'picture'} style={looks.device}>
+    <View
+      aria-busy={moment == 'picture'}
+      style={looks.device}
+      testID="app-screen"
+    >
       {/* It can't be used yet, so nobody loses what they did on it. */}
       {moment != 'alive' && (
         <View aria-hidden inert style={looks.picture}>

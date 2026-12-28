@@ -69,7 +69,7 @@ const OPENING: MotionKeys = [
 ]
 
 const CLOSING: MotionKeys = [
-  { at: 0, is: 84, speed: -90 },
+  { at: 0, is: FOLDED_AWAY, speed: -200 },
   { at: 0.4, is: 16, speed: -40 },
   { at: 0.63, is: 13 },
   { at: 0.86, is: 0 },

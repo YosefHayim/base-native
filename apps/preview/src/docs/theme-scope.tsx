@@ -4,6 +4,7 @@ import type { ThemeMode } from 'touchmade/theme-toggle'
 interface ThemeScopeProps {
   // Null follows the page.
   themeMode: ThemeMode | null
+  id?: string
   children: ReactNode
 }
 

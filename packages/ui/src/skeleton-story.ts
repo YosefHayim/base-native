@@ -4,6 +4,7 @@ import {
   mix,
   mixPoints,
   moveAlongAngle,
+  readShare,
   readSpeed,
   readTrack,
   smoothen,
@@ -182,14 +183,6 @@ export function poseSkeleton(press: SkeletonPress): SkeletonPose {
   const deepestSag = Math.min(26, edge, (height - edge) * 0.7)
   const handSpeed = readSpeed(readHandY, seconds)
 
-  const turned = readTrack(
-    [
-      [0.5, 0],
-      [story.floor, 1],
-    ],
-    seconds,
-  )
-
   return {
     edge,
     sag: clamp(edgeSpeed * 0.024, 0, deepestSag),
@@ -199,11 +192,18 @@ export function poseSkeleton(press: SkeletonPress): SkeletonPose {
     kid,
     open: readButtonOpening(seconds, story, startPeek),
     drop: readButtonDrop(seconds, story),
-    turned: turnSign(isGettingDark, turned),
+    turned: turnSign(edge, press),
   }
 }
 
-export function turnSign(isGettingDark: boolean, turned: number): number {
+// The sign changes while the edge of the new page goes over the button.
+export function turnSign(
+  edge: number,
+  { button, height, isGettingDark }: SceneScreen & { isGettingDark: boolean },
+): number {
+  const lastEdge = Math.min(button.y + 50, height)
+  const turned = smoothen(readShare(edge, button.y, lastEdge))
+
   if (isGettingDark) {
     return turned
   }
@@ -273,7 +273,8 @@ function readEdgeOfNewPage({
     return 0
   }
 
-  if (second >= story.lift) {
+  // The hand springs back at the floor, but the page stays down.
+  if (second >= story.floor) {
     return height
   }
 

@@ -158,6 +158,7 @@ export const componentGroups: readonly ComponentGroup[] = [
       '/components/tab-bar',
       '/components/nav-bar',
       '/components/app-bar',
+      '/components/menu-button',
       '/components/sidebar',
       '/components/header-navigation',
       '/components/navigation-menu',
