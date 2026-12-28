@@ -116,6 +116,12 @@ async function sendEmail(step: PlayStep, email: string) {
   )
 }
 
+async function waitForCursorInField({ canvas }: PlayStep) {
+  await waitFor(function canBeCorrected() {
+    expect(canvas.getByLabelText(words.emailLabel)).toHaveFocus()
+  })
+}
+
 function waitLongerThanArrival() {
   return new Promise(function wait(finish) {
     setTimeout(finish, LONGER_THAN_ARRIVAL)
@@ -154,6 +160,7 @@ export const EmailNotComplete: Story = {
   async play(step) {
     await sendEmail(step, 'dana@')
     await step.canvas.findByText(words.wrongEmail)
+    await waitForCursorInField(step)
   },
 }
 
@@ -179,6 +186,7 @@ export const NotSaved: Story = {
     await expect(step.canvas.getByLabelText(words.emailLabel)).toHaveValue(
       EMAIL,
     )
+    await waitForCursorInField(step)
   },
 }
 
