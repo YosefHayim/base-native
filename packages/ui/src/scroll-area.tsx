@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import {
   ScrollView,
+  type ScrollViewProps,
   type StyleProp,
   StyleSheet,
   View,
@@ -14,7 +15,8 @@ type ScrollBarOrientation = 'vertical' | 'horizontal'
 
 type ScrollBarLook = Looks['vertical'] | Looks['horizontal']
 
-interface ScrollAreaProps {
+interface ScrollAreaProps
+  extends Pick<ScrollViewProps, 'keyboardShouldPersistTaps'> {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
@@ -25,13 +27,22 @@ interface ScrollBarProps {
   style?: StyleProp<ViewStyle>
 }
 
-export function ScrollArea({ children, style, entrance }: ScrollAreaProps) {
+export function ScrollArea({
+  children,
+  keyboardShouldPersistTaps = 'never',
+  style,
+  entrance,
+}: ScrollAreaProps) {
   const looks = useLooks(describeLooks)
 
   return (
     <Entrance preset={entrance}>
       <View style={[looks.row, style]}>
-        <ScrollView showsVerticalScrollIndicator style={looks.viewport}>
+        <ScrollView
+          keyboardShouldPersistTaps={keyboardShouldPersistTaps}
+          showsVerticalScrollIndicator
+          style={looks.viewport}
+        >
           {children}
         </ScrollView>
       </View>
