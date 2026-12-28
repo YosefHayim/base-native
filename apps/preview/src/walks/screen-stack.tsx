@@ -30,7 +30,7 @@ interface OpenScreen<Screen> {
 export interface ScreenMoves<Screen> {
   open: (screen: Screen, movement?: ScreenMovement) => void
   // Back then skips the screen that was replaced.
-  replace: (screen: Screen) => void
+  replace: (screen: Screen, movement?: ScreenMovement) => void
   // Nothing before it can be reached any more, as after signing in or paying.
   startOver: (screen: Screen, movement?: ScreenMovement) => void
   goBack: () => void
@@ -91,9 +91,9 @@ export function useScreenStack<Screen>(
           return stackRules.openOver(current, entry.id, nextEntry)
         })
       },
-      replace(screen) {
+      replace(screen, movement = 'push') {
         const nextEntry = {
-          ...createEntry(screen, 'push'),
+          ...createEntry(screen, movement),
           replacesId: entry.id,
           focusPressed: entry.focusPressed,
         }

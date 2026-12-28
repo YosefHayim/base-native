@@ -33,7 +33,7 @@
   ],
   "messages": {
     "wrongPassword": "That email and password don't go together",
-    "tooManyPasswords": "That was the third try. Choose a new password to go on",
+    "tooManyPasswords": "Third wrong try. Choose a new password",
     "wrongCode": "That code isn't right. Try once more",
     "tooManyCodes": "That was the third try. Send yourself a new code",
     "wrongSecondCode": "That code isn't right. Take the one you see now.",

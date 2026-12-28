@@ -483,7 +483,7 @@ export function AccountWalk({
             openSoon()
           }}
           onUsePassword={function openPin() {
-            moves.replace({ name: 'pin' })
+            moves.replace({ name: 'pin' }, 'cover')
           }}
         />
       )

@@ -122,9 +122,20 @@ export function MovingScreen({
         }
 
         moving.start(function finish({ finished }) {
-          if (finished) {
-            finishMoving()
+          if (finished == false) {
+            return
           }
+
+          // Without motion the screen is drawn a moment after it has arrived.
+          // What it replaces stays until then, or a lock would show the app.
+          if (timeScale == 0) {
+            requestAnimationFrame(function waitUntilDrawn() {
+              requestAnimationFrame(finishMoving)
+            })
+            return
+          }
+
+          finishMoving()
         })
       }
 
@@ -162,8 +173,16 @@ export function MovingScreen({
   }
 
   const wayIn = listWayIn({ motion, movement, movesLike, room, towardsEnd })
-  const wayAside = listWayAside(covering, movesLike, towardsEnd)
-  const shade = pickShade(covering, movesLike)
+  let movingCover = covering
+
+  // With less motion this screen stands still under a push. A sheet leaves it in
+  // sight, so its shade stays.
+  if (timeScale == 0 && covering?.movement == 'push') {
+    movingCover = undefined
+  }
+
+  const wayAside = listWayAside(movingCover, movesLike, towardsEnd)
+  const shade = pickShade(movingCover, movesLike)
   const isPulledSmaller = movesLike == 'android' && movement == 'push'
 
   return (

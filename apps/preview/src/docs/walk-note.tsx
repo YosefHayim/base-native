@@ -56,16 +56,16 @@ export function WalkNote({
 
 const looks = StyleSheet.create({
   note: {
-    maxWidth: '100%',
+    width: '100%',
+    maxWidth: 440,
     height: WALK_NOTE_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
     gap: 14,
   },
+  // Takes all the room, so the button keeps its place beside a shorter hint.
   hint: {
-    maxWidth: 420,
-    flexShrink: 1,
+    flex: 1,
     color: readStageColor('stageWords'),
     fontSize: 13,
     lineHeight: 20,
