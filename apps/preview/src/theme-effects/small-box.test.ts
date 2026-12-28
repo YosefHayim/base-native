@@ -21,8 +21,11 @@ function createBox() {
 type SmallBox = ReturnType<typeof createBox>
 
 function playFor(box: SmallBox, from: number, until: number) {
-  for (let time = from; time <= until; time += FRAME_MILLISECONDS) {
+  let time = from
+
+  while (time <= until) {
     box.drawAt(time)
+    time += FRAME_MILLISECONDS
   }
 }
 

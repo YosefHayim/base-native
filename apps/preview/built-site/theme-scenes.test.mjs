@@ -87,6 +87,7 @@ async function watchScene(sceneName) {
     window.fadingLinks = []
     window.drawingStrengths = []
     window.movingCopies = []
+    window.hasShownACopy = false
 
     document.addEventListener('transitionrun', function noteFading(event) {
       if (event.target.localName == 'a') {
@@ -99,6 +100,10 @@ async function watchScene(sceneName) {
 
       if (drawing != null) {
         window.drawingStrengths.push(Number(getComputedStyle(drawing).opacity))
+      }
+
+      if (document.querySelector('[data-theme-scene-copy]') != null) {
+        window.hasShownACopy = true
       }
 
       for (const {
@@ -145,6 +150,7 @@ async function watchScene(sceneName) {
       fadingLinks: window.fadingLinks,
       drawingStrengths: window.drawingStrengths,
       movingCopies: window.movingCopies,
+      hasShownACopy: window.hasShownACopy,
     }
   })
 }
@@ -194,8 +200,9 @@ function describeThemeScenes() {
 
   // The zip needs a copy for the second half of each page.
   test('a copy of the page looks like the page, and nothing in it starts again', async function copiesStandStill() {
-    const { movingCopies } = await watchScene('zip')
+    const { hasShownACopy, movingCopies } = await watchScene('zip')
 
+    expect(hasShownACopy).toBe(true)
     expect(movingCopies).toEqual([])
   }, 30000)
 
