@@ -2275,6 +2275,11 @@ export const language = createLanguage({
       goodAnswer: 'Good answer',
       badAnswer: 'Bad answer',
     },
+    resizable: {
+      panelSize: 'Panel size',
+      smaller: 'Smaller panel',
+      larger: 'Larger panel',
+    },
     reviewSummary: {
       // {count} is the number as the reader's country writes it.
       reviews(count: number) {

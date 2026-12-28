@@ -32,7 +32,6 @@ import {
   type SplitReach,
   STEP_PERCENT,
 } from './resizable-steps'
-import { isKeyboardFocus } from './undo-focus'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -353,7 +352,6 @@ export function ResizableHandle({
   const grantRef = useRef<DragGrant | null>(null)
   const sessionRef = useRef<HandleSession | null>(null)
   const percentBeforeEnter = useRef<number | null>(null)
-  const [isFocused, setIsFocused] = useState(false)
   const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
     null,
   )
@@ -543,19 +541,8 @@ export function ResizableHandle({
       focusable
       hitSlop={design.buttonPaddingHorizontal}
       onAccessibilityAction={moveByScreenReader}
-      onBlur={function loseFocus() {
-        setIsFocused(false)
-      }}
-      onFocus={function takeFocus(event) {
-        setIsFocused(isKeyboardFocus(event.target))
-      }}
       onKeyDown={moveByKey}
-      style={[
-        looks.handle,
-        handleLook,
-        style,
-        isFocused && looks.focusedHandle,
-      ]}
+      style={[looks.handle, handleLook, style]}
       tabIndex={0}
       {...describeSplitterRole(shared.orientation)}
       {...readPanHandlers(pan)}
@@ -576,12 +563,19 @@ function describeSplitterRole(orientation: ResizableOrientation) {
     return { accessibilityRole: 'adjustable' as const }
   }
 
-  // The line between two panels in a row stands upright.
+  return {
+    role: 'separator' as const,
+    'aria-orientation': readLineDirection(orientation),
+  }
+}
+
+// The line between two panels in a row stands upright.
+function readLineDirection(orientation: ResizableOrientation) {
   if (orientation == 'horizontal') {
-    return { role: 'separator' as const, 'aria-orientation': 'vertical' }
+    return 'vertical'
   }
 
-  return { role: 'separator' as const, 'aria-orientation': 'horizontal' }
+  return 'horizontal'
 }
 
 const HANDLE_THICKNESS = 1
@@ -622,11 +616,8 @@ function describeLooks(design: Design) {
       flexGrow: EMPTY_FLEX,
       flexShrink: EMPTY_FLEX,
       backgroundColor: design.border,
-      outlineWidth: 0,
-    },
-    focusedHandle: {
-      backgroundColor: design.focusRing,
-      boxShadow: `0 0 0 1px ${design.focusRing}`,
+      // The mark of the keyboard makes the thin line one wide line.
+      outlineOffset: 0,
     },
     handleAcross: {
       width: HANDLE_THICKNESS,
