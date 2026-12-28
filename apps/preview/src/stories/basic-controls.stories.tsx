@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { Calendar } from 'touchmade/calendar'
 import { DirectionProvider } from 'touchmade/direction'
 import { Field, FieldError } from 'touchmade/field'
@@ -12,6 +12,7 @@ import {
   FormItem,
   FormMessage,
 } from 'touchmade/form'
+import { NumberField } from 'touchmade/number-field'
 import { PaginationDots, PaginationLink } from 'touchmade/pagination'
 import { Progress } from 'touchmade/progress'
 import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
@@ -38,6 +39,9 @@ const WORDS = {
   year: 'This year',
   mail: 'Email',
   missing: 'Write your email first',
+  seats: 'Seats',
+  largestTable: 'Our largest table has 12 seats',
+  missingSeats: 'Say how many of you come',
   one: '1',
   two: '2',
 }
@@ -142,6 +146,24 @@ function EmailWithError() {
           </FormItem>
         </FormField>
       </Form>
+    </View>
+  )
+}
+
+function SeatsWithError() {
+  const [seats, setSeats] = useState<number | null>(null)
+
+  return (
+    <View style={looks.room}>
+      <Field invalid={seats == null}>
+        <NumberField
+          description={WORDS.largestTable}
+          label={WORDS.seats}
+          value={seats}
+          onValueChange={setSeats}
+        />
+        {seats == null && <FieldError>{WORDS.missingSeats}</FieldError>}
+      </Field>
     </View>
   )
 }
@@ -268,6 +290,26 @@ async function hearTheErrorOfTheField({ canvas, userEvent }: PlayStep) {
   await expect(reply).not.toHaveAccessibleDescription()
 }
 
+// The field explains itself. An error comes on top and takes nothing away.
+async function hearTheErrorAndTheOwnWords({ canvas, userEvent }: PlayStep) {
+  const seats = canvas.getByLabelText(WORDS.seats)
+
+  await expect(seats).toHaveAccessibleDescription(
+    `${WORDS.largestTable} ${WORDS.missingSeats}`,
+  )
+
+  await userEvent.type(seats, '4')
+  await userEvent.tab()
+  await expect(canvas.queryByText(WORDS.missingSeats)).toBeNull()
+
+  const ownWords = canvas.getByText(WORDS.largestTable)
+
+  await waitFor(function expectOnlyTheOwnWords() {
+    expect(seats).toHaveAttribute('aria-describedby', ownWords.id)
+  })
+  await expect(seats).toHaveAccessibleDescription(WORDS.largestTable)
+}
+
 async function hearWhatIsChosen({ canvas }: PlayStep) {
   await expect(canvas.getByRole('link', { name: WORDS.two })).toHaveAttribute(
     'aria-current',
@@ -325,6 +367,11 @@ export const ArrowKeysMoveBetweenChoices: Story = {
 export const AnErrorBelongsToItsField: Story = {
   render: EmailWithError,
   play: hearTheErrorOfTheField,
+}
+
+export const AnErrorLeavesTheOwnWordsOfTheField: Story = {
+  render: SeatsWithError,
+  play: hearTheErrorAndTheOwnWords,
 }
 
 export const TheChosenOneIsReadAsChosen: Story = {
