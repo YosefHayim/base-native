@@ -25,9 +25,13 @@ Take the new files of all your components together. They share files such as `de
 | Toast `variant="brand"`                     | `variant="accent"`                                                                        |
 | `design.motion.entrance` always had a value | It is `null` until your app chooses one                                                   |
 | A `Design` object built by hand             | Use `createDesign`, or add `people`, `emptyControl`, `chosenControl` and `destructiveInk` |
-| A complete `WordsOfControls` object         | Use `createLanguage` with the words you translate, or add the new groups                  |
+| A complete `WordsOfControls` object         | Use `createLanguage` with the words you translate, or add the new groups and words        |
 | The translated word `breadcrumb.more`       | `breadcrumb.earlierPages(count)`, a function that returns the words                       |
 | `LICENSE-libphonenumber.txt` in the package | `licenses/libphonenumber.txt`                                                             |
+
+If you keep a complete `WordsOfControls` object, these groups you already have need new words too: `button.yes`, `button.no`, `button.tryAgain`, `confirmSlider.pressAgain`, `audioPlayer.volume`, `audioPlayer.mute`, `audioPlayer.unmute`, `videoPlayer.play` and `profileScreen.openPicture`.
+
+These types are gone together with what they described: `PageHeaderLayout`, `SectionHeaderLayout`, `SectionHeaderSearch`, `SectionHeaderTab`, `ActivityFeedLayout` and `ContentDividerVariant`. `SectionHeaderAction` has no `id` and no `variant` any more.
 
 ### What breaks in the components with a new layout
 
