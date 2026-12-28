@@ -91,7 +91,7 @@ const looks = StyleSheet.create({
     fontSize: design.labelSize,
   },
   destructiveLabel: {
-    color: design.destructive,
+    color: design.destructiveInk,
   },
   title: {
     color: design.foreground,

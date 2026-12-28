@@ -70,7 +70,7 @@ function describeLooks(design: Design) {
       overflow: 'hidden',
       paddingHorizontal: TRACK_INSET,
       borderRadius: TRACK_HEIGHT / 2,
-      backgroundColor: design.switchTrack,
+      backgroundColor: design.emptyControl,
     },
     trackOn: {
       ...StyleSheet.absoluteFill,

@@ -615,7 +615,7 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       marginBottom: 8,
       borderWidth: 1.5,
-      borderColor: design.switchTrack,
+      borderColor: design.emptyControl,
       borderRadius: CHOICE_SIDE / 2,
     },
     chosenChoice: {

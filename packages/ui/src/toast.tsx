@@ -1274,7 +1274,7 @@ function describeLooks(design: Design) {
       color: design.primaryInk,
     },
     errorTitle: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     wordsOnRed: {
       color: design.destructiveForeground,
@@ -1504,7 +1504,7 @@ function pickToastIcon(variant: ToastVariant, design: Design): ReactNode {
       return <WarningMark color={design.foreground} />
 
     case 'error':
-      return <WarningMark color={design.destructive} />
+      return <WarningMark color={design.destructiveInk} />
 
     case 'destructive':
       return <WarningMark color={design.destructiveForeground} />

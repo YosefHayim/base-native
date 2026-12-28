@@ -222,7 +222,12 @@ function CountryRow({
   function pickRowLook({ pressed, hovered = false }: CountryRowFace) {
     const isPointed = pressed || hovered || isHighlighted
 
-    return [panel.row, { height }, isPointed && panel.rowPointed]
+    return [
+      panel.row,
+      { height },
+      isPointed && panel.rowPointed,
+      isHighlighted && panel.rowMarked,
+    ]
   }
 
   return (

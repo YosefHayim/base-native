@@ -162,7 +162,7 @@ function describeLooks(design: Design) {
     },
     boxEmpty: {
       backgroundColor: design.background,
-      borderColor: design.switchTrack,
+      borderColor: design.emptyControl,
     },
     boxFilled: {
       backgroundColor: design.primary,

@@ -302,7 +302,7 @@ function PanelBody({
 
     // Only the icon is red: small red words are hard to read on a dark row.
     if (action.variant == 'destructive') {
-      iconInk = design.destructive
+      iconInk = design.destructiveInk
     }
 
     function handlePress() {

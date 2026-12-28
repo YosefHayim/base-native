@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native'
 import { splitFieldLook } from './android-field-look'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { TextInput } from './text'
@@ -126,16 +126,8 @@ function describeLooks(design: Design) {
       outlineWidth: 0,
     },
     focused: {
-      borderColor: design.ring,
-      boxShadow: [
-        {
-          offsetX: 0,
-          offsetY: 0,
-          blurRadius: 0,
-          spreadDistance: design.focusRingWidth,
-          color: design.focusRing,
-        },
-      ],
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     invalid: {
       borderColor: design.destructive,

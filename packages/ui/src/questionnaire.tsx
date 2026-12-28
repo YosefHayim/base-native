@@ -660,7 +660,7 @@ function describeLooks(design: Design) {
       height: 16,
       borderRadius: 8,
       borderWidth: HAIRLINE_WIDTH,
-      borderColor: design.ring,
+      borderColor: design.emptyControl,
     },
     choiceChosen: {
       borderColor: design.primary,
@@ -695,7 +695,7 @@ function describeLooks(design: Design) {
       fontSize: design.labelSize,
     },
     error: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: design.labelSize,
     },
     actions: {

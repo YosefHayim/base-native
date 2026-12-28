@@ -263,7 +263,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: design.input,
+      borderColor: design.emptyControl,
       borderRadius: MARK_SIDE / 2,
     },
     chosenMark: {

@@ -13,7 +13,7 @@ import {
 } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 import { Announcement } from './announcement'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text, TextInput } from './text'
@@ -514,16 +514,8 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
     fieldFocused: {
-      borderColor: design.ring,
-      boxShadow: [
-        {
-          offsetX: 0,
-          offsetY: 0,
-          blurRadius: 0,
-          spreadDistance: design.focusRingWidth,
-          color: design.focusRing,
-        },
-      ],
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     fieldInvalid: {
       borderColor: design.destructive,

@@ -51,7 +51,7 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       overflow: 'hidden',
       paddingHorizontal: design.switchInset,
-      backgroundColor: design.switchTrack,
+      backgroundColor: design.emptyControl,
     },
     trackMedium: {
       width: TRACK_WIDTH,

@@ -261,7 +261,7 @@ function StatusLine({ message, words, actions }: StatusLineProps) {
         }}
       >
         <Icon
-          color={design.destructive}
+          color={design.destructiveInk}
           height={16}
           name="warning"
           width={16}
@@ -456,7 +456,7 @@ function describeLooks(design: Design) {
       paddingEnd: 4,
     },
     failedWords: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 19,
     },

@@ -489,7 +489,7 @@ function describeLooks(design: Design) {
       userSelect: 'none',
     },
     focused: {
-      outlineColor: design.ring,
+      outlineColor: design.focusRing,
       outlineOffset: 4,
       outlineStyle: 'solid',
       outlineWidth: 2,

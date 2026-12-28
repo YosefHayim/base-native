@@ -79,7 +79,7 @@ export function ActionList({ actions, label, onPick }: ActionListProps) {
         let color = design.foreground
 
         if (action.destructive) {
-          color = design.destructive
+          color = design.destructiveInk
         }
 
         return (

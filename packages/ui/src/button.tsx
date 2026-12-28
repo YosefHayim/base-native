@@ -627,7 +627,7 @@ export function Button({
     let firstChoice = design.primaryForeground
 
     if (hasNoPlate) {
-      failed = design.destructive
+      failed = design.destructiveInk
     }
 
     if (variant == 'destructive') {

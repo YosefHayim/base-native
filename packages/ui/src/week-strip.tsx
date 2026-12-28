@@ -836,7 +836,7 @@ function describeLooks(design: Design) {
       borderColor: design.transparent,
     },
     today: {
-      borderColor: design.input,
+      borderColor: design.border,
     },
     inkedDay: {
       borderColor: design.transparent,

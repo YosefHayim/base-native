@@ -162,7 +162,7 @@ function describeLooks(design: Design) {
       overflow: 'hidden',
       paddingHorizontal: 6,
       borderWidth: 1,
-      borderColor: design.input,
+      borderColor: design.border,
       borderRadius: design.radiusMedium,
       color: design.mutedForeground,
       fontSize: 11,

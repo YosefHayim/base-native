@@ -49,7 +49,7 @@ export function UnlockRing({
   // While checking and once open, the parts are one ring again.
   const isInParts = moment == 'resting' || moment == 'wrong'
 
-  let wholeRingColor = design.input
+  let wholeRingColor = design.border
 
   if (moment == 'open' || moment == 'wrong') {
     wholeRingColor = lineColor
@@ -132,7 +132,7 @@ export function UnlockRing({
 
           {isInParts &&
             partNumbers.map(function showPart(partNumber) {
-              let partColor = design.input
+              let partColor = design.border
 
               if (partNumber < filledCount || moment == 'wrong') {
                 partColor = lineColor

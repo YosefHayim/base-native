@@ -439,7 +439,7 @@ function describeLooks(design: Design) {
       height: 20,
       borderRadius: Math.min(6, design.radiusMedium),
       borderWidth: 1,
-      borderColor: design.switchTrack,
+      borderColor: design.emptyControl,
     },
     roundMark: {
       borderRadius: 10,

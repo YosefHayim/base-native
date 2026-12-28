@@ -6,7 +6,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text, TextInput } from './text'
@@ -250,7 +250,6 @@ const slotGap = 4
 const separatorHeight = 1
 const slotBorderWidth = 1
 const successBorderColor = '#16a34a'
-const SLOT_RING_OFFSET = 0
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -299,16 +298,8 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
     slotActive: {
-      borderColor: design.ring,
-      boxShadow: [
-        {
-          offsetX: SLOT_RING_OFFSET,
-          offsetY: SLOT_RING_OFFSET,
-          blurRadius: SLOT_RING_OFFSET,
-          spreadDistance: design.focusRingWidth,
-          color: design.focusRing,
-        },
-      ],
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     slotInvalid: {
       borderColor: design.destructive,

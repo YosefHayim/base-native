@@ -21,6 +21,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { CloseMark, SearchMark } from './marks'
 import { useModalRoom } from './modal-room'
+import { drawRowRing } from './panel-looks'
 import { Text, TextInput } from './text'
 import { useWindowBackButton } from './use-back-button'
 import { useSharedWords } from './use-words'
@@ -382,7 +383,7 @@ export function CommandItem({
     const isCurrentChoice = isHighlighted
 
     if (isCurrentChoice) {
-      return [looks.choice, looks.choiceHighlighted, style]
+      return [looks.choice, looks.choiceHighlighted, looks.choiceMarked, style]
     }
 
     const isPressed = pressed
@@ -527,6 +528,11 @@ function describeLooks(design: Design) {
     },
     choiceHighlighted: {
       backgroundColor: design.accent,
+    },
+    // The focus stays in the search field, so the browser draws no ring here.
+    choiceMarked: {
+      ...drawRowRing(design),
+      outlineStyle: 'solid',
     },
     choiceWords: {
       flexShrink: 1,

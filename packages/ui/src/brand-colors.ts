@@ -49,7 +49,7 @@ export function pickBrandColors(surface: BrandSurface): BrandColors {
     primarySoftForeground: writeHexColor(softPlateInk),
     primaryPanel: writeHexColor(panel),
     ring: writeHexColor(ink),
-    focusRing: writeSeeThroughColor(ink, 0.4),
+    focusRing: writeHexColor(ink),
   }
 }
 

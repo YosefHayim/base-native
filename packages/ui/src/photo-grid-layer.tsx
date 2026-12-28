@@ -300,7 +300,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: design.ring,
+      borderColor: design.emptyControl,
       borderRadius: 11,
     },
     wholeDayRing: {

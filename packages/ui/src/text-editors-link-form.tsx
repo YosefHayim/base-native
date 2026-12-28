@@ -166,7 +166,7 @@ function describeLooks(design: Design) {
       opacity: 0.5,
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: design.labelSize,
       lineHeight: Math.round(design.labelSize * 1.4),
     },

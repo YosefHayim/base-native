@@ -339,7 +339,7 @@ function describeLooks(design: Design) {
     },
     problem: {
       marginTop: 8,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 15,
       lineHeight: 21,
     },

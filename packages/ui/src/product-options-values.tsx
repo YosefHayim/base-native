@@ -352,7 +352,7 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       paddingHorizontal: 4,
       borderWidth: 1,
-      borderColor: design.input,
+      borderColor: design.border,
       borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },

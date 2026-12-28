@@ -466,7 +466,7 @@ function describeLooks(design: Design) {
     },
     focused: {
       borderWidth: 2,
-      borderColor: design.ring,
+      borderColor: design.focusRing,
     },
   })
 

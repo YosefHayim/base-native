@@ -601,7 +601,7 @@ function describeLooks(design: Design) {
       fontWeight: '500',
     },
     destructiveLabel: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     cancel: {
       width: '100%',

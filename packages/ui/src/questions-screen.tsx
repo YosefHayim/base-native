@@ -693,7 +693,7 @@ function describeLooks(design: Design) {
     },
     problem: {
       paddingBottom: 12,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 15,
       lineHeight: 21,
     },

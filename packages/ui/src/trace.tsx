@@ -330,7 +330,7 @@ function describeLooks(design: Design) {
       color: design.mutedForeground,
     },
     errorInk: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     icon: {
       alignItems: 'center',

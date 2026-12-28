@@ -444,7 +444,7 @@ function describeLooks(design: Design) {
       height: SWITCH_HEIGHT,
       overflow: 'hidden',
       borderRadius: SWITCH_HEIGHT,
-      backgroundColor: design.switchTrack,
+      backgroundColor: design.emptyControl,
     },
     switchOn: {
       position: 'absolute',

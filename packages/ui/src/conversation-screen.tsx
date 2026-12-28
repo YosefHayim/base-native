@@ -1023,7 +1023,7 @@ function describeLooks(design: Design) {
       gap: 10,
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 15,
       lineHeight: 21,
       textAlign: 'center',
@@ -1031,7 +1031,7 @@ function describeLooks(design: Design) {
     earlierProblem: {
       paddingTop: 12,
       paddingHorizontal: 24,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 15,
       lineHeight: 21,
       textAlign: 'center',

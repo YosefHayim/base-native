@@ -228,7 +228,7 @@ function describeLooks(design: Design) {
     },
     earlyDetail: {
       flexShrink: 0,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontWeight: '500',
     },
   })

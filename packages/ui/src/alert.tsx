@@ -355,8 +355,8 @@ export function pickAlertColors(
       return {
         backgroundColor: design.card,
         borderColor: design.border,
-        titleColor: design.destructive,
-        descriptionColor: design.destructive,
+        titleColor: design.destructiveInk,
+        descriptionColor: design.destructiveInk,
       }
   }
 }

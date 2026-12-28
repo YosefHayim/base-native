@@ -599,7 +599,7 @@ function describeLooks(design: Design) {
       height: design.switchThumb,
       borderRadius: thumbHalf,
       backgroundColor: design.background,
-      borderColor: design.primary,
+      borderColor: design.primaryInk,
       borderWidth: thumbBorderWidth,
     },
     thumbHorizontal: {

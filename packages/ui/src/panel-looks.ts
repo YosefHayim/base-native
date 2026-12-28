@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { Platform, StyleSheet } from 'react-native'
 
 import type { Design } from './design'
 import { prepareLooks } from './design-provider'
@@ -33,10 +33,14 @@ export function describePanelLooks(design: Design) {
       paddingHorizontal: design.actionGap,
       paddingVertical: design.captionGap,
       borderRadius: design.radiusMedium,
-      outlineWidth: 0,
+      ...drawRowRing(design),
     },
     rowPointed: {
       backgroundColor: design.accent,
+    },
+    // While the focus stays in a search field, the browser draws no ring here.
+    rowMarked: {
+      outlineStyle: 'solid',
     },
     rowDisabled: {
       opacity: design.disabledOpacity,
@@ -53,7 +57,7 @@ export function describePanelLooks(design: Design) {
       fontWeight: '500',
     },
     wordsDestructive: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     label: {
       color: design.mutedForeground,
@@ -95,6 +99,20 @@ export function describePanelLooks(design: Design) {
   })
 
   return looks
+}
+
+// The browser shows this ring only to a person who uses the keys. A phone would
+// draw it around every row, always.
+export function drawRowRing(design: Design) {
+  if (Platform.OS != 'web') {
+    return { outlineWidth: 0 }
+  }
+
+  return {
+    outlineColor: design.focusRing,
+    outlineOffset: -1,
+    outlineWidth: 1,
+  }
 }
 
 prepareLooks(describePanelLooks)

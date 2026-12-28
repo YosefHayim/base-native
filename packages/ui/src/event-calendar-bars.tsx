@@ -449,7 +449,7 @@ function describeLooks(design: Design) {
     },
     heldBar: {
       backgroundColor: design.background,
-      boxShadow: `0 0 0 1px ${design.input}, ${design.panelShadow}`,
+      boxShadow: `0 0 0 1px ${design.border}, ${design.panelShadow}`,
     },
     tint: {
       ...StyleSheet.absoluteFill,

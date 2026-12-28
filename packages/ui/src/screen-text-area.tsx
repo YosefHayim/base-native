@@ -100,7 +100,7 @@ function describeLooks(design: Design) {
       fontVariant: ['tabular-nums'],
     },
     countTooLong: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     input: {
       minHeight: 100,
@@ -126,7 +126,7 @@ function describeLooks(design: Design) {
       borderColor: design.destructive,
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 18,
     },

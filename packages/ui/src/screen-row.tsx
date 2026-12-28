@@ -305,7 +305,7 @@ function describeLooks(design: Design) {
       lineHeight: 22,
     },
     titleDanger: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     line: {
       color: design.mutedForeground,

@@ -30,6 +30,7 @@ import {
   toggleEveryOption,
   toggleOption,
 } from './multi-select-rules'
+import { drawRowRing } from './panel-looks'
 import { Text, TextInput } from './text'
 import { useRowHeight } from './use-row-height'
 
@@ -409,7 +410,7 @@ function describeLooks(design: Design) {
       gap: design.actionGap + 2,
       paddingHorizontal: design.fieldPaddingHorizontal - design.captionGap,
       borderRadius: design.radiusMedium,
-      outlineWidth: 0,
+      ...drawRowRing(design),
     },
     optionTouched: {
       backgroundColor: design.accent,
@@ -426,7 +427,7 @@ function describeLooks(design: Design) {
       width: BOX_SIDE,
       height: BOX_SIDE,
       borderWidth: 1,
-      borderColor: design.switchTrack,
+      borderColor: design.emptyControl,
       borderRadius: 5,
     },
     boxChosen: {

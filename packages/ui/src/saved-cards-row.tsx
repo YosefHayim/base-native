@@ -319,7 +319,7 @@ function describeLooks(design: Design) {
       lineHeight: 18,
     },
     expired: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     ring: {
       width: RING_SIDE,
@@ -327,7 +327,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: design.ring,
+      borderColor: design.emptyControl,
       borderRadius: RING_SIDE / 2,
     },
     ringChosen: {

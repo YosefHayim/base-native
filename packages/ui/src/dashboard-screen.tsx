@@ -826,7 +826,7 @@ function describeLooks(design: Design) {
     },
     taskProblem: {
       marginTop: 12,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 20,
     },

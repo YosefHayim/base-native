@@ -92,7 +92,7 @@ export function ScreenField({
         {isWrong && (
           <View style={looks.problem}>
             <Icon
-              color={design.destructive}
+              color={design.destructiveInk}
               height={16}
               name="warning"
               width={16}
@@ -153,7 +153,7 @@ function describeLooks(design: Design) {
     },
     problemWords: {
       flex: 1,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 18,
     },

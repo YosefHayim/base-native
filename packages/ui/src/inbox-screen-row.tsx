@@ -465,7 +465,7 @@ function describeLooks(design: Design) {
       fontWeight: '600',
     },
     messageFailed: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontWeight: '600',
     },
     count: {

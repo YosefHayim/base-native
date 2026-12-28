@@ -475,7 +475,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: design.switchTrack,
+      borderColor: design.emptyControl,
       borderRadius: Math.min(design.radiusMedium / 2, 5),
       backgroundColor: design.background,
     },

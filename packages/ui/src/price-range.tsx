@@ -658,7 +658,7 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       gap: 3,
       borderWidth: 1,
-      borderColor: design.switchTrack,
+      borderColor: design.emptyControl,
       borderRadius: HANDLE_SIDE / 2,
       backgroundColor: design.background,
       boxShadow: '0 2px 6px rgba(0, 0, 0, 0.16)',

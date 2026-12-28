@@ -627,7 +627,7 @@ function describeLooks(design: Design) {
       borderCurve: 'continuous',
     },
     shownSlot: {
-      borderColor: design.input,
+      borderColor: design.border,
       backgroundColor: design.accent,
     },
     // Events fill the lanes from the start, so the end is the free side.

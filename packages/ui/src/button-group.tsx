@@ -226,7 +226,7 @@ function describeLooks(design: Design) {
     },
     cell: {
       flexShrink: 1,
-      borderColor: design.input,
+      borderColor: design.border,
     },
     joinedRow: {
       flexGrow: 1,
@@ -262,7 +262,7 @@ function describeLooks(design: Design) {
     },
     separator: {
       alignSelf: 'stretch',
-      backgroundColor: design.input,
+      backgroundColor: design.border,
     },
     separatorVertical: {
       width: RULE_THICKNESS,

@@ -26,7 +26,7 @@ import { followTriggerKeys, type WindowPoint } from './floating-panel-page'
 import { findPressedButton } from './floating-panel-rules'
 import { ChevronDownMark } from './marks'
 import { useIsRightToLeft } from './moving-marker'
-import { describePanelLooks } from './panel-looks'
+import { describePanelLooks, drawRowRing } from './panel-looks'
 import { Text } from './text'
 import { useRowHeight } from './use-row-height'
 
@@ -497,7 +497,7 @@ function describeLooks(design: Design) {
       alignSelf: 'stretch',
       borderRadius: design.radiusMedium,
       justifyContent: 'center',
-      outlineWidth: 0,
+      ...drawRowRing(design),
       paddingHorizontal: design.actionGap,
       paddingVertical: design.captionGap,
     },
