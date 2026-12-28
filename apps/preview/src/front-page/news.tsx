@@ -4,6 +4,8 @@ import { Button } from 'touchmade/button'
 import { hasEmailShape } from 'touchmade/email-address'
 import { TextField } from 'touchmade/text-field'
 
+import { waitingListLinks } from '@/legal/link-addresses'
+import { LegalLinks } from '@/legal/links'
 import { type JoinAnswer, waitingList } from '@/pricing/waiting-list/service'
 
 import { NEWS_ID } from './focus-on-news'
@@ -104,6 +106,7 @@ export function News() {
         <p aria-live="polite" data-problem={isProblem} id="rows-news-answer">
           {news.answers[newsState].replace('{email}', email.trim())}
         </p>
+        <LegalLinks links={waitingListLinks} />
       </form>
     </section>
   )

@@ -26,6 +26,8 @@ export const buyingLinks: readonly LegalLink[] = [
   polarTermsLink,
 ]
 
+export const waitingListLinks: readonly LegalLink[] = [privacyLink]
+
 export const beforeBuyingLinks: readonly LegalLink[] = [
   privacyLink,
   refundsLink,
