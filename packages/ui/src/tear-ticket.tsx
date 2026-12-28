@@ -140,6 +140,7 @@ export function TearTicket({
 
   const grab = useRef({ pageX: 0, pageY: 0, progress: 0 })
   const cameLooseAt = useRef<{ x: number; y: number } | null>(null)
+  const hasHandTorn = useRef(false)
   const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   const isSideBySide = layout == 'horizontal'
@@ -210,10 +211,21 @@ export function TearTicket({
     motion.fall.stopAnimation()
     grab.current = { pageX, pageY, progress: tearProgress }
     cameLooseAt.current = null
+    hasHandTorn.current = false
     setIsHeld(true)
 
     // Held still it comes off too, for a hand that cannot pull.
-    holdTimer.current = setTimeout(tearOff, HOLD_MILLISECONDS)
+    holdTimer.current = setTimeout(tearByHand, HOLD_MILLISECONDS)
+  }
+
+  // An app may refuse, and then the same finger must not ask again.
+  function tearByHand() {
+    if (hasHandTorn.current) {
+      return
+    }
+
+    hasHandTorn.current = true
+    tearOff()
   }
 
   function pullStub(event: GestureResponderEvent) {
@@ -248,7 +260,7 @@ export function TearTicket({
 
     if (progress == 1) {
       cameLooseAt.current = { x, y }
-      tearOff()
+      tearByHand()
     }
   }
 
@@ -278,12 +290,12 @@ export function TearTicket({
     bringStubBack(motion, timeScale)
 
     if (isLoose == false && tearProgress >= FAR_ENOUGH) {
-      tearOff()
+      tearByHand()
     }
   }
 
   function handleKeyDown(event: KeyDownEvent) {
-    const { key } = event.nativeEvent
+    const { key, repeat } = event.nativeEvent
 
     if (key != 'Enter' && key != ' ') {
       return
@@ -291,7 +303,10 @@ export function TearTicket({
 
     // The space bar would also scroll the page.
     event.preventDefault()
-    tearOff()
+
+    if (repeat != true) {
+      tearOff()
+    }
   }
 
   function handleWebClick(event: GestureResponderEvent) {
