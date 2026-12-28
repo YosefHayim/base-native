@@ -97,3 +97,15 @@ function describeClampStepperAmount() {
 }
 
 describe('clampStepperAmount', describeClampStepperAmount)
+
+test('the stepper stops at the highest number', function reachesTheHighest() {
+  const amount = clampStepperAmount(10, 0, 10, 3)
+
+  expect(amount).toBe(10)
+})
+
+test('steps that start on a half stay on the half', function keepsTheHalf() {
+  const amount = clampStepperAmount(1.5, 0.5, 10, 1)
+
+  expect(amount).toBe(1.5)
+})

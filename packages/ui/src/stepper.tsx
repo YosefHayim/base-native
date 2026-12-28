@@ -593,9 +593,10 @@ export function clampStepperAmount(
     return leastAmount
   }
 
-  const isAboveMost = candidate > mostAmount
+  // The highest number need not be on a step, so it never snaps away from itself.
+  const isAtOrAboveMost = candidate >= mostAmount
 
-  if (isAboveMost) {
+  if (isAtOrAboveMost) {
     return mostAmount
   }
 
@@ -619,27 +620,8 @@ export function clampStepperAmount(
     return leastAmount
   }
 
-  return roundStepperAmount(snappedAmount, amountStep)
-}
-
-function roundStepperAmount(amount: number, amountStep: number): number {
-  const scale = readStepScale(amountStep)
-
-  return Math.round(amount * scale) / scale
-}
-
-function readStepScale(amountStep: number): number {
-  const stepLabel = String(amountStep)
-  const decimalIndex = stepLabel.indexOf('.')
-  const hasNoDecimal = decimalIndex == -1
-
-  if (hasNoDecimal) {
-    return 1
-  }
-
-  const decimalPlaces = stepLabel.length - decimalIndex - 1
-
-  return 10 ** decimalPlaces
+  // Adding up steps such as 0.1 leaves a tiny rest that would be shown.
+  return Number(snappedAmount.toFixed(10))
 }
 
 function readTypedStepperAmount(typedAmount: string): number | null {
