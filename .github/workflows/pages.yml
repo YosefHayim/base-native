@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -18,12 +16,19 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
     steps:
+      # The sitemap says when a page last changed, and only the whole history
+      # knows. The filter leaves out the old versions of the files.
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
 
       - uses: pnpm/action-setup@v6.1.1
-        with:
-          cache: true
 
       - uses: actions/setup-node@v7.2.0
         with:
@@ -38,6 +43,11 @@ jobs:
       - name: Build the site with its pictures and texts
         run: pnpm --filter preview build:site
 
+      - name: Keep the files that pages opened before this deploy still need
+        # A live site that doesn't answer must not stop the new one from going online.
+        continue-on-error: true
+        run: node apps/preview/built-site/keep-earlier-files.mjs
+
       - uses: actions/configure-pages@v6.0.0
 
       - uses: actions/upload-pages-artifact@v5.0.1
@@ -47,6 +57,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

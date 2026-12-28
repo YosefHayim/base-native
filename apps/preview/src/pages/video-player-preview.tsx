@@ -1,7 +1,9 @@
 import { StyleSheet, View } from 'react-native'
-import { VideoPlayer } from 'touchmade/video-player'
+
 import copy from '@/copy/video-player.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { FilmPlayer } from '@/sound/film-player'
+import { films } from '@/sound/films'
 
 interface PlayerSample {
   name: string
@@ -24,12 +26,10 @@ function showPlayerSample(sample: PlayerSample) {
       span="half"
     >
       <View style={looks.player}>
-        <VideoPlayer
-          entrance="none"
+        <FilmPlayer
+          film={films.marble}
           showThumbnailOverlay
           size={sample.size}
-          thumbnailUrl={copy.thumbnailUrl}
-          videoUrl={copy.sampleUrl}
         />
       </View>
     </SampleCase>

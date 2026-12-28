@@ -1,3 +1,4 @@
+import copy from '@/copy/mobile-app-store-buttons.json'
 import { writeControlMetadata } from '@/docs/page-metadata'
 import { MobileAppStoreButtonsPage } from '@/pages/mobile-app-store-buttons-page'
 
@@ -5,6 +6,7 @@ export function generateMetadata() {
   return writeControlMetadata(
     'App store buttons',
     '/components/mobile-app-store-buttons',
+    copy.description,
   )
 }
 

@@ -36,6 +36,15 @@
     { "word": "the", "levels": [0.3, 0.24] },
     { "word": "water.", "levels": [0.74, 0.92, 0.56, 0.24, 0.06, 0.03] }
   ],
+  "placeTitle": "A real direction",
+  "placeNote": "At rest the needles point where you say. Up is north, as on a map.",
+  "placeName": "The way to a city",
+  "placeApi": "pointsTo={degrees}",
+  "placeReason": "Points to a city from where you are.",
+  "placeCities": "City",
+  "placeAsk": "Ask about",
+  "placeInvented": "Lisbon",
+  "placeYou": "you",
   "statesTitle": "Four states",
   "statesNote": "Always the same needles. Press one to put it to rest, and again to make it listen.",
   "idleName": "Idle",
@@ -75,6 +84,11 @@
       "name": "level",
       "kind": "number",
       "notes": "How loud the voice is, from 0 to 1. It turns and lights the needles while they listen or speak. Default 0."
+    },
+    {
+      "name": "pointsTo",
+      "kind": "number",
+      "notes": "Where the needles rest, in degrees from the top: 90 is to the right. Default 0."
     },
     {
       "name": "size",

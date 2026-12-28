@@ -1,18 +1,27 @@
 import { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Spinner } from 'touchmade/spinner'
+import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
 import en from '../en.json'
-
-const quietMilliseconds = 200
+import { docsColors } from './docs-colors'
+import { QUIET_TIME } from './page-turn/turn-times'
+import { WindowBox } from './window-box'
+import type { WindowLook } from './window-look'
+import { narrowestWindowWithList, pageSide, pageStart } from './window-widths'
 
 interface PageWaitProps {
   isPageLoading: boolean
+  isPageLost: boolean
+  onTryAgain: () => void
 }
 
-// The status is always there, also when it is empty: a screen reader only
-// announces words that appear inside one it already knows.
-export function PageWait({ isPageLoading }: PageWaitProps) {
+// What a wait says. What it looks like stands in page-turn.web.ts.
+export function PageWait({
+  isPageLoading,
+  isPageLost,
+  onTryAgain,
+}: PageWaitProps) {
   const [isWaitLong, setIsWaitLong] = useState(false)
 
   useEffect(
@@ -21,11 +30,11 @@ export function PageWait({ isPageLoading }: PageWaitProps) {
         return
       }
 
-      function showSpinner() {
+      function sayThatItLoads() {
         setIsWaitLong(true)
       }
 
-      const quietTimer = setTimeout(showSpinner, quietMilliseconds)
+      const quietTimer = setTimeout(sayThatItLoads, QUIET_TIME)
 
       return function endWait() {
         clearTimeout(quietTimer)
@@ -35,26 +44,36 @@ export function PageWait({ isPageLoading }: PageWaitProps) {
     [isPageLoading],
   )
 
+  // The status is always there, also when it is empty: a screen reader only
+  // announces words that appear inside one it already knows.
   return (
-    <View aria-live="polite" role="status" style={looks.middle}>
-      {isPageLoading && isWaitLong && (
-        <>
-          <View aria-hidden={true}>
-            <Spinner entrance="none" size="lg" />
-          </View>
+    <WindowBox id="page-wait" style={looks.middle} windowLooks={middleLooks}>
+      <View aria-live="polite" role="status" style={looks.spokenWords}>
+        {isPageLoading && isWaitLong && <Text>{en.pageLoading}</Text>}
+      </View>
 
-          <Text style={looks.spokenWords}>{en.pageLoading}</Text>
-        </>
+      {isPageLost && (
+        <View role="alert" style={looks.lost}>
+          <Text style={looks.lostWords}>{en.pageLost}</Text>
+          <Button label={en.pageTryAgain} size="sm" onPress={onTryAgain} />
+        </View>
       )}
-    </View>
+    </WindowBox>
   )
 }
+
+const middleLooks: WindowLook[] = [
+  { below: narrowestWindowWithList, look: { paddingInline: 16 } },
+]
 
 const looks = StyleSheet.create({
   middle: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingStart: pageStart,
+    paddingEnd: pageSide,
+    pointerEvents: 'box-none',
   },
   spokenWords: {
     position: 'absolute',
@@ -62,5 +81,26 @@ const looks = StyleSheet.create({
     height: 1,
     overflow: 'hidden',
     opacity: 0,
+  },
+  lost: {
+    maxWidth: 460,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+    paddingVertical: 12,
+    paddingStart: 20,
+    paddingEnd: 12,
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 20,
+    borderCurve: 'continuous',
+    backgroundColor: docsColors.surface,
+    boxShadow: docsColors.sheetShadow,
+  },
+  lostWords: {
+    flexShrink: 1,
+    color: design.foreground,
+    fontSize: 14,
+    lineHeight: 20,
   },
 })

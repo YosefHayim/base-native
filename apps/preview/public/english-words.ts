@@ -119,6 +119,9 @@ export const language = createLanguage({
         return `Speed, ${speed}×`
       },
       chapters: 'Chapters',
+      volume: 'Volume',
+      mute: 'Mute',
+      unmute: 'Unmute',
     },
     billSplitter: {
       total: 'Total',

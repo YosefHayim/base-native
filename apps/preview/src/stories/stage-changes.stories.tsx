@@ -3,6 +3,7 @@ import { expect, waitFor, within } from 'storybook/test'
 
 import ButtonRoute from '@/app/(docs)/components/button'
 import CartScreenRoute from '@/app/(docs)/components/cart-screen'
+import { saveDeviceChoice } from '@/docs/stage/device-choice'
 import { savePhoneChoice } from '@/docs/stage/phone-choice'
 
 import en from '../en.json'
@@ -30,6 +31,7 @@ const meta = {
   globals: { viewport: { value: 'computer' } },
   args: { height: 884, pages: { 'cart-screen': CartScreenRoute } },
   beforeEach: function startWithIphone() {
+    saveDeviceChoice('phone')
     savePhoneChoice('iphone')
   },
 } satisfies Meta<typeof WebsiteWindow>

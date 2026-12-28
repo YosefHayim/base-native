@@ -5,6 +5,10 @@
   "mainStreet": "Harbour Road",
   "showcaseTitle": "Saturday in Velden",
   "showcaseLine": "On foot, from 09:30",
+  "placeReason": "Puts the stops around you.",
+  "youAreHere": "You are here",
+  "aroundYouTitle": "Around you",
+  "aroundYouLine": "Invented stops, on foot from you",
   "stops": [
     {
       "id": "hotel",

@@ -11,6 +11,7 @@ import type { WindowLook } from '../window-look'
 import { narrowestWindowWithTopLinks } from '../window-widths'
 import { DeviceWindow } from './device-window'
 import { FittedPiece } from './fitted-piece'
+import type { PhoneChoice } from './phone-choice'
 import { Phones } from './phones'
 import { ShownPiece } from './shown-piece'
 import {
@@ -37,6 +38,9 @@ interface StageObjectProps {
   stageState: StageState
   // How far the title and the command box reach down beside a phone.
   wordsBesideHeight: number
+  // Null until somebody chooses.
+  chosenPhones: PhoneChoice | null
+  onPhonesChoose: (phones: PhoneChoice) => void
 }
 
 // Where the shadow of a tablet or a browser falls.
@@ -95,12 +99,16 @@ function Piece({
   device,
   stageState,
   wordsBesideHeight,
+  chosenPhones,
+  onPhonesChoose,
   room,
   isRoomKnown,
 }: PieceProps) {
   if (device == 'phone') {
     return (
       <Phones
+        chosenPhones={chosenPhones}
+        onChoose={onPhonesChoose}
         isRoomKnown={isRoomKnown}
         wordsBesideHeight={wordsBesideHeight}
         playground={playground}

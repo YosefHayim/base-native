@@ -88,7 +88,7 @@ async function tellsTheLightLeft({ canvas, userEvent }: PlayStep) {
     canvas.getByText(copy.showcaseUntil, { exact: false }),
   ).toBeVisible()
 
-  await userEvent.click(canvas.getByRole('button', { name: copy.showcaseNow }))
+  await userEvent.click(canvas.getByRole('button', { name: 'Back to 18:25' }))
   await expect(canvas.getByText('2 h 40')).toBeVisible()
 }
 

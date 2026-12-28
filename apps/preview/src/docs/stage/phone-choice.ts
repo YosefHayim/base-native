@@ -1,61 +1,24 @@
-import { useSyncExternalStore } from 'react'
+import {
+  createRememberedChoice,
+  useRememberedChoice,
+} from '../remembered-choice'
 
 export type PhoneChoice = 'iphone' | 'android' | 'both'
 
 export const PHONE_CHOICE_KEY = 'touchmade-phones'
 
-const listeners = new Set<() => void>()
+export const phoneChoices: PhoneChoice[] = ['iphone', 'android', 'both']
 
-// Used when the browser keeps nothing, and by the app on a phone.
-const memory: { choice: PhoneChoice | null } = { choice: null }
+const rememberedPhones = createRememberedChoice({
+  key: PHONE_CHOICE_KEY,
+  choices: phoneChoices,
+})
 
-// Which phones somebody chose. It stays for the next visit. Without a choice,
-// the window decides: see pickPhonesThatFit.
+export const { readChoice: readPhoneChoice, saveChoice: savePhoneChoice } =
+  rememberedPhones
+
+// Which phones somebody chose. Without a choice, the window decides: see
+// pickPhonesThatFit.
 export function usePhoneChoice() {
-  return useSyncExternalStore(subscribe, readPhoneChoice, readNoChoice)
-}
-
-export function savePhoneChoice(choice: PhoneChoice) {
-  memory.choice = choice
-
-  try {
-    globalThis.localStorage?.setItem(PHONE_CHOICE_KEY, choice)
-  } catch (error) {
-    // A private window can refuse. The choice then ends with this visit.
-    console.warn({ error })
-  }
-
-  for (const showChange of listeners) {
-    showChange()
-  }
-}
-
-export function readPhoneChoice(): PhoneChoice | null {
-  return memory.choice ?? readSavedChoice()
-}
-
-function readSavedChoice(): PhoneChoice | null {
-  const savedChoice = globalThis.localStorage?.getItem(PHONE_CHOICE_KEY)
-
-  switch (savedChoice) {
-    case 'iphone':
-    case 'android':
-    case 'both':
-      return savedChoice
-
-    default:
-      return null
-  }
-}
-
-function readNoChoice() {
-  return null
-}
-
-function subscribe(showChange: () => void) {
-  listeners.add(showChange)
-
-  return function stopListening() {
-    listeners.delete(showChange)
-  }
+  return useRememberedChoice(rememberedPhones)
 }

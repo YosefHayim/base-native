@@ -7,10 +7,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import { usePreparationOnRest } from './page-preparation'
+
 interface HoverLinkProps {
   href: Href
   style: StyleProp<ViewStyle>
-  hoveredStyle: StyleProp<ViewStyle>
+  // The rows of the list share one highlight instead.
+  hoveredStyle?: StyleProp<ViewStyle>
   children: ReactNode
   accessibilityLabel?: string
   // Leads to the page that is open.
@@ -27,13 +30,16 @@ export function HoverLink({
   isCurrent = false,
 }: HoverLinkProps) {
   const [isHovered, setIsHovered] = useState(false)
+  const { startResting, stopResting } = usePreparationOnRest(href)
 
   function handleHoverIn() {
     setIsHovered(true)
+    startResting()
   }
 
   function handleHoverOut() {
     setIsHovered(false)
+    stopResting()
   }
 
   return (
@@ -41,6 +47,8 @@ export function HoverLink({
       <Pressable
         accessibilityLabel={accessibilityLabel}
         style={StyleSheet.flatten([style, isHovered && hoveredStyle])}
+        onBlur={stopResting}
+        onFocus={startResting}
         onHoverIn={handleHoverIn}
         onHoverOut={handleHoverOut}
         {...(isCurrent && { 'aria-current': 'page' })}

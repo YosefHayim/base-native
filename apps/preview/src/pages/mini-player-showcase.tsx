@@ -12,40 +12,11 @@ import { Lyrics } from 'touchmade/lyrics'
 import { MiniPlayer } from 'touchmade/mini-player'
 import { TabBar, type TabBarTab } from 'touchmade/tab-bar'
 
-import lyricsCopy from '@/copy/lyrics.json'
 import copy from '@/copy/mini-player.json'
+import soundCopy from '@/copy/sound.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
-import { drawSongLevels } from '@/pages/audio-player-levels'
-import { Cover, type CoverArt } from '@/pages/mini-player-covers'
-import { usePretendSound } from '@/pages/mini-player-sound'
-
-interface SongDetails {
-  art: CoverArt
-  tint: string
-  levels: number[]
-  lines: typeof lyricsCopy.showcaseLines
-}
-
-const songDetails: SongDetails[] = [
-  {
-    art: 'windows',
-    tint: '#8a63c9',
-    levels: drawSongLevels(420),
-    lines: lyricsCopy.showcaseLines,
-  },
-  {
-    art: 'ferry',
-    tint: '#2f9a94',
-    levels: drawSongLevels(360),
-    lines: copy.ferryLines,
-  },
-  {
-    art: 'umbrella',
-    tint: '#ea6a48',
-    levels: drawSongLevels(480),
-    lines: copy.umbrellaLines,
-  },
-]
+import { Cover } from '@/pages/mini-player-covers'
+import { albumSongs, useAlbum } from '@/pages/use-album'
 
 const tabs: readonly TabBarTab[] = [
   {
@@ -72,36 +43,16 @@ const tabs: readonly TabBarTab[] = [
 ]
 
 const oneSpeed = [1]
-const FIRST_POSITION = 45.6
 
 export function MiniPlayerShowcase() {
-  const [songNumber, setSongNumber] = useState(0)
   const [tabBarHeight, setTabBarHeight] = useState(64)
-  const song = copy.showcaseSongs[songNumber]
-  const details = songDetails[songNumber]
-  const sound = usePretendSound({
-    seconds: song?.seconds ?? 0,
-    startPosition: FIRST_POSITION,
-  })
+  const { song, songNumber, sound, playSong, playNext, playPrevious } =
+    useAlbum(8.8)
 
-  if (song == null || details == null) {
-    return null
-  }
+  let secondLine = copy.showcaseBand
 
-  function playSong(nextNumber: number) {
-    setSongNumber(nextNumber)
-    sound.setPosition(0)
-    sound.setIsPlaying(true)
-  }
-
-  function playNext() {
-    playSong((songNumber + 1) % copy.showcaseSongs.length)
-  }
-
-  function playPrevious() {
-    const last = copy.showcaseSongs.length - 1
-
-    playSong((songNumber + last) % copy.showcaseSongs.length)
+  if (sound.problem != null) {
+    secondLine = soundCopy[sound.problem]
   }
 
   function measureTabBar(event: LayoutChangeEvent) {
@@ -126,7 +77,7 @@ export function MiniPlayerShowcase() {
 
         <View>
           {Array.from(
-            copy.showcaseSongs.entries(),
+            albumSongs.entries(),
             function showSong([rowNumber, listed]) {
               const isCurrent = rowNumber == songNumber
 
@@ -161,38 +112,42 @@ export function MiniPlayerShowcase() {
         </View>
 
         <MiniPlayer
-          cover={<Cover art={details.art} />}
-          description={copy.showcaseBand}
+          cover={<Cover art={song.art} />}
+          description={secondLine}
+          loading={sound.isLoading}
           onNext={playNext}
           onPlayingChange={sound.setIsPlaying}
           panel={
             <Lyrics
               key={song.id}
-              lines={details.lines}
+              lines={song.lines}
               onSeek={sound.setPosition}
-              playing={sound.isPlaying}
+              playing={sound.isPlaying && sound.isLoading == false}
               position={sound.position}
               style={looks.lyrics}
             />
           }
           playing={sound.isPlaying}
           position={sound.position}
-          seconds={song.seconds}
+          seconds={song.track.seconds}
           tabBarHeight={tabBarHeight}
-          tint={details.tint}
+          tint={song.tint}
           title={song.title}
         >
           <AudioPlayer
-            levels={details.levels}
+            levels={song.track.levels}
+            loading={sound.isLoading}
             onNext={playNext}
             onPlayingChange={sound.setIsPlaying}
             onPrevious={playPrevious}
             onSeek={sound.setPosition}
+            onVolumeChange={sound.setVolume}
             playing={sound.isPlaying}
             position={sound.position}
-            seconds={song.seconds}
+            seconds={song.track.seconds}
             skipSeconds={0}
             speeds={oneSpeed}
+            volume={sound.volume}
           />
         </MiniPlayer>
       </View>

@@ -11,12 +11,7 @@ import { AndroidPhoneSign, BothPhonesSign, IphoneSign } from '../website-signs'
 import { DeviceWindow } from './device-window'
 import { FittedPiece } from './fitted-piece'
 import { GlidingPhone } from './gliding-phone'
-import {
-  type PhoneChoice,
-  readPhoneChoice,
-  savePhoneChoice,
-  usePhoneChoice,
-} from './phone-choice'
+import { type PhoneChoice, readPhoneChoice } from './phone-choice'
 import { pickPhonesThatFit, placePhones } from './phone-places'
 import { ShownPiece } from './shown-piece'
 import { LEAST_TIMES_ON_PHONE, phoneRoom } from './stage-sizes'
@@ -36,6 +31,9 @@ interface PhonesProps {
   isRoomKnown: boolean
   // How far the title and the command box reach down beside the phones.
   wordsBesideHeight: number
+  // Null until somebody chooses.
+  chosenPhones: PhoneChoice | null
+  onChoose: (phones: PhoneChoice) => void
 }
 
 const phoneSegments: Segment<PhoneChoice>[] = [
@@ -59,12 +57,12 @@ export function Phones({
   room,
   isRoomKnown,
   wordsBesideHeight,
+  chosenPhones,
+  onChoose,
 }: PhonesProps) {
   const wasBuiltAhead = useWasBuiltAhead()
   const [hint, setHint] = useState<string | undefined>()
   const [chosenAt, setChosenAt] = useState(0)
-
-  const chosenPhones = usePhoneChoice()
 
   const isWaiting = wasBuiltAhead && isRoomKnown == false
   let choice = chosenPhones ?? pickPhonesThatFit(room.width)
@@ -97,7 +95,7 @@ export function Phones({
 
   function choosePhones(nextChoice: PhoneChoice) {
     setChosenAt(Date.now())
-    savePhoneChoice(nextChoice)
+    onChoose(nextChoice)
   }
 
   function showPhone(kind: PhoneKind) {

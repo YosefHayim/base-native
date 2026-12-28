@@ -1,33 +1,74 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
-import { MapStops } from 'touchmade/map-stops'
+import { type MapStop, MapStops } from 'touchmade/map-stops'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/map-stops.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
-import { readWalkingMinutes, renderTown } from '@/pages/map-stops-town'
+import { createWalk, startFromYou } from '@/pages/map-stops-around-you'
+import {
+  createTownAround,
+  readWalkingMinutes,
+  renderTown,
+} from '@/pages/map-stops-town'
+import { writeDistance } from '@/place/geography'
+import { useMyPlace } from '@/place/my-place'
+import type { RememberedPlace } from '@/place/remembered-place'
+import { UseMyLocation } from '@/place/use-my-location'
 
 const HALF_PAST_NINE = 570
 
 export function MapStopsShowcase() {
+  const { place } = useMyPlace()
+  const [stops, setStops] = useState<MapStop[]>(copy.stops)
+  const trip = planTrip(stops, place)
+
   return (
     <ShowcaseSheet>
       <View style={looks.words}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>{copy.showcaseLine}</Text>
+        <Text style={looks.title}>{trip.title}</Text>
+        <Text style={looks.line}>{trip.line}</Text>
       </View>
+
+      <UseMyLocation reason={copy.placeReason} />
 
       <MapStops
         defaultOpen
-        defaultStops={copy.stops}
         entrance="none"
-        readTravelMinutes={readWalkingMinutes}
+        onStopsChange={setStops}
+        readTravelMinutes={trip.readTravelMinutes}
         startsAt={HALF_PAST_NINE}
+        stops={trip.stops}
         style={looks.map}
       >
-        {renderTown}
+        {trip.renderMap}
       </MapStops>
     </ShowcaseSheet>
   )
+}
+
+function planTrip(stops: MapStop[], place: RememberedPlace | null) {
+  if (place == null) {
+    return {
+      title: copy.showcaseTitle,
+      line: copy.showcaseLine,
+      stops,
+      readTravelMinutes: readWalkingMinutes,
+      renderMap: renderTown,
+    }
+  }
+
+  const walk = createWalk(place)
+  const meters = walk.measureMeters(stops)
+
+  return {
+    title: copy.aroundYouTitle,
+    line: `${copy.aroundYouLine}, ${writeDistance(meters)}`,
+    stops: startFromYou(stops),
+    readTravelMinutes: walk.readMinutes,
+    renderMap: createTownAround(place),
+  }
 }
 
 const looks = StyleSheet.create({

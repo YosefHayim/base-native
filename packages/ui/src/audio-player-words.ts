@@ -17,6 +17,9 @@ export interface AudioPlayerWords {
   chapters: string
   scrubHint: string
   finer: string
+  volume: string
+  mute: string
+  unmute: string
 }
 
 export const englishAudioPlayerWords = {
@@ -38,4 +41,7 @@ export const englishAudioPlayerWords = {
     return `Speed, ${speed}×`
   },
   chapters: 'Chapters',
+  volume: 'Volume',
+  mute: 'Mute',
+  unmute: 'Unmute',
 }

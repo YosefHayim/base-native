@@ -94,7 +94,11 @@ export function DeviceWindow({
   })
 
   return (
-    <View aria-busy={moment == 'picture'} style={looks.device}>
+    <View
+      aria-busy={moment == 'picture'}
+      style={looks.device}
+      testID="app-screen"
+    >
       {/* It can't be used yet, so nobody loses what they did on it. */}
       {moment != 'alive' && (
         <View aria-hidden inert style={looks.picture}>
@@ -163,6 +167,8 @@ export function DevicePiece({ showcase, playground }: DevicePieceProps) {
       setSentState(readSentState())
     }
 
+    // The scrollbars of a browser don't belong on it: see scroll-rules.ts.
+    document.documentElement.setAttribute('data-in-device', 'true')
     window.addEventListener(STAGE_EVENT, readAgain)
     window.parent.dispatchEvent(new Event(DEVICE_READY_EVENT))
 

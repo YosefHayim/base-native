@@ -25,6 +25,7 @@ import {
   readTimeLeft,
   SIDE_REACH,
 } from './audio-player-rules'
+import { AudioPlayerVolume } from './audio-player-volume'
 import {
   AudioPlayerWave,
   describePlace,
@@ -50,6 +51,11 @@ interface AudioPlayerProps {
   onSeek?: (seconds: number) => void
   playing?: boolean
   onPlayingChange?: (playing: boolean) => void
+  // Play was pressed, and the sound is still on its way.
+  loading?: boolean
+  // From 0, muted, to 1. Shown only together with onVolumeChange.
+  volume?: number
+  onVolumeChange?: (volume: number) => void
   speed?: number
   onSpeedChange?: (speed: number) => void
   speeds?: readonly number[]
@@ -70,6 +76,9 @@ interface AudioPlayerProps {
   chaptersLabel?: string
   scrubHint?: string
   finerLabel?: string
+  volumeLabel?: string
+  muteLabel?: string
+  unmuteLabel?: string
 }
 
 export function AudioPlayer({
@@ -80,6 +89,9 @@ export function AudioPlayer({
   onSeek,
   playing,
   onPlayingChange,
+  loading = false,
+  volume = 1,
+  onVolumeChange,
   speed,
   onSpeedChange,
   speeds = COMMON_SPEEDS,
@@ -100,6 +112,9 @@ export function AudioPlayer({
   chaptersLabel,
   scrubHint,
   finerLabel,
+  volumeLabel,
+  muteLabel,
+  unmuteLabel,
 }: AudioPlayerProps) {
   const words = useWords('audioPlayer', englishAudioPlayerWords, {
     play: playLabel,
@@ -110,6 +125,9 @@ export function AudioPlayer({
     chapters: chaptersLabel,
     scrubHint,
     finer: finerLabel,
+    volume: volumeLabel,
+    mute: muteLabel,
+    unmute: unmuteLabel,
   })
 
   // The app's own word is only the first part of the sentence.
@@ -148,14 +166,15 @@ export function AudioPlayer({
 
   const isPlaying = playing ?? ownPlaying
   const currentSpeed = speed ?? ownSpeed
+  const isHeard = isPlaying && loading == false
 
   const { shown, moveTo } = usePlayingPosition({
     position,
     defaultPosition,
-    playing: isPlaying,
+    playing: isHeard,
     seconds,
     speed: currentSpeed,
-    updatesPerSecond: 12,
+    updatesPerSecond: 20,
     onEnd: function stopAtTheEnd() {
       changePlaying(false)
     },
@@ -321,6 +340,7 @@ export function AudioPlayer({
           levels={levels}
           onScrub={setScrub}
           onSeek={seek}
+          playing={isHeard}
           position={shownPosition}
           scrub={scrub}
           seconds={seconds}
@@ -365,6 +385,7 @@ export function AudioPlayer({
           <Pressable
             accessibilityLabel={playWords}
             accessibilityRole="button"
+            aria-busy={isPlaying && loading}
             disabled={disabled}
             onPress={togglePlaying}
             style={function pickPlayLook({ pressed }) {
@@ -373,6 +394,7 @@ export function AudioPlayer({
           >
             <PlayPauseMark
               color={design.primaryForeground}
+              loading={loading}
               playing={isPlaying}
               side={30}
             />
@@ -400,6 +422,17 @@ export function AudioPlayer({
           {hasLowerTracks && nextButton}
           {chaptersSide}
         </PlayingDirection>
+      )}
+
+      {onVolumeChange != null && (
+        <AudioPlayerVolume
+          disabled={disabled}
+          label={words.volume}
+          muteLabel={words.mute}
+          onVolumeChange={onVolumeChange}
+          unmuteLabel={words.unmute}
+          volume={volume}
+        />
       )}
 
       {showsChapters && (

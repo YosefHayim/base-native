@@ -67,8 +67,8 @@
       "needsSvg": false
     },
     "npx touchmade add audio-player": {
-      "files": 33,
-      "kilobytes": 136,
+      "files": 43,
+      "kilobytes": 199,
       "needsSvg": true
     },
     "npx touchmade add avatar": {
@@ -103,7 +103,7 @@
     },
     "npx touchmade add brand-icon": {
       "files": 19,
-      "kilobytes": 104,
+      "kilobytes": 133,
       "needsSvg": true
     },
     "npx touchmade add breadcrumb": {
@@ -258,7 +258,7 @@
     },
     "npx touchmade add compass-field": {
       "files": 23,
-      "kilobytes": 96,
+      "kilobytes": 98,
       "needsSvg": true
     },
     "npx touchmade add confetti": {
@@ -762,8 +762,8 @@
       "needsSvg": true
     },
     "npx touchmade add lyrics": {
-      "files": 31,
-      "kilobytes": 133,
+      "files": 33,
+      "kilobytes": 139,
       "needsSvg": true
     },
     "npx touchmade add map-stops": {
@@ -837,13 +837,13 @@
       "needsSvg": true
     },
     "npx touchmade add mini-player": {
-      "files": 34,
-      "kilobytes": 152,
+      "files": 38,
+      "kilobytes": 168,
       "needsSvg": true
     },
     "npx touchmade add mobile-app-store-buttons": {
       "files": 21,
-      "kilobytes": 111,
+      "kilobytes": 140,
       "needsSvg": true
     },
     "npx touchmade add model-selector": {
@@ -1288,12 +1288,12 @@
     },
     "npx touchmade add sign-in-screen": {
       "files": 36,
-      "kilobytes": 167,
+      "kilobytes": 196,
       "needsSvg": true
     },
     "npx touchmade add sign-up-screen": {
       "files": 39,
-      "kilobytes": 181,
+      "kilobytes": 210,
       "needsSvg": true
     },
     "npx touchmade add signature-pad": {
@@ -1313,7 +1313,7 @@
     },
     "npx touchmade add social-button": {
       "files": 43,
-      "kilobytes": 181,
+      "kilobytes": 211,
       "needsSvg": true
     },
     "npx touchmade add sort-deck": {
@@ -1572,18 +1572,18 @@
       "needsSvg": true
     },
     "npx touchmade add video-player": {
-      "files": 22,
-      "kilobytes": 96,
+      "files": 27,
+      "kilobytes": 117,
       "needsSvg": true
     },
     "npx touchmade add video-trimmer": {
-      "files": 34,
-      "kilobytes": 152,
+      "files": 36,
+      "kilobytes": 159,
       "needsSvg": true
     },
     "npx touchmade add voice-note": {
-      "files": 27,
-      "kilobytes": 131,
+      "files": 29,
+      "kilobytes": 138,
       "needsSvg": true
     },
     "npx touchmade add voice-orb": {

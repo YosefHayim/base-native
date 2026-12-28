@@ -1,0 +1,21 @@
+{
+  "use": "Use my location",
+  "asking": "Waiting for your answer",
+  "tryAgain": "Try again",
+  "forget": "Forget my location",
+  "why": "It stays in this browser.",
+  "askingLine": "Your browser asks you now. The answer stays in this browser.",
+  "noAnswerLine": "No answer yet. You can still answer your browser, or ask again.",
+  "refusedLine": "Your browser said no. Allow location in its site settings, then try again.",
+  "notFoundLine": "Your device could not find where it is. Turn on its location, then try again.",
+  "notSupportedLine": "This browser can't tell where you are, so the invented place stays.",
+  "near": "Near",
+  "within": "within",
+  "roughly": "Roughly",
+  "phoneStep": {
+    "title": "Ask for the place on a phone",
+    "note": "The app gives the place and the component draws it. expo-location asks the phone. Ask after a press, never when the app opens, and write the reason in app.json.",
+    "npmCommand": "npx expo install expo-location",
+    "sample": "import * as Location from 'expo-location'\n\n// In app.json, under plugins:\n// [\"expo-location\", { \"locationWhenInUsePermission\": \"Shows distances from where you are.\" }]\n\nexport async function findMyPlace() {\n  const answer = await Location.requestForegroundPermissionsAsync()\n\n  if (answer.granted == false) {\n    return null\n  }\n\n  const { coords } = await Location.getCurrentPositionAsync({\n    accuracy: Location.Accuracy.Balanced,\n  })\n\n  return { latitude: coords.latitude, longitude: coords.longitude }\n}"
+  }
+}

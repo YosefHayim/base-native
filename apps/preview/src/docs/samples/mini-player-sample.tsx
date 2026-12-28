@@ -5,7 +5,7 @@ import { MiniPlayer } from 'touchmade/mini-player'
 import copy from '@/copy/mini-player.json'
 import { Cover } from '@/pages/mini-player-covers'
 
-const song = copy.showcaseSongs[1]
+const song = copy.showcaseSongs.ferry
 
 function stayStill() {}
 
@@ -26,7 +26,7 @@ export function MiniPlayerSample() {
         playing={true}
         position={74}
         seconds={178}
-        title={song?.title ?? ''}
+        title={song.title}
       >
         {null}
       </MiniPlayer>

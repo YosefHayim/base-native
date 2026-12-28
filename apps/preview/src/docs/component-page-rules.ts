@@ -3,7 +3,8 @@
 
 const MOVE = 'cubic-bezier(0.22,0.8,0.24,1)'
 
-const STAGE_HEIGHT = 'clamp(640px,calc(100dvh - 112px),940px)'
+const STAGE_HEIGHT =
+  'clamp(640px,calc(100dvh - 112px - var(--news-height)),940px)'
 const SHEET_HEIGHT = 'min(340px,40dvh)'
 
 const TIP_LOOK = [
@@ -26,23 +27,24 @@ const TIP_LOOK = [
 const signs = '[data-testid=website-signs] a'
 const dockSigns = '#stage-dock [aria-label]:is(button,[role=button])'
 
+const phoneCodeSign = '#stage-phone-code [aria-label]:is(button,[role=button])'
+const allSigns = `:is(${signs},${dockSigns},${phoneCodeSign})`
+
 const tipRules = [
-  `${signs}::after,${dockSigns}::after{${TIP_LOOK}}`,
+  `${allSigns}::after{${TIP_LOOK}}`,
   `${dockSigns}::after{bottom:calc(100% + 10px)}`,
+  `${phoneCodeSign}::after{top:calc(100% + 6px)}`,
   `#docs-top-bar ${signs}::after{top:calc(100% + 2px)}`,
   `#docs-footer ${signs}::after{bottom:calc(100% + 2px)}`,
-  `@media (hover:hover){:is(${signs},${dockSigns}):hover::after{opacity:1;transform:translate(-50%,0)}}`,
-  `:is(${signs},${dockSigns}):focus-visible::after{opacity:1;transform:translate(-50%,0)}`,
+  `@media (hover:hover){${allSigns}:hover::after{opacity:1;transform:translate(-50%,0)}}`,
+  `${allSigns}:focus-visible::after{opacity:1;transform:translate(-50%,0)}`,
 ]
 
 const listRules = [
   `#docs-list{transition:opacity .24s,transform .3s ${MOVE},visibility .3s}`,
-  '#docs-list-groups{scrollbar-width:none;mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}',
-  `#docs-list [role=group]{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s ${MOVE},visibility .28s}`,
-  '#docs-list [aria-expanded=true]+[role=group]{grid-template-rows:1fr;visibility:visible}',
-  `#docs-list [data-testid=group-arrow]{transition:transform .24s ${MOVE}}`,
-  '#docs-list [aria-expanded=true]>[data-testid=group-arrow]{transform:rotate(90deg)}',
-  '[dir=rtl] #docs-list [aria-expanded=false]>[data-testid=group-arrow]{transform:scaleX(-1)}',
+  // 12 pixels at the end belong to the scrollbar, in a drawer of any width too.
+  '#docs-list{container-type:inline-size}',
+  '#docs-list-groups>*{width:calc(100cqi - 12px)}',
 ]
 
 // Screens show a very soft gradient in steps, which look like stripes. A grain
@@ -66,12 +68,16 @@ const stageRules = [
   '#stage-end{background:linear-gradient(180deg,transparent,var(--tm-background))}',
   `#stage-light::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,${encodeURIComponent(GRAIN)}");mix-blend-mode:overlay;opacity:.07}`,
   '#stage-description{text-wrap:pretty}',
+  // Room for three lines, so the phone below stands at the same place on almost
+  // every page.
+  '@media (width < 960px){#stage-description{min-height:3lh}}',
   // The picture of all the stage, which fades when the theme changes.
   '#stage-pictures:has(#preview){z-index:4}',
-  // The component arrives once. Later the stage only changes: see
-  // stage-movement.web.ts. The switch above the phones can be pressed at once.
-  `#preview:not([data-changed]) :is(#stage-object:not(:has(#stage-phones)),#stage-phones){animation:stageEnter .6s ${MOVE}}`,
-  '@keyframes stageEnter{from{opacity:0;transform:translateY(26px) scale(.985)}}',
+  // Until the page knows what was chosen: see early-choices.web.tsx. On a slow
+  // connection the light breathes meanwhile.
+  '[data-waits-for-choices] :is(#stage-middle,#stage-dock){visibility:hidden}',
+  '[data-waits-for-choices] #stage-beam{animation:stageWait 1.8s ease-in-out .6s infinite alternate}',
+  '@keyframes stageWait{to{opacity:.35}}',
   '#stage-code [data-testid=code]{white-space:pre}',
   '#stage-code [data-testid=changed-line]{animation:codeChange 1.8s ease-out forwards}',
   '@keyframes codeChange{0%,45%{opacity:1}100%{opacity:0}}',
@@ -79,6 +85,9 @@ const stageRules = [
   '#stage-middle{display:grid;grid-template:1fr/minmax(0,1fr)}',
   '#stage-middle>*{grid-area:1/1}',
   '#stage-dock{position:sticky;bottom:16px;backdrop-filter:blur(24px) saturate(1.4)}',
+  // In a narrow window it would hide the component, so it stands below it. Only
+  // the settings need it beside them.
+  '@media (width < 640px){#preview:not(:has(#stage-settings-place)) #stage-dock{position:relative;bottom:auto}}',
   `[data-testid=segment-thumb]{transition:transform .34s ${MOVE},width .34s ${MOVE}}`,
   '#stage-phone-switch{backdrop-filter:blur(24px) saturate(1.4)}',
   // Where two phones don't fit, they slide sideways and stop in the middle.
@@ -100,7 +109,6 @@ const stageRules = [
 const settingsRules = [
   `#stage-settings{backdrop-filter:blur(24px);animation:settingsEnter .36s ${MOVE}}`,
   '@keyframes settingsEnter{from{opacity:0;transform:translateX(40px)}}',
-  '#stage-settings-list{scrollbar-width:thin}',
   '#stage-settings-with-more{mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}',
   `#stage-glide,#stage-dock{transition:transform .36s ${MOVE}}`,
   '@media (width >= 960px){#stage-glide{transform:translateX(var(--stage-shift,0px)) scale(var(--stage-scale,1))}#stage-dock{transform:translateX(var(--stage-shift,0px))}}',
@@ -122,7 +130,7 @@ const barRules = [
   '#section-links a::after{content:attr(aria-keyshortcuts);position:absolute;top:5px;inset-inline-end:-12px;color:var(--tm-mutedForeground);font:500 10px/12px system-ui,sans-serif;opacity:0;transition:opacity .16s}',
   '@media (hover:hover){#section-links a:hover::after{opacity:1}}',
   '#installation,#usage,#examples,#api-reference,#similar{scroll-margin-top:52px}',
-  '#docs-scroller{scrollbar-gutter:stable;overscroll-behavior:none}',
+  '#docs-scroller{overscroll-behavior:none}',
 ]
 
 // The tiles of the examples, for every window. See sample-cell-width.ts.
