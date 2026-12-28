@@ -14,6 +14,10 @@ test('people without a mouse, or with more contrast, keep their own cursor', () 
   expect(conditions).toContain('(forced-colors:none)')
 })
 
+test('a cursor never makes the browser look at the whole page again when something moves', () => {
+  expect(cursorRules).not.toContain(':has(')
+})
+
 test('every cursor has a picture for sharp screens and one of the system', () => {
   const systemCursors = [
     'default',

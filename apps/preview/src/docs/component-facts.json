@@ -1616,5 +1616,33 @@
       "kilobytes": 246,
       "needsSvg": true
     }
-  }
+  },
+  "switchFiles": [
+    "switch.tsx",
+    "web-touches.ts",
+    "use-selection-motion.ts",
+    "moving-marker-shape.ts",
+    "design-provider.tsx",
+    "vibration.ts",
+    "language.ts",
+    "design-color-sheet.web.tsx",
+    "design.ts",
+    "people-look.ts",
+    "people-description.ts",
+    "moving-number-piece.tsx",
+    "use-reduced-motion.ts",
+    "text.tsx",
+    "shared-direction.ts",
+    "native-driver.ts",
+    "digit-reel.tsx",
+    "entrance.tsx",
+    "brand-colors.ts",
+    "design-color-sheet.tsx",
+    "use-marker-drag.ts",
+    "switch-slide.ts",
+    "switch-places.ts",
+    "moving-marker.tsx",
+    "use-moving-pose.ts",
+    "direction.tsx"
+  ]
 }

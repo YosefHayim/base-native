@@ -3,16 +3,8 @@
   "headline": "The component library",
   "headlineEnd": "for React Native and Expo",
   "introduction": "{count} components that you copy into your app and edit like the rest of your code. Try them below, they all work.",
-  "browse": "Browse components",
-  "installCommand": "npx touchmade add button",
   "copyCommand": "Copy {command}",
   "copied": "Copied",
-  "designBar": "Try your own design",
-  "squareCorners": "Square corners",
-  "softCorners": "Soft corners",
-  "roundCorners": "Round corners",
-  "light": "Light",
-  "dark": "Dark",
   "teamTitle": "Team",
   "teamInvite": "Invite someone",
   "team": [
@@ -27,17 +19,6 @@
   "weeklyReport": "Weekly report",
   "volume": "Volume",
   "saveChanges": "Save changes",
-  "groupsTitle": "Browse all {count} components",
-  "groupsTitleEnd": "from a plain button to a seat map",
-  "groups": "Groups",
-  "wholeGroup": "See all {count} in {group}",
-  "fileTitle": "Add a component with one command",
-  "fileTitleEnd": "and edit the file it puts in your app",
-  "fileLine": "Pick another width and watch the switch change with the code. If you run the command again later, the files you edited are left alone.",
-  "fileCommand": "npx touchmade add switch",
-  "fileFolder": "components/ui",
-  "fileSwitch": "Your switch",
-  "fileSetting": "TRACK_WIDTH",
   "devicesTitle": "Write the screen once",
   "devicesTitleEnd": "and run it on iPhone, Android and the web",
   "devicesLine": "Move some money in one of these and the other two follow, because all three show the same component.",
@@ -64,56 +45,6 @@
   "bankFreezeLine": "Stops every payment",
   "bankGoal": "Trip to Lisbon",
   "bankAdd": "Add €50",
-  "factsTitle": "Already taken care of",
-  "factsTitleEnd": "so you can work on your own screens",
-  "facts": [
-    {
-      "title": "Screen readers",
-      "line": "Roles and states are already set for VoiceOver and TalkBack."
-    },
-    {
-      "title": "Reduced motion",
-      "line": "Animations follow the setting people choose on their phone."
-    },
-    {
-      "title": "Light and dark mode",
-      "line": "Set your brand color once and both modes use it."
-    },
-    {
-      "title": "Plain React Native styles",
-      "line": "Built on StyleSheet and Animated, with no styling library to install."
-    },
-    {
-      "title": "Types and tests",
-      "line": "Every prop is typed, and tests cover how the components behave."
-    },
-    {
-      "title": "MIT license",
-      "line": "Use it in client work and in products you sell."
-    }
-  ],
-  "heardVolume": "Volume",
-  "heardOn": "Weekly report, switch, on",
-  "heardOff": "Weekly report, switch, off",
-  "heardSlider": "Volume, slider, 60%",
-  "heardButton": "Save changes, button",
-  "motionSetting": "Reduce Motion",
-  "motionTable": "Table for two",
-  "motionTime": "Friday, 19:30",
-  "motionConfirm": "Confirm",
-  "typeProblem": "Type '\"press\"' is not assignable to\ntype 'ConfirmSliderGesture | undefined'.",
-  "testNames": [
-    "A short press does nothing",
-    "Holding it confirms",
-    "A screen reader can confirm"
-  ],
-  "licenseName": "MIT",
-  "licenseLine": "Use, change and sell",
-  "licenseStudio": "Harbor Studio",
-  "licenseProduct": "Booking app",
-  "licensePrice": "€49",
-  "endingTitle": "Start with a button",
-  "start": "Get started",
   "stayName": "Alfama studio",
   "stayInitials": "AS",
   "stayPlace": "Lisbon, 2 guests",
