@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server'
+import { Avatar } from 'touchmade/avatar'
 import { createDesign } from 'touchmade/design'
 import { DesignProvider } from 'touchmade/design-provider'
 import type { DrawnPersonProps, PeopleLook } from 'touchmade/people-look'
@@ -36,6 +37,12 @@ function drawAt(size: number) {
     </DesignProvider>,
   )
 }
+
+test('an avatar is seen in its first frame, like the name beside it', function checkFirstFrame() {
+  const firstFrame = renderToStaticMarkup(<Avatar name="Maya Levin" />)
+
+  expect(firstFrame).not.toContain('opacity:0')
+})
 
 test.each([24, 32, 40, 47])(
   'a person of %i points never blinks',
