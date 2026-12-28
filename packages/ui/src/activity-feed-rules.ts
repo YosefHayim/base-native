@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react'
+import type { DrawnPerson } from './people-description'
 
 export interface ActivityChange {
   id: string
   personName: string
   // The address of a photo. Without one the person is drawn.
   photo?: string
+  // How the drawn person looks, as in Avatar.
+  person?: Partial<DrawnPerson>
   // Follows the name, such as "approved the quote".
   action: string
   timeLabel: string

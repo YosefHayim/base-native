@@ -119,7 +119,7 @@
     {
       "name": "items",
       "kind": "readonly ActivityItem[]",
-      "notes": "One entry for each thing: id, title and changes, the newest first. A change has id, personName, action and timeLabel, and if you like photo, note and unread. An item can also have content, any view below its words, such as an Attachment with a file. Required."
+      "notes": "One entry for each thing: id, title and changes, the newest first. A change has id, personName, action and timeLabel, and if you like photo, person (how the drawn face looks, as in Avatar), note and unread. An item can also have content, any view below its words, such as an Attachment with a file. Required."
     },
     {
       "name": "onItemPress",

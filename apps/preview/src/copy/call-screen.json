@@ -31,7 +31,7 @@
     {
       "name": "person",
       "kind": "CallPerson",
-      "notes": "{ name, photo? }: who is on the other end. Required."
+      "notes": "{ name, photo?, person? }: who is on the other end. person is how their drawn face looks, as in Avatar. Required."
     },
     {
       "name": "onEnd",

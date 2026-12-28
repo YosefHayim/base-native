@@ -1,9 +1,11 @@
 import { EditProfileScreen } from 'touchmade/edit-profile-screen'
+import { describePerson } from 'touchmade/people-from-name'
 
 import copy from '@/copy/edit-profile-screen.json'
 import en from '@/en.json'
 
 import { exampleApp, listAnswers } from '../example-app'
+import { noa } from '../example-people'
 import { createPlayground, runsLine } from '../playground-section/playground'
 
 const refuseUserName = exampleApp.saysNo({
@@ -45,6 +47,7 @@ export const editProfileScreenPlayground = createPlayground({
   start: (
     <EditProfileScreen
       defaultProfile={copy.profile}
+      person={describePerson(copy.profile.name, noa)}
       onBack={exampleApp.opensAnotherScreen}
       onCheckUserName={findTaken}
       onChoosePicture={exampleApp.opensAnotherScreen}
@@ -71,4 +74,5 @@ export const editProfileScreenPlayground = createPlayground({
     onChoosePicture: opensScreen,
     onBack: opensScreen,
   },
+  dataTypes: { person: 'DrawnPerson' },
 })

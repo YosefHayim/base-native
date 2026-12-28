@@ -1,7 +1,7 @@
 import { IncomingCallScreen } from 'touchmade/incoming-call-screen'
 
 import copy from '@/copy/incoming-call-screen.json'
-import { YouAtHome } from '@/docs/call-pictures-example'
+import { noaCalling, YouAtHome } from '@/docs/call-pictures-example'
 import { exampleApp } from '@/docs/example-app'
 import { FULL_PHONE_INSETS } from '@/docs/phone-stage'
 import type { ScreenStep } from '@/docs/played-screen'
@@ -30,7 +30,7 @@ export function IncomingCallScreenPreview() {
           callId="noa-calls"
           insets={FULL_PHONE_INSETS}
           kind="video"
-          person={{ name: copy.person }}
+          person={noaCalling}
           picture={<YouAtHome />}
           onAccept={exampleApp.neverAnswers}
           onDecline={exampleApp.opensAnotherScreen}
@@ -86,7 +86,7 @@ function VoiceCall({ hasMissed = false }: VoiceCallProps) {
     <IncomingCallScreen
       callId="noa-calls"
       note={note}
-      person={{ name: copy.person }}
+      person={noaCalling}
       status={status}
       onAccept={exampleApp.losesConnection}
       onCallBack={exampleApp.opensAnotherScreen}

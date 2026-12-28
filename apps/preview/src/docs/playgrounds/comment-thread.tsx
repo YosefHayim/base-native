@@ -2,6 +2,7 @@ import { CommentThread } from 'touchmade/comment-thread'
 
 import copy from '@/copy/comment-thread.json'
 
+import { giveFace } from '../example-people'
 import {
   changesSetting,
   createPlayground,
@@ -20,13 +21,13 @@ export const commentThreadPlayground = createPlayground({
       defaultComments={[
         {
           id: 'question',
-          author: { id: 'ines', name: 'Inês Duarte' },
+          author: giveFace(copy.people.ines),
           text: copy.sampleComment,
           timeLabel: '09:12',
         },
         {
           id: 'answer',
-          author: { id: 'noa', name: 'Noa Peretz' },
+          author: giveFace(copy.people.noa),
           text: copy.sampleAnswer,
           timeLabel: '09:40',
         },
@@ -36,7 +37,7 @@ export const commentThreadPlayground = createPlayground({
       resolved={false}
       resolvedNote={copy.showcaseResolvedNote}
       style={threadWidth}
-      user={{ id: 'noa', name: 'Noa Peretz' }}
+      user={giveFace(copy.people.noa)}
       onResolvedChange={changesSetting('resolved')}
     />
   ),
@@ -44,6 +45,6 @@ export const commentThreadPlayground = createPlayground({
   kinds: {
     number: { type: 'number', least: 1, most: 99, step: 1 },
   },
-  dataTypes: { defaultComments: 'ThreadComment[]' },
+  dataTypes: { defaultComments: 'ThreadComment[]', user: 'CommentAuthor' },
   isWide: true,
 })

@@ -3,6 +3,7 @@ import { ShareSheet } from 'touchmade/share-sheet'
 
 import copy from '@/copy/share-sheet.json'
 
+import { giveFace } from '../example-people'
 import {
   changesSetting,
   changesSettingTo,
@@ -16,7 +17,7 @@ export const shareSheetPlayground = createPlayground({
     'touchmade/button': { Button },
     'touchmade/share-sheet': { ShareSheet },
   },
-  dataTypes: { targets: 'ShareTarget[]' },
+  dataTypes: { people: 'SharePerson[]', targets: 'ShareTarget[]' },
   start: (
     <>
       <Button
@@ -26,7 +27,7 @@ export const shareSheetPlayground = createPlayground({
       <ShareSheet
         onOpenChange={changesSetting('open')}
         open={false}
-        people={[{ id: 'noa', name: copy.noa }]}
+        people={[giveFace({ id: 'noa', name: copy.noa })]}
         targets={[{ id: 'mail', label: copy.mail, icon: 'mail' }]}
         title={copy.recipe}
         url={copy.address}

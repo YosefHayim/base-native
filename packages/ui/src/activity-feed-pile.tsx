@@ -136,7 +136,7 @@ function Person({ place, lineTop, pileTop, isNewcomer }: PersonProps) {
         },
       ]}
     >
-      <Avatar entrance="none" name={change.personName}>
+      <Avatar entrance="none" name={change.personName} person={change.person}>
         {change.photo != null && <AvatarImage src={change.photo} />}
       </Avatar>
 

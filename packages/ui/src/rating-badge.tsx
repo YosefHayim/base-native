@@ -165,7 +165,8 @@ function writeLeafPlace({ x, y, turn, scale }: WreathLeaf) {
 }
 
 // With an entrance the leaves light up from the bottom.
-function pickFirstRating(entrance: EntrancePreset, rating: number) {
+// Null is an app that chose no entrance, so the badge comes in the usual way.
+function pickFirstRating(entrance: EntrancePreset | null, rating: number) {
   if (entrance == 'none') {
     return rating
   }

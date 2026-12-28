@@ -3,6 +3,7 @@ import { UnlockScreen } from 'touchmade/unlock-screen'
 
 import copy from '@/copy/unlock-screen.json'
 import { exampleApp } from '@/docs/example-app'
+import { giveFace } from '@/docs/example-people'
 import type { ScreenStep } from '@/docs/played-screen'
 import { ScreenState, ScreenStates } from '@/docs/screen-states'
 
@@ -54,7 +55,7 @@ function ExampleUnlock({ kind, onUnlock }: ExampleUnlockProps) {
   return (
     <UnlockScreen
       kind={kind}
-      person={{ name: copy.person }}
+      person={giveFace({ name: copy.person })}
       onNotMe={exampleApp.opensAnotherScreen}
       onUnlock={onUnlock}
       onUsePassword={exampleApp.opensAnotherScreen}

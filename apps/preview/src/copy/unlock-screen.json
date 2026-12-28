@@ -35,8 +35,8 @@
   "api": [
     {
       "name": "person",
-      "kind": "{ name: string; picture?: ReactNode }",
-      "notes": "Who comes back. Without a picture they get their own drawing. Required."
+      "kind": "UnlockPerson",
+      "notes": "{ name, picture?, person? }: who comes back. Without a picture they get their own drawing, and person is how it looks, as in Avatar. Required."
     },
     {
       "name": "kind",

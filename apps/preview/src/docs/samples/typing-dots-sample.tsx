@@ -1,7 +1,9 @@
 import { StyleSheet } from 'react-native'
 import { TypingDots } from 'touchmade/typing-dots'
 
-const WRITERS = [{ name: 'Noa' }, { name: 'Daan' }]
+import { giveFace } from '../example-people'
+
+const WRITERS = [{ name: 'Noa' }, { name: 'Daan' }].map(giveFace)
 
 export function TypingDotsSample() {
   return <TypingDots people={WRITERS} style={looks.middle} />

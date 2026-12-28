@@ -57,7 +57,7 @@
     {
       "name": "courier",
       "kind": "OrderCourier",
-      "notes": "{ name, line?, picture? }. Show it once somebody is on the way."
+      "notes": "{ name, line?, picture?, person? }. person is how their drawn face looks, as in Avatar. Show it once somebody is on the way."
     },
     {
       "name": "onCall",
