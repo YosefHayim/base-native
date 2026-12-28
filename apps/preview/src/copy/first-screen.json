@@ -58,12 +58,9 @@
   "assistant": {
     "title": "Or let your assistant do it",
     "lines": [
-      "Claude, Cursor and the others like to invent settings that don't exist. That's why all of Touchmade is there as plain text too: a list of everything, and a page for each component if you put `.md` after its address.",
-      "Give it the address and say that it should copy instead of writing its own, for example like this:"
+      "This same sign up was also made by Claude from one prompt, in 58 seconds. The prompt is on the next page, with the places where it got stuck."
     ],
-    "prompt": "Read https://touchmade.dev/llms.txt first. Then add a sign up with a code by email to my Expo app. Copy the screens with npx touchmade add and don't write your own. Before you use a component, read its page, such as https://touchmade.dev/components/sign-up-screen.md",
-    "after": "On every component page there's also a Copy page button, and a menu that opens Claude or ChatGPT with the question already written.",
-    "link": "Open the text for assistants"
+    "link": "With an AI assistant"
   },
   "next": {
     "line": "Sign in, forgot password, the paywall and the checkout work the same way. You give them a function and they do the waiting and the messages.",

@@ -22,6 +22,10 @@ export const startSigns: Record<string, ListSign> = {
     moving: readKitShapes('mobile'),
     movement: draw,
   },
+  '/with-ai': {
+    moving: readKitShapes('chat'),
+    movement: draw,
+  },
   '/your-code': {
     moving: readKitShapes('refresh'),
     movement: turn(180),

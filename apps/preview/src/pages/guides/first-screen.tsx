@@ -1,12 +1,10 @@
 import copy from '@/copy/first-screen.json'
-import { siteUrl } from '@/docs/docs-urls'
 import { GuidePage } from '@/docs/guide/guide-page'
 import { GuideScene } from '@/docs/guide/guide-scene'
 import {
   GuideCode,
   GuideFile,
   GuideLink,
-  GuidePrompt,
   GuideSection,
   GuideText,
 } from '@/docs/guide/guide-text'
@@ -84,9 +82,7 @@ export function FirstScreenGuide() {
 
       <GuideSection id="assistant" title={copy.assistant.title}>
         <GuideText lines={copy.assistant.lines} />
-        <GuidePrompt words={copy.assistant.prompt} />
-        <GuideText lines={[copy.assistant.after]} />
-        <GuideLink href={`${siteUrl}/llms.txt`} label={copy.assistant.link} />
+        <GuideLink href="/with-ai" label={copy.assistant.link} />
       </GuideSection>
     </GuidePage>
   )

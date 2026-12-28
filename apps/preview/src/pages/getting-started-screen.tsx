@@ -77,6 +77,8 @@ export function GettingStartedScreen() {
         />
         <GuideText lines={[firstTime, copy.filesLine]} />
         <GuideCode sample={copy.files} />
+        <GuideText lines={[copy.assistantLine]} />
+        <GuideLink href="/with-ai" label={copy.assistantLink} />
       </GuideSection>
 
       <GuideSection id="use" step={3} title={copy.useTitle}>

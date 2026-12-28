@@ -14,13 +14,19 @@ import { HoverLink } from '@/docs/hover-link'
 import { TearTicketSample } from '@/docs/samples/tear-ticket-sample'
 
 import { DressedBooking } from './dressed-booking'
+import { MeasuredSignUp } from './measured-sign-up'
+import { NamedFacts } from './named-facts'
+import { ThreeRequests } from './three-requests'
 import { TravellingCalendar } from './travelling-calendar'
 
 const sections = [
-  { id: 'date-field', title: copy.date.title },
-  { id: 'what-i-looked-for', title: copy.looking.title },
-  { id: 'your-file', title: copy.yours.title },
+  { id: 'drafts', title: copy.drafts.title },
+  { id: 'found', title: copy.found.title },
+  { id: 'finished-parts', title: copy.parts.title },
+  { id: 'finished', title: copy.finished.title },
   { id: 'your-look', title: copy.looks.title },
+  { id: 'your-file', title: copy.yours.title },
+  { id: 'assistant-alone', title: copy.alone.title },
   { id: 'other-kits', title: copy.others.title },
   { id: 'cost', title: copy.cost.title },
 ]
@@ -31,7 +37,7 @@ const componentsAlone = Object.values(componentFacts.byInstallCommand).filter(
   },
 )
 
-const lookingLines = copy.looking.lines.map(function fillCounts(line) {
+const fileLines = copy.yours.lines.map(function fillCounts(line) {
   const lineWithCount = writeWithComponentCount(line)
 
   return lineWithCount.replace('{alone}', String(componentsAlone.length))
@@ -45,23 +51,32 @@ export function WhyGuide() {
       sections={sections}
       title={copy.title}
     >
-      <GuideSection id="date-field" title={copy.date.title}>
-        <GuideText lines={copy.date.before} />
+      <GuideSection id="drafts" title={copy.drafts.title}>
+        <GuideText lines={copy.drafts.before} />
+        <ThreeRequests />
+      </GuideSection>
+
+      <GuideSection id="found" title={copy.found.title}>
+        <GuideText lines={[copy.found.intro]} />
+        <NamedFacts facts={copy.found.faults} />
+        <GuideText lines={copy.found.after} />
+      </GuideSection>
+
+      <GuideSection id="finished-parts" title={copy.parts.title}>
+        <GuideText lines={copy.parts.lines} />
+        <MeasuredSignUp />
+        <GuideText lines={copy.parts.after} />
+        <GuideLink href="/with-ai" label={copy.parts.link} />
+      </GuideSection>
+
+      <GuideSection id="finished" title={copy.finished.title}>
+        <GuideText lines={copy.finished.lines} />
         <TravellingCalendar />
-        <GuideText lines={copy.date.after} />
+        <GuideText lines={copy.finished.after} />
         <GuideLink
           href="/components"
-          label={writeWithComponentCount(copy.date.link)}
+          label={writeWithComponentCount(copy.finished.link)}
         />
-      </GuideSection>
-
-      <GuideSection id="what-i-looked-for" title={copy.looking.title}>
-        <GuideText lines={lookingLines} />
-      </GuideSection>
-
-      <GuideSection id="your-file" title={copy.yours.title}>
-        <GuideText lines={copy.yours.lines} />
-        <GuideLink href="/your-code" label={copy.yours.link} />
       </GuideSection>
 
       <GuideSection id="your-look" title={copy.looks.title}>
@@ -89,6 +104,15 @@ export function WhyGuide() {
             </View>
           </View>
         </GuideScene>
+      </GuideSection>
+
+      <GuideSection id="your-file" title={copy.yours.title}>
+        <GuideText lines={fileLines} />
+        <GuideLink href="/your-code" label={copy.yours.link} />
+      </GuideSection>
+
+      <GuideSection id="assistant-alone" title={copy.alone.title}>
+        <GuideText lines={copy.alone.lines} />
       </GuideSection>
 
       <GuideSection id="other-kits" title={copy.others.title}>

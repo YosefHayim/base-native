@@ -16,7 +16,7 @@ import { usePageTheme } from '@/docs/use-page-theme'
 
 type Visitor = 'london' | 'tel-aviv' | 'at-night'
 
-const words = copy.date
+const words = copy.finished
 const plainDesign = createDesign()
 
 const visitorSegments = [

@@ -1,13 +1,131 @@
 {
   "title": "Why Touchmade",
-  "searchTitle": "Why another React Native component library",
-  "searchDescription": "React Native components you copy into your Expo app and own. Why I made them, and when Expo UI, Paper, gluestack or Tamagui fits you better.",
-  "lead": "You start an app, and the first weeks go into a date field, a sign up screen and a button that shows it's waiting. Touchmade is those parts, already finished. One command puts the file in your project and from there you change it like any other file.",
-  "date": {
-    "title": "Say you need a field for a date",
+  "searchTitle": "React Native UI components for apps built with AI",
+  "searchDescription": "Claude wrote three React Native screens for this page. See them live, what was wrong with them, and what changes when it starts from finished parts.",
+  "lead": "Ask your assistant for a sign up screen and you have one in under two minutes, and it works. Touchmade is for what comes after that, when the app has thirty screens and every one of them brought its own button.",
+  "drafts": {
+    "title": "Three requests in three chats",
     "before": [
-      "React Native doesn't come with one, so you look for a package. Now you have a calendar that looks like Android settings inside an iPhone app, or the phone's own picker, which looks different on every phone.",
-      "So you build it yourself, and it works. Then somebody opens it in Hebrew, where the week starts on Sunday and everything runs from the right. Somebody else has dark mode on, and somebody uses a screen reader and hears \"button, button, button\"."
+      "Take an empty Expo app and ask for a birthday field. Open a new chat and ask for a sign up with a code by email, then another one for a paywall. That's what was done for this page on December 28, 2026, with Claude Sonnet and one sentence each time.",
+      "Each one was there in less than two minutes and the types were right. The sign up even filters the spaces out of a code you paste. Now put the three in one app."
+    ],
+    "chooseVersion": "Who made the parts",
+    "versions": {
+      "drafts": "The first drafts",
+      "touchmade": "From Touchmade"
+    },
+    "chooseTime": "Day or night",
+    "times": {
+      "day": "Day",
+      "night": "Night"
+    },
+    "captions": {
+      "drafts": "The drafts, in the sizes and colors they came with",
+      "draftsAtNight": "At night the drafts stay as they are, that's how they came up",
+      "touchmade": "The same three from finished parts, in one design"
+    },
+    "birthday": "Birthday",
+    "openCalendar": "Choose your birthday",
+    "pickDay": "Pick a day",
+    "emailLine": "Enter your email and we'll send you a 6-digit code.",
+    "email": "Email",
+    "emailExample": "name@example.com",
+    "sendCode": "Send code",
+    "sent": "We sent a code to {email}.",
+    "badEmail": "Enter a full email address, like name@example.com.",
+    "plan": "Plan",
+    "yearly": "Yearly",
+    "yearlySaving": "Save 50%",
+    "yearlyPrice": "$59.99 / year",
+    "monthly": "Monthly",
+    "monthlyPrice": "$9.99 / month",
+    "subscribe": "Subscribe for {price}",
+    "bought": "You're Premium"
+  },
+  "found": {
+    "title": "What was wrong with them",
+    "intro": "Then they got the same look our own components get: in the dark, from the right, with the keyboard, with real mistakes typed in.",
+    "faults": [
+      {
+        "id": "corners",
+        "name": "Three kinds of corners",
+        "line": "8 on the birthday field, 12 on the sign up, 14 on the paywall. The blue is the one that comes with Expo Router, so everybody who asks gets it."
+      },
+      {
+        "id": "dark",
+        "name": "White at night",
+        "line": "With dark mode on, all three stayed light in the browser. One of them had code for the dark, and it still came up white."
+      },
+      {
+        "id": "contrast",
+        "name": "White words on a light blue",
+        "line": "The contrast is 4.0, and for words of this size it should be 4.5. You notice it outside, in the sun."
+      },
+      {
+        "id": "typo",
+        "name": "The email that never arrives",
+        "line": "noa@gmial.com went through without a question, so the code would go to an address nobody reads."
+      },
+      {
+        "id": "field",
+        "name": "One field, three times",
+        "line": "The birthday is a wheel on the iPhone, a dialog on Android and the browser's own field on the web. Whatever you change, you change it in three places."
+      },
+      {
+        "id": "restore",
+        "name": "No way back to a purchase",
+        "line": "The paywall has no Restore purchase button, and Apple asks for one. The assistant said so itself at the end, next to the line that was in all three answers: it never ran on a device."
+      }
+    ],
+    "after": [
+      "None of this is bad work, and each of them is one more message to fix. But first you have to notice it, and with thirty screens nobody opens all of them in the dark."
+    ]
+  },
+  "parts": {
+    "title": "The same sign up from finished parts",
+    "lines": [
+      "The same new app, the same assistant and the same request, only this time it was told to take the screens from Touchmade. It runs a command and the screens land in your project as normal files. What it still has to write is the part between them."
+    ],
+    "from": {
+      "nothing": "From nothing",
+      "parts": "From finished parts"
+    },
+    "rows": [
+      {
+        "id": "lines",
+        "name": "Written by the assistant",
+        "nothing": "362 lines, 7 files",
+        "parts": "118 lines, 5 files"
+      },
+      {
+        "id": "time",
+        "name": "Time",
+        "nothing": "87 seconds",
+        "parts": "58 seconds"
+      },
+      {
+        "id": "tokens",
+        "name": "Tokens for the whole run",
+        "nothing": "51,000",
+        "parts": "79,000"
+      },
+      {
+        "id": "screens",
+        "name": "What was there after it",
+        "nothing": "Email, code",
+        "parts": "Name, email, password, code, done"
+      }
+    ],
+    "method": "One run each on December 28, 2026: Claude Sonnet in a new Expo 58 app. Lines are all lines in the files it wrote or rewrote, tokens are what the tool reported at the end. Yours will come out different.",
+    "after": [
+      "It used more tokens, because it read the files it was connecting. So I won't tell you the first screen gets cheaper. What gets smaller is the part you have to read before you can trust it, about a third here. The other 80 files were copied, and the tests for those are in our repository."
+    ],
+    "link": "The exact prompt, and where it got stuck"
+  },
+  "finished": {
+    "title": "What I call finished",
+    "lines": [
+      "A calendar is a good example, because every assistant can draw one. Then somebody opens it in Hebrew, where the week starts on Sunday and everything runs from the right, and somebody else opens it at night."
     ],
     "chooseVisitor": "Who opens the calendar",
     "visitors": {
@@ -17,31 +135,15 @@
     },
     "caption": "The same calendar each time, the app only says who's looking",
     "after": [
-      "That was one field. A normal app also has a sign up, a code by email, a paywall, a checkout, and something to show when there's no internet. In the next app you build all of it again.",
-      "I did the slow part once, for each of them, so you can start with the thing that's special about your app."
+      "That work is done once for each part, and you and your assistant start after it."
     ],
     "link": "See all {count} components"
   },
-  "looking": {
-    "title": "What I looked for and couldn't find",
-    "lines": [
-      "I wanted a kit that needs only React and React Native. The ones I found brought something of their own with them: a Material look, Tailwind classes, or a compiler that has to understand your styles before the app builds.",
-      "All of these are fine if you picked them. If you didn't, you first set up somebody else's tool, and a month later you're reading its source to find out why your icon sits four pixels too high.",
-      "So this one is written with what your app already has, `StyleSheet` and `Animated`. {alone} of the {count} components need nothing else. The rest draw their icons and charts with `react-native-svg`, which you'll probably install anyway."
-    ]
-  },
-  "yours": {
-    "title": "The file is really yours",
-    "lines": [
-      "When a kit sits in `node_modules` and its button is almost right, you can wrap it, fork it, or open an issue and wait. Here you open `button.tsx`, change the line and save.",
-      "And you're not tied to me. Copy a sign up into a new app, remove `touchmade` from the project, and the app still builds, because everything the screen needs was copied with it."
-    ],
-    "link": "What is copied, and what an update does"
-  },
   "looks": {
-    "title": "It shouldn't look like my app either",
+    "title": "Thirty screens, one app",
     "lines": [
-      "A popular kit gives you a finished look, and you recognize it in every second app. Press a color here. It's the same card and the same files each time, and only the design around them changes."
+      "The sign up and a paywall were also made from Touchmade in two chats that never saw each other, and they came out looking like one app. The button and the colors are the same files in both, so there was nothing to agree on.",
+      "It shouldn't look like my app either. Press a color here: it's the same card and the same files each time, only the design around them changes."
     ],
     "pick": "Pick a design",
     "dinner": "Dinner on Friday",
@@ -58,10 +160,26 @@
     "tapeCaption": "Pull the tape",
     "ticketCaption": "Tear the ticket"
   },
-  "others": {
-    "title": "When you should take something else",
+  "yours": {
+    "title": "The file sits next to yours",
     "lines": [
-      "Touchmade is young and I build it alone. It works with Expo 58 and 59 and nothing older, and it doesn't have years of other people's apps behind it. If one of these sounds like you, go there, they're good."
+      "When a kit sits in `node_modules` and its button is almost right, you and your assistant can only build something around it. Here `button.tsx` is in your project. It can read it, and when you want it different you say so and look at the change like at any other.",
+      "It's written with `StyleSheet` and `Animated`, so there's no Tailwind and no style compiler to set up first. {alone} of the {count} components need only React Native, and the rest draw their icons and charts with `react-native-svg`.",
+      "And you're not tied to me. Remove `touchmade` from the project and the app still builds, because everything the screen needs was copied with it."
+    ],
+    "link": "What is copied, and what an update does"
+  },
+  "alone": {
+    "title": "When your assistant is enough",
+    "lines": [
+      "Let it write on its own when the screen exists only in your app: your map, your game, the way your orders are sorted. Connecting the server, moving data around and rules like \"no booking after six\" are things it does well, and no kit can know them.",
+      "An app with two screens doesn't need us, and neither does a tool that three people in your office use. And if your app already has a button and colors you like, tell your assistant to use those."
+    ]
+  },
+  "others": {
+    "title": "When another kit fits better",
+    "lines": [
+      "Touchmade is young and I build it alone, with an assistant next to me. It works with Expo 58 and 59 and nothing older, and it doesn't have years of other people's apps behind it. If one of these sounds like you, go there, they're good."
     ],
     "kits": [
       {

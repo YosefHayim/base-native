@@ -1,0 +1,44 @@
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import { docsColors } from '@/docs/docs-colors'
+import { GuideText } from '@/docs/guide/guide-text'
+
+interface NamedFact {
+  id: string
+  name: string
+  line: string
+}
+
+interface NamedFactsProps {
+  facts: readonly NamedFact[]
+}
+
+// Short things to know, one below the other. A name may hold code.
+export function NamedFacts({ facts }: NamedFactsProps) {
+  return <View>{facts.map(showFact)}</View>
+}
+
+function showFact({ id, name, line }: NamedFact) {
+  return (
+    <View key={id} style={looks.fact}>
+      <Text style={looks.name}>{name}</Text>
+      <GuideText lines={[line]} />
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  fact: {
+    gap: 6,
+    paddingVertical: 20,
+    borderTopWidth: 1,
+    borderTopColor: docsColors.hairline,
+  },
+  name: {
+    color: design.foreground,
+    fontSize: 17,
+    fontWeight: '600',
+    letterSpacing: -0.2,
+    lineHeight: 26,
+  },
+})

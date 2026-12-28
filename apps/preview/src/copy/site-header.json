@@ -34,9 +34,18 @@
   },
   "icons": {
     "sets": {
-      "icons": { "title": "Icons", "line": "One line, for every screen" },
-      "brands": { "title": "Brand marks", "line": "Each in its own colors" },
-      "flags": { "title": "Flags", "line": "Every country, sharp at any size" },
+      "icons": {
+        "title": "Icons",
+        "line": "One line, for every screen"
+      },
+      "brands": {
+        "title": "Brand marks",
+        "line": "Each in its own colors"
+      },
+      "flags": {
+        "title": "Flags",
+        "line": "Every country, sharp at any size"
+      },
       "files": {
         "title": "File icons",
         "line": "A sign for every kind of file"
@@ -61,16 +70,22 @@
         "title": "Your first screen",
         "line": "A whole sign up, step by step"
       },
+      "withAi": {
+        "title": "With an AI assistant",
+        "line": "What to say to it, and what came out"
+      },
       "yourCode": {
         "title": "Your code and updates",
         "line": "Change it, update it, take it out"
       },
-      "agents": {
-        "title": "For agents",
-        "line": "The whole kit as plain text"
+      "github": {
+        "title": "GitHub",
+        "line": "Read the source, ask, report"
       },
-      "github": { "title": "GitHub", "line": "Read the source, ask, report" },
-      "npm": { "title": "npm", "line": "The package behind the command" }
+      "npm": {
+        "title": "npm",
+        "line": "The package behind the command"
+      }
     },
     "commandTitle": "Your first component",
     "commandLine": "Copies the button into your app",

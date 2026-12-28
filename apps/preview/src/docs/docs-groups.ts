@@ -14,7 +14,7 @@ export interface DocsLink {
 }
 
 export type GuideHref =
-  '/why' | '/getting-started' | '/first-screen' | '/your-code'
+  '/why' | '/getting-started' | '/first-screen' | '/with-ai' | '/your-code'
 
 export interface DocsGroup {
   id: string
@@ -55,6 +55,7 @@ export const guideLinks: readonly DocsLink[] = [
   { href: '/why', label: en.whyLink },
   { href: '/getting-started', label: en.gettingStartedLink },
   { href: '/first-screen', label: en.firstScreenLink },
+  { href: '/with-ai', label: en.withAiLink },
   { href: '/your-code', label: en.yourCodeLink },
 ]
 

@@ -8,7 +8,7 @@ import copy from '@/copy/site-header.json'
 import en from '@/en.json'
 
 import { CommandLine } from '../command-line'
-import { githubUrl, npmUrl, siteUrl } from '../docs-urls'
+import { githubUrl, npmUrl } from '../docs-urls'
 import { MenuBoard, MenuLink, MenuLive } from './menu-parts'
 
 const words = copy.start
@@ -35,16 +35,16 @@ export function StartPanel() {
         sign={<Icon height={20} name="mobile" width={20} />}
       />
       <MenuLink
+        {...words.steps.withAi}
+        href="/with-ai"
+        isWide={true}
+        sign={<Icon height={20} name="chat" width={20} />}
+      />
+      <MenuLink
         {...words.steps.yourCode}
         href="/your-code"
         isWide={true}
         sign={<Icon height={20} name="refresh" width={20} />}
-      />
-      <MenuLink
-        {...words.steps.agents}
-        href={`${siteUrl}/llms.txt`}
-        isWide={true}
-        sign={<Icon height={20} name="file-text" width={20} />}
       />
       <MenuLink
         {...words.steps.github}
