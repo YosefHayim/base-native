@@ -20,7 +20,7 @@
   "sampleLabel": "Slide to pay",
   "sampleDone": "Paid",
   "waysTitle": "Slide or hold",
-  "waysNote": "Letting go too early sends it back. With a keyboard, both are confirmed by holding Enter.",
+  "waysNote": "Letting go too early sends it back. If you can't slide, press twice. With a keyboard, both are confirmed by holding Enter.",
   "slideName": "Slide",
   "slideApi": "gesture=\"slide\"",
   "slideTitle": "Fiat 500, two streets away",
@@ -88,12 +88,12 @@
     {
       "name": "onConfirm",
       "kind": "() => void",
-      "notes": "Runs once, when it is slid to the end or held long enough."
+      "notes": "Runs once, when it is slid to the end, held long enough, or pressed a second time after it asked."
     },
     {
       "name": "gesture",
       "kind": "slide | hold",
-      "notes": "Default slide. Hold fills in 1.2 seconds while it is pressed. Holding the track beside the plate of a slide does the same."
+      "notes": "Default slide. Hold fills in 1.2 seconds while it is pressed. Without sliding, a slide is confirmed with two presses: the first one asks, the second one confirms."
     },
     {
       "name": "variant",
@@ -124,6 +124,11 @@
       "name": "hint",
       "kind": "string",
       "notes": "How to confirm, for a screen reader. Default Press and hold Enter to confirm on the web, Double tap to confirm on a phone."
+    },
+    {
+      "name": "pressAgainLabel",
+      "kind": "string",
+      "notes": "What a slide says for 5 seconds after a first press. Default Press again to confirm."
     },
     {
       "name": "style",
