@@ -17,10 +17,13 @@ import {
   drawOval,
   mix,
   mixPoints,
+  moveAlongAngle,
   readShare,
   readTrack,
   slowDown,
   smoothen,
+  type Track,
+  toDegrees,
 } from './scene-motion'
 import type { Point } from './spread-outlines'
 import { findStickJoints } from './stick-figure'
@@ -90,16 +93,25 @@ const HOLDING: KidStance = {
   rightFoot: { x: 16, y: 10 },
 }
 
-// Suddenly it is day, and he stands bolt upright.
+// Suddenly it is day. He stands bolt upright, with the night in his left hand.
 const CAUGHT: KidStance = {
   ...HOLDING,
   torsoShare: 1.12,
-  leftFoot: { x: -3, y: 18.5 },
-  rightFoot: { x: 3, y: 18.5 },
+  leftHand: { x: -22, y: -19 },
+  rightHand: { x: 9, y: -3 },
+  leftFoot: { x: -4, y: 18.5 },
+  rightFoot: { x: 4, y: 18.5 },
 }
 
 const LOOKS_LEFT: KidStance = { ...CAUGHT, lean: 0.12, headTilt: -0.3 }
 const LOOKS_RIGHT: KidStance = { ...CAUGHT, lean: -0.12, headTilt: 0.3 }
+
+// The sack is close to him again, so the smoke hides both.
+const ABOUT_TO_VANISH: KidStance = {
+  ...HOLDING,
+  leftHand: { x: -13, y: -17 },
+  rightHand: { x: 13, y: -5 },
+}
 
 const DAY_STANCES: StanceStory = [
   { second: PULLS.start, stance: REACHING },
@@ -110,7 +122,7 @@ const DAY_STANCES: StanceStory = [
   { second: 1.46, stance: LOOKS_LEFT },
   { second: 1.53, stance: LOOKS_RIGHT, pace: 'overshoot' },
   { second: 1.62, stance: LOOKS_RIGHT },
-  { second: 1.7, stance: HOLDING },
+  { second: 1.7, stance: ABOUT_TO_VANISH },
 ]
 
 function findDayPlace({ width, height }: SceneScreen) {
@@ -370,10 +382,9 @@ export function drawDayTrick(
   const shapes: SceneShape[] = []
 
   if (ninja != null) {
+    shapes.push(...drawBundleInHand(seconds, ninja, screen))
     shapes.push(...drawNinja(ninja))
   }
-
-  shapes.push(...drawHeldBundle(seconds, screen))
 
   if (seconds >= VANISHES_AT && seconds < SCARF_IS_GONE_AT) {
     shapes.push(drawLostScarf(seconds, screen))
@@ -382,7 +393,7 @@ export function drawDayTrick(
   const puffShare = readShare(seconds, VANISHES_AT - 0.06, VANISHES_AT + 0.38)
   const puffMiddle = { x: place.x, y: place.y - 10 * scale }
 
-  return [...shapes, ...drawPuff(puffMiddle, 30 * scale, puffShare)]
+  return [...shapes, ...drawPuff(puffMiddle, 34 * scale, puffShare)]
 }
 
 // He is gone, and his scarf sails down where he stood.
@@ -405,15 +416,23 @@ function drawLostScarf(seconds: number, screen: SceneScreen): SceneShape {
   })
 }
 
-function drawHeldBundle(seconds: number, screen: SceneScreen): SceneShape[] {
+// The night is tied up between his hands, then it hangs from the left one, away
+// from his body.
+function drawBundleInHand(
+  seconds: number,
+  ninja: Ninja,
+  screen: SceneScreen,
+): SceneShape[] {
   const grown = readShare(seconds, PULLS.end - 0.14, PULLS.end + 0.04)
 
-  if (grown == 0 || seconds >= VANISHES_AT) {
+  if (grown == 0) {
     return []
   }
 
-  const held = findHeldPlace(screen)
-  const { scale } = findDayPlace(screen)
+  const { leftArm } = findStickJoints(placeKid(ninja.stance, ninja))
+  const taken = smoothen(readShare(seconds, PULLS.end - 0.02, PULLS.end + 0.06))
+  const knot = mixPoints(findHeldPlace(screen), leftArm.end, taken)
+  const angle = readTrack(BUNDLE_SWINGS, seconds)
   const size = readTrack(
     [
       [0, 0.1],
@@ -422,15 +441,23 @@ function drawHeldBundle(seconds: number, screen: SceneScreen): SceneShape[] {
     ],
     grown,
   )
+  const scale = ninja.scale * size * BUNDLE_SIZE
+  const middle = moveAlongAngle(knot, -angle, KNOT_HEIGHT * scale)
 
-  return drawBundle({
-    ...held,
-    scale: scale * size * BUNDLE_SIZE,
-    angle: mix(-20, 0, grown),
-  })
+  return drawBundle({ ...middle, scale, angle: toDegrees(angle) })
 }
 
-const BUNDLE_SIZE = 0.78
+// About one and a half times as wide as his head.
+const BUNDLE_SIZE = 0.52
+const KNOT_HEIGHT = 6
+const BUNDLE_SWINGS: Track = [
+  [1.2, 0],
+  [1.3, 0.66, 'slow-down'],
+  [1.42, -0.38],
+  [1.54, 0.24],
+  [1.64, -0.1],
+  [1.7, 0],
+]
 
 // When the edge of the night has passed the button.
 export function isButtonInDay(seconds: number, screen: SceneScreen): boolean {
