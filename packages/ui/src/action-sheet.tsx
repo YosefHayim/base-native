@@ -631,7 +631,7 @@ function describeLooks(design: Design) {
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: design.border,
       // The group cuts off what stands outside of a choice.
-      outlineOffset: -4,
+      outlineOffset: -6,
     },
     pressedPlate: {
       backgroundColor: design.accent,

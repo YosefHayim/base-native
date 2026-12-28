@@ -253,7 +253,7 @@ function describeLooks(design: Design) {
       width: '100%',
       // The card cuts off what stands outside of it, and cuts its corners.
       borderRadius: design.radiusPanel,
-      outlineOffset: -4,
+      outlineOffset: -6,
     },
     widePicture: {
       width: '100%',

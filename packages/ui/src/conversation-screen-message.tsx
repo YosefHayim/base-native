@@ -354,7 +354,7 @@ function describeLooks(design: Design) {
       paddingVertical: 10,
       paddingHorizontal: 14,
       // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -4,
+      outlineOffset: -6,
     },
     // The last one of a person points to who said it.
     plateLastMine: {
