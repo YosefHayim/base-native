@@ -27,8 +27,8 @@
     "tips": [
       {
         "id": "one",
-        "name": "One component per command",
-        "line": "`npx touchmade add button switch` copies only the button and doesn't tell you about the other one."
+        "name": "Name them all in one command",
+        "line": "`npx touchmade@latest add button switch` copies both, and a wrong name stops it before anything is written. It needs the `@latest`, because version 3 copied only the button and didn't tell you about the other one."
       },
       {
         "id": "folder",
