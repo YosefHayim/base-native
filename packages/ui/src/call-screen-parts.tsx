@@ -12,6 +12,7 @@ import type { CallWords } from './call-screen-words'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
+import { FlyingPicture } from './flying-picture'
 import { Icon, type IconName } from './icon'
 import { canUseNativeDriver } from './native-driver'
 import type { DrawnPerson } from './people-description'
@@ -121,11 +122,17 @@ interface SpeakingFaceProps {
   person: CallPerson
   isCalling: boolean
   level: number
+  flyingPictureId: string | undefined
 }
 
 // The ring grows with their voice, so a quiet moment and a dead line don't look
 // the same.
-export function SpeakingFace({ person, isCalling, level }: SpeakingFaceProps) {
+export function SpeakingFace({
+  person,
+  isCalling,
+  level,
+  flyingPictureId,
+}: SpeakingFaceProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const timeScale = useTimeScale()
@@ -159,14 +166,16 @@ export function SpeakingFace({ person, isCalling, level }: SpeakingFaceProps) {
       )}
 
       <View style={looks.face}>
-        <Avatar
-          entrance="none"
-          name={person.name}
-          person={person.person}
-          size="xl"
-        >
-          {person.photo != null && <AvatarImage src={person.photo} />}
-        </Avatar>
+        <FlyingPicture id={flyingPictureId} side={pickAvatarSize('xl', design)}>
+          <Avatar
+            entrance="none"
+            name={person.name}
+            person={person.person}
+            size="xl"
+          >
+            {person.photo != null && <AvatarImage src={person.photo} />}
+          </Avatar>
+        </FlyingPicture>
       </View>
     </View>
   )

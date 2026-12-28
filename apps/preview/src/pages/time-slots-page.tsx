@@ -1,5 +1,6 @@
 import copy from '@/copy/time-slots.json'
 import { ComponentPage } from '@/docs/component-page'
+import { timeSlotsPlayground } from '@/docs/playgrounds/time-slots'
 import { TimeSlotsPreview } from '@/pages/time-slots-preview'
 import { TimeSlotsShowcase } from '@/pages/time-slots-showcase'
 
@@ -8,6 +9,7 @@ export function TimeSlotsPage() {
     <ComponentPage
       answers={copy.answers}
       description={copy.description}
+      playground={timeSlotsPlayground}
       previewPath="/preview/time-slots"
       reference={{
         apiRows: copy.api,

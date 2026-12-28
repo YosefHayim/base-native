@@ -1,12 +1,6 @@
 import type { ReactNode, RefObject } from 'react'
-import {
-  Platform,
-  Pressable,
-  type PressableInstance,
-  StyleSheet,
-} from 'react-native'
-import type { Design } from './design'
-import { prepareLooks, useLooks } from './design-provider'
+import { Pressable, type PressableInstance } from 'react-native'
+import { useLooks } from './design-provider'
 import { FloatingPanel } from './floating-panel'
 import { Icon, type IconName } from './icon'
 import { describePanelLooks } from './panel-looks'
@@ -90,7 +84,6 @@ interface LineFace {
 // The look of a row in every panel, for lines that a person walks to with Tab.
 export function useLineLook(isDisabled: boolean) {
   const { row, rowDisabled, rowPointed } = useLooks(describePanelLooks)
-  const looks = useLooks(describeLooks)
   const minHeight = useRowHeight()
 
   return function pickLineLook({ pressed, hovered = false }: LineFace) {
@@ -98,7 +91,6 @@ export function useLineLook(isDisabled: boolean) {
 
     return [
       row,
-      looks.line,
       { minHeight },
       isPointed && rowPointed,
       isDisabled && rowDisabled,
@@ -107,19 +99,3 @@ export function useLineLook(isDisabled: boolean) {
 }
 
 const PANEL_WIDTH = 256
-
-function describeLooks(design: Design) {
-  const looks = StyleSheet.create({
-    // The shared row hides the ring, because its ground shows the focus. These
-    // lines are reached with Tab, so they keep it, a little inside. A phone
-    // would draw it around every line, always.
-    line: {
-      outlineOffset: -2,
-      outlineWidth: Platform.select({ web: design.focusRingWidth, default: 0 }),
-    },
-  })
-
-  return looks
-}
-
-prepareLooks(describeLooks)

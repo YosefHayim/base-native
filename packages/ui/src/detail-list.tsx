@@ -15,6 +15,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { splitIntoColumns } from './detail-list-columns'
 import { Entrance, type EntrancePreset } from './entrance'
+import { drawInsideRing } from './inside-ring'
 import { readTextDirection } from './moving-number-text'
 import { Text } from './text'
 import { useWords } from './use-words'
@@ -348,7 +349,7 @@ function describeLooks(design: Design) {
       marginHorizontal: -ROW_ROOM,
       paddingHorizontal: ROW_ROOM,
       borderRadius: design.radiusMedium,
-      outlineOffset: -2,
+      ...drawInsideRing(design.radiusMedium, 2),
     },
     contentRow: {
       alignItems: 'center',

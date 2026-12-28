@@ -20,7 +20,7 @@
   },
   "server": {
     "title": "Pretend there's a server",
-    "line": "You want to press through it today, and the server can wait. This file answers like one would, after most of a second. Later you replace what's inside these three functions and the screens don't notice.",
+    "line": "You want to press through it today, and the server can wait. This file answers like one would, after most of a second. Later you replace what's inside these three functions. Keep the line that sets `account.email`, because the next screen reads it.",
     "file": "src/account.ts",
     "code": "function waitLikeANetwork() {\n  return new Promise(function wait(finish) {\n    setTimeout(finish, 800)\n  })\n}\n\nexport const account = {\n  email: '',\n\n  async create(newAccount: { email: string }) {\n    await waitLikeANetwork()\n\n    if (newAccount.email == 'taken@example.com') {\n      return false\n    }\n\n    account.email = newAccount.email\n\n    return true\n  },\n\n  async sendCode(email: string) {\n    await waitLikeANetwork()\n    console.log(`Your server sends a code to ${email}`)\n  },\n\n  async checkCode(email: string, code: string) {\n    await waitLikeANetwork()\n    console.log(`Checking the code of ${email}`)\n\n    return code == '204060'\n  },\n}",
     "after": "Your own server has a bit more to do. It sends the first code when it creates the account, it limits wrong tries and it lets codes expire. When the code is right it returns a token, and you keep that in `expo-secure-store`."

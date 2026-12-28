@@ -193,23 +193,15 @@ export function createDocsStyleSheet(): string {
   return [
     `[data-theme-scope=light],:root{${lightVariables}}`,
     `[data-theme-scope=dark],:root[data-theme=dark]{${darkVariables}}`,
-    ':focus-visible{outline:2px solid var(--docs-accent)}',
-    // :where lets a tile in a clipped frame draw its ring on the inside.
-    ':where(:focus-visible){outline-offset:2px}',
-    'input:focus-visible,textarea:focus-visible{outline:none}',
+    // An answer takes the keyboard to be read aloud. Nobody can press it.
+    '[role=status]:focus-visible{outline:none}',
     'body{-webkit-font-smoothing:antialiased}',
     // Keeps what the keyboard reaches below the settings bar of the design page.
     '#design-result *{scroll-margin-top:160px}',
     // React Native styles have no blur, sticky, clip, mask or balanced lines.
     '#docs-top-bar{backdrop-filter:blur(16px)}',
     '#front-page *{scroll-margin-block:80px}',
-    '#front-headline,#front-introduction{text-wrap:balance}',
-    '#front-headline>span{display:block}',
-    // The centered names would move each time a slow connection delivers one.
-    '#front-platforms:not(:has(+ #front-platforms-end)){visibility:hidden}',
-    '#front-wall-section{overflow:clip}',
     '#front-wall{mask-image:linear-gradient(#000 82%,transparent 98%)}',
-    '#front-design-bar{position:sticky;bottom:24px}',
     ...componentPageRules,
     ...guideRules,
     ...signRules,

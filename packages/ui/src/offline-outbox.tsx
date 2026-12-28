@@ -532,7 +532,7 @@ function describeLooks(design: Design) {
       fontWeight: '600',
     },
     failed: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     actionArea: {
       height: 44,

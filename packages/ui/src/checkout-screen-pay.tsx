@@ -1,4 +1,5 @@
-import { StyleSheet, View } from 'react-native'
+import type { RefObject } from 'react'
+import { StyleSheet, View, type ViewInstance } from 'react-native'
 
 import type { CheckoutPayment } from './checkout-payment'
 import { CheckoutProblem } from './checkout-screen-problem'
@@ -12,6 +13,8 @@ import { Text } from './text'
 
 interface CheckoutPayProps {
   payment: CheckoutPayment
+  // What happened, in words. The focus goes there after a press.
+  newsRef: RefObject<ViewInstance | null>
   // Already written, such as $84.20.
   amount: string
   // What it was before the last change.
@@ -30,6 +33,7 @@ interface CheckoutPayProps {
 // there is no pay button at all.
 export function CheckoutPay({
   payment,
+  newsRef,
   amount,
   amountBefore,
   problem,
@@ -47,7 +51,7 @@ export function CheckoutPay({
   if (isUnsure) {
     return (
       <View style={looks.whole}>
-        <View style={looks.sentence}>
+        <View ref={newsRef} style={looks.sentence}>
           <Text style={looks.strong}>{words.unsure}</Text>
           <Text style={looks.quiet}>{words.unsureLine}</Text>
         </View>
@@ -83,34 +87,36 @@ export function CheckoutPay({
 
   return (
     <View style={looks.whole}>
-      <CrossFade name={pickNews()}>
-        {isPaying && (
-          <View style={looks.sentence}>
-            <Text style={looks.strong}>
-              {words.paying.replace('{amount}', amount)}
+      <View ref={newsRef}>
+        <CrossFade name={pickNews()}>
+          {isPaying && (
+            <View style={looks.sentence}>
+              <Text style={looks.strong}>
+                {words.paying.replace('{amount}', amount)}
+              </Text>
+              <Text style={looks.quiet}>{words.payingLine}</Text>
+            </View>
+          )}
+
+          {isPaying == false && problem != null && (
+            <CheckoutProblem message={problem} />
+          )}
+
+          {isDeclined && problem == null && (
+            <CheckoutProblem message={payment.message ?? words.declined} />
+          )}
+
+          {status == 'not-charged' && problem == null && (
+            <Text style={looks.quiet}>{words.notCharged}</Text>
+          )}
+
+          {status == 'ready' && problem == null && amountBefore != null && (
+            <Text style={looks.quiet}>
+              {words.totalBefore.replace('{amount}', amountBefore)}
             </Text>
-            <Text style={looks.quiet}>{words.payingLine}</Text>
-          </View>
-        )}
-
-        {isPaying == false && problem != null && (
-          <CheckoutProblem message={problem} />
-        )}
-
-        {isDeclined && problem == null && (
-          <CheckoutProblem message={payment.message ?? words.declined} />
-        )}
-
-        {status == 'not-charged' && problem == null && (
-          <Text style={looks.quiet}>{words.notCharged}</Text>
-        )}
-
-        {status == 'ready' && problem == null && amountBefore != null && (
-          <Text style={looks.quiet}>
-            {words.totalBefore.replace('{amount}', amountBefore)}
-          </Text>
-        )}
-      </CrossFade>
+          )}
+        </CrossFade>
+      </View>
 
       <ScreenButton
         isWaiting={isPaying}

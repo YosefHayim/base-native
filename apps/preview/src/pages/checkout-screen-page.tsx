@@ -1,9 +1,9 @@
 import copy from '@/copy/checkout-screen.json'
 import { ComponentPage } from '@/docs/component-page'
-import { ScreenPhone } from '@/docs/screen-phone'
+import { checkoutScreenPlayground } from '@/docs/playgrounds/checkout-screen'
 import { describeWords } from '@/docs/screen-words'
+import { ShopPhone } from '@/docs/shop-phone'
 
-import { BuyingFlow } from './buying-flow'
 import { CheckoutPaymentTable } from './checkout-payment-table'
 import { CheckoutScreenPreview } from './checkout-screen-preview'
 
@@ -11,6 +11,7 @@ export function CheckoutScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={checkoutScreenPlayground}
       previewPath="/preview/checkout-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('CheckoutWords', copy.words)],
@@ -18,11 +19,7 @@ export function CheckoutScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={
-        <ScreenPhone hint={copy.hint}>
-          <BuyingFlow startsAt="checkout" />
-        </ScreenPhone>
-      }
+      showcase={<ShopPhone startsAt="checkout" />}
       title={copy.title}
     >
       <CheckoutScreenPreview />

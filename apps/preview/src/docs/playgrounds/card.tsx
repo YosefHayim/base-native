@@ -1,6 +1,8 @@
+import { Badge } from 'touchmade/badge'
 import { Button } from 'touchmade/button'
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -17,6 +19,7 @@ const cardWidth = { width: 300, maxWidth: '100%' } as const
 export const cardPlayground = createPlayground({
   control: Card,
   apiRows: copy.api,
+  otherKitParts: [Badge, CardAction],
   importsByPath: {
     'touchmade/button': { Button },
     'touchmade/card': {

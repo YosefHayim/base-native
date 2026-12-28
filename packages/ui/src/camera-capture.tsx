@@ -659,6 +659,7 @@ function describeLooks(design: Design) {
       fontVariant: ['tabular-nums'],
     },
     gridButton: {
+      outlineColor: design.viewerInk,
       position: 'absolute',
       top: 10,
       end: 10,
@@ -700,6 +701,7 @@ function describeLooks(design: Design) {
       height: '100%',
       justifyContent: 'center',
       paddingHorizontal: 12,
+      outlineColor: design.viewerInk,
       outlineOffset: -4,
     },
     modeWords: {
@@ -723,6 +725,7 @@ function describeLooks(design: Design) {
       height: CORNER_SIDE,
     },
     last: {
+      outlineColor: design.viewerInk,
       flex: 1,
       overflow: 'hidden',
       borderRadius: 12,
@@ -730,6 +733,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.viewerControl,
     },
     corner: {
+      outlineColor: design.viewerInk,
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',

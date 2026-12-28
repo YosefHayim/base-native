@@ -1,7 +1,6 @@
 {
   "title": "Welcome screen",
   "description": "The start of your onboarding, the first thing people see. One to four pages to swipe: the picture stays under the finger and the words follow. Nobody has to read them all, both buttons are always there.",
-  "hint": "Swipe, pull with the mouse or use the arrow keys. Get started opens the questions, the other button opens sign in.",
   "states": {
     "pages": "Three pages",
     "pagesLine": "The line fills with the finger",

@@ -5,6 +5,7 @@ import { ScreenFrame } from 'touchmade/screen-frame'
 
 import copy from '@/copy/whats-new-screen.json'
 import { ComponentPage } from '@/docs/component-page'
+import { whatsNewScreenPlayground } from '@/docs/playgrounds/whats-new-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -14,6 +15,7 @@ export function WhatsNewScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={whatsNewScreenPlayground}
       previewPath="/preview/whats-new-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('WhatsNewWords', copy.words)],

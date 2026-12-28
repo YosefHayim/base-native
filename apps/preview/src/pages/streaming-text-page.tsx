@@ -1,5 +1,6 @@
 import copy from '@/copy/streaming-text.json'
 import { ComponentPage } from '@/docs/component-page'
+import { streamingTextPlayground } from '@/docs/playgrounds/streaming-text'
 import { StreamingTextPreview } from '@/pages/streaming-text-preview'
 import { StreamingTextShowcase } from '@/pages/streaming-text-showcase'
 
@@ -7,6 +8,7 @@ export function StreamingTextPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={streamingTextPlayground}
       previewPath="/preview/streaming-text"
       reference={{
         apiRows: copy.api,

@@ -87,6 +87,11 @@
       "notes": "Stands under the last conversation, such as a ListFooter that loads older ones."
     },
     {
+      "name": "flyingPictures",
+      "kind": "boolean",
+      "notes": "The picture of a row flies to the screen that opens, under the id of the conversation. Default false. The conversation screen says how to set it up."
+    },
+    {
       "name": "words",
       "kind": "Partial<InboxWords>",
       "notes": "Every text on the screen that isn't yours. English by default."

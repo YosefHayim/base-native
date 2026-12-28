@@ -119,6 +119,9 @@ export function useSound({
     track,
     speed,
     volume,
+    // For a sound that is only known later, such as one that is being recorded.
+    // Before the first press on play, so nothing is loaded yet.
+    setTrack,
     setIsPlaying,
     setPosition,
     setSpeed: changeSpeed,

@@ -1,5 +1,6 @@
 import copy from '@/copy/progress.json'
 import { ComponentPage } from '@/docs/component-page'
+import { progressPlayground } from '@/docs/playgrounds/progress'
 import { ProgressPreview } from '@/pages/progress-preview'
 import { ProgressShowcase } from '@/pages/progress-showcase'
 
@@ -8,6 +9,7 @@ export function ProgressPage() {
     <ComponentPage
       showcase={<ProgressShowcase />}
       description={copy.description}
+      playground={progressPlayground}
       previewPath="/preview/progress"
       reference={{
         apiRows: copy.api,

@@ -335,7 +335,7 @@ function describeLooks(design: Design) {
       opacity: 0.6,
     },
     failedStatus: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: design.labelSize,
     },
     name: {

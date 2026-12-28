@@ -26,6 +26,11 @@ interface DesignColors {
   border: string
   input: string
   switchTrack: string
+  // The line of an empty checkbox or radio, and the track of a switch that is off.
+  emptyControl: string
+  // The edge of a checked box, the dot of a radio, a switch that is on and the ring
+  // of a slider. It is the primary color, a little darker when that is very pale.
+  chosenControl: string
   ring: string
   focusRing: string
   card: string
@@ -36,6 +41,8 @@ interface DesignColors {
   primarySoftForeground: string
   primaryPanel: string
   destructive: string
+  // Red words and icons on the page. Red plates use destructive.
+  destructiveInk: string
   destructiveForeground: string
   destructivePressed: string
   secondaryPressed: string
@@ -63,6 +70,8 @@ const COLOR_TOKENS: readonly ColorToken[] = [
   'border',
   'input',
   'switchTrack',
+  'emptyControl',
+  'chosenControl',
   'ring',
   'focusRing',
   'card',
@@ -73,6 +82,7 @@ const COLOR_TOKENS: readonly ColorToken[] = [
   'primarySoftForeground',
   'primaryPanel',
   'destructive',
+  'destructiveInk',
   'destructiveForeground',
   'destructivePressed',
   'secondaryPressed',
@@ -96,10 +106,12 @@ const lightColors: DesignColors = {
   accent: '#f5f5f5',
   mutedForeground: '#6b6b70',
   border: '#e5e5e5',
-  input: '#e5e5e5',
+  input: '#87878c',
   switchTrack: '#c8c8cd',
+  emptyControl: '#87878c',
+  chosenControl: '#000000',
   ring: '#a1a1a1',
-  focusRing: 'rgba(161, 161, 161, 0.5)',
+  focusRing: '#52525b',
   card: '#ffffff',
   sidebar: '#fafafa',
   scrim: 'rgba(0, 0, 0, 0.5)',
@@ -108,6 +120,7 @@ const lightColors: DesignColors = {
   primarySoftForeground: '#e1e1e1',
   primaryPanel: '#191919',
   destructive: '#dc2626',
+  destructiveInk: '#c92020',
   destructiveForeground: '#ffffff',
   destructivePressed: '#b91c1c',
   secondaryPressed: '#e0e0e3',
@@ -131,10 +144,12 @@ const darkColors: DesignColors = {
   accent: '#27272a',
   mutedForeground: '#a1a1aa',
   border: '#3f3f46',
-  input: '#3f3f46',
+  input: '#74747d',
   switchTrack: '#52525b',
+  emptyControl: '#74747d',
+  chosenControl: '#fafafa',
   ring: '#d4d4d8',
-  focusRing: 'rgba(212, 212, 216, 0.45)',
+  focusRing: '#d4d4d8',
   card: '#09090b',
   sidebar: '#09090b',
   scrim: 'rgba(0, 0, 0, 0.7)',
@@ -143,6 +158,7 @@ const darkColors: DesignColors = {
   primarySoftForeground: '#2f2f31',
   primaryPanel: '#e3e3e4',
   destructive: '#dc2626',
+  destructiveInk: '#f26464',
   destructiveForeground: '#fafafa',
   destructivePressed: '#b91c1c',
   secondaryPressed: '#3f3f46',
@@ -249,7 +265,7 @@ const fixedSizes = {
   switchHeightSmall: 16,
   switchThumbSmall: 12,
   switchInset: 2,
-  focusRingWidth: 3,
+  focusRingWidth: 2,
   disabledOpacity: 0.5,
   // A picture is viewed on black in light and dark, so these do not follow the design.
   viewerBackground: '#000000',
@@ -384,6 +400,7 @@ export function createDesign(choices: DesignChoices = {}): AppDesign {
   const lightDesign = {
     ...lightColors,
     ...readBrandColors(brand, { ...lightColors, ...light }),
+    ...followOwnColors(light),
     ...light,
     ...settings,
   }
@@ -391,6 +408,7 @@ export function createDesign(choices: DesignChoices = {}): AppDesign {
   const darkDesign = {
     ...darkColors,
     ...readBrandColors(brand, { ...darkColors, ...dark }),
+    ...followOwnColors(dark),
     ...dark,
     ...settings,
   }
@@ -455,6 +473,29 @@ function joinChoices(
     light: { ...outer.light, ...inner.light },
     dark: { ...outer.dark, ...inner.dark },
   }
+}
+
+// An app that chose the older color keeps it wherever a newer color took over.
+function followOwnColors(own: Partial<DesignColors> = {}) {
+  const followers: Partial<DesignColors> = {}
+
+  if (own.switchTrack != null) {
+    followers.emptyControl = own.switchTrack
+  }
+
+  if (own.primary != null) {
+    followers.chosenControl = own.primary
+  }
+
+  if (own.ring != null) {
+    followers.focusRing = own.ring
+  }
+
+  if (own.destructive != null) {
+    followers.destructiveInk = own.destructive
+  }
+
+  return followers
 }
 
 function readBrandColors(brand: string | undefined, colors: DesignColors) {
@@ -534,11 +575,20 @@ export const defaultDesign = createDesign()
 // inside a component, use useDesign.
 export const design = defaultDesign.page
 
+// The ring of everything that is reached with the keys, instead of the browser's
+// own. With :where every style of an app or a control wins over it.
+const KEYBOARD_RING =
+  ':where(:focus-visible){outline:2px solid var(--tm-focusRing);outline-offset:2px}'
+
 // Without a color mode the page chooses, with data-theme="dark" on its root.
 export function createDesignStyleSheet(
   appDesign: AppDesign = defaultDesign,
   colorMode?: ColorMode,
 ): string {
+  return writeColors(appDesign, colorMode) + KEYBOARD_RING
+}
+
+function writeColors(appDesign: AppDesign, colorMode?: ColorMode): string {
   const lightBlock = writeColorBlock(appDesign.light)
   const darkBlock = writeColorBlock(appDesign.dark)
   const scopes = `[data-theme-scope=light]{${lightBlock}}[data-theme-scope=dark]{${darkBlock}}`
@@ -557,6 +607,15 @@ export function createDesignStyleSheet(
     default:
       return `${pageChoice}${scopes}`
   }
+}
+
+// The ring around a field in use. The border of the field is its first pixel. A
+// thin edge in the color of the page keeps the ring visible when the field stands
+// on the brand color or on red.
+export function drawFocusRing(design: Design): string {
+  const reach = design.focusRingWidth - 1
+
+  return `0 0 0 ${reach}px ${design.focusRing}, 0 0 0 ${reach + 1}px ${design.background}`
 }
 
 export function readDesignColor(

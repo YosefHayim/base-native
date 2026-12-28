@@ -1,4 +1,8 @@
 declare module 'react-dom' {
+  import type { ReactNode, ReactPortal } from 'react'
+
+  export function createPortal(drawing: ReactNode, place: Element): ReactPortal
+
   export function flushSync(draw: () => void): void
 }
 

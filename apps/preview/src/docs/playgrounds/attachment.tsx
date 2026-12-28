@@ -5,6 +5,7 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from 'touchmade/attachment'
+import { Bubble, BubbleContent } from 'touchmade/bubble'
 import { FileIcon } from 'touchmade/file-icon'
 
 import copy from '@/copy/attachment.json'
@@ -16,6 +17,7 @@ const wideFrame = { width: 280, maxWidth: '100%' } as const
 export const attachmentPlayground = createPlayground({
   control: Attachment,
   apiRows: copy.api,
+  otherKitParts: [Bubble, BubbleContent],
   importsByPath: {
     'touchmade/attachment': {
       Attachment,

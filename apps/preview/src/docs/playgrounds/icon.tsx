@@ -1,4 +1,5 @@
 import { Icon } from 'touchmade/icon'
+import { SearchBar } from 'touchmade/search-bar'
 
 import copy from '@/copy/icon.json'
 
@@ -7,6 +8,7 @@ import { createPlayground } from '../playground-section/playground'
 export const iconPlayground = createPlayground({
   control: Icon,
   apiRows: copy.api,
+  otherKitParts: [SearchBar],
   importsByPath: { 'touchmade/icon': { Icon } },
   start: <Icon name="home" width={48} height={48} strokeWidth={1.5} />,
   kinds: {

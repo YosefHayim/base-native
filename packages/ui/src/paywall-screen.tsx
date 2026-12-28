@@ -23,6 +23,7 @@ import {
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Text } from './text'
+import { useScreenHeight } from './use-screen-height'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
@@ -93,6 +94,8 @@ export function PaywallScreen({
   const looks = useLooks(describeLooks)
   const locale = useLocale(ownLocale)
   const { height } = useWindowDimensions()
+  // There, a button that always shows would cover the plans. It follows them.
+  const { screen, isLow, measure } = useScreenHeight()
   // Everything moves closer there, so the payment days show without scrolling.
   const isShortPhone = height < TALL_PHONE_FROM
 
@@ -165,109 +168,108 @@ export function PaywallScreen({
     setIsRestoring(false)
   }
 
-  return (
-    <ScreenFrame
-      backLabel={words.close}
-      backSign="close"
-      footer={
-        <View>
-          <View accessibilityLiveRegion="polite">
-            {problem != null && (
-              <Text style={looks.problem}>{problem.message}</Text>
-            )}
-          </View>
-
-          <ScreenButton
-            disabled={isRestoring}
-            isWaiting={
-              chosenPlan == null || (isSending && isRestoring == false)
-            }
-            label={buttonLabel}
-            onPress={subscribe}
-          />
-
-          <Text style={looks.renewal}>{renewalWithPrice}</Text>
-
-          <View style={looks.links}>
-            <SmallLink
-              disabled={isSending}
-              label={restoreLabel}
-              onPress={restore}
-            />
-            <SmallLink disabled={false} label={words.terms} onPress={onTerms} />
-            <SmallLink
-              disabled={false}
-              label={words.privacy}
-              onPress={onPrivacy}
-            />
-          </View>
-        </View>
-      }
-      insets={insets}
-      picture={picture}
-      style={style}
-      title={title}
-      onBack={onClose}
-      {...(line != null && { line })}
-    >
-      <View style={[looks.parts, isShortPhone && looks.shortParts]}>
-        <View style={[looks.benefits, isShortPhone && looks.shortBenefits]}>
-          {benefits.map(function showBenefit(benefit) {
-            return (
-              <View key={benefit} style={looks.benefit}>
-                <View style={looks.benefitSign}>
-                  <Icon
-                    color={design.foreground}
-                    height={18}
-                    name="check"
-                    width={18}
-                  />
-                </View>
-                <Text style={looks.benefitWords}>{benefit}</Text>
-              </View>
-            )
-          })}
-        </View>
-
-        <View
-          accessibilityRole="radiogroup"
-          style={[looks.plans, isShortPhone && looks.shortPlans]}
-        >
-          {plans.map(function showPlan(plan) {
-            return (
-              <PaywallPlanChoice
-                disabled={isSending}
-                isChosen={plan == chosenPlan}
-                isShortPhone={isShortPhone}
-                key={plan.id}
-                line={plan.line}
-                name={plan.name}
-                period={periodWords[plan.period]}
-                price={plan.price}
-                onChoose={function choosePlan() {
-                  setChosenPlanId(plan.id)
-                  clearProblem()
-                }}
-              />
-            )
-          })}
-        </View>
-
-        {chosenPlan != null && (
-          <PaywallPaymentLine
-            isShortPhone={isShortPhone}
-            key={chosenPlan.id}
-            locale={locale}
-            period={chosenPlan.period}
-            price={chosenPlan.price}
-            reminderDaysBefore={chosenPlan.reminderDaysBefore ?? 0}
-            today={openedOn}
-            trialDays={trialDays}
-            words={words}
-          />
+  const footer = (
+    <View>
+      <View accessibilityLiveRegion="polite">
+        {problem != null && (
+          <Text style={looks.problem}>{problem.message}</Text>
         )}
       </View>
-    </ScreenFrame>
+
+      <ScreenButton
+        disabled={isRestoring}
+        isWaiting={chosenPlan == null || (isSending && isRestoring == false)}
+        label={buttonLabel}
+        onPress={subscribe}
+      />
+
+      <Text style={looks.renewal}>{renewalWithPrice}</Text>
+
+      <View style={looks.links}>
+        <SmallLink
+          disabled={isSending}
+          label={restoreLabel}
+          onPress={restore}
+        />
+        <SmallLink disabled={false} label={words.terms} onPress={onTerms} />
+        <SmallLink disabled={false} label={words.privacy} onPress={onPrivacy} />
+      </View>
+    </View>
+  )
+
+  return (
+    <View ref={screen} style={[looks.screen, style]} onLayout={measure}>
+      <ScreenFrame
+        backLabel={words.close}
+        backSign="close"
+        insets={insets}
+        picture={picture}
+        title={title}
+        onBack={onClose}
+        {...(line != null && { line })}
+        {...(isLow == false && { footer })}
+      >
+        <View style={[looks.parts, isShortPhone && looks.shortParts]}>
+          <View style={[looks.benefits, isShortPhone && looks.shortBenefits]}>
+            {benefits.map(function showBenefit(benefit) {
+              return (
+                <View key={benefit} style={looks.benefit}>
+                  <View style={looks.benefitSign}>
+                    <Icon
+                      color={design.foreground}
+                      height={18}
+                      name="check"
+                      width={18}
+                    />
+                  </View>
+                  <Text style={looks.benefitWords}>{benefit}</Text>
+                </View>
+              )
+            })}
+          </View>
+
+          <View
+            accessibilityRole="radiogroup"
+            style={[looks.plans, isShortPhone && looks.shortPlans]}
+          >
+            {plans.map(function showPlan(plan) {
+              return (
+                <PaywallPlanChoice
+                  disabled={isSending}
+                  isChosen={plan == chosenPlan}
+                  isShortPhone={isShortPhone}
+                  key={plan.id}
+                  line={plan.line}
+                  name={plan.name}
+                  period={periodWords[plan.period]}
+                  price={plan.price}
+                  onChoose={function choosePlan() {
+                    setChosenPlanId(plan.id)
+                    clearProblem()
+                  }}
+                />
+              )
+            })}
+          </View>
+
+          {chosenPlan != null && (
+            <PaywallPaymentLine
+              isShortPhone={isShortPhone}
+              key={chosenPlan.id}
+              locale={locale}
+              period={chosenPlan.period}
+              price={chosenPlan.price}
+              reminderDaysBefore={chosenPlan.reminderDaysBefore ?? 0}
+              today={openedOn}
+              trialDays={trialDays}
+              words={words}
+            />
+          )}
+
+          {isLow && footer}
+        </View>
+      </ScreenFrame>
+    </View>
   )
 }
 
@@ -292,6 +294,9 @@ const TALL_PHONE_FROM = 700
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
+    screen: {
+      flex: 1,
+    },
     parts: {
       gap: 28,
     },
@@ -328,7 +333,7 @@ function describeLooks(design: Design) {
     },
     problem: {
       paddingBottom: 12,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 20,
     },

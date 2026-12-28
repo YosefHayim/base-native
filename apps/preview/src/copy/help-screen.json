@@ -1,13 +1,6 @@
 {
   "title": "Help screen",
   "description": "Questions and answers with a search. Whoever still needs a person writes to you, and you already know what they looked for and read.",
-  "hint": "Search for cancel, open an answer, say it didn't help, then write to us.",
-  "teamTitle": "Your team gets this",
-  "teamLine": "So nobody has to start over.",
-  "lookedFor": "Looked for",
-  "read": "Read",
-  "notHelpful": "Didn't help",
-  "nothing": "Nothing yet",
   "states": {
     "answer": "An answer",
     "answerLine": "Opens in place, one at a time",

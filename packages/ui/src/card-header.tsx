@@ -385,7 +385,7 @@ function ActionRows({ actions }: ActionRowsProps) {
     let ink = design.foreground
 
     if (variant == 'destructive') {
-      ink = design.destructive
+      ink = design.destructiveInk
     }
 
     return (
@@ -521,7 +521,7 @@ function describeLooks(design: Design) {
       lineHeight: design.labelSize + 6,
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: design.labelSize,
       lineHeight: design.labelSize + 6,
     },

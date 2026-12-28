@@ -23,6 +23,7 @@ import { DocsNavLink, scrollListToCurrentPage } from './docs-nav-link'
 import { createFilterWait } from './filter-wait'
 import { GroupSign } from './header-menu/group-sign'
 import { foldGroup, ListLiquid } from './list-liquid/list-liquid'
+import { listVisitor } from './list-visitor'
 import {
   closeGroup,
   openGroup,
@@ -69,6 +70,7 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
   useEffect(filterWithSlash, [])
   useEffect(moveWithArrows, [])
   useEffect(goBackToLastPlace, [])
+  useEffect(followVisitor, [])
   useEffect(
     function stopWaitingWithTheList() {
       return filterWait.stop
@@ -368,11 +370,32 @@ function goBackToLastPlace() {
   const lastPlace = readListPlace()
   const groups = document.getElementById(GROUPS_ID)
 
+  // On a slow line somebody can scroll the built list before this runs.
+  if (groups != null && groups.scrollTop > 0) {
+    listVisitor.noteMove()
+
+    return
+  }
+
   if (lastPlace != null && groups != null) {
     groups.scrollTop = lastPlace
   }
 
   scrollListToCurrentPage()
+}
+
+function followVisitor() {
+  if (typeof document == 'undefined') {
+    return
+  }
+
+  const groups = document.getElementById(GROUPS_ID)
+
+  if (groups == null) {
+    return
+  }
+
+  return listVisitor.follow(groups)
 }
 
 const looks = StyleSheet.create({

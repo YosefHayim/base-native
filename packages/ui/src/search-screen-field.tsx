@@ -8,9 +8,10 @@ import {
   type TextInputInstance,
   View,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import type { SearchFilter } from './search-screen-rules'
 import { Text, TextInput } from './text'
 
@@ -214,7 +215,8 @@ function describeLooks(design: Design) {
       borderCurve: 'continuous',
     },
     fieldFocused: {
-      borderColor: design.foreground,
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     input: {
       height: 50,
@@ -253,6 +255,7 @@ function describeLooks(design: Design) {
       height: TOUCH_SIDE,
       minWidth: TOUCH_SIDE,
       justifyContent: 'center',
+      ...drawInsideRing(TOUCH_SIDE / 2, 2),
     },
     pressed: {
       opacity: 0.6,

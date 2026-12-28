@@ -101,7 +101,7 @@ const looks = StyleSheet.create({
     borderRadius: design.radiusMedium,
   },
   triggerWords: {
-    color: design.destructive,
+    color: design.destructiveInk,
     fontSize: design.labelSize,
     fontWeight: '500',
   },

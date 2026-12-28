@@ -984,6 +984,7 @@ function describeLooks(design: Design) {
       width: '67%',
     },
     stepBeside: {
+      outlineColor: design.viewerInk,
       position: 'absolute',
       top: '50%',
       width: PRESS_AREA,

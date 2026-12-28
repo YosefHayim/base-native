@@ -1,9 +1,9 @@
 import { AskPermissionScreen } from 'touchmade/ask-permission-screen'
 import { Icon } from 'touchmade/icon'
 import { NotificationWeek } from 'touchmade/notification-week'
-
 import copy from '@/copy/ask-permission-screen.json'
 import en from '@/en.json'
+import { accountKitParts } from '@/walks/account-kit-parts'
 
 import { exampleApp, listAnswers } from '../example-app'
 import { createPlayground } from '../playground-section/playground'
@@ -18,6 +18,7 @@ const opensScreen = {
 export const askPermissionScreenPlayground = createPlayground({
   control: AskPermissionScreen,
   apiRows: copy.api,
+  otherKitParts: accountKitParts,
   importsByPath: {
     'touchmade/ask-permission-screen': { AskPermissionScreen },
     'touchmade/icon': { Icon },

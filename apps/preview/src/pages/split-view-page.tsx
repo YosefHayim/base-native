@@ -1,5 +1,6 @@
 import copy from '@/copy/split-view.json'
 import { ComponentPage } from '@/docs/component-page'
+import { splitViewPlayground } from '@/docs/playgrounds/split-view'
 import { SplitViewPreview } from '@/pages/split-view-preview'
 import { SplitViewShowcase } from '@/pages/split-view-showcase'
 
@@ -7,6 +8,7 @@ export function SplitViewPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={splitViewPlayground}
       previewPath="/preview/split-view"
       reference={{
         apiRows: copy.api,

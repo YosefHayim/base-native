@@ -1,4 +1,6 @@
+import { ChatInput } from 'touchmade/chat-input'
 import { DictationButton } from 'touchmade/dictation-button'
+import { Entrance } from 'touchmade/entrance'
 
 import copy from '@/copy/dictation-button.json'
 
@@ -10,6 +12,7 @@ import {
 export const dictationButtonPlayground = createPlayground({
   control: DictationButton,
   apiRows: copy.api,
+  otherKitParts: [ChatInput, Entrance],
   importsByPath: { 'touchmade/dictation-button': { DictationButton } },
   start: (
     <DictationButton

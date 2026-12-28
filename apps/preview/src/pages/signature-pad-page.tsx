@@ -1,5 +1,6 @@
 import copy from '@/copy/signature-pad.json'
 import { ComponentPage } from '@/docs/component-page'
+import { signaturePadPlayground } from '@/docs/playgrounds/signature-pad'
 import { SignaturePadPreview } from '@/pages/signature-pad-preview'
 import { SignaturePadShowcase } from '@/pages/signature-pad-showcase'
 
@@ -7,6 +8,7 @@ export function SignaturePadPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={signaturePadPlayground}
       previewPath="/preview/signature-pad"
       reference={{
         apiRows: copy.api,

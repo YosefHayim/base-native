@@ -37,6 +37,10 @@ import {
   SCREEN_MARGIN,
   SLOT_SIZE,
 } from './reaction-picker-rules'
+import {
+  englishReactionWords,
+  listUsualReactions,
+} from './reaction-picker-words'
 import { readStatusBarHeight, useModalSize } from './status-bar-height'
 import {
   holdBackPresses,
@@ -49,6 +53,8 @@ import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
 
 export type { ReactionChoice, ReactionCount }
+// The package only shares this file, and an app counts reactions of its own.
+export { giveReaction }
 
 interface Point {
   x: number
@@ -103,7 +109,7 @@ export function ReactionPicker({
   disabled = false,
   style,
 }: ReactionPickerProps) {
-  const words = useWords('reactionPicker', englishWords, {
+  const words = useWords('reactionPicker', englishReactionWords, {
     react: reactLabel,
     moreReactions: moreLabel,
     yours: mineLabel,
@@ -133,15 +139,7 @@ export function ReactionPicker({
 
   const counts = value ?? storedCounts
   const mostChoices = Math.floor((screen.width - 28) / SLOT_SIZE) - 1
-  const usualReactions = [
-    { emoji: '👍', label: words.yes },
-    { emoji: '❤️', label: words.loveIt },
-    { emoji: '😂', label: words.funny },
-    { emoji: '😮', label: words.wow },
-    { emoji: '😢', label: words.sad },
-    { emoji: '🙏', label: words.thankYou },
-  ]
-  const offeredReactions = reactions ?? usualReactions
+  const offeredReactions = reactions ?? listUsualReactions(words)
   const choices = offeredReactions.slice(0, mostChoices)
   const mineReaction = counts.find(function isMine(reaction) {
     return reaction.mine == true
@@ -604,26 +602,6 @@ const PANEL_WIDTH = 340
 const PANEL_HEIGHT = 384
 const BUTTON_SIZE = 36
 const NO_COUNTS: readonly ReactionCount[] = []
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  react: 'React',
-  moreReactions: 'More reactions',
-  yours: 'yours',
-  yes: 'Yes',
-  loveIt: 'Love it',
-  funny: 'Funny',
-  wow: 'Wow',
-  sad: 'Sad',
-  thankYou: 'Thank you',
-}
-
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module './language' {
-  interface WordsOfControls {
-    reactionPicker: typeof englishWords
-  }
-}
 
 // A phone follows its own language, the web follows the DirectionProvider.
 function useIsRightToLeft(): boolean {

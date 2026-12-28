@@ -32,11 +32,15 @@ import { useControlledOpen } from './use-controlled-open'
 import { useFadeScale, useTimeScale } from './use-reduced-motion'
 
 export type PictureStep = 'earlier' | 'later'
-export type ImageViewerStage = 'screen' | 'frame'
+// Over everything, in a frame on the page, or filling the box around it, such as
+// a screen of your own.
+export type ImageViewerStage = 'screen' | 'frame' | 'parent'
 
 export interface ViewerPicture {
   address: string
   label: string
+  // A picture that the app draws itself, in the place of the address.
+  drawing?: ReactNode
 }
 
 export interface ImageViewerLabels {
@@ -232,6 +236,18 @@ function ShownPicture({ picture }: ShownPictureProps) {
     return null
   }
 
+  if (picture.drawing != null) {
+    return (
+      <View
+        accessibilityLabel={picture.label}
+        accessibilityRole="image"
+        style={looks.picture}
+      >
+        {picture.drawing}
+      </View>
+    )
+  }
+
   const address = { uri: picture.address }
 
   return (
@@ -326,6 +342,13 @@ function PictureShell({
     case 'frame':
       return (
         <Animated.View style={[looks.frame, stageFade]}>
+          {children}
+        </Animated.View>
+      )
+
+    case 'parent':
+      return (
+        <Animated.View style={[looks.parent, stageFade]}>
           {children}
         </Animated.View>
       )
@@ -659,6 +682,10 @@ export function ImageViewer({
     frameStyle = style
   }
 
+  if (stage == 'parent') {
+    frameStyle = [looks.parent, style]
+  }
+
   if (stage == 'screen') {
     screenStyle = style
   }
@@ -732,6 +759,10 @@ function describeLooks(design: Design) {
       flex: 1,
       backgroundColor: design.viewerBackground,
     },
+    parent: {
+      flex: 1,
+      backgroundColor: design.viewerBackground,
+    },
     frame: {
       alignSelf: 'stretch',
       width: '100%',
@@ -799,6 +830,7 @@ function describeLooks(design: Design) {
       gap: design.captionGap,
     },
     control: {
+      outlineColor: design.viewerInk,
       width: design.controlHeight,
       height: design.controlHeight,
       borderRadius: design.radiusMedium,

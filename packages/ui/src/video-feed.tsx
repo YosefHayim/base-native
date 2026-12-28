@@ -26,6 +26,7 @@ import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { useIsOnScreen } from './illustration-on-screen'
+import { drawInsideRing } from './inside-ring'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
@@ -425,10 +426,12 @@ function describeLooks(design: Design) {
       backgroundColor: ARROW_SHADE,
     },
     arrow: {
+      outlineColor: design.viewerInk,
       width: 40,
       height: 38,
       alignItems: 'center',
       justifyContent: 'center',
+      ...drawInsideRing(19),
     },
     pressedArrow: {
       backgroundColor: ARROW_SHADE,

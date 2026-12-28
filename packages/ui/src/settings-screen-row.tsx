@@ -202,10 +202,10 @@ function drawSign(row: SettingsRow) {
     return null
   }
 
-  let color: 'foreground' | 'destructive' = 'foreground'
+  let color: 'foreground' | 'destructiveInk' = 'foreground'
 
   if (row.kind == 'danger') {
-    color = 'destructive'
+    color = 'destructiveInk'
   }
 
   return <Icon color={color} height={22} name={row.icon} width={22} />
@@ -236,7 +236,7 @@ function describeLooks(design: Design) {
     },
     problem: {
       paddingBottom: 12,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 19,
     },

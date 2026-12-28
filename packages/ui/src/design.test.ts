@@ -23,6 +23,14 @@ function writesLightAndDarkColors() {
   expect(sheet).toContain('--tm-codeKeyword:#C586C0')
 }
 
+function drawsItsOwnKeyboardRing() {
+  const sheet = createDesignStyleSheet()
+
+  expect(sheet).toContain(
+    ':where(:focus-visible){outline:2px solid var(--tm-focusRing)',
+  )
+}
+
 function followsTheReadersDevice() {
   const sheet = createDesignStyleSheet(createDesign(), 'system')
 
@@ -54,6 +62,10 @@ function keepsLiteralColors() {
 
 describe('createDesignStyleSheet', function describeCreateDesignStyleSheet() {
   test('writes light and dark colors', writesLightAndDarkColors)
+  test(
+    'draws one calm ring in place of the browser’s own',
+    drawsItsOwnKeyboardRing,
+  )
   test('can follow the device into dark', followsTheReadersDevice)
   test('stays light when the app chose light', staysLightWhenTheAppChoseLight)
   test(

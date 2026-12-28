@@ -7,7 +7,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import type { Memory } from './memory-shelf-list'
 import { PaperLight } from './memory-shelf-note'
@@ -124,6 +124,7 @@ export function MemoryEditor({
 
         <TextInput
           accessibilityLabel={words.rememberedField}
+          focusedLook={looks.fieldFocused}
           multiline
           onChangeText={onDraftChange}
           onSubmitEditing={saveDraft}
@@ -221,6 +222,10 @@ function describeEditorLooks(design: Design) {
       borderCurve: 'continuous',
       backgroundColor: design.card,
       boxShadow: design.panelShadow,
+    },
+    fieldFocused: {
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     field: {
       minHeight: 44,

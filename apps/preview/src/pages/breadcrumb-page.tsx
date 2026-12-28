@@ -1,5 +1,6 @@
 import copy from '@/copy/breadcrumb.json'
 import { ComponentPage } from '@/docs/component-page'
+import { breadcrumbPlayground } from '@/docs/playgrounds/breadcrumb'
 import { BreadcrumbPreview } from '@/pages/breadcrumb-preview'
 import { BreadcrumbShowcase } from '@/pages/breadcrumb-showcase'
 
@@ -7,6 +8,7 @@ export function BreadcrumbPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={breadcrumbPlayground}
       previewPath="/preview/breadcrumb"
       reference={{
         apiRows: copy.api,

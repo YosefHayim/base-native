@@ -330,6 +330,8 @@ function describeLooks(design: Design) {
       gap: design.actionGap,
       justifyContent: 'space-between',
       paddingVertical: design.buttonPaddingSmall,
+      // The ring of the keys follows it.
+      borderRadius: design.radiusMedium,
     },
     triggerLabel: {
       color: design.foreground,

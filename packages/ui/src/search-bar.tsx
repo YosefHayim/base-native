@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { splitFieldLook } from './android-field-look'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
@@ -55,6 +55,8 @@ interface SearchBarProps {
   onSubmit?: (value: string) => void
   onCancel?: () => void
   showCancel?: boolean
+  // For a search that somebody just opened, so they can type at once.
+  autoFocus?: boolean
   cancelLabel?: string
   clearLabel?: string
   busy?: boolean
@@ -105,6 +107,7 @@ export function SearchBar({
   onSubmit,
   onCancel,
   showCancel = true,
+  autoFocus = false,
   cancelLabel,
   clearLabel,
   busy = false,
@@ -228,6 +231,7 @@ export function SearchBar({
         accessibilityState={{ busy: busy, disabled }}
         autoCapitalize="none"
         autoCorrect={false}
+        autoFocus={autoFocus}
         editable={disabled == false}
         placeholder={words.search}
         placeholderTextColor={design.mutedForeground}
@@ -468,16 +472,8 @@ function describeLooks(design: Design) {
       fontSize: design.bodySize,
     },
     fieldFocused: {
-      borderColor: design.ring,
-      boxShadow: [
-        {
-          offsetX: 0,
-          offsetY: 0,
-          blurRadius: 0,
-          spreadDistance: design.focusRingWidth,
-          color: design.focusRing,
-        },
-      ],
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     mark: {
       position: 'absolute',

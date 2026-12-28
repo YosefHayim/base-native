@@ -13,7 +13,7 @@ import {
 } from 'react-native'
 import { Announcement } from './announcement'
 import { isSendKey } from './chat-input'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
@@ -255,7 +255,7 @@ export function MentionInput({
         ref={frameRef}
         style={[
           looks.panel,
-          isFocused && looks.focused,
+          isFocused && activePerson == null && looks.ringed,
           disabled && looks.disabled,
         ]}
       >
@@ -401,9 +401,10 @@ function describeLooks(design: Design) {
       borderCurve: 'continuous',
       backgroundColor: design.background,
     },
-    focused: {
-      borderColor: design.ring,
-      boxShadow: `0 0 0 ${design.focusRingWidth}px ${design.focusRing}`,
+    // Not over the open list, where the marked row shows what Enter takes.
+    ringed: {
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     disabled: {
       opacity: design.disabledOpacity,

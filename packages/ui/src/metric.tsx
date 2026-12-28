@@ -143,7 +143,7 @@ function TrendMark({ trend }: TrendMarkProps) {
     return <ArrowUpMark />
   }
 
-  return <ArrowDownMark color={design.destructive} />
+  return <ArrowDownMark color={design.destructiveInk} />
 }
 
 function showDrawing(line: MetricLine | null, chartType: MetricChartType) {
@@ -255,7 +255,7 @@ function describeLooks(design: Design) {
       fontWeight: '500',
     },
     changeNegative: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: design.labelSize,
       fontWeight: '500',
     },

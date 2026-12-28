@@ -371,7 +371,7 @@ function describeLooks(design: Design) {
       textAlign: 'center',
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     link: {
       minHeight: 44,

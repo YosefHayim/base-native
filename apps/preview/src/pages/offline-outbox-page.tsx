@@ -1,5 +1,6 @@
 import copy from '@/copy/offline-outbox.json'
 import { ComponentPage } from '@/docs/component-page'
+import { offlineOutboxPlayground } from '@/docs/playgrounds/offline-outbox'
 import { OfflineOutboxPreview } from '@/pages/offline-outbox-preview'
 import { OfflineOutboxShowcase } from '@/pages/offline-outbox-showcase'
 
@@ -7,6 +8,7 @@ export function OfflineOutboxPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={offlineOutboxPlayground}
       previewPath="/preview/offline-outbox"
       reference={{
         apiRows: copy.api,

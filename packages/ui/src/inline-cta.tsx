@@ -727,7 +727,7 @@ function describeLooks(design: Design) {
       lineHeight: Math.round(design.labelSize * 1.45),
     },
     failed: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: design.labelSize,
       lineHeight: Math.round(design.labelSize * 1.45),
     },

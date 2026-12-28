@@ -185,6 +185,7 @@ export function ChipLane({ fadeColor, ...group }: ChipLaneProps) {
       track={track}
     >
       <ScrollView
+        contentContainerStyle={looks.laneWords}
         horizontal={true}
         ref={scroller}
         showsHorizontalScrollIndicator={false}
@@ -307,8 +308,14 @@ function describeLooks(design: Design) {
     place: {
       maxWidth: '100%',
     },
+    // The lane cuts off what stands out, so the ring of its first and last chip
+    // gets room.
     lane: {
       flexGrow: 0,
+      marginHorizontal: -4,
+    },
+    laneWords: {
+      paddingHorizontal: 4,
     },
     line: {
       flexDirection: 'row',

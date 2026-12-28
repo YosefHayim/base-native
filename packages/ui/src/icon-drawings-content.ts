@@ -100,6 +100,7 @@ export const mediaIcons = {
     speaker,
     line('M15 9.25a3.9 3.9 0 0 1 0 5.5M17.75 6.5a7.78 7.78 0 0 1 0 11'),
   ],
+  'sound-wave': [line('M4 10.5v3M8 7.5v9M12 4.5v15M16 7.5v9M20 10.5v3')],
   mute: [speaker, line('M15.5 9.5l5 5M20.5 9.5l-5 5')],
   music: [
     circle(6.75, 17.25, 2.75),

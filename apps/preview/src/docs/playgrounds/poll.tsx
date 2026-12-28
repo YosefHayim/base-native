@@ -1,3 +1,4 @@
+import { Avatar } from 'touchmade/avatar'
 import { Poll } from 'touchmade/poll'
 
 import copy from '@/copy/poll.json'
@@ -12,6 +13,7 @@ const stageWidth = { width: 280 }
 export const pollPlayground = createPlayground({
   control: Poll,
   apiRows: copy.api,
+  otherKitParts: [Avatar],
   importsByPath: { 'touchmade/poll': { Poll } },
   start: (
     <Poll

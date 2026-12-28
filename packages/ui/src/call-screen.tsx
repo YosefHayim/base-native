@@ -33,6 +33,7 @@ import { CallShade } from './call-shade'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { Text } from './text'
@@ -75,9 +76,14 @@ interface CallScreenProps {
   // A small window in a corner of the app that lies behind the call.
   small?: boolean
   onSmallChange?: ((small: boolean) => void) | undefined
+  // Makes the name a button. Make the call small here, so the page is seen.
+  onOpenPerson?: (() => void) | undefined
   onEnd: () => void
   onCallAgain?: (() => void) | undefined
   onClose?: (() => void) | undefined
+  // Inside of a FlyingPictureRoom, their picture flies from and to other
+  // screens that show one with this id.
+  flyingPictureId?: string | undefined
   words?: Partial<CallWords> | undefined
   insets?: ScreenInsets | undefined
   style?: StyleProp<ViewStyle>
@@ -104,9 +110,11 @@ export function CallScreen({
   onFlipCamera,
   small: heldSmall,
   onSmallChange,
+  onOpenPerson,
   onEnd,
   onCallAgain,
   onClose,
+  flyingPictureId,
   words: ownWords,
   insets = NO_INSETS,
   style,
@@ -252,7 +260,19 @@ export function CallScreen({
                 hasBigVideo && looks.onPicture,
               ]}
             >
-              {person.name}
+              {onOpenPerson == null && person.name}
+              {onOpenPerson != null && (
+                <Text
+                  accessibilityRole="button"
+                  style={[
+                    looks.nameToPress,
+                    hasBigVideo && looks.ringOnPicture,
+                  ]}
+                  onPress={onOpenPerson}
+                >
+                  {person.name}
+                </Text>
+              )}
             </Text>
             <Text style={[looks.line, hasBigVideo && looks.onPicture]}>
               {line}
@@ -265,6 +285,7 @@ export function CallScreen({
           <View style={looks.middle}>
             {hasBigVideo == false && (
               <SpeakingFace
+                flyingPictureId={flyingPictureId}
                 isCalling={status == 'calling'}
                 level={theirLevel}
                 person={person}
@@ -464,7 +485,7 @@ function MakeSmallButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      style={looks.makeSmall}
+      style={[looks.makeSmall, { outlineColor: ink }]}
       onPress={onPress}
     >
       <Icon color={ink} height={26} name="chevron-down" width={26} />
@@ -544,6 +565,13 @@ function describeLooks(design: Design) {
       fontSize: 20,
       letterSpacing: -0.3,
       lineHeight: 26,
+    },
+    nameToPress: {
+      paddingHorizontal: 10,
+      ...drawInsideRing(design.radiusMedium, 2),
+    },
+    ringOnPicture: {
+      outlineColor: design.destructiveForeground,
     },
     onPicture: {
       color: design.destructiveForeground,

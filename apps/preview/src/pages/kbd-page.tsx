@@ -1,5 +1,6 @@
 import copy from '@/copy/kbd.json'
 import { ComponentPage } from '@/docs/component-page'
+import { kbdPlayground } from '@/docs/playgrounds/kbd'
 import { KbdPreview } from '@/pages/kbd-preview'
 import { KbdShowcase } from '@/pages/kbd-showcase'
 
@@ -7,6 +8,7 @@ export function KbdPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={kbdPlayground}
       previewPath="/preview/kbd"
       reference={{
         apiRows: copy.api,

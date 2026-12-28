@@ -67,13 +67,10 @@ const reasons = [
 
 type ExampleDeleteAccountProps = Pick<
   ComponentProps<typeof DeleteAccountScreen>,
-  'onDelete' | 'onDone'
+  'onDelete'
 >
 
-export function ExampleDeleteAccount({
-  onDelete,
-  onDone = exampleApp.opensAnotherScreen,
-}: ExampleDeleteAccountProps) {
+function ExampleDeleteAccount({ onDelete }: ExampleDeleteAccountProps) {
   return (
     <DeleteAccountScreen
       goneOn={goneOn}
@@ -82,7 +79,7 @@ export function ExampleDeleteAccount({
       reasons={reasons}
       onBack={exampleApp.opensAnotherScreen}
       onDelete={onDelete}
-      onDone={onDone}
+      onDone={exampleApp.opensAnotherScreen}
       onExport={exampleApp.opensAnotherScreen}
     />
   )

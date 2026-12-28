@@ -8,10 +8,10 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
 import { isScreenReaderClick } from './confirm-slider'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { drawInsideRing } from './inside-ring'
 import { pickSheetEnd } from './map-stops-times'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
@@ -277,7 +277,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 11,
-      outlineOffset: -4,
+      ...drawInsideRing(11),
     },
     handleBar: {
       width: 36,

@@ -108,6 +108,8 @@ interface FloatingPanelProps {
   // The field that keeps the focus while its list is open.
   fieldRef?: RefObject<ViewInstance | null>
   onSideways?: (step: SidewaysStep) => void
+  // A row of the list has the mark of the keys now, or none has it any more.
+  onRowMark?: (isRowMarked: boolean) => void
   // A press beside the panel closes it, unless this takes care of the press.
   onPressOutside?: (point: WindowPoint) => void
   // Leaves the page under it alive, for a hint or a list under a field. Pass
@@ -173,6 +175,7 @@ function OpenPanel({
   keys,
   fieldRef,
   onSideways,
+  onRowMark,
   onPressOutside,
   isPageAlive = false,
   onEnter,
@@ -423,6 +426,11 @@ function OpenPanel({
     onSideways?.(step)
   })
 
+  const markRow = useEffectEvent(function markRow(rowId: string | null) {
+    setMarkedRow(rowId)
+    onRowMark?.(rowId != null)
+  })
+
   const listenToKeys = useEffectEvent(function listenToKeys() {
     return followPanelKeys({
       panel: cardNode.current,
@@ -434,7 +442,9 @@ function OpenPanel({
       onClose: function closeByKey() {
         closeNow()
       },
-      onMark: setMarkedRow,
+      onMark: function markByKey(rowId) {
+        markRow(rowId)
+      },
       onSideways: function stepByKey(step) {
         stepSideways(step)
       },

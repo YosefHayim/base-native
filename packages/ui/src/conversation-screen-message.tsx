@@ -1,25 +1,48 @@
-import { memo } from 'react'
+import { memo, useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import { Avatar, AvatarImage } from './avatar'
 import { Bubble, BubbleContent } from './bubble'
-import type { ConversationMessage, MessageLine } from './conversation-lines'
+import {
+  type ConversationMessage,
+  type MessageLine,
+  readMessageWords,
+} from './conversation-lines'
 import type { ConversationWords } from './conversation-screen-words'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
-import type { EntrancePreset } from './entrance'
+import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { MessageStatus } from './message'
+import { ReactionCounts } from './reaction-picker-counts'
+import type { ReactionCount } from './reaction-picker-rules'
+import {
+  englishReactionWords,
+  listUsualReactions,
+} from './reaction-picker-words'
+import { SwipeReply } from './swipe-reply'
 import { Text } from './text'
+import { useWords } from './use-words'
 
 export interface MessageActions {
   onChoose: (messageId: string) => void
   onAnswer: (message: ConversationMessage) => void
   onGoTo: (messageId: string) => void
   onCopy: (message: ConversationMessage) => void
+  onReact: (messageId: string, emoji: string) => void
   onResend: (messageId: string) => void
-  // Whether the app does these two.
+  // Whether the app does these three.
   canCopy: boolean
+  canReact: boolean
   canResend: boolean
+}
+
+// Something of your own that can be done with a pressed message.
+export interface MessageTool {
+  id: string
+  label: string
+  icon: IconName
+  onPress: () => void
 }
 
 interface ConversationMessageRowProps {
@@ -31,6 +54,7 @@ interface ConversationMessageRowProps {
   isGroup: boolean
   // Pressed, so what can be done with it stands below.
   isChosen: boolean
+  moreTools: readonly MessageTool[] | undefined
   // Somebody was just brought here from an answer.
   isPointedAt: boolean
   entrance: EntrancePreset | undefined
@@ -44,6 +68,7 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
   personName,
   isGroup,
   isChosen,
+  moreTools = [],
   isPointedAt,
   entrance,
   words,
@@ -53,6 +78,10 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
   const { message, isFirstOfAuthor, isLastOfAuthor, isStatusShown } = line
   const isMine = message.mine == true
   const authorName = readAuthorName(message, personName, words)
+  // A photo by itself. Its time then stands for the words, to be pressed.
+  const isWordless = message.text == '' && message.attachment != null
+
+  const hasSomethingAbove = answered != null || message.attachment != null
 
   let align: 'start' | 'end' = 'start'
   let variant: 'primary' | 'secondary' = 'secondary'
@@ -62,14 +91,12 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
     variant = 'primary'
   }
 
+  function react(emoji: string) {
+    actions.onReact(message.id, emoji)
+  }
+
   return (
-    <View
-      style={[
-        looks.row,
-        isFirstOfAuthor && looks.rowOfNewAuthor,
-        isPointedAt && looks.rowPointedAt,
-      ]}
-    >
+    <View style={[looks.row, isFirstOfAuthor && looks.rowOfNewAuthor]}>
       {isGroup && isMine == false && (
         <View aria-hidden={true} style={looks.facePlace}>
           {isLastOfAuthor && (
@@ -93,52 +120,95 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
           <Text style={looks.author}>{authorName}</Text>
         )}
 
-        <Bubble
+        {/* A press on the message offers Answer too, for a mouse and a keyboard. */}
+        <SwipeReply
           align={align}
-          entrance={entrance}
-          style={looks.bubble}
-          variant={variant}
+          label={words.answer}
+          showButton={false}
+          onReply={function answer() {
+            actions.onAnswer(message)
+          }}
         >
-          <BubbleContent
-            style={[
-              looks.plate,
-              isMine && isLastOfAuthor && looks.plateLastMine,
-              isMine == false && isLastOfAuthor && looks.plateLastTheirs,
-              message.status == 'sending' && looks.plateSending,
-            ]}
+          <Bubble
+            align={align}
+            entrance={entrance}
+            style={looks.bubble}
+            variant={variant}
           >
-            {answered != null && (
-              <AnsweredQuote
-                isMine={isMine}
-                message={answered}
-                name={readAuthorName(answered, personName, words)}
-                words={words}
-                onGoTo={actions.onGoTo}
-              />
-            )}
-
-            {message.attachment != null && (
-              <View style={looks.attachment}>{message.attachment}</View>
-            )}
-
-            <Pressable
-              accessibilityLabel={`${authorName}, ${message.time}: ${message.text}`}
-              accessibilityRole="button"
-              aria-expanded={isChosen}
-              style={looks.textPlace}
-              onLongPress={function chooseMessage() {
-                actions.onChoose(message.id)
-              }}
-              onPress={function chooseMessage() {
-                actions.onChoose(message.id)
-              }}
+            <BubbleContent
+              style={[
+                looks.plate,
+                isMine && isLastOfAuthor && looks.plateLastMine,
+                isMine == false && isLastOfAuthor && looks.plateLastTheirs,
+                isWordless && looks.plateWordless,
+                isPointedAt && looks.platePointedAt,
+                message.status == 'sending' && looks.plateSending,
+              ]}
             >
-              <Text style={[looks.text, isMine && looks.textMine]}>
-                {message.text}
-              </Text>
-            </Pressable>
-          </BubbleContent>
-        </Bubble>
+              {answered != null && (
+                <AnsweredQuote
+                  isMine={isMine}
+                  message={answered}
+                  name={readAuthorName(answered, personName, words)}
+                  words={words}
+                  onGoTo={actions.onGoTo}
+                />
+              )}
+
+              {message.attachment != null && (
+                <View style={isWordless == false && looks.attachment}>
+                  {message.attachment}
+                </View>
+              )}
+
+              <Pressable
+                accessibilityLabel={`${authorName}, ${message.time}: ${readMessageWords(message)}`}
+                accessibilityRole="button"
+                aria-expanded={isChosen}
+                hitSlop={6}
+                style={[
+                  looks.textPlace,
+                  isWordless && looks.timePlace,
+                  isWordless && isMine && looks.timePlaceMine,
+                  isWordless == false && isMine && looks.ringMine,
+                  hasSomethingAbove && looks.textBelow,
+                  isMine && isLastOfAuthor && looks.plateLastMine,
+                  isMine == false && isLastOfAuthor && looks.plateLastTheirs,
+                ]}
+                onLongPress={function chooseMessage() {
+                  actions.onChoose(message.id)
+                }}
+                onPress={function chooseMessage() {
+                  actions.onChoose(message.id)
+                }}
+              >
+                {isWordless && (
+                  <Text style={looks.timeInside}>{message.time}</Text>
+                )}
+                {isWordless == false && (
+                  <Text style={[looks.text, isMine && looks.textMine]}>
+                    {message.text}
+                  </Text>
+                )}
+              </Pressable>
+            </BubbleContent>
+          </Bubble>
+        </SwipeReply>
+
+        <MessageReactions
+          align={align}
+          disabled={actions.canReact == false}
+          reactions={message.reactions ?? NO_REACTIONS}
+          onReact={react}
+        />
+
+        {isChosen && actions.canReact && (
+          <ReactionChoices
+            isMine={isMine}
+            reactions={message.reactions ?? NO_REACTIONS}
+            onReact={react}
+          />
+        )}
 
         {isChosen && (
           <View style={[looks.tools, isMine && looks.toolsMine]}>
@@ -159,6 +229,16 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
                 }}
               />
             )}
+            {moreTools.map(function showTool({ id, icon, label, onPress }) {
+              return (
+                <ToolButton
+                  key={id}
+                  icon={icon}
+                  label={label}
+                  onPress={onPress}
+                />
+              )
+            })}
           </View>
         )}
 
@@ -169,6 +249,82 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
     </View>
   )
 })
+
+interface MessageReactionsProps {
+  reactions: readonly ReactionCount[]
+  align: 'start' | 'end'
+  disabled: boolean
+  onReact: (emoji: string) => void
+}
+
+function MessageReactions({
+  reactions,
+  align,
+  disabled,
+  onReact,
+}: MessageReactionsProps) {
+  const reactionWords = useWords('reactionPicker', englishReactionWords)
+  const [firstReactions] = useState(reactions)
+
+  // One that comes while you look at the message lands on it.
+  const landed = reactions.findLast(function isNew({ emoji }) {
+    return firstReactions.every(function isOther(first) {
+      return first.emoji != emoji
+    })
+  })
+
+  return (
+    <ReactionCounts
+      align={align}
+      counts={reactions}
+      disabled={disabled}
+      flyingEmoji={null}
+      landedEmoji={landed?.emoji ?? null}
+      landingPlace={NO_PLACE}
+      mineLabel={reactionWords.yours}
+      onPress={onReact}
+    />
+  )
+}
+
+interface ReactionChoicesProps {
+  reactions: readonly ReactionCount[]
+  isMine: boolean
+  onReact: (emoji: string) => void
+}
+
+function ReactionChoices({ reactions, isMine, onReact }: ReactionChoicesProps) {
+  const looks = useLooks(describeLooks)
+  const reactionWords = useWords('reactionPicker', englishReactionWords)
+
+  return (
+    <Entrance preset="fade" style={[looks.choices, isMine && looks.toolsMine]}>
+      {listUsualReactions(reactionWords).map(function showChoice({
+        emoji,
+        label,
+      }) {
+        const isGiven = reactions.some(function isGivenByYou(reaction) {
+          return reaction.emoji == emoji && reaction.mine == true
+        })
+
+        return (
+          <Pressable
+            key={emoji}
+            accessibilityLabel={`${reactionWords.react}: ${label}`}
+            accessibilityRole="button"
+            aria-pressed={isGiven}
+            style={[looks.choice, isGiven && looks.choiceGiven]}
+            onPress={function choose() {
+              onReact(emoji)
+            }}
+          >
+            <Text style={looks.choiceSign}>{emoji}</Text>
+          </Pressable>
+        )
+      })}
+    </Entrance>
+  )
+}
 
 interface ToolButtonProps {
   icon: IconName
@@ -213,9 +369,9 @@ function AnsweredQuote({
   return (
     <Pressable
       accessibilityHint={words.goToAnswered}
-      accessibilityLabel={`${name}: ${message.text}`}
+      accessibilityLabel={`${name}: ${readMessageWords(message)}`}
       accessibilityRole="button"
-      style={looks.quote}
+      style={[looks.quote, isMine && looks.ringMine]}
       onPress={function goToAnswered() {
         onGoTo(message.id)
       }}
@@ -232,7 +388,7 @@ function AnsweredQuote({
           numberOfLines={1}
           style={[looks.quoteText, isMine && looks.quoteTextMine]}
         >
-          {message.text}
+          {readMessageWords(message)}
         </Text>
       </View>
     </Pressable>
@@ -261,7 +417,7 @@ function StatusLine({ message, words, actions }: StatusLineProps) {
         }}
       >
         <Icon
-          color={design.destructive}
+          color={design.destructiveInk}
           height={16}
           name="warning"
           width={16}
@@ -301,6 +457,9 @@ export function readAuthorName(
   return message.author ?? personName
 }
 
+const NO_REACTIONS: readonly ReactionCount[] = []
+// Nothing flies here, so nothing has to be measured.
+const NO_PLACE = { current: null }
 const TOUCH_SIDE = 44
 const TAIL_CORNER = 6
 const BUBBLE_CORNER = 20
@@ -313,13 +472,9 @@ function describeLooks(design: Design) {
       gap: 8,
       paddingTop: 3,
       paddingHorizontal: 16,
-      borderRadius: design.radiusLarge,
     },
     rowOfNewAuthor: {
       paddingTop: 12,
-    },
-    rowPointedAt: {
-      backgroundColor: design.accent,
     },
     facePlace: {
       width: design.controlHeightSmall,
@@ -353,6 +508,26 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       paddingVertical: 10,
       paddingHorizontal: 14,
+      ...drawInsideRing(BUBBLE_CORNER),
+    },
+    textBelow: {
+      borderTopStartRadius: TAIL_CORNER,
+      borderTopEndRadius: TAIL_CORNER,
+    },
+    timePlace: {
+      minHeight: 32,
+      paddingVertical: 6,
+      paddingHorizontal: 6,
+      ...drawInsideRing(design.radiusMedium, 2),
+    },
+    timePlaceMine: {
+      alignItems: 'flex-end',
+    },
+    timeInside: {
+      color: design.mutedForeground,
+      fontSize: 13,
+      lineHeight: 18,
+      fontVariant: ['tabular-nums'],
     },
     // The last one of a person points to who said it.
     plateLastMine: {
@@ -360,6 +535,19 @@ function describeLooks(design: Design) {
     },
     plateLastTheirs: {
       borderBottomStartRadius: TAIL_CORNER,
+    },
+    // A photo is its own plate.
+    plateWordless: {
+      overflow: 'visible',
+      borderRadius: 0,
+      backgroundColor: design.transparent,
+    },
+    // The gap keeps the ring apart from a plate of the same colour.
+    platePointedAt: {
+      outlineWidth: 2,
+      outlineOffset: 2,
+      outlineStyle: 'solid',
+      outlineColor: design.primary,
     },
     plateSending: {
       opacity: 0.6,
@@ -379,6 +567,11 @@ function describeLooks(design: Design) {
       minHeight: TOUCH_SIDE,
       marginTop: 10,
       marginHorizontal: 14,
+      borderRadius: TAIL_CORNER,
+    },
+    // The usual ring is dark, and the own message can be dark too.
+    ringMine: {
+      outlineColor: design.primaryForeground,
     },
     quoteLine: {
       width: 3,
@@ -410,6 +603,7 @@ function describeLooks(design: Design) {
     },
     tools: {
       flexDirection: 'row',
+      flexWrap: 'wrap',
       alignItems: 'center',
       gap: 4,
       paddingStart: 14,
@@ -417,6 +611,26 @@ function describeLooks(design: Design) {
     toolsMine: {
       justifyContent: 'flex-end',
       paddingStart: 0,
+    },
+    choices: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      paddingTop: 4,
+      paddingStart: 4,
+    },
+    choice: {
+      width: TOUCH_SIDE,
+      height: TOUCH_SIDE,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: TOUCH_SIDE / 2,
+    },
+    choiceGiven: {
+      backgroundColor: design.accent,
+    },
+    choiceSign: {
+      fontSize: 24,
+      lineHeight: 32,
     },
     time: {
       marginEnd: 6,
@@ -456,7 +670,7 @@ function describeLooks(design: Design) {
       paddingEnd: 4,
     },
     failedWords: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 19,
     },

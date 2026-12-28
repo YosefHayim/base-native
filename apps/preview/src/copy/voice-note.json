@@ -36,8 +36,13 @@
     },
     {
       "name": "defaultState",
-      "kind": "idle | review",
-      "notes": "Where the recorder starts. Default idle."
+      "kind": "idle | recording | review",
+      "notes": "Where the recorder starts. Use recording when your app has already started the microphone. Default idle."
+    },
+    {
+      "name": "maxSeconds",
+      "kind": "number",
+      "notes": "The longest note. Recording then stops by itself, and the note is kept."
     },
     {
       "name": "playing",
@@ -88,6 +93,11 @@
       "name": "onSend",
       "kind": "(trim) => void",
       "notes": "Runs once on send, with the part to keep."
+    },
+    {
+      "name": "onDelete",
+      "kind": "() => void",
+      "notes": "A finished note is deleted instead of sent."
     },
     {
       "name": "disabled",

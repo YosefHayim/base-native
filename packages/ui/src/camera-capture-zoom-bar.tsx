@@ -239,6 +239,7 @@ function useIsRightToLeft(): boolean {
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     bar: {
+      outlineColor: design.viewerInk,
       flexDirection: 'row',
       padding: BAR_PADDING,
       borderRadius: STEP_HEIGHT / 2 + BAR_PADDING,

@@ -20,6 +20,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { drawInsideRing } from './inside-ring'
 import { useModalRoom } from './modal-room'
 import { Text } from './text'
 import { useWindowBackButton } from './use-back-button'
@@ -191,35 +192,34 @@ interface ActionSheetDockProps {
 function ActionSheetDock({ children, style }: ActionSheetDockProps) {
   const looks = useLooks(describeLooks)
   const openFlags = useActionSheetOpen()
-  const isClosed = openFlags.isOpen == false
+  const { fade, isMounted, panelTravel } = useSlidingPanel(openFlags.isOpen)
 
   function handleMaskPress() {
     openFlags.changeOpen(false)
   }
 
-  if (isClosed) {
+  if (isMounted == false) {
     return null
   }
 
   return (
-    <View style={[looks.dockedFrame, style]}>
+    <Animated.View
+      inert={openFlags.isOpen == false}
+      style={[looks.dockedFrame, style, { opacity: fade }]}
+    >
       <WindowBackdrop onPress={handleMaskPress} style={looks.mask} />
-      <View pointerEvents="box-none" style={looks.panel}>
+      <Animated.View
+        pointerEvents="box-none"
+        style={[looks.panel, { transform: [{ translateY: panelTravel }] }]}
+      >
         {children}
-      </View>
-    </View>
+      </Animated.View>
+    </Animated.View>
   )
 }
 
-interface ActionSheetOverlayProps {
-  children: ReactNode
-  style: StyleProp<ViewStyle> | undefined
-}
-
-function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
-  const looks = useLooks(describeLooks)
-  const openFlags = useActionSheetOpen()
-  const isOpen = openFlags.isOpen
+// Comes up from below and goes back there. It stays drawn until it is gone.
+function useSlidingPanel(isOpen: boolean) {
   const isMotionReduced = useReducedMotion()
   const fadeScale = useFadeScale()
 
@@ -282,6 +282,24 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
     [isOpen, isMounted, fade, fadeScale],
   )
 
+  const panelTravel = fade.interpolate({
+    inputRange: [0, 1],
+    outputRange: [pickPanelTravel(isMotionReduced), 0],
+  })
+
+  return { fade, isMounted, panelTravel }
+}
+
+interface ActionSheetOverlayProps {
+  children: ReactNode
+  style: StyleProp<ViewStyle> | undefined
+}
+
+function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
+  const looks = useLooks(describeLooks)
+  const openFlags = useActionSheetOpen()
+  const { fade, isMounted, panelTravel } = useSlidingPanel(openFlags.isOpen)
+
   function handleMaskPress() {
     openFlags.changeOpen(false)
   }
@@ -292,10 +310,6 @@ function ActionSheetOverlay({ children, style }: ActionSheetOverlayProps) {
 
   const goBack = useWindowBackButton(isMounted, handleRequestClose)
   const room = useModalRoom()
-  const panelTravel = fade.interpolate({
-    inputRange: [0, 1],
-    outputRange: [pickPanelTravel(isMotionReduced), 0],
-  })
   let namedBy: string | undefined
 
   // Without a title the sheet is called like the button that opened it.
@@ -518,6 +532,7 @@ export function ActionSheetChoice({
       style={pickChoiceFace}
     >
       <Text style={labelLook}>{label}</Text>
+      <View style={looks.choiceLine} />
     </Pressable>
   )
 }
@@ -628,8 +643,16 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       paddingHorizontal: design.buttonPaddingHorizontal,
       backgroundColor: design.background,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: design.border,
+      ...drawInsideRing(design.radiusPanel),
+    },
+    // Apart from the choice, so the round corners of its ring don't bend it.
+    choiceLine: {
+      position: 'absolute',
+      start: 0,
+      end: 0,
+      bottom: 0,
+      height: StyleSheet.hairlineWidth,
+      backgroundColor: design.border,
     },
     pressedPlate: {
       backgroundColor: design.accent,
@@ -643,7 +666,7 @@ function describeLooks(design: Design) {
       fontWeight: '500',
     },
     destructiveLabel: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     cancel: {
       width: '100%',
@@ -657,6 +680,8 @@ function describeLooks(design: Design) {
       borderColor: design.border,
       borderRadius: design.radiusPanel,
       backgroundColor: design.background,
+      // Outside the ring would lie on the dimmed page and hardly show.
+      ...drawInsideRing(design.radiusPanel),
     },
     cancelLabel: {
       color: design.foreground,

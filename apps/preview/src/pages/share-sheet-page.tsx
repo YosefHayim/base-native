@@ -1,5 +1,6 @@
 import copy from '@/copy/share-sheet.json'
 import { ComponentPage } from '@/docs/component-page'
+import { shareSheetPlayground } from '@/docs/playgrounds/share-sheet'
 import { ShareSheetPreview } from '@/pages/share-sheet-preview'
 import { ShareSheetShowcase } from '@/pages/share-sheet-showcase'
 
@@ -7,6 +8,7 @@ export function ShareSheetPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={shareSheetPlayground}
       previewPath="/preview/share-sheet"
       reference={{
         apiRows: copy.api,

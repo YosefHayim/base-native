@@ -3,6 +3,7 @@ import { InviteScreen } from 'touchmade/invite-screen'
 import copy from '@/copy/invite-screen.json'
 import en from '@/en.json'
 
+import { accountKitParts } from '@/walks/account-kit-parts'
 import { exampleApp, listAnswers } from '../example-app'
 import { giveFace } from '../example-people'
 import { createPlayground } from '../playground-section/playground'
@@ -17,6 +18,7 @@ const opensScreen = {
 export const inviteScreenPlayground = createPlayground({
   control: InviteScreen,
   apiRows: copy.api,
+  otherKitParts: accountKitParts,
   importsByPath: { 'touchmade/invite-screen': { InviteScreen } },
   isScreen: true,
   start: (

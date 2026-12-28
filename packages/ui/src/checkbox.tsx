@@ -168,11 +168,11 @@ function describeLooks(design: Design) {
     },
     boxEmpty: {
       backgroundColor: design.background,
-      borderColor: design.switchTrack,
+      borderColor: design.emptyControl,
     },
     boxFilled: {
       backgroundColor: design.primary,
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
     },
     mark: {
       color: design.primaryForeground,

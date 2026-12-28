@@ -66,6 +66,9 @@ interface InboxScreenProps {
   onBack?: (() => void) | undefined
   // Stands under the last conversation, such as a ListFooter that loads more.
   footer?: ReactNode
+  // Inside of a FlyingPictureRoom, the picture of a row flies to the next
+  // screen that shows a picture with the id of the conversation.
+  flyingPictures?: boolean
   words?: Partial<InboxWords> | undefined
   insets?: ScreenInsets | undefined
   style?: StyleProp<ViewStyle>
@@ -87,6 +90,7 @@ export function InboxScreen({
   onRetry,
   onBack,
   footer,
+  flyingPictures: hasFlyingPictures = false,
   words: ownWords,
   insets = NO_INSETS,
   style,
@@ -204,9 +208,16 @@ export function InboxScreen({
   }
 
   function showRow({ item: conversation }: { item: InboxConversation }) {
+    let flyingPictureId: string | undefined
+
+    if (hasFlyingPictures) {
+      flyingPictureId = conversation.id
+    }
+
     return (
       <InboxRow
         conversation={conversation}
+        flyingPictureId={flyingPictureId}
         open={openRowId == conversation.id}
         words={words}
         onArchive={onArchive && archive}
@@ -756,7 +767,7 @@ function describeLooks(design: Design) {
       paddingHorizontal: INBOX_SIDE_GAP,
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 15,
       lineHeight: 21,
       textAlign: 'center',
@@ -817,6 +828,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       paddingHorizontal: 12,
+      outlineColor: design.primaryForeground,
     },
     undoLabel: {
       color: design.primaryForeground,

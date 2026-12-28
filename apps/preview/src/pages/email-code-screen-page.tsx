@@ -1,15 +1,16 @@
 import copy from '@/copy/email-code-screen.json'
+import { AccountPhone } from '@/docs/account-phone'
 import { ComponentPage } from '@/docs/component-page'
-import { ScreenPhone } from '@/docs/screen-phone'
+import { emailCodeScreenPlayground } from '@/docs/playgrounds/email-code-screen'
 import { describeWords } from '@/docs/screen-words'
 
-import { AccountFlow } from './account-flow'
 import { EmailCodeScreenPreview } from './email-code-screen-preview'
 
 export function EmailCodeScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={emailCodeScreenPlayground}
       previewPath="/preview/email-code-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('EmailCodeWords', copy.words)],
@@ -17,11 +18,7 @@ export function EmailCodeScreenPage() {
         installCommand: copy.installCommand,
         manualImport: copy.manualImport,
       }}
-      showcase={
-        <ScreenPhone hint={copy.hint}>
-          <AccountFlow startsAt="email-code" />
-        </ScreenPhone>
-      }
+      showcase={<AccountPhone startsAt="email-code" />}
       title={copy.title}
     >
       <EmailCodeScreenPreview />

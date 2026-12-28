@@ -6,7 +6,12 @@ import {
   FormItem,
   FormLabel,
 } from 'touchmade/form'
-import { InputGroup, InputGroupInput } from 'touchmade/input-group'
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from 'touchmade/input-group'
 
 import copy from '@/copy/form.json'
 
@@ -17,6 +22,7 @@ const formSize = { width: 320, maxWidth: '100%' } as const
 export const formPlayground = createPlayground({
   control: FormField,
   apiRows: copy.api,
+  otherKitParts: [InputGroupAddon, InputGroupText],
   importsByPath: {
     'touchmade/form': {
       Form,

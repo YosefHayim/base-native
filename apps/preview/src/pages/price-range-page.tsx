@@ -1,5 +1,6 @@
 import copy from '@/copy/price-range.json'
 import { ComponentPage } from '@/docs/component-page'
+import { priceRangePlayground } from '@/docs/playgrounds/price-range'
 import { PriceRangePreview } from '@/pages/price-range-preview'
 import { PriceRangeShowcase } from '@/pages/price-range-showcase'
 
@@ -8,6 +9,7 @@ export function PriceRangePage() {
     <ComponentPage
       answers={copy.answers}
       description={copy.description}
+      playground={priceRangePlayground}
       previewPath="/preview/price-range"
       reference={{
         apiRows: copy.api,

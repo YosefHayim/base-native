@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { View } from 'react-native'
 import { expect, fn } from 'storybook/test'
 import { SignUpScreen } from 'touchmade/sign-up-screen'
 
@@ -17,6 +18,7 @@ type Story = StoryObj<typeof SignUpScreen>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 const CREATE = { name: 'Create account' }
+const NARROW_PHONE = { width: 360, height: 800 }
 
 async function sayTaken(newAccount: { email: string }) {
   if (newAccount.email != copy.takenEmail) {
@@ -79,8 +81,14 @@ async function repairMistypedEmail({ canvas, userEvent }: PlayStep) {
   await userEvent.type(emailField, copy.mistypedEmail)
   await expect(canvas.queryByText(copy.meantEmail)).toBeNull()
 
+  const createButton = canvas.getByRole('button', CREATE)
+  const topAtRest = createButton.getBoundingClientRect().top
+
   await userEvent.tab()
-  await userEvent.click(await canvas.findByText(copy.meantEmail))
+  await expect(await canvas.findByText(copy.meantEmail)).toBeVisible()
+  await expect(createButton.getBoundingClientRect().top).toBe(topAtRest)
+
+  await userEvent.click(canvas.getByText(copy.meantEmail))
   await expect(emailField).toHaveValue(copy.meantEmail)
   await expect(canvas.queryByText(copy.meantEmail)).toBeNull()
 }
@@ -106,6 +114,33 @@ async function loseTheConnection(playStep: PlayStep) {
 
   await expect(await canvas.findByText(copy.failed)).toBeVisible()
   await expect(canvas.getByLabelText('Email')).toHaveValue(copy.email)
+}
+
+// Somebody who presses again must not hit another button.
+async function keepTheButtonInPlace(playStep: PlayStep) {
+  const { canvas, userEvent } = playStep
+  const createButton = canvas.getByRole('button', CREATE)
+  const topAtRest = createButton.getBoundingClientRect().top
+
+  await userEvent.click(createButton)
+  await expect(canvas.getByText(copy.nameMissing)).toBeVisible()
+  await expect(createButton.getBoundingClientRect().top).toBe(topAtRest)
+
+  await userEvent.type(canvas.getByLabelText('Name'), copy.name)
+  await userEvent.type(canvas.getByLabelText('Email'), copy.email)
+  await userEvent.type(
+    canvas.getByLabelText('Password'),
+    `${copy.shortPassword}{Enter}`,
+  )
+  await expect(canvas.getByText(copy.passwordWeak)).toBeVisible()
+  await expect(createButton.getBoundingClientRect().top).toBe(topAtRest)
+
+  await userEvent.type(
+    canvas.getByLabelText('Password'),
+    `${copy.password}{Enter}`,
+  )
+  await expect(await canvas.findByText(copy.failed)).toBeVisible()
+  await expect(createButton.getBoundingClientRect().top).toBe(topAtRest)
 }
 
 async function waitForTheAnswer(playStep: PlayStep) {
@@ -136,6 +171,20 @@ export const ATakenEmail: Story = {
 export const NoConnection: Story = {
   args: { onSignUp: loseConnection },
   play: loseTheConnection,
+}
+
+export const ButtonStaysInPlace: Story = {
+  args: { onSignUp: loseConnection },
+  decorators: [
+    function onAPhone(ShowStory) {
+      return (
+        <View style={NARROW_PHONE}>
+          <ShowStory />
+        </View>
+      )
+    },
+  ],
+  play: keepTheButtonInPlace,
 }
 
 export const Waiting: Story = {

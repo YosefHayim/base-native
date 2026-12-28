@@ -16,6 +16,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { drawInsideRing } from './inside-ring'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
@@ -499,13 +500,14 @@ export function SwipeAction({
     const variant = pickButtonVariant(button.variant)
     const plate = pickButtonPlate(variant, looks)
     const labelLook = pickButtonLabel(variant, looks)
+    const ring = { outlineColor: labelLook.color }
 
     function pickPressedLook({ pressed }: { pressed: boolean }) {
       if (pressed) {
-        return [looks.menuButton, plate, looks.pressed]
+        return [looks.menuButton, plate, ring, looks.pressed]
       }
 
-      return [looks.menuButton, plate]
+      return [looks.menuButton, plate, ring]
     }
 
     function handlePressMenuButton() {
@@ -658,6 +660,7 @@ function describeLooks(design: Design) {
       paddingHorizontal: design.buttonPaddingSmall,
       justifyContent: 'center',
       alignItems: 'center',
+      ...drawInsideRing(0),
     },
     defaultPlate: {
       backgroundColor: design.primary,
@@ -688,7 +691,7 @@ function describeLooks(design: Design) {
     facePress: {
       flexGrow: 1,
       borderRadius: design.radiusMedium,
-      outlineOffset: -3,
+      ...drawInsideRing(design.radiusMedium, 3),
     },
     words: {
       width: FULL_STRETCH,

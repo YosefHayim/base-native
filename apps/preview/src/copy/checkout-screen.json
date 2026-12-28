@@ -1,7 +1,6 @@
 {
   "title": "Checkout screen",
   "description": "Where it goes, how it gets there, how it's paid. The button says the exact amount, and nobody pays twice, even when the connection breaks in the middle.",
-  "hint": "Pay with each of the three cards. One works, one is declined, and one loses the connection halfway.",
   "payButton": "Pay €134.90",
   "paidCents": 13490,
   "states": {

@@ -1,7 +1,6 @@
 {
   "title": "Two-factor screen",
   "description": "Adds a second step to signing in: a passkey, an authenticator app or a text message. A phone can't scan its own screen, so it first asks where the app is. Your server makes and checks every key, the screen only shows them.",
-  "hint": "The code that works is 482913. Try a wrong one twice. The key, the number and the recovery codes are invented and open nothing.",
   "account": "noa.levi@example.com",
   "phone": "+14155550142",
   "rightCode": "482913",

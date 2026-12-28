@@ -234,7 +234,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.secondary,
     },
     destructiveLabel: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     reactions: {
       position: 'absolute',

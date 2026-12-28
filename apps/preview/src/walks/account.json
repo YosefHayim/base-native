@@ -1,0 +1,208 @@
+{
+  "appName": "Quillon",
+  "person": {
+    "name": "Noa Levi",
+    "email": "noa.levi@example.com",
+    "password": "bread-and-butter"
+  },
+  "emailCodes": ["204060", "731905", "486213"],
+  "pin": "2580",
+  "secondStep": {
+    "code": "482913",
+    "key": "DEMOONLYNOTAKEY2",
+    "phone": "+14155550142",
+    "recoveryCodes": [
+      "demo-0001",
+      "demo-0002",
+      "demo-0003",
+      "demo-0004",
+      "demo-0005",
+      "demo-0006",
+      "demo-0007",
+      "demo-0008"
+    ]
+  },
+  "invitation": {
+    "link": "quillon.example/join/7kd2",
+    "code": "TEAM-482"
+  },
+  "friends": [
+    { "id": "tomas", "name": "Tomás Ortega" },
+    { "id": "mei", "name": "Mei Tanaka" },
+    { "id": "amara", "name": "Amara Okafor" }
+  ],
+  "messages": {
+    "wrongPassword": "That email and password don't go together",
+    "tooManyPasswords": "Third wrong try. Choose a new password",
+    "wrongCode": "That code isn't right. Try once more",
+    "tooManyCodes": "That was the third try. Send yourself a new code",
+    "wrongSecondCode": "That code isn't right. Take the one you see now.",
+    "wrongPin": "That PIN isn't right",
+    "tooManyPins": "That was the third try. Use your password"
+  },
+  "hints": {
+    "welcome": "Swipe or use the arrow keys. Both buttons lead on",
+    "signUp": "Any name and email will do. Nothing you type leaves this page",
+    "signIn": "The password is {password}",
+    "signInAsNoa": "Use {email} and {password}",
+    "signInWithOwnPassword": "Use the password you chose before",
+    "signInClosed": "Press the line below the password to choose a new one",
+    "forgotPassword": "Press the button. The code will stand here",
+    "emailCode": "The code is {code}. Try a wrong one too",
+    "emailCodeClosed": "Send a new code and it will stand here",
+    "newPassword": "Any password with 8 characters works",
+    "secondStep": "The code is {code}. The key and the other codes are invented",
+    "secondStepCodes": "The codes are invented and open nothing. Copy them to go on",
+    "questions": "Watch the board change with every answer",
+    "notifications": "Press Continue, then say yes or no",
+    "notificationsOff": "Open the settings to switch it on, or go on without it",
+    "privacy": "Switch something on and watch the line above the buttons",
+    "emptyHome": "Invite your team, or press your picture for the settings",
+    "home": "Press your picture for the settings",
+    "invite": "Share the link and see who comes in",
+    "settings": "Lock the app or sign out, and come back in",
+    "phoneSettings": "Switch it on and go back to the app",
+    "unlock": "Your face opens it. So does the PIN {pin}",
+    "pin": "The PIN is {pin}",
+    "pinClosed": "Your password still opens it",
+    "legal": "An example text. A lawyer has to replace it"
+  },
+  "screens": {
+    "welcome": "Welcome",
+    "signUp": "Create your account",
+    "signIn": "Sign in",
+    "forgotPassword": "Forgot your password",
+    "emailCode": "Enter the code",
+    "newPassword": "New password",
+    "secondStep": "Add a second step",
+    "questions": "Set up your board",
+    "notifications": "Notifications",
+    "privacy": "Privacy choices",
+    "home": "Your board",
+    "invite": "Invite your team",
+    "settings": "Settings",
+    "phoneSettings": "Settings of the phone",
+    "unlock": "Locked",
+    "pin": "Enter your PIN",
+    "legal": "Terms and privacy"
+  },
+  "forgotPassword": {
+    "line": "Type your email and we'll send you a code to choose a new one.",
+    "sendLink": "Send the code"
+  },
+  "newPassword": { "goOn": "Continue" },
+  "questions": {
+    "ready": "Your board is ready",
+    "start": "Continue"
+  },
+  "notifications": {
+    "title": "Know when it's your turn",
+    "line": "We only write when somebody waits for you.",
+    "caption": "All you would get in a normal week",
+    "given": "Tomás gave you a job",
+    "ready": "Ready for the next step",
+    "late": "Due tomorrow",
+    "settingsSteps": ["Notifications", "Allow notifications"]
+  },
+  "phoneQuestion": {
+    "title": "“Quillon” would like to send you notifications",
+    "line": "You can change this in the settings of your phone.",
+    "yes": "Allow",
+    "no": "Don't allow"
+  },
+  "codesQuestion": {
+    "title": "Leave without your recovery codes?",
+    "line": "You can't see them again. Without them, a lost phone means a lost account.",
+    "yes": "Stay here",
+    "no": "Leave"
+  },
+  "phoneSettings": {
+    "title": "Quillon",
+    "allow": "Allow notifications",
+    "allowLine": "Banners, sounds and badges"
+  },
+  "privacy": {
+    "purposes": [
+      {
+        "id": "signed-in",
+        "title": "Keep you signed in",
+        "line": "A key on this phone",
+        "necessaryBecause": "Without it you would sign in every time.",
+        "keeps": ["A random number"],
+        "keptFor": "Until you sign out"
+      },
+      {
+        "id": "board",
+        "title": "Keep your board",
+        "line": "So your team sees the same thing",
+        "necessaryBecause": "Without it there would be no board.",
+        "keeps": ["Your name", "Your email", "What you write on the board"],
+        "keptFor": "Until you delete your account"
+      },
+      {
+        "id": "crashes",
+        "title": "Repair what breaks",
+        "line": "When the app closes by itself, we learn where it happened.",
+        "keeps": ["Kind of phone", "The last screen"],
+        "keptFor": "90 days",
+        "sharedWith": ["Tallywell"]
+      },
+      {
+        "id": "visits",
+        "title": "See what helps",
+        "line": "We count which screens people open, so we repair the ones nobody finds.",
+        "keeps": ["Screens you open"],
+        "keptFor": "13 months",
+        "sharedWith": ["Tallywell"]
+      },
+      {
+        "id": "letters",
+        "title": "Write to you about what is new",
+        "line": "One email a month, never more.",
+        "keeps": ["Your email"],
+        "keptFor": "Until you say no",
+        "sharedWith": ["Letterbird"]
+      }
+    ]
+  },
+  "home": {
+    "greeting": "Hello, {name}",
+    "settings": "Settings",
+    "emptyTitle": "Nobody else is here yet",
+    "emptyLine": "Your board fills up as soon as your team joins.",
+    "start": "Invite my team",
+    "setUp": "Finish setting up",
+    "invite": "Invite your team",
+    "inviteLine": "A board is quiet with one person",
+    "notifications": "Turn on notifications",
+    "notificationsLine": "Hear about it when it's your turn",
+    "secondStep": "Add a second step",
+    "secondStepLine": "Your password alone won't open the account",
+    "open": "Open",
+    "allDone": "Everything is set up"
+  },
+  "invite": {
+    "title": "Invite your team",
+    "line": "Send them your link. They land right on your board.",
+    "friends": "People you invited",
+    "justNow": "Joined just now"
+  },
+  "settings": {
+    "safety": "Safety",
+    "password": "Password",
+    "passwordChanged": "Changed today",
+    "secondStep": "Second step",
+    "face": "Open with Face ID",
+    "on": "On",
+    "off": "Off",
+    "app": "App",
+    "notifications": "Notifications",
+    "privacy": "Privacy choices",
+    "invite": "Invite your team",
+    "account": "Account",
+    "lock": "Lock the app",
+    "signOut": "Sign out",
+    "version": "Quillon 2.4"
+  },
+  "unlock": { "usePin": "Use my PIN" }
+}

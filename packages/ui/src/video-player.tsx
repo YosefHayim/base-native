@@ -32,6 +32,7 @@ export type { VideoSurfaceProps } from './video-surface'
 
 const englishWords = {
   // Only heard, with a screen reader.
+  play: 'Play',
   mute: 'Mute',
   unmute: 'Unmute',
   seek: 'Seek',
@@ -202,6 +203,7 @@ function Poster({
   thumbnailUrl: string | null
 }) {
   const looks = useLooks(describeLooks)
+  const words = useWords('videoPlayer', englishWords)
 
   if (isVisible == false) {
     return null
@@ -210,7 +212,12 @@ function Poster({
   const posterLook = pickPosterLook(size, looks)
 
   return (
-    <Pressable accessibilityRole="button" style={posterLook} onPress={onPlay}>
+    <Pressable
+      accessibilityLabel={words.play}
+      accessibilityRole="button"
+      style={posterLook}
+      onPress={onPlay}
+    >
       <PosterImage thumbnailUrl={thumbnailUrl} />
       <PosterVeil isVisible={showVeil} />
       <PlayButton mark="play" size="lg" />
@@ -352,6 +359,7 @@ function SpeedButton({
 function ControlBar({
   currentSeconds,
   durationSeconds,
+  hasPlayButton,
   isMuted,
   isPlaying,
   onFullscreen,
@@ -369,6 +377,7 @@ function ControlBar({
   volume: number
   currentSeconds: number
   durationSeconds: number
+  hasPlayButton: boolean
   isMuted: boolean
   isPlaying: boolean
   onFullscreen: () => void
@@ -397,7 +406,9 @@ function ControlBar({
   const isLengthKnown = Number.isFinite(durationSeconds) && durationSeconds > 0
   const showsLength = showsTime && isLengthKnown
 
-  const playButton = <PlayButton mark={mark} size="sm" onPress={onPlay} />
+  const playButton = hasPlayButton && (
+    <PlayButton mark={mark} size="sm" onPress={onPlay} />
+  )
 
   const seekLine = (
     <>
@@ -630,6 +641,8 @@ export function VideoPlayer({
           <ControlBar
             currentSeconds={currentSeconds}
             durationSeconds={durationSeconds}
+            // The poster already has the large one.
+            hasPlayButton={showsPoster == false}
             isMuted={isMuted}
             isPlaying={isPlaying}
             playbackRate={playbackRate}
@@ -667,6 +680,9 @@ function describeLooks(design: Design) {
       left: 0,
       alignItems: 'center',
       justifyContent: 'center',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
+      outlineColor: design.viewerInk,
     },
     loading: {
       position: 'absolute',
@@ -678,6 +694,8 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
     },
     posterImage: {
+      // Under the ring of the part, which would be hidden otherwise.
+      zIndex: -1,
       position: 'absolute',
       top: 0,
       right: 0,
@@ -685,6 +703,7 @@ function describeLooks(design: Design) {
       left: 0,
     },
     veil: {
+      zIndex: -1,
       position: 'absolute',
       top: 0,
       right: 0,
@@ -732,6 +751,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.scrim,
     },
     barButton: {
+      outlineColor: design.viewerInk,
       width: design.controlHeightSmall,
       height: design.controlHeightSmall,
       alignItems: 'center',
@@ -739,6 +759,7 @@ function describeLooks(design: Design) {
     },
     // The hit area is as tall as the buttons, so the thin line is easy to press.
     trackHit: {
+      outlineColor: design.viewerInk,
       flex: 1,
       height: design.controlHeightSmall,
       justifyContent: 'center',

@@ -3,6 +3,7 @@ import { DeleteAccountScreen } from 'touchmade/delete-account-screen'
 import copy from '@/copy/delete-account-screen.json'
 import en from '@/en.json'
 
+import { settingsKitParts } from '@/walks/settings-kit-parts'
 import { exampleApp, listAnswers } from '../example-app'
 import { createPlayground } from '../playground-section/playground'
 
@@ -16,6 +17,7 @@ const opensScreen = {
 export const deleteAccountScreenPlayground = createPlayground({
   control: DeleteAccountScreen,
   apiRows: copy.api,
+  otherKitParts: settingsKitParts,
   importsByPath: {
     'touchmade/delete-account-screen': { DeleteAccountScreen },
   },

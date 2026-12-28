@@ -1,5 +1,6 @@
 import copy from '@/copy/separator.json'
 import { ComponentPage } from '@/docs/component-page'
+import { separatorPlayground } from '@/docs/playgrounds/separator'
 import { SeparatorPreview } from '@/pages/separator-preview'
 import { SeparatorShowcase } from '@/pages/separator-showcase'
 
@@ -7,6 +8,7 @@ export function SeparatorPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={separatorPlayground}
       previewPath="/preview/separator"
       reference={{
         apiRows: copy.api,

@@ -1,6 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { drawInsideRing } from './inside-ring'
 import { MovingMarker } from './moving-marker'
 import { Text } from './text'
 import { useMarkerChoices } from './use-marker-choices'
@@ -140,6 +141,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       paddingHorizontal: 14,
+      ...drawInsideRing(TOUCH_SIDE / 2, 2),
     },
     words: {
       color: design.mutedForeground,

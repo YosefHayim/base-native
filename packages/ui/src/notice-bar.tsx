@@ -366,7 +366,7 @@ function describeLooks(design: Design) {
       borderColor: design.border,
     },
     dangerInk: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
   })
 
@@ -454,7 +454,7 @@ function readNoticeInkColor(tone: NoticeVariant, design: Design): string {
       return design.foreground
 
     case 'destructive':
-      return design.destructive
+      return design.destructiveInk
   }
 }
 

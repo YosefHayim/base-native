@@ -257,7 +257,7 @@ function describeLooks(design: Design) {
       lineHeight: 38,
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 15,
       lineHeight: 21,
     },

@@ -1,7 +1,6 @@
 {
   "title": "Invite screen",
   "description": "A link to send and a code to say. Friends who join take a seat next to the person who invited them, and one place always stays free.",
-  "hint": "Share the link and see who comes in.",
   "person": "Noa Levi",
   "link": "commontable.example/noa",
   "code": "NOA-482",

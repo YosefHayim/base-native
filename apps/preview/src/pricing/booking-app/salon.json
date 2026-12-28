@@ -1,0 +1,71 @@
+{
+  "zone": "UTC",
+  "clientName": "Kim Sorel",
+  "firstStart": "2027-03-18T14:30:00Z",
+  "services": [
+    {
+      "name": "Cut and finish",
+      "minutes": 45,
+      "price": 48,
+      "deposit": 12,
+      "photo": "cut"
+    },
+    {
+      "name": "Color and cut",
+      "minutes": 90,
+      "price": 120,
+      "deposit": 30,
+      "photo": "color"
+    },
+    {
+      "name": "Blow-dry",
+      "minutes": 30,
+      "price": 35,
+      "deposit": 10,
+      "photo": "dryer"
+    }
+  ],
+  "photos": ["cut", "color", "dryer", "bottles", "towels", "mirror"],
+  "staff": [
+    { "id": "ada", "name": "Ada", "firstFree": "2027-03-18T14:30:00Z" },
+    { "id": "nora", "name": "Nora", "firstFree": "2027-03-19T13:00:00Z" },
+    { "id": "emil", "name": "Emil", "firstFree": "2027-03-20T13:00:00Z" }
+  ],
+  "offeredTimes": ["09:00", "10:00", "11:00", "13:00", "14:30", "15:30"],
+  "days": [
+    {
+      "date": "2027-03-17",
+      "visits": [
+        { "client": "Elsa Brandt", "service": 1, "from": "09:00" },
+        { "client": "Omar Said", "service": 0, "from": "11:00" },
+        { "client": "Lucia Ferri", "service": 1, "from": "13:00" },
+        { "client": "Noor Aziz", "service": 1, "from": "14:30" },
+        { "client": "Tom Beck", "service": 0, "from": "17:00" }
+      ]
+    },
+    {
+      "date": "2027-03-18",
+      "visits": [
+        { "client": "Rosa Lind", "service": 0, "from": "10:00" },
+        { "client": "Jonas Weir", "service": 0, "from": "13:00" },
+        { "client": "Priya Nair", "service": 1, "from": "16:30" },
+        { "client": "Theo Hart", "service": 2, "from": "18:15" }
+      ]
+    },
+    {
+      "date": "2027-03-19",
+      "visits": [
+        { "client": "Clara Voss", "service": 1, "from": "09:00" },
+        { "client": "Ines Prat", "service": 2, "from": "11:00" },
+        { "client": "Sam Okoye", "service": 0, "from": "14:30" }
+      ]
+    },
+    {
+      "date": "2027-03-20",
+      "visits": [
+        { "client": "Anna Holm", "service": 2, "from": "10:00" },
+        { "client": "Dev Patel", "service": 1, "from": "11:00" }
+      ]
+    }
+  ]
+}

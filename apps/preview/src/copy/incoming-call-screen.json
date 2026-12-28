@@ -4,10 +4,6 @@
   "hint": "Press Silence: the ringing stops here, and Noa never notices. Or decline with a message.",
   "note": "Second call today",
   "person": "Noa Levi",
-  "acceptedTitle": "You're talking to Noa",
-  "acceptedLine": "The call screen takes over from here.",
-  "declinedTitle": "Declined",
-  "again": "Call me again",
   "busy": "Noa just hung up. Call her back?",
   "missedNote": "Today at 09:31",
   "states": {

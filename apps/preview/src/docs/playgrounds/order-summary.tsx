@@ -1,3 +1,4 @@
+import { CouponField } from 'touchmade/coupon-field'
 import { OrderSummary } from 'touchmade/order-summary'
 
 import copy from '@/copy/order-summary.json'
@@ -9,6 +10,7 @@ const stageWidth = { width: 320 }
 export const orderSummaryPlayground = createPlayground({
   control: OrderSummary,
   apiRows: copy.api,
+  otherKitParts: [CouponField],
   importsByPath: {
     'touchmade/order-summary': { OrderSummary },
   },

@@ -11,7 +11,7 @@ import {
 import Svg, { Path } from 'react-native-svg'
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { readTextToSave } from './editable-text-rules'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -355,16 +355,8 @@ function describeLooks(design: Design) {
       borderCurve: 'continuous',
     },
     frameEditing: {
-      borderColor: design.ring,
-      boxShadow: [
-        {
-          offsetX: 0,
-          offsetY: 0,
-          blurRadius: 0,
-          spreadDistance: design.focusRingWidth,
-          color: design.focusRing,
-        },
-      ],
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     frameRefused: {
       borderColor: design.destructive,
@@ -409,7 +401,7 @@ function describeLooks(design: Design) {
     },
     reason: {
       marginTop: design.captionGap,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: design.labelSize,
     },
   })

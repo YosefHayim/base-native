@@ -1,3 +1,5 @@
+import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { ChatInput } from 'touchmade/chat-input'
 import { ModelSelector } from 'touchmade/model-selector'
 
 import copy from '@/copy/model-selector.json'
@@ -10,6 +12,7 @@ import {
 export const modelSelectorPlayground = createPlayground({
   control: ModelSelector,
   apiRows: copy.api,
+  otherKitParts: [Bubble, BubbleContent, ChatInput],
   importsByPath: {
     'touchmade/model-selector': { ModelSelector },
   },

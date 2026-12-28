@@ -1,5 +1,6 @@
 import copy from '@/copy/code-block.json'
 import { ComponentPage } from '@/docs/component-page'
+import { codeBlockPlayground } from '@/docs/playgrounds/code-block'
 import { CodeBlockPreview } from '@/pages/code-block-preview'
 import { CodeBlockShowcase } from '@/pages/code-block-showcase'
 
@@ -7,6 +8,7 @@ export function CodeBlockPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={codeBlockPlayground}
       previewPath="/preview/code-block"
       reference={{
         apiRows: copy.api,

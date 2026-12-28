@@ -9,6 +9,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { markFoundWords } from './help-search'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { ScreenRowArrow } from './screen-row'
 import type {
   SearchAnswer,
@@ -217,6 +218,8 @@ function FoundTitle({ title, text }: FoundTitleProps) {
 const PICTURE_SIDE = 48
 const TOUCH_SIDE = 44
 
+const RING_ROOM = 12
+
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     groups: {
@@ -243,14 +246,20 @@ function describeLooks(design: Design) {
       lineHeight: 20,
     },
     // Every row draws a line at its top, and the first one is cut off.
+    // It also leaves room for the ring beside the words.
     rows: {
       overflow: 'hidden',
+      marginHorizontal: -RING_ROOM,
+      paddingHorizontal: RING_ROOM,
     },
     row: {
       top: -2,
+      marginHorizontal: -RING_ROOM,
+      paddingHorizontal: RING_ROOM,
       flexDirection: 'row',
       alignItems: 'stretch',
       gap: 14,
+      ...drawInsideRing(design.radiusLarge),
     },
     shortRow: {
       minHeight: TOUCH_SIDE + 4,

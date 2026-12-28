@@ -4,6 +4,7 @@ import { SearchScreen } from 'touchmade/search-screen'
 
 import copy from '@/copy/search-screen.json'
 import { ComponentPage } from '@/docs/component-page'
+import { searchScreenPlayground } from '@/docs/playgrounds/search-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -14,6 +15,7 @@ export function SearchScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={searchScreenPlayground}
       previewPath="/preview/search-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('SearchWords', copy.words)],

@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from 'react'
 import { type KeyDownEvent, Platform, StyleSheet, View } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Text, TextInput } from './text'
 
@@ -102,8 +102,8 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
     focused: {
-      borderColor: design.ring,
-      boxShadow: `0 0 0 ${design.focusRingWidth}px ${design.focusRing}`,
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     words: {
       maxHeight: 160,

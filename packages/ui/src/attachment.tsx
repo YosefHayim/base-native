@@ -354,7 +354,7 @@ function describeLooks(design: Design) {
       color: design.mutedForeground,
     },
     descriptionError: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     actions: {
       flexDirection: 'row',

@@ -1,5 +1,6 @@
 import copy from '@/copy/badge.json'
 import { ComponentPage } from '@/docs/component-page'
+import { badgePlayground } from '@/docs/playgrounds/badge'
 import { BadgePreview } from '@/pages/badge-preview'
 import { BadgeShowcase } from '@/pages/badge-showcase'
 
@@ -7,6 +8,7 @@ export function BadgePage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={badgePlayground}
       previewPath="/preview/badge"
       reference={{
         apiRows: copy.api,

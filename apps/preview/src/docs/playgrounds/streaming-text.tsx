@@ -1,3 +1,4 @@
+import { Bubble, BubbleContent } from 'touchmade/bubble'
 import { Button } from 'touchmade/button'
 import { ButtonGroup } from 'touchmade/button-group'
 import { StreamingText } from 'touchmade/streaming-text'
@@ -12,6 +13,7 @@ import {
 export const streamingTextPlayground = createPlayground({
   control: StreamingText,
   apiRows: copy.api,
+  otherKitParts: [Bubble, BubbleContent],
   importsByPath: {
     'touchmade/button': { Button },
     'touchmade/button-group': { ButtonGroup },

@@ -153,7 +153,7 @@ const looks = StyleSheet.create({
     lineHeight: 18,
   },
   late: {
-    color: design.destructive,
+    color: design.destructiveInk,
   },
   stop: {
     flexDirection: 'row',

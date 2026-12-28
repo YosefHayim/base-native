@@ -302,6 +302,16 @@ export const Calling: Story = {
   args: { status: 'calling' },
 }
 
+async function openThePerson({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.person }))
+  await expect(args.onOpenPerson).toHaveBeenCalledOnce()
+}
+
+export const NameLeadsToThem: Story = {
+  args: { onOpenPerson: fn() },
+  play: openThePerson,
+}
+
 export const RightToLeft: Story = {
   args: videos,
   render: function showRightToLeft(args) {

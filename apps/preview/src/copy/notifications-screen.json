@@ -1,7 +1,6 @@
 {
   "title": "Notifications screen",
   "description": "Everything that happened, by day. What needs an answer stands first and can be answered in its row, so news never pushes it out of sight.",
-  "hint": "Take Omer's shift right in the row. Pull a row to the side to mark or remove it, or use the three dots.",
   "now": "2027-03-12T09:30:00",
   "states": {
     "answered": "Answered",

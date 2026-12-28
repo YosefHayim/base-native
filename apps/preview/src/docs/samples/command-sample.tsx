@@ -30,9 +30,12 @@ const looks = StyleSheet.create({
   },
   search: {
     justifyContent: 'center',
-    minHeight: design.controlHeight,
+    minHeight: design.controlHeightLarge,
+    // The line under the search runs from edge to edge.
+    marginTop: -design.captionGap,
+    marginHorizontal: -design.captionGap,
     marginBottom: design.captionGap,
-    paddingHorizontal: design.actionGap,
+    paddingHorizontal: design.fieldPaddingHorizontal,
     borderBottomWidth: borderWidth,
     borderColor: design.border,
   },

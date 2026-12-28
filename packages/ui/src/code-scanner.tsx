@@ -633,6 +633,7 @@ function describeLooks(design: Design) {
       gap: 10,
     },
     tool: {
+      outlineColor: design.viewerInk,
       height: TOOL_SIDE,
       alignItems: 'center',
       justifyContent: 'center',

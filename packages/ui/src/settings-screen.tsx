@@ -7,8 +7,9 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { FlyingPicture } from './flying-picture'
 import { Icon } from './icon'
 import type { SharedWords } from './language'
 import type { DrawnPerson } from './people-description'
@@ -23,6 +24,7 @@ import {
 } from './settings-rows'
 import { SettingsScreenRow } from './settings-screen-row'
 import { Text, TextInput } from './text'
+import { useFieldFocus } from './use-field-focus'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
@@ -59,6 +61,9 @@ export interface SettingsPerson {
   picture?: ReactNode
   // How that drawing looks, as in Avatar.
   person?: Partial<DrawnPerson> | undefined
+  // Inside of a FlyingPictureRoom, the picture flies from and to other screens
+  // that show one with this id.
+  flyingPictureId?: string | undefined
   onPress?: () => void
 }
 
@@ -166,13 +171,14 @@ function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
+  const { isFocused, enterField, leaveField } = useFieldFocus()
 
   function clearSearch() {
     onChange('')
   }
 
   return (
-    <View style={looks.search}>
+    <View style={[looks.search, isFocused && looks.searchFocused]}>
       <Icon
         color={design.mutedForeground}
         height={20}
@@ -189,7 +195,9 @@ function SettingsSearch({ searched, words, onChange }: SettingsSearchProps) {
         returnKeyType="search"
         style={[looks.searchInput, isRightToLeft && looks.searchFromTheRight]}
         value={searched}
+        onBlur={leaveField}
         onChangeText={onChange}
+        onFocus={enterField}
       />
       {searched != '' && (
         <Pressable
@@ -214,18 +222,22 @@ interface PersonRowProps {
   person: SettingsPerson
 }
 
+const PICTURE_SIDE = 56
+
 function PersonRow({ person }: PersonRowProps) {
   const looks = useLooks(describeLooks)
 
   const inside = (
     <>
       <View aria-hidden>
-        <ScreenPicture
-          name={person.name}
-          person={person.person}
-          picture={person.picture}
-          side={56}
-        />
+        <FlyingPicture id={person.flyingPictureId} side={PICTURE_SIDE}>
+          <ScreenPicture
+            name={person.name}
+            person={person.person}
+            picture={person.picture}
+            side={PICTURE_SIDE}
+          />
+        </FlyingPicture>
       </View>
       <View style={looks.personWords}>
         <Text style={looks.personName}>{person.name}</Text>
@@ -264,9 +276,15 @@ function describeLooks(design: Design) {
       flexDirection: 'row',
       alignItems: 'center',
       paddingStart: 14,
+      borderWidth: 1,
+      borderColor: design.transparent,
       borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
       backgroundColor: design.accent,
+    },
+    searchFocused: {
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     searchInput: {
       flex: 1,

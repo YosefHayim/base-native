@@ -1,5 +1,6 @@
 import copy from '@/copy/floating-bubble.json'
 import { ComponentPage } from '@/docs/component-page'
+import { floatingBubblePlayground } from '@/docs/playgrounds/floating-bubble'
 import { FloatingBubblePreview } from '@/pages/floating-bubble-preview'
 import { FloatingBubbleShowcase } from '@/pages/floating-bubble-showcase'
 
@@ -7,6 +8,7 @@ export function FloatingBubblePage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={floatingBubblePlayground}
       previewPath="/preview/floating-bubble"
       reference={{
         apiRows: copy.api,
