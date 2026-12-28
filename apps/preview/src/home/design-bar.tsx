@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { type Corners, design } from 'touchmade/design'
 import type { ThemeMode } from 'touchmade/theme-toggle'
+import { TravellingMarkRoom, useMarkStop } from 'touchmade/travelling-mark'
 
 import copy from '@/copy/home.json'
 import { docsColors } from '@/docs/docs-colors'
@@ -66,22 +67,32 @@ export function DesignBar({ choices, onChoicesChange }: DesignBarProps) {
         style={[looks.choices, looks.brands]}
         windowLooks={brandLooks}
       >
-        {brands.map(function showBrand(brand) {
-          return (
-            <BrandChoice
-              key={brand.name}
-              color={brand.color}
-              isChosen={brand.color == choices.brand}
-              label={brand.name}
-              onChoose={function chooseBrand() {
-                onChoicesChange({ ...choices, brand: brand.color })
-              }}
-            />
-          )
-        })}
+        <TravellingMarkRoom
+          markStyle={[looks.ring, { borderColor: choices.brand }]}
+          radius={RING_SIDE / 2}
+          style={looks.choices}
+        >
+          {brands.map(function showBrand(brand) {
+            return (
+              <BrandChoice
+                key={brand.name}
+                color={brand.color}
+                isChosen={brand.color == choices.brand}
+                label={brand.name}
+                onChoose={function chooseBrand() {
+                  onChoicesChange({ ...choices, brand: brand.color })
+                }}
+              />
+            )
+          })}
+        </TravellingMarkRoom>
       </WindowBox>
 
-      <View style={looks.choices}>
+      <TravellingMarkRoom
+        markStyle={looks.chosen}
+        radius={CHOICE_RADIUS}
+        style={looks.choices}
+      >
         {cornerChoices.map(function showCorners({ corners, label }) {
           const isChosen = corners == choices.corners
 
@@ -104,9 +115,13 @@ export function DesignBar({ choices, onChoicesChange }: DesignBarProps) {
             </Choice>
           )
         })}
-      </View>
+      </TravellingMarkRoom>
 
-      <View style={looks.choices}>
+      <TravellingMarkRoom
+        markStyle={looks.chosen}
+        radius={CHOICE_RADIUS}
+        style={looks.choices}
+      >
         {modeChoices.map(function showMode({ mode, label }) {
           const isChosen = mode == pageTheme
 
@@ -125,7 +140,7 @@ export function DesignBar({ choices, onChoicesChange }: DesignBarProps) {
             </Choice>
           )
         })}
-      </View>
+      </TravellingMarkRoom>
     </WindowBox>
   )
 }
@@ -136,6 +151,8 @@ function BrandChoice({
   onChoose,
   color,
 }: ChoiceProps & { color: string }) {
+  const { stopRef, hasOwnMark } = useMarkStop(isChosen)
+
   return (
     <Pressable
       accessibilityLabel={label}
@@ -144,7 +161,10 @@ function BrandChoice({
       style={looks.pressArea}
       onPress={onChoose}
     >
-      <View style={[looks.brand, isChosen && { borderColor: color }]}>
+      <View
+        ref={stopRef}
+        style={[looks.ring, looks.brand, hasOwnMark && { borderColor: color }]}
+      >
         <View style={[looks.brandDot, { backgroundColor: color }]} />
       </View>
     </Pressable>
@@ -157,6 +177,8 @@ function Choice({
   onChoose,
   children,
 }: ChoiceProps & { children: ReactNode }) {
+  const { stopRef, hasOwnMark } = useMarkStop(isChosen)
+
   return (
     <Pressable
       accessibilityLabel={label}
@@ -165,10 +187,15 @@ function Choice({
       style={looks.pressArea}
       onPress={onChoose}
     >
-      <View style={[looks.choice, isChosen && looks.chosen]}>{children}</View>
+      <View ref={stopRef} style={[looks.choice, hasOwnMark && looks.chosen]}>
+        {children}
+      </View>
     </Pressable>
   )
 }
+
+const RING_SIDE = 30
+const CHOICE_RADIUS = 10
 
 const looks = StyleSheet.create({
   bar: {
@@ -205,14 +232,16 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  brand: {
-    width: 30,
-    height: 30,
-    alignItems: 'center',
-    justifyContent: 'center',
+  ring: {
     borderWidth: 2,
     borderColor: design.transparent,
-    borderRadius: 15,
+    borderRadius: RING_SIDE / 2,
+  },
+  brand: {
+    width: RING_SIDE,
+    height: RING_SIDE,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   brandDot: {
     width: 20,
@@ -227,7 +256,7 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 8,
-    borderRadius: 10,
+    borderRadius: CHOICE_RADIUS,
   },
   chosen: {
     backgroundColor: docsColors.fill,

@@ -25,6 +25,7 @@ import { type MarkerChoices, useMarkerChoices } from './use-marker-choices'
 import { useTimeScale } from './use-reduced-motion'
 import { useSelectionMotion } from './use-selection-motion'
 import { useWords } from './use-words'
+import { scrollsUpAndDown } from './web-touches'
 
 const INDICATOR_WIDTH = 56
 
@@ -571,7 +572,7 @@ function describeLooks(design: Design) {
       top: -design.switchInset,
     },
     draggable: {
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     markerLane: {

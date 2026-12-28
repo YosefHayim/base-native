@@ -5,6 +5,15 @@ import type { EntrancePreset } from './entrance'
 import type { NumberEffect } from './moving-number-piece'
 import type { PeopleLook } from './people-look'
 
+// React Native Web understands these, and React Native's own types leave them out.
+// They are here because this file is copied with every control that draws.
+declare module 'react-native' {
+  interface ViewProps {
+    dir?: 'ltr' | 'rtl'
+    inert?: boolean
+  }
+}
+
 interface DesignColors {
   background: string
   foreground: string

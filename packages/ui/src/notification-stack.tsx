@@ -41,6 +41,7 @@ import { Text } from './text'
 import { glideEase } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { scrollsUpAndDown } from './web-touches'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
@@ -667,7 +668,7 @@ function describeLooks(design: Design) {
       borderCurve: 'continuous',
       backgroundColor: design.card,
       boxShadow: '0 4px 14px rgba(0, 0, 0, 0.07)',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     behindCard: {

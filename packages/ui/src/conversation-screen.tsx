@@ -3,6 +3,7 @@ import {
   FlatList,
   KeyboardAvoidingView,
   Pressable,
+  ScrollView,
   type StyleProp,
   StyleSheet,
   View,
@@ -39,6 +40,7 @@ import { CloseMark, EllipsisMark } from './marks'
 import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
+import { ScreenMoment } from './screen-moment'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
 import { useConversationNews } from './use-conversation-news'
@@ -383,44 +385,59 @@ function OneConversation({
       {status == 'loading' && <LoadingMessages label={words.loadingMessages} />}
 
       {status == 'failed' && (
-        <View style={looks.note}>
-          <Text accessibilityRole="header" style={looks.noteTitle}>
-            {words.failedTitle}
-          </Text>
-          <Text style={looks.noteLine}>{words.failedLine}</Text>
-          {onRetry != null && (
-            <ScreenButton
-              isWaiting={isSending}
-              label={words.tryAgain}
-              variant="outline"
-              onPress={function retry() {
-                send(onRetry)
-              }}
-            />
-          )}
-          {problem != null && (
-            <Text role="alert" style={looks.problem}>
-              {problem.message}
-            </Text>
-          )}
-        </View>
+        <ScrollView
+          contentContainerStyle={looks.note}
+          keyboardShouldPersistTaps="handled"
+          style={looks.noteRoom}
+        >
+          <ScreenMoment
+            line={words.failedLine}
+            size="small"
+            title={words.failedTitle}
+          >
+            <View style={looks.noteActions}>
+              {onRetry != null && (
+                <ScreenButton
+                  isWaiting={isSending}
+                  label={words.tryAgain}
+                  variant="outline"
+                  onPress={function retry() {
+                    send(onRetry)
+                  }}
+                />
+              )}
+              {problem != null && (
+                <Text role="alert" style={looks.problem}>
+                  {problem.message}
+                </Text>
+              )}
+            </View>
+          </ScreenMoment>
+        </ScrollView>
       )}
 
       {isReadable && messages.length == 0 && (
-        <View style={looks.note}>
-          <Avatar
-            entrance="none"
-            name={person.name}
-            person={person.person}
-            size="xl"
-          >
-            {person.photo != null && <AvatarImage src={person.photo} />}
-          </Avatar>
-          <Text accessibilityRole="header" style={looks.noteTitle}>
-            {words.emptyTitle(person.name)}
-          </Text>
-          <Text style={looks.noteLine}>{words.emptyLine}</Text>
-        </View>
+        <ScrollView
+          contentContainerStyle={looks.note}
+          keyboardShouldPersistTaps="handled"
+          style={looks.noteRoom}
+        >
+          <ScreenMoment
+            line={words.emptyLine}
+            picture={
+              <Avatar
+                entrance="none"
+                name={person.name}
+                person={person.person}
+                size="xl"
+              >
+                {person.photo != null && <AvatarImage src={person.photo} />}
+              </Avatar>
+            }
+            size="small"
+            title={words.emptyTitle(person.name)}
+          />
+        </ScrollView>
       )}
 
       {isShown && (
@@ -993,28 +1010,17 @@ function describeLooks(design: Design) {
       fontSize: 14,
       lineHeight: 19,
     },
-    note: {
+    noteRoom: {
       flex: 1,
+    },
+    note: {
+      flexGrow: 1,
+      paddingVertical: 12,
+      paddingHorizontal: 24,
+    },
+    noteActions: {
       alignItems: 'center',
-      justifyContent: 'center',
       gap: 10,
-      paddingHorizontal: 40,
-    },
-    noteTitle: {
-      paddingTop: 8,
-      color: design.foreground,
-      fontSize: 20,
-      fontWeight: '600',
-      letterSpacing: -0.3,
-      lineHeight: 26,
-      textAlign: 'center',
-    },
-    noteLine: {
-      paddingBottom: 8,
-      color: design.mutedForeground,
-      fontSize: 16,
-      lineHeight: 23,
-      textAlign: 'center',
     },
     problem: {
       color: design.destructive,

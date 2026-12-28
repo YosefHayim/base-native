@@ -29,14 +29,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { scrollsUpAndDown } from './web-touches'
 
 export interface Scrub {
   position: number
@@ -492,7 +485,7 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       borderRadius: design.radiusMedium,
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     focused: {

@@ -375,6 +375,7 @@
     "./growing-shape": "./src/growing-shape.ts",
     "./moving-marker": "./src/moving-marker.tsx",
     "./moving-marker-shape": "./src/moving-marker-shape.ts",
+    "./travelling-mark": "./src/travelling-mark.tsx",
     "./use-marker-choices": "./src/use-marker-choices.ts",
     "./use-moving-pose": "./src/use-moving-pose.ts",
     "./use-reduced-motion": "./src/use-reduced-motion.ts",
@@ -387,7 +388,7 @@
   "files": [
     "src",
     "!src/**/*.test.*",
-    "LICENSE-libphonenumber.txt"
+    "licenses"
   ],
   "scripts": {
     "test": "vitest run",

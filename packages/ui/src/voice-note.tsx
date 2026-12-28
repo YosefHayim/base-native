@@ -36,6 +36,7 @@ import {
   VoiceNoteWaveTrack,
 } from './voice-note-wave'
 import { englishVoiceNoteWords } from './voice-note-words'
+import { neverScrolls } from './web-touches'
 
 export type { VoiceNoteTrim } from './voice-note-rules'
 
@@ -969,7 +970,7 @@ function describeLooks(design: Design) {
       zIndex: 1,
       borderRadius: HOLD_SIDE / 2,
       cursor: 'pointer',
-      touchAction: 'none',
+      ...neverScrolls,
       userSelect: 'none',
     },
     disabled: {

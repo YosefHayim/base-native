@@ -26,6 +26,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { neverScrolls } from './web-touches'
 
 // The app's list of words knows the words of the controls it uses, and no others.
 declare module './language' {
@@ -40,14 +41,6 @@ interface CardWalletWords {
 
 const englishWords = {
   putBack: 'Put back',
-}
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so the page stands still while a finger pulls the card down.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
 }
 
 export interface CardWalletCard {
@@ -528,9 +521,7 @@ function describeLooks(design: Design) {
       transformOrigin: 'top',
       userSelect: 'none',
     },
-    draggable: {
-      touchAction: 'none',
-    },
+    draggable: neverScrolls,
     raisedShadow: {
       ...StyleSheet.absoluteFill,
       borderRadius: design.radiusPanel,

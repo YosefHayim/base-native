@@ -32,10 +32,12 @@ import {
   splitIntoLines,
   writeWordWithSpace,
 } from './peek-words'
+import { readPoints } from './read-points'
 import { AnimatedText } from './text'
 import { useControlledOpen } from './use-controlled-open'
 import { useTimeScale } from './use-reduced-motion'
 import { useWords } from './use-words'
+import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
 interface PeekControlWords {
   hidden: string
@@ -55,14 +57,6 @@ const englishWords = {
   hidden: 'Hidden',
   reveal: 'Reveal',
   hide: 'Hide',
-}
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, where it decides which drags scroll the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
 }
 
 interface PeekProps {
@@ -123,11 +117,11 @@ export function Peek({
     onOpenChange,
   )
 
-  const {
-    color = design.foreground,
-    fontSize = design.bodySize,
-    lineHeight = Math.round(fontSize * 1.3),
-  } = StyleSheet.flatten(textStyle) ?? {}
+  const flatTextStyle = StyleSheet.flatten(textStyle) ?? {}
+  const color = flatTextStyle.color ?? design.foreground
+  const fontSize = readPoints(flatTextStyle.fontSize, design.bodySize)
+  const usualLineHeight = Math.round(fontSize * 1.3)
+  const lineHeight = readPoints(flatTextStyle.lineHeight, usualLineHeight)
 
   const textLook = [textStyle, { color, fontSize, lineHeight }]
   const lines = splitIntoLines(secret)
@@ -595,13 +589,11 @@ function describeLooks(design: Design) {
       maxWidth: '100%',
       borderRadius: design.radiusMedium,
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     // Lines below each other also need the drags up and down.
-    keepsEveryDrag: {
-      touchAction: 'none',
-    },
+    keepsEveryDrag: neverScrolls,
     line: {
       flexDirection: 'row',
       flexWrap: 'wrap',

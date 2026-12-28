@@ -198,6 +198,7 @@ export function UnlockScreen({
         </>
       }
       insets={insets}
+      keepsPlace={problem != null}
       picture={
         <UnlockRing
           filledCount={pin.length}
@@ -216,6 +217,7 @@ export function UnlockScreen({
           )}
         </UnlockRing>
       }
+      placement="middle"
       style={style}
     >
       <View style={looks.heading}>
@@ -238,6 +240,9 @@ export function UnlockScreen({
             <Text style={looks.linkWords}>{words.notMe(person.name)}</Text>
           </Pressable>
         )}
+
+        {/* Keeps the room of the link, so the face doesn't move on opening. */}
+        {onNotMe != null && isOpen && <View style={looks.link} />}
       </View>
     </ScreenFrame>
   )
@@ -347,7 +352,9 @@ function KindSign({ kind }: KindSignProps) {
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     heading: {
+      alignItems: 'center',
       gap: 8,
+      paddingHorizontal: 12,
     },
     title: {
       color: design.foreground,
@@ -355,18 +362,19 @@ function describeLooks(design: Design) {
       fontWeight: '700',
       letterSpacing: -0.8,
       lineHeight: 36,
+      textAlign: 'center',
     },
     line: {
       color: design.mutedForeground,
       fontSize: 16,
       lineHeight: 23,
+      textAlign: 'center',
     },
     problem: {
       color: design.destructive,
     },
     link: {
       minHeight: 44,
-      alignSelf: 'flex-start',
       justifyContent: 'center',
     },
     linkWords: {

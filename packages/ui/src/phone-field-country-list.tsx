@@ -2,7 +2,6 @@ import { type RefObject, useRef, useState } from 'react'
 import {
   FlatList,
   Pressable,
-  type PressableStateCallbackType,
   StyleSheet,
   type TextInputKeyPressEvent,
   View,
@@ -37,8 +36,9 @@ interface PhoneCountryListProps extends CountryChoiceProps {
 }
 
 // Only a browser knows a mouse that stands over a row.
-interface CountryRowFace extends PressableStateCallbackType {
-  hovered?: boolean
+interface CountryRowFace {
+  pressed: boolean
+  hovered?: boolean | undefined
 }
 
 interface CountryRowProps {

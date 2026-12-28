@@ -165,6 +165,7 @@ export function DeleteAccountScreen({
         }
         insets={insets}
         line={deletedLine}
+        placement="middle"
         style={style}
         title={words.deletedTitle}
       >
