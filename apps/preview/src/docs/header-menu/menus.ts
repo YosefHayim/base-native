@@ -14,20 +14,20 @@ export const menus: readonly Menu[] = [
     name: 'components',
     label: en.topComponentsLink,
     href: '/components',
-    panelWidth: 940,
+    panelWidth: 960,
   },
-  { name: 'design', label: en.designLink, href: '/design', panelWidth: 640 },
+  { name: 'design', label: en.designLink, href: '/design', panelWidth: 664 },
   {
     name: 'icons',
     label: en.topIconsLink,
     href: '/components/icon',
-    panelWidth: 640,
+    panelWidth: 664,
   },
   {
     name: 'start',
     label: en.topStartLink,
     href: '/getting-started',
-    panelWidth: 640,
+    panelWidth: 664,
   },
 ]
 

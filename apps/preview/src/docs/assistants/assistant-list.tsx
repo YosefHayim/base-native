@@ -44,18 +44,19 @@ export function AssistantList({ question }: AssistantListProps) {
     <View id={LIST_ID} style={looks.part}>
       <Text style={looks.title}>{words.title}</Text>
 
-      <SearchBar
-        clearLabel={words.clear}
-        entrance="none"
-        label={words.search}
-        placeholder={words.search}
-        showCancel={false}
-        size="sm"
-        style={looks.search}
-        value={typedText}
-        onChangeText={setTypedText}
-        onSubmit={openFirst}
-      />
+      <View style={looks.search}>
+        <SearchBar
+          clearLabel={words.clear}
+          entrance="none"
+          label={words.search}
+          placeholder={words.search}
+          showCancel={false}
+          size="sm"
+          value={typedText}
+          onChangeText={setTypedText}
+          onSubmit={openFirst}
+        />
+      </View>
 
       <ScrollView
         keyboardShouldPersistTaps="handled"
@@ -225,9 +226,9 @@ const looks = StyleSheet.create({
     lineHeight: 16,
   },
   search: {
-    marginTop: 8,
-    marginBottom: 6,
-    marginHorizontal: 8,
+    paddingTop: 8,
+    paddingBottom: 6,
+    paddingHorizontal: 8,
   },
   // Always as tall, so a search never moves the panel. The last row is cut in
   // half, which says that there are more.

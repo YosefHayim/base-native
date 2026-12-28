@@ -5,28 +5,21 @@ import copy from '@/copy/site-header.json'
 
 import { MenuWord } from './menu-word'
 import { isMenuOfPage, menus } from './menus'
-import { HEADER_MENU_ID, useHeaderMenu } from './use-header-menu'
+import { useHeaderMenu } from './use-header-menu'
 
 // Four words with one panel, which glides from word to word. It follows the
 // pattern for a disclosure menu whose words are links themselves:
 // https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation-hybrid/
 export function HeaderMenu() {
   const pathname = usePathname()
-  const { menu, panels, place, pressButton } = useHeaderMenu()
-
-  const isShown = menu.isOpen && place != null
+  const { menu, panels, pressButton } = useHeaderMenu()
 
   return (
-    <div id={HEADER_MENU_ID}>
+    <div id="header-menu">
       <div
-        className="menu-plate"
         data-gliding={menu.isGliding}
-        data-open={isShown}
-        style={{
-          width: place?.width,
-          height: place?.height,
-          transform: `translateX(${place?.left ?? 0}px)`,
-        }}
+        data-open={menu.isOpen && panels != null}
+        id="menu-plate"
       />
 
       {menus.map(function showMenu(shownMenu) {
@@ -66,10 +59,8 @@ export function HeaderMenu() {
             <section
               aria-label={label}
               className="menu-panel"
-              data-gliding={menu.isGliding}
               data-open={isOpen}
               id={`menu-panel-${name}`}
-              style={{ left: place?.left, width: place?.width }}
             >
               {Panel != null && menu.name == name && <Panel />}
             </section>

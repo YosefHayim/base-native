@@ -139,7 +139,7 @@ function SearchButton() {
           <WindowBox
             id="docs-search-words"
             style={looks.searchWords}
-            windowLooks={onlyInRowLooks}
+            windowLooks={searchWordsLooks}
           >
             <Text style={looks.searchLabel}>{en.topSearch}</Text>
             <View style={looks.shortcut}>
@@ -328,16 +328,29 @@ const signsLooks: WindowLook[] = [
   { below: narrowestWindowWithRow, look: { display: 'none' } },
 ]
 
-const onlyInRowLooks: WindowLook[] = [
+// Beside the menus there is only room for the sign of the search.
+const searchWordsLooks: WindowLook[] = [
+  { below: narrowestWindowWithList, look: { display: 'none' } },
+  { below: narrowestWindowWithTopLinks, look: { display: 'flex' } },
   { below: narrowestWindowWithRow, look: { display: 'none' } },
 ]
 
+const searchSignOnly = {
+  width: 36,
+  paddingInline: 10,
+  backgroundColor: 'transparent',
+}
+
 const searchLooks: WindowLook[] = [
-  // The five links beside it need the room.
-  { below: narrowestWindowWithList, look: { width: 150 } },
-  { below: narrowestWindowWithTopLinks, look: { width: 170 } },
+  { below: narrowestWindowWithList, look: searchSignOnly },
   {
-    below: narrowestWindowWithRow,
-    look: { width: 36, paddingInline: 10, backgroundColor: 'transparent' },
+    below: narrowestWindowWithTopLinks,
+    look: {
+      width: 170,
+      paddingInlineStart: 12,
+      paddingInlineEnd: 7,
+      backgroundColor: docsColors.fill,
+    },
   },
+  { below: narrowestWindowWithRow, look: searchSignOnly },
 ]

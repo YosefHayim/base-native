@@ -137,8 +137,6 @@ const looks = StyleSheet.create({
     height: NEWS_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
-    // As wide as the button at the end, so the words stand in the middle.
-    paddingStart: 44,
     backgroundColor: docsColors.newsGround,
   },
   messages: {

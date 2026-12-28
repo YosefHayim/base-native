@@ -29,8 +29,7 @@ const looks = StyleSheet.create({
   word: {
     height: 44,
     justifyContent: 'center',
-    paddingStart: 12,
-    paddingEnd: 4,
+    paddingHorizontal: 12,
   },
   label: {
     color: design.mutedForeground,

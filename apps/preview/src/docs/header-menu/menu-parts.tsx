@@ -169,6 +169,7 @@ const looks = StyleSheet.create({
   words: {
     flex: 1,
     minWidth: 0,
+    alignItems: 'flex-start',
   },
   titleLine: {
     flexDirection: 'row',
@@ -215,7 +216,7 @@ const looks = StyleSheet.create({
     lineHeight: 20,
   },
   live: {
-    width: 272,
+    width: 296,
     borderRadius: 14,
     borderCurve: 'continuous',
     overflow: 'hidden',

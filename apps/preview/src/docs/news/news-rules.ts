@@ -13,7 +13,8 @@ const isShown = ':root[data-news]:not([data-news=none])'
 export const newsRules = [
   ':root{--news-height:0px}',
   `${isShown}{--news-height:${NEWS_HEIGHT}px}`,
-  '#news-bar{display:none}',
+  // As wide as the button at the end, so the words stand in the middle.
+  '#news-bar{display:none;padding-inline-start:44px}',
   `${isShown} #news-bar{display:flex}`,
   '#news-messages>*{display:none}',
   ...messageRules,

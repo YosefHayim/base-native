@@ -61,7 +61,7 @@ function FirstCommand() {
 
 const looks = StyleSheet.create({
   first: {
-    width: 240,
+    width: 264,
     alignItems: 'center',
     gap: 28,
   },

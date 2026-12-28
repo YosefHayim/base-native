@@ -197,7 +197,7 @@ export const componentGroups: readonly ComponentGroup[] = [
   {
     id: 'feedback',
     title: 'Feedback',
-    line: 'Saying what happened and what is running',
+    line: 'What happened and what is running',
     hrefs: [
       '/components/toast',
       '/components/alert',
