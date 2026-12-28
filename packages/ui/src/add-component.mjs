@@ -9,8 +9,8 @@ import {
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// Below it are names such as "calendar" for "modal".
-const LOWEST_LIKENESS_TO_SUGGEST = 0.4
+// Names below it only share a few letters by chance.
+const LOWEST_LIKENESS_TO_SUGGEST = 0.45
 
 function pickComponentFile(name, sourceDirectory) {
   // Keeps names like button and context-menu, and rejects paths.
@@ -226,25 +226,28 @@ function listPublishedNames() {
   })
 }
 
-// "card" becomes "ca", "ar" and "rd".
-function listLetterPairs(name) {
+// "card" becomes "c", "a", "r", "d", "ca", "ar" and "rd". The single letters
+// find "crad", the pairs keep names apart that only use the same letters.
+function listLettersAndPairs(name) {
   const letters = [...name.toLowerCase()]
-  const pairs = letters.map(function joinWithNextLetter(letter, position) {
-    return `${letter}${letters[position + 1]}`
-  })
+  const pairs = letters
+    .map(function joinWithNextLetter(letter, position) {
+      return `${letter}${letters[position + 1]}`
+    })
+    .slice(0, -1)
 
-  return pairs.slice(0, -1)
+  return [...letters, ...pairs]
 }
 
-// 1 for the same name, 0 for a name without one pair of letters in common.
+// About 1 for the same name, 0 for a name without one letter in common.
 function measureLikeness(typedName, publishedName) {
-  const typedPairs = listLetterPairs(typedName)
-  const publishedPairs = listLetterPairs(publishedName)
-  const sharedPairs = typedPairs.filter(function isShared(pair) {
-    return publishedPairs.includes(pair)
+  const typedParts = listLettersAndPairs(typedName)
+  const publishedParts = listLettersAndPairs(publishedName)
+  const sharedParts = typedParts.filter(function isShared(part) {
+    return publishedParts.includes(part)
   })
 
-  return (2 * sharedPairs.length) / (typedPairs.length + publishedPairs.length)
+  return (2 * sharedParts.length) / (typedParts.length + publishedParts.length)
 }
 
 function listClosestNames(typedName) {

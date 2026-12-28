@@ -585,6 +585,8 @@ function replacesEveryNamedFileAndListsAKeptFileOnce() {
 
 test.each([
   { typed: 'buton', meant: 'button' },
+  { typed: 'crad', meant: 'card' },
+  { typed: 'swtich', meant: 'switch' },
   { typed: 'Button', meant: 'button' },
   { typed: 'datepicker', meant: 'date-picker' },
   { typed: 'DatePicker', meant: 'date-picker' },
@@ -609,7 +611,7 @@ test.each([
 })
 
 function suggestsNothingWhenNoNameIsAlike() {
-  runCliInANewApp(['add', 'modal'], function onlyLinksToAllNames(outcome) {
+  runCliInANewApp(['add', 'xyz'], function onlyLinksToAllNames(outcome) {
     expect(outcome.status).toBe(2)
     expect(outcome.stderr).not.toContain('Closest names')
     expect(outcome.stderr).toContain('https://touchmade.dev/components')
