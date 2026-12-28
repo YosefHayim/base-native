@@ -68,30 +68,33 @@ function drawSamuraiScene(moment: PlacedSceneMoment): ScenePicture {
   const story = pickSamuraiStory(moment.isGettingDark)
   const seconds = readSeconds(moment, story)
   const samurai = placeSamurai(seconds, story, moment)
+  const button = drawButton(seconds, story, moment)
 
-  return {
-    pieces: layCutPage(seconds, story, moment),
-    art: [
-      {
-        place: 'over-both',
-        theme: pickOldTheme(moment),
-        shapes: [
-          ...drawLightInCuts(seconds, moment),
-          ...drawStrikes(seconds, story, moment),
-        ],
-      },
-      {
-        place: 'over-both',
-        theme: 'light',
-        shapes: [
-          ...drawSamuraiOutside(samurai, seconds, moment),
-          ...drawClick(samurai, seconds, story),
-          ...drawBandEnds(seconds, moment),
-        ],
-      },
-      ...drawButton(seconds, story, moment),
+  const cuts: SceneArt = {
+    place: 'over-both',
+    theme: pickOldTheme(moment),
+    shapes: [
+      ...drawLightInCuts(seconds, moment),
+      ...drawStrikes(seconds, story, moment),
     ],
   }
+  const figure: SceneArt = {
+    place: 'over-both',
+    theme: 'light',
+    shapes: [
+      ...drawSamuraiOutside(samurai, seconds, moment),
+      ...drawClick(samurai, seconds, story),
+      ...drawBandEnds(seconds, moment),
+    ],
+  }
+  const pieces = layCutPage(seconds, story, moment)
+
+  // He comes out from behind the button, and then stands in front of it.
+  if (samurai != null && samurai.scale > findStage(moment).scale * 0.6) {
+    return { pieces, art: [cuts, ...button, figure] }
+  }
+
+  return { pieces, art: [cuts, figure, ...button] }
 }
 
 function readSeconds({ action }: PlacedSceneMoment, story: SamuraiStory) {

@@ -119,13 +119,12 @@ export function drawPuff(
     }
   })
 
-  return drawSmokeBalls(balls).map(function fade(shape) {
-    return { ...shape, opacity }
-  })
+  return drawSmokeBalls(balls, opacity)
 }
 
-// All lines lie below all balls, so only the outside of the cloud has a line.
-function drawSmokeBalls(balls: PuffShare[]): SceneShape[] {
+// All lines lie below all balls, so only the outside of the cloud has a line. In
+// thin smoke they would shine through, so they are gone first.
+function drawSmokeBalls(balls: PuffShare[], opacity: number): SceneShape[] {
   const visibleBalls = balls.filter(function isVisible({ size }) {
     return size > 0.4
   })
@@ -146,9 +145,14 @@ function drawSmokeBalls(balls: PuffShare[]): SceneShape[] {
     .join('')
 
   return [
-    { path: outside, stroke: 'ink', strokeWidth: LINE * 2.4 },
-    { path: outside, fill: SMOKE_SHADE },
-    { path: inside, fill: SMOKE_COLOR },
+    {
+      path: outside,
+      stroke: 'ink',
+      strokeWidth: LINE * 2.4,
+      opacity: opacity ** 6,
+    },
+    { path: outside, fill: SMOKE_SHADE, opacity },
+    { path: inside, fill: SMOKE_COLOR, opacity },
   ]
 }
 
@@ -181,9 +185,7 @@ export function drawSmokeRim(clouds: Cloud[], opacity: number): SceneShape[] {
     })
   })
 
-  return drawSmokeBalls(seenBalls).map(function fade(shape) {
-    return { ...shape, opacity }
-  })
+  return drawSmokeBalls(seenBalls, opacity)
 }
 
 const RIM_BALLS = 23

@@ -140,12 +140,17 @@ test('the button always shows the sun, the moon or two eyes', function isNeverEm
     ] as const) {
       for (const seconds of listMoments(length)) {
         const moment = describeMoment(screen, isGettingDark, seconds / length)
-        const [hoodArt] = ninjaScene.draw(moment).art.slice(-1)
-        const hood = hoodArt?.shapes ?? []
-        const coversSign = (hood[0]?.clip?.height ?? 0) > 0
+        const hood = ninjaScene
+          .draw(moment)
+          .art.flatMap(function listShapes({ shapes }) {
+            return shapes
+          })
+          .filter(function isCutToHood({ clip }) {
+            return clip != null
+          })
 
         // The sign is always drawn. The hood above it brings its own eyes.
-        expect(coversSign == false || hood.length > 4).toBe(true)
+        expect(hood.length == 0 || hood.length > 4).toBe(true)
       }
     }
   }

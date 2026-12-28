@@ -62,6 +62,7 @@ function drawNinjaScene(moment: PlacedSceneMoment): ScenePicture {
   return {
     pieces: layDayPage(seconds, moment),
     art: [
+      ...drawButton(seconds, moment),
       ...drawDay(seconds, moment),
       {
         place: 'on-old-page',
@@ -73,7 +74,6 @@ function drawNinjaScene(moment: PlacedSceneMoment): ScenePicture {
         theme: 'light',
         shapes: drawEyesOfNight(seconds, moment),
       },
-      ...drawButton(seconds, moment),
     ],
   }
 }
