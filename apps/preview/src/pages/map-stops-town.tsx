@@ -239,7 +239,7 @@ function TownDrawing({ route, withinMeters }: TownDrawingProps) {
             cx={start.x}
             cy={start.y}
             fill={PLACE_BLUE}
-            fillOpacity={0.2}
+            fillOpacity={0.28}
             r={withinMeters / METERS_PER_POINT}
           />
         )}

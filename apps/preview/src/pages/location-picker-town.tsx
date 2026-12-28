@@ -443,7 +443,7 @@ const looks = StyleSheet.create({
   },
   ringColor: {
     ...StyleSheet.absoluteFill,
-    opacity: 0.2,
+    opacity: 0.28,
     backgroundColor: PLACE_BLUE,
   },
 })

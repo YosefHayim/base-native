@@ -36,6 +36,18 @@ test('the chosen phones are there again at the next visit', async function remem
   expect(secondVisit.readPhoneChoice()).toBe('both')
 })
 
+test('a browser that blocks its storage counts as a new visitor', async function readsWithoutStorage() {
+  vi.stubGlobal('localStorage', {
+    getItem() {
+      throw new Error('Blocked')
+    },
+  })
+
+  const { readPhoneChoice } = await visit()
+
+  expect(readPhoneChoice()).toBeNull()
+})
+
 test('the choice works in a browser that keeps nothing', async function worksWithoutStorage() {
   vi.spyOn(console, 'warn').mockImplementation(function stayQuiet() {})
   vi.stubGlobal('localStorage', {

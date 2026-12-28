@@ -34,8 +34,17 @@ export function readPhoneChoice(): PhoneChoice | null {
   return memory.choice ?? readSavedChoice()
 }
 
+function readSavedNote() {
+  try {
+    return globalThis.localStorage?.getItem(PHONE_CHOICE_KEY)
+  } catch {
+    // A browser that blocks its storage remembers no choice.
+    return null
+  }
+}
+
 function readSavedChoice(): PhoneChoice | null {
-  const savedChoice = globalThis.localStorage?.getItem(PHONE_CHOICE_KEY)
+  const savedChoice = readSavedNote()
 
   switch (savedChoice) {
     case 'iphone':

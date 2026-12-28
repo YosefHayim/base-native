@@ -23,7 +23,7 @@
     },
     "npx touchmade add address-search": {
       "files": 67,
-      "kilobytes": 298,
+      "kilobytes": 299,
       "needsSvg": true
     },
     "npx touchmade add alert": {
@@ -258,7 +258,7 @@
     },
     "npx touchmade add compass-field": {
       "files": 21,
-      "kilobytes": 92,
+      "kilobytes": 93,
       "needsSvg": true
     },
     "npx touchmade add confetti": {
