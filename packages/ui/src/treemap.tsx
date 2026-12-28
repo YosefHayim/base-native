@@ -17,6 +17,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import type { SharedWords } from './language'
 import { Text } from './text'
 import {
@@ -588,6 +589,7 @@ function describeLooks(design: Design) {
       alignItems: 'flex-start',
       padding: NAME_PADDING,
       borderRadius: 7,
+      ...drawInsideRing(7),
     },
     unseen: {
       opacity: 0,
@@ -595,6 +597,8 @@ function describeLooks(design: Design) {
     // Hides the fine lines behind the name. With the same wash on top it looks
     // like the area itself.
     nameCover: {
+      // Under the ring of the part, which would be hidden otherwise.
+      zIndex: -1,
       maxWidth: '100%',
       marginTop: 3 - NAME_PADDING,
       paddingTop: NAME_PADDING - 3,

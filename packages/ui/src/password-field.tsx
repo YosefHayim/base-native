@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import Svg, { Circle, Path } from 'react-native-svg'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import {
   type PasswordRule,
@@ -452,16 +452,8 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
     shellFocused: {
-      borderColor: design.ring,
-      boxShadow: [
-        {
-          offsetX: 0,
-          offsetY: 0,
-          blurRadius: 0,
-          spreadDistance: design.focusRingWidth,
-          color: design.focusRing,
-        },
-      ],
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     field: {
       flex: 1,

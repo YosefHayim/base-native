@@ -29,6 +29,8 @@ interface EmailCodeFieldProps {
 
 interface CodeDigitProps {
   digit: string
+  // Once every digit is typed, the last one shows that the field is in use.
+  isInUse: boolean
   isNext: boolean
   isWrong: boolean
 }
@@ -45,6 +47,7 @@ export function EmailCodeField({
   onType,
 }: EmailCodeFieldProps) {
   const design = useDesign()
+  const placeInUse = Math.min(code.length, codeLength - 1)
   const looks = useLooks(describeLooks)
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
@@ -96,6 +99,7 @@ export function EmailCodeField({
           return (
             <CodeDigit
               digit={code.charAt(place)}
+              isInUse={isFocused && place == placeInUse}
               isNext={isFocused && place == code.length}
               isWrong={isWrong}
               key={place}
@@ -133,7 +137,7 @@ export function EmailCodeField({
   )
 }
 
-function CodeDigit({ digit, isNext, isWrong }: CodeDigitProps) {
+function CodeDigit({ digit, isInUse, isNext, isWrong }: CodeDigitProps) {
   const looks = useLooks(describeLooks)
   const isFilled = digit != ''
 
@@ -148,6 +152,7 @@ function CodeDigit({ digit, isNext, isWrong }: CodeDigitProps) {
         style={[
           looks.stroke,
           (isFilled || isNext) && looks.strokeStrong,
+          isInUse && looks.strokeInUse,
           isWrong && looks.strokeWrong,
         ]}
       />
@@ -207,6 +212,10 @@ function describeLooks(design: Design) {
       height: 2,
       borderRadius: 1,
       backgroundColor: design.input,
+    },
+    strokeInUse: {
+      height: 4,
+      marginTop: -2,
     },
     strokeStrong: {
       backgroundColor: design.foreground,

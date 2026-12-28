@@ -6,11 +6,11 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
-
 import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useLooks, useVibration } from './design-provider'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import {
   PICTURE_HEIGHT,
   PICTURE_WIDTH,
@@ -262,7 +262,7 @@ function describeLooks(design: Design) {
       paddingHorizontal: 12,
       paddingVertical: 12,
       // Inside, because the list cuts off what stands out of it.
-      outlineOffset: -3,
+      ...drawInsideRing(design.radiusMedium, 3),
     },
     choice: {
       flexGrow: 1,
@@ -281,7 +281,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: design.radiusMedium,
-      outlineOffset: -3,
+      ...drawInsideRing(design.radiusMedium, 3),
     },
     add: {
       borderTopWidth: 1,
@@ -319,7 +319,7 @@ function describeLooks(design: Design) {
       lineHeight: 18,
     },
     expired: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     ring: {
       width: RING_SIDE,
@@ -327,7 +327,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: design.ring,
+      borderColor: design.emptyControl,
       borderRadius: RING_SIDE / 2,
     },
     ringChosen: {

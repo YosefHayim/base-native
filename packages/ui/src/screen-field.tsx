@@ -8,7 +8,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
 import { Text, TextInput } from './text'
@@ -106,7 +106,7 @@ export function ScreenField({
         {shownProblem != null && (
           <View style={looks.problem}>
             <Icon
-              color={design.destructive}
+              color={design.destructiveInk}
               height={16}
               name="warning"
               width={16}
@@ -143,7 +143,8 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
     boxFocused: {
-      borderColor: design.foreground,
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     boxWrong: {
       borderColor: design.destructive,
@@ -168,7 +169,7 @@ function describeLooks(design: Design) {
     },
     problemWords: {
       flex: 1,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: PROBLEM_LINE_HEIGHT,
     },

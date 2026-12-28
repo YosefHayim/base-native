@@ -830,6 +830,7 @@ function describeLooks(design: Design) {
       gap: design.captionGap,
     },
     control: {
+      outlineColor: design.viewerInk,
       width: design.controlHeight,
       height: design.controlHeight,
       borderRadius: design.radiusMedium,

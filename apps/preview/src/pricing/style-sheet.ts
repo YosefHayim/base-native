@@ -85,7 +85,7 @@ ${writePhoneSizes(windowRoom)}
 .pricing-name{position:absolute;bottom:0;left:0;right:0;height:22px;margin:0;color:var(--tm-mutedForeground);font-size:14px;font-weight:500;letter-spacing:-.005em;line-height:22px;text-align:center;white-space:nowrap;transition:opacity .3s}
 #pricing-row[data-open=false] .pricing-phone:hover{transform:translateY(-6px) scale(var(--fit))}
 #pricing-row[data-open=false] .pricing-place:hover .pricing-name{color:var(--tm-foreground)}
-.pricing-place[data-current=true] .pricing-phone::after{content:'';position:absolute;inset:-9px;border:3px solid var(--ink);border-radius:56px;pointer-events:none}
+.pricing-place[data-current=true] .pricing-phone::after{content:'';position:absolute;inset:-9px;border:2px solid var(--tm-focusRing);border-radius:56px;pointer-events:none}
 .pricing-place[data-current=true] .pricing-name{color:var(--tm-foreground)}
 
 .pricing-side{position:absolute;top:0;left:18px;right:18px;height:calc(${PHONE_HEIGHT}px*var(--fit));display:flex;flex-direction:column;justify-content:center;transition:opacity .4s}
@@ -106,22 +106,21 @@ ${writePhoneSizes(windowRoom)}
 #pricing-bar{gap:18px;height:60px;padding:8px 8px 8px 12px;border-radius:20px}
 #pricing-stage[data-open=true] #pricing-bar,#pricing-stage[data-open=false] #pricing-walk{opacity:0;visibility:hidden;transform:translate(-50%,24px);transition:opacity .25s,transform .4s,visibility 0s .3s}
 #pricing-own-name{display:flex;align-items:center;gap:10px}
-#pricing-own-name input{width:196px;height:40px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--tm-foreground);font-family:inherit;font-size:17px;font-weight:600;letter-spacing:-.015em;outline:none;transition:background .2s,box-shadow .2s;background:var(--tm-accent)}
+#pricing-own-name input{width:196px;height:40px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--tm-foreground);font-family:inherit;font-size:17px;font-weight:600;letter-spacing:-.015em;box-shadow:inset 0 0 0 1px var(--tm-input);transition:background .2s,box-shadow .2s;background:var(--tm-accent)}
 #pricing-own-name input::placeholder{color:var(--tm-mutedForeground);font-weight:500;opacity:1}
-#pricing-own-name input:hover{box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tm-foreground) 16%,transparent)}
-#pricing-own-name input:focus-visible{box-shadow:0 0 0 2px var(--ink)}
+#pricing-own-name input:hover{box-shadow:inset 0 0 0 1px var(--tm-mutedForeground)}
+#pricing-own-name input:focus-visible{box-shadow:inset 0 0 0 1px var(--tm-focusRing);outline-width:1px;outline-offset:0}
 #pricing-colors{display:flex;margin:0;padding:0 6px;border:0}
-.pricing-color{position:relative;width:32px;height:40px;padding:0;border:0;background:none;cursor:pointer;outline:none}
-.pricing-color::before{content:'';position:absolute;top:9px;left:5px;width:22px;height:22px;border-radius:50%;background:var(--color);transition:transform .25s ${MOVE}}
-.pricing-color::after{content:'';position:absolute;top:5px;left:1px;width:26px;height:26px;border:2px solid var(--color);border-radius:50%;opacity:0;transform:scale(.7);transition:opacity .2s,transform .25s ${MOVE}}
+.pricing-color{position:relative;width:40px;height:40px;margin-inline:-4px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;outline-offset:-2px;outline-width:1px}
+.pricing-color::before{content:'';position:absolute;top:9px;left:9px;width:22px;height:22px;border-radius:50%;background:var(--color);transition:transform .25s ${MOVE}}
+.pricing-color::after{content:'';position:absolute;top:5px;left:5px;width:26px;height:26px;border:2px solid var(--color);border-radius:50%;opacity:0;transform:scale(.7);transition:opacity .2s,transform .25s ${MOVE}}
 .pricing-color:hover::before{transform:scale(1.14)}
 .pricing-color[aria-checked=true]::before{transform:scale(.86)}
-.pricing-color[aria-checked=true]::after,.pricing-color:focus-visible::after{opacity:1;transform:none}
+.pricing-color[aria-checked=true]::after{opacity:1;transform:none}
 
 #pricing-walk{bottom:calc(100% - 100cqh + 20px);gap:4px;height:60px;padding:8px;border-radius:20px}
 #pricing-walk button,#pricing-stop-row{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:13px;background:none;color:var(--tm-foreground);cursor:pointer;transition:background .2s}
 #pricing-walk button:hover,#pricing-stop-row:hover{background:var(--tm-accent)}
-#pricing-walk button:focus-visible,#pricing-stop-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 #pricing-stop-row{margin-inline:-12px -8px}
 #pricing-walk #pricing-next-screen{background:var(--yours);color:#fff}
 [dir=rtl] #pricing-walk svg{transform:scaleX(-1)}

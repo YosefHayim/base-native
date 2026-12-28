@@ -107,7 +107,7 @@ export function FanDisc(props: FanDiscProps) {
   let iconColor = design.foreground
 
   if (action.destructive) {
-    iconColor = design.destructive
+    iconColor = design.destructiveInk
   }
 
   if (highlighted) {

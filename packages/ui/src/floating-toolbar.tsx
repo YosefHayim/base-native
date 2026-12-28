@@ -42,6 +42,7 @@ import {
   readToolbarRadius,
 } from './floating-toolbar-tool'
 import { Icon, type IconName } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { MovingMarker, useIsRightToLeft } from './moving-marker'
 import { pickPhoneDirection } from './moving-number'
 import { nameWithChoice } from './spoken-name'
@@ -680,6 +681,7 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       borderRadius: radius,
       borderCurve: 'continuous',
+      ...drawInsideRing(radius),
     },
   })
 

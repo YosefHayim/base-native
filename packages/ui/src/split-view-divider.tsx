@@ -258,7 +258,7 @@ function describeLooks(design: Design) {
       width: GRIP_WIDTH,
       height: GRIP_HEIGHT,
       borderRadius: GRIP_WIDTH / 2,
-      backgroundColor: design.switchTrack,
+      backgroundColor: design.emptyControl,
       boxShadow: `0 0 0 4px ${design.background}`,
     },
     pointedGrip: {
@@ -268,7 +268,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.primaryInk,
     },
     focusedGrip: {
-      boxShadow: `0 0 0 2px ${design.background}, 0 0 0 5px ${design.focusRing}`,
+      boxShadow: `0 0 0 2px ${design.background}, 0 0 0 4px ${design.focusRing}`,
     },
   })
 

@@ -431,8 +431,15 @@ export const MarkMovesWhenItsRowIsFilteredAway: Story = {
   play: filterTheMarkedRowAway,
 }
 
+function readChipsLine() {
+  const { parentElement: chips } = screen.getByRole('combobox')
+
+  return chips != null && getComputedStyle(chips).borderColor
+}
+
 async function reopenChipsWithArrow(step: PlayStep) {
   const { userEvent } = step
+  const quietLine = readChipsLine()
 
   await goToFirstControl(step)
   await expect(screen.getByRole('listbox')).toBeInTheDocument()
@@ -442,6 +449,11 @@ async function reopenChipsWithArrow(step: PlayStep) {
 
   await userEvent.keyboard('{ArrowDown}')
   await expect(screen.getByRole('listbox')).toBeInTheDocument()
+
+  // No row is marked yet, so the field shows where the person types.
+  await waitFor(function marksTheField() {
+    expect(readChipsLine()).not.toBe(quietLine)
+  })
 }
 
 export const ChipsFieldOpensWithArrow: Story = {

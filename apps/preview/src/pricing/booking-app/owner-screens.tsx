@@ -415,7 +415,7 @@ const looks = StyleSheet.create({
     borderTopColor: design.border,
   },
   missedWords: {
-    color: design.destructive,
+    color: design.destructiveInk,
     fontSize: 16,
     fontWeight: '500',
     lineHeight: 23,

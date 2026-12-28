@@ -6,12 +6,13 @@ import {
   type TextInputKeyPressEvent,
   View,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
 import { Text, TextInput } from './text'
 import { readAddress, readChosenLink } from './text-editors-changes'
 import { useEditorShare } from './text-editors-share'
+import { useFieldFocus } from './use-field-focus'
 
 interface FormButtonProps {
   icon: IconName
@@ -22,6 +23,7 @@ interface FormButtonProps {
 // Asks where the chosen words should lead.
 export function EditorLinkForm() {
   const looks = useLooks(describeLooks)
+  const { isFocused, enterField, leaveField } = useFieldFocus()
   const design = useDesign()
   const { writing, labels, onAddLink, onRemoveLink, onCloseLink } =
     useEditorShare()
@@ -60,7 +62,13 @@ export function EditorLinkForm() {
         </Text>
       )}
 
-      <View style={[looks.row, isWrong && looks.rowWrong]}>
+      <View
+        style={[
+          looks.row,
+          isFocused && looks.rowFocused,
+          isWrong && looks.rowWrong,
+        ]}
+      >
         <TextInput
           accessibilityLabel={labels.address}
           aria-invalid={isWrong}
@@ -75,6 +83,8 @@ export function EditorLinkForm() {
           style={looks.input}
           submitBehavior="submit"
           value={typedAddress}
+          onBlur={leaveField}
+          onFocus={enterField}
           onChangeText={handleTyping}
           onKeyPress={closeOnEscape}
           onSubmitEditing={addLink}
@@ -143,6 +153,10 @@ function describeLooks(design: Design) {
       borderCurve: 'continuous',
       backgroundColor: design.background,
     },
+    rowFocused: {
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
+    },
     rowWrong: {
       borderColor: design.destructive,
     },
@@ -166,7 +180,7 @@ function describeLooks(design: Design) {
       opacity: 0.5,
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: design.labelSize,
       lineHeight: Math.round(design.labelSize * 1.4),
     },

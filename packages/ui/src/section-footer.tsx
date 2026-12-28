@@ -508,7 +508,7 @@ function describeLooks(design: Design) {
     },
     problem: {
       paddingVertical: design.captionGap,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 13,
       lineHeight: 18,
     },

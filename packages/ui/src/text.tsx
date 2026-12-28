@@ -11,6 +11,7 @@ import {
 import type { DesignFont, FontPerWeight } from './design'
 import { useDesign } from './design-provider'
 import { sharedDirection } from './shared-direction'
+import { useFieldFocus } from './use-field-focus'
 
 const sharedIsInsideText = createContext(false)
 
@@ -59,14 +60,39 @@ export function Text({
 // For words that move or fade.
 export const AnimatedText = Animated.createAnimatedComponent(Text)
 
+interface TextInputProps extends ComponentProps<typeof PhoneTextInput> {
+  // For a field that is its own frame: how it looks while somebody types in it.
+  focusedLook?: StyleProp<TextStyle>
+}
+
 // The same for a field to type in.
 export function TextInput({
   style,
-  ...fieldProps
-}: ComponentProps<typeof PhoneTextInput>) {
+  focusedLook,
+  onBlur,
+  onFocus,
+  ...otherProps
+}: TextInputProps) {
   const { font } = useDesign()
   const direction = useContext(sharedDirection)
-  const look = addSide(direction, style)
+  const { isFocused, enterField, leaveField } = useFieldFocus()
+  const look = [
+    addSide(direction, style),
+    focusedLook != null && looks.withoutBrowserRing,
+    isFocused && readFocusedLook(focusedLook),
+  ]
+
+  const fieldProps: ComponentProps<typeof PhoneTextInput> = {
+    ...otherProps,
+    onBlur(event) {
+      leaveField()
+      onBlur?.(event)
+    },
+    onFocus(event) {
+      enterField()
+      onFocus?.(event)
+    },
+  }
 
   if (font == null) {
     return <PhoneTextInput style={look} {...fieldProps} />
@@ -98,7 +124,25 @@ const looks = StyleSheet.create({
   fromTheRight: {
     textAlign: 'right',
   },
+  withoutBrowserRing: {
+    outlineStyle: 'solid',
+    outlineWidth: 0,
+  },
 })
+
+// Android drops the padding of a field that gets a shadow, so there only the
+// line of the field changes.
+function readFocusedLook(
+  focusedLook: StyleProp<TextStyle>,
+): StyleProp<TextStyle> {
+  if (Platform.OS != 'android') {
+    return focusedLook
+  }
+
+  const { boxShadow, ...lineLook } = StyleSheet.flatten(focusedLook) ?? {}
+
+  return lineLook
+}
 
 interface FontPlace {
   font: DesignFont

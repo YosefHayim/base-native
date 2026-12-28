@@ -353,7 +353,12 @@ export function Button({
     // The group's outline takes one pixel above and one below. The focus ring is
     // drawn inward so a neighbour cannot hide it, and set here rather than in
     // `looks` so that a page-wide focus style on the web cannot push it out.
-    const joinedSize = { height: chosenSize.height - 2, outlineOffset: -3 }
+    // It lies on the plate there, so it has the color of the words.
+    const joinedSize = {
+      height: chosenSize.height - 2,
+      outlineColor: chosenLook.label.color,
+      outlineOffset: -3,
+    }
 
     return [...plateLooks, joinedLook, joinedSize]
   }
@@ -483,6 +488,17 @@ export function Button({
     const isGivingWay = pressed && isPressBlocked == false
 
     return moment != 'rest' || isGivingWay || isBodyAtRest == false
+  }
+
+  // On a dark or colored ground the app gives the ring its color with the style.
+  function pickFaceLook(face: ButtonFaceProps) {
+    const { outlineColor } = StyleSheet.flatten(style) ?? {}
+
+    if (outlineColor == null) {
+      return pickPressedLook(face)
+    }
+
+    return [...pickPressedLook(face), { outlineColor }]
   }
 
   function pickPressedLook({ pressed }: ButtonFaceProps) {
@@ -627,7 +643,7 @@ export function Button({
     let firstChoice = design.primaryForeground
 
     if (hasNoPlate) {
-      failed = design.destructive
+      failed = design.destructiveInk
     }
 
     if (variant == 'destructive') {
@@ -760,7 +776,7 @@ export function Button({
         onPress={handlePress}
         onPressIn={handlePressIn}
         ref={buttonNode}
-        style={pickPressedLook}
+        style={pickFaceLook}
       >
         {renderButtonFace}
       </Pressable>

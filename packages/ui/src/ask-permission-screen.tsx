@@ -220,7 +220,7 @@ function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     problem: {
       paddingBottom: 12,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 20,
     },

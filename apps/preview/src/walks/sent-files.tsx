@@ -10,6 +10,7 @@ import {
 import { design } from 'touchmade/design'
 import { FileIcon } from 'touchmade/file-icon'
 import { Icon } from 'touchmade/icon'
+import { drawInsideRing } from 'touchmade/inside-ring'
 import { PhotoGrid } from 'touchmade/photo-grid'
 
 import {
@@ -92,9 +93,10 @@ export function FileCard({ file, onPress }: FileCardProps) {
     <Pressable
       accessibilityLabel={`${file.name}, ${description}`}
       accessibilityRole="button"
+      style={looks.filePress}
       onPress={onPress}
     >
-      <Attachment entrance="none" style={looks.fileCard}>
+      <Attachment entrance="none" style={[looks.fileCard, looks.clearPlate]}>
         <AttachmentMedia style={looks.fileSign}>
           <FileIcon entrance="none" kind={pickIconKind(file)} size="md" />
         </AttachmentMedia>
@@ -274,7 +276,9 @@ function OnePicture({ file, onOpen }: OnePictureProps) {
         onOpen(file)
       }}
     >
-      <FilePicture file={file} />
+      <View style={looks.underTheRing}>
+        <FilePicture file={file} />
+      </View>
       {file.kind == 'video' && <PlaySign />}
     </Pressable>
   )
@@ -329,6 +333,15 @@ const looks = StyleSheet.create({
     overflow: 'hidden',
     borderRadius: 16,
     borderCurve: 'continuous',
+    outlineColor: design.viewerInk,
+    ...drawInsideRing(16),
+    // A thin line is lost on a photo.
+    outlineWidth: 2,
+  },
+  // Otherwise the photo would hide the ring of the keys.
+  underTheRing: {
+    ...StyleSheet.absoluteFill,
+    zIndex: -1,
   },
   pictures: {
     width: PICTURE_WIDTH,
@@ -355,6 +368,14 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 24,
     backgroundColor: design.viewerControl,
+  },
+  filePress: {
+    ...drawInsideRing(16),
+    backgroundColor: design.card,
+  },
+  // The part to press has the plate. A second one would hide its ring.
+  clearPlate: {
+    backgroundColor: design.transparent,
   },
   fileCard: {
     width: PICTURE_WIDTH,

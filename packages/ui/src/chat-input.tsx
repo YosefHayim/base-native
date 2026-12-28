@@ -28,7 +28,7 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from './attachment'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FileIcon } from './file-icon'
@@ -552,16 +552,8 @@ function describeLooks(design: Design) {
       ],
     },
     focused: {
-      borderColor: design.ring,
-      boxShadow: [
-        {
-          offsetX: 0,
-          offsetY: 0,
-          blurRadius: 0,
-          spreadDistance: design.focusRingWidth,
-          color: design.focusRing,
-        },
-      ],
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     disabled: {
       opacity: design.disabledOpacity,

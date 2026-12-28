@@ -501,14 +501,14 @@ function describeBlockLooks(design: Design) {
       userSelect: 'none',
     },
     heldBlock: {
-      boxShadow: `0 0 0 1px ${design.input}, ${design.panelShadow}`,
+      boxShadow: `0 0 0 1px ${design.border}, ${design.panelShadow}`,
     },
     primaryBlock: {
       backgroundColor: design.primary,
     },
     outlineBlock: {
       borderWidth: 1,
-      borderColor: design.input,
+      borderColor: design.border,
       backgroundColor: design.background,
     },
     bar: {

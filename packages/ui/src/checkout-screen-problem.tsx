@@ -16,7 +16,12 @@ export function CheckoutProblem({ message }: CheckoutProblemProps) {
 
   return (
     <View style={looks.problem}>
-      <Icon color={design.destructive} height={16} name="warning" width={16} />
+      <Icon
+        color={design.destructiveInk}
+        height={16}
+        name="warning"
+        width={16}
+      />
       <Text style={looks.words}>{message}</Text>
     </View>
   )
@@ -30,7 +35,7 @@ function describeLooks(design: Design) {
     },
     words: {
       flex: 1,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 18,
     },

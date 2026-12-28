@@ -192,6 +192,11 @@ export function followPanelKeys({
   function focusFirst() {
     card.setAttribute('tabindex', '-1')
 
+    // A search in the panel can ask for the focus by itself.
+    if (keys == 'dialog' && card.contains(document.activeElement)) {
+      return
+    }
+
     if (keys == 'dialog') {
       const mainPart = card.querySelector(FIRST_DAY_OR_WHEEL)
 
@@ -491,6 +496,10 @@ export function followPanelKeys({
     document.removeEventListener('keydown', goDownToLinks)
     keySource.removeEventListener('keydown', handleKey)
     keySource.removeAttribute('aria-activedescendant')
+
+    if (markedRow != null) {
+      onMark(null)
+    }
 
     if (typingPause != null) {
       clearTimeout(typingPause)

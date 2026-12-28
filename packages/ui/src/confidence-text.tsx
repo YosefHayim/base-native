@@ -444,7 +444,7 @@ function describeLooks(design: Design) {
       height: SWITCH_HEIGHT,
       overflow: 'hidden',
       borderRadius: SWITCH_HEIGHT,
-      backgroundColor: design.switchTrack,
+      backgroundColor: design.emptyControl,
     },
     switchOn: {
       position: 'absolute',
@@ -452,7 +452,7 @@ function describeLooks(design: Design) {
       bottom: 0,
       start: 0,
       end: 0,
-      backgroundColor: design.primary,
+      backgroundColor: design.chosenControl,
     },
     switchThumb: {
       position: 'absolute',

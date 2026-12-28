@@ -83,6 +83,18 @@ async function widensTheSwitchWithItsCode({ canvas }: PlayStep) {
   await expect(code).toHaveTextContent(
     `const TRACK_WIDTH = ${ownSwitch.offsetWidth}`,
   )
+
+  // It stands on the chosen color, so it is filled with the other one.
+  const plate = ownSwitch.closest('#rows-code-switch')
+  const fill = ownSwitch.firstElementChild
+
+  if (plate == null || fill == null) {
+    throw new Error('The large switch has no plate or no fill')
+  }
+
+  const plateColor = getComputedStyle(plate).backgroundColor
+
+  expect(getComputedStyle(fill).backgroundColor).not.toBe(plateColor)
 }
 
 async function movesMoneyOnEveryDevice({ canvas }: PlayStep) {

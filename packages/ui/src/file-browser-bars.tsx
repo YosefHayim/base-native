@@ -22,6 +22,7 @@ import type { FileLayout } from './file-browser-entry'
 import type { BrowserEntry, FileOrder } from './file-browser-rules'
 import type { FileBrowserLabels } from './file-browser-words'
 import { Icon, type IconName } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
@@ -468,6 +469,7 @@ function describeLooks(design: Design) {
       height: TOUCH_SIDE,
       justifyContent: 'center',
       paddingHorizontal: 6,
+      ...drawInsideRing(design.radiusMedium, 2),
     },
     slash: {
       color: design.switchTrack,

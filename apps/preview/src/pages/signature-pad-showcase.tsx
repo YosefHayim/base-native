@@ -130,7 +130,7 @@ const looks = StyleSheet.create({
     gap: 4,
   },
   missing: {
-    color: design.destructive,
+    color: design.destructiveInk,
     fontSize: 13,
   },
   receipt: {

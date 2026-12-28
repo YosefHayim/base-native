@@ -8,7 +8,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance } from './entrance'
 import { englishHelpScreenWords, type HelpWords } from './help-screen-words'
@@ -498,7 +498,8 @@ function describeLooks(design: Design) {
       borderCurve: 'continuous',
     },
     searchFocused: {
-      borderColor: design.foreground,
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     searchInput: {
       height: 50,

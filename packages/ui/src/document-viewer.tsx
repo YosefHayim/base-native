@@ -733,6 +733,7 @@ export function DocumentViewer({
               ref={downRef}
               scrollEventThrottle={16}
               showsVerticalScrollIndicator={false}
+              style={looks.pages}
             >
               <ScrollView
                 horizontal={true}
@@ -967,6 +968,10 @@ function describeLooks(design: Design) {
       overflow: 'hidden',
       outlineOffset: -3,
       backgroundColor: design.secondary,
+    },
+    // Under the ring of the desk, which would be hidden otherwise.
+    pages: {
+      zIndex: -1,
     },
     placedPage: {
       position: 'absolute',

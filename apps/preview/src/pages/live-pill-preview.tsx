@@ -136,5 +136,6 @@ const looks = StyleSheet.create({
   },
   action: {
     flex: 1,
+    outlineColor: design.viewerInk,
   },
 })

@@ -76,11 +76,11 @@ function describeLooks(design: Design) {
       overflow: 'hidden',
       paddingHorizontal: TRACK_INSET,
       borderRadius: TRACK_HEIGHT,
-      backgroundColor: design.switchTrack,
+      backgroundColor: design.emptyControl,
     },
     onTrack: {
       ...StyleSheet.absoluteFill,
-      backgroundColor: design.primary,
+      backgroundColor: design.chosenControl,
     },
     thumb: {
       width: THUMB_SIDE,

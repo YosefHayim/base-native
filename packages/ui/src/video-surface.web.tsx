@@ -358,6 +358,8 @@ export function VideoSurface({
           backgroundColor: design.foreground,
           height: '100%',
           objectFit: 'cover',
+          outlineColor: design.viewerInk,
+          outlineOffset: -4,
           width: '100%',
         },
         onDoubleClick: onFullscreen,

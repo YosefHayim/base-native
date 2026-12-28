@@ -189,7 +189,7 @@ function describeLooks(design: Design) {
       fontVariant: ['tabular-nums'],
     },
     tooFull: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     side: {
       color: design.mutedForeground,

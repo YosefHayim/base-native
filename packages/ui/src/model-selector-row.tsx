@@ -4,6 +4,7 @@ import { CheckMark } from './check-mark'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
+import { drawInsideRing } from './inside-ring'
 import {
   type AiModel,
   MOST_SCORE,
@@ -131,6 +132,7 @@ function describeLooks(design: Design) {
       paddingVertical: 9,
       borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
+      ...drawInsideRing(design.radiusLarge, 2),
     },
     pointedRow: {
       backgroundColor: design.accent,
@@ -162,7 +164,7 @@ function describeLooks(design: Design) {
       overflow: 'hidden',
       paddingHorizontal: 6,
       borderWidth: 1,
-      borderColor: design.input,
+      borderColor: design.border,
       borderRadius: design.radiusMedium,
       color: design.mutedForeground,
       fontSize: 11,

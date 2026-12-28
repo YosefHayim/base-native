@@ -388,6 +388,8 @@ export function Peek({
         onLayout={rememberBlockSize}
         style={[
           looks.block,
+          // The words can be read on every ground, so the ring takes their color.
+          { outlineColor: color },
           hasManyLines && looks.keepsEveryDrag,
           pickPhoneDirection(direction),
         ]}

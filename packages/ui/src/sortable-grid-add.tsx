@@ -6,6 +6,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { Text } from './text'
 
 interface AddFaceProps {
@@ -60,7 +61,7 @@ function describeLooks(design: Design) {
       borderColor: design.switchTrack,
       borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      outlineOffset: -4,
+      ...drawInsideRing(design.radiusLarge),
     },
     pressed: {
       backgroundColor: design.secondary,

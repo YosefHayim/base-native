@@ -202,7 +202,7 @@ function describeLooks(design: Design) {
       userSelect: 'none',
     },
     label: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 16,
       fontWeight: '600',
     },

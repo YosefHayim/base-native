@@ -20,9 +20,11 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { CloseMark, SearchMark } from './marks'
+import { CloseMark } from './marks'
 import { useModalRoom } from './modal-room'
-import { Text, TextInput } from './text'
+import { drawRowRing } from './panel-looks'
+import { SearchLine } from './search-line'
+import { Text } from './text'
 import { useWindowBackButton } from './use-back-button'
 import { useSharedWords } from './use-words'
 import { WindowBackdrop } from './window-backdrop'
@@ -261,34 +263,23 @@ export function CommandInput({
   placeholder = '',
   style,
 }: CommandInputProps) {
-  const looks = useLooks(describeLooks)
-  const design = useDesign()
   const shared = useCommandShared()
   const startsInField = useContext(sharedStartsInField)
-  const isEditable = disabled == false
-  const fieldLineLook = pickFieldLineLook(disabled, looks)
 
   function handleQueryChange(nextQuery: string) {
     shared.writeQuery(nextQuery)
   }
 
   return (
-    <View style={fieldLineLook}>
-      <SearchMark color={design.mutedForeground} />
-
-      <TextInput
-        accessibilityState={{ disabled }}
-        autoCapitalize="none"
-        autoCorrect={false}
-        autoFocus={startsInField}
-        editable={isEditable}
-        placeholder={placeholder}
-        placeholderTextColor={design.mutedForeground}
-        style={[looks.field, style]}
-        value={shared.query}
-        onChangeText={handleQueryChange}
-      />
-    </View>
+    <SearchLine
+      accessibilityState={{ disabled }}
+      autoFocus={startsInField}
+      editable={disabled == false}
+      placeholder={placeholder}
+      style={style}
+      value={shared.query}
+      onChangeText={handleQueryChange}
+    />
   )
 }
 
@@ -296,7 +287,11 @@ export function CommandList({ children, style }: CommandListProps) {
   const looks = useLooks(describeLooks)
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled" style={[looks.list, style]}>
+    <ScrollView
+      contentContainerStyle={looks.rows}
+      keyboardShouldPersistTaps="handled"
+      style={[looks.list, style]}
+    >
       {children}
     </ScrollView>
   )
@@ -395,7 +390,7 @@ export function CommandItem({
     const isCurrentChoice = isHighlighted
 
     if (isCurrentChoice) {
-      return [looks.choice, looks.choiceHighlighted, style]
+      return [looks.choice, looks.choiceHighlighted, looks.choiceMarked, style]
     }
 
     const isPressed = pressed
@@ -442,7 +437,6 @@ export function CommandSeparator({ style }: CommandSeparatorProps) {
 const HAIRLINE_WIDTH = 1
 
 const listMaxHeight = 300
-const fieldVerticalPadding = 0
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -452,7 +446,7 @@ function describeLooks(design: Design) {
       overflow: 'hidden',
       borderWidth: HAIRLINE_WIDTH,
       borderColor: design.border,
-      borderRadius: design.radiusMedium,
+      borderRadius: design.radiusPanel,
       backgroundColor: design.background,
     },
     dialogFill: {
@@ -499,26 +493,16 @@ function describeLooks(design: Design) {
       paddingHorizontal: design.actionGap,
       paddingVertical: design.captionGap,
     },
-    fieldLine: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      height: design.controlHeight,
-      gap: design.actionGap,
-      paddingHorizontal: design.fieldPaddingHorizontal,
-      borderBottomWidth: HAIRLINE_WIDTH,
-      borderBottomColor: design.border,
-    },
     disabledPlate: {
       opacity: design.disabledOpacity,
     },
-    field: {
-      flex: 1,
-      paddingVertical: fieldVerticalPadding,
-      color: design.foreground,
-      fontSize: design.labelSize,
-    },
     list: {
       maxHeight: listMaxHeight,
+    },
+    // Its corners and the corners of the rows in it turn around one middle.
+    rows: {
+      gap: design.captionGap,
+      padding: design.captionGap,
     },
     empty: {
       paddingVertical: design.dialogGap,
@@ -529,7 +513,6 @@ function describeLooks(design: Design) {
     },
     group: {
       gap: design.captionGap,
-      padding: design.captionGap,
     },
     choice: {
       flexDirection: 'row',
@@ -541,6 +524,11 @@ function describeLooks(design: Design) {
     },
     choiceHighlighted: {
       backgroundColor: design.accent,
+    },
+    // The focus stays in the search field, so the browser draws no ring here.
+    choiceMarked: {
+      ...drawRowRing(design),
+      outlineStyle: 'solid',
     },
     choiceWords: {
       flexShrink: 1,
@@ -554,15 +542,13 @@ function describeLooks(design: Design) {
     },
     separator: {
       height: HAIRLINE_WIDTH,
-      width: '100%',
+      marginHorizontal: -design.captionGap,
       backgroundColor: design.border,
     },
   })
 
   return looks
 }
-
-type Looks = ReturnType<typeof describeLooks>
 
 function commandLabelContainsQuery(
   commandLabel: string,
@@ -799,16 +785,6 @@ function useCommandShared(): CommandShared {
   }
 
   return shared
-}
-
-function pickFieldLineLook(disabled: boolean, looks: Looks) {
-  const isFieldDisabled = disabled
-
-  if (isFieldDisabled) {
-    return [looks.fieldLine, looks.disabledPlate]
-  }
-
-  return looks.fieldLine
 }
 
 const sharedCommand = createContext<CommandShared | null>(null)

@@ -192,7 +192,7 @@ function describeLooks(design: Design) {
       position: 'absolute',
       top: '100%',
       marginTop: 4,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 12,
     },
   })

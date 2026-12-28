@@ -96,7 +96,7 @@ const looks = StyleSheet.create({
     marginTop: -16,
   },
   error: {
-    color: design.destructive,
+    color: design.destructiveInk,
     fontSize: 13,
   },
 })

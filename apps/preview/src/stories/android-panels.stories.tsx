@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { BackHandler, Platform, StyleSheet, Text, View } from 'react-native'
-import { expect, fireEvent, spyOn, waitFor } from 'storybook/test'
+import { expect, fireEvent, fn, spyOn, waitFor } from 'storybook/test'
 import {
   Combobox,
   ComboboxContent,
@@ -8,6 +8,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from 'touchmade/combobox'
+import { ScreenTextArea } from 'touchmade/screen-text-area'
 
 const CITIES = ['Haifa', 'Jaffa', 'Eilat']
 
@@ -195,4 +196,32 @@ export const BackClosesTheList: Story = {
 
 export const ListIsNotCutByItsCard: Story = {
   play: showTheWholeList,
+}
+
+function showNoteField() {
+  return (
+    <ScreenTextArea
+      label="Note"
+      maxLength={100}
+      placeholder="Anything we should know?"
+      text=""
+      writeCount={String}
+      onChangeText={fn()}
+    />
+  )
+}
+
+// Android drops the padding of a field that gets a shadow.
+async function marksTheNoteByItsLine({ canvas, userEvent }: PlayStep) {
+  const note = canvas.getByRole('textbox', { name: 'Note' })
+  const lineBefore = getComputedStyle(note).borderColor
+
+  await userEvent.click(note)
+  await expect(getComputedStyle(note).borderColor).not.toBe(lineBefore)
+  await expect(getComputedStyle(note).boxShadow).toBe('none')
+}
+
+export const FocusedNoteKeepsItsPadding: Story = {
+  render: showNoteField,
+  play: marksTheNoteByItsLine,
 }

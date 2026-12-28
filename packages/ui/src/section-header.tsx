@@ -14,7 +14,7 @@ import {
 } from 'react-native'
 import { Announcement } from './announcement'
 import { Button, readButtonHeight } from './button'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FirstFrameRules } from './first-frame-rules'
@@ -32,6 +32,7 @@ import {
 } from './section-header-places'
 import { Text, TextInput } from './text'
 import { useControlledOpen } from './use-controlled-open'
+import { useFieldFocus } from './use-field-focus'
 import { useRightToLeft } from './use-right-to-left'
 import { useShare } from './use-spring'
 import { useWords } from './use-words'
@@ -512,6 +513,7 @@ function SearchField({
   const looks = useLooks(describeLooks)
   const isRightToLeft = useRightToLeft()
   const inputRef = useRef<TextInputInstance | null>(null)
+  const { isFocused, enterField, leaveField } = useFieldFocus()
   const [focusesAtOnce] = useState(startsFocused)
   const fieldHeight = readButtonHeight(design)
 
@@ -530,7 +532,9 @@ function SearchField({
     }
   }
 
-  function closeWhenEmpty() {
+  function leaveSearch() {
+    leaveField()
+
     if (text == '') {
       onLeaveEmpty()
     }
@@ -546,6 +550,7 @@ function SearchField({
           opacity,
           ...describeSides({ ...place, rowWidth, isRightToLeft }),
         },
+        isFocused && looks.fieldFocused,
       ]}
     >
       <Icon
@@ -559,8 +564,9 @@ function SearchField({
         accessibilityLabel={hint}
         autoCapitalize="none"
         autoCorrect={false}
-        onBlur={closeWhenEmpty}
+        onBlur={leaveSearch}
         onChangeText={onChangeText}
+        onFocus={enterField}
         onKeyPress={closeOnEscape}
         placeholder={hint}
         placeholderTextColor={design.mutedForeground}
@@ -695,6 +701,13 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       paddingStart: (design.controlHeight - LENS_SIZE) / 2,
       gap: design.actionGap,
+      borderWidth: 1,
+      borderColor: design.transparent,
+      borderRadius: design.radiusMedium,
+    },
+    fieldFocused: {
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     input: {
       flex: 1,

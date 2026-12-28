@@ -19,6 +19,7 @@ import {
 import { Entrance } from './entrance'
 import { Icon } from './icon'
 import { type InboxAction, InboxSwipe } from './inbox-screen-swipe'
+import { drawInsideRing } from './inside-ring'
 import {
   type AppNotification,
   findAnswer,
@@ -438,6 +439,7 @@ function describeLooks(design: Design) {
       paddingTop: 14,
       paddingBottom: 13,
       paddingEnd: NOTIFICATION_SIDE_GAP,
+      ...drawInsideRing(design.radiusPanel),
     },
     pressed: {
       backgroundColor: design.accent,
@@ -591,7 +593,7 @@ function describeLooks(design: Design) {
       lineHeight: 20,
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 19,
     },

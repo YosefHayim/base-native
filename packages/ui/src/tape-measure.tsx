@@ -21,6 +21,7 @@ import {
   useVibration,
 } from './design-provider'
 import { useDirection } from './direction'
+import { drawInsideRing } from './inside-ring'
 import { MovingNumber, type NumberEffect } from './moving-number'
 import {
   CASE_LONG,
@@ -555,9 +556,8 @@ function describeLooks(design: Design) {
       fontWeight: '500',
     },
     stage: {
-      // The bench clips, so the focus ring is drawn inside the stage.
-      outlineOffset: -3,
       borderRadius: design.radiusMedium,
+      ...drawInsideRing(design.radiusMedium, 3),
       height: STAGE_ACROSS,
       cursor: 'pointer',
       ...scrollsUpAndDown,

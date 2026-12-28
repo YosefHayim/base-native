@@ -13,6 +13,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { canOpenAddress, readSiteName } from './link-preview-address'
 import { CloseMark } from './marks'
 import { Skeleton } from './skeleton'
@@ -127,11 +128,13 @@ export function LinkPreview({
         {...(isPressable && press)}
       >
         {isWide && (
-          <Fold open={hasPicture}>
-            <View style={looks.widePicture}>
-              <PreviewPicture onFail={forgetPicture} picture={picture} />
-            </View>
-          </Fold>
+          <View style={looks.underTheRing}>
+            <Fold open={hasPicture}>
+              <View style={looks.widePicture}>
+                <PreviewPicture onFail={forgetPicture} picture={picture} />
+              </View>
+            </Fold>
+          </View>
         )}
 
         <View style={looks.row}>
@@ -251,6 +254,14 @@ function describeLooks(design: Design) {
     },
     pressArea: {
       width: '100%',
+      // The card cuts off what stands outside of it, and cuts its corners.
+      borderRadius: design.radiusPanel,
+      ...drawInsideRing(design.radiusPanel),
+    },
+    // The picture would hide the ring of the keys otherwise.
+    underTheRing: {
+      width: '100%',
+      zIndex: -1,
     },
     widePicture: {
       width: '100%',

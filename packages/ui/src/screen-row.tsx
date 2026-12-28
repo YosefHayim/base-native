@@ -10,6 +10,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { ScreenSwitchSign } from './screen-switch-sign'
 import { Text } from './text'
 import { useRightToLeft } from './use-right-to-left'
@@ -247,6 +248,8 @@ export function ScreenRowArrow({ open, style }: ScreenRowArrowProps) {
 
 const ROW_HEIGHT = 56
 
+const RING_ROOM = 12
+
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     group: {
@@ -260,8 +263,11 @@ function describeLooks(design: Design) {
     },
     // Every row draws a line at its top. The rows stand two points too high, so
     // the first line is cut off, even when rounding to pixels takes a part back.
+    // It also leaves room for the ring beside the words.
     rows: {
       overflow: 'hidden',
+      marginHorizontal: -RING_ROOM,
+      paddingHorizontal: RING_ROOM,
     },
     note: {
       color: design.mutedForeground,
@@ -274,6 +280,9 @@ function describeLooks(design: Design) {
       alignItems: 'stretch',
       gap: 14,
       top: -2,
+      marginHorizontal: -RING_ROOM,
+      paddingHorizontal: RING_ROOM,
+      ...drawInsideRing(design.radiusLarge),
     },
     pressed: {
       opacity: 0.55,
@@ -305,7 +314,7 @@ function describeLooks(design: Design) {
       lineHeight: 22,
     },
     titleDanger: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     line: {
       color: design.mutedForeground,

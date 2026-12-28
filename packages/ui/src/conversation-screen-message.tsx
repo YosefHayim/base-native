@@ -12,6 +12,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { MessageStatus } from './message'
 import { ReactionCounts } from './reaction-picker-counts'
 import type { ReactionCount } from './reaction-picker-rules'
@@ -79,6 +80,8 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
   const authorName = readAuthorName(message, personName, words)
   // A photo by itself. Its time then stands for the words, to be pressed.
   const isWordless = message.text == '' && message.attachment != null
+
+  const hasSomethingAbove = answered != null || message.attachment != null
 
   let align: 'start' | 'end' = 'start'
   let variant: 'primary' | 'secondary' = 'secondary'
@@ -167,6 +170,10 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
                   looks.textPlace,
                   isWordless && looks.timePlace,
                   isWordless && isMine && looks.timePlaceMine,
+                  isWordless == false && isMine && looks.ringMine,
+                  hasSomethingAbove && looks.textBelow,
+                  isMine && isLastOfAuthor && looks.plateLastMine,
+                  isMine == false && isLastOfAuthor && looks.plateLastTheirs,
                 ]}
                 onLongPress={function chooseMessage() {
                   actions.onChoose(message.id)
@@ -364,7 +371,7 @@ function AnsweredQuote({
       accessibilityHint={words.goToAnswered}
       accessibilityLabel={`${name}: ${readMessageWords(message)}`}
       accessibilityRole="button"
-      style={looks.quote}
+      style={[looks.quote, isMine && looks.ringMine]}
       onPress={function goToAnswered() {
         onGoTo(message.id)
       }}
@@ -410,7 +417,7 @@ function StatusLine({ message, words, actions }: StatusLineProps) {
         }}
       >
         <Icon
-          color={design.destructive}
+          color={design.destructiveInk}
           height={16}
           name="warning"
           width={16}
@@ -501,11 +508,17 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       paddingVertical: 10,
       paddingHorizontal: 14,
+      ...drawInsideRing(BUBBLE_CORNER),
+    },
+    textBelow: {
+      borderTopStartRadius: TAIL_CORNER,
+      borderTopEndRadius: TAIL_CORNER,
     },
     timePlace: {
       minHeight: 32,
       paddingVertical: 6,
       paddingHorizontal: 6,
+      ...drawInsideRing(design.radiusMedium, 2),
     },
     timePlaceMine: {
       alignItems: 'flex-end',
@@ -525,6 +538,7 @@ function describeLooks(design: Design) {
     },
     // A photo is its own plate.
     plateWordless: {
+      overflow: 'visible',
       borderRadius: 0,
       backgroundColor: design.transparent,
     },
@@ -553,6 +567,11 @@ function describeLooks(design: Design) {
       minHeight: TOUCH_SIDE,
       marginTop: 10,
       marginHorizontal: 14,
+      borderRadius: TAIL_CORNER,
+    },
+    // The usual ring is dark, and the own message can be dark too.
+    ringMine: {
+      outlineColor: design.primaryForeground,
     },
     quoteLine: {
       width: 3,
@@ -651,7 +670,7 @@ function describeLooks(design: Design) {
       paddingEnd: 4,
     },
     failedWords: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 19,
     },

@@ -395,7 +395,7 @@ function describeLooks(design: Design) {
       userSelect: 'none',
     },
     heldBlock: {
-      boxShadow: `0 0 0 1px ${design.input}, ${design.panelShadow}`,
+      boxShadow: `0 0 0 1px ${design.border}, ${design.panelShadow}`,
     },
     // The side on which it goes on in the next day has no round corners.
     openTop: {
