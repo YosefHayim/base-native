@@ -1,4 +1,10 @@
-import type { PageBrush, PagePart, PartBox, PartLook } from './page-painting'
+import type {
+  PageBrush,
+  PagePart,
+  PartBox,
+  PartLook,
+  WordLook,
+} from './page-painting'
 import { readLength } from './page-painting-signs'
 
 interface TextRange {
@@ -12,7 +18,7 @@ declare const document: { createRange: () => TextRange }
 type PartStyle = Record<string, string>
 
 // The browser knows where it put each word. A line break is never inside one.
-export function paintWords(text: PagePart, style: PartStyle, brush: PageBrush) {
+export function paintWords(text: PagePart, { style, brush, zoom }: WordLook) {
   const words = (text.textContent ?? '').split(' ')
   const range = document.createRange()
   let place = 0
@@ -32,7 +38,11 @@ export function paintWords(text: PagePart, style: PartStyle, brush: PageBrush) {
     // Words that are not on the page, such as answers in a closed list, have no
     // place there either.
     if (word.trim() != '' && width > 0) {
-      brush.fillText(writeWord(word, style), left, top + fontBoundingBoxAscent)
+      brush.fillText(
+        writeWord(word, style),
+        left / zoom,
+        top / zoom + fontBoundingBoxAscent,
+      )
     }
 
     place = wordEnd + 1

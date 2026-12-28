@@ -69,6 +69,9 @@ export interface PagePart {
   // Only pictures have a size of their own.
   naturalWidth?: number
   naturalHeight?: number
+  // Its size without any zoom. A sign has none.
+  offsetWidth?: number
+  offsetHeight?: number
   getBoundingClientRect: () => PartBox
 }
 
@@ -85,6 +88,12 @@ export interface PartLook {
   box: PartBox
   style: Record<string, string>
   brush: PageBrush
+}
+
+export interface WordLook {
+  style: Record<string, string>
+  brush: PageBrush
+  zoom: number
 }
 
 declare const document: { createElement: (name: 'canvas') => PageCanvas }
@@ -139,15 +148,53 @@ function paintPart(part: PagePart, brush: PageBrush) {
     brush.filter = style['filter'] ?? 'none'
   }
 
+  const children = listSeenChildren(part, style)
+  const zoom = measureZoom(part, box)
+
+  // A part in a small preview still tells its lengths as if it was large.
+  brush.scale(zoom, zoom)
+
   if (style['visibility'] == 'visible') {
-    paintOwnLook(part, { box, style, brush })
+    const look = { box: placeInZoom(box, zoom), style, brush }
+
+    paintOwnLook(part, look)
+    paintOwnWords(children, { style, brush, zoom })
   }
 
-  if (part.localName != 'svg') {
-    paintChildren(part, style, brush)
-  }
-
+  brush.scale(1 / zoom, 1 / zoom)
+  paintChildren(children, brush)
   brush.restore()
+}
+
+// How large a part is seen, compared to its own lengths. A turned part gets
+// longer in one direction only, and that is no zoom.
+function measureZoom(part: PagePart, { width, height }: PartBox): number {
+  const { offsetWidth = 0, offsetHeight = 0 } = part
+
+  if (offsetWidth == 0 || offsetHeight == 0) {
+    return 1
+  }
+
+  const isUsualSize =
+    Math.abs(width - offsetWidth) < 1 && Math.abs(height - offsetHeight) < 1
+  const zoomAcross = width / offsetWidth
+  const zoomDown = height / offsetHeight
+  const isTurned = Math.abs(zoomAcross - zoomDown) > UNEVEN_ZOOM
+
+  if (isUsualSize || isTurned || zoomAcross == 0) {
+    return 1
+  }
+
+  return zoomAcross
+}
+
+function placeInZoom(box: PartBox, zoom: number): PartBox {
+  return {
+    left: box.left / zoom,
+    top: box.top / zoom,
+    width: box.width / zoom,
+    height: box.height / zoom,
+  }
 }
 
 // An image of React Native is a see-through picture after a box with the same
@@ -276,18 +323,18 @@ function paintSingleBorders({ box, style, brush }: PartLook) {
   brush.fillRect(left + width - rightWidth, top, rightWidth, height)
 }
 
-function paintChildren(
-  part: PagePart,
-  style: Record<string, string>,
-  brush: PageBrush,
-) {
+function paintOwnWords(children: readonly PagePart[], look: WordLook) {
+  for (const child of children) {
+    if (child.nodeType == TEXT_NODE) {
+      paintWords(child, look)
+    }
+  }
+}
+
+function paintChildren(children: readonly PagePart[], brush: PageBrush) {
   const childParts: { child: PagePart; order: number }[] = []
 
-  for (const child of listSeenChildren(part, style)) {
-    if (child.nodeType == TEXT_NODE && style['visibility'] == 'visible') {
-      paintWords(child, style, brush)
-    }
-
+  for (const child of children) {
     if (child.nodeType == ELEMENT_NODE) {
       const order = readLength(getComputedStyle(child)['zIndex'], 0)
 
@@ -310,7 +357,8 @@ function listSeenChildren(
 ): PagePart[] {
   const children = [...part.childNodes]
 
-  if (style['contentVisibility'] == 'hidden') {
+  // A sign paints its own shapes.
+  if (part.localName == 'svg' || style['contentVisibility'] == 'hidden') {
     return []
   }
 
@@ -362,6 +410,7 @@ function isOutsideWindow({ left, top, width, height }: PartBox) {
 
 const ELEMENT_NODE = 1
 const TEXT_NODE = 3
+const UNEVEN_ZOOM = 0.1
 
 // The usual ways to keep words for screen readers only.
 const CLIPS_THAT_HIDE = ['inset(50%', 'inset(100%']

@@ -193,6 +193,21 @@ async function paintWordsAndBoxes() {
   await expect(page.readColor(46, 42)).toBe(RED)
 }
 
+// Such as a small preview of a whole page.
+async function paintShrunkPart() {
+  const page = await paintSmallPage(
+    `<div style="position: absolute; left: 0; top: 0; width: 100px; height: 80px; transform: scale(0.5); transform-origin: 0 0">
+      <div style="font: 40px monospace; color: red">█</div>
+      <input value="█" style="${FIELD_LOOK}; left: 0; top: 40px; width: 100px; height: 40px; font: 40px monospace; color: blue">
+    </div>`,
+  )
+
+  await expect(page.readColor(5, 10)).toBe(RED)
+  await expect(page.readColor(18, 10)).toBe(WHITE)
+  await expect(page.readColor(5, 30)).toBe(BLUE)
+  await expect(page.readColor(18, 30)).toBe(WHITE)
+}
+
 async function paintFields() {
   const page = await paintSmallPage(
     `<input value="█" style="${FIELD_LOOK}; color: red">
@@ -318,6 +333,8 @@ export const ScrolledWordsStayInTheirPlace: Story = { play: hideScrolledWords }
 export const BlurredPartsStayBlurred: Story = { play: blurWhatIsBlurred }
 
 export const WordsAndBoxesKeepTheirColors: Story = { play: paintWordsAndBoxes }
+
+export const ShrunkPartsHaveSmallWords: Story = { play: paintShrunkPart }
 
 export const FieldsShowTheirWords: Story = { play: paintFields }
 
