@@ -290,6 +290,34 @@ function describeSharedLinks() {
     expect(await page.evaluate(readSavedDevice)).toBe('phone')
   }, 30000)
 
+  test('a copied link of the phones shows phones to somebody who last chose the tablet, also after a reload', async function carriesUsualView() {
+    const page = await openWakePage(windows[0], '/components/button')
+
+    await page.getByRole('button', { name: 'Copy link' }).click()
+    await page.getByText('Link copied').waitFor()
+
+    const copiedLink = new URL(await page.evaluate(readCopiedText))
+    const otherPage = await openPage(windows[0], '/components/card')
+
+    await saveInBrowser(otherPage, { 'touchmade-device': 'tablet' })
+    await otherPage.goto(
+      `${site.address}${copiedLink.pathname}${copiedLink.search}`,
+    )
+    await otherPage.locator('#section-marker').waitFor()
+    await expectPressed(otherPage, 'Phone')
+
+    // The words of the shared link leave together with every word that isn't needed.
+    await expect
+      .poll(function readBar() {
+        return readAddress(otherPage)
+      })
+      .toBe('/components/button?device=phone')
+
+    await otherPage.reload()
+    await otherPage.locator('#section-marker').waitFor()
+    await expectPressed(otherPage, 'Phone')
+  }, 30000)
+
   test('a link wins on its page, and the saved phones and theme stay as they were', async function keepsSavedChoices() {
     const page = await openWakePage(windows[0], '/components/button')
 

@@ -44,10 +44,12 @@ import { EarlyFit } from './early-fit'
 import { readExampleValues } from './example-values'
 import { createShownControl } from './first-control'
 import {
+  findUsualView,
   leaveOutDefaults,
   listAddressNames,
   noChoices,
   type PageChoices,
+  type UsualView,
   writePageChoices,
 } from './page-choices'
 import {
@@ -145,9 +147,11 @@ export function Stage({
     }
 
     const timer = setTimeout(function showChoices() {
+      const usualView = findUsualView({ firstDevice, savedDevice, savedPhones })
+
       showWordsInAddress({
         path,
-        chosenWords: listChosenWords(),
+        chosenWords: listChosenWords(usualView),
         namesOfPage: listAddressNames(playground),
       })
     }, SETTLE_MILLISECONDS)
@@ -159,7 +163,7 @@ export function Stage({
 
   // What stands on the stage right now, so that others see the same. The dark
   // website around it belongs to the visitor and not to the link.
-  function listChosenWords() {
+  function listChosenWords(usualView: UsualView) {
     let exampleValues: SettingValues = {}
 
     if (playground != null) {
@@ -175,14 +179,18 @@ export function Stage({
         isRightToLeft,
         changedValues,
       },
-      { device: firstDevice, exampleValues },
+      { ...usualView, exampleValues },
     )
 
     return writePageChoices(choices, playground)
   }
 
+  // The next browser may remember another device, so this one is always named.
   function readSharedLink() {
-    return writeSharedLink(path, listChosenWords())
+    return writeSharedLink(
+      path,
+      listChosenWords({ device: null, phones: null }),
+    )
   }
 
   // Whatever changed, it is measured and moved before anybody sees it, but

@@ -78,22 +78,52 @@ export function hasChoices(choices: PageChoices) {
   )
 }
 
-interface PageDefaults {
-  device: StageDevice
+// Null when the device or the phones are always named.
+export interface UsualView {
+  device: StageDevice | null
+  phones: PhoneChoice | null
+}
+
+interface PageDefaults extends UsualView {
   // What the example on the stage gives its control.
   exampleValues: SettingValues
 }
 
-// Both phones stand there for everybody who never chose one of them. On a tablet
-// or on the web, nobody sees which phones were chosen.
+interface RememberedView {
+  firstDevice: StageDevice
+  savedDevice: StageDevice | null
+  savedPhones: PhoneChoice | null
+}
+
+// The device and the phones that need no words in the address, because this
+// browser shows them anyway after a reload.
+export function findUsualView({
+  firstDevice,
+  savedDevice,
+  savedPhones,
+}: RememberedView) {
+  const usualView: UsualView = { device: firstDevice, phones: 'both' }
+
+  if (savedDevice != null && savedDevice != firstDevice) {
+    usualView.device = null
+  }
+
+  if (savedPhones != null && savedPhones != 'both') {
+    usualView.phones = null
+  }
+
+  return usualView
+}
+
+// On a tablet or on the web, nobody sees which phones were chosen.
 export function leaveOutDefaults(
   choices: PageChoices,
-  { device, exampleValues }: PageDefaults,
+  { device, phones, exampleValues }: PageDefaults,
 ): PageChoices {
   let shownPhones: PhoneChoice | null = null
 
   if (choices.device == 'phone') {
-    shownPhones = leaveOut(choices.phones, 'both')
+    shownPhones = leaveOut(choices.phones, phones)
   }
 
   const changedSettings = Object.entries(choices.changedValues)

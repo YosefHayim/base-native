@@ -180,7 +180,12 @@ function describePageTurns() {
     const page = await openPage({ path: '/components/button' })
 
     await page.locator('#docs-list a[href="/components/speed-dial"]').click()
-    await page.locator('#docs-scroller #stage-title').waitFor()
+    // Before that, "Back" would leave the website.
+    await expect
+      .poll(function readShownTitle() {
+        return readTitle(page)
+      })
+      .toBe('Speed dial')
     await expectTurnToEnd(page)
 
     for (const [direction, title] of [

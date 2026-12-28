@@ -4,6 +4,7 @@ import { cataloguePlaygrounds } from '../catalogue-playgrounds'
 import { listPanelSettings } from '../playground-section/drawing'
 import type { SettingKind } from '../playground-section/settings'
 import {
+  findUsualView,
   hasChoices,
   leaveOutDefaults,
   listAddressNames,
@@ -100,7 +101,11 @@ test('only what differs from the first view of the page stands in its address', 
       isRightToLeft: false,
       changedValues: { 'Button variant': 'outline', 'Button size': 'default' },
     },
-    { device: 'phone', exampleValues: { 'Button size': 'default' } },
+    {
+      device: 'phone',
+      phones: 'both',
+      exampleValues: { 'Button size': 'default' },
+    },
   )
 
   expect(writePageChoices(choices, buttonPlayground)).toEqual([
@@ -110,13 +115,52 @@ test('only what differs from the first view of the page stands in its address', 
 
 test('the address names the phones only while phones are on the stage', function namesSeenPhones() {
   const choices = { ...noChoices, phones: 'android' } as const
-  const defaults = { device: 'phone', exampleValues: {} } as const
+  const defaults = {
+    device: 'phone',
+    phones: 'both',
+    exampleValues: {},
+  } as const
 
   const onPhone = leaveOutDefaults({ ...choices, device: 'phone' }, defaults)
   const onTablet = leaveOutDefaults({ ...choices, device: 'tablet' }, defaults)
 
   expect(writePageChoices(onPhone, null)).toEqual([['phones', 'android']])
   expect(writePageChoices(onTablet, null)).toEqual([['device', 'tablet']])
+})
+
+test('a view is left out of the address only when this browser would open it anyway', function namesUnexpectedView() {
+  const firstVisit = findUsualView({
+    firstDevice: 'phone',
+    savedDevice: null,
+    savedPhones: null,
+  })
+  const afterOtherChoices = findUsualView({
+    firstDevice: 'phone',
+    savedDevice: 'tablet',
+    savedPhones: 'android',
+  })
+
+  expect(firstVisit).toEqual({ device: 'phone', phones: 'both' })
+  expect(afterOtherChoices).toEqual({ device: null, phones: null })
+})
+
+test('a copied link names the device and the chosen phones, also the usual ones', function namesUsualView() {
+  const usualChoices = {
+    ...noChoices,
+    device: 'phone',
+    phones: 'both',
+  } as const
+
+  const choices = leaveOutDefaults(usualChoices, {
+    device: null,
+    phones: null,
+    exampleValues: {},
+  })
+
+  expect(writePageChoices(choices, null)).toEqual([
+    ['device', 'phone'],
+    ['phones', 'both'],
+  ])
 })
 
 test('a wrong or old link opens the usual page', function ignoresUnknownWords() {
