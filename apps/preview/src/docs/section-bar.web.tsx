@@ -38,11 +38,12 @@ export function SectionBar({ title, sections, children }: SectionBarProps) {
 
   useEffect(
     function showCurrentLink() {
-      // On a phone the bar is wider than the screen.
+      // On a phone the bar is wider than the screen. React Native Web puts its
+      // own scrollTo on this element, so the browser's one is called scroll.
       if (currentPlace != null) {
         document
           .getElementById(LINKS_ID)
-          ?.scrollTo({ left: currentPlace.x - 60, behavior: 'smooth' })
+          ?.scroll({ left: currentPlace.x - 60, behavior: 'smooth' })
       }
     },
     [currentPlace],

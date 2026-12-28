@@ -13,9 +13,8 @@ import copy from '@/copy/why.json'
 
 const words = copy.drafts
 
-// The three drafts as the assistant wrote them on December 28, 2026, with its
-// sizes, colors and waiting times. Only the code style is ours, and the pieces
-// are taken out of their screens.
+// The main part of each draft that the assistant wrote on December 28, 2026,
+// typed again by us for this page with its sizes, colors and waiting times.
 const DRAFT_BLUE = 'rgb(0, 122, 255)'
 const DRAFT_TEXT = 'rgb(28, 28, 30)'
 const DRAFT_LABEL = '#000'

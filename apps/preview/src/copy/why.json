@@ -6,7 +6,7 @@
   "drafts": {
     "title": "Three requests in three chats",
     "before": [
-      "Take an empty Expo app and ask for a birthday field. Open a new chat and ask for a sign up with a code by email, then another one for a paywall. That's what was done for this page on December 28, 2026, with Claude Sonnet and one sentence each time.",
+      "Take an empty Expo app and ask for a birthday field. Open a new chat and ask for a sign up with a code by email, then another one for a paywall. That's what was done for this page on December 28, 2026, with Claude Sonnet and one or two sentences each time.",
       "Each one was there in less than two minutes and the types were right. The sign up even filters the spaces out of a code you paste. Now put the three in one app."
     ],
     "chooseVersion": "Who made the parts",
@@ -20,7 +20,7 @@
       "night": "Night"
     },
     "captions": {
-      "drafts": "The drafts, in the sizes and colors they came with",
+      "drafts": "The main part of each draft, in its own sizes and colors",
       "draftsAtNight": "At night the drafts stay as they are, that's how they came up",
       "touchmade": "The same three from finished parts, in one design"
     },
@@ -49,12 +49,12 @@
       {
         "id": "corners",
         "name": "Three kinds of corners",
-        "line": "8 on the birthday field, 12 on the sign up, 14 on the paywall. The blue is the one that comes with Expo Router, so everybody who asks gets it."
+        "line": "8 on the birthday field, 12 on the sign up, 14 on the paywall. The sign up and the paywall took the blue that comes with Expo Router, and the birthday field brought another one."
       },
       {
         "id": "dark",
         "name": "White at night",
-        "line": "With dark mode on, all three stayed light in the browser. One of them had code for the dark, and it still came up white."
+        "line": "With dark mode on, all three stayed light in the browser. Two of them had code for the dark, and they still came up white."
       },
       {
         "id": "contrast",
@@ -74,7 +74,7 @@
       {
         "id": "restore",
         "name": "No way back to a purchase",
-        "line": "The paywall has no Restore purchase button, and Apple asks for one. The assistant said so itself at the end, next to the line that was in all three answers: it never ran on a device."
+        "line": "The paywall has no Restore purchase button, and Apple asks for one. The assistant said so itself at the end. I had told it not to start the app, so it never ran on a device."
       }
     ],
     "after": [
@@ -105,20 +105,20 @@
       },
       {
         "id": "tokens",
-        "name": "Tokens for the whole run",
+        "name": "Tokens in the chat at the end",
         "nothing": "51,000",
         "parts": "79,000"
       },
       {
         "id": "screens",
         "name": "What was there after it",
-        "nothing": "Email, code",
+        "nothing": "Email, code, home",
         "parts": "Name, email, password, code, done"
       }
     ],
-    "method": "One run each on December 28, 2026: Claude Sonnet in a new Expo 58 app. Lines are all lines in the files it wrote or rewrote, tokens are what the tool reported at the end. Yours will come out different.",
+    "method": "One run each on December 28, 2026: Claude Sonnet in a new Expo 58 app. Lines are all lines in the files it wrote or rewrote. Tokens are how big the chat was at the last answer, and about 33,000 of them were in each one before it started. Yours will come out different.",
     "after": [
-      "It used more tokens, because it read the files it was connecting. So I won't tell you the first screen gets cheaper. What gets smaller is the part you have to read before you can trust it, about a third here. The other 80 files were copied, and the tests for those are in our repository."
+      "With our parts it read more, because it had to look into the files it was connecting. So I won't tell you the first screen gets cheaper. What gets smaller is the part you have to read before you can trust it, about a third here. The other 80 files were copied, and the tests for those are in our repository."
     ],
     "link": "The exact prompt, and where it got stuck"
   },
