@@ -84,6 +84,16 @@
       "notes": "{ id, title, line?, picture? }: what is in the parcel."
     },
     {
+      "name": "receipt",
+      "kind": "OrderLink",
+      "notes": "{ title, line?, onPress? }: a row below the things that leads to the receipt in your app. Without onPress it only tells something."
+    },
+    {
+      "name": "returns",
+      "kind": "OrderLink",
+      "notes": "The same row for sending things back. Leave out onPress when it is too early, and say in line from when on it works."
+    },
+    {
       "name": "updatedAt",
       "kind": "string",
       "notes": "Already written, such as 10:12."

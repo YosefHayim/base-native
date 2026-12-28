@@ -53,7 +53,7 @@
     {
       "name": "pictures",
       "kind": "readonly ViewerPicture[]",
-      "notes": "Required. Each picture has an address and a label."
+      "notes": "Required. Each picture has an address and a label. Give it a drawing to show something that your app draws itself, in the place of the address."
     },
     {
       "name": "labels",

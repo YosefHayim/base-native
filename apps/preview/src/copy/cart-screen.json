@@ -74,6 +74,11 @@
       "notes": "Shows the coupon field. Asked for a new code, for defaultCoupon, and again after every change of the cart. When it throws, the coupon stays, but it takes nothing off until it could be checked."
     },
     {
+      "name": "onCouponChange",
+      "kind": "(coupon: Coupon | null) => void",
+      "notes": "After a coupon was added, taken out or counted again. Keep it, and give it back as defaultCoupon when the cart opens the next time."
+    },
+    {
       "name": "onCheckout",
       "kind": "(cart: CheckedOutCart) => ScreenAnswer | Promise<ScreenAnswer>",
       "notes": "Gets { items, coupon, total } without what is sold out or saved. Return { message } when it can't go on. Required."
