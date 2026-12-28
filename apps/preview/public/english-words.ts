@@ -2434,7 +2434,7 @@ export const language = createLanguage({
       emailMissing: 'Type your email',
       emailIncomplete: 'Check your email, it looks unfinished',
       passwordMissing: 'Type your password',
-      failed: "We couldn't sign you in. Check your connection and try again.",
+      failed: "That didn't work. Check your connection",
       // Only heard, with a screen reader.
       showPassword: 'Show password',
       hidePassword: 'Hide password',
@@ -2458,8 +2458,7 @@ export const language = createLanguage({
       emailIncomplete: 'Check your email, it looks unfinished',
       passwordMissing: 'Choose a password',
       passwordWeak: 'This password needs a little more',
-      failed:
-        "We couldn't create your account. Check your connection and try again.",
+      failed: "That didn't work. Check your connection",
     },
     signaturePad: {
       signHere: 'Sign here',

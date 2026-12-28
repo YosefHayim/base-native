@@ -1,7 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
-  AccessibilityInfo,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -80,14 +78,14 @@ export function SignInScreen({
 
   let emailProblem: string | null = null
   let passwordProblem: string | null = null
-  let screenProblem: string | null = null
+  let sendingProblem: string | null = null
 
   if (problem?.field == 'email') {
     emailProblem = problem.message
   } else if (problem?.field == 'password') {
     passwordProblem = problem.message
   } else if (problem != null) {
-    screenProblem = problem.message
+    sendingProblem = problem.message
   }
 
   let forgotWords = words.forgot
@@ -108,11 +106,6 @@ export function SignInScreen({
 
       if (problem.field == 'password') {
         passwordField.current?.focus()
-      }
-
-      // The other systems read a changed message by themselves.
-      if (Platform.OS == 'ios') {
-        AccessibilityInfo.announceForAccessibility(problem.message)
       }
     },
     [problem],
@@ -207,6 +200,7 @@ export function SignInScreen({
           ref={passwordField}
           returnKeyType="go"
           secureTextEntry={isPasswordShown == false}
+          sendingProblem={sendingProblem}
           spellCheck={false}
           submitBehavior="submit"
           textContentType="password"
@@ -226,12 +220,6 @@ export function SignInScreen({
             <Text style={looks.linkWords}>{forgotWords}</Text>
           </Pressable>
         )}
-
-        <View accessibilityLiveRegion="polite">
-          {screenProblem != null && (
-            <Text style={looks.problem}>{screenProblem}</Text>
-          )}
-        </View>
 
         <View style={looks.signIn}>
           <ScreenButton
@@ -334,12 +322,6 @@ function describeLooks(design: Design) {
       color: design.foreground,
       fontSize: 15,
       fontWeight: '600',
-      lineHeight: 21,
-    },
-    problem: {
-      marginTop: 8,
-      color: design.destructive,
-      fontSize: 15,
       lineHeight: 21,
     },
     signIn: {

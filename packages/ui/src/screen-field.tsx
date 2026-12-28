@@ -17,6 +17,9 @@ interface ScreenFieldProps extends TextInputProps {
   label: string
   // What is wrong, in words that say how to repair it.
   problem?: string | null | undefined
+  // What went wrong while sending, such as no connection. It stands in the same
+  // line, but the field is not marked, because nothing in it is wrong.
+  sendingProblem?: string | null | undefined
   // Leaves a line free below the field, so a problem pushes nothing down.
   keepsRoomForProblem?: boolean
   // Stands inside the field, at its end, such as an eye button.
@@ -28,6 +31,7 @@ interface ScreenFieldProps extends TextInputProps {
 export function ScreenField({
   label,
   problem,
+  sendingProblem,
   keepsRoomForProblem = false,
   end,
   ref,
@@ -41,25 +45,26 @@ export function ScreenField({
   const { fontScale } = useWindowDimensions()
   const [isFocused, setIsFocused] = useState(false)
   const isWrong = problem != null
+  const shownProblem = problem ?? sendingProblem
   const roomForProblem = { minHeight: PROBLEM_LINE_HEIGHT * fontScale }
 
   // VoiceOver knows no live regions. The pause lets it finish the letter or the
   // button, and words that change while somebody types are said only once.
   useEffect(
     function sayProblemOnIphone() {
-      if (Platform.OS != 'ios' || problem == null) {
+      if (Platform.OS != 'ios' || shownProblem == null) {
         return
       }
 
       const timer = setTimeout(function sayProblem() {
-        AccessibilityInfo.announceForAccessibility(problem)
+        AccessibilityInfo.announceForAccessibility(shownProblem)
       }, SPEAKING_PAUSE)
 
       return function stopWaiting() {
         clearTimeout(timer)
       }
     },
-    [problem],
+    [shownProblem],
   )
 
   return (
@@ -98,7 +103,7 @@ export function ScreenField({
         accessibilityLiveRegion="polite"
         style={keepsRoomForProblem && roomForProblem}
       >
-        {isWrong && (
+        {shownProblem != null && (
           <View style={looks.problem}>
             <Icon
               color={design.destructive}
@@ -106,7 +111,7 @@ export function ScreenField({
               name="warning"
               width={16}
             />
-            <Text style={looks.problemWords}>{problem}</Text>
+            <Text style={looks.problemWords}>{shownProblem}</Text>
           </View>
         )}
       </View>

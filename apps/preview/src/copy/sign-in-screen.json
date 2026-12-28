@@ -96,7 +96,7 @@
     "emailMissing": "Default Type your email.",
     "emailIncomplete": "Default Check your email, it looks unfinished.",
     "passwordMissing": "Default Type your password.",
-    "failed": "When onSignIn throws. Default We couldn't sign you in. Check your connection and try again."
+    "failed": "When onSignIn throws. Default That didn't work. Check your connection."
   },
   "email": "noa.levi@example.com",
   "unfinishedEmail": "noa.levi",

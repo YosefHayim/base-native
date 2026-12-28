@@ -1,8 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import {
-  AccessibilityInfo,
   Keyboard,
-  Platform,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -97,7 +95,7 @@ export function SignUpScreen({
   let nameProblem: string | null = null
   let emailProblem: string | null = null
   let passwordProblem: string | null = null
-  let screenProblem: string | null = null
+  let sendingProblem: string | null = null
 
   if (problem?.field == 'name') {
     nameProblem = problem.message
@@ -106,12 +104,13 @@ export function SignUpScreen({
   } else if (problem?.field == 'password') {
     passwordProblem = problem.message
   } else if (problem != null) {
-    screenProblem = problem.message
+    sendingProblem = problem.message
   }
 
   let meantEmail: string | null = null
 
-  if (isEmailLeft) {
+  // Both stand in the line below the field.
+  if (isEmailLeft && emailProblem == null) {
     meantEmail = suggestEmail(email)
   }
 
@@ -131,11 +130,6 @@ export function SignUpScreen({
 
       if (problem.field == 'password') {
         passwordField.current?.focus()
-      }
-
-      // The other systems read a changed message by themselves.
-      if (Platform.OS == 'ios') {
-        AccessibilityInfo.announceForAccessibility(problem.message)
       }
     },
     [problem],
@@ -224,6 +218,7 @@ export function SignUpScreen({
           autoCapitalize="words"
           autoComplete="name"
           autoCorrect={false}
+          keepsRoomForProblem
           label={words.name}
           problem={nameProblem}
           ref={nameField}
@@ -237,12 +232,13 @@ export function SignUpScreen({
           }}
         />
 
-        <View>
+        <View style={looks.email}>
           <ScreenField
             autoCapitalize="none"
             autoComplete="email"
             autoCorrect={false}
             inputMode="email"
+            keepsRoomForProblem
             label={words.email}
             placeholder={words.emailExample}
             problem={emailProblem}
@@ -271,7 +267,7 @@ export function SignUpScreen({
                   typeEmail(meantEmail)
                 }}
               >
-                <Text style={looks.quietWords}>
+                <Text numberOfLines={1} style={looks.quietWords}>
                   {words.didYouMean}{' '}
                   <Text style={looks.link}>{meantEmail}</Text>
                 </Text>
@@ -286,6 +282,7 @@ export function SignUpScreen({
           problem={passwordProblem}
           ref={passwordField}
           rules={passwordRules}
+          sendingProblem={sendingProblem}
           words={ownWords}
           onChangePassword={typePassword}
           onSubmit={createAccount}
@@ -293,12 +290,6 @@ export function SignUpScreen({
       </View>
 
       <View>
-        <View accessibilityLiveRegion="polite">
-          {screenProblem != null && (
-            <Text style={looks.problem}>{screenProblem}</Text>
-          )}
-        </View>
-
         <ScreenButton
           isWaiting={isSending}
           label={words.create}
@@ -371,11 +362,21 @@ function describeLooks(design: Design) {
       fontWeight: '600',
     },
     fields: {
-      gap: 16,
+      gap: 2,
     },
+    // Its suggestion can be pressed in front of the next field.
+    email: {
+      zIndex: 1,
+    },
+    // Fills the line that stays free for a problem. The rest is room for a thumb.
     meantEmail: {
+      position: 'absolute',
+      bottom: -18,
+      start: 0,
+      maxWidth: '100%',
       minHeight: TOUCH_SIDE,
-      justifyContent: 'center',
+      justifyContent: 'flex-end',
+      paddingBottom: 18,
     },
     quietWords: {
       color: design.mutedForeground,
@@ -388,12 +389,6 @@ function describeLooks(design: Design) {
       fontWeight: '500',
       lineHeight: 18,
       textDecorationLine: 'underline',
-    },
-    problem: {
-      paddingBottom: 12,
-      color: design.destructive,
-      fontSize: 14,
-      lineHeight: 20,
     },
     agreement: {
       flexDirection: 'row',
