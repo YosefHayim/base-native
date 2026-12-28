@@ -8,6 +8,7 @@ import { PaywallScreenPreview } from './paywall-screen-preview'
 export function PaywallScreenPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       previewPath="/preview/paywall-screen"
       reference={{

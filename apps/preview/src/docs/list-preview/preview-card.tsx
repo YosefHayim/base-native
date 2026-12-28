@@ -154,13 +154,14 @@ export function PreviewCard({ pointed }: PreviewCardProps) {
     return null
   }
 
-  const { middle, listEnd, cardWidth } = lastPointed
+  const { middle, listEnd, cardWidth, questionHeight } = lastPointed
+  const lowestEnd = windowHeight - questionHeight - WINDOW_MARGIN
   const cardRoom = {
     width: cardWidth,
-    height: windowHeight - HIGHEST_TOP - WINDOW_MARGIN,
+    height: lowestEnd - HIGHEST_TOP,
   }
   const size = pickSize(rooms, cardRoom)
-  const lowestTop = windowHeight - WINDOW_MARGIN - size.height
+  const lowestTop = lowestEnd - size.height
   const top = Math.max(
     HIGHEST_TOP,
     Math.min(middle - size.height / 2, lowestTop),

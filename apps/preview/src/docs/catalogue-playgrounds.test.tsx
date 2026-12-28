@@ -5,6 +5,7 @@ import ts from 'typescript'
 import { describe, expect, test } from 'vitest'
 
 import { cataloguePlaygrounds } from './catalogue-playgrounds'
+import { appFolder, listTypeProblems } from './list-type-problems'
 import { writeCodeSample } from './playground-section/code-sample'
 import {
   drawWithSettings,
@@ -28,7 +29,6 @@ import {
 const TYPED_WORDS = 'Typed "words" &amp; {more}'
 const TYPE_CHECK_MILLISECONDS = 60_000
 
-const appFolder = ts.sys.getCurrentDirectory()
 const playgrounds = listPlaygrounds()
 
 function listPlaygrounds() {
@@ -231,54 +231,6 @@ function everyCodeSampleCompiles() {
   }
 
   expect(listTypeProblems(samples)).toEqual([])
-}
-
-function listTypeProblems(samples: ReadonlyMap<string, string>) {
-  const configPath = `${appFolder}/tsconfig.json`
-  const config = ts.getParsedCommandLineOfConfigFile(
-    configPath,
-    { noEmit: true },
-    { ...ts.sys, onUnRecoverableConfigFileDiagnostic() {} },
-  )
-
-  const options = config?.options ?? {}
-  const host = ts.createCompilerHost(options)
-  const readFromDisk = host.readFile
-  const isOnDisk = host.fileExists
-  const readSourceFromDisk = host.getSourceFile
-
-  host.fileExists = function isKnownFile(fileName) {
-    return samples.has(fileName) || isOnDisk(fileName)
-  }
-
-  host.readFile = function readKnownFile(fileName) {
-    return samples.get(fileName) ?? readFromDisk(fileName)
-  }
-
-  host.getSourceFile = function readSource(fileName, languageVersion) {
-    const sample = samples.get(fileName)
-
-    if (sample == null) {
-      return readSourceFromDisk(fileName, languageVersion)
-    }
-
-    return ts.createSourceFile(fileName, sample, languageVersion, true)
-  }
-
-  const program = ts.createProgram([...samples.keys()], options, host)
-  const problems: string[] = []
-
-  for (const fileName of samples.keys()) {
-    const sourceFile = program.getSourceFile(fileName)
-
-    for (const problem of program.getSemanticDiagnostics(sourceFile)) {
-      const words = ts.flattenDiagnosticMessageText(problem.messageText, ' ')
-
-      problems.push(`${fileName}: ${words}`)
-    }
-  }
-
-  return problems
 }
 
 function describePlaygrounds() {

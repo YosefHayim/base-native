@@ -69,6 +69,9 @@ function WebsiteFrame({ children }: DocsShellProps) {
 
   const isMenuOpen = menuOpenedOn == pathname
   const isFrontPage = pathname == '/'
+  const isPricingPage = pathname == '/pricing'
+  // These two go under the header and have no list beside them.
+  const isWidePage = isFrontPage || isPricingPage
   const isComponentPage = componentLinks.some(function leadsHere(link) {
     return link.href == pathname
   })
@@ -90,7 +93,7 @@ function WebsiteFrame({ children }: DocsShellProps) {
 
         <View style={looks.shell}>
           <DocsTopBar
-            isFloating={isFrontPage}
+            isFloating={isWidePage}
             isMenuOpen={isMenuOpen}
             onMenuToggle={handleMenuToggle}
           />
@@ -103,7 +106,19 @@ function WebsiteFrame({ children }: DocsShellProps) {
               </ScrollView>
             )}
 
-            {isFrontPage == false && (
+            {isPricingPage && (
+              <ScrollView
+                id={SCROLLER_ID}
+                keyboardShouldPersistTaps="handled"
+                role="main"
+                style={looks.frontPage}
+              >
+                {children}
+                {isPageLoading == false && <DocsFooter isBesideList={false} />}
+              </ScrollView>
+            )}
+
+            {isWidePage == false && (
               <ScrollView
                 key={pathname}
                 contentContainerStyle={looks.pageColumn}
@@ -133,9 +148,9 @@ function WebsiteFrame({ children }: DocsShellProps) {
             <PageTurnLayer pathname={pathname} />
 
             <View
-              style={[looks.overPage, isFrontPage && looks.belowFloatingBar]}
+              style={[looks.overPage, isWidePage && looks.belowFloatingBar]}
             >
-              <ComponentList isDrawer={isFrontPage} isDrawerOpen={isMenuOpen} />
+              <ComponentList isDrawer={isWidePage} isDrawerOpen={isMenuOpen} />
               <ListPreview />
             </View>
 

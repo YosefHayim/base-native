@@ -9,9 +9,12 @@ import {
 import { type ComponentGroup, componentGroups } from './component-groups'
 
 export interface DocsLink {
-  href: '/' | '/getting-started' | '/design' | '/components' | CatalogueHref
+  href: '/' | GuideHref | '/design' | '/components' | '/pricing' | CatalogueHref
   label: string
 }
+
+export type GuideHref =
+  '/why' | '/getting-started' | '/first-screen' | '/with-ai' | '/your-code'
 
 export interface DocsGroup {
   id: string
@@ -47,15 +50,33 @@ export const componentLinks = componentDocsGroups.flatMap(
   },
 )
 
+// In the order in which they are read.
+export const guideLinks: readonly DocsLink[] = [
+  { href: '/why', label: en.whyLink },
+  { href: '/getting-started', label: en.gettingStartedLink },
+  { href: '/first-screen', label: en.firstScreenLink },
+  { href: '/with-ai', label: en.withAiLink },
+  { href: '/your-code', label: en.yourCodeLink },
+]
+
+const allComponentsLink: DocsLink = {
+  href: '/components',
+  label: en.componentsLink,
+}
+
+// After the last guide the components are next.
+export const guideSteps = [...guideLinks, allComponentsLink]
+
 export const docsGroups: DocsGroup[] = [
   {
     id: 'start',
     title: en.startGroup,
     links: [
       { href: '/', label: en.overviewLink },
-      { href: '/getting-started', label: en.gettingStartedLink },
+      ...guideLinks,
       { href: '/design', label: en.designLink },
-      { href: '/components', label: en.componentsLink },
+      allComponentsLink,
+      { href: '/pricing', label: en.pricingLink },
     ],
   },
   ...componentDocsGroups,

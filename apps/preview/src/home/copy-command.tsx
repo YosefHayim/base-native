@@ -6,6 +6,7 @@ import { Icon } from 'touchmade/icon'
 import copy from '@/copy/home.json'
 import { writeClipboardSample } from '@/docs/copy-code-button'
 import { docsColors, pickCodeFont } from '@/docs/docs-colors'
+import { statistics } from '@/statistics/statistics'
 
 interface CopyCommandProps {
   command: string
@@ -18,6 +19,10 @@ export function CopyCommand({ command }: CopyCommandProps) {
     const didCopy = await writeClipboardSample(command)
 
     setIsCopied(didCopy)
+
+    if (didCopy) {
+      statistics.count('command_copied', { command })
+    }
   }
 
   function forgetCopy() {
@@ -50,6 +55,7 @@ function writeLabel(command: string, isCopied: boolean) {
 const looks = StyleSheet.create({
   command: {
     height: 44,
+    maxWidth: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
@@ -60,10 +66,13 @@ const looks = StyleSheet.create({
     borderCurve: 'continuous',
     backgroundColor: docsColors.surface,
   },
+  // A long command takes two lines on a narrow phone.
   letters: {
+    flexShrink: 1,
     color: design.foreground,
     fontFamily: pickCodeFont(),
     fontSize: 14,
+    lineHeight: 18,
     fontWeight: '500',
   },
 })

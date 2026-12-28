@@ -3,8 +3,11 @@ import { StyleSheet, Text, View } from 'react-native'
 import { BrandWord } from 'touchmade/brand-mark'
 import { design } from 'touchmade/design'
 
+import { CookieSettingsLink } from '@/consent/cookie-settings-link'
+
 import en from '../en.json'
 import { docsColors } from './docs-colors'
+import { guideLinks } from './docs-groups'
 import { githubUrl, npmUrl, siteUrl } from './docs-urls'
 import { kitVersion } from './facts'
 import { HoverLink } from './hover-link'
@@ -12,7 +15,6 @@ import { WebsiteSigns } from './website-signs'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
 import {
-  narrowestWindowWithRow,
   narrowestWindowWithTopLinks,
   pageSide,
   pageSideLooks,
@@ -29,8 +31,6 @@ interface FooterGroup {
   links: readonly FooterLink[]
 }
 
-const licenseUrl = `${githubUrl}/blob/main/LICENSE` as const
-
 const footerGroups: readonly FooterGroup[] = [
   {
     title: en.footerLibrary,
@@ -39,14 +39,15 @@ const footerGroups: readonly FooterGroup[] = [
       { label: en.topIconsLink, href: '/components/icon' },
       { label: en.footerIllustrations, href: '/components/illustrations' },
       { label: en.footerDesignEditor, href: '/design' },
+      { label: en.footerScreens, href: '/components#screens' },
+      { label: en.footerEntrances, href: '/components/entrance' },
     ],
   },
   {
     title: en.footerStart,
     links: [
-      { label: en.gettingStartedLink, href: '/getting-started' },
-      { label: en.footerScreens, href: '/components#screens' },
-      { label: en.footerEntrances, href: '/components/entrance' },
+      ...guideLinks,
+      { label: en.pricingLink, href: '/pricing' },
       { label: en.footerAgentText, href: `${siteUrl}/llms.txt` },
     ],
   },
@@ -55,17 +56,25 @@ const footerGroups: readonly FooterGroup[] = [
     links: [
       { label: en.footerReleases, href: `${githubUrl}/releases` },
       { label: en.footerIssues, href: `${githubUrl}/issues` },
-      { label: en.footerLicense, href: licenseUrl },
       {
         label: en.footerVersion.replace('{version}', kitVersion),
         href: npmUrl,
       },
     ],
   },
+  {
+    title: en.footerLegal,
+    links: [
+      { label: en.footerTerms, href: '/terms' },
+      { label: en.footerLicense, href: '/license' },
+      { label: en.footerRefunds, href: '/refunds' },
+      { label: en.footerPrivacy, href: '/privacy' },
+    ],
+  },
 ]
 
 interface DocsFooterProps {
-  // The front page has no list beside it.
+  // The front page and the pricing page have no list beside them.
   isBesideList: boolean
 }
 
@@ -111,6 +120,13 @@ function showGroup(group: FooterGroup) {
     >
       <Text style={looks.groupTitle}>{group.title}</Text>
       {group.links.map(showLink)}
+      {group.title == en.footerLegal && (
+        <CookieSettingsLink
+          hoveredStyle={looks.hoveredLink}
+          labelStyle={looks.linkLabel}
+          style={looks.link}
+        />
+      )}
     </View>
   )
 }
@@ -170,6 +186,7 @@ const looks = StyleSheet.create({
     width: 148,
   },
   groupTitle: {
+    alignSelf: 'flex-start',
     marginBottom: 2,
     color: design.foreground,
     fontSize: 13,
@@ -198,9 +215,8 @@ const looks = StyleSheet.create({
 const columnsLooks: WindowLook[] = [
   {
     below: narrowestWindowWithTopLinks,
-    look: { flexWrap: 'wrap', rowGap: 28 },
+    look: { flexWrap: 'wrap', columnGap: 12, rowGap: 28 },
   },
-  { below: narrowestWindowWithRow, look: { columnGap: 12 } },
 ]
 
 const brandLooks: WindowLook[] = [

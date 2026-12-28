@@ -8,6 +8,7 @@ import { SignInScreenPreview } from './sign-in-screen-preview'
 export function SignInScreenPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       previewPath="/preview/sign-in-screen"
       reference={{

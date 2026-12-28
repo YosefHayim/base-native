@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'vitest'
 
-import { writeSearchDescription, writeSearchTitle } from './search-words'
+import {
+  isNamed,
+  writeSearchDescription,
+  writeSearchTitle,
+} from './search-words'
 
 function describeSearchWords() {
   test('a title says what the component is for', function namesReactNative() {
@@ -14,6 +18,36 @@ function describeSearchWords() {
 
     expect(title).toBe('OTP input for React Native and Expo')
   })
+
+  test.each([
+    ['body highlighter', '/components/body-map', 'Body map'],
+    ['onboarding screen', '/components/welcome-screen', 'Welcome'],
+    ['login screen', '/components/sign-in-screen', 'Sign in'],
+    ['ruler picker', '/components/tape-measure', 'Tape measure'],
+    ['contribution graph', '/components/streak-map', 'Streak map'],
+    ['calendar heatmap', '/components/streak-map', 'Streak map'],
+    ['before after slider', '/components/image-comparison', 'Comparison'],
+    ['slide to confirm', '/components/confirm-slider', 'Confirm slider'],
+    ['swipe button', '/components/confirm-slider', 'Confirm slider'],
+    ['animated counter', '/components/number-ticker', 'Number ticker'],
+    ['circular slider', '/components/dial', 'Dial'],
+    ['app tour', '/components/feature-tour', 'Feature tour'],
+    ['tinder swipe cards', '/components/sort-deck', 'Sort deck'],
+    ['phone number input', '/components/phone-field', 'Phone field'],
+    ['drag and drop list', '/components/reorder-list', 'Reorder list'],
+    ['draggable grid', '/components/sortable-grid', 'Sortable grid'],
+    ['range slider', '/components/price-range', 'Price range'],
+  ])(
+    'typing "%s" finds %s, also under our own name',
+    function findsByBothNames(typedText, href, label) {
+      const page = { href, label }
+      const ownName = label.toLowerCase()
+
+      expect(isNamed(page, typedText)).toBe(true)
+      expect(isNamed(page, ownName)).toBe(true)
+      expect(isNamed(page, 'spaceship')).toBe(false)
+    },
+  )
 
   test('a short description also says where the component goes', function closesShortDescription() {
     const description = writeSearchDescription('A label you can dismiss.')

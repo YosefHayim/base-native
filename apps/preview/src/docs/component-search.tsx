@@ -13,6 +13,8 @@ import {
 import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
+import { useEmptySearchCount } from '@/statistics/use-empty-search-count'
+
 import en from '../en.json'
 import { writeWithComponentCount } from './catalogue'
 import { docsColors } from './docs-colors'
@@ -41,6 +43,8 @@ export function ComponentSearch({ onClose }: ComponentSearchProps) {
   const foundComponents = findComponents(docsGroups, typedText)
   const highlightedComponent = foundComponents[highlightedPosition]
   const isNothingFound = foundComponents.length == 0
+
+  useEmptySearchCount(isNothingFound)
 
   function handleType(nextText: string) {
     setTypedText(nextText)

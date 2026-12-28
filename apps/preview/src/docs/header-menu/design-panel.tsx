@@ -20,17 +20,18 @@ import { MenuBoard, MenuEndLink, MenuLink, MenuLive } from './menu-parts'
 const words = copy.design
 
 interface ReadyLook {
+  color: string
   title: string
   line: string
   settings: DesignSettings
 }
 
-const clayLook: ReadyLook = {
+export const clayLook: ReadyLook = {
   ...words.looks.clay,
   settings: { ...defaultSettings, brand: '#b4532a', corners: 'round' },
 }
 
-const readyLooks: readonly ReadyLook[] = [
+export const readyLooks: readonly ReadyLook[] = [
   clayLook,
   {
     ...words.looks.green,

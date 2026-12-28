@@ -1,0 +1,86 @@
+{
+  "title": "Refunds",
+  "searchDescription": "Write to us within {refundDays} days and you get all your money back, without giving a reason. Booking, our first app, isn’t for sale yet.",
+  "description": "Write to us within {refundDays} days and you get all your money back, without giving a reason. Booking, our first app, isn’t for sale yet, so there is nothing to give back today.",
+  "changed": "Last changed on 28 December 2026",
+  "steps": {
+    "title": "How you get your money back",
+    "line": "One email is enough. These rules start on the day Booking is for sale.",
+    "points": [
+      {
+        "name": "Write to us",
+        "text": "Send it to {email}, from the address you bought with. If you use another address, add the order number."
+      },
+      {
+        "name": "What to write",
+        "text": "“Please give me my money back for Booking.” You don’t have to say more."
+      },
+      {
+        "name": "How much",
+        "text": "The whole price, and the tax you paid with it. We keep no fee."
+      },
+      {
+        "name": "When",
+        "text": "At the latest {payBackDays} days after your email. It comes from Polar, the company that took your payment, and your bank may need some days to show it."
+      },
+      {
+        "name": "What ends then",
+        "text": "You can’t get the code any more, and you may no longer use it."
+      }
+    ]
+  },
+  "days": {
+    "title": "How we count the days",
+    "line": "Day 1 is the day after you buy.",
+    "points": [
+      {
+        "name": "The last day",
+        "text": "All of day {refundDays} counts. If you send your email that evening, you are in time, even if we read it later."
+      },
+      {
+        "name": "After a download",
+        "text": "You have all {refundDays} days, also when you have downloaded, opened or changed the code."
+      },
+      {
+        "name": "Businesses",
+        "text": "The same {refundDays} days count for companies and for private buyers."
+      }
+    ]
+  },
+  "later": {
+    "title": "After {refundDays} days",
+    "line": "Changing your mind is no longer a reason. These two still are.",
+    "points": [
+      {
+        "name": "Something doesn’t work",
+        "text": "If Booking doesn’t do what its page says, we repair it. If we can’t do that in a reasonable time, you can have part of the price back, or all of it."
+      },
+      {
+        "name": "A wrong payment",
+        "text": "If you paid twice, or don’t know a payment, write to us or to {polarEmail}."
+      }
+    ]
+  },
+  "law": {
+    "title": "What the law gives you",
+    "line": "Our promise doesn’t replace your rights. You have both.",
+    "points": [
+      {
+        "name": "European Union",
+        "text": "Private buyers can leave most online purchases within 14 days. For downloads that right can end early, if the buyer agreed to that. Our promise doesn’t end early."
+      },
+      {
+        "name": "Israel",
+        "text": "The Consumer Protection Law lets private buyers cancel many online purchases, often for a small fee. We take no fee."
+      },
+      {
+        "name": "United States",
+        "text": "The federal rule for changing your mind doesn’t cover online purchases. Our promise does."
+      }
+    ]
+  },
+  "seller": {
+    "title": "Who gives you this promise",
+    "line": "One person runs Touchmade and answers for it."
+  }
+}

@@ -1,5 +1,7 @@
 import en from '@/en.json'
 
+import { guideLinks } from '../docs-groups'
+
 export type MenuName = 'components' | 'design' | 'icons' | 'start'
 
 export interface Menu {
@@ -31,11 +33,20 @@ export const menus: readonly Menu[] = [
   },
 ]
 
+// The last word of the header is a link without a panel.
+export const pricingWord = { label: en.pricingLink, href: '/pricing' } as const
+
 // The page of the icons belongs to "Icons", all other components to
 // "Components".
 export function isMenuOfPage(menu: Menu, pathname: string) {
   if (menu.name == 'components') {
     return pathname.startsWith('/components') && pathname != '/components/icon'
+  }
+
+  if (menu.name == 'start') {
+    return guideLinks.some(function leadsHere(guide) {
+      return guide.href == pathname
+    })
   }
 
   return pathname == menu.href

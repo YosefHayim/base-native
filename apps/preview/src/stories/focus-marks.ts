@@ -4,6 +4,7 @@ import { readContrast } from '../../../../packages/ui/src/brand-colors'
 
 const TEXT_BOXES = [
   'textarea',
+  'input:not([type])',
   'input[type=text]',
   'input[type=email]',
   'input[type=number]',

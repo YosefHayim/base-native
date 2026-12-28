@@ -17,6 +17,7 @@ interface CopyCodeButtonProps {
   sample: string
   label: string
   copiedLabel: string
+  onCopied?: () => void
 }
 
 interface ClipboardHost {
@@ -174,6 +175,7 @@ export function CopyCodeButton({
   sample,
   label,
   copiedLabel,
+  onCopied,
 }: CopyCodeButtonProps) {
   const [markProgress] = useState(createHiddenMark)
   const [markPhase, setMarkPhase] = useState<MarkPhase>('idle')
@@ -262,6 +264,7 @@ export function CopyCodeButton({
 
       setMarkPhase('shown')
       setCopyCount(bumpCopyCount)
+      onCopied?.()
     } catch (error) {
       console.error({ error })
     }

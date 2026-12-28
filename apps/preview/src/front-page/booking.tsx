@@ -1,7 +1,11 @@
 import { useState } from 'react'
+import { StyleSheet, Text } from 'react-native'
 import { Button } from 'touchmade/button'
+import { design } from 'touchmade/design'
 
+import { HoverLink } from '@/docs/hover-link'
 import { PhoneStage } from '@/docs/phone-stage'
+import { legalFacts, writeFacts } from '@/legal/facts'
 
 import { ClientScreen } from './client-screen'
 import { focusOnNews } from './focus-on-news'
@@ -12,29 +16,22 @@ import { SalonSlots } from './salon-slots'
 import { WhenNear } from './when-near'
 import words from './words.json'
 
-interface BookingProps {
-  // Empty as long as no server can take an email.
-  bookingServer: string
-}
-
 const { booking } = words
 const PHONE_SIDE = 290
 const PHONE_HEIGHT = 613
 
-// The one thing that will cost money: both phones of a finished app, sharing
-// the same visit, and the waiting list once there is one.
-export function Booking({ bookingServer }: BookingProps) {
-  const hasWaitingList = bookingServer != ''
-
+// The one thing that will cost money: both phones of the app, sharing the same
+// visit, and the waiting list.
+export function Booking() {
   return (
     <>
-      <BookingApp hasWaitingList={hasWaitingList} />
-      {hasWaitingList && <News bookingServer={bookingServer} />}
+      <BookingApp />
+      <News />
     </>
   )
 }
 
-function BookingApp({ hasWaitingList }: { hasWaitingList: boolean }) {
+function BookingApp() {
   const [visit, setVisit] = useState(firstVisit)
 
   return (
@@ -46,27 +43,32 @@ function BookingApp({ hasWaitingList }: { hasWaitingList: boolean }) {
         </h2>
         <p>{booking.line}</p>
 
-        {hasWaitingList && (
-          <>
-            <dl>
-              <div>
-                <dt>{booking.firstPriceLine}</dt>
-                <dd>{booking.firstPrice}</dd>
-              </div>
-              <div data-later="">
-                <dt>{booking.laterPriceLine}</dt>
-                <dd>{booking.laterPrice}</dd>
-              </div>
-            </dl>
-            <div id="rows-booking-join">
-              <Button
-                entrance="none"
-                label={booking.join}
-                onPress={focusOnNews}
-              />
-            </div>
-          </>
-        )}
+        <dl>
+          <div>
+            <dt>{writeFacts(booking.firstPriceLine)}</dt>
+            <dd>{legalFacts.firstPrice}</dd>
+          </div>
+          <div data-later="">
+            <dt>{booking.laterPriceLine}</dt>
+            <dd>{legalFacts.laterPrice}</dd>
+          </div>
+        </dl>
+        <div id="rows-booking-next">
+          <div id="rows-booking-join">
+            <Button
+              entrance="none"
+              label={booking.join}
+              onPress={focusOnNews}
+            />
+          </div>
+          <HoverLink
+            href="/pricing"
+            hoveredStyle={looks.hoveredLink}
+            style={looks.link}
+          >
+            <Text style={looks.linkWords}>{booking.pricing}</Text>
+          </HoverLink>
+        </div>
       </div>
 
       <div id="rows-booking-phones">
@@ -92,3 +94,19 @@ function BookingApp({ hasWaitingList }: { hasWaitingList: boolean }) {
     </section>
   )
 }
+
+const looks = StyleSheet.create({
+  link: {
+    minHeight: 44,
+    justifyContent: 'center',
+  },
+  hoveredLink: {
+    opacity: 0.7,
+  },
+  linkWords: {
+    color: design.foreground,
+    fontSize: 17,
+    lineHeight: 26,
+    textDecorationLine: 'underline',
+  },
+})

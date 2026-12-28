@@ -41,6 +41,15 @@
   "installCommand": "npx touchmade add seat-map",
   "manualImport": "import { SeatMap } from 'touchmade/seat-map'",
   "codeSample": "import { useState } from 'react'\nimport { SeatMap, type SeatRow } from 'touchmade/seat-map'\n\nconst rows: SeatRow[] = [\n  {\n    id: 'a',\n    label: 'A',\n    seats: [\n      { id: 'A1', label: '1', state: 'free', price: 11.5 },\n      { id: 'A2', label: '2', state: 'taken', price: 11.5 },\n      { id: 'A3', label: '3', state: 'free', aisleBefore: true },\n    ],\n  },\n]\n\nexport function HallPlan() {\n  const [seatIds, setSeatIds] = useState<string[]>([])\n\n  return <SeatMap onValueChange={setSeatIds} rows={rows} value={seatIds} />\n}",
+  "answers": {
+    "goodFor": "A cinema or a coach, or anything else with rows of numbered seats, straight or slightly curved, where some are taken and some cost more. If a family wants to sit side by side, set `together` to how many they are and one press takes that many free seats in a row, never across the aisle.",
+    "betterElsewhere": "All rows face one stage, so a stadium with blocks around the field or a hall with round tables doesn't fit. Have a look at `@seatlayer/react-native` for that. It's a paid service where you pay for each ticket you sell. It has drawn venues, holds the seats for you and runs in a web view. If your tickets have no seat numbers, a `Number field` for each kind of ticket does the job.",
+    "realData": "Your server holds the seats and the map only shows them. Load the rows again every few seconds, or when the server tells you something changed. When somebody else takes a seat that was chosen here, it leaves the choice and `onValueChange` runs, so your total is right again. Reserve the seats on the server as soon as people go on to pay, and free them again if nobody paid after some minutes.",
+    "links": {
+      "@seatlayer/react-native": "https://www.npmjs.com/package/@seatlayer/react-native",
+      "Number field": "/components/number-field"
+    }
+  },
   "api": [
     {
       "name": "rows",
