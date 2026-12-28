@@ -25,6 +25,9 @@ export interface SceneShape {
 export interface SceneArt {
   place: 'on-old-page' | 'on-new-page' | 'over-both'
   theme: SceneTheme
+  // Only for a second drawing with the same place and theme, so a phone can tell
+  // them apart.
+  name?: string
   shapes: SceneShape[]
 }
 
@@ -78,6 +81,20 @@ export interface PageBoard {
 
 export type PageName = 'old' | 'new'
 
+// A square of a page, seen in pixels. Only a browser can show a page like this.
+export interface PageSquare {
+  page: PageName
+  // One of the pixelSizes of its scene. As large as the square, it has one color.
+  pixelSize: number
+  left: number
+  top: number
+  size: number
+  // 1 fills its place exactly, less leaves a gap around it.
+  grown: number
+  // How far it floats above the page. Then it throws a hard shadow.
+  lift: number
+}
+
 // One look at a page: whole, cut, moved, or first cut and then moved. A page can
 // be there several times, and is seen only from its front.
 export interface PagePiece {
@@ -91,6 +108,8 @@ export interface PagePiece {
 export interface ScenePicture {
   // From the back to the front. A page without a piece isn't seen.
   pieces: PagePiece[]
+  // Above both pages and below the drawings, from the back to the front.
+  squares?: PageSquare[] | undefined
   art: SceneArt[]
   // Seen where no page is.
   backdrop?: { theme: SceneTheme; color: SceneColor }
@@ -175,6 +194,8 @@ export interface SceneScreen {
   width: number
   height: number
   button: Point
+  // True once squares of both pages can be shown in pixels.
+  hasPagePixels?: boolean
 }
 
 export interface SceneMoment extends SceneScreen {
@@ -212,6 +233,9 @@ export interface ThemeScene {
   // How often each page is there beyond the first time. Every further one costs a
   // whole page, so a phone should need very few.
   furtherCopies?: { old: number; new: number }
+  // For a scene with squares: from the smallest pixels to the largest, each twice
+  // as large as the one before. The largest is also the size of a square.
+  listPixelSizes?: (width: number) => number[]
 }
 
 export interface PlacedScenePicture extends ScenePicture {
@@ -248,6 +272,9 @@ export function drawScene(
     ...picture,
     pieces: picture.pieces.map(function mirror(piece) {
       return mirrorPiece(piece, width)
+    }),
+    squares: picture.squares?.map(function mirrorSquare(square) {
+      return { ...square, left: width - square.left - square.size }
     }),
     artTransform: `translate(${width} 0) scale(-1 1)`,
   }

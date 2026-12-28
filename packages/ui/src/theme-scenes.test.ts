@@ -55,8 +55,14 @@ function showMoment(
 }
 
 // These have another button: the pouch of the skeleton, the slot of the letter,
-// the hole of the ball and the slider of the zip.
-const SCENES_WITH_ANOTHER_BUTTON = ['skeleton', 'letter', 'ball', 'zip']
+// the hole of the ball, the slider of the zip and the pixels of the pixels.
+const SCENES_WITH_ANOTHER_BUTTON = [
+  'skeleton',
+  'letter',
+  'ball',
+  'zip',
+  'pixels',
+]
 
 const SCENES_WITH_A_SIGN_ALL_ALONG = THEME_SCENES.filter(function keepsItsSign({
   name,

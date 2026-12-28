@@ -1,6 +1,8 @@
 import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
 import type { AppDesign } from './design'
 import { useAppDesign } from './design-provider'
+import type { PageCanvas, PagePart } from './page-painting'
+import { drawPageSquares, type PagePixels, readPagePixels } from './page-pixels'
 import type { Point } from './spread-outlines'
 import { placePieces, type ScenePicture, type SceneScreen } from './theme-scene'
 import {
@@ -134,10 +136,12 @@ export function createTheatre(
 ): SceneTheatre {
   let layer: PageElement | null = null
   let copyLayer: PageElement | null = null
+  let squareCanvas: PageElement | null = null
   let drawing: PageElement | null = null
   let ropeHandle: PageElement | null = null
   let stillColors: PageElement | null = null
   let openPages: OpenPages | null = null
+  let pixels: { old: PagePixels | null; new: PagePixels | null } = NO_PIXELS
   let opening: Opening | null = null
   // Only while a rope shows a theme that the app hasn't saved.
   let themeBeforeRope: ThemeOfScene | null = null
@@ -162,6 +166,7 @@ export function createTheatre(
       width: window.innerWidth,
       height: window.innerHeight,
       button: { x: left + width / 2, y: top + height / 2 },
+      hasPagePixels: pixels.old != null && pixels.new != null,
     }
   }
 
@@ -172,6 +177,7 @@ export function createTheatre(
 
     layer = document.createElement('div')
     copyLayer = document.createElement('div')
+    squareCanvas = document.createElement('canvas')
     drawing = document.createElement('div')
     ropeHandle = document.createElement('div')
 
@@ -184,8 +190,9 @@ export function createTheatre(
     layer.setAttribute('aria-hidden', 'true')
     drawing.setAttribute('data-scene-drawing', '')
     Object.assign(copyLayer.style, WHOLE_LAYER_LOOK, { isolation: 'isolate' })
+    Object.assign(squareCanvas.style, WHOLE_LAYER_LOOK, { display: 'none' })
     Object.assign(drawing.style, WHOLE_LAYER_LOOK)
-    layer.append(pageStyle, copyLayer, drawing, ropeHandle)
+    layer.append(pageStyle, copyLayer, squareCanvas, drawing, ropeHandle)
     connectRope(ropeHandle)
     document.body.append(layer)
 
@@ -212,6 +219,7 @@ export function createTheatre(
 
     layer = null
     copyLayer = null
+    squareCanvas = null
     drawing = null
     ropeHandle = null
   }
@@ -253,6 +261,56 @@ export function createTheatre(
     }
 
     showPieces(picture, width, openPages)
+    showSquares(frame)
+  }
+
+  function showSquares({ picture, screen }: SceneFrame) {
+    if (squareCanvas == null || picture.squares == null) {
+      return
+    }
+
+    // The browser gives a canvas more than it gives other elements.
+    const canvas = squareCanvas as unknown as PageCanvas
+
+    // A new size also empties a canvas, so it's only set when it changed.
+    if (canvas.width != screen.width || canvas.height != screen.height) {
+      canvas.width = screen.width
+      canvas.height = screen.height
+      canvas.style['display'] = 'block'
+    }
+
+    drawPageSquares(canvas, picture.squares, pixels)
+  }
+
+  function readPixels(
+    theme: ThemeOfScene,
+    listPixelSizes: OpenPagesRequest['listPixelSizes'],
+  ) {
+    if (listPixelSizes == null) {
+      return null
+    }
+
+    try {
+      return readPagePixels({
+        // The browser gives more than what this file asks of an element.
+        parts: listPageParts() as unknown as PagePart[],
+        width: window.innerWidth,
+        height: window.innerHeight,
+        background: latest.current.appDesign[theme].background,
+        pixelSizes: listPixelSizes(window.innerWidth),
+      })
+    } catch (error) {
+      // The scene goes on with plain squares, and the theme still changes.
+      console.error({ error })
+
+      return null
+    }
+  }
+
+  function listPageParts() {
+    return [...document.body.children].filter(function isPartOfPage(part) {
+      return part != layer && part.localName != 'script'
+    })
   }
 
   // The browser has one picture of each page. Further copies are copies of the
@@ -304,15 +362,9 @@ export function createTheatre(
     const screen = document.createElement('div')
     const scroller = document.createElement('div')
 
-    const pageParts = [...document.body.children].filter(
-      function isPartOfPage(part) {
-        return part != layer && part.localName != 'script'
-      },
-    )
-
     const scrolledParts: ScrolledPart[] = []
 
-    const copiedParts = pageParts.map(function copyPart(part) {
+    const copiedParts = listPageParts().map(function copyPart(part) {
       return copySeenPart(part, scrolledParts)
     })
 
@@ -370,7 +422,7 @@ export function createTheatre(
 
   // The page may be left at any await in here. After that nothing may start.
   async function takeBothPictures(
-    { newTheme, furtherCopies, isOnlyShown }: OpenPagesRequest,
+    { newTheme, furtherCopies, listPixelSizes, isOnlyShown }: OpenPagesRequest,
     ownOpening: Opening,
   ): Promise<boolean> {
     const { changeAppTheme, readAppTheme } = latest.current.settings
@@ -390,6 +442,7 @@ export function createTheatre(
     copies.old = makeCopies(furtherCopies.old, function copyOldPage() {
       return copyPage(oldTheme)
     })
+    pixels = { old: readPixels(oldTheme, listPixelSizes), new: null }
 
     const movement = document.startViewTransition?.(
       async function showNewTheme() {
@@ -407,6 +460,7 @@ export function createTheatre(
         copies.new = makeCopies(furtherCopies.new, function copyNewPage() {
           return copyPage(newTheme)
         })
+        pixels = { ...pixels, new: readPixels(newTheme, listPixelSizes) }
       },
     )
 
@@ -473,6 +527,7 @@ export function createTheatre(
     const lastPages = openPages
 
     openPages = null
+    pixels = NO_PIXELS
     document.documentElement.removeAttribute(PLAYING_MARK)
     lastPages?.newPage.cancel()
     lastPages?.oldPage.cancel()
@@ -769,6 +824,8 @@ function holdPage(page: string, look: PageLook): PageInMotion {
 
   return held
 }
+
+const NO_PIXELS = { old: null, new: null }
 
 const ELEMENT_NODE = 1
 

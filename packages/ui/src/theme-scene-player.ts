@@ -41,6 +41,7 @@ export interface SceneStage {
 export interface OpenPagesRequest {
   newTheme: ThemeOfScene
   furtherCopies: { old: number; new: number }
+  listPixelSizes?: ThemeScene['listPixelSizes']
   // True while a hand still holds the rope. The app must not save this theme.
   isOnlyShown: boolean
 }
@@ -221,6 +222,7 @@ export function createScenePlayer({
     return stage.openPages({
       newTheme: pickOtherTheme(theme),
       furtherCopies: scene.furtherCopies ?? { old: 0, new: 0 },
+      listPixelSizes: scene.listPixelSizes,
       isOnlyShown,
     })
   }

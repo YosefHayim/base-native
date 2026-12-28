@@ -84,7 +84,7 @@ export function SceneArtLayer({
       {picture.art.map(function showArt(art, place) {
         return (
           <Art
-            key={`${art.place}-${art.theme}`}
+            key={`${art.place}-${art.theme}-${art.name}`}
             art={art}
             colors={colors}
             name={`theme-scene-${place}`}
