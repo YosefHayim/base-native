@@ -140,6 +140,10 @@ async function pauseFromOutside(step: PlayStep) {
   const { canvas } = step
   const film = document.querySelector('video')
 
+  // A film that started to load would have its length by now.
+  await new Promise(function giveTimeToLoad(resolve) {
+    setTimeout(resolve, 1200)
+  })
   await expect(film?.readyState).toBe(HTMLMediaElement.HAVE_NOTHING)
   await expect(canvas.getByText('0:15')).toBeVisible()
 
