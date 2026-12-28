@@ -118,7 +118,9 @@ async function correctsAnUnfinishedEmail({ canvas, userEvent }: PlayStep) {
 
   await userEvent.type(field, 'maya@example')
   await userEvent.keyboard('{Enter}')
-  await expect(await answers.findByText(words.news.answers.wrong)).toBeVisible()
+  await expect(
+    await answers.findByText(words.news.answers['wrong-email']),
+  ).toBeVisible()
   await expect(field).toHaveFocus()
 }
 
@@ -137,8 +139,21 @@ async function tellsWhereToLook({ canvas, userEvent }: PlayStep) {
   ).not.toBeInTheDocument()
 }
 
-function showBookingWithServer() {
-  return <Booking bookingServer="https://booking.test" />
+async function saysThatTheListIsFull({ canvas, userEvent }: PlayStep) {
+  spyOn(window, 'fetch').mockResolvedValue(new Response('{}', { status: 503 }))
+
+  const field = await canvas.findByRole('textbox', { name: words.news.field })
+
+  await userEvent.type(field, 'maya@example.com{Enter}')
+
+  await expect(
+    await canvas.findByText(words.news.answers['full-today']),
+  ).toBeVisible()
+  await expect(field).toHaveValue('maya@example.com')
+}
+
+function showBooking() {
+  return <Booking />
 }
 
 export const DesignControlRestylesTheComponents: Story = {
@@ -158,11 +173,16 @@ export const MovedMoneyShowsOnEveryDevice: Story = {
 }
 
 export const UnfinishedEmailCanBeCorrected: Story = {
-  render: showBookingWithServer,
+  render: showBooking,
   play: correctsAnUnfinishedEmail,
 }
 
 export const JoiningTellsToCheckTheInbox: Story = {
-  render: showBookingWithServer,
+  render: showBooking,
   play: tellsWhereToLook,
+}
+
+export const FullListKeepsTheTypedEmail: Story = {
+  render: showBooking,
+  play: saysThatTheListIsFull,
 }

@@ -62,8 +62,7 @@ const questions = [
 const booking = [
   '#rows-night{background:linear-gradient(var(--near),var(--far) 44%);border-top:1px solid var(--lip);overflow:clip}',
   '#rows-booking{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:56px;max-width:1440px;margin:0 auto;padding:104px 48px 0;box-sizing:border-box}',
-  // Without a waiting list nothing follows.
-  '#rows-booking:last-child{padding-bottom:104px}',
+  '#rows-booking-next{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}',
   '#rows-booking-join{zoom:1.3}',
   '#rows-booking-words{display:grid;justify-items:start;gap:22px}',
   '#rows-booking-words p{max-width:440px}',
