@@ -44,7 +44,7 @@ export interface LyingKid {
 const PELVIS = { x: 13, y: 5 }
 const BACK_LEAN = 58
 const HEAD_LEAN = -34
-const STANDING_FOOT = { x: 17.4, y: 6.2 }
+const CROSSED_FOOT = { x: 26.5, y: -4.6 }
 const HANGING_KNEE = { x: 24, y: -1.4 }
 const EYE = { across: 5.2, down: -11.9 }
 const HAND_SIZE = 1.25
@@ -75,8 +75,8 @@ export function lieDown(moon: MoonPlace, kid: LyingKid): KidPose {
     leftHand: placeOnMoon(moon, kid.leftHand),
     rightHand: placeOnMoon(moon, kid.rightHand),
     leftFoot: {
-      ...placeOnMoon(moon, STANDING_FOOT),
-      toeAngle: (100 - rock) * TO_RADIANS,
+      ...placeOnMoon(moon, CROSSED_FOOT),
+      toeAngle: (165 - rock) * TO_RADIANS,
     },
     rightFoot: { ...hangingFoot, toeAngle: shinAngle + 1.2 },
     lowestY: Number.MAX_SAFE_INTEGER,

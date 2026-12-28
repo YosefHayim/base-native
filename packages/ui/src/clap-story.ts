@@ -33,8 +33,8 @@ interface ClapStory {
 }
 
 const HANDS_TOUCH = {
-  left: { x: 17.6, y: -14.3, turn: 48 },
-  right: { x: 14.2, y: -17.7, turn: 42 },
+  left: { x: 16.4, y: -14.9, turn: 45 },
+  right: { x: 14.8, y: -16.5, turn: 45 },
 }
 
 const HANDS_OPEN = {
