@@ -21,7 +21,11 @@ async function openAndWatchScenes(path) {
 
   page.on('response', async function rememberScript(response) {
     if (response.request().resourceType() == 'script') {
-      scripts.push(await response.text())
+      const script = await response.text().catch(function leftThePage() {
+        return ''
+      })
+
+      scripts.push(script)
     }
   })
 
