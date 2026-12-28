@@ -336,6 +336,18 @@ async function pressTheThirdDot({ canvas, userEvent }: PlayStep) {
   await waitFor(showTheThirdPage)
 }
 
+async function nextOpensTheHiddenPage({ canvas, userEvent }: PlayStep) {
+  const nextPage = canvas.getByRole('link', { name: 'Go to next page' })
+
+  await userEvent.click(nextPage)
+  await userEvent.click(nextPage)
+  await userEvent.click(nextPage)
+
+  const fourthPage = canvas.getByRole('link', { name: copy.pageFour })
+
+  await expect(fourthPage).toHaveAttribute('aria-selected', 'true')
+}
+
 export const Composed: Story = {}
 
 export const Turned: Story = {
@@ -345,6 +357,7 @@ export const Turned: Story = {
 
 export const PageDefault: Story = {
   render: PageDefaultStory,
+  play: nextOpensTheHiddenPage,
 }
 
 export const PageMinimalCenter: Story = {

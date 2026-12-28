@@ -22,6 +22,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { GripMark } from './marks'
+import { useRightToLeft } from './use-right-to-left'
 
 type ResizableOrientation = 'horizontal' | 'vertical'
 
@@ -38,6 +39,11 @@ interface PanelAsk {
 interface PanelSize {
   percent: number
   minSize: number
+}
+
+interface GroupLayout {
+  panelKeys: readonly string[]
+  panelSizes: readonly PanelSize[]
 }
 
 interface PagePoint {
@@ -107,6 +113,7 @@ interface ResizableShare {
 
 interface HandleSession {
   orientation: ResizableOrientation
+  isRightToLeft: boolean
   freeLength: number
   panelSizes: readonly PanelSize[]
   leadingIndex: number
@@ -216,17 +223,30 @@ export function ResizablePanelGroup({
   const placements = listChildPlacements(children)
   const handleCount = countHandles(placements)
 
-  function createStartingSizes(): readonly PanelSize[] {
+  function createStartingLayout(): GroupLayout {
     const asks = listPanelAsks(placements)
 
-    return createPanelSizes(asks)
+    return {
+      panelKeys: listPanelKeys(placements),
+      panelSizes: createPanelSizes(asks),
+    }
   }
 
-  const [panelSizes, setPanelSizes] = useState(createStartingSizes)
+  const [heldLayout, setHeldLayout] = useState(createStartingLayout)
   const [groupMeasure, setGroupMeasure] = useState(EMPTY_MEASURE)
 
+  const panelKeys = listPanelKeys(placements)
+  const heldKeys = heldLayout.panelKeys.join()
+  let panelSizes = heldLayout.panelSizes
+
+  // A panel appeared or left, so the row is shared again before it is drawn.
+  if (panelKeys.join() != heldKeys) {
+    panelSizes = reshareSizes(heldLayout, placements)
+    setHeldLayout({ panelKeys, panelSizes })
+  }
+
   function replacePanelSizes(nextSizes: readonly PanelSize[]) {
-    setPanelSizes(nextSizes)
+    setHeldLayout({ panelKeys, panelSizes: nextSizes })
   }
 
   function rememberGroupLayout(event: LayoutChangeEvent) {
@@ -293,6 +313,7 @@ export function ResizableHandle({
   const design = useDesign()
   const shared = useResizableShare()
   const place = useHandlePlace()
+  const isRightToLeft = useRightToLeft()
   const grantRef = useRef<DragGrant | null>(null)
   const sessionRef = useRef<HandleSession | null>(null)
   const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
@@ -343,7 +364,7 @@ export function ResizableHandle({
       }
 
       const point = readPagePoint(event)
-      const pixelDelta = readPixelDelta(point, grant, handleSession.orientation)
+      const pixelDelta = readPixelDelta(point, grant, handleSession)
       const deltaPercent = readDeltaPercent(
         pixelDelta,
         handleSession.freeLength,
@@ -377,6 +398,7 @@ export function ResizableHandle({
   useLayoutEffect(function rememberSplitSession() {
     sessionRef.current = {
       orientation: shared.orientation,
+      isRightToLeft,
       freeLength: shared.freeLength,
       panelSizes: shared.panelSizes,
       leadingIndex: place.leadingIndex,
@@ -587,10 +609,15 @@ function readPagePoint(event: GestureResponderEvent): PagePoint {
 function readPixelDelta(
   point: PagePoint,
   grant: DragGrant,
-  orientation: ResizableOrientation,
+  { orientation, isRightToLeft }: HandleSession,
 ): number {
   switch (orientation) {
     case 'horizontal':
+      // From right to left the first panel stands on the right.
+      if (isRightToLeft) {
+        return grant.across - point.across
+      }
+
       return point.across - grant.across
 
     case 'vertical':
@@ -859,6 +886,35 @@ function createPanelSizes(asks: readonly PanelAsk[]): readonly PanelSize[] {
   return asks.map(pairSize)
 }
 
+// Panels that stay keep their shares of each other, and a new one asks for its
+// own size or an even share.
+function reshareSizes(
+  heldLayout: GroupLayout,
+  placements: readonly ChildPlacement[],
+): readonly PanelSize[] {
+  const panelKeys = listPanelKeys(placements)
+  const asks = listPanelAsks(placements)
+  const evenPercent = FULL_PERCENT / asks.length
+
+  const nextAsks = asks.map(function keepHeldShare(ask, panelIndex) {
+    const panelKey = panelKeys[panelIndex] ?? ''
+    const heldIndex = heldLayout.panelKeys.indexOf(panelKey)
+    const heldSize = heldLayout.panelSizes[heldIndex]
+
+    if (heldSize != null) {
+      return { defaultSize: heldSize.percent, minSize: ask.minSize }
+    }
+
+    if (ask.defaultSize == null) {
+      return { defaultSize: evenPercent, minSize: ask.minSize }
+    }
+
+    return ask
+  })
+
+  return createPanelSizes(nextAsks)
+}
+
 function readIndexedPanelSize(
   panelSizes: readonly PanelSize[],
   panelIndex: number,
@@ -1093,6 +1149,18 @@ function listPanelAsks(
   const asks = placements.map(readAsk)
 
   return asks.filter(isAsk)
+}
+
+function listPanelKeys(
+  placements: readonly ChildPlacement[],
+): readonly string[] {
+  const panels = placements.filter(function isPanelPlacement(placement) {
+    return placement.kind == 'panel'
+  })
+
+  return panels.map(function readPanelKey(panel) {
+    return panel.childKey
+  })
 }
 
 function countHandles(placements: readonly ChildPlacement[]): number {
