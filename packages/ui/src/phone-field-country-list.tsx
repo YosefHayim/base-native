@@ -98,7 +98,15 @@ function CountryChoice({
   const foundCountries = searchPhoneCountries(countries, search)
   const highlightedCountry = foundCountries[highlightedPlace]
   const chosenPlace = countries.indexOf(chosenCountry)
-  const firstPlace = Math.max(chosenPlace - ROWS_ABOVE_CHOSEN, 0)
+  let firstPlace = Math.max(chosenPlace - ROWS_ABOVE_CHOSEN, 0)
+  let listName = 'all'
+
+  // The list only draws rows near its first place, so what was found is a new
+  // list that starts at the top.
+  if (search != '') {
+    firstPlace = 0
+    listName = 'found'
+  }
 
   function changeSearch(nextSearch: string) {
     setSearch(nextSearch)
@@ -181,6 +189,7 @@ function CountryChoice({
       </SearchLine>
 
       <FlatList
+        key={listName}
         ref={listRef}
         contentContainerStyle={rows}
         data={foundCountries}
