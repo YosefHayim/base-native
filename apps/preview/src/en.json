@@ -170,6 +170,7 @@
     }
   ],
   "componentsTitle": "Components",
+  "componentsSearchTitle": "{count} components for React Native and Expo",
   "componentsBody": "{count} components in twelve groups. Each one is a file you copy into your app and change as you like.",
   "catalogueReadyLine": "Open the control",
   "buttonCatalogueLine": "6 variants",
@@ -314,6 +315,11 @@
       "name": "label",
       "kind": "string",
       "notes": "What a screen reader says for the switch. Nothing is shown."
+    },
+    {
+      "name": "id",
+      "kind": "string",
+      "notes": "A Label with the same htmlFor names the switch. An iPhone needs label."
     },
     {
       "name": "checked",

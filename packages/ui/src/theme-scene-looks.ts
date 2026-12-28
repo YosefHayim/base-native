@@ -1,6 +1,7 @@
 import type { Design } from './design'
 import { drawBox, drawPolygon, type Point } from './spread-outlines'
 import {
+  drawArtOutline,
   drawPageOutline,
   type PageBoard,
   type PagePiece,
@@ -192,7 +193,7 @@ function writeUnseenPage(drawing: SceneDrawing): string {
 
 function writeArt(art: SceneArt, drawing: SceneDrawing, name: string): string {
   const { picture, colors, width, height } = drawing
-  const outline = drawPageOutline(art.place, picture, { width, height })
+  const outline = drawArtOutline(art, picture, { width, height })
   const themeColors = colors[art.theme]
 
   const shapes = art.shapes.map(function writeOne(shape, place) {

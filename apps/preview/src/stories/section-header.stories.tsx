@@ -22,7 +22,8 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 async function findBreadAndReturn({ canvas, userEvent }: PlayStep) {
   await userEvent.click(canvas.getByRole('button', { name: copy.searchHint }))
 
-  const field = canvas.getByRole('searchbox', { name: copy.searchHint })
+  // The field needs the width of the header, and a browser measures it later.
+  const field = await canvas.findByRole('searchbox', { name: copy.searchHint })
   await expect(field).toHaveFocus()
 
   await userEvent.type(field, 'rye')

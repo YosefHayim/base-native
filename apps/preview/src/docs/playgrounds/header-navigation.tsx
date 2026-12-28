@@ -4,6 +4,15 @@ import copy from '@/copy/header-navigation.json'
 
 import { createPlayground } from '../playground-section/playground'
 
+const linkNames = [copy.showcaseRides, copy.showcaseMembers]
+
+const sublinkNames = [
+  copy.showcaseUpcoming,
+  copy.showcasePast,
+  copy.showcaseRiders,
+  copy.showcaseLeaders,
+]
+
 export const headerNavigationPlayground = createPlayground({
   control: HeaderNavigation,
   apiRows: copy.api,
@@ -29,5 +38,10 @@ export const headerNavigationPlayground = createPlayground({
       layout="dualTier"
     />
   ),
+  leavesOut: ['value', 'sublink'],
+  kinds: {
+    defaultValue: { type: 'choice', choices: linkNames },
+    defaultSublink: { type: 'choice', choices: sublinkNames },
+  },
   isWide: true,
 })

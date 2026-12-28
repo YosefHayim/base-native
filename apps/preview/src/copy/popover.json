@@ -80,6 +80,11 @@
       "notes": "What the control draws."
     },
     {
+      "name": "PopoverContent label",
+      "kind": "string",
+      "notes": "What a screen reader says for the window. Default: its title, or else its button."
+    },
+    {
       "name": "PopoverContent align",
       "kind": "center | start | end",
       "notes": "Default center."

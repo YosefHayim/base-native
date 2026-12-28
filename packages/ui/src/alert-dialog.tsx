@@ -1,20 +1,33 @@
-import { createContext, type ReactNode, useContext } from 'react'
+import {
+  createContext,
+  type ReactNode,
+  type RefObject,
+  useContext,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+} from 'react'
 import {
   Modal,
   Pressable,
   type StyleProp,
   StyleSheet,
+  type TextInstance,
   type TextStyle,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { describeButton, silenceWindow } from './floating-panel-page'
 import { useModalRoom } from './modal-room'
 import { Text } from './text'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
+import { focusWindow } from './window-focus'
 import { WindowTop } from './window-top'
 
 type AlertDialogContentSize = 'md' | 'sm'
@@ -26,6 +39,10 @@ type AlertDialogChoiceSize = 'md' | 'sm' | 'lg'
 interface AlertDialogOpen {
   isOpen: boolean
   changeOpen: (nextOpen: boolean) => void
+  // A screen reader calls the question like its title, and then reads its
+  // description.
+  titleId: string
+  questionRef: RefObject<ViewInstance | null>
 }
 
 interface AlertDialogBodyProps {
@@ -148,10 +165,14 @@ export function AlertDialog({
     defaultOpen,
     onOpenChange,
   )
+  const titleId = useId()
+  const questionRef = useRef<ViewInstance | null>(null)
 
   const openFlags: AlertDialogOpen = {
     isOpen,
     changeOpen,
+    titleId,
+    questionRef,
   }
 
   return (
@@ -202,10 +223,38 @@ export function AlertDialogContent({
 }: AlertDialogContentProps) {
   const looks = useLooks(describeLooks)
   const openFlags = useAlertDialogOpen()
+  const { isOpen, titleId, questionRef } = openFlags
   const room = useModalRoom()
   const goBack = useWindowBackButton(openFlags.isOpen, keepAsking)
   const widthLook = pickContentWidth(size, looks)
   const arrangement = pickContentArrangement(layout, looks)
+
+  useLayoutEffect(
+    function startOnQuestion() {
+      if (isOpen) {
+        focusWindow(questionRef.current)
+      }
+    },
+    [isOpen, questionRef],
+  )
+
+  useEffect(
+    function hearOneWindow() {
+      if (isOpen == false) {
+        return
+      }
+
+      // React Native Web names its window a dialog only after this effect.
+      const nextFrame = requestAnimationFrame(function silenceOuterWindow() {
+        silenceWindow(questionRef.current?.parentElement)
+      })
+
+      return function stopSilencing() {
+        cancelAnimationFrame(nextFrame)
+      }
+    },
+    [isOpen, questionRef],
+  )
 
   return (
     <AlertDialogPortal>
@@ -232,7 +281,12 @@ export function AlertDialogContent({
           >
             <View
               accessibilityViewIsModal
+              aria-labelledby={titleId}
+              aria-modal
+              ref={questionRef}
+              role="alertdialog"
               style={[looks.content, arrangement, widthLook, style]}
+              tabIndex={-1}
             >
               <WindowTop coversBars={room.coversBars}>
                 <AlertDialogBody layout={layout}>{children}</AlertDialogBody>
@@ -259,9 +313,14 @@ export function AlertDialogFooter({ children, style }: AlertDialogFooterProps) {
 
 export function AlertDialogTitle({ children, style }: AlertDialogTitleProps) {
   const looks = useLooks(describeLooks)
+  const { titleId } = useAlertDialogOpen()
 
   return (
-    <Text accessibilityRole="header" style={[looks.title, style]}>
+    <Text
+      accessibilityRole="header"
+      nativeID={titleId}
+      style={[looks.title, style]}
+    >
       {children}
     </Text>
   )
@@ -272,8 +331,26 @@ export function AlertDialogDescription({
   style,
 }: AlertDialogDescriptionProps) {
   const looks = useLooks(describeLooks)
+  const { questionRef } = useAlertDialogOpen()
+  const descriptionId = useId()
+  const descriptionRef = useRef<TextInstance | null>(null)
 
-  return <Text style={[looks.description, style]}>{children}</Text>
+  useEffect(
+    function describeQuestion() {
+      describeButton(questionRef.current, descriptionRef.current)
+    },
+    [questionRef],
+  )
+
+  return (
+    <Text
+      nativeID={descriptionId}
+      ref={descriptionRef}
+      style={[looks.description, style]}
+    >
+      {children}
+    </Text>
+  )
 }
 
 export function AlertDialogMedia({ children, style }: AlertDialogMediaProps) {
@@ -400,6 +477,7 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusExtraLarge,
       backgroundColor: design.background,
       boxShadow: design.dialogShadow,
+      outlineWidth: 0,
     },
     contentDefault: {
       maxWidth: design.dialogMaxWidth,

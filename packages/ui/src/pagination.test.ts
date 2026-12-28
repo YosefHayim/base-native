@@ -8,6 +8,7 @@ import {
   PaginationMinimal,
   PaginationNext,
   PaginationPrevious,
+  readLeadingLabels,
 } from './pagination'
 
 vi.mock('react-native', async function readPhoneScreen(importOriginal) {
@@ -197,3 +198,66 @@ function describeConnectedLayouts() {
 }
 
 describe('Pagination next button', describeConnectedLayouts)
+
+const hiddenPagesChoice = {
+  ...pageChoice,
+  caption: 'Page 3 of 10',
+  centered: false,
+  pageLabels: ['1', '2', '3', '10'],
+  showBreak: true,
+}
+
+function pressBesideHiddenPages(currentLabel: string, words: string) {
+  const onPickPage = vi.fn()
+  const advanced = PaginationAdvanced({
+    ...hiddenPagesChoice,
+    currentLabel,
+    onPageChange: onPickPage,
+  })
+
+  findPress(advanced, words)?.()
+
+  return onPickPage
+}
+
+function opensTheFirstHiddenPage() {
+  expect(pressBesideHiddenPages('3', 'Next')).toHaveBeenCalledWith('4')
+}
+
+function opensTheHiddenPageBeforeTheLast() {
+  expect(pressBesideHiddenPages('10', 'Previous')).toHaveBeenCalledWith('9')
+}
+
+function movesOnFromAHiddenPage() {
+  expect(pressBesideHiddenPages('4', 'Next')).toHaveBeenCalledWith('5')
+}
+
+function stopsAtTheLastPage() {
+  expect(pressBesideHiddenPages('10', 'Next')).not.toHaveBeenCalled()
+  expect(pressBesideHiddenPages('1', 'Previous')).not.toHaveBeenCalled()
+}
+
+// Pages 2, 3 and 4 hide between 1 and 5, too near the start to count back from.
+function showsNoPageBeforeTheFirst() {
+  const pageLabels = ['1', '5', '6', '20']
+
+  function showPagesOn(currentLabel: string) {
+    return readLeadingLabels({ currentLabel, pageLabels, showsBreak: true })
+  }
+
+  expect(showPagesOn('2')).toEqual(['1', '2', '3'])
+  expect(showPagesOn('4')).toEqual(['2', '3', '4'])
+}
+
+function describeHiddenPages() {
+  test('no page comes before the first one', showsNoPageBeforeTheFirst)
+  test('next opens the first hidden page', opensTheFirstHiddenPage)
+  test(
+    'previous opens the hidden page before the last',
+    opensTheHiddenPageBeforeTheLast,
+  )
+  test('next moves on from a hidden page', movesOnFromAHiddenPage)
+  test('nothing lies past the first and last page', stopsAtTheLastPage)
+}
+
+describe('Pagination with hidden pages', describeHiddenPages)

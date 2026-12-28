@@ -8,7 +8,7 @@
  * Amazon: Copyright (c) 2019-2024 The Bootstrap Authors.
  * Galaxy Store: Copyright (c) 2017-present, VK LLC.
  * ChatGPT, Copilot, Gemini, Grok, Kimi, Lovable, Meta AI, Mistral: Copyright (c) 2023 LobeHub.
- * The full texts: https://github.com/YosefHayim/touchmade/tree/main/packages/ui/licenses
+ * The full texts: https://github.com/touchmade/touchmade/tree/main/packages/ui/licenses
  */
 
 const NS = 'http://www.w3.org/2000/svg'

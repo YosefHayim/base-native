@@ -8,6 +8,7 @@ import {
 } from 'react'
 import {
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   type StyleProp,
@@ -24,6 +25,8 @@ import { useModalRoom } from './modal-room'
 import { Text, TextInput } from './text'
 import { useWindowBackButton } from './use-back-button'
 import { useSharedWords } from './use-words'
+import { WindowBackdrop } from './window-backdrop'
+import { focusWindow } from './window-focus'
 import { WindowTop } from './window-top'
 
 interface NotedCommand {
@@ -203,6 +206,7 @@ export function CommandDialog({
 
   return (
     <Modal
+      accessibilityLabel={title}
       animationType="fade"
       navigationBarTranslucent={room.coversBars}
       statusBarTranslucent={room.coversBars}
@@ -219,9 +223,14 @@ export function CommandDialog({
           },
         ]}
       >
-        <Pressable style={looks.scrim} onPress={handleClosePress} />
+        <WindowBackdrop style={looks.scrim} onPress={handleClosePress} />
 
-        <View accessibilityViewIsModal style={[looks.dialogCard, style]}>
+        <View
+          accessibilityViewIsModal
+          ref={focusWindow}
+          style={[looks.dialogCard, style]}
+          tabIndex={-1}
+        >
           <View style={looks.dialogHeading}>
             <View style={looks.dialogCopy}>
               <Text accessibilityRole="header" style={looks.dialogTitle}>
@@ -237,7 +246,9 @@ export function CommandDialog({
           </View>
 
           <WindowTop coversBars={room.coversBars}>
-            <Command>{children}</Command>
+            <sharedStartsInField.Provider value={Platform.OS == 'web'}>
+              <Command>{children}</Command>
+            </sharedStartsInField.Provider>
           </WindowTop>
         </View>
       </View>
@@ -253,6 +264,7 @@ export function CommandInput({
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const shared = useCommandShared()
+  const startsInField = useContext(sharedStartsInField)
   const isEditable = disabled == false
   const fieldLineLook = pickFieldLineLook(disabled, looks)
 
@@ -268,6 +280,7 @@ export function CommandInput({
         accessibilityState={{ disabled }}
         autoCapitalize="none"
         autoCorrect={false}
+        autoFocus={startsInField}
         editable={isEditable}
         placeholder={placeholder}
         placeholderTextColor={design.mutedForeground}
@@ -461,6 +474,7 @@ function describeLooks(design: Design) {
       borderColor: design.border,
       borderRadius: design.radiusLarge,
       backgroundColor: design.card,
+      outlineWidth: 0,
     },
     dialogHeading: {
       flexDirection: 'row',
@@ -798,5 +812,9 @@ function pickFieldLineLook(disabled: boolean, looks: Looks) {
 }
 
 const sharedCommand = createContext<CommandShared | null>(null)
+
+// In a window of its own a person types at once. On a phone the keyboard would
+// cover the list, so there the field waits for a touch.
+const sharedStartsInField = createContext(false)
 
 prepareLooks(describeLooks)

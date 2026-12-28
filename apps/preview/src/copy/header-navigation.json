@@ -64,6 +64,36 @@
       "notes": "Page links, each with its own smaller links. Required."
     },
     {
+      "name": "value",
+      "kind": "string",
+      "notes": "Name of the current link, or of a page outside the links. Leave out to let it manage itself."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string",
+      "notes": "Name of the link that is current at first. Without it, the first one."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(linkName: string) => void",
+      "notes": "Runs with the link's name when someone presses it. Open its page here."
+    },
+    {
+      "name": "sublink",
+      "kind": "string",
+      "notes": "Name of the current smaller link. Leave out to let it manage itself."
+    },
+    {
+      "name": "defaultSublink",
+      "kind": "string",
+      "notes": "Name of the smaller link that is current at first. Without it, the first one."
+    },
+    {
+      "name": "onSublinkChange",
+      "kind": "(sublinkName: string, linkName: string) => void",
+      "notes": "Runs with the names of the smaller link and the link above it."
+    },
+    {
       "name": "menuLabel",
       "kind": "string",
       "notes": "Words on the menu button on narrow screens. Required."

@@ -1,7 +1,7 @@
 <a href="https://touchmade.dev">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/YosefHayim/touchmade/raw/main/.github/readme/hero-dark.webp">
-    <img alt="Five Touchmade controls at work: a dial, a ticket that tears, a day ring, a savings jar and a seat map" src="https://github.com/YosefHayim/touchmade/raw/main/.github/readme/hero-light.webp">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/touchmade/touchmade/raw/main/.github/readme/hero-dark.webp">
+    <img alt="Five Touchmade controls at work: a dial, a ticket that tears, a day ring, a savings jar and a seat map" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/hero-light.webp">
   </picture>
 </a>
 
@@ -11,7 +11,7 @@
 
 [Try them all](https://touchmade.dev/components) · [Make a design](https://touchmade.dev/design) · [Get started](https://touchmade.dev/getting-started)
 
-[![npm version](https://img.shields.io/npm/v/touchmade.svg)](https://www.npmjs.com/package/touchmade) [![license](https://img.shields.io/npm/l/touchmade.svg)](https://github.com/YosefHayim/touchmade/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/touchmade.svg)](https://www.npmjs.com/package/touchmade) [![license](https://img.shields.io/npm/l/touchmade.svg)](https://github.com/touchmade/touchmade/blob/main/LICENSE)
 
 ```bash
 npm install touchmade
@@ -36,7 +36,7 @@ So this one is plain: `StyleSheet`, `Animated`, and source you can read.
 
 ## Make it your brand
 
-<img alt="The same bedtime screen in three brands: clay and round, green and square, violet and dark" src="https://github.com/YosefHayim/touchmade/raw/main/.github/readme/brands.webp">
+<img alt="The same bedtime screen in three brands: clay and round, green and square, violet and dark" src="https://github.com/touchmade/touchmade/raw/main/.github/readme/brands.webp">
 
 ```tsx
 import { createDesign } from './components/ui/design'
@@ -109,7 +109,7 @@ And 40 [moving illustrations](https://touchmade.dev/components/illustrations) fo
 You need [Node.js](https://nodejs.org/) 24 and [pnpm](https://pnpm.io/) 10. The controls are in `packages/ui`, the gallery is in `apps/preview`.
 
 ```bash
-git clone https://github.com/YosefHayim/touchmade.git
+git clone https://github.com/touchmade/touchmade.git
 cd touchmade
 pnpm install
 pnpm --filter preview dev:web   # the gallery, http://127.0.0.1:8090
@@ -126,6 +126,6 @@ The version is only in `packages/ui/package.json`. A `v*` tag on the default bra
 
 The names of the parts follow [shadcn/ui](https://ui.shadcn.com). The digit groups in `phone-field` come from Google's [libphonenumber](https://github.com/google/libphonenumber). The flags come from [country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons), [square-flags](https://github.com/kapowaz/square-flags) and [circle-flags](https://github.com/HatScripts/circle-flags).
 
-The license of every project whose code or drawings are in Touchmade is in [packages/ui/licenses](https://github.com/YosefHayim/touchmade/tree/main/packages/ui/licenses). Company logos are trademarks of their owners.
+The license of every project whose code or drawings are in Touchmade is in [packages/ui/licenses](https://github.com/touchmade/touchmade/tree/main/packages/ui/licenses). Company logos are trademarks of their owners.
 
-[MIT](https://github.com/YosefHayim/touchmade/blob/main/LICENSE), made by [Yosef Hayim](https://yosefhayim.dev).
+[MIT](https://github.com/touchmade/touchmade/blob/main/LICENSE), made by [Yosef Hayim](https://yosefhayim.dev).

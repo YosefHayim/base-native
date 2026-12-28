@@ -7,8 +7,8 @@
       "needsSvg": true
     },
     "npx touchmade add action-sheet": {
-      "files": 23,
-      "kilobytes": 85,
+      "files": 26,
+      "kilobytes": 88,
       "needsSvg": false
     },
     "npx touchmade add activity-feed": {
@@ -32,8 +32,8 @@
       "needsSvg": true
     },
     "npx touchmade add alert-dialog": {
-      "files": 23,
-      "kilobytes": 84,
+      "files": 28,
+      "kilobytes": 110,
       "needsSvg": false
     },
     "npx touchmade add app-bar": {
@@ -43,7 +43,7 @@
     },
     "npx touchmade add approval-card": {
       "files": 66,
-      "kilobytes": 295,
+      "kilobytes": 299,
       "needsSvg": true
     },
     "npx touchmade add article-screen": {
@@ -67,8 +67,8 @@
       "needsSvg": false
     },
     "npx touchmade add audio-player": {
-      "files": 43,
-      "kilobytes": 199,
+      "files": 44,
+      "kilobytes": 200,
       "needsSvg": true
     },
     "npx touchmade add avatar": {
@@ -107,8 +107,8 @@
       "needsSvg": true
     },
     "npx touchmade add breadcrumb": {
-      "files": 51,
-      "kilobytes": 203,
+      "files": 52,
+      "kilobytes": 204,
       "needsSvg": true
     },
     "npx touchmade add breath-pacer": {
@@ -133,21 +133,21 @@
     },
     "npx touchmade add calendar": {
       "files": 45,
-      "kilobytes": 195,
+      "kilobytes": 196,
       "needsSvg": true
     },
     "npx touchmade add call-screen": {
-      "files": 77,
+      "files": 78,
       "kilobytes": 360,
       "needsSvg": true
     },
     "npx touchmade add camera-capture": {
-      "files": 33,
-      "kilobytes": 150,
+      "files": 34,
+      "kilobytes": 154,
       "needsSvg": true
     },
     "npx touchmade add candle-timer": {
-      "files": 24,
+      "files": 25,
       "kilobytes": 105,
       "needsSvg": true
     },
@@ -162,8 +162,8 @@
       "needsSvg": false
     },
     "npx touchmade add card-header": {
-      "files": 86,
-      "kilobytes": 368,
+      "files": 87,
+      "kilobytes": 369,
       "needsSvg": true
     },
     "npx touchmade add card-wallet": {
@@ -172,8 +172,8 @@
       "needsSvg": true
     },
     "npx touchmade add carousel": {
-      "files": 24,
-      "kilobytes": 104,
+      "files": 25,
+      "kilobytes": 105,
       "needsSvg": true
     },
     "npx touchmade add cart-screen": {
@@ -182,8 +182,8 @@
       "needsSvg": true
     },
     "npx touchmade add cascade-picker": {
-      "files": 48,
-      "kilobytes": 184,
+      "files": 49,
+      "kilobytes": 185,
       "needsSvg": true
     },
     "npx touchmade add chart": {
@@ -197,13 +197,13 @@
       "needsSvg": true
     },
     "npx touchmade add check-email-screen": {
-      "files": 34,
-      "kilobytes": 120,
+      "files": 35,
+      "kilobytes": 121,
       "needsSvg": true
     },
     "npx touchmade add checkbox": {
-      "files": 24,
-      "kilobytes": 91,
+      "files": 25,
+      "kilobytes": 92,
       "needsSvg": true
     },
     "npx touchmade add checkout-screen": {
@@ -237,23 +237,23 @@
       "needsSvg": false
     },
     "npx touchmade add color-picker": {
-      "files": 23,
-      "kilobytes": 124,
+      "files": 24,
+      "kilobytes": 126,
       "needsSvg": false
     },
     "npx touchmade add combobox": {
-      "files": 49,
-      "kilobytes": 216,
+      "files": 50,
+      "kilobytes": 217,
       "needsSvg": true
     },
     "npx touchmade add command": {
-      "files": 30,
-      "kilobytes": 115,
+      "files": 33,
+      "kilobytes": 117,
       "needsSvg": true
     },
     "npx touchmade add comment-thread": {
       "files": 111,
-      "kilobytes": 534,
+      "kilobytes": 535,
       "needsSvg": true
     },
     "npx touchmade add compass-field": {
@@ -273,12 +273,12 @@
     },
     "npx touchmade add confirm-slider": {
       "files": 22,
-      "kilobytes": 92,
+      "kilobytes": 96,
       "needsSvg": true
     },
     "npx touchmade add context-menu": {
-      "files": 49,
-      "kilobytes": 198,
+      "files": 50,
+      "kilobytes": 199,
       "needsSvg": true
     },
     "npx touchmade add conversation-screen": {
@@ -312,13 +312,13 @@
       "needsSvg": true
     },
     "npx touchmade add data-table": {
-      "files": 118,
-      "kilobytes": 605,
+      "files": 119,
+      "kilobytes": 606,
       "needsSvg": true
     },
     "npx touchmade add date-picker": {
-      "files": 98,
-      "kilobytes": 484,
+      "files": 100,
+      "kilobytes": 486,
       "needsSvg": true
     },
     "npx touchmade add day-agenda": {
@@ -357,8 +357,8 @@
       "needsSvg": true
     },
     "npx touchmade add dialog": {
-      "files": 26,
-      "kilobytes": 97,
+      "files": 29,
+      "kilobytes": 99,
       "needsSvg": false
     },
     "npx touchmade add dictation-button": {
@@ -387,8 +387,8 @@
       "needsSvg": true
     },
     "npx touchmade add dropdown-menu": {
-      "files": 49,
-      "kilobytes": 198,
+      "files": 50,
+      "kilobytes": 199,
       "needsSvg": true
     },
     "npx touchmade add eclipse": {
@@ -407,7 +407,7 @@
       "needsSvg": true
     },
     "npx touchmade add email-code-screen": {
-      "files": 33,
+      "files": 34,
       "kilobytes": 123,
       "needsSvg": true
     },
@@ -432,8 +432,8 @@
       "needsSvg": true
     },
     "npx touchmade add event-calendar": {
-      "files": 85,
-      "kilobytes": 443,
+      "files": 89,
+      "kilobytes": 452,
       "needsSvg": true
     },
     "npx touchmade add expanding-card": {
@@ -457,13 +457,13 @@
       "needsSvg": true
     },
     "npx touchmade add field": {
-      "files": 17,
-      "kilobytes": 71,
+      "files": 19,
+      "kilobytes": 74,
       "needsSvg": false
     },
     "npx touchmade add file-browser": {
-      "files": 98,
-      "kilobytes": 443,
+      "files": 99,
+      "kilobytes": 444,
       "needsSvg": true
     },
     "npx touchmade add file-icon": {
@@ -477,8 +477,8 @@
       "needsSvg": true
     },
     "npx touchmade add filter-bar": {
-      "files": 52,
-      "kilobytes": 217,
+      "files": 53,
+      "kilobytes": 218,
       "needsSvg": true
     },
     "npx touchmade add flag": {
@@ -488,7 +488,7 @@
     },
     "npx touchmade add flashcards": {
       "files": 72,
-      "kilobytes": 343,
+      "kilobytes": 347,
       "needsSvg": true
     },
     "npx touchmade add flip-card": {
@@ -508,7 +508,7 @@
     },
     "npx touchmade add floating-toolbar": {
       "files": 41,
-      "kilobytes": 178,
+      "kilobytes": 179,
       "needsSvg": true
     },
     "npx touchmade add flock": {
@@ -527,13 +527,13 @@
       "needsSvg": true
     },
     "npx touchmade add forgot-password-screen": {
-      "files": 34,
+      "files": 35,
       "kilobytes": 125,
       "needsSvg": true
     },
     "npx touchmade add form": {
-      "files": 17,
-      "kilobytes": 67,
+      "files": 19,
+      "kilobytes": 70,
       "needsSvg": false
     },
     "npx touchmade add funnel-chart": {
@@ -558,7 +558,7 @@
     },
     "npx touchmade add gradient-picker": {
       "files": 32,
-      "kilobytes": 136,
+      "kilobytes": 137,
       "needsSvg": true
     },
     "npx touchmade add grouped-bars": {
@@ -572,8 +572,8 @@
       "needsSvg": true
     },
     "npx touchmade add header-navigation": {
-      "files": 55,
-      "kilobytes": 260,
+      "files": 56,
+      "kilobytes": 261,
       "needsSvg": true
     },
     "npx touchmade add heat-map": {
@@ -592,13 +592,13 @@
       "needsSvg": false
     },
     "npx touchmade add hint": {
-      "files": 18,
-      "kilobytes": 70,
+      "files": 20,
+      "kilobytes": 71,
       "needsSvg": false
     },
     "npx touchmade add hover-card": {
-      "files": 38,
-      "kilobytes": 160,
+      "files": 39,
+      "kilobytes": 161,
       "needsSvg": false
     },
     "npx touchmade add icon": {
@@ -667,13 +667,13 @@
       "needsSvg": false
     },
     "npx touchmade add interval-timer": {
-      "files": 38,
+      "files": 39,
       "kilobytes": 151,
       "needsSvg": true
     },
     "npx touchmade add invite-screen": {
       "files": 69,
-      "kilobytes": 314,
+      "kilobytes": 315,
       "needsSvg": true
     },
     "npx touchmade add item": {
@@ -687,8 +687,8 @@
       "needsSvg": false
     },
     "npx touchmade add kanban-board": {
-      "files": 52,
-      "kilobytes": 233,
+      "files": 55,
+      "kilobytes": 239,
       "needsSvg": true
     },
     "npx touchmade add kbd": {
@@ -702,7 +702,7 @@
       "needsSvg": true
     },
     "npx touchmade add label": {
-      "files": 17,
+      "files": 18,
       "kilobytes": 63,
       "needsSvg": false
     },
@@ -762,13 +762,13 @@
       "needsSvg": true
     },
     "npx touchmade add lyrics": {
-      "files": 33,
+      "files": 34,
       "kilobytes": 139,
       "needsSvg": true
     },
     "npx touchmade add map-stops": {
       "files": 35,
-      "kilobytes": 164,
+      "kilobytes": 169,
       "needsSvg": true
     },
     "npx touchmade add markdown": {
@@ -802,8 +802,8 @@
       "needsSvg": true
     },
     "npx touchmade add mention-input": {
-      "files": 91,
-      "kilobytes": 447,
+      "files": 92,
+      "kilobytes": 448,
       "needsSvg": true
     },
     "npx touchmade add menu-button": {
@@ -812,8 +812,8 @@
       "needsSvg": true
     },
     "npx touchmade add menubar": {
-      "files": 49,
-      "kilobytes": 202,
+      "files": 50,
+      "kilobytes": 203,
       "needsSvg": true
     },
     "npx touchmade add mercury": {
@@ -832,12 +832,12 @@
       "needsSvg": true
     },
     "npx touchmade add metric": {
-      "files": 66,
-      "kilobytes": 278,
+      "files": 67,
+      "kilobytes": 279,
       "needsSvg": true
     },
     "npx touchmade add mini-player": {
-      "files": 38,
+      "files": 39,
       "kilobytes": 168,
       "needsSvg": true
     },
@@ -847,8 +847,8 @@
       "needsSvg": true
     },
     "npx touchmade add model-selector": {
-      "files": 87,
-      "kilobytes": 383,
+      "files": 88,
+      "kilobytes": 384,
       "needsSvg": true
     },
     "npx touchmade add money-field": {
@@ -857,8 +857,8 @@
       "needsSvg": false
     },
     "npx touchmade add month-picker": {
-      "files": 58,
-      "kilobytes": 238,
+      "files": 59,
+      "kilobytes": 239,
       "needsSvg": true
     },
     "npx touchmade add mood-slider": {
@@ -867,8 +867,8 @@
       "needsSvg": true
     },
     "npx touchmade add morph-button": {
-      "files": 81,
-      "kilobytes": 381,
+      "files": 82,
+      "kilobytes": 383,
       "needsSvg": true
     },
     "npx touchmade add moving-background": {
@@ -877,13 +877,13 @@
       "needsSvg": true
     },
     "npx touchmade add multi-select": {
-      "files": 53,
-      "kilobytes": 220,
+      "files": 54,
+      "kilobytes": 221,
       "needsSvg": true
     },
     "npx touchmade add native-select": {
-      "files": 25,
-      "kilobytes": 101,
+      "files": 48,
+      "kilobytes": 197,
       "needsSvg": true
     },
     "npx touchmade add nav-bar": {
@@ -892,8 +892,8 @@
       "needsSvg": true
     },
     "npx touchmade add navigation-menu": {
-      "files": 45,
-      "kilobytes": 194,
+      "files": 46,
+      "kilobytes": 195,
       "needsSvg": true
     },
     "npx touchmade add new-password-screen": {
@@ -952,13 +952,13 @@
       "needsSvg": true
     },
     "npx touchmade add page-header": {
-      "files": 83,
-      "kilobytes": 366,
+      "files": 84,
+      "kilobytes": 367,
       "needsSvg": true
     },
     "npx touchmade add pagination": {
       "files": 32,
-      "kilobytes": 157,
+      "kilobytes": 159,
       "needsSvg": true
     },
     "npx touchmade add parallax-header": {
@@ -987,8 +987,8 @@
       "needsSvg": true
     },
     "npx touchmade add phone-field": {
-      "files": 54,
-      "kilobytes": 587,
+      "files": 55,
+      "kilobytes": 588,
       "needsSvg": true
     },
     "npx touchmade add photo-grid": {
@@ -1013,7 +1013,7 @@
     },
     "npx touchmade add pill-pack": {
       "files": 27,
-      "kilobytes": 126,
+      "kilobytes": 130,
       "needsSvg": true
     },
     "npx touchmade add plan-comparison": {
@@ -1032,13 +1032,13 @@
       "needsSvg": true
     },
     "npx touchmade add popover": {
-      "files": 38,
-      "kilobytes": 160,
+      "files": 39,
+      "kilobytes": 162,
       "needsSvg": false
     },
     "npx touchmade add price-range": {
       "files": 37,
-      "kilobytes": 153,
+      "kilobytes": 154,
       "needsSvg": true
     },
     "npx touchmade add price-tug": {
@@ -1057,8 +1057,8 @@
       "needsSvg": true
     },
     "npx touchmade add product-options": {
-      "files": 95,
-      "kilobytes": 428,
+      "files": 96,
+      "kilobytes": 430,
       "needsSvg": true
     },
     "npx touchmade add profile-screen": {
@@ -1073,12 +1073,12 @@
     },
     "npx touchmade add progress-steps": {
       "files": 18,
-      "kilobytes": 77,
+      "kilobytes": 78,
       "needsSvg": true
     },
     "npx touchmade add project-timeline": {
-      "files": 74,
-      "kilobytes": 380,
+      "files": 78,
+      "kilobytes": 389,
       "needsSvg": true
     },
     "npx touchmade add prompt-suggestions": {
@@ -1098,7 +1098,7 @@
     },
     "npx touchmade add questionnaire": {
       "files": 18,
-      "kilobytes": 86,
+      "kilobytes": 87,
       "needsSvg": true
     },
     "npx touchmade add questions-screen": {
@@ -1112,8 +1112,8 @@
       "needsSvg": true
     },
     "npx touchmade add radio-group": {
-      "files": 24,
-      "kilobytes": 105,
+      "files": 28,
+      "kilobytes": 113,
       "needsSvg": false
     },
     "npx touchmade add radio-tuner": {
@@ -1138,7 +1138,7 @@
     },
     "npx touchmade add reorder-list": {
       "files": 29,
-      "kilobytes": 133,
+      "kilobytes": 138,
       "needsSvg": true
     },
     "npx touchmade add reply-actions": {
@@ -1147,8 +1147,8 @@
       "needsSvg": true
     },
     "npx touchmade add resizable": {
-      "files": 24,
-      "kilobytes": 112,
+      "files": 27,
+      "kilobytes": 123,
       "needsSvg": true
     },
     "npx touchmade add review-summary": {
@@ -1162,7 +1162,7 @@
       "needsSvg": false
     },
     "npx touchmade add run-splits": {
-      "files": 27,
+      "files": 28,
       "kilobytes": 117,
       "needsSvg": true
     },
@@ -1202,8 +1202,8 @@
       "needsSvg": true
     },
     "npx touchmade add scroll-progress": {
-      "files": 53,
-      "kilobytes": 219,
+      "files": 54,
+      "kilobytes": 220,
       "needsSvg": true
     },
     "npx touchmade add search-bar": {
@@ -1237,8 +1237,8 @@
       "needsSvg": true
     },
     "npx touchmade add select": {
-      "files": 49,
-      "kilobytes": 204,
+      "files": 50,
+      "kilobytes": 206,
       "needsSvg": true
     },
     "npx touchmade add selection-bar": {
@@ -1247,8 +1247,8 @@
       "needsSvg": true
     },
     "npx touchmade add separator": {
-      "files": 47,
-      "kilobytes": 192,
+      "files": 48,
+      "kilobytes": 194,
       "needsSvg": true
     },
     "npx touchmade add settings-screen": {
@@ -1262,12 +1262,12 @@
       "needsSvg": true
     },
     "npx touchmade add share-sheet": {
-      "files": 68,
-      "kilobytes": 287,
+      "files": 69,
+      "kilobytes": 288,
       "needsSvg": true
     },
     "npx touchmade add sheet": {
-      "files": 43,
+      "files": 44,
       "kilobytes": 155,
       "needsSvg": true
     },
@@ -1308,7 +1308,7 @@
     },
     "npx touchmade add slider": {
       "files": 22,
-      "kilobytes": 107,
+      "kilobytes": 108,
       "needsSvg": false
     },
     "npx touchmade add social-button": {
@@ -1323,7 +1323,7 @@
     },
     "npx touchmade add sortable-grid": {
       "files": 77,
-      "kilobytes": 341,
+      "kilobytes": 345,
       "needsSvg": true
     },
     "npx touchmade add source-peek": {
@@ -1342,8 +1342,8 @@
       "needsSvg": true
     },
     "npx touchmade add split-button": {
-      "files": 49,
-      "kilobytes": 198,
+      "files": 50,
+      "kilobytes": 199,
       "needsSvg": true
     },
     "npx touchmade add split-view": {
@@ -1363,7 +1363,7 @@
     },
     "npx touchmade add sticker-peel": {
       "files": 29,
-      "kilobytes": 139,
+      "kilobytes": 143,
       "needsSvg": true
     },
     "npx touchmade add story-viewer": {
@@ -1392,8 +1392,8 @@
       "needsSvg": true
     },
     "npx touchmade add swipe-action": {
-      "files": 17,
-      "kilobytes": 81,
+      "files": 18,
+      "kilobytes": 84,
       "needsSvg": false
     },
     "npx touchmade add swipe-reply": {
@@ -1402,8 +1402,8 @@
       "needsSvg": true
     },
     "npx touchmade add switch": {
-      "files": 26,
-      "kilobytes": 92,
+      "files": 27,
+      "kilobytes": 93,
       "needsSvg": false
     },
     "npx touchmade add tab-bar": {
@@ -1413,12 +1413,12 @@
     },
     "npx touchmade add table": {
       "files": 18,
-      "kilobytes": 77,
+      "kilobytes": 78,
       "needsSvg": false
     },
     "npx touchmade add tabs": {
-      "files": 30,
-      "kilobytes": 144,
+      "files": 34,
+      "kilobytes": 153,
       "needsSvg": false
     },
     "npx touchmade add tag": {
@@ -1438,7 +1438,7 @@
     },
     "npx touchmade add tear-ticket": {
       "files": 25,
-      "kilobytes": 124,
+      "kilobytes": 129,
       "needsSvg": true
     },
     "npx touchmade add text-editors": {
@@ -1477,13 +1477,13 @@
       "needsSvg": true
     },
     "npx touchmade add time-picker": {
-      "files": 75,
-      "kilobytes": 350,
+      "files": 76,
+      "kilobytes": 351,
       "needsSvg": true
     },
     "npx touchmade add time-slots": {
-      "files": 95,
-      "kilobytes": 400,
+      "files": 96,
+      "kilobytes": 401,
       "needsSvg": true
     },
     "npx touchmade add time-zone-ribbon": {
@@ -1512,8 +1512,8 @@
       "needsSvg": true
     },
     "npx touchmade add tooltip": {
-      "files": 38,
-      "kilobytes": 160,
+      "files": 39,
+      "kilobytes": 161,
       "needsSvg": false
     },
     "npx touchmade add trace": {
@@ -1537,8 +1537,8 @@
       "needsSvg": true
     },
     "npx touchmade add two-factor-screen": {
-      "files": 118,
-      "kilobytes": 848,
+      "files": 120,
+      "kilobytes": 849,
       "needsSvg": true
     },
     "npx touchmade add typewriter": {
@@ -1548,7 +1548,7 @@
     },
     "npx touchmade add typing-dots": {
       "files": 53,
-      "kilobytes": 252,
+      "kilobytes": 253,
       "needsSvg": true
     },
     "npx touchmade add undo-button": {
@@ -1567,23 +1567,23 @@
       "needsSvg": true
     },
     "npx touchmade add video-feed": {
-      "files": 36,
+      "files": 37,
       "kilobytes": 134,
       "needsSvg": true
     },
     "npx touchmade add video-player": {
-      "files": 27,
+      "files": 28,
       "kilobytes": 117,
       "needsSvg": true
     },
     "npx touchmade add video-trimmer": {
-      "files": 36,
+      "files": 37,
       "kilobytes": 159,
       "needsSvg": true
     },
     "npx touchmade add voice-note": {
-      "files": 29,
-      "kilobytes": 138,
+      "files": 30,
+      "kilobytes": 139,
       "needsSvg": true
     },
     "npx touchmade add voice-orb": {

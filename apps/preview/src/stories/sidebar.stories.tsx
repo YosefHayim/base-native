@@ -9,6 +9,7 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarHeader,
+  SidebarInput,
   SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
@@ -215,6 +216,35 @@ function SectionSubheadingsStory() {
   )
 }
 
+// The app keeps what is typed, and shows only the pages that match.
+function SearchedSidebar() {
+  const [searchText, setSearchText] = useState('')
+
+  const foundPages = [...dailyPages, ...setupPages].filter(
+    function hasSearchText(pageName) {
+      return pageName.toLowerCase().includes(searchText.toLowerCase())
+    },
+  )
+
+  return (
+    <SidebarProvider style={looks.frame}>
+      <Sidebar>
+        <SidebarHeader>
+          <SidebarInput
+            accessibilityLabel="Find a page"
+            onChangeText={setSearchText}
+            placeholder="Find a page"
+            value={searchText}
+          />
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>{foundPages.map(showSidebarPage)}</SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  )
+}
+
 const meta = {
   title: 'Sidebar',
   component: SidebarStory,
@@ -248,6 +278,24 @@ async function pressTheNestedPage({ canvas, userEvent }: PlayStep) {
   await userEvent.click(draftsPage)
 
   await expect(currentPage).toHaveTextContent(copy.nestedPage)
+}
+
+async function findAPage({ canvas, userEvent }: PlayStep) {
+  const field = canvas.getByRole('textbox', { name: 'Find a page' })
+
+  await userEvent.type(field, copy.secondPage)
+  await expect(field).toHaveValue(copy.secondPage)
+  await expect(
+    canvas.getByRole('button', { name: copy.secondPage }),
+  ).toBeVisible()
+  await expect(
+    canvas.queryByRole('button', { name: copy.firstPage }),
+  ).not.toBeInTheDocument()
+}
+
+export const TheAppHearsTheSearch: Story = {
+  render: SearchedSidebar,
+  play: findAPage,
 }
 
 export const Composed: Story = {}
