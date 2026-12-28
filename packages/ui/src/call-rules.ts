@@ -1,3 +1,5 @@
+import { writeDuration } from './duration-text'
+
 export type CallConnection = 'good' | 'weak' | 'theirsWeak' | 'lost'
 
 export type CallWarning = 'lost' | 'talkingWhileMuted' | 'weak' | 'theirsWeak'
@@ -32,21 +34,8 @@ export function pickCallWarning({
   return connection
 }
 
-export function writeCallTime(seconds: number) {
-  const wholeSeconds = Math.max(0, Math.floor(seconds))
-  const hours = Math.floor(wholeSeconds / 3600)
-  const minutes = Math.floor((wholeSeconds % 3600) / 60)
-  const secondsText = writeTwoDigits(wholeSeconds % 60)
-
-  if (hours > 0) {
-    return `${hours}:${writeTwoDigits(minutes)}:${secondsText}`
-  }
-
-  return `${minutes}:${secondsText}`
-}
-
-function writeTwoDigits(amount: number) {
-  return String(amount).padStart(2, '0')
+export function writeCallTime(seconds: number): string {
+  return writeDuration(seconds)
 }
 
 export interface TileSize {

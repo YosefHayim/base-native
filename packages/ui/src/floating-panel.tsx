@@ -69,6 +69,7 @@ import { useMovingPose } from './use-moving-pose'
 import { usePanelWindow } from './use-panel-window'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { useMarkerStrength, useSelectionMotion } from './use-selection-motion'
+import { WindowBackdrop } from './window-backdrop'
 import { useWindowTop, WindowTop } from './window-top'
 
 type PanelRole = 'menu' | 'listbox' | 'tooltip'
@@ -101,6 +102,8 @@ interface FloatingPanelProps {
   // The mouse and the finger reach what is under a hint.
   ignoresTouches?: boolean
   label?: string | undefined
+  // The nativeID of what names the panel, where there is no label.
+  labelledBy?: string | undefined
   keys?: PanelKeys
   // The field that keeps the focus while its list is open.
   fieldRef?: RefObject<ViewInstance | null>
@@ -166,6 +169,7 @@ function OpenPanel({
   role,
   ignoresTouches = false,
   label,
+  labelledBy,
   keys,
   fieldRef,
   onSideways,
@@ -608,6 +612,15 @@ function OpenPanel({
 
   const shownLooks = pickLooks()
   let rows = children
+  let cardName = label
+  let windowName: string | undefined
+
+  // A menu or a list has the name itself. Without a role the window around it
+  // is the dialog that a screen reader hears of.
+  if (role == null && isPageAlive == false) {
+    cardName = undefined
+    windowName = label
+  }
 
   if (scrolls) {
     rows = (
@@ -627,7 +640,7 @@ function OpenPanel({
       style={shownLooks.room}
     >
       <Animated.View
-        accessibilityLabel={label}
+        accessibilityLabel={cardName}
         accessibilityRole={pickPhoneRole(role)}
         accessibilityViewIsModal={isPageAlive == false}
         nativeID={cardId}
@@ -679,14 +692,16 @@ function OpenPanel({
   }
 
   return (
-    <Modal animationType="none" onRequestClose={goBack} transparent visible>
+    <Modal
+      accessibilityLabel={windowName}
+      animationType="none"
+      aria-labelledby={labelledBy}
+      onRequestClose={goBack}
+      transparent
+      visible
+    >
       <View collapsable={false} ref={layerNode} style={looks.window}>
-        <Pressable
-          accessible={false}
-          focusable={false}
-          onPress={pressOutside}
-          style={looks.outside}
-        />
+        <WindowBackdrop onPress={pressOutside} style={looks.outside} />
         <WindowTop coversBars={false}>{card}</WindowTop>
       </View>
     </Modal>

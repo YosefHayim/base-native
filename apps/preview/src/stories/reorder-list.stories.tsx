@@ -119,6 +119,52 @@ async function quickPressMovesNothing({ canvas, userEvent }: PlayStep) {
   await expect(light).toHaveAccessibleName('Morning light, 1 of 4')
 }
 
+// The way for a hand that cannot drag: press the row, then press its new place.
+async function moveWithPresses({ canvas, userEvent }: PlayStep) {
+  await waitForHeights()
+
+  await userEvent.click(findHandle(canvas, 'Castle'))
+  await expect(canvas.getByText('Picked up Castle, 1 of 3')).toBeInTheDocument()
+  // Only a row that is carried locks the page around the list.
+  await expect(canvas.queryByText('Page is locked')).toBeNull()
+
+  await userEvent.click(findHandle(canvas, 'Beach'))
+  await expect(findHandle(canvas, 'Castle')).toHaveAccessibleName(
+    'Castle, 3 of 3',
+  )
+
+  await userEvent.click(findHandle(canvas, 'Castle'))
+  await userEvent.keyboard('{ArrowUp}')
+  await userEvent.click(findHandle(canvas, 'Castle'))
+  await expect(findHandle(canvas, 'Castle')).toHaveAccessibleName(
+    'Castle, 2 of 3',
+  )
+
+  // It is down again, so the next press picks up another row.
+  await userEvent.click(findHandle(canvas, 'Beach'))
+  await expect(canvas.getByText('Picked up Beach, 3 of 3')).toBeInTheDocument()
+}
+
+// A finger that rests on a row and lets go has moved nothing. The next touch may
+// be the start of scrolling, so it must not place a row.
+async function heldRowFallsBack({ canvas, userEvent }: PlayStep) {
+  await waitForHeights()
+
+  const flat = within(canvas.getByRole('list', { name: copy.rowLabel }))
+  const light = findHandle(flat, 'Morning light')
+  const lastRow = flat.getAllByRole('button').at(-1) as HTMLElement
+
+  await userEvent.pointer({ keys: '[MouseLeft>]', target: light })
+  await canvas.findByText('Picked up Morning light, 1 of 4')
+  await userEvent.pointer({ keys: '[/MouseLeft]', target: light })
+  await canvas.findByText('Morning light is back at 1 of 4')
+
+  await userEvent.click(lastRow)
+  await expect(findHandle(flat, 'Morning light')).toHaveAccessibleName(
+    'Morning light, 1 of 4',
+  )
+}
+
 async function dragWholeRow({ canvas, userEvent }: PlayStep) {
   await waitForHeights()
 
@@ -307,6 +353,11 @@ export const PageScrollsNearItsEdge: Story = {
   play: pageScrollsNearItsEdge,
 }
 
+export const MovedWithPresses: Story = {
+  render: showChangingList,
+  play: moveWithPresses,
+}
+
 export const DragToTheEnd: Story = { play: dragHotelToTheEnd }
 
 export const MoveWithTheKeys: Story = { play: moveWithTheKeys }
@@ -314,6 +365,11 @@ export const MoveWithTheKeys: Story = { play: moveWithTheKeys }
 export const QuickPress: Story = {
   render: showExamples,
   play: quickPressMovesNothing,
+}
+
+export const HeldRowLetGo: Story = {
+  render: showExamples,
+  play: heldRowFallsBack,
 }
 
 export const WholeRow: Story = { render: showExamples, play: dragWholeRow }

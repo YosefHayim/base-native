@@ -133,7 +133,7 @@
     {
       "name": "onLiftedChange",
       "kind": "(lifted: boolean) => void",
-      "notes": "Runs when a row is picked up and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the list to false while it is true. Android and the web need nothing."
+      "notes": "Runs when a row is carried or moved with the keys, and when it is let go. On an iPhone, set scrollEnabled of the ScrollView around the list to false while it is true. Android and the web need nothing."
     },
     {
       "name": "renderItem",
@@ -148,7 +148,7 @@
     {
       "name": "layout",
       "kind": "handle | row",
-      "notes": "Where to take a row: at its handle, or anywhere after a short hold. Default handle."
+      "notes": "Where to take a row: at its handle, or anywhere after a short hold. Without a drag, press a handle and then the handle of its new place. Default handle."
     },
     {
       "name": "maxHeight",

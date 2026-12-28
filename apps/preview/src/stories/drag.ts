@@ -1,6 +1,7 @@
 import { fireEvent } from 'storybook/test'
 
 const RESTING_MILLISECONDS = 200
+const BETWEEN_MOVES_MILLISECONDS = 16
 
 export function waitMilliseconds(milliseconds: number) {
   return new Promise(function waitForTimer(continueStory) {
@@ -18,6 +19,8 @@ export async function dragSlowly(plate: HTMLElement, distance: number) {
 
   fireEvent.mouseDown(plate, { buttons: 1, clientX, clientY })
   fireEvent.mouseMove(plate, halfway)
+  // React Native ignores a second move within the same millisecond.
+  await waitMilliseconds(BETWEEN_MOVES_MILLISECONDS)
   fireEvent.mouseMove(plate, end)
 
   await waitMilliseconds(RESTING_MILLISECONDS)

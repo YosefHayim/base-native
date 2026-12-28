@@ -35,6 +35,11 @@
       "notes": "What a screen reader says. Nothing is shown."
     },
     {
+      "name": "id",
+      "kind": "string",
+      "notes": "A Label with the same htmlFor names the checkbox. An iPhone needs label."
+    },
+    {
       "name": "checked",
       "kind": "CheckboxChecked",
       "notes": "Default false."

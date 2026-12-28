@@ -3,7 +3,10 @@ import {
   type ReactNode,
   type RefObject,
   useContext,
+  useId,
+  useLayoutEffect,
   useRef,
+  useState,
 } from 'react'
 import {
   Platform,
@@ -33,6 +36,12 @@ interface PopoverShared {
   // The panel stands at the anchor, and without one at the trigger.
   anchorRef: RefObject<ViewInstance | null>
   triggerRef: RefObject<ViewInstance | null>
+  // A screen reader calls the panel like its title, and without one like the
+  // button that opened it.
+  titleId: string
+  triggerId: string
+  hasTitle: boolean
+  tellHasTitle: (hasTitle: boolean) => void
 }
 
 interface PopoverProps {
@@ -58,6 +67,8 @@ interface PopoverAnchorProps {
 interface PopoverContentProps {
   children: ReactNode
   align?: PanelAlign
+  // What a screen reader calls the panel. Without it, its title or its button.
+  label?: string
   side?: PanelSide
   sideOffset?: number
   style?: StyleProp<ViewStyle>
@@ -89,6 +100,9 @@ export function Popover({
   const looks = useLooks(describeLooks)
   const anchorRef = useRef<ViewInstance | null>(null)
   const triggerRef = useRef<ViewInstance | null>(null)
+  const titleId = useId()
+  const triggerId = useId()
+  const [hasTitle, setHasTitle] = useState(false)
   const { isOpen, changeOpen } = useControlledOpen(
     open,
     defaultOpen,
@@ -98,7 +112,16 @@ export function Popover({
   return (
     <Entrance preset={entrance}>
       <sharedPopover.Provider
-        value={{ isOpen, changeOpen, anchorRef, triggerRef }}
+        value={{
+          isOpen,
+          changeOpen,
+          anchorRef,
+          triggerRef,
+          titleId,
+          triggerId,
+          hasTitle,
+          tellHasTitle: setHasTitle,
+        }}
       >
         <View style={[looks.root, style]}>{children}</View>
       </sharedPopover.Provider>
@@ -112,7 +135,7 @@ export function PopoverTrigger({
   style,
 }: PopoverTriggerProps) {
   const looks = useLooks(describeLooks)
-  const { isOpen, changeOpen, triggerRef } = usePopover()
+  const { isOpen, changeOpen, triggerRef, triggerId } = usePopover()
 
   return (
     <Pressable
@@ -121,6 +144,7 @@ export function PopoverTrigger({
       accessibilityState={{ expanded: isOpen }}
       aria-expanded={isOpen}
       aria-haspopup={pickDialogPopup()}
+      nativeID={triggerId}
       onPress={function togglePopover() {
         changeOpen(isOpen == false)
       }}
@@ -153,12 +177,25 @@ export function PopoverAnchor({ children, style }: PopoverAnchorProps) {
 export function PopoverContent({
   children,
   align = 'center',
+  label,
   side = 'bottom',
   sideOffset = PANEL_GAP,
   style,
 }: PopoverContentProps) {
   const looks = useLooks(describeLooks)
-  const { isOpen, changeOpen, anchorRef, triggerRef } = usePopover()
+  const { isOpen, changeOpen, anchorRef, triggerRef, ...popover } = usePopover()
+
+  function findNameId() {
+    if (label != null) {
+      return undefined
+    }
+
+    if (popover.hasTitle) {
+      return popover.titleId
+    }
+
+    return popover.triggerId
+  }
 
   return (
     <FloatingPanel
@@ -167,6 +204,8 @@ export function PopoverContent({
       gap={sideOffset}
       isOpen={isOpen}
       keys="dialog"
+      label={label}
+      labelledBy={findNameId()}
       onClose={function closePopover() {
         changeOpen(false)
       }}
@@ -187,8 +226,24 @@ export function PopoverHeader({ children, style }: PopoverHeaderProps) {
 
 export function PopoverTitle({ children, style }: PopoverTitleProps) {
   const looks = useLooks(describeLooks)
+  const { titleId, tellHasTitle } = usePopover()
 
-  return <Text style={[looks.title, style]}>{children}</Text>
+  useLayoutEffect(
+    function tellPanel() {
+      tellHasTitle(true)
+
+      return function forgetTitle() {
+        tellHasTitle(false)
+      }
+    },
+    [tellHasTitle],
+  )
+
+  return (
+    <Text nativeID={titleId} style={[looks.title, style]}>
+      {children}
+    </Text>
+  )
 }
 
 export function PopoverDescription({

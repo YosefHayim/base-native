@@ -32,7 +32,7 @@
     {
       "name": "htmlFor",
       "kind": "string",
-      "notes": "Accepted but does nothing; it links no field."
+      "notes": "The id of a Switch or Checkbox. A screen reader then calls it by these words. An iPhone needs label on the control as well."
     },
     {
       "name": "entrance",

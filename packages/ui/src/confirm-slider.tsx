@@ -36,11 +36,13 @@ declare module './language' {
 }
 
 interface ConfirmSliderWords {
+  pressAgain: string
   holdEnter: string
   doubleTap: string
 }
 
 const englishWords = {
+  pressAgain: 'Press again to confirm',
   // Only heard, with a screen reader.
   holdEnter: 'Press and hold Enter to confirm',
   doubleTap: 'Double tap to confirm',
@@ -60,8 +62,14 @@ interface ConfirmSliderProps {
   variant?: ConfirmSliderVariant
   disabled?: boolean
   hint?: string
+  pressAgainLabel?: string
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset
+}
+
+interface PressQuestion {
+  label: string
+  canBeAsked: boolean
 }
 
 interface SlideMove {
@@ -99,18 +107,22 @@ export function ConfirmSlider({
   variant = 'primary',
   disabled = false,
   hint,
+  pressAgainLabel,
   style,
   entrance,
 }: ConfirmSliderProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
-  const words = useWords('confirmSlider', englishWords)
+  const words = useWords('confirmSlider', englishWords, {
+    pressAgain: pressAgainLabel,
+  })
   const vibrate = useVibration()
   const isRightToLeft = useIsRightToLeft()
   const timeScale = useTimeScale()
 
   const [storedConfirmed, setStoredConfirmed] = useState(false)
   const [plateWidth, setPlateWidth] = useState(0)
+  const pressStart = useRef({ pageX: 0, pageY: 0 })
   const dragStart = useRef({ pageX: 0, progress: 0 })
   const hasFingerPressed = useRef(false)
   const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -119,6 +131,11 @@ export function ConfirmSlider({
   const isAtEnd = busy || isConfirmed
   const isLocked = disabled || isAtEnd
   const isSlide = gesture == 'slide'
+
+  const question = usePressQuestion({
+    label,
+    canBeAsked: isSlide && isLocked == false,
+  })
 
   const [progress] = useState(function createProgress() {
     return new Animated.Value(readRestingProgress(isAtEnd))
@@ -172,6 +189,10 @@ export function ConfirmSlider({
       return confirmedLabel
     }
 
+    if (question.isAsked) {
+      return words.pressAgain
+    }
+
     return label
   }
 
@@ -211,9 +232,45 @@ export function ConfirmSlider({
     holdTimer.current = setTimeout(confirm, HOLD_MILLISECONDS)
   }
 
+  function rememberPress(event: GestureResponderEvent) {
+    const { pageX, pageY } = event.nativeEvent
+
+    pressStart.current = { pageX, pageY }
+  }
+
+  function isPress(event: GestureResponderEvent) {
+    const { pageX, pageY } = event.nativeEvent
+    const movedAcross = pageX - pressStart.current.pageX
+    const movedDown = pageY - pressStart.current.pageY
+
+    return Math.hypot(movedAcross, movedDown) < SMALLEST_MOVE
+  }
+
+  function finishPress(event: GestureResponderEvent) {
+    if (isPress(event) == false) {
+      return
+    }
+
+    if (question.isAsked == false) {
+      vibrate('tick')
+      question.ask()
+      return
+    }
+
+    if (question.canBeAnswered()) {
+      confirm()
+    }
+  }
+
+  function leave() {
+    question.takeBack()
+    letGo()
+  }
+
   function startSliding(event: GestureResponderEvent) {
     const { pageX } = event.nativeEvent
 
+    rememberPress(event)
     dragStart.current = { pageX, progress: 0 }
 
     progress.stopAnimation(function rememberProgress(stoppedProgress) {
@@ -245,6 +302,7 @@ export function ConfirmSlider({
     }
 
     letGo()
+    finishPress(event)
   }
 
   function canTakeTouch() {
@@ -258,6 +316,15 @@ export function ConfirmSlider({
     onResponderRelease: finishSliding,
     onResponderTerminate: letGo,
     onResponderTerminationRequest: keepTouch,
+  }
+
+  // For a hand that cannot drag, two presses confirm as well. Holding does not: a
+  // thumb that rests on a payment must not pay it.
+  const pressTouches = {
+    onStartShouldSetResponder: canTakeTouch,
+    onResponderGrant: rememberPress,
+    onResponderRelease: finishPress,
+    onResponderTerminationRequest: giveTouchToScrolling,
   }
 
   const holdTouches = {
@@ -325,7 +392,7 @@ export function ConfirmSlider({
         accessibilityState={{ busy, disabled: isLocked }}
         accessible={true}
         onAccessibilityAction={confirm}
-        onBlur={letGo}
+        onBlur={leave}
         onKeyDown={handleKeyDown}
         onKeyUp={letGo}
         style={[
@@ -337,6 +404,7 @@ export function ConfirmSlider({
         ]}
         tabIndex={0}
         {...(Platform.OS == 'web' && webClicks)}
+        {...(isSlide && pressTouches)}
         {...(isSlide == false && holdTouches)}
       >
         <View style={wordsLooks}>
@@ -394,6 +462,55 @@ export function ConfirmSlider({
       </View>
     </Entrance>
   )
+}
+
+// Asks for a second press. The question belongs to the words it was asked about,
+// so a new price takes it back.
+function usePressQuestion({ label, canBeAsked }: PressQuestion) {
+  const [askedLabel, setAskedLabel] = useState<string | null>(null)
+  const isDoublePressOver = useRef(false)
+  const isAsked = canBeAsked && askedLabel == label
+
+  if (askedLabel != null && isAsked == false) {
+    setAskedLabel(null)
+  }
+
+  useEffect(
+    function waitForTheAnswer() {
+      isDoublePressOver.current = false
+
+      if (isAsked == false) {
+        return
+      }
+
+      const answerTimer = setTimeout(function takeAnswers() {
+        isDoublePressOver.current = true
+      }, DOUBLE_PRESS_MILLISECONDS)
+
+      const questionTimer = setTimeout(function takeBackQuestion() {
+        setAskedLabel(null)
+      }, QUESTION_MILLISECONDS)
+
+      return function stopWaiting() {
+        clearTimeout(answerTimer)
+        clearTimeout(questionTimer)
+      }
+    },
+    [isAsked],
+  )
+
+  return {
+    isAsked,
+    ask() {
+      setAskedLabel(label)
+    },
+    takeBack() {
+      setAskedLabel(null)
+    },
+    canBeAnswered() {
+      return isDoublePressOver.current
+    },
+  }
 }
 
 function PlateMark({
@@ -463,6 +580,12 @@ function pickTurn(isMotionReduced: boolean) {
 }
 
 const HOLD_MILLISECONDS = 1200
+const DOUBLE_PRESS_MILLISECONDS = 400
+const QUESTION_MILLISECONDS = 5000
+
+// A finger never holds quite still while it presses.
+const SMALLEST_MOVE = 8
+
 const RETURN_MILLISECONDS = 220
 const TURN_MILLISECONDS = 800
 

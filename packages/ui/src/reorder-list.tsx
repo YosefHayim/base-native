@@ -83,7 +83,8 @@ interface ReorderListProps<Item extends ReorderListItem> {
 interface Lift {
   id: string
   index: number
-  way: 'finger' | 'keys'
+  // By presses, the next press says where the row goes.
+  way: 'finger' | 'keys' | 'presses'
 }
 
 // Finger and list are measured on the screen, so the row stays under the finger
@@ -95,6 +96,8 @@ interface FingerDrag {
   listTop: number
   listScroll: number
   isWithFrame: boolean
+  // An earlier press picked the row up, so this one can put it down.
+  wasPickedUp: boolean
 }
 
 export function ReorderList<Item extends ReorderListItem>({
@@ -180,7 +183,8 @@ export function ReorderList<Item extends ReorderListItem>({
     onLiftedChange?.(lifted)
   })
 
-  const isLifted = lift != null
+  // A row that waits for the next press leaves the page free to scroll.
+  const isLifted = lift != null && lift.way != 'presses'
 
   // Also tells the end when the whole list leaves the screen, or the page
   // around it would stay locked.
@@ -285,6 +289,21 @@ export function ReorderList<Item extends ReorderListItem>({
       return
     }
 
+    const isOnlyPressed = isCarriedByFinger && wasOnlyPressed()
+
+    // The next touch on a whole row may be the start of scrolling, so only a
+    // handle waits for the press that says where the row goes.
+    if (isOnlyPressed && layout == 'row') {
+      bringBack()
+      return
+    }
+
+    if (isOnlyPressed) {
+      drag.current = null
+      setStoredLift({ ...lift, way: 'presses' })
+      return
+    }
+
     let landingIndex = lift.index
 
     if (isCarriedByFinger) {
@@ -294,6 +313,16 @@ export function ReorderList<Item extends ReorderListItem>({
     letGo()
     vibrate('tick')
     placeItem(lift.id, landingIndex)
+  }
+
+  function wasOnlyPressed() {
+    if (drag.current == null || drag.current.wasPickedUp) {
+      return false
+    }
+
+    const movedBy = Math.abs(drag.current.lastY - drag.current.startY)
+
+    return movedBy < SMALLEST_MOVE
   }
 
   function placeItem(id: string, toIndex: number) {
@@ -353,6 +382,14 @@ export function ReorderList<Item extends ReorderListItem>({
 
   function startPress(id: string, event: GestureResponderEvent) {
     const fingerY = readFingerY(event)
+    const isWaitingForPlace = lift?.way == 'presses'
+
+    if (lift != null && isWaitingForPlace && lift.id != id) {
+      letGo()
+      vibrate('tick')
+      placeItem(lift.id, findIndex(id))
+      return true
+    }
 
     drag.current = {
       startY: fingerY,
@@ -361,6 +398,7 @@ export function ReorderList<Item extends ReorderListItem>({
       listTop: readTopOnScreen(frameRef.current),
       listScroll: readScroll(),
       isWithFrame: false,
+      wasPickedUp: isWaitingForPlace,
     }
 
     if (layout == 'row') {

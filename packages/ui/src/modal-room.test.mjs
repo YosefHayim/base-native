@@ -11,7 +11,6 @@ const MENUS_WITHOUT_COVER = [
   'floating-panel.tsx',
   'hint.tsx',
   'morph-button-window.tsx',
-  'native-select.tsx',
 ]
 
 function stopsAtTheBars(source) {

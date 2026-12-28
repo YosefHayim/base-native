@@ -316,6 +316,11 @@
       "notes": "What a screen reader says for the switch. Nothing is shown."
     },
     {
+      "name": "id",
+      "kind": "string",
+      "notes": "A Label with the same htmlFor names the switch. An iPhone needs label."
+    },
+    {
       "name": "checked",
       "kind": "boolean",
       "notes": "Whether the switch is on. Required."
