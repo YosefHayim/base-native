@@ -47,8 +47,12 @@ async function bringForward(page, partName) {
 }
 
 // The built page counts nobody on this computer, so it gets a key of its own.
-async function openAskingFrontPage(settings) {
-  const page = await site.browser.newPage(settings)
+async function openAskingFrontPage({ viewport, theme }) {
+  const page = await site.browser.newPage({ viewport })
+
+  await page.addInitScript(function rememberTheme(themeMode) {
+    localStorage.setItem('touchmade-theme', themeMode)
+  }, theme)
 
   await page.route('**/*', async function answer(route) {
     const request = route.request()
@@ -363,15 +367,18 @@ describe('a part in the middle of the front page', function describeForwardPart(
   }, 30_000)
 
   test.each([
-    { viewport: laptop, colorScheme: 'light' },
-    { viewport: laptop, colorScheme: 'dark' },
-    { viewport: phone, colorScheme: 'light' },
-    { viewport: phone, colorScheme: 'dark' },
+    { viewport: laptop, theme: 'light' },
+    { viewport: laptop, theme: 'dark' },
+    { viewport: phone, theme: 'light' },
+    { viewport: phone, theme: 'dark' },
   ])(
-    'the question about counting visits can be answered beside a part at $viewport.width in $colorScheme',
-    async function keepsQuestion({ viewport, colorScheme }) {
-      const page = await openAskingFrontPage({ viewport, colorScheme })
+    'the question about counting visits can be answered beside a part at $viewport.width in $theme',
+    async function keepsQuestion({ viewport, theme }) {
+      const page = await openAskingFrontPage({ viewport, theme })
       const question = page.locator('.consent-card')
+      const pageTheme = await page.locator('html').getAttribute('data-theme')
+
+      expect(pageTheme).toBe(theme)
 
       await page
         .getByRole('button', { name: 'Try Order tracking screen' })
