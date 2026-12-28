@@ -23,6 +23,7 @@ export const compassFieldPlayground = createPlayground({
   ),
   kinds: {
     level: { type: 'number', least: 0, most: 1, step: 0.05 },
+    pointsTo: { type: 'number', least: 0, most: 360, step: 15 },
   },
   dataTypes: { state: 'VoiceOrbState' },
   leavesOut: ['defaultState'],

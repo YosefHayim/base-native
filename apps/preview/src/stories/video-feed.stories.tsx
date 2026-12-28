@@ -2,12 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect, waitFor } from 'storybook/test'
 
 import copy from '@/copy/video-feed.json'
-import { VideoFeedShowcase } from '@/pages/video-feed-showcase'
+import { FilmFeed } from '@/pages/video-feed-player'
 
 const meta = {
   title: 'Video feed',
-  component: VideoFeedShowcase,
-} satisfies Meta<typeof VideoFeedShowcase>
+  component: FilmFeed,
+  args: { height: 580, playing: true },
+} satisfies Meta<typeof FilmFeed>
 
 export default meta
 
@@ -71,6 +72,40 @@ async function moveWithKeys({ canvas, userEvent }: PlayStep) {
 
     return expect(place).toBeGreaterThanOrEqual(20)
   })
+}
+
+function findFilms(): HTMLVideoElement[] {
+  return Array.from(document.querySelectorAll('video'))
+}
+
+async function lookAroundWithoutPlaying({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Next clip' }))
+  await expect(
+    await canvas.findByRole('button', { name: `Play, ${TRAIN}` }),
+  ).toBeInTheDocument()
+
+  for (const film of findFilms()) {
+    await expect(film.paused).toBe(true)
+    await expect(film.networkState).toBe(HTMLMediaElement.NETWORK_IDLE)
+    await expect(film.readyState).toBe(HTMLMediaElement.HAVE_NOTHING)
+  }
+
+  await userEvent.click(canvas.getByRole('button', { name: `Play, ${TRAIN}` }))
+
+  await waitFor(async function onlyThisFilmMoves() {
+    const movingFilms = findFilms().filter(function isMoving(film) {
+      return film.paused == false && film.currentTime > 0
+    })
+
+    await expect(movingFilms).toHaveLength(1)
+  }, SLOW)
+}
+
+const SLOW = { timeout: 6000 }
+
+export const NothingPlaysBeforeAPress: Story = {
+  args: { playing: false },
+  play: lookAroundWithoutPlaying,
 }
 
 export const TapPausesAndPlays: Story = {

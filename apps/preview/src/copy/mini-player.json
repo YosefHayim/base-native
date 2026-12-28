@@ -5,79 +5,47 @@
   "showcaseHeading": "Windows After Rain",
   "showcaseBand": "Juniper Static",
   "showcaseYear": "Album, 2027",
-  "showcaseSongs": [
-    {
-      "id": "windows",
-      "title": "Eleven Small Windows",
-      "length": "3:12",
-      "seconds": 192
-    },
-    {
-      "id": "ferry",
-      "title": "Ferry Without a Name",
-      "length": "2:58",
-      "seconds": 178
-    },
-    {
-      "id": "umbrella",
-      "title": "Borrowed Umbrella",
-      "length": "3:36",
-      "seconds": 216
-    }
-  ],
+  "showcaseSongs": {
+    "windows": { "title": "Eleven Small Windows", "length": "0:46" },
+    "ferry": { "title": "Ferry Without a Name", "length": "0:46" },
+    "umbrella": { "title": "Borrowed Umbrella", "length": "0:45" }
+  },
   "ferryLines": [
     {
       "id": "colour",
       "text": "A ferry without a name",
-      "start": 6,
+      "start": 7,
       "end": 10
     },
     {
       "id": "rain",
       "text": "painted the colour of rain",
-      "start": 10.5,
-      "end": 15
+      "start": 10.4,
+      "end": 13.5
     },
     {
       "id": "goes",
       "text": "goes where the water is going",
-      "start": 16,
-      "end": 20.5
+      "start": 13.9,
+      "end": 16.9
     },
     {
       "id": "same",
       "text": "and comes back the same",
-      "start": 21,
-      "end": 25.5
+      "start": 17.3,
+      "end": 20.3
     },
     {
       "id": "coin",
       "text": "I gave the man a coin for the crossing",
-      "start": 34,
-      "end": 39
+      "start": 20.7,
+      "end": 23.8
     },
     {
       "id": "moon",
       "text": "He gave me the moon in return",
-      "start": 40,
-      "end": 45
-    }
-  ],
-  "umbrellaLines": [
-    { "id": "left", "text": "You left your umbrella", "start": 4, "end": 8 },
-    { "id": "hook", "text": "It hangs by the door", "start": 8.5, "end": 12 },
-    {
-      "id": "weather",
-      "text": "I borrow the weather",
-      "start": 13,
-      "end": 17
-    },
-    { "id": "yours", "text": "to call it yours", "start": 17.5, "end": 22 },
-    {
-      "id": "dry",
-      "text": "Half of me dry, half of me not",
-      "start": 30,
-      "end": 35
+      "start": 24.1,
+      "end": 27.4
     }
   ],
   "showcaseHomeTab": "Home",
@@ -93,8 +61,8 @@
   "hebrewBand": "להקת הגג",
   "hebrewPanel": "מילים",
   "hebrewOpen": "פתיחת הנגן",
-  "talkName": "A talk, without a panel",
-  "talkApi": "defaultOpen\n<AudioPlayer chapters={chapters} />",
+  "partsName": "A song in parts, without a panel",
+  "partsApi": "defaultOpen\n<AudioPlayer chapters={parts} />",
   "playgroundTitle": "Pink Grapefruit",
   "playgroundBand": "The Late Breakfast",
   "playgroundPhotoAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
@@ -131,6 +99,11 @@
       "name": "onPlayingChange",
       "kind": "(playing: boolean) => void",
       "notes": "Runs on play and pause on the bar. Required."
+    },
+    {
+      "name": "loading",
+      "kind": "boolean",
+      "notes": "Play was pressed and the sound is still on its way. The pause mark becomes a turning ring. Off by default."
     },
     {
       "name": "position",

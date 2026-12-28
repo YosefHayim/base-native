@@ -5,141 +5,80 @@
   "showcaseSong": "Eleven Small Windows",
   "showcaseBand": "Juniper Static",
   "showcaseCover": "Cover of Eleven Small Windows",
-  "showcaseSeconds": 192,
   "showcaseLines": [
     {
       "id": "across",
       "text": "Eleven small windows across from my own",
-      "start": 8,
-      "end": 12.6
+      "start": 5.9,
+      "end": 8.4
     },
     {
       "id": "lamp",
       "text": "each with a lamp and a life of its own",
-      "start": 13,
-      "end": 17.4
+      "start": 8.8,
+      "end": 11.2
     },
     {
       "id": "dancing",
       "text": "Somebody’s dancing with nobody there",
-      "start": 18,
-      "end": 22.4
+      "start": 11.6,
+      "end": 14.1
     },
     {
       "id": "hair",
       "text": "somebody’s cutting her grandmother’s hair",
-      "start": 23,
-      "end": 27.4
-    },
-    {
-      "id": "kettle",
-      "text": "I put the kettle on, I stay up late",
-      "start": 28,
-      "end": 32.6
-    },
-    {
-      "id": "keep",
-      "text": "Keep a light on, keep a light on",
-      "start": 39,
-      "end": 43.6,
-      "wordStarts": [39, 39.3, 39.5, 40.1, 41.2, 41.5, 41.7, 42.3]
-    },
-    {
-      "id": "street",
-      "text": "I can read the whole street by the glow",
-      "start": 44,
-      "end": 48.6
-    },
-    {
-      "id": "stairs",
-      "text": "If you ever get home and the stairs are too long",
-      "start": 49,
-      "end": 54.4
-    },
-    {
-      "id": "know",
-      "text": "there are eleven small windows that know",
-      "start": 55,
-      "end": 60.6
-    },
-    {
-      "id": "baker",
-      "text": "The baker goes out when the others come in",
-      "start": 72,
-      "end": 76.6
+      "start": 14.5,
+      "end": 17
     },
     {
       "id": "violin",
       "text": "The boy on the third floor is learning violin",
-      "start": 77,
-      "end": 81.6
+      "start": 17.3,
+      "end": 19.9
     },
     {
       "id": "note",
       "text": "One note, then another, then one he forgot",
-      "start": 82,
-      "end": 86.6
+      "start": 20.2,
+      "end": 22.7
     },
     {
-      "id": "listen",
-      "text": "and all of us listen, and none of us stop",
-      "start": 87,
-      "end": 91.6
+      "id": "kettle",
+      "text": "I put the kettle on, I stay up late",
+      "start": 23.1,
+      "end": 25.5
     },
     {
-      "id": "rain",
-      "text": "The rain writes its letters on everyone’s glass",
-      "start": 92,
-      "end": 96.6
+      "id": "keep",
+      "text": "Keep a light on, keep a light on",
+      "start": 25.9,
+      "end": 28.4,
+      "wordStarts": [25.9, 26.1, 26.2, 26.5, 27.1, 27.3, 27.4, 27.7]
     },
     {
-      "id": "strangers",
-      "text": "We’re strangers, but not the kind that pass",
-      "start": 97,
-      "end": 102
+      "id": "street",
+      "text": "I can read the whole street by the glow",
+      "start": 28.8,
+      "end": 31.3
+    },
+    {
+      "id": "stairs",
+      "text": "If you ever get home and the stairs are too long",
+      "start": 31.6,
+      "end": 34.2
+    },
+    {
+      "id": "know",
+      "text": "there are eleven small windows that know",
+      "start": 34.5,
+      "end": 37
     },
     {
       "id": "keep-again",
       "text": "Keep a light on, keep a light on",
-      "start": 110,
-      "end": 114.6,
-      "wordStarts": [110, 110.3, 110.5, 111.1, 112.2, 112.5, 112.7, 113.3]
-    },
-    {
-      "id": "street-again",
-      "text": "I can read the whole street by the glow",
-      "start": 115,
-      "end": 119.6
-    },
-    {
-      "id": "know-again",
-      "text": "There are eleven small windows that know",
-      "start": 120,
-      "end": 126
-    },
-    {
-      "id": "nine",
-      "text": "Ten little windows, and then there are nine",
-      "start": 146,
-      "end": 151
-    },
-    {
-      "id": "morning",
-      "text": "Somebody’s morning is starting on time",
-      "start": 152,
-      "end": 157
-    },
-    {
-      "id": "burning",
-      "text": "I leave mine burning, I’m not going to bed",
-      "start": 158,
-      "end": 163
-    },
-    {
-      "id": "counting",
-      "text": "in case you are counting them too instead",
-      "start": 164,
-      "end": 170
+      "start": 37.3,
+      "end": 40,
+      "wordStarts": [37.3, 37.5, 37.6, 37.9, 38.5, 38.7, 38.8, 39.1]
     }
   ],
   "exampleTitle": "Examples",
@@ -163,17 +102,22 @@
     {
       "id": "umbrella",
       "text": "You left your umbrella",
-      "start": 0,
-      "end": 3
+      "start": 16.6,
+      "end": 19.9
     },
-    { "id": "hook", "text": "It hangs by the door", "start": 3.5, "end": 6.5 },
+    {
+      "id": "hook",
+      "text": "It hangs by the door",
+      "start": 20.7,
+      "end": 24
+    },
     {
       "id": "weather",
       "text": "I borrow the weather",
-      "start": 7,
-      "end": 10
+      "start": 24.8,
+      "end": 28.1
     },
-    { "id": "yours", "text": "to call it yours", "start": 10.5, "end": 14 }
+    { "id": "yours", "text": "to call it yours", "start": 29, "end": 33 }
   ],
   "playgroundLines": [
     { "id": "window", "text": "One window is still lit", "start": 0, "end": 4 },

@@ -5,6 +5,7 @@ import {
   I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
+  PixelRatio,
   Platform,
   type StyleProp,
   StyleSheet,
@@ -14,16 +15,37 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
-import { keepBetween } from './voice-note-rules'
+import {
+  countBars,
+  pickBarSizes,
+  snapToPixels,
+  swellAtHead,
+} from './sharp-bars'
+import { mixNumbers, useGlide } from './use-glide'
+import { useReducedMotion } from './use-reduced-motion'
+import { fitLevels, keepBetween, readLatestLevels } from './voice-note-rules'
 import { scrollsUpAndDown } from './web-touches'
 
 interface VoiceNoteWaveProps {
-  bars: number[]
+  levels: number[]
+  // The whole note, or while recording only what was heard last.
+  shows?: 'whole' | 'latest'
+  playing?: boolean
   // Shares of the whole, from 0 to 1.
   played?: number
   from?: number
   to?: number
   scatter?: Animated.Value
+}
+
+interface VoiceNoteBarProps {
+  // Where it begins, and how much of it is played, in points.
+  start: number
+  width: number
+  playedWidth: number
+  halfHeight: number
+  isTrimmedAway: boolean
+  fall: ReturnType<typeof describeFall> | null
 }
 
 interface VoiceNoteSliderProps {
@@ -38,7 +60,8 @@ interface VoiceNoteSliderProps {
 }
 
 interface WaveTrackProps {
-  bars: number[]
+  levels: number[]
+  playing: boolean
   seconds: number
   position: number
   start: number
@@ -54,36 +77,103 @@ interface WaveTrackProps {
 type Grabbed = 'position' | 'start' | 'end'
 
 export function VoiceNoteWave({
-  bars,
+  levels,
+  shows = 'whole',
+  playing = false,
   played = 1,
   from = 0,
   to = 1,
   scatter,
 }: VoiceNoteWaveProps) {
   const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+  const [width, setWidth] = useState(0)
+
+  // With less motion the bars stay as they are.
+  const wantedLiveliness = Number(playing && isMotionReduced == false)
+  const liveliness = useGlide({
+    start: wantedLiveliness,
+    target: wantedLiveliness,
+    mix: mixNumbers,
+  })
+
+  const pixelDensity = PixelRatio.get()
+  const { barWidth, barStep } = pickBarSizes(pixelDensity)
+  const barCount = countBars(width, { barWidth, barStep })
+  const playedPlace = snapToPixels(played * width, pixelDensity)
+
+  function readBars() {
+    if (shows == 'latest') {
+      return readLatestLevels(levels, barCount)
+    }
+
+    return fitLevels(levels, barCount)
+  }
+
+  const bars = swellAtHead({
+    bars: readBars(),
+    playedBars: playedPlace / barStep,
+    liveliness,
+  })
+
+  function rememberWidth(event: LayoutChangeEvent) {
+    setWidth(event.nativeEvent.layout.width)
+  }
 
   return (
-    <View aria-hidden={true} style={looks.wave}>
+    <View aria-hidden={true} onLayout={rememberWidth} style={looks.wave}>
       {Array.from(bars.entries(), function drawBar([barNumber, level]) {
-        const share = (barNumber + 0.5) / bars.length
-        const height = 3 + level * (WAVE_HEIGHT - 7)
-        const isTrimmedAway = share < from || share > to
-        const isAhead = share > played
+        const start = barNumber * barStep
+        const share = (start + barWidth / 2) / width
+        const wantedHalf = QUIET_HALF + level * (LOUDEST_HALF - QUIET_HALF)
+        let fall = null
+
+        if (scatter != null) {
+          fall = describeFall(scatter, barNumber, bars.length)
+        }
 
         return (
-          <Animated.View
+          <VoiceNoteBar
+            fall={fall}
+            halfHeight={snapToPixels(wantedHalf, pixelDensity)}
+            isTrimmedAway={share < from || share > to}
             key={barNumber}
-            style={[
-              looks.bar,
-              isAhead && looks.aheadBar,
-              isTrimmedAway && looks.trimmedBar,
-              { height },
-              scatter != null && describeFall(scatter, barNumber, bars.length),
-            ]}
+            playedWidth={keepBetween(playedPlace - start, 0, barWidth)}
+            start={start}
+            width={barWidth}
           />
         )
       })}
     </View>
+  )
+}
+
+// The played color ends inside the bar, exactly where the sound is.
+function VoiceNoteBar({
+  start,
+  width,
+  playedWidth,
+  halfHeight,
+  isTrimmedAway,
+  fall,
+}: VoiceNoteBarProps) {
+  const looks = useLooks(describeLooks)
+  const size = {
+    start,
+    top: WAVE_HEIGHT / 2 - halfHeight,
+    width,
+    height: halfHeight * 2,
+    borderRadius: width / 2,
+  }
+
+  return (
+    <Animated.View
+      style={[looks.bar, isTrimmedAway && looks.trimmedBar, size, fall]}
+    >
+      {isTrimmedAway == false && (
+        <View style={[looks.playedBar, { width: playedWidth }]} />
+      )}
+    </Animated.View>
   )
 }
 
@@ -118,7 +208,8 @@ function describeFall(
 }
 
 export function VoiceNoteWaveTrack({
-  bars,
+  levels,
+  playing,
   seconds,
   position,
   start,
@@ -234,9 +325,10 @@ export function VoiceNoteWaveTrack({
       {/* The drawing takes no touches, so the place is measured on the track. */}
       <View pointerEvents="none">
         <VoiceNoteWave
-          bars={bars}
           from={start / length}
+          levels={levels}
           played={position / length}
+          playing={playing}
           to={end / length}
         />
 
@@ -397,25 +489,27 @@ export function useIsRightToLeft(): boolean {
 }
 
 const WAVE_HEIGHT = 36
+// Half the height of a bar where nothing is heard, and of the loudest one.
+const QUIET_HALF = 1.5
+const LOUDEST_HALF = 17
 const HANDLE_REACH = 22
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     wave: {
       height: WAVE_HEIGHT,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
     },
     bar: {
-      width: 2.5,
-      flexShrink: 1,
-      marginHorizontal: 0.25,
-      borderRadius: 2,
-      backgroundColor: design.primary,
-    },
-    aheadBar: {
+      position: 'absolute',
+      overflow: 'hidden',
       backgroundColor: design.switchTrack,
+    },
+    playedBar: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      start: 0,
+      backgroundColor: design.primary,
     },
     trimmedBar: {
       backgroundColor: design.border,

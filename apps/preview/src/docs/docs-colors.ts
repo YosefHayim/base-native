@@ -1,5 +1,14 @@
 import { Platform } from 'react-native'
 
+import { darkMetalColors, lightMetalColors } from '../devices/device-colors'
+import { componentPageRules } from './component-page-rules'
+import { headerMenuRules } from './header-menu/header-menu-rules'
+import { liquidRules } from './list-liquid/liquid-rules'
+import { newsRules } from './news/news-rules'
+import { pageTurnRules } from './page-turn/page-turn-rules'
+import { scrollRules } from './scroll-rules'
+import { signRules } from './signs/sign-rules'
+
 const lightDocsColors = {
   accent: '#0a7a4a',
   accentSoft: '#e4f4ec',
@@ -15,6 +24,9 @@ const lightDocsColors = {
   codeText: '#1c7a4d',
   codeName: '#2b50e2',
   dotRim: 'rgba(255, 255, 255, 0.16)',
+  newsGround: '#0b241a',
+  newsWords: '#ffffff',
+  newsAccent: '#7fe3b4',
 }
 
 const darkDocsColors: typeof lightDocsColors = {
@@ -32,6 +44,9 @@ const darkDocsColors: typeof lightDocsColors = {
   codeText: '#6fcf9b',
   codeName: '#8fa8ff',
   dotRim: 'rgba(255, 255, 255, 0.4)',
+  newsGround: '#12291f',
+  newsWords: '#f4faf7',
+  newsAccent: '#4ade99',
 }
 
 // The things on the front page: the laptop, the glass of the three devices and
@@ -84,8 +99,46 @@ const darkDeviceColors: typeof lightDeviceColors = {
   plateShade: 'rgba(0, 0, 0, 0.6)',
 }
 
+// The stage of a component page: a wall, a floor and one large soft light.
+const lightStageColors = {
+  wall: '#e4e5e9',
+  wallEdge: '#d2d4da',
+  wallLight: 'rgba(255, 255, 255, 0.92)',
+  beam: 'rgba(255, 255, 255, 0.7)',
+  floorFar: 'rgba(160, 164, 176, 0.4)',
+  floorNear: 'rgba(255, 255, 255, 0.66)',
+  stageShade: 'rgba(24, 28, 44, 0.34)',
+  stageRim: 'rgba(255, 255, 255, 0.9)',
+  stageWords: 'rgba(24, 24, 27, 0.72)',
+  exampleWall: '#eff0f3',
+  exampleLight: '#ffffff',
+  thumb: '#ffffff',
+  thumbShade: 'rgba(15, 18, 30, 0.12)',
+  seeThroughSurface: 'rgba(255, 255, 255, 0.84)',
+  codeChange: 'rgba(28, 160, 96, 0.2)',
+}
+
+const darkStageColors: typeof lightStageColors = {
+  wall: '#1a1b20',
+  wallEdge: '#0f1013',
+  wallLight: 'rgba(136, 142, 162, 0.42)',
+  beam: 'rgba(190, 198, 222, 0.11)',
+  floorFar: 'rgba(0, 0, 0, 0.55)',
+  floorNear: 'rgba(136, 142, 162, 0.26)',
+  stageShade: 'rgba(0, 0, 0, 0.85)',
+  stageRim: 'rgba(255, 255, 255, 0.2)',
+  stageWords: 'rgba(250, 250, 250, 0.72)',
+  exampleWall: '#0d0e11',
+  exampleLight: '#1d1f26',
+  thumb: '#34343b',
+  thumbShade: 'rgba(0, 0, 0, 0.4)',
+  seeThroughSurface: 'rgba(16, 16, 19, 0.84)',
+  codeChange: 'rgba(74, 222, 153, 0.22)',
+}
+
 type DocsColorName = keyof typeof lightDocsColors
 type DeviceColorName = keyof typeof lightDeviceColors
+type StageColorName = keyof typeof lightStageColors
 
 function readDocsColor(colorName: DocsColorName): string {
   if (Platform.OS == 'web') {
@@ -103,6 +156,14 @@ export function readDeviceColor(colorName: DeviceColorName): string {
   return lightDeviceColors[colorName]
 }
 
+export function readStageColor(colorName: StageColorName): string {
+  if (Platform.OS == 'web') {
+    return `var(--docs-${colorName})`
+  }
+
+  return lightStageColors[colorName]
+}
+
 function writeVariables(colors: Record<string, string>): string {
   return Object.entries(colors)
     .map(function writeVariable([colorName, color]) {
@@ -115,11 +176,15 @@ export function createDocsStyleSheet(): string {
   const lightVariables = writeVariables({
     ...lightDocsColors,
     ...lightDeviceColors,
+    ...lightStageColors,
+    ...lightMetalColors,
   })
 
   const darkVariables = writeVariables({
     ...darkDocsColors,
     ...darkDeviceColors,
+    ...darkStageColors,
+    ...darkMetalColors,
   })
 
   return [
@@ -138,15 +203,18 @@ export function createDocsStyleSheet(): string {
     '#front-wall-section{overflow:clip}',
     '#front-wall{mask-image:linear-gradient(#000 82%,transparent 98%)}',
     '#front-design-bar{position:sticky;bottom:24px}',
-    // The built page must already look right, before a script knows the window.
-    '@media (width < 1240px){#page-links-column{display:none}}',
-    '@media (width >= 1240px){#component-page{justify-content:flex-start}}',
+    ...componentPageRules,
+    ...signRules,
+    ...liquidRules,
+    ...scrollRules,
+    ...headerMenuRules,
+    ...newsRules,
     // Three boxes a row, or two when three would be narrower than 150 pixels.
     '#theme-effects-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(33% - 11px,min(150px,50% - 8px)),1fr))}',
     'a{transition:color .2s,background-color .2s,border-color .2s,opacity .2s}',
+    ...pageTurnRules,
     // A new page would come in with the old colors of its links, still fading.
     'html:active-view-transition a{transition:none}',
-    '@keyframes docsPageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
     '@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}',
   ].join('')
 }
@@ -166,6 +234,9 @@ export const docsColors = {
   codeText: readDocsColor('codeText'),
   codeName: readDocsColor('codeName'),
   dotRim: readDocsColor('dotRim'),
+  newsGround: readDocsColor('newsGround'),
+  newsWords: readDocsColor('newsWords'),
+  newsAccent: readDocsColor('newsAccent'),
 }
 
 export function pickCodeFont(): string {

@@ -1,34 +1,63 @@
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
-import { SunPath } from 'touchmade/sun-path'
+import { SunPath, type SunPathMark } from 'touchmade/sun-path'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/sun-path.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { useMyPlace } from '@/place/my-place'
+import type { RememberedPlace } from '@/place/remembered-place'
+import { readSunDay, type SunDay, writeClock } from '@/place/sun-times'
+import { UseMyLocation } from '@/place/use-my-location'
+
+interface ShownDay extends SunDay {
+  title: string
+  date: string
+  label: string
+  plan: string
+  marks: readonly SunPathMark[]
+}
 
 export function SunPathShowcase() {
-  const [minute, setMinute] = useState(NOW)
+  const { place } = useMyPlace()
 
-  const light = describeLight(minute)
+  // Another place starts at its own hour again.
+  return <DayAtPlace key={place?.savedAt} place={place} />
+}
+
+interface DayAtPlaceProps {
+  place: RememberedPlace | null
+}
+
+function DayAtPlace({ place }: DayAtPlaceProps) {
+  const [day] = useState(function readDay() {
+    return describeDay(place)
+  })
+  const [minute, setMinute] = useState(day.now)
+
+  const light = describeLight(minute, day)
 
   function goBackToNow() {
-    setMinute(NOW)
+    setMinute(day.now)
   }
 
   return (
     <ShowcaseSheet>
       <View style={looks.heading}>
-        <Text style={looks.title}>{copy.showcaseTitle}</Text>
-        <Text style={looks.line}>{copy.showcaseDate}</Text>
+        <Text style={looks.title}>{day.title}</Text>
+        <Text style={looks.line}>{day.date}</Text>
       </View>
 
+      <UseMyLocation reason={copy.placeReason} />
+
       <SunPath
-        label={copy.showcaseLabel}
-        marks={MARKS}
+        label={day.label}
+        marks={day.marks}
         onValueChange={setMinute}
-        sunrise={SUNRISE}
-        sunset={SUNSET}
+        sunrise={day.sunrise}
+        sunset={day.sunset}
         value={minute}
       />
 
@@ -37,13 +66,13 @@ export function SunPathShowcase() {
           {light.duration}
           <Text style={looks.lightWords}>{` ${light.words}`}</Text>
         </Text>
-        <Text style={looks.line}>{copy.showcasePlan}</Text>
+        <Text style={looks.line}>{day.plan}</Text>
       </View>
 
       <Button
-        disabled={minute == NOW}
+        disabled={minute == day.now}
         entrance="none"
-        label={copy.showcaseNow}
+        label={`${copy.showcaseNow} ${writeClock(day.now)}`}
         onPress={goBackToNow}
         variant="outline"
       />
@@ -51,31 +80,65 @@ export function SunPathShowcase() {
   )
 }
 
-const NOW = 1105
-const SUNRISE = 371
-const SUNSET = 1265
 const MINUTES_IN_DAY = 1440
-const MARKS = [{ minute: 1180, label: copy.showcaseMark }]
 
-function describeLight(minute: number) {
-  if (minute < SUNRISE) {
-    return {
-      duration: writeDuration(SUNRISE - minute),
-      words: copy.showcaseUntil,
-    }
+const dayInLisbon: ShownDay = {
+  title: copy.showcaseTitle,
+  date: copy.showcaseDate,
+  label: copy.showcaseLabel,
+  plan: copy.showcasePlan,
+  marks: [{ minute: 1180, label: copy.showcaseMark }],
+  now: 1105,
+  sunrise: 371,
+  sunset: 1265,
+}
+
+function describeDay(place: RememberedPlace | null): ShownDay {
+  if (place == null) {
+    return dayInLisbon
   }
 
-  if (minute < SUNSET) {
+  const today = new Date()
+
+  return {
+    ...readSunDay(place, today),
+    title: copy.myPlaceTitle,
+    date: today.toLocaleDateString('en-GB', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }),
+    label: copy.myPlaceLabel,
+    plan: copy.myPlacePlan,
+    marks: [],
+  }
+}
+
+function describeLight(minute: number, { sunrise, sunset }: SunDay) {
+  const minutesToSunset = countMinutesUntil(sunset, minute)
+  const minutesToSunrise = countMinutesUntil(sunrise, minute)
+
+  if (minutesToSunset < minutesToSunrise) {
     return {
-      duration: writeDuration(SUNSET - minute),
+      duration: writeDuration(minutesToSunset),
       words: copy.showcaseLeft,
     }
   }
 
   return {
-    duration: writeDuration(SUNRISE + MINUTES_IN_DAY - minute),
+    duration: writeDuration(minutesToSunrise),
     words: copy.showcaseUntil,
   }
+}
+
+// The next one can be tomorrow. At the very minute itself it is a day away.
+function countMinutesUntil(moment: number, minute: number): number {
+  if (moment > minute) {
+    return moment - minute
+  }
+
+  return moment + MINUTES_IN_DAY - minute
 }
 
 function writeDuration(minutes: number): string {

@@ -6,6 +6,7 @@ import {
   I18nManager,
   type KeyDownEvent,
   type LayoutChangeEvent,
+  PixelRatio,
   Platform,
   type StyleProp,
   StyleSheet,
@@ -28,6 +29,14 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
+import {
+  type BarSizes,
+  countBars,
+  pickBarSizes,
+  snapToPixels,
+  swellAtHead,
+} from './sharp-bars'
+import { mixNumbers, useGlide } from './use-glide'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { scrollsUpAndDown } from './web-touches'
 
@@ -42,6 +51,7 @@ interface AudioPlayerWaveProps {
   levels: readonly number[]
   seconds: number
   position: number
+  playing: boolean
   chapters: readonly AudioChapter[]
   scrub: Scrub | null
   label: string
@@ -60,13 +70,15 @@ interface FingerHold {
 
 interface WaveOutline {
   bars: readonly number[]
-  width: number
+  sizes: BarSizes
+  pixelDensity: number
 }
 
 export function AudioPlayerWave({
   levels,
   seconds,
   position,
+  playing,
   chapters,
   scrub,
   label,
@@ -91,12 +103,29 @@ export function AudioPlayerWave({
 
   const { headPlace, zoom } = scrub ?? opened
   const view = pickWaveView({ position, headPlace, zoom, seconds, width })
-  const barCount = Math.floor(width / BAR_STEP)
-  const outline = drawBars({
-    bars: readWaveBars({ levels, seconds, view, barCount }),
-    width,
+  const pixelDensity = PixelRatio.get()
+  const sizes = pickBarSizes(pixelDensity)
+  const barCount = countBars(width, sizes)
+  const playedPlace = findPlace(position, view, width)
+  const playedWidth = snapToPixels(playedPlace, pixelDensity)
+
+  // With less motion the bars stay as they are.
+  const wantedLiveliness = Number(playing && isMotionReduced == false)
+  const liveliness = useGlide({
+    start: wantedLiveliness,
+    target: wantedLiveliness,
+    mix: mixNumbers,
   })
-  const playedWidth = findPlace(position, view, width)
+
+  const outline = drawBars({
+    bars: swellAtHead({
+      bars: readWaveBars({ levels, seconds, view, barCount }),
+      playedBars: playedPlace / sizes.barStep,
+      liveliness,
+    }),
+    sizes,
+    pixelDensity,
+  })
 
   useEffect(
     function followClosing() {
@@ -318,10 +347,20 @@ export function AudioPlayerWave({
       tabIndex={0}
     >
       <View aria-hidden={true} pointerEvents="none" style={looks.drawing}>
-        <WaveBars color={design.switchTrack} outline={outline} width={width} />
+        <WaveBars
+          barWidth={sizes.barWidth}
+          color={design.switchTrack}
+          outline={outline}
+          width={width}
+        />
 
         <View style={[looks.played, { width: playedWidth }]}>
-          <WaveBars color={design.primary} outline={outline} width={width} />
+          <WaveBars
+            barWidth={sizes.barWidth}
+            color={design.primary}
+            outline={outline}
+            width={width}
+          />
         </View>
 
         {width > 0 && (
@@ -360,9 +399,10 @@ interface WaveBarsProps {
   color: string
   outline: string
   width: number
+  barWidth: number
 }
 
-function WaveBars({ color, outline, width }: WaveBarsProps) {
+function WaveBars({ color, outline, width, barWidth }: WaveBarsProps) {
   const looks = useLooks(describeLooks)
 
   return (
@@ -372,7 +412,7 @@ function WaveBars({ color, outline, width }: WaveBarsProps) {
           d={outline}
           stroke={color}
           strokeLinecap="round"
-          strokeWidth={BAR_WIDTH}
+          strokeWidth={barWidth}
         />
       </Svg>
     </View>
@@ -417,15 +457,18 @@ function findChapterPlace(
   return findPlace(chapter.start, view, width)
 }
 
-function drawBars({ bars, width }: WaveOutline): string {
+function drawBars({ bars, sizes, pixelDensity }: WaveOutline): string {
   const middle = WAVE_HEIGHT / 2
-  const step = width / Math.max(bars.length, 1)
+  // A line ends in a half circle, which is part of the height of its bar.
+  const roundEnd = sizes.barWidth / 2
+  const loudest = middle - 1
 
   return Array.from(bars.entries(), function drawBar([barNumber, level]) {
-    const reach = QUIET_REACH + level * (middle - QUIET_REACH - BAR_WIDTH)
-    const place = ((barNumber + 0.5) * step).toFixed(2)
+    const wantedHalf = QUIET_HALF + level * (loudest - QUIET_HALF)
+    const half = snapToPixels(wantedHalf, pixelDensity) - roundEnd
+    const place = (barNumber * sizes.barStep + roundEnd).toFixed(3)
 
-    return `M${place} ${(middle - reach).toFixed(2)}V${(middle + reach).toFixed(2)}`
+    return `M${place} ${(middle - half).toFixed(3)}V${(middle + half).toFixed(3)}`
   }).join('')
 }
 
@@ -469,9 +512,8 @@ export function useIsRightToLeft(): boolean {
 }
 
 const WAVE_HEIGHT = 56
-const BAR_WIDTH = 2.5
-const BAR_STEP = 5
-const QUIET_REACH = 0.8
+// Half the height of a bar where nothing is heard.
+const QUIET_HALF = 2
 
 const SCRUB_START = 4
 const CLOSE_MILLISECONDS = 320

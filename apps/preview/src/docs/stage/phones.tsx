@@ -1,0 +1,230 @@
+import { type ReactNode, useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+
+import en from '@/en.json'
+
+import { docsColors, readStageColor } from '../docs-colors'
+import { type PhoneKind, PhoneStage } from '../phone-stage'
+import type { Playground } from '../playground-section/playground'
+import { type Segment, Segments } from '../segments'
+import { AndroidPhoneSign, BothPhonesSign, IphoneSign } from '../website-signs'
+import { DeviceWindow } from './device-window'
+import { FittedPiece } from './fitted-piece'
+import { GlidingPhone } from './gliding-phone'
+import { type PhoneChoice, readPhoneChoice } from './phone-choice'
+import { pickPhonesThatFit, placePhones } from './phone-places'
+import { ShownPiece } from './shown-piece'
+import { LEAST_TIMES_ON_PHONE, phoneRoom } from './stage-sizes'
+import {
+  ScreenGroundContext,
+  type StageRoom,
+  type StageState,
+} from './stage-state'
+import { useWasBuiltAhead } from './use-was-built-ahead'
+
+interface PhonesProps {
+  title: string
+  showcase: ReactNode
+  playground: Playground | null
+  stageState: StageState
+  room: StageRoom
+  isRoomKnown: boolean
+  // How far the title and the command box reach down beside the phones.
+  wordsBesideHeight: number
+  // Null until somebody chooses.
+  chosenPhones: PhoneChoice | null
+  onChoose: (phones: PhoneChoice) => void
+}
+
+const phoneSegments: Segment<PhoneChoice>[] = [
+  { name: 'iphone', label: en.stageIphone, sign: <IphoneSign /> },
+  { name: 'android', label: en.stageAndroid, sign: <AndroidPhoneSign /> },
+  { name: 'both', label: en.stageBothPhones, sign: <BothPhonesSign /> },
+]
+
+const phoneKinds: PhoneKind[] = ['iphone', 'android']
+
+// How far the shadow of a phone can be seen below it.
+const SHADOW_HEIGHT = 80
+
+// The iPhone, the Android phone or both, each with an app of its own. The switch
+// and the hint stay where they are, and every phone stands on the same ground.
+export function Phones({
+  title,
+  showcase,
+  playground,
+  stageState,
+  room,
+  isRoomKnown,
+  wordsBesideHeight,
+  chosenPhones,
+  onChoose,
+}: PhonesProps) {
+  const wasBuiltAhead = useWasBuiltAhead()
+  const [hint, setHint] = useState<string | undefined>()
+  const [chosenAt, setChosenAt] = useState(0)
+
+  const isWaiting = wasBuiltAhead && isRoomKnown == false
+  let choice = chosenPhones ?? pickPhonesThatFit(room.width)
+
+  // The saved choice arrives one drawing later than the size of the room.
+  if (chosenPhones == null && isRoomKnown) {
+    choice = readPhoneChoice() ?? choice
+  }
+
+  const { phonesTop, shadowHeight } = phoneRoom
+  let phonesHeight = room.height - phonesTop - shadowHeight
+
+  // EarlyFit has counted with the drawing of the built page, without a hint.
+  if (hint != null && isWaiting == false) {
+    phonesHeight = room.height - phoneRoom.heightAroundPhones
+  }
+
+  const { phoneWidth, phoneHeight, rowWidth, places } = placePhones({
+    choice,
+    room: { width: room.width, height: phonesHeight },
+    wordsHeight: Math.max(0, wordsBesideHeight - phonesTop),
+  })
+
+  const isSliding = rowWidth > room.width
+  let slotWidth = room.width
+
+  if (choice == 'both') {
+    slotWidth = readDistance(places.iphone.middle, places.android.middle)
+  }
+
+  function choosePhones(nextChoice: PhoneChoice) {
+    setChosenAt(Date.now())
+    onChoose(nextChoice)
+  }
+
+  function showPhone(kind: PhoneKind) {
+    return (
+      <GlidingPhone
+        key={kind}
+        chosenAt={chosenAt}
+        phoneWidth={phoneWidth}
+        place={places[kind]}
+        slotWidth={slotWidth}
+      >
+        {playground?.isScreen == true && (
+          <ScreenGroundContext
+            value={{
+              kind: 'phone',
+              device: kind,
+              phoneWidth,
+              onHint: setHint,
+            }}
+          >
+            {/* Some screens bring a switch of their own above the phone. */}
+            <FittedPiece
+              isRoomKnown={isWaiting == false}
+              leastTimes={LEAST_TIMES_ON_PHONE}
+              mostTimes={1}
+              room={{ width: slotWidth, height: phoneHeight }}
+            >
+              <ShownPiece
+                playground={playground}
+                showcase={showcase}
+                stageState={stageState}
+              />
+            </FittedPiece>
+          </ScreenGroundContext>
+        )}
+
+        {playground?.isScreen != true && (
+          <View dir={stageState.direction}>
+            <PhoneStage device={kind} width={phoneWidth}>
+              <DeviceWindow
+                playground={playground}
+                showcase={showcase}
+                stageState={stageState}
+                title={`${title}, ${phoneNames[kind]}`}
+              />
+            </PhoneStage>
+          </View>
+        )}
+      </GlidingPhone>
+    )
+  }
+
+  return (
+    <View style={[looks.phones, room]}>
+      <View id="stage-phone-switch" style={looks.switch}>
+        <Segments
+          chosen={choice}
+          hasLabels={true}
+          isRadioGroup={true}
+          label={en.stagePhones}
+          segments={phoneSegments}
+          onChoose={choosePhones}
+        />
+      </View>
+
+      <View
+        id="stage-phones"
+        style={[
+          looks.row,
+          {
+            width: room.width,
+            height: phonesHeight + SHADOW_HEIGHT,
+            marginBottom: -SHADOW_HEIGHT,
+          },
+          isSliding && looks.slidingRow,
+        ]}
+        {...(isWaiting && { testID: 'waiting-phones' })}
+      >
+        <View style={{ width: rowWidth, height: phonesHeight }}>
+          {phoneKinds.map(showPhone)}
+        </View>
+      </View>
+
+      {hint != null && isWaiting == false && (
+        <Text id="stage-phone-hint" numberOfLines={2} style={looks.hint}>
+          {hint}
+        </Text>
+      )}
+    </View>
+  )
+}
+
+const phoneNames = { iphone: en.stageIphone, android: en.stageAndroid }
+
+function readDistance(iphoneMiddle: number, androidMiddle: number) {
+  return androidMiddle - iphoneMiddle - phoneRoom.betweenSlots
+}
+
+const looks = StyleSheet.create({
+  phones: {
+    alignItems: 'center',
+  },
+  // The same surface as the bar at the front of the stage.
+  switch: {
+    zIndex: 1,
+    height: phoneRoom.switchHeight,
+    justifyContent: 'center',
+    marginBottom: phoneRoom.gapBelowSwitch,
+    padding: 4,
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 16,
+    borderCurve: 'continuous',
+    backgroundColor: readStageColor('seeThroughSurface'),
+    boxShadow: `0px 20px 40px -24px ${readStageColor('stageShade')}`,
+  },
+  row: {
+    pointerEvents: 'box-none',
+  },
+  slidingRow: {
+    overflow: 'scroll',
+  },
+  hint: {
+    height: phoneRoom.hintHeight,
+    maxWidth: 420,
+    marginTop: phoneRoom.gapAboveHint,
+    color: readStageColor('stageWords'),
+    fontSize: 13,
+    lineHeight: 20,
+    textAlign: 'center',
+  },
+})

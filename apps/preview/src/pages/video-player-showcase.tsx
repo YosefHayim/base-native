@@ -1,15 +1,16 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
-import { VideoPlayer } from 'touchmade/video-player'
 
 import copy from '@/copy/video-player.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
+import { FilmPlayer } from '@/sound/film-player'
+import { films } from '@/sound/films'
 
 export function VideoPlayerShowcase() {
   return (
     <ShowcaseSheet>
       <View style={looks.picture}>
-        <VideoPlayer entrance="none" videoUrl={copy.sampleUrl} />
+        <FilmPlayer film={films.marble} />
       </View>
 
       <View style={looks.words}>

@@ -1,45 +1,83 @@
 import { usePathname } from 'expo-router'
 import { useEffect } from 'react'
-import { StyleSheet, Text } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
+import { docsColors } from './docs-colors'
 import type { DocsLink } from './docs-groups'
 import { HoverLink } from './hover-link'
+import { Sign } from './signs/sign'
 
 interface DocsNavLinkProps {
   link: DocsLink
-  rowHeight: 'mouse' | 'finger'
+  // A folded group doesn't draw its signs, so 322 of them cost nothing.
+  hasSign: boolean
 }
 
-export function DocsNavLink({ link, rowHeight }: DocsNavLinkProps) {
+export const SIGN_SIZE = 20
+
+const GROUP_OPENS_IN = 300
+
+// The first and the last names of the list fade out in this height.
+const SOFT_EDGE = 56
+
+export function scrollListToCurrentPage() {
+  if (typeof document == 'undefined') {
+    return
+  }
+
+  const list = document.querySelector('#docs-list-groups')
+  const listLink = list?.querySelector('a[aria-current]')
+
+  if (list == null || listLink == null) {
+    return
+  }
+
+  const listEdges = list.getBoundingClientRect()
+  const linkEdges = listLink.getBoundingClientRect()
+  const isWellInside =
+    linkEdges.top > listEdges.top + SOFT_EDGE &&
+    linkEdges.bottom < listEdges.bottom - SOFT_EDGE
+
+  const listMiddle = listEdges.top + listEdges.height / 2
+  const linkMiddle = linkEdges.top + linkEdges.height / 2
+
+  // The list only moves for a page that nobody pressed in it. Only the list:
+  // scrollIntoView would also move the whole page.
+  if (isWellInside == false) {
+    list.scrollTop += linkMiddle - listMiddle
+  }
+}
+
+export function DocsNavLink({ link, hasSign }: DocsNavLinkProps) {
   const pathname = usePathname()
   const isCurrent = pathname == link.href
 
   useEffect(
-    function scrollMenuToCurrentPage() {
-      if (isCurrent == false || typeof document == 'undefined') {
+    function followCurrentPage() {
+      if (isCurrent == false) {
         return
       }
 
-      const menuLink = document.querySelector(
-        `[role="navigation"] a[href$="${link.href}"]`,
-      )
+      // A folded group first has to open.
+      const timer = setTimeout(scrollListToCurrentPage, GROUP_OPENS_IN)
 
-      menuLink?.scrollIntoView({ block: 'nearest' })
+      return function stopTimer() {
+        clearTimeout(timer)
+      }
     },
-    [isCurrent, link.href],
+    [isCurrent],
   )
 
   return (
     <HoverLink
       href={link.href}
-      hoveredStyle={looks.hovered}
-      style={[
-        looks.link,
-        rowHeight == 'finger' && looks.fingerLink,
-        isCurrent && looks.current,
-      ]}
+      isCurrent={isCurrent}
+      style={[looks.link, isCurrent && looks.current]}
     >
+      <View style={looks.sign}>
+        {hasSign && <Sign href={link.href} size={SIGN_SIZE} />}
+      </View>
       <Text
         numberOfLines={1}
         style={[looks.label, isCurrent && looks.currentLabel]}
@@ -52,26 +90,28 @@ export function DocsNavLink({ link, rowHeight }: DocsNavLinkProps) {
 
 const looks = StyleSheet.create({
   link: {
-    paddingVertical: 6,
+    height: 32,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     paddingHorizontal: 10,
-    borderRadius: design.radiusMedium,
-  },
-  fingerLink: {
-    paddingVertical: 12,
-  },
-  hovered: {
-    backgroundColor: design.accent,
+    borderRadius: 9,
   },
   current: {
-    backgroundColor: design.secondary,
+    backgroundColor: docsColors.accentSoft,
+  },
+  sign: {
+    width: SIGN_SIZE,
+    height: SIGN_SIZE,
   },
   label: {
+    flex: 1,
     color: design.mutedForeground,
-    fontSize: design.labelSize,
+    fontSize: 13,
     lineHeight: 20,
   },
   currentLabel: {
-    color: design.foreground,
-    fontWeight: '500',
+    color: docsColors.accent,
+    fontWeight: '600',
   },
 })

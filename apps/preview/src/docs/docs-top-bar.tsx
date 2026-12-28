@@ -1,4 +1,3 @@
-import { type Href, usePathname } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { BrandWord } from 'touchmade/brand-mark'
@@ -6,43 +5,40 @@ import { design } from 'touchmade/design'
 import { Icon } from 'touchmade/icon'
 
 import en from '../en.json'
-import { ActionLink } from './action-link'
 import { ComponentSearch } from './component-search'
 import { docsColors } from './docs-colors'
-import { githubUrl } from './docs-urls'
+import { HeaderMenu } from './header-menu/header-menu'
 import { HoverLink } from './hover-link'
 import { PageThemeToggle } from './page-theme-toggle'
 import { usePageTheme } from './use-page-theme'
 import { useSceneWhenIdle } from './use-scene-when-idle'
+import { WebsiteSigns } from './website-signs'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
-import { narrowestWindowWithMenu } from './window-widths'
+import {
+  narrowestWindowWithList,
+  narrowestWindowWithRow,
+  narrowestWindowWithTopLinks,
+} from './window-widths'
 
-export const topBarHeight = 64
+export const topBarHeight = 60
 
 const iconSide = 16
-const narrowestWindowWithStartLink = 600
 
 interface DocsTopBarProps {
-  // Over the page, which then scrolls behind it.
+  // Over the page, which then scrolls behind it. Its list is a drawer at every
+  // width.
   isFloating: boolean
   isMenuOpen: boolean
   onMenuToggle: () => void
 }
 
-interface TopLinkProps {
-  href: Href
-  label: string
-  isCurrent: boolean
-}
-
+// The one header of the whole website.
 export function DocsTopBar({
   isFloating,
   isMenuOpen,
   onMenuToggle,
 }: DocsTopBarProps) {
-  const pathname = usePathname()
-
   return (
     <WindowBox
       id="docs-top-bar"
@@ -50,6 +46,14 @@ export function DocsTopBar({
       style={[looks.bar, isFloating && looks.floatingBar]}
       windowLooks={barLooks}
     >
+      <WindowBox
+        id="docs-menu-button"
+        style={[looks.menuButton, isFloating && looks.shownMenuButton]}
+        windowLooks={menuButtonLooks}
+      >
+        <MenuButton isMenuOpen={isMenuOpen} onMenuToggle={onMenuToggle} />
+      </WindowBox>
+
       <HoverLink href="/" hoveredStyle={null} style={looks.brand}>
         <BrandWord label={en.productName} />
       </HoverLink>
@@ -59,68 +63,25 @@ export function DocsTopBar({
         id="docs-top-links"
         role="navigation"
         style={looks.links}
-        windowLooks={onlyWideLooks}
+        windowLooks={linksLooks}
       >
-        <TopLink
-          href="/components"
-          isCurrent={
-            pathname.startsWith('/components') && pathname != '/components/icon'
-          }
-          label={en.topComponentsLink}
-        />
-        <TopLink
-          href="/design"
-          isCurrent={pathname == '/design'}
-          label={en.designLink}
-        />
-        <TopLink
-          href="/components/icon"
-          isCurrent={pathname == '/components/icon'}
-          label={en.topIconsLink}
-        />
-        <TopLink
-          href="/getting-started"
-          isCurrent={pathname == '/getting-started'}
-          label={en.topDocsLink}
-        />
-        <TopLink href={githubUrl} isCurrent={false} label={en.topGithubLink} />
+        <HeaderMenu />
       </WindowBox>
 
       <View style={looks.tools}>
         <SearchButton />
+
+        <WindowBox
+          id="docs-top-signs"
+          style={looks.signs}
+          windowLooks={signsLooks}
+        >
+          <WebsiteSigns />
+        </WindowBox>
+
         <ThemeSwitcher />
-
-        <WindowBox
-          id="docs-start-link"
-          style={looks.startLink}
-          windowLooks={startLinkLooks}
-        >
-          <ActionLink
-            href="/getting-started"
-            label={en.topStartLink}
-            size="sm"
-          />
-        </WindowBox>
-
-        <WindowBox
-          id="docs-menu-button"
-          style={looks.menuButton}
-          windowLooks={onlyNarrowLooks}
-        >
-          <MenuButton isMenuOpen={isMenuOpen} onMenuToggle={onMenuToggle} />
-        </WindowBox>
       </View>
     </WindowBox>
-  )
-}
-
-function TopLink({ href, label, isCurrent }: TopLinkProps) {
-  return (
-    <HoverLink href={href} hoveredStyle={looks.hoveredLink} style={looks.link}>
-      <Text style={[looks.linkLabel, isCurrent && looks.currentLinkLabel]}>
-        {label}
-      </Text>
-    </HoverLink>
   )
 }
 
@@ -164,7 +125,11 @@ function SearchButton() {
         style={looks.pressArea}
         onPress={handleOpen}
       >
-        <View style={[looks.plate, looks.search]}>
+        <WindowBox
+          id="docs-search"
+          style={looks.search}
+          windowLooks={searchLooks}
+        >
           <Icon
             color="mutedForeground"
             height={iconSide}
@@ -174,14 +139,14 @@ function SearchButton() {
           <WindowBox
             id="docs-search-words"
             style={looks.searchWords}
-            windowLooks={onlyWideLooks}
+            windowLooks={searchWordsLooks}
           >
             <Text style={looks.searchLabel}>{en.topSearch}</Text>
             <View style={looks.shortcut}>
               <Text style={looks.shortcutLabel}>{en.searchShortcut}</Text>
             </View>
           </WindowBox>
-        </View>
+        </WindowBox>
       </Pressable>
 
       {isSearchOpen && <ComponentSearch onClose={handleClose} />}
@@ -221,9 +186,7 @@ function MenuButton({ isMenuOpen, onMenuToggle }: MenuButtonProps) {
         style={looks.pressArea}
         onPress={onMenuToggle}
       >
-        <View style={looks.plate}>
-          <Icon height={iconSide} name="close" width={iconSide} />
-        </View>
+        <Icon height={18} name="close" width={18} />
       </Pressable>
     )
   }
@@ -236,9 +199,7 @@ function MenuButton({ isMenuOpen, onMenuToggle }: MenuButtonProps) {
       style={looks.pressArea}
       onPress={onMenuToggle}
     >
-      <View style={looks.plate}>
-        <Icon height={iconSide} name="menu" width={iconSide} />
-      </View>
+      <Icon height={18} name="menu" width={18} />
     </Pressable>
   )
 }
@@ -248,7 +209,9 @@ const looks = StyleSheet.create({
     height: topBarHeight,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 32,
+    gap: 28,
+    // Over the list, so the names of the signs show below them.
+    zIndex: 30,
     paddingHorizontal: 28,
     borderBottomWidth: 1,
     borderBottomColor: docsColors.hairline,
@@ -259,7 +222,6 @@ const looks = StyleSheet.create({
     top: 0,
     start: 0,
     end: 0,
-    zIndex: 20,
     borderBottomWidth: 0,
     backgroundColor: docsColors.seeThroughPage,
   },
@@ -269,30 +231,19 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
   },
+  // The panel of a menu finds its place in the whole header.
   links: {
+    position: 'static',
     flexDirection: 'row',
-    gap: 4,
-  },
-  link: {
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    borderRadius: 8,
-  },
-  hoveredLink: {
-    backgroundColor: docsColors.fill,
-  },
-  linkLabel: {
-    color: design.mutedForeground,
-    fontSize: 14,
-    fontWeight: '500',
-  },
-  currentLinkLabel: {
-    color: design.foreground,
   },
   tools: {
     flexDirection: 'row',
     alignItems: 'center',
     marginStart: 'auto',
+  },
+  signs: {
+    flexDirection: 'row',
+    marginStart: 6,
   },
   // What a finger can press is larger than the plate it sees.
   pressArea: {
@@ -301,31 +252,29 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  plate: {
-    minWidth: 36,
-    marginHorizontal: 4,
+  search: {
+    width: 220,
     height: 36,
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 9,
+    paddingStart: 12,
+    paddingEnd: 7,
     borderRadius: 10,
+    borderCurve: 'continuous',
     backgroundColor: docsColors.fill,
   },
-  search: {
-    flexDirection: 'row',
-    paddingHorizontal: 10,
-  },
   searchWords: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 28,
-    marginStart: 8,
+    justifyContent: 'space-between',
   },
   searchLabel: {
     color: design.mutedForeground,
     fontSize: 14,
   },
   shortcut: {
-    marginEnd: -2,
     paddingHorizontal: 6,
     paddingVertical: 3,
     borderRadius: 6,
@@ -353,28 +302,55 @@ const looks = StyleSheet.create({
     borderWidth: 0,
     backgroundColor: design.transparent,
   },
-  startLink: {
-    flexDirection: 'row',
-    marginStart: 4,
-  },
   menuButton: {
     display: 'none',
-    marginEnd: -4,
+    marginStart: -14,
+    marginEnd: -16,
+  },
+  shownMenuButton: {
+    display: 'flex',
   },
 })
 
 const barLooks: WindowLook[] = [
-  { below: narrowestWindowWithMenu, look: { gap: 12, paddingInline: 16 } },
+  { below: narrowestWindowWithRow, look: { gap: 20, paddingInline: 16 } },
 ]
 
-const onlyWideLooks: WindowLook[] = [
-  { below: narrowestWindowWithMenu, look: { display: 'none' } },
+const linksLooks: WindowLook[] = [
+  { below: narrowestWindowWithTopLinks, look: { display: 'none' } },
 ]
 
-const onlyNarrowLooks: WindowLook[] = [
-  { below: narrowestWindowWithMenu, look: { display: 'flex' } },
+const menuButtonLooks: WindowLook[] = [
+  { below: narrowestWindowWithList, look: { display: 'flex' } },
 ]
 
-const startLinkLooks: WindowLook[] = [
-  { below: narrowestWindowWithStartLink, look: { display: 'none' } },
+const signsLooks: WindowLook[] = [
+  { below: narrowestWindowWithRow, look: { display: 'none' } },
+]
+
+// Beside the menus there is only room for the sign of the search.
+const searchWordsLooks: WindowLook[] = [
+  { below: narrowestWindowWithList, look: { display: 'none' } },
+  { below: narrowestWindowWithTopLinks, look: { display: 'flex' } },
+  { below: narrowestWindowWithRow, look: { display: 'none' } },
+]
+
+const searchSignOnly = {
+  width: 36,
+  paddingInline: 10,
+  backgroundColor: 'transparent',
+}
+
+const searchLooks: WindowLook[] = [
+  { below: narrowestWindowWithList, look: searchSignOnly },
+  {
+    below: narrowestWindowWithTopLinks,
+    look: {
+      width: 170,
+      paddingInlineStart: 12,
+      paddingInlineEnd: 7,
+      backgroundColor: docsColors.fill,
+    },
+  },
+  { below: narrowestWindowWithRow, look: searchSignOnly },
 ]

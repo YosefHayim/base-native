@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native'
 
 import { installThemeColors } from '@/docs/theme-document'
 import { expectOwnFocusMarks } from '@/stories/focus-marks'
+import { startWithoutPlace } from '@/stories/pretended-location'
 
 installThemeColors()
 
@@ -26,6 +27,7 @@ async function checkFocusMarks() {
 
 const preview: Preview = {
   afterEach: checkFocusMarks,
+  beforeEach: startWithoutPlace,
   decorators: [padStory],
 }
 

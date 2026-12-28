@@ -105,7 +105,10 @@ jobs:
             git commit -m "chore: bump Node LTS to $TARGET_MAJOR"
           fi
 
-          git push --force-with-lease origin "$BRANCH"
+          # This checkout never fetched the branch, so say what is on GitHub now.
+          # Nothing there means the branch must not exist yet.
+          left_behind=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)
+          git push --force-with-lease="$BRANCH:$left_behind" origin "$BRANCH"
 
           pr_number=$(gh pr list --repo "$REPO" --head "$BRANCH" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number // empty')
           if [ -n "$pr_number" ]; then

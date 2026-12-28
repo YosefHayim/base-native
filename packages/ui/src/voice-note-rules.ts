@@ -73,6 +73,11 @@ export function fitLevels(levels: number[], barCount: number): number[] {
 
 // While recording, the newest sound stands at the end and older sound moves on.
 export function readLatestLevels(levels: number[], barCount: number) {
+  // Before the wave knows how wide it is, there is no room for a bar.
+  if (barCount == 0) {
+    return []
+  }
+
   const latest = levels.slice(-barCount)
   const silence = Array<number>(barCount - latest.length).fill(0)
 

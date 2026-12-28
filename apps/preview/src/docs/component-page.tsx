@@ -1,31 +1,40 @@
 import { usePathname } from 'expo-router'
-import type { ReactNode } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { type ReactNode, useState } from 'react'
+import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import { design } from 'touchmade/design'
 
 import en from '../en.json'
+import { ApiList } from './api-list'
 import type { ApiRow } from './api-parts'
-import { ApiTable } from './api-table'
 import { catalogueEntries, pickLiveEntries } from './catalogue'
 import { cataloguePlaygrounds } from './catalogue-playgrounds'
 import { catalogueSamples } from './catalogue-samples'
-import { CodeBox } from './code-box'
-import { ComponentNeighbors } from './component-neighbors-bar'
+import { CodeText } from './code-box'
+import { CopyCodeButton } from './copy-code-button'
+import { useIsInDevice } from './device-page'
 import { docsColors } from './docs-colors'
 import { sourceFolderUrl } from './docs-urls'
-import { HoverLink } from './hover-link'
+import { Facts } from './facts'
 import { InstallSection, type InstallStep } from './install-section'
-import { OnThisPage, type PageSection } from './on-this-page'
-import { PageLinksColumn } from './page-links-column'
+import { RoomPiece, useIsInPreviewRoom } from './list-preview/preview-room'
+import { PageEnd, SimilarComponents } from './page-end'
 import { PageTitle } from './page-title'
-import { PlaygroundSection } from './playground-section/playground-section'
+import { listPanelSettings } from './playground-section/drawing'
+import type { Playground } from './playground-section/playground'
+import { SectionBar } from './section-bar'
+import { glideToSection } from './section-glide'
+import { DevicePiece } from './stage/device-window'
+import { hasChoices } from './stage/page-choices'
+import { Stage } from './stage/stage'
+import { useLinkedChoices } from './stage/use-linked-choices'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
-import { narrowestTablet } from './window-widths'
-
-const showcaseLooks: WindowLook[] = [
-  { below: narrowestTablet, look: { paddingInline: 12 } },
-]
+import {
+  narrowestWindowWithTopLinks,
+  pageSide,
+  pageSideLooks,
+  pageStart,
+} from './window-widths'
 
 export interface ComponentReference {
   apiRows: readonly ApiRow[]
@@ -44,123 +53,138 @@ interface ComponentPageProps {
   children: ReactNode
 }
 
-interface PageSectionBlockProps {
-  section: PageSection
-  children: ReactNode
-}
-
-const previewSection = { id: 'preview', title: en.sectionPreview }
-const installSection = { id: 'installation', title: en.referenceInstall }
-const usageSection = { id: 'usage', title: en.referenceCode }
-const playgroundSection = { id: 'playground', title: en.sectionPlayground }
-const examplesSection = { id: 'examples', title: en.sectionExamples }
-const apiSection = { id: 'api-reference', title: en.referenceApi }
-
-const pageSectionsWithPlayground = [
-  previewSection,
-  installSection,
-  usageSection,
-  playgroundSection,
-  examplesSection,
-  apiSection,
+const pageSections = [
+  { id: 'preview', title: en.sectionPreview },
+  { id: 'installation', title: en.referenceInstall },
+  { id: 'examples', title: en.sectionExamples },
+  { id: 'api-reference', title: en.sectionApi },
+  { id: 'similar', title: en.sectionSimilar },
 ]
 
-const pageSections = pageSectionsWithPlayground.filter(
-  function isOnEveryPage(section) {
-    return section.id != playgroundSection.id
-  },
-)
+export function ComponentPage(props: ComponentPageProps) {
+  const { title, reference, showcase, children } = props
+  const pathname = usePathname()
+  const isInDevice = useIsInDevice()
+  const isInPreviewRoom = useIsInPreviewRoom()
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
-export function ComponentPage({
-  title,
-  description,
-  reference,
-  showcase,
-  children,
-}: ComponentPageProps) {
-  const sourceFileName = reference.installCommand.split(' ').at(-1)
-  const entry = useShownEntry()
+  const entry = findEntry(pathname)
   const playground = entry && cataloguePlaygrounds[entry.href]
+  const linkedChoices = useLinkedChoices(playground ?? null)
+  const shownPiece = showcase ?? <GallerySample />
+  const sourceFileName = reference.installCommand.split(' ').at(-1)
+
+  if (isInPreviewRoom) {
+    const name = props.previewPath.replace('/preview/', '')
+
+    return <RoomPiece name={name}>{shownPiece}</RoomPiece>
+  }
+
+  if (isInDevice) {
+    return <DevicePiece playground={playground ?? null} showcase={shownPiece} />
+  }
+
+  function toggleSettings() {
+    setIsSettingsOpen(isSettingsOpen == false)
+  }
+
+  function trySettings() {
+    setIsSettingsOpen(true)
+
+    if (typeof document != 'undefined') {
+      glideToSection('preview', function arrive() {})
+    }
+  }
 
   return (
-    <View id="component-page" style={looks.columns}>
+    <View id="component-page" style={looks.page}>
       <PageTitle title={title} />
 
-      <View style={looks.page}>
-        <View style={looks.heading}>
-          <Text aria-level={1} role="heading" style={looks.title}>
-            {title}
-          </Text>
-          <Text style={looks.description} testID="description">
-            {description}
-          </Text>
+      <Stage
+        // The built stage makes room for the one that the link chose.
+        key={hasChoices(linkedChoices) ? 'linked' : 'usual'}
+        codeSample={reference.codeSample}
+        description={props.description}
+        installCommand={reference.installCommand}
+        isSettingsOpen={isSettingsOpen}
+        linkedChoices={linkedChoices}
+        path={pathname}
+        playground={playground ?? null}
+        showcase={shownPiece}
+        title={title}
+        onSettingsToggle={toggleSettings}
+      />
 
-          <HoverLink
-            href={`${sourceFolderUrl}/${sourceFileName}.tsx`}
-            hoveredStyle={looks.hoveredSourceLink}
-            style={looks.sourceLink}
-          >
-            <Text style={looks.sourceLinkLabel}>{en.viewSource}</Text>
-          </HoverLink>
-        </View>
+      <SectionBar sections={pageSections} title={title}>
+        <Facts installCommand={reference.installCommand} place="bar" />
+      </SectionBar>
 
+      <WindowBox
+        id="component-content"
+        style={looks.content}
+        windowLooks={pageSideLooks}
+      >
         <WindowBox
-          id={previewSection.id}
-          style={looks.showcase}
-          windowLooks={showcaseLooks}
+          id="install-and-use"
+          style={looks.installAndUse}
+          windowLooks={installAndUseLooks}
         >
-          {showcase ?? <GallerySample />}
+          <PageSectionBlock id="installation" title={en.referenceInstall}>
+            <InstallSection
+              installStep={reference.installStep}
+              manualImport={reference.manualImport}
+              npmCommand={reference.installCommand}
+            />
+          </PageSectionBlock>
+
+          <PageSectionBlock id="usage" title={en.referenceCode}>
+            <UsageSample sample={reference.codeSample} />
+          </PageSectionBlock>
         </WindowBox>
 
-        <PageSectionBlock section={installSection}>
-          <InstallSection
-            installStep={reference.installStep}
-            manualImport={reference.manualImport}
-            npmCommand={reference.installCommand}
-          />
-        </PageSectionBlock>
-
-        <PageSectionBlock section={usageSection}>
-          <CodeBox sample={reference.codeSample} />
-        </PageSectionBlock>
-
-        {playground != null && (
-          <PageSectionBlock section={playgroundSection}>
-            <PlaygroundSection playground={playground} />
-          </PageSectionBlock>
-        )}
-
-        <PageSectionBlock section={examplesSection}>
+        <PageSectionBlock id="examples" title={en.sectionExamples}>
           {children}
         </PageSectionBlock>
 
-        <PageSectionBlock section={apiSection}>
-          <ApiTable controlName={title} rows={reference.apiRows} />
+        <PageSectionBlock id="api-reference" title={en.referenceApi}>
+          <ApiList
+            controlName={title}
+            rows={reference.apiRows}
+            triableNames={listTriableNames(playground)}
+            onTry={trySettings}
+          />
         </PageSectionBlock>
 
-        <ComponentNeighbors />
-      </View>
-
-      <PageLinksColumn>
-        {playground == null && <OnThisPage sections={pageSections} />}
-        {playground != null && (
-          <OnThisPage sections={pageSectionsWithPlayground} />
-        )}
-      </PageLinksColumn>
+        <PageSectionBlock id="similar" title={en.similarTitle}>
+          <SimilarComponents />
+          <PageEnd
+            sourceAddress={`${sourceFolderUrl}/${sourceFileName}.tsx`}
+            title={title}
+          />
+        </PageSectionBlock>
+      </WindowBox>
     </View>
   )
 }
 
-function useShownEntry() {
-  const pathname = usePathname()
-
+function findEntry(pathname: string) {
   return pickLiveEntries(catalogueEntries).find(function hasPath(entry) {
     return entry.href == pathname
   })
 }
 
+function listTriableNames(playground: Playground | null | undefined) {
+  if (playground == null) {
+    return []
+  }
+
+  return listPanelSettings(playground).map(function readName(setting) {
+    return setting.name
+  })
+}
+
 function GallerySample() {
-  const shownEntry = useShownEntry()
+  const shownEntry = findEntry(usePathname())
 
   if (shownEntry == null) {
     return null
@@ -175,76 +199,96 @@ function GallerySample() {
   )
 }
 
-function PageSectionBlock({ section, children }: PageSectionBlockProps) {
+interface PageSectionBlockProps {
+  id: string
+  title: string
+  children: ReactNode
+}
+
+function PageSectionBlock({ id, title, children }: PageSectionBlockProps) {
   return (
-    <View id={section.id} style={looks.section}>
+    <View id={id} style={looks.section}>
       <Text aria-level={2} role="heading" style={looks.sectionTitle}>
-        {section.title}
+        {title}
       </Text>
       {children}
     </View>
   )
 }
 
+interface UsageSampleProps {
+  sample: string
+}
+
+function UsageSample({ sample }: UsageSampleProps) {
+  return (
+    <View style={looks.usage}>
+      <ScrollView
+        contentContainerStyle={looks.usageCode}
+        style={looks.usagePlace}
+        tabIndex={0}
+        testID="code-scroll"
+      >
+        <CodeText sample={sample} />
+      </ScrollView>
+      <View style={looks.usageCopy}>
+        <CopyCodeButton
+          copiedLabel={en.copiedCode}
+          label={en.copyCode}
+          sample={sample}
+        />
+      </View>
+    </View>
+  )
+}
+
 const looks = StyleSheet.create({
-  columns: {
-    width: '100%',
-    maxWidth: 1000,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 64,
-  },
   page: {
-    flex: 1,
+    width: '100%',
+  },
+  content: {
+    width: '100%',
+    maxWidth: 1120 + pageStart + pageSide,
+    paddingStart: pageStart,
+    paddingEnd: pageSide,
+    paddingBottom: 72,
+  },
+  installAndUse: {
+    flexDirection: 'row',
+    gap: 28,
+  },
+  section: {
     minWidth: 0,
-    maxWidth: 760,
-    gap: 36,
+    gap: 24,
+    paddingTop: 56,
   },
-  heading: {
-    alignItems: 'flex-start',
-    gap: 12,
-  },
-  title: {
+  sectionTitle: {
     color: design.foreground,
-    fontSize: 40,
+    fontSize: 26,
     fontWeight: '600',
-    letterSpacing: -1.2,
-    lineHeight: 46,
+    letterSpacing: -0.6,
+    lineHeight: 32,
   },
-  description: {
-    maxWidth: 620,
-    color: design.mutedForeground,
-    fontSize: 17,
-    lineHeight: 27,
-  },
-  sourceLink: {
-    minHeight: 44,
-    justifyContent: 'center',
-    marginStart: -10,
-    marginVertical: -8,
-    paddingHorizontal: 10,
-    borderRadius: design.radiusMedium,
-  },
-  hoveredSourceLink: {
-    backgroundColor: docsColors.accentSoft,
-  },
-  sourceLinkLabel: {
-    color: docsColors.accent,
-    fontSize: design.labelSize,
-    fontWeight: '500',
-  },
-  showcase: {
-    minHeight: 340,
-    alignItems: 'center',
-    justifyContent: 'center',
+  usage: {
     overflow: 'hidden',
-    paddingHorizontal: 20,
-    paddingVertical: 40,
     borderWidth: 1,
     borderColor: docsColors.hairline,
-    borderRadius: 20,
+    borderRadius: 16,
     borderCurve: 'continuous',
     backgroundColor: docsColors.stage,
+  },
+  usagePlace: {
+    maxHeight: 420,
+  },
+  usageCode: {
+    paddingVertical: 18,
+    paddingStart: 20,
+    paddingEnd: 52,
+  },
+  usageCopy: {
+    position: 'absolute',
+    top: 12,
+    end: 14,
   },
   gallerySample: {
     width: '100%',
@@ -253,18 +297,18 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
-    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: docsColors.hairline,
+    borderRadius: 24,
     borderCurve: 'continuous',
     backgroundColor: design.background,
-  },
-  section: {
-    gap: 18,
-    paddingTop: 24,
-  },
-  sectionTitle: {
-    color: design.foreground,
-    fontSize: 24,
-    fontWeight: '600',
-    letterSpacing: -0.5,
+    boxShadow: docsColors.sheetShadow,
   },
 })
+
+const installAndUseLooks: WindowLook[] = [
+  {
+    below: narrowestWindowWithTopLinks,
+    look: { flexDirection: 'column', gap: 0 },
+  },
+]

@@ -1,19 +1,30 @@
-import { useEffect, useState } from 'react'
-import { type ClipState, type FeedClip, VideoFeed } from 'touchmade/video-feed'
+import { useRef, useState } from 'react'
+import {
+  type ClipState,
+  type FeedAction,
+  type FeedClip,
+  VideoFeed,
+} from 'touchmade/video-feed'
 
 import copy from '@/copy/video-feed.json'
+import { FeedFilm, type FilmSeek } from '@/sound/feed-film'
+import { type Film, films } from '@/sound/films'
 
-import { Film, type FilmName } from './video-feed-films'
+type FilmName = 'sea' | 'train' | 'snow'
 
 interface FilmClip extends FeedClip {
   film: FilmName
-  seconds: number
 }
 
 interface FilmFeedProps {
   height: number
+  startsWith?: FilmName
   playing?: boolean
+  // Without them only the film and its words are left.
+  hasControls?: boolean
 }
+
+const filmsOfClips: Record<FilmName, Film> = films
 
 export const FILM_CLIPS: readonly FilmClip[] = [
   { ...copy.clips.sea, id: 'sea', film: 'sea' },
@@ -21,43 +32,53 @@ export const FILM_CLIPS: readonly FilmClip[] = [
   { ...copy.clips.snow, id: 'snow', film: 'snow' },
 ]
 
-const TICK_MILLISECONDS = 250
-
-// A small app around the feed: it counts the seconds a real video would tell.
-export function FilmFeed({ height, playing = true }: FilmFeedProps) {
-  const [shownId, setShownId] = useState('sea')
+// A small app around the feed: it plays the films and counts the likes.
+export function FilmFeed({
+  height,
+  startsWith = 'sea',
+  playing = false,
+  hasControls = true,
+}: FilmFeedProps) {
+  const [shownId, setShownId] = useState<string>(startsWith)
   const [isPlaying, setIsPlaying] = useState(playing)
+  const [isMuted, setIsMuted] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [seek, setSeek] = useState<FilmSeek | null>(null)
   const [likedIds, setLikedIds] = useState<readonly string[]>([])
   const [savedIds, setSavedIds] = useState<readonly string[]>([])
-
-  const shownClip = FILM_CLIPS.find(function isShown(clip) {
-    return clip.id == shownId
-  })
-  const shownSeconds = shownClip?.seconds ?? 1
-
-  useEffect(
-    function countSeconds() {
-      if (isPlaying == false) {
-        return
-      }
-
-      const ticks = setInterval(function moveOn() {
-        setProgress(function addTick(oldProgress) {
-          return (oldProgress + TICK_MILLISECONDS / 1000 / shownSeconds) % 1
-        })
-      }, TICK_MILLISECONDS)
-
-      return function stopCounting() {
-        clearInterval(ticks)
-      }
-    },
-    [isPlaying, shownSeconds],
-  )
+  const hasPlayed = useRef(playing)
+  const isMovingToAnother = useRef(false)
 
   function showClip(clipId: string) {
+    isMovingToAnother.current = true
     setShownId(clipId)
     setProgress(0)
+    setSeek(null)
+  }
+
+  // The feed plays every clip it moves to. Here the first one waits for a
+  // press, because nothing on this website plays before it.
+  function changePlaying(isWanted: boolean) {
+    const isOnlyLooking =
+      isMovingToAnother.current && hasPlayed.current == false
+
+    isMovingToAnother.current = false
+
+    if (isOnlyLooking) {
+      return
+    }
+
+    hasPlayed.current = true
+    setIsPlaying(isWanted)
+  }
+
+  function stopPlaying() {
+    setIsPlaying(false)
+  }
+
+  function moveTo(share: number) {
+    setProgress(share)
+    setSeek({ share, number: (seek?.number ?? 0) + 1 })
   }
 
   function likeClip(clip: FilmClip) {
@@ -72,59 +93,98 @@ export function FilmFeed({ height, playing = true }: FilmFeedProps) {
     if (actionId == 'save') {
       setSavedIds(toggleId(savedIds, clip.id))
     }
+
+    if (actionId == 'sound') {
+      setIsMuted(isMuted == false)
+    }
   }
 
-  const clips = FILM_CLIPS.map(function addActions(clip): FilmClip {
+  function listActions(clip: FilmClip): readonly FeedAction[] {
     const isLiked = likedIds.includes(clip.id)
-    const isSaved = savedIds.includes(clip.id)
+    const soundAction: FeedAction = {
+      id: 'sound',
+      icon: 'volume',
+      label: copy.muteLabel,
+    }
+
+    if (isMuted) {
+      soundAction.icon = 'mute'
+      soundAction.label = copy.unmuteLabel
+    }
+
+    return [
+      {
+        id: 'like',
+        icon: 'heart',
+        label: copy.likeLabel,
+        count: copy.likesBefore[clip.film] + Number(isLiked),
+        pressed: isLiked,
+      },
+      {
+        id: 'comment',
+        icon: 'comment',
+        label: copy.commentLabel,
+        count: copy.commentCounts[clip.film],
+      },
+      {
+        id: 'save',
+        icon: 'bookmark',
+        label: copy.saveLabel,
+        pressed: savedIds.includes(clip.id),
+      },
+      soundAction,
+    ]
+  }
+
+  const clips = FILM_CLIPS.map(function addControls(clip): FilmClip {
+    if (hasControls == false) {
+      return clip
+    }
 
     return {
       ...clip,
-      actions: [
-        {
-          id: 'like',
-          icon: 'heart',
-          label: copy.likeLabel,
-          count: copy.likesBefore[clip.film] + Number(isLiked),
-          pressed: isLiked,
-        },
-        {
-          id: 'comment',
-          icon: 'comment',
-          label: copy.commentLabel,
-          count: copy.commentCounts[clip.film],
-        },
-        {
-          id: 'save',
-          icon: 'bookmark',
-          label: copy.saveLabel,
-          pressed: isSaved,
-        },
-      ],
+      actions: listActions(clip),
+      seconds: filmsOfClips[clip.film].seconds,
     }
   })
 
+  function showFilm(clip: FilmClip, { playing: isClipPlaying }: ClipState) {
+    let seekOfClip: FilmSeek | null = null
+
+    if (clip.id == shownId) {
+      seekOfClip = seek
+    }
+
+    return (
+      <FeedFilm
+        film={filmsOfClips[clip.film]}
+        isMuted={isMuted}
+        onProgress={setProgress}
+        onStopped={stopPlaying}
+        playing={isClipPlaying}
+        seek={seekOfClip}
+      />
+    )
+  }
+
   return (
     <VideoFeed
+      arrows={hasControls}
       clips={clips}
       height={height}
       label={copy.sampleLabel}
       locale="en"
       onActionPress={pressAction}
       onLike={likeClip}
-      onPlayingChange={setIsPlaying}
-      onSeek={setProgress}
+      onPlayingChange={changePlaying}
+      onSeek={moveTo}
       onValueChange={showClip}
       playing={isPlaying}
       progress={progress}
-      renderClip={drawFilm}
+      renderClip={showFilm}
       value={shownId}
     />
   )
-}
-
-export function drawFilm(clip: FilmClip, { playing }: ClipState) {
-  return <Film film={clip.film} playing={playing} />
 }
 
 function toggleId(ids: readonly string[], pressedId: string) {

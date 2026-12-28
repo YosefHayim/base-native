@@ -5,12 +5,12 @@ import { design } from 'touchmade/design'
 import copy from '@/copy/dialog.json'
 
 import { FittedSample } from './sample-frame'
-import { StillCard, StillNote, StillTitle } from './still-parts'
+import { StillDialogCard, StillNote, StillTitle } from './still-parts'
 
 export function DialogSample() {
   return (
     <FittedSample sampleHeight={sampleHeight} sampleWidth={sampleWidth}>
-      <StillCard>
+      <StillDialogCard>
         <View style={looks.heading}>
           <StillTitle>{copy.cardTitle}</StillTitle>
           <StillNote>{copy.close}</StillNote>
@@ -30,7 +30,7 @@ export function DialogSample() {
             variant="primary"
           />
         </View>
-      </StillCard>
+      </StillDialogCard>
     </FittedSample>
   )
 }

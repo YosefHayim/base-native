@@ -2,7 +2,9 @@ import type { ReactNode } from 'react'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
 interface ThemeScopeProps {
-  themeMode: ThemeMode
+  // Null follows the page.
+  themeMode: ThemeMode | null
+  id?: string
   children: ReactNode
 }
 

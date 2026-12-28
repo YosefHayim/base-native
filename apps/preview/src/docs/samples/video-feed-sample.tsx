@@ -1,8 +1,9 @@
-import { StyleSheet, View } from 'react-native'
+import { Image, StyleSheet, View } from 'react-native'
 import { type FeedAction, VideoFeed } from 'touchmade/video-feed'
 
 import copy from '@/copy/video-feed.json'
-import { drawFilm, FILM_CLIPS } from '@/pages/video-feed-player'
+import { FILM_CLIPS } from '@/pages/video-feed-player'
+import { films } from '@/sound/films'
 
 import { FittedSample } from './sample-frame'
 
@@ -34,15 +35,29 @@ export function VideoFeedSample() {
           label={copy.sampleLabel}
           locale="en"
           progress={0.4}
-          renderClip={drawFilm}
+          renderClip={showStill}
         />
       </View>
     </FittedSample>
   )
 }
 
+// Only the picture: a small card on a long page plays no film.
+function showStill(clip: (typeof STILL_CLIPS)[number]) {
+  return (
+    <Image
+      source={{ uri: films[clip.film].posterAddress }}
+      style={looks.still}
+    />
+  )
+}
+
 const looks = StyleSheet.create({
   phone: {
     width: 248,
+  },
+  still: {
+    width: '100%',
+    height: '100%',
   },
 })

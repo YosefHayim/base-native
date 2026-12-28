@@ -32,7 +32,8 @@ export function BackgroundPatternShowcase() {
   function rememberPageWidth(event: LayoutChangeEvent) {
     const borderlessWidth = event.nativeEvent.layout.width - PAGE_BORDER * 2
 
-    setPageWidth(borderlessWidth)
+    // A hidden page has no width at all.
+    setPageWidth(Math.max(0, borderlessWidth))
   }
 
   function showPaperButton(paper: Paper) {

@@ -83,8 +83,10 @@ export function ScreenFrame({
   const [hasMoreBelow, setHasMoreBelow] = useState(false)
   const [screenSize, setScreenSize] = useState('')
   const isMoment = placement == 'middle'
-  // An empty bar would push the middle down.
-  const hasBar = isMoment == false || onBack != null || action != null
+  // Screens with steps keep it, so a title never jumps when "back" appears. An
+  // empty bar would push a moment out of the middle.
+  const hasStepsBar = isMoment == false && pageId != null
+  const hasBar = onBack != null || action != null || hasStepsBar
 
   const lookBelow = useCallback(function lookBelow() {
     const { room, content, scrolled } = heights.current

@@ -1,0 +1,168 @@
+import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+
+import { openBuiltSite } from './open-built-site.mjs'
+
+const windows = [
+  { name: 'a laptop', width: 1280, height: 800 },
+  { name: 'a desktop', width: 1440, height: 900 },
+  { name: 'a phone', width: 390, height: 844 },
+]
+
+// A small component, one with many scenes, three that are taller than the stage,
+// a screen on a phone, and a screen with a switch of its own above the phone.
+const componentNames = [
+  'button',
+  'theme-toggle',
+  'date-picker',
+  'event-calendar',
+  'data-table',
+  'cart-screen',
+  'call-screen',
+]
+
+// What would push the rest of the page around.
+const WATCHED_PARTS = [
+  '#preview',
+  '#stage-heading-beside',
+  '#stage-dock',
+  '#section-bar',
+  '#stage-middle',
+  '#stage-phones [data-testid=stage-phone]:not([inert]) [data-testid=device]',
+  '#examples [data-testid=sample-well]',
+  '#api-reference',
+  '#similar',
+]
+
+// Rounded sizes may differ by this much, which nobody sees.
+const UNSEEN_PIXELS = 3
+
+let site
+
+async function openSite() {
+  site = await openBuiltSite()
+}
+
+async function closeSite() {
+  await site.close()
+}
+
+function readGroundColor(element) {
+  return getComputedStyle(element).backgroundColor
+}
+
+function readPlaces(watchedParts) {
+  return watchedParts.flatMap(function readPart(part) {
+    const elements = [...document.querySelectorAll(part)]
+
+    return elements.map(function readPlace(element, position) {
+      const { left, top, width, height } = element.getBoundingClientRect()
+
+      return { name: `${part} ${position + 1}`, left, top, width, height }
+    })
+  })
+}
+
+async function openPage(size, path, hasScripts) {
+  const { width, height } = size
+  const page = await site.browser.newPage({
+    viewport: { width, height },
+    reducedMotion: 'reduce',
+  })
+
+  if (hasScripts == false) {
+    await page.route('**/*.js', function neverArrives(route) {
+      return route.abort()
+    })
+  }
+
+  await page.goto(`${site.address}/components/${path}`)
+
+  return page
+}
+
+async function readSettledPlaces(size, componentName, hasScripts) {
+  const page = await openPage(size, componentName, hasScripts)
+
+  if (hasScripts) {
+    // The line under the first section is drawn once everything is measured.
+    await page.locator('#section-marker').waitFor()
+  }
+
+  // The stage comes in with a short movement.
+  await page.waitForTimeout(1200)
+
+  const places = await page.evaluate(readPlaces, WATCHED_PARTS)
+
+  await page.close()
+
+  return places
+}
+
+function writePlace(place) {
+  return JSON.stringify(place, function round(_name, side) {
+    if (typeof side == 'number') {
+      return Math.round(side)
+    }
+
+    return side
+  })
+}
+
+function listMovedParts(placesBefore, placesAfter) {
+  const movedParts = placesAfter.filter(function hasMoved(placeAfter) {
+    const placeBefore = placesBefore.find(function isSamePart({ name }) {
+      return name == placeAfter.name
+    })
+
+    if (placeBefore == null) {
+      return true
+    }
+
+    return ['left', 'top', 'width', 'height'].some(function isElsewhere(side) {
+      return Math.abs(placeAfter[side] - placeBefore[side]) > UNSEEN_PIXELS
+    })
+  })
+
+  return movedParts.map(function describeMove(placeAfter) {
+    const placeBefore = placesBefore.find(function isSamePart({ name }) {
+      return name == placeAfter.name
+    })
+
+    return `${writePlace(placeBefore)} became ${writePlace(placeAfter)}`
+  })
+}
+
+function describeFirstMoment() {
+  beforeAll(openSite)
+  afterAll(closeSite)
+
+  test('a component on its stage has its colors before the page wakes up', async function hasColorsEarly() {
+    const page = await openPage(windows[0], 'button', false)
+    const stage = page.locator('#stage-object')
+    // The phones show a picture until the component in them can be pressed.
+    const redButton = stage
+      .getByRole('button', { name: 'Delete album', includeHidden: true })
+      .first()
+
+    expect(await redButton.evaluate(readGroundColor)).toBe('rgb(220, 38, 38)')
+  }, 30000)
+
+  describe.each(windows)(
+    'in the window of $name',
+    function describeWindow(size) {
+      test.each(componentNames)(
+        'nothing on the page of %s moves when it wakes up',
+        async function staysInPlace(componentName) {
+          const before = await readSettledPlaces(size, componentName, false)
+          const after = await readSettledPlaces(size, componentName, true)
+
+          expect(after.length).toBeGreaterThan(5)
+          expect(listMovedParts(before, after)).toEqual([])
+        },
+        30000,
+      )
+    },
+  )
+}
+
+describe('the first moment of a built page', describeFirstMoment)

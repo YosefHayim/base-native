@@ -1,55 +1,53 @@
-import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { AudioPlayer } from 'touchmade/audio-player'
 import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/audio-player.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
-import { drawSongLevels, drawSpeechLevels } from '@/pages/audio-player-levels'
+import { tracks } from '@/sound/tracks'
+import { useSound } from '@/sound/use-sound'
 
-const songLevels = drawSongLevels(420)
-const talkLevels = drawSpeechLevels(1800)
-const clipLevels = drawSpeechLevels(90)
+import { useAlbum } from './use-album'
 
 const oneSpeed = [1]
 const clipSpeeds = [1, 2]
 
-const firstSong = { seconds: 214, position: 71 }
-const secondSong = { seconds: 187, position: 0 }
-
 export function AudioPlayerPreview() {
-  const [songNumber, setSongNumber] = useState(0)
-  let song = firstSong
-
-  if (songNumber % 2 == 1) {
-    song = secondSong
-  }
-
-  // With two songs, the one before is also the one after.
-  function playOtherSong() {
-    setSongNumber(songNumber + 1)
-  }
+  const parts = useSound({ track: tracks.umbrella, startPosition: 21 })
+  const album = useAlbum(0)
+  const clip = useSound({ track: tracks.whistledNote })
+  const hebrew = useSound({ track: tracks.ferry, startPosition: 26 })
 
   return (
     <SampleBoard>
       <SampleGroup note={copy.exampleNote} title={copy.exampleTitle}>
-        <SampleCase api={copy.talkApi} name={copy.talkName} span="half">
+        <SampleCase api={copy.partsApi} name={copy.partsName} span="half">
           <AudioPlayer
-            chapters={copy.showcaseChapters}
-            defaultPosition={1480}
-            levels={talkLevels}
-            seconds={2556}
+            chapters={copy.songParts}
+            levels={tracks.umbrella.levels}
+            loading={parts.isLoading}
+            onPlayingChange={parts.setIsPlaying}
+            onSeek={parts.setPosition}
+            onSpeedChange={parts.setSpeed}
+            playing={parts.isPlaying}
+            position={parts.position}
+            seconds={tracks.umbrella.seconds}
+            skipSeconds={5}
+            speed={parts.speed}
           />
         </SampleCase>
 
         <SampleCase api={copy.songApi} name={copy.songName} span="half">
           <AudioPlayer
-            defaultPosition={song.position}
-            key={songNumber}
-            levels={songLevels}
-            onNext={playOtherSong}
-            onPrevious={playOtherSong}
-            seconds={song.seconds}
+            levels={album.song.track.levels}
+            loading={album.sound.isLoading}
+            onNext={album.playNext}
+            onPlayingChange={album.sound.setIsPlaying}
+            onPrevious={album.playPrevious}
+            onSeek={album.sound.setPosition}
+            playing={album.sound.isPlaying}
+            position={album.sound.position}
+            seconds={album.song.track.seconds}
             skipSeconds={0}
             speeds={oneSpeed}
           />
@@ -57,9 +55,16 @@ export function AudioPlayerPreview() {
 
         <SampleCase api={copy.clipApi} name={copy.clipName} span="half">
           <AudioPlayer
-            levels={clipLevels}
-            seconds={38}
-            skipSeconds={5}
+            levels={tracks.whistledNote.levels}
+            loading={clip.isLoading}
+            onPlayingChange={clip.setIsPlaying}
+            onSeek={clip.setPosition}
+            onSpeedChange={clip.setSpeed}
+            playing={clip.isPlaying}
+            position={clip.position}
+            seconds={tracks.whistledNote.seconds}
+            skipSeconds={2}
+            speed={clip.speed}
             speeds={clipSpeeds}
           />
         </SampleCase>
@@ -72,13 +77,22 @@ export function AudioPlayerPreview() {
           <View style={looks.hebrew}>
             <DirectionProvider direction="rtl">
               <AudioPlayer
-                chapters={copy.hebrewChapters}
-                defaultPosition={1480}
+                chapters={copy.hebrewParts}
                 finerLabel={copy.hebrewFiner}
-                levels={talkLevels}
+                levels={tracks.ferry.levels}
+                loading={hebrew.isLoading}
+                onPlayingChange={hebrew.setIsPlaying}
+                onSeek={hebrew.setPosition}
+                onSpeedChange={hebrew.setSpeed}
+                onVolumeChange={hebrew.setVolume}
+                playing={hebrew.isPlaying}
+                position={hebrew.position}
                 positionLabel={copy.hebrewPlace}
                 scrubHint={copy.hebrewHint}
-                seconds={2556}
+                seconds={tracks.ferry.seconds}
+                skipSeconds={5}
+                speed={hebrew.speed}
+                volume={hebrew.volume}
               />
             </DirectionProvider>
           </View>

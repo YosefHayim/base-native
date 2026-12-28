@@ -3,43 +3,56 @@ import { AudioPlayer } from 'touchmade/audio-player'
 import { design } from 'touchmade/design'
 
 import copy from '@/copy/audio-player.json'
+import albumCopy from '@/copy/mini-player.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
-import { drawSpeechLevels } from '@/pages/audio-player-levels'
 import { Cover } from '@/pages/mini-player-covers'
-
-const EPISODE_SECONDS = 2556
-const episodeLevels = drawSpeechLevels(1800)
+import { useAlbum } from '@/pages/use-album'
+import { SoundLine } from '@/sound/sound-line'
 
 export function AudioPlayerShowcase() {
+  const { song, sound, playNext, playPrevious } = useAlbum(12)
+
   return (
     <ShowcaseSheet>
-      <View style={looks.episode}>
+      <View style={looks.song}>
         <View
-          accessibilityLabel={copy.showcaseCover}
+          accessibilityLabel={`${copy.showcaseCover} ${song.title}`}
           role="img"
           style={looks.cover}
         >
-          <Cover art="lighthouse" />
+          <Cover art={song.art} />
         </View>
         <View style={looks.words}>
-          <Text style={looks.title}>{copy.showcaseTitle}</Text>
-          <Text style={looks.series}>{copy.showcaseSeries}</Text>
+          <Text numberOfLines={1} style={looks.title}>
+            {song.title}
+          </Text>
+          <SoundLine line={albumCopy.showcaseBand} problem={sound.problem} />
         </View>
       </View>
 
       <AudioPlayer
-        chapters={copy.showcaseChapters}
-        defaultPosition={748}
-        levels={episodeLevels}
+        levels={song.track.levels}
+        loading={sound.isLoading}
+        onNext={playNext}
+        onPlayingChange={sound.setIsPlaying}
+        onPrevious={playPrevious}
+        onSeek={sound.setPosition}
+        onSpeedChange={sound.setSpeed}
+        onVolumeChange={sound.setVolume}
+        playing={sound.isPlaying}
+        position={sound.position}
         positionLabel={copy.sampleLabel}
-        seconds={EPISODE_SECONDS}
+        seconds={song.track.seconds}
+        skipSeconds={0}
+        speed={sound.speed}
+        volume={sound.volume}
       />
     </ShowcaseSheet>
   )
 }
 
 const looks = StyleSheet.create({
-  episode: {
+  song: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
@@ -61,9 +74,5 @@ const looks = StyleSheet.create({
     fontWeight: '600',
     letterSpacing: -0.3,
     lineHeight: 22,
-  },
-  series: {
-    color: design.mutedForeground,
-    fontSize: 13,
   },
 })
