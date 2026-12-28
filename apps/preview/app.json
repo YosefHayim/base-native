@@ -10,6 +10,11 @@
       "output": "static"
     },
     "plugins": ["expo-router"],
+    "experiments": {
+      "chunking": {
+        "mode": "granular"
+      }
+    },
     "ios": {
       "bundleIdentifier": "com.yosefisabag.touchmade",
       "icon": {

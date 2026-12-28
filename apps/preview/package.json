@@ -21,7 +21,7 @@
   },
   "license": "MIT",
   "author": "YosefHayim",
-  "main": "expo-router/entry",
+  "main": "src/entry.ts",
   "scripts": {
     "build:site": "pnpm facts && expo export -p web && node built-site/add-pictures-and-texts.mjs",
     "dev": "expo start --host localhost --port 8090",
