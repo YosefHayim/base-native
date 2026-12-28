@@ -1,9 +1,15 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import { firefox } from 'playwright'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 
 const PATH = '/components/button'
+const FIRST_SCRIPT = '**/__expo-metro-runtime-*'
+const SLOW_ANSWER = 1500
+
+// The checks on GitHub only have Chromium.
+const isFirefoxMissing = existsSync(firefox.executablePath()) == false
 
 let site
 
@@ -53,6 +59,41 @@ async function waitUntilAlive(page) {
     .toBe(true)
 }
 
+async function sendLate(route) {
+  await new Promise(function wait(resolve) {
+    setTimeout(resolve, SLOW_ANSWER)
+  })
+  await route.continue()
+}
+
+// Firefox tells of a lost script at once, Chromium only when its turn comes.
+function tellOfLostScriptAtOnce(namePart) {
+  const watcher = new MutationObserver(function findScript() {
+    const lostScript = document.querySelector(`script[src*="${namePart}"]`)
+
+    if (lostScript != null) {
+      watcher.disconnect()
+      lostScript.dispatchEvent(new Event('error'))
+    }
+  })
+
+  watcher.observe(document, { childList: true, subtree: true })
+}
+
+async function loseScriptBeforeTheOthers(page) {
+  const lostScript = findSharedScript()
+
+  await page.route(FIRST_SCRIPT, sendLate)
+  await page.route(lostScript, function loseFile(route) {
+    return route.abort()
+  })
+  await page.goto(`${site.address}${PATH}`, { waitUntil: 'commit' })
+  await page.getByRole('alert').waitFor()
+  await page.waitForTimeout(SLOW_ANSWER * 2)
+
+  expect(await page.locator('[role=main]').innerText()).toContain('Button')
+}
+
 function describeLostScripts() {
   beforeAll(openSite, 60_000)
   afterAll(closeSite)
@@ -97,6 +138,64 @@ function describeLostScripts() {
     await waitUntilAlive(page)
 
     expect(await message.count()).toBe(0)
+    await page.close()
+  }, 30_000)
+
+  test('the words stay when the other scripts arrive after the loss', async function keepsWords() {
+    const { page } = await openPage()
+
+    await page.addInitScript(
+      tellOfLostScriptAtOnce,
+      findSharedScript().split('/').at(-1),
+    )
+    await loseScriptBeforeTheOthers(page)
+    await page.close()
+  }, 30_000)
+
+  test.skipIf(isFirefoxMissing)(
+    'the words stay in Firefox too',
+    async function keepsWordsInFirefox() {
+      const browser = await firefox.launch()
+
+      await loseScriptBeforeTheOthers(await browser.newPage())
+      await browser.close()
+    },
+    30_000,
+  )
+
+  test('loading once more brings the reader back to the same place', async function keepsPlace() {
+    const { page, visits } = await openPage()
+    const { promise: isScrolled, resolve: loseNow } = Promise.withResolvers()
+
+    await page.route(
+      findSharedScript(),
+      async function loseFile(route) {
+        await isScrolled
+        await route.abort()
+      },
+      { times: 1 },
+    )
+    await page.goto(`${site.address}${PATH}`, { waitUntil: 'commit' })
+
+    const main = page.locator('[role=main]')
+
+    await page.locator('#lost-scripts').waitFor({ state: 'attached' })
+    await main.evaluate(function scrollDown(scroller) {
+      scroller.scrollTop = 1500
+    })
+    loseNow()
+    await expect
+      .poll(function countVisits() {
+        return visits.length
+      })
+      .toBe(2)
+    await waitUntilAlive(page)
+
+    expect(
+      await main.evaluate(function readPlace(scroller) {
+        return scroller.scrollTop
+      }),
+    ).toBe(1500)
     await page.close()
   }, 30_000)
 }
