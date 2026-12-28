@@ -74,6 +74,8 @@ interface CallScreenProps {
   // A small window in a corner of the app that lies behind the call.
   small?: boolean
   onSmallChange?: ((small: boolean) => void) | undefined
+  // Makes the name a button. Make the call small here, so the page is seen.
+  onOpenPerson?: (() => void) | undefined
   onEnd: () => void
   onCallAgain?: (() => void) | undefined
   onClose?: (() => void) | undefined
@@ -103,6 +105,7 @@ export function CallScreen({
   onFlipCamera,
   small: heldSmall,
   onSmallChange,
+  onOpenPerson,
   onEnd,
   onCallAgain,
   onClose,
@@ -251,7 +254,12 @@ export function CallScreen({
                 hasBigVideo && looks.onPicture,
               ]}
             >
-              {person.name}
+              {onOpenPerson == null && person.name}
+              {onOpenPerson != null && (
+                <Text accessibilityRole="button" onPress={onOpenPerson}>
+                  {person.name}
+                </Text>
+              )}
             </Text>
             <Text style={[looks.line, hasBigVideo && looks.onPicture]}>
               {line}

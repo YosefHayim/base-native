@@ -115,6 +115,16 @@
       "notes": "Your own buttons in the field, such as a microphone. They can read and change the draft."
     },
     {
+      "name": "insteadOfBar",
+      "kind": "ReactNode",
+      "notes": "Takes the place of the bar with the name, such as a search in the conversation."
+    },
+    {
+      "name": "shownMessageId",
+      "kind": "string",
+      "notes": "Brings this message into sight and marks it, such as one that a search has found."
+    },
+    {
       "name": "aboveField",
       "kind": "ReactNode",
       "notes": "A line over the field, such as why a file was refused."

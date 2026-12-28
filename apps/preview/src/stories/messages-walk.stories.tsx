@@ -83,13 +83,15 @@ async function walkToTheEnd(step: PlayStep) {
     await findInFront(step, 'textbox', 'Message'),
     'See you on Thursday{Enter}',
   )
-  await expect(
-    await canvas.findByRole(
-      'button',
-      { name: /Perfect. Ten o'clock/ },
-      LONG_WAIT,
-    ),
-  ).toBeVisible()
+  const answer = await canvas.findByRole(
+    'button',
+    { name: /Perfect. Ten o'clock/ },
+    LONG_WAIT,
+  )
+
+  await waitFor(function answerHasComeIn() {
+    expect(answer).toBeVisible()
+  })
 
   await press(step, /^Noa Levi ?Online/)
   await expect(await findInFront(step, 'button', 'Video call')).toBeVisible()

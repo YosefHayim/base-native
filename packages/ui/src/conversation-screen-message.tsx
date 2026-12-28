@@ -79,13 +79,7 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
   }
 
   return (
-    <View
-      style={[
-        looks.row,
-        isFirstOfAuthor && looks.rowOfNewAuthor,
-        isPointedAt && looks.rowPointedAt,
-      ]}
-    >
+    <View style={[looks.row, isFirstOfAuthor && looks.rowOfNewAuthor]}>
       {isGroup && isMine == false && (
         <View aria-hidden={true} style={looks.facePlace}>
           {isLastOfAuthor && (
@@ -115,6 +109,7 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
               isMine && isLastOfAuthor && looks.plateLastMine,
               isMine == false && isLastOfAuthor && looks.plateLastTheirs,
               isWordless && looks.plateWordless,
+              isPointedAt && looks.platePointedAt,
               message.status == 'sending' && looks.plateSending,
             ]}
           >
@@ -346,13 +341,9 @@ function describeLooks(design: Design) {
       gap: 8,
       paddingTop: 3,
       paddingHorizontal: 16,
-      borderRadius: design.radiusLarge,
     },
     rowOfNewAuthor: {
       paddingTop: 12,
-    },
-    rowPointedAt: {
-      backgroundColor: design.accent,
     },
     facePlace: {
       width: design.controlHeightSmall,
@@ -412,6 +403,13 @@ function describeLooks(design: Design) {
     plateWordless: {
       borderRadius: 0,
       backgroundColor: design.transparent,
+    },
+    // The gap keeps the ring apart from a plate of the same colour.
+    platePointedAt: {
+      outlineWidth: 2,
+      outlineOffset: 2,
+      outlineStyle: 'solid',
+      outlineColor: design.primary,
     },
     plateSending: {
       opacity: 0.6,

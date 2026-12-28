@@ -103,6 +103,16 @@
       "notes": "A photo of any size, cut round at 80. Without it, the name gets its own drawing."
     },
     {
+      "name": "drawing",
+      "kind": "characters | animals | forms",
+      "notes": "What is drawn without a photo. Use forms for a group. Default characters."
+    },
+    {
+      "name": "onOpenPicture",
+      "kind": "() => void",
+      "notes": "Makes the picture a button, for the photo at full size."
+    },
+    {
       "name": "onEdit",
       "kind": "() => void",
       "notes": "Shows Edit in the bar, and offers to add a line when there is none."

@@ -18,6 +18,7 @@ interface OngoingCallProps {
   isSmall: boolean
   insets: ScreenInsets
   onSmallChange: (isSmall: boolean) => void
+  onOpenPerson: () => void
   // A picture fills the screen, so the status bar needs light signs.
   onPictureChange: (isOnPicture: boolean) => void
   // How long you talked. Nothing when nobody answered.
@@ -38,6 +39,7 @@ export function OngoingCall({
   isSmall,
   insets,
   onSmallChange,
+  onOpenPerson,
   onPictureChange,
   onEnd,
 }: OngoingCallProps) {
@@ -149,6 +151,7 @@ export function OngoingCall({
         setIsBackCamera(isBackCamera == false)
       }}
       onMutedChange={setIsMuted}
+      onOpenPerson={onOpenPerson}
       onSmallChange={onSmallChange}
       onSpeakerChange={setIsOnSpeaker}
       onVideoChange={setIsFilming}

@@ -14,6 +14,7 @@ import {
   ActionSheetGroup,
   ActionSheetPanel,
 } from 'touchmade/action-sheet'
+import { Button } from 'touchmade/button'
 import {
   type ConversationMessage,
   ConversationScreen,
@@ -27,7 +28,10 @@ import type { CallKind } from 'touchmade/incoming-call-screen'
 import { CloseMark } from 'touchmade/marks'
 import type { ScreenInsets } from 'touchmade/screen-frame'
 
+import { AccessNote } from './access-note'
 import { ChatRecorder } from './chat-recorder'
+import { findMessages } from './chat-rules'
+import { ChatSearch } from './chat-search'
 import { DictationNote } from './dictation-note'
 import { FileDrop } from './file-drop'
 import type { FileChoice, SentFile } from './file-rules'
@@ -50,6 +54,8 @@ interface ChatScreenProps {
   chats: ReturnType<typeof useChats>
   attachments: ReturnType<typeof useAttachments>
   dictation: Dictation
+  isSearching: boolean
+  onSearchEnd: () => void
   insets: ScreenInsets
   onOpenCamera: () => void
   onOpenFile: (file: SentFile) => void
@@ -64,6 +70,8 @@ export function ChatScreen({
   chats,
   attachments,
   dictation,
+  isSearching,
+  onSearchEnd,
   insets,
   onOpenCamera,
   onOpenFile,
@@ -71,7 +79,7 @@ export function ChatScreen({
   onCall,
   onBack,
 }: ChatScreenProps) {
-  const { person } = chat
+  const { person, isBlocked } = chat
   const { activity, setActivity } = attachments
   const [isHeld, setIsHeld] = useState(false)
   const readAloud = useReadAloud()
@@ -86,9 +94,16 @@ export function ChatScreen({
     }
   }, [])
 
+  const [search, setSearch] = useState('')
+  const [foundPlace, setFoundPlace] = useState(0)
+  const foundIds = findMessages(chat.messages, search)
   const problem = attachments.readProblem(person.id)
-  const presence = readPresence(person.id)
+  let presence = readPresence(person.id)
   let line: string | undefined = person.line
+
+  if (isBlocked) {
+    presence = undefined
+  }
 
   if (presence != null) {
     line = messagesWords.online
@@ -120,16 +135,16 @@ export function ChatScreen({
     attachments.add(person.id, files, choice)
   }
 
-  // A group has no page of its own, and nobody calls six people at once here.
-  const personActions = person.isGroup == false && {
-    onOpenPerson,
-    onCall() {
-      onCall(person.id, 'voice')
-    },
-    onVideoCall() {
-      onCall(person.id, 'video')
-    },
-  }
+  // Nobody calls a whole group here, or somebody they blocked.
+  const callActions = person.isGroup == false &&
+    isBlocked == false && {
+      onCall() {
+        onCall(person.id, 'voice')
+      },
+      onVideoCall() {
+        onCall(person.id, 'video')
+      },
+    }
 
   function showFieldTools({ text, onChangeText }: FieldDraft) {
     return (
@@ -207,6 +222,24 @@ export function ChatScreen({
     insteadOfField = <DictationNote dictation={dictation} />
   }
 
+  if (isBlocked) {
+    insteadOfField = (
+      <AccessNote
+        line={messagesWords.blockedLine}
+        title={messagesWords.blocked}
+      >
+        <Button
+          label={messagesWords.unblock}
+          size="sm"
+          variant="outline"
+          onPress={function unblock() {
+            chats.block(person.id, false)
+          }}
+        />
+      </AccessNote>
+    )
+  }
+
   if (activity == 'recording') {
     insteadOfField = (
       <ChatRecorder
@@ -262,7 +295,28 @@ export function ChatScreen({
           ),
         })}
         insteadOfField={insteadOfField}
-        {...personActions}
+        {...(isSearching && {
+          insteadOfBar: (
+            <ChatSearch
+              foundCount={foundIds.length}
+              place={foundPlace}
+              search={search}
+              onClose={function stopSearching() {
+                setSearch('')
+                setFoundPlace(0)
+                onSearchEnd()
+              }}
+              onPlaceChange={setFoundPlace}
+              onSearchChange={function searchAgain(nextSearch) {
+                setSearch(nextSearch)
+                setFoundPlace(0)
+              }}
+            />
+          ),
+          shownMessageId: foundIds[foundPlace],
+        })}
+        onOpenPerson={onOpenPerson}
+        {...callActions}
       />
 
       <ActionSheet

@@ -42,10 +42,10 @@ export function useChats({ shownPersonId, onAnswered }: ChatsQuestion) {
   const waits = useRef<ReturnType<typeof setTimeout>[]>([])
 
   // An answer comes seconds later, when somebody may have gone somewhere else.
-  const latest = useRef({ shownPersonId, onAnswered })
+  const latest = useRef({ chats, shownPersonId, onAnswered })
 
   useEffect(function rememberLatest() {
-    latest.current = { shownPersonId, onAnswered }
+    latest.current = { chats, shownPersonId, onAnswered }
   })
 
   useEffect(function stopAnswering() {
@@ -147,6 +147,12 @@ export function useChats({ shownPersonId, onAnswered }: ChatsQuestion) {
     })
   }
 
+  function isBlockedNow(personId: string) {
+    return latest.current.chats.some(function isTheirs({ person, isBlocked }) {
+      return person.id == personId && isBlocked
+    })
+  }
+
   function answerBack({ person }: Chat) {
     const answerNumber = answerCounts.current.get(person.id) ?? 0
     const answer = person.answers[answerNumber % person.answers.length]
@@ -159,12 +165,20 @@ export function useChats({ shownPersonId, onAnswered }: ChatsQuestion) {
     }
 
     later(TYPING_MILLISECONDS, function startTyping() {
+      if (isBlockedNow(person.id)) {
+        return
+      }
+
       const firstName = author ?? person.name.split(' ')[0] ?? person.name
 
       change(person.id, { typingNames: [firstName] })
     })
 
     later(ANSWER_MILLISECONDS, function write() {
+      if (isBlockedNow(person.id)) {
+        return
+      }
+
       change(person.id, { typingNames: [] })
       addMessage(person.id, { text: answer ?? '', author })
       latest.current.onAnswered(person.id, answerNumber)
@@ -178,6 +192,17 @@ export function useChats({ shownPersonId, onAnswered }: ChatsQuestion) {
       return chats.find(function isTheirs({ person }) {
         return person.id == personId
       })
+    },
+
+    // Nobody, unless it is a group.
+    listMembers({ person: group }: Chat) {
+      return chats
+        .filter(function isMember({ person }) {
+          return group.memberIds?.includes(person.id) == true
+        })
+        .map(function readPerson({ person }) {
+          return person
+        })
     },
 
     // What was new gets a line above it, and counts as read.
@@ -205,6 +230,18 @@ export function useChats({ shownPersonId, onAnswered }: ChatsQuestion) {
 
     pin(personId: string, isPinned: boolean) {
       change(personId, { isPinned })
+    },
+
+    mute(personId: string, isMuted: boolean) {
+      change(personId, { isMuted })
+    },
+
+    block(personId: string, isBlocked: boolean) {
+      change(personId, { isBlocked, typingNames: [] })
+    },
+
+    report(personId: string) {
+      change(personId, { isReported: true })
     },
 
     archive(personId: string) {

@@ -112,6 +112,10 @@ interface ConversationScreenProps {
   aboveField?: ReactNode
   // Takes the place of the field, such as a recorder. The draft stays.
   insteadOfField?: ReactNode
+  // Takes the place of the bar with the name, such as a search.
+  insteadOfBar?: ReactNode
+  // Brings this message into sight and marks it, such as a found one.
+  shownMessageId?: string | undefined
   onOpenPerson?: (() => void) | undefined
   onCall?: (() => void) | undefined
   onVideoCall?: (() => void) | undefined
@@ -158,6 +162,8 @@ function OneConversation({
   showFieldActions,
   aboveField,
   insteadOfField,
+  insteadOfBar,
+  shownMessageId,
   onOpenPerson,
   onCall,
   onVideoCall,
@@ -230,6 +236,15 @@ function OneConversation({
       }
     },
     [pointedId],
+  )
+
+  useEffect(
+    function goToShown() {
+      if (shownMessageId != null) {
+        latest.current.goToMessage(shownMessageId)
+      }
+    },
+    [shownMessageId],
   )
 
   function sendMessage(text: string) {
@@ -341,7 +356,7 @@ function OneConversation({
         isChosen={isChosen}
         moreTools={moreTools}
         isGroup={isGroup}
-        isPointedAt={pointedId == message.id}
+        isPointedAt={message.id == pointedId || message.id == shownMessageId}
         line={line}
         personName={person.name}
         words={words}
@@ -398,17 +413,21 @@ function OneConversation({
       keyboardVerticalOffset={-insets.bottom}
       style={[looks.screen, { paddingTop: insets.top }, style]}
     >
-      <ConversationBar
-        isGroup={isGroup}
-        isOffline={status == 'offline'}
-        person={person}
-        typingNames={typingNames}
-        words={words}
-        onBack={onBack}
-        onCall={onCall}
-        onOpenPerson={onOpenPerson}
-        onVideoCall={onVideoCall}
-      />
+      {insteadOfBar}
+
+      {insteadOfBar == null && (
+        <ConversationBar
+          isGroup={isGroup}
+          isOffline={status == 'offline'}
+          person={person}
+          typingNames={typingNames}
+          words={words}
+          onBack={onBack}
+          onCall={onCall}
+          onOpenPerson={onOpenPerson}
+          onVideoCall={onVideoCall}
+        />
+      )}
 
       {status == 'loading' && <LoadingMessages label={words.loadingMessages} />}
 

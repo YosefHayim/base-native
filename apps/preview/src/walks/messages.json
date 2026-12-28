@@ -5,6 +5,7 @@
     {
       "id": "studio",
       "line": "Maya, Omer, Noa and you",
+      "memberIds": ["maya", "omer", "noa"],
       "unreadCount": 3,
       "messages": [
         {
@@ -32,6 +33,15 @@
         {
           "id": "table",
           "text": "I have a table and a cloth",
+          "day": "Today",
+          "time": "08:40",
+          "author": "Maya"
+        },
+        {
+          "id": "apron",
+          "text": "And an apron for everybody",
+          "attachmentLabel": "Photo",
+          "sharedFiles": ["apron"],
           "day": "Today",
           "time": "08:40",
           "author": "Maya"
@@ -77,6 +87,29 @@
           "text": "Good, I can be patient. Sometimes.",
           "day": "Monday",
           "time": "17:25"
+        },
+        {
+          "id": "colours",
+          "text": "",
+          "attachmentLabel": "2 photos",
+          "sharedFiles": ["blue-bowl", "tall-vase"],
+          "day": "Monday",
+          "time": "17:31"
+        },
+        {
+          "id": "colours-words",
+          "text": "Like these two, but deeper",
+          "day": "Monday",
+          "time": "17:31"
+        },
+        {
+          "id": "recipe",
+          "text": "The recipe:",
+          "attachmentLabel": "glaze-list.txt",
+          "sharedFiles": ["glaze-list"],
+          "day": "Monday",
+          "time": "17:40",
+          "mine": true
         },
         {
           "id": "blue",
@@ -242,7 +275,7 @@
       "messages": [
         {
           "id": "glaze",
-          "text": "Do you have any of the blue glaze left?",
+          "text": "Do you have any of the blue glaze left? The one from https://touchmade.dev",
           "day": "Saturday",
           "time": "13:30"
         },
@@ -362,6 +395,11 @@
       "line": "It doesn't know your language, or it has no dictation."
     }
   },
+  "reportReasons": [
+    "Unwanted messages",
+    "Pretends to be somebody else",
+    "Something hurtful"
+  ],
   "pictureLabels": {
     "close": "Close",
     "earlier": "Previous",
@@ -408,6 +446,35 @@
     "newMessageLine": "Who is it for?",
     "online": "Online",
     "talkTo": "Get in touch",
+    "write": "Message",
+    "members": "In this group",
+    "shared": "Photos, files and links",
+    "everythingShared": "Everything you shared",
+    "sharedPhotos": "Photos",
+    "sharedFiles": "Files",
+    "sharedLinks": "Links",
+    "noPhotos": "No photos yet. What you send each other is kept here.",
+    "noFiles": "No files yet. What you send each other is kept here.",
+    "noLinks": "No links yet. They come here from your messages.",
+    "conversation": "Conversation",
+    "searchChat": "Search in the conversation",
+    "endSearch": "End the search",
+    "nothingFound": "Nothing found",
+    "foundOf": "of",
+    "olderFound": "Older",
+    "newerFound": "Newer",
+    "mute": "Mute",
+    "muteLine": "New messages come without a sound",
+    "trouble": "Something wrong?",
+    "block": "Block",
+    "blockLine": "They can't write to you or call you, and they aren't told.",
+    "unblock": "Unblock",
+    "blocked": "You blocked this person",
+    "blockedLine": "They can't write to you or call you",
+    "report": "Report",
+    "reportLine": "What is wrong? In your app, this goes to your team.",
+    "reported": "Reported",
+    "reportedLine": "Thank you. In this example it stays here.",
     "call": "Voice call",
     "videoCall": "Video call",
     "noAnswer": "No answer",

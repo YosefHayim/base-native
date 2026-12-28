@@ -6,7 +6,14 @@ export interface WalkStep {
 }
 
 type Role =
-  'alert' | 'button' | 'group' | 'heading' | 'img' | 'slider' | 'textbox'
+  | 'alert'
+  | 'button'
+  | 'group'
+  | 'heading'
+  | 'img'
+  | 'searchbox'
+  | 'slider'
+  | 'textbox'
 
 // A call is answered and a message is written back after a few seconds.
 const LONG_WAIT = { timeout: 8000 }

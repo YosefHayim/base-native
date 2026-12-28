@@ -1029,6 +1029,37 @@ export const Empty: Story = {
   args: { messages: [] },
 }
 
+async function searchInsteadOfName({ canvas }: PlayStep) {
+  await expect(canvas.getByText('Search stands here')).toBeVisible()
+  await expect(canvas.queryByRole('button', { name: 'Video call' })).toBeNull()
+
+  const oldest = canvas.getByText(exampleMessages[0]?.text ?? '')
+
+  await waitFor(function oldestIsInSight() {
+    const room = canvas.getByTestId('room').getBoundingClientRect()
+    const place = oldest.getBoundingClientRect()
+
+    expect(place.top).toBeGreaterThan(room.top)
+    expect(place.bottom).toBeLessThan(room.bottom)
+  })
+}
+
+export const FoundMessage: Story = {
+  args: {
+    insteadOfBar: <Text>Search stands here</Text>,
+    shownMessageId: exampleMessages[0]?.id,
+    onVideoCall: fn(),
+  },
+  render: function showInALowRoom(args) {
+    return (
+      <View style={looks.lowRoom} testID="room">
+        <ConversationScreen {...args} />
+      </View>
+    )
+  },
+  play: searchInsteadOfName,
+}
+
 export const RightToLeft: Story = {
   render: function showRightToLeft(args) {
     return (

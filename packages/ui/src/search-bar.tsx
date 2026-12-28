@@ -55,6 +55,8 @@ interface SearchBarProps {
   onSubmit?: (value: string) => void
   onCancel?: () => void
   showCancel?: boolean
+  // For a search that somebody just opened, so they can type at once.
+  autoFocus?: boolean
   cancelLabel?: string
   clearLabel?: string
   busy?: boolean
@@ -105,6 +107,7 @@ export function SearchBar({
   onSubmit,
   onCancel,
   showCancel = true,
+  autoFocus = false,
   cancelLabel,
   clearLabel,
   busy = false,
@@ -228,6 +231,7 @@ export function SearchBar({
         accessibilityState={{ busy: busy, disabled }}
         autoCapitalize="none"
         autoCorrect={false}
+        autoFocus={autoFocus}
         editable={disabled == false}
         placeholder={words.search}
         placeholderTextColor={design.mutedForeground}

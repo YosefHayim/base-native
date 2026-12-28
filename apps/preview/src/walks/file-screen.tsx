@@ -101,6 +101,11 @@ interface OneFileProps {
 }
 
 function SaveButton({ file }: OneFileProps) {
+  // The drawn examples have no file behind them.
+  if (file.address == '') {
+    return null
+  }
+
   return (
     <ScreenButton
       label={messagesWords.save}

@@ -2066,6 +2066,7 @@ export const language = createLanguage({
       addLine: 'Add a few words about you',
       // Only heard, with a screen reader.
       share: 'Share profile',
+      openPicture: 'Open the photo',
     },
     projectTimeline: {
       days: 'Days',

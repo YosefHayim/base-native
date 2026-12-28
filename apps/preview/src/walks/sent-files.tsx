@@ -154,7 +154,7 @@ export function pickIconKind({ ending }: SentFile) {
   return 'document'
 }
 
-function isPhotoOrVideo({ kind }: SentFile) {
+export function isPhotoOrVideo({ kind }: SentFile) {
   return kind == 'photo' || kind == 'video'
 }
 

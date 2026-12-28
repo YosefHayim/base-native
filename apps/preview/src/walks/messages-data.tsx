@@ -17,6 +17,8 @@ export interface Person {
   isGroup: boolean
   userName?: string | undefined
   line: string
+  // Who is in a group, besides you.
+  memberIds?: readonly string[] | undefined
   // What this person writes back, one after the other.
   answers: readonly string[]
 }
@@ -37,6 +39,8 @@ export interface Chat {
   isPinned: boolean
   isMuted: boolean
   isArchived: boolean
+  isBlocked: boolean
+  isReported: boolean
   typingNames: readonly string[]
   draft: string
 }
@@ -51,7 +55,49 @@ export const today = copy.today
 export const newTime = copy.newTime
 export const exampleFiles = copy.exampleFiles
 
+export const reportReasons = copy.reportReasons
+
 export const NOA = 'noa'
+
+// What was sent before you came. The app draws these photos itself.
+const drawnFiles: readonly SentFile[] = [
+  {
+    id: 'blue-bowl',
+    kind: 'photo',
+    name: 'blue-bowl.jpg',
+    ending: 'jpg',
+    byteCount: 1258291,
+    address: '',
+    drawing: 'bowl',
+  },
+  {
+    id: 'tall-vase',
+    kind: 'photo',
+    name: 'tall-vase.jpg',
+    ending: 'jpg',
+    byteCount: 986214,
+    address: '',
+    drawing: 'vase',
+  },
+  {
+    id: 'apron',
+    kind: 'photo',
+    name: 'apron.jpg',
+    ending: 'jpg',
+    byteCount: 731402,
+    address: '',
+    drawing: 'apron',
+  },
+  {
+    id: 'glaze-list',
+    kind: 'text',
+    name: copy.exampleFiles.file.name,
+    ending: 'txt',
+    byteCount: copy.exampleFiles.file.size,
+    address: '',
+    text: copy.exampleFiles.file.text,
+  },
+]
 
 const onlineIds = [NOA, 'maya']
 
@@ -67,26 +113,34 @@ export const firstChats: readonly Chat[] = copy.people.map(
         name: row?.name ?? person.id,
         isGroup: row?.group == true,
       },
-      messages: person.messages.map(markOwnAsRead),
+      messages: person.messages.map(readMessage),
       time: row?.time ?? copy.newTime,
       unreadCount: person.unreadCount,
       isPinned: row?.pinned == true,
       isMuted: row?.muted == true,
       isArchived: false,
+      isBlocked: false,
+      isReported: false,
       typingNames: row?.typingNames ?? [],
       draft: row?.draft ?? '',
     }
   },
 )
 
-type WrittenLine = Omit<ConversationMessage, 'status'>
+interface WrittenLine extends Omit<ConversationMessage, 'status'> {
+  sharedFiles?: readonly string[] | undefined
+}
 
-function markOwnAsRead(message: WrittenLine): ConversationMessage {
-  if (message.mine) {
-    return { ...message, status: 'read' }
+function readMessage({ sharedFiles, ...message }: WrittenLine): ChatMessage {
+  const files = drawnFiles.filter(function isShared({ id }) {
+    return sharedFiles?.includes(id) == true
+  })
+
+  return {
+    ...message,
+    ...(files.length > 0 && { files }),
+    ...(message.mine && { status: 'read' }),
   }
-
-  return message
 }
 
 export function listNumbers(personId: string) {
@@ -97,7 +151,7 @@ export function listNumbers(personId: string) {
   return []
 }
 
-export function readPresence(personId: string) {
+export function readPresence(personId: string): 'online' | undefined {
   if (onlineIds.includes(personId)) {
     return 'online'
   }

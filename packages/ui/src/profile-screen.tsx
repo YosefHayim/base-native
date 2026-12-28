@@ -9,6 +9,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
+import type { AvatarDrawingFamily } from './avatar'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
@@ -24,6 +25,7 @@ import { useWords } from './use-words'
 export interface ProfileWords extends Pick<SharedWords, 'back'> {
   edit: string
   share: string
+  openPicture: string
   // Stands where the line about the person will be, until there is one.
   addLine: string
 }
@@ -33,6 +35,7 @@ const englishWords = {
   addLine: 'Add a few words about you',
   // Only heard, with a screen reader.
   share: 'Share profile',
+  openPicture: 'Open the photo',
 }
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -67,6 +70,10 @@ interface ProfileScreenProps {
   person: ProfilePerson
   // A photo of any size, cut round. Without it, the name gets its own drawing.
   picture?: ReactNode
+  // What is drawn without a photo, such as forms for a group.
+  drawing?: AvatarDrawingFamily | undefined
+  // Makes the picture a button that shows it large.
+  onOpenPicture?: (() => void) | undefined
   numbers?: readonly ProfileNumber[]
   numberEffect?: NumberEffect
   sections?: readonly ProfileSection[]
@@ -83,6 +90,8 @@ const NO_INSETS: ScreenInsets = { top: 0, bottom: 0 }
 export function ProfileScreen({
   person,
   picture,
+  drawing,
+  onOpenPicture,
   numbers = [],
   numberEffect,
   sections = [],
@@ -133,6 +142,15 @@ export function ProfileScreen({
   function measureScreen(event: LayoutChangeEvent) {
     setScreenWidth(event.nativeEvent.layout.width)
   }
+
+  const roundPicture = (
+    <ScreenPicture
+      drawing={drawing}
+      name={person.name}
+      picture={picture}
+      side={PICTURE_SIDE}
+    />
+  )
 
   return (
     <View style={[looks.screen, style]} onLayout={measureScreen}>
@@ -221,11 +239,16 @@ export function ProfileScreen({
         scrolled={scrolled}
         top={insets.top}
       >
-        <ScreenPicture
-          name={person.name}
-          picture={picture}
-          side={PICTURE_SIDE}
-        />
+        {onOpenPicture == null && roundPicture}
+        {onOpenPicture != null && (
+          <Pressable
+            accessibilityLabel={words.openPicture}
+            accessibilityRole="button"
+            onPress={onOpenPicture}
+          >
+            {roundPicture}
+          </Pressable>
+        )}
       </TravellingPicture>
     </View>
   )
@@ -283,7 +306,7 @@ function TravellingPicture({
 
   return (
     <Animated.View
-      pointerEvents="none"
+      pointerEvents="box-none"
       style={[
         looks.picture,
         {
