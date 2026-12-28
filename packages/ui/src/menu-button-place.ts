@@ -56,6 +56,8 @@ interface TravelFrame {
   pose: Travel
   goal: number
   seconds: number
+  // A chosen row waits until the menu is gone.
+  isHurried: boolean
 }
 
 export const LEAST_TOUCH_SIZE = 44
@@ -174,11 +176,18 @@ export function readEdgeFades({ scrolled, hiddenHeight }: ScrollPlace) {
 
 // Opening and closing are one way, so a press on it turns around where it is.
 // The speed follows softly instead of jumping to the other direction.
-export function moveTravel({ pose, goal, seconds }: TravelFrame): Travel {
+export function moveTravel(frame: TravelFrame): Travel {
+  const { pose, goal, seconds, isHurried } = frame
   const direction = Math.sign(goal - pose.progress)
   const frameSeconds = Math.min(seconds, LONGEST_FRAME)
   const turned = Math.min(frameSeconds / SECONDS_TO_TURN, 1)
-  const wantedSpeed = direction / SECONDS_TO_OPEN
+  let secondsToGoal = SECONDS_TO_OPEN
+
+  if (isHurried) {
+    secondsToGoal = SECONDS_TO_OPEN / 2
+  }
+
+  const wantedSpeed = direction / secondsToGoal
   const speed = pose.speed + (wantedSpeed - pose.speed) * turned
   const progress = pose.progress + speed * frameSeconds
 

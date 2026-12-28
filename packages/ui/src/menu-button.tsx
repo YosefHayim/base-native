@@ -2,8 +2,6 @@ import {
   createContext,
   type ReactNode,
   useContext,
-  useEffect,
-  useEffectEvent,
   useRef,
   useState,
 } from 'react'
@@ -21,6 +19,7 @@ import Svg, { G, Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { useChosenRow } from './menu-button-chosen-row'
 import { focusOn, letPageHaveFocus } from './menu-button-focus'
 import {
   describeWebLink,
@@ -69,10 +68,6 @@ interface ItemFace {
   pressed: boolean
 }
 
-interface ChosenRow {
-  run: () => void
-}
-
 const sharedChooseRow = createContext(function runWithoutMenu(
   runRow: () => void,
 ) {
@@ -102,27 +97,12 @@ export function MenuButton({
     onOpenChange,
   )
   const [isThreadAway, setIsThreadAway] = useState(false)
-  const [waitingRow, setWaitingRow] = useState<ChosenRow | null>(null)
   const touchSize = readTouchSize(iconSize)
   const isWindowOpen = isOpen || isThreadAway
-
-  const runRowOfMenuThatStays = useEffectEvent(
-    function runRowOfMenuThatStays() {
-      if (isOpen) {
-        runWaitingRow()
-      }
-    },
-  )
-
-  // An app that keeps the menu open has no moment after it.
-  useEffect(
-    function runWithoutWaiting() {
-      if (waitingRow != null) {
-        runRowOfMenuThatStays()
-      }
-    },
-    [waitingRow],
-  )
+  const { isRowWaiting, keepRow, needsWindow, runKeptRow } = useChosenRow({
+    isOpen,
+    isWindowOpen,
+  })
 
   function openMenu() {
     // Safari doesn't focus a button that is pressed, and the window gives the
@@ -134,32 +114,17 @@ export function MenuButton({
     changeOpen(true)
   }
 
-  // Pressed on its way back, the menu opens again and forgets the chosen row.
-  function turnMenu(nextOpen: boolean) {
-    if (nextOpen) {
-      setWaitingRow(null)
-    }
-
-    changeOpen(nextOpen)
-  }
-
-  // An iPhone shows no dialog and no sheet while the window of the menu is up. So
-  // on a phone the row waits for it, and a browser runs the row at once.
+  // A browser runs the row at once, so it can still open a new tab.
   function chooseRow(runRow: () => void) {
     changeOpen(false)
 
     if (Platform.OS != 'web') {
-      setWaitingRow({ run: runRow })
+      keepRow(runRow)
       return
     }
 
     letPageHaveFocus(crossRef.current, buttonRef.current)
     runRow()
-  }
-
-  function runWaitingRow() {
-    setWaitingRow(null)
-    waitingRow?.run()
   }
 
   function takeThread() {
@@ -169,15 +134,8 @@ export function MenuButton({
   function putThreadBack() {
     setIsThreadAway(false)
 
-    if (Platform.OS == 'web') {
-      return
-    }
-
-    focusOn(buttonRef.current)
-
-    // Only an iPhone tells when a window is truly gone, and only there it matters.
-    if (Platform.OS != 'ios') {
-      runWaitingRow()
+    if (Platform.OS != 'web') {
+      focusOn(buttonRef.current)
     }
   }
 
@@ -194,7 +152,7 @@ export function MenuButton({
         {isThreadAway == false && <ClosedThread iconSize={iconSize} />}
       </Pressable>
 
-      {(isWindowOpen || waitingRow != null) && (
+      {needsWindow && (
         <sharedChooseRow.Provider value={chooseRow}>
           <MenuWindow
             bottomInset={bottomInset}
@@ -203,13 +161,13 @@ export function MenuButton({
             gap={gap}
             hasThread={isThreadAway}
             iconSize={iconSize}
-            isHurried={waitingRow != null}
+            isHurried={isRowWaiting && isOpen == false}
             isOpen={isOpen}
             isWindowOpen={isWindowOpen}
             label={label}
             onGiveThreadBack={putThreadBack}
-            onGone={runWaitingRow}
-            onOpenChange={turnMenu}
+            onGone={runKeptRow}
+            onOpenChange={changeOpen}
             onTakeThread={takeThread}
             topInset={topInset}
           >

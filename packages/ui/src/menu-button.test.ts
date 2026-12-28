@@ -227,15 +227,24 @@ describe('the fade of a long menu', function describeFade() {
 })
 
 describe('turning around', function describeTurning() {
-  function move(start: Travel, goal: number, frames: number) {
+  function move(
+    start: Travel,
+    goal: number,
+    frames: number,
+    isHurried = false,
+  ) {
     let last = start
     const next = Array.from({ length: frames }, function moveOneFrame() {
-      last = moveTravel({ pose: last, goal, seconds: FRAME_SECONDS })
+      last = moveTravel({ pose: last, goal, seconds: FRAME_SECONDS, isHurried })
 
       return last
     })
 
     return [start, ...next]
+  }
+
+  function isClosed(travel: Travel) {
+    return isTravelDone(travel, 0)
   }
 
   test('a press on the way goes back from there, without a jump', function turnsAround() {
@@ -252,6 +261,17 @@ describe('turning around', function describeTurning() {
 
       expect(Math.abs(travel.progress - last.progress)).toBeLessThan(0.03)
     }
+  })
+
+  test('a chosen row that waits closes the menu twice as fast', function hurriesBack() {
+    const open = { progress: 1, speed: 0 }
+    const usualWay = move(open, 0, 60)
+    const hurriedWay = move(open, 0, 60, true)
+    const usualFrames = usualWay.findIndex(isClosed)
+    const hurriedFrames = hurriedWay.findIndex(isClosed)
+
+    expect(hurriedFrames).toBeGreaterThan(0)
+    expect(hurriedFrames / usualFrames).toBeCloseTo(0.5, 1)
   })
 
   test('the menu is open in under a second', function opensInTime() {

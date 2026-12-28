@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useEffect, useRef, useState } from 'react'
 import {
+  Platform,
   StyleSheet,
   Text,
   TextInput,
@@ -18,6 +19,7 @@ import { MenuButtonPreview } from '@/pages/menu-button-preview'
 import { waitMilliseconds } from '@/stories/drag'
 
 const chooseBook = fn()
+const openWindowsAtRun: number[] = []
 const BOOK_ADDRESS = '/book'
 const FIND_US_ADDRESS = '#find-us'
 const HALF_WAY = 300
@@ -34,6 +36,15 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+interface AppControls {
+  setIsOpen: (isOpen: boolean) => void
+  setIsOnPage: (isOnPage: boolean) => void
+}
+
+interface MenuOfAppProps {
+  answer: (nextOpen: boolean, controls: AppControls) => void
+}
 
 function ShortMenu() {
   return (
@@ -135,6 +146,123 @@ function MenuBesideField() {
 
 function showMenuBesideField() {
   return <MenuBesideField />
+}
+
+// An app that keeps `open` itself, and answers in its own time.
+function MenuOfApp({ answer }: MenuOfAppProps) {
+  const [isOpen, setIsOpen] = useState(false)
+  const [isOnPage, setIsOnPage] = useState(true)
+
+  function answerChange(nextOpen: boolean) {
+    answer(nextOpen, { setIsOpen, setIsOnPage })
+  }
+
+  function openFromApp() {
+    setIsOpen(true)
+  }
+
+  return (
+    <View style={looks.page}>
+      <Button entrance="none" label={copy.team} onPress={openFromApp} />
+
+      {isOnPage && (
+        <MenuButton
+          entrance="none"
+          label={copy.menu}
+          onOpenChange={answerChange}
+          open={isOpen}
+        >
+          <MenuButtonItem label={copy.book} onPress={chooseBook} />
+          <MenuButtonItem label={copy.findUs} note={copy.findUsNote} />
+        </MenuButton>
+      )}
+    </View>
+  )
+}
+
+function answerLate(nextOpen: boolean, { setIsOpen }: AppControls) {
+  if (nextOpen) {
+    setIsOpen(true)
+    return
+  }
+
+  setTimeout(function closeLate() {
+    setIsOpen(false)
+  }, HALF_WAY)
+}
+
+function answerAtOnce(nextOpen: boolean, { setIsOpen }: AppControls) {
+  setIsOpen(nextOpen)
+}
+
+function takeMenuAway(nextOpen: boolean, controls: AppControls) {
+  controls.setIsOpen(nextOpen)
+
+  if (nextOpen == false) {
+    setTimeout(function removeMenu() {
+      controls.setIsOnPage(false)
+    }, ANOTHER_LOOK)
+  }
+}
+
+function showMenuOfLateApp() {
+  return <MenuOfApp answer={answerLate} />
+}
+
+function showMenuOfApp() {
+  return <MenuOfApp answer={answerAtOnce} />
+}
+
+function showMenuThatAppTakesAway() {
+  return <MenuOfApp answer={takeMenuAway} />
+}
+
+// The browser draws the menu, and the menu behaves as on this phone.
+function actAsPhone(system: 'ios' | 'android') {
+  return function startPhone() {
+    const browser = Platform.OS
+
+    openWindowsAtRun.length = 0
+    chooseBook.mockClear()
+    chooseBook.mockImplementation(function rememberWindows() {
+      openWindowsAtRun.push(screen.queryAllByRole('dialog').length)
+    })
+    Platform.OS = system
+
+    return function putBrowserBack() {
+      chooseBook.mockReset()
+      Platform.OS = browser
+    }
+  }
+}
+
+async function chooseBookRow(step: PlayStep) {
+  const opened = await openMenu(step)
+
+  await step.userEvent.click(screen.getByRole('button', { name: copy.book }))
+  await expect(chooseBook).not.toHaveBeenCalled()
+
+  return opened
+}
+
+async function expectRunAfterWindow() {
+  await waitFor(async function hasRun() {
+    await expect(chooseBook).toHaveBeenCalled()
+  })
+  await waitMilliseconds(CLOSING_TIME)
+  await expect(openWindowsAtRun).toEqual([0])
+}
+
+// The menu is open again, and closing it later must not run the old row.
+async function expectForgottenRow({ userEvent }: PlayStep) {
+  await waitMilliseconds(CLOSING_TIME)
+
+  const menu = screen.getByRole('dialog', { name: copy.menu })
+
+  await expect(chooseBook).not.toHaveBeenCalled()
+  await userEvent.click(within(menu).getByRole('button', { name: copy.menu }))
+  await waitMilliseconds(CLOSING_TIME)
+  await expect(chooseBook).not.toHaveBeenCalled()
 }
 
 function showLongMenuAtBottom() {
@@ -382,6 +510,70 @@ export const ARowOpensADialog: Story = {
 
     await expect(within(dialog).getByText(copy.giftCards)).toBeVisible()
     await expect(dialog.contains(document.activeElement)).toBe(true)
+  },
+}
+
+export const OnAnIPhoneARowWaitsForTheWindow: Story = {
+  render: showShortMenu,
+  beforeEach: actAsPhone('ios'),
+  play: async function waitForWindow(step) {
+    await chooseBookRow(step)
+    await expectRunAfterWindow()
+  },
+}
+
+export const OnAndroidARowWaitsForTheWindow: Story = {
+  render: showShortMenu,
+  beforeEach: actAsPhone('android'),
+  play: async function waitForWindow(step) {
+    await chooseBookRow(step)
+    await expectRunAfterWindow()
+  },
+}
+
+export const ARowWaitsForALateApp: Story = {
+  render: showMenuOfLateApp,
+  beforeEach: actAsPhone('ios'),
+  play: async function waitForApp(step) {
+    await chooseBookRow(step)
+    await expectRunAfterWindow()
+  },
+}
+
+export const OpeningAgainForgetsTheRow: Story = {
+  render: showShortMenu,
+  beforeEach: actAsPhone('ios'),
+  play: async function openFromPage(step) {
+    const { pageButton } = await chooseBookRow(step)
+
+    await waitMilliseconds(ANOTHER_LOOK)
+    await step.userEvent.click(pageButton)
+    await expectForgottenRow(step)
+  },
+}
+
+export const AnAppThatOpensAgainForgetsTheRow: Story = {
+  render: showMenuOfApp,
+  beforeEach: actAsPhone('ios'),
+  play: async function openFromApp(step) {
+    const appButton = step.canvas.getByRole('button', { name: copy.team })
+
+    await chooseBookRow(step)
+    await waitMilliseconds(ANOTHER_LOOK)
+    await step.userEvent.click(appButton)
+    await expectForgottenRow(step)
+  },
+}
+
+export const ARowRunsWhenItsMenuIsTakenAway: Story = {
+  render: showMenuThatAppTakesAway,
+  beforeEach: actAsPhone('ios'),
+  play: async function loseMenu(step) {
+    await chooseBookRow(step)
+    await expectRunAfterWindow()
+    await expect(
+      step.canvas.queryByRole('button', { name: copy.menu }),
+    ).toBeNull()
   },
 }
 

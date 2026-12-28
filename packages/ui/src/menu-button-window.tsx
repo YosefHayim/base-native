@@ -119,20 +119,14 @@ export function MenuWindow({
   const isReady = canStart || hasThread
   let goal = 0
 
-  let pace = 1
-
   if (isReady && isOpen) {
     goal = 1
   }
 
-  if (isHurried) {
-    pace = HURRIED_PACE
-  }
-
   const { progress } = useMovingPose<Travel>({
     restingPose: { progress: goal, speed: 0 },
-    movePose: function moveThread({ pose, seconds }) {
-      return moveTravel({ pose, goal, seconds: seconds * pace })
+    movePose: function moveThread(frame) {
+      return moveTravel({ ...frame, goal, isHurried })
     },
     isStill: function isThere(travel) {
       return isTravelDone(travel, goal)
@@ -430,7 +424,6 @@ function isSameFrame(one: AnchorFrame, other: AnchorFrame): boolean {
 }
 
 const ALL_ORIENTATIONS: ('portrait' | 'landscape')[] = ['portrait', 'landscape']
-const HURRIED_PACE = 2
 const ROOM_ABOVE_MENU = 4
 const VEIL_BESIDE_MENU = 0.72
 
