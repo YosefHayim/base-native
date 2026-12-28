@@ -12,7 +12,7 @@ const windows = [
 // and a screen with a switch of its own above the phone.
 const componentNames = [
   'button',
-  'event-calendar',
+  'date-picker',
   'data-table',
   'cart-screen',
   'call-screen',
@@ -21,10 +21,10 @@ const componentNames = [
 // What would push the rest of the page around.
 const WATCHED_PARTS = [
   '#preview',
-  '#stage-heading',
+  '#stage-heading-beside',
   '#stage-dock',
   '#section-bar',
-  '#stage-object #docs-showcase',
+  '#stage-middle',
   '#stage-phones [data-testid=stage-phone]:not([inert]) [data-testid=device]',
   '#examples [data-testid=sample-well]',
   '#api-reference',
@@ -96,6 +96,16 @@ async function readSettledPlaces(size, componentName, hasScripts) {
   return places
 }
 
+function writePlace(place) {
+  return JSON.stringify(place, function round(_name, side) {
+    if (typeof side == 'number') {
+      return Math.round(side)
+    }
+
+    return side
+  })
+}
+
 function listMovedParts(placesBefore, placesAfter) {
   const movedParts = placesAfter.filter(function hasMoved(placeAfter) {
     const placeBefore = placesBefore.find(function isSamePart({ name }) {
@@ -111,8 +121,12 @@ function listMovedParts(placesBefore, placesAfter) {
     })
   })
 
-  return movedParts.map(function readName({ name }) {
-    return name
+  return movedParts.map(function describeMove(placeAfter) {
+    const placeBefore = placesBefore.find(function isSamePart({ name }) {
+      return name == placeAfter.name
+    })
+
+    return `${writePlace(placeBefore)} became ${writePlace(placeAfter)}`
   })
 }
 
@@ -123,7 +137,10 @@ function describeFirstMoment() {
   test('a component on its stage has its colors before the page wakes up', async function hasColorsEarly() {
     const page = await openPage(windows[0], 'button', false)
     const stage = page.locator('#stage-object')
-    const redButton = stage.getByRole('button', { name: 'Delete album' })
+    // The phones show a picture until the component in them can be pressed.
+    const redButton = stage
+      .getByRole('button', { name: 'Delete album', includeHidden: true })
+      .first()
 
     expect(await redButton.evaluate(readGroundColor)).toBe('rgb(220, 38, 38)')
   }, 30000)

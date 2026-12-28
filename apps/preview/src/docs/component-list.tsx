@@ -18,6 +18,7 @@ import en from '../en.json'
 import { docsColors } from './docs-colors'
 import { type DocsGroup, docsGroups } from './docs-groups'
 import { DocsNavLink, scrollListToCurrentPage } from './docs-nav-link'
+import { createFilterWait } from './filter-wait'
 import {
   closeGroup,
   openGroup,
@@ -49,13 +50,24 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
   const pathname = usePathname()
   const openTitles = useOpenGroups()
   const [typedText, setTypedText] = useState('')
+  const [filterText, setFilterText] = useState('')
+  const [filterWait] = useState(function createOnce() {
+    return createFilterWait(setFilterText)
+  })
 
   const currentTitle = findGroupTitle(pathname)
-  const isFiltering = typedText.trim() != ''
-  const shownGroups = filterGroups(typedText)
+  const isFiltering = filterText != ''
+  const shownGroups = filterGroups(filterText)
 
   useEffect(filterWithSlash, [])
+  useEffect(moveWithArrows, [])
   useEffect(goBackToLastPlace, [])
+  useEffect(
+    function stopWaitingWithTheList() {
+      return filterWait.stop
+    },
+    [filterWait],
+  )
 
   useEffect(
     function openCurrentGroup() {
@@ -78,9 +90,18 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
     return openTitles.includes(title)
   }
 
+  function typeFilter(nextText: string) {
+    setTypedText(nextText)
+    filterWait.type(nextText)
+  }
+
   function clearFilter() {
-    setTypedText('')
+    typeFilter('')
     focusFilter()
+  }
+
+  function filterAtOnce() {
+    filterWait.filterNow(typedText.trim())
   }
 
   function rememberPlace(event: NativeSyntheticEvent<NativeScrollEvent>) {
@@ -109,15 +130,17 @@ export function ComponentList({ isDrawer, isDrawerOpen }: ComponentListProps) {
           placeholder={en.listFilter}
           placeholderTextColor={design.mutedForeground}
           style={looks.filterInput}
+          submitBehavior="submit"
           value={typedText}
-          onChangeText={setTypedText}
+          onChangeText={typeFilter}
+          onSubmitEditing={filterAtOnce}
         />
-        {isFiltering == false && (
+        {typedText == '' && (
           <View aria-hidden style={looks.key}>
             <Text style={looks.keyLabel}>{en.listFilterKey}</Text>
           </View>
         )}
-        {isFiltering && (
+        {typedText != '' && (
           <Pressable
             accessibilityLabel={en.listClearFilter}
             role="button"
@@ -279,6 +302,44 @@ function filterWithSlash() {
 
   return function stopListening() {
     document.removeEventListener('keydown', handleKey)
+  }
+}
+
+// Down and up lead from the field through the links that are shown, and back.
+function moveWithArrows() {
+  if (typeof document == 'undefined') {
+    return
+  }
+
+  const list = document.getElementById('docs-list')
+
+  function handleKey(event: KeyboardEvent) {
+    const steps: Partial<Record<string, number>> = { ArrowDown: 1, ArrowUp: -1 }
+    const step = steps[event.key]
+
+    if (list == null || step == null) {
+      return
+    }
+
+    const stops = [...list.querySelectorAll<HTMLElement>(`#${FILTER_ID},a`)]
+    const shownStops = stops.filter(function isShown(stop) {
+      return stop.checkVisibility({ visibilityProperty: true })
+    })
+    const place = shownStops.findIndex(function hasFocus(stop) {
+      return stop == document.activeElement
+    })
+    const nextStop = shownStops[place + step]
+
+    if (place >= 0 && nextStop != null) {
+      event.preventDefault()
+      nextStop.focus()
+    }
+  }
+
+  list?.addEventListener('keydown', handleKey)
+
+  return function stopListening() {
+    list?.removeEventListener('keydown', handleKey)
   }
 }
 

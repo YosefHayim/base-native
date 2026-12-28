@@ -2,17 +2,17 @@ import { useSyncExternalStore } from 'react'
 
 export type PhoneChoice = 'iphone' | 'android' | 'both'
 
-const PHONE_CHOICE_KEY = 'touchmade-phones'
-const FIRST_CHOICE: PhoneChoice = 'iphone'
+export const PHONE_CHOICE_KEY = 'touchmade-phones'
 
 const listeners = new Set<() => void>()
 
 // Used when the browser keeps nothing, and by the app on a phone.
 const memory: { choice: PhoneChoice | null } = { choice: null }
 
-// Which phones stand on the stage. It stays for the next visit.
+// Which phones somebody chose. It stays for the next visit. Without a choice,
+// the window decides: see pickPhonesThatFit.
 export function usePhoneChoice() {
-  return useSyncExternalStore(subscribe, readPhoneChoice, readFirstChoice)
+  return useSyncExternalStore(subscribe, readPhoneChoice, readNoChoice)
 }
 
 export function savePhoneChoice(choice: PhoneChoice) {
@@ -30,11 +30,11 @@ export function savePhoneChoice(choice: PhoneChoice) {
   }
 }
 
-export function readPhoneChoice(): PhoneChoice {
+export function readPhoneChoice(): PhoneChoice | null {
   return memory.choice ?? readSavedChoice()
 }
 
-function readSavedChoice(): PhoneChoice {
+function readSavedChoice(): PhoneChoice | null {
   const savedChoice = globalThis.localStorage?.getItem(PHONE_CHOICE_KEY)
 
   switch (savedChoice) {
@@ -44,12 +44,12 @@ function readSavedChoice(): PhoneChoice {
       return savedChoice
 
     default:
-      return FIRST_CHOICE
+      return null
   }
 }
 
-function readFirstChoice() {
-  return FIRST_CHOICE
+function readNoChoice() {
+  return null
 }
 
 function subscribe(showChange: () => void) {

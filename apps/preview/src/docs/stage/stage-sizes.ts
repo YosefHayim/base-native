@@ -31,6 +31,10 @@ export const phoneRoom = {
   gapBelowSwitch: GAP_BELOW_SWITCH,
   hintHeight: HINT_HEIGHT,
   gapAboveHint: GAP_ABOVE_HINT,
+  // Where the phones begin, and the shadow below them.
+  phonesTop: SWITCH_HEIGHT + GAP_BELOW_SWITCH,
+  shadowHeight: 16,
+  betweenSlots: 8,
   heightAroundPhones:
     SWITCH_HEIGHT + GAP_BELOW_SWITCH + HINT_HEIGHT + GAP_ABOVE_HINT,
 }

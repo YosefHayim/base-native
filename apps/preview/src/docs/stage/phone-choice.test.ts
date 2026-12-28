@@ -20,10 +20,10 @@ async function visit() {
   return import('./phone-choice')
 }
 
-test('a new visitor sees the iPhone', async function startsWithIphone() {
+test('for a new visitor nothing is chosen yet', async function startsWithoutChoice() {
   const { readPhoneChoice } = await visit()
 
-  expect(readPhoneChoice()).toBe('iphone')
+  expect(readPhoneChoice()).toBeNull()
 })
 
 test('the chosen phones are there again at the next visit', async function remembersChoice() {

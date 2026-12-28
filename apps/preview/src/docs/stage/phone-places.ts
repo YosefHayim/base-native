@@ -26,14 +26,29 @@ interface PlacePhonesQuestion {
   wordsHeight: number
 }
 
-const GAP = 44
-const SLIDING_GAP = 24
-const NARROWEST_BESIDE = 200
-const SLIDING_PART = 0.74
+// The script of a built page counts with the same numbers: see early-fit.web.tsx.
+export const phoneGaps = {
+  between: 44,
+  whenSliding: 24,
+  narrowestBeside: 200,
+  slidingPart: 0.74,
+  // The widest that the title or the command box gets, and air beside it.
+  wordsWidth: 380,
+  belowWords: 14,
+}
 
-// The widest that the title or the command box gets, and air beside it.
-const WORDS_WIDTH = 380
-const GAP_BELOW_WORDS = 14
+// Until somebody chooses, both phones stand there, or one where two don't fit.
+export function pickPhonesThatFit(roomWidth: number): PhoneChoice {
+  if (readWidthBeside(roomWidth) >= phoneGaps.narrowestBeside) {
+    return 'both'
+  }
+
+  return 'iphone'
+}
+
+function readWidthBeside(roomWidth: number) {
+  return (roomWidth - phoneGaps.between) / 2
+}
 
 export function placePhones({
   choice,
@@ -58,11 +73,9 @@ export function placePhones({
     }
   }
 
-  const widthBeside = (room.width - GAP) / 2
-
-  if (widthBeside >= NARROWEST_BESIDE) {
+  if (readWidthBeside(room.width) >= phoneGaps.narrowestBeside) {
     const phoneWidth = roundToEven(readWidthOfTwo(room, wordsHeight))
-    const halfStep = (phoneWidth + GAP) / 2
+    const halfStep = (phoneWidth + phoneGaps.between) / 2
 
     return {
       phoneWidth,
@@ -76,9 +89,12 @@ export function placePhones({
   }
 
   // Too narrow for two: the first stands in the middle and the next peeks in.
-  const slidingWidth = Math.min(room.width * SLIDING_PART, widthByHeight)
+  const slidingWidth = Math.min(
+    room.width * phoneGaps.slidingPart,
+    widthByHeight,
+  )
   const phoneWidth = roundToEven(slidingWidth)
-  const step = phoneWidth + SLIDING_GAP
+  const step = phoneWidth + phoneGaps.whenSliding
 
   return {
     phoneWidth,
@@ -94,14 +110,15 @@ export function placePhones({
 // Two phones stand between the title and the command box, or below them where
 // that makes them larger.
 function readWidthOfTwo(room: StageRoom, wordsHeight: number) {
-  const widthBeside = (room.width - GAP) / 2
+  const { between, wordsWidth, belowWords } = phoneGaps
+  const widthBeside = readWidthBeside(room.width)
 
   if (wordsHeight == 0) {
     return Math.min(widthBeside, readPhoneWidth(room.height))
   }
 
-  const widthBetweenWords = (room.width - WORDS_WIDTH * 2 - GAP) / 2
-  const heightBelowWords = room.height - wordsHeight - GAP_BELOW_WORDS
+  const widthBetweenWords = (room.width - wordsWidth * 2 - between) / 2
+  const heightBelowWords = room.height - wordsHeight - belowWords
 
   return Math.max(
     Math.min(widthBetweenWords, readPhoneWidth(room.height)),

@@ -1,4 +1,10 @@
-import { type ReactNode, useLayoutEffect, useState } from 'react'
+import {
+  type ComponentRef,
+  type ReactNode,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import {
   type LayoutChangeEvent,
   Platform,
@@ -29,6 +35,7 @@ import {
   pageSideLooks,
   pageStart,
 } from '../window-widths'
+import { readDrawnEdges } from './drawn-size'
 import { EarlyFit } from './early-fit'
 import { createShownControl } from './first-control'
 import { usePhoneChoice } from './phone-choice'
@@ -75,10 +82,13 @@ export function Stage({
   onSettingsToggle,
 }: StageProps) {
   const pageTheme = usePageTheme()
-  const isScreen = playground?.isScreen == true
+  // The app on a phone shows a component by itself: it is on a phone already.
+  const startsOnPhones = Platform.OS == 'web' || playground?.isScreen == true
 
   const [view, setView] = useState<StageView>('preview')
-  const [device, setDevice] = useState<StageDevice>(isScreen ? 'phone' : 'web')
+  const [device, setDevice] = useState<StageDevice>(
+    startsOnPhones ? 'phone' : 'web',
+  )
   const [ownTheme, setOwnTheme] = useState<ThemeMode | null>(null)
   const [isRightToLeft, setIsRightToLeft] = useState(false)
   const [playCount, setPlayCount] = useState(0)
@@ -200,6 +210,7 @@ export function Stage({
           >
             <WindowBox
               id={device == 'phone' ? 'stage-heading-beside' : 'stage-heading'}
+              ref={wordsBesideRoom.wordsRef}
               style={looks.heading}
               windowLooks={headingLooks}
               onLayout={wordsBesideRoom.measureWords}
@@ -241,6 +252,7 @@ export function Stage({
             </WindowBox>
 
             <View
+              ref={wordsBesideRoom.roomRef}
               id="stage-middle"
               style={looks.middle}
               onLayout={wordsBesideRoom.measureRoom}
@@ -310,7 +322,7 @@ export function Stage({
             <View aria-hidden id="stage-pictures" style={looks.pictures} />
           </WindowBox>
 
-          <EarlyFit />
+          <EarlyFit hasHint={playground?.isScreen == true} />
         </View>
       </DesignProvider>
     </ThemeScope>
@@ -342,11 +354,30 @@ function isEntranceOf(playground: Playground | null, settingId: string) {
 // How far the words reach down into the room of the component. In narrow windows
 // they stand above it, and the answer is zero.
 function useWordsBesideRoom() {
+  const wordsRef = useRef<ComponentRef<typeof View>>(null)
+  const roomRef = useRef<ComponentRef<typeof View>>(null)
   const [wordsBottom, setWordsBottom] = useState(0)
   const [roomTop, setRoomTop] = useState(0)
 
+  function keepEdges(nextWordsBottom: number, nextRoomTop: number) {
+    setWordsBottom(nextWordsBottom)
+    setRoomTop(nextRoomTop)
+  }
+
+  // Known before the drawing is seen, so the phones don't move aside later.
+  useLayoutEffect(function measureBeforeDrawing() {
+    const words = readDrawnEdges(wordsRef.current)
+    const room = readDrawnEdges(roomRef.current)
+
+    if (words != null && room != null) {
+      keepEdges(words.bottom, room.top)
+    }
+  })
+
   return {
     height: Math.max(0, wordsBottom - roomTop),
+    wordsRef,
+    roomRef,
     measureWords: function measureWords({ nativeEvent }: LayoutChangeEvent) {
       setWordsBottom(nativeEvent.layout.y + nativeEvent.layout.height)
     },

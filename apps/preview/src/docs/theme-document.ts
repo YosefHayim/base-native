@@ -1,6 +1,6 @@
 import { createDesignStyleSheet } from 'touchmade/design'
 
-import type { ThemeMode } from 'touchmade/theme-toggle'
+import type { ThemeChange, ThemeMode } from 'touchmade/theme-toggle'
 
 import { createDocsStyleSheet } from './docs-colors'
 
@@ -38,7 +38,9 @@ export function readThemeMode(): ThemeMode {
   return 'light'
 }
 
-export function storeThemeMode(themeMode: ThemeMode) {
+// While a hand still holds the rope of a scene, the theme is only shown. A
+// reload in the middle then opens the page in the theme the reader chose last.
+export function storeThemeMode(themeMode: ThemeMode, change?: ThemeChange) {
   const isDocumentMissing = typeof document == 'undefined'
 
   if (isDocumentMissing) {
@@ -47,7 +49,12 @@ export function storeThemeMode(themeMode: ThemeMode) {
 
   document.documentElement.setAttribute('data-theme', themeMode)
   document.documentElement.style.colorScheme = themeMode
-  writeStoredThemeName(themeMode)
+
+  const isDecided = change == null || change.isOnlyShown == false
+
+  if (isDecided) {
+    writeStoredThemeName(themeMode)
+  }
 
   for (const showNewTheme of themeListeners) {
     showNewTheme()

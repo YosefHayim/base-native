@@ -7,5 +7,7 @@ export default defineConfig({
   test: {
     root: thisFolder,
     include: ['*.test.mjs'],
+    // GitHub's computers are slower than ours.
+    expect: { poll: { timeout: 10_000 } },
   },
 })

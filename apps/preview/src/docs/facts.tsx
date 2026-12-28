@@ -50,7 +50,14 @@ export function Facts({ installCommand, place }: FactsProps) {
         line={en.factSize.replace('{count}', String(copiedFiles.kilobytes))}
       />
       <Fact icon="plug" line={needs} />
-      <Fact icon="mobile" line={en.factPlatforms} />
+      <WindowBox
+        id={`platforms-in-${place}`}
+        role="presentation"
+        style={looks.platforms}
+        windowLooks={place == 'bar' ? barPlatformsLooks : []}
+      >
+        <Fact icon="mobile" line={en.factPlatforms} />
+      </WindowBox>
     </WindowBox>
   )
 }
@@ -92,6 +99,9 @@ const looks = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
   },
+  platforms: {
+    display: 'flex',
+  },
   line: {
     color: design.mutedForeground,
     fontSize: 13,
@@ -99,10 +109,16 @@ const looks = StyleSheet.create({
   },
 })
 
-const narrowestWindowWithFactsInBar = 1400
+// The switch above the phones says the platforms too, so they go first.
+const narrowestWindowWithAllFactsInBar = 1400
+const narrowestWindowWithFactsInBar = 1240
 
 const barLooks: WindowLook[] = [
   { below: narrowestWindowWithFactsInBar, look: { display: 'none' } },
+]
+
+const barPlatformsLooks: WindowLook[] = [
+  { below: narrowestWindowWithAllFactsInBar, look: { display: 'none' } },
 ]
 
 const headingLooks: WindowLook[] = [
