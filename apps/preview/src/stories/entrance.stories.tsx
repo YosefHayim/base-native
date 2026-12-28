@@ -8,7 +8,7 @@ import { entrancePlayground } from '@/docs/playgrounds/entrance'
 import { EntrancePreview } from '@/pages/entrance-preview'
 import { EntranceShowcase } from '@/pages/entrance-showcase'
 
-import { StageWithSettings } from './stage-with-settings'
+import { StageWithSettings, showWithoutPhones } from './stage-with-settings'
 
 const LONGEST_WAIT = { timeout: 4000 }
 
@@ -92,6 +92,8 @@ function findStagedCard(canvas: PlayStep['canvas']) {
 }
 
 async function playTilesInThePlayground({ canvas, userEvent }: PlayStep) {
+  await showWithoutPhones()
+
   const bounce = canvas.getByRole('radio', { name: 'bounce' })
   const firstCard = findStagedCard(canvas)
 

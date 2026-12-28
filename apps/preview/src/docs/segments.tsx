@@ -14,7 +14,8 @@ import { docsColors, readStageColor } from './docs-colors'
 export interface Segment<Name extends string> {
   name: Name
   label: string
-  // Shown instead of the label, which is then read aloud and shown on hover.
+  // Without hasLabels it stands instead of the label, which is then read aloud
+  // and shown on hover.
   sign?: ReactNode
 }
 
@@ -22,7 +23,9 @@ interface SegmentsProps<Name extends string> {
   label: string
   segments: readonly Segment<Name>[]
   chosen: Name
-  // Shows the label beside the sign, and lets the arrow keys choose.
+  // Shows the label beside the sign.
+  hasLabels?: boolean
+  // Lets the arrow keys choose.
   isRadioGroup?: boolean
   onChoose: (name: Name) => void
 }
@@ -37,6 +40,7 @@ export function Segments<Name extends string>({
   label,
   segments,
   chosen,
+  hasLabels = false,
   isRadioGroup = false,
   onChoose,
 }: SegmentsProps<Name>) {
@@ -63,7 +67,7 @@ export function Segments<Name extends string>({
 
   function showSegment({ name, label: segmentLabel, sign }: Segment<Name>) {
     const isChosen = name == chosen
-    const isSignOnly = sign != null && isRadioGroup == false
+    const isSignOnly = sign != null && hasLabels == false
     const buttonParts = { role: 'button', 'aria-pressed': isChosen } as const
 
     function rememberPlace(layoutEvent: LayoutChangeEvent) {
@@ -157,7 +161,8 @@ const looks = StyleSheet.create({
     borderRadius: 8,
   },
   signSegment: {
-    paddingHorizontal: 11,
+    gap: 6,
+    paddingHorizontal: 10,
   },
   label: {
     color: design.mutedForeground,

@@ -11,7 +11,7 @@ import { SwitchShowcase } from '@/pages/switch-showcase'
 import { TagsInputShowcase } from '@/pages/tags-input-showcase'
 
 import en from '../en.json'
-import { StageWithSettings } from './stage-with-settings'
+import { StageWithSettings, showWithoutPhones } from './stage-with-settings'
 
 const meta = {
   title: 'Playground',
@@ -24,6 +24,8 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 async function changeThenReset({ canvas, userEvent }: PlayStep) {
+  await showWithoutPhones()
+
   const label = canvas.getByRole('textbox', { name: 'label' })
 
   await userEvent.clear(label)
@@ -47,6 +49,8 @@ export const ChangeThenReset: Story = {
 }
 
 async function seeTheChangeInTheCode({ canvas, userEvent }: PlayStep) {
+  await showWithoutPhones()
+
   await userEvent.click(canvas.getByRole('button', { name: en.stageCode }))
   await expect(canvas.queryByTestId('changed-line')).toBeNull()
 
@@ -64,6 +68,8 @@ export const ChangeShowsInTheCode: Story = {
 }
 
 async function addATagThenReset({ canvas, userEvent }: PlayStep) {
+  await showWithoutPhones()
+
   const [tagField] = canvas.getAllByRole('textbox')
 
   if (tagField == null) {
@@ -87,6 +93,8 @@ export const UseTheControlThenReset: Story = {
 }
 
 async function pressOnStageAndInPanel({ canvas, userEvent }: PlayStep) {
+  await showWithoutPhones()
+
   const settings = canvas.getByRole('complementary')
   const [stageSwitch] = canvas.getAllByRole('switch')
   const [panelSwitch] = within(settings).getAllByRole('switch')
@@ -112,6 +120,8 @@ export const StageAndPanelStayInStep: Story = {
 }
 
 async function openAndCloseOnStage({ canvas, userEvent }: PlayStep) {
+  await showWithoutPhones()
+
   await userEvent.click(
     canvas.getByRole('button', { name: copy.showcase.publish }),
   )

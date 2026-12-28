@@ -92,7 +92,9 @@ async function typeANumber({ canvas, userEvent }: PlayStep) {
   await userEvent.type(filterField, '4')
   await expect(filterField).toHaveFocus()
 
-  await expect(findList().getByText(en.listNothingFound)).toBeInTheDocument()
+  await expect(
+    await findList().findByText(en.listNothingFound, {}, LONGEST_GLIDE),
+  ).toBeInTheDocument()
   await expect(canvas.getByRole('main').scrollTop).toBe(0)
 }
 
@@ -162,3 +164,42 @@ async function readWaysToUseThePage({ canvas, userEvent }: PlayStep) {
 }
 
 export const PageGoesToAnAgent: Story = { play: readWaysToUseThePage }
+
+async function filterWithTheKeyboard({ canvas, userEvent }: PlayStep) {
+  await canvas.findByRole('heading', { level: 1, name: 'Button' })
+
+  const menuButton = canvas.queryByRole('button', { name: en.openMenu })
+
+  if (menuButton != null) {
+    await userEvent.click(menuButton)
+  }
+
+  const filterField = findList().getByLabelText(en.listFilter)
+  const farLink = findList().getByText('Accordion')
+
+  await waitFor(function openTheList() {
+    expect(filterField).toBeVisible()
+  })
+
+  await userEvent.type(filterField, 'button')
+  await expect(filterField).toHaveValue('button')
+  await expect(farLink).toBeInTheDocument()
+
+  await userEvent.keyboard('{Enter}')
+  await expect(farLink).not.toBeInTheDocument()
+
+  await userEvent.keyboard('{ArrowDown}{ArrowDown}')
+  await expect(
+    findList().getByRole('link', { name: 'Button group' }),
+  ).toHaveFocus()
+
+  await userEvent.keyboard('{ArrowUp}{ArrowUp}')
+  await expect(filterField).toHaveFocus()
+
+  await userEvent.clear(filterField)
+  await expect(findList().getByText('Accordion')).toBeInTheDocument()
+}
+
+export const FilterWaitsForTheLastLetter: Story = {
+  play: filterWithTheKeyboard,
+}

@@ -13,10 +13,11 @@ import { FittedPiece } from './fitted-piece'
 import { GlidingPhone } from './gliding-phone'
 import {
   type PhoneChoice,
+  readPhoneChoice,
   savePhoneChoice,
   usePhoneChoice,
 } from './phone-choice'
-import { placePhones } from './phone-places'
+import { pickPhonesThatFit, placePhones } from './phone-places'
 import { ShownPiece } from './shown-piece'
 import { LEAST_TIMES_ON_PHONE, phoneRoom } from './stage-sizes'
 import {
@@ -45,10 +46,8 @@ const phoneSegments: Segment<PhoneChoice>[] = [
 
 const phoneKinds: PhoneKind[] = ['iphone', 'android']
 
-const ROOM_FOR_SHADOW = 16
 // How far the shadow of a phone can be seen below it.
 const SHADOW_HEIGHT = 80
-const SPACE_BETWEEN_SLOTS = 8
 
 // The iPhone, the Android phone or both, each with an app of its own. The switch
 // and the hint stay where they are, and every phone stands on the same ground.
@@ -64,11 +63,19 @@ export function Phones({
   const wasBuiltAhead = useWasBuiltAhead()
   const [hint, setHint] = useState<string | undefined>()
   const [chosenAt, setChosenAt] = useState(0)
-  const choice = usePhoneChoice()
+
+  const chosenPhones = usePhoneChoice()
 
   const isWaiting = wasBuiltAhead && isRoomKnown == false
-  const phonesTop = phoneRoom.switchHeight + phoneRoom.gapBelowSwitch
-  let phonesHeight = room.height - phonesTop - ROOM_FOR_SHADOW
+  let choice = chosenPhones ?? pickPhonesThatFit(room.width)
+
+  // The saved choice arrives one drawing later than the size of the room.
+  if (chosenPhones == null && isRoomKnown) {
+    choice = readPhoneChoice() ?? choice
+  }
+
+  const { phonesTop, shadowHeight } = phoneRoom
+  let phonesHeight = room.height - phonesTop - shadowHeight
 
   // EarlyFit has counted with the drawing of the built page, without a hint.
   if (hint != null && isWaiting == false) {
@@ -148,6 +155,7 @@ export function Phones({
       <View id="stage-phone-switch" style={looks.switch}>
         <Segments
           chosen={choice}
+          hasLabels={true}
           isRadioGroup={true}
           label={en.stagePhones}
           segments={phoneSegments}
@@ -185,7 +193,7 @@ export function Phones({
 const phoneNames = { iphone: en.stageIphone, android: en.stageAndroid }
 
 function readDistance(iphoneMiddle: number, androidMiddle: number) {
-  return androidMiddle - iphoneMiddle - SPACE_BETWEEN_SLOTS
+  return androidMiddle - iphoneMiddle - phoneRoom.betweenSlots
 }
 
 const looks = StyleSheet.create({

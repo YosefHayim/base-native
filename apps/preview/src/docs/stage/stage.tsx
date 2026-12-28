@@ -75,10 +75,13 @@ export function Stage({
   onSettingsToggle,
 }: StageProps) {
   const pageTheme = usePageTheme()
-  const isScreen = playground?.isScreen == true
+  // The app on a phone shows a component by itself: it is on a phone already.
+  const startsOnPhones = Platform.OS == 'web' || playground?.isScreen == true
 
   const [view, setView] = useState<StageView>('preview')
-  const [device, setDevice] = useState<StageDevice>(isScreen ? 'phone' : 'web')
+  const [device, setDevice] = useState<StageDevice>(
+    startsOnPhones ? 'phone' : 'web',
+  )
   const [ownTheme, setOwnTheme] = useState<ThemeMode | null>(null)
   const [isRightToLeft, setIsRightToLeft] = useState(false)
   const [playCount, setPlayCount] = useState(0)
@@ -310,7 +313,7 @@ export function Stage({
             <View aria-hidden id="stage-pictures" style={looks.pictures} />
           </WindowBox>
 
-          <EarlyFit />
+          <EarlyFit hasHint={playground?.isScreen == true} />
         </View>
       </DesignProvider>
     </ThemeScope>

@@ -1,6 +1,11 @@
+import { design } from 'touchmade/design'
+
 import { PHONE_HEIGHT, PHONE_WIDTH } from '@/home/phone-device'
 
+import { readStageColor } from '../docs-colors'
 import { narrowestWindowWithTopLinks } from '../window-widths'
+import { PHONE_CHOICE_KEY } from './phone-choice'
+import { phoneGaps } from './phone-places'
 import {
   FILLED_PART,
   HEIGHT_AROUND_ROOM,
@@ -16,8 +21,12 @@ import { useWasBuiltAhead } from './use-was-built-ahead'
 // Fits the component or the phone into the real window before anybody sees the
 // page. It counts like FittedPiece and Phones, which take over as soon as they
 // have measured. Their parts then lose the names that these rules are for.
-const fitBeforeFirstDrawing = `
+function writeScript(heightAroundPhones: number) {
+  const { between } = phoneGaps
+
+  return `
 {
+  const heightAroundPhones = ${heightAroundPhones}
   const rules = []
   const phones = document.querySelector('[data-testid=waiting-phones]')
   const piece = document.querySelector('[data-testid=waiting-piece]')
@@ -38,19 +47,107 @@ const fitBeforeFirstDrawing = `
   }
 
   if (phones != null) {
-    const room = document.querySelector('#stage-room-of-device')
-    const phone = phones.querySelector('[data-testid=device]')
-    const roomForPhone = room.offsetHeight - ${phoneRoom.heightAroundPhones}
-    const widthByHeight = (roomForPhone / ${PHONE_HEIGHT}) * ${PHONE_WIDTH}
-    const phoneWidth = Math.min(room.offsetWidth, widthByHeight)
-    const evenWidth = Math.floor(phoneWidth / 2) * 2
+    fitPhones()
+  }
 
-    rules.push('[data-testid=waiting-phones]{scale:' + evenWidth / phone.offsetWidth + ';transform-origin:top}')
+  function fitPhones() {
+    const room = document.querySelector('#stage-room-of-device')
+    const roomWidth = room.offsetWidth
+    const roomHeight = room.offsetHeight - heightAroundPhones
+    const roomTop = document.querySelector('#stage-middle').getBoundingClientRect().top
+    const heading = document.querySelector('#stage-heading-beside').getBoundingClientRect()
+    const wordsHeight = Math.max(0, heading.bottom - roomTop - ${phoneRoom.phonesTop})
+
+    const phone = phones.querySelector('[data-testid=device]')
+    const drawnWidth = phone.offsetWidth
+    const drawnMiddle = (drawnWidth + ${between}) / 2
+    const widthBeside = (roomWidth - ${between}) / 2
+    const fitsTwo = widthBeside >= ${phoneGaps.narrowestBeside}
+    const names = ['iphone', 'android', 'both']
+
+    let choice = fitsTwo ? 'both' : 'iphone'
+
+    try {
+      const savedChoice = localStorage.getItem('${PHONE_CHOICE_KEY}')
+
+      if (names.includes(savedChoice)) {
+        choice = savedChoice
+      }
+    } catch {}
+
+    let phoneWidth = Math.min(roomWidth, readPhoneWidth(roomHeight))
+    let iphoneMiddle = 0
+    let androidMiddle = 0
+    let slotWidth = roomWidth
+
+    if (choice == 'both' && fitsTwo) {
+      phoneWidth = readWidthOfTwo()
+    }
+
+    if (choice == 'both' && fitsTwo == false) {
+      phoneWidth = Math.min(roomWidth * ${phoneGaps.slidingPart}, phoneWidth)
+    }
+
+    phoneWidth = Math.floor(phoneWidth / 2) * 2
+
+    if (choice == 'both' && fitsTwo) {
+      iphoneMiddle = -(phoneWidth + ${between}) / 2
+      androidMiddle = -iphoneMiddle
+    }
+
+    if (choice == 'both' && fitsTwo == false) {
+      androidMiddle = phoneWidth + ${phoneGaps.whenSliding}
+    }
+
+    if (choice == 'both') {
+      slotWidth = androidMiddle - iphoneMiddle - ${phoneRoom.betweenSlots}
+    }
+
+    const times = phoneWidth / drawnWidth
+    const row = '[data-testid=waiting-phones]'
+
+    rules.push(row + '{scale:' + times + ';transform-origin:top}')
+    rules.push(row + ' [data-testid=stage-phone]:first-child{translate:' + (iphoneMiddle / times + drawnMiddle) + 'px}')
+    rules.push(row + ' [data-testid=stage-phone]:last-child{translate:' + (androidMiddle / times - drawnMiddle) + 'px}')
+
+    if (choice == 'iphone') {
+      rules.push(row + ' [data-testid=stage-phone]:last-child{display:none}')
+    }
+
+    if (choice == 'android') {
+      rules.push(row + ' [data-testid=stage-phone]:first-child{display:none}')
+    }
+
+    if (choice != 'both') {
+      const button = '#stage-phone-switch:has(+' + row + ') [role=radio]'
+      const chosenButton = button + ':nth-child(' + (names.indexOf(choice) + 1) + ')'
+
+      rules.push(button + '{background:none!important;box-shadow:none!important}')
+      rules.push(button + '>div{color:${design.mutedForeground}!important}')
+      rules.push(chosenButton + '{background:${readStageColor('thumb')}!important;box-shadow:0 1px 2px ${readStageColor('thumbShade')}!important}')
+      rules.push(chosenButton + '>div{color:${design.foreground}!important}')
+    }
 
     if (piece != null) {
-      const slot = { width: phones.offsetWidth, height: phone.offsetHeight }
+      fitPiece({ width: slotWidth / times, height: phone.offsetHeight }, 1, ${LEAST_TIMES_ON_PHONE})
+    }
 
-      fitPiece(slot, 1, ${LEAST_TIMES_ON_PHONE})
+    function readPhoneWidth(phoneHeight) {
+      return (phoneHeight / ${PHONE_HEIGHT}) * ${PHONE_WIDTH}
+    }
+
+    function readWidthOfTwo() {
+      if (wordsHeight == 0) {
+        return Math.min(widthBeside, readPhoneWidth(roomHeight))
+      }
+
+      const widthBetweenWords = (roomWidth - ${phoneGaps.wordsWidth * 2 + between}) / 2
+      const heightBelowWords = roomHeight - wordsHeight - ${phoneGaps.belowWords}
+
+      return Math.max(
+        Math.min(widthBetweenWords, readPhoneWidth(roomHeight)),
+        Math.min(widthBeside, readPhoneWidth(heightBelowWords)),
+      )
     }
   }
 
@@ -73,11 +170,23 @@ const fitBeforeFirstDrawing = `
   document.head.append(sheet)
 }
 `
+}
 
-export function EarlyFit() {
-  if (useWasBuiltAhead()) {
-    return <script>{fitBeforeFirstDrawing}</script>
+interface EarlyFitProps {
+  // A line below the phones that says what to try.
+  hasHint: boolean
+}
+
+export function EarlyFit({ hasHint }: EarlyFitProps) {
+  if (useWasBuiltAhead() == false) {
+    return null
   }
 
-  return null
+  let heightAroundPhones = phoneRoom.phonesTop + phoneRoom.shadowHeight
+
+  if (hasHint) {
+    heightAroundPhones = phoneRoom.heightAroundPhones
+  }
+
+  return <script>{writeScript(heightAroundPhones)}</script>
 }

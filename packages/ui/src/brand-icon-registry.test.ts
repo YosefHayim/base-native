@@ -12,6 +12,7 @@ const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
   amazon: ['amazonWordPath', 'amazonSmilePath', 'amazonArrowPath'],
   appgallery: ['appGalleryBackPath', 'appGalleryPath'],
   apple: ['applePath'],
+  bun: ['bunPath'],
   discord: ['discordPath'],
   dribble: ['dribbleCirclePath', 'dribbleMarkPath'],
   dropbox: ['dropboxPath'],
@@ -47,12 +48,15 @@ const PATH_KEYS_BY_BRAND: Record<BrandIconName, readonly BrandPathKey[]> = {
     'microsoftYellowPath',
   ],
   notion: ['notionPath'],
+  npm: ['npmPath'],
+  pnpm: ['pnpmPath'],
   reddit: ['redditPath'],
   slack: ['slackRedPath', 'slackBluePath', 'slackGreenPath', 'slackYellowPath'],
   spotify: ['spotifyPath'],
   tiktok: ['tiktokPath', 'tiktokPath', 'tiktokPath'],
   twitch: ['twitchPath'],
   twitter: ['twitterPath'],
+  yarn: ['yarnPath'],
   zoom: ['zoomPlatePath', 'zoomLetterPath'],
 }
 
@@ -70,6 +74,7 @@ const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
   amazon: '0 0 16 16',
   appgallery: '0 0 24 24',
   apple: '0 0 24 24',
+  bun: '0 0 24 24',
   discord: '0 0 24 24',
   dribble: '0 0 24 24',
   dropbox: '0 0 24 24',
@@ -84,12 +89,15 @@ const EXPECTED_VIEW_BOXES: Record<BrandIconName, string> = {
   linkedin: '0 0 24 24',
   microsoft: '0 0 24 24',
   notion: '0 0 24 24',
+  npm: '0 0 24 24',
+  pnpm: '0 0 24 24',
   reddit: '0 0 24 24',
   slack: '0 0 256 256',
   spotify: '0 0 24 24',
   tiktok: '-1.4 -1.4 26.8 26.8',
   twitch: '0 0 24 24',
   twitter: '0 0 24 24',
+  yarn: '0 0 24 24',
   zoom: '0 0 256 256',
 }
 
@@ -102,6 +110,7 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   amazon: [null, '#FF9900', '#FF9900'],
   appgallery: ['#FFFFFF', '#FF0000'],
   apple: [null],
+  bun: [null],
   discord: ['#5865F2'],
   dribble: ['#EA4C89', '#C32361'],
   dropbox: ['#0061FF'],
@@ -116,16 +125,19 @@ const EXPECTED_FILLS: Record<BrandIconName, readonly (string | null)[]> = {
   linkedin: ['#0A66C2'],
   microsoft: ['#F25022', '#7FBA00', '#00A4EF', '#FFB900'],
   notion: [null],
+  npm: ['#CB3837'],
+  pnpm: ['#F69220'],
   reddit: ['#FF4500'],
   slack: ['#E01E5A', '#36C5F0', '#2EB67D', '#ECB22E'],
   spotify: ['#1DB954'],
   tiktok: ['#25F4EE', '#FE2C55', null],
   twitch: ['#9146FF'],
   twitter: [null],
+  yarn: ['#2C8EBB'],
   zoom: ['#0B5CFF', '#FFFFFF'],
 }
 
-const PATH_DIGEST = 'd5da0df0'
+const PATH_DIGEST = '9a24bcc3'
 
 function readViewBox(svg: string): string | null {
   return svg.match(/viewBox="([^"]+)"/)?.[1] ?? null
@@ -175,7 +187,7 @@ function readDigest(value: string): string {
   return hash.toString(16).padStart(8, '0')
 }
 
-function listsEverySocialPlatformAndAppStore() {
+function listsEverySocialPlatformStoreAndPackageManager() {
   const names = listBrandIconNames()
 
   expect(new Set(names).size).toBe(names.length)
@@ -184,6 +196,7 @@ function listsEverySocialPlatformAndAppStore() {
   expect(names).toContain('galaxy-store')
   expect(names).toContain('appgallery')
   expect(names).toContain('tiktok')
+  expect(names).toEqual(expect.arrayContaining(['npm', 'pnpm', 'yarn', 'bun']))
 }
 
 function givesEveryBrandAViewBoxAndProvenance() {
@@ -287,8 +300,8 @@ function throwsWhenTheNameIsUnknown() {
 
 function describeListBrandIconNames() {
   test(
-    'lists every social platform and app store',
-    listsEverySocialPlatformAndAppStore,
+    'lists every social platform, app store and package manager',
+    listsEverySocialPlatformStoreAndPackageManager,
   )
   test(
     'gives every brand a viewBox and provenance',

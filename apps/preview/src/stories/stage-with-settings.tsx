@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react'
+import { expect, waitFor, within } from 'storybook/test'
 
 import type { Playground } from '@/docs/playground-section/playground'
 import { Stage } from '@/docs/stage/stage'
+
+import en from '../en.json'
 
 interface StageWithSettingsProps {
   playground: Playground
@@ -30,3 +33,16 @@ export function StageWithSettings({
 }
 
 function keepSettingsOpen() {}
+
+// In the phones the component runs in a window of its own. Here it stands on the
+// page itself, so a story can press it.
+export async function showWithoutPhones() {
+  const bar = within(document.body)
+
+  bar.getByRole('button', { name: en.stageWeb }).click()
+
+  await waitFor(function removeThePhones() {
+    expect(document.getElementById('stage-pictures')?.children).toHaveLength(0)
+    expect(document.getElementById('stage-phones')).toBeNull()
+  })
+}

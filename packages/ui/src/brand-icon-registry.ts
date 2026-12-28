@@ -4,6 +4,7 @@ const BRAND_ICON_NAMES = [
   'amazon',
   'appgallery',
   'apple',
+  'bun',
   'discord',
   'dribble',
   'dropbox',
@@ -18,12 +19,15 @@ const BRAND_ICON_NAMES = [
   'linkedin',
   'microsoft',
   'notion',
+  'npm',
+  'pnpm',
   'reddit',
   'slack',
   'spotify',
   'tiktok',
   'twitch',
   'twitter',
+  'yarn',
   'zoom',
 ] as const
 
@@ -60,6 +64,14 @@ const SOCIAL_SYMBOL_SOURCE =
   'https://github.com/YosefHayim/touchmade/blob/9b96727/packages/ui/src/social-button.tsx'
 const SIMPLE_ICONS_APPGALLERY_SOURCE =
   'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/appgallery.svg'
+const SIMPLE_ICONS_NPM_SOURCE =
+  'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/npm.svg'
+const SIMPLE_ICONS_PNPM_SOURCE =
+  'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/pnpm.svg'
+const SIMPLE_ICONS_YARN_SOURCE =
+  'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/yarn.svg'
+const SIMPLE_ICONS_BUN_SOURCE =
+  'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/bun.svg'
 const OPEN_LOGOS_GOOGLE_PLAY_SOURCE =
   'https://github.com/gilbarbara/logos/blob/main/logos/google-play-icon.svg'
 const OPEN_LOGOS_SLACK_SOURCE =
@@ -72,6 +84,8 @@ const VK_ICONS_GALAXY_STORE_SOURCE =
   'https://commons.wikimedia.org/wiki/File:VK_icons_galaxy_store_button_en_40.svg'
 const BRAND_USAGE =
   'Brand assets remain trademarks of their owners; follow the linked guidelines.'
+const YARN_LICENSE =
+  'CC BY 4.0, copyright the Yarn contributors. The logo remains a trademark.'
 const GOOGLE_PLAY_SOURCE =
   'https://partnermarketinghub.withgoogle.com/brands/google-play/visual-identity/primary-logos/'
 
@@ -100,6 +114,15 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     svg: BRAND_ICON_SVGS.apple.svg,
     monoSvg: BRAND_ICON_SVGS.apple.monoSvg,
     title: 'Apple',
+  },
+  bun: {
+    color: '#000000',
+    guidelines: 'https://bun.sh/press-kit',
+    license: BRAND_USAGE,
+    source: SIMPLE_ICONS_BUN_SOURCE,
+    svg: BRAND_ICON_SVGS.bun.svg,
+    monoSvg: BRAND_ICON_SVGS.bun.monoSvg,
+    title: 'Bun',
   },
   discord: {
     color: '#5865f2',
@@ -223,6 +246,23 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     monoSvg: BRAND_ICON_SVGS.notion.monoSvg,
     title: 'Notion',
   },
+  npm: {
+    color: '#cb3837',
+    guidelines: 'https://docs.npmjs.com/policies/logos-and-usage',
+    license: BRAND_USAGE,
+    source: SIMPLE_ICONS_NPM_SOURCE,
+    svg: BRAND_ICON_SVGS.npm.svg,
+    monoSvg: BRAND_ICON_SVGS.npm.monoSvg,
+    title: 'npm',
+  },
+  pnpm: {
+    color: '#f69220',
+    license: BRAND_USAGE,
+    source: SIMPLE_ICONS_PNPM_SOURCE,
+    svg: BRAND_ICON_SVGS.pnpm.svg,
+    monoSvg: BRAND_ICON_SVGS.pnpm.monoSvg,
+    title: 'pnpm',
+  },
   reddit: {
     color: '#ff4500',
     guidelines: 'https://www.redditinc.com/brand',
@@ -275,6 +315,15 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     svg: BRAND_ICON_SVGS.twitter.svg,
     monoSvg: BRAND_ICON_SVGS.twitter.monoSvg,
     title: 'Twitter',
+  },
+  yarn: {
+    color: '#2c8ebb',
+    guidelines: 'https://github.com/yarnpkg/assets',
+    license: YARN_LICENSE,
+    source: SIMPLE_ICONS_YARN_SOURCE,
+    svg: BRAND_ICON_SVGS.yarn.svg,
+    monoSvg: BRAND_ICON_SVGS.yarn.monoSvg,
+    title: 'Yarn',
   },
   zoom: {
     color: '#0b5cff',
