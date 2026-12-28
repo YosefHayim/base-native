@@ -176,6 +176,7 @@ export function SignInScreen({
           autoComplete="username"
           autoCorrect={false}
           inputMode="email"
+          keepsRoomForProblem
           label={words.email}
           placeholder={words.emailExample}
           problem={emailProblem}
@@ -189,31 +190,30 @@ export function SignInScreen({
           onSubmitEditing={goToPassword}
         />
 
-        <View style={looks.password}>
-          <ScreenField
-            autoCapitalize="none"
-            autoComplete="current-password"
-            autoCorrect={false}
-            end={
-              <EyeButton
-                isShown={isPasswordShown}
-                words={words}
-                onChange={setIsPasswordShown}
-              />
-            }
-            label={words.password}
-            problem={passwordProblem}
-            ref={passwordField}
-            returnKeyType="go"
-            secureTextEntry={isPasswordShown == false}
-            spellCheck={false}
-            submitBehavior="submit"
-            textContentType="password"
-            value={password}
-            onChangeText={typePassword}
-            onSubmitEditing={signIn}
-          />
-        </View>
+        <ScreenField
+          autoCapitalize="none"
+          autoComplete="current-password"
+          autoCorrect={false}
+          end={
+            <EyeButton
+              isShown={isPasswordShown}
+              words={words}
+              onChange={setIsPasswordShown}
+            />
+          }
+          keepsRoomForProblem
+          label={words.password}
+          problem={passwordProblem}
+          ref={passwordField}
+          returnKeyType="go"
+          secureTextEntry={isPasswordShown == false}
+          spellCheck={false}
+          submitBehavior="submit"
+          textContentType="password"
+          value={password}
+          onChangeText={typePassword}
+          onSubmitEditing={signIn}
+        />
 
         {onForgotPassword != null && (
           <Pressable
@@ -316,9 +316,6 @@ const TOUCH_SIDE = 44
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    password: {
-      marginTop: 12,
-    },
     eye: {
       width: 50,
       height: 50,
@@ -326,6 +323,8 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
     },
     link: {
+      // The line that stays free for a problem already parts it from the field.
+      marginTop: -6,
       minHeight: TOUCH_SIDE,
       alignSelf: 'flex-start',
       justifyContent: 'center',

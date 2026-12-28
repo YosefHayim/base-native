@@ -69,6 +69,24 @@ async function typeAWrongPassword({ canvas, userEvent, args }: PlayStep) {
   await expect(args.onForgotPassword).toHaveBeenCalledWith(copy.email)
 }
 
+// Somebody who presses again must not hit another button.
+async function keepTheButtonInPlace({ canvas, userEvent }: PlayStep) {
+  const signIn = canvas.getByRole('button', { name: 'Sign in' })
+  const topAtRest = signIn.getBoundingClientRect().top
+
+  await userEvent.click(signIn)
+  await expect(canvas.getByText('Type your email')).toBeVisible()
+  await expect(signIn.getBoundingClientRect().top).toBe(topAtRest)
+
+  await userEvent.type(canvas.getByLabelText('Email'), copy.email)
+  await userEvent.type(
+    canvas.getByLabelText('Password'),
+    `${copy.wrongPassword}{Enter}`,
+  )
+  await expect(await canvas.findByText(copy.problem)).toBeVisible()
+  await expect(signIn.getBoundingClientRect().top).toBe(topAtRest)
+}
+
 async function pressTwiceWhileWaiting({ canvas, userEvent, args }: PlayStep) {
   const password = canvas.getByLabelText('Password')
 
@@ -105,6 +123,15 @@ export const WrongPassword: Story = {
     }),
   },
   play: typeAWrongPassword,
+}
+
+export const ButtonStaysInPlace: Story = {
+  args: {
+    onSignIn: fn(async function refusePassword() {
+      return { field: 'password', message: copy.problem }
+    }),
+  },
+  play: keepTheButtonInPlace,
 }
 
 export const Waiting: Story = {

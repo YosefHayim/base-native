@@ -5,6 +5,7 @@ import {
   StyleSheet,
   type TextInputInstance,
   type TextInputProps,
+  useWindowDimensions,
   View,
 } from 'react-native'
 import type { Design } from './design'
@@ -16,6 +17,8 @@ interface ScreenFieldProps extends TextInputProps {
   label: string
   // What is wrong, in words that say how to repair it.
   problem?: string | null | undefined
+  // Leaves a line free below the field, so a problem pushes nothing down.
+  keepsRoomForProblem?: boolean
   // Stands inside the field, at its end, such as an eye button.
   end?: ReactNode
   ref?: Ref<TextInputInstance>
@@ -25,6 +28,7 @@ interface ScreenFieldProps extends TextInputProps {
 export function ScreenField({
   label,
   problem,
+  keepsRoomForProblem = false,
   end,
   ref,
   editable = true,
@@ -34,8 +38,10 @@ export function ScreenField({
 }: ScreenFieldProps) {
   const design = useDesign()
   const looks = useLooks(describeLooks)
+  const { fontScale } = useWindowDimensions()
   const [isFocused, setIsFocused] = useState(false)
   const isWrong = problem != null
+  const roomForProblem = { minHeight: PROBLEM_LINE_HEIGHT * fontScale }
 
   // VoiceOver knows no live regions. The pause lets it finish the letter or the
   // button, and words that change while somebody types are said only once.
@@ -88,7 +94,10 @@ export function ScreenField({
         {end}
       </View>
 
-      <View accessibilityLiveRegion="polite">
+      <View
+        accessibilityLiveRegion="polite"
+        style={keepsRoomForProblem && roomForProblem}
+      >
         {isWrong && (
           <View style={looks.problem}>
             <Icon
@@ -106,6 +115,7 @@ export function ScreenField({
 }
 
 const SPEAKING_PAUSE = 600
+const PROBLEM_LINE_HEIGHT = 18
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -155,7 +165,7 @@ function describeLooks(design: Design) {
       flex: 1,
       color: design.destructive,
       fontSize: 14,
-      lineHeight: 18,
+      lineHeight: PROBLEM_LINE_HEIGHT,
     },
   })
 

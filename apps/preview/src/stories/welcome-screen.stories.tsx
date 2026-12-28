@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
-import { expect, fn } from 'storybook/test'
+import { expect, fn, spyOn } from 'storybook/test'
+import { createDesign } from 'touchmade/design'
+import { DesignProvider } from 'touchmade/design-provider'
 import { WelcomeScreen } from 'touchmade/welcome-screen'
 
 import copy from '@/copy/welcome-screen.json'
@@ -29,6 +31,8 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
+
+const stillDesign = createDesign({ motion: { speed: 'off' } })
 
 async function startFromTheFirstPage({ canvas, userEvent, args }: PlayStep) {
   await expect(canvas.getByText(copy.boardTitle)).toBeVisible()
@@ -74,6 +78,29 @@ async function pullBack({ canvas, userEvent }: PlayStep) {
   await expect(await canvas.findByLabelText('Page 1 of 3')).toBeVisible()
 }
 
+// Another screen in front takes all the room, and the welcome has none left.
+async function hideAndComeBack({ canvas, canvasElement, userEvent }: PlayStep) {
+  const reportProblem = spyOn(console, 'error')
+
+  await userEvent.click(canvas.getByText(copy.boardTitle))
+  await canvas.findByLabelText('Page 2 of 3')
+
+  canvasElement.style.display = 'none'
+  await waitForNextLayout()
+
+  canvasElement.style.display = ''
+  await waitForNextLayout()
+
+  await expect(reportProblem).not.toHaveBeenCalled()
+  await expect(canvas.getByLabelText('Page 2 of 3')).toBeVisible()
+}
+
+async function waitForNextLayout() {
+  await new Promise(function wait(finish) {
+    setTimeout(finish, 200)
+  })
+}
+
 async function seeNothingToTurn({ canvas }: PlayStep) {
   await expect(canvas.queryByLabelText('Page 1 of 1')).toBeNull()
   await expect(
@@ -91,6 +118,26 @@ export const TurningPages: Story = {
 
 export const PullingBack: Story = {
   play: pullBack,
+}
+
+export const HiddenForAWhile: Story = {
+  play: hideAndComeBack,
+}
+
+// A page that is there at once must not wait for its words.
+export const WithLessMotion: Story = {
+  decorators: [
+    function withoutMotion(ShowStory) {
+      return (
+        <DesignProvider design={stillDesign}>
+          <ShowStory />
+        </DesignProvider>
+      )
+    },
+  ],
+  async play({ canvas }) {
+    await expect(canvas.getByText(copy.peopleTitle)).toBeVisible()
+  },
 }
 
 export const OnePage: Story = {
