@@ -1385,7 +1385,7 @@ function pickLineMark(isCurrent: boolean, looks: Looks): ViewStyle {
   return looks.lineRest
 }
 
-function readLeadingLabels({
+export function readLeadingLabels({
   currentLabel,
   pageLabels,
   showsBreak,
@@ -1408,7 +1408,9 @@ function readLeadingLabels({
   }
 
   // A hidden page is shown with the pages before it, in the same room.
-  const firstShownPage = Number(currentLabel) - leadingLabels.length + 1
+  const firstPage = Number(pageLabels.at(0))
+  const pageInTheRoom = Number(currentLabel) - leadingLabels.length + 1
+  const firstShownPage = Math.max(firstPage, pageInTheRoom)
 
   return leadingLabels.map(function toShownPage(_pageLabel, place) {
     return String(firstShownPage + place)

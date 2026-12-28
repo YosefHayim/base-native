@@ -8,6 +8,7 @@ import {
   PaginationMinimal,
   PaginationNext,
   PaginationPrevious,
+  readLeadingLabels,
 } from './pagination'
 
 vi.mock('react-native', async function readPhoneScreen(importOriginal) {
@@ -236,7 +237,20 @@ function stopsAtTheLastPage() {
   expect(pressBesideHiddenPages('1', 'Previous')).not.toHaveBeenCalled()
 }
 
+// Pages 2, 3 and 4 hide between 1 and 5, too near the start to count back from.
+function showsNoPageBeforeTheFirst() {
+  const pageLabels = ['1', '5', '6', '20']
+
+  function showPagesOn(currentLabel: string) {
+    return readLeadingLabels({ currentLabel, pageLabels, showsBreak: true })
+  }
+
+  expect(showPagesOn('2')).toEqual(['1', '2', '3'])
+  expect(showPagesOn('4')).toEqual(['2', '3', '4'])
+}
+
 function describeHiddenPages() {
+  test('no page comes before the first one', showsNoPageBeforeTheFirst)
   test('next opens the first hidden page', opensTheFirstHiddenPage)
   test(
     'previous opens the hidden page before the last',
