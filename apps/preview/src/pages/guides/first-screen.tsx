@@ -50,6 +50,7 @@ export function FirstScreenGuide() {
       <GuideSection id="server" step={2} title={copy.server.title}>
         <GuideText lines={[copy.server.line]} />
         <GuideFile code={copy.server.code} name={copy.server.file} />
+        <GuideText lines={[copy.server.after]} />
       </GuideSection>
 
       <GuideSection id="sign-up" step={3} title={copy.signUp.title}>
@@ -61,6 +62,9 @@ export function FirstScreenGuide() {
       <GuideSection id="code" step={4} title={copy.code.title}>
         <GuideText lines={[copy.code.line]} />
         <GuideFile code={copy.code.code} name={copy.code.file} />
+        <GuideText lines={[copy.code.after]} />
+        {/* Goes away when 4.0.0 is on npm. */}
+        <GuideText lines={[copy.code.mistakeInVersion3]} />
       </GuideSection>
 
       <GuideSection id="done" step={5} title={copy.done.title}>
