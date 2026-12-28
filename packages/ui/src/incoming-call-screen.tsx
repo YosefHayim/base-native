@@ -462,6 +462,7 @@ const FACE_SIDE = 128
 const HEIGHT_WITH_FACE = 290
 const HEIGHT_WITH_NAME = 111
 const WIDEST_CONTENT = 440
+const DARK_ROOM = '#111113'
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -473,7 +474,7 @@ function describeLooks(design: Design) {
     },
     // The words and the rings are light before the picture is there too.
     darkRoom: {
-      backgroundColor: '#111113',
+      backgroundColor: DARK_ROOM,
     },
     picture: {
       ...StyleSheet.absoluteFill,
