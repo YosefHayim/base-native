@@ -1,6 +1,8 @@
-import { afterAll, describe, expect, test, vi } from 'vitest'
+import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 
-const IMPORT_MILLISECONDS = 60_000
+// The first reading compiles every component of the site, and that took a whole
+// minute on a computer that was busy with something else.
+const IMPORT_MILLISECONDS = 240_000
 
 // The site is built in UTC. A visitor reads it in a time zone of their own.
 async function writeFirstCodeSamples(timeZone: string) {
@@ -21,20 +23,23 @@ async function writeFirstCodeSamples(timeZone: string) {
 }
 
 function describeCodeOnTheFirstScreen() {
+  let builtSamples: Record<string, string> = {}
+
+  beforeAll(async function readBuiltPage() {
+    builtSamples = await writeFirstCodeSamples('UTC')
+  }, IMPORT_MILLISECONDS)
+
   afterAll(function restoreTimeZone() {
     vi.unstubAllEnvs()
   })
 
-  test(
-    'every playground shows the same code in the built page and in any time zone',
-    async function readsTheSameEverywhere() {
-      const builtSamples = await writeFirstCodeSamples('UTC')
+  test.each(['Asia/Jerusalem', 'Asia/Kolkata'])(
+    'every playground shows the same code in the built page and in %s',
+    async function readsTheSame(timeZone) {
+      const visitorSamples = await writeFirstCodeSamples(timeZone)
 
-      for (const timeZone of ['Asia/Jerusalem', 'Asia/Kolkata']) {
-        const visitorSamples = await writeFirstCodeSamples(timeZone)
-
-        expect(visitorSamples, timeZone).toEqual(builtSamples)
-      }
+      expect(Object.keys(builtSamples)).not.toHaveLength(0)
+      expect(visitorSamples).toEqual(builtSamples)
     },
     IMPORT_MILLISECONDS,
   )

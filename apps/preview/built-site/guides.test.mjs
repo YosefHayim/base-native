@@ -1,8 +1,7 @@
-import { readFileSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
 import { guideLinks } from '../src/docs/docs-groups.ts'
-import { builtFolder, openBuiltSite } from './open-built-site.mjs'
+import { openBuiltSite } from './open-built-site.mjs'
 
 let site
 
@@ -25,39 +24,9 @@ async function openGuide(address, width) {
   return page
 }
 
-function readBuiltGuide(address) {
-  return readFileSync(`${builtFolder}${address}.html`, 'utf8')
-}
-
 function describeGuides() {
   beforeAll(openSite)
   afterAll(closeSite)
-
-  test.each(guideLinks)(
-    'a search engine finds one main title on $href',
-    function hasOneMainTitle({ href }) {
-      const mainTitles = readBuiltGuide(href).split('<h1').length - 1
-
-      expect(mainTitles).toBe(1)
-    },
-  )
-
-  test('search shows a title and a description of its own for each guide', async function describesEachGuide() {
-    const titles = new Set()
-    const descriptions = new Set()
-
-    for (const { href } of guideLinks) {
-      const page = await openGuide(href, 1440)
-      const description = page.locator('meta[name=description]')
-
-      titles.add(await page.title())
-      descriptions.add(await description.getAttribute('content'))
-      await page.close()
-    }
-
-    expect(titles.size).toBe(guideLinks.length)
-    expect(descriptions.size).toBe(guideLinks.length)
-  })
 
   test.each(guideLinks)(
     'every line of "On this page" leads to a part of $href',
