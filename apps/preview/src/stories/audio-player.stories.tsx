@@ -90,18 +90,20 @@ function LoudPlayer() {
 }
 
 async function muteAndBack({ canvas, userEvent }: PlayStep) {
-  const line = canvas.getByRole('slider', { name: 'Volume' })
+  function findLine() {
+    return canvas.getByRole('slider', { name: 'Volume' })
+  }
 
   await userEvent.click(canvas.getByRole('button', { name: 'Mute' }))
   await expect(heardVolume).toHaveBeenLastCalledWith(0)
   await waitFor(async function lineIsEmpty() {
-    await expect(line).toHaveAttribute('aria-valuenow', '0')
+    await expect(findLine()).toHaveAttribute('aria-valuenow', '0')
   })
 
   await userEvent.click(canvas.getByRole('button', { name: 'Unmute' }))
   await expect(heardVolume).toHaveBeenLastCalledWith(0.6)
   await waitFor(async function lineIsBack() {
-    await expect(line).toHaveAttribute('aria-valuenow', '60')
+    await expect(findLine()).toHaveAttribute('aria-valuenow', '60')
   })
 }
 
