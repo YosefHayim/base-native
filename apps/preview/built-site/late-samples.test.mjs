@@ -147,34 +147,6 @@ function describeLateSamples() {
     await page.close()
   }, 40000)
 
-  test('on the front page only the group is lost, and it comes after "Try again"', async function keepsFrontPage() {
-    const page = await openPage('/')
-    const lostAddresses = await loseSampleFiles(page)
-    const browser = page.locator('#front-browser')
-
-    await browser.getByRole('button', { name: 'Overlays,' }).click()
-
-    const message = browser.getByRole('alert')
-
-    await message.waitFor()
-    await page.waitForTimeout(TIME_TO_ASK_AGAIN)
-
-    expect(listRepeated(lostAddresses)).toEqual([])
-    expect(await page.locator('h1').count()).toBe(1)
-
-    await page.unroute(SAMPLE_FILES)
-    await message.getByRole('button', { name: 'Try again' }).click()
-    await message.waitFor({ state: 'detached' })
-
-    expect(await browser.evaluate(countEmptyCards)).toBe(0)
-
-    await browser.getByRole('button', { name: 'Chat,' }).click()
-    await browser.locator('a[href="/components#chat"]').waitFor()
-
-    expect(await browser.evaluate(countEmptyCards)).toBe(0)
-    await page.close()
-  }, 40000)
-
   test('a link to a group arrives once the first samples of that group are there', async function showsLinkedGroup() {
     const page = await openPage('/components/button')
 

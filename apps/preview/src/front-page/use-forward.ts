@@ -7,6 +7,7 @@ import {
 } from 'react'
 
 import { createPartCarrier, type PartCarrier } from './carry-part'
+import { loadedRowParts } from './loaded-row-parts'
 import type { RowMotion } from './row-motion'
 import type { RowSide } from './row-part'
 import { type ChosenPart, writeSlotId } from './row-slot'
@@ -23,6 +24,7 @@ export function useForward(motions: RowMotions) {
   const partCarrierRef = useRef<PartCarrier | null>(null)
   const forwardSlotRef = useRef<HTMLElement | null>(null)
   const wasOpenedWithKeyRef = useRef(false)
+  const awaitedPartRef = useRef<ChosenPart | null>(null)
 
   // The stage is only there once the page is open in a browser.
   function preparePartCarrier() {
@@ -60,7 +62,34 @@ export function useForward(motions: RowMotions) {
     })
   }
 
-  function open(nextChosen: ChosenPart) {
+  // A part is a script of its own. Pressed before the script is there, the part
+  // comes forward as soon as it can be used.
+  async function open(nextChosen: ChosenPart) {
+    const part = shownParts[nextChosen.side][nextChosen.partIndex]
+
+    if (part == null) {
+      return
+    }
+
+    awaitedPartRef.current = nextChosen
+
+    if (loadedRowParts.find(part.name) == null) {
+      try {
+        await loadedRowParts.load(part.name)
+      } catch {
+        // The next press asks for it again.
+        loadedRowParts.forgetLost()
+        return
+      }
+    }
+
+    // Somebody pressed another part in the meantime, or left.
+    if (awaitedPartRef.current == nextChosen) {
+      bringForward(nextChosen)
+    }
+  }
+
+  function bringForward(nextChosen: ChosenPart) {
     const slot = document.getElementById(writeSlotId(nextChosen))
 
     if (slot == null || slot == forwardSlotRef.current) {
@@ -94,6 +123,8 @@ export function useForward(motions: RowMotions) {
   }
 
   function close() {
+    awaitedPartRef.current = null
+
     if (chosen == null) {
       return
     }
@@ -145,6 +176,7 @@ export function useForward(motions: RowMotions) {
   // React only finds the parts in their own places.
   useLayoutEffect(function returnPartsWhenThePageGoes() {
     return function returnParts() {
+      awaitedPartRef.current = null
       partCarrierRef.current?.putAllBackAtOnce()
       partCarrierRef.current = null
     }

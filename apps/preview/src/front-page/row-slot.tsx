@@ -8,9 +8,12 @@ import {
 import { sharedHeadingLevel } from 'touchmade/text'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
+import { BuiltPicture, useLatePart } from '@/docs/late-part'
 import { SharedShowcaseId } from '@/docs/showcase-sheet'
 
+import { loadedRowParts } from './loaded-row-parts'
 import type { RowPart, RowSide } from './row-part'
+import type { RowPartName } from './row-part-loaders'
 import words from './words.json'
 
 export interface ChosenPart {
@@ -24,6 +27,8 @@ interface PlacedPart {
   // Only a part near the window is alive. The others keep their place and
   // everything that somebody did with them.
   isAwake: boolean
+  // It stands in the window when the page opens.
+  isShownFirst: boolean
 }
 
 interface RowSlotProps extends PlacedPart {
@@ -32,7 +37,7 @@ interface RowSlotProps extends PlacedPart {
   isReachable: boolean
 }
 
-interface RowSlotAgainProps extends PlacedPart {
+interface RowSlotAgainProps extends Omit<PlacedPart, 'isShownFirst'> {
   chosen: ChosenPart
   round: number
 }
@@ -41,7 +46,9 @@ interface PartCarrierProps extends PlacedPart {
   showcaseId: string
 }
 
-interface LivePartProps extends Pick<RowPart, 'Part'> {
+interface LivePartProps extends Pick<PlacedPart, 'isAwake' | 'isShownFirst'> {
+  name: RowPartName
+  height: number
   showcaseId: string
 }
 
@@ -68,11 +75,39 @@ function writePartSize({ width, height, scale = 1 }: RowPart): PartSize {
 
 // Drawn again only by itself, never because something around it changed. The
 // title of a screen stands below the headings of the page.
-const LivePart = memo(function LivePart({ Part, showcaseId }: LivePartProps) {
+const LivePart = memo(function LivePart({
+  name,
+  height,
+  showcaseId,
+  isAwake,
+  isShownFirst,
+}: LivePartProps) {
+  const { Part, showPart } = useLatePart({
+    parts: loadedRowParts,
+    name,
+    isShownFirst,
+    isLeftOut: false,
+  })
+
+  if (Part == null) {
+    return (
+      <BuiltPicture
+        key="picture"
+        isNear={isAwake}
+        name={name}
+        parts={loadedRowParts}
+        style={{ minHeight: height }}
+        onArrival={showPart}
+      />
+    )
+  }
+
   return (
     <sharedHeadingLevel.Provider value={3}>
       <SharedShowcaseId.Provider value={showcaseId}>
-        <Part />
+        <div key="part">
+          <Part />
+        </div>
       </SharedShowcaseId.Provider>
     </sharedHeadingLevel.Provider>
   )
@@ -85,6 +120,7 @@ export function RowSlot({
   themeMode,
   isReachable,
   isAwake,
+  isShownFirst,
 }: RowSlotProps) {
   const slotId = writeSlotId(chosen)
   let tabIndex = -1
@@ -108,6 +144,7 @@ export function RowSlot({
     >
       <PartCarrier
         isAwake={isAwake}
+        isShownFirst={isShownFirst}
         part={part}
         showcaseId={`${SHOWCASE_ID_START}${slotId}`}
         themeMode={themeMode}
@@ -136,6 +173,7 @@ export function RowSlotAgain({
     >
       <PartCarrier
         isAwake={isAwake}
+        isShownFirst={false}
         part={part}
         showcaseId={`${SHOWCASE_ID_START}${writeSlotId(chosen)}-${round}`}
         themeMode={themeMode}
@@ -148,6 +186,7 @@ function PartCarrier({
   part,
   themeMode,
   isAwake,
+  isShownFirst,
   showcaseId,
 }: PartCarrierProps) {
   const [wasAwake, setWasAwake] = useState(isAwake)
@@ -167,7 +206,13 @@ function PartCarrier({
       {wasAwake && (
         <Activity mode={pickActivityMode(isAwake)}>
           <div data-body="" data-look={part.look}>
-            <LivePart Part={part.Part} showcaseId={showcaseId} />
+            <LivePart
+              height={part.height}
+              isAwake={isAwake}
+              isShownFirst={isShownFirst}
+              name={part.name}
+              showcaseId={showcaseId}
+            />
           </div>
         </Activity>
       )}

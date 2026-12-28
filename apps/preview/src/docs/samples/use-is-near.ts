@@ -1,15 +1,12 @@
 import { type RefObject, useEffect, useState } from 'react'
 
 // Whether a place is in the window, or less than this distance away from it.
-export function useIsNear(
-  place: RefObject<HTMLElement | null>,
-  distance: string,
-) {
+export function useIsNear(place: RefObject<unknown>, distance: string) {
   const [isNear, setIsNear] = useState(false)
 
   useEffect(
     function followPlace() {
-      if (place.current == null) {
+      if (place.current instanceof Element == false) {
         return
       }
 

@@ -3,18 +3,15 @@ import {
   type CSSProperties,
   type Dispatch,
   type SetStateAction,
-  use,
-  useEffect,
   useRef,
-  useState,
 } from 'react'
 
 import type { CatalogueHref } from './catalogue'
 import type { GallerySampleProps } from './gallery-sample'
+import { BuiltPicture, useLatePart, useLatePartsTogether } from './late-part'
 import { loadedSamples } from './loaded-samples'
 import { SampleFrame } from './samples/sample-frame'
 import { useIsNear } from './samples/use-is-near'
-import { useWasBuiltAhead } from './stage/use-was-built-ahead'
 
 // A sample is a script of its own. The page is built with a picture of it, and
 // the picture stays until somebody comes near and the sample itself is there.
@@ -23,23 +20,12 @@ export function GallerySample({
   isShownFirst = false,
   isFarDown = false,
 }: GallerySampleProps) {
-  const wasBuiltAhead = useWasBuiltAhead()
-  const [Sample, setSample] = useState<ComponentType | undefined>(
-    function readKnownSample() {
-      if (isFarDown && wasBuiltAhead) {
-        return
-      }
-
-      return loadedSamples.find(href)
-    },
-  )
-
-  // Only on arrival: a card that already stands there never makes a page wait.
-  const [isAwaited] = useState(isShownFirst && wasBuiltAhead == false)
-
-  if (isAwaited) {
-    use(loadedSamples.load(href))
-  }
+  const { Part: Sample, showPart: showSample } = useLatePart({
+    parts: loadedSamples,
+    name: href,
+    isShownFirst,
+    isLeftOut: isFarDown,
+  })
 
   if (Sample == null) {
     return (
@@ -48,7 +34,7 @@ export function GallerySample({
           key="picture"
           href={href}
           isFarDown={isFarDown}
-          onArrival={setSample}
+          onArrival={showSample}
         />
       </SampleFrame>
     )
@@ -63,65 +49,29 @@ export function GallerySample({
   )
 }
 
-// React draws a card only after the one before it, and a card that is shown
-// first waits for its sample. So all of them are asked for before the first card.
 export function useSamplesTogether(hrefs: readonly CatalogueHref[]) {
-  const wasBuiltAhead = useWasBuiltAhead()
-
-  if (wasBuiltAhead) {
-    return
-  }
-
-  for (const href of hrefs) {
-    loadedSamples.load(href).catch(leaveToTheCard)
-  }
+  useLatePartsTogether({ parts: loadedSamples, names: hrefs })
 }
-
-function leaveToTheCard() {}
 
 interface SamplePictureProps {
   href: CatalogueHref
   isFarDown: boolean
-  onArrival: Dispatch<SetStateAction<ComponentType | undefined>>
+  onArrival: Dispatch<SetStateAction<ComponentType | null>>
 }
 
 function SamplePicture({ href, isFarDown, onArrival }: SamplePictureProps) {
   const place = useRef<HTMLDivElement>(null)
   const isNear = useIsNear(place, pickDistance(isFarDown))
 
-  useEffect(
-    function loadWhenNear() {
-      if (isNear == false) {
-        return
-      }
-
-      async function showSample() {
-        try {
-          const loadedSample = await loadedSamples.load(href)
-
-          onArrival(function keepComponent() {
-            return loadedSample
-          })
-        } catch (error) {
-          // The link around it still works. Whoever comes back here asks again.
-          console.error({ error })
-          loadedSamples.forgetLost()
-        }
-      }
-
-      showSample()
-    },
-    [href, isNear, onArrival],
-  )
-
   return (
-    <div
-      data-testid="gallery-sample"
-      ref={place}
-      suppressHydrationWarning
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: always empty, so React keeps what the build drew.
-      dangerouslySetInnerHTML={PICTURE_OF_THE_BUILD}
+    <BuiltPicture
+      isNear={isNear}
+      name={href}
+      parts={loadedSamples}
+      placeRef={place}
       style={samplePlace}
+      testId="gallery-sample"
+      onArrival={onArrival}
     />
   )
 }
@@ -134,10 +84,6 @@ function pickDistance(isFarDown: boolean) {
 
   return '400px'
 }
-
-// React leaves what already stands in an element alone while this stays the
-// same object.
-const PICTURE_OF_THE_BUILD = { __html: '' }
 
 const samplePlace: CSSProperties = {
   display: 'flex',

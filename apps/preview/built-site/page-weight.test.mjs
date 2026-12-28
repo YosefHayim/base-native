@@ -34,11 +34,8 @@ async function listComponentNames() {
   })
 }
 
-async function listScriptsOfPage(componentName) {
-  const page = await readFile(
-    `${builtFolder}/components/${componentName}.html`,
-    'utf8',
-  )
+async function listScriptsOfPage(path) {
+  const page = await readFile(`${builtFolder}/${path}.html`, 'utf8')
   const [, ...scriptTags] = page.split(SCRIPT_START)
 
   return scriptTags.map(function readAddress(scriptTag) {
@@ -56,6 +53,17 @@ async function measureSentKilobytes(address) {
   }
 
   return measuredScripts.get(address)
+}
+
+async function measurePage(path) {
+  const addresses = await listScriptsOfPage(path)
+  let kilobytes = 0
+
+  for (const address of addresses) {
+    kilobytes += await measureSentKilobytes(address)
+  }
+
+  return { kilobytes, scriptCount: addresses.length }
 }
 
 // A script is named after the page or the sample it starts with, and ends with
@@ -107,14 +115,11 @@ function describePageWeight() {
     const heavyPages = []
 
     for (const componentName of componentNames) {
-      const addresses = await listScriptsOfPage(componentName)
-      let kilobytes = 0
+      const { kilobytes, scriptCount } = await measurePage(
+        `components/${componentName}`,
+      )
 
-      for (const address of addresses) {
-        kilobytes += await measureSentKilobytes(address)
-      }
-
-      if (addresses.length == 0 || kilobytes > MOST_KILOBYTES_OF_SCRIPTS) {
+      if (scriptCount == 0 || kilobytes > MOST_KILOBYTES_OF_SCRIPTS) {
         heavyPages.push(`${componentName}: ${Math.round(kilobytes)} KB`)
       }
     }
@@ -122,6 +127,16 @@ function describePageWeight() {
     expect(componentNames.length).toBeGreaterThan(300)
     expect(heavyPages).toEqual([])
   }, 60000)
+
+  test.each(['index', 'components', 'why'])(
+    'the page %s stays below the limit too',
+    async function staysLight(path) {
+      const { kilobytes, scriptCount } = await measurePage(path)
+
+      expect(scriptCount).toBeGreaterThan(0)
+      expect(kilobytes).toBeLessThan(MOST_KILOBYTES_OF_SCRIPTS)
+    },
+  )
 
   test.each(['button', 'cart-screen', 'theme-toggle', 'data-table'])(
     'the page of %s loads no script of another component',
@@ -215,4 +230,4 @@ function describePageWeight() {
   }, 30000)
 }
 
-describe('what a visitor of a component page loads', describePageWeight)
+describe('what a visitor of a page loads', describePageWeight)

@@ -11,7 +11,10 @@ import {
 } from 'react'
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
+import { useLatePartsTogether } from '@/docs/late-part'
+
 import { happenedInside } from './happened-inside'
+import { loadedRowParts } from './loaded-row-parts'
 import { isWholeInWindow, type RowMotion, startRowMotion } from './row-motion'
 import type { RowPart, RowSide } from './row-part'
 import { FIRST_SHIFT, listFirstColumns } from './row-places'
@@ -40,6 +43,28 @@ const firstColumns: Record<RowSide, readonly number[]> = {
   night: listFirstColumns(shownColumns.night),
 }
 
+function listPartNames(side: RowSide, positions: readonly number[]) {
+  const columns = positions.flatMap(function findColumn(position) {
+    return shownColumns[side].at(position % shownColumns[side].length) ?? []
+  })
+
+  return columns.map(function readName(part) {
+    return part.name
+  })
+}
+
+// The next column on each side is seen some seconds from now, so its script is
+// asked for already.
+function loadAroundColumns(side: RowSide, awakeColumns: readonly number[]) {
+  const positions = awakeColumns.flatMap(function addNeighbors(position) {
+    return [position - 1, position, position + 1]
+  })
+
+  for (const name of listPartNames(side, positions)) {
+    loadedRowParts.loadAhead(name)
+  }
+}
+
 export function MovingRow({
   side,
   themeMode,
@@ -54,6 +79,11 @@ export function MovingRow({
   const [rounds, setRounds] = useState(1)
   const columns = shownColumns[side]
   const parts = shownParts[side]
+
+  useLatePartsTogether({
+    parts: loadedRowParts,
+    names: listPartNames(side, firstColumns[side]),
+  })
 
   function openPart(partIndex: number) {
     setReachableIndex(partIndex)
@@ -157,7 +187,9 @@ export function MovingRow({
     motionRef.current?.release('keyboard')
   }
 
-  function showPart(part: RowPart, isAwake: boolean) {
+  function showPart(part: RowPart, position: number) {
+    const isAwake = awakeColumns.includes(position)
+    const isShownFirst = firstColumns[side].includes(position)
     const partIndex = parts.indexOf(part)
 
     return (
@@ -166,6 +198,7 @@ export function MovingRow({
         chosen={{ side, partIndex }}
         isAwake={isAwake}
         isReachable={partIndex == reachableIndex}
+        isShownFirst={isShownFirst}
         part={part}
         themeMode={themeMode}
       />
@@ -215,6 +248,8 @@ export function MovingRow({
         pixelsPerSecond: pixelsPerSecond[side],
         // The row flows on smoothly while a part wakes up.
         onAwakeChange: function wakeColumns(nextColumns) {
+          loadAroundColumns(side, nextColumns)
+
           startTransition(function showAwakeColumns() {
             setAwakeColumns(nextColumns)
           })
@@ -267,12 +302,10 @@ export function MovingRow({
         style={{ transform: `translate3d(${FIRST_SHIFT}px,0,0)` }}
       >
         {columns.map(function showColumn(column, position) {
-          const isAwake = awakeColumns.includes(position)
-
           return (
             <div key={column[0]?.name} data-column="">
               {column.map(function showColumnPart(part) {
-                return showPart(part, isAwake)
+                return showPart(part, position)
               })}
             </div>
           )

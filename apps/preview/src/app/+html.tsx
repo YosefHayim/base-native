@@ -12,12 +12,15 @@ import {
   applyStoredThemeEarly,
   createPageStyleSheet,
 } from '@/docs/theme-document'
+import { builtRowParts } from '@/front-page/built-row-parts'
+import { loadedRowParts } from '@/front-page/loaded-row-parts'
 import { PROJECT_KEY_NAME } from '@/statistics/project-key'
 import { PROJECT_KEY } from '@/statistics/settings'
 import { SUPPORT_PAGE, SUPPORT_PAGE_NAME } from '@/support/support-page'
 
-// Only the build reads this file, so no visitor loads all the samples.
+// Only the build reads this file, so no visitor loads all of them.
 loadedSamples.addAll(catalogueSamples)
+loadedRowParts.addAll(builtRowParts)
 
 const showNewsEarly = writeEarlyNewsScript(newsMessages)
 
