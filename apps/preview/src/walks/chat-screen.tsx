@@ -284,6 +284,9 @@ export function ChatScreen({
         onDraftChange={function keepDraft(draft) {
           chats.saveDraft(person.id, draft)
         }}
+        onReact={function react(messageId, emoji) {
+          chats.react({ personId: person.id, messageId }, emoji)
+        }}
         onRemoveFile={attachments.remove}
         onSend={function send(written) {
           dictation.close()

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { type ComponentProps, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { expect, fn, waitFor } from 'storybook/test'
+import { expect, fireEvent, fn, waitFor } from 'storybook/test'
 import {
   type ConversationMessage,
   ConversationScreen,
@@ -1027,6 +1027,58 @@ export const Offline: Story = {
 
 export const Empty: Story = {
   args: { messages: [] },
+}
+
+const THURSDAY = 'Shall we glaze the others on Thursday?'
+
+async function giveOneSign({ canvas, userEvent, args }: PlayStep) {
+  await userEvent.click(canvas.getByText(THURSDAY))
+  await userEvent.click(canvas.getByRole('button', { name: 'React: Love it' }))
+  await expect(args.onReact).toHaveBeenCalledExactlyOnceWith('thursday', '❤️')
+  await expect(
+    canvas.queryByRole('button', { name: 'React: Love it' }),
+  ).toBeNull()
+
+  await userEvent.click(canvas.getByRole('button', { name: '👍 2, yours' }))
+  await expect(args.onReact).toHaveBeenLastCalledWith('thursday', '👍')
+}
+
+export const Reactions: Story = {
+  args: {
+    messages: exampleMessages.map(function addSigns(message) {
+      if (message.text != THURSDAY) {
+        return message
+      }
+
+      return { ...message, reactions: [{ emoji: '👍', count: 2, mine: true }] }
+    }),
+    onReact: fn(),
+  },
+  play: giveOneSign,
+}
+
+async function pullToAnswer({ canvas }: PlayStep) {
+  const message = canvas.getByText(THURSDAY)
+  const { left, top } = message.getBoundingClientRect()
+  const start = { clientX: left + 20, clientY: top + 10, buttons: 1 }
+
+  fireEvent.mouseDown(message, start)
+
+  for (const moved of [20, 50, 100]) {
+    fireEvent.mouseMove(message, { ...start, clientX: start.clientX + moved })
+  }
+
+  fireEvent.mouseUp(message, { ...start, clientX: start.clientX + 100 })
+  // A browser says this too when a mouse lets go.
+  fireEvent.click(message)
+
+  await expect(await canvas.findByText('Answer to Noa Levi')).toBeVisible()
+  await expect(canvas.queryByRole('button', { name: 'Answer' })).toBeNull()
+  await expect(canvas.getByRole('textbox', { name: 'Message' })).toHaveFocus()
+}
+
+export const AnswerByPulling: Story = {
+  play: pullToAnswer,
 }
 
 async function searchInsteadOfName({ canvas }: PlayStep) {

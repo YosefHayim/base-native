@@ -101,6 +101,8 @@ interface ConversationScreenProps {
   listMessageTools?:
     | ((message: ConversationMessage) => readonly MessageTool[])
     | undefined
+  // Offers six signs over a pressed message. The same one again takes it back.
+  onReact?: ((messageId: string, emoji: string) => void) | undefined
   // Shows the button over the oldest message.
   onLoadEarlier?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
   files?: readonly ChatFile[]
@@ -155,6 +157,7 @@ function OneConversation({
   onResend,
   onCopy,
   listMessageTools,
+  onReact,
   onLoadEarlier,
   files = NO_FILES,
   onAttach,
@@ -215,10 +218,10 @@ function OneConversation({
 
   // The rows keep the same actions, so they are only drawn again when their own
   // message changes. What the actions need is read when somebody presses.
-  const latest = useRef({ goToMessage, onCopy, resend })
+  const latest = useRef({ goToMessage, onCopy, onReact, resend })
 
   useLayoutEffect(function rememberLatest() {
-    latest.current = { goToMessage, onCopy, resend }
+    latest.current = { goToMessage, onCopy, onReact, resend }
   })
 
   useEffect(
@@ -254,12 +257,14 @@ function OneConversation({
   }
 
   const canCopy = onCopy != null
+  const canReact = onReact != null
   const canResend = onResend != null
 
   const actions = useMemo(
     function prepareActions(): MessageActions {
       return {
         canCopy,
+        canReact,
         canResend,
         onChoose: function toggleChosen(messageId) {
           setChosenId(function toggle(currentId) {
@@ -283,12 +288,16 @@ function OneConversation({
           latest.current.onCopy?.(message)
           setChosenId(null)
         },
+        onReact: function react(messageId, emoji) {
+          latest.current.onReact?.(messageId, emoji)
+          setChosenId(null)
+        },
         onResend: function resendMessage(messageId) {
           latest.current.resend?.(messageId)
         },
       }
     },
-    [canCopy, canResend],
+    [canCopy, canReact, canResend],
   )
 
   const newestMessage = messages.at(-1)

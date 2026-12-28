@@ -3,9 +3,12 @@ import type {
   ConversationMessage,
   WrittenMessage,
 } from 'touchmade/conversation-screen'
+import { giveReaction } from 'touchmade/reaction-picker'
 
+import { addReactionOfOther, pickSentKind, type SentKind } from './answer-rules'
 import type { SentFile } from './file-rules'
 import {
+  answersTo,
   type Chat,
   type ChatMessage,
   firstChats,
@@ -16,8 +19,14 @@ import { nameFiles } from './sent-files'
 
 const SENT_MILLISECONDS = 700
 const READ_MILLISECONDS = 1500
-const TYPING_MILLISECONDS = 2200
-const ANSWER_MILLISECONDS = 4800
+const REACTION_MILLISECONDS = 2000
+const TYPING_MILLISECONDS = 2800
+const ANSWER_MILLISECONDS = 5000
+
+interface MessagePlace {
+  personId: string
+  messageId: string
+}
 
 interface ChatsQuestion {
   // The conversation that people look at right now.
@@ -123,10 +132,9 @@ export function useChats({ shownPersonId, onAnswered }: ChatsQuestion) {
     return messageId
   }
 
-  function changeStatus(
-    personId: string,
-    messageId: string,
-    status: NonNullable<ConversationMessage['status']>,
+  function changeMessage(
+    { personId, messageId }: MessagePlace,
+    change: (message: ChatMessage) => ChatMessage,
   ) {
     setChats(function changeOne(current) {
       return current.map(function changeChat(chat) {
@@ -134,9 +142,9 @@ export function useChats({ shownPersonId, onAnswered }: ChatsQuestion) {
           return chat
         }
 
-        const messages = chat.messages.map(function changeMessage(message) {
+        const messages = chat.messages.map(function changeIfSame(message) {
           if (message.id == messageId) {
-            return { ...message, status }
+            return change(message)
           }
 
           return message
@@ -147,21 +155,52 @@ export function useChats({ shownPersonId, onAnswered }: ChatsQuestion) {
     })
   }
 
+  function changeStatus(
+    place: MessagePlace,
+    status: NonNullable<ConversationMessage['status']>,
+  ) {
+    changeMessage(place, function setStatus(message) {
+      return { ...message, status }
+    })
+  }
+
   function isBlockedNow(personId: string) {
     return latest.current.chats.some(function isTheirs({ person, isBlocked }) {
       return person.id == personId && isBlocked
     })
   }
 
-  function answerBack({ person }: Chat) {
-    const answerNumber = answerCounts.current.get(person.id) ?? 0
-    const answer = person.answers[answerNumber % person.answers.length]
+  function answerBack({ person }: Chat, sentKind: SentKind, messageId: string) {
+    const place = { personId: person.id, messageId }
+    const countName = `${person.id}-${sentKind}`
+    const answerNumber = answerCounts.current.get(countName) ?? 0
+    let { answers } = person
     let author: string | undefined
 
-    answerCounts.current.set(person.id, answerNumber + 1)
+    if (sentKind != 'words') {
+      answers = answersTo[sentKind]
+    }
+
+    const answer = answers[answerNumber % answers.length]
+
+    answerCounts.current.set(countName, answerNumber + 1)
 
     if (person.isGroup) {
       author = person.line.split(',')[0]
+    }
+
+    if (sentKind == 'photo') {
+      later(REACTION_MILLISECONDS, function react() {
+        if (isBlockedNow(person.id)) {
+          return
+        }
+
+        changeMessage(place, function addTheirs(message) {
+          const reactions = addReactionOfOther(message.reactions ?? [], '❤️')
+
+          return { ...message, reactions }
+        })
+      })
     }
 
     later(TYPING_MILLISECONDS, function startTyping() {
@@ -181,7 +220,10 @@ export function useChats({ shownPersonId, onAnswered }: ChatsQuestion) {
 
       change(person.id, { typingNames: [] })
       addMessage(person.id, { text: answer ?? '', author })
-      latest.current.onAnswered(person.id, answerNumber)
+
+      if (sentKind == 'words') {
+        latest.current.onAnswered(person.id, answerNumber)
+      }
     })
   }
 
@@ -272,14 +314,24 @@ export function useChats({ shownPersonId, onAnswered }: ChatsQuestion) {
 
       change(personId, { draft: '' })
 
+      const place = { personId, messageId }
+
       later(SENT_MILLISECONDS, function markSent() {
-        changeStatus(personId, messageId, 'sent')
+        changeStatus(place, 'sent')
       })
       later(READ_MILLISECONDS, function markRead() {
-        changeStatus(personId, messageId, 'read')
+        changeStatus(place, 'read')
       })
 
-      answerBack(chat)
+      answerBack(chat, pickSentKind(files), messageId)
+    },
+
+    react(place: MessagePlace, emoji: string) {
+      changeMessage(place, function giveOrTakeBack(message) {
+        const reactions = giveReaction(message.reactions ?? [], emoji)
+
+        return { ...message, reactions }
+      })
     },
 
     // A call leaves a line in the conversation too.

@@ -91,6 +91,7 @@ async function recordAndSend(step: PlayStep) {
     await findInFront(step, 'button', /^Play, 0:0(1|2)$/),
   ).toBeVisible()
   await expect(await findInFront(step, 'textbox', 'Message')).toBeVisible()
+  await findInFront(step, 'button', /^Noa Levi, .*: Just listened/)
 }
 
 export const RecordedListenedAndSent: Story = {

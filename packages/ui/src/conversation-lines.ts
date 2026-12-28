@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { ReactionCount } from './reaction-picker-rules'
 
 export type ConversationMessageStatus = 'sending' | 'sent' | 'read' | 'failed'
 
@@ -21,6 +22,8 @@ export interface ConversationMessage {
   attachment?: ReactNode
   // What the attachment is, such as Photo. Stands for a message without words.
   attachmentLabel?: string | undefined
+  // The small signs people gave it.
+  reactions?: readonly ReactionCount[] | undefined
 }
 
 export interface MessageLine {

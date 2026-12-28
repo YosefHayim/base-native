@@ -56,6 +56,7 @@ export const newTime = copy.newTime
 export const exampleFiles = copy.exampleFiles
 
 export const reportReasons = copy.reportReasons
+export const answersTo = copy.answersTo
 
 export const NOA = 'noa'
 

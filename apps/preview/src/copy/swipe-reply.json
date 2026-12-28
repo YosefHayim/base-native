@@ -69,6 +69,11 @@
       "notes": "Runs when letting go would answer. The place for a small tick in the hand, with selectionAsync from expo-haptics."
     },
     {
+      "name": "showButton",
+      "kind": "boolean",
+      "notes": "Default true. The button for a mouse and a keyboard. Pass false when your screen has another way to reply."
+    },
+    {
       "name": "disabled",
       "kind": "boolean",
       "notes": "Whether the message stays where it is. Off by default."

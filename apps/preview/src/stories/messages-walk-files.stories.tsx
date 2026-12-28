@@ -100,6 +100,24 @@ async function sendPhotos(step: PlayStep) {
 
 export const PhotoGoesOutAndOpensLarge: Story = { play: sendPhotos }
 
+async function sendAndGetAnAnswer(step: PlayStep) {
+  await dropFiles(step, [await drawPhoto('blue.jpg', 'navy')])
+  await waitFor(async function photoIsReady() {
+    await expect(await findInFront(step, 'button', 'Send')).toBeEnabled()
+  })
+  await pressInFront(step, 'Send')
+
+  await findInFront(step, 'button', '❤️ 1')
+  await findInFront(step, 'button', /^Noa Levi, .*: Oh, I like this one$/)
+
+  await pressInFront(step, /^Noa Levi, .*: Oh, I like this one$/)
+  await pressInFront(step, 'React: Funny')
+  await pressInFront(step, '😂 1, yours')
+  await isGoneFromFront(step, 'button', '😂 1, yours')
+}
+
+export const PhotoGetsAHeartAndAnAnswer: Story = { play: sendAndGetAnAnswer }
+
 async function pasteAndRead(step: PlayStep) {
   const field = await findInFront(step, 'textbox', 'Message')
   const list = new File(['Cobalt blue\nAsh glaze'], 'glazes.txt', {

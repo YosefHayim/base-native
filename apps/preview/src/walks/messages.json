@@ -42,6 +42,10 @@
           "text": "And an apron for everybody",
           "attachmentLabel": "Photo",
           "sharedFiles": ["apron"],
+          "reactions": [
+            { "emoji": "❤️", "count": 2 },
+            { "emoji": "😂", "count": 1 }
+          ],
           "day": "Today",
           "time": "08:40",
           "author": "Maya"
@@ -127,6 +131,7 @@
         {
           "id": "nine",
           "text": "Nine. The tenth is now a very good pen holder.",
+          "reactions": [{ "emoji": "😂", "count": 1 }],
           "day": "Today",
           "time": "09:06",
           "mine": true
@@ -312,6 +317,19 @@
       "answers": ["I'll show you on Thursday", "The next one is yours"]
     }
   ],
+  "answersTo": {
+    "photo": [
+      "Oh, I like this one",
+      "Beautiful. Can I show it to the others?",
+      "More of these, please"
+    ],
+    "voice": [
+      "Just listened. Yes, let's do it like that",
+      "Good to hear your voice",
+      "Heard it. I'll write you tonight"
+    ],
+    "file": ["Got it, I'll read it tonight", "Thanks, saved it"]
+  },
   "exampleFiles": {
     "photo": {
       "name": "blue-bowls.jpg",

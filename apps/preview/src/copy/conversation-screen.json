@@ -37,7 +37,7 @@
     {
       "name": "messages",
       "kind": "readonly ConversationMessage[]",
-      "notes": "The oldest first. Each has { id, text, day, time, mine?, author?, authorPhoto?, status?, answerTo?, attachment?, attachmentLabel? }. status is 'sending', 'sent', 'read' or 'failed'. A photo can go without text: attachmentLabel then says what it is. Required."
+      "notes": "The oldest first. Each has { id, text, day, time, mine?, author?, authorPhoto?, status?, answerTo?, attachment?, attachmentLabel?, reactions? }. status is 'sending', 'sent', 'read' or 'failed'. A photo can go without text: attachmentLabel then says what it is. Required."
     },
     {
       "name": "onSend",
@@ -78,6 +78,11 @@
       "name": "listMessageTools",
       "kind": "(message: ConversationMessage) => MessageTool[]",
       "notes": "Your own buttons under a pressed message, each with an id, a label, an icon and onPress, such as Read aloud."
+    },
+    {
+      "name": "onReact",
+      "kind": "(messageId: string, emoji: string) => void",
+      "notes": "Offers six signs over a pressed message. Keep them in the message as reactions: giveReaction from reaction-picker counts them, and takes one back when the same is given again."
     },
     {
       "name": "onLoadEarlier",
