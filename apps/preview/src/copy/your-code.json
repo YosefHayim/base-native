@@ -65,7 +65,7 @@
       "missing": {
         "label": "New file",
         "line": "A file you don't have yet is written, and you see its name.",
-        "output": "src/components/ui/button-moment.ts"
+        "output": "src/components/ui/button-status.tsx"
       },
       "changed": {
         "label": "Different file",

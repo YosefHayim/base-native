@@ -29,6 +29,8 @@ export function WithAiGuide() {
       <GuideSection id="known-screens" title={copy.known.title}>
         <GuideText lines={[copy.known.line]} />
         <GuidePrompt words={copy.known.prompt} />
+        <GuideText lines={[copy.known.aroundLine]} />
+        <GuidePrompt words={copy.known.around} />
         <GuideText lines={copy.known.after} />
         <GuideLink href="/first-screen" label={copy.known.link} />
       </GuideSection>
