@@ -1,0 +1,146 @@
+{
+  "title": "Product options",
+  "description": "Color, size and material of one product. What can't be had together stays in sight, says why, and offers the nearest one that can. The price and the picture follow.",
+  "locale": "en-US",
+  "sampleLabel": "Product options",
+  "showcaseTitle": "Studio apron",
+  "showcaseNote": "Fernhill Pottery. Try waxed cotton in sand.",
+  "showcaseAdd": "Add to bag",
+  "showcaseAdded": "In your bag",
+  "colorLabel": "Color",
+  "sizeLabel": "Size",
+  "materialLabel": "Material",
+  "finishLabel": "Finish",
+  "volumeLabel": "Volume",
+  "moss": "Moss",
+  "clay": "Clay",
+  "sand": "Sand",
+  "ink": "Ink",
+  "linen": "Washed linen",
+  "linenNote": "Light and soft from the first day",
+  "waxed": "Waxed cotton",
+  "waxedNote": "Water and slip run off",
+  "backInMarch": "Back on 12 March 2027.",
+  "guideTitle": "Apron sizes",
+  "guideNote": "Between two sizes? Take the larger.",
+  "guideColumns": ["Size", "Your height", "Waist"],
+  "guideRows": [
+    { "valueId": "s", "cells": ["S", "150 to 163", "60 to 78"] },
+    { "valueId": "m", "cells": ["M", "160 to 175", "74 to 92"] },
+    { "valueId": "l", "cells": ["L", "172 to 186", "88 to 106"] },
+    { "valueId": "xl", "cells": ["XL", "183 to 200", "102 to 124"] }
+  ],
+  "whyTitle": "When it can't be had",
+  "whyNote": "Nothing is grey and silent. Press a crossed out size and read what stands in the way.",
+  "soldOutName": "Sold out",
+  "soldOutApi": "stock: 0\nonTellMe={…}",
+  "notMadeName": "Never made",
+  "notMadeApi": "no such variant",
+  "fewName": "Few left",
+  "fewApi": "stock: 2",
+  "openName": "Nothing chosen yet",
+  "openApi": "from the lowest price",
+  "layoutTitle": "Ways to choose",
+  "layoutNote": "Colors are swatches and everything else is chips. Cards are for values that need a sentence.",
+  "cardsName": "Cards with the price difference",
+  "cardsApi": "layout: 'cards'",
+  "matte": "Matte",
+  "matteNote": "Dry to the touch, like a pebble",
+  "gloss": "Gloss",
+  "glossNote": "Deep color, easy to wash",
+  "ash": "Wood ash",
+  "ashNote": "Fired for three days, each one different",
+  "hebrewName": "In Hebrew",
+  "hebrewApi": "currency=\"ILS\"\nlabels={…}",
+  "hebrewOptions": [
+    {
+      "id": "color",
+      "label": "צבע",
+      "values": [
+        { "id": "moss", "label": "טחב", "swatch": "#66735a" },
+        { "id": "clay", "label": "חמר", "swatch": "#b2674a" },
+        { "id": "sand", "label": "חול", "swatch": "#cdbb9c" }
+      ]
+    },
+    {
+      "id": "volume",
+      "label": "נפח",
+      "values": [
+        { "id": "small", "label": "180 מ״ל" },
+        { "id": "medium", "label": "260 מ״ל" },
+        { "id": "large", "label": "350 מ״ל" }
+      ]
+    }
+  ],
+  "hebrewLabels": {
+    "inStock": "במלאי",
+    "fewLeft": "נשארו {count}",
+    "soldOut": "{choice}: אזל",
+    "notMade": "{choice}: לא מייצרים",
+    "takeInstead": "לקחת {choice}",
+    "notChosen": "עוד לא נבחר {option}",
+    "from": "החל מ־{price}",
+    "valueSoldOut": "{value}, אזל",
+    "valueNotMade": "{value}, לא מייצרים"
+  },
+  "installCommand": "npx touchmade add product-options",
+  "manualImport": "import { ProductOptions } from 'touchmade/product-options'",
+  "codeSample": "import { ProductOptions } from 'touchmade/product-options'\n\nconst options = [\n  {\n    id: 'color',\n    label: 'Color',\n    values: [\n      { id: 'moss', label: 'Moss', swatch: '#66735a' },\n      { id: 'sand', label: 'Sand', swatch: '#cdbb9c' },\n    ],\n  },\n  {\n    id: 'size',\n    label: 'Size',\n    values: [\n      { id: 'm', label: 'M' },\n      { id: 'l', label: 'L' },\n    ],\n  },\n]\n\n// Only what your shop really has. Sand in L isn't made, so it isn't here.\nconst variants = [\n  { choice: { color: 'moss', size: 'm' }, price: 6400 },\n  { choice: { color: 'moss', size: 'l' }, price: 6400, stock: 0 },\n  { choice: { color: 'sand', size: 'm' }, price: 6400, stock: 2 },\n]\n\nexport function ApronOptions() {\n  return (\n    <ProductOptions\n      currency=\"USD\"\n      defaultValue={{ color: 'moss' }}\n      options={options}\n      variants={variants}\n      onValueChange={(choice, variant) => console.log(choice, variant)}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "options",
+      "kind": "ProductOption[]",
+      "notes": "What one can choose: id, label and values. A value has an id and a label, and if you like a swatch color, a description and a picture. An option can have a layout and a guide, the table behind Size help. Required."
+    },
+    {
+      "name": "variants",
+      "kind": "ProductVariant[]",
+      "notes": "Everything your shop makes: the choice, such as { color: 'moss', size: 'm' }, its price in cents, how many are in stock, and a note for what is sold out. What isn't in the list isn't made. Required."
+    },
+    {
+      "name": "currency",
+      "kind": "string",
+      "notes": "The three letters of the currency, such as USD. Required."
+    },
+    {
+      "name": "value",
+      "kind": "ProductChoice",
+      "notes": "The chosen value of each option, when your app holds it."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "ProductChoice",
+      "notes": "What is chosen at the start. Nothing by default: the price then says from."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(choice: ProductChoice, variant: ProductVariant | null) => void",
+      "notes": "Runs with the new choice. The variant is null until everything is chosen, and where it isn't made. A sold out variant has a stock of 0."
+    },
+    {
+      "name": "onTellMe",
+      "kind": "(variant: ProductVariant) => void",
+      "notes": "Adds a button to what is sold out. Your app remembers who wants to know."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "How amounts are written, such as de-DE. The app's language by default, or else the device's."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<ProductOptionsWords>",
+      "notes": "Other words, such as sizeHelp, soldOut and takeInstead. The app's list of words by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}

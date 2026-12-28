@@ -1,0 +1,237 @@
+{
+  "title": "Notifications screen",
+  "description": "Everything that happened, by day. What needs an answer stands first and can be answered in its row, so news never pushes it out of sight.",
+  "hint": "Take Omer's shift right in the row. Pull a row to the side to mark or remove it, or use the three dots.",
+  "now": "2027-03-12T09:30:00",
+  "states": {
+    "answered": "Answered",
+    "answeredLine": "It stays where the finger is",
+    "answerFailed": "The answer got lost",
+    "answerFailedLine": "Both buttons are back",
+    "allRead": "All marked as read",
+    "allReadLine": "With a way back for six seconds",
+    "kind": "One kind",
+    "kindLine": "Still by day",
+    "offline": "Offline",
+    "offlineLine": "Readable, and says what has to wait",
+    "nothingUnread": "Nothing unread",
+    "nothingUnreadLine": "And the way to the rest",
+    "loading": "Loading",
+    "loadingLine": "The shape of what comes",
+    "failed": "Didn't load",
+    "failedLine": "One button to try again",
+    "empty": "New here",
+    "emptyLine": "Says what will stand here"
+  },
+  "kinds": {
+    "orders": "Orders",
+    "kiln": "Kiln",
+    "team": "Team",
+    "market": "Markets"
+  },
+  "people": {
+    "omer": "Omer Katz",
+    "maya": "Maya Cohen",
+    "ines": "Inês Duarte",
+    "jonas": "Jonas Weber"
+  },
+  "notifications": {
+    "shift": {
+      "title": "Omer asks you to take his kiln shift",
+      "line": "Friday 19 March, 16:00 to 20:00",
+      "yes": "Take it",
+      "yesAnswered": "You take Omer's shift",
+      "no": "I can't",
+      "noAnswered": "Omer knows you can't"
+    },
+    "table": {
+      "title": "Maya wants to share a table with you",
+      "line": "Spring market in Jaffa, 3 April",
+      "yes": "Share",
+      "yesAnswered": "You share table 14 with Maya",
+      "no": "Not this time",
+      "noAnswered": "You said no to Maya"
+    },
+    "bowls": {
+      "title": "Lena Brandt ordered two bowls",
+      "line": "She picks them up on Saturday"
+    },
+    "cool": {
+      "title": "Kiln 2 is cool enough to open",
+      "line": "38 °C inside"
+    },
+    "comment": {
+      "title": "Inês wrote about your blue plate",
+      "line": "“Is that the glaze with cobalt? I would love to try it.”"
+    },
+    "paid": {
+      "title": "Daniel Roth paid his invoice",
+      "line": "€ 214.50"
+    },
+    "hot": {
+      "title": "Kiln 2 reached 1,240 °C",
+      "line": "It cools down until Friday morning"
+    },
+    "photo": {
+      "title": "Jonas added 12 photos of the open day"
+    },
+    "clay": {
+      "title": "40 kg of stoneware arrived",
+      "line": "In the shelf beside the door"
+    }
+  },
+  "playground": {
+    "all": "All",
+    "unread": "Unread"
+  },
+  "answerRefused": "Omer already found somebody else.",
+  "stillClosed": "We are repairing this. Try again at 10:00.",
+  "installCommand": "npx touchmade add notifications-screen",
+  "manualImport": "import { NotificationsScreen } from 'touchmade/notifications-screen'",
+  "codeSample": "import { useSafeAreaInsets } from 'react-native-safe-area-context'\nimport {\n  type AppNotification,\n  NotificationsScreen,\n} from 'touchmade/notifications-screen'\n\nconst notifications: AppNotification[] = [\n  {\n    id: 'shift',\n    title: 'Omer asks you to take his kiln shift',\n    line: 'Friday 19 March, 16:00 to 20:00',\n    at: new Date(2027, 2, 11, 18, 2),\n    read: false,\n    kind: 'team',\n    person: { name: 'Omer Katz' },\n    actions: [\n      { id: 'yes', label: 'Take it', answered: \"You take Omer's shift\" },\n      { id: 'no', label: \"I can't\", answered: \"Omer knows you can't\" },\n    ],\n  },\n  {\n    id: 'bowls',\n    title: 'Lena Brandt ordered two bowls',\n    at: new Date(2027, 2, 12, 9, 12),\n    read: false,\n    kind: 'orders',\n    icon: 'bag',\n  },\n]\n\ninterface NotificationsPageProps {\n  openNotification: (notificationId: string) => void\n  markRead: (ids: readonly string[], read: boolean) => void\n  // Saves the answer and sets `answer` of the notification.\n  sendAnswer: (notificationId: string, actionId: string) => Promise<void>\n}\n\nexport function NotificationsPage({\n  openNotification,\n  markRead,\n  sendAnswer,\n}: NotificationsPageProps) {\n  const insets = useSafeAreaInsets()\n\n  return (\n    <NotificationsScreen\n      insets={insets}\n      kinds={[\n        { id: 'orders', label: 'Orders' },\n        { id: 'team', label: 'Team' },\n      ]}\n      notifications={notifications}\n      now={new Date()}\n      onAnswer={sendAnswer}\n      onOpen={openNotification}\n      onReadChange={markRead}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "notifications",
+      "kind": "readonly AppNotification[]",
+      "notes": "In any order. Each has { id, title, at, read, line?, kind?, person?, icon?, actions?, answer? }. With actions it waits for an answer and stands first until answer is set. Required."
+    },
+    {
+      "name": "now",
+      "kind": "Date",
+      "notes": "Decides what is today and yesterday. Required."
+    },
+    {
+      "name": "onOpen",
+      "kind": "(notificationId: string) => void",
+      "notes": "Someone pressed a row. Required."
+    },
+    {
+      "name": "kinds",
+      "kind": "readonly NotificationKind[]",
+      "notes": "What people can look at alone, after All and Unread. Each has { id, label }."
+    },
+    {
+      "name": "defaultFilter",
+      "kind": "string",
+      "notes": "Default all. Also unread, or the id of a kind."
+    },
+    {
+      "name": "status",
+      "kind": "'ready' | 'loading' | 'offline' | 'failed'",
+      "notes": "Default ready. Offline keeps the list and closes the answers."
+    },
+    {
+      "name": "onReadChange",
+      "kind": "(ids: readonly string[], read: boolean) => void",
+      "notes": "Shows Mark all read, and lets people pull a row forward. Undo calls it again with false."
+    },
+    {
+      "name": "onAnswer",
+      "kind": "(notificationId: string, actionId: string) => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Shows the buttons in the row. Set answer of the notification once it worked, or return { message }."
+    },
+    {
+      "name": "onRemove",
+      "kind": "(notificationId: string) => void",
+      "notes": "Shows Remove when a row is pulled back. Pulling all the way removes at once."
+    },
+    {
+      "name": "onUndoRemove",
+      "kind": "(notificationId: string) => void",
+      "notes": "Shows Undo for six seconds after removing."
+    },
+    {
+      "name": "onSettings",
+      "kind": "() => void",
+      "notes": "Shows the gear in the bar."
+    },
+    {
+      "name": "onRetry",
+      "kind": "() => ScreenAnswer | Promise<ScreenAnswer>",
+      "notes": "Shows Try again when the status is failed. Return nothing when it worked, or { message }."
+    },
+    {
+      "name": "onBack",
+      "kind": "() => void",
+      "notes": "Shows the back button."
+    },
+    {
+      "name": "footer",
+      "kind": "ReactNode",
+      "notes": "Stands under the last one, such as a ListFooter that loads older ones."
+    },
+    {
+      "name": "locale",
+      "kind": "string",
+      "notes": "Such as de-DE, for the days and times. Default is the app's language."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<NotificationsWords>",
+      "notes": "Every text on the screen that isn't yours. English by default."
+    },
+    {
+      "name": "insets",
+      "kind": "ScreenInsets",
+      "notes": "{ top, bottom }: what the camera and the home line cover."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside of the screen."
+    }
+  ],
+  "words": {
+    "back": "The spoken name of the arrow. Default Back.",
+    "title": "Default Notifications.",
+    "settings": "The spoken name of the gear.",
+    "markAllRead": "Default Mark all read.",
+    "markedRead": "Beside Undo, for one.",
+    "markedAllRead": "Beside Undo, for more than one. {count} becomes the number.",
+    "removed": "Beside Undo, after removing.",
+    "undo": "Default Undo.",
+    "filters": "The spoken name of the row of choices.",
+    "all": "Default All.",
+    "unread": "The second choice, and said before a row that is unread. Default Unread.",
+    "waiting": "Over what needs an answer. Default Waiting for you.",
+    "allAnswered": "The same place once everything there has an answer.",
+    "today": "Default Today.",
+    "yesterday": "Default Yesterday.",
+    "markRead": "Default Read.",
+    "markUnread": "Default Unread.",
+    "remove": "Default Remove.",
+    "more": "The spoken name of the three dots. {title} becomes the title of the row.",
+    "loadingNotifications": "What a screen reader says while it loads.",
+    "offline": "Under the title without a connection.",
+    "offlineWaiting": "The same, while something waits for an answer.",
+    "emptyTitle": "When there was never anything. Default Nothing yet.",
+    "emptyLine": "Under it.",
+    "allReadTitle": "With Unread chosen and nothing left.",
+    "allReadLine": "Under it.",
+    "nothingHereTitle": "With a kind chosen that has nothing. {kind} becomes its label.",
+    "nothingHereLine": "Under it.",
+    "showAll": "Goes back to All. Default Show all.",
+    "failedTitle": "Default Your notifications didn't load.",
+    "failedLine": "Under it.",
+    "tryAgain": "Default Try again.",
+    "failed": "When trying again failed.",
+    "answerFailed": "Under the buttons, when your onAnswer throws."
+  },
+  "german": {
+    "title": "Mitteilungen",
+    "markAllRead": "Alle gelesen",
+    "markedRead": "Als gelesen markiert",
+    "markedAllRead": "{count} als gelesen markiert",
+    "removed": "Entfernt",
+    "undo": "Rückgängig",
+    "all": "Alle",
+    "unread": "Ungelesen",
+    "waiting": "Wartet auf dich",
+    "allAnswered": "Du hast allen geantwortet",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "markRead": "Gelesen",
+    "markUnread": "Ungelesen",
+    "remove": "Entfernen"
+  }
+}

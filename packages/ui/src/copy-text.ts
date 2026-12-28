@@ -1,5 +1,7 @@
 import { Platform } from 'react-native'
 
+export type CopyForApp = (text: string) => void | Promise<void>
+
 interface BrowserClipboardHost {
   navigator: {
     clipboard: {
@@ -8,10 +10,15 @@ interface BrowserClipboardHost {
   }
 }
 
+// Without onCopy a phone can't copy, so a button for it would always fail.
+export function canCopyText(onCopy: CopyForApp | undefined) {
+  return Platform.OS == 'web' || onCopy != null
+}
+
 // React Native has no clipboard of its own, so on a phone the app copies in onCopy.
 export async function copyText(
   text: string,
-  onCopy?: (text: string) => void | Promise<void>,
+  onCopy?: CopyForApp,
 ): Promise<boolean> {
   const host: object = globalThis
 

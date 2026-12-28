@@ -1,0 +1,120 @@
+{
+  "title": "Stacked meter",
+  "description": "One bar in parts, such as the storage of a phone. Press a part to see its size and how much would be free without it.",
+  "storageLabel": "Storage",
+  "storage": [
+    { "id": "photos", "label": "Photos and videos", "amount": 86.4 },
+    { "id": "apps", "label": "Apps", "amount": 47.2 },
+    { "id": "system", "label": "System", "amount": 21.8 },
+    { "id": "trash", "label": "Trash", "amount": 14.6 },
+    { "id": "messages", "label": "Messages", "amount": 9.1 }
+  ],
+  "sampleParts": [
+    { "id": "photos", "label": "Photos", "amount": 86 },
+    { "id": "apps", "label": "Apps", "amount": 47 },
+    { "id": "system", "label": "System", "amount": 22 }
+  ],
+  "gigabytes": "{amount} GB",
+  "emptyTrash": "Empty the trash",
+  "putBack": "Put it back",
+  "previewTitle": "Whatever has parts and an end",
+  "previewNote": "Press a part, or its name. Press it again to let go.",
+  "budgetName": "More than there is",
+  "budgetApi": "total={1800}",
+  "budgetLabel": "Trip budget",
+  "budget": [
+    { "id": "flights", "label": "Flights", "amount": 640 },
+    { "id": "rooms", "label": "Rooms", "amount": 890 },
+    { "id": "food", "label": "Food", "amount": 420 }
+  ],
+  "dollars": "${amount}",
+  "weekName": "Colors of your own",
+  "weekApi": "color",
+  "weekLabel": "Working week",
+  "week": [
+    { "id": "focus", "label": "Focus", "amount": 17, "color": "#2563eb" },
+    { "id": "meetings", "label": "Meetings", "amount": 11, "color": "#0d9488" },
+    { "id": "mail", "label": "Mail", "amount": 5, "color": "#d97706" }
+  ],
+  "hours": "{amount} h",
+  "namesName": "Only the names",
+  "namesApi": "legend=\"names\"",
+  "namesLabel": "Seats on the ferry",
+  "seats": [
+    { "id": "booked", "label": "Booked", "amount": 118 },
+    { "id": "held", "label": "Held", "amount": 24 },
+    { "id": "crew", "label": "Crew", "amount": 6 }
+  ],
+  "smallName": "Only the bar",
+  "smallApi": "legend=\"none\" size=\"sm\"",
+  "smallLabel": "Mailbox",
+  "mailbox": [
+    { "id": "mail", "label": "Mail", "amount": 3.1 },
+    { "id": "files", "label": "Files", "amount": 6.4 }
+  ],
+  "installCommand": "npx touchmade add stacked-meter",
+  "manualImport": "import { StackedMeter } from 'touchmade/stacked-meter'",
+  "codeSample": "import { StackedMeter } from 'touchmade/stacked-meter'\n\nfunction writeGigabytes(amount: number) {\n  return `${amount.toFixed(1)} GB`\n}\n\nexport function PhoneStorage() {\n  return (\n    <StackedMeter\n      formatAmount={writeGigabytes}\n      label=\"Storage\"\n      parts={[\n        { id: 'photos', label: 'Photos', amount: 86.4 },\n        { id: 'apps', label: 'Apps', amount: 47.2 },\n        { id: 'system', label: 'System', amount: 21.8 },\n      ]}\n      total={256}\n    />\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The name of the whole. A chosen part puts its own name there. Required."
+    },
+    {
+      "name": "parts",
+      "kind": "StackedMeterPart[]",
+      "notes": "Each has id, label and amount, and optionally a color. Other amounts move the bar there. Required."
+    },
+    {
+      "name": "total",
+      "kind": "number",
+      "notes": "How much there is. When the parts need more, a mark shows where it ends. Required."
+    },
+    {
+      "name": "formatAmount",
+      "kind": "(amount: number) => string",
+      "notes": "Writes every amount, such as '86.4 GB'. Default the plain number."
+    },
+    {
+      "name": "value",
+      "kind": "string | null",
+      "notes": "The id of the chosen part, held by your app."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "string | null",
+      "notes": "The part that is chosen at first. Default null."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(partId: string | null) => void",
+      "notes": "Someone chose a part, or let go of it."
+    },
+    {
+      "name": "legend",
+      "kind": "'list' | 'names' | 'none'",
+      "notes": "Every part on its own line with its amount, only their names, or nothing. Default 'list'."
+    },
+    {
+      "name": "size",
+      "kind": "'sm' | 'md' | 'lg'",
+      "notes": "How high the bar is. Default 'md'."
+    },
+    {
+      "name": "words",
+      "kind": "Partial<StackedMeterWords>",
+      "notes": "Other words for free, over, usedOf, freeWithout and freeLabel."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Without it, the entrance of your design."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}
