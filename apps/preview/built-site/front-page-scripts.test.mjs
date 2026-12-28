@@ -59,14 +59,16 @@ function readHeights(slot) {
   }
 }
 
-// The rows also hold parts that rest outside the window.
+// Outside the window, a part may still be on its way.
 function countEmptyParts() {
   const bodies = [...document.querySelectorAll('[data-body]')]
 
   return bodies.filter(function isSeenAndEmpty(body) {
-    return (
-      body.checkVisibility() && body.firstElementChild.childElementCount == 0
-    )
+    const { left, right } = body.getBoundingClientRect()
+    const isSeen =
+      body.checkVisibility() && right > 0 && left < window.innerWidth
+
+    return isSeen && body.firstElementChild.childElementCount == 0
   }).length
 }
 

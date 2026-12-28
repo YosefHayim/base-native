@@ -12,12 +12,13 @@ import {
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import { useLatePartsTogether } from '@/docs/late-part'
+import { useWasBuiltAhead } from '@/docs/stage/use-was-built-ahead'
 
 import { happenedInside } from './happened-inside'
 import { loadedRowParts } from './loaded-row-parts'
 import { isWholeInWindow, type RowMotion, startRowMotion } from './row-motion'
 import type { RowPart, RowSide } from './row-part'
-import { FIRST_SHIFT, listFirstColumns } from './row-places'
+import { BUILT_WINDOW_WIDTH, FIRST_SHIFT, listFirstColumns } from './row-places'
 import { type ChosenPart, RowSlot, RowSlotAgain, writeSlotId } from './row-slot'
 import { shownColumns, shownParts } from './shown-parts'
 import { useRowDrag } from './use-row-drag'
@@ -36,11 +37,6 @@ const pixelsPerSecond: Record<RowSide, number> = { day: -34, night: 25 }
 const labels: Record<RowSide, string> = {
   day: words.scene.dayRow,
   night: words.scene.nightRow,
-}
-
-const firstColumns: Record<RowSide, readonly number[]> = {
-  day: listFirstColumns(shownColumns.day),
-  night: listFirstColumns(shownColumns.night),
 }
 
 function listPartNames(side: RowSide, positions: readonly number[]) {
@@ -65,6 +61,23 @@ function loadAroundColumns(side: RowSide, awakeColumns: readonly number[]) {
   }
 }
 
+// The first drawing of a built page has to be the built one. A visitor who comes
+// from another page gets everything that this window shows.
+function useFirstColumns(side: RowSide) {
+  const wasBuiltAhead = useWasBuiltAhead()
+  const [firstColumns] = useState(function listOnArrival() {
+    let windowWidth = BUILT_WINDOW_WIDTH
+
+    if (wasBuiltAhead == false) {
+      windowWidth = Math.max(windowWidth, window.innerWidth)
+    }
+
+    return listFirstColumns(shownColumns[side], windowWidth)
+  })
+
+  return firstColumns
+}
+
 export function MovingRow({
   side,
   themeMode,
@@ -72,7 +85,9 @@ export function MovingRow({
   onOpen,
 }: MovingRowProps) {
   const [reachableIndex, setReachableIndex] = useState(0)
-  const [awakeColumns, setAwakeColumns] = useState(firstColumns[side])
+  const firstColumns = useFirstColumns(side)
+  const [awakeColumns, setAwakeColumns] =
+    useState<readonly number[]>(firstColumns)
   const roomRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const { findPressedSlot, dragHandlers } = useRowDrag(motionRef)
@@ -82,7 +97,7 @@ export function MovingRow({
 
   useLatePartsTogether({
     parts: loadedRowParts,
-    names: listPartNames(side, firstColumns[side]),
+    names: listPartNames(side, firstColumns),
   })
 
   function openPart(partIndex: number) {
@@ -189,7 +204,7 @@ export function MovingRow({
 
   function showPart(part: RowPart, position: number) {
     const isAwake = awakeColumns.includes(position)
-    const isShownFirst = firstColumns[side].includes(position)
+    const isShownFirst = firstColumns.includes(position)
     const partIndex = parts.indexOf(part)
 
     return (
