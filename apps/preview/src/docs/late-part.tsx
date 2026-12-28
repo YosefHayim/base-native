@@ -101,21 +101,27 @@ export function BuiltPicture<Name extends string>({
         return
       }
 
-      async function loadPart() {
-        try {
-          const LoadedPart = await parts.load(name)
+      function showWhenArrived() {
+        const ArrivedPart = parts.find(name)
 
+        if (ArrivedPart != null) {
           onArrival(function keepComponent() {
-            return LoadedPart
+            return ArrivedPart
           })
-        } catch (error) {
-          // The place around it still works. Whoever comes back here asks again.
-          console.error({ error })
-          parts.forgetLost()
         }
       }
 
-      loadPart()
+      // The place around it still works. Whoever comes back here or presses it
+      // asks again.
+      function allowNewTry(error: unknown) {
+        console.error({ error })
+        parts.forgetLost()
+      }
+
+      showWhenArrived()
+      parts.load(name).catch(allowNewTry)
+
+      return parts.followArrivals(showWhenArrived)
     },
     [parts, name, isNear, onArrival],
   )

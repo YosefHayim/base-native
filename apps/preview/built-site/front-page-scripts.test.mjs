@@ -72,6 +72,27 @@ function countEmptyParts() {
   }).length
 }
 
+// React leaves its marks on every element that it looks after. A picture from
+// the build has none, and a press on it does nothing.
+function hasLivingButton(stage) {
+  const buttons = [...stage.querySelectorAll('[data-body] button')]
+
+  return buttons.some(function isAlive(button) {
+    return Object.keys(button).some(function isMark(name) {
+      return name.startsWith('__react')
+    })
+  })
+}
+
+async function waitUntilAlive(stage) {
+  await stage.waitFor()
+  await expect
+    .poll(function isAlive() {
+      return stage.evaluate(hasLivingButton)
+    })
+    .toBe(true)
+}
+
 function describeLateScripts() {
   beforeAll(openSite, 60_000)
   afterAll(closeSite)
@@ -98,11 +119,8 @@ function describeLateScripts() {
       expect(Math.abs(place - part)).toBeLessThanOrEqual(ROUNDING)
 
       release()
-      await stage.waitFor()
+      await waitUntilAlive(stage)
 
-      expect(await stage.locator('[data-body] button').count()).toBeGreaterThan(
-        0,
-      )
       expect(
         await page.evaluate(function readShift() {
           return window.shiftedBy
@@ -131,7 +149,7 @@ function describeLateScripts() {
 
     await page.unroute(files)
     await pressPart(page, name)
-    await stage.waitFor()
+    await waitUntilAlive(stage)
     await page.close()
   }, 30_000)
 

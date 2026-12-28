@@ -20,12 +20,17 @@ export function createLateParts<Name extends string>(
   const partsOnTheirWay = new Map<Name, Promise<ComponentType>>()
   const partsThatArrived = new Map<string, ComponentType>()
   const lostParts = new Set<Name>()
+  const arrivalListeners = new Set<() => void>()
 
   async function keepPart(name: Name) {
     try {
       const Part = await loadPart(name)
 
       partsThatArrived.set(name, Part)
+
+      for (const noticeArrival of arrivalListeners) {
+        noticeArrival()
+      }
 
       return Part
     } catch (error) {
@@ -78,6 +83,14 @@ export function createLateParts<Name extends string>(
 
     find(name: Name) {
       return partsThatArrived.get(name)
+    },
+
+    followArrivals(noticeArrival: () => void) {
+      arrivalListeners.add(noticeArrival)
+
+      return function stopFollowing() {
+        arrivalListeners.delete(noticeArrival)
+      }
     },
 
     forgetLost,
