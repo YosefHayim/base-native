@@ -10,8 +10,12 @@ import {
   HALF_THICKNESS,
   showPlatePoint,
 } from './ball-plate'
+import { ballScene } from './ball-scene'
+import { SCENE_BUTTON_RADIUS } from './scene-button'
+import { drawOval } from './scene-motion'
 import type { Point } from './spread-outlines'
-import type { PageBoard } from './theme-scene'
+import { drawSunAndMoon } from './sun-and-moon'
+import { drawScene, type PageBoard, RESTING_PROMISE } from './theme-scene'
 
 const FRAME_SECONDS = 1 / 60
 const SCENE_SECONDS = 1.8
@@ -59,6 +63,12 @@ function seeOnBoard(board: PageBoard, spot: Point): Point {
 
   return { x: pin.x + turnedAcross * scale, y: pin.y + leanedDown * scale }
 }
+
+const BUTTON_FACE = drawOval(
+  { x: 0, y: 0 },
+  SCENE_BUTTON_RADIUS,
+  SCENE_BUTTON_RADIUS,
+)
 
 describe.each(STORIES)('the ball in %o', function describePress(story) {
   const moments = listMoments(story)
@@ -131,6 +141,38 @@ describe.each(STORIES)('the ball in %o', function describePress(story) {
     }
 
     expect(findPlate(firstOnNewPage).upright).toBeGreaterThan(0.8)
+  })
+
+  test('leaves the coming sign in the button, and never an open hole', function closesHole() {
+    const awayMoments = moments.filter(function isAway({ seconds }) {
+      return seconds > 0.4 && seconds < BALL_HOME_SECONDS - 0.2
+    })
+
+    const comingSign = drawSunAndMoon(Number(story.isGettingDark)).disc
+    let seenButtons = 0
+
+    for (const { seconds } of awayMoments) {
+      const { art } = drawScene(ballScene, {
+        ...story,
+        promise: RESTING_PROMISE,
+        action: { kind: 'pressed', time: seconds / SCENE_SECONDS },
+      })
+
+      for (const { shapes } of art) {
+        const facePlace = shapes.findIndex(function isFace({ path }) {
+          return path == BUTTON_FACE
+        })
+
+        if (facePlace != -1) {
+          seenButtons += 1
+
+          // An open hole would be drawn between the button and its sign.
+          expect(shapes[facePlace + 1]?.path, `${seconds}`).toBe(comingSign)
+        }
+      }
+    }
+
+    expect(seenButtons).toBeGreaterThan(20)
   })
 
   test('starts in its hole and comes back into it', function comesHome() {
