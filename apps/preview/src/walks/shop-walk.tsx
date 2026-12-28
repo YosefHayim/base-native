@@ -474,8 +474,7 @@ function Cart({
       locale={shopLocale}
       onBack={onBack}
       onCheckCoupon={shop.checkCoupon}
-      onCheckout={async function checkOut(cart) {
-        await waitLikeANetwork()
+      onCheckout={function checkOut(cart) {
         shop.startCheckout(cart)
         onCheckout()
       }}
