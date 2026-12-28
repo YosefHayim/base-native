@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { type RefObject, useEffect, useRef, useState } from 'react'
+import { Animated, Dimensions, Easing, type ViewInstance } from 'react-native'
 
 import { canUseNativeDriver } from './native-driver'
+import { blinkWhileInView } from './people-cut-blink'
 import type { SpokenSound } from './people-cut-speech'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -11,10 +12,19 @@ const BREATH_MILLISECONDS = 2100
 const TURN_MILLISECONDS = 1500
 const GLANCE_MILLISECONDS = 115
 
-// How far the lids are down, from 0 to 1. Uneven pauses, so people in a list
-// never blink together.
-export function useBlinking(): Animated.Value {
+interface Blinking {
+  // Goes on the face. It tells whether somebody can see it.
+  face: RefObject<ViewInstance | null>
+  // How far the lids are down, from 0 to 1.
+  closedness: Animated.Value
+  // The lids are only drawn when the first blink is near.
+  hasLids: boolean
+}
+
+export function useBlinking(): Blinking {
   const isMotionReduced = useReducedMotion()
+  const face = useRef<ViewInstance>(null)
+  const [hasLids, setHasLids] = useState(false)
   const [closedness] = useState(function createClosedness() {
     return new Animated.Value(0)
   })
@@ -25,28 +35,39 @@ export function useBlinking(): Animated.Value {
         return undefined
       }
 
-      let nextBlink = setTimeout(blink, pickBetween(2300, 6500))
+      const stopBlinking = blinkWhileInView({
+        findIsInView(answer) {
+          face.current?.measureInWindow(
+            function compareWithWindow(_left, top, _width, height) {
+              const windowHeight = Dimensions.get('window').height
 
-      function blink() {
-        const blinking = Animated.sequence([
-          moveTo(closedness, 1, CLOSE_MILLISECONDS),
-          Animated.delay(CLOSE_MILLISECONDS),
-          moveTo(closedness, 0, OPEN_MILLISECONDS),
-        ])
+              answer(top + height > 0 && top < windowHeight)
+            },
+          )
+        },
+        drawLids() {
+          setHasLids(true)
+        },
+        blink() {
+          const blinking = Animated.sequence([
+            moveTo(closedness, 1, CLOSE_MILLISECONDS),
+            Animated.delay(CLOSE_MILLISECONDS),
+            moveTo(closedness, 0, OPEN_MILLISECONDS),
+          ])
 
-        blinking.start()
-        nextBlink = setTimeout(blink, pickBetween(2300, 6500))
-      }
+          blinking.start()
+        },
+      })
 
-      return function stopBlinking() {
-        clearTimeout(nextBlink)
+      return function openEyes() {
+        stopBlinking()
         closedness.setValue(0)
       }
     },
     [isMotionReduced, closedness],
   )
 
-  return closedness
+  return { face, closedness, hasLids }
 }
 
 export interface LivePose {

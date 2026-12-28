@@ -48,7 +48,7 @@ export function CutPersonOnCall({
   const person = readCutPerson(described)
   const { viewBox, neck, reach } = CALL_VIEWS[frame]
   const pose = useLivePose()
-  const closedness = useBlinking()
+  const { face, closedness, hasLids } = useBlinking()
   const sound = useSpokenSound(isTalking)
 
   // Breathing out lowers the body. Raising it would show an edge under it.
@@ -78,7 +78,7 @@ export function CutPersonOnCall({
   }
 
   return (
-    <View aria-hidden={true} style={looks.whole}>
+    <View aria-hidden={true} collapsable={false} ref={face} style={looks.whole}>
       <Animated.View style={[looks.whole, headLook]}>
         <Layer person={person} viewBox={viewBox}>
           <HairBehind person={person} />
@@ -112,11 +112,13 @@ export function CutPersonOnCall({
           <FaceLayer person={person} viewBox={viewBox}>
             <UpperLids person={person} />
           </FaceLayer>
-          <Animated.View style={[looks.whole, { opacity: closedness }]}>
-            <FaceLayer person={person} viewBox={viewBox}>
-              <ClosedLids person={person} />
-            </FaceLayer>
-          </Animated.View>
+          {hasLids && (
+            <Animated.View style={[looks.whole, { opacity: closedness }]}>
+              <FaceLayer person={person} viewBox={viewBox}>
+                <ClosedLids person={person} />
+              </FaceLayer>
+            </Animated.View>
+          )}
           <FaceLayer person={person} viewBox={viewBox}>
             <TalkingMouth person={person} sound={sound} />
             <WornGlasses person={person} />

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Animated, StyleSheet } from 'react-native'
+import { Animated, StyleSheet, View } from 'react-native'
 import Svg, { G, Path, Rect } from 'react-native-svg'
 
 import { useBlinking } from './people-cut-motion'
@@ -72,40 +72,30 @@ export function StillPicture({ person, hasLowerLids }: PictureProps) {
   )
 }
 
-// The lids lie between the eyes and the glasses or the hair.
+// The lids lie on the whole picture, so what covers the eyes is drawn again
+// over them.
 export function BlinkingPicture({ person, hasLowerLids }: PictureProps) {
-  const closedness = useBlinking()
+  const { face, closedness, hasLids } = useBlinking()
 
   return (
-    <>
-      <Svg height="100%" viewBox={WHOLE_BUST} width="100%">
-        <WallAndBody person={person} />
-        <LeaningHead person={person}>
-          <HeadWithEyes hasLowerLids={hasLowerLids} person={person} />
-        </LeaningHead>
-      </Svg>
-
-      <Animated.View style={[StyleSheet.absoluteFill, { opacity: closedness }]}>
-        <Svg height="100%" viewBox={WHOLE_BUST} width="100%">
-          <LeaningHead person={person}>
-            <TurnedFace person={person}>
-              <ClosedLids person={person} />
-            </TurnedFace>
-          </LeaningHead>
-        </Svg>
-      </Animated.View>
-
-      <Svg
-        height="100%"
-        style={StyleSheet.absoluteFill}
-        viewBox={WHOLE_BUST}
-        width="100%"
-      >
-        <LeaningHead person={person}>
-          <MouthAndHair person={person} />
-        </LeaningHead>
-      </Svg>
-    </>
+    <View collapsable={false} ref={face} style={StyleSheet.absoluteFill}>
+      <StillPicture hasLowerLids={hasLowerLids} person={person} />
+      {hasLids && (
+        <Animated.View
+          style={[StyleSheet.absoluteFill, { opacity: closedness }]}
+        >
+          <Svg height="100%" viewBox={WHOLE_BUST} width="100%">
+            <LeaningHead person={person}>
+              <TurnedFace person={person}>
+                <ClosedLids person={person} />
+                <WornGlasses person={person} />
+              </TurnedFace>
+              <HairInFront person={person} />
+            </LeaningHead>
+          </Svg>
+        </Animated.View>
+      )}
+    </View>
   )
 }
 
