@@ -258,7 +258,7 @@
     },
     "npx touchmade add compass-field": {
       "files": 23,
-      "kilobytes": 96,
+      "kilobytes": 98,
       "needsSvg": true
     },
     "npx touchmade add confetti": {

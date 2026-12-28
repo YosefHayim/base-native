@@ -18,6 +18,7 @@ export type AddressRowElement = ComponentRef<typeof Pressable>
 interface AddressSearchRowProps {
   title: string
   description?: string | undefined
+  distance?: string | undefined
   // The typed letters are marked in the title.
   search: string
   iconName: IconName
@@ -34,6 +35,7 @@ interface AddressSearchRowProps {
 export function AddressSearchRow({
   title,
   description,
+  distance,
   search,
   iconName,
   rowIndex,
@@ -49,6 +51,10 @@ export function AddressSearchRow({
 
   if (description != null) {
     spokenParts.push(description)
+  }
+
+  if (distance != null) {
+    spokenParts.push(distance)
   }
 
   function keep(row: AddressRowElement | null) {
@@ -117,6 +123,8 @@ export function AddressSearchRow({
           <Text style={looks.description}>{description}</Text>
         )}
       </View>
+
+      {distance != null && <Text style={looks.distance}>{distance}</Text>}
     </Pressable>
   )
 }
@@ -158,6 +166,12 @@ function describeLooks(design: Design) {
       color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
+    },
+    distance: {
+      color: design.mutedForeground,
+      fontSize: 13,
+      lineHeight: 20,
+      fontVariant: ['tabular-nums'],
     },
   })
 

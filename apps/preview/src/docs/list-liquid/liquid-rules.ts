@@ -23,7 +23,7 @@ export const liquidRules = [
   '@media (forced-colors:active){#docs-list-mark{display:none}}',
 
   '#docs-list [role=group]{height:0;overflow:hidden;visibility:hidden}',
-  '#docs-list [aria-expanded=true]+[role=group]{height:auto;overflow:visible;visibility:visible}',
+  '#docs-list [aria-expanded=true]+[role=group]{height:auto;overflow:visible;visibility:inherit}',
   '#docs-list [data-moving=true]>[role=group]{overflow:visible;visibility:visible}',
   '#docs-list [data-moving=true]>[role=group] a{pointer-events:none;transition:none}',
   '#docs-list a:not([aria-current]) [dir=auto]{transition:color .18s}',
