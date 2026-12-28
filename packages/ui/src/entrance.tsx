@@ -37,16 +37,8 @@ export type EntrancePreset = (typeof entrancePresets)[number]
 
 type MovingPreset = Exclude<EntrancePreset, 'none'>
 
-// React Native's View types omit dir. React Native Web forwards it to the element.
-declare module 'react-native' {
-  interface ViewProps {
-    dir?: 'ltr' | 'rtl'
-  }
-}
-
 interface EntranceProps {
   children: ReactNode
-  dir?: 'ltr' | 'rtl' | undefined
   pointerEvents?: ViewProps['pointerEvents']
   preset?: EntrancePreset | undefined
   style?: StyleProp<ViewStyle>
@@ -80,10 +72,11 @@ interface MovementMoment {
   isRightToLeft: boolean
 }
 
+const USUAL_ENTRANCE: EntrancePreset = 'rise'
+
 // Without a preset of its own it is the entrance of the design.
 export function Entrance({
   children,
-  dir,
   pointerEvents,
   preset,
   style,
@@ -92,7 +85,7 @@ export function Entrance({
   const isMotionReduced = useReducedMotion()
   const timeScale = useTimeScale()
   const isRightToLeft = useIsRightToLeft()
-  const shownPreset = preset ?? motion.entrance
+  const shownPreset = preset ?? motion.entrance ?? USUAL_ENTRANCE
   const [hasLanded, setHasLanded] = useState(shownPreset == 'none')
   const [progress] = useState(function createProgress() {
     return new Animated.Value(0)
@@ -132,12 +125,10 @@ export function Entrance({
     [hasLanded, milliseconds, movement, progress],
   )
 
-  const direction = dir != null && { dir }
-
   // A transform that stays behind blurs text, so the landed one has none.
   if (hasLanded) {
     return (
-      <Animated.View {...direction} pointerEvents={pointerEvents} style={style}>
+      <Animated.View pointerEvents={pointerEvents} style={style}>
         {children}
       </Animated.View>
     )
@@ -146,11 +137,7 @@ export function Entrance({
   const motionStyle = describeMoment({ movement, progress, isRightToLeft })
 
   return (
-    <Animated.View
-      {...direction}
-      pointerEvents={pointerEvents}
-      style={[motionStyle, style]}
-    >
+    <Animated.View pointerEvents={pointerEvents} style={[motionStyle, style]}>
       {children}
     </Animated.View>
   )

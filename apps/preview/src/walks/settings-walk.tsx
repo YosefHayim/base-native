@@ -32,6 +32,7 @@ import { Toaster, toast } from 'touchmade/toast'
 import help from '@/copy/help-screen.json'
 import settingsCopy from '@/copy/settings-screen.json'
 import { exampleApp, waitLikeANetwork } from '@/docs/example-app'
+import { noa } from '@/docs/example-people'
 import { checkExampleUserName } from '@/docs/example-user-names'
 import { exampleKinds, exampleNow } from '@/docs/notifications-example'
 import { ExamplePaywall } from '@/docs/paywall-example'
@@ -507,6 +508,7 @@ export function SettingsWalk({
               name: profile.name,
               userName: `@${profile.userName}`,
               line: profile.about,
+              person: noa,
             }}
             picture={drawPhoto(member)}
             onBack={moves.goBack}
@@ -532,7 +534,12 @@ export function SettingsWalk({
         return (
           <PortraitScreen
             insets={insets}
-            person={{ id: MY_PICTURE, name: profile.name, isGroup: false }}
+            person={{
+              id: MY_PICTURE,
+              name: profile.name,
+              isGroup: false,
+              face: noa,
+            }}
             picture={drawPhoto(member)}
             onBack={moves.goBack}
           />
@@ -544,6 +551,7 @@ export function SettingsWalk({
             defaultProfile={profile}
             flyingPictureId={MY_PICTURE}
             insets={insets}
+            person={noa}
             picture={drawPhoto(member)}
             onBack={moves.goBack}
             onCheckUserName={checkExampleUserName}

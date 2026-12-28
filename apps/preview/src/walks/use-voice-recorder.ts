@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 
-import copy from '@/copy/voice-note.json'
+import { tracks } from '@/sound/tracks'
 
 import type { AccessStatus } from './access-rules'
 import type { FileFacts } from './file-rules'
 import { exampleFiles } from './messages-data'
 
 export interface HeardSound {
-  // How loud it was, ten times a second, from 0 to 1.
+  // How loud it was, several times a second, from 0 to 1.
   levels: number[]
   seconds: number
 }
@@ -20,10 +20,12 @@ interface VoiceRecorder extends HeardSound {
   tryAgain: () => void
 }
 
-const LISTEN_MILLISECONDS = 100
+// The levels of a track are eighths of a second.
+const LISTEN_MILLISECONDS = 125
+const examples = tracks.whistledNote.levels
 
-// On a phone this is where your own sound package goes. Until then the wave of
-// the example moves, and nothing is recorded.
+// On a phone this is where your own sound package goes. Until then it hears the
+// whistled note of the website, and nothing is recorded.
 export function useVoiceRecorder(
   onRecorded: (sound: FileFacts, heard: HeardSound) => void,
 ): VoiceRecorder {
@@ -38,7 +40,6 @@ export function useVoiceRecorder(
 
       const listening = setInterval(function hearMore() {
         setLevels(function addLevel(current) {
-          const examples = copy.showcaseLevels
           const next = examples[current.length % examples.length] ?? 0
 
           return [...current, next]

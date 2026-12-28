@@ -1,6 +1,12 @@
 import { describe, expect, test } from 'vitest'
 
-import { MOVE_MILLISECONDS, REST_MILLISECONDS, readEffectMoment } from './loop'
+import {
+  MOVE_MILLISECONDS,
+  REST_MILLISECONDS,
+  readEffectMoment,
+  readSceneMoment,
+  SCENE_ROUND_MILLISECONDS,
+} from './loop'
 
 const CHANGE_MILLISECONDS = MOVE_MILLISECONDS + REST_MILLISECONDS
 
@@ -32,6 +38,31 @@ describe('the loop of every theme effect', function describeLoop() {
   test('rests about a second, so the eye can compare', function measureRest() {
     expect(REST_MILLISECONDS).toBeGreaterThanOrEqual(900)
     expect(REST_MILLISECONDS).toBeLessThanOrEqual(1500)
+  })
+
+  test('a scene takes its own time each way, and rests after it', function followScene() {
+    const scene = { secondsToDark: 1, secondsToLight: 2 }
+    const lightAgainAt = SCENE_ROUND_MILLISECONDS / 2
+
+    const round = [
+      0,
+      500,
+      1100,
+      lightAgainAt + 500,
+      lightAgainAt + 2100,
+      SCENE_ROUND_MILLISECONDS,
+    ].map(function readMoment(clockMilliseconds) {
+      return readSceneMoment({ clockMilliseconds, startTime: 0, scene })
+    })
+
+    expect(round).toEqual([
+      { newTheme: 'dark', progress: 0 },
+      { newTheme: 'dark', progress: 0.5 },
+      { newTheme: 'dark', progress: 1 },
+      { newTheme: 'light', progress: 0.25 },
+      { newTheme: 'light', progress: 1 },
+      { newTheme: 'dark', progress: 0 },
+    ])
   })
 
   test('a box is light until its turn', function waitForTurn() {

@@ -1,4 +1,4 @@
-import { design } from 'touchmade/design'
+import { StyleSheet, View } from 'react-native'
 import { RatingBadge } from 'touchmade/rating-badge'
 
 import copy from '@/copy/rating.json'
@@ -11,42 +11,26 @@ export function RatingSample() {
       sampleHeight={ratingSampleHeight}
       sampleWidth={ratingSampleWidth}
     >
-      <RatingBadge
-        entrance="none"
-        description={copy.badgeSubtitle}
-        title={copy.badgeTitle}
-        value={fullScore}
-      />
+      <View style={looks.page}>
+        <RatingBadge
+          entrance="none"
+          description={copy.badgeSubtitle}
+          title={copy.badgeTitle}
+          value={nearlyFullScore}
+        />
+      </View>
     </FittedSample>
   )
 }
 
-function readWider(left: number, right: number): number {
-  const isLeftWider = left > right
+const nearlyFullScore = 4.8
+const ratingSampleWidth = 240
+const ratingSampleHeight = 100
 
-  if (isLeftWider) {
-    return left
-  }
-
-  return right
-}
-
-const fullScore = 5
-const wreathWidth = 36
-const wreathHeight = 81
-const wreathOverlap = 2
-const starCount = 5
-const starSide = 16
-const starGap = 2
-
-// A system-font glyph is about half the font size. Size m draws a 16 star.
-const labelAdvanceRatio = 0.5
-const labelGlyphWidth = design.labelSize * labelAdvanceRatio
-const starGapCount = starCount - 1
-const starRowWidth = starCount * starSide + starGapCount * starGap
-const badgeTitleWidth = copy.badgeTitle.length * labelGlyphWidth
-const badgeMiddleWidth =
-  readWider(badgeTitleWidth, starRowWidth) + labelGlyphWidth
-const ratingSampleWidth =
-  wreathWidth + wreathWidth - wreathOverlap - wreathOverlap + badgeMiddleWidth
-const ratingSampleHeight = wreathHeight
+const looks = StyleSheet.create({
+  page: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+})

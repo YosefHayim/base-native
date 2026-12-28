@@ -96,7 +96,7 @@ export function LiveFirstPlot({
   )
 }
 
-// Outside the style sheet, because a browser refuses this style there.
+// Only for phones. The web reads the direction from dir, and refuses this style.
 const FROM_THE_LEFT: ViewStyle = { direction: 'ltr' }
 
 const looks = StyleSheet.create({

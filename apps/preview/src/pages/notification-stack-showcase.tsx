@@ -10,6 +10,7 @@ import {
 } from 'touchmade/notification-stack'
 
 import copy from '@/copy/notification-stack.json'
+import { facesByName } from '@/docs/example-people'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
 const firstMessages = copy.messages.map(showSender)
@@ -89,7 +90,14 @@ export function NotificationStackShowcase() {
 function showSender(message: StackedNotification): StackedNotification {
   return {
     ...message,
-    media: <Avatar blinks={false} entrance="none" name={message.title} />,
+    media: (
+      <Avatar
+        blinks={false}
+        entrance="none"
+        name={message.title}
+        person={facesByName[message.title]}
+      />
+    ),
   }
 }
 

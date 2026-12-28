@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import {
   Pressable,
   type PressableInstance,
-  type PressableStateCallbackType,
   ScrollView,
   type StyleProp,
   StyleSheet,
@@ -30,7 +29,7 @@ import {
 import { sayFilter } from './data-table-words'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { FilterBar } from './filter-bar'
+import { FilterClause } from './filter-bar'
 import { Icon, type IconName } from './icon'
 import { SearchBar } from './search-bar'
 import { Text } from './text'
@@ -50,8 +49,9 @@ interface ToolButtonProps {
   buttonRef?: React.RefObject<PressableInstance | null>
 }
 
-interface HoverFace extends PressableStateCallbackType {
-  hovered?: boolean
+interface HoverFace {
+  pressed: boolean
+  hovered?: boolean | undefined
 }
 
 // While rows are chosen, what can be done with them takes the place of the
@@ -377,7 +377,7 @@ function FilterChip({ filter }: FilterChipProps) {
   const { link, picked } = sayFilter(filter, table.labels, writeValue)
 
   return (
-    <FilterBar.Clause
+    <FilterClause
       fieldLabel={heading}
       onRemove={removeChip}
       operatorLabel={link}

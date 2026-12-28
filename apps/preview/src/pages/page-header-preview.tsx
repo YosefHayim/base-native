@@ -1,74 +1,182 @@
-import { PageHeader, type PageHeaderLayout } from 'touchmade/page-header'
+import {
+  FlatList,
+  type ListRenderItemInfo,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native'
+import { design } from 'touchmade/design'
+import {
+  PageHeader,
+  PageHeaderTop,
+  usePageHeaderScroll,
+} from 'touchmade/page-header'
+
 import copy from '@/copy/page-header.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const crumbs = [
-  { id: 'home', label: copy.crumbHome },
-  { id: 'section', label: copy.crumbSection },
-  { id: 'page', label: copy.crumbPage },
-]
-
-const studyPicture = {
-  fallbackLetters: copy.fallbackLetters,
-  imageAddress: copy.imageAddress,
-  imageLabel: copy.imageLabel,
-}
-
-interface HeaderSample {
-  api: string
-  layout: PageHeaderLayout
-  name: string
-}
-
-const HEADER_SAMPLES: readonly HeaderSample[] = [
-  { api: copy.simpleApi, layout: 'simple', name: copy.simpleName },
-  { api: copy.avatarApi, layout: 'avatar', name: copy.avatarName },
-  { api: copy.bannerApi, layout: 'banner', name: copy.bannerName },
-  {
-    api: copy.bannerAvatarApi,
-    layout: 'bannerAvatar',
-    name: copy.bannerAvatarName,
-  },
-  {
-    api: copy.bannerCenteredApi,
-    layout: 'bannerCentered',
-    name: copy.bannerCenteredName,
-  },
-  {
-    api: copy.bannerAvatarCenteredApi,
-    layout: 'bannerAvatarCentered',
-    name: copy.bannerAvatarCenteredName,
-  },
-]
-
-function showHeaderSample(sample: HeaderSample) {
-  return (
-    <SampleCase
-      key={sample.layout}
-      api={sample.api}
-      name={sample.name}
-      span="full"
-    >
-      <PageHeader
-        crumbs={crumbs}
-        entrance="none"
-        layout={sample.layout}
-        picture={studyPicture}
-        primaryLabel={copy.primary}
-        secondaryLabel={copy.secondary}
-        description={copy.supporting}
-        title={copy.pageTitle}
-      />
-    </SampleCase>
-  )
-}
+import { MadeiraPicture } from './expanding-card-pictures'
 
 export function PageHeaderPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
-        {HEADER_SAMPLES.map(showHeaderSample)}
+      <SampleGroup note={copy.scrollingNote} title={copy.scrollingTitle}>
+        <SampleCase api={copy.plainApi} name={copy.plainName} span="half">
+          <View style={looks.screen}>
+            <PageHeader
+              crumbs={copy.expensesCrumbs}
+              description={copy.expensesLine}
+              entrance="none"
+              primaryLabel={copy.addExpense}
+              title={copy.expensesTitle}
+            >
+              <View style={looks.page}>
+                {copy.expenses.map(function showExpense(expense) {
+                  return <ListRow key={expense.label} {...expense} />
+                })}
+              </View>
+            </PageHeader>
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.listApi} name={copy.listName} span="half">
+          <PhotoPage />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.stillNote} title={copy.stillTitle}>
+        <SampleCase api={copy.stillApi} name={copy.stillName} span="full">
+          <PageHeader
+            crumbs={copy.headlandCrumbs}
+            description={copy.headlandLine}
+            entrance="none"
+            picture={
+              <View
+                accessibilityLabel={copy.headlandLabel}
+                accessibilityRole="image"
+                style={looks.picture}
+              >
+                <MadeiraPicture place="headland" />
+              </View>
+            }
+            primaryLabel={copy.join}
+            secondaryLabel={copy.share}
+            title={copy.headlandTitle}
+          />
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
+
+const PHOTO_COUNT = 240
+
+function PhotoPage() {
+  const scroll = usePageHeaderScroll()
+  const photoNumbers = Array.from({ length: PHOTO_COUNT }, countFromOne)
+
+  return (
+    <View style={looks.screen}>
+      <PageHeader
+        description={copy.listLine}
+        entrance="none"
+        picture={
+          <View
+            accessibilityLabel={copy.photosPictureLabel}
+            accessibilityRole="image"
+            style={looks.picture}
+          >
+            <MadeiraPicture place="peaks" />
+          </View>
+        }
+        scroll={scroll}
+        title={copy.listTitle}
+      >
+        <FlatList
+          data={photoNumbers}
+          keyExtractor={String}
+          ListHeaderComponent={PageHeaderTop}
+          onScroll={scroll.onScroll}
+          renderItem={showPhotoRow}
+          scrollEventThrottle={16}
+        />
+      </PageHeader>
+    </View>
+  )
+}
+
+function countFromOne(_: unknown, position: number): number {
+  return position + 1
+}
+
+const PHOTOS_A_DAY = 27
+const FIRST_DAY = 14
+
+function showPhotoRow({ item: photoNumber }: ListRenderItemInfo<number>) {
+  const day = FIRST_DAY + Math.floor(photoNumber / PHOTOS_A_DAY)
+
+  return (
+    <View style={looks.photoRow}>
+      <ListRow
+        detail={`${day} July`}
+        label={`${copy.listRow} ${photoNumber}`}
+      />
+    </View>
+  )
+}
+
+interface ListRowProps {
+  label: string
+  detail: string
+}
+
+function ListRow({ label, detail }: ListRowProps) {
+  return (
+    <View style={looks.row}>
+      <Text style={looks.words}>{label}</Text>
+      <Text style={looks.detail}>{detail}</Text>
+    </View>
+  )
+}
+
+const looks = StyleSheet.create({
+  screen: {
+    width: '100%',
+    maxWidth: 360,
+    height: 400,
+    alignSelf: 'center',
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: design.border,
+    borderRadius: 14,
+    borderCurve: 'continuous',
+  },
+  picture: {
+    flex: 1,
+  },
+  page: {
+    paddingHorizontal: 20,
+    paddingBottom: 32,
+  },
+  photoRow: {
+    paddingHorizontal: 20,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 12,
+    paddingVertical: 13,
+    borderTopWidth: 1,
+    borderTopColor: design.border,
+  },
+  words: {
+    flexShrink: 1,
+    color: design.foreground,
+    fontSize: 15,
+  },
+  detail: {
+    color: design.mutedForeground,
+    fontSize: 15,
+    fontVariant: ['tabular-nums'],
+  },
+})

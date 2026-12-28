@@ -1,11 +1,11 @@
 import { useSyncExternalStore } from 'react'
 
-const DEVICE_MARK = 'device'
+const DEVICE_MARK = 'inside-device'
 
 // The phone and the tablet on the stage open the page of the component with
 // this mark. The page then shows only the component, as an app would.
 export function writeDevicePageAddress() {
-  return `${window.location.pathname}?${DEVICE_MARK}=1`
+  return `${window.location.pathname}?${DEVICE_MARK}`
 }
 
 export function useIsInDevice() {

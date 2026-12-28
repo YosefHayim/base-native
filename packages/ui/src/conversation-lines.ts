@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { DrawnPerson } from './people-description'
 import type { ReactionCount } from './reaction-picker-rules'
 
 export type ConversationMessageStatus = 'sending' | 'sent' | 'read' | 'failed'
@@ -13,6 +14,8 @@ export interface ConversationMessage {
   // Who wrote it. Only a group shows it.
   author?: string | undefined
   authorPhoto?: string | undefined
+  // How the author's drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
   // How far your own message got.
   status?: ConversationMessageStatus | undefined
   // The id of the message this one answers.

@@ -10,6 +10,7 @@ import { type SettingsGroup, SettingsScreen } from 'touchmade/settings-screen'
 import legal from '@/copy/legal-screen.json'
 import profileCopy from '@/copy/profile-screen.json'
 import settingsCopy from '@/copy/settings-screen.json'
+import { noa } from '@/docs/example-people'
 import { listSettingRows } from '@/docs/settings-example'
 
 import { FilePicture } from './sent-files'
@@ -251,6 +252,7 @@ export function MySettings({
         name: member.profile.name,
         line: settingsCopy.person.line,
         picture: drawPhoto(member),
+        person: noa,
         flyingPictureId: MY_PICTURE,
         onPress() {
           onOpen({ name: 'profile' })

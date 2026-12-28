@@ -11,6 +11,8 @@ import { StreakMap } from 'touchmade/streak-map'
 
 import copy from '@/copy/profile-screen.json'
 
+import { noa } from './example-people'
+
 interface ProfileExampleProps {
   person?: ProfilePerson
   picture?: ReactNode
@@ -32,7 +34,7 @@ function doNothing() {}
 
 // A potter's own page: how often she works, what came out of the kiln, where she is.
 export function ProfileExample({
-  person = copy.person,
+  person = { ...copy.person, person: noa },
   picture,
   flyingPictureId,
   words,

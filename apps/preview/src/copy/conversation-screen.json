@@ -32,7 +32,7 @@
     {
       "name": "person",
       "kind": "ConversationPerson",
-      "notes": "{ name, line?, photo?, presence? }: a person, or the name of a group. Required."
+      "notes": "{ name, line?, photo?, person?, presence? }: a person, or the name of a group. person is how their drawn face looks, as in Avatar. A message in a group takes it too. Required."
     },
     {
       "name": "messages",

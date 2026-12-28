@@ -1,6 +1,5 @@
-import { VideoPlayer } from 'touchmade/video-player'
-
-import copy from '@/copy/video-player.json'
+import { FilmPlayer } from '@/sound/film-player'
+import { films } from '@/sound/films'
 
 import { FittedSample } from './sample-frame'
 
@@ -10,12 +9,7 @@ export function VideoPlayerSample() {
       sampleHeight={videoSampleHeight}
       sampleWidth={videoSampleWidth}
     >
-      <VideoPlayer
-        entrance="none"
-        showThumbnailOverlay
-        thumbnailUrl={copy.thumbnailUrl}
-        videoUrl={copy.sampleUrl}
-      />
+      <FilmPlayer film={films.marble} showThumbnailOverlay />
     </FittedSample>
   )
 }

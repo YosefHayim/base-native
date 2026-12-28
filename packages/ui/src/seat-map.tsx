@@ -31,6 +31,7 @@ import { SeatButton, type SeatLook, SeatMark } from './seat-map-seat'
 import { englishSeatMapWords, writeAfter } from './seat-map-words'
 import { Text } from './text'
 import { useWords } from './use-words'
+import { neverScrolls, scrollsUpAndDown } from './web-touches'
 
 export type {
   Seat,
@@ -63,14 +64,6 @@ interface SeatMapProps {
   fullLabel?: string
   noRoomLabel?: string
   style?: StyleProp<ViewStyle>
-}
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
 }
 
 interface Point {
@@ -794,12 +787,12 @@ function describeLooks(design: Design) {
     },
     unscaled: {},
     scrollable: {
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     grabbable: {
       cursor: 'pointer',
-      touchAction: 'none',
+      ...neverScrolls,
       userSelect: 'none',
     },
     fadeStart: {

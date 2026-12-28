@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { expect, fireEvent, screen, waitFor } from 'storybook/test'
 import { Button } from 'touchmade/button'
+import { Dialog } from 'touchmade/dialog'
 import {
   Toast,
   Toaster,
@@ -23,7 +24,10 @@ import {
   WaitingSample,
 } from '@/pages/toast-preview'
 import { ToastShowcase } from '@/pages/toast-showcase'
+import { AppWithMotion } from '@/stories/app-with-motion'
 import { dragSlowly, waitMilliseconds } from '@/stories/drag'
+import { holdMovements } from '@/stories/held-movements'
+import { isToastInButton } from '@/stories/toast-in-button'
 
 const SHORT_STAY_MILLISECONDS = 600
 const CALLED_MESSAGE = 'Rota published'
@@ -46,6 +50,10 @@ interface ToastStoryProps {
 interface CalledToastProps {
   duration?: number
   showCloseButton?: boolean
+}
+
+interface RotaDialogProps {
+  children: ReactNode
 }
 
 function ToastStory({ title, description, variant }: ToastStoryProps) {
@@ -93,6 +101,98 @@ function CalledToast({
 
 function UsualStay() {
   return <CalledToast />
+}
+
+function ClassicStay() {
+  return (
+    <AppWithMotion selection="classic">
+      <CalledToast />
+    </AppWithMotion>
+  )
+}
+
+function StayInDialog() {
+  return (
+    <RotaDialog>
+      <Button entrance="none" label="Show" onPress={callFromDialog} />
+      <Toaster />
+    </RotaDialog>
+  )
+}
+
+function StayBehindDialog() {
+  return (
+    <View style={looks.stage}>
+      <Toaster />
+      <RotaDialog>
+        <Button entrance="none" label="Show" onPress={callFromDialog} />
+      </RotaDialog>
+    </View>
+  )
+}
+
+function RotaDialog({ children }: RotaDialogProps) {
+  return (
+    <Dialog
+      closeLabel={copy.closeLabel}
+      description={copy.showcaseNotSaved}
+      open
+      title={copy.showcaseTitle}
+      onOpenChange={keepOpen}
+    >
+      {children}
+    </Dialog>
+  )
+}
+
+function keepOpen() {}
+
+function callFromDialog() {
+  toast(CALLED_MESSAGE)
+}
+
+function StayWithUndo() {
+  function callToast() {
+    toast(CALLED_MESSAGE, { actionLabel: copy.action, duration: null })
+  }
+
+  return (
+    <View style={looks.stage}>
+      <Button entrance="none" label="Show" onPress={callToast} />
+      <Toaster />
+    </View>
+  )
+}
+
+function StayWithoutButton() {
+  function callToast() {
+    toast(CALLED_MESSAGE, { from: null })
+  }
+
+  return (
+    <View style={looks.stage}>
+      <Button entrance="none" label="Show" onPress={callToast} />
+      <Toaster />
+    </View>
+  )
+}
+
+function StayOfGoneButton() {
+  const [isDeleted, setIsDeleted] = useState(false)
+
+  function deleteRota() {
+    setIsDeleted(true)
+    toast(CALLED_MESSAGE)
+  }
+
+  return (
+    <View style={looks.stage}>
+      {isDeleted == false && (
+        <Button entrance="none" label="Show" onPress={deleteRota} />
+      )}
+      <Toaster />
+    </View>
+  )
 }
 
 function ShortStay() {
@@ -264,39 +364,105 @@ async function pressTheWords({ canvas, userEvent }: PlayStep) {
   await expectNoToasts()
 }
 
-async function archiveTwoAndUndoOne({ canvas, userEvent }: PlayStep) {
-  async function archiveFirstInvoice() {
-    const [archiveButton] = canvas.getAllByRole('button', {
-      name: copy.showcaseArchive,
-    })
+function findToastAround(words: HTMLElement) {
+  const plate = words.closest('[role=alert]')
 
-    if (archiveButton == null) {
-      throw new Error('Expected an invoice to archive')
-    }
-
-    await userEvent.click(archiveButton)
+  if (plate == null) {
+    throw new Error('Expected a toast around the words')
   }
 
-  await archiveFirstInvoice()
-  await archiveFirstInvoice()
-  await expect(canvas.getAllByRole('alert')).toHaveLength(2)
+  return plate
+}
 
-  const [undoButton] = canvas.getAllByRole('button', { name: copy.action })
+function readWay(from: Element, to: Element) {
+  const fromFrame = from.getBoundingClientRect()
+  const toFrame = to.getBoundingClientRect()
 
-  if (undoButton == null) {
-    throw new Error('Expected a toast with an action')
-  }
+  return toFrame.top - fromFrame.bottom
+}
 
-  await userEvent.click(undoButton)
+async function saveSendAndUndoTheFirst({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.showcaseSave }))
+  await expect(await canvas.findByText(copy.showcaseSaved)).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('button', { name: copy.showcaseSend }))
+
+  const savedToast = findToastAround(await canvas.findByText(copy.savedTitle))
+  const notSentToast = findToastAround(
+    await canvas.findByText(copy.notSentTitle),
+  )
+
+  await waitFor(async function liesInAPile() {
+    await expect(readWay(savedToast, notSentToast)).toBeLessThan(-20)
+  })
+
+  // The mouse spreads the pile, so the older one can be reached.
+  await userEvent.hover(notSentToast)
+  await waitFor(async function standsAlone() {
+    await expect(readWay(notSentToast, savedToast)).toBeGreaterThan(6)
+  })
+
+  await userEvent.click(canvas.getByRole('button', { name: copy.action }))
+  await expect(canvas.getByText(copy.showcaseNotSaved)).toBeVisible()
 
   await waitFor(async function hasOneToastLeft() {
     await expect(canvas.getAllByRole('alert')).toHaveLength(1)
   })
-  await expect(canvas.getByText('Juniper Bakery')).toBeVisible()
-  await expect(canvas.getByText('Tidewell Dental')).toBeVisible()
-  await expect(
-    canvas.getAllByRole('button', { name: copy.showcaseArchive }),
-  ).toHaveLength(2)
+  await expect(canvas.getByText(copy.notSentTitle)).toBeVisible()
+
+  toast.dismiss()
+}
+
+async function comeOutOfTheButton({ userEvent }: PlayStep) {
+  const button = await screen.findByRole('button', { name: 'Show' })
+  const { endMovements } = holdMovements()
+
+  await userEvent.click(button)
+  await waitFor(async function startsInTheButton() {
+    await expect(isToastInButton(button)).toBe(true)
+  })
+
+  await endMovements()
+  await waitFor(async function hasLanded() {
+    await expect(isToastInButton(button)).toBe(false)
+  })
+  await expect(screen.getByText(CALLED_MESSAGE)).toBeVisible()
+
+  await endMovements()
+  toast.dismiss()
+}
+
+async function runBackIntoTheButton({ canvas, userEvent }: PlayStep) {
+  const button = canvas.getByRole('button', { name: 'Show' })
+
+  await userEvent.click(button)
+  await expect(await canvas.findByText(CALLED_MESSAGE)).toBeVisible()
+
+  const { showLastPicture, endMovements } = holdMovements()
+
+  await userEvent.click(canvas.getByRole('button', { name: copy.action }))
+  await expect(isToastInButton(button)).toBe(false)
+
+  await showLastPicture()
+  await expect(isToastInButton(button)).toBe(true)
+
+  await endMovements()
+  await expect(canvas.queryByRole('alert')).toBeNull()
+}
+
+async function arriveInItsPlace({ userEvent }: PlayStep) {
+  const button = await screen.findByRole('button', { name: 'Show' })
+  const { endMovements } = holdMovements()
+
+  await userEvent.click(button)
+  await expect(await screen.findByText(CALLED_MESSAGE)).toBeInTheDocument()
+
+  // A drop would show up in the button now, and stay there while it is held.
+  await waitMilliseconds(100)
+  await expect(isToastInButton(button)).toBe(false)
+
+  await endMovements()
+  await expect(screen.getByText(CALLED_MESSAGE)).toBeVisible()
 
   toast.dismiss()
 }
@@ -382,25 +548,12 @@ async function leaveByItself({ canvas }: PlayStep) {
   await expect(await canvas.findByText('Called: 0')).toBeVisible()
 }
 
-export const Default: Story = {}
-
-export const Gray: Story = {
-  args: {
-    title: copy.grayTitle,
-    description: copy.grayDescription,
-    variant: 'gray',
-  },
+export const ClosesByTheCross: Story = {
+  render: ClosableToastStory,
+  play: closeByTheCross,
 }
 
-export const Brand: Story = {
-  args: {
-    title: copy.brandTitle,
-    description: copy.brandDescription,
-    variant: 'brand',
-  },
-}
-
-export const Failed: Story = {
+export const NothingWasSaved: Story = {
   args: {
     title: copy.errorTitle,
     description: copy.errorDescription,
@@ -408,7 +561,7 @@ export const Failed: Story = {
   },
 }
 
-export const Destructive: Story = {
+export const NothingWasSavedOnRed: Story = {
   args: {
     title: copy.errorTitle,
     description: copy.errorDescription,
@@ -416,7 +569,7 @@ export const Destructive: Story = {
   },
 }
 
-export const Warning: Story = {
+export const LeavingWithoutSaving: Story = {
   args: {
     title: copy.warningTitle,
     description: copy.warningDescription,
@@ -424,24 +577,37 @@ export const Warning: Story = {
   },
 }
 
-export const ClosesByTheCross: Story = {
-  render: ClosableToastStory,
-  play: closeByTheCross,
+export const SomebodyReplied: Story = {
+  render: AvatarToastPlate,
 }
 
-export const Progress: Story = {
-  render: function renderProgress() {
+export const PhotosOnTheirWay: Story = {
+  render: function renderPhotosOnTheirWay() {
     return <ProgressToastPlate portion={0.75} />
   },
 }
 
-export const Image: Story = {
+export const PhotoAttached: Story = {
   render: ImageToastPlate,
 }
 
-export const Avatar: Story = {
-  render: AvatarToastPlate,
+export const TableIsReady: Story = {
+  args: {
+    title: copy.accentTitle,
+    description: copy.accentDescription,
+    variant: 'accent',
+  },
 }
+
+export const QuietHours: Story = {
+  args: {
+    title: copy.quietTitle,
+    description: copy.quietDescription,
+    variant: 'quiet',
+  },
+}
+
+export const JustSaved: Story = {}
 
 export const SixPlaces: Story = {
   render: EveryPlace,
@@ -480,7 +646,43 @@ export const DrawnByTheAppItself: Story = {
 
 export const SeveralAtOnceAndUndo: Story = {
   render: ToastShowcase,
-  play: archiveTwoAndUndoOne,
+  play: saveSendAndUndoTheFirst,
+}
+
+export const ComesOutOfItsButton: Story = {
+  render: UsualStay,
+  play: comeOutOfTheButton,
+}
+
+export const ComesOutOfItsButtonInADialog: Story = {
+  render: StayInDialog,
+  play: comeOutOfTheButton,
+}
+
+// On a phone a dialog is a window of its own, and no drop gets out of it.
+export const ArrivesInItsPlaceBehindTheDialog: Story = {
+  render: StayBehindDialog,
+  play: arriveInItsPlace,
+}
+
+export const RunsBackIntoItsButton: Story = {
+  render: StayWithUndo,
+  play: runBackIntoTheButton,
+}
+
+export const ArrivesInItsPlaceInAClassicApp: Story = {
+  render: ClassicStay,
+  play: arriveInItsPlace,
+}
+
+export const ArrivesInItsPlaceWithoutAButton: Story = {
+  render: StayWithoutButton,
+  play: arriveInItsPlace,
+}
+
+export const ArrivesInItsPlaceWhenItsButtonIsGone: Story = {
+  render: StayOfGoneButton,
+  play: arriveInItsPlace,
 }
 
 export const FailsThenTriesAgain: Story = {

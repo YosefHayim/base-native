@@ -97,7 +97,13 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
       {isGroup && isMine == false && (
         <View aria-hidden={true} style={looks.facePlace}>
           {isLastOfAuthor && (
-            <Avatar blinks={false} entrance="none" name={authorName} size="md">
+            <Avatar
+              blinks={false}
+              entrance="none"
+              name={authorName}
+              person={message.person}
+              size="md"
+            >
               {message.authorPhoto != null && (
                 <AvatarImage src={message.authorPhoto} />
               )}

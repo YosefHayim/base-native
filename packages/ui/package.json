@@ -19,7 +19,7 @@
     "android",
     "typescript"
   ],
-  "homepage": "https://yosefhayim.github.io/touchmade",
+  "homepage": "https://touchmade.dev",
   "bugs": {
     "url": "https://github.com/YosefHayim/touchmade/issues"
   },
@@ -37,6 +37,13 @@
     "./dialog": "./src/dialog.tsx",
     "./alert": "./src/alert.tsx",
     "./avatar": "./src/avatar.tsx",
+    "./person-drawing": "./src/person-drawing.tsx",
+    "./people-soft": "./src/people-soft.tsx",
+    "./people-cut": "./src/people-cut.tsx",
+    "./people-ink": "./src/people-ink.tsx",
+    "./people-description": "./src/people-description.ts",
+    "./people-from-name": "./src/people-from-name.ts",
+    "./people-look": "./src/people-look.ts",
     "./badge": "./src/badge.tsx",
     "./card": "./src/card.tsx",
     "./checkbox": "./src/checkbox.tsx",
@@ -239,6 +246,7 @@
     "./carousel": "./src/carousel.tsx",
     "./navigation-menu": "./src/navigation-menu.tsx",
     "./command": "./src/command.tsx",
+    "./menu-button": "./src/menu-button.tsx",
     "./menubar": "./src/menubar.tsx",
     "./direction": "./src/direction.tsx",
     "./combobox": "./src/combobox.tsx",
@@ -296,6 +304,20 @@
     "./entrance": "./src/entrance.tsx",
     "./flying-picture": "./src/flying-picture.tsx",
     "./theme-toggle": "./src/theme-toggle.tsx",
+    "./theme-scenes": "./src/theme-scenes.ts",
+    "./skeleton-scene": "./src/skeleton-scene.ts",
+    "./screw-scene": "./src/screw-scene.ts",
+    "./swallow-scene": "./src/swallow-scene.ts",
+    "./air-cushion-scene": "./src/air-cushion-scene.ts",
+    "./ball-scene": "./src/ball-scene.ts",
+    "./zip-scene": "./src/zip-scene.ts",
+    "./skater-scene": "./src/skater-scene.ts",
+    "./cat-scene": "./src/cat-scene.ts",
+    "./penguin-scene": "./src/penguin-scene.ts",
+    "./octopus-scene": "./src/octopus-scene.ts",
+    "./sign-scene": "./src/sign-scene.ts",
+    "./letter-scene": "./src/letter-scene.ts",
+    "./theme-scene-pages": "./src/theme-scene-pages.tsx",
     "./design": "./src/design.ts",
     "./design-provider": "./src/design-provider.tsx",
     "./language": "./src/language.ts",
@@ -399,6 +421,7 @@
     "./growing-shape": "./src/growing-shape.ts",
     "./moving-marker": "./src/moving-marker.tsx",
     "./moving-marker-shape": "./src/moving-marker-shape.ts",
+    "./travelling-mark": "./src/travelling-mark.tsx",
     "./use-marker-choices": "./src/use-marker-choices.ts",
     "./use-moving-pose": "./src/use-moving-pose.ts",
     "./use-reduced-motion": "./src/use-reduced-motion.ts",
@@ -411,7 +434,7 @@
   "files": [
     "src",
     "!src/**/*.test.*",
-    "LICENSE-libphonenumber.txt"
+    "licenses"
   ],
   "scripts": {
     "test": "vitest run",

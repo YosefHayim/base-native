@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { Announcement } from './announcement'
 import { Avatar } from './avatar'
@@ -6,7 +5,7 @@ import { CopyButton } from './copy-button'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
-import { InviteTable } from './invite-screen-table'
+import { type InviteGuest, InviteTable } from './invite-screen-table'
 import {
   englishInviteScreenWords,
   type InviteWords,
@@ -18,21 +17,19 @@ import { Text } from './text'
 import { type ScreenAnswer, useScreenSend } from './use-screen-send'
 import { useWords } from './use-words'
 
-export interface InvitedFriend {
+export interface InvitedFriend extends InviteGuest {
   id: string
-  name: string
   hasJoined: boolean
   // When it happened, such as Joined yesterday.
   line?: string
-  // Without a picture, the friend gets their own drawing.
-  picture?: ReactNode
 }
 
+export type { InviteGuest } from './invite-screen-table'
 export type { InviteWords } from './invite-screen-words'
 
 interface InviteScreenProps {
   // Who invites. They stand first at the table.
-  person: { name: string; picture?: ReactNode }
+  person: InviteGuest
   link: string
   code?: string | undefined
   friends?: readonly InvitedFriend[]
@@ -157,7 +154,15 @@ export function InviteScreen({
               <ScreenRow
                 key={friend.id}
                 line={friend.line ?? friendLine}
-                sign={friend.picture ?? <Avatar name={friend.name} size="md" />}
+                sign={
+                  friend.picture ?? (
+                    <Avatar
+                      name={friend.name}
+                      person={friend.person}
+                      size="md"
+                    />
+                  )
+                }
                 title={friend.name}
               />
             )

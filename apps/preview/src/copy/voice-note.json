@@ -3,14 +3,10 @@
   "description": "Hold to record, watch your voice draw a wave, slide away to cancel.",
   "showcaseTitle": "Inês Carvalho",
   "showcaseDay": "Thursday, 4 March 2027",
-  "showcaseQuestion": "Which door do I use for the studio on Saturday?",
+  "showcaseQuestion": "This tune has been in my head since Tuesday. Can you whistle it back?",
   "showcaseReceived": "Voice note from Inês",
   "showcaseYours": "Your voice note",
-  "showcaseLevels": [
-    0.12, 0.3, 0.55, 0.82, 0.6, 0.38, 0.7, 0.95, 0.72, 0.45, 0.2, 0.08, 0.34,
-    0.66, 0.88, 0.58, 0.74, 0.5, 0.28, 0.14, 0.44, 0.78, 1, 0.68, 0.52, 0.36,
-    0.6, 0.42, 0.22, 0.1
-  ],
+  "showcaseRecorderNote": "Your microphone stays off. This recorder hears the same tune.",
   "exampleTitle": "Examples",
   "exampleNote": "A recorder, a recording ready to send, and a note to listen to.",
   "recorderName": "Recorder",

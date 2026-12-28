@@ -1,5 +1,7 @@
 import { Share } from 'react-native'
 
+import { tracks } from '@/sound/tracks'
+
 import {
   type FileChoice,
   type FileFacts,
@@ -10,7 +12,7 @@ import {
 import { exampleFiles } from './messages-data'
 
 // On a phone this is where your own package for photos and files goes. The
-// example gives back a drawn photo or a list, so it needs none.
+// example gives back a drawn photo, a list or a whistled note, so it needs none.
 export const localFiles = {
   async choose(choice: FileChoice): Promise<readonly FileFacts[]> {
     return [exampleFiles[choice]]
@@ -28,6 +30,10 @@ export const localFiles = {
 
     if (sentFile.kind == 'photo') {
       return { ...sentFile, drawing: 'bowl' }
+    }
+
+    if (sentFile.kind == 'voice') {
+      return { ...sentFile, address: tracks.whistledNote.address }
     }
 
     return { ...sentFile, text: exampleFiles.file.text }

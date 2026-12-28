@@ -7,6 +7,7 @@ import { ScreenFrame } from 'touchmade/screen-frame'
 
 import { createPlayground } from '@/docs/playground-section/playground'
 import { ScreenPhone } from '@/docs/screen-phone'
+import { saveDeviceChoice } from '@/docs/stage/device-choice'
 import { savePhoneChoice } from '@/docs/stage/phone-choice'
 import { Stage } from '@/docs/stage/stage'
 
@@ -16,6 +17,7 @@ const meta = {
   title: 'Phones on the stage',
   component: StageWithCounter,
   beforeEach: function startWithIphone() {
+    saveDeviceChoice('phone')
     savePhoneChoice('iphone')
   },
 } satisfies Meta<typeof StageWithCounter>
@@ -28,7 +30,7 @@ type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 const counterPlayground = createPlayground({
   control: CounterScreen,
   apiRows: [],
-  importsByPath: {},
+  importsByPath: { 'components/counter-screen': { CounterScreen } },
   isScreen: true,
   start: <CounterScreen />,
 })

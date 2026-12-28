@@ -120,19 +120,23 @@ describe('the clock of all theme effects', function describeClock() {
     expect(readLastStep(firstBox.drawnAt)).toBe(0)
   })
 
-  test('while an effect plays over the whole page the boxes rest, then go on without a jump', function playOnPage() {
+  test('while an effect plays over the whole page every box stands still, then goes on from there', function playOnPage() {
     effectClock.follow(firstBox.drawBox)
     showNextFrame(1000)
-    pageEffect.mockReturnValue(true)
-
-    const drawnBefore = firstBox.drawnAt.length
-
     showNextFrame(1016)
+
+    const drawnBefore = [...firstBox.drawnAt]
+
+    pageEffect.mockReturnValue(true)
+    showNextFrame(1032)
     showNextFrame(1800)
-    expect(firstBox.drawnAt).toHaveLength(drawnBefore)
+    showNextFrame(3200)
+
+    expect(firstBox.drawnAt).toEqual(drawnBefore)
 
     pageEffect.mockReturnValue(false)
-    showNextFrame(1816)
+    showNextFrame(3216)
+
     expect(readLastStep(firstBox.drawnAt)).toBe(16)
   })
 

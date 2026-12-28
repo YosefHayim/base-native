@@ -11,18 +11,16 @@ import { AndroidPhoneSign, BothPhonesSign, IphoneSign } from '../website-signs'
 import { DeviceWindow } from './device-window'
 import { FittedPiece } from './fitted-piece'
 import { GlidingPhone } from './gliding-phone'
-import {
-  type PhoneChoice,
-  savePhoneChoice,
-  usePhoneChoice,
-} from './phone-choice'
-import { placePhones } from './phone-places'
+import { type PhoneChoice, readPhoneChoice } from './phone-choice'
+import { pickPhonesThatFit, placePhones } from './phone-places'
 import { ShownPiece } from './shown-piece'
+import { LEAST_TIMES_ON_PHONE, phoneRoom } from './stage-sizes'
 import {
   ScreenGroundContext,
   type StageRoom,
   type StageState,
 } from './stage-state'
+import { useWasBuiltAhead } from './use-was-built-ahead'
 
 interface PhonesProps {
   title: string
@@ -30,8 +28,12 @@ interface PhonesProps {
   playground: Playground | null
   stageState: StageState
   room: StageRoom
+  isRoomKnown: boolean
   // How far the title and the command box reach down beside the phones.
   wordsBesideHeight: number
+  // Null until somebody chooses.
+  chosenPhones: PhoneChoice | null
+  onChoose: (phones: PhoneChoice) => void
 }
 
 const phoneSegments: Segment<PhoneChoice>[] = [
@@ -42,14 +44,8 @@ const phoneSegments: Segment<PhoneChoice>[] = [
 
 const phoneKinds: PhoneKind[] = ['iphone', 'android']
 
-const SWITCH_HEIGHT = 50
-const GAP_BELOW_SWITCH = 14
-const HINT_HEIGHT = 40
-const GAP_ABOVE_HINT = 32
-const ROOM_FOR_SHADOW = 16
 // How far the shadow of a phone can be seen below it.
 const SHADOW_HEIGHT = 80
-const SPACE_BETWEEN_SLOTS = 8
 
 // The iPhone, the Android phone or both, each with an app of its own. The switch
 // and the hint stay where they are, and every phone stands on the same ground.
@@ -59,12 +55,14 @@ export function Phones({
   playground,
   stageState,
   room,
+  isRoomKnown,
   wordsBesideHeight,
+  chosenPhones,
+  onChoose,
 }: PhonesProps) {
+  const wasBuiltAhead = useWasBuiltAhead()
   const [hints, setHints] = useState<HintOfPhone>({})
   const [chosenAt, setChosenAt] = useState(0)
-  const choice = usePhoneChoice()
-  const hint = pickHint(hints, choice)
 
   const tellHint = useCallback(function tellHint(
     device: PhoneKind,
@@ -75,11 +73,21 @@ export function Phones({
     })
   }, [])
 
-  const phonesTop = SWITCH_HEIGHT + GAP_BELOW_SWITCH
-  let phonesHeight = room.height - phonesTop - ROOM_FOR_SHADOW
+  const isWaiting = wasBuiltAhead && isRoomKnown == false
+  let choice = chosenPhones ?? pickPhonesThatFit(room.width)
 
-  if (hint != null) {
-    phonesHeight = room.height - phonesTop - HINT_HEIGHT - GAP_ABOVE_HINT
+  // The saved choice arrives one drawing later than the size of the room.
+  if (chosenPhones == null && isRoomKnown) {
+    choice = readPhoneChoice() ?? choice
+  }
+
+  const hint = pickHint(hints, choice)
+  const { phonesTop, shadowHeight } = phoneRoom
+  let phonesHeight = room.height - phonesTop - shadowHeight
+
+  // EarlyFit has counted with the drawing of the built page, without a hint.
+  if (hint != null && isWaiting == false) {
+    phonesHeight = room.height - phoneRoom.heightAroundPhones
   }
 
   const { phoneWidth, phoneHeight, rowWidth, places } = placePhones({
@@ -97,7 +105,7 @@ export function Phones({
 
   function choosePhones(nextChoice: PhoneChoice) {
     setChosenAt(Date.now())
-    savePhoneChoice(nextChoice)
+    onChoose(nextChoice)
   }
 
   function showPhone(kind: PhoneKind) {
@@ -121,7 +129,8 @@ export function Phones({
           >
             {/* Some screens bring a switch of their own above the phone. */}
             <FittedPiece
-              leastTimes={0.7}
+              isRoomKnown={isWaiting == false}
+              leastTimes={LEAST_TIMES_ON_PHONE}
               mostTimes={1}
               room={{ width: slotWidth, height: phoneHeight }}
             >
@@ -135,14 +144,16 @@ export function Phones({
         )}
 
         {playground?.isScreen != true && (
-          <PhoneStage device={kind} width={phoneWidth}>
-            <DeviceWindow
-              playground={playground}
-              showcase={showcase}
-              stageState={stageState}
-              title={`${title}, ${phoneNames[kind]}`}
-            />
-          </PhoneStage>
+          <View dir={stageState.direction}>
+            <PhoneStage device={kind} width={phoneWidth}>
+              <DeviceWindow
+                playground={playground}
+                showcase={showcase}
+                stageState={stageState}
+                title={`${title}, ${phoneNames[kind]}`}
+              />
+            </PhoneStage>
+          </View>
         )}
       </GlidingPhone>
     )
@@ -153,6 +164,7 @@ export function Phones({
       <View id="stage-phone-switch" style={looks.switch}>
         <Segments
           chosen={choice}
+          hasLabels={true}
           isRadioGroup={true}
           label={en.stagePhones}
           segments={phoneSegments}
@@ -171,14 +183,15 @@ export function Phones({
           },
           isSliding && looks.slidingRow,
         ]}
+        {...(isWaiting && { testID: 'waiting-phones' })}
       >
         <View style={{ width: rowWidth, height: phonesHeight }}>
           {phoneKinds.map(showPhone)}
         </View>
       </View>
 
-      {hint != null && (
-        <Text numberOfLines={2} style={looks.hint}>
+      {hint != null && isWaiting == false && (
+        <Text id="stage-phone-hint" numberOfLines={2} style={looks.hint}>
           {hint}
         </Text>
       )}
@@ -204,7 +217,7 @@ function pickHint(hints: HintOfPhone, choice: PhoneChoice) {
 }
 
 function readDistance(iphoneMiddle: number, androidMiddle: number) {
-  return androidMiddle - iphoneMiddle - SPACE_BETWEEN_SLOTS
+  return androidMiddle - iphoneMiddle - phoneRoom.betweenSlots
 }
 
 const looks = StyleSheet.create({
@@ -214,9 +227,9 @@ const looks = StyleSheet.create({
   // The same surface as the bar at the front of the stage.
   switch: {
     zIndex: 1,
-    height: SWITCH_HEIGHT,
+    height: phoneRoom.switchHeight,
     justifyContent: 'center',
-    marginBottom: GAP_BELOW_SWITCH,
+    marginBottom: phoneRoom.gapBelowSwitch,
     padding: 4,
     borderWidth: 1,
     borderColor: docsColors.hairline,
@@ -234,9 +247,9 @@ const looks = StyleSheet.create({
   // The button of a phone below it stands in the same place.
   hint: {
     pointerEvents: 'none',
-    height: HINT_HEIGHT,
+    height: phoneRoom.hintHeight,
     maxWidth: 420,
-    marginTop: GAP_ABOVE_HINT,
+    marginTop: phoneRoom.gapAboveHint,
     color: readStageColor('stageWords'),
     fontSize: 13,
     lineHeight: 20,

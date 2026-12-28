@@ -9,8 +9,12 @@ import {
   AvatarImage,
   type Presence,
 } from 'touchmade/avatar'
+import { cutPeople } from 'touchmade/people-cut'
+import { inkPeople } from 'touchmade/people-ink'
+import { softPeople } from 'touchmade/people-soft'
 
 import copy from '@/copy/avatar.json'
+import { PeopleRow } from '@/docs/people-row'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
 interface FamilySampleProps {
@@ -89,12 +93,8 @@ export function AvatarPreview() {
   return (
     <SampleBoard>
       <SampleGroup note={copy.drawingsNote} title={copy.drawingsTitle}>
-        <SampleCase
-          api={copy.charactersApi}
-          name={copy.showcaseCharacters}
-          span="half"
-        >
-          <FamilySample drawing="characters" />
+        <SampleCase api={copy.peopleApi} name={copy.showcaseFaces} span="half">
+          <FamilySample drawing="people" />
         </SampleCase>
 
         <SampleCase
@@ -119,6 +119,20 @@ export function AvatarPreview() {
           span="half"
         >
           <FamilySample drawing="signals" />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.looksNote} title={copy.looksTitle}>
+        <SampleCase api={copy.softApi} name={copy.softName} span="half">
+          <PeopleRow people={softPeople} size="lg" />
+        </SampleCase>
+
+        <SampleCase api={copy.cutApi} name={copy.cutName} span="half">
+          <PeopleRow people={cutPeople} size="lg" />
+        </SampleCase>
+
+        <SampleCase api={copy.inkApi} name={copy.inkName} span="half">
+          <PeopleRow people={inkPeople} size="lg" />
         </SampleCase>
       </SampleGroup>
 

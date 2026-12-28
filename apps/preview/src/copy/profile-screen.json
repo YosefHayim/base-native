@@ -79,7 +79,7 @@
     {
       "name": "person",
       "kind": "ProfilePerson",
-      "notes": "{ name, userName, line }. Only the name must be there. Required."
+      "notes": "{ name, userName, line, person }. person is how their drawn face looks, as in Avatar. Only the name must be there. Required."
     },
     {
       "name": "numbers",
@@ -103,8 +103,8 @@
     },
     {
       "name": "drawing",
-      "kind": "characters | animals | forms",
-      "notes": "What is drawn without a photo. Use forms for a group. Default characters."
+      "kind": "people | animals | forms | worlds | signals",
+      "notes": "What is drawn without a photo. Use forms for a group. Default people."
     },
     {
       "name": "onOpenPicture",

@@ -1,14 +1,15 @@
-import { createElement, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
 
 import { writeDevicePageAddress } from '../device-page'
 import { AppGround } from './app-ground'
 import type { DevicePieceProps, DeviceWindowProps } from './device-window'
+import { createShownControl } from './first-control'
 import { adoptValue, packValues, unpackValues } from './sent-values'
 import type { StageState } from './stage-state'
 
-interface SentState extends Omit<StageState, 'changedValues'> {
+interface SentState extends Omit<StageState, 'changedValues' | 'shownControl'> {
   sentValues: ReturnType<typeof packValues>
 }
 
@@ -38,10 +39,20 @@ export function DeviceWindow({
 }: DeviceWindowProps) {
   const frame = useRef<HTMLIFrameElement>(null)
   const [moment, setMoment] = useState<ScreenMoment>('picture')
+  const [isPageIdle, setIsPageIdle] = useState(false)
 
   function removePicture() {
     setMoment('alive')
   }
+
+  // The page itself comes first. The windows of its devices load after it.
+  useEffect(function waitForThePage() {
+    const task = whenIdle(function openWindow() {
+      setIsPageIdle(true)
+    })
+
+    return task.cancel
+  }, [])
 
   useEffect(function keepDeviceInStep() {
     function changeFromDevice(settingId: string, nextValue: unknown) {
@@ -56,7 +67,9 @@ export function DeviceWindow({
       }
 
       deviceWindow.touchmadeStageState = {
-        ...stageState,
+        themeMode: stageState.themeMode,
+        direction: stageState.direction,
+        playCount: stageState.playCount,
         sentValues: packValues(playground, stageState.changedValues),
         onChange: changeFromDevice,
       }
@@ -81,7 +94,11 @@ export function DeviceWindow({
   })
 
   return (
-    <View aria-busy={moment == 'picture'} style={looks.device}>
+    <View
+      aria-busy={moment == 'picture'}
+      style={looks.device}
+      testID="app-screen"
+    >
       {/* It can't be used yet, so nobody loses what they did on it. */}
       {moment != 'alive' && (
         <View aria-hidden inert style={looks.picture}>
@@ -93,27 +110,56 @@ export function DeviceWindow({
         </View>
       )}
 
-      {createElement('iframe', {
-        ref: frame,
-        src: writeDevicePageAddress(),
-        style: {
-          position: 'relative',
-          width: '100%',
-          height: '100%',
-          border: 0,
-          opacity: Number(moment != 'picture'),
-          transition: 'opacity .24s',
-        },
-        title,
-        onTransitionEnd: removePicture,
-      })}
+      {isPageIdle && (
+        <iframe
+          ref={frame}
+          src={writeDevicePageAddress()}
+          style={{ ...frameLooks, opacity: Number(moment != 'picture') }}
+          title={title}
+          onTransitionEnd={removePicture}
+        />
+      )}
     </View>
   )
+}
+
+const frameLooks = {
+  position: 'relative',
+  width: '100%',
+  height: '100%',
+  border: 0,
+  transition: 'opacity .24s',
+} as const
+
+const LONGEST_WAIT_FOR_IDLE = 1500
+
+function whenIdle(startTask: () => void) {
+  // Safari doesn't have it.
+  if (typeof window.requestIdleCallback != 'function') {
+    const timer = setTimeout(startTask, LONGEST_WAIT_FOR_IDLE)
+
+    return {
+      cancel: function cancel() {
+        clearTimeout(timer)
+      },
+    }
+  }
+
+  const task = window.requestIdleCallback(startTask, {
+    timeout: LONGEST_WAIT_FOR_IDLE,
+  })
+
+  return {
+    cancel: function cancel() {
+      window.cancelIdleCallback(task)
+    },
+  }
 }
 
 // What the window above loads: only the component, on the ground of an app.
 export function DevicePiece({ showcase, playground }: DevicePieceProps) {
   const [sentState, setSentState] = useState(readSentState)
+  const [shownControl] = useState(createShownControl)
   const themeMode = sentState?.themeMode
 
   useEffect(function followStage() {
@@ -152,6 +198,7 @@ export function DevicePiece({ showcase, playground }: DevicePieceProps) {
       showcase={showcase}
       stageState={{
         ...stageState,
+        shownControl,
         changedValues: unpackValues(playground, sentValues),
       }}
     />

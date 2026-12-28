@@ -1,12 +1,31 @@
 import Svg, { Path } from 'react-native-svg'
 
+import { EndlessMove } from './endless-move'
+import type { MoveStop } from './endless-move-stops'
 import { mixAmounts, useGlide } from './use-glide'
+import { useReducedMotion } from './use-reduced-motion'
 
 interface PlayPauseMarkProps {
   playing: boolean
+  // Playing was asked for, and the sound is still on its way.
+  loading?: boolean
   color: string
   side: number
 }
+
+interface LoadingMarkProps {
+  color: string
+  side: number
+}
+
+const TURN: MoveStop[] = [
+  { rotateDegrees: 0 },
+  { rotateDegrees: 360, milliseconds: 900 },
+]
+const CALM_TURN: MoveStop[] = [
+  { rotateDegrees: 0 },
+  { rotateDegrees: 360, milliseconds: 3000 },
+]
 
 interface TrackMarkProps {
   direction: 'back' | 'forward'
@@ -25,9 +44,18 @@ const PAUSE_CORNERS = [
   18.5,
 ]
 
-export function PlayPauseMark({ playing, color, side }: PlayPauseMarkProps) {
+export function PlayPauseMark({
+  playing,
+  loading = false,
+  color,
+  side,
+}: PlayPauseMarkProps) {
   const target = pickCorners(playing)
   const corners = useGlide({ start: target, target, mix: mixAmounts })
+
+  if (playing && loading) {
+    return <LoadingMark color={color} side={side} />
+  }
 
   return (
     <Svg height={side} viewBox="0 0 24 24" width={side}>
@@ -39,6 +67,30 @@ export function PlayPauseMark({ playing, color, side }: PlayPauseMarkProps) {
         strokeWidth={1.8}
       />
     </Svg>
+  )
+}
+
+// As large as the mark it stands in for, so nothing moves.
+export function LoadingMark({ color, side }: LoadingMarkProps) {
+  const isMotionReduced = useReducedMotion()
+  let stops = TURN
+
+  if (isMotionReduced) {
+    stops = CALM_TURN
+  }
+
+  return (
+    <EndlessMove stops={stops} style={{ width: side, height: side }}>
+      <Svg height={side} viewBox="0 0 24 24" width={side}>
+        <Path
+          d="M12 4.5A7.5 7.5 0 1 1 4.5 12"
+          fill="none"
+          stroke={color}
+          strokeLinecap="round"
+          strokeWidth={2.4}
+        />
+      </Svg>
+    </EndlessMove>
   )
 }
 

@@ -10,7 +10,7 @@ import { ScreenPicture } from 'touchmade/screen-picture'
 import { type Person, pictureWords } from './messages-data'
 
 interface PortraitScreenProps {
-  person: Pick<Person, 'id' | 'name' | 'isGroup'>
+  person: Pick<Person, 'id' | 'name' | 'isGroup' | 'face'>
   // A photo of any size. Without it, the name gets its own drawing.
   picture?: ReactNode
   insets: ScreenInsets
@@ -27,7 +27,7 @@ export function PortraitScreen({
   onBack,
 }: PortraitScreenProps) {
   const design = useDesign()
-  let drawing: AvatarDrawingFamily = 'characters'
+  let drawing: AvatarDrawingFamily = 'people'
 
   if (person.isGroup) {
     drawing = 'forms'
@@ -58,6 +58,7 @@ export function PortraitScreen({
                   <ScreenPicture
                     drawing={drawing}
                     name={person.name}
+                    person={person.face}
                     picture={picture}
                     side={PORTRAIT_SIDE}
                   />

@@ -15,6 +15,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { FlyingPicture } from './flying-picture'
 import type { SharedWords } from './language'
+import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
@@ -30,6 +31,7 @@ import { type UserNameCheck, useUserNameCheck } from './use-user-name-check'
 import { useWords } from './use-words'
 import { cleanUserName, SHORTEST_USER_NAME } from './user-name'
 
+export type { DrawnPerson } from './people-description'
 export type { UserNameCheck } from './use-user-name-check'
 
 // The app's list of words knows the words of the controls it uses, and no others.
@@ -94,6 +96,8 @@ interface EditProfileScreenProps {
   defaultProfile?: EditedProfile
   // A photo of any size, cut round. Without it, the name gets its own drawing.
   picture?: ReactNode
+  // How that drawing looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
   // Inside of a FlyingPictureRoom, the picture flies from and to other screens
   // that show one with this id.
   flyingPictureId?: string | undefined
@@ -110,6 +114,7 @@ interface EditProfileScreenProps {
 export function EditProfileScreen({
   defaultProfile = EMPTY_PROFILE,
   picture,
+  person,
   flyingPictureId,
   aboutLength = 160,
   words: ownWords,
@@ -337,6 +342,7 @@ export function EditProfileScreen({
         <FlyingPicture id={flyingPictureId} side={PICTURE_SIDE}>
           <ScreenPicture
             name={drawnName}
+            person={person}
             picture={picture}
             side={PICTURE_SIDE}
           />
@@ -388,7 +394,6 @@ export function EditProfileScreen({
 
 interface PictureButtonProps {
   label: string
-  // The picture.
   children: ReactNode
   onPress: (() => void) | undefined
 }

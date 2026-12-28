@@ -14,6 +14,8 @@ import {
 import { ScreenFrame, type ScreenInsets } from 'touchmade/screen-frame'
 import { ScreenRow, ScreenRowGroup } from 'touchmade/screen-row'
 
+import { silenceSounds } from '@/sound/one-at-a-time'
+
 import { CameraScreen } from './camera-screen'
 import { listSharedFiles } from './chat-rules'
 import { ChatScreen } from './chat-screen'
@@ -32,7 +34,6 @@ import { useAttachments } from './use-attachments'
 import { useCall } from './use-call'
 import { useChats } from './use-chats'
 import { useDictation } from './use-dictation'
-import { silenceSounds } from './use-sound-player'
 
 type MessagesScreen =
   | { name: 'inbox' }
@@ -478,7 +479,7 @@ export function MessagesWalk({
           callId={personId}
           insets={insets}
           note={messagesWords.callNote}
-          person={{ name: chat.person.name }}
+          person={{ name: chat.person.name, person: chat.person.face }}
           onAccept={async function accept(answeredKind) {
             await new Promise(function connect(finish) {
               setTimeout(finish, CONNECT_MILLISECONDS)
@@ -676,8 +677,9 @@ function NewMessageScreen({
       onBack={onBack}
     >
       <ScreenRowGroup>
-        {peopleByName.map(function showPerson({ id, name, line, isGroup }) {
-          let drawing: AvatarDrawingFamily = 'characters'
+        {peopleByName.map(function showPerson(person) {
+          const { id, name, line, isGroup, face } = person
+          let drawing: AvatarDrawingFamily = 'people'
 
           if (isGroup) {
             drawing = 'forms'
@@ -687,7 +689,14 @@ function NewMessageScreen({
             <ScreenRow
               key={id}
               line={line}
-              sign={<Avatar drawing={drawing} entrance="none" name={name} />}
+              sign={
+                <Avatar
+                  drawing={drawing}
+                  entrance="none"
+                  name={name}
+                  person={face}
+                />
+              }
               title={name}
               onPress={function choose() {
                 onChoose(id)

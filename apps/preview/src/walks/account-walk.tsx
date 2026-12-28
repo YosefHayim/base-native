@@ -23,6 +23,7 @@ import { UnlockScreen } from 'touchmade/unlock-screen'
 import { WelcomeScreen } from 'touchmade/welcome-screen'
 
 import { exampleApp, waitLikeANetwork } from '@/docs/example-app'
+import { giveFace } from '@/docs/example-people'
 import { boardQuestions } from '@/docs/team-board-example'
 import { welcomePages } from '@/docs/welcome-pictures-example'
 
@@ -465,7 +466,7 @@ export function AccountWalk({
       setTimeout(moves.goBack, GOOD_NEWS_MILLISECONDS)
     }
 
-    const person = { name: readFirstName(member.account.name) }
+    const person = giveFace({ name: readFirstName(member.account.name) })
 
     if (kind == 'face') {
       return (
@@ -657,7 +658,7 @@ export function AccountWalk({
             friends={member.friends}
             insets={insets}
             link={copy.invitation.link}
-            person={{ name: member.account.name }}
+            person={giveFace({ name: member.account.name })}
             words={copy.invite}
             onBack={moves.goBack}
             onShare={server.inviteFriends}

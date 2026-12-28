@@ -1,9 +1,14 @@
 import { expect, test } from 'vitest'
 
-import { placePhones } from './phone-places'
+import { pickPhonesThatFit, placePhones } from './phone-places'
 
 const wideRoom = { width: 1104, height: 530 }
 const phoneRoom = { width: 358, height: 470 }
+
+test('a wide window starts with both phones, a narrow one with the iPhone', function startsWithWhatFits() {
+  expect(pickPhonesThatFit(wideRoom.width)).toBe('both')
+  expect(pickPhonesThatFit(phoneRoom.width)).toBe('iphone')
+})
 
 test('two phones stand beside each other and fit in the room', function fitsTwo() {
   const { phoneWidth, rowWidth, places } = placePhones({

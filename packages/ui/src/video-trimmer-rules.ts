@@ -73,6 +73,19 @@ export function fitRange(range: TrimRange, limits: TrimLimits): TrimRange {
   return writeSeconds(start, end, limits.frameRate)
 }
 
+// Less than a frame is only rounding, and not worth telling the app.
+export function isCutToFit(
+  given: TrimRange,
+  fitted: TrimRange,
+  frameRate: number,
+): boolean {
+  const oneFrame = 1 / frameRate
+  const movedStart = Math.abs(given.start - fitted.start)
+  const movedEnd = Math.abs(given.end - fitted.end)
+
+  return movedStart >= oneFrame || movedEnd >= oneFrame
+}
+
 // At the shortest length the handle stops. At the longest one it takes the
 // other handle along, so the chosen part slides over the video.
 export function moveHandle(move: HandleMove, limits: TrimLimits): MovedHandle {

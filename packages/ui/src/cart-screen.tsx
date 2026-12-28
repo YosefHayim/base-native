@@ -298,6 +298,7 @@ export function CartScreen({
         }
         line={words.emptyLine}
         picture={<OrderPicture scene={cartScene} />}
+        placement="middle"
         title={words.emptyTitle}
       />
     )

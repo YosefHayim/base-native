@@ -75,7 +75,7 @@
     {
       "name": "person",
       "kind": "SettingsPerson",
-      "notes": "{ name, line, picture, flyingPictureId, onPress }: whose settings these are. The picture can have any size and is cut round at 56. With flyingPictureId it flies to the profile, as the conversation screen explains."
+      "notes": "{ name, line, picture, person, flyingPictureId, onPress }: whose settings these are. The picture can have any size and is cut round at 56. Without one, person is how their drawn face looks, as in Avatar. With flyingPictureId it flies to the profile, as the conversation screen explains."
     },
     {
       "name": "version",

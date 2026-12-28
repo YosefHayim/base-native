@@ -1,122 +1,151 @@
 {
   "title": "Page header",
-  "description": "The top of a page: a breadcrumb trail, a title, a supporting line, and two actions. Layouts add a picture, a band, or center the title.",
-  "pageTitle": "Morning roast",
-  "supporting": "Beans from this week's delivery, ready for the board.",
-  "secondary": "Share",
-  "primary": "Publish",
-  "crumbHome": "Kitchen",
-  "crumbSection": "Roasts",
-  "crumbPage": "Morning roast",
-  "imageAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
-  "imageLabel": "Grapefruit slice",
-  "fallbackLetters": "MR",
-  "casesTitle": "Cases",
-  "casesNote": "layout adds a picture, a band, or centers the title.",
-  "simpleName": "Simple",
-  "simpleApi": "layout=\"simple\"",
-  "avatarName": "Avatar",
-  "avatarApi": "layout=\"avatar\"",
-  "bannerName": "Banner",
-  "bannerApi": "layout=\"banner\"",
-  "bannerAvatarName": "Banner and avatar",
-  "bannerAvatarApi": "layout=\"bannerAvatar\"",
-  "bannerCenteredName": "Centered",
-  "bannerCenteredApi": "layout=\"bannerCentered\"",
-  "bannerAvatarCenteredName": "Centered avatar",
-  "bannerAvatarCenteredApi": "layout=\"bannerAvatarCentered\"",
+  "description": "The top of one page. While people scroll, the picture, the title and the main action move into the bar one after the other, so nothing they need is lost.",
+  "crumbs": [
+    { "id": "trips", "label": "Trips", "detail": "4" },
+    { "id": "madeira", "label": "Madeira 2027", "detail": "9 days" },
+    { "id": "walks", "label": "Walks", "detail": "5" },
+    { "id": "green-gorge", "label": "Green gorge" }
+  ],
+  "showcaseTitle": "Green gorge walk",
+  "showcaseOpenLine": "17 July 2027, 6 of 8 places taken",
+  "showcaseJoinedLine": "17 July 2027, you are number 7 of 8",
+  "join": "Join",
+  "leave": "Leave",
+  "share": "Share",
+  "pictureLabel": "A waterfall in a green gorge",
+  "planTitle": "The day",
+  "plan": [
+    { "time": "08:30", "words": "Bus from the harbour" },
+    { "time": "09:40", "words": "Start at the forest house" },
+    { "time": "11:15", "words": "Two tunnels, bring a light" },
+    { "time": "12:30", "words": "Lunch at the waterfall" },
+    { "time": "15:00", "words": "Back at the forest house" },
+    { "time": "16:10", "words": "Bus to the harbour" }
+  ],
+  "bringTitle": "To bring",
+  "bring": [
+    "Shoes with a good sole",
+    "A rain jacket, the path is wet",
+    "Two litres of water",
+    "A torch for the tunnels"
+  ],
+  "guideTitle": "The guide",
+  "guideWords": "Inês has walked this path for eleven years and knows where the chaffinches wait for bread.",
+  "scrollingTitle": "On a page that scrolls",
+  "scrollingNote": "Give it the page and it holds the scrolling. Your own long list can drive it too.",
+  "plainName": "Without a picture",
+  "plainApi": "title, crumbs, primaryLabel",
+  "expensesTitle": "What we spent",
+  "expensesLine": "€1,284 so far, shared by four",
+  "addExpense": "Add",
+  "expensesCrumbs": [
+    { "id": "madeira", "label": "Madeira 2027" },
+    { "id": "expenses", "label": "What we spent" }
+  ],
+  "expenses": [
+    { "label": "Ferry tickets", "detail": "€96" },
+    { "label": "House, first half", "detail": "€420" },
+    { "label": "Groceries, Sunday", "detail": "€74" },
+    { "label": "Rental car", "detail": "€310" },
+    { "label": "Petrol", "detail": "€48" },
+    { "label": "Dinner by the harbour", "detail": "€112" },
+    { "label": "Boat trip", "detail": "€140" },
+    { "label": "Groceries, Wednesday", "detail": "€61" },
+    { "label": "Parking", "detail": "€23" }
+  ],
+  "listName": "Your own list",
+  "listApi": "scroll={usePageHeaderScroll()}\nPageHeaderTop",
+  "listTitle": "All photos",
+  "listLine": "240 from the nine days",
+  "listRow": "Photo",
+  "photosPictureLabel": "Mountain tops above the clouds",
+  "stillTitle": "On a page that stands still",
+  "stillNote": "Without a page inside, it is only the top. With room for both, the words stand beside the picture.",
+  "stillName": "With room to the side",
+  "stillApi": "picture, no children",
+  "headlandCrumbs": [
+    { "id": "trips", "label": "Trips", "detail": "4" },
+    { "id": "madeira", "label": "Madeira 2027", "detail": "9 days" },
+    { "id": "walks", "label": "Walks", "detail": "5" },
+    { "id": "headland", "label": "Headland" }
+  ],
+  "headlandTitle": "Eastern headland",
+  "headlandLine": "Wednesday 21 July 2027. Easy, 7 km, no shade, so we start at eight.",
+  "headlandLabel": "A bare headland in the sea",
   "installCommand": "npx touchmade add page-header",
   "manualImport": "import { PageHeader } from 'touchmade/page-header'",
-  "codeSample": "import { PageHeader } from 'touchmade/page-header'\n\nexport function PageHeaderSample() {\n  return (\n    <PageHeader\n      crumbs={[{ id: \"Label\", label: \"Name\" }]}\n      layout=\"simple\"\n      picture={{\n        fallbackLetters: \"Label\",\n        imageAddress: \"Label\",\n        imageLabel: \"Label\"\n      }}\n      primaryLabel=\"Label\"\n      secondaryLabel=\"Label\"\n      description=\"Label\"\n      title=\"Title\"\n    />\n  )\n}",
+  "codeSample": "import { Image, Text } from 'react-native'\nimport { PageHeader } from 'touchmade/page-header'\n\nconst crumbs = [\n  { id: 'trips', label: 'Trips' },\n  { id: 'walks', label: 'Walks' },\n  { id: 'gorge', label: 'Green gorge' },\n]\n\nconst wholePlace = { flex: 1 }\n\nexport function WalkPage() {\n  function openPage(id: string) {\n    // Go to the page with this id.\n  }\n\n  function join() {\n    // Take a place on the walk.\n  }\n\n  return (\n    <PageHeader\n      crumbs={crumbs}\n      description=\"Saturday 17 July 2027\"\n      onCrumbPress={openPage}\n      onPrimaryPress={join}\n      picture={\n        <Image\n          alt=\"A waterfall in a green gorge\"\n          source={{ uri: 'https://example.com/gorge.jpg' }}\n          style={wholePlace}\n        />\n      }\n      primaryLabel=\"Join\"\n      title=\"Green gorge walk\"\n    >\n      <Text>Bus from the harbour at 08:30</Text>\n    </PageHeader>\n  )\n}",
   "api": [
     {
-      "name": "crumbs",
-      "kind": "readonly PageHeaderCrumb[]",
-      "notes": "Trail of page names; the last one is this page. Required."
-    },
-    {
-      "name": "layout",
-      "kind": "PageHeaderLayout",
-      "notes": "Chooses the banner, the picture and whether content is centered. Required."
-    },
-    {
-      "name": "picture",
-      "kind": "PageHeaderPicture | null",
-      "notes": "Round picture, shown only in avatar layouts. Required."
-    },
-    {
-      "name": "primaryLabel",
+      "name": "title",
       "kind": "string",
-      "notes": "Words on the main button. Required."
-    },
-    {
-      "name": "secondaryLabel",
-      "kind": "string",
-      "notes": "Words on the second button. Required."
-    },
-    {
-      "name": "style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
+      "notes": "What the page is about. Required."
     },
     {
       "name": "description",
       "kind": "string",
-      "notes": "Smaller line of text under the title. Required."
+      "notes": "A line or two under the title."
     },
     {
-      "name": "title",
+      "name": "picture",
+      "kind": "ReactNode",
+      "notes": "A photo, a map or a drawing that fills the place it gets, 16 to 10. It shrinks into the bar."
+    },
+    {
+      "name": "crumbs",
+      "kind": "readonly Crumb[]",
+      "notes": "The way to this page, as in Breadcrumb. The last one is this page."
+    },
+    {
+      "name": "onCrumbPress",
+      "kind": "(id: string) => void",
+      "notes": "Called with the page someone wants to go back to."
+    },
+    {
+      "name": "primaryLabel",
       "kind": "string",
-      "notes": "Main heading text. Required."
+      "notes": "Words on the main button. It stays within reach in the bar."
     },
     {
       "name": "onPrimaryPress",
       "kind": "() => void",
-      "notes": "Called when the primary button is pressed."
+      "notes": "Called when the main button is pressed, large or in the bar."
+    },
+    {
+      "name": "secondaryLabel",
+      "kind": "string",
+      "notes": "Words on a second, quieter button. It scrolls away with the page."
     },
     {
       "name": "onSecondaryPress",
       "kind": "() => void",
-      "notes": "Called when the secondary button is pressed."
+      "notes": "Called when the second button is pressed."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The page. With it the header holds the scrolling and needs a height, such as the screen's. Without it the header stands still."
+    },
+    {
+      "name": "scroll",
+      "kind": "PageHeaderScroll",
+      "notes": "From usePageHeaderScroll, when your own list scrolls. The list takes scroll.onScroll, and PageHeaderTop as its first part."
+    },
+    {
+      "name": "topInset",
+      "kind": "number",
+      "notes": "Height of the phone's status bar over the header. Default 0."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside."
     },
     {
       "name": "entrance",
       "kind": "EntrancePreset",
       "notes": "Default: the design, or else rise. Plays when it mounts."
-    }
-  ],
-  "showcaseCrumbs": [
-    {
-      "id": "projects",
-      "label": "Projects"
-    },
-    {
-      "id": "library",
-      "label": "Library"
-    }
-  ],
-  "showcaseTitle": "Riverside reading room",
-  "showcaseOpenLine": "Fit-out, 1 of 3 tasks done. Due 30 June 2027.",
-  "showcaseDoneLine": "All 3 tasks done. Ready to hand over.",
-  "showcaseComplete": "Mark complete",
-  "showcaseReopen": "Reopen",
-  "showcaseShowOpen": "Open only",
-  "showcaseShowAll": "Show all",
-  "showcaseDone": "Done",
-  "showcaseOpen": "Open",
-  "showcaseNothingOpen": "Nothing left open",
-  "showcaseTasks": [
-    {
-      "name": "Build the window bench",
-      "isDone": true
-    },
-    {
-      "name": "Fit the shelving",
-      "isDone": false
-    },
-    {
-      "name": "Hang the reading lamps",
-      "isDone": false
     }
   ]
 }

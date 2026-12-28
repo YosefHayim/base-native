@@ -1,3 +1,4 @@
+import type { ComponentRef, Ref } from 'react'
 import { Text, type TextProps, View, type ViewProps } from 'react-native'
 
 import type { WindowLook } from './window-look'
@@ -7,6 +8,7 @@ import { useWindowLooks, WindowRules } from './window-rules'
 // paddingHorizontal. The widest window comes first.
 interface WindowBoxProps extends ViewProps {
   id: string
+  ref?: Ref<ComponentRef<typeof View>>
   windowLooks: readonly WindowLook[]
 }
 

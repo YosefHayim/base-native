@@ -260,7 +260,7 @@ export function ChatScreen({
           group={person.isGroup}
           insets={insets}
           messages={messages}
-          person={{ name: person.name, line, presence }}
+          person={{ name: person.name, person: person.face, line, presence }}
           typingNames={chat.typingNames}
           listMessageTools={listTools}
           showFieldActions={showFieldTools}

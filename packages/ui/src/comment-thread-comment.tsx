@@ -251,6 +251,7 @@ export function CommentFace({ author, isDeleted = false }: CommentFaceProps) {
       blinks={false}
       entrance="none"
       name={author.name}
+      person={author.person}
       style={isDeleted && looks.fadedFace}
     >
       {author.picture != null && <AvatarImage src={author.picture} />}

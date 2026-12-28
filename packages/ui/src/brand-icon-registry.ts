@@ -4,26 +4,46 @@ const BRAND_ICON_NAMES = [
   'amazon',
   'appgallery',
   'apple',
+  'bolt',
+  'bun',
+  'chatgpt',
+  'claude',
+  'copilot',
+  'cursor',
+  'deepseek',
   'discord',
   'dribble',
   'dropbox',
   'facebook',
   'figma',
   'galaxy-store',
+  'gemini',
   'github',
   'gitlab',
   'google',
   'google-play',
+  'grok',
+  'kimi',
   'line',
   'linkedin',
+  'lovable',
+  'meta-ai',
   'microsoft',
+  'mistral',
   'notion',
+  'npm',
+  'perplexity',
+  'pnpm',
+  'qwen',
   'reddit',
   'slack',
   'spotify',
   'tiktok',
   'twitch',
   'twitter',
+  'v0',
+  'vscode',
+  'yarn',
   'zoom',
 ] as const
 
@@ -60,19 +80,175 @@ const SOCIAL_SYMBOL_SOURCE =
   'https://github.com/YosefHayim/touchmade/blob/9b96727/packages/ui/src/social-button.tsx'
 const SIMPLE_ICONS_APPGALLERY_SOURCE =
   'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/appgallery.svg'
-const SVGL_GOOGLE_PLAY_SOURCE = 'https://svgl.app/library/googleplay.svg'
+const SIMPLE_ICONS_NPM_SOURCE =
+  'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/npm.svg'
+const SIMPLE_ICONS_PNPM_SOURCE =
+  'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/pnpm.svg'
+const SIMPLE_ICONS_YARN_SOURCE =
+  'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/yarn.svg'
+const SIMPLE_ICONS_BUN_SOURCE =
+  'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/bun.svg'
+const OPEN_LOGOS_GOOGLE_PLAY_SOURCE =
+  'https://github.com/gilbarbara/logos/blob/main/logos/google-play-icon.svg'
+const OPEN_LOGOS_SLACK_SOURCE =
+  'https://github.com/gilbarbara/logos/blob/main/logos/slack-icon.svg'
+const BOOTSTRAP_ICONS_AMAZON_SOURCE =
+  'https://github.com/twbs/icons/blob/main/icons/amazon.svg'
+const OPEN_LOGOS_ZOOM_SOURCE =
+  'https://github.com/gilbarbara/logos/blob/main/logos/zoom-icon.svg'
 const VK_ICONS_GALAXY_STORE_SOURCE =
   'https://commons.wikimedia.org/wiki/File:VK_icons_galaxy_store_button_en_40.svg'
 const BRAND_USAGE =
   'Brand assets remain trademarks of their owners; follow the linked guidelines.'
+const YARN_LICENSE =
+  'CC BY 4.0, copyright the Yarn contributors. The logo remains a trademark.'
 const GOOGLE_PLAY_SOURCE =
   'https://partnermarketinghub.withgoogle.com/brands/google-play/visual-identity/primary-logos/'
 
+const SIMPLE_ICONS_FOLDER =
+  'https://github.com/simple-icons/simple-icons/blob/16.41.0/icons'
+const LOBE_ICONS_FOLDER =
+  'https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons'
+
 const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
+  bolt: {
+    color: '#000000',
+    license: BRAND_USAGE,
+    source: 'https://bolt.new/static/favicon.svg',
+    svg: BRAND_ICON_SVGS.bolt.svg,
+    monoSvg: BRAND_ICON_SVGS.bolt.monoSvg,
+    title: 'Bolt',
+  },
+  chatgpt: {
+    color: '#000000',
+    guidelines: 'https://openai.com/brand/',
+    license: BRAND_USAGE,
+    source: `${LOBE_ICONS_FOLDER}/openai.svg`,
+    svg: BRAND_ICON_SVGS.chatgpt.svg,
+    monoSvg: BRAND_ICON_SVGS.chatgpt.monoSvg,
+    title: 'ChatGPT',
+  },
+  claude: {
+    color: '#d97757',
+    license: BRAND_USAGE,
+    source: `${SIMPLE_ICONS_FOLDER}/claude.svg`,
+    svg: BRAND_ICON_SVGS.claude.svg,
+    monoSvg: BRAND_ICON_SVGS.claude.monoSvg,
+    title: 'Claude',
+  },
+  copilot: {
+    color: '#0588f7',
+    license: BRAND_USAGE,
+    source: `${LOBE_ICONS_FOLDER}/copilot-color.svg`,
+    svg: BRAND_ICON_SVGS.copilot.svg,
+    monoSvg: BRAND_ICON_SVGS.copilot.monoSvg,
+    title: 'Copilot',
+  },
+  cursor: {
+    color: '#000000',
+    guidelines: 'https://cursor.com/brand',
+    license: BRAND_USAGE,
+    source: `${SIMPLE_ICONS_FOLDER}/cursor.svg`,
+    svg: BRAND_ICON_SVGS.cursor.svg,
+    monoSvg: BRAND_ICON_SVGS.cursor.monoSvg,
+    title: 'Cursor',
+  },
+  deepseek: {
+    color: '#4d6bfe',
+    license: BRAND_USAGE,
+    source: `${SIMPLE_ICONS_FOLDER}/deepseek.svg`,
+    svg: BRAND_ICON_SVGS.deepseek.svg,
+    monoSvg: BRAND_ICON_SVGS.deepseek.monoSvg,
+    title: 'DeepSeek',
+  },
+  gemini: {
+    color: '#3186ff',
+    license: BRAND_USAGE,
+    source: `${LOBE_ICONS_FOLDER}/gemini-color.svg`,
+    svg: BRAND_ICON_SVGS.gemini.svg,
+    monoSvg: BRAND_ICON_SVGS.gemini.monoSvg,
+    title: 'Gemini',
+  },
+  grok: {
+    color: '#000000',
+    license: BRAND_USAGE,
+    source: `${LOBE_ICONS_FOLDER}/grok.svg`,
+    svg: BRAND_ICON_SVGS.grok.svg,
+    monoSvg: BRAND_ICON_SVGS.grok.monoSvg,
+    title: 'Grok',
+  },
+  kimi: {
+    color: '#1783ff',
+    guidelines: 'https://moonshotai.github.io/Branding-Guide',
+    license: BRAND_USAGE,
+    source: `${LOBE_ICONS_FOLDER}/kimi-color.svg`,
+    svg: BRAND_ICON_SVGS.kimi.svg,
+    monoSvg: BRAND_ICON_SVGS.kimi.monoSvg,
+    title: 'Kimi',
+  },
+  lovable: {
+    color: '#fe4230',
+    license: BRAND_USAGE,
+    source: `${LOBE_ICONS_FOLDER}/lovable-color.svg`,
+    svg: BRAND_ICON_SVGS.lovable.svg,
+    monoSvg: BRAND_ICON_SVGS.lovable.monoSvg,
+    title: 'Lovable',
+  },
+  'meta-ai': {
+    color: '#aa5aff',
+    guidelines: 'https://www.facebook.com/brand/resources/meta/company-brand',
+    license: BRAND_USAGE,
+    source: `${LOBE_ICONS_FOLDER}/metaai-color.svg`,
+    svg: BRAND_ICON_SVGS['meta-ai'].svg,
+    monoSvg: BRAND_ICON_SVGS['meta-ai'].monoSvg,
+    title: 'Meta AI',
+  },
+  mistral: {
+    color: '#fa500f',
+    license: BRAND_USAGE,
+    source: `${LOBE_ICONS_FOLDER}/mistral-color.svg`,
+    svg: BRAND_ICON_SVGS.mistral.svg,
+    monoSvg: BRAND_ICON_SVGS.mistral.monoSvg,
+    title: 'Mistral',
+  },
+  perplexity: {
+    color: '#1fb8cd',
+    license: BRAND_USAGE,
+    source: `${SIMPLE_ICONS_FOLDER}/perplexity.svg`,
+    svg: BRAND_ICON_SVGS.perplexity.svg,
+    monoSvg: BRAND_ICON_SVGS.perplexity.monoSvg,
+    title: 'Perplexity',
+  },
+  qwen: {
+    color: '#6950ef',
+    license: BRAND_USAGE,
+    source: `${SIMPLE_ICONS_FOLDER}/qwen.svg`,
+    svg: BRAND_ICON_SVGS.qwen.svg,
+    monoSvg: BRAND_ICON_SVGS.qwen.monoSvg,
+    title: 'Qwen',
+  },
+  v0: {
+    color: '#000000',
+    license: BRAND_USAGE,
+    source: `${SIMPLE_ICONS_FOLDER}/v0.svg`,
+    svg: BRAND_ICON_SVGS.v0.svg,
+    monoSvg: BRAND_ICON_SVGS.v0.monoSvg,
+    title: 'v0',
+  },
+  vscode: {
+    color: '#007acc',
+    guidelines: 'https://code.visualstudio.com/brand',
+    license: BRAND_USAGE,
+    source:
+      'https://github.com/gilbarbara/logos/blob/main/logos/visual-studio-code.svg',
+    svg: BRAND_ICON_SVGS.vscode.svg,
+    monoSvg: BRAND_ICON_SVGS.vscode.monoSvg,
+    title: 'VS Code',
+  },
   amazon: {
     color: '#ff9900',
     license: BRAND_USAGE,
-    source: SOCIAL_SYMBOL_SOURCE,
+    source: BOOTSTRAP_ICONS_AMAZON_SOURCE,
     svg: BRAND_ICON_SVGS.amazon.svg,
     monoSvg: BRAND_ICON_SVGS.amazon.monoSvg,
     title: 'Amazon',
@@ -93,6 +269,15 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     svg: BRAND_ICON_SVGS.apple.svg,
     monoSvg: BRAND_ICON_SVGS.apple.monoSvg,
     title: 'Apple',
+  },
+  bun: {
+    color: '#000000',
+    guidelines: 'https://bun.sh/press-kit',
+    license: BRAND_USAGE,
+    source: SIMPLE_ICONS_BUN_SOURCE,
+    svg: BRAND_ICON_SVGS.bun.svg,
+    monoSvg: BRAND_ICON_SVGS.bun.monoSvg,
+    title: 'Bun',
   },
   discord: {
     color: '#5865f2',
@@ -177,7 +362,7 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     color: '#414141',
     guidelines: GOOGLE_PLAY_SOURCE,
     license: BRAND_USAGE,
-    source: SVGL_GOOGLE_PLAY_SOURCE,
+    source: OPEN_LOGOS_GOOGLE_PLAY_SOURCE,
     svg: BRAND_ICON_SVGS['google-play'].svg,
     monoSvg: BRAND_ICON_SVGS['google-play'].monoSvg,
     title: 'Google Play',
@@ -216,6 +401,23 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     monoSvg: BRAND_ICON_SVGS.notion.monoSvg,
     title: 'Notion',
   },
+  npm: {
+    color: '#cb3837',
+    guidelines: 'https://docs.npmjs.com/policies/logos-and-usage',
+    license: BRAND_USAGE,
+    source: SIMPLE_ICONS_NPM_SOURCE,
+    svg: BRAND_ICON_SVGS.npm.svg,
+    monoSvg: BRAND_ICON_SVGS.npm.monoSvg,
+    title: 'npm',
+  },
+  pnpm: {
+    color: '#f69220',
+    license: BRAND_USAGE,
+    source: SIMPLE_ICONS_PNPM_SOURCE,
+    svg: BRAND_ICON_SVGS.pnpm.svg,
+    monoSvg: BRAND_ICON_SVGS.pnpm.monoSvg,
+    title: 'pnpm',
+  },
   reddit: {
     color: '#ff4500',
     guidelines: 'https://www.redditinc.com/brand',
@@ -229,7 +431,7 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     color: '#4a154b',
     guidelines: 'https://slack.com/brand-guidelines',
     license: BRAND_USAGE,
-    source: SOCIAL_SYMBOL_SOURCE,
+    source: OPEN_LOGOS_SLACK_SOURCE,
     svg: BRAND_ICON_SVGS.slack.svg,
     monoSvg: BRAND_ICON_SVGS.slack.monoSvg,
     title: 'Slack',
@@ -269,10 +471,19 @@ const brandIconDefinitions: Record<BrandIconName, BrandIconDefinition> = {
     monoSvg: BRAND_ICON_SVGS.twitter.monoSvg,
     title: 'Twitter',
   },
+  yarn: {
+    color: '#2c8ebb',
+    guidelines: 'https://github.com/yarnpkg/assets',
+    license: YARN_LICENSE,
+    source: SIMPLE_ICONS_YARN_SOURCE,
+    svg: BRAND_ICON_SVGS.yarn.svg,
+    monoSvg: BRAND_ICON_SVGS.yarn.monoSvg,
+    title: 'Yarn',
+  },
   zoom: {
     color: '#0b5cff',
     license: BRAND_USAGE,
-    source: SOCIAL_SYMBOL_SOURCE,
+    source: OPEN_LOGOS_ZOOM_SOURCE,
     svg: BRAND_ICON_SVGS.zoom.svg,
     monoSvg: BRAND_ICON_SVGS.zoom.monoSvg,
     title: 'Zoom',

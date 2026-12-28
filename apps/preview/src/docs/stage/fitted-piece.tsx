@@ -1,35 +1,42 @@
-import { type ReactNode, useState } from 'react'
-import { type LayoutChangeEvent, StyleSheet, View } from 'react-native'
+import type { ReactNode } from 'react'
+import { StyleSheet, View } from 'react-native'
 
+import { SMALLEST_HELPFUL_TIMES } from './stage-sizes'
 import type { StageRoom } from './stage-state'
+import { useDrawnSize } from './use-drawn-size'
+import { useWasBuiltAhead } from './use-was-built-ahead'
 
 interface FittedPieceProps {
   room: StageRoom
+  // While the room is only guessed, the piece waits with its own size.
+  isRoomKnown: boolean
   // The most it may grow, and the least it may shrink.
   mostTimes: number
-  leastTimes?: number
+  leastTimes: number
   // Takes all the width there is for a component, before it is fitted.
   isWide?: boolean
   children: ReactNode
 }
 
 const WIDEST_PIECE = 860
-const SMALLEST_HELPFUL_TIMES = 0.5
 
 // A small component comes closer until it fills its room, and a tall one steps
 // back, so that most people see all of it at once.
 export function FittedPiece({
   room,
+  isRoomKnown,
   mostTimes,
-  leastTimes = 1,
+  leastTimes,
   isWide = false,
   children,
 }: FittedPieceProps) {
-  const [ownSize, setOwnSize] = useState<StageRoom | null>(null)
+  const wasBuiltAhead = useWasBuiltAhead()
+  const { size: ownSize, viewRef, measure } = useDrawnSize()
+  const isWaiting = ownSize == null || isRoomKnown == false
   let times = 1
   let emptyEdge = 0
 
-  if (ownSize != null && ownSize.width > 0 && ownSize.height > 0) {
+  if (isWaiting == false) {
     const widthTimes = Math.max(1, room.width / ownSize.width)
     const heightTimes = room.height / ownSize.height
     const fittingTimes = Math.min(widthTimes, heightTimes, mostTimes)
@@ -44,18 +51,17 @@ export function FittedPiece({
     emptyEdge = (ownSize.height * (1 - times)) / 2
   }
 
-  function measure(layoutEvent: LayoutChangeEvent) {
-    setOwnSize(layoutEvent.nativeEvent.layout)
-  }
-
   return (
     <View
+      ref={viewRef}
       style={[
         looks.piece,
         isWide && looks.widePiece,
         // A smaller piece still keeps its old place, so the edges close in.
         { marginVertical: -emptyEdge, transform: [{ scale: times }] },
       ]}
+      // While it waits, EarlyFit has fitted it.
+      testID={isWaiting && wasBuiltAhead ? 'waiting-piece' : 'fitted-piece'}
       onLayout={measure}
     >
       {children}

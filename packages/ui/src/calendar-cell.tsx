@@ -1,4 +1,10 @@
-import { type ComponentRef, type ReactNode, useEffect, useRef } from 'react'
+import {
+  type ComponentRef,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useRef,
+} from 'react'
 import {
   type KeyDownEvent,
   Pressable,
@@ -21,6 +27,8 @@ interface CalendarCellProps {
   // Without it, the cell is an ordinary button that stands alone.
   keyboard: CellKeyboard | null
   onPress: () => void
+  // For a place that has to find the cell itself.
+  cellRef?: RefObject<ComponentRef<typeof View> | null>
   style: StyleProp<ViewStyle>
   children: ReactNode
 }
@@ -32,19 +40,21 @@ export function CalendarCell({
   isDisabled,
   keyboard,
   onPress,
+  cellRef,
   style,
   children,
 }: CalendarCellProps) {
-  const cellRef = useRef<ComponentRef<typeof View>>(null)
+  const ownRef = useRef<ComponentRef<typeof View>>(null)
+  const shownCell = cellRef ?? ownRef
 
   useEffect(
     function takeFocus() {
       if (keyboard?.shouldFocus) {
-        cellRef.current?.focus()
+        shownCell.current?.focus()
         keyboard.onFocusTaken()
       }
     },
-    [keyboard],
+    [shownCell, keyboard],
   )
 
   return (
@@ -55,7 +65,7 @@ export function CalendarCell({
       disabled={isDisabled}
       onKeyDown={keyboard?.onArrowKey}
       onPress={onPress}
-      ref={cellRef}
+      ref={shownCell}
       style={style}
       tabIndex={pickTabIndex(keyboard, isDisabled)}
     >

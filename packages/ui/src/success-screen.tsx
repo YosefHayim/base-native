@@ -16,7 +16,7 @@ import {
 
 import { Announcement } from './announcement'
 import { CopyButton } from './copy-button'
-import type { CopyHandler } from './copy-text'
+import type { CopyForApp } from './copy-text'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Illustration } from './illustration'
@@ -55,7 +55,7 @@ interface SuccessScreenProps {
   // A second, quiet way on, such as opening the booking.
   onMore?: (() => void) | undefined
   // A phone has no clipboard without a package, so the app copies.
-  onCopy?: CopyHandler | undefined
+  onCopy?: CopyForApp | undefined
   words?: Partial<SuccessWords> | undefined
   picture?: ReactNode
   insets?: ScreenInsets | undefined
@@ -108,6 +108,7 @@ export function SuccessScreen({
         insets={insets}
         line={line}
         picture={picture ?? <DoneDrawing isSmall={isLow} />}
+        placement="middle"
         title={title}
       >
         {facts.length > 0 && (
@@ -165,13 +166,13 @@ function DoneDrawing({ isSmall }: { isSmall: boolean }) {
     )
   }
 
-  return <Illustration entrance="none" style={looks.drawing} subject="done" />
+  return <Illustration entrance="none" subject="done" />
 }
 
 interface FactProps {
   fact: SuccessFact
   words: SuccessWords
-  onCopy: CopyHandler | undefined
+  onCopy: CopyForApp | undefined
 }
 
 function Fact({ fact, words, onCopy }: FactProps) {
@@ -236,17 +237,10 @@ function joinSentences(title: string, line: string | undefined) {
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    // The drawing has empty room around it. Without that room it starts where
-    // the title starts.
-    drawing: {
-      alignSelf: 'flex-start',
-      marginStart: -32,
-    },
+    // The drawing has empty room above and below it, which a low screen lacks.
     smallDrawing: {
-      alignSelf: 'flex-start',
       marginTop: -12,
       marginBottom: -20,
-      marginStart: -18,
     },
     screen: {
       flex: 1,

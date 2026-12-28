@@ -8,7 +8,7 @@ export function LyricsSample() {
     <Lyrics
       label={copy.sampleLabel}
       lines={copy.exampleLines}
-      position={8.7}
+      position={26.7}
       size="sm"
       style={looks.sample}
     />

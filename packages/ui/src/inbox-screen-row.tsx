@@ -57,13 +57,14 @@ export const InboxRow = memo(function InboxRow({
     id,
     name,
     photo,
+    person,
     presence,
     time,
     pinned: isPinned,
     muted: isMuted,
   } = conversation
   const unread = isUnread(conversation)
-  let drawing: AvatarDrawingFamily = 'characters'
+  let drawing: AvatarDrawingFamily = 'people'
 
   // A group is not one face.
   if (conversation.group) {
@@ -188,6 +189,7 @@ export const InboxRow = memo(function InboxRow({
                 drawing={drawing}
                 entrance="none"
                 name={name}
+                person={person}
                 size="lg"
                 style={looks.avatar}
                 {...(presence != null && { presence })}

@@ -29,7 +29,7 @@
     {
       "name": "conversations",
       "kind": "readonly InboxConversation[]",
-      "notes": "The newest first. Each has { id, name, lastMessage, time, photo?, group?, presence?, lastAuthor?, mine?, status?, unreadCount?, pinned?, muted?, typingNames?, draft? }. The pinned ones move to the top by themselves. Required."
+      "notes": "The newest first. Each has { id, name, lastMessage, time, photo?, person?, group?, presence?, lastAuthor?, mine?, status?, unreadCount?, pinned?, muted?, typingNames?, draft? }. person is how their drawn face looks, as in Avatar. The pinned ones move to the top by themselves. Required."
     },
     {
       "name": "onOpen",

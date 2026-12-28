@@ -2,11 +2,13 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Button } from 'touchmade/button'
 import { VoiceNote, type VoiceNoteTrim } from 'touchmade/voice-note'
 
+import type { Track } from '@/sound/tracks'
+import { useSoundPart } from '@/sound/use-sound-part'
+
 import { AccessNote } from './access-note'
 import type { FileFacts, SentFile } from './file-rules'
 import { messagesWords, microphoneProblemWords } from './messages-data'
 import { cutNote } from './sound-rules'
-import { useSoundPlayer } from './use-sound-player'
 import { type HeardSound, useVoiceRecorder } from './use-voice-recorder'
 
 interface ChatRecorderProps {
@@ -18,6 +20,11 @@ interface ChatRecorderProps {
 }
 
 const MOST_SECONDS = 180
+const nothingYet: Track = { address: '', levels: [], seconds: 0 }
+
+function readTrack({ address, levels = [], seconds = 0 }: SentFile): Track {
+  return { address, levels, seconds }
+}
 
 // Records, plays it back, and sends it only then.
 export function ChatRecorder({
@@ -28,8 +35,13 @@ export function ChatRecorder({
 }: ChatRecorderProps) {
   const [note, setNote] = useState<SentFile | null>(null)
   const [trim, setTrim] = useState<VoiceNoteTrim | null>(null)
+  const wholeNote = { start: 0, end: note?.seconds ?? 0 }
+  const player = useSoundPart({ track: nothingYet, ...(trim ?? wholeNote) })
   const recorder = useVoiceRecorder(async function openRecorded(sound, heard) {
-    setNote(await openSound(sound, heard))
+    const openedNote = await openSound(sound, heard)
+
+    setNote(openedNote)
+    player.setTrack(readTrack(openedNote))
   })
   const { status, isOver, stop } = recorder
 
@@ -40,11 +52,6 @@ export function ChatRecorder({
   }
 
   const { levels, seconds } = shown
-  const kept = trim ?? { start: 0, end: seconds }
-  const player = useSoundPlayer({
-    address: note?.address ?? '',
-    ...kept,
-  })
 
   // A long note takes a moment to open. Sent before that, it goes out then.
   const [sentPart, setSentPart] = useState<VoiceNoteTrim | null>(null)
@@ -124,14 +131,12 @@ export function ChatRecorder({
       onCancel={onClose}
       onDelete={onClose}
       onPlayingChange={function playOrPause(isPlaying) {
-        if (isPlaying) {
-          player.play()
-          return
+        // It is still being opened.
+        if (note != null) {
+          player.setIsPlaying(isPlaying)
         }
-
-        player.pause()
       }}
-      onSeek={player.moveTo}
+      onSeek={player.setPosition}
       onSend={setSentPart}
       onStop={stop}
       onTrimChange={setTrim}

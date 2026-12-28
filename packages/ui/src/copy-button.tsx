@@ -12,7 +12,7 @@ import {
 import Svg, { Path, Rect } from 'react-native-svg'
 import { Announcement } from './announcement'
 import { CheckMark } from './check-mark'
-import { type CopyHandler, copyText } from './copy-text'
+import { type CopyForApp, copyText } from './copy-text'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -30,7 +30,7 @@ interface CopyButtonProps {
   variant?: CopyButtonVariant
   size?: CopyButtonSize
   disabled?: boolean
-  onCopy?: CopyHandler
+  onCopy?: CopyForApp
   onCopyFailed?: () => void
   style?: StyleProp<ViewStyle>
   entrance?: EntrancePreset

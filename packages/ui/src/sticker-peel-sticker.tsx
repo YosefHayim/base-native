@@ -28,14 +28,7 @@ import {
   turnPoint,
 } from './sticker-peel-rules'
 import { useTimeScale } from './use-reduced-motion'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that swipes up or down over a sticker scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { scrollsUpAndDown } from './web-touches'
 
 export interface StickerDrop {
   pull: Point
@@ -545,6 +538,6 @@ const looks = StyleSheet.create({
   grabbable: {
     cursor: 'pointer',
     userSelect: 'none',
-    touchAction: 'pan-y',
+    ...scrollsUpAndDown,
   },
 })

@@ -71,11 +71,11 @@ export function PersonScreen({
   const [question, setQuestion] = useState<Question>('block')
   const [isAsking, setIsAsking] = useState(false)
   const { isMuted, isBlocked, isReported } = chat
-  const { id, name, userName, line, isGroup } = chat.person
+  const { id, name, face, userName, line, isGroup } = chat.person
   const files = listSharedFiles(chat.messages).reverse()
   const newestPictures = files.filter(isPhotoOrVideo).slice(0, NEWEST_PICTURES)
   const sharedCount = files.length + listSharedLinks(chat.messages).length
-  let drawing: AvatarDrawingFamily = 'characters'
+  let drawing: AvatarDrawingFamily = 'people'
 
   if (isGroup) {
     drawing = 'forms'
@@ -128,7 +128,13 @@ export function PersonScreen({
             <ScreenRow
               key={member.id}
               line={member.line}
-              sign={<Avatar entrance="none" name={member.name} />}
+              sign={
+                <Avatar
+                  entrance="none"
+                  name={member.name}
+                  person={member.face}
+                />
+              }
               title={member.name}
               onPress={function openMember() {
                 onOpenPerson(member.id)
@@ -254,7 +260,12 @@ export function PersonScreen({
         flyingPictureId={id}
         insets={insets}
         numbers={listNumbers(id)}
-        person={{ name, line, ...(userName != null && { userName }) }}
+        person={{
+          name,
+          line,
+          person: face,
+          ...(userName != null && { userName }),
+        }}
         sections={sections}
         onBack={onBack}
         onOpenPicture={onOpenPicture}

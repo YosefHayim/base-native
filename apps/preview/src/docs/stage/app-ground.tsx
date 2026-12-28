@@ -20,7 +20,6 @@ export function AppGround({
 }: AppGroundProps) {
   const piece = (
     <ShownPiece
-      isInDevice={true}
       playground={playground}
       showcase={showcase}
       stageState={stageState}

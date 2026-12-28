@@ -9,10 +9,18 @@
       "favicon": "./public/favicon.png",
       "output": "static"
     },
-    "experiments": {
-      "baseUrl": "/touchmade"
-    },
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-video"
+    ],
     "ios": {
       "bundleIdentifier": "com.yosefisabag.touchmade",
       "icon": {

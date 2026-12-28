@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useLayoutEffect, useState } from 'react'
 import { Animated, Easing, StyleSheet } from 'react-native'
 import { canUseNativeDriver } from 'touchmade/native-driver'
 import { useReducedMotion } from 'touchmade/use-reduced-motion'
@@ -15,7 +15,7 @@ interface GlidingPhoneProps {
   children: ReactNode
 }
 
-const GLIDE_MILLISECONDS = 560
+const GLIDE_MILLISECONDS = 360
 const glideCurve = Easing.bezier(0.22, 0.8, 0.24, 1)
 
 // One phone that moves to its place. A phone that left stays alive but hidden,
@@ -46,7 +46,8 @@ export function GlidingPhone({
     setIsAway(false)
   }
 
-  useEffect(
+  // Before the drawing is seen, so a phone never stands in an old place first.
+  useLayoutEffect(
     function goToPlace() {
       const sinceChoice = Date.now() - chosenAt
       let duration = 0

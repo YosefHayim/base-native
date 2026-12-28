@@ -182,7 +182,6 @@ function Choices({
 
   function save(way: SaveWay, chosenIds: string[]) {
     setSaveWay(way)
-    setAcceptedIds(chosenIds)
 
     if (offline) {
       setProblem({ message: words.offline })
@@ -194,6 +193,8 @@ function Choices({
 
       if (foundProblem == null) {
         vibrate('success')
+        // Only now, so no switch shows a yes that was never saved.
+        setAcceptedIds(chosenIds)
         setSavedIds(chosenIds)
         setIsSaved(true)
       }

@@ -21,6 +21,7 @@ const ENGLISH = 'Kiln Street, open today.'
 const HEBREW = 'הסטודיו פתוח היום.'
 const AMOUNT = '$1,240'
 const IN_THE_MIDDLE = 'Kiln Street'
+const PHONE_HEIGHT = 480
 
 const looks = StyleSheet.create({
   page: {
@@ -29,10 +30,10 @@ const looks = StyleSheet.create({
   middle: {
     textAlign: 'center',
   },
-  room: {
-    height: 480,
+  phone: {
+    height: PHONE_HEIGHT,
   },
-  screen: {
+  fill: {
     flex: 1,
   },
 })
@@ -103,27 +104,25 @@ const standsOnTheRight: Story['play'] = async function standsOnTheRight({
   await expect(fullStop.left).toBeGreaterThan(firstLetter.left)
 }
 
-const SCREEN_HEIGHT = 480
-
-function ScreenInARoom() {
+function PageFromTheRight() {
   return (
-    <View style={looks.room}>
-      <DirectionProvider entrance="none" style={looks.screen}>
-        <View style={looks.screen} testID="screen" />
+    <View style={looks.phone}>
+      <DirectionProvider direction="rtl" entrance="none" style={looks.fill}>
+        <View style={looks.fill} testID="page" />
       </DirectionProvider>
     </View>
   )
 }
 
-const fillsItsRoom: Story['play'] = async function fillsItsRoom({ canvas }) {
-  const screen = canvas.getByTestId('screen')
+const fillsThePhone: Story['play'] = async function fillsThePhone({ canvas }) {
+  const page = canvas.getByTestId('page').getBoundingClientRect()
 
-  await expect(screen.getBoundingClientRect().height).toBe(SCREEN_HEIGHT)
+  await expect(page.height).toBe(PHONE_HEIGHT)
 }
 
-export const WholeScreen: Story = {
-  play: fillsItsRoom,
-  render: ScreenInARoom,
+export const WholePageFromTheRight: Story = {
+  play: fillsThePhone,
+  render: PageFromTheRight,
 }
 
 export const TextFromTheRight: Story = {

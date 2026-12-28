@@ -1,14 +1,10 @@
 import { StyleSheet, View } from 'react-native'
+import { Card } from 'touchmade/card'
 import { CardHeader } from 'touchmade/card-header'
 
 import copy from '@/copy/card-header.json'
 
 import { FittedSample } from './sample-frame'
-
-interface HeaderMenuAction {
-  id: string
-  label: string
-}
 
 export function CardHeaderSample() {
   return (
@@ -17,23 +13,21 @@ export function CardHeaderSample() {
       sampleWidth={headerSampleWidth}
     >
       <View style={looks.page}>
-        <CardHeader
-          badgeLabel={copy.badge}
-          entrance="none"
-          menuActions={menuActions}
-          overflowLabel={copy.overflow}
-          picture={null}
-          primaryLabel={copy.primary}
-          secondaryLabel={copy.secondary}
-          description="Ready to publish."
-          title={copy.cardTitle}
-        />
+        <Card entrance="none">
+          <CardHeader
+            defaultValue="baking"
+            description={copy.orderNote}
+            entrance="none"
+            states={copy.orderStates}
+            title={copy.orderTitle}
+          />
+        </Card>
       </View>
     </FittedSample>
   )
 }
 
-const headerSampleWidth = 400
+const headerSampleWidth = 300
 const headerSampleHeight = 168
 
 const looks = StyleSheet.create({
@@ -42,9 +36,3 @@ const looks = StyleSheet.create({
     justifyContent: 'center',
   },
 })
-
-const menuActions: readonly HeaderMenuAction[] = [
-  { id: 'share', label: copy.share },
-  { id: 'duplicate', label: copy.duplicate },
-  { id: 'archive', label: copy.archive },
-]

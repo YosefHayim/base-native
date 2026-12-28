@@ -2,19 +2,18 @@ import { StyleSheet, View } from 'react-native'
 import { AudioPlayer } from 'touchmade/audio-player'
 
 import copy from '@/copy/audio-player.json'
-import { drawSpeechLevels } from '@/pages/audio-player-levels'
+import { tracks } from '@/sound/tracks'
 
 const oneSpeed = [1]
-const levels = drawSpeechLevels(140)
 
 export function AudioPlayerSample() {
   return (
     <View style={looks.sample}>
       <AudioPlayer
-        levels={levels}
-        position={96}
+        levels={tracks.umbrella.levels}
+        position={19}
         positionLabel={copy.sampleLabel}
-        seconds={214}
+        seconds={tracks.umbrella.seconds}
         speeds={oneSpeed}
       />
     </View>

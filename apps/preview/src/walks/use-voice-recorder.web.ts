@@ -1,5 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
+import { silenceSounds } from '@/sound/one-at-a-time'
+
 import { type AccessStatus, readAccessProblem } from './access-rules'
 import type { FileFacts } from './file-rules'
 import { readLiveLevel } from './sound-rules'
@@ -39,6 +41,7 @@ export function useVoiceRecorder(
 
       async function start() {
         setStatus('asking')
+        silenceSounds()
 
         try {
           stream = await navigator.mediaDevices.getUserMedia({ audio: true })

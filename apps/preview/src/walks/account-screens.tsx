@@ -16,6 +16,7 @@ import { type SettingsGroup, SettingsScreen } from 'touchmade/settings-screen'
 
 import legal from '@/copy/legal-screen.json'
 import board from '@/copy/team-board.json'
+import { giveFace } from '@/docs/example-people'
 import { TeamBoard } from '@/docs/team-board-example'
 
 import copy from './account.json'
@@ -325,7 +326,7 @@ export function AccountSettings({
     <SettingsScreen
       groups={groups}
       insets={insets}
-      person={{ name: account.name, line: account.email }}
+      person={giveFace({ name: account.name, line: account.email })}
       version={words.version}
       onBack={onBack}
     />

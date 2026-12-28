@@ -1,8 +1,9 @@
 import { StyleSheet } from 'react-native'
 import { VoiceNote } from 'touchmade/voice-note'
 
+import { useSoundPart } from '@/sound/use-sound-part'
+
 import type { SentFile } from './file-rules'
-import { useSoundPlayer } from './use-sound-player'
 
 interface VoiceMessageProps {
   file: SentFile
@@ -11,11 +12,9 @@ interface VoiceMessageProps {
 // A sent voice note, played from where it was cut.
 export function VoiceMessage({ file }: VoiceMessageProps) {
   const { address, levels = [], seconds = 0, startsAt = 0 } = file
-  const sound = useSoundPlayer({
-    address,
-    start: startsAt,
-    end: startsAt + seconds,
-  })
+  const end = startsAt + seconds
+  const track = { address, levels, seconds: end }
+  const sound = useSoundPart({ track, start: startsAt, end })
 
   return (
     <VoiceNote
@@ -25,16 +24,9 @@ export function VoiceMessage({ file }: VoiceMessageProps) {
       position={sound.position - startsAt}
       seconds={seconds}
       style={looks.note}
-      onPlayingChange={function playOrPause(isPlaying) {
-        if (isPlaying) {
-          sound.play()
-          return
-        }
-
-        sound.pause()
-      }}
+      onPlayingChange={sound.setIsPlaying}
       onSeek={function moveInNote(place) {
-        sound.moveTo(startsAt + place)
+        sound.setPosition(startsAt + place)
       }}
     />
   )

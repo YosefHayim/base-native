@@ -34,14 +34,7 @@ import {
 } from './price-tug-rope'
 import { Text } from './text'
 import { useWords } from './use-words'
-
-// React Native's styles leave out touchAction. React Native Web gives it to the
-// browser, so a finger that moves up or down still scrolls the page.
-declare module 'react-native' {
-  interface ViewStyle {
-    touchAction?: 'none' | 'pan-y'
-  }
-}
+import { scrollsUpAndDown } from './web-touches'
 
 const englishWords = {
   yourOffer: 'You offer',
@@ -500,7 +493,7 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
       cursor: 'pointer',
-      touchAction: 'pan-y',
+      ...scrollsUpAndDown,
       userSelect: 'none',
     },
     stageDisabled: {

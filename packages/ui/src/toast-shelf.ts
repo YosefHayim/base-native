@@ -1,9 +1,11 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, RefObject } from 'react'
+
+import { type PressedButton, pressedButton } from './pressed-button'
 
 export type ToastVariant =
   | 'default'
-  | 'gray'
-  | 'brand'
+  | 'quiet'
+  | 'accent'
   | 'info'
   | 'success'
   | 'warning'
@@ -25,15 +27,22 @@ interface ToastOptions {
   // Null keeps it until someone or the app dismisses it.
   duration?: number | null
   toasterId?: string
+  // What the toast comes out of: a ref, or what toast.button() returned in the
+  // press. Left out it is the Button that was pressed a moment ago, and null is
+  // none.
+  from?: ToastSource | null
 }
 
 // Each caller has its own variant, such as toast.success.
 type ToastNote = Omit<ToastOptions, 'variant'>
 
-export interface ShownToast extends ToastOptions {
+export type ToastSource = PressedButton | RefObject<unknown>
+
+export interface ShownToast extends Omit<ToastOptions, 'from'> {
   id: string
   title: string
   variant: ToastVariant
+  button: PressedButton | null
   // Counts how often this toast was changed, so its time starts again.
   round: number
   isLeaving: boolean
@@ -58,10 +67,15 @@ interface ToastCaller {
   promise<Answer>(
     task: () => Promise<Answer>,
     words: ToastTaskWords<Answer>,
-    note?: Pick<ToastOptions, 'id' | 'toasterId'>,
+    note?: TaskNote,
   ): string
   dismiss(id?: string): void
+  // The Button that is pressed right now. Keep it, and a toast that comes much
+  // later can still come out of it.
+  button(): PressedButton | null
 }
+
+type TaskNote = Pick<ToastOptions, 'id' | 'toasterId' | 'from'>
 
 interface MountedToaster {
   key: string
@@ -92,16 +106,18 @@ function changeToasts(nextToasts: readonly ShownToast[]) {
 }
 
 function showToast(title: string, options: ToastOptions = {}): string {
+  const { from, ...shownOptions } = options
   const { id = createToastId(), variant = 'default' } = options
   const shownBefore = shownToasts.find(function hasSameId(shownToast) {
     return shownToast.id == id
   })
 
   const nextToast: ShownToast = {
-    ...options,
+    ...shownOptions,
     id,
     title,
     variant,
+    button: readButton(from),
     round: 0,
     isLeaving: false,
   }
@@ -112,6 +128,11 @@ function showToast(title: string, options: ToastOptions = {}): string {
   }
 
   nextToast.round = shownBefore.round + 1
+
+  // It is there already, so it still belongs to the button it came out of.
+  if (from === undefined) {
+    nextToast.button = shownBefore.button
+  }
 
   const changedToasts = shownToasts.map(function changeSameToast(shownToast) {
     if (shownToast.id == id) {
@@ -124,6 +145,22 @@ function showToast(title: string, options: ToastOptions = {}): string {
   changeToasts(changedToasts)
 
   return id
+}
+
+// The app's own button only has a place. Its drop looks like the toast.
+const OWN_BUTTON_RADIUS = 12
+
+function readButton(from: ToastSource | null | undefined) {
+  // Null is a choice too. Only a missing one is left to the last press.
+  if (from === undefined) {
+    return pressedButton.read()
+  }
+
+  if (from != null && 'current' in from) {
+    return { node: from.current, color: null, radius: OWN_BUTTON_RADIUS }
+  }
+
+  return from
 }
 
 function createToastId(): string {
@@ -234,7 +271,7 @@ function createCaller(variant: ToastVariant) {
 function showTask<Answer>(
   task: () => Promise<Answer>,
   words: ToastTaskWords<Answer>,
-  note?: Pick<ToastOptions, 'id' | 'toasterId'>,
+  note?: TaskNote,
 ): string {
   const id = toast.loading(words.loading, note)
 
@@ -284,4 +321,5 @@ export const toast: ToastCaller = Object.assign(showToast, {
   loading: createCaller('loading'),
   promise: showTask,
   dismiss: dismissToast,
+  button: pressedButton.read,
 })

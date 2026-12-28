@@ -1,5 +1,6 @@
 import { Platform, StyleSheet, View, type ViewStyle } from 'react-native'
 import { CopyButton } from './copy-button'
+import { type CopyForApp, canCopyText } from './copy-text'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { QrCode } from './qr-code'
@@ -7,8 +8,6 @@ import { Skeleton } from './skeleton'
 import { Text } from './text'
 import { splitKey } from './two-factor-rules'
 import type { TwoFactorWords } from './two-factor-screen-words'
-
-export type CopyForApp = (text: string) => void | Promise<void>
 
 // A key and a code are read from the left in every language. A phone reads this
 // from the style, a browser from dir.
@@ -90,15 +89,17 @@ export function KeyPlate({ label, keyText, words, onCopy }: KeyPlateProps) {
               )
             })}
           </View>
-          <CopyButton
-            copiedLabel={words.copied}
-            entrance="none"
-            label={words.copy}
-            size="lg"
-            text={keyText}
-            variant="icon"
-            {...(onCopy != null && { onCopy })}
-          />
+          {canCopyText(onCopy) && (
+            <CopyButton
+              copiedLabel={words.copied}
+              entrance="none"
+              label={words.copy}
+              size="lg"
+              text={keyText}
+              variant="icon"
+              {...(onCopy != null && { onCopy })}
+            />
+          )}
         </View>
       )}
     </View>

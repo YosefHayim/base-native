@@ -1,10 +1,12 @@
 import { readMessageWords } from 'touchmade/conversation-lines'
 import type { ConversationMessage } from 'touchmade/conversation-screen'
 import type { InboxConversation } from 'touchmade/inbox-screen'
+import type { DrawnPerson } from 'touchmade/people-description'
 
 import inbox from '@/copy/inbox-screen.json'
 import profile from '@/copy/profile-screen.json'
 import { NoaInHerStudio, YouAtHome } from '@/docs/call-pictures-example'
+import { facesByName } from '@/docs/example-people'
 import { BowlPicture } from '@/docs/shop-pictures'
 
 import type { SentFile } from './file-rules'
@@ -15,6 +17,8 @@ export interface Person {
   id: string
   name: string
   isGroup: boolean
+  // How their drawn face looks. Without it, the name gives one.
+  face?: Partial<DrawnPerson> | undefined
   userName?: string | undefined
   line: string
   // Who is in a group, besides you.
@@ -108,11 +112,14 @@ export const firstChats: readonly Chat[] = copy.people.map(
       return id == person.id
     })
 
+    const name = row?.name ?? person.id
+
     return {
       person: {
         ...person,
-        name: row?.name ?? person.id,
+        name,
         isGroup: row?.group == true,
+        face: facesByName[name],
       },
       messages: person.messages.map(readMessage),
       time: row?.time ?? copy.newTime,
@@ -139,6 +146,7 @@ function readMessage({ sharedFiles, ...message }: WrittenLine): ChatMessage {
 
   return {
     ...message,
+    ...(message.author != null && { person: facesByName[message.author] }),
     ...(files.length > 0 && { files }),
     ...(message.mine && { status: 'read' }),
   }
@@ -172,6 +180,7 @@ export function writeInboxRow(chat: Chat): InboxConversation {
   return {
     id: person.id,
     name: person.name,
+    person: person.face,
     group: person.isGroup,
     presence: readPresence(person.id),
     lastMessage,
@@ -187,9 +196,9 @@ export function writeInboxRow(chat: Chat): InboxConversation {
 }
 
 // Only Noa turns her camera on.
-export function showTheirCamera(personId: string) {
+export function showTheirCamera(personId: string, isTalking: boolean) {
   if (personId == NOA) {
-    return <NoaInHerStudio />
+    return <NoaInHerStudio isTalking={isTalking} />
   }
 
   return undefined

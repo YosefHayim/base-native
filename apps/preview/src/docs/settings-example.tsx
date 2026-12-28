@@ -4,6 +4,7 @@ import { type SettingsRow, SettingsScreen } from 'touchmade/settings-screen'
 import copy from '@/copy/settings-screen.json'
 
 import { exampleApp } from './example-app'
+import { noa } from './example-people'
 
 interface SettingsExampleProps {
   // Keeps what was changed while another screen is open.
@@ -154,7 +155,7 @@ export function SettingsExample({ settings }: SettingsExampleProps) {
           ],
         },
       ]}
-      person={copy.person}
+      person={{ ...copy.person, person: noa }}
       version={copy.version}
       onBack={exampleApp.opensAnotherScreen}
     />

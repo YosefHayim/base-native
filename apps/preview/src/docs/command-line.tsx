@@ -1,5 +1,7 @@
 import { ScrollView, StyleSheet, View } from 'react-native'
 
+import { BrandIcon } from 'touchmade/brand-icon'
+
 import en from '../en.json'
 import { CodeText } from './code-box'
 import { CopyCodeButton } from './copy-code-button'
@@ -37,19 +39,32 @@ interface PackageManagersProps {
   onChoose: (packageManager: PackageManager) => void
 }
 
-const managerSegments = packageManagers.map(function createSegment(name) {
-  return { name, label: name }
-})
-
 export function PackageManagers({ chosen, onChoose }: PackageManagersProps) {
+  const segments = packageManagers.map(function createSegment(name) {
+    return {
+      name,
+      label: name,
+      sign: <BrandIcon name={name} width={signSides[name]} />,
+    }
+  })
+
   return (
     <Segments
       chosen={chosen}
+      hasLabels={true}
       label={en.packageManager}
-      segments={managerSegments}
+      segments={segments}
       onChoose={onChoose}
     />
   )
+}
+
+// Squares look larger than round signs of the same width.
+const signSides: Record<PackageManager, number> = {
+  npm: 14,
+  pnpm: 14,
+  yarn: 16,
+  bun: 16,
 }
 
 const looks = StyleSheet.create({

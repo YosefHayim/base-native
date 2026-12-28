@@ -102,7 +102,7 @@ export function OngoingCall({
   }
 
   if (isConnected && kind == 'video') {
-    theirVideo = showTheirCamera(person.id)
+    theirVideo = showTheirCamera(person.id, theirLevel > 0)
   }
 
   let yourVideo = yourCamera
@@ -137,7 +137,7 @@ export function OngoingCall({
       flyingPictureId={person.id}
       insets={insets}
       muted={isMuted}
-      person={{ name: person.name }}
+      person={{ name: person.name, person: person.face }}
       small={isSmall}
       speaker={isOnSpeaker}
       startedAt={startedAt}

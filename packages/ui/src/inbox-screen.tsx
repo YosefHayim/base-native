@@ -9,6 +9,7 @@ import {
   FlatList,
   KeyboardAvoidingView,
   Pressable,
+  ScrollView,
   type StyleProp,
   StyleSheet,
   View,
@@ -34,6 +35,7 @@ import {
 import { englishInboxScreenWords, type InboxWords } from './inbox-screen-words'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
+import { ScreenMoment } from './screen-moment'
 import { SearchBar } from './search-bar'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
@@ -122,6 +124,20 @@ export function InboxScreen({
   )
   const shownConversations = [...pinnedConversations, ...otherConversations]
   const hasConversations = conversations.length > 0
+  const isMoment =
+    status == 'failed' ||
+    (status != 'loading' && shownConversations.length == 0)
+  let roomAtTheEnd = 24
+
+  // The button of a moment stands as low as on every other screen.
+  if (isMoment) {
+    roomAtTheEnd = 16
+  }
+
+  const listContent = [
+    looks.listContent,
+    { paddingBottom: insets.bottom + roomAtTheEnd },
+  ]
 
   // Only what really left the list was archived.
   const isArchived =
@@ -213,6 +229,26 @@ export function InboxScreen({
     )
   }
 
+  let undoBar: ReactNode = null
+
+  if (isArchived && onUndoArchive != null) {
+    undoBar = (
+      <View style={looks.undoBar}>
+        <Text numberOfLines={2} style={looks.undoWords}>
+          {words.archived(archivedConversation.name)}
+        </Text>
+        <Pressable
+          accessibilityLabel={words.undo}
+          accessibilityRole="button"
+          style={looks.undoButton}
+          onPress={undoArchive}
+        >
+          <Text style={looks.undoLabel}>{words.undo}</Text>
+        </Pressable>
+      </View>
+    )
+  }
+
   const header = (
     <View style={looks.header}>
       <Text accessibilityRole="header" style={looks.title}>
@@ -278,10 +314,14 @@ export function InboxScreen({
       )}
 
       {status == 'failed' && (
-        <View style={looks.list}>
+        <ScrollView
+          contentContainerStyle={listContent}
+          keyboardShouldPersistTaps="handled"
+          style={looks.list}
+        >
           {header}
-          <FailedNote words={words} onRetry={onRetry} />
-        </View>
+          <FailedNote undoBar={undoBar} words={words} onRetry={onRetry} />
+        </ScrollView>
       )}
 
       {status != 'loading' && status != 'failed' && (
@@ -291,6 +331,7 @@ export function InboxScreen({
               <EmptyNote
                 hasConversations={hasConversations}
                 search={search}
+                undoBar={undoBar}
                 words={words}
                 onCompose={onCompose}
                 onShowEverything={showEverything}
@@ -298,7 +339,7 @@ export function InboxScreen({
             }
             ListFooterComponent={<View>{footer}</View>}
             ListHeaderComponent={header}
-            contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+            contentContainerStyle={listContent}
             data={shownConversations}
             extraData={openRowId}
             initialNumToRender={ROWS_ON_ONE_SCREEN}
@@ -310,23 +351,14 @@ export function InboxScreen({
         </InboxSearch>
       )}
 
-      {isArchived && onUndoArchive != null && (
+      {undoBar != null && isMoment == false && (
         <View style={[looks.undoPlace, { bottom: insets.bottom + 16 }]}>
-          <View style={looks.undoBar}>
-            <Text numberOfLines={2} style={looks.undoWords}>
-              {words.archived(archivedConversation.name)}
-            </Text>
-            <Pressable
-              accessibilityLabel={words.undo}
-              accessibilityRole="button"
-              style={looks.undoButton}
-              onPress={undoArchive}
-            >
-              <Text style={looks.undoLabel}>{words.undo}</Text>
-            </Pressable>
-          </View>
-          <Announcement words={words.archived(archivedConversation.name)} />
+          {undoBar}
         </View>
+      )}
+
+      {isArchived && onUndoArchive != null && (
+        <Announcement words={words.archived(archivedConversation.name)} />
       )}
     </KeyboardAvoidingView>
   )
@@ -466,6 +498,7 @@ function OfflineSign() {
 interface EmptyNoteProps {
   hasConversations: boolean
   search: string
+  undoBar: ReactNode
   words: InboxWords
   onCompose: (() => void) | undefined
   onShowEverything: () => void
@@ -474,6 +507,7 @@ interface EmptyNoteProps {
 function EmptyNote({
   hasConversations,
   search,
+  undoBar,
   words,
   onCompose,
   onShowEverything,
@@ -484,6 +518,7 @@ function EmptyNote({
         line={words.emptyLine}
         picture={<Illustration entrance="none" subject="chat" />}
         title={words.emptyTitle}
+        undoBar={undoBar}
       >
         {onCompose != null && (
           <ScreenButton label={words.compose} onPress={onCompose} />
@@ -497,6 +532,7 @@ function EmptyNote({
       <Note
         line={words.nothingFoundLine}
         title={words.nothingFound(search.trim())}
+        undoBar={undoBar}
       >
         <ScreenButton
           label={words.showAll}
@@ -512,6 +548,7 @@ function EmptyNote({
       line={words.allReadLine}
       picture={<Illustration entrance="none" subject="inbox" />}
       title={words.allReadTitle}
+      undoBar={undoBar}
     >
       <ScreenButton
         label={words.showAll}
@@ -523,11 +560,12 @@ function EmptyNote({
 }
 
 interface FailedNoteProps {
+  undoBar: ReactNode
   words: InboxWords
   onRetry: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
 }
 
-function FailedNote({ words, onRetry }: FailedNoteProps) {
+function FailedNote({ undoBar, words, onRetry }: FailedNoteProps) {
   const looks = useLooks(describeLooks)
   const { send, isSending, problem } = useScreenSend(words.stillFailed)
 
@@ -536,7 +574,13 @@ function FailedNote({ words, onRetry }: FailedNoteProps) {
       line={words.failedLine}
       picture={<Illustration entrance="none" subject="cloud" />}
       title={words.failedTitle}
+      undoBar={undoBar}
     >
+      {problem != null && (
+        <Text role="alert" style={looks.problem}>
+          {problem.message}
+        </Text>
+      )}
       {onRetry != null && (
         <ScreenButton
           isWaiting={isSending}
@@ -546,11 +590,6 @@ function FailedNote({ words, onRetry }: FailedNoteProps) {
           }}
         />
       )}
-      {problem != null && (
-        <Text role="alert" style={looks.problem}>
-          {problem.message}
-        </Text>
-      )}
     </Note>
   )
 }
@@ -559,22 +598,23 @@ interface NoteProps {
   title: string
   line: string
   picture?: ReactNode
+  undoBar: ReactNode
   children?: ReactNode
 }
 
-function Note({ title, line, picture, children }: NoteProps) {
+function Note({ title, line, picture, undoBar, children }: NoteProps) {
   const looks = useLooks(describeLooks)
 
   return (
     <View style={looks.note}>
-      {picture}
-      <View style={looks.noteWords}>
-        <Text accessibilityRole="header" style={looks.noteTitle}>
-          {title}
-        </Text>
-        <Text style={looks.noteLine}>{line}</Text>
-      </View>
-      <View style={looks.noteActions}>{children}</View>
+      <ScreenMoment
+        footer={children}
+        line={line}
+        notice={undoBar}
+        picture={picture}
+        size="small"
+        title={title}
+      />
     </View>
   )
 }
@@ -639,6 +679,9 @@ function describeLooks(design: Design) {
     },
     list: {
       flex: 1,
+    },
+    listContent: {
+      flexGrow: 1,
     },
     header: {
       gap: 14,
@@ -719,32 +762,9 @@ function describeLooks(design: Design) {
       lineHeight: 19,
     },
     note: {
-      alignItems: 'center',
-      gap: 20,
-      paddingTop: 40,
-      paddingHorizontal: 40,
-    },
-    noteWords: {
-      alignItems: 'center',
-      gap: 6,
-    },
-    noteTitle: {
-      color: design.foreground,
-      fontSize: 20,
-      fontWeight: '600',
-      letterSpacing: -0.3,
-      lineHeight: 26,
-      textAlign: 'center',
-    },
-    noteLine: {
-      color: design.mutedForeground,
-      fontSize: 16,
-      lineHeight: 23,
-      textAlign: 'center',
-    },
-    noteActions: {
-      alignSelf: 'stretch',
-      gap: 12,
+      flexGrow: 1,
+      paddingTop: 12,
+      paddingHorizontal: INBOX_SIDE_GAP,
     },
     problem: {
       color: design.destructive,
@@ -786,6 +806,7 @@ function describeLooks(design: Design) {
       width: '100%',
       maxWidth: 420,
       minHeight: 52,
+      alignSelf: 'center',
       flexDirection: 'row',
       alignItems: 'center',
       gap: 12,

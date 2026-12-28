@@ -7,15 +7,26 @@ import {
 
 // The whole file a reader copies: the imports, the choices and the provider.
 export function writeDesignCode(settings: DesignSettings) {
-  const designChoices = pickDesignChoices(settings)
+  const { people, ...wordChoices } = pickDesignChoices(settings)
+  const designLines = writeLines(wordChoices, '  ')
   const languageChoices = readLanguageChoices(settings.language)
   const imports = [PROVIDER_IMPORT]
   const blocks: string[] = []
   const providerWords = ['DesignProvider']
 
-  if (Object.keys(designChoices).length > 0) {
+  // The look is not a word but a drawing, so the code imports it.
+  if (people != null) {
+    const lookName = `${settings.people}People`
+
+    imports.push(
+      `import { ${lookName} } from 'touchmade/people-${settings.people}'`,
+    )
+    designLines.push(`  people: ${lookName},`)
+  }
+
+  if (designLines.length > 0) {
     imports.unshift(DESIGN_IMPORT)
-    blocks.push(writeCall('const design = createDesign', designChoices))
+    blocks.push(writeCall('const design = createDesign', designLines))
     providerWords.push('design={design}')
   }
 
@@ -24,8 +35,10 @@ export function writeDesignCode(settings: DesignSettings) {
   }
 
   if (languageChoices != null) {
+    const languageLines = writeLines(languageChoices, '  ')
+
     imports.unshift(LANGUAGE_IMPORT)
-    blocks.push(writeCall('const language = createLanguage', languageChoices))
+    blocks.push(writeCall('const language = createLanguage', languageLines))
     providerWords.push('language={language}')
   }
 
@@ -59,8 +72,8 @@ export function writeDesignCode(settings: DesignSettings) {
   return [imports.join('\n'), ...blocks, app].join('\n\n')
 }
 
-function writeCall(start: string, choices: object) {
-  return [`${start}({`, ...writeLines(choices, '  '), '})'].join('\n')
+function writeCall(start: string, lines: readonly string[]) {
+  return [`${start}({`, ...lines, '})'].join('\n')
 }
 
 // One line for every choice. A group, such as motion, gets its own braces.

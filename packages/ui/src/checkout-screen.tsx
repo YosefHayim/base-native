@@ -17,7 +17,7 @@ import {
   type CheckoutWords,
   englishCheckoutScreenWords,
 } from './checkout-screen-words'
-import type { CopyHandler } from './copy-text'
+import type { CopyForApp } from './copy-text'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
@@ -77,7 +77,7 @@ interface CheckoutScreenProps {
   onDone: () => void
   onTrack?: (() => void) | undefined
   // A phone has no clipboard without a package, so the app copies.
-  onCopy?: CopyHandler | undefined
+  onCopy?: CopyForApp | undefined
   onRetry?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
   onBack?: (() => void) | undefined
   note?: string | undefined

@@ -1,3 +1,6 @@
+// Follows the open source component of Untitled UI under the MIT License.
+// Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
+// https://github.com/YosefHayim/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
 import type { ReactNode } from 'react'
 import {
   Pressable,
@@ -9,10 +12,15 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
-import { prepareLooks, useLooks } from './design-provider'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark, ChevronRightMark, EllipsisMark } from './marks'
 import { Text } from './text'
+import {
+  TravellingMarkRoom,
+  useMarkBarrier,
+  useMarkStop,
+} from './travelling-mark'
 import { useWords } from './use-words'
 
 interface PaginationWords {
@@ -281,7 +289,8 @@ function PaginationControl({
   accessibilityLabel,
 }: PaginationControlProps) {
   const looks = useLooks(describeLooks)
-  const plate = pickLinkPlate(isSelected, looks)
+  const { stopRef, hasOwnMark } = useMarkStop(isSelected)
+  const plate = pickLinkPlate(isSelected, hasOwnMark, looks)
   const sizeLook = pickLinkSize(size, looks)
 
   function pickPressLook({ pressed }: PressableStateCallbackType) {
@@ -310,6 +319,7 @@ function PaginationControl({
         accessibilityRole="link"
         accessibilityState={{ selected: isSelected }}
         onPress={handleLinkPress}
+        ref={stopRef}
         style={pickPressLook}
       >
         {children}
@@ -323,6 +333,7 @@ function PaginationControl({
       accessibilityRole="link"
       accessibilityState={{ selected: isSelected }}
       onPress={handleLinkPress}
+      ref={stopRef}
       style={pickPressLook}
     >
       {children}
@@ -349,8 +360,17 @@ export function Pagination({ children, style, entrance }: PaginationProps) {
 
 export function PaginationContent({ children, style }: PaginationContentProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
 
-  return <View style={[looks.content, style]}>{children}</View>
+  return (
+    <TravellingMarkRoom
+      markStyle={looks.outline}
+      radius={design.radiusMedium}
+      style={[looks.content, style]}
+    >
+      {children}
+    </TravellingMarkRoom>
+  )
 }
 
 export function PaginationItem({ children, style }: PaginationItemProps) {
@@ -439,11 +459,13 @@ export function PaginationNext({
 export function PaginationEllipsis({ style }: PaginationEllipsisProps) {
   const looks = useLooks(describeLooks)
   const words = useWords('pagination', englishWords)
+  const barrierRef = useMarkBarrier()
 
   return (
     <View
       accessibilityLabel={words.morePages}
       accessible={true}
+      ref={barrierRef}
       style={[looks.ellipsis, style]}
     >
       <EllipsisMark />
@@ -533,6 +555,7 @@ function PageLinks({
   showsBreak,
 }: PageLinksProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
 
   function showNumberedPage(pageLabel: string) {
     return (
@@ -550,7 +573,11 @@ function PageLinks({
   const leadingPages = leadingLabels.map(showNumberedPage)
 
   return (
-    <View style={[looks.pageLinks, isNarrow && looks.closeTogether]}>
+    <TravellingMarkRoom
+      markStyle={looks.outline}
+      radius={design.radiusMedium}
+      style={[looks.pageLinks, isNarrow && looks.closeTogether]}
+    >
       {leadingPages}
 
       <BreakMark showsBreak={showsBreak} />
@@ -561,7 +588,7 @@ function PageLinks({
         pageLabels={pageLabels}
         showsBreak={showsBreak}
       />
-    </View>
+    </TravellingMarkRoom>
   )
 }
 
@@ -605,10 +632,16 @@ function JoinedCell({
   onPress,
 }: JoinedCellProps) {
   const looks = useLooks(describeLooks)
-  const fillLook = pickJoinedFill(isCurrent, looks)
   const edgeLook = pickJoinedEdge(isLast, looks)
   const widthLook = pickJoinedWidth(isWide, looks)
-  const labelLook = pickJoinedLabel(isCurrent, looks)
+  const { stopRef, hasOwnMark } = useMarkStop(
+    isCurrent,
+    <View style={[looks.joinedCell, widthLook, edgeLook]}>
+      <Text style={[looks.label, looks.joinedLabelCurrent]}>{label}</Text>
+    </View>,
+  )
+  const fillLook = pickJoinedFill(hasOwnMark, looks)
+  const labelLook = pickJoinedLabel(hasOwnMark, looks)
   const isNarrow = useIsNarrowScreen()
   // On a phone the words stay and the arrows make room for them.
   const hasArrow = isWide && isNarrow == false
@@ -626,6 +659,7 @@ function JoinedCell({
       accessibilityRole="button"
       accessibilityState={{ selected: isCurrent }}
       onPress={onPress}
+      ref={stopRef}
       style={cellLook}
     >
       <JoinedLeadingMark isLast={isLast} isWide={hasArrow} />
@@ -646,7 +680,8 @@ function PaginationDotButton({
     onPickPage(pageLabel)
   }
 
-  const markLook = pickDotMark(isCurrent, looks)
+  const { stopRef, hasOwnMark } = useMarkStop(isCurrent)
+  const markLook = pickDotMark(hasOwnMark, looks)
 
   return (
     <Pressable
@@ -656,7 +691,7 @@ function PaginationDotButton({
       onPress={handleDotPress}
       style={looks.dotHit}
     >
-      <View accessible={false} style={[looks.dot, markLook]} />
+      <View accessible={false} ref={stopRef} style={[looks.dot, markLook]} />
     </Pressable>
   )
 }
@@ -672,7 +707,8 @@ function PaginationLineSegment({
     onPickPage(pageLabel)
   }
 
-  const markLook = pickLineMark(isCurrent, looks)
+  const { stopRef, hasOwnMark } = useMarkStop(isCurrent)
+  const markLook = pickLineMark(hasOwnMark, looks)
 
   return (
     <Pressable
@@ -682,7 +718,11 @@ function PaginationLineSegment({
       onPress={handleSegmentPress}
       style={looks.lineHit}
     >
-      <View accessible={false} style={[looks.lineMark, markLook]} />
+      <View
+        accessible={false}
+        ref={stopRef}
+        style={[looks.lineMark, markLook]}
+      />
     </Pressable>
   )
 }
@@ -779,6 +819,7 @@ export function PaginationButtonGroup({
   style,
 }: PaginationButtonGroupProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
   const picking = { currentLabel, onPickPage: onPageChange, pageLabels }
 
   function handlePreviousPress() {
@@ -816,7 +857,13 @@ export function PaginationButtonGroup({
 
   return (
     <PaginationShell isFramed={false} justify={align} style={style}>
-      <View style={looks.joined}>
+      <TravellingMarkRoom
+        inFront={true}
+        joined={true}
+        markStyle={looks.joinedCellCurrent}
+        radius={design.radiusMedium}
+        style={looks.joined}
+      >
         <JoinedCell
           isCurrent={false}
           isLast={false}
@@ -834,7 +881,7 @@ export function PaginationButtonGroup({
           label={nextLabel}
           onPress={handleNextPress}
         />
-      </View>
+      </TravellingMarkRoom>
     </PaginationShell>
   )
 }
@@ -914,7 +961,14 @@ export function PaginationDots({
 
   return (
     <View style={[looks.dotsColumn, style]}>
-      <View style={looks.dotsRow}>{dots}</View>
+      <TravellingMarkRoom
+        inFront={true}
+        markStyle={looks.dotCurrent}
+        radius={dotRadius}
+        style={looks.dotsRow}
+      >
+        {dots}
+      </TravellingMarkRoom>
 
       <Text style={looks.caption}>{currentCaption}</Text>
     </View>
@@ -944,7 +998,16 @@ export function PaginationLine({
 
   const segments = pageLabels.map(showSegment)
 
-  return <View style={[looks.lineRow, style]}>{segments}</View>
+  return (
+    <TravellingMarkRoom
+      inFront={true}
+      markStyle={looks.lineCurrent}
+      radius={lineRadius}
+      style={[looks.lineRow, style]}
+    >
+      {segments}
+    </TravellingMarkRoom>
+  )
 }
 
 function useIsNarrowScreen() {
@@ -997,6 +1060,11 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
       borderWidth: linkBorderWidth,
       borderColor: design.border,
+    },
+    // Keeps the room of the border, so nothing beside it moves.
+    awaitedOutline: {
+      borderWidth: linkBorderWidth,
+      borderColor: design.transparent,
     },
     ghost: {
       backgroundColor: design.transparent,
@@ -1069,6 +1137,7 @@ function describeLooks(design: Design) {
       borderColor: design.border,
       borderRadius: design.radiusMedium,
       overflow: 'hidden',
+      backgroundColor: design.background,
     },
     joinedCell: {
       height: design.controlHeight,
@@ -1088,7 +1157,7 @@ function describeLooks(design: Design) {
       paddingHorizontal: squareCellPadding,
     },
     joinedCellRest: {
-      backgroundColor: design.background,
+      backgroundColor: design.transparent,
     },
     joinedCellCurrent: {
       backgroundColor: design.primary,
@@ -1172,11 +1241,17 @@ function pickLinkSize(size: PaginationLinkSize, looks: Looks): ViewStyle {
   }
 }
 
-function pickLinkPlate(isSelected: boolean, looks: Looks): ViewStyle {
-  const isOutline = isSelected
-
-  if (isOutline) {
+function pickLinkPlate(
+  isSelected: boolean,
+  hasOwnMark: boolean,
+  looks: Looks,
+): ViewStyle {
+  if (hasOwnMark) {
     return looks.outline
+  }
+
+  if (isSelected) {
+    return looks.awaitedOutline
   }
 
   return looks.ghost

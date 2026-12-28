@@ -12,7 +12,9 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { FlyingPicture } from './flying-picture'
 import { Icon } from './icon'
 import type { SharedWords } from './language'
+import type { DrawnPerson } from './people-description'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
+import { ScreenMoment } from './screen-moment'
 import { ScreenPicture } from './screen-picture'
 import { ScreenRowArrow, ScreenRowGroup } from './screen-row'
 import {
@@ -56,6 +58,8 @@ export interface SettingsPerson {
   line?: string
   // A photo of any size, cut round. Without it, the name gets its own drawing.
   picture?: ReactNode
+  // How that drawing looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
   // Inside of a FlyingPictureRoom, the picture flies from and to other screens
   // that show one with this id.
   flyingPictureId?: string | undefined
@@ -94,6 +98,7 @@ export function SettingsScreen({
   const needsSearch = countSettings(groups) >= ROWS_THAT_NEED_SEARCH
   const isSearching = searched.trim() != ''
   const shownGroups = findSettings(groups, searched)
+  const isNothingFound = isSearching && shownGroups.length == 0
 
   return (
     <ScreenFrame
@@ -131,11 +136,15 @@ export function SettingsScreen({
         )
       })}
 
-      <View accessibilityLiveRegion="polite">
-        {shownGroups.length == 0 && isSearching && (
-          <Text style={looks.quietWords}>
-            {words.nothingFound.split('{searched}').join(searched.trim())}
-          </Text>
+      <View
+        accessibilityLiveRegion="polite"
+        style={isNothingFound && looks.wholeRoom}
+      >
+        {isNothingFound && (
+          <ScreenMoment
+            size="small"
+            title={words.nothingFound.split('{searched}').join(searched.trim())}
+          />
         )}
       </View>
 
@@ -220,6 +229,7 @@ function PersonRow({ person }: PersonRowProps) {
         <FlyingPicture id={person.flyingPictureId} side={PICTURE_SIDE}>
           <ScreenPicture
             name={person.name}
+            person={person.person}
             picture={person.picture}
             side={PICTURE_SIDE}
           />
@@ -304,6 +314,9 @@ function describeLooks(design: Design) {
       fontWeight: '600',
       letterSpacing: -0.2,
       lineHeight: 24,
+    },
+    wholeRoom: {
+      flexGrow: 1,
     },
     quietWords: {
       color: design.mutedForeground,

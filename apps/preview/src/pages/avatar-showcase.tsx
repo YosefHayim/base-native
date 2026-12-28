@@ -18,7 +18,7 @@ interface DrawingChoice {
 }
 
 const DRAWING_CHOICES: DrawingChoice[] = [
-  { family: 'characters', word: copy.showcaseCharacters },
+  { family: 'people', word: copy.showcaseFaces },
   { family: 'animals', word: copy.showcaseAnimals },
   { family: 'forms', word: copy.showcaseForms },
   { family: 'worlds', word: copy.showcaseWorlds },
@@ -27,7 +27,7 @@ const DRAWING_CHOICES: DrawingChoice[] = [
 
 export function AvatarShowcase() {
   const [chosenName, setChosenName] = useState('Maya Levin')
-  const [drawing, setDrawing] = useState<AvatarDrawingFamily>('characters')
+  const [drawing, setDrawing] = useState<AvatarDrawingFamily>('people')
 
   const chosenPerson = copy.showcasePeople.find(function isChosen(person) {
     return person.name == chosenName

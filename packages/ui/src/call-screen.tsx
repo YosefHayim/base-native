@@ -42,6 +42,7 @@ import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
 export type { CallConnection } from './call-rules'
+export type { CallPerson } from './call-screen-parts'
 export type { CallWords } from './call-screen-words'
 
 export type CallStatus = 'calling' | 'connected' | 'ended'

@@ -1,29 +1,45 @@
 {
   "title": "Toast",
-  "description": "A short message that you can show from anywhere in the app. It leaves on its own, or you can close it or swipe it away. It waits while you touch it or hold the mouse over it.",
-  "showcaseTitle": "Invoices",
-  "showcaseEmpty": "Every invoice is archived.",
-  "showcaseInvoices": [
+  "description": "A short message that you can show from anywhere in the app. It comes out of the button that was pressed, and Undo sends it back. It leaves on its own, or you can close it or swipe it away. It waits while you touch it or hold the mouse over it.",
+  "showcaseTitle": "Rota, 5 to 9 July",
+  "showcaseNotSaved": "Not saved yet",
+  "showcaseSaved": "Saved, 6 people can see it",
+  "showcaseDays": [
     {
-      "company": "Juniper Bakery",
-      "amount": "$1,450 · paid 4 March 2027"
+      "day": "Monday",
+      "people": "Maya, Jonas"
     },
     {
-      "company": "Tidewell Dental",
-      "amount": "$620 · paid 9 March 2027"
+      "day": "Tuesday",
+      "people": "Priya, Tom"
     },
     {
-      "company": "Marlow Print",
-      "amount": "$85 · paid 12 March 2027"
+      "day": "Wednesday",
+      "people": "Maya, Lena"
+    },
+    {
+      "day": "Thursday",
+      "people": "Jonas, Omar"
+    },
+    {
+      "day": "Friday",
+      "people": "Priya, Lena"
     }
   ],
-  "showcaseArchive": "Archive",
-  "showcaseToastTitle": "Invoice archived",
+  "showcaseSave": "Save",
+  "showcaseExport": "Export",
+  "showcaseSend": "Send",
+  "savedTitle": "Rota saved",
+  "savedLine": "6 people can see it",
+  "storageTitle": "Storage almost full",
+  "storageLine": "1 GB left",
+  "notSentTitle": "Rota not sent",
+  "notSentLine": "No connection",
   "action": "Undo",
   "secondAction": "Dismiss",
   "closeLabel": "Close",
   "callsTitle": "From anywhere",
-  "callsNote": "Put one Toaster in the app, then call toast() in any file. No provider is needed.",
+  "callsNote": "Put one Toaster in the app, then call toast() in any file. No provider is needed. Several toasts lie in a pile with the newest in front, and stand one after the other under the mouse, the focus or after a tap.",
   "kindsName": "Kinds",
   "kindsApi": "toast()\ntoast.success()\ntoast.warning()\ntoast.error()\ntoast.destructive()",
   "plainLabel": "Plain",
@@ -53,21 +69,21 @@
   "sampleImageAddress": "https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg",
   "progressCaption": "With progress",
   "progressApi": "progressPortion={0.75}\nprogressLabel",
-  "progressTitle": "Uploading the report",
-  "progressDescription": "You can keep working.",
-  "uploadedLine": "75% uploaded",
+  "progressTitle": "Sending photos to Maya",
+  "progressDescription": "They keep going while you write.",
+  "uploadedLine": "9 of 12 sent",
   "defaultTitle": "Saved",
   "defaultDescription": "Your changes are stored.",
-  "grayTitle": "Quiet hours",
-  "grayDescription": "Notes stay muted until morning.",
-  "brandTitle": "A new look",
-  "brandDescription": "The workspace color was updated.",
+  "quietTitle": "Quiet hours",
+  "quietDescription": "Notes stay muted until morning.",
+  "accentTitle": "Your table is ready",
+  "accentDescription": "Ask for Lena at the door.",
   "errorTitle": "Could not save",
   "errorDescription": "Try again in a moment.",
   "warningTitle": "Leaving this page",
   "warningDescription": "Unsaved changes will be lost.",
-  "successTitle": "File uploaded",
-  "successDescription": "The report is ready to share.",
+  "successTitle": "Seat 14C is yours",
+  "successDescription": "The boarding pass is in your wallet.",
   "personName": "Maya Ellis",
   "personInitials": "ME",
   "sentTime": "Just now",
@@ -138,7 +154,7 @@
     },
     {
       "name": "toast variant",
-      "kind": "default | gray | brand | info | success | warning | error | destructive | loading",
+      "kind": "default | quiet | accent | info | success | warning | error | destructive | loading",
       "notes": "Default default. The look, for when the call itself doesn't choose it."
     },
     {
@@ -149,7 +165,7 @@
     {
       "name": "toast actionLabel",
       "kind": "string",
-      "notes": "Shows a button, such as Undo. A press also dismisses the toast."
+      "notes": "Shows a button, such as Undo. A press also dismisses the toast, which runs back into the button it came out of."
     },
     {
       "name": "toast onActionPress",
@@ -175,6 +191,16 @@
       "name": "toast toasterId",
       "kind": "string",
       "notes": "Shows it only in the Toaster with this toasterId."
+    },
+    {
+      "name": "toast from",
+      "kind": "ref | PressedButton | null",
+      "notes": "What the toast comes out of. Left out, it is the Button that was pressed within the last second. Give it a ref for a control of your own. With null, or when the button is gone, off the screen or in another window, the toast moves in at its place. So it does with motion.selection 'classic' in the design, and with less motion."
+    },
+    {
+      "name": "toast.button",
+      "kind": "() => PressedButton | null",
+      "notes": "The Button that is pressed right now, for a toast that comes after a longer wait. Keep it before the wait: const button = toast.button(). Then await your request and call toast.success('Saved', { from: button })."
     },
     {
       "name": "toast.promise task",
@@ -228,7 +254,7 @@
     },
     {
       "name": "Toast variant",
-      "kind": "default | gray | brand | info | success | warning | error | destructive | loading",
+      "kind": "default | quiet | accent | info | success | warning | error | destructive | loading",
       "notes": "Default default. The color of the title and the icon. Destructive fills the whole toast."
     },
     {

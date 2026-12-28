@@ -1,12 +1,22 @@
+import type { ReactNode } from 'react'
+import { expect, waitFor, within } from 'storybook/test'
+
 import type { Playground } from '@/docs/playground-section/playground'
 import { Stage } from '@/docs/stage/stage'
 
+import en from '../en.json'
+
 interface StageWithSettingsProps {
   playground: Playground
+  // The example of the page. Without one the plain component stands there.
+  showcase?: ReactNode
 }
 
 // The stage of a component page after a press on "Settings".
-export function StageWithSettings({ playground }: StageWithSettingsProps) {
+export function StageWithSettings({
+  playground,
+  showcase,
+}: StageWithSettingsProps) {
   return (
     <Stage
       codeSample=""
@@ -15,7 +25,7 @@ export function StageWithSettings({ playground }: StageWithSettingsProps) {
       isSettingsOpen={true}
       path="/components/shown"
       playground={playground}
-      showcase={null}
+      showcase={showcase ?? playground.start}
       title="Shown component"
       onSettingsToggle={keepSettingsOpen}
     />
@@ -23,3 +33,16 @@ export function StageWithSettings({ playground }: StageWithSettingsProps) {
 }
 
 function keepSettingsOpen() {}
+
+// In the phones the component runs in a window of its own. Here it stands on the
+// page itself, so a story can press it.
+export async function showWithoutPhones() {
+  const bar = within(document.body)
+
+  bar.getByRole('button', { name: en.stageWeb }).click()
+
+  await waitFor(function removeThePhones() {
+    expect(document.getElementById('stage-pictures')?.children).toHaveLength(0)
+    expect(document.getElementById('stage-phones')).toBeNull()
+  })
+}

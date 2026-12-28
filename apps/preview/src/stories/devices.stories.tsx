@@ -77,7 +77,7 @@ export const Browser: Story = { render: showBrowser }
 
 function showIphoneFromRightToLeft() {
   return (
-    <View dir="rtl" style={looks.device} testID="device">
+    <View dir="rtl" style={looks.device}>
       <PhoneStage device="iphone" width={180}>
         <ShownScreen />
       </PhoneStage>

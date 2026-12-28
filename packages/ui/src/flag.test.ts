@@ -1,6 +1,38 @@
 import { describe, expect, test } from 'vitest'
 
-import { readFlagArtwork, readFlagBox } from './flag'
+import { listFlagCodes, readFlagArtwork, readFlagBox } from './flag'
+
+const FLAG_SHAPES = ['rectangle', 'square', 'circle'] as const
+
+// Apps already use these names for the flags without a country code of their own.
+const REGIONAL_CODES = [
+  'BQ-SA',
+  'BQ-SE',
+  'CA-BC',
+  'CL-EI',
+  'EA-ML',
+  'EC-W',
+  'ES-BV',
+  'ES-CE',
+  'ES-IB',
+  'FL-BR',
+  'FR-COR',
+  'GB-ORK',
+  'GB-SCT',
+  'GB-WLS',
+  'GE-AB',
+  'IT-82',
+  'IT-88',
+  'MD-SN',
+  'PT-20',
+  'PT-30',
+  'TB',
+  'US-HI',
+  'US-MP',
+  'XC',
+  'XO',
+  'XS',
+]
 
 function returnsNullWhenTheCodeIsUnknown() {
   const artwork = readFlagArtwork('NOT_A_CODE', 'rectangle')
@@ -20,6 +52,43 @@ function keepsTheSquareDifferentFromTheRectangle() {
 
   expect(square).not.toBeNull()
   expect(square).not.toBe(rectangle)
+}
+
+function keepsEveryCodeAppsAlreadyUse() {
+  expect(listFlagCodes()).toHaveLength(261)
+  expect(listFlagCodes()).toEqual(expect.arrayContaining(REGIONAL_CODES))
+}
+
+function drawsEveryFlagInEveryShape() {
+  for (const code of listFlagCodes()) {
+    for (const shape of FLAG_SHAPES) {
+      const artwork = readFlagArtwork(code, shape)
+
+      expect(artwork, `${code} ${shape}`).toContain('<path')
+    }
+  }
+}
+
+// Two flags on one screen would share an id, and one would take the other's shape.
+function usesNoIdsInTheDrawings() {
+  for (const code of listFlagCodes()) {
+    for (const shape of FLAG_SHAPES) {
+      const artwork = readFlagArtwork(code, shape)
+
+      expect(artwork, `${code} ${shape}`).not.toContain(' id=')
+      expect(artwork, `${code} ${shape}`).not.toContain('url(')
+    }
+  }
+}
+
+// ISO 3166-2: IT-82 is Sicily, IT-88 is Sardinia. Only Sicily's flag has yellow.
+function givesSicilyAndSardiniaTheirOwnFlag() {
+  const yellow = '#ffda44'
+
+  for (const shape of FLAG_SHAPES) {
+    expect(readFlagArtwork('IT-82', shape)).toContain(yellow)
+    expect(readFlagArtwork('IT-88', shape)).not.toContain(yellow)
+  }
 }
 
 function returnsTheAbkhaziaCircle() {
@@ -60,6 +129,13 @@ function describeReadFlagArtwork() {
     keepsTheSquareDifferentFromTheRectangle,
   )
   test('returns the circle artwork for Abkhazia', returnsTheAbkhaziaCircle)
+  test('keeps every code apps already use', keepsEveryCodeAppsAlreadyUse)
+  test('draws every flag in every shape', drawsEveryFlagInEveryShape)
+  test('uses no ids, so many flags fit on one screen', usesNoIdsInTheDrawings)
+  test(
+    'gives Sicily and Sardinia their own flag',
+    givesSicilyAndSardiniaTheirOwnFlag,
+  )
 }
 
 function describeReadFlagBox() {

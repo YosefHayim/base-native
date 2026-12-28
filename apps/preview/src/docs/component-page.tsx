@@ -23,7 +23,9 @@ import type { Playground } from './playground-section/playground'
 import { SectionBar } from './section-bar'
 import { glideToSection } from './section-glide'
 import { DevicePiece } from './stage/device-window'
+import { hasChoices } from './stage/page-choices'
 import { Stage } from './stage/stage'
+import { useLinkedChoices } from './stage/use-linked-choices'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
 import {
@@ -66,6 +68,7 @@ export function ComponentPage(props: ComponentPageProps) {
 
   const entry = findEntry(pathname)
   const playground = entry && cataloguePlaygrounds[entry.href]
+  const linkedChoices = useLinkedChoices(playground ?? null)
   const shownPiece = showcase ?? <GallerySample />
   const sourceFileName = reference.installCommand.split(' ').at(-1)
 
@@ -90,10 +93,13 @@ export function ComponentPage(props: ComponentPageProps) {
       <PageTitle title={title} />
 
       <Stage
+        // The built stage makes room for the one that the link chose.
+        key={hasChoices(linkedChoices) ? 'linked' : 'usual'}
         codeSample={reference.codeSample}
         description={props.description}
         installCommand={reference.installCommand}
         isSettingsOpen={isSettingsOpen}
+        linkedChoices={linkedChoices}
         path={pathname}
         playground={playground ?? null}
         showcase={shownPiece}

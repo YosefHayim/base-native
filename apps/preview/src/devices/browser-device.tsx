@@ -41,7 +41,7 @@ export function BrowserDevice({
   }
 
   return (
-    <View style={[looks.window, { width, height }]}>
+    <View style={[looks.window, { width, height }]} testID="device">
       <View aria-hidden style={looks.tabs}>
         <View style={looks.dots}>
           {windowDots.map(function showDot(dot) {
@@ -93,7 +93,9 @@ export function BrowserDevice({
         </View>
       </View>
 
-      <View style={looks.page}>{children}</View>
+      <View style={looks.page} testID="app-screen">
+        {children}
+      </View>
       <View style={looks.rim} />
     </View>
   )
@@ -202,8 +204,11 @@ const windowShadow = [
   `0px 44px 70px -24px ${readMetalColor('farShade')}`,
 ].join(', ')
 
+// As on the other devices, the light falls from above: the upper edge is bright,
+// it fades along the corners, and the lower edge is the darkest.
 const rimLight = [
   `inset 0px 1px 0px ${readMetalColor('windowRim')}`,
+  `inset 0px -1px 0px ${readMetalColor('windowFoot')}`,
   `inset 0px 0px 0px 1px ${readMetalColor('windowInside')}`,
 ].join(', ')
 

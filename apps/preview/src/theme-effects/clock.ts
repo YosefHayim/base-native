@@ -60,7 +60,9 @@ function stopFrames() {
 function drawFrame(frameTime: number) {
   nextFrame = requestAnimationFrame(drawFrame)
 
-  // The boxes rest while an effect plays over the whole page.
+  // While an effect plays over the whole page the time stands still. Every box
+  // stays as it is, looks the same in both pictures of the page, and goes on from
+  // there afterwards.
   if (isPageEffectPlaying()) {
     lastFrameTime = frameTime
 

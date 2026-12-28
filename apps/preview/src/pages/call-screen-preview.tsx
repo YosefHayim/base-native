@@ -3,7 +3,11 @@ import { StyleSheet, View } from 'react-native'
 import { CallScreen } from 'touchmade/call-screen'
 
 import copy from '@/copy/call-screen.json'
-import { NoaInHerStudio, YouAtHome } from '@/docs/call-pictures-example'
+import {
+  NoaInHerStudio,
+  noaCalling,
+  YouAtHome,
+} from '@/docs/call-pictures-example'
 import { exampleApp } from '@/docs/example-app'
 import { InboxExample } from '@/docs/inbox-example'
 import { FULL_PHONE_INSETS } from '@/docs/phone-stage'
@@ -89,7 +93,7 @@ function StillCall({ muted = false, ...props }: StillCallProps) {
 
   return (
     <CallScreen
-      person={{ name: copy.person }}
+      person={noaCalling}
       startedAt={startedAt}
       muted={isMuted}
       speaker={isOnSpeaker}

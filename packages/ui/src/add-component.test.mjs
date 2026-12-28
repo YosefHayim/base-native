@@ -133,6 +133,45 @@ function bringsOnlyTheTwelve() {
   expect(listCopiedScenes('illustration')).toEqual([])
 }
 
+function listFilesThatPlayScenes(controlName) {
+  return listComponentFiles(sourceDirectory, controlName)
+    .map(function readFileName(filePath) {
+      return basename(filePath)
+    })
+    .filter(function isPartOfScenes(fileName) {
+      return fileName.startsWith('theme-scene') || fileName.includes('-scene.')
+    })
+}
+
+function bringsOnlyTheThemeSceneYouPick() {
+  const themeScenes = Object.keys(packageDetails.exports)
+    .map(function readControlName(publishedPath) {
+      return basename(publishedPath)
+    })
+    .filter(function isThemeScene(controlName) {
+      return controlName.endsWith('-scene')
+    })
+
+  function listCopiedThemeScenes(controlName) {
+    const files = listComponentFiles(sourceDirectory, controlName)
+
+    return themeScenes.filter(function isCopied(sceneName) {
+      return files.includes(join(sourceDirectory, `${sceneName}.ts`))
+    })
+  }
+
+  expect(themeScenes).toContain('skeleton-scene')
+  expect(listCopiedThemeScenes('theme-toggle')).toEqual([])
+  expect(listFilesThatPlayScenes('theme-toggle')).toEqual([])
+  expect(listFilesThatPlayScenes('skeleton-scene')).toContain(
+    'theme-scene-player.ts',
+  )
+
+  for (const sceneName of themeScenes) {
+    expect(listCopiedThemeScenes(sceneName)).toEqual([sceneName])
+  }
+}
+
 function listsTheFileThatOnlyTheWebUses() {
   const files = listComponentFiles(sourceDirectory, 'cross-fade')
   const names = files?.map(function readName(filePath) {
@@ -148,6 +187,10 @@ describe('listComponentFiles', function describeListComponentFiles() {
   test(
     'Illustration brings none of the scenes with a file of their own',
     bringsOnlyTheTwelve,
+  )
+  test(
+    'the theme toggle brings no scene and nothing that plays one, and a theme scene brings only itself',
+    bringsOnlyTheThemeSceneYouPick,
   )
   test(
     'also lists the file that takes its place on the web',
@@ -225,6 +268,134 @@ function replacesAChangedCopyWhenAsked() {
     rmSync(destinationDirectory, { recursive: true })
   }
 }
+
+const CONTROLS_THAT_FOLLOW_UNTITLED_UI = [
+  'activity-gauge',
+  'badge-group',
+  'date-picker',
+  'empty',
+  'featured-icon',
+  'file-upload',
+  'header-navigation',
+  'mobile-app-store-buttons',
+  'pagination',
+  'sidebar',
+  'social-button',
+  'table',
+  'tabs',
+  'utility-buttons',
+]
+
+const FILES_WITH_WORK_OF_OTHERS = [
+  ...CONTROLS_THAT_FOLLOW_UNTITLED_UI.map(function describeFile(control) {
+    return {
+      control,
+      file: `${control}.tsx`,
+      authors: ['Copyright (c) 2025 Untitled UI'],
+    }
+  }),
+  {
+    control: 'flag',
+    file: 'flag.tsx',
+    authors: ['@catamphetamine', 'Ben Darlow', 'HatScripts'],
+  },
+  {
+    control: 'brand-icon',
+    file: 'brand-icon-svgs.ts',
+    authors: ['Untitled UI', 'Bootstrap Authors', 'VK LLC'],
+  },
+  {
+    control: 'phone-field',
+    file: 'phone-field-shapes.ts',
+    authors: ['The Libphonenumber Authors'],
+  },
+]
+
+function keepsTheLicenseNoteInACopy() {
+  const destinationDirectory = mkdtempSync(join(tmpdir(), 'touchmade-add-'))
+
+  try {
+    for (const { control, file, authors } of FILES_WITH_WORK_OF_OTHERS) {
+      copyComponentFiles({
+        sourceDirectory,
+        name: control,
+        destinationDirectory,
+      })
+
+      const copy = readFileSync(join(destinationDirectory, file), 'utf8')
+
+      for (const author of authors) {
+        expect(copy).toContain(author)
+      }
+
+      // The full texts aren't copied, so the note needs their whole address.
+      expect(copy).toContain('https://github.com/YosefHayim/touchmade/')
+    }
+  } finally {
+    rmSync(destinationDirectory, { recursive: true })
+  }
+}
+
+const LICENSES_ADDRESS = 'packages/ui/licenses'
+
+// Some controls bring a file with work of others along, such as a table.
+function bringsOnlyTheNotesItNeeds() {
+  const namesOfFilesWithWorkOfOthers = FILES_WITH_WORK_OF_OTHERS.map(
+    function readFileName({ file }) {
+      return file
+    },
+  )
+
+  for (const path of Object.keys(packageDetails.exports)) {
+    const control = path.replace('./', '')
+    const copiedFiles = listComponentFiles(sourceDirectory, control)
+
+    const filesThatNeedANote = copiedFiles.filter(function needsNote(filePath) {
+      return namesOfFilesWithWorkOfOthers.includes(basename(filePath))
+    })
+    const filesWithANote = copiedFiles.filter(function hasNote(filePath) {
+      return readFileSync(filePath, 'utf8').includes(LICENSES_ADDRESS)
+    })
+
+    expect(filesWithANote, control).toEqual(filesThatNeedANote)
+  }
+}
+
+function namesEveryControlThatFollowsUntitledUi() {
+  const licenseFile = new URL('../licenses/untitled-ui.txt', import.meta.url)
+  const licenseNote = readFileSync(licenseFile, 'utf8')
+
+  for (const control of CONTROLS_THAT_FOLLOW_UNTITLED_UI) {
+    expect(licenseNote).toContain(control)
+  }
+}
+
+// Milliseconds. Two seconds alone, more while other tests run beside it.
+const TIME_TO_READ_EVERY_CONTROL = 30_000
+
+function publishesTheLicenseNotes() {
+  expect(packageDetails.files).toContain('licenses')
+}
+
+describe('license notes', function describeLicenseNotes() {
+  test(
+    'a copied file names whose work is in it and links to the license',
+    keepsTheLicenseNoteInACopy,
+  )
+  test(
+    'a control brings the note of every open source part it needs, and our own bring none',
+    bringsOnlyTheNotesItNeeds,
+    TIME_TO_READ_EVERY_CONTROL,
+  )
+  test(
+    'the full license names every control that follows Untitled UI',
+    namesEveryControlThatFollowsUntitledUi,
+  )
+  test(
+    'the npm package brings the full license notes',
+    publishesTheLicenseNotes,
+  )
+})
 
 describe('copyComponentFiles', function describeCopyComponentFiles() {
   test(

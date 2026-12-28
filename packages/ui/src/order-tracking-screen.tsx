@@ -11,7 +11,7 @@ import {
 import { Announcement } from './announcement'
 import { Avatar } from './avatar'
 import { CopyButton } from './copy-button'
-import type { CopyHandler } from './copy-text'
+import type { CopyForApp } from './copy-text'
 import { CrossFade } from './cross-fade'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
@@ -34,6 +34,7 @@ import {
   readRoadShare,
   type TrackingStop,
 } from './order-tracking-stops'
+import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { ScreenRow, ScreenRowGroup } from './screen-row'
@@ -68,6 +69,8 @@ export interface OrderCourier {
   name: string
   line?: string
   picture?: ReactNode
+  // How their drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
 }
 
 export interface TrackedThing {
@@ -116,7 +119,7 @@ interface OrderTrackingScreenProps {
   onRetry?: (() => ScreenAnswer | Promise<ScreenAnswer>) | undefined
   onHelp?: (() => void) | undefined
   // A phone has no clipboard without a package, so the app copies.
-  onCopy?: CopyHandler | undefined
+  onCopy?: CopyForApp | undefined
   onBack?: (() => void) | undefined
   words?: Partial<OrderTrackingWords> | undefined
   insets?: ScreenInsets | undefined
@@ -471,11 +474,13 @@ interface CourierProps {
 
 function Courier({ courier, words, onCall, onMessage }: CourierProps) {
   const looks = useLooks(describeLooks)
-  const { name, line, picture } = courier
+  const { name, line, picture, person } = courier
 
   return (
     <View style={looks.courier}>
-      {picture ?? <Avatar entrance="none" name={name} size="lg" />}
+      {picture ?? (
+        <Avatar entrance="none" name={name} person={person} size="lg" />
+      )}
 
       <View style={looks.courierWords}>
         <Text style={looks.nowTitle}>{name}</Text>

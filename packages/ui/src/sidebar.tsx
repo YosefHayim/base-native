@@ -1,3 +1,6 @@
+// Follows the open source component of Untitled UI under the MIT License.
+// Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
+// https://github.com/YosefHayim/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
 import {
   createContext,
   type ReactElement,
@@ -17,12 +20,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 import type { Design } from './design'
-import { prepareLooks, useLooks } from './design-provider'
+import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
 import { MenuMark } from './marks'
 import { pickBarsLook, useModalRoom } from './modal-room'
 import { Text, TextInput } from './text'
+import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
 import { useWindowBackButton } from './use-back-button'
 import { useControlledOpen } from './use-controlled-open'
 import { useWords } from './use-words'
@@ -239,7 +243,9 @@ interface SidebarMenuButtonPressProps {
   children: ReactNode
   isActive: boolean
   labelStyle: StyleProp<TextStyle>
+  look: StyleProp<ViewStyle>
   onPress: () => void
+  // From the app, so it comes after everything of the kit.
   style: StyleProp<ViewStyle>
 }
 
@@ -372,6 +378,7 @@ export function SidebarProvider({
 
 function SidebarPhone({ children, side, variant, style }: SidebarPhoneProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
   const words = useWords('sidebar', englishWords)
   const sidebar = useSidebar()
   const sideLook = pickPhoneSideLook(side, looks)
@@ -402,11 +409,13 @@ function SidebarPhone({ children, side, variant, style }: SidebarPhoneProps) {
           style={looks.scrim}
         />
 
-        <View
+        <TravellingMarkRoom
+          markStyle={looks.menuButtonActive}
+          radius={design.radiusMedium}
           style={[looks.phoneColumn, sideLook, variantLook, barsLook, style]}
         >
           <WindowTop coversBars={room.coversBars}>{children}</WindowTop>
-        </View>
+        </TravellingMarkRoom>
       </View>
     </Modal>
   )
@@ -420,15 +429,20 @@ function SidebarColumn({
   style,
 }: SidebarColumnProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
   const sidebar = useSidebar()
   const widthLook = pickSidebarWidthLook(collapsible, sidebar.open, looks)
   const variantLook = pickSidebarVariantLook(variant, looks)
   const sideLook = pickSidebarSideLook(side, looks)
 
   return (
-    <View style={[looks.column, widthLook, variantLook, sideLook, style]}>
+    <TravellingMarkRoom
+      markStyle={looks.menuButtonActive}
+      radius={design.radiusMedium}
+      style={[looks.column, widthLook, variantLook, sideLook, style]}
+    >
       {children}
-    </View>
+    </TravellingMarkRoom>
   )
 }
 
@@ -450,7 +464,8 @@ function SidebarRailButton({
     onRailPress(name)
   }
 
-  const markLook = pickRailMarkLook(isChosen, looks)
+  const { stopRef, hasOwnMark } = useMarkStop(isChosen)
+  const markLook = pickRailMarkLook(hasOwnMark, looks)
 
   return (
     <Pressable
@@ -458,6 +473,7 @@ function SidebarRailButton({
       accessibilityRole="button"
       accessibilityState={{ selected: isChosen }}
       onPress={handleRailPress}
+      ref={stopRef}
       style={markLook}
     >
       <Text style={looks.railMarkLabel}>{mark}</Text>
@@ -472,6 +488,7 @@ function SidebarIconRail({
   style,
 }: SidebarIconRailProps) {
   const looks = useLooks(describeLooks)
+  const design = useDesign()
 
   function showRailMark(railMark: SidebarRailMark) {
     const isChosen = railMark.name == chosenRailName
@@ -487,7 +504,15 @@ function SidebarIconRail({
     )
   }
 
-  return <View style={[looks.iconRail, style]}>{marks.map(showRailMark)}</View>
+  return (
+    <TravellingMarkRoom
+      markStyle={looks.railMarkChosen}
+      radius={design.radiusMedium}
+      style={[looks.iconRail, style]}
+    >
+      {marks.map(showRailMark)}
+    </TravellingMarkRoom>
+  )
 }
 
 function SidebarFrame({
@@ -737,18 +762,21 @@ function SidebarMenuButtonPress({
   children,
   isActive,
   labelStyle,
+  look,
   onPress,
   style,
 }: SidebarMenuButtonPressProps) {
   const looks = useLooks(describeLooks)
+  const { stopRef, hasOwnMark } = useMarkStop(isActive)
   const isLabelMissing = accessibilityLabel == null
+  const activeLook = pickActiveLook(isActive, hasOwnMark, looks)
 
   function pickPressLook({ pressed }: PressableStateCallbackType) {
     if (pressed) {
-      return [style, looks.pressed]
+      return [look, activeLook, style, looks.pressed]
     }
 
-    return style
+    return [look, activeLook, style]
   }
 
   if (isLabelMissing) {
@@ -757,6 +785,7 @@ function SidebarMenuButtonPress({
         accessibilityRole="button"
         accessibilityState={{ selected: isActive }}
         onPress={onPress}
+        ref={stopRef}
         style={pickPressLook}
       >
         <SidebarPlainText style={labelStyle}>{children}</SidebarPlainText>
@@ -770,6 +799,7 @@ function SidebarMenuButtonPress({
       accessibilityRole="button"
       accessibilityState={{ selected: isActive }}
       onPress={onPress}
+      ref={stopRef}
       style={pickPressLook}
     >
       <SidebarPlainText style={labelStyle}>{children}</SidebarPlainText>
@@ -789,14 +819,7 @@ export function SidebarMenuButton({
   const looks = useLooks(describeLooks)
   const variantLook = pickMenuButtonVariantLook(variant, looks)
   const sizeLook = pickMenuButtonSizeLook(size, looks)
-  const activeLook = pickActiveLook(isActive, looks)
-  const buttonLook = [
-    looks.menuButton,
-    variantLook,
-    sizeLook,
-    activeLook,
-    style,
-  ]
+  const buttonLook = [looks.menuButton, variantLook, sizeLook]
   const accessibilityLabel = tooltip ?? null
 
   function handleButtonPress() {
@@ -814,8 +837,9 @@ export function SidebarMenuButton({
       accessibilityLabel={accessibilityLabel}
       isActive={isActive}
       labelStyle={looks.menuLabel}
+      look={buttonLook}
       onPress={handleButtonPress}
-      style={buttonLook}
+      style={style}
     >
       {children}
     </SidebarMenuButtonPress>
@@ -912,8 +936,7 @@ export function SidebarMenuSubButton({
   const looks = useLooks(describeLooks)
   const sizeLook = pickSubButtonSizeLook(size, looks)
   const labelLook = pickSubButtonLabelLook(size, looks)
-  const activeLook = pickActiveLook(isActive, looks)
-  const buttonLook = [looks.menuButton, sizeLook, activeLook, style]
+  const buttonLook = [looks.menuButton, sizeLook]
 
   function handleSubButtonPress() {
     const isMissingPress = onPress == null
@@ -930,8 +953,9 @@ export function SidebarMenuSubButton({
       accessibilityLabel={null}
       isActive={isActive}
       labelStyle={labelLook}
+      look={buttonLook}
       onPress={handleSubButtonPress}
-      style={buttonLook}
+      style={style}
     >
       {children}
     </SidebarMenuButtonPress>
@@ -1377,9 +1401,14 @@ function pickMenuButtonSizeLook(
   }
 }
 
-function pickActiveLook(isActive: boolean, looks: Looks) {
-  if (isActive) {
+function pickActiveLook(isActive: boolean, hasOwnMark: boolean, looks: Looks) {
+  if (hasOwnMark) {
     return looks.menuButtonActive
+  }
+
+  // The mark on its way here lies behind the button and must stay visible.
+  if (isActive) {
+    return looks.menuButtonDefault
   }
 
   return null
