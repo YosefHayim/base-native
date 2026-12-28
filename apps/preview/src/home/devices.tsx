@@ -5,6 +5,7 @@ import type { AppDesign } from 'touchmade/design'
 import copy from '@/copy/home.json'
 import { WindowBox } from '@/docs/window-box'
 import type { WindowLook } from '@/docs/window-look'
+import { WhenNear } from '@/front-page/when-near'
 
 import { BankApp, firstBank } from './bank-app'
 import { StageGlow } from './device-light'
@@ -45,27 +46,29 @@ export function Devices({ shownDesign }: DevicesProps) {
             style={looks.stage}
             windowLooks={stageLooks}
           >
-            <StageGlow />
+            <WhenNear style={StyleSheet.absoluteFill}>
+              <StageGlow />
 
-            <WindowBox
-              id="front-laptop"
-              style={looks.laptop}
-              windowLooks={notOnPhone}
-            >
-              <LaptopDevice>{app}</LaptopDevice>
-            </WindowBox>
+              <WindowBox
+                id="front-laptop"
+                style={looks.laptop}
+                windowLooks={notOnPhone}
+              >
+                <LaptopDevice>{app}</LaptopDevice>
+              </WindowBox>
 
-            <View style={looks.iphone}>
-              <IphoneDevice isStraight={isAlone}>{app}</IphoneDevice>
-            </View>
+              <View style={looks.iphone}>
+                <IphoneDevice isStraight={isAlone}>{app}</IphoneDevice>
+              </View>
 
-            <WindowBox
-              id="front-android"
-              style={looks.android}
-              windowLooks={notOnPhone}
-            >
-              <AndroidDevice isStraight={false}>{app}</AndroidDevice>
-            </WindowBox>
+              <WindowBox
+                id="front-android"
+                style={looks.android}
+                windowLooks={notOnPhone}
+              >
+                <AndroidDevice isStraight={false}>{app}</AndroidDevice>
+              </WindowBox>
+            </WhenNear>
           </WindowBox>
         </WindowBox>
       </ShownDesign>

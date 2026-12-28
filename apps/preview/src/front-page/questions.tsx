@@ -1,0 +1,62 @@
+import { StyleSheet, Text } from 'react-native'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from 'touchmade/accordion'
+import { design } from 'touchmade/design'
+
+import words from './words.json'
+
+const { questions } = words
+
+// Answered by the kit's own accordion.
+export function Questions() {
+  return (
+    <section className="rows-section" id="rows-questions">
+      <h2>{questions.title}</h2>
+
+      <Accordion
+        collapsible
+        defaultValue={questions.list[0]?.question ?? ''}
+        entrance="none"
+        type="single"
+      >
+        {questions.list.map(function showQuestion({ question, answer }) {
+          return (
+            <AccordionItem key={question} value={question}>
+              <AccordionTrigger style={looks.trigger}>
+                <Text style={looks.question}>{question}</Text>
+              </AccordionTrigger>
+              <AccordionContent>
+                <Text style={looks.answer}>{answer}</Text>
+              </AccordionContent>
+            </AccordionItem>
+          )
+        })}
+      </Accordion>
+    </section>
+  )
+}
+
+const looks = StyleSheet.create({
+  trigger: {
+    paddingVertical: 20,
+  },
+  question: {
+    flexShrink: 1,
+    color: design.foreground,
+    fontSize: 20,
+    fontWeight: '500',
+    letterSpacing: -0.4,
+    lineHeight: 28,
+  },
+  answer: {
+    maxWidth: 560,
+    paddingBottom: 10,
+    color: design.mutedForeground,
+    fontSize: 17,
+    lineHeight: 27,
+  },
+})

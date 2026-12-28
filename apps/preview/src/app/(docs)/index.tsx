@@ -3,7 +3,7 @@ import { writeWithComponentCount } from '@/docs/catalogue'
 import { writePageMetadata } from '@/docs/page-metadata'
 import { PageTitle } from '@/docs/page-title'
 import { HomeStructuredData } from '@/docs/structured-data'
-import { HomeScreen } from '@/pages/home-screen'
+import { FrontPage } from '@/front-page/front-page'
 
 export function generateMetadata() {
   return writePageMetadata({
@@ -18,7 +18,7 @@ export default function HomeRoute() {
     <>
       <PageTitle title={copy.title} />
       <HomeStructuredData />
-      <HomeScreen />
+      <FrontPage />
     </>
   )
 }

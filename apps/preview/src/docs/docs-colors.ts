@@ -2,6 +2,7 @@ import { Platform } from 'react-native'
 
 import { darkMetalColors, lightMetalColors } from '../devices/device-colors'
 import { componentPageRules } from './component-page-rules'
+import { guideRules } from './guide/guide-rules'
 import { headerMenuRules } from './header-menu/header-menu-rules'
 import { liquidRules } from './list-liquid/liquid-rules'
 import { newsRules } from './news/news-rules'
@@ -18,6 +19,7 @@ const lightDocsColors = {
   page: '#fafafa',
   surface: '#ffffff',
   seeThroughPage: 'rgba(250, 250, 250, 0.84)',
+  reading: '#3a3a42',
   faint: '#9a9aa3',
   fill: '#f0f0f2',
   floatShadow: '0px 18px 50px -12px rgba(0, 0, 0, 0.28)',
@@ -38,6 +40,7 @@ const darkDocsColors: typeof lightDocsColors = {
   page: '#09090b',
   surface: '#101013',
   seeThroughPage: 'rgba(9, 9, 11, 0.84)',
+  reading: '#cfcfd6',
   faint: '#6d6d77',
   fill: '#1a1a1e',
   floatShadow: '0px 18px 50px -12px rgba(0, 0, 0, 0.6)',
@@ -200,14 +203,9 @@ export function createDocsStyleSheet(): string {
     // React Native styles have no blur, sticky, clip, mask or balanced lines.
     '#docs-top-bar{backdrop-filter:blur(16px)}',
     '#front-page *{scroll-margin-block:80px}',
-    '#front-headline,#front-introduction{text-wrap:balance}',
-    '#front-headline>span{display:block}',
-    // The centered names would move each time a slow connection delivers one.
-    '#front-platforms:not(:has(+ #front-platforms-end)){visibility:hidden}',
-    '#front-wall-section{overflow:clip}',
     '#front-wall{mask-image:linear-gradient(#000 82%,transparent 98%)}',
-    '#front-design-bar{position:sticky;bottom:24px}',
     ...componentPageRules,
+    ...guideRules,
     ...signRules,
     ...liquidRules,
     ...scrollRules,
@@ -232,6 +230,7 @@ export const docsColors = {
   page: readDocsColor('page'),
   surface: readDocsColor('surface'),
   seeThroughPage: readDocsColor('seeThroughPage'),
+  reading: readDocsColor('reading'),
   faint: readDocsColor('faint'),
   fill: readDocsColor('fill'),
   floatShadow: readDocsColor('floatShadow'),
