@@ -34,9 +34,13 @@ export function scrollListToCurrentPage() {
     linkEdges.top > listEdges.top + SOFT_EDGE &&
     linkEdges.bottom < listEdges.bottom - SOFT_EDGE
 
-  // The list only moves for a page that nobody pressed in it.
+  const listMiddle = listEdges.top + listEdges.height / 2
+  const linkMiddle = linkEdges.top + linkEdges.height / 2
+
+  // The list only moves for a page that nobody pressed in it. Only the list:
+  // scrollIntoView would also move the whole page.
   if (isWellInside == false) {
-    listLink.scrollIntoView({ block: 'center' })
+    list.scrollTop += linkMiddle - listMiddle
   }
 }
 

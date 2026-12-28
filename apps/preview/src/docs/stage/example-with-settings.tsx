@@ -306,12 +306,12 @@ function adjustDrawing({
     }
 
     if (element.key != null) {
-      changedProps['key'] = element.key
+      Object.assign(changedProps, { key: element.key })
     }
 
     // A control reads some settings only once, so it comes in again for them.
     if (isControl && startsOver) {
-      changedProps['key'] = `${ownKey} ${mountKey}`
+      Object.assign(changedProps, { key: `${ownKey} ${mountKey}` })
     }
 
     // Drawings also sit in other props than children, such as an icon.

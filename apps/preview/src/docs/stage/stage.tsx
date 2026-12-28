@@ -1,4 +1,10 @@
-import { type ReactNode, useLayoutEffect, useState } from 'react'
+import {
+  type ComponentRef,
+  type ReactNode,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import {
   type LayoutChangeEvent,
   Platform,
@@ -29,6 +35,7 @@ import {
   pageSideLooks,
   pageStart,
 } from '../window-widths'
+import { readDrawnEdges } from './drawn-size'
 import { EarlyFit } from './early-fit'
 import { createShownControl } from './first-control'
 import { usePhoneChoice } from './phone-choice'
@@ -203,6 +210,7 @@ export function Stage({
           >
             <WindowBox
               id={device == 'phone' ? 'stage-heading-beside' : 'stage-heading'}
+              ref={wordsBesideRoom.wordsRef}
               style={looks.heading}
               windowLooks={headingLooks}
               onLayout={wordsBesideRoom.measureWords}
@@ -244,6 +252,7 @@ export function Stage({
             </WindowBox>
 
             <View
+              ref={wordsBesideRoom.roomRef}
               id="stage-middle"
               style={looks.middle}
               onLayout={wordsBesideRoom.measureRoom}
@@ -345,11 +354,30 @@ function isEntranceOf(playground: Playground | null, settingId: string) {
 // How far the words reach down into the room of the component. In narrow windows
 // they stand above it, and the answer is zero.
 function useWordsBesideRoom() {
+  const wordsRef = useRef<ComponentRef<typeof View>>(null)
+  const roomRef = useRef<ComponentRef<typeof View>>(null)
   const [wordsBottom, setWordsBottom] = useState(0)
   const [roomTop, setRoomTop] = useState(0)
 
+  function keepEdges(nextWordsBottom: number, nextRoomTop: number) {
+    setWordsBottom(nextWordsBottom)
+    setRoomTop(nextRoomTop)
+  }
+
+  // Known before the drawing is seen, so the phones don't move aside later.
+  useLayoutEffect(function measureBeforeDrawing() {
+    const words = readDrawnEdges(wordsRef.current)
+    const room = readDrawnEdges(roomRef.current)
+
+    if (words != null && room != null) {
+      keepEdges(words.bottom, room.top)
+    }
+  })
+
   return {
     height: Math.max(0, wordsBottom - roomTop),
+    wordsRef,
+    roomRef,
     measureWords: function measureWords({ nativeEvent }: LayoutChangeEvent) {
       setWordsBottom(nativeEvent.layout.y + nativeEvent.layout.height)
     },

@@ -1,4 +1,4 @@
-import { createElement, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
 
@@ -106,24 +106,26 @@ export function DeviceWindow({
         </View>
       )}
 
-      {isPageIdle &&
-        createElement('iframe', {
-          ref: frame,
-          src: writeDevicePageAddress(),
-          style: {
-            position: 'relative',
-            width: '100%',
-            height: '100%',
-            border: 0,
-            opacity: Number(moment != 'picture'),
-            transition: 'opacity .24s',
-          },
-          title,
-          onTransitionEnd: removePicture,
-        })}
+      {isPageIdle && (
+        <iframe
+          ref={frame}
+          src={writeDevicePageAddress()}
+          style={{ ...frameLooks, opacity: Number(moment != 'picture') }}
+          title={title}
+          onTransitionEnd={removePicture}
+        />
+      )}
     </View>
   )
 }
+
+const frameLooks = {
+  position: 'relative',
+  width: '100%',
+  height: '100%',
+  border: 0,
+  transition: 'opacity .24s',
+} as const
 
 const LONGEST_WAIT_FOR_IDLE = 1500
 

@@ -106,7 +106,11 @@ function writeScript(heightAroundPhones: number) {
     const times = phoneWidth / drawnWidth
     const row = '[data-testid=waiting-phones]'
 
-    rules.push(row + '{scale:' + times + ';transform-origin:top}')
+    // The phones stand at the lower end of their row.
+    const drawnRowHeight = phones.firstElementChild.offsetHeight
+    const wayDown = roomHeight - drawnRowHeight * times
+
+    rules.push(row + '{scale:' + times + ';transform-origin:top;translate:0 ' + wayDown + 'px}')
     rules.push(row + ' [data-testid=stage-phone]:first-child{translate:' + (iphoneMiddle / times + drawnMiddle) + 'px}')
     rules.push(row + ' [data-testid=stage-phone]:last-child{translate:' + (androidMiddle / times - drawnMiddle) + 'px}')
 
@@ -129,7 +133,12 @@ function writeScript(heightAroundPhones: number) {
     }
 
     if (piece != null) {
-      fitPiece({ width: slotWidth / times, height: phone.offsetHeight }, 1, ${LEAST_TIMES_ON_PHONE})
+      // A switch above the phone keeps its size in the real drawing.
+      const switchHeight = piece.offsetHeight - phone.offsetHeight
+      const phoneHeight = phone.offsetHeight * times
+      const phonePart = phoneHeight / (phoneHeight + switchHeight)
+
+      fitPiece({ width: slotWidth / times, height: piece.offsetHeight * phonePart }, 1, ${LEAST_TIMES_ON_PHONE})
     }
 
     function readPhoneWidth(phoneHeight) {

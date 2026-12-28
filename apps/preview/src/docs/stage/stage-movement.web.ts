@@ -1,6 +1,7 @@
 import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import { SCROLLER_ID } from '../section-glide'
+import { narrowestWindowWithTopLinks } from '../window-widths'
 import { copyAsPicture } from './copy-as-picture'
 import { measureDrawnOutline } from './drawn-outline'
 import { makeRoomForSettings } from './settings-room'
@@ -88,8 +89,15 @@ export function keepPictureOfSettings(themeMode: ThemeMode) {
       return kept != picture
     })
 
+    // The way they came, see settingsEnter.
+    let wayOut = 'translateX(40px)'
+
+    if (window.innerWidth < narrowestWindowWithTopLinks) {
+      wayOut = 'translateY(40px)'
+    }
+
     fadeOut(picture)
-    move(picture.whole, ['none', 'translateX(40px)'])
+    move(picture.whole, ['none', wayOut])
   }
 }
 
