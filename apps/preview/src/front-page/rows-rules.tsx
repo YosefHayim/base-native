@@ -110,7 +110,7 @@ const partLooks = [
 
   // On a plate in the chosen color a part swaps its two colors.
   '[data-look=brand]{--plate:var(--tm-primary);--on-plate:var(--tm-primaryForeground)}',
-  '[data-testid=rows-inverse]{--tm-primary:var(--on-plate);--tm-background:var(--plate);--tm-focusRing:var(--on-plate);--tm-secondary:color-mix(in srgb,var(--on-plate) 32%,transparent)}',
+  '[data-testid=rows-inverse]{--tm-primary:var(--on-plate);--tm-background:var(--plate);--tm-focusRing:var(--on-plate);--tm-chosenControl:var(--on-plate);--tm-emptyControl:color-mix(in srgb,var(--on-plate) 65%,var(--plate));--tm-secondary:color-mix(in srgb,var(--on-plate) 32%,transparent)}',
 ]
 
 const forward = [

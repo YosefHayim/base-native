@@ -190,10 +190,13 @@ function findGround(part: HTMLElement) {
   return null
 }
 
+// A drawing with a full rectangle is a picture. Lines alone leave a ring free.
+const PICTURES = 'img, video, rect'
+
 // Then the ring lies on the picture, and the color behind it is never seen: a
 // photo in the part, or a photo below a clear area that takes the taps.
 function isOnPicture(part: HTMLElement, ground: HTMLElement) {
-  const pictures = [...ground.querySelectorAll('img, svg, video')]
+  const pictures = [...ground.querySelectorAll(PICTURES)]
 
   return pictures.some(function liesUnderThePart(picture) {
     return coversPart(picture, part)
@@ -215,7 +218,7 @@ function coversPart(element: Element, part: HTMLElement) {
 // A browser draws the ring of a part below everything in it, unless what is
 // inside is told to stay behind.
 function isRingCovered(part: HTMLElement) {
-  const pictures = [...part.querySelectorAll('img, svg, video')]
+  const pictures = [...part.querySelectorAll(PICTURES)]
   const plates = [...part.querySelectorAll('div')].filter(isSolid)
   const covers = [...pictures, ...plates].filter(function covers(cover) {
     return coversPart(cover, part)

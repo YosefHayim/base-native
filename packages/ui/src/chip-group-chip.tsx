@@ -59,7 +59,7 @@ export function Chip({
   const looks = useLooks(describeLooks)
   const locale = useLocale()
   const [isPressed, setIsPressed] = useState(false)
-  const { onPressIn, onPressOut, ...otherEvents } = events
+  const { onLayout, onPressIn, onPressOut, ...otherEvents } = events
   const shownCount = chip.count?.toLocaleString(locale)
   let spokenWords = chip.label
   let wordsLook = looks.words
@@ -87,61 +87,67 @@ export function Chip({
   }
 
   return (
-    <Pressable
-      accessibilityLabel={spokenWords}
-      accessibilityRole={role}
-      aria-checked={isChosen}
-      aria-disabled={isDisabled}
-      disabled={isDisabled}
-      onPress={onPress}
-      onPressIn={sinkIn}
-      onPressOut={comeBack}
-      style={[looks.touchArea, isDisabled && looks.disabled]}
-      {...otherEvents}
-    >
-      <Animated.View
+    <View style={looks.place} onLayout={onLayout}>
+      <Pressable
+        accessibilityLabel={spokenWords}
+        accessibilityRole={role}
+        aria-checked={isChosen}
+        aria-disabled={isDisabled}
+        disabled={isDisabled}
+        onPress={onPress}
+        onPressIn={sinkIn}
+        onPressOut={comeBack}
         style={[
-          looks.plate,
-          { height: PLATE_HEIGHTS[size] },
-          isChosen && { transform: [{ scale: readPulseScale(pulse) }] },
-          isMuted && looks.plateMuted,
-          isPressed && isMarked == false && looks.platePressed,
-          isMarked && looks.plateMarked,
+          looks.touchArea,
+          { minHeight: TOUCH_HEIGHTS[size] },
+          isDisabled && looks.disabled,
         ]}
+        {...otherEvents}
       >
-        {hasOwnFill && <ChipFill isVisible={isChosen} />}
-
-        {chip.icon != null && (
-          <View>
-            <Icon
-              color={wordsLook.color}
-              height={ICON_SIZE}
-              name={chip.icon}
-              width={ICON_SIZE}
-            />
-          </View>
-        )}
-
-        <Text
-          numberOfLines={1}
-          style={[wordsLook, size == 'sm' && looks.smallWords]}
+        <Animated.View
+          style={[
+            looks.plate,
+            { height: PLATE_HEIGHTS[size] },
+            isChosen && { transform: [{ scale: readPulseScale(pulse) }] },
+            isMuted && looks.plateMuted,
+            isPressed && isMarked == false && looks.platePressed,
+            isMarked && looks.plateMarked,
+          ]}
         >
-          {chip.label}
-        </Text>
+          {hasOwnFill && <ChipFill isVisible={isChosen} />}
 
-        {shownCount != null && (
+          {chip.icon != null && (
+            <View>
+              <Icon
+                color={wordsLook.color}
+                height={ICON_SIZE}
+                name={chip.icon}
+                width={ICON_SIZE}
+              />
+            </View>
+          )}
+
           <Text
-            style={[
-              looks.count,
-              size == 'sm' && looks.smallWords,
-              isMarked && looks.countChosen,
-            ]}
+            numberOfLines={1}
+            style={[wordsLook, size == 'sm' && looks.smallWords]}
           >
-            {shownCount}
+            {chip.label}
           </Text>
-        )}
-      </Animated.View>
-    </Pressable>
+
+          {shownCount != null && (
+            <Text
+              style={[
+                looks.count,
+                size == 'sm' && looks.smallWords,
+                isMarked && looks.countChosen,
+              ]}
+            >
+              {shownCount}
+            </Text>
+          )}
+        </Animated.View>
+      </Pressable>
+    </View>
   )
 }
 
@@ -162,26 +168,32 @@ export function FoldChip({ label, isOpen, size, onPress }: FoldChipProps) {
   }
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      aria-expanded={isOpen}
-      onPress={onPress}
-      style={looks.touchArea}
-    >
-      <View
-        style={[looks.plate, looks.foldPlate, { height: PLATE_HEIGHTS[size] }]}
+    <View style={looks.place}>
+      <Pressable
+        accessibilityRole="button"
+        aria-expanded={isOpen}
+        onPress={onPress}
+        style={[looks.touchArea, { minHeight: TOUCH_HEIGHTS[size] }]}
       >
-        <Text style={[looks.words, size == 'sm' && looks.smallWords]}>
-          {label}
-        </Text>
-        <Icon
-          color="mutedForeground"
-          height={ICON_SIZE}
-          name={arrow}
-          width={ICON_SIZE}
-        />
-      </View>
-    </Pressable>
+        <View
+          style={[
+            looks.plate,
+            looks.foldPlate,
+            { height: PLATE_HEIGHTS[size] },
+          ]}
+        >
+          <Text style={[looks.words, size == 'sm' && looks.smallWords]}>
+            {label}
+          </Text>
+          <Icon
+            color="mutedForeground"
+            height={ICON_SIZE}
+            name={arrow}
+            width={ICON_SIZE}
+          />
+        </View>
+      </Pressable>
+    </View>
   )
 }
 
@@ -247,8 +259,11 @@ function readPulseScale(pulse: Animated.Value) {
   })
 }
 
-export const TOUCH_HEIGHT = 44
 export const PLATE_HEIGHTS = { sm: 30, md: 36, lg: 42 }
+
+const TOUCH_HEIGHTS = { sm: 44, md: 44, lg: 50 }
+// Between the chip and the edge of its touch area stands the ring of the keys.
+const RING_ROOM = 4
 
 const ICON_SIZE = 16
 const FILL_MILLISECONDS = 140
@@ -256,13 +271,15 @@ const PULSE_MILLISECONDS = 380
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    touchArea: {
+    place: {
       maxWidth: '100%',
-      minWidth: TOUCH_HEIGHT,
-      minHeight: TOUCH_HEIGHT,
+      minWidth: 44,
+    },
+    touchArea: {
       justifyContent: 'center',
-      borderRadius: design.radiusExtraLarge,
-      ...drawInsideRing(design.radiusExtraLarge, 2),
+      marginHorizontal: -RING_ROOM,
+      paddingHorizontal: RING_ROOM,
+      ...drawInsideRing(design.radiusExtraLarge + RING_ROOM, 2),
     },
     disabled: {
       opacity: 0.4,

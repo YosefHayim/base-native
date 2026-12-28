@@ -33,6 +33,7 @@ const ownCode = [
   '#rows-code-switch{display:grid;grid-template-rows:1fr auto;border-radius:32px;overflow:clip;background:var(--tm-primary);--on-plate:var(--tm-primaryForeground);--plate:var(--tm-primary)}',
   '#rows-code-large{display:grid;place-items:center;min-height:300px}',
   '#rows-code-large>*{zoom:4.2}',
+  '#rows-code-large :focus-visible{outline-width:.5px;outline-offset:1px}',
   '#rows-code-slider{display:grid;gap:14px;margin:12px;padding:20px 22px 24px;border-radius:22px;background:var(--tm-background)}',
   `#rows-code-slider p{display:flex;justify-content:space-between;color:var(--tm-foreground);font:14px/20px ${CODE_FONT}}`,
   '@media (width < 1160px){#rows-code{grid-template-columns:minmax(0,1fr) 320px}#rows-code-files{display:none}#rows-code-lines{border-inline-start:0;padding-inline:0 24px}}',
