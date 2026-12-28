@@ -16,14 +16,18 @@
       "label": "House",
       "detail": "3 folders",
       "rows": [
-        { "id": "renovation", "label": "Renovation", "detail": "26 files" },
+        {
+          "id": "renovation",
+          "label": "Renovation 2027",
+          "detail": "26 files"
+        },
         { "id": "lease", "label": "Lease 2027.pdf", "detail": "820 KB" },
         { "id": "meters", "label": "Meter readings.csv", "detail": "12 KB" }
       ]
     },
     {
       "id": "renovation",
-      "label": "Renovation",
+      "label": "Renovation 2027",
       "detail": "26 files",
       "rows": [
         { "id": "kitchen", "label": "Kitchen", "detail": "14 files" },
