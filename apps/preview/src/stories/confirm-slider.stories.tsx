@@ -249,6 +249,93 @@ async function slideBackWhileItAsks({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText('Asked the bank: 0')).toBeVisible()
 }
 
+// The app changes its mind while somebody is still holding.
+function RestlessTrip() {
+  const [price, setPrice] = useState('€4.06')
+  const [rate, setRate] = useState('day')
+  const [paid, setPaid] = useState('Nothing paid')
+
+  function changePrice() {
+    setPrice('€9.80')
+  }
+
+  function changeRate() {
+    setRate('night')
+  }
+
+  function pay() {
+    setPaid(`Paid at the ${rate} rate`)
+  }
+
+  return (
+    <View style={looks.bill}>
+      <ConfirmSlider
+        confirmed={false}
+        confirmedLabel={copy.showcase.paid}
+        gesture="hold"
+        label={`Hold to pay ${price}`}
+        onConfirm={pay}
+      />
+      <ConfirmSlider
+        confirmed={false}
+        confirmedLabel={copy.showcase.paid}
+        label={`Slide to pay ${price}`}
+        onConfirm={pay}
+      />
+      <Text>{paid}</Text>
+      <Button onPress={changePrice} title="Change the price" />
+      <Button onPress={changeRate} title="Change the rate" />
+    </View>
+  )
+}
+
+function showRestlessTrip() {
+  return <RestlessTrip />
+}
+
+async function changePriceDuringHold({ canvas, userEvent }: PlayStep) {
+  const hold = canvas.getByRole('button', { name: 'Hold to pay €4.06' })
+  const changePrice = canvas.getByRole('button', { name: 'Change the price' })
+
+  await userEvent.pointer({ target: hold, keys: '[MouseLeft>]' })
+  await waitMilliseconds(HALF_OF_A_HOLD)
+  changePrice.click()
+  await waitMilliseconds(LONGER_THAN_A_HOLD)
+  await expect(canvas.getByText('Nothing paid')).toBeVisible()
+  await userEvent.pointer({ target: hold, keys: '[/MouseLeft]' })
+}
+
+async function changePriceDuringEnter({ canvas, userEvent }: PlayStep) {
+  const slide = canvas.getByRole('button', { name: 'Slide to pay €4.06' })
+  const changePrice = canvas.getByRole('button', { name: 'Change the price' })
+
+  slide.focus()
+  await userEvent.keyboard('{Enter>}')
+  await waitMilliseconds(HALF_OF_A_HOLD)
+  changePrice.click()
+  await waitMilliseconds(LONGER_THAN_A_HOLD)
+  await expect(canvas.getByText('Nothing paid')).toBeVisible()
+  await userEvent.keyboard('{/Enter}')
+
+  // The new price takes a hold of its own.
+  await userEvent.keyboard('{Enter>}')
+  await canvas.findByText('Paid at the day rate', {}, LONG_WAIT)
+  await userEvent.keyboard('{/Enter}')
+}
+
+// The words are the same, so the hold goes on, and what is newest counts.
+async function changeRateDuringHold({ canvas, userEvent }: PlayStep) {
+  const hold = canvas.getByRole('button', { name: 'Hold to pay €4.06' })
+  const changeRate = canvas.getByRole('button', { name: 'Change the rate' })
+
+  await userEvent.pointer({ target: hold, keys: '[MouseLeft>]' })
+  await waitMilliseconds(HALF_OF_A_HOLD)
+  changeRate.click()
+  await canvas.findByText('Paid at the night rate', {}, LONG_WAIT)
+  await userEvent.pointer({ target: hold, keys: '[/MouseLeft]' })
+}
+
+const HALF_OF_A_HOLD = 500
 const REFUSED_BILL = 'Slide to pay €12.00'
 const PRESS_AGAIN = 'Press again to confirm'
 const LONGER_THAN_A_DOUBLE_PRESS = 700
@@ -273,6 +360,21 @@ export const RestingThumb: Story = { play: restOnTheBill }
 export const OnePaymentForOneQuestion: Story = {
   render: showRefusedBill,
   play: payOnceForOneQuestion,
+}
+
+export const NewPriceEndsTheHold: Story = {
+  render: showRestlessTrip,
+  play: changePriceDuringHold,
+}
+
+export const NewPriceEndsTheEnterKey: Story = {
+  render: showRestlessTrip,
+  play: changePriceDuringEnter,
+}
+
+export const TheNewestPaymentCounts: Story = {
+  render: showRestlessTrip,
+  play: changeRateDuringHold,
 }
 
 export const SlowDoublePress: Story = {

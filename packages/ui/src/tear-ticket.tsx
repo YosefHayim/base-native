@@ -1,4 +1,11 @@
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useId,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   Easing,
@@ -141,7 +148,12 @@ export function TearTicket({
   const grab = useRef({ pageX: 0, pageY: 0, progress: 0 })
   const cameLooseAt = useRef<{ x: number; y: number } | null>(null)
   const hasHandTorn = useRef(false)
-  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const [isHeldStill, setIsHeldStill] = useState(false)
+
+  // A ticket that is locked or torn under the finger ends the hold.
+  if (isHeldStill && (isTorn || disabled)) {
+    setIsHeldStill(false)
+  }
 
   const isSideBySide = layout == 'horizontal'
   const isStubFirst = isSideBySide && isRightToLeft
@@ -167,8 +179,6 @@ export function TearTicket({
         return
       }
 
-      clearTimeout(holdTimer.current)
-
       // In the hand it falls when it is let go.
       if (cameLooseAt.current != null) {
         pressStamp(motion, timeScale).start()
@@ -180,11 +190,26 @@ export function TearTicket({
     [isTorn, motion, timeScale],
   )
 
-  useEffect(function stopHoldWhenGone() {
-    return function stopHold() {
-      clearTimeout(holdTimer.current)
-    }
-  }, [])
+  // The app may have changed what happens while the stub was held.
+  const tearAfterHold = useEffectEvent(function tearAfterHold() {
+    tearByHand()
+  })
+
+  // Held still it comes off too, for a hand that cannot pull.
+  useEffect(
+    function tearAfterHolding() {
+      if (isHeldStill == false) {
+        return
+      }
+
+      const holdTimer = setTimeout(tearAfterHold, HOLD_MILLISECONDS)
+
+      return function stopHold() {
+        clearTimeout(holdTimer)
+      }
+    },
+    [isHeldStill],
+  )
 
   function tearOff() {
     if (isTorn || disabled) {
@@ -213,9 +238,7 @@ export function TearTicket({
     cameLooseAt.current = null
     hasHandTorn.current = false
     setIsHeld(true)
-
-    // Held still it comes off too, for a hand that cannot pull.
-    holdTimer.current = setTimeout(tearByHand, HOLD_MILLISECONDS)
+    setIsHeldStill(true)
   }
 
   // An app may refuse, and then the same finger must not ask again.
@@ -233,7 +256,7 @@ export function TearTicket({
     const y = event.nativeEvent.pageY - grab.current.pageY
 
     if (Math.hypot(x, y) > STILL_REACH) {
-      clearTimeout(holdTimer.current)
+      setIsHeldStill(false)
     }
 
     if (cameLooseAt.current != null) {
@@ -267,9 +290,9 @@ export function TearTicket({
   function letGo() {
     const isLoose = cameLooseAt.current != null
 
-    clearTimeout(holdTimer.current)
     cameLooseAt.current = null
     setIsHeld(false)
+    setIsHeldStill(false)
 
     if (isLoose && isTorn) {
       dropStub(motion, timeScale).start()
