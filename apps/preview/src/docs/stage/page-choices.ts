@@ -11,7 +11,8 @@ import type {
   SettingKind,
   SettingValues,
 } from '../playground-section/settings'
-import type { PhoneChoice } from './phone-choice'
+import { deviceChoices } from './device-choice'
+import { type PhoneChoice, phoneChoices } from './phone-choice'
 import type { StageView } from './stage-dock'
 import type { StageDevice } from './stage-state'
 
@@ -50,8 +51,6 @@ const PAGE_WORDS = ['device', 'phones', 'theme', 'direction', 'view']
 const RIGHT_TO_LEFT = 'rtl'
 
 const views: StageView[] = ['preview', 'code']
-const devices: StageDevice[] = ['phone', 'tablet', 'web']
-const phoneChoices: PhoneChoice[] = ['iphone', 'android', 'both']
 const themes: ThemeMode[] = ['light', 'dark']
 
 export function readPageChoices(
@@ -60,7 +59,7 @@ export function readPageChoices(
 ): PageChoices {
   return {
     view: pickKnownWord(views, words.view),
-    device: pickKnownWord(devices, words.device),
+    device: pickKnownWord(deviceChoices, words.device),
     phones: pickKnownWord(phoneChoices, words.phones),
     theme: pickKnownWord(themes, words.theme),
     isRightToLeft: words.direction == RIGHT_TO_LEFT,
@@ -85,11 +84,18 @@ interface PageDefaults {
   exampleValues: SettingValues
 }
 
-// Both phones stand there for everybody who never chose one of them.
+// Both phones stand there for everybody who never chose one of them. On a tablet
+// or on the web, nobody sees which phones were chosen.
 export function leaveOutDefaults(
   choices: PageChoices,
   { device, exampleValues }: PageDefaults,
 ): PageChoices {
+  let shownPhones: PhoneChoice | null = null
+
+  if (choices.device == 'phone') {
+    shownPhones = leaveOut(choices.phones, 'both')
+  }
+
   const changedSettings = Object.entries(choices.changedValues)
   const otherValues = changedSettings.filter(function isNotAsInExample([
     settingId,
@@ -102,7 +108,7 @@ export function leaveOutDefaults(
     ...choices,
     view: leaveOut(choices.view, 'preview'),
     device: leaveOut(choices.device, device),
-    phones: leaveOut(choices.phones, 'both'),
+    phones: shownPhones,
     changedValues: Object.fromEntries(otherValues),
   }
 }

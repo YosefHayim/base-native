@@ -108,6 +108,17 @@ test('only what differs from the first view of the page stands in its address', 
   ])
 })
 
+test('the address names the phones only while phones are on the stage', function namesSeenPhones() {
+  const choices = { ...noChoices, phones: 'android' } as const
+  const defaults = { device: 'phone', exampleValues: {} } as const
+
+  const onPhone = leaveOutDefaults({ ...choices, device: 'phone' }, defaults)
+  const onTablet = leaveOutDefaults({ ...choices, device: 'tablet' }, defaults)
+
+  expect(writePageChoices(onPhone, null)).toEqual([['phones', 'android']])
+  expect(writePageChoices(onTablet, null)).toEqual([['device', 'tablet']])
+})
+
 test('a wrong or old link opens the usual page', function ignoresUnknownWords() {
   const choices = readPageChoices(
     {

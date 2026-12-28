@@ -2,7 +2,7 @@ import { useLocalSearchParams } from 'expo-router'
 import { useLayoutEffect, useMemo, useState } from 'react'
 
 import type { Playground } from '../playground-section/playground'
-import { showLinkedStage } from './early-choices'
+import { showChosenStage } from './early-choices'
 import { noChoices, readPageChoices } from './page-choices'
 import { useIsWakingUp } from './use-was-built-ahead'
 
@@ -23,7 +23,7 @@ export function useLinkedChoices(playground: Playground | null) {
   useLayoutEffect(
     function endTheWait() {
       if (isWakingUp == false) {
-        showLinkedStage()
+        showChosenStage()
       }
     },
     [isWakingUp],

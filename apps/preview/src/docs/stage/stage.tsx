@@ -37,6 +37,7 @@ import {
   pageSideLooks,
   pageStart,
 } from '../window-widths'
+import { saveDeviceChoice, useDeviceChoice } from './device-choice'
 import { readDrawnEdges } from './drawn-size'
 import { EarlyChoices } from './early-choices'
 import { EarlyFit } from './early-fit'
@@ -108,13 +109,14 @@ export function Stage({
   onSettingsToggle,
 }: StageProps) {
   const pageTheme = usePageTheme()
+  const savedDevice = useDeviceChoice()
   const savedPhones = usePhoneChoice()
   // The app on a phone shows a component by itself: it is on a phone already.
   const startsOnPhones = Platform.OS == 'web' || playground?.isScreen == true
   const firstDevice = startsOnPhones ? 'phone' : 'web'
 
   const [view, setView] = useState(linkedChoices.view ?? 'preview')
-  const [device, setDevice] = useState(linkedChoices.device ?? firstDevice)
+  const [ownDevice, setOwnDevice] = useState(readLinkedDevice(linkedChoices))
   const [ownPhones, setOwnPhones] = useState(linkedChoices.phones)
   const [ownTheme, setOwnTheme] = useState(linkedChoices.theme)
   const [isRightToLeft, setIsRightToLeft] = useState(
@@ -126,6 +128,9 @@ export function Stage({
   )
   const [shownControl] = useState(createShownControl)
 
+  // Chosen on this page or by its link, or else what this browser remembers.
+  const device = ownDevice ?? savedDevice ?? firstDevice
+  const phones = ownPhones ?? savedPhones
   const themeMode = ownTheme ?? pageTheme
   const hasSettingsShown = isSettingsOpen && playground != null
   const { wordsBesideHeight, wordsRef, roomRef, measureWords, measureRoom } =
@@ -152,8 +157,8 @@ export function Stage({
     }
   })
 
-  // Only what somebody chose on this page. What they saved for all pages, such
-  // as the dark website, stays their own.
+  // What stands on the stage right now, so that others see the same. The dark
+  // website around it belongs to the visitor and not to the link.
   function listChosenWords() {
     let exampleValues: SettingValues = {}
 
@@ -165,7 +170,7 @@ export function Stage({
       {
         view,
         device,
-        phones: ownPhones,
+        phones,
         theme: ownTheme,
         isRightToLeft,
         changedValues,
@@ -285,9 +290,11 @@ export function Stage({
   }
 
   function changeDevice(nextDevice: StageDevice) {
+    saveDeviceChoice(nextDevice)
+
     if (nextDevice != device || view == 'code') {
       keepPictureOfStage(themeMode)
-      setDevice(nextDevice)
+      setOwnDevice(nextDevice)
       setView('preview')
     }
   }
@@ -305,6 +312,8 @@ export function Stage({
     <ThemeScope id="stage-theme" themeMode={ownTheme}>
       <DesignProvider {...readOwnColors(ownTheme)}>
         <View id="preview" style={looks.stage}>
+          {/* First, because a slow page is drawn while it still loads. */}
+          <EarlyChoices addressNames={listAddressNames(playground)} />
           <StageLight />
 
           <WindowBox
@@ -366,7 +375,7 @@ export function Stage({
                 style={[looks.objectSide, view == 'code' && looks.hiddenObject]}
               >
                 <StageObject
-                  chosenPhones={ownPhones ?? savedPhones}
+                  chosenPhones={phones}
                   device={device}
                   playground={playground}
                   showcase={showcase}
@@ -428,12 +437,20 @@ export function Stage({
             <View aria-hidden id="stage-pictures" style={looks.pictures} />
           </WindowBox>
 
-          <EarlyChoices addressNames={listAddressNames(playground)} />
           <EarlyFit hasHint={playground?.isScreen == true} />
         </View>
       </DesignProvider>
     </ThemeScope>
   )
+}
+
+// A link that names phones wants them to be seen.
+function readLinkedDevice({ device, phones }: PageChoices): StageDevice | null {
+  if (device == null && phones != null) {
+    return 'phone'
+  }
+
+  return device
 }
 
 // Until somebody presses the moon, the stage uses the colors of the page. They

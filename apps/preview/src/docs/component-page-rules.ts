@@ -72,8 +72,11 @@ const stageRules = [
   '#stage-description{text-wrap:pretty}',
   // The picture of all the stage, which fades when the theme changes.
   '#stage-pictures:has(#preview){z-index:4}',
-  // Until the page knows what its link chose: see early-choices.web.tsx.
+  // Until the page knows what was chosen: see early-choices.web.tsx. On a slow
+  // connection the light breathes meanwhile.
   '[data-waits-for-choices] :is(#stage-middle,#stage-dock){visibility:hidden}',
+  '[data-waits-for-choices] #stage-beam{animation:stageWait 1.8s ease-in-out .6s infinite alternate}',
+  '@keyframes stageWait{to{opacity:.35}}',
   // The component arrives once. Later the stage only changes: see
   // stage-movement.web.ts. The switch above the phones can be pressed at once.
   `#preview:not([data-changed]) :is(#stage-object:not(:has(#stage-phones)),#stage-phones){animation:stageEnter .6s ${MOVE}}`,

@@ -76,12 +76,38 @@ function findDockButton(page, name) {
     .first()
 }
 
-async function expectChosenStage(page) {
+function readSavedDevice() {
+  return localStorage.getItem('touchmade-device')
+}
+
+function saveInBrowser(page, choices) {
+  return page.evaluate(function saveAll(notes) {
+    for (const [key, word] of Object.entries(notes)) {
+      localStorage.setItem(key, word)
+    }
+  }, choices)
+}
+
+function noteProblems(page) {
+  const problems = []
+
+  page.on('pageerror', function noteProblem(problem) {
+    problems.push(problem.message)
+  })
+
+  return problems
+}
+
+async function expectPressed(page, name) {
   await expect
     .poll(function readPressed() {
-      return findDockButton(page, 'Tablet').getAttribute('aria-pressed')
+      return findDockButton(page, name).getAttribute('aria-pressed')
     })
     .toBe('true')
+}
+
+async function expectChosenStage(page) {
+  await expectPressed(page, 'Tablet')
   expect(await findDockButton(page, 'Code').getAttribute('aria-pressed')).toBe(
     'true',
   )
@@ -170,8 +196,8 @@ function describeSharedLinks() {
   test('somebody who comes back from the next page finds the choices again', async function comesBack() {
     const page = await openWakePage(windows[0], '/components/button')
 
-    await findDockButton(page, 'Tablet').click()
-    await page.waitForURL('**/components/button?device=tablet')
+    await findDockButton(page, 'Code').click()
+    await page.waitForURL('**/components/button?view=code')
     await page
       .locator('#docs-list')
       .getByRole('link', { name: 'Button group' })
@@ -179,20 +205,99 @@ function describeSharedLinks() {
     await page.waitForURL('**/components/button-group')
     await page.goBack()
 
+    await expectPressed(page, 'Code')
+    expect(readAddress(page)).toBe('/components/button?view=code')
+  }, 30000)
+
+  test('the last chosen device is there on the next component and at the next visit', async function remembersDevice() {
+    const page = await openWakePage(windows[0], '/components/button')
+
+    await findDockButton(page, 'Tablet').click()
+    await page.waitForURL('**/components/button?device=tablet')
+    await page
+      .locator('#docs-list')
+      .getByRole('link', { name: 'Button group' })
+      .click()
+    await page.waitForURL('**/components/button-group?device=tablet')
+    await expectPressed(page, 'Tablet')
+
+    const problems = noteProblems(page)
+
+    await page.goto(`${site.address}/components/card`)
+    await expectPressed(page, 'Tablet')
     await expect
-      .poll(function readPressed() {
-        return findDockButton(page, 'Tablet').getAttribute('aria-pressed')
+      .poll(function isStageThere() {
+        return page.locator('#stage-dock').isVisible()
       })
-      .toBe('true')
-    expect(readAddress(page)).toBe('/components/button?device=tablet')
+      .toBe(true)
+
+    // React would complain here if its first drawing were not the built one.
+    expect(problems).toEqual([])
+  }, 30000)
+
+  test('nobody who chose the web sees phones first at the next visit', async function hidesPhones() {
+    const page = await openPage(windows[0], '/components/button')
+
+    await saveInBrowser(page, { 'touchmade-device': 'web' })
+    await page.route('**/*.js', function neverArrives(route) {
+      return route.abort()
+    })
+    await page.goto(`${site.address}/components/card`)
+
+    expect(await page.locator('#stage-dock').isVisible()).toBe(false)
+  }, 20000)
+
+  test('a saved device of an older website is ignored', async function ignoresOldDevice() {
+    const page = await openPage(windows[0], '/components/button')
+
+    await saveInBrowser(page, { 'touchmade-device': 'watch' })
+    await page.goto(`${site.address}/components/card`)
+    await page.locator('#section-marker').waitFor()
+
+    await expectPressed(page, 'Phone')
+    expect(readAddress(page)).toBe('/components/card')
+  }, 30000)
+
+  test('the page works in a browser that refuses to remember anything', async function worksWithoutStorage() {
+    const page = await openPage(windows[0], '/')
+    const problems = noteProblems(page)
+
+    await page.addInitScript(function refuseStorage() {
+      Object.defineProperty(window, 'localStorage', {
+        get() {
+          throw new DOMException('Refused', 'SecurityError')
+        },
+      })
+    })
+    await page.goto(`${site.address}/components/button`)
+    await page.locator('#section-marker').waitFor()
+    await findDockButton(page, 'Tablet').click()
+
+    await expectPressed(page, 'Tablet')
+    expect(problems).toEqual([])
+  }, 30000)
+
+  test("opening somebody's link changes nothing that was saved, and a press does", async function savesOnlyPresses() {
+    const page = await openPage(windows[0], '/components/button')
+
+    await saveInBrowser(page, { 'touchmade-device': 'tablet' })
+    await page.goto(`${site.address}/components/button?device=web`)
+    await page.locator('#section-marker').waitFor()
+    await expectPressed(page, 'Web')
+    expect(await page.evaluate(readSavedDevice)).toBe('tablet')
+
+    await findDockButton(page, 'Phone').click()
+    expect(await page.evaluate(readSavedDevice)).toBe('phone')
   }, 30000)
 
   test('a link wins on its page, and the saved phones and theme stay as they were', async function keepsSavedChoices() {
     const page = await openWakePage(windows[0], '/components/button')
 
-    await page.evaluate(function saveOwnChoices() {
-      localStorage.setItem('touchmade-phones', 'android')
-      localStorage.setItem('touchmade-theme', 'light')
+    // The link names phones, so the saved tablet makes way for them.
+    await saveInBrowser(page, {
+      'touchmade-device': 'tablet',
+      'touchmade-phones': 'android',
+      'touchmade-theme': 'light',
     })
     await page.goto(
       `${site.address}/components/button?phones=iphone&theme=dark`,
@@ -223,11 +328,7 @@ function describeSharedLinks() {
 
   test('a broken link opens the usual page without an error', async function survivesBrokenLink() {
     const page = await openPage(windows[0], '/components/button')
-    const problems = []
-
-    page.on('pageerror', function noteProblem(problem) {
-      problems.push(problem.message)
-    })
+    const problems = noteProblems(page)
 
     await page.goto(
       `${site.address}/components/button?device=toaster&variant=<img src=x>&size=lg&size=sm&view=%E0%A4%A`,
