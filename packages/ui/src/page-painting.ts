@@ -1,4 +1,4 @@
-import { paintSign, type SignElement } from './page-painting-signs'
+import { paintSign, readLength, type SignElement } from './page-painting-signs'
 
 export interface PageCanvas {
   width: number
@@ -349,17 +349,6 @@ function isOutsideWindow({ left, top, width, height }: PartBox) {
   const isAboveOrBelow = top >= window.innerHeight || top + height <= 0
 
   return isBeside || isAboveOrBelow
-}
-
-// '12px' is 12, and words such as 'normal' or 'auto' mean the usual length.
-export function readLength(written: string | undefined, usual: number) {
-  const length = Number.parseFloat(written ?? '')
-
-  if (Number.isNaN(length)) {
-    return usual
-  }
-
-  return length
 }
 
 const ELEMENT_NODE = 1

@@ -1,4 +1,4 @@
-import { type PageBrush, readLength } from './page-painting'
+import type { PageBrush } from './page-painting'
 
 interface ScreenMatrix {
   a: number
@@ -114,6 +114,17 @@ function writeShapePath(shape: SignElement): string | null {
     default:
       return null
   }
+}
+
+// '12px' is 12, and words such as 'normal' or 'auto' mean the usual length.
+export function readLength(written: string | undefined, usual: number) {
+  const length = Number.parseFloat(written ?? '')
+
+  if (Number.isNaN(length)) {
+    return usual
+  }
+
+  return length
 }
 
 // A canvas doesn't know the names of gradients.
