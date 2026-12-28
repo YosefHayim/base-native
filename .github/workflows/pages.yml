@@ -38,6 +38,9 @@ jobs:
       - name: Build the site with its pictures and texts
         run: pnpm --filter preview build:site
 
+      - name: Keep the files that pages opened before this deploy still need
+        run: node apps/preview/built-site/keep-earlier-files.mjs
+
       - uses: actions/configure-pages@v6.0.0
 
       - uses: actions/upload-pages-artifact@v5.0.1
