@@ -42,7 +42,7 @@
   "answers": {
     "goodFor": "You ask for a phone number and your customers come from more than one country. Somebody who pastes +49 or 0049 in front of the number gets the right country without looking for it in the list.",
     "betterElsewhere": "If all your customers live in one country, a `Text field` with the number keyboard is enough and the country button is only in the way. The field also doesn't tell you if a number is real. To check it while people type, add `libphonenumber-js` and pass what it says as `error`.",
-    "realData": "The value is one text such as `+4915112345678`. SMS services like Twilio want the number in that form (they call it E.164), so you can save it and send it as it is. On your server check it with `isPossiblePhoneNumber` from libphonenumber-js, which looks at the length. Its author advises against the stricter `isValidPhoneNumber`, because the rules for numbers keep changing. To know that the number belongs to this person, send a code and let them type it into the `Input OTP`.",
+    "realData": "The value is one text such as `+4915112345678`. SMS services like Twilio want the number in that form (they call it E.164), so you can save it and send it as it is. On your server check it with `isPossiblePhoneNumber` from libphonenumber-js, which looks at the length. Its author prefers it to the stricter `isValidPhoneNumber`, because the rules for numbers change and an old copy of the library would refuse real ones. To know that the number belongs to this person, send a code and let them type it into the `Input OTP`.",
     "links": {
       "Text field": "/components/text-field",
       "libphonenumber-js": "https://www.npmjs.com/package/libphonenumber-js",
