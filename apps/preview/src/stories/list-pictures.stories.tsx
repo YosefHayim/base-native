@@ -108,11 +108,15 @@ function SideBySide({ control }: SideBySideProps) {
         <>
           <DialogSample />
           <Dialog
+            closeLabel="Close"
+            description="Words of the real one"
             entrance="none"
-            onClose={ignoreClose}
+            onOpenChange={ignoreClose}
             open
             title={REAL_WORDS}
-          />
+          >
+            <View />
+          </Dialog>
         </>
       )}
       {control == 'alertDialog' && (
@@ -120,7 +124,7 @@ function SideBySide({ control }: SideBySideProps) {
           <AlertDialogSample />
           <AlertDialog defaultOpen>
             <AlertDialogPortal>
-              <AlertDialogContent entrance="none">
+              <AlertDialogContent>
                 <AlertDialogTitle>{REAL_WORDS}</AlertDialogTitle>
               </AlertDialogContent>
             </AlertDialogPortal>
