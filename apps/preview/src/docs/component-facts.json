@@ -688,7 +688,7 @@
     },
     "npx touchmade add kanban-board": {
       "files": 56,
-      "kilobytes": 242,
+      "kilobytes": 243,
       "needsSvg": true
     },
     "npx touchmade add kbd": {

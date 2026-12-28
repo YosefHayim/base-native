@@ -659,6 +659,8 @@ function describeLooks(design: Design) {
       borderColor: design.border,
       borderRadius: design.radiusPanel,
       backgroundColor: design.background,
+      // Outside the ring would lie on the dimmed page and hardly show.
+      outlineOffset: -6,
     },
     cancelLabel: {
       color: design.foreground,
