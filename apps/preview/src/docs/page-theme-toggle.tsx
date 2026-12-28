@@ -1,5 +1,9 @@
 import type { ComponentProps } from 'react'
-import { type ThemeMode, ThemeToggle } from 'touchmade/theme-toggle'
+import {
+  type ThemeChange,
+  type ThemeMode,
+  ThemeToggle,
+} from 'touchmade/theme-toggle'
 
 import { storeThemeMode } from './theme-document'
 import { usePageTheme } from './use-page-theme'
@@ -16,8 +20,8 @@ interface PageThemeToggleProps
 export function PageThemeToggle(settings: PageThemeToggleProps) {
   const pageTheme = usePageTheme()
 
-  function changePageTheme(themeMode: ThemeMode) {
-    storeThemeMode(themeMode)
+  function changePageTheme(themeMode: ThemeMode, change?: ThemeChange) {
+    storeThemeMode(themeMode, change)
     settings.onColorModeChange?.(themeMode)
   }
 

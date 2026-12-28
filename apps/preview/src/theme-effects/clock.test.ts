@@ -2,7 +2,13 @@ import type { ThemeMode } from 'touchmade/theme-toggle'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { effectClock, LONGEST_STEP_MILLISECONDS } from './clock'
-import { readEffectMoment } from './loop'
+import {
+  calmDown,
+  type EffectMoment,
+  type LeftOutMovement,
+  MOVE_MILLISECONDS,
+  readEffectMoment,
+} from './loop'
 import { isPageEffectPlaying } from './page-effect'
 import { readStartTime } from './wall'
 
@@ -121,19 +127,32 @@ describe('the clock of all theme effects', function describeClock() {
   })
 
   test('while an effect plays over the whole page the boxes rest, then go on without a jump', function playOnPage() {
-    effectClock.follow(firstBox.drawBox)
+    const startTime = -MOVE_MILLISECONDS / 2
+    const leftOut: LeftOutMovement = { newTheme: null }
+    const shown: EffectMoment[] = []
+
+    function drawBox(clockMilliseconds: number, isPagePlaying: boolean) {
+      const moment = readEffectMoment(clockMilliseconds % 100, startTime)
+
+      shown.push(calmDown(moment, leftOut, isPagePlaying))
+    }
+
+    effectClock.follow(drawBox)
     showNextFrame(1000)
     pageEffect.mockReturnValue(true)
-
-    const drawnBefore = firstBox.drawnAt.length
-
     showNextFrame(1016)
     showNextFrame(1800)
-    expect(firstBox.drawnAt).toHaveLength(drawnBefore)
-
     pageEffect.mockReturnValue(false)
     showNextFrame(1816)
-    expect(readLastStep(firstBox.drawnAt)).toBe(16)
+    effectClock.leave(drawBox)
+
+    const [first, beforeEffect, whileEffect, afterEffect] = shown
+
+    expect(first?.progress).toBeLessThan(1)
+    expect(beforeEffect?.progress).toBeLessThan(1)
+    expect(whileEffect).toEqual({ newTheme: 'dark', progress: 1 })
+    expect(afterEffect).toEqual(whileEffect)
+    expect(shown).toHaveLength(4)
   })
 
   test.each([2, 3])(

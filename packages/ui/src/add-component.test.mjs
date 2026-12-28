@@ -133,6 +133,45 @@ function bringsOnlyTheTwelve() {
   expect(listCopiedScenes('illustration')).toEqual([])
 }
 
+function listFilesThatPlayScenes(controlName) {
+  return listComponentFiles(sourceDirectory, controlName)
+    .map(function readFileName(filePath) {
+      return basename(filePath)
+    })
+    .filter(function isPartOfScenes(fileName) {
+      return fileName.startsWith('theme-scene') || fileName.includes('-scene.')
+    })
+}
+
+function bringsOnlyTheThemeSceneYouPick() {
+  const themeScenes = Object.keys(packageDetails.exports)
+    .map(function readControlName(publishedPath) {
+      return basename(publishedPath)
+    })
+    .filter(function isThemeScene(controlName) {
+      return controlName.endsWith('-scene')
+    })
+
+  function listCopiedThemeScenes(controlName) {
+    const files = listComponentFiles(sourceDirectory, controlName)
+
+    return themeScenes.filter(function isCopied(sceneName) {
+      return files.includes(join(sourceDirectory, `${sceneName}.ts`))
+    })
+  }
+
+  expect(themeScenes).toContain('skeleton-scene')
+  expect(listCopiedThemeScenes('theme-toggle')).toEqual([])
+  expect(listFilesThatPlayScenes('theme-toggle')).toEqual([])
+  expect(listFilesThatPlayScenes('skeleton-scene')).toContain(
+    'theme-scene-player.ts',
+  )
+
+  for (const sceneName of themeScenes) {
+    expect(listCopiedThemeScenes(sceneName)).toEqual([sceneName])
+  }
+}
+
 function listsTheFileThatOnlyTheWebUses() {
   const files = listComponentFiles(sourceDirectory, 'cross-fade')
   const names = files?.map(function readName(filePath) {
@@ -148,6 +187,10 @@ describe('listComponentFiles', function describeListComponentFiles() {
   test(
     'Illustration brings none of the scenes with a file of their own',
     bringsOnlyTheTwelve,
+  )
+  test(
+    'the theme toggle brings no scene and nothing that plays one, and a theme scene brings only itself',
+    bringsOnlyTheThemeSceneYouPick,
   )
   test(
     'also lists the file that takes its place on the web',

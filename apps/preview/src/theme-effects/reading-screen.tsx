@@ -12,19 +12,29 @@ import {
   TOGGLE_SIDE,
 } from './reading-screen-size'
 
-interface ReadingScreenProps {
+interface PartOfScreenProps {
   themeMode: ThemeMode
 }
 
+interface ReadingScreenProps extends PartOfScreenProps {
+  // A scene draws the toggle itself.
+  hasToggle?: boolean
+}
+
 // A page of a reading app. It is shown small, so everything on it is large.
-export function ReadingScreen({ themeMode }: ReadingScreenProps) {
+export function ReadingScreen({
+  themeMode,
+  hasToggle = true,
+}: ReadingScreenProps) {
   return (
     <View style={looks.screen}>
       <View style={looks.bar}>
         <Text style={looks.chapter}>{copy.showcaseChapter}</Text>
-        <View style={looks.toggle}>
-          <SunOrMoon themeMode={themeMode} />
-        </View>
+        {hasToggle && (
+          <View style={looks.toggle}>
+            <SunOrMoon themeMode={themeMode} />
+          </View>
+        )}
       </View>
 
       <Harbor themeMode={themeMode} />
@@ -38,7 +48,7 @@ export function ReadingScreen({ themeMode }: ReadingScreenProps) {
   )
 }
 
-function SunOrMoon({ themeMode }: ReadingScreenProps) {
+function SunOrMoon({ themeMode }: PartOfScreenProps) {
   const { disc, rays, rayWidth } = drawSunAndMoon(Number(themeMode == 'dark'))
 
   return (
@@ -55,7 +65,7 @@ function SunOrMoon({ themeMode }: ReadingScreenProps) {
 }
 
 // The sky over the ferry shows the same sun or moon as the toggle.
-function Harbor({ themeMode }: ReadingScreenProps) {
+function Harbor({ themeMode }: PartOfScreenProps) {
   const { disc, rays, rayWidth } = drawSunAndMoon(Number(themeMode == 'dark'))
   const lightInTheSky = pickLightInTheSky(themeMode)
 
