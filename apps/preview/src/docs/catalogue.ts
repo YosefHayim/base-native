@@ -184,6 +184,7 @@ export type CatalogueHref =
   | '/components/marker'
   | '/components/marquee'
   | '/components/masked-field'
+  | '/components/menu-button'
   | '/components/menubar'
   | '/components/message'
   | '/components/message-scroller'
@@ -522,6 +523,7 @@ export const catalogueEntries: CatalogueEntry[] = [
   createLiveCard('Marker', '/components/marker'),
   createLiveCard('Marquee', '/components/marquee'),
   createLiveCard('Masked field', '/components/masked-field'),
+  createLiveCard('Menu button', '/components/menu-button'),
   createLiveCard('Menubar', '/components/menubar'),
   createLiveCard('Message', '/components/message'),
   createLiveCard('Message scroller', '/components/message-scroller'),

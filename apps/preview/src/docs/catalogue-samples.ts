@@ -152,6 +152,7 @@ import { MaskedFieldSample } from './samples/masked-field-sample'
 import { MasonrySample } from './samples/masonry-sample'
 import { MemoryShelfSample } from './samples/memory-shelf-sample'
 import { MentionInputSample } from './samples/mention-input-sample'
+import { MenuButtonSample } from './samples/menu-button-sample'
 import { MenubarSample } from './samples/menubar-sample'
 import { MercurySample } from './samples/mercury-sample'
 import { MessageSample } from './samples/message-sample'
@@ -489,6 +490,7 @@ export const catalogueSamples: Record<CatalogueHref, ComponentType> = {
   '/components/marker': MarkerSample,
   '/components/marquee': MarqueeSample,
   '/components/masked-field': MaskedFieldSample,
+  '/components/menu-button': MenuButtonSample,
   '/components/menubar': MenubarSample,
   '/components/message': MessageSample,
   '/components/message-scroller': MessageScrollerSample,
