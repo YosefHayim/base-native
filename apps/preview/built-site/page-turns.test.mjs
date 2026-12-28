@@ -124,6 +124,10 @@ function isEmptyFrame({ hasPicture, hasPage }) {
   return hasPicture == false && hasPage == false
 }
 
+function showsOldPage({ hasPicture }) {
+  return hasPicture
+}
+
 function showsWait({ isWaiting }) {
   return isWaiting
 }
@@ -299,11 +303,16 @@ function describePageTurns() {
     await page.waitForTimeout(500)
     await watch(page)
     await page.locator('#docs-list a[href="/components/speed-dial"]').click()
-    await page.locator('#docs-scroller #stage-title').waitFor()
+    await expect
+      .poll(function readShownTitle() {
+        return readTitle(page)
+      })
+      .toBe('Speed dial')
     await expectTurnToEnd(page)
 
     const frames = await readFrames(page)
 
+    expect(frames.some(showsOldPage)).toBe(true)
     expect(frames.filter(isEmptyFrame)).toEqual([])
     expect(frames.some(isBuilding)).toBe(false)
     await page.close()
