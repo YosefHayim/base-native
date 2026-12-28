@@ -2,6 +2,7 @@ import { Platform } from 'react-native'
 
 import { darkMetalColors, lightMetalColors } from '../devices/device-colors'
 import { componentPageRules } from './component-page-rules'
+import { liquidRules } from './list-liquid/liquid-rules'
 import { scrollRules } from './scroll-rules'
 import { signRules } from './signs/sign-rules'
 
@@ -199,6 +200,7 @@ export function createDocsStyleSheet(): string {
     '#front-design-bar{position:sticky;bottom:24px}',
     ...componentPageRules,
     ...signRules,
+    ...liquidRules,
     ...scrollRules,
     // Three boxes a row, or two when three would be narrower than 150 pixels.
     '#theme-effects-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(33% - 11px,min(150px,50% - 8px)),1fr))}',

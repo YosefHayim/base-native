@@ -72,7 +72,6 @@ export function DocsNavLink({ link, hasSign }: DocsNavLinkProps) {
   return (
     <HoverLink
       href={link.href}
-      hoveredStyle={looks.hovered}
       isCurrent={isCurrent}
       style={[looks.link, isCurrent && looks.current]}
     >
@@ -97,9 +96,6 @@ const looks = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 10,
     borderRadius: 9,
-  },
-  hovered: {
-    backgroundColor: docsColors.fill,
   },
   current: {
     backgroundColor: docsColors.accentSoft,

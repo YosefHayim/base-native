@@ -21,6 +21,8 @@ test('every cursor has a picture for sharp screens and one of the system', () =>
     'pointer',
     'grab',
     'grabbing',
+    'ew-resize',
+    'ns-resize',
     'not-allowed',
   ]
   const sharpPictures = cursorRules.split(' 2x) ').length - 1
@@ -28,7 +30,7 @@ test('every cursor has a picture for sharp screens and one of the system', () =>
   expect(sharpPictures).toBe(systemCursors.length)
 
   for (const systemCursor of systemCursors) {
-    expect(cursorRules).toContain(`,${systemCursor}}`)
+    expect(cursorRules).toContain(`,${systemCursor}!important}`)
   }
 })
 

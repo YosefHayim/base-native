@@ -1,7 +1,14 @@
 // Our own cursors, in the spirit of macOS: black, a white edge, a soft shadow.
 // The browser draws them itself, so they never lag behind the mouse.
 type CursorName =
-  'arrow' | 'hand' | 'text' | 'open-hand' | 'closed-hand' | 'not-possible'
+  | 'arrow'
+  | 'hand'
+  | 'text'
+  | 'open-hand'
+  | 'closed-hand'
+  | 'wider'
+  | 'taller'
+  | 'not-possible'
 
 interface CursorDrawing {
   name: CursorName
@@ -39,11 +46,21 @@ const closedHand =
 const textLine =
   'M13 7.500c1.600 0 2.600.4 3 1.400.4-1 1.400-1.400 3-1.400M16 9v14M13 24.500c1.600 0 2.600-.4 3-1.400.4 1 1.400 1.400 3 1.400M14.400 18.500h3.200'
 
-const pressable =
-  ':is(a[href],button,summary,[role=button],[role=link],[role=tab],[role=switch],[role=radio],[role=checkbox],[role=option],[role^=menuitem])'
+const sideways =
+  'M5.500 16L10.500 11V14.600H21.500V11L26.500 16L21.500 21V17.400H10.500V21Z'
+
+const upright =
+  'M16 5.500L21 10.500H17.400V21.500H21L16 26.500L11 21.500H14.600V10.500H11Z'
+
+// The kit asks for these two with a class of React Native for the web, which
+// is named after its style. The test on the built site fails if a name changes.
+const POINTER_CLASS = '.r-1loqt21'
+const AUTO_CLASS = '.r-113qch9'
+
+const pressable = `:is(a[href],button,summary,[role=button],[role=link],[role=tab],[role=switch],[role=radio],[role=checkbox],[role=option],[role^=menuitem],${POINTER_CLASS})`
 
 // Words that people read and may want to copy, and words that they write.
-const readable = `:is(input,textarea,p,pre,code,[role=main] [dir=auto]:not(${pressable} *,[tabindex] *))`
+const readable = `:is(input,textarea,p,pre,code,[role=main] [dir=auto]:not(${pressable} *))`
 
 const pulled = '[role=slider]'
 
@@ -54,7 +71,7 @@ const cursorDrawings: CursorDrawing[] = [
     body: writePath(arrow),
     hotSpot: '7 4',
     fallback: 'default',
-    where: ':root',
+    where: `:root,:root ${AUTO_CLASS},:root ${findInlineCursor('auto')}`,
   },
   {
     name: 'text',
@@ -70,7 +87,7 @@ const cursorDrawings: CursorDrawing[] = [
     front: writeFingers('M15 13.200v3.800M18.350 14v3M21.600 15v2.200'),
     hotSpot: '13 5',
     fallback: 'pointer',
-    where: `:root ${pressable}`,
+    where: `:root ${pressable},:root ${findInlineCursor('pointer')}`,
   },
   {
     name: 'open-hand',
@@ -89,7 +106,21 @@ const cursorDrawings: CursorDrawing[] = [
     ),
     hotSpot: '16 16',
     fallback: 'grabbing',
-    where: `:root:has(${pulled}:active),:root:has(${pulled}:active) *`,
+    where: `:root:has(${pulled}:active),:root:has(${pulled}:active) :not([style*="-resize"])`,
+  },
+  {
+    name: 'wider',
+    body: writePath(sideways),
+    hotSpot: '16 16',
+    fallback: 'ew-resize',
+    where: `:root :is(${findInlineCursor('ew-resize')},${findInlineCursor('col-resize')})`,
+  },
+  {
+    name: 'taller',
+    body: writePath(upright),
+    hotSpot: '16 16',
+    fallback: 'ns-resize',
+    where: `:root :is(${findInlineCursor('ns-resize')},${findInlineCursor('row-resize')})`,
   },
   {
     name: 'not-possible',
@@ -100,6 +131,13 @@ const cursorDrawings: CursorDrawing[] = [
     where: ':root :is([aria-disabled=true],:disabled)',
   },
 ]
+
+// A built page writes its styles without the space, and a browser with it.
+// Only for the part itself, never for what lies in it: a moving part writes its
+// style on every picture, and the browser would look at all parts again.
+function findInlineCursor(cursor: string): string {
+  return `:is([style*="cursor:${cursor}"],[style*="cursor: ${cursor}"])`
+}
 
 function writePath(d: string): string {
   return `<path d="${d}"/>`
@@ -129,6 +167,7 @@ function writePicture(drawing: CursorDrawing, side: number): string {
   return `url("data:image/svg+xml,${encodeURIComponent(picture)}")`
 }
 
+// Parts of the kit carry a cursor in their own style, so ours is important.
 // The first line is for browsers without image-set in a cursor. A screen with
 // more than one pixel for one takes the larger drawing, so the edge is sharp.
 function writeRule(drawing: CursorDrawing): string {
@@ -137,8 +176,8 @@ function writeRule(drawing: CursorDrawing): string {
   const sharpPicture = writePicture(drawing, SIDE * 2)
 
   return [
-    `${where}{cursor:${picture} ${hotSpot},${fallback}`,
-    `cursor:image-set(${picture} 1x,${sharpPicture} 2x) ${hotSpot},${fallback}}`,
+    `${where}{cursor:${picture} ${hotSpot},${fallback}!important`,
+    `cursor:image-set(${picture} 1x,${sharpPicture} 2x) ${hotSpot},${fallback}!important}`,
   ].join(';')
 }
 

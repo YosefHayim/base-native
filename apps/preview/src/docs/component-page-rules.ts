@@ -40,11 +40,6 @@ const listRules = [
   // 12 pixels at the end belong to the scrollbar, in a drawer of any width too.
   '#docs-list{container-type:inline-size}',
   '#docs-list-groups>*{width:calc(100cqi - 12px)}',
-  `#docs-list [role=group]{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s ${MOVE},visibility .28s}`,
-  '#docs-list [aria-expanded=true]+[role=group]{grid-template-rows:1fr;visibility:visible}',
-  `#docs-list [data-testid=group-arrow]{transition:transform .24s ${MOVE}}`,
-  '#docs-list [aria-expanded=true]>[data-testid=group-arrow]{transform:rotate(90deg)}',
-  '[dir=rtl] #docs-list [aria-expanded=false]>[data-testid=group-arrow]{transform:scaleX(-1)}',
 ]
 
 // Screens show a very soft gradient in steps, which look like stripes. A grain

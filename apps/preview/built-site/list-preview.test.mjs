@@ -76,7 +76,10 @@ describe('the preview card of the list', { timeout: 60_000 }, () => {
     page.on('response', function rememberPage(response) {
       const path = new URL(response.url()).pathname
 
-      if (response.request().resourceType() == 'document') {
+      const isPage = response.request().resourceType() == 'document'
+
+      // The phones of the open component may still load theirs.
+      if (isPage && path != '/components/button') {
         loadedPages.push(path)
       }
     })
@@ -120,12 +123,11 @@ describe('the preview card of the list', { timeout: 60_000 }, () => {
 
   test('a mouse on its way over the names loads nothing', async () => {
     const page = await openPage('/components/button')
-    const names = ['button-group', 'speed-dial', 'toggle', 'theme-toggle']
+    const first = await readLink(page, 'button-group').boundingBox()
+    const last = await readLink(page, 'theme-toggle').boundingBox()
 
-    for (const name of names) {
-      await readLink(page, name).hover()
-    }
-
+    await page.mouse.move(first.x + 60, first.y)
+    await page.mouse.move(last.x + 60, last.y, { steps: 12 })
     await page.mouse.move(900, 400)
     await page.waitForTimeout(500)
 
@@ -183,7 +185,9 @@ describe('the preview card of the list', { timeout: 60_000 }, () => {
 
   test('the component plays by itself, and stands still with less motion', async () => {
     function readSwitches() {
-      const frame = document.querySelector('[data-place=front] iframe')
+      const frame = document.querySelector(
+        '[data-place=front] iframe,[data-place=fading-in] iframe',
+      )
       const switches = [
         ...frame.contentDocument.querySelectorAll('[role=switch]'),
       ]

@@ -25,7 +25,7 @@ interface CardContent {
 const WIDEST_CARD = 340
 const NARROWEST_CARD = 180
 const TALLEST_CARD = 520
-const LARGEST_PHONE_SCALE = 0.6
+const LARGEST_PHONE_SCALE = 0.5
 const AROUND_PHONE = { x: 34, y: 30 }
 const HEIGHT_OF_SIGN_CARD = 240
 
