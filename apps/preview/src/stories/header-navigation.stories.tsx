@@ -136,7 +136,9 @@ async function openPages({ canvas, userEvent }: PlayStep) {
 }
 
 async function staysWhereTheAppIs({ canvas, userEvent }: PlayStep) {
-  const currentPage = canvas.getByLabelText(copy.currentCaption)
+  const currentPage = canvas.getByLabelText(
+    `${copy.currentCaption}, ${copy.tasks}`,
+  )
   const doneTasks = canvas.getByRole('link', { name: copy.doneTasks })
 
   await expect(currentPage).toHaveTextContent(copy.tasks)
@@ -149,7 +151,7 @@ async function staysWhereTheAppIs({ canvas, userEvent }: PlayStep) {
 }
 
 async function markNoLink({ canvas }: PlayStep) {
-  const currentPage = canvas.getByLabelText(copy.currentCaption)
+  const currentPage = canvas.getByLabelText(`${copy.currentCaption}, Settings`)
 
   await expect(currentPage).toHaveTextContent('Settings')
 
