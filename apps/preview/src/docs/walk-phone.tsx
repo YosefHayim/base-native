@@ -1,4 +1,10 @@
-import { Fragment, type ReactNode, useContext, useState } from 'react'
+import {
+  Fragment,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useState,
+} from 'react'
 import type { ScreenInsets } from 'touchmade/screen-frame'
 
 import type { MovesLike } from '@/walks/screen-movements'
@@ -13,11 +19,14 @@ interface WalkSettings {
   onAwayChange: (isAway: boolean) => void
   movesLike: MovesLike
   onBackChange?: (goBack: (() => void) | null) => void
+  // For a walk that needs another hint on every screen, such as a code to type.
+  // Call it before the first drawing, in a layout effect.
+  onHintChange: (hint: string) => void
 }
 
 interface WalkPhoneProps {
-  // What to try on the first screen.
-  hint: string
+  // What to try on the first screen. A walk can bring its own hints instead.
+  hint?: string
   showWalk: (settings: WalkSettings) => ReactNode
 }
 
@@ -30,6 +39,7 @@ export function WalkPhone({ hint, showWalk }: WalkPhoneProps) {
   const [startCount, setStartCount] = useState(0)
   const [isAway, setIsAway] = useState(false)
   const [hasLightSigns, setHasLightSigns] = useState(false)
+  const [walkHint, setWalkHint] = useState<string | undefined>(undefined)
   let insets = FULL_PHONE_INSETS
   let movesLike: MovesLike = 'iphone'
 
@@ -46,15 +56,19 @@ export function WalkPhone({ hint, showWalk }: WalkPhoneProps) {
     movesLike = 'web'
   }
 
-  function startAgain() {
-    setStartCount(startCount + 1)
-  }
+  // The same function every time: a window tells its stage only about news.
+  const startAgain = useCallback(function startAgain() {
+    setStartCount(function addOne(countBefore) {
+      return countBefore + 1
+    })
+  }, [])
 
   return (
     <ScreenPhone
       hasLightSigns={hasLightSigns}
       hint={hint}
       isFull={true}
+      walkHint={walkHint}
       {...(isAway && { onStartAgain: startAgain })}
     >
       <Fragment key={startCount}>
@@ -67,6 +81,7 @@ export function WalkPhone({ hint, showWalk }: WalkPhoneProps) {
             }),
           onLightSignsChange: setHasLightSigns,
           onAwayChange: setIsAway,
+          onHintChange: setWalkHint,
         })}
       </Fragment>
     </ScreenPhone>

@@ -11,6 +11,7 @@ import { TabletDevice, tabletDrawings } from '@/devices/tablet-device'
 import en from '@/en.json'
 
 import type { Playground } from '../playground-section/playground'
+import { WALK_NOTE_HEIGHT, WalkNote, type WalkNoteWords } from '../walk-note'
 import { WindowBox } from '../window-box'
 import type { WindowLook } from '../window-look'
 import { narrowestWindowWithTopLinks } from '../window-widths'
@@ -43,6 +44,8 @@ const HEIGHT_AROUND_ROOM = 354
 
 // Where the shadow of a tablet or a browser falls.
 const ROOM_FOR_SHADOW = 16
+
+const GAP_ABOVE_NOTE = 24
 
 export function StageObject(props: StageObjectProps) {
   const { playground, device } = props
@@ -98,6 +101,15 @@ function Piece({
   wordsBesideHeight,
   room,
 }: PieceProps) {
+  const [note, setNote] = useState<WalkNoteWords | null>(null)
+  let windowRoom = room
+
+  if (note != null) {
+    const heightOfNote = WALK_NOTE_HEIGHT + GAP_ABOVE_NOTE
+
+    windowRoom = { width: room.width, height: room.height - heightOfNote }
+  }
+
   if (device == 'phone') {
     return (
       <Phones
@@ -113,14 +125,18 @@ function Piece({
 
   if (device == 'tablet') {
     return (
-      <Tablet room={room}>
-        <DeviceWindow
-          playground={playground}
-          showcase={showcase}
-          stageState={stageState}
-          title={`${title}, ${en.stageTablet}`}
-        />
-      </Tablet>
+      <View style={looks.windowWithNote}>
+        <Tablet room={windowRoom}>
+          <DeviceWindow
+            playground={playground}
+            showcase={showcase}
+            stageState={{ ...stageState, onNoteChange: setNote }}
+            title={`${title}, ${en.stageTablet}`}
+          />
+        </Tablet>
+
+        {note != null && <WalkNote {...note} />}
+      </View>
     )
   }
 
@@ -134,9 +150,13 @@ function Piece({
 
   if (playground?.isScreen == true) {
     return (
-      <Browser room={room} title={title}>
-        {piece}
-      </Browser>
+      <View style={looks.windowWithNote}>
+        <Browser room={windowRoom} title={title} onNoteChange={setNote}>
+          {piece}
+        </Browser>
+
+        {note != null && <WalkNote {...note} />}
+      </View>
     )
   }
 
@@ -150,10 +170,11 @@ interface DrawnDeviceProps {
 
 interface BrowserProps extends DrawnDeviceProps {
   title: string
+  onNoteChange: (note: WalkNoteWords | null) => void
 }
 
 // Its back button leads back through the app in it.
-function Browser({ room, title, children }: BrowserProps) {
+function Browser({ room, title, onNoteChange, children }: BrowserProps) {
   const [way, setWay] = useState<{ goBack: (() => void) | null }>({
     goBack: null,
   })
@@ -166,6 +187,7 @@ function Browser({ room, title, children }: BrowserProps) {
         onBackChange(goBack) {
           setWay({ goBack })
         },
+        onNoteChange,
       }}
     >
       <BrowserDevice
@@ -273,6 +295,11 @@ const looks = StyleSheet.create({
   },
   freeObject: {
     width: '100%',
+  },
+  windowWithNote: {
+    maxWidth: '100%',
+    alignItems: 'center',
+    gap: GAP_ABOVE_NOTE,
   },
 })
 

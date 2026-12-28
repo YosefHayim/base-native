@@ -12,9 +12,6 @@ interface AppGroundProps {
   stageState: StageState
 }
 
-// A phone shows app screens without a window, so this is the tablet.
-const windowGround = { kind: 'window', device: 'tablet' } as const
-
 // The component as the only thing in an app, which fills its window.
 export function AppGround({
   showcase,
@@ -30,9 +27,16 @@ export function AppGround({
     />
   )
 
+  // A phone shows app screens without a window, so this is the tablet.
   if (playground?.isScreen == true) {
     return (
-      <ScreenGroundContext value={windowGround}>
+      <ScreenGroundContext
+        value={{
+          kind: 'window',
+          device: 'tablet',
+          onNoteChange: stageState.onNoteChange,
+        }}
+      >
         <View style={looks.ground}>{piece}</View>
       </ScreenGroundContext>
     )

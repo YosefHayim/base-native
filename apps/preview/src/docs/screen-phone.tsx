@@ -6,16 +6,23 @@ import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
 import en from '@/en.json'
 
 import { type PhoneKind, PhoneStage } from './phone-stage'
-import { type PhoneGround, ScreenGroundContext } from './stage/stage-state'
+import {
+  type PhoneGround,
+  ScreenGroundContext,
+  type WindowGround,
+} from './stage/stage-state'
 import { StartAgain } from './start-again'
+import { WalkNote, type WalkNoteWords } from './walk-note'
 
 interface ScreenPhoneProps {
   // What to try on it, such as the password that works.
-  hint?: string
+  hint?: string | undefined
   isFull?: boolean
   hasLightSigns?: boolean
   // Shows a button below the phone, in the place of the hint.
   onStartAgain?: () => void
+  // Changes with the screens of a walk, and stays beside that button.
+  walkHint?: string | undefined
   children: ReactNode
 }
 
@@ -26,9 +33,15 @@ export function ScreenPhone({
   isFull = false,
   hasLightSigns = false,
   onStartAgain,
+  walkHint,
   children,
 }: ScreenPhoneProps) {
   const ground = useContext(ScreenGroundContext)
+  let walkNote: WalkNoteWords | null = null
+
+  if (walkHint != null) {
+    walkNote = { hint: walkHint, onStartAgain: onStartAgain ?? null }
+  }
 
   if (ground == null) {
     return (
@@ -36,6 +49,7 @@ export function ScreenPhone({
         hasLightSigns={hasLightSigns}
         hint={hint}
         isFull={isFull}
+        walkNote={walkNote}
         onStartAgain={onStartAgain}
       >
         {children}
@@ -44,7 +58,11 @@ export function ScreenPhone({
   }
 
   if (ground.kind == 'window') {
-    return <View style={looks.window}>{children}</View>
+    return (
+      <WindowOnStage ground={ground} walkNote={walkNote}>
+        {children}
+      </WindowOnStage>
+    )
   }
 
   return (
@@ -53,6 +71,7 @@ export function ScreenPhone({
       hasLightSigns={hasLightSigns}
       hint={hint}
       isFull={isFull}
+      walkNote={walkNote}
       onStartAgain={onStartAgain}
     >
       {children}
@@ -60,9 +79,37 @@ export function ScreenPhone({
   )
 }
 
+interface WindowOnStageProps {
+  ground: WindowGround
+  walkNote: WalkNoteWords | null
+  children: ReactNode
+}
+
+function WindowOnStage({ ground, walkNote, children }: WindowOnStageProps) {
+  const { onNoteChange } = ground
+  const hint = walkNote?.hint
+  const onStartAgain = walkNote?.onStartAgain ?? null
+
+  // Before the first drawing, so the window doesn't change its size after it.
+  useLayoutEffect(
+    function tellNote() {
+      if (hint == null) {
+        onNoteChange?.(null)
+        return
+      }
+
+      onNoteChange?.({ hint, onStartAgain })
+    },
+    [hint, onStartAgain, onNoteChange],
+  )
+
+  return <View style={looks.window}>{children}</View>
+}
+
 interface PhoneOnStageProps {
   ground: PhoneGround
   hint: string | undefined
+  walkNote: WalkNoteWords | null
   isFull: boolean
   hasLightSigns: boolean
   onStartAgain: (() => void) | undefined
@@ -72,6 +119,7 @@ interface PhoneOnStageProps {
 function PhoneOnStage({
   ground,
   hint,
+  walkNote,
   isFull,
   hasLightSigns,
   onStartAgain,
@@ -81,6 +129,10 @@ function PhoneOnStage({
   let shownHint = hint
 
   if (hint != null && onStartAgain != null) {
+    shownHint = ''
+  }
+
+  if (walkNote != null) {
     shownHint = ''
   }
 
@@ -103,7 +155,13 @@ function PhoneOnStage({
         {children}
       </PhoneStage>
 
-      {onStartAgain != null && (
+      {walkNote != null && (
+        <View style={[looks.belowPhone, looks.noteBelowPhone]}>
+          <WalkNote {...walkNote} />
+        </View>
+      )}
+
+      {walkNote == null && onStartAgain != null && (
         <View style={looks.belowPhone}>
           <StartAgain onPress={onStartAgain} />
         </View>
@@ -114,6 +172,7 @@ function PhoneOnStage({
 
 interface PhoneWithSwitchProps {
   hint: string | undefined
+  walkNote: WalkNoteWords | null
   isFull: boolean
   hasLightSigns: boolean
   onStartAgain: (() => void) | undefined
@@ -122,6 +181,7 @@ interface PhoneWithSwitchProps {
 
 function PhoneWithSwitch({
   hint,
+  walkNote,
   isFull,
   hasLightSigns,
   onStartAgain,
@@ -153,8 +213,11 @@ function PhoneWithSwitch({
         {children}
       </PhoneStage>
 
-      {onStartAgain != null && <StartAgain onPress={onStartAgain} />}
-      {hint != null && onStartAgain == null && (
+      {walkNote != null && <WalkNote {...walkNote} />}
+      {walkNote == null && onStartAgain != null && (
+        <StartAgain onPress={onStartAgain} />
+      )}
+      {walkNote == null && hint != null && onStartAgain == null && (
         <Text style={looks.hint}>{hint}</Text>
       )}
     </View>
@@ -175,6 +238,12 @@ const looks = StyleSheet.create({
     right: 0,
     alignItems: 'center',
     marginTop: 32,
+  },
+  // The note may be a little wider than its phone, but never reaches the one
+  // beside it.
+  noteBelowPhone: {
+    left: -18,
+    right: -18,
   },
   place: {
     alignItems: 'center',

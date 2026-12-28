@@ -4,6 +4,7 @@ import type { ThemeMode } from 'touchmade/theme-toggle'
 
 import type { PhoneKind } from '../phone-stage'
 import type { SettingValues } from '../playground-section/settings'
+import type { WalkNoteWords } from '../walk-note'
 
 // Everything the bar at the front of the stage and the settings can change.
 export interface StageState {
@@ -14,6 +15,8 @@ export interface StageState {
   isTryingSettings: boolean
   changedValues: SettingValues
   onChange: (settingId: string, nextValue: unknown) => void
+  // The tablet is a window of its own, so this reaches it with the state.
+  onNoteChange?: (note: WalkNoteWords | null) => void
 }
 
 export type StageDevice = 'phone' | 'tablet' | 'web'
@@ -31,11 +34,13 @@ export interface PhoneGround {
   onHint: (device: PhoneKind, hint: string | undefined) => void
 }
 
-interface WindowGround {
+export interface WindowGround {
   kind: 'window'
   device: 'tablet' | 'web'
   // The browser around the app has a back button of its own.
   onBackChange?: (goBack: (() => void) | null) => void
+  // What a walk says below the window.
+  onNoteChange: StageState['onNoteChange']
 }
 
 // What a whole app screen stands on: a phone of the stage, or a window that is
