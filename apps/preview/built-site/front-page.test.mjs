@@ -215,6 +215,27 @@ describe('the front page', function describeFrontPage() {
     await page.close()
   }, 30_000)
 
+  test('the phones further down are there when somebody scrolls to them', async function drawsInTime() {
+    const page = await openFrontPage(laptop)
+
+    for (const placeId of [
+      'front-stage',
+      'rows-states',
+      'rows-booking-phones',
+    ]) {
+      const place = page.locator(`#${placeId}`)
+
+      await place.scrollIntoViewIfNeeded()
+      await expect
+        .poll(function countButtons() {
+          return place.locator('[role=button], button').count()
+        })
+        .toBeGreaterThan(0)
+    }
+
+    await page.close()
+  }, 30_000)
+
   test('the next part works even if the row had it at rest', async function wakesTheNextPart() {
     const page = await openFrontPage(laptop)
 
