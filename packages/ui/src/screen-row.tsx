@@ -274,6 +274,8 @@ function describeLooks(design: Design) {
       alignItems: 'stretch',
       gap: 14,
       top: -2,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -2,
     },
     pressed: {
       opacity: 0.55,
@@ -305,7 +307,7 @@ function describeLooks(design: Design) {
       lineHeight: 22,
     },
     titleDanger: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     line: {
       color: design.mutedForeground,

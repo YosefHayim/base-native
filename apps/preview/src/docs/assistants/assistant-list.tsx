@@ -242,6 +242,8 @@ const looks = StyleSheet.create({
     paddingStart: 8,
     paddingEnd: 12,
     borderRadius: 11,
+    // What stands outside of it is cut off, so the ring of the keys stays inside.
+    outlineOffset: -2,
   },
   markedRow: {
     backgroundColor: docsColors.fill,

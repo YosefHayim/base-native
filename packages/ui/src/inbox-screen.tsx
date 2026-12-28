@@ -767,7 +767,7 @@ function describeLooks(design: Design) {
       paddingHorizontal: INBOX_SIDE_GAP,
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 15,
       lineHeight: 21,
       textAlign: 'center',
@@ -828,6 +828,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       paddingHorizontal: 12,
+      outlineColor: design.primaryForeground,
     },
     undoLabel: {
       color: design.primaryForeground,

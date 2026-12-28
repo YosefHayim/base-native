@@ -643,6 +643,8 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: design.border,
+      // The group cuts off what stands outside of a choice.
+      outlineOffset: -6,
     },
     pressedPlate: {
       backgroundColor: design.accent,
@@ -656,7 +658,7 @@ function describeLooks(design: Design) {
       fontWeight: '500',
     },
     destructiveLabel: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     cancel: {
       width: '100%',
@@ -670,6 +672,8 @@ function describeLooks(design: Design) {
       borderColor: design.border,
       borderRadius: design.radiusPanel,
       backgroundColor: design.background,
+      // Outside the ring would lie on the dimmed page and hardly show.
+      outlineOffset: -6,
     },
     cancelLabel: {
       color: design.foreground,

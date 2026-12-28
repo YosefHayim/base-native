@@ -222,5 +222,7 @@ const looks = StyleSheet.create({
     right: 0,
     cursor: 'pointer',
     userSelect: 'none',
+    // What stands outside of it is cut off, so the ring of the keys stays inside.
+    outlineOffset: -4,
   },
 })

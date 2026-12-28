@@ -443,12 +443,12 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: design.switchTrack,
+      borderColor: design.emptyControl,
       borderRadius: 11,
       backgroundColor: design.background,
     },
     checkChosen: {
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
       backgroundColor: design.primary,
     },
     tileCheck: {

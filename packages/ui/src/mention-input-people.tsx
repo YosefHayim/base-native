@@ -115,6 +115,7 @@ function PersonRow({ id, person, isActive, onChoose }: PersonRowProps) {
       panel.row,
       looks.personRow,
       (isActive || pressed) && panel.rowPointed,
+      isActive && panel.rowMarked,
     ]
   }
 

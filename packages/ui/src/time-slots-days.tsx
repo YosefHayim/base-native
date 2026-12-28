@@ -481,6 +481,8 @@ function describeLooks(design: Design) {
       borderColor: design.transparent,
       borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -3,
     },
     shownCell: {
       backgroundColor: design.secondary,

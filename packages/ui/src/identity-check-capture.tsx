@@ -536,7 +536,7 @@ function describeLooks(design: Design) {
       textAlign: 'center',
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     // As high as the two buttons, so the camera keeps its size when they come.
     controls: {

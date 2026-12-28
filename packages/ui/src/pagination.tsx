@@ -1177,6 +1177,8 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: design.captionGap,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     joinedCellWide: {
       paddingHorizontal: design.buttonPaddingHorizontal,
@@ -1193,6 +1195,7 @@ function describeLooks(design: Design) {
     },
     joinedCellCurrent: {
       backgroundColor: design.primary,
+      outlineColor: design.primaryForeground,
     },
     joinedLabelRest: {
       color: design.foreground,

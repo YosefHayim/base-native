@@ -120,6 +120,8 @@ const looks = StyleSheet.create({
   kind: {
     minHeight: 44,
     justifyContent: 'center',
+    // What stands outside of it is cut off, so the ring of the keys stays inside.
+    outlineOffset: -2,
   },
   pill: {
     height: 34,

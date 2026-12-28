@@ -338,7 +338,7 @@ function describeLooks(design: Design) {
       fontSize: design.labelSize,
     },
     marked: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     separator: {
       flexDirection: 'row',
@@ -356,7 +356,7 @@ function describeLooks(design: Design) {
       fontSize: design.labelSize,
     },
     error: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: design.labelSize,
     },
     errorColumn: {

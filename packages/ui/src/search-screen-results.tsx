@@ -251,6 +251,8 @@ function describeLooks(design: Design) {
       flexDirection: 'row',
       alignItems: 'stretch',
       gap: 14,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -2,
     },
     shortRow: {
       minHeight: TOUCH_SIDE + 4,

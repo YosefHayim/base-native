@@ -245,7 +245,7 @@ function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     track: {
       overflow: 'hidden',
-      backgroundColor: design.switchTrack,
+      backgroundColor: design.emptyControl,
     },
     draggable: scrollsUpAndDown,
     trackMedium: {
@@ -264,7 +264,7 @@ function describeLooks(design: Design) {
       bottom: 0,
       start: 0,
       end: 0,
-      backgroundColor: design.primary,
+      backgroundColor: design.chosenControl,
     },
     thumb: {
       backgroundColor: design.background,

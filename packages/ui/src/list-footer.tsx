@@ -137,7 +137,7 @@ function LoadFailure({ message, retryLabel, onRetry }: LoadFailureProps) {
   return (
     <View style={looks.failure}>
       <View style={looks.failureWords}>
-        <WarningMark color={design.destructive} />
+        <WarningMark color={design.destructiveInk} />
         <Text style={looks.failureMessage}>{message}</Text>
       </View>
 

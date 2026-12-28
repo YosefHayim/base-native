@@ -161,6 +161,8 @@ function describeLooks(design: Design) {
       height: '100%',
       alignItems: 'center',
       justifyContent: 'center',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     pressedStep: {
       backgroundColor: design.secondaryPressed,

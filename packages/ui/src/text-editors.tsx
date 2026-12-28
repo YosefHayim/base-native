@@ -8,7 +8,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
@@ -140,6 +140,8 @@ export function TextEditor({
       case 'read':
         setIsLinking(false)
         setIsReading(true)
+        // A field that goes away doesn’t say that it lost the focus.
+        setIsFocused(false)
         return
       case 'write':
         setIsReading(false)
@@ -456,16 +458,8 @@ function describeLooks(design: Design) {
       backgroundColor: design.card,
     },
     rootFocused: {
-      borderColor: design.ring,
-      boxShadow: [
-        {
-          offsetX: 0,
-          offsetY: 0,
-          blurRadius: 0,
-          spreadDistance: design.focusRingWidth,
-          color: design.focusRing,
-        },
-      ],
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     surface: {
       flexGrow: 1,

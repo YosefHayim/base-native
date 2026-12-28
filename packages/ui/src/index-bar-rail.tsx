@@ -223,6 +223,8 @@ function describeLooks(design: Design) {
       alignSelf: 'center',
       alignItems: 'stretch',
       justifyContent: 'center',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -2,
     },
     place: {
       flexGrow: 1,

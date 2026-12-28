@@ -140,6 +140,8 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       paddingHorizontal: 14,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -2,
     },
     words: {
       color: design.mutedForeground,

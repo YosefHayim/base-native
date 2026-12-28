@@ -142,12 +142,15 @@ export function SplitButton({
     changeOpen(false)
   }
 
+  // The focus ring lies on the plate, so it has the color of the words there.
+  const halfLook = [looks.half, { outlineColor: paints.ink }]
+
   function paintHalf({ pressed }: PressableStateCallbackType) {
     if (pressed) {
-      return [looks.half, { backgroundColor: paints.pressed }]
+      return [halfLook, { backgroundColor: paints.pressed }]
     }
 
-    return looks.half
+    return halfLook
   }
 
   function paintMainHalf(state: PressableStateCallbackType) {

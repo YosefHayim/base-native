@@ -177,7 +177,7 @@ export function BreathRing({
       return design.primaryInk
     }
 
-    return design.input
+    return design.border
   }
 
   return (

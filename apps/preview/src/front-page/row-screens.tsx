@@ -9,6 +9,7 @@ import unlockCopy from '@/copy/unlock-screen.json'
 import { NoaInHerStudio, YouAtHome } from '@/docs/call-pictures-example'
 import { exampleApp } from '@/docs/example-app'
 import { InboxExample } from '@/docs/inbox-example'
+import { ExamplePaywall } from '@/docs/paywall-example'
 import {
   FULL_PHONE_INSETS,
   type PhoneKind,
@@ -18,7 +19,6 @@ import { ProfileExample } from '@/docs/profile-example'
 import { SettingsExample, useExampleSettings } from '@/docs/settings-example'
 import { ExampleCheckout, listStopsWithSigns } from '@/docs/shop-example'
 import { StudioDashboard } from '@/pages/dashboard-screen-studio'
-import { ExamplePaywall } from '@/pages/paywall-screen-preview'
 
 // As high as the row it stands in, which is 500 pixels.
 export const ROW_PHONE_WIDTH = 236

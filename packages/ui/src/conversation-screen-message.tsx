@@ -167,6 +167,7 @@ export const ConversationMessageRow = memo(function ConversationMessageRow({
                   looks.textPlace,
                   isWordless && looks.timePlace,
                   isWordless && isMine && looks.timePlaceMine,
+                  isWordless == false && isMine && looks.ringMine,
                 ]}
                 onLongPress={function chooseMessage() {
                   actions.onChoose(message.id)
@@ -364,7 +365,7 @@ function AnsweredQuote({
       accessibilityHint={words.goToAnswered}
       accessibilityLabel={`${name}: ${readMessageWords(message)}`}
       accessibilityRole="button"
-      style={looks.quote}
+      style={[looks.quote, isMine && looks.ringMine]}
       onPress={function goToAnswered() {
         onGoTo(message.id)
       }}
@@ -410,7 +411,7 @@ function StatusLine({ message, words, actions }: StatusLineProps) {
         }}
       >
         <Icon
-          color={design.destructive}
+          color={design.destructiveInk}
           height={16}
           name="warning"
           width={16}
@@ -501,11 +502,14 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       paddingVertical: 10,
       paddingHorizontal: 14,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -6,
     },
     timePlace: {
       minHeight: 32,
       paddingVertical: 6,
       paddingHorizontal: 6,
+      outlineOffset: -2,
     },
     timePlaceMine: {
       alignItems: 'flex-end',
@@ -553,6 +557,10 @@ function describeLooks(design: Design) {
       minHeight: TOUCH_SIDE,
       marginTop: 10,
       marginHorizontal: 14,
+    },
+    // The usual ring is dark, and the own message can be dark too.
+    ringMine: {
+      outlineColor: design.primaryForeground,
     },
     quoteLine: {
       width: 3,
@@ -651,7 +659,7 @@ function describeLooks(design: Design) {
       paddingEnd: 4,
     },
     failedWords: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 19,
     },

@@ -397,6 +397,8 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       gap: GAP_AFTER_FACE,
       paddingHorizontal: INBOX_SIDE_GAP,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     pressed: {
       backgroundColor: design.accent,
@@ -470,7 +472,7 @@ function describeLooks(design: Design) {
       fontWeight: '600',
     },
     messageFailed: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontWeight: '600',
     },
     count: {

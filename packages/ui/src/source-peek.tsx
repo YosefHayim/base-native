@@ -337,9 +337,12 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       borderRadius: CHIP_HEIGHT / 2,
       backgroundColor: design.secondary,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -2,
     },
     litChip: {
       backgroundColor: design.primary,
+      outlineColor: design.primaryForeground,
     },
     number: {
       color: design.secondaryForeground,

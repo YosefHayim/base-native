@@ -317,7 +317,7 @@ function describeLooks(design: Design) {
       lineHeight: 23,
     },
     late: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontWeight: '600',
     },
     line: {

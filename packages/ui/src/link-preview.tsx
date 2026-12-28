@@ -251,6 +251,9 @@ function describeLooks(design: Design) {
     },
     pressArea: {
       width: '100%',
+      // The card cuts off what stands outside of it, and cuts its corners.
+      borderRadius: design.radiusPanel,
+      outlineOffset: -6,
     },
     widePicture: {
       width: '100%',

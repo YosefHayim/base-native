@@ -502,7 +502,7 @@ function describeLooks(design: Design) {
     failed: {
       paddingHorizontal: 12,
       paddingBottom: 12,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 13,
       lineHeight: 18,
     },

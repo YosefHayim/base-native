@@ -25,7 +25,7 @@ import {
   type ViewStyle,
 } from 'react-native'
 import { CheckMark } from './check-mark'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { FloatingPanel } from './floating-panel'
@@ -78,6 +78,7 @@ interface ComboboxShared {
   leaveField: () => void
   choose: (choice: string, label: string) => void
   clearPicked: () => void
+  isFieldFocused: boolean
   isListEmpty: boolean
   isOpen: boolean
   isParentDisabled: boolean
@@ -261,6 +262,7 @@ export function Combobox(props: ComboboxProps) {
   const [storedLabel, setStoredLabel] = useState<string | null>(null)
   const [typedWords, setTypedWords] = useState('')
   const [isOpen, setIsOpen] = useState(false)
+  const [isFieldFocused, setIsFieldFocused] = useState(false)
   const [isFieldUntouched, setIsFieldUntouched] = useState(true)
   const [knownChoices, setKnownChoices] = useState<readonly KnownChoice[]>([])
   const pickedChoice = readPickedChoice(isControlled, props.value, storedChoice)
@@ -331,6 +333,8 @@ export function Combobox(props: ComboboxProps) {
   // Android gives the focus to the next field when one loses it, which would
   // open the list of a field nobody pressed. There only a press opens it.
   function openFromField(cause: 'focus' | 'press') {
+    setIsFieldFocused(true)
+
     if (Platform.OS == 'android' && cause == 'press') {
       changeOpen(true)
     }
@@ -348,6 +352,8 @@ export function Combobox(props: ComboboxProps) {
   // combobox. On a page that closes the keyboard first, a press in the list
   // takes the focus too, and the list has to stay for the next press.
   function leaveField() {
+    setIsFieldFocused(false)
+
     if (Platform.OS != 'android') {
       return
     }
@@ -412,6 +418,7 @@ export function Combobox(props: ComboboxProps) {
     leaveField,
     choose,
     clearPicked,
+    isFieldFocused,
     isListEmpty,
     isOpen,
     isParentDisabled,
@@ -500,7 +507,15 @@ export function ComboboxInput({
   }
 
   return (
-    <View style={[looks.field, buttonEndLook, blockedLook, style]}>
+    <View
+      style={[
+        looks.field,
+        buttonEndLook,
+        pickFocusLook(shared, looks),
+        blockedLook,
+        style,
+      ]}
+    >
       <TextInput
         accessibilityLabel={label}
         autoCapitalize="none"
@@ -527,7 +542,7 @@ export function ComboboxInput({
         isBlocked={isBlocked}
         isShown={showTrigger}
         label={words.showChoices}
-        mark={<ChevronDownMark color={design.mutedForeground} />}
+        mark={<ChevronDownMark color={pickArrowColor(shared.isOpen, design)} />}
         onPress={handleTriggerPressEvent}
       />
 
@@ -540,6 +555,37 @@ export function ComboboxInput({
       />
     </View>
   )
+}
+
+// The marked row of an open list shows what Enter takes, so the field then only
+// has a darker arrow.
+function pickFocusLook(
+  { isFieldFocused, isOpen }: Pick<ComboboxShared, 'isFieldFocused' | 'isOpen'>,
+  looks: Looks,
+) {
+  if (isFieldFocused && isOpen == false) {
+    return looks.fieldFocused
+  }
+
+  return null
+}
+
+// A field with chips has no arrow, so while its list is open only its line is
+// darker.
+function pickChipsLook(shared: ComboboxShared, looks: Looks) {
+  if (shared.isFieldFocused && shared.isOpen) {
+    return looks.chipsOpen
+  }
+
+  return pickFocusLook(shared, looks)
+}
+
+function pickArrowColor(isOpen: boolean, design: Design) {
+  if (isOpen) {
+    return design.foreground
+  }
+
+  return design.mutedForeground
 }
 
 // A phone already says that it is a field to type in.
@@ -756,8 +802,13 @@ export function ComboboxSeparator({ style }: ComboboxSeparatorProps) {
 
 export function ComboboxChips({ children, style }: ComboboxChipsProps) {
   const looks = useLooks(describeLooks)
+  const shared = useComboboxShared()
 
-  return <View style={[looks.chips, style]}>{children}</View>
+  return (
+    <View style={[looks.chips, pickChipsLook(shared, looks), style]}>
+      {children}
+    </View>
+  )
 }
 
 export function ComboboxChip({
@@ -875,7 +926,7 @@ export function ComboboxTrigger({
       onPress={handleTriggerPressEvent}
     >
       {children}
-      <ChevronDownMark color={design.mutedForeground} />
+      <ChevronDownMark color={pickArrowColor(shared.isOpen, design)} />
     </Pressable>
   )
 }
@@ -931,6 +982,13 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusMedium,
       paddingHorizontal: design.fieldPaddingHorizontal,
       backgroundColor: design.background,
+    },
+    chipsOpen: {
+      borderColor: design.focusRing,
+    },
+    fieldFocused: {
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     // The mark button is wider than its icon, so the field gives that room back
     // and the chevron lines up with the other closed fields.

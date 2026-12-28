@@ -425,10 +425,13 @@ function describeLooks(design: Design) {
       backgroundColor: ARROW_SHADE,
     },
     arrow: {
+      outlineColor: design.viewerInk,
       width: 40,
       height: 38,
       alignItems: 'center',
       justifyContent: 'center',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -3,
     },
     pressedArrow: {
       backgroundColor: ARROW_SHADE,

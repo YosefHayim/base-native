@@ -524,7 +524,7 @@ export function StickerPeel({
             fill={design.secondaryPressed}
             outline={outline}
             size={side}
-            stroke={design.focusRing}
+            stroke={design.switchTrack}
           />
         </View>
 

@@ -499,13 +499,14 @@ export function SwipeAction({
     const variant = pickButtonVariant(button.variant)
     const plate = pickButtonPlate(variant, looks)
     const labelLook = pickButtonLabel(variant, looks)
+    const ring = { outlineColor: labelLook.color }
 
     function pickPressedLook({ pressed }: { pressed: boolean }) {
       if (pressed) {
-        return [looks.menuButton, plate, looks.pressed]
+        return [looks.menuButton, plate, ring, looks.pressed]
       }
 
-      return [looks.menuButton, plate]
+      return [looks.menuButton, plate, ring]
     }
 
     function handlePressMenuButton() {
@@ -658,6 +659,8 @@ function describeLooks(design: Design) {
       paddingHorizontal: design.buttonPaddingSmall,
       justifyContent: 'center',
       alignItems: 'center',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     defaultPlate: {
       backgroundColor: design.primary,

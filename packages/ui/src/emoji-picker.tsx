@@ -17,7 +17,7 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { EMOJI_LISTS, type EmojiGroup } from './emoji-picker-data'
@@ -525,6 +525,7 @@ export function EmojiPicker({
           placeholder={words.searchEmoji}
           placeholderTextColor={design.mutedForeground}
           ref={searchField}
+          focusedLook={looks.searchFocused}
           style={looks.search}
           value={query}
         />
@@ -738,12 +739,18 @@ function describeLooks(design: Design) {
       backgroundColor: design.card,
     },
     top: { flexDirection: 'row', gap: 8, padding: 8 },
+    searchFocused: {
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
+    },
     search: {
       flex: 1,
       minWidth: 0,
       height: design.controlHeightLarge,
       paddingHorizontal: design.fieldPaddingHorizontal,
       borderRadius: design.radiusLarge,
+      borderWidth: 1,
+      borderColor: design.transparent,
       backgroundColor: design.secondary,
       color: design.foreground,
       // Phones zoom into a field with smaller words than this.

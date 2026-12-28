@@ -150,6 +150,8 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
+    outlineColor: docsColors.newsWords,
+    outlineOffset: -3,
   },
   text: {
     flexShrink: 1,
@@ -175,5 +177,7 @@ const looks = StyleSheet.create({
     height: NEWS_HEIGHT,
     alignItems: 'center',
     justifyContent: 'center',
+    outlineColor: docsColors.newsWords,
+    outlineOffset: -3,
   },
 })

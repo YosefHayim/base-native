@@ -36,7 +36,7 @@ export function ChangeLine({ change, isLarge = false }: ChangeLineProps) {
   let arrow: IconName | null = null
 
   if (isBad) {
-    color = design.destructive
+    color = design.destructiveInk
   }
 
   if (trend == 'up') {
@@ -387,7 +387,7 @@ function describeLooks(design: Design) {
       lineHeight: 23,
     },
     changeBad: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     opened: {
       paddingTop: 8,

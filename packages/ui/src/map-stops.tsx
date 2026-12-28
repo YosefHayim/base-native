@@ -469,7 +469,7 @@ function describeLooks(design: Design) {
       fontVariant: ['tabular-nums'],
     },
     lateLine: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontWeight: '500',
     },
     bigTime: {

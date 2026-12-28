@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { type PriceHandle, readTypedPrice } from './price-range-rules'
 import { Text, TextInput } from './text'
@@ -84,7 +84,8 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
     focusedField: {
-      borderColor: design.primaryInk,
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     disabledField: {
       opacity: design.disabledOpacity,

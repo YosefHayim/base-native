@@ -920,6 +920,8 @@ function describeLooks(design: Design) {
     },
     fill: {
       ...StyleSheet.absoluteFill,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     scrim: {
       ...StyleSheet.absoluteFill,
@@ -952,6 +954,8 @@ function describeLooks(design: Design) {
       end: 0,
       height: BAR_HEIGHT,
       borderRadius: design.radiusExtraLarge,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     grownLayer: {
       position: 'absolute',

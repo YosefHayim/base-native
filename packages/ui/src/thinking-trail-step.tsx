@@ -331,7 +331,7 @@ function describeLooks(design: Design) {
       lineHeight: titleLineHeight,
     },
     endFailed: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontWeight: '500',
     },
     description: {

@@ -23,7 +23,12 @@ export function ProblemLine({ message }: ProblemLineProps) {
 
   return (
     <View role="alert" style={looks.problem}>
-      <Icon color={design.destructive} height={16} name="warning" width={16} />
+      <Icon
+        color={design.destructiveInk}
+        height={16}
+        name="warning"
+        width={16}
+      />
       <Text style={looks.problemWords}>{message}</Text>
     </View>
   )
@@ -100,7 +105,7 @@ function describeLooks(design: Design) {
     },
     problemWords: {
       flex: 1,
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 14,
       lineHeight: 18,
     },

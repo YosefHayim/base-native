@@ -21,7 +21,6 @@ import {
 } from './design-provider'
 import { HighlightText } from './highlight-text'
 import type { SharedWords } from './language'
-import { SearchMark } from './marks'
 import {
   findOptions,
   groupOptions,
@@ -30,7 +29,9 @@ import {
   toggleEveryOption,
   toggleOption,
 } from './multi-select-rules'
-import { Text, TextInput } from './text'
+import { drawRowRing } from './panel-looks'
+import { SearchLine } from './search-line'
+import { Text } from './text'
 import { useRowHeight } from './use-row-height'
 
 export interface MultiSelectLabels extends Pick<SharedWords, 'search'> {
@@ -73,7 +74,6 @@ export function OptionList({
 }: OptionListProps) {
   const looks = useLooks(describeLooks)
   const vibrate = useVibration()
-  const design = useDesign()
   const [search, setSearch] = useState('')
   const searchField = useRef<TextInputInstance>(null)
   const rows = useRef(new Map<string, ViewInstance>())
@@ -211,25 +211,18 @@ export function OptionList({
   return (
     <View onKeyDown={handleKeyDown} style={looks.panel}>
       {showSearch && (
-        <View style={looks.searchRow}>
-          <SearchMark color={design.mutedForeground} />
-          <TextInput
-            ref={searchField}
-            accessibilityLabel={`${labels.search}: ${label}`}
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoFocus={Platform.OS == 'web'}
-            placeholder={labels.search}
-            placeholderTextColor={design.mutedForeground}
-            returnKeyType="done"
-            style={looks.searchWords}
-            submitBehavior="submit"
-            value={search}
-            onChangeText={setSearch}
-            onFocus={forgetFocusedRow}
-            onSubmitEditing={takeFirstFound}
-          />
-        </View>
+        <SearchLine
+          ref={searchField}
+          accessibilityLabel={`${labels.search}: ${label}`}
+          autoFocus={Platform.OS == 'web'}
+          placeholder={labels.search}
+          returnKeyType="done"
+          submitBehavior="submit"
+          value={search}
+          onChangeText={setSearch}
+          onFocus={forgetFocusedRow}
+          onSubmitEditing={takeFirstFound}
+        />
       )}
 
       <View style={looks.countRow}>
@@ -351,26 +344,6 @@ function describeLooks(design: Design) {
     panel: {
       flexShrink: 1,
     },
-    searchRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: design.actionGap,
-      height: design.controlHeightLarge,
-      paddingHorizontal: design.fieldPaddingHorizontal,
-      borderBottomWidth: 1,
-      borderBottomColor: design.border,
-    },
-    searchWords: {
-      flexGrow: 1,
-      flexShrink: 1,
-      minWidth: 0,
-      height: '100%',
-      paddingVertical: 0,
-      color: design.foreground,
-      fontSize: design.labelSize,
-      outlineStyle: 'solid',
-      outlineWidth: 0,
-    },
     countRow: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -409,7 +382,7 @@ function describeLooks(design: Design) {
       gap: design.actionGap + 2,
       paddingHorizontal: design.fieldPaddingHorizontal - design.captionGap,
       borderRadius: design.radiusMedium,
-      outlineWidth: 0,
+      ...drawRowRing(design),
     },
     optionTouched: {
       backgroundColor: design.accent,
@@ -426,11 +399,11 @@ function describeLooks(design: Design) {
       width: BOX_SIDE,
       height: BOX_SIDE,
       borderWidth: 1,
-      borderColor: design.switchTrack,
+      borderColor: design.emptyControl,
       borderRadius: 5,
     },
     boxChosen: {
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
       backgroundColor: design.primary,
     },
     nothingFound: {

@@ -43,7 +43,7 @@ interface ToolButtonProps {
   icon: IconName
   isLabelShown: boolean
   onPress: () => void
-  iconColor?: 'foreground' | 'destructive'
+  iconColor?: 'foreground' | 'destructiveInk'
   disabled?: boolean
   expanded?: boolean
   buttonRef?: React.RefObject<PressableInstance | null>
@@ -166,7 +166,7 @@ function ChosenAction({ action }: ChosenActionProps) {
   let iconColor: ToolButtonProps['iconColor'] = 'foreground'
 
   if (action.variant == 'destructive') {
-    iconColor = 'destructive'
+    iconColor = 'destructiveInk'
   }
 
   function runAction() {

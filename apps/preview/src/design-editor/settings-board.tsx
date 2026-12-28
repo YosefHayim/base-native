@@ -1,12 +1,19 @@
-import { type ReactNode, useState } from 'react'
+import {
+  type ComponentRef,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import {
   type LayoutChangeEvent,
+  Platform,
   StyleSheet,
   useWindowDimensions,
   View,
 } from 'react-native'
 import type { Design } from 'touchmade/design'
-import { prepareLooks, useLooks } from 'touchmade/design-provider'
+import { prepareLooks, useDesign, useLooks } from 'touchmade/design-provider'
 import type { Feeling } from 'touchmade/vibration'
 
 import copy from '@/copy/design-editor.json'
@@ -60,6 +67,21 @@ interface BoardProps extends SettingsBoardProps {
 function Board({ felt, settings }: BoardProps) {
   const looks = useLooks(describeLooks)
   const [boardWidth, setBoardWidth] = useState(0)
+  const boardRef = useRef<ComponentRef<typeof View>>(null)
+  const { focusRing } = useDesign()
+
+  // The ring of the keys takes its color from the page, and the board has a
+  // design of its own.
+  useEffect(
+    function giveRingTheColorOfTheBoard() {
+      const board: unknown = boardRef.current
+
+      if (Platform.OS == 'web' && board instanceof HTMLElement) {
+        board.style.setProperty('--tm-focusRing', focusRing)
+      }
+    },
+    [focusRing],
+  )
 
   const viewport = useWindowDimensions()
   const isNarrow = viewport.width < narrowestWindowWithMenu
@@ -76,6 +98,7 @@ function Board({ felt, settings }: BoardProps) {
   return (
     <View
       aria-label={copy.board}
+      ref={boardRef}
       role="region"
       style={[looks.board, isNarrow && looks.narrowBoard]}
       onLayout={handleLayout}

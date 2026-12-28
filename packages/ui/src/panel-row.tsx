@@ -80,6 +80,7 @@ export function PanelRow({
       { minHeight: rowHeight },
       isInset && looks.inset,
       isPointed && looks.rowPointed,
+      isMarked && looks.rowMarked,
       disabled && looks.rowDisabled,
       style,
     ]

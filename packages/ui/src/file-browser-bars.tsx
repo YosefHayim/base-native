@@ -468,6 +468,8 @@ function describeLooks(design: Design) {
       height: TOUCH_SIDE,
       justifyContent: 'center',
       paddingHorizontal: 6,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -2,
     },
     slash: {
       color: design.switchTrack,

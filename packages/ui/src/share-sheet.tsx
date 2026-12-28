@@ -302,7 +302,7 @@ function PanelBody({
 
     // Only the icon is red: small red words are hard to read on a dark row.
     if (action.variant == 'destructive') {
-      iconInk = design.destructive
+      iconInk = design.destructiveInk
     }
 
     function handlePress() {
@@ -594,6 +594,8 @@ function describeLooks(design: Design) {
       gap: 12,
       paddingStart: 14,
       paddingEnd: 14,
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
     },
     actionAfter: {
       borderTopWidth: 1,
