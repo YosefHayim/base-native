@@ -104,7 +104,12 @@ export function useConversationPlace({
   const list = useRef<FlatList<ConversationLine>>(null)
   const room = useRef<ViewInstance>(null)
   const rows = useRef(new Map<string, ViewInstance>())
-  const place = useRef({ scrolled: 0, roomHeight: 0, isAtNewest: true })
+  const place = useRef({
+    scrolled: 0,
+    roomHeight: 0,
+    hasContent: false,
+    isAtNewest: true,
+  })
   const heldLine = useRef<HeldLine | null>(null)
   const drawnMessages = useRef(messages)
   const drawnLines = useRef(lines)
@@ -531,20 +536,35 @@ export function useConversationPlace({
   }
 
   function followContent() {
-    if (isPlaced == false) {
-      if (goal.current == null) {
-        aimedLine.current = { key: 'unread', height: 1, jumpedTo: null }
-        goToAimedLine(false)
-      }
+    place.current.hasContent = true
 
+    if (isPlaced == false) {
+      goToUnread()
       return
     }
 
     keepHeldLine()
   }
 
+  // The list and its content tell their heights in any order. Before both are
+  // known, the list would go too far and jump back in sight of the reader.
+  function goToUnread() {
+    const { roomHeight, hasContent } = place.current
+
+    if (roomHeight == 0 || hasContent == false || goal.current != null) {
+      return
+    }
+
+    aimedLine.current = { key: 'unread', height: 1, jumpedTo: null }
+    goToAimedLine(false)
+  }
+
   function measureRoom({ nativeEvent }: LayoutChangeEvent) {
     place.current.roomHeight = nativeEvent.layout.height
+
+    if (isPlaced == false) {
+      goToUnread()
+    }
   }
 
   function followScroll({

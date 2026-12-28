@@ -6,7 +6,7 @@ import {
   View,
 } from 'react-native'
 
-import { BROWSER_BARS_HEIGHT, BrowserDevice } from '@/devices/browser-device'
+import { BrowserDevice } from '@/devices/browser-device'
 import { TabletDevice, tabletDrawings } from '@/devices/tablet-device'
 import en from '@/en.json'
 
@@ -157,21 +157,19 @@ function Browser({ room, title, children }: BrowserProps) {
   const [way, setWay] = useState<{ goBack: (() => void) | null }>({
     goBack: null,
   })
-  const height = Math.min(640, room.height - ROOM_FOR_SHADOW)
 
   return (
     <ScreenGroundContext
       value={{
         kind: 'window',
         device: 'web',
-        height: height - BROWSER_BARS_HEIGHT,
         onBackChange(goBack) {
           setWay({ goBack })
         },
       }}
     >
       <BrowserDevice
-        height={height}
+        height={Math.min(640, room.height - ROOM_FOR_SHADOW)}
         title={title}
         width={Math.min(980, room.width)}
         onBack={way.goBack}

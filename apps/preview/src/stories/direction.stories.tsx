@@ -29,6 +29,12 @@ const looks = StyleSheet.create({
   middle: {
     textAlign: 'center',
   },
+  room: {
+    height: 480,
+  },
+  screen: {
+    flex: 1,
+  },
 })
 
 function TextsFromTheRight() {
@@ -95,6 +101,29 @@ const standsOnTheRight: Story['play'] = async function standsOnTheRight({
   const fullStop = measureLetter(english, ENGLISH.length - 1)
 
   await expect(fullStop.left).toBeGreaterThan(firstLetter.left)
+}
+
+const SCREEN_HEIGHT = 480
+
+function ScreenInARoom() {
+  return (
+    <View style={looks.room}>
+      <DirectionProvider entrance="none" style={looks.screen}>
+        <View style={looks.screen} testID="screen" />
+      </DirectionProvider>
+    </View>
+  )
+}
+
+const fillsItsRoom: Story['play'] = async function fillsItsRoom({ canvas }) {
+  const screen = canvas.getByTestId('screen')
+
+  await expect(screen.getBoundingClientRect().height).toBe(SCREEN_HEIGHT)
+}
+
+export const WholeScreen: Story = {
+  play: fillsItsRoom,
+  render: ScreenInARoom,
 }
 
 export const TextFromTheRight: Story = {

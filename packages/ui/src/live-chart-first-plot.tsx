@@ -1,4 +1,4 @@
-import { Platform, StyleSheet, View } from 'react-native'
+import { Platform, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Path } from 'react-native-svg'
 
 import { type PlotSize, readAmountY } from './chart-scale'
@@ -55,7 +55,7 @@ export function LiveFirstPlot({
       dir="ltr"
       style={[
         StyleSheet.absoluteFill,
-        Platform.OS != 'web' && looks.fromTheLeft,
+        Platform.OS != 'web' && FROM_THE_LEFT,
         isMirrored && looks.mirrored,
       ]}
     >
@@ -96,10 +96,10 @@ export function LiveFirstPlot({
   )
 }
 
+// Outside the style sheet, because a browser refuses this style there.
+const FROM_THE_LEFT: ViewStyle = { direction: 'ltr' }
+
 const looks = StyleSheet.create({
-  fromTheLeft: {
-    direction: 'ltr',
-  },
   mirrored: {
     transform: [{ scaleX: -1 }],
   },

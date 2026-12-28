@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
+import { ScrollView, StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
 
 import type { Playground } from '../playground-section/playground'
@@ -11,6 +11,9 @@ interface AppGroundProps {
   playground: Playground | null
   stageState: StageState
 }
+
+// A phone shows app screens without a window, so this is the tablet.
+const windowGround = { kind: 'window', device: 'tablet' } as const
 
 // The component as the only thing in an app, which fills its window.
 export function AppGround({
@@ -29,9 +32,9 @@ export function AppGround({
 
   if (playground?.isScreen == true) {
     return (
-      <TabletGround>
+      <ScreenGroundContext value={windowGround}>
         <View style={looks.ground}>{piece}</View>
-      </TabletGround>
+      </ScreenGroundContext>
     )
   }
 
@@ -39,21 +42,6 @@ export function AppGround({
     <ScrollView contentContainerStyle={looks.app} style={looks.ground}>
       {piece}
     </ScrollView>
-  )
-}
-
-interface TabletGroundProps {
-  children: ReactNode
-}
-
-// A phone shows app screens without a window, so a window is the tablet.
-function TabletGround({ children }: TabletGroundProps) {
-  const { height } = useWindowDimensions()
-
-  return (
-    <ScreenGroundContext value={{ kind: 'window', device: 'tablet', height }}>
-      {children}
-    </ScreenGroundContext>
   )
 }
 

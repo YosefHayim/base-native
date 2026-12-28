@@ -1,21 +1,39 @@
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg'
 
-// Drawn people in place of a camera, so a call looks like one in the docs.
+// Drawn people in place of a camera, so a call looks like one in the docs. Head
+// and shoulders always fit in, and the room goes on around them, however wide
+// the picture is.
 export function NoaInHerStudio() {
   return (
     <Svg
       height="100%"
-      preserveAspectRatio="xMidYMid slice"
-      viewBox="0 0 390 760"
+      preserveAspectRatio="xMidYMax meet"
+      viewBox="0 170 390 590"
       width="100%"
     >
-      <Rect fill="#cfc6b8" height="760" width="390" />
-      <Path d="M0 0H150V400H0Z" fill="#e4dccf" />
-      <Path d="M24 40H130V300H24Z" fill="#f3eee4" />
-      <Path d="M76 40V300M24 168H130" stroke="#d3cabb" strokeWidth="6" />
+      <Rect fill="#cfc6b8" height="1760" width="2390" x="-1000" y="-1000" />
+      <Path d="M-1000 -1000H150V400H-1000Z" fill="#e4dccf" />
+      <Path d="M24 40H130V300H24ZM-290 40H-50V300H-290Z" fill="#f3eee4" />
+      <Path
+        d="M76 40V300M24 168H130M-170 40V300M-290 168H-50"
+        stroke="#d3cabb"
+        strokeWidth="6"
+      />
 
       <G>
-        <Rect fill="#8d7a66" height="10" width="190" x="190" y="196" />
+        <Rect fill="#8d7a66" height="10" width="450" x="190" y="196" />
+        <Path
+          d="M430 196c-14-10-12-26 0-30h34c12 4 14 20 0 30Z"
+          fill="#7d8f9c"
+        />
+        <Path
+          d="M530 196c-10-14-8-34 2-44h20c10 10 12 30 2 44Z"
+          fill="#a9634a"
+        />
+        <Path
+          d="M440 320c-6-20-4-48 6-60h14c10 12 12 40 6 60Z"
+          fill="#efe7da"
+        />
         <Path
           d="M214 196c-10-14-8-34 2-44h20c10 10 12 30 2 44Z"
           fill="#7d8f9c"
@@ -28,7 +46,7 @@ export function NoaInHerStudio() {
           d="M324 196c-6-20-4-48 6-60h14c10 12 12 40 6 60Z"
           fill="#a9634a"
         />
-        <Rect fill="#8d7a66" height="10" width="190" x="190" y="320" />
+        <Rect fill="#8d7a66" height="10" width="450" x="190" y="320" />
         <Path
           d="M334 320c-14-8-12-26 0-32h30c10 6 12 24 0 32Z"
           fill="#5f7382"
@@ -73,12 +91,12 @@ export function YouAtHome() {
   return (
     <Svg
       height="100%"
-      preserveAspectRatio="xMidYMid slice"
-      viewBox="0 0 104 146"
+      preserveAspectRatio="xMidYMax meet"
+      viewBox="0 22 104 124"
       width="100%"
     >
-      <Rect fill="#9fb0ac" height="146" width="104" />
-      <Rect fill="#b7c5c1" height="146" width="40" />
+      <Rect fill="#9fb0ac" height="746" width="904" x="-400" y="-600" />
+      <Rect fill="#b7c5c1" height="746" width="440" x="-400" y="-600" />
       <Path d="M8 146c0-32 18-46 44-46s44 14 44 46Z" fill="#30363c" />
       <Path d="M43 86h18v18c-4 7-14 7-18 0Z" fill="#b87b58" />
       <Ellipse cx="52" cy="66" fill="#cf9470" rx="21" ry="27" />

@@ -34,8 +34,6 @@ export interface PhoneGround {
 interface WindowGround {
   kind: 'window'
   device: 'tablet' | 'web'
-  // An app fills its window exactly, and what is longer scrolls inside it.
-  height: number
   // The browser around the app has a back button of its own.
   onBackChange?: (goBack: (() => void) | null) => void
 }

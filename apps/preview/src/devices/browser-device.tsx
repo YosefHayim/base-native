@@ -25,9 +25,6 @@ interface BrowserDeviceProps {
   children: ReactNode
 }
 
-const BAR_HEIGHT = 42
-export const BROWSER_BARS_HEIGHT = BAR_HEIGHT * 2
-
 // A window of a browser on a computer. Its bars are a drawing, except for the
 // back button, and the page below them is real.
 export function BrowserDevice({
@@ -218,7 +215,7 @@ const looks = StyleSheet.create({
     boxShadow: windowShadow,
   },
   tabs: {
-    height: BAR_HEIGHT,
+    height: 42,
     flexDirection: 'row',
     alignItems: 'flex-end',
     borderTopLeftRadius: 13,
@@ -227,7 +224,7 @@ const looks = StyleSheet.create({
     backgroundColor: readMetalColor('windowTop'),
   },
   dots: {
-    height: BAR_HEIGHT,
+    height: 42,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 7,
@@ -264,7 +261,7 @@ const looks = StyleSheet.create({
     paddingStart: 18,
   },
   tools: {
-    height: BAR_HEIGHT,
+    height: 42,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,

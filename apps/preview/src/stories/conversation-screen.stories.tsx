@@ -853,6 +853,70 @@ export const ManyUnread: Story = {
   },
 }
 
+function ConversationBehindAButton() {
+  const [isOpen, setIsOpen] = useState(false)
+
+  if (isOpen) {
+    return (
+      <View style={looks.lowRoom}>
+        <ConversationScreen
+          conversationId="noa"
+          firstUnreadId="thursday"
+          messages={exampleMessages}
+          person={noa}
+          onSend={ignoreMessage}
+        />
+      </View>
+    )
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={function openConversation() {
+        setIsOpen(true)
+      }}
+    >
+      <Text>Open</Text>
+    </Pressable>
+  )
+}
+
+function ignoreMessage() {}
+
+const LOOKED_AT_MILLISECONDS = 700
+
+function waitForNextFrame() {
+  return new Promise(function nextFrame(finish) {
+    requestAnimationFrame(finish)
+  })
+}
+
+// Everything new fits on the screen, so it opens at the newest message.
+async function openWithoutJump({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: 'Open' }))
+
+  const unreadLine = await canvas.findByText('2 new messages')
+  const scroller = findScroller(unreadLine)
+  const seenPlaces = new Set<number>()
+  const openedAt = performance.now()
+
+  while (performance.now() - openedAt < LOOKED_AT_MILLISECONDS) {
+    await waitForNextFrame()
+
+    if (getComputedStyle(scroller).opacity == '1') {
+      seenPlaces.add(Math.round(scroller.scrollTop))
+    }
+  }
+
+  await expect([...seenPlaces]).toEqual([0])
+}
+
+export const FewUnread: Story = {
+  render: ConversationBehindAButton,
+  play: openWithoutJump,
+}
+
 export const NotSent: Story = {
   args: { messages: failedMessages },
   play: sendOnceMore,
@@ -891,5 +955,8 @@ const looks = StyleSheet.create({
   room: {
     width: 360,
     height: 720,
+  },
+  lowRoom: {
+    height: 440,
   },
 })

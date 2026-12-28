@@ -44,9 +44,7 @@ export function ScreenPhone({
   }
 
   if (ground.kind == 'window') {
-    return (
-      <View style={[looks.window, { height: ground.height }]}>{children}</View>
-    )
+    return <View style={looks.window}>{children}</View>
   }
 
   return (
@@ -166,6 +164,8 @@ function PhoneWithSwitch({
 const looks = StyleSheet.create({
   window: {
     width: '100%',
+    flex: 1,
+    minHeight: 0,
   },
   // Below the shadow, and without a place of its own, so the phone never moves.
   belowPhone: {
