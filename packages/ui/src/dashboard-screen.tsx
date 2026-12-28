@@ -49,6 +49,7 @@ import type { SharedWords } from './language'
 import { MovingNumber } from './moving-number'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
+import { ScreenMoment } from './screen-moment'
 import { ScreenRowArrow } from './screen-row'
 import { Skeleton } from './skeleton'
 import { Text } from './text'
@@ -229,7 +230,14 @@ export function DashboardScreen({
   }
 
   const day = readDay(parts, doneTasks)
+  const isEmpty = leadingPart == null && parts.length == 0
   let shownLine = line ?? writeDay(day, words)
+  let roomAtTheEnd = 40
+
+  // Its button stands as low as the button of every other screen.
+  if (isEmpty) {
+    roomAtTheEnd = 16
+  }
 
   // The leading part says it large already.
   if (line == null && leadingPart?.kind == 'tasks' && day?.openCount == 0) {
@@ -245,7 +253,7 @@ export function DashboardScreen({
         contentContainerStyle={[
           looks.content,
           isWide && looks.contentWide,
-          { paddingBottom: insets.bottom + 40 },
+          { paddingBottom: insets.bottom + roomAtTheEnd },
         ]}
         refreshControl={refreshControl}
         style={looks.scroll}
@@ -282,16 +290,16 @@ export function DashboardScreen({
           </Text>
         )}
 
-        {leadingPart == null && parts.length == 0 && (
-          <View style={looks.empty}>
-            <Text style={looks.emptyTitle}>{words.emptyTitle}</Text>
-            <Text style={looks.emptyLine}>{words.emptyLine}</Text>
-            {onStart != null && (
-              <View style={looks.start}>
+        {isEmpty && (
+          <ScreenMoment
+            footer={
+              onStart != null && (
                 <ScreenButton label={words.start} onPress={onStart} />
-              </View>
-            )}
-          </View>
+              )
+            }
+            line={words.emptyLine}
+            title={words.emptyTitle}
+          />
         )}
 
         {leadingPart != null && (
@@ -839,27 +847,6 @@ function describeLooks(design: Design) {
       color: design.mutedForeground,
       fontSize: 13,
       lineHeight: 18,
-    },
-    empty: {
-      flexGrow: 1,
-      justifyContent: 'center',
-      paddingVertical: 48,
-    },
-    emptyTitle: {
-      color: design.foreground,
-      fontSize: 28,
-      fontWeight: '700',
-      letterSpacing: -0.7,
-      lineHeight: 34,
-    },
-    emptyLine: {
-      marginTop: 10,
-      color: design.mutedForeground,
-      fontSize: 16,
-      lineHeight: 23,
-    },
-    start: {
-      marginTop: 28,
     },
     waiting: {
       gap: 14,

@@ -191,6 +191,7 @@ export function ProblemScreen({
         insets={insets}
         line={words.fixedLine}
         picture={<FixedSign />}
+        placement="middle"
         style={style}
         title={words.fixedTitle}
       />
@@ -257,6 +258,7 @@ export function ProblemScreen({
       insets={insets}
       line={words.line}
       picture={picture ?? <ProblemDrawing kind={kind} />}
+      placement="middle"
       style={style}
       title={words.title}
     >
@@ -281,20 +283,17 @@ interface ProblemDrawingProps {
 
 function ProblemDrawing({ kind }: ProblemDrawingProps) {
   const design = useDesign()
-  const looks = useLooks(describeLooks)
   const drawing = drawings[kind]
 
   if (drawing == 'tool' || drawing == 'plug') {
     return (
-      <Illustration entrance="none" style={looks.plate} subject="box">
+      <Illustration entrance="none" subject="box">
         <Icon color={design.foreground} height={30} name={drawing} width={30} />
       </Illustration>
     )
   }
 
-  return (
-    <Illustration entrance="none" style={looks.drawing} subject={drawing} />
-  )
+  return <Illustration entrance="none" subject={drawing} />
 }
 
 interface NextTry {
@@ -493,16 +492,6 @@ const TOUCH_SIDE = 44
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    // A drawing has empty room around it. Without that room it starts where the
-    // title starts.
-    drawing: {
-      alignSelf: 'flex-start',
-      marginStart: -32,
-    },
-    plate: {
-      alignSelf: 'flex-start',
-      marginStart: -47,
-    },
     ways: {
       gap: 8,
     },
@@ -524,6 +513,7 @@ function describeLooks(design: Design) {
       opacity: 0,
     },
     backAt: {
+      alignItems: 'center',
       gap: 2,
       paddingVertical: 16,
       borderTopWidth: StyleSheet.hairlineWidth,
@@ -547,7 +537,7 @@ function describeLooks(design: Design) {
       minHeight: TOUCH_SIDE,
       flexDirection: 'row',
       alignItems: 'center',
-      alignSelf: 'flex-start',
+      alignSelf: 'center',
       gap: 8,
     },
     referenceWords: {
