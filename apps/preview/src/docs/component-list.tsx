@@ -26,6 +26,7 @@ import {
   saveListPlace,
   useOpenGroups,
 } from './open-groups'
+import { isForThePage } from './page-keys'
 import { WebsiteSigns } from './website-signs'
 import { WindowBox } from './window-box'
 import type { WindowLook } from './window-look'
@@ -274,25 +275,13 @@ function focusFilter() {
   }
 }
 
-export function isTyping(event: KeyboardEvent) {
-  const { target } = event
-
-  if (target instanceof HTMLElement == false) {
-    return false
-  }
-
-  return (
-    target.isContentEditable || ['INPUT', 'TEXTAREA'].includes(target.tagName)
-  )
-}
-
 function filterWithSlash() {
   if (typeof document == 'undefined') {
     return
   }
 
   function handleKey(event: KeyboardEvent) {
-    if (event.key == '/' && isTyping(event) == false) {
+    if (event.key == '/' && isForThePage(event)) {
       event.preventDefault()
       focusFilter()
     }

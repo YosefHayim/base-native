@@ -64,6 +64,7 @@ export function SettingsDrawer({
         id="stage-settings"
         role="complementary"
         style={looks.drawer}
+        tabIndex={-1}
         windowLooks={drawerLooks}
       >
         <View

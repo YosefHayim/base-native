@@ -84,6 +84,11 @@ export function DocsTopBar({
           isCurrent={pathname == '/components/icon'}
           label={en.topIconsLink}
         />
+        <TopLink
+          href="/getting-started"
+          isCurrent={pathname == '/getting-started'}
+          label={en.topStartLink}
+        />
       </WindowBox>
 
       <View style={looks.tools}>
@@ -383,6 +388,8 @@ const onlyInRowLooks: WindowLook[] = [
 ]
 
 const searchLooks: WindowLook[] = [
+  // The five links beside it need the room.
+  { below: narrowestWindowWithList, look: { width: 150 } },
   { below: narrowestWindowWithTopLinks, look: { width: 170 } },
   {
     below: narrowestWindowWithRow,

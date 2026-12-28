@@ -8,11 +8,12 @@ const windows = [
   { name: 'a phone', width: 390, height: 844 },
 ]
 
-// A small component, two that are taller than the stage, a screen on a phone,
+// A small component, three that are taller than the stage, a screen on a phone,
 // and a screen with a switch of its own above the phone.
 const componentNames = [
   'button',
   'date-picker',
+  'event-calendar',
   'data-table',
   'cart-screen',
   'call-screen',

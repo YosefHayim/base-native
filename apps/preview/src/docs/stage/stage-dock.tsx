@@ -106,6 +106,7 @@ export function StageDock({
       {hasSettings && (
         <Pressable
           aria-expanded={isSettingsOpen}
+          id="stage-settings-button"
           role="button"
           style={[
             looks.button,

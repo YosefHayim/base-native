@@ -11,8 +11,8 @@ import {
 import { design } from 'touchmade/design'
 
 import en from '../en.json'
-import { isTyping } from './component-list'
 import { docsColors } from './docs-colors'
+import { isForThePage } from './page-keys'
 import type { PageSection, SectionBarProps } from './section-bar'
 import { glideToSection, SCROLLER_ID } from './section-glide'
 import { WindowBox } from './window-box'
@@ -208,10 +208,9 @@ function useCurrentSection(sections: readonly PageSection[]) {
   useEffect(
     function openWithNumberKeys() {
       function handleKey(event: KeyboardEvent) {
-        const hasOtherKey = event.metaKey || event.ctrlKey || event.altKey
         const section = sections[Number(event.key) - 1]
 
-        if (section != null && hasOtherKey == false && canLeadAway(event)) {
+        if (section != null && isForThePage(event)) {
           goTo(section.id)
         }
       }
@@ -226,15 +225,6 @@ function useCurrentSection(sections: readonly PageSection[]) {
   )
 
   return { currentId, goTo }
-}
-
-// A number belongs to the component while someone uses it on the stage.
-function canLeadAway(event: KeyboardEvent) {
-  const isOnStage =
-    event.target instanceof HTMLElement &&
-    event.target.closest('#stage-object, [aria-modal=true]') != null
-
-  return isOnStage == false && isTyping(event) == false
 }
 
 function findCurrentSection(sections: readonly PageSection[]) {
