@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { expect, screen } from 'storybook/test'
 import { Checkbox } from 'touchmade/checkbox'
@@ -25,10 +26,12 @@ import {
   InputGroupInput,
 } from 'touchmade/input-group'
 import { InputOTP, InputOTPGroup, InputOTPSlot } from 'touchmade/input-otp'
+import { Label } from 'touchmade/label'
 import { NativeSelect, NativeSelectOption } from 'touchmade/native-select'
 import { Popover, PopoverContent, PopoverTrigger } from 'touchmade/popover'
 import { RadioGroup, RadioGroupItem } from 'touchmade/radio-group'
 import { Sheet, SheetContent, SheetTrigger } from 'touchmade/sheet'
+import { Switch } from 'touchmade/switch'
 import { Textarea } from 'touchmade/textarea'
 import { Toggle } from 'touchmade/toggle'
 import { ToggleGroup, ToggleGroupItem } from 'touchmade/toggle-group'
@@ -41,6 +44,8 @@ const WORDS = {
   pickCity: 'Pick a city',
   oslo: 'Oslo',
   rome: 'Rome',
+  news: 'News by email',
+  terms: 'I accept the terms',
 }
 
 const RUST = {
@@ -161,6 +166,20 @@ function CityChoice() {
   )
 }
 
+function LabelledSettings() {
+  const [hasNews, setHasNews] = useState(false)
+
+  return (
+    <View style={looks.column}>
+      <Label htmlFor="news">{WORDS.news}</Label>
+      <Switch checked={hasNews} id="news" onCheckedChange={setHasNews} />
+
+      <Label htmlFor="terms">{WORDS.terms}</Label>
+      <Checkbox id="terms" />
+    </View>
+  )
+}
+
 function AccentColor() {
   return (
     <ColorPicker defaultValue={RUST.name} swatches={[RUST]}>
@@ -218,6 +237,19 @@ async function findCityByName({ canvas, userEvent }: PlayStep) {
 
 async function hearWhichColor({ canvas }: PlayStep) {
   await expect(canvas.getByLabelText('Color, #B4532A')).toBeVisible()
+}
+
+async function findEachByItsVisibleLabel({ canvas }: PlayStep) {
+  const news = canvas.getByRole('switch', { name: WORDS.news })
+  const terms = canvas.getByRole('checkbox', { name: WORDS.terms })
+
+  await expect(news).toBeInTheDocument()
+  await expect(terms).toBeInTheDocument()
+}
+
+export const ALabelNamesItsSwitchAndCheckbox: Story = {
+  render: LabelledSettings,
+  play: findEachByItsVisibleLabel,
 }
 
 export const NamedWithoutWords: Story = { play: findEachByName }

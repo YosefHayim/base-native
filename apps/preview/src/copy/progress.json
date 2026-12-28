@@ -17,6 +17,11 @@
   "codeSample": "import { Progress } from 'touchmade/progress'\n\nexport function ProgressSample() {\n  return <Progress value={40} />\n}",
   "api": [
     {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader says. Nothing is shown."
+    },
+    {
       "name": "value",
       "kind": "number | null",
       "notes": "How full the bar is, 0 to 100; null is empty. Required."
