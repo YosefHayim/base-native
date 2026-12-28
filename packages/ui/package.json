@@ -21,11 +21,11 @@
   ],
   "homepage": "https://touchmade.dev",
   "bugs": {
-    "url": "https://github.com/YosefHayim/touchmade/issues"
+    "url": "https://github.com/touchmade/touchmade/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YosefHayim/touchmade.git",
+    "url": "git+https://github.com/touchmade/touchmade.git",
     "directory": "packages/ui"
   },
   "license": "MIT",
