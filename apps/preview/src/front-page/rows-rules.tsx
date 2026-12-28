@@ -53,7 +53,7 @@ const rows = [
   '[data-body]{zoom:calc(var(--zoom)*var(--part-scale));width:calc(var(--part-width)*1px);min-height:calc(var(--part-height)*1px)}',
   '[data-side=day] [data-body]{display:flex;flex-direction:column;justify-content:flex-end}',
   '[dir=rtl] [data-body]{direction:rtl}',
-  '[data-slot]:focus-visible::after{content:"";position:absolute;inset:-10px;border-radius:32px;border:2px solid var(--tm-foreground)}',
+  '[data-slot]:focus-visible{outline:2px solid var(--tm-focusRing);outline-offset:8px;border-radius:24px}',
 ]
 
 const sceneWords = [

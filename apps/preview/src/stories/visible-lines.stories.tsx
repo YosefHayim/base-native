@@ -4,10 +4,13 @@ import { expect, waitFor } from 'storybook/test'
 import { Checkbox } from 'touchmade/checkbox'
 import {
   Combobox,
+  ComboboxChips,
+  ComboboxChipsInput,
   ComboboxContent,
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
+  ComboboxTrigger,
 } from 'touchmade/combobox'
 import {
   Command,
@@ -225,13 +228,100 @@ function CityChoice() {
   return (
     <Combobox entrance="none">
       <ComboboxInput label="City" placeholder="City" />
-      <ComboboxContent>
-        <ComboboxList>
-          <ComboboxItem value="haifa">{HAIFA}</ComboboxItem>
-        </ComboboxList>
-      </ComboboxContent>
+      <CityList />
     </Combobox>
   )
+}
+
+function CityList() {
+  return (
+    <ComboboxContent>
+      <ComboboxList>
+        <ComboboxItem value="haifa">{HAIFA}</ComboboxItem>
+      </ComboboxList>
+    </ComboboxContent>
+  )
+}
+
+function CityWithoutArrow() {
+  return (
+    <Combobox entrance="none">
+      <ComboboxInput label="City" placeholder="City" showTrigger={false} />
+      <CityList />
+    </Combobox>
+  )
+}
+
+function CityWithChips() {
+  return (
+    <Combobox entrance="none">
+      <ComboboxChips>
+        <ComboboxChipsInput label="City" placeholder="City" />
+      </ComboboxChips>
+      <CityList />
+    </Combobox>
+  )
+}
+
+function CityBesideAButton() {
+  return (
+    <Combobox entrance="none">
+      <ComboboxTrigger label="Choose a city" />
+      <ComboboxInput label="City" placeholder="City" showTrigger={false} />
+      <CityList />
+    </Combobox>
+  )
+}
+
+// The focus opens the list. The field has the mark until a row takes it, and
+// again when the list is closed.
+async function handsTheMarkToTheRow({ canvas, userEvent }: PlayStep) {
+  const field = canvas.getByLabelText('City')
+
+  field.focus()
+
+  await expect(field).toHaveFocus()
+
+  const row = await canvas.findByRole('option', { name: HAIFA })
+
+  await expectMarkOn(field)
+
+  await userEvent.keyboard('{ArrowDown}')
+
+  await waitFor(function marksOnlyTheRow() {
+    expect(getComputedStyle(row).outlineStyle).toBe('solid')
+    expect(readFrameShadow(field)).toBe('none')
+  })
+
+  await userEvent.keyboard('{Escape}')
+  await expectMarkOn(field)
+}
+
+// The button opens the list and gives the keyboard to the field.
+async function marksTheFieldBesideTheButton({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button'))
+  await canvas.findByRole('option', { name: HAIFA })
+
+  const field = canvas.getByLabelText('City')
+
+  await expect(field).toHaveFocus()
+  await expectMarkOn(field)
+}
+
+async function expectMarkOn(field: HTMLElement) {
+  await waitFor(function drawsTheRing() {
+    expect(readFrameShadow(field)).not.toBe('none')
+  })
+}
+
+function readFrameShadow(field: HTMLElement) {
+  const frame = field.parentElement
+
+  if (frame == null) {
+    throw new Error('The field has no frame')
+  }
+
+  return getComputedStyle(frame).boxShadow
 }
 
 // Its list closed, so no row has the mark any more.
@@ -242,12 +332,7 @@ async function marksTheFieldAgain({ canvas, userEvent }: PlayStep) {
   await canvas.findByRole('option', { name: HAIFA })
   await userEvent.keyboard('{Escape}')
 
-  await waitFor(function drawsTheRing() {
-    const frame = field.parentElement
-
-    expect(frame).not.toBeNull()
-    expect(frame && getComputedStyle(frame).boxShadow).not.toBe('none')
-  })
+  await expectMarkOn(field)
 }
 
 // The check after every story asks for a mark around this field too.
@@ -258,6 +343,26 @@ export const FullWrongCode: Story = {
 export const FieldOfAClosedList: Story = {
   render: CityChoice,
   play: marksTheFieldAgain,
+}
+
+export const FieldOfAnOpenList: Story = {
+  render: CityChoice,
+  play: handsTheMarkToTheRow,
+}
+
+export const FieldWithoutAnArrow: Story = {
+  render: CityWithoutArrow,
+  play: handsTheMarkToTheRow,
+}
+
+export const FieldWithChips: Story = {
+  render: CityWithChips,
+  play: handsTheMarkToTheRow,
+}
+
+export const FieldBesideAButton: Story = {
+  render: CityBesideAButton,
+  play: marksTheFieldBesideTheButton,
 }
 
 export const OneMarkInASearchedList: Story = {

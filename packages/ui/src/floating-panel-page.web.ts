@@ -497,6 +497,10 @@ export function followPanelKeys({
     keySource.removeEventListener('keydown', handleKey)
     keySource.removeAttribute('aria-activedescendant')
 
+    if (markedRow != null) {
+      onMark(null)
+    }
+
     if (typingPause != null) {
       clearTimeout(typingPause)
     }

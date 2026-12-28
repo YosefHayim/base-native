@@ -4,6 +4,7 @@ import { readContrast } from '../../../../packages/ui/src/brand-colors'
 
 const TEXT_BOXES = [
   'textarea',
+  '[contenteditable=true]',
   'input:not([type])',
   'input[type=text]',
   'input[type=email]',
@@ -13,7 +14,16 @@ const TEXT_BOXES = [
   'input[type=tel]',
   'input[type=url]',
 ]
-const EVERYTHING_FOR_THE_KEYS = ['button', 'a[href]', '[tabindex="0"]']
+const EVERYTHING_FOR_THE_KEYS = [
+  'button',
+  'a[href]',
+  '[tabindex="0"]',
+  // The arrow keys reach these, not Tab.
+  '[role=option]',
+  '[role^=menuitem]',
+  '[role=radio]',
+  '[role=tab]',
+]
 
 // How many frames around the words can show that somebody types there.
 const FRAMES_AROUND_A_FIELD = 5
@@ -38,6 +48,10 @@ export async function expectOwnFocusMarks() {
       await waitForColors()
       ringFaults.push(...findRingFaults(part))
     }
+
+    if (document.activeElement == part && (await staysTheSame(part))) {
+      ringFaults.push(`${describePart(part)} shows no focus`)
+    }
   }
 
   expect(ringFaults).toEqual([])
@@ -45,6 +59,31 @@ export async function expectOwnFocusMarks() {
   for (const field of listShownParts(TEXT_BOXES)) {
     await expectMarkAround(field)
   }
+}
+
+// Some parts have no ring of their own: a slider marks its thumb.
+async function staysTheSame(part: HTMLElement) {
+  const { outlineStyle, outlineWidth } = getComputedStyle(part)
+  const hasRing = outlineStyle != 'none' && outlineWidth != '0px'
+
+  if (hasRing || part.matches(TEXT_BOXES.join(', '))) {
+    return false
+  }
+
+  leaveFocusedPart()
+  await waitForColors()
+
+  const shapes = [...listFrames(part), ...part.querySelectorAll('*')]
+  const looksBefore = shapes.map(describeLook)
+
+  part.focus({ preventScroll: true })
+  await waitForColors()
+
+  const looksNow = shapes.map(describeLook)
+
+  return (
+    document.activeElement == part && String(looksNow) == String(looksBefore)
+  )
 }
 
 function waitForColors() {

@@ -108,7 +108,7 @@
     },
     "npx touchmade add breadcrumb": {
       "files": 53,
-      "kilobytes": 208,
+      "kilobytes": 209,
       "needsSvg": true
     },
     "npx touchmade add breath-pacer": {
@@ -163,7 +163,7 @@
     },
     "npx touchmade add card-header": {
       "files": 88,
-      "kilobytes": 374,
+      "kilobytes": 375,
       "needsSvg": true
     },
     "npx touchmade add card-wallet": {
@@ -243,7 +243,7 @@
     },
     "npx touchmade add combobox": {
       "files": 51,
-      "kilobytes": 223,
+      "kilobytes": 224,
       "needsSvg": true
     },
     "npx touchmade add command": {
@@ -598,7 +598,7 @@
     },
     "npx touchmade add hover-card": {
       "files": 40,
-      "kilobytes": 165,
+      "kilobytes": 166,
       "needsSvg": false
     },
     "npx touchmade add icon": {
@@ -847,8 +847,8 @@
       "needsSvg": true
     },
     "npx touchmade add model-selector": {
-      "files": 89,
-      "kilobytes": 389,
+      "files": 90,
+      "kilobytes": 390,
       "needsSvg": true
     },
     "npx touchmade add money-field": {
@@ -883,7 +883,7 @@
     },
     "npx touchmade add native-select": {
       "files": 49,
-      "kilobytes": 201,
+      "kilobytes": 202,
       "needsSvg": true
     },
     "npx touchmade add nav-bar": {
@@ -953,7 +953,7 @@
     },
     "npx touchmade add page-header": {
       "files": 85,
-      "kilobytes": 372,
+      "kilobytes": 373,
       "needsSvg": true
     },
     "npx touchmade add pagination": {
@@ -1238,7 +1238,7 @@
     },
     "npx touchmade add select": {
       "files": 51,
-      "kilobytes": 210,
+      "kilobytes": 211,
       "needsSvg": true
     },
     "npx touchmade add selection-bar": {
@@ -1248,7 +1248,7 @@
     },
     "npx touchmade add separator": {
       "files": 49,
-      "kilobytes": 198,
+      "kilobytes": 199,
       "needsSvg": true
     },
     "npx touchmade add settings-screen": {
@@ -1483,7 +1483,7 @@
     },
     "npx touchmade add time-slots": {
       "files": 98,
-      "kilobytes": 407,
+      "kilobytes": 408,
       "needsSvg": true
     },
     "npx touchmade add time-zone-ribbon": {
@@ -1603,7 +1603,7 @@
     },
     "npx touchmade add welcome-screen": {
       "files": 30,
-      "kilobytes": 121,
+      "kilobytes": 122,
       "needsSvg": true
     },
     "npx touchmade add whats-new-screen": {

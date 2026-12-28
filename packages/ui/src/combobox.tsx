@@ -81,6 +81,8 @@ interface ComboboxShared {
   isFieldFocused: boolean
   isListEmpty: boolean
   isOpen: boolean
+  isRowMarked: boolean
+  tellRowMark: (isRowMarked: boolean) => void
   isParentDisabled: boolean
   pickedChoice: string | null
   pickedLabel: string | null
@@ -262,6 +264,7 @@ export function Combobox(props: ComboboxProps) {
   const [storedLabel, setStoredLabel] = useState<string | null>(null)
   const [typedWords, setTypedWords] = useState('')
   const [isOpen, setIsOpen] = useState(false)
+  const [isRowMarked, setIsRowMarked] = useState(false)
   const [isFieldFocused, setIsFieldFocused] = useState(false)
   const [isFieldUntouched, setIsFieldUntouched] = useState(true)
   const [knownChoices, setKnownChoices] = useState<readonly KnownChoice[]>([])
@@ -421,6 +424,8 @@ export function Combobox(props: ComboboxProps) {
     isFieldFocused,
     isListEmpty,
     isOpen,
+    isRowMarked,
+    tellRowMark: setIsRowMarked,
     isParentDisabled,
     pickedChoice,
     pickedLabel,
@@ -558,22 +563,25 @@ export function ComboboxInput({
 }
 
 // The marked row of an open list shows what Enter takes, so the field then only
-// has a darker arrow.
+// has a darker arrow. Until a row is marked, the field has the ring.
 function pickFocusLook(
-  { isFieldFocused, isOpen }: Pick<ComboboxShared, 'isFieldFocused' | 'isOpen'>,
+  {
+    isFieldFocused,
+    isRowMarked,
+  }: Pick<ComboboxShared, 'isFieldFocused' | 'isRowMarked'>,
   looks: Looks,
 ) {
-  if (isFieldFocused && isOpen == false) {
+  if (isFieldFocused && isRowMarked == false) {
     return looks.fieldFocused
   }
 
   return null
 }
 
-// A field with chips has no arrow, so while its list is open only its line is
+// A field with chips has no arrow, so while a row has the mark its line is
 // darker.
 function pickChipsLook(shared: ComboboxShared, looks: Looks) {
-  if (shared.isFieldFocused && shared.isOpen) {
+  if (shared.isFieldFocused && shared.isRowMarked) {
     return looks.chipsOpen
   }
 
@@ -627,6 +635,7 @@ export function ComboboxContent({
       onClose={function closeList() {
         shared.changeOpen(false)
       }}
+      onRowMark={shared.tellRowMark}
       role="listbox"
       scrolls
       side={side}

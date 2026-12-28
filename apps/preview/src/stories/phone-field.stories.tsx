@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, screen, waitFor } from 'storybook/test'
+import { expect, screen, waitFor, within } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
+import { PhoneField } from 'touchmade/phone-field'
 
 import copy from '@/copy/phone-field.json'
 import { PhoneFieldShowcase } from '@/pages/phone-field-showcase'
@@ -102,6 +104,72 @@ async function walksFromTheChosenCountry(step: PlayStep) {
   ).toBeVisible()
 }
 
+const hebrewNames = {
+  IL: 'ישראל',
+  IT: 'איטליה',
+  IN: 'הודו',
+  US: 'ארצות הברית',
+}
+
+function HebrewPhoneField() {
+  return (
+    <DirectionProvider direction="rtl" entrance="none">
+      <PhoneField
+        closeLabel="סגירה"
+        countries={Object.keys(hebrewNames)}
+        countryLabel="מדינה"
+        countryNames={hebrewNames}
+        defaultCountry="IL"
+        emptyLabel="לא נמצאה מדינה"
+        entrance="none"
+        label="טלפון"
+        searchLabel="חיפוש מדינה"
+      />
+    </DirectionProvider>
+  )
+}
+
+async function readsFromTheRight({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'מדינה: ישראל, +972' }),
+  )
+
+  const search = await screen.findByRole('textbox', { name: 'חיפוש מדינה' })
+
+  await waitFor(function startsInTheSearch() {
+    expect(search).toHaveFocus()
+  })
+
+  // The code stands at the end of the row, so on the left.
+  const row = screen.getByRole('button', { name: 'ישראל, +972' })
+  const name = within(row).getByText('ישראל').getBoundingClientRect()
+  const code = within(row).getByText('+972').getBoundingClientRect()
+
+  expect(code.right).toBeLessThan(name.left)
+
+  await userEvent.type(search, 'איט{Enter}')
+  await expect(
+    await canvas.findByRole('button', { name: 'מדינה: איטליה, +39' }),
+  ).toBeVisible()
+}
+
+async function goesBackToTheButton(step: PlayStep) {
+  const search = await openCountries(step)
+
+  await step.userEvent.type(search, 'is{Escape}')
+
+  const button = step.canvas.getByRole('button', {
+    name: 'Country: United States, +1',
+  })
+
+  await waitFor(function hasTheKeyboard() {
+    expect(button).toHaveFocus()
+    expect(
+      screen.queryByRole('textbox', { name: 'Search countries' }),
+    ).toBeNull()
+  })
+}
+
 export const PastedNumber: Story = {
   play: pasteAForeignNumber,
 }
@@ -120,4 +188,15 @@ export const ArrowsStartAtTheChosenCountry: Story = {
 
 export const FoundCountriesShowAtOnce: Story = {
   play: showsWhatWasFound,
+}
+
+export const EscapeGoesBackToTheButton: Story = {
+  play: goesBackToTheButton,
+}
+
+export const CountriesFromRightToLeft: Story = {
+  render: function showHebrew() {
+    return <HebrewPhoneField />
+  },
+  play: readsFromTheRight,
 }
