@@ -1,43 +1,113 @@
 {
   "title": "Gradient picker",
-  "description": "A blend with a preview, a list of stops, and presses to add a stop, remove one, or switch a straight blend and a round one.",
-  "addStop": "Add",
-  "removeStop": "Remove",
-  "linear": "Linear",
-  "radial": "Radial",
-  "stopCountLabel": "Stop count",
-  "stopsHeading": "Stops",
-  "colors": ["#12355B", "#F2A541", "#D64545", "#3D8B7A"],
-  "casesTitle": "Cases",
-  "casesNote": "defaultKind is linear. The press on the picker switches to radial.",
-  "linearApi": "defaultKind=\"linear\"",
-  "radialApi": "defaultKind=\"radial\"",
-  "showcaseTitle": "Poster backdrop",
-  "showcaseLine": "Spring market, 17 April 2027",
-  "showcaseColors": ["#FFB38A", "#C2487A", "#4B2A6B", "#1B1F4A"],
+  "description": "Colors sit as beads on a thread, right on the gradient. Press the thread for one more, move it along, or pull it off to remove it.",
+  "colors": [
+    { "label": "Apricot", "value": "#ffb07c" },
+    { "label": "Mulberry", "value": "#a63a78" },
+    { "label": "Night blue", "value": "#1d2451" },
+    { "label": "Lagoon", "value": "#2f8f9d" },
+    { "label": "Mint", "value": "#a8e0c4" },
+    { "label": "Sand", "value": "#f3e3c3" }
+  ],
+  "showcaseTitle": "Late train home",
+  "showcaseLine": "24 songs, 1 h 38 min",
+  "showcaseSave": "Use as the cover",
+  "showcaseEdit": "Change the cover",
+  "showcaseSaved": "Everyone who listens sees it now",
+  "evening": {
+    "angle": 0,
+    "beads": [
+      { "id": "low-sun", "color": "#ffb07c", "place": 0 },
+      { "id": "clouds", "color": "#a63a78", "place": 0.45 },
+      { "id": "night", "color": "#1d2451", "place": 1 }
+    ]
+  },
+  "water": {
+    "angle": 90,
+    "beads": [
+      { "id": "shore", "color": "#a8e0c4", "place": 0.15 },
+      { "id": "deep", "color": "#1d2451", "place": 0.8 }
+    ]
+  },
+  "lamp": {
+    "angle": 0,
+    "beads": [
+      { "id": "light", "color": "#f3e3c3", "place": 0 },
+      { "id": "warmth", "color": "#ffb07c", "place": 0.4 },
+      { "id": "edge", "color": "#a63a78", "place": 1 }
+    ]
+  },
+  "waysTitle": "Straight, slanted or round",
+  "waysNote": "The arrow turns the thread. The ring lets the colors grow from the middle.",
+  "straightName": "Two beads, from side to side",
+  "straightApi": "{ shape: 'straight', angle: 90, beads }",
+  "roundName": "Round, with a warm middle",
+  "roundApi": "{ shape: 'round', beads }",
+  "usedTitle": "The gradient elsewhere in the app",
+  "usedNote": "GradientFill draws the same value from edge to edge. writeCssGradient writes it for a web page.",
+  "usedName": "Covers of a music app",
+  "usedApi": "<GradientFill value={gradient} />",
+  "coverEvening": "Late train home",
+  "coverWater": "Slow lengths",
+  "coverLamp": "Kitchen, 7 pm",
   "installCommand": "npx touchmade add gradient-picker",
   "manualImport": "import { GradientPicker } from 'touchmade/gradient-picker'",
-  "codeSample": "import { GradientPicker } from 'touchmade/gradient-picker'\n\nexport function GradientPickerSample() {\n  return (\n    <GradientPicker\n      copy={{\n        addStop: \"Add\",\n        colors: [\"#12355B\", \"#F2A541\", \"#D64545\"],\n        linear: \"Linear\",\n        radial: \"Radial\",\n        removeStop: \"Remove\",\n        stopCountLabel: \"Stop count\",\n        stopsHeading: \"Stops\"\n      }}\n      defaultKind=\"linear\"\n    />\n  )\n}",
+  "codeSample": "import { useState } from 'react'\nimport { View } from 'react-native'\nimport {\n  type Gradient,\n  GradientFill,\n  GradientPicker,\n} from 'touchmade/gradient-picker'\n\nconst colors = [\n  { label: 'Apricot', value: '#ffb07c' },\n  { label: 'Mulberry', value: '#a63a78' },\n  { label: 'Night blue', value: '#1d2451' },\n]\n\nconst evening: Gradient = {\n  shape: 'straight',\n  angle: 0,\n  beads: [\n    { id: 'low-sun', color: '#ffb07c', place: 0 },\n    { id: 'night', color: '#1d2451', place: 1 },\n  ],\n}\n\nexport function PlaylistCover() {\n  const [cover, setCover] = useState(evening)\n\n  return (\n    <View style={{ gap: 24 }}>\n      <GradientFill\n        style={{ width: 96, height: 96, borderRadius: 12 }}\n        value={cover}\n      />\n      <GradientPicker colors={colors} onValueChange={setCover} value={cover} />\n    </View>\n  )\n}",
   "api": [
     {
-      "name": "copy",
-      "kind": "GradientPickerCopy",
-      "notes": "All the words shown, plus the colors to use. Required."
+      "name": "GradientPicker colors",
+      "kind": "readonly GradientColor[]",
+      "notes": "What a bead can be painted with: { label, value }, written like #2563eb. At least two. Required."
     },
     {
-      "name": "defaultKind",
-      "kind": "linear | radial",
-      "notes": "Shows a straight or a circular color blend first. Required."
+      "name": "GradientPicker value",
+      "kind": "Gradient",
+      "notes": "The gradient held by your app: { shape, angle, beads }. A bead is { id, color, place }, with a place from 0 to 1."
     },
     {
-      "name": "style",
+      "name": "GradientPicker defaultValue",
+      "kind": "Gradient",
+      "notes": "Default: the first two colors from left to right. The first gradient, when the control holds it itself."
+    },
+    {
+      "name": "GradientPicker onValueChange",
+      "kind": "(gradient: Gradient) => void",
+      "notes": "Called with the whole gradient, also while a bead is moved."
+    },
+    {
+      "name": "GradientPicker ratio",
+      "kind": "number",
+      "notes": "Default: 1.6. Width divided by height of the gradient."
+    },
+    {
+      "name": "GradientPicker disabled",
+      "kind": "boolean",
+      "notes": "Default: false. Shows the gradient, but nothing can be changed."
+    },
+    {
+      "name": "GradientPicker labels",
+      "kind": "Partial<GradientPickerLabels>",
+      "notes": "The words for this one. Words for the whole app go into its list of words."
+    },
+    {
+      "name": "GradientPicker style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout around the picker."
     },
     {
-      "name": "entrance",
+      "name": "GradientPicker entrance",
       "kind": "EntrancePreset",
       "notes": "Default: the design, or else rise. Plays when it mounts."
+    },
+    {
+      "name": "GradientFill value",
+      "kind": "Gradient",
+      "notes": "The gradient to draw, from edge to edge. Required."
+    },
+    {
+      "name": "GradientFill style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Give it a size here."
     }
   ]
 }

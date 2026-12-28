@@ -1,25 +1,86 @@
 {
   "title": "Separator",
-  "description": "A hairline that separates content. A content divider holds a button on one rule, a label between two rules, or a label on a filled band.",
+  "description": "A thin line between two things. In a long list, a jump separator names the part under it and opens all the others.",
   "horizontal": "Horizontal",
   "vertical": "Vertical",
-  "insert": "Insert line",
-  "insertedNote": "The line is in this section.",
-  "earlierLabel": "Earlier notes",
-  "pinnedLabel": "Pinned notes",
-  "singleLineCaption": "Button on a rule",
-  "filledBandCaption": "Label on a band",
-  "rulesTitle": "Hairline",
-  "rulesNote": "orientation is horizontal or vertical.",
+  "aboveLine": "Shared by four",
+  "belowLine": "Settled on 1 July 2027",
+  "leftWords": "Paid",
+  "rightWords": "Open",
+  "linesTitle": "Plain line",
+  "linesNote": "orientation is horizontal or vertical.",
   "horizontalApi": "orientation=\"horizontal\"",
   "verticalApi": "orientation=\"vertical\"",
-  "dividersTitle": "Content divider",
-  "dividersNote": "variant is singleLine or backgroundFill.",
-  "singleLineApi": "variant=\"singleLine\"",
-  "filledApi": "variant=\"backgroundFill\"",
+  "jumpTitle": "Jump separator",
+  "jumpNote": "One above every part of a list. Press its name to go to another part.",
+  "stickyName": "Stays at the top",
+  "stickyApi": "stickyHeaderIndices of the ScrollView",
+  "plainName": "Without a detail",
+  "plainApi": "places without detail",
+  "lettersValue": "bread",
+  "menuParts": [
+    { "id": "breakfast", "label": "Breakfast" },
+    { "id": "bread", "label": "Bread and cake" },
+    { "id": "drinks", "label": "Warm drinks" }
+  ],
+  "months": [
+    {
+      "id": "june",
+      "label": "June 2027",
+      "detail": "€312.40",
+      "rows": [
+        { "label": "Electricity", "detail": "€84.10" },
+        { "label": "Groceries", "detail": "€146.30" },
+        { "label": "Window cleaner", "detail": "€45.00" },
+        { "label": "Light bulbs", "detail": "€37.00" }
+      ]
+    },
+    {
+      "id": "may",
+      "label": "May 2027",
+      "detail": "€538.95",
+      "rows": [
+        { "label": "Water, three months", "detail": "€121.45" },
+        { "label": "Groceries", "detail": "€163.50" },
+        { "label": "New washing machine hose", "detail": "€19.00" },
+        { "label": "Internet", "detail": "€35.00" },
+        { "label": "Garden chairs", "detail": "€200.00" }
+      ]
+    },
+    {
+      "id": "april",
+      "label": "April 2027",
+      "detail": "€274.20",
+      "rows": [
+        { "label": "Electricity", "detail": "€91.70" },
+        { "label": "Groceries", "detail": "€139.50" },
+        { "label": "Spare keys", "detail": "€43.00" }
+      ]
+    },
+    {
+      "id": "march",
+      "label": "March 2027",
+      "detail": "€406.60",
+      "rows": [
+        { "label": "Heating, last bill", "detail": "€188.60" },
+        { "label": "Groceries", "detail": "€151.00" },
+        { "label": "Paint for the hall", "detail": "€67.00" }
+      ]
+    },
+    {
+      "id": "february",
+      "label": "February 2027",
+      "detail": "€221.90",
+      "rows": [
+        { "label": "Electricity", "detail": "€98.20" },
+        { "label": "Groceries", "detail": "€123.70" }
+      ]
+    }
+  ],
+  "showcaseTitle": "House expenses",
   "installCommand": "npx touchmade add separator",
-  "manualImport": "import { Separator } from 'touchmade/separator'",
-  "codeSample": "import { Separator } from 'touchmade/separator'\n\nexport function SeparatorSample() {\n  return <Separator />\n}",
+  "manualImport": "import { JumpSeparator, Separator } from 'touchmade/separator'",
+  "codeSample": "import { Text, View } from 'react-native'\nimport { Separator } from 'touchmade/separator'\n\nexport function Bill() {\n  return (\n    <View>\n      <Text>Shared by four</Text>\n      <Separator />\n      <Text>Settled on 1 July 2027</Text>\n    </View>\n  )\n}",
   "api": [
     {
       "name": "Separator orientation",
@@ -42,27 +103,24 @@
       "notes": "Default: the design, or else rise. Plays when it mounts."
     },
     {
-      "name": "ContentDivider children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
+      "name": "JumpSeparator places",
+      "kind": "readonly JumpPlace[]",
+      "notes": "Every part of the list: an id, a label, and a detail at the end of the line if you like. Required."
     },
     {
-      "name": "ContentDivider variant",
-      "kind": "singleLine | dualLine | backgroundFill",
-      "notes": "Lines beside, lines above and below, or filled band. Required."
+      "name": "JumpSeparator value",
+      "kind": "string",
+      "notes": "The id of the part that starts under this line. Required."
     },
     {
-      "name": "ContentDivider style",
+      "name": "JumpSeparator onValueChange",
+      "kind": "(id: string) => void",
+      "notes": "Called with the part someone wants to go to. Scroll your list there. Required."
+    },
+    {
+      "name": "JumpSeparator style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the outside of the divider."
+      "notes": "Extra layout on the outside of the line."
     }
-  ],
-  "showcaseTitle": "City Museum",
-  "showcaseAddress": "12 Orchard Street",
-  "showcaseHours": "Hours",
-  "showcaseTickets": "Tickets",
-  "showcaseAccess": "Access",
-  "showcaseHoursLine": "Tuesday to Sunday, 10:00 to 18:00.",
-  "showcaseTicketsLine": "Adults €12. Under 16 free.",
-  "showcaseAccessLine": "Step-free entrance on Mill Lane."
+  ]
 }

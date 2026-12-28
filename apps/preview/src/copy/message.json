@@ -1,37 +1,32 @@
 {
   "title": "Message",
   "description": "One entry in a chat, with a picture or initials, a name, the words and a time. Use it wherever people or an assistant write to each other.",
-  "startAvatar": "A",
-  "startHeader": "Alex",
-  "startNote": "The notes are ready to share.",
+  "startAvatar": "TK",
+  "startHeader": "Tom Keller",
+  "startNote": "The keys are with the neighbor on the second floor.",
   "startFooter": "Sent at 9:41",
-  "endAvatar": "B",
-  "endHeader": "Blair",
-  "endNote": "I will read them this afternoon.",
+  "endAvatar": "MB",
+  "endHeader": "Mia Berger",
+  "endNote": "Thanks, I'll be there at noon.",
   "endFooter": "Sent at 9:42",
-  "statusSentNote": "The draft left the outbox.",
-  "statusReadNote": "Blair opened the draft.",
-  "sentMark": "Sent",
+  "readNote": "Which floor is the apartment on?",
   "readMark": "Read",
-  "fieldLabel": "Message",
-  "placeholder": "Write a short note",
-  "sendLabel": "Send",
-  "secondaryLabel": "Attach",
-  "typedLine": "The folder is ready for review.",
-  "minimalCaption": "One line",
-  "reactionsCaption": "Reactions",
-  "reactionAvatar": "B",
-  "reactionHeader": "Blair",
-  "reactionNote": "The sketch is in the shared folder.",
-  "likeLabel": "Like",
+  "sentNote": "And is there a parking spot?",
+  "sentMark": "Sent",
+  "reactionNote": "Two spots, right behind the house.",
+  "likeLabel": "👍",
   "likeStart": 2,
   "likeNext": 3,
-  "thanksLabel": "Thanks",
+  "thanksLabel": "🙏",
   "thanksStart": 1,
-  "layoutsTitle": "Layouts",
-  "layoutsNote": "minimal is one line. Reactions sit under the note.",
-  "minimalApi": "layout=\"minimal\"",
-  "reactionsApi": "align=\"start\"\nMessageReaction",
+  "chatTitle": "In a chat",
+  "chatNote": "align decides whose message it is. For the field to answer in, use Chat input.",
+  "bothSidesName": "From both sides",
+  "bothSidesApi": "align=\"start\"\nalign=\"end\"",
+  "statusName": "Read, and only sent",
+  "statusApi": "MessageStatus status=\"read\"\nMessageStatus status=\"sent\"",
+  "reactionsName": "With reactions",
+  "reactionsApi": "MessageReaction",
   "installCommand": "npx touchmade add message",
   "manualImport": "import { Message } from 'touchmade/message'",
   "codeSample": "import { Text } from 'react-native'\nimport { Message, MessageContent } from 'touchmade/message'\n\nexport function MessageSample() {\n  return (\n    <Message>\n      <MessageContent>\n        <Text>The menu proofs are in.</Text>\n      </MessageContent>\n    </Message>\n  )\n}",
@@ -135,46 +130,6 @@
       "name": "MessageReaction style",
       "kind": "StyleProp<ViewStyle>",
       "notes": "Extra layout on the reaction button."
-    },
-    {
-      "name": "MessageComposer layout",
-      "kind": "minimal | textarea | advanced",
-      "notes": "Required. minimal is one row, textarea is a card, advanced adds a second button."
-    },
-    {
-      "name": "MessageComposer fieldLabel",
-      "kind": "string",
-      "notes": "Required. The label above the field."
-    },
-    {
-      "name": "MessageComposer placeholder",
-      "kind": "string",
-      "notes": "Required. Shown while the field is empty."
-    },
-    {
-      "name": "MessageComposer sendLabel",
-      "kind": "string",
-      "notes": "Required. The button that adds the typed line above the field."
-    },
-    {
-      "name": "MessageComposer secondaryLabel",
-      "kind": "string",
-      "notes": "Required. The second button, shown only in advanced."
-    },
-    {
-      "name": "MessageComposer onSend",
-      "kind": "(note: string) => void",
-      "notes": "Runs with the typed note when someone sends it."
-    },
-    {
-      "name": "MessageComposer onSecondaryPress",
-      "kind": "() => void",
-      "notes": "Runs when someone presses the second button."
-    },
-    {
-      "name": "MessageComposer style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Optional. Extra layout for the composer."
     }
   ],
   "showcaseInitials": "NH",
