@@ -35,16 +35,7 @@ interface OrderPictureProps {
 }
 
 export function OrderPicture({ scene, status = 'empty' }: OrderPictureProps) {
-  const looks = useLooks(describeLooks)
-
-  return (
-    <Illustration
-      entrance="none"
-      status={status}
-      style={looks.picture}
-      subject={scene}
-    />
-  )
+  return <Illustration entrance="none" status={status} subject={scene} />
 }
 
 interface LoadFailedWords {
@@ -95,6 +86,7 @@ export function LoadFailed({
       footer={retryPart}
       line={words.failedLine}
       picture={<OrderPicture scene={scene} status="error" />}
+      placement="middle"
       title={words.failedTitle}
     />
   )
@@ -111,12 +103,6 @@ function describeLooks(design: Design) {
       color: design.destructive,
       fontSize: 14,
       lineHeight: 18,
-    },
-    // The drawing has empty room around it. Without that room it starts where
-    // the title starts.
-    picture: {
-      alignSelf: 'flex-start',
-      marginStart: -32,
     },
     retry: {
       gap: 12,
