@@ -53,7 +53,9 @@ type Story = StoryObj<typeof meta>
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
 async function pressTheSecondLink({ canvas, userEvent }: PlayStep) {
-  const currentSection = canvas.getByLabelText(copy.currentCaption)
+  const currentSection = canvas.getByLabelText(
+    `${copy.currentCaption}, ${copy.desk}`,
+  )
 
   await expect(currentSection).toHaveTextContent(copy.desk)
 

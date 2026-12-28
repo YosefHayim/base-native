@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { StyleSheet, View } from 'react-native'
 import { expect, screen } from 'storybook/test'
 import { Checkbox } from 'touchmade/checkbox'
+import { ColorPicker, ColorPickerReadout } from 'touchmade/color-picker'
 import {
   Combobox,
   ComboboxChip,
@@ -40,6 +41,18 @@ const WORDS = {
   pickCity: 'Pick a city',
   oslo: 'Oslo',
   rome: 'Rome',
+}
+
+const RUST = {
+  name: 'Rust',
+  hex: '#b4532a',
+  red: 180,
+  green: 83,
+  blue: 42,
+  hue: 18,
+  saturation: 62,
+  lightness: 44,
+  alpha: 1,
 }
 
 const looks = StyleSheet.create({
@@ -148,6 +161,14 @@ function CityChoice() {
   )
 }
 
+function AccentColor() {
+  return (
+    <ColorPicker defaultValue={RUST.name} swatches={[RUST]}>
+      <ColorPickerReadout label="Color" />
+    </ColorPicker>
+  )
+}
+
 const meta = {
   title: 'Spoken names',
   component: ControlsWithoutWords,
@@ -195,7 +216,16 @@ async function findCityByName({ canvas, userEvent }: PlayStep) {
   }
 }
 
+async function hearWhichColor({ canvas }: PlayStep) {
+  await expect(canvas.getByLabelText('Color, #B4532A')).toBeVisible()
+}
+
 export const NamedWithoutWords: Story = { play: findEachByName }
+
+export const TheColorIsSaidWithItsCaption: Story = {
+  render: AccentColor,
+  play: hearWhichColor,
+}
 
 export const ComboboxAndItsMarks: Story = {
   render: CityChoice,

@@ -24,6 +24,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
+import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
 
@@ -368,7 +369,7 @@ export function CarouselDots({
   return (
     <View style={[looks.dots, style]}>
       <Text
-        accessibilityLabel={currentLabel}
+        accessibilityLabel={nameWithChoice(currentLabel, caption)}
         accessibilityLiveRegion="polite"
         style={looks.slideCaption}
       >

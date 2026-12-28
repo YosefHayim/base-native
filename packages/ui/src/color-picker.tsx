@@ -11,6 +11,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Slider } from './slider'
+import { nameWithChoice } from './spoken-name'
 import { Text } from './text'
 
 export interface ColorSwatch extends ColorChannels {
@@ -304,7 +305,10 @@ export function ColorPickerReadout({ label, style }: ColorPickerReadoutProps) {
   }
 
   return (
-    <Text accessibilityLabel={label} style={[looks.readout, style]}>
+    <Text
+      accessibilityLabel={nameWithChoice(label, colorText)}
+      style={[looks.readout, style]}
+    >
       {colorText}
     </Text>
   )
