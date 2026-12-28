@@ -1,6 +1,6 @@
 import { isPageEffectPlaying } from './page-effect'
 
-type DrawBox = (clockMilliseconds: number) => void
+type DrawBox = (clockMilliseconds: number, isPagePlaying: boolean) => void
 
 // A browser draws nothing in a hidden tab. After it, the boxes go on from where
 // they stopped instead of jumping ahead.
@@ -10,6 +10,7 @@ const seenBoxes = new Set<DrawBox>()
 
 let clockMilliseconds = 0
 let isPaused = false
+let areBoxesResting = false
 let nextFrame: number | null = null
 let lastFrameTime: number | null = null
 
@@ -17,7 +18,7 @@ let lastFrameTime: number | null = null
 export const effectClock = {
   follow(drawBox: DrawBox) {
     seenBoxes.add(drawBox)
-    drawBox(clockMilliseconds)
+    drawBox(clockMilliseconds, isPageEffectPlaying())
     startFrames()
   },
 
@@ -60,12 +61,16 @@ function stopFrames() {
 function drawFrame(frameTime: number) {
   nextFrame = requestAnimationFrame(drawFrame)
 
-  // The boxes rest while an effect plays over the whole page.
+  // The boxes rest while an effect plays over the whole page. They are drawn once
+  // more for that, before the browser takes its picture of the page.
   if (isPageEffectPlaying()) {
     lastFrameTime = frameTime
+    letBoxesRest()
 
     return
   }
+
+  areBoxesResting = false
 
   const passed = frameTime - (lastFrameTime ?? frameTime)
 
@@ -73,6 +78,18 @@ function drawFrame(frameTime: number) {
   lastFrameTime = frameTime
 
   for (const drawBox of seenBoxes) {
-    drawBox(clockMilliseconds)
+    drawBox(clockMilliseconds, false)
+  }
+}
+
+function letBoxesRest() {
+  if (areBoxesResting) {
+    return
+  }
+
+  areBoxesResting = true
+
+  for (const drawBox of seenBoxes) {
+    drawBox(clockMilliseconds, true)
   }
 }
