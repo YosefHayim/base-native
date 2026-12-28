@@ -124,6 +124,7 @@ async function searchAssistants({ canvas, userEvent }: PlayStep) {
   await userEvent.type(search, 'seek')
   await expect(rows.getAllByRole('link')).toHaveLength(1)
   await expect(rows.getByText('DeepSeek')).toBeInTheDocument()
+  await expect(rows.getByRole('link')).toHaveAttribute('target', '_blank')
 
   await userEvent.clear(search)
   await userEvent.type(search, 'nobody')

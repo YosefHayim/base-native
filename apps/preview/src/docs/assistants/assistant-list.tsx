@@ -22,6 +22,9 @@ import {
 const LIST_ID = 'assistant-list'
 const words = copy.assistants
 
+// A Link passes its own target to a child that drops it, so the child says it.
+const newTab = { hrefAttrs: { rel: 'noreferrer', target: 'blank' } }
+
 interface AssistantListProps {
   question: string
 }
@@ -110,13 +113,9 @@ function AssistantRow({ assistant, question }: AssistantRowProps) {
   }
 
   return (
-    <Link
-      href={{ pathname: writeAddress(assistant, question) }}
-      rel="noreferrer"
-      target="_blank"
-      asChild
-    >
+    <Link href={{ pathname: writeAddress(assistant, question) }} asChild>
       <Pressable
+        {...newTab}
         style={StyleSheet.flatten([looks.row, isHovered && looks.markedRow])}
         testID="assistant-row"
         onHoverIn={function markRow() {
