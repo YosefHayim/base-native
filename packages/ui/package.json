@@ -283,6 +283,7 @@
     "./letter-scene": "./src/letter-scene.ts",
     "./clap-scene": "./src/clap-scene.ts",
     "./fishing-scene": "./src/fishing-scene.ts",
+    "./eclipse-scene": "./src/eclipse-scene.ts",
     "./theme-scene-pages": "./src/theme-scene-pages.tsx",
     "./design": "./src/design.ts",
     "./design-provider": "./src/design-provider.tsx",

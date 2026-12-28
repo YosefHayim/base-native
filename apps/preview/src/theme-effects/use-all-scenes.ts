@@ -28,6 +28,7 @@ export const SCENE_NAMES: readonly SceneName[] = [
   'letter',
   'clap',
   'fishing',
+  'eclipse',
 ]
 
 // Twelve scenes are heavy, and only the page of the theme button shows them. So
