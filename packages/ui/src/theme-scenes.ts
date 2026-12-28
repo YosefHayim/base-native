@@ -8,6 +8,7 @@ import { ninjaScene } from './ninja-scene'
 import { octopusScene } from './octopus-scene'
 import { penguinScene } from './penguin-scene'
 import type { PlayableScene } from './playable-scene'
+import { recordScene } from './record-scene'
 import { samuraiScene } from './samurai-scene'
 import { screwScene } from './screw-scene'
 import { signScene } from './sign-scene'
@@ -22,6 +23,7 @@ export const THEME_SCENES: readonly PlayableScene[] = [
   skeletonScene,
   samuraiScene,
   ninjaScene,
+  recordScene,
   screwScene,
   swallowScene,
   airCushionScene,

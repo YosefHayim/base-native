@@ -14,6 +14,7 @@ export const SCENE_NAMES: readonly SceneName[] = [
   'skeleton',
   'samurai',
   'ninja',
+  'record',
   'screw',
   'swallow',
   'air-cushion',

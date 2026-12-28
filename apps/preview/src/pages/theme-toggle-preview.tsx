@@ -19,6 +19,7 @@ const SCENE_APIS: Record<SceneName, string> = {
   skeleton: 'spread={skeletonScene}',
   samurai: 'spread={samuraiScene}',
   ninja: 'spread={ninjaScene}',
+  record: 'spread={recordScene}',
   screw: 'spread={screwScene}',
   swallow: 'spread={swallowScene}',
   'air-cushion': 'spread={airCushionScene}',
