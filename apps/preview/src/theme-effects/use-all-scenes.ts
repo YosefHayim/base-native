@@ -12,6 +12,7 @@ export type SceneName = keyof typeof copy.sceneNames
 // In the order of the wall. The names are there before the scenes are.
 export const SCENE_NAMES: readonly SceneName[] = [
   'skeleton',
+  'archer',
   'samurai',
   'ninja',
   'record',

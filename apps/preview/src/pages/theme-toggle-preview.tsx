@@ -17,6 +17,7 @@ const buttonLabels = { light: copy.ownDark, dark: copy.ownLight }
 
 const SCENE_APIS: Record<SceneName, string> = {
   skeleton: 'spread={skeletonScene}',
+  archer: 'spread={archerScene}',
   samurai: 'spread={samuraiScene}',
   ninja: 'spread={ninjaScene}',
   record: 'spread={recordScene}',

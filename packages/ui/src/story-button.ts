@@ -6,6 +6,9 @@ interface StoryButton {
   seconds: number
   // The new theme has reached the button.
   changesAt: number
+  // The sun turns into the moon, or back. Without it, that happens together with
+  // the theme.
+  signChangesAt?: number
   // Somebody has come home into the button.
   homeAt: number
   end: number
@@ -16,7 +19,7 @@ const CHANGE_SECONDS = 0.14
 // The button stays at its place above both pages, always with a sun or a moon.
 // It gives way when somebody leaves it or comes home, and settles.
 export function drawStoryButton(
-  { seconds, changesAt, homeAt, end }: StoryButton,
+  { seconds, changesAt, signChangesAt = changesAt, homeAt, end }: StoryButton,
   moment: PlacedSceneMoment,
 ): SceneArt[] {
   const { button, isGettingDark, isMirrored } = moment
@@ -30,7 +33,7 @@ export function drawStoryButton(
   }
 
   const changed = settle({
-    secondsSince: seconds - changesAt,
+    secondsSince: seconds - signChangesAt,
     calming: 9,
     swingsPerSecond: 1.6,
   })
@@ -52,6 +55,11 @@ export function drawStoryButton(
   })
   const squeezed = left + cameHome
   const newShare = readShare(seconds, changesAt, changesAt + CHANGE_SECONDS)
+  const signShare = readShare(
+    seconds,
+    signChangesAt,
+    signChangesAt + CHANGE_SECONDS,
+  )
 
   const look = {
     place: button,
@@ -59,7 +67,7 @@ export function drawStoryButton(
     isMirrored,
     wide: 1 + squeezed * 0.12,
     high: 1 - squeezed * 0.16,
-    rotation: (1 - changed) * newShare * 40,
+    rotation: (1 - changed) * signShare * 40,
   }
 
   if (newShare == 1) {

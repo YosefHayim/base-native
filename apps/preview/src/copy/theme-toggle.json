@@ -23,6 +23,7 @@
   "sceneNote": "A scene is a file of its own, so only the ones you import are copied into your app. Point at a button for a first look, then press it. The rope can also be pulled by hand. A press in the middle takes the scene back, or hurries the skeleton along.",
   "sceneNames": {
     "skeleton": "A skeleton pulls it down",
+    "archer": "An archer hits the button",
     "samurai": "A samurai cuts the page",
     "ninja": "Was there a ninja?",
     "record": "A DJ scratches the page",

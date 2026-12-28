@@ -1,4 +1,5 @@
 import { airCushionScene } from './air-cushion-scene'
+import { archerScene } from './archer-scene'
 import { astronautScene } from './astronaut-scene'
 import { ballScene } from './ball-scene'
 import { catScene } from './cat-scene'
@@ -23,6 +24,7 @@ import { zipScene } from './zip-scene'
 // so the others are never copied into it.
 export const THEME_SCENES: readonly PlayableScene[] = [
   skeletonScene,
+  archerScene,
   samuraiScene,
   ninjaScene,
   recordScene,

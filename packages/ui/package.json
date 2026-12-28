@@ -267,6 +267,7 @@
     "./theme-toggle": "./src/theme-toggle.tsx",
     "./theme-scenes": "./src/theme-scenes.ts",
     "./skeleton-scene": "./src/skeleton-scene.ts",
+    "./archer-scene": "./src/archer-scene.ts",
     "./samurai-scene": "./src/samurai-scene.ts",
     "./ninja-scene": "./src/ninja-scene.ts",
     "./record-scene": "./src/record-scene.ts",
