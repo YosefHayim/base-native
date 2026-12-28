@@ -13,6 +13,8 @@ import {
   placeCaughtNinja,
   pullNightTogether,
 } from './ninja-to-light'
+import { SCENE_BUTTON_RADIUS } from './scene-button'
+import { drawOval } from './scene-motion'
 import { reachWithArms } from './skeleton-kid'
 import { type PlacedSceneMoment, RESTING_PROMISE } from './theme-scene'
 
@@ -22,6 +24,12 @@ const SCREENS = [
   { width: 1440, height: 900, button: { x: 1404, y: 36 } },
 ]
 const PICTURES_PER_SECOND = 60
+
+const BUTTON_FACE = drawOval(
+  { x: 0, y: 0 },
+  SCENE_BUTTON_RADIUS,
+  SCENE_BUTTON_RADIUS,
+)
 
 function listMoments(length: number): number[] {
   return [...Array(Math.floor(length * PICTURES_PER_SECOND)).keys()].map(
@@ -132,7 +140,43 @@ test('the whole night ends up in his hands', function gathersNight() {
   }
 })
 
-test('the button always shows the sun, the moon or two eyes', function isNeverEmpty() {
+// He stands in the middle too, so the whole cloth ends close to this button.
+const BUTTON_IN_THE_MIDDLE = {
+  width: 390,
+  height: 844,
+  button: { x: 195, y: 422 },
+}
+
+test('the sign on the button changes once, and never back', function changesOnce() {
+  for (const screen of [...SCREENS, BUTTON_IN_THE_MIDDLE]) {
+    for (const [isGettingDark, length] of [
+      [true, NIGHT_SECONDS],
+      [false, DAY_SECONDS],
+    ] as const) {
+      const signs = listMoments(length).map(function readSign(seconds) {
+        const moment = describeMoment(screen, isGettingDark, seconds / length)
+        const shapes = ninjaScene
+          .draw(moment)
+          .art.flatMap(function listShapes(art) {
+            return art.shapes
+          })
+        const facePlace = shapes.findIndex(function isFace({ path }) {
+          return path == BUTTON_FACE
+        })
+
+        return shapes[facePlace + 1]?.path
+      })
+
+      const changes = signs.filter(function isNew(sign, order) {
+        return order > 0 && sign != signs[order - 1]
+      })
+
+      expect(changes.length).toBe(1)
+    }
+  }
+})
+
+test('the hood on the button always has eyes', function hasEyes() {
   for (const screen of SCREENS) {
     for (const [isGettingDark, length] of [
       [true, NIGHT_SECONDS],

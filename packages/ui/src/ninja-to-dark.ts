@@ -426,19 +426,16 @@ export function drawNightTrick(
 }
 
 // When the smoke has reached the button, it lies on the new page.
-export function findNightAtButton(screen: SceneScreen): number {
+export function isButtonInNight(seconds: number, screen: SceneScreen): boolean {
   const { button } = screen
-  const moments = [...Array(100).keys()].map(function toSeconds(step) {
-    return mix(SMOKE_SPREADS.start, SMOKE_SPREADS.end, step / 100)
+
+  if (seconds >= SMOKE_SPREADS.end) {
+    return true
+  }
+
+  return growClouds(seconds, screen).some(function isInCloud(cloud) {
+    const distance = Math.hypot(cloud.x - button.x, cloud.y - button.y)
+
+    return distance < cloud.radius
   })
-
-  const reachedAt = moments.find(function hasReachedButton(seconds) {
-    return growClouds(seconds, screen).some(function isInCloud(cloud) {
-      const distance = Math.hypot(cloud.x - button.x, cloud.y - button.y)
-
-      return distance < cloud.radius
-    })
-  })
-
-  return reachedAt ?? SMOKE_SPREADS.end
 }

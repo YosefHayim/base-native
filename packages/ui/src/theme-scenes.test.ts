@@ -12,6 +12,7 @@ import {
 } from './theme-scene'
 import { placePiece } from './theme-scene-page-place'
 import { THEME_SCENES } from './theme-scenes'
+import { THEME_SPREADS } from './theme-spreads'
 
 const SIZES = [
   { width: 320, height: 568 },
@@ -191,16 +192,13 @@ test.each(SCENES_WITH_A_LOOSE_BUTTON)(
         const time = step / MOMENTS
         const { art } = showMoment(scene, story, time)
 
-        const drawnPaths = art.flatMap(function listPaths({ shapes }) {
-          return shapes.map(function pickPath({ path }) {
-            return path
+        const hasButton = art.some(function showsButton({ shapes }) {
+          return shapes.some(function isSeenFace({ path, opacity = 1 }) {
+            return path == BUTTON_FACE && opacity > 0
           })
         })
 
-        expect(
-          drawnPaths.includes(BUTTON_FACE),
-          `${time} ${JSON.stringify(story)}`,
-        ).toBe(true)
+        expect(hasButton, `${time} ${JSON.stringify(story)}`).toBe(true)
       }
     }
   },
@@ -253,10 +251,11 @@ function hasEmptyButton(shapes: SceneShape[]): boolean {
   return signScale < 0.7 || signStrength < FAINTEST_SIGN
 }
 
-test('every scene has a name of its own', function hasUniqueNames() {
-  const names = THEME_SCENES.map(function pickName({ name }) {
+test('no scene shares its name with another scene or a simple effect', function hasUniqueNames() {
+  const sceneNames = THEME_SCENES.map(function pickName({ name }) {
     return name
   })
+  const names = [...sceneNames, ...THEME_SPREADS]
 
   expect(new Set(names).size).toBe(names.length)
 })
