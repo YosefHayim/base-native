@@ -37,6 +37,7 @@ import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { CloseMark, EllipsisMark } from './marks'
+import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { ScreenMoment } from './screen-moment'
@@ -61,6 +62,8 @@ export interface ConversationPerson {
   // Under the name, such as Online or 4 people.
   line?: string | undefined
   photo?: string | undefined
+  // How their drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
   presence?: Presence | undefined
 }
 
@@ -422,7 +425,12 @@ function OneConversation({
           <ScreenMoment
             line={words.emptyLine}
             picture={
-              <Avatar entrance="none" name={person.name} size="xl">
+              <Avatar
+                entrance="none"
+                name={person.name}
+                person={person.person}
+                size="xl"
+              >
                 {person.photo != null && <AvatarImage src={person.photo} />}
               </Avatar>
             }
@@ -530,7 +538,7 @@ function ConversationBar({
   const isRightToLeft = useRightToLeft()
   const { name, photo } = person
   let { line, presence } = person
-  let drawing: AvatarDrawingFamily = 'characters'
+  let drawing: AvatarDrawingFamily = 'people'
   let backArrow: IconName = 'chevron-left'
 
   if (typingNames.length > 0) {
@@ -569,6 +577,7 @@ function ConversationBar({
             drawing={drawing}
             entrance="none"
             name={name}
+            person={person.person}
             size="lg"
             {...(presence != null && { presence })}
           >

@@ -18,10 +18,6 @@ export interface ColorSwatch extends ColorChannels {
   hex: string
 }
 
-type SwatchLayout = 'grid' | 'strip'
-
-type SwatchSize = 'sm' | 'md'
-
 interface ColorPickerShare {
   swatches: readonly ColorSwatch[]
   channels: ColorChannels
@@ -81,18 +77,11 @@ interface ColorPickerReadoutProps {
 }
 
 interface ColorSwatchButtonProps {
-  side: number
   swatch: ColorSwatch
 }
 
-interface SwatchCaptionProps {
-  caption: string | null
-}
-
 interface ColorPickerSwatchesProps {
-  caption: string | null
-  layout: SwatchLayout
-  size: SwatchSize
+  caption?: string | null
   style?: StyleProp<ViewStyle>
 }
 
@@ -321,7 +310,7 @@ export function ColorPickerReadout({ label, style }: ColorPickerReadoutProps) {
   )
 }
 
-function ColorSwatchButton({ side, swatch }: ColorSwatchButtonProps) {
+function ColorSwatchButton({ swatch }: ColorSwatchButtonProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
   const share = useColorPicker()
@@ -339,51 +328,28 @@ function ColorSwatchButton({ side, swatch }: ColorSwatchButtonProps) {
       accessibilityLabel={swatch.name}
       accessibilityRole="button"
       accessibilityState={{ selected: isChosen }}
+      hitSlop={design.actionGap / 2}
       onPress={handleSwatchPress}
-      style={[
-        looks.swatch,
-        frame,
-        {
-          width: side,
-          height: side,
-          backgroundColor: swatchColor,
-        },
-      ]}
+      style={[looks.swatch, frame, { backgroundColor: swatchColor }]}
     />
   )
 }
 
-function SwatchCaption({ caption }: SwatchCaptionProps) {
-  const looks = useLooks(describeLooks)
-  const isCaptionMissing = caption == null
-
-  if (isCaptionMissing) {
-    return null
-  }
-
-  return <Text style={looks.caption}>{caption}</Text>
-}
-
 export function ColorPickerSwatches({
   caption,
-  layout,
-  size,
   style,
 }: ColorPickerSwatchesProps) {
   const looks = useLooks(describeLooks)
-  const design = useDesign()
   const share = useColorPicker()
-  const side = readSwatchSide(size, design)
-  const flowLook = pickSwatchFlow(layout, looks)
 
   function showSwatch(swatch: ColorSwatch) {
-    return <ColorSwatchButton key={swatch.name} side={side} swatch={swatch} />
+    return <ColorSwatchButton key={swatch.name} swatch={swatch} />
   }
 
   return (
     <View style={[looks.swatchBlock, style]}>
-      <SwatchCaption caption={caption} />
-      <View style={flowLook}>{share.swatches.map(showSwatch)}</View>
+      {caption != null && <Text style={looks.caption}>{caption}</Text>}
+      <View style={looks.swatches}>{share.swatches.map(showSwatch)}</View>
     </View>
   )
 }
@@ -403,7 +369,8 @@ function describeLooks(design: Design) {
       padding: design.dialogPadding,
       backgroundColor: design.background,
       borderColor: design.border,
-      borderRadius: design.radiusLarge,
+      borderRadius: design.radiusExtraLarge,
+      borderCurve: 'continuous',
       borderWidth: frameBorderWidth,
     },
     field: {
@@ -456,16 +423,14 @@ function describeLooks(design: Design) {
       color: design.mutedForeground,
       fontSize: design.labelSize,
     },
-    grid: {
+    swatches: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       gap: design.actionGap,
     },
-    strip: {
-      flexDirection: 'row',
-      gap: design.actionGap,
-    },
     swatch: {
+      width: design.controlHeight,
+      height: design.controlHeight,
       borderRadius: design.radiusMedium,
     },
   })
@@ -528,29 +493,6 @@ function readFieldColor(channels: ColorChannels): string {
   }
 
   return filled
-}
-
-function readSwatchSide(size: SwatchSize, design: Design): number {
-  switch (size) {
-    case 'sm':
-      return design.controlHeightExtraSmall
-
-    case 'md':
-      return design.controlHeight
-  }
-}
-
-function pickSwatchFlow(
-  flow: SwatchLayout,
-  looks: Looks,
-): StyleProp<ViewStyle> {
-  switch (flow) {
-    case 'grid':
-      return looks.grid
-
-    case 'strip':
-      return looks.strip
-  }
 }
 
 function pickSwatchFrame(isChosen: boolean, design: Design): ViewStyle {

@@ -548,25 +548,12 @@ async function leaveByItself({ canvas }: PlayStep) {
   await expect(await canvas.findByText('Called: 0')).toBeVisible()
 }
 
-export const Default: Story = {}
-
-export const Gray: Story = {
-  args: {
-    title: copy.grayTitle,
-    description: copy.grayDescription,
-    variant: 'gray',
-  },
+export const ClosesByTheCross: Story = {
+  render: ClosableToastStory,
+  play: closeByTheCross,
 }
 
-export const Brand: Story = {
-  args: {
-    title: copy.brandTitle,
-    description: copy.brandDescription,
-    variant: 'brand',
-  },
-}
-
-export const Failed: Story = {
+export const NothingWasSaved: Story = {
   args: {
     title: copy.errorTitle,
     description: copy.errorDescription,
@@ -574,7 +561,7 @@ export const Failed: Story = {
   },
 }
 
-export const Destructive: Story = {
+export const NothingWasSavedOnRed: Story = {
   args: {
     title: copy.errorTitle,
     description: copy.errorDescription,
@@ -582,7 +569,7 @@ export const Destructive: Story = {
   },
 }
 
-export const Warning: Story = {
+export const LeavingWithoutSaving: Story = {
   args: {
     title: copy.warningTitle,
     description: copy.warningDescription,
@@ -590,24 +577,37 @@ export const Warning: Story = {
   },
 }
 
-export const ClosesByTheCross: Story = {
-  render: ClosableToastStory,
-  play: closeByTheCross,
+export const SomebodyReplied: Story = {
+  render: AvatarToastPlate,
 }
 
-export const Progress: Story = {
-  render: function renderProgress() {
+export const PhotosOnTheirWay: Story = {
+  render: function renderPhotosOnTheirWay() {
     return <ProgressToastPlate portion={0.75} />
   },
 }
 
-export const Image: Story = {
+export const PhotoAttached: Story = {
   render: ImageToastPlate,
 }
 
-export const Avatar: Story = {
-  render: AvatarToastPlate,
+export const TableIsReady: Story = {
+  args: {
+    title: copy.accentTitle,
+    description: copy.accentDescription,
+    variant: 'accent',
+  },
 }
+
+export const QuietHours: Story = {
+  args: {
+    title: copy.quietTitle,
+    description: copy.quietDescription,
+    variant: 'quiet',
+  },
+}
+
+export const JustSaved: Story = {}
 
 export const SixPlaces: Story = {
   render: EveryPlace,

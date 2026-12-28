@@ -7,7 +7,7 @@ function keepsTheLookOfToday() {
 
   expect(light.font).toBeNull()
   expect(light.motion).toEqual({
-    entrance: 'rise',
+    entrance: null,
     numbers: null,
     selection: 'liquid',
     speed: 'normal',
@@ -29,7 +29,7 @@ function sharesOneChoiceWithEveryPage() {
   for (const design of [appDesign.light, appDesign.dark, appDesign.page]) {
     expect(design.font).toBe('Inter')
     expect(design.motion.numbers).toBe('roll')
-    expect(design.motion.entrance).toBe('rise')
+    expect(design.motion.entrance).toBeNull()
     expect(design.panelShadow).not.toBe(createDesign().light.panelShadow)
   }
 }

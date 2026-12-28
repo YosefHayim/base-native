@@ -131,7 +131,13 @@ function PersonRow({ id, person, isActive, onChoose }: PersonRowProps) {
       {...(Platform.OS == 'web' && webEvents)}
     >
       <View aria-hidden={true}>
-        <Avatar blinks={false} entrance="none" name={person.name} size="sm">
+        <Avatar
+          blinks={false}
+          entrance="none"
+          name={person.name}
+          person={person.person}
+          size="sm"
+        >
           {person.photo != null && <AvatarImage src={person.photo} />}
         </Avatar>
       </View>

@@ -1,36 +1,25 @@
-import {
-  ColorPicker,
-  ColorPickerAlphaSlider,
-  ColorPickerField,
-  ColorPickerFormats,
-  ColorPickerHueSlider,
-  ColorPickerReadout,
-} from 'touchmade/color-picker'
 import copy from '@/copy/color-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
-
-const formatLabels = {
-  hex: copy.hexFormat,
-  rgb: copy.rgbFormat,
-  hsl: copy.hslFormat,
-}
+import {
+  CalendarColor,
+  LampColor,
+  MarkerColor,
+} from '@/pages/color-picker-uses'
 
 export function ColorPickerPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
-        <SampleCase api={copy.fieldApi} name={copy.fieldName} span="half">
-          <ColorPicker
-            entrance="none"
-            defaultValue={copy.fieldSwatch.name}
-            swatches={[copy.fieldSwatch]}
-          >
-            <ColorPickerField />
-            <ColorPickerHueSlider label={copy.hueLabel} />
-            <ColorPickerAlphaSlider label={copy.alphaLabel} />
-            <ColorPickerFormats labels={formatLabels} />
-            <ColorPickerReadout label={copy.colorLabel} />
-          </ColorPicker>
+      <SampleGroup note={copy.usesNote} title={copy.usesTitle}>
+        <SampleCase api={copy.calendarApi} name={copy.calendarName} span="half">
+          <CalendarColor />
+        </SampleCase>
+
+        <SampleCase api={copy.markerApi} name={copy.markerName} span="half">
+          <MarkerColor />
+        </SampleCase>
+
+        <SampleCase api={copy.lampApi} name={copy.lampName} span="full">
+          <LampColor />
         </SampleCase>
       </SampleGroup>
     </SampleBoard>

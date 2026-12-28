@@ -111,9 +111,6 @@ function keepPicture(
     return null
   }
 
-  // From now on the stage doesn't arrive any more, it changes.
-  document.getElementById('preview')?.setAttribute('data-changed', '')
-
   const whole = document.createElement('div')
 
   whole.setAttribute('data-theme-scope', themeMode)

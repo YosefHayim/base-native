@@ -4,6 +4,7 @@ import copy from '@/copy/conversation-screen.json'
 import en from '@/en.json'
 
 import { exampleApp, listAnswers } from '../example-app'
+import { giveFace } from '../example-people'
 import { createPlayground } from '../playground-section/playground'
 
 const opensScreen = {
@@ -51,7 +52,7 @@ export const conversationScreenPlayground = createPlayground({
           time: '09:12',
         },
       ]}
-      person={{ name: 'Noa Levi', line: 'Online' }}
+      person={giveFace({ name: 'Noa Levi', line: 'Online' })}
       onSend={exampleApp.opensAnotherScreen}
     />
   ),
@@ -75,5 +76,8 @@ export const conversationScreenPlayground = createPlayground({
     onResend: opensScreen,
     onVideoCall: opensScreen,
   },
-  dataTypes: { messages: 'ConversationMessage[]' },
+  dataTypes: {
+    messages: 'ConversationMessage[]',
+    person: 'ConversationPerson',
+  },
 })

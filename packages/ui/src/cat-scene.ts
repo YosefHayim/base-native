@@ -7,6 +7,7 @@ import {
   isPawBeforeButton,
   isTailBeforeButton,
   MOON_HOME,
+  PUSH_STARTS,
   readCatOut,
   SIGN_IN_WATER,
   SUN_HOME,
@@ -269,12 +270,12 @@ function drawButton(
 ): SceneShape[] {
   let landsAt = SUN_HOME - 0.06
   let sceneSeconds = SECONDS_TO_LIGHT
-  let turned = Number(seconds < SIGN_IN_WATER)
+  let turned = Number(seconds <= PUSH_STARTS)
 
   if (isGettingDark) {
     landsAt = MOON_HOME
     sceneSeconds = SECONDS_TO_DARK
-    turned = Number(seconds > SIGN_IN_WATER)
+    turned = Number(seconds > PUSH_STARTS)
   }
 
   const landed = shake({
@@ -285,15 +286,24 @@ function drawButton(
   const calmedDown = 1 - readShare(seconds, sceneSeconds - 0.1, sceneSeconds)
   const squeezed = 0.12 * landed * calmedDown
 
+  let signOpacity = 1
+
+  if (flyingSign != null) {
+    signOpacity = SIGN_IS_COMING_OPACITY
+  }
+
   return drawRoundButton({
     place: button,
     turned,
     isMirrored,
     wide: 1 + squeezed,
     high: 1 - squeezed,
-    signScale: Number(flyingSign == null),
+    signOpacity,
   })
 }
+
+// While the real sign is on its way, the button shows a faint one in its place.
+const SIGN_IS_COMING_OPACITY = 0.36
 
 // The same sign as in the button, on its way outside.
 function drawFlyingSign(

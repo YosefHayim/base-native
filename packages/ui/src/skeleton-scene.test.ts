@@ -3,7 +3,11 @@ import { BONES, KID_OUTSIDE_SCALE } from './skeleton-kid'
 import { skeletonScene } from './skeleton-scene'
 import { findPlaces, pickStory, poseSkeleton } from './skeleton-story'
 import type { Point } from './spread-outlines'
+import { drawSunAndMoon } from './sun-and-moon'
 import { drawScene, RESTING_PROMISE, type SceneAction } from './theme-scene'
+
+const SUN = drawSunAndMoon(0).disc
+const MOON = drawSunAndMoon(1).disc
 
 const FRAME_SECONDS = 1 / 60
 
@@ -127,11 +131,49 @@ describe.each(STORIES)('a skeleton in %o', function describePress(story) {
     }
   })
 
-  test('leaves the new page down before it climbs home', function leavesThePageDown() {
+  test('changes its sign while the new page goes over the button', function changesSign() {
+    const firstSign = Number(story.isGettingDark == false)
+    const comingSign = Number(story.isGettingDark)
+
+    for (const { seconds, pose } of showAllMoments(story)) {
+      if (pose.edge <= story.button.y) {
+        expect(pose.turned, `${seconds}`).toBe(firstSign)
+      }
+
+      if (pose.edge >= story.button.y + 50) {
+        expect(pose.turned, `${seconds}`).toBe(comingSign)
+      }
+    }
+  })
+
+  test('always has a sign on its button', function showsSign() {
+    const { end } = pickStory(story.isGettingDark)
+
+    for (const { seconds } of showAllMoments(story)) {
+      const { art } = drawScene(skeletonScene, {
+        ...story,
+        promise: RESTING_PROMISE,
+        action: { kind: 'pressed', time: seconds / end },
+      })
+
+      for (const { shapes } of art) {
+        const sign = shapes.find(function isSign({ transform = '' }) {
+          return transform.endsWith('translate(-8 -8)')
+        })
+        const writtenScale = sign?.transform?.split('scale(').at(-1) ?? ''
+
+        expect(sign?.stroke, `${seconds}`).toBe('ink')
+        expect(sign?.opacity ?? 1).toBe(1)
+        expect(Number.parseFloat(writtenScale)).toBeGreaterThan(0.7)
+      }
+    }
+  })
+
+  test('leaves the new page down once it has reached the floor', function leavesThePageDown() {
     const laterMoments = showAllMoments(story).filter(function isLater({
       seconds,
     }) {
-      return seconds >= lift
+      return seconds >= floor
     })
 
     for (const { pose } of laterMoments) {
@@ -180,6 +222,35 @@ describe('a rope in the hand of the reader', function describePull() {
     }
   })
 
+  test('changes the sign only while the edge goes over the button', function changesSign() {
+    function readSigns(y: number, isGettingDark: boolean) {
+      const { art } = drawScene(skeletonScene, {
+        ...story,
+        isGettingDark,
+        action: { kind: 'pulled', x: 280, y, speed: 0 },
+      })
+
+      return art
+        .flatMap(function listShapes({ shapes }) {
+          return shapes
+        })
+        .filter(function isSunOrMoon({ path }) {
+          return path == SUN || path == MOON
+        })
+        .map(function pickPath({ path }) {
+          return path
+        })
+    }
+
+    const above = story.button.y - 10
+    const below = story.button.y + 50
+
+    expect(new Set(readSigns(above, true))).toEqual(new Set([SUN]))
+    expect(new Set(readSigns(below, true))).toEqual(new Set([MOON]))
+    expect(new Set(readSigns(above, false))).toEqual(new Set([MOON]))
+    expect(new Set(readSigns(below, false))).toEqual(new Set([SUN]))
+  })
+
   test('rolls the new page up again after a short pull', function rollsUp() {
     const pages = showPages({
       kind: 'rolling-up',
@@ -197,6 +268,41 @@ describe('a rope in the hand of the reader', function describePull() {
 
     expect(pages).toEqual([{ page: 'new' }])
   })
+})
+
+test('a page that has reached the floor never shows the old one again', function staysDown() {
+  const screen = { width: 390, height: 844, button: { x: 354, y: 60 } }
+
+  for (const y of [300, 500, 700]) {
+    const lastSecond = skeletonScene.rope?.readSecondsToFinish(y, 844) ?? 0
+    const frames = Math.round(lastSecond / FRAME_SECONDS)
+
+    const pictures = [...Array(frames).keys()].map(function show(frame) {
+      const { pieces } = drawScene(skeletonScene, {
+        ...screen,
+        isGettingDark: true,
+        promise: RESTING_PROMISE,
+        action: {
+          kind: 'finishing',
+          x: 280,
+          y,
+          seconds: frame * FRAME_SECONDS,
+        },
+      })
+
+      return pieces
+    })
+
+    const firstWholePicture = pictures.findIndex(function isWhole(pieces) {
+      return pieces.length == 1
+    })
+
+    expect(firstWholePicture).toBeGreaterThan(0)
+
+    for (const pieces of pictures.slice(firstWholePicture)) {
+      expect(pieces).toEqual([{ page: 'new' }])
+    }
+  }
 })
 
 test('the rope looks out where the skeleton catches it', function hangsInReach() {

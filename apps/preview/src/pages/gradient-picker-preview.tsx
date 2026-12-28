@@ -1,19 +1,95 @@
-import { GradientPicker } from 'touchmade/gradient-picker'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
+import {
+  type Gradient,
+  GradientFill,
+  GradientPicker,
+} from 'touchmade/gradient-picker'
+
 import copy from '@/copy/gradient-picker.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+interface MusicCover {
+  title: string
+  gradient: Gradient
+}
+
+const water: Gradient = { shape: 'straight', ...copy.water }
+const lamp: Gradient = { shape: 'round', ...copy.lamp }
+
+const musicCovers: MusicCover[] = [
+  {
+    title: copy.coverEvening,
+    gradient: { shape: 'straight', ...copy.evening },
+  },
+  { title: copy.coverWater, gradient: water },
+  { title: copy.coverLamp, gradient: lamp },
+]
 
 export function GradientPickerPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
-        <SampleCase api={copy.linearApi} name={copy.linear} span="half">
-          <GradientPicker copy={copy} entrance="none" defaultKind="linear" />
+      <SampleGroup note={copy.waysNote} title={copy.waysTitle}>
+        <SampleCase api={copy.straightApi} name={copy.straightName} span="half">
+          <GradientPicker
+            colors={copy.colors}
+            defaultValue={water}
+            entrance="none"
+            style={looks.picker}
+          />
         </SampleCase>
 
-        <SampleCase api={copy.radialApi} name={copy.radial} span="half">
-          <GradientPicker copy={copy} entrance="none" defaultKind="radial" />
+        <SampleCase api={copy.roundApi} name={copy.roundName} span="half">
+          <GradientPicker
+            colors={copy.colors}
+            defaultValue={lamp}
+            entrance="none"
+            style={looks.picker}
+          />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.usedNote} title={copy.usedTitle}>
+        <SampleCase api={copy.usedApi} name={copy.usedName} span="full">
+          <View style={looks.covers}>
+            {musicCovers.map(function showCover({ title, gradient }) {
+              return (
+                <View key={title} style={looks.coverPlace}>
+                  <GradientFill style={looks.cover} value={gradient} />
+                  <Text style={looks.coverTitle}>{title}</Text>
+                </View>
+              )
+            })}
+          </View>
         </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
+
+const looks = StyleSheet.create({
+  picker: {
+    maxWidth: 340,
+  },
+  covers: {
+    flexDirection: 'row',
+    width: '100%',
+    maxWidth: 520,
+    gap: 14,
+  },
+  coverPlace: {
+    flex: 1,
+    minWidth: 0,
+    gap: 8,
+  },
+  cover: {
+    width: '100%',
+    aspectRatio: 1,
+    borderRadius: 14,
+  },
+  coverTitle: {
+    color: design.foreground,
+    fontSize: 13,
+    fontWeight: '500',
+  },
+})

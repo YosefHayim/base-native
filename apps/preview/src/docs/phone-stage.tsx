@@ -79,7 +79,9 @@ export function PhoneStage({
       scale={scale}
     >
       <View style={looks.room}>
-        <View style={[looks.screen, screenLook]}>{children}</View>
+        <View style={[looks.screen, screenLook]} testID="app-screen">
+          {children}
+        </View>
       </View>
     </Device>
   )

@@ -1,77 +1,121 @@
-import {
-  SectionHeader,
-  type SectionHeaderAction,
-  type SectionHeaderLayout,
-} from 'touchmade/section-header'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { SectionHeader } from 'touchmade/section-header'
+
 import copy from '@/copy/section-header.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { BreadRow, findBreads } from '@/pages/section-header-showcase'
 
-const PRIMARY_VARIANT = 'primary' as const
+const [firstBread, secondBread] = copy.breads
+const orderCount = 128
 
-interface SectionHeaderSample {
-  actions: readonly SectionHeaderAction[]
-  api: string
-  layout: SectionHeaderLayout
-  name: string
-  requiredMark: string | null
-  supporting: string
-  title: string
-}
+function SearchedHeader() {
+  const [searchText, setSearchText] = useState(copy.searchTyped)
+  const foundBreads = findBreads(copy.breads, searchText)
 
-const SECTION_HEADER_SAMPLES: readonly SectionHeaderSample[] = [
-  {
-    actions: [
-      { id: 'export', label: copy.secondary, variant: 'secondary' },
-      { id: 'invite', label: copy.primary, variant: PRIMARY_VARIANT },
-    ],
-    api: copy.buttonsApi,
-    layout: 'buttons',
-    name: copy.buttonsName,
-    requiredMark: null,
-    supporting: copy.supporting,
-    title: copy.sectionTitle,
-  },
-  {
-    actions: [
-      { id: 'note', label: copy.labelAction, variant: PRIMARY_VARIANT },
-    ],
-    api: copy.labelApi,
-    layout: 'label',
-    name: copy.labelName,
-    requiredMark: copy.requiredMark,
-    supporting: copy.labelDescription,
-    title: copy.labelTitle,
-  },
-]
-
-function showSectionHeaderSample(sample: SectionHeaderSample) {
   return (
-    <SampleCase
-      key={sample.layout}
-      api={sample.api}
-      name={sample.name}
-      span="full"
-    >
-      <SectionHeader
-        actions={sample.actions}
-        entrance="none"
-        layout={sample.layout}
-        requiredMark={sample.requiredMark}
-        search={null}
-        description={sample.supporting}
-        tabs={null}
-        title={sample.title}
-      />
-    </SampleCase>
+    <SectionHeader
+      action={{ label: copy.add, icon: 'plus' }}
+      count={copy.breads.length}
+      defaultSearchOpen
+      description={copy.sectionNote}
+      entrance="none"
+      foundCount={foundBreads.length}
+      onSearchTextChange={setSearchText}
+      searchHint={copy.searchHint}
+      searchText={searchText}
+      title={copy.sectionTitle}
+    />
   )
 }
+
+function RoomyHeader() {
+  const [searchText, setSearchText] = useState('')
+  // Each letter leaves about a fifth of the orders.
+  const foundCount = Math.floor(orderCount / 5 ** searchText.length)
+
+  return (
+    <SectionHeader
+      action={{ label: copy.ordersAdd, icon: 'plus' }}
+      count={orderCount}
+      description={copy.ordersNote}
+      entrance="none"
+      foundCount={foundCount}
+      onSearchTextChange={setSearchText}
+      searchHint={copy.ordersSearch}
+      searchText={searchText}
+      title={copy.ordersTitle}
+    />
+  )
+}
+
+function ignoreSearch() {}
 
 export function SectionHeaderPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
-        {SECTION_HEADER_SAMPLES.map(showSectionHeaderSample)}
+      <SampleGroup note={copy.momentsNote} title={copy.momentsTitle}>
+        <SampleCase line={copy.restLine} name={copy.restName} span="half">
+          <SectionHeader
+            action={{ label: copy.add, icon: 'plus' }}
+            count={copy.breads.length}
+            description={copy.sectionNote}
+            entrance="none"
+            onSearchTextChange={ignoreSearch}
+            searchHint={copy.searchHint}
+            title={copy.sectionTitle}
+          />
+        </SampleCase>
+
+        <SampleCase line={copy.searchLine} name={copy.searchName} span="half">
+          <SearchedHeader />
+        </SampleCase>
+
+        <SampleCase line={copy.foldedLine} name={copy.foldedName} span="half">
+          <View style={looks.listPiece}>
+            <SectionHeader
+              action={{ label: copy.add, icon: 'plus' }}
+              count={copy.breads.length}
+              description={copy.sectionNote}
+              entrance="none"
+              folded
+              onSearchTextChange={ignoreSearch}
+              searchHint={copy.searchHint}
+              title={copy.sectionTitle}
+            />
+
+            <View style={looks.rows}>
+              {firstBread != null && <BreadRow bread={firstBread} />}
+              {secondBread != null && <BreadRow bread={secondBread} />}
+            </View>
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.plainApi} name={copy.plainName} span="half">
+          <SectionHeader
+            description={copy.hoursNote}
+            entrance="none"
+            title={copy.hoursTitle}
+          />
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.roomNote} title={copy.roomTitle}>
+        <SampleCase api="onSearchTextChange" name={copy.roomName} span="full">
+          <RoomyHeader />
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
+
+const looks = StyleSheet.create({
+  listPiece: {
+    alignSelf: 'stretch',
+  },
+  // The list has already moved under the header, as after a short scroll.
+  rows: {
+    marginTop: -30,
+    zIndex: -1,
+  },
+})

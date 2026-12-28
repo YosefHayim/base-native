@@ -9,6 +9,7 @@ import type { ScreenInsets } from 'touchmade/screen-frame'
 import copy from '@/copy/inbox-screen.json'
 
 import { exampleApp } from './example-app'
+import { giveFace } from './example-people'
 
 interface InboxExampleProps {
   defaultSearch?: string
@@ -21,12 +22,12 @@ interface InboxExampleProps {
 const onlineIds = ['noa', 'maya']
 
 export const exampleConversations = copy.conversations.map(
-  function addPresence(conversation): InboxConversation {
+  function addPerson(conversation): InboxConversation {
     if (onlineIds.includes(conversation.id)) {
-      return { ...conversation, presence: 'online' }
+      return { ...giveFace(conversation), presence: 'online' }
     }
 
-    return conversation
+    return giveFace(conversation)
   },
 )
 

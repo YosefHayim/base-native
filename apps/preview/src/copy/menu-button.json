@@ -1,0 +1,115 @@
+{
+  "title": "Menu button",
+  "description": "Three lines that are one thread. Press them and the thread runs out, becomes the edge of the menu, and its two ends cross in the button.",
+  "menu": "Menu",
+  "brand": "Linden",
+  "treatments": "Treatments",
+  "treatmentsNote": "12",
+  "book": "Book a visit",
+  "team": "Our team",
+  "teamNote": "4",
+  "giftCards": "Gift cards",
+  "findUs": "Find us",
+  "findUsNote": "Open until 19:00",
+  "opened": "Opened: ",
+  "showcaseTitle": "Your next visit",
+  "showcaseDay": "Thursday 14 January, 10:30",
+  "showcaseVisit": "Deep tissue, 60 minutes with Ines",
+  "showcaseFree": "Free this week",
+  "showcaseTimes": ["Tuesday, 09:00", "Tuesday, 16:30", "Friday, 11:15"],
+  "sidesTitle": "At either end of the bar",
+  "sidesNote": "The thread is drawn from the side its button stands on. Press again on the way and it turns around where it is.",
+  "endName": "At the end",
+  "endApi": "<MenuButton label=\"Menu\">",
+  "startName": "At the start",
+  "startLine": "The same button before the name",
+  "rowsTitle": "Any rows",
+  "rowsNote": "A menu takes what you put in it. When it is longer than the screen, it ends before the edge and scrolls. With no room below its button, it opens upwards.",
+  "longName": "Many rows",
+  "longLine": "Fourteen rows, a line and a button",
+  "cities": [
+    "Amsterdam",
+    "Antwerp",
+    "Bruges",
+    "Brussels",
+    "Delft",
+    "Eindhoven",
+    "Ghent",
+    "Haarlem",
+    "Leiden",
+    "Leuven",
+    "Maastricht",
+    "Rotterdam",
+    "The Hague",
+    "Utrecht"
+  ],
+  "signIn": "Sign in",
+  "sizesTitle": "Size",
+  "sizesNote": "iconSize is the size of the lines. The button itself is never smaller than a finger.",
+  "smallName": "Small",
+  "smallApi": "iconSize={18}",
+  "usualName": "Usual",
+  "usualApi": "iconSize={24}",
+  "largeName": "Large",
+  "largeApi": "iconSize={44}",
+  "installCommand": "npx touchmade add menu-button",
+  "manualImport": "import { MenuButton, MenuButtonItem } from 'touchmade/menu-button'",
+  "codeSample": "import { MenuButton, MenuButtonItem } from 'touchmade/menu-button'\n\nexport function MainMenu() {\n  return (\n    <MenuButton label=\"Menu\">\n      <MenuButtonItem label=\"Treatments\" note=\"12\" />\n      <MenuButtonItem label=\"Book a visit\" />\n      <MenuButtonItem label=\"Our team\" note=\"4\" />\n      <MenuButtonItem label=\"Find us\" note=\"Open until 19:00\" />\n    </MenuButton>\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "What a screen reader calls the button and the menu."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "The rows: MenuButtonItem, or anything else. MenuButtonItem takes label, note, href and onPress, and closes the menu. With href it is a real link on the web. With onPress too, your app opens the page, and a phone needs that for a page inside the app. On a phone the row runs once the menu is gone, so it can open a dialog or a sheet. Opening the menu again before that forgets the row."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Optional. Keeps the menu open or closed."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Default false."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(open: boolean) => void",
+      "notes": "Called when the menu starts to open or to close."
+    },
+    {
+      "name": "iconSize",
+      "kind": "number",
+      "notes": "Default 24. The size of the three lines."
+    },
+    {
+      "name": "gap",
+      "kind": "number",
+      "notes": "Default 12. From the button to the edge of the menu, so the edge clears the bar."
+    },
+    {
+      "name": "topInset",
+      "kind": "number",
+      "notes": "Default 0. What the phone keeps free at the top."
+    },
+    {
+      "name": "bottomInset",
+      "kind": "number",
+      "notes": "Default 0. What the phone keeps free at the bottom."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the button."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "Default: the design, or else rise. Plays when it mounts."
+    }
+  ]
+}

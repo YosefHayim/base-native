@@ -48,7 +48,7 @@
     {
       "name": "people",
       "kind": "TypingPerson[]",
-      "notes": "Who is writing: a name, and a photo if there is one. An empty list folds it away. Required."
+      "notes": "Who is writing: a name, and a photo or person, which is how their drawn face looks, as in Avatar. An empty list folds it away. Required."
     },
     {
       "name": "layout",
