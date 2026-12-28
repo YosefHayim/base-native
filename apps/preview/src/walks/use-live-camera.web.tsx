@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { type AccessStatus, readAccessProblem } from './access-rules'
 import { photographVideo } from './local-files.web'
+import { stopStream } from './stop-stream'
 import type { CameraSide } from './use-live-camera'
 
 // The camera of this computer or phone. It is on only while its screen is open.
@@ -91,12 +92,6 @@ export function useLiveCamera(side: CameraSide) {
 
       return new File([photo], 'photo.jpg', { type: photo.type })
     },
-  }
-}
-
-function stopStream(stream: MediaStream | null) {
-  for (const track of stream?.getTracks() ?? []) {
-    track.stop()
   }
 }
 

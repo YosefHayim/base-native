@@ -11,6 +11,7 @@ import {
 import { localFiles } from './local-files'
 import { fileProblemWords } from './messages-data'
 import { describeFile, pickIconKind } from './sent-files'
+import type { HeardSound } from './use-voice-recorder'
 
 interface Draft {
   id: string
@@ -137,6 +138,16 @@ export function useAttachments() {
     add,
     createId,
     keep,
+
+    // Some browsers record a sound that they can't take apart again. The wave
+    // then shows what was heard while recording.
+    async openSound(sound: FileFacts, heard: HeardSound): Promise<SentFile> {
+      const file = await localFiles.open(sound, createId())
+
+      keep(file)
+
+      return { ...heard, ...file, kind: 'voice' }
+    },
 
     remove(draftId: string) {
       setDrafts(function removeOne(current) {

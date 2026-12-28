@@ -20,6 +20,7 @@ import {
 
 import { type DrawingName, readFileSize, type SentFile } from './file-rules'
 import { messagesWords } from './messages-data'
+import { VoiceMessage } from './voice-message'
 
 interface FilePictureProps {
   file: SentFile
@@ -180,6 +181,9 @@ export function nameFiles(files: readonly SentFile[]) {
     case 'video':
       return messagesWords.video
 
+    case 'voice':
+      return messagesWords.voiceMessage
+
     default:
       return firstFile.name
   }
@@ -211,6 +215,10 @@ export function SentFiles({ files, onOpen }: SentFilesProps) {
       )}
 
       {otherFiles.map(function showFile(file) {
+        if (file.kind == 'voice') {
+          return <VoiceMessage key={file.id} file={file} />
+        }
+
         return (
           <FileCard
             key={file.id}

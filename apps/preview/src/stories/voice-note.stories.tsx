@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
-import { View } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
 import { expect, fn, waitFor } from 'storybook/test'
 import { DirectionProvider } from 'touchmade/direction'
 import { VoiceNote } from 'touchmade/voice-note'
@@ -264,6 +264,63 @@ function forgetCalls() {
   heardStop.mockClear()
   heardSend.mockClear()
   heardSeek.mockClear()
+}
+
+const heardDelete = fn()
+
+function RunningRecorder() {
+  const [seconds, setSeconds] = useState(2)
+
+  return (
+    <View>
+      <VoiceNote
+        defaultState="recording"
+        levels={[0.3, 0.5]}
+        maxSeconds={3}
+        onCancel={heardCancel}
+        onDelete={heardDelete}
+        onStop={heardStop}
+        seconds={seconds}
+      />
+      <Pressable
+        role="button"
+        onPress={function wait() {
+          setSeconds(3)
+        }}
+      >
+        <Text>Three seconds later</Text>
+      </Pressable>
+    </View>
+  )
+}
+
+function showRunningRecorder() {
+  return <RunningRecorder />
+}
+
+async function reachTheEnd({ canvas, userEvent }: PlayStep) {
+  await expect(
+    canvas.getByRole('button', { name: 'Stop recording' }),
+  ).toBeVisible()
+  await userEvent.click(
+    canvas.getByRole('button', { name: 'Three seconds later' }),
+  )
+
+  await expect(canvas.getByRole('button', { name: 'Send' })).toBeVisible()
+  await expect(heardStop).toHaveBeenCalledTimes(1)
+  await expect(heardCancel).not.toHaveBeenCalled()
+
+  await userEvent.click(canvas.getByRole('button', { name: 'Delete' }))
+  await expect(heardDelete).toHaveBeenCalledTimes(1)
+}
+
+export const TheLongestNoteEndsByItselfAndIsKept: Story = {
+  beforeEach() {
+    forgetCalls()
+    heardDelete.mockClear()
+  },
+  render: showRunningRecorder,
+  play: reachTheEnd,
 }
 
 export const SeekingStaysInTheKeptPart: Story = {

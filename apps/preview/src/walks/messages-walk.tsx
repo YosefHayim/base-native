@@ -31,6 +31,7 @@ import { type ScreenMoves, ScreenStack, useScreenStack } from './screen-stack'
 import { useAttachments } from './use-attachments'
 import { useCall } from './use-call'
 import { useChats } from './use-chats'
+import { silenceSounds } from './use-sound-player'
 
 type MessagesScreen =
   | { name: 'inbox' }
@@ -114,6 +115,18 @@ export function MessagesWalk({
       clearTimeout(callsBack.current)
     }
   }, [])
+
+  // Nobody hears a voice note under a ringing phone.
+  const isInCall = call != null
+
+  useEffect(
+    function listenToTheCall() {
+      if (isInCall) {
+        silenceSounds()
+      }
+    },
+    [isInCall],
+  )
 
   const isAway = stack.isAtStart == false || calling.isAtStart == false
   let hasLightSigns = isDarkScreen(topScreen, chats.chats)

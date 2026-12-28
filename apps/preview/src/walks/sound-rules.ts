@@ -1,3 +1,5 @@
+import type { SentFile } from './file-rules'
+
 const WAVE_BARS = 60
 // A quiet recording still shows its wave, and pure noise doesn't look like a
 // voice.
@@ -27,6 +29,30 @@ export function readLoudness(samples: Float32Array) {
 // Near 0 in a quiet room and near 1 for somebody who shouts.
 export function readLiveLevel(samples: Float32Array) {
   return Math.min(1, readAverage(samples) * 5)
+}
+
+interface KeptPart {
+  start: number
+  end: number
+}
+
+// The sound itself stays whole. Only the kept part is drawn and played.
+export function cutNote(note: SentFile, { start, end }: KeptPart): SentFile {
+  const { levels = [], seconds = 0, startsAt = 0 } = note
+
+  if (seconds == 0) {
+    return note
+  }
+
+  const firstLevel = Math.floor((start / seconds) * levels.length)
+  const levelAfter = Math.ceil((end / seconds) * levels.length)
+
+  return {
+    ...note,
+    levels: levels.slice(firstLevel, levelAfter),
+    seconds: end - start,
+    startsAt: startsAt + start,
+  }
 }
 
 function readAverage(samples: Float32Array) {

@@ -1,6 +1,28 @@
 import { expect, test } from 'vitest'
 
-import { readLiveLevel, readLoudness } from './sound-rules'
+import { cutNote, readLiveLevel, readLoudness } from './sound-rules'
+
+const note = {
+  id: 'note',
+  kind: 'voice',
+  name: 'voice-note.webm',
+  ending: 'webm',
+  byteCount: 4000,
+  address: 'blob:note',
+  levels: [0.1, 0.2, 0.3, 0.4],
+  seconds: 8,
+} as const
+
+test('a cut note keeps the wave and the length of the part that is left', () => {
+  const cut = cutNote(
+    { ...note, levels: [...note.levels] },
+    { start: 2, end: 6 },
+  )
+
+  expect(cut.levels).toEqual([0.2, 0.3])
+  expect(cut.seconds).toBe(4)
+  expect(cut.startsAt).toBe(2)
+})
 
 test('the wave is quiet where nobody spoke and full where it was loudest', () => {
   const samples = new Float32Array(6000)

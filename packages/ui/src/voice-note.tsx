@@ -1,4 +1,10 @@
-import { type ComponentRef, useEffect, useRef, useState } from 'react'
+import {
+  type ComponentRef,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from 'react'
 import {
   Animated,
   Easing,
@@ -65,7 +71,10 @@ interface VoiceNoteProps extends Partial<VoiceNoteLabels> {
   levels: number[]
   seconds: number
   layout?: 'recorder' | 'note'
-  defaultState?: 'idle' | 'review'
+  // At recording, the app has already started the microphone.
+  defaultState?: 'idle' | 'recording' | 'review'
+  // It then stops by itself, and nothing is lost.
+  maxSeconds?: number
   playing?: boolean
   onPlayingChange?: (isPlaying: boolean) => void
   position?: number
@@ -76,6 +85,8 @@ interface VoiceNoteProps extends Partial<VoiceNoteLabels> {
   onStop?: () => void
   onCancel?: () => void
   onSend?: (trim: VoiceNoteTrim) => void
+  // Somebody listened to the note and threw it away.
+  onDelete?: () => void
   numberEffect?: NumberEffect
   disabled?: boolean
   style?: StyleProp<ViewStyle>
@@ -101,11 +112,22 @@ interface HoldButtonProps {
 
 const STILL: HoldMove = { towardCancel: 0, upward: 0 }
 
+function pickFirstState(
+  defaultState: 'idle' | 'recording' | 'review',
+): VoiceNoteState {
+  if (defaultState == 'recording') {
+    return 'locked'
+  }
+
+  return defaultState
+}
+
 export function VoiceNote({
   levels,
   seconds,
   layout = 'recorder',
   defaultState = 'idle',
+  maxSeconds = Infinity,
   playing,
   onPlayingChange,
   position,
@@ -116,6 +138,7 @@ export function VoiceNote({
   onStop,
   onCancel,
   onSend,
+  onDelete,
   numberEffect,
   disabled = false,
   style,
@@ -158,7 +181,8 @@ export function VoiceNote({
   })
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
-  const [state, setState] = useState<VoiceNoteState>(defaultState)
+  const firstState = pickFirstState(defaultState)
+  const [state, setState] = useState(firstState)
   const [notice, setNotice] = useState<Notice>('none')
   const [move, setMove] = useState(STILL)
   const [ownPlaying, setOwnPlaying] = useState(false)
@@ -166,11 +190,11 @@ export function VoiceNote({
   const [ownTrim, setOwnTrim] = useState({ start: 0, end: Infinity })
   const [scatter] = useState(function createScatter() {
     // Fallen, so the quiet recorder shows its words and no bars.
-    return new Animated.Value(1)
+    return new Animated.Value(Number(firstState != 'locked'))
   })
 
   // Read by the handlers, so two events before the next drawing run once.
-  const currentState = useRef<VoiceNoteState>(defaultState)
+  const currentState = useRef(firstState)
 
   const isPlaying = playing ?? ownPlaying
   const shownTrim = keepTrimInside({ trim: trim ?? ownTrim, seconds })
@@ -207,6 +231,18 @@ export function VoiceNote({
       cancelRecording('cancelled')
     }
   })
+
+  const isTimeUp = seconds >= maxSeconds
+  const stopAtTheEnd = useEffectEvent(stopRecording)
+
+  useEffect(
+    function endWhenTimeIsUp() {
+      if (isTimeUp) {
+        stopAtTheEnd()
+      }
+    },
+    [isTimeUp],
+  )
 
   // A screen that is left in the middle of a recording tells the app to stop.
   const cancelOnLeave = useRef(onCancel)
@@ -350,6 +386,10 @@ export function VoiceNote({
 
     leaveNote()
     setNotice('none')
+
+    if (onDelete != null) {
+      onDelete()
+    }
   }
 
   function followHold(next: HoldMove) {

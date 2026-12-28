@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import {
   ActionSheet,
@@ -14,6 +14,7 @@ import type { CallKind } from 'touchmade/incoming-call-screen'
 import { CloseMark } from 'touchmade/marks'
 import type { ScreenInsets } from 'touchmade/screen-frame'
 
+import { ChatRecorder } from './chat-recorder'
 import { FileDrop } from './file-drop'
 import type { FileChoice, SentFile } from './file-rules'
 import { localFiles } from './local-files'
@@ -23,6 +24,7 @@ import {
   messagesWords,
   readPresence,
 } from './messages-data'
+import { RecordButton } from './record-button'
 import { SentFiles } from './sent-files'
 import type { useAttachments } from './use-attachments'
 import type { useChats } from './use-chats'
@@ -53,6 +55,7 @@ export function ChatScreen({
 }: ChatScreenProps) {
   const { person } = chat
   const { activity, setActivity } = attachments
+  const [isHeld, setIsHeld] = useState(false)
   const problem = attachments.readProblem(person.id)
   const presence = readPresence(person.id)
   let line: string | undefined = person.line
@@ -115,6 +118,27 @@ export function ChatScreen({
         messages={messages}
         person={{ name: person.name, line, presence }}
         typingNames={chat.typingNames}
+        showFieldActions={function showFieldTools({ text }) {
+          // Words are sent as words.
+          if (text != '') {
+            return null
+          }
+
+          return (
+            <RecordButton
+              onHeldChange={function recordWhileHeld(isDown) {
+                setIsHeld(isDown)
+
+                if (isDown) {
+                  setActivity('recording')
+                }
+              }}
+              onTap={function record() {
+                setActivity('recording')
+              }}
+            />
+          )
+        }}
         onAttach={function openChoice() {
           setActivity('choosing')
         }}
@@ -132,6 +156,20 @@ export function ChatScreen({
         {...(problem != null && {
           aboveField: (
             <ProblemNote words={problem} onClose={attachments.forgetProblem} />
+          ),
+        })}
+        {...(activity == 'recording' && {
+          insteadOfField: (
+            <ChatRecorder
+              isHeld={isHeld}
+              openSound={attachments.openSound}
+              onClose={function writeAgain() {
+                setActivity('writing')
+              }}
+              onSend={function sendNote(note) {
+                chats.send(chat, { text: '', answerTo: undefined }, [note])
+              }}
+            />
           ),
         })}
         {...personActions}

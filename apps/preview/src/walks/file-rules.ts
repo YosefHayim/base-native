@@ -22,6 +22,8 @@ export interface SentFile {
   // The sound of a voice note, from 0 to 1.
   levels?: number[] | undefined
   seconds?: number | undefined
+  // Where the kept part starts, after somebody cut the note.
+  startsAt?: number | undefined
 }
 
 // What the browser says about a file before anybody has opened it.

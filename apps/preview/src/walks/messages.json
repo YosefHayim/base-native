@@ -285,6 +285,11 @@
       "type": "image/jpeg",
       "size": 1258291
     },
+    "sound": {
+      "name": "voice-note.m4a",
+      "type": "audio/mp4",
+      "size": 48210
+    },
     "file": {
       "name": "glaze-list.txt",
       "type": "text/plain",
@@ -317,6 +322,24 @@
       "line": "It doesn't let a page use the camera. You can choose a photo you already have."
     }
   },
+  "microphoneProblems": {
+    "refused": {
+      "title": "The microphone is off",
+      "line": "This page may not use your microphone. Allow it at the address of the page and try again."
+    },
+    "missing": {
+      "title": "No microphone here",
+      "line": "Connect one and try again."
+    },
+    "busy": {
+      "title": "The microphone is busy",
+      "line": "Another program uses it. Close that one and try again."
+    },
+    "unsupported": {
+      "title": "This browser can't record",
+      "line": "You can send a sound that you already have as a file."
+    }
+  },
   "pictureLabels": {
     "close": "Close",
     "earlier": "Previous",
@@ -336,6 +359,11 @@
     "close": "Close",
     "dropHere": "Drop it to add it",
     "hideProblem": "Close this note",
+    "record": "Record a voice message",
+    "voiceMessage": "Voice message",
+    "allowMicrophone": "May this page hear you?",
+    "allowMicrophoneLine": "Answer the question of your browser. The recording stays here.",
+    "writeInstead": "Write instead",
     "photo": "Photo",
     "photos": "photos",
     "video": "Video",
