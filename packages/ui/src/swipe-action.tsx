@@ -16,6 +16,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
+import { useRightToLeft } from './use-right-to-left'
 
 export type SwipeRest = 'shut' | 'leading' | 'trailing'
 
@@ -48,6 +49,8 @@ export interface SwipeRelease {
 }
 
 interface SwipeSession {
+  // Which way on the screen uncovers the first buttons: 1 right, -1 left.
+  direction: 1 | -1
   shownRest: SwipeRest
   leadingWidth: number
   trailingWidth: number
@@ -110,6 +113,8 @@ export function SwipeAction({
 }: SwipeActionProps) {
   const looks = useLooks(describeLooks)
   const timeScale = useTimeScale()
+  const isRightToLeft = useRightToLeft()
+  const direction = pickSwipeDirection(isRightToLeft)
   const sessionRef = useRef<SwipeSession | null>(null)
   const grantRef = useRef<SwipeGrant | null>(null)
   const dragRef = useRef(false)
@@ -260,7 +265,8 @@ export function SwipeAction({
         return
       }
 
-      const delta = event.nativeEvent.pageX - grant.across
+      const movedAcross = event.nativeEvent.pageX - grant.across
+      const delta = movedAcross * session.direction
       const nextOffset = clampSwipeOffset(
         grant.offset + delta,
         session.leadingWidth,
@@ -336,6 +342,7 @@ export function SwipeAction({
   useLayoutEffect(
     function rememberSwipeSession() {
       sessionRef.current = {
+        direction,
         shownRest,
         leadingWidth,
         trailingWidth,
@@ -348,6 +355,7 @@ export function SwipeAction({
       }
     },
     [
+      direction,
       isControlled,
       leadingWidth,
       offset,
@@ -484,10 +492,10 @@ export function SwipeAction({
   }
 
   const trackLook = {
-    transform: [{ translateX: trackShift }],
+    transform: [{ translateX: Animated.multiply(trackShift, direction) }],
   }
   const wordLook = {
-    transform: [{ translateX: wordShift }],
+    transform: [{ translateX: Animated.multiply(wordShift, direction) }],
   }
   const dragHandlers = pickPanHandlers(pan)
   const shellLook = [looks.shell, style]
@@ -807,6 +815,15 @@ function pickPanHandlers(pan: ReturnType<typeof PanResponder.create> | null) {
   }
 
   return pan.panHandlers
+}
+
+// The row is laid out from the side the words start on, so it slides that way.
+function pickSwipeDirection(isRightToLeft: boolean) {
+  if (isRightToLeft) {
+    return -1
+  }
+
+  return 1
 }
 
 function sendSessionRest(session: SwipeSession, nextRest: SwipeRest) {

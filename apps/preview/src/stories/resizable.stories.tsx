@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { expect } from 'storybook/test'
+import { expect, fireEvent } from 'storybook/test'
+import { DirectionProvider } from 'touchmade/direction'
 import {
   ResizableHandle,
   ResizablePanel,
@@ -90,6 +91,66 @@ async function showAndHideAPanel({ canvas, userEvent }: PlayStep) {
   await expect(readPanelWidth(leading)).toBe(widthBefore)
 }
 
+function RightToLeftSplit() {
+  return (
+    <DirectionProvider direction="rtl" entrance="none">
+      <ResizablePanelGroup entrance="none" style={looks.frame}>
+        <ResizablePanel>
+          <View testID={LEADING_ID}>
+            <Text>{copy.leadingPanel}</Text>
+          </View>
+        </ResizablePanel>
+
+        <ResizableHandle style={looks.handle} />
+
+        <ResizablePanel>
+          <Text>{copy.trailingPanel}</Text>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </DirectionProvider>
+  )
+}
+
+const DRAGGED_PIXELS = 40
+const MEASURE_WAIT = 200
+
+function waitTwoFrames() {
+  return new Promise(function afterTwoFrames(resolve) {
+    requestAnimationFrame(function afterOneFrame() {
+      requestAnimationFrame(resolve)
+    })
+  })
+}
+
+async function dragTheSplitLeft({ canvas, canvasElement }: PlayStep) {
+  const leading = canvas.getByTestId(LEADING_ID)
+  const panel = leading.parentElement
+  const handle = panel?.nextElementSibling
+
+  if (handle == null) {
+    throw new Error('The split has no handle', { cause: canvasElement })
+  }
+
+  // The group measures itself after its first paint.
+  await new Promise(function waitForTheMeasure(resolve) {
+    setTimeout(resolve, MEASURE_WAIT)
+  })
+
+  const widthBefore = readPanelWidth(leading)
+  const box = handle.getBoundingClientRect()
+  const start = { clientX: box.x, clientY: box.y + box.height / 2 }
+  const end = { ...start, clientX: start.clientX - DRAGGED_PIXELS }
+
+  await fireEvent.mouseDown(handle, { button: 0, buttons: 1, ...start })
+  await waitTwoFrames()
+  await fireEvent.mouseMove(handle, { buttons: 1, ...end })
+  await waitTwoFrames()
+  await fireEvent.mouseUp(handle, end)
+
+  // The first panel stands on the right, so it grows as the split goes left.
+  await expect(readPanelWidth(leading) - widthBefore).toBeGreaterThan(30)
+}
+
 export const Horizontal: Story = {}
 
 export const PanelShownLater: Story = {
@@ -99,6 +160,14 @@ export const PanelShownLater: Story = {
   play: showAndHideAPanel,
 }
 
+export const RightToLeft: Story = {
+  render: function showRightToLeftSplit() {
+    return <RightToLeftSplit />
+  },
+  play: dragTheSplitLeft,
+}
+
 const looks = StyleSheet.create({
   frame: { width: 400, height: 120 },
+  handle: { width: 8 },
 })

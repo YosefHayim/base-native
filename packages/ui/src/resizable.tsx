@@ -22,6 +22,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { GripMark } from './marks'
+import { useRightToLeft } from './use-right-to-left'
 
 type ResizableOrientation = 'horizontal' | 'vertical'
 
@@ -112,6 +113,7 @@ interface ResizableShare {
 
 interface HandleSession {
   orientation: ResizableOrientation
+  isRightToLeft: boolean
   freeLength: number
   panelSizes: readonly PanelSize[]
   leadingIndex: number
@@ -311,6 +313,7 @@ export function ResizableHandle({
   const design = useDesign()
   const shared = useResizableShare()
   const place = useHandlePlace()
+  const isRightToLeft = useRightToLeft()
   const grantRef = useRef<DragGrant | null>(null)
   const sessionRef = useRef<HandleSession | null>(null)
   const [pan, setPan] = useState<ReturnType<typeof PanResponder.create> | null>(
@@ -361,7 +364,7 @@ export function ResizableHandle({
       }
 
       const point = readPagePoint(event)
-      const pixelDelta = readPixelDelta(point, grant, handleSession.orientation)
+      const pixelDelta = readPixelDelta(point, grant, handleSession)
       const deltaPercent = readDeltaPercent(
         pixelDelta,
         handleSession.freeLength,
@@ -395,6 +398,7 @@ export function ResizableHandle({
   useLayoutEffect(function rememberSplitSession() {
     sessionRef.current = {
       orientation: shared.orientation,
+      isRightToLeft,
       freeLength: shared.freeLength,
       panelSizes: shared.panelSizes,
       leadingIndex: place.leadingIndex,
@@ -605,10 +609,15 @@ function readPagePoint(event: GestureResponderEvent): PagePoint {
 function readPixelDelta(
   point: PagePoint,
   grant: DragGrant,
-  orientation: ResizableOrientation,
+  { orientation, isRightToLeft }: HandleSession,
 ): number {
   switch (orientation) {
     case 'horizontal':
+      // From right to left the first panel stands on the right.
+      if (isRightToLeft) {
+        return grant.across - point.across
+      }
+
       return point.across - grant.across
 
     case 'vertical':
