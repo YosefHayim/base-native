@@ -4,6 +4,7 @@ const BACKEND_ADDRESS = 'https://api.touchmade.dev'
 const WRONG_FORM = 400
 const UNKNOWN_CODE = 404
 const TOO_MANY_TRIES = 429
+const FULL_TODAY = 503
 
 export interface JoinForm {
   email: string
@@ -12,7 +13,8 @@ export interface JoinForm {
   robotTrap: string
 }
 
-export type JoinAnswer = 'check-inbox' | 'wrong-email' | 'too-many' | 'failed'
+export type JoinAnswer =
+  'check-inbox' | 'wrong-email' | 'too-many' | 'full-today' | 'failed'
 export type ConfirmAnswer = 'on-the-list' | 'old-link' | 'failed'
 export type LeaveAnswer = 'left' | 'failed'
 
@@ -31,6 +33,10 @@ export const waitingList = {
 
     if (status == TOO_MANY_TRIES) {
       return 'too-many'
+    }
+
+    if (status == FULL_TODAY) {
+      return 'full-today'
     }
 
     if (isSuccess(status)) {
@@ -66,6 +72,7 @@ export const waitingList = {
 }
 
 const NO_ANSWER = 0
+const LONGEST_WAIT_MILLISECONDS = 10_000
 
 async function send(path: string, form: Record<string, string>) {
   try {
@@ -73,11 +80,12 @@ async function send(path: string, form: Record<string, string>) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form),
+      signal: AbortSignal.timeout(LONGEST_WAIT_MILLISECONDS),
     })
 
     return response.status
   } catch (error) {
-    // No connection. The visitor can try again.
+    // No connection, or no answer in time. The visitor can try again.
     console.warn({ error })
 
     return NO_ANSWER

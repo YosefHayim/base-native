@@ -21,7 +21,8 @@ import {
 // Says only what the website really does. Whoever adds something that keeps or
 // sends data changes privacy.json in the same step.
 export function PrivacyScreen() {
-  const { responsible, counting, keeping, hosting, pictures, rights } = copy
+  const { responsible, counting, keeping, waitingList } = copy
+  const { hosting, pictures, rights } = copy
 
   return (
     <LegalPage copy={copy}>
@@ -41,6 +42,10 @@ export function PrivacyScreen() {
 
       <LegalSection line={keeping.line} title={keeping.title}>
         <LegalPoints points={listNotesInBrowser()} />
+      </LegalSection>
+
+      <LegalSection line={waitingList.line} title={waitingList.title}>
+        <LegalPoints points={waitingList.points} />
       </LegalSection>
 
       <LegalSection line={hosting.line} title={hosting.title}>

@@ -44,6 +44,7 @@ export function Buy() {
             <small>{writeFacts(copy.later)}</small>
           </div>
         </div>
+        <p id="pricing-currency">{copy.currency}</p>
         <WaitingListForm />
         <nav aria-label={copy.legalPages} id="pricing-legal">
           <LegalLinks links={beforeBuyingLinks} />

@@ -1,57 +1,50 @@
 import { useRouter } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
 
 import words from '@/copy/waiting-list.json'
+import { focusSoon } from '@/pricing/waiting-list/focus-soon'
 import {
   type ConfirmAnswer,
   type LeaveAnswer,
   waitingList,
 } from '@/pricing/waiting-list/service'
 
-type ListMoment = 'asking' | ConfirmAnswer | LeaveAnswer
+type ListMoment = 'asking' | 'sending' | ConfirmAnswer | LeaveAnswer
 
-// The links in our emails lead here. The first one puts somebody on the list,
-// and the one at the end of the next email opens the same page to leave.
+const ANSWER_ID = 'waiting-list-answer'
+
+// The links in our emails lead here, to join and to leave. Mail scanners open
+// links by themselves, so nothing happens before somebody presses a button.
 export function WaitingListScreen() {
   const router = useRouter()
   const [listMoment, setListMoment] = useState<ListMoment>('asking')
-  const [hasLeaveFailed, setHasLeaveFailed] = useState(false)
 
-  const { title, line } = words.answers[listMoment]
+  const { title, line } = words.moments[listMoment]
+  const canChoose = listMoment == 'asking' || listMoment == 'failed'
 
-  useEffect(function confirmOnArrival() {
-    const arrivalTimer = setTimeout(async function confirm() {
-      const answer = await waitingList.confirm(readConfirmCode())
-
-      setListMoment(answer)
-    }, 0)
-
-    return function stopConfirming() {
-      clearTimeout(arrivalTimer)
-    }
-  }, [])
-
-  async function handleTryAgain() {
-    setListMoment('asking')
+  async function handleJoin() {
+    setListMoment('sending')
 
     const answer = await waitingList.confirm(readConfirmCode())
 
-    setListMoment(answer)
+    showAnswer(answer)
   }
 
   async function handleLeave() {
+    setListMoment('sending')
+
     const answer = await waitingList.leave(readConfirmCode())
 
-    if (answer == 'failed') {
-      setHasLeaveFailed(true)
+    showAnswer(answer)
+  }
 
-      return
-    }
-
+  // The pressed button is gone, so the keyboard goes on from the answer.
+  function showAnswer(answer: ConfirmAnswer | LeaveAnswer) {
     setListMoment(answer)
+    focusSoon(`#${ANSWER_ID}`)
   }
 
   function openPricing() {
@@ -60,7 +53,7 @@ export function WaitingListScreen() {
 
   return (
     <View style={looks.page}>
-      <View role="status">
+      <View id={ANSWER_ID} role="status" tabIndex={-1}>
         <Text aria-level={1} role="heading" style={looks.title}>
           {title}
         </Text>
@@ -68,21 +61,10 @@ export function WaitingListScreen() {
       </View>
 
       <View style={looks.buttons}>
-        {listMoment == 'failed' && (
-          <Button
-            entrance="none"
-            label={words.tryAgain}
-            onPress={handleTryAgain}
-          />
+        {canChoose && (
+          <Button entrance="none" label={words.join} onPress={handleJoin} />
         )}
-        {listMoment != 'failed' && listMoment != 'asking' && (
-          <Button
-            entrance="none"
-            label={words.backToPricing}
-            onPress={openPricing}
-          />
-        )}
-        {listMoment == 'on-the-list' && (
+        {(canChoose || listMoment == 'on-the-list') && (
           <Button
             entrance="none"
             label={words.leave}
@@ -90,13 +72,14 @@ export function WaitingListScreen() {
             onPress={handleLeave}
           />
         )}
+        {(listMoment == 'old-link' || listMoment == 'left') && (
+          <Button
+            entrance="none"
+            label={words.backToPricing}
+            onPress={openPricing}
+          />
+        )}
       </View>
-
-      {hasLeaveFailed && listMoment == 'on-the-list' && (
-        <Text accessibilityRole="alert" style={looks.problem}>
-          {words.leaveFailed}
-        </Text>
-      )}
     </View>
   )
 }
@@ -134,10 +117,5 @@ const looks = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 10,
-  },
-  problem: {
-    color: design.destructive,
-    fontSize: 15,
-    lineHeight: 22,
   },
 })

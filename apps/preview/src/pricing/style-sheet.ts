@@ -75,7 +75,11 @@ ${writePhoneSizes(windowRoom)}
 #pricing-track{position:absolute;top:0;inset-inline-start:0;width:var(--step);height:100%;transform:translateX(calc(3vw - var(--gap)/2 - var(--step)))}
 [dir=rtl] #pricing-track{transform:translateX(calc(var(--step) + var(--gap)/2 - 3vw))}
 
-.pricing-place{position:absolute;top:0;inset-inline-start:calc(var(--step)*var(--place));width:var(--step);height:100%}
+.pricing-place{position:absolute;top:0;inset-inline-start:calc(var(--step)*var(--place));width:var(--step);height:100%;outline:none}
+/* With less motion the row doesn't move, so there is nothing to stop. */
+@media (prefers-reduced-motion: reduce){
+#pricing-bar #pricing-stop-row{display:none}
+}
 .pricing-phone{position:absolute;top:0;left:50%;width:${PHONE_WIDTH}px;height:${PHONE_HEIGHT}px;margin-left:-${PHONE_WIDTH / 2}px;transform-origin:50% 0;transform:scale(var(--fit));transition:transform .62s ${MOVE},opacity .4s;cursor:pointer}
 .pricing-screen{position:absolute;top:0;left:0;display:flex;flex-direction:column;transform-origin:0 0}
 .pricing-name{position:absolute;bottom:0;left:0;right:0;height:22px;margin:0;color:var(--tm-mutedForeground);font-size:14px;font-weight:500;letter-spacing:-.005em;line-height:22px;text-align:center;white-space:nowrap;transition:opacity .3s}
@@ -115,9 +119,10 @@ ${writePhoneSizes(windowRoom)}
 .pricing-color[aria-checked=true]::after,.pricing-color:focus-visible::after{opacity:1;transform:none}
 
 #pricing-walk{bottom:calc(100% - 100cqh + 20px);gap:4px;height:60px;padding:8px;border-radius:20px}
-#pricing-walk button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:13px;background:none;color:var(--tm-foreground);cursor:pointer;transition:background .2s}
-#pricing-walk button:hover{background:var(--tm-accent)}
-#pricing-walk button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+#pricing-walk button,#pricing-stop-row{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:13px;background:none;color:var(--tm-foreground);cursor:pointer;transition:background .2s}
+#pricing-walk button:hover,#pricing-stop-row:hover{background:var(--tm-accent)}
+#pricing-walk button:focus-visible,#pricing-stop-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+#pricing-stop-row{margin-inline:-12px -8px}
 #pricing-walk #pricing-next-screen{background:var(--yours);color:#fff}
 [dir=rtl] #pricing-walk svg{transform:scaleX(-1)}
 #pricing-walk-name{width:196px;text-align:center}
@@ -138,7 +143,8 @@ html[data-taking-color]::view-transition-new(root){z-index:1}
 #pricing-lines h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:26px}
 #pricing-lines p{grid-column:2;margin:3px 0 0;color:var(--tm-mutedForeground);font-size:16px;line-height:24px;text-wrap:pretty}
 #pricing-price{scroll-margin-top:${TOP_BAR + 28}px;align-self:start;padding:32px;border-radius:28px;background:var(--tm-background);box-shadow:0 0 0 1px color-mix(in oklab,var(--tm-foreground) 7%,transparent),0 24px 60px -30px rgb(0 0 0/.25)}
-#pricing-amount{display:flex;align-items:flex-end;gap:14px;margin:0 0 26px}
+#pricing-amount{display:flex;align-items:flex-end;gap:14px;margin:0 0 18px}
+#pricing-currency{margin:0 0 24px;color:var(--tm-mutedForeground);font-size:14px;line-height:20px}
 #pricing-amount>span:first-child{margin-inline-start:-5px;color:var(--ink);font-size:104px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.07em;line-height:.8}
 #pricing-amount b{display:block;font-size:17px;font-weight:600;line-height:22px}
 #pricing-amount small{color:var(--tm-mutedForeground);font-size:15px;line-height:20px}
@@ -157,12 +163,14 @@ body:has(.consent-card) :is(#pricing-bar,#pricing-walk){translate:0 -72px}
 #pricing-stage{--gap:26px;--above:${phoneRoom.above}px;--below:${phoneRoom.below}px}
 #pricing-claim{top:${TOP_BAR + 22}px;padding-inline:20px}
 #pricing-claim p{margin-top:10px;font-size:16px;line-height:23px;text-wrap:balance}
+#pricing-claim strong{display:block;margin:0}
 #pricing-track{transform:translateX(calc((100vw - var(--step))/2 - var(--step)))}
 [dir=rtl] #pricing-track{transform:translateX(calc((100vw - var(--step))/-2 + var(--step)))}
 #pricing-bar{left:16px;right:16px;bottom:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;height:auto;padding:8px 8px 6px 10px;transform:none}
 #pricing-stage[data-open=true] #pricing-bar{transform:translateY(24px)}
 #pricing-own-name input{width:100%;min-width:0;padding-inline:8px}
-#pricing-colors{order:1;grid-column:1/-1;justify-content:space-between;padding:0 2px}
+#pricing-colors{grid-row:2;grid-column:1/-1;justify-content:space-between;padding-inline:2px 56px}
+#pricing-stop-row{grid-row:2;grid-column:2;justify-self:end;margin:0}
 #pricing-walk-name{width:152px}
 #pricing-buy{grid-template-columns:minmax(0,1fr);gap:36px;padding:72px 20px 0}
 #pricing-price{margin-inline:-4px;padding:24px}

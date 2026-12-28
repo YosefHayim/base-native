@@ -118,6 +118,40 @@
       "text": "That you were asked once, so nobody asks you again."
     }
   },
+  "waitingList": {
+    "title": "The waiting list for the booking app",
+    "line": "Only if you type your address on the pricing page. Our own server keeps the list.",
+    "points": [
+      {
+        "name": "What we keep",
+        "text": "Your email address, a second copy of it without dots and plus signs so that nobody fills one inbox with many spellings, the app you wait for, when you joined and confirmed, how many times we sent you the link and when, and the secret number in that link."
+      },
+      {
+        "name": "Why",
+        "text": "To write to you when you join and on the day you can buy the app. We don’t use the address for anything else."
+      },
+      {
+        "name": "Legal ground",
+        "text": "Your consent, Article 6(1)(a) of the GDPR. You give it with the button on the page that our first email opens."
+      },
+      {
+        "name": "Who sees it",
+        "text": "We do, and Cloudflare, a company in the United States that keeps the list and sends the emails for us. It takes part in the EU-U.S. Data Privacy Framework."
+      },
+      {
+        "name": "Your internet address",
+        "text": "The server looks at it to stop somebody who tries too often. It isn’t kept with the list."
+      },
+      {
+        "name": "How long",
+        "text": "Without your confirmation 7 days. With it until you leave. Cloudflare can bring back an older state of the list for up to 30 days, and after that a deleted address is gone from there too."
+      },
+      {
+        "name": "Leaving",
+        "text": "Press the link at the end of our emails, then the button. We delete the address at once. Or write to us."
+      }
+    ]
+  },
   "hosting": {
     "title": "Bringing you the website",
     "line": "Two companies bring these pages to you. Like every web server, they see your internet address, your browser and the page you ask for.",

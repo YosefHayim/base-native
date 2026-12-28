@@ -1,6 +1,6 @@
 {
   "title": "Pricing",
-  "description": "A finished booking app for React Native and Expo: every screen for clients and the owner, the server and all the code. {firstPrice} once, for as many apps as you like.",
+  "description": "A booking app for React Native and Expo that we are still making. Try its {count} screens, and get an email the day you can buy it.",
   "exampleName": "Linden Hair",
   "colors": [
     { "id": "blue", "name": "Blue", "hex": "#2b50e2" },
@@ -16,21 +16,22 @@
     "join": "Tell me when it is ready",
     "emailLabel": "Your email",
     "emailExample": "you@company.com",
-    "listLine": "We are still making it. You get one email the day you can buy it.",
+    "listLine": "We are still making it. You get three emails: one to confirm, one when you are on the list, and one the day you can buy it.",
     "sending": "Sending",
     "tryAgain": "Try again",
     "problems": {
       "wrong-email": "This address isn’t complete",
       "too-many": "Too many tries. Wait a minute and press again.",
+      "full-today": "The list takes no more people today. Try again tomorrow.",
       "failed": "That didn’t work. Your address is still here, try again."
     },
     "inboxTitle": "Check your inbox",
-    "inboxLine": "Press the link we sent to {email} and you are on the list. Nothing there after a few minutes? Look in your spam folder.",
+    "inboxLine": "If {email} is new here, we send it a link to join the list. Nothing after a few minutes? Look in your spam folder, or you are on the list already.",
     "otherEmail": "Use another address"
   },
-  "claim": "Every screen a booking app needs",
-  "claimLine": "{count} screens for clients and for the owner, the server and all of the code",
-  "claimPrice": "{firstPrice} once",
+  "claim": "A booking app in {count} screens",
+  "claimLine": "We are still making it, try the screens",
+  "claimPrice": "{firstPrice} for the first {firstBuyers} buyers",
   "rowLabel": "The {count} screens of the app. Arrow keys move along, Enter opens one.",
   "clientSide": "What clients see",
   "clientSideLine": "{count} screens, from the first welcome to a visit they move themselves",
@@ -39,6 +40,8 @@
   "nameLabel": "Name of the business",
   "nameHint": "Your client’s name",
   "colorsLabel": "Color of the business",
+  "stopRow": "Stop the row",
+  "moveRow": "Let the row move",
   "tellMe": "Tell me when it is ready",
   "tellMeShort": "Tell me",
   "walk": {
@@ -352,9 +355,10 @@
     "team": "Team"
   },
   "buy": {
-    "title": "What you get for {firstPrice}",
+    "title": "What you will get for {firstPrice}",
     "once": "once",
-    "later": "First buyers, later {laterPrice}",
+    "later": "For the first {firstBuyers} buyers, then {laterPrice}",
+    "currency": "In US dollars, plus tax where your country asks for it",
     "legalPages": "Before you buy",
     "lines": [
       {
@@ -364,13 +368,13 @@
       },
       {
         "icon": "cloud",
-        "title": "A server that keeps the diary right",
-        "line": "Two clients can’t book the same time, and deposits and reminders run by themselves"
+        "title": "A server that will keep the diary right",
+        "line": "It won’t let two clients book the same time, and it will run deposits and reminders by itself"
       },
       {
         "icon": "code",
         "title": "All of the code is yours to change",
-        "line": "TypeScript in a private GitHub repository and as a zip, updates included"
+        "line": "TypeScript in a private GitHub repository and as a zip"
       },
       {
         "icon": "building",
@@ -388,7 +392,7 @@
   "questions": [
     {
       "question": "Are these the real screens?",
-      "answer": "Yes, they run in your browser and are made of the same free components as the app. Here they work without a server. The app you buy has it."
+      "answer": "Yes, they run in your browser and are made of the same free components as the app. Here they work without a server. The app you can buy later will have one."
     },
     {
       "question": "When can I buy it?",
@@ -396,7 +400,7 @@
     },
     {
       "question": "Can I put it in the stores as it is?",
-      "answer": "Make it your client’s own first, with their name, look and content. Apple refuses bought apps that nobody changed (rule 4.2.6). You publish from your own Apple and Google accounts."
+      "answer": "No, make it your client’s own first, with their name, look and content. Apple refuses an app made from a bought template unless the business it belongs to sends it in (guideline 4.2.6). So your client sends it in from their own Apple developer account."
     },
     {
       "question": "How do I check the code before I pay?",
@@ -408,7 +412,7 @@
     },
     {
       "question": "Who sends me the invoice?",
-      "answer": "Polar. It takes the payment and adds the tax of your country."
+      "answer": "Polar. It will take the payment and add tax where your country asks for it."
     }
   ]
 }

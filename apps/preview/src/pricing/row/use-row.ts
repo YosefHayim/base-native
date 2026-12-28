@@ -23,7 +23,7 @@ import {
 } from './places'
 
 // Why the row stands still at the moment.
-type Pause = 'hover' | 'keyboard' | 'open' | 'out of sight' | 'color'
+type Pause = 'hover' | 'keyboard' | 'open' | 'out of sight' | 'color' | 'button'
 
 interface Drag {
   startX: number
@@ -56,6 +56,7 @@ export function useRow() {
   const [openPlace, setOpenPlace] = useState<number | null>(null)
   // The phone that Enter would open.
   const [keyboardPlace, setKeyboardPlace] = useState<number | null>(null)
+  const [isStopped, setIsStopped] = useState(false)
 
   const measureRow = useCallback(function measureRow() {
     const row = rowElement.current
@@ -290,8 +291,20 @@ export function useRow() {
 
   useEffect(
     function followOpenPhone() {
-      if (openPlace != null) {
-        centerPlace(openPlace)
+      if (openPlace == null) {
+        return
+      }
+
+      centerPlace(openPlace)
+
+      // "Continue" inside a phone opens the next one, and the phone that had the
+      // keyboard can't be used anymore.
+      const focusedElement = document.activeElement
+
+      if (focusedElement?.closest('[data-phone] [inert]') != null) {
+        document
+          .querySelector<HTMLElement>(`[data-place="${openPlace}"]`)
+          ?.focus({ preventScroll: true })
       }
     },
     [centerPlace, openPlace],
@@ -313,7 +326,7 @@ export function useRow() {
         const pressedElement = event.target as HTMLElement
 
         // Inside a phone the arrows belong to its own fields and choices.
-        if (pressedElement.closest('[data-place]') != null) {
+        if (pressedElement.closest('[data-phone]') != null) {
           return
         }
 
@@ -332,6 +345,18 @@ export function useRow() {
     },
     [close, isOpen, measureRow, walk],
   )
+
+  function toggleRow() {
+    setIsStopped(isStopped == false)
+
+    if (isStopped) {
+      goOn('button')
+
+      return
+    }
+
+    pause('button')
+  }
 
   function findMiddlePlace() {
     const { placesInWindow } = measureRow()
@@ -522,5 +547,7 @@ export function useRow() {
     close,
     pause,
     goOn,
+    isStopped,
+    toggleRow,
   }
 }

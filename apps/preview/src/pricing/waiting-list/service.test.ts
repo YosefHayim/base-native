@@ -21,6 +21,7 @@ const joinForm = { email: ' ada@example.com ', robotTrap: '' }
 describe('the waiting list of the booking app', function describeList() {
   afterEach(function removeFakeBackend() {
     vi.unstubAllGlobals()
+    vi.restoreAllMocks()
   })
 
   it('sends the address without spaces, the app and the robot trap', async function checkForm() {
@@ -42,6 +43,7 @@ describe('the waiting list of the booking app', function describeList() {
     [400, 'wrong-email'],
     [429, 'too-many'],
     [500, 'failed'],
+    [503, 'full-today'],
   ])(
     'answers %i of the backend with "%s"',
     async function checkAnswer(status, answer) {
@@ -58,6 +60,38 @@ describe('the waiting list of the booking app', function describeList() {
     vi.spyOn(console, 'warn').mockImplementation(function stayQuiet() {})
 
     expect(await waitingList.join(joinForm)).toBe('failed')
+  })
+
+  it('stops waiting for a backend that never answers', async function checkSilence() {
+    vi.stubGlobal(
+      'fetch',
+      function waitForEver(_address: string, { signal }: RequestInit) {
+        return new Promise(function endWithSignal(_resolve, reject) {
+          signal?.addEventListener('abort', function stopWaiting() {
+            reject(signal.reason)
+          })
+        })
+      },
+    )
+    vi.spyOn(console, 'warn').mockImplementation(function stayQuiet() {})
+    vi.spyOn(AbortSignal, 'timeout').mockImplementation(function stopSoon() {
+      const stopper = new AbortController()
+
+      setTimeout(function stop() {
+        stopper.abort()
+      }, 10)
+
+      return stopper.signal
+    })
+
+    const answer = await Promise.race([
+      waitingList.join(joinForm),
+      new Promise(function giveUp(resolve) {
+        setTimeout(resolve, 200, 'still waiting')
+      }),
+    ])
+
+    expect(answer).toBe('failed')
   })
 
   it('puts somebody on the list only with a code that the backend knows', async function checkCodes() {

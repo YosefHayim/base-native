@@ -9,6 +9,8 @@ import { builtFolder, openBuiltSite } from './open-built-site.mjs'
 const laptop = { width: 1440, height: 900 }
 const shortPhone = { width: 390, height: 664 }
 const tallPhone = { width: 390, height: 844 }
+// Long enough for something that should not happen.
+const QUIET_MILLISECONDS = 1000
 const OUR_BACKEND = 'https://api.touchmade.dev/**'
 const BUILT_KEY = `<meta content="${PROJECT_KEY}" name="statistics-project-key"/>`
 const TEST_KEY =
@@ -56,6 +58,31 @@ async function openPricing(viewport) {
   return page
 }
 
+function readFocusedId(page) {
+  return async function readId() {
+    return page.evaluate(function readFocused() {
+      return document.activeElement.id
+    })
+  }
+}
+
+async function readFocusedLabel(page) {
+  return page.evaluate(function readFocused() {
+    return document.activeElement.getAttribute('aria-label')
+  })
+}
+
+// The name below the phone that holds the keyboard.
+function readFocusedPhone(page) {
+  return async function readName() {
+    return page.evaluate(function readFocused() {
+      const place = document.activeElement.closest('.pricing-place')
+
+      return place?.querySelector('.pricing-name').textContent
+    })
+  }
+}
+
 function describePricing() {
   beforeAll(openSite)
   afterAll(closeSite)
@@ -73,6 +100,8 @@ function describePricing() {
     const firstPhone = page.getByText('Book your visit in a minute')
 
     expect(await claim.textContent()).toContain(legalFacts.firstPrice)
+    expect(await claim.textContent()).toContain('36 screens')
+    expect(await claim.textContent()).toContain('still making it')
     expect((await firstPhone.boundingBox()).y).toBeLessThan(laptop.height)
     await context.close()
   }, 30000)
@@ -229,33 +258,177 @@ function describePricing() {
     await page.close()
   }, 30000)
 
-  test('without an answer the address stays and can be sent again', async function keepsAddress() {
+  test('the answer after joining never says who is on the list, and a screen reader gets it at once', async function tellsNobody() {
     const page = await openPricing(laptop)
 
-    await answerForms(page, 500)
+    await answerForms(page, 202)
     await page.getByLabel('Your email').fill('ada@example.com')
     await page.getByLabel('Your email').press('Enter')
-    await page.getByRole('button', { name: 'Try again' }).waitFor()
 
-    expect(await page.getByLabel('Your email').inputValue()).toBe(
-      'ada@example.com',
-    )
+    const answer = page.locator('#waiting-list-answer')
+
+    await expect.poll(readFocusedId(page)).toBe('waiting-list-answer')
+    expect(await answer.textContent()).toContain('If ada@example.com is new')
+    expect(await answer.textContent()).toContain('on the list already')
     await page.close()
   }, 30000)
 
-  test('the link in the email puts somebody on the list, and lets them leave', async function confirmsAndLeaves() {
+  test.each(['error', 'silence'])(
+    'when the backend answers with %s the address stays and can be sent again',
+    async function keepsAddress(problem) {
+      const page = await openPricing(laptop)
+
+      if (problem == 'error') {
+        await answerForms(page, 500)
+      }
+
+      if (problem == 'silence') {
+        await page.route(OUR_BACKEND, function stayQuiet() {})
+      }
+
+      await page.getByLabel('Your email').fill('ada@example.com')
+      await page.getByLabel('Your email').press('Enter')
+
+      const tryAgain = page
+        .locator('#waiting-list-form')
+        .getByRole('button', { name: 'Try again' })
+
+      await tryAgain.waitFor({ timeout: 15000 })
+
+      expect(await page.getByLabel('Your email').inputValue()).toBe(
+        'ada@example.com',
+      )
+      await expect
+        .poll(async function hasFocus() {
+          return tryAgain.evaluate(function isFocused(button) {
+            return document.activeElement == button
+          })
+        })
+        .toBe(true)
+      await page.close()
+    },
+    30000,
+  )
+
+  test('opening the link in the email changes nothing, because mail scanners open it too', async function waitsForPress() {
     const page = await site.browser.newPage()
     const sentForms = await answerForms(page, 204)
 
     await page.goto(`${site.address}/waiting-list?code=one-code`)
-    await page.getByText('You are on the list').waitFor()
-    await page.getByRole('button', { name: 'Take me off the list' }).click()
-    await page.getByText('You are off the list').waitFor()
+    await page
+      .getByRole('button', { name: 'Yes, put me on the list' })
+      .waitFor()
+    await page.waitForTimeout(QUIET_MILLISECONDS)
 
-    expect(sentForms).toEqual([
-      { confirmCode: 'one-code' },
-      { confirmCode: 'one-code' },
-    ])
+    expect(sentForms).toEqual([])
+    await page.close()
+  }, 30000)
+
+  test.each([
+    {
+      button: 'Yes, put me on the list',
+      answer: 'You are on the list',
+      address: 'https://api.touchmade.dev/waiting-list/confirm',
+    },
+    {
+      button: 'Take me off the list',
+      answer: 'You are off the list',
+      address: 'https://api.touchmade.dev/waiting-list/leave',
+    },
+  ])(
+    'the page behind the email: "$button"',
+    async function answersPress({ button, answer, address }) {
+      const page = await site.browser.newPage()
+      const sentForms = await answerForms(page, 204)
+
+      await page.goto(`${site.address}/waiting-list?code=one-code`)
+
+      const sending = page.waitForRequest(address)
+
+      await page.getByRole('button', { name: button }).click()
+      await sending
+      await page.getByRole('heading', { name: answer }).waitFor()
+
+      expect(sentForms).toEqual([{ confirmCode: 'one-code' }])
+      await expect.poll(readFocusedId(page)).toBe('waiting-list-answer')
+      await page.close()
+    },
+    30000,
+  )
+
+  test('a finger can stop the row and let it go on', async function stopsRow() {
+    const context = await site.browser.newContext({
+      hasTouch: true,
+      isMobile: true,
+      viewport: tallPhone,
+    })
+    const page = await context.newPage()
+
+    await page.goto(`${site.address}/pricing`)
+
+    async function moves() {
+      const track = page.locator('#pricing-track')
+      const before = await track.boundingBox()
+
+      await page.waitForTimeout(QUIET_MILLISECONDS)
+
+      const after = await track.boundingBox()
+
+      return before.x != after.x
+    }
+
+    expect(await moves()).toBe(true)
+
+    await page.getByRole('button', { name: 'Stop the row' }).tap()
+    await expect.poll(moves).toBe(false)
+
+    await page.getByRole('button', { name: 'Let the row move' }).tap()
+    await expect.poll(moves).toBe(true)
+    await context.close()
+  }, 30000)
+
+  test('the arrow keys choose a color, and Tab stops at the colors once', async function choosesColor() {
+    const page = await openPricing(laptop)
+
+    await page.getByRole('radio', { name: 'Blue' }).focus()
+    await page.keyboard.press('ArrowRight')
+
+    const green = page.getByRole('radio', { name: 'Green' })
+
+    expect(await green.getAttribute('aria-checked')).toBe('true')
+    expect(await readFocusedLabel(page)).toBe('Green')
+
+    await page.keyboard.press('ArrowLeft')
+    await page.keyboard.press('ArrowLeft')
+    expect(await readFocusedLabel(page)).toBe('Coffee')
+
+    await page.keyboard.press('Tab')
+    expect(await page.locator('[role=radio]:focus').count()).toBe(0)
+    await page.close()
+  }, 30000)
+
+  test('Continue inside a phone takes the keyboard to the next phone', async function keepsFocus() {
+    const page = await openPricing(laptop)
+
+    await page.getByText('Book your visit in a minute').click({ force: true })
+    await page
+      .locator('.pricing-place[data-open=true]')
+      .getByRole('button', { name: 'Book a visit' })
+      .press('Enter')
+    await expect.poll(readFocusedPhone(page)).toBe('What it does')
+
+    await page.keyboard.press('Tab')
+    expect(await readFocusedPhone(page)()).toBe('What it does')
+    await page.close()
+  }, 30000)
+
+  test('beside the price stand the currency, the tax and what happens with the address', async function namesConditions() {
+    const page = await openPricing(laptop)
+    const price = page.locator('#pricing-price')
+
+    expect(await price.textContent()).toContain('US dollars')
+    expect(await price.textContent()).toContain('tax')
+    expect(await price.locator('a[href="/privacy"]').count()).toBe(1)
     await page.close()
   }, 30000)
 }

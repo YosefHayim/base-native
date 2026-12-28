@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
@@ -8,13 +8,24 @@ import { TextField } from 'touchmade/text-field'
 
 import copy from '@/copy/pricing.json'
 
+import { focusSoon } from './focus-soon'
 import { type JoinAnswer, waitingList } from './service'
 
 type FormMoment = 'writing' | 'sending' | JoinAnswer
 
 const words = copy.waitingList
-const FOCUS_MILLISECONDS = 50
 const FORM_ID = 'waiting-list-form'
+const ANSWER_ID = 'waiting-list-answer'
+const EMAIL_FIELD = `#${FORM_ID} input`
+const JOIN_BUTTON = `#${FORM_ID} button`
+
+const FOCUS_AFTER: Record<JoinAnswer, string> = {
+  'check-inbox': `#${ANSWER_ID}`,
+  'wrong-email': EMAIL_FIELD,
+  'too-many': JOIN_BUTTON,
+  'full-today': JOIN_BUTTON,
+  failed: JOIN_BUTTON,
+}
 
 export function WaitingListForm() {
   const [email, setEmail] = useState('')
@@ -25,7 +36,7 @@ export function WaitingListForm() {
 
   async function handleJoin() {
     if (hasEmailShape(email) == false) {
-      setFormMoment('wrong-email')
+      showAnswer('wrong-email')
 
       return
     }
@@ -37,7 +48,13 @@ export function WaitingListForm() {
       robotTrap: robotTrap.current?.value ?? '',
     })
 
+    showAnswer(answer)
+  }
+
+  // The keyboard and a screen reader go on where the answer needs them.
+  function showAnswer(answer: JoinAnswer) {
     setFormMoment(answer)
+    focusSoon(FOCUS_AFTER[answer])
   }
 
   function handleEmailChange(typedEmail: string) {
@@ -48,6 +65,7 @@ export function WaitingListForm() {
   function handleOtherAddress() {
     setEmail('')
     setFormMoment('writing')
+    focusSoon(EMAIL_FIELD)
   }
 
   function joinWithEnter(event: { nativeEvent: { key: string } }) {
@@ -56,29 +74,9 @@ export function WaitingListForm() {
     }
   }
 
-  // The Enter key takes the focus away from a field.
-  useEffect(
-    function returnToWrongAddress() {
-      if (formMoment != 'wrong-email') {
-        return
-      }
-
-      const focusTimer = setTimeout(function focusOnEmail() {
-        document
-          .querySelector<HTMLInputElement>(`#${FORM_ID} input`)
-          ?.focus({ preventScroll: true })
-      }, FOCUS_MILLISECONDS)
-
-      return function leaveFocus() {
-        clearTimeout(focusTimer)
-      }
-    },
-    [formMoment],
-  )
-
   if (formMoment == 'check-inbox') {
     return (
-      <View role="status" style={looks.form}>
+      <View id={ANSWER_ID} role="status" style={looks.form} tabIndex={-1}>
         <View style={looks.answerTitle}>
           <Icon color={design.primaryInk} height={22} name="mail" width={22} />
           <Text style={looks.strong}>{words.inboxTitle}</Text>
@@ -177,7 +175,7 @@ const trapLook = {
 const looks = StyleSheet.create({
   // Every state is as tall as the form, so nothing around it moves.
   form: {
-    height: 176,
+    minHeight: 204,
   },
   button: {
     alignSelf: 'stretch',

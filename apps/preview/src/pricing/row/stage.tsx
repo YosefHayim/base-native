@@ -49,6 +49,8 @@ export function Stage({ own }: StageProps) {
     close,
     pause,
     goOn,
+    isStopped,
+    toggleRow,
   } = useRow()
 
   const [story, goOnWith] = useReducer(goOnWithStory, firstStory)
@@ -62,9 +64,9 @@ export function Stage({ own }: StageProps) {
     // biome-ignore lint/a11y/useKeyWithClickEvents: Escape and the walk bar do the same with keys.
     <div data-open={isOpen} id="pricing-stage" onClick={handleStageClick}>
       <header id="pricing-claim">
-        <h1>{words.claim}</h1>
+        <h1 dir="auto">{words.claim.replace('{count}', count)}</h1>
         <p dir="auto">
-          <span>{words.claimLine.replace('{count}', count)}</span>
+          <span>{words.claimLine}</span>
           <strong>{writeFacts(words.claimPrice)}</strong>
         </p>
       </header>
@@ -101,9 +103,11 @@ export function Stage({ own }: StageProps) {
       <NameBar
         business={own.business}
         isNarrow={isNarrow}
+        isRowStopped={isStopped}
         typedName={own.typedName}
         onColorChange={own.chooseColor}
         onRename={own.rename}
+        onRowToggle={toggleRow}
         onSpreadEnd={function letRowGoOn() {
           goOn('color')
         }}

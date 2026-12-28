@@ -73,13 +73,17 @@ export const PhonePlace = memo(function PhonePlace({
   )
 
   return (
+    // biome-ignore lint/a11y/useSemanticElements: a fieldset can't be laid out as one place of the row.
     <div
+      aria-label={words.names[id]}
       className="pricing-place"
       data-beside={beside}
       data-current={isCurrent}
       data-open={isOpen}
       data-place={place}
+      role="group"
       style={placeLook}
+      tabIndex={-1}
     >
       <div className="pricing-phone" data-phone="">
         {/* The app speaks English, also where the page reads from right to left. */}

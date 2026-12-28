@@ -194,6 +194,8 @@ export function createDocsStyleSheet(): string {
     // :where lets a tile in a clipped frame draw its ring on the inside.
     ':where(:focus-visible){outline-offset:2px}',
     'input:focus-visible,textarea:focus-visible{outline:none}',
+    // An answer takes the keyboard to be read aloud. Nobody can press it.
+    '[role=status]:focus-visible{outline:none}',
     'body{-webkit-font-smoothing:antialiased}',
     // Keeps what the keyboard reaches below the settings bar of the design page.
     '#design-result *{scroll-margin-top:160px}',
