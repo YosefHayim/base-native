@@ -45,7 +45,9 @@ jobs:
 
       - name: Keep the files that pages opened before this deploy still need
         # A live site that doesn't answer must not stop the new one from going online.
+        # The script ends itself after four minutes.
         continue-on-error: true
+        timeout-minutes: 5
         run: node apps/preview/built-site/keep-earlier-files.mjs
 
       - uses: actions/configure-pages@v6.0.0

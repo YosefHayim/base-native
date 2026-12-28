@@ -53,6 +53,10 @@ const rows = [
   '[data-body]{zoom:calc(var(--zoom)*var(--part-scale));width:calc(var(--part-width)*1px);min-height:calc(var(--part-height)*1px)}',
   '[data-side=day] [data-body]{display:flex;flex-direction:column;justify-content:flex-end}',
   '[dir=rtl] [data-body]{direction:rtl}',
+  // A script that comes at once shows no wait.
+  '[data-wait]{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;animation:show-wait .2s .15s backwards}',
+  '[data-wait]>*{border-radius:999px;background:var(--tm-background);box-shadow:0 0 0 12px var(--tm-background)}',
+  '@keyframes show-wait{from{opacity:0}}',
   '[data-slot]:focus-visible::after{content:"";position:absolute;inset:-10px;border-radius:32px;border:2px solid var(--tm-foreground)}',
 ]
 

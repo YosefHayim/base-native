@@ -53,6 +53,7 @@ export function FrontPage() {
       <SectionRules />
 
       <RowsScene
+        awaited={forward.awaited}
         choices={choices}
         motions={motions}
         onChoicesChange={setChoices}
@@ -63,6 +64,7 @@ export function FrontPage() {
 
       <ForwardStage
         isOpen={forward.isOpen}
+        isWaiting={forward.awaited != null}
         middleRef={forward.middleRef}
         part={forwardPart}
         themeMode={forwardTheme}

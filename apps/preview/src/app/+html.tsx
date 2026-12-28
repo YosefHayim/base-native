@@ -7,6 +7,7 @@ import type { ReactNode } from 'react'
 import { catalogueSamples } from '@/docs/catalogue-samples'
 import { siteUrl } from '@/docs/docs-urls'
 import { loadedSamples } from '@/docs/loaded-samples'
+import { LostScriptsMessage, watchScriptsEarly } from '@/docs/lost-scripts'
 import { newsMessages, writeEarlyNewsScript } from '@/docs/news/news'
 import {
   applyStoredThemeEarly,
@@ -48,6 +49,7 @@ export default function BuiltPage({ children }: BuiltPageProps) {
         <ScrollViewStyleReset />
         <meta content={PROJECT_KEY} name={PROJECT_KEY_NAME} />
         <meta content={SUPPORT_PAGE} name={SUPPORT_PAGE_NAME} />
+        <script>{watchScriptsEarly}</script>
         {headNodes}
         <link href={`${siteUrl}/llms.txt`} rel="describedby" />
         <style id="tm-design">{createPageStyleSheet()}</style>
@@ -56,6 +58,7 @@ export default function BuiltPage({ children }: BuiltPageProps) {
       </head>
       <body {...bodyAttributes}>
         {children}
+        <LostScriptsMessage />
         {bodyNodes}
       </body>
     </html>

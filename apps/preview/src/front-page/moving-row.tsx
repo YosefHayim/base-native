@@ -28,6 +28,8 @@ interface MovingRowProps {
   side: RowSide
   themeMode: ThemeMode
   motionRef: RefObject<RowMotion | null>
+  // Pressed, but its script isn't there yet.
+  awaited: ChosenPart | null
   onOpen: (chosen: ChosenPart) => void
 }
 
@@ -82,6 +84,7 @@ export function MovingRow({
   side,
   themeMode,
   motionRef,
+  awaited,
   onOpen,
 }: MovingRowProps) {
   const [reachableIndex, setReachableIndex] = useState(0)
@@ -211,6 +214,7 @@ export function MovingRow({
       <RowSlot
         key={part.name}
         chosen={{ side, partIndex }}
+        isAwaited={awaited?.side == side && awaited.partIndex == partIndex}
         isAwake={isAwake}
         isReachable={partIndex == reachableIndex}
         isShownFirst={isShownFirst}

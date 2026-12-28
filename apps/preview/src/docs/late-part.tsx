@@ -112,17 +112,28 @@ export function BuiltPicture<Name extends string, Props extends object>({
         }
       }
 
-      // The place around it still works. Whoever comes back here or presses it
-      // asks again.
+      // The place around it still works. Whoever comes back here asks again.
       function allowNewTry(error: unknown) {
         console.error({ error })
         parts.forgetLost()
       }
 
-      showWhenArrived()
-      parts.load(name).catch(allowNewTry)
+      // Without forgetting, a part that was lost once would stay lost.
+      function askForPart() {
+        parts.forgetLost()
+        parts.load(name).catch(allowNewTry)
+      }
 
-      return parts.followArrivals(showWhenArrived)
+      const stopFollowing = parts.followArrivals(showWhenArrived)
+
+      showWhenArrived()
+      askForPart()
+      window.addEventListener('online', askForPart)
+
+      return function stopAsking() {
+        stopFollowing()
+        window.removeEventListener('online', askForPart)
+      }
     },
     [parts, name, isNear, onArrival],
   )

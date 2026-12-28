@@ -7,6 +7,31 @@ const laptop = { width: 1440, height: 900 }
 const SCRIPT_FILES = '**/_expo/static/js/web/*'
 const TIME_TO_OPEN = 1000
 
+const PRESSED_PLACE = '[data-place="2"]'
+
+const waysToAskAgain = [
+  {
+    wayToAskAgain: 'the connection returns',
+    async askAgain(page) {
+      await page.context().setOffline(true)
+      await page.context().setOffline(false)
+    },
+  },
+  {
+    wayToAskAgain: 'somebody presses the phone',
+    askAgain(page) {
+      return page.locator(`${PRESSED_PLACE} [data-phone]`).click()
+    },
+  },
+  {
+    wayToAskAgain: 'the phone comes back into the row',
+    async askAgain(page) {
+      await pushRow(page, 6000)
+      await pushRow(page, -6000)
+    },
+  },
+]
+
 let site
 
 async function openSite() {
@@ -38,6 +63,25 @@ function readSeenPhones() {
           return name.startsWith('__react')
         }),
     }
+  })
+}
+
+// The pushes of one drawing would count as one.
+async function pushRow(page, pixels) {
+  await page.locator('#pricing-row').dispatchEvent('wheel', {
+    deltaX: pixels,
+    deltaY: 0,
+    bubbles: true,
+    cancelable: true,
+  })
+  await page.waitForTimeout(TIME_TO_OPEN)
+}
+
+function isAlive(phone) {
+  const firstPart = phone.querySelector('.pricing-screen')?.firstElementChild
+
+  return Object.keys(firstPart ?? {}).some(function isMark(name) {
+    return name.startsWith('__react')
   })
 }
 
@@ -87,6 +131,44 @@ function describeLateScreens() {
       .toEqual({ ...firstPhone, isAlive: true })
     await page.close()
   }, 30_000)
+
+  test.each(waysToAskAgain)(
+    'a phone whose script was lost works once $wayToAskAgain',
+    async function comesBack({ askAgain }) {
+      // The row stands still, so nothing but this asks again.
+      const page = await site.browser.newPage({
+        viewport: laptop,
+        reducedMotion: 'reduce',
+      })
+      const builtPage = readFileSync(`${builtFolder}/pricing.html`, 'utf8')
+
+      await page.route(SCRIPT_FILES, function loseLaterFiles(route) {
+        const { pathname } = new URL(route.request().url())
+
+        if (builtPage.includes(pathname)) {
+          return route.continue()
+        }
+
+        return route.abort()
+      })
+      await page.goto(`${site.address}/pricing`)
+      await page.waitForTimeout(TIME_TO_OPEN)
+
+      const phone = page.locator(PRESSED_PLACE)
+
+      expect(await phone.evaluate(isAlive)).toBe(false)
+
+      await page.unroute(SCRIPT_FILES)
+      await askAgain(page)
+      await expect
+        .poll(function readPhone() {
+          return phone.evaluate(isAlive)
+        })
+        .toBe(true)
+      await page.close()
+    },
+    30_000,
+  )
 
   test('from another page, no phone in the window is empty, also not after the row was pushed', async function arrivesComplete() {
     const page = await site.browser.newPage({ viewport: laptop })

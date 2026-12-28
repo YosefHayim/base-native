@@ -54,6 +54,15 @@ function listScreenIds(places: readonly number[]) {
   return ids
 }
 
+// A screen that was lost is asked for again.
+function loadScreens(places: readonly number[]) {
+  loadedScreens.forgetLost()
+
+  for (const id of listScreenIds(places)) {
+    loadedScreens.loadAhead(id)
+  }
+}
+
 export function Stage({ own }: StageProps) {
   const {
     rowElement,
@@ -87,11 +96,18 @@ export function Stage({ own }: StageProps) {
   // The next phone on each side comes into the row soon.
   useEffect(
     function loadNeighbors() {
-      for (const id of listScreenIds([firstPlace - 1, lastPlace + 1])) {
-        loadedScreens.loadAhead(id)
-      }
+      loadScreens([firstPlace - 1, lastPlace + 1])
     },
     [firstPlace, lastPlace],
+  )
+
+  useEffect(
+    function askAgainForPressedPhone() {
+      if (openPlace != null) {
+        loadScreens([openPlace])
+      }
+    },
+    [openPlace],
   )
 
   const count = String(screenCount)

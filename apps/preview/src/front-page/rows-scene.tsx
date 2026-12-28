@@ -18,6 +18,8 @@ import words from './words.json'
 interface RowsSceneProps {
   motions: RowMotions
   choices: DesignChoices
+  // Pressed, but its script isn't there yet.
+  awaited: ChosenPart | null
   onChoicesChange: (choices: DesignChoices) => void
   onOpen: (chosen: ChosenPart) => void
 }
@@ -35,6 +37,7 @@ export function pickOppositeTheme(themeMode: ThemeMode): ThemeMode {
 export function RowsScene({
   motions,
   choices,
+  awaited,
   onChoicesChange,
   onOpen,
 }: RowsSceneProps) {
@@ -72,6 +75,7 @@ export function RowsScene({
         </div>
 
         <MovingRow
+          awaited={awaited}
           motionRef={motions.day}
           side="day"
           themeMode={pageTheme}
@@ -91,6 +95,7 @@ export function RowsScene({
         />
 
         <MovingRow
+          awaited={awaited}
           motionRef={motions.night}
           side="night"
           themeMode={oppositeTheme}

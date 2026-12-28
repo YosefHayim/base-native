@@ -12,6 +12,7 @@ import { type ComponentGroup, componentGroups } from '@/docs/component-groups'
 import { listGroupEntries } from '@/docs/docs-groups'
 import { useSamplesTogether } from '@/docs/gallery-sample'
 import { PageTitle } from '@/docs/page-title'
+import { useReportLostSamples } from '@/docs/use-report-lost-samples'
 import en from '@/en.json'
 
 // As many as the largest window shows before anybody scrolls.
@@ -34,6 +35,8 @@ export function ComponentsScreen() {
       return entry.href
     }),
   )
+
+  useReportLostSamples()
 
   useEffect(
     function scrollToLinkedGroup() {

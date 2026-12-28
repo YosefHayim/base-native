@@ -9,6 +9,8 @@ const FILE_LIST = 'built-files.json'
 // All at once would be too much for the live site, one by one takes minutes.
 const FILES_AT_ONCE = 20
 const LONGEST_WAIT_FOR_A_FILE = 10_000
+// The deploy has fifteen minutes for everything, and the build needs most.
+const LONGEST_TIME_FOR_ALL_FILES = 4 * 60_000
 const FOLDERS_WITH_NAMES_PER_BUILD = ['_expo', 'assets']
 
 async function listBuiltFiles(folder) {
@@ -37,9 +39,10 @@ async function listBuiltFiles(folder) {
 }
 
 // Nothing is there for the first build, or for a file that is already gone.
-async function fetchLiveFile(address, longestWait) {
+async function fetchLiveFile(address, { longestWait, endOfTime }) {
+  const endOfWait = AbortSignal.timeout(longestWait)
   const response = await fetch(address, {
-    signal: AbortSignal.timeout(longestWait),
+    signal: AbortSignal.any([endOfWait, endOfTime]),
   })
 
   if (response.status == 404) {
@@ -57,16 +60,15 @@ export async function keepEarlierFiles({
   folder,
   liveAddress,
   longestWait = LONGEST_WAIT_FOR_A_FILE,
+  longestTime = LONGEST_TIME_FOR_ALL_FILES,
 }) {
+  const limits = { longestWait, endOfTime: AbortSignal.timeout(longestTime) }
   const ownFiles = await listBuiltFiles(folder)
 
   // The next build needs this list, also when the live site doesn't answer now.
   await writeFile(join(folder, FILE_LIST), JSON.stringify(ownFiles))
 
-  const liveList = await fetchLiveFile(
-    `${liveAddress}/${FILE_LIST}`,
-    longestWait,
-  )
+  const liveList = await fetchLiveFile(`${liveAddress}/${FILE_LIST}`, limits)
 
   if (liveList == null) {
     console.info('The live site has no list of its files, so none are kept.')
@@ -80,7 +82,7 @@ export async function keepEarlierFiles({
 
   async function keepFile(path) {
     const address = new URL(path, `${liveAddress}/`)
-    const earlierFile = await fetchLiveFile(address, longestWait)
+    const earlierFile = await fetchLiveFile(address, limits)
 
     if (earlierFile == null) {
       throw new Error(`${address} is gone`)
