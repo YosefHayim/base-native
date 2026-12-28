@@ -89,6 +89,8 @@ afterAll(async function closeSite() {
 })
 
 afterEach(async function endVisit() {
+  // A page may still be on its way while the visitor leaves.
+  await visit.context.unrouteAll({ behavior: 'ignoreErrors' })
   await visit.context.close()
 })
 
