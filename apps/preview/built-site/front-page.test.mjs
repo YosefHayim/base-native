@@ -216,8 +216,11 @@ describe('the front page', function describeFrontPage() {
       window.seatMapHeights = []
 
       const heightWatcher = new ResizeObserver(function noteHeight(sizes) {
-        for (const { contentRect } of sizes) {
-          window.seatMapHeights.push(Math.round(contentRect.height))
+        for (const { contentRect, target } of sizes) {
+          // The picture has no height once the part itself took its place.
+          if (target.isConnected) {
+            window.seatMapHeights.push(Math.round(contentRect.height))
+          }
         }
       })
 

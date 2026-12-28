@@ -1,4 +1,6 @@
+import { Bubble, BubbleContent } from 'touchmade/bubble'
 import { ChatInput } from 'touchmade/chat-input'
+import { FileIcon } from 'touchmade/file-icon'
 
 import copy from '@/copy/chat-input.json'
 
@@ -11,6 +13,7 @@ import {
 export const chatInputPlayground = createPlayground({
   control: ChatInput,
   apiRows: copy.api,
+  otherKitParts: [Bubble, BubbleContent, FileIcon],
   importsByPath: { 'touchmade/chat-input': { ChatInput } },
   start: (
     <ChatInput

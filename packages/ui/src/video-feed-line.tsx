@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { drawInsideRing } from './inside-ring'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
@@ -264,6 +265,7 @@ const KEY_STEP = 0.05
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     touch: {
+      outlineColor: design.viewerInk,
       position: 'absolute',
       start: 0,
       end: 0,
@@ -273,6 +275,7 @@ function describeLooks(design: Design) {
       cursor: 'pointer',
       ...neverScrolls,
       userSelect: 'none',
+      ...drawInsideRing(design.radiusMedium),
     },
     quiet: {
       pointerEvents: 'none',

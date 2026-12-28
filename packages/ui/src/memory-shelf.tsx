@@ -458,7 +458,7 @@ function describeLooks(design: Design) {
       height: 5,
       borderBottomStartRadius: 2,
       borderBottomEndRadius: 2,
-      backgroundColor: design.input,
+      backgroundColor: design.border,
       boxShadow:
         '0 6px 10px rgba(0, 0, 0, 0.12), 0 2px 3px rgba(0, 0, 0, 0.08)',
     },

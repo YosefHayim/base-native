@@ -1,4 +1,6 @@
+import { Bubble, BubbleContent } from 'touchmade/bubble'
 import { PromptSuggestions } from 'touchmade/prompt-suggestions'
+import { StreamingText } from 'touchmade/streaming-text'
 
 import copy from '@/copy/prompt-suggestions.json'
 
@@ -7,6 +9,7 @@ import { createPlayground } from '../playground-section/playground'
 export const promptSuggestionsPlayground = createPlayground({
   control: PromptSuggestions,
   apiRows: copy.api,
+  otherKitParts: [Bubble, BubbleContent, StreamingText],
   importsByPath: {
     'touchmade/prompt-suggestions': { PromptSuggestions },
   },

@@ -1,5 +1,6 @@
 import copy from '@/copy/checkout-screen.json'
 import { ComponentPage } from '@/docs/component-page'
+import { checkoutScreenPlayground } from '@/docs/playgrounds/checkout-screen'
 import { describeWords } from '@/docs/screen-words'
 import { ShopPhone } from '@/docs/shop-phone'
 
@@ -10,6 +11,7 @@ export function CheckoutScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={checkoutScreenPlayground}
       previewPath="/preview/checkout-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('CheckoutWords', copy.words)],

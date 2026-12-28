@@ -274,6 +274,6 @@ const looks = StyleSheet.create({
     lineHeight: 20,
   },
   failed: {
-    color: design.destructive,
+    color: design.destructiveInk,
   },
 })

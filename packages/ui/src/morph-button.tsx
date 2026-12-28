@@ -230,10 +230,10 @@ function MorphMenu({ items, hasTitle, onClose }: MorphMenuProps) {
 
   function showItem(item: MorphButtonItem) {
     const isDestructive = item.variant == 'destructive'
-    let ink: 'foreground' | 'destructive' = 'foreground'
+    let ink: 'foreground' | 'destructiveInk' = 'foreground'
 
     if (isDestructive) {
-      ink = 'destructive'
+      ink = 'destructiveInk'
     }
 
     function chooseItem() {

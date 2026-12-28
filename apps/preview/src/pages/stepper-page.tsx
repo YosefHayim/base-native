@@ -1,5 +1,6 @@
 import copy from '@/copy/stepper.json'
 import { ComponentPage } from '@/docs/component-page'
+import { stepperPlayground } from '@/docs/playgrounds/stepper'
 import { StepperPreview } from '@/pages/stepper-preview'
 import { StepperShowcase } from '@/pages/stepper-showcase'
 
@@ -7,6 +8,7 @@ export function StepperPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={stepperPlayground}
       previewPath="/preview/stepper"
       reference={{
         apiRows: copy.api,

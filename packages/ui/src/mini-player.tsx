@@ -17,6 +17,7 @@ import { PlayPauseMark, TrackMark } from './audio-player-marks'
 import { PlayingDirection, useIsRightToLeft } from './audio-player-wave'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { drawInsideRing } from './inside-ring'
 import {
   BarProgress,
   FocusEdge,
@@ -920,6 +921,7 @@ function describeLooks(design: Design) {
     },
     fill: {
       ...StyleSheet.absoluteFill,
+      ...drawInsideRing(design.radiusExtraLarge),
     },
     scrim: {
       ...StyleSheet.absoluteFill,
@@ -952,6 +954,7 @@ function describeLooks(design: Design) {
       end: 0,
       height: BAR_HEIGHT,
       borderRadius: design.radiusExtraLarge,
+      ...drawInsideRing(design.radiusExtraLarge),
     },
     grownLayer: {
       position: 'absolute',

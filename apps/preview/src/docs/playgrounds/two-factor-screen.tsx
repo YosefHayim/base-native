@@ -3,6 +3,7 @@ import { TwoFactorScreen } from 'touchmade/two-factor-screen'
 import copy from '@/copy/two-factor-screen.json'
 import en from '@/en.json'
 
+import { accountKitParts } from '@/walks/account-kit-parts'
 import { exampleApp, listAnswers } from '../example-app'
 import { createPlayground, runsLine } from '../playground-section/playground'
 import { twoFactorServer } from '../two-factor-example'
@@ -57,6 +58,7 @@ runsLine(refusePasskey, {
 export const twoFactorScreenPlayground = createPlayground({
   control: TwoFactorScreen,
   apiRows: copy.api,
+  otherKitParts: accountKitParts,
   importsByPath: { 'touchmade/two-factor-screen': { TwoFactorScreen } },
   isScreen: true,
   start: (

@@ -202,6 +202,12 @@ export function PhoneField({
     }, FOCUS_WAIT_MILLISECONDS)
   }
 
+  let arrowColor = design.mutedForeground
+
+  if (isListOpen) {
+    arrowColor = design.foreground
+  }
+
   return (
     <TypedFieldFrame
       description={description}
@@ -209,7 +215,7 @@ export function PhoneField({
       error={error}
       frameRef={frameRef}
       isDisabled={disabled}
-      isFocused={isFocused || isListOpen}
+      isFocused={isFocused}
       label={label}
       noteId={noteId}
       style={style}
@@ -225,7 +231,7 @@ export function PhoneField({
       >
         <CountryFlag country={namedCountry} />
         <Text style={looks.dial}>{`+${namedCountry.dial}`}</Text>
-        <ChevronDownMark color={design.mutedForeground} size={14} />
+        <ChevronDownMark color={arrowColor} size={14} />
       </Pressable>
 
       <View style={looks.inputSlot}>

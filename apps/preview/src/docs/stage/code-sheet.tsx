@@ -76,6 +76,7 @@ export function CodeSheet({
         <ScrollView
           contentContainerStyle={looks.codeWords}
           horizontal
+          style={looks.codeLine}
           tabIndex={0}
           testID="code-scroll"
         >
@@ -139,6 +140,11 @@ const looks = StyleSheet.create({
   },
   code: {
     flex: 1,
+    // What stands outside of it is cut off, so the ring of the keys stays inside.
+    outlineOffset: -4,
+  },
+  codeLine: {
+    outlineOffset: -4,
   },
   codeWords: {
     minWidth: '100%',

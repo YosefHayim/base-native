@@ -2,6 +2,7 @@ import { Button } from 'touchmade/button'
 import { CardContent } from 'touchmade/card'
 import { Label } from 'touchmade/label'
 import { SplitView } from 'touchmade/split-view'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/split-view.json'
 
@@ -19,6 +20,7 @@ const looks = {
 export const splitViewPlayground = createPlayground({
   control: SplitView,
   apiRows: copy.api,
+  otherKitParts: [Tabs, TabsList, TabsTrigger],
   importsByPath: {
     'touchmade/button': { Button },
     'touchmade/card': { CardContent },

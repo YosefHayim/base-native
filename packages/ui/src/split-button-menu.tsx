@@ -85,7 +85,7 @@ function MenuRow({ action, onChoose }: MenuRowProps) {
   let ink = design.foreground
 
   if (action.destructive) {
-    ink = design.destructive
+    ink = design.destructiveInk
   }
 
   return (

@@ -39,6 +39,11 @@ const rows = [
   '[data-room=day] [data-column]{flex-direction:column-reverse}',
   '[data-room=night] [data-column]{flex-direction:column}',
 
+  // A script that comes at once shows no wait.
+  '[data-wait]{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;animation:show-wait .2s .15s backwards}',
+  '[data-wait]>*{border-radius:999px;background:var(--tm-background);box-shadow:0 0 0 12px var(--tm-background)}',
+  '@keyframes show-wait{from{opacity:0}}',
+
   '[data-slot],[data-carrier]{width:calc(var(--part-width)*var(--part-scale)*var(--zoom)*1px)}',
   '[data-slot]{height:calc(var(--part-height)*var(--part-scale)*var(--zoom)*1px)}',
   '[data-carrier]{min-height:calc(var(--part-height)*var(--part-scale)*var(--zoom)*1px)}',
@@ -51,9 +56,8 @@ const rows = [
   // With the letters of another system a part can be a line shorter. It still
   // fills its place.
   '[data-body]{zoom:calc(var(--zoom)*var(--part-scale));width:calc(var(--part-width)*1px);min-height:calc(var(--part-height)*1px)}',
-  '[data-side=day] [data-body]{display:flex;flex-direction:column;justify-content:flex-end}',
   '[dir=rtl] [data-body]{direction:rtl}',
-  '[data-slot]:focus-visible::after{content:"";position:absolute;inset:-10px;border-radius:32px;border:2px solid var(--tm-foreground)}',
+  '[data-slot]:focus-visible{outline:2px solid var(--tm-focusRing);outline-offset:8px;border-radius:24px}',
 ]
 
 const sceneWords = [
@@ -113,7 +117,7 @@ const partLooks = [
 
   // On a plate in the chosen color a part swaps its two colors.
   '[data-look=brand]{--plate:var(--tm-primary);--on-plate:var(--tm-primaryForeground)}',
-  '[data-testid=rows-inverse]{--tm-primary:var(--on-plate);--tm-background:var(--plate);--tm-secondary:color-mix(in srgb,var(--on-plate) 32%,transparent)}',
+  '[data-testid=rows-inverse]{--tm-primary:var(--on-plate);--tm-background:var(--plate);--tm-focusRing:var(--on-plate);--tm-chosenControl:var(--on-plate);--tm-emptyControl:color-mix(in srgb,var(--on-plate) 65%,var(--plate));--tm-secondary:color-mix(in srgb,var(--on-plate) 32%,transparent)}',
 ]
 
 const forward = [

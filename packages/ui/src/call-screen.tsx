@@ -33,6 +33,7 @@ import { CallShade } from './call-shade'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
 import { Text } from './text'
@@ -261,7 +262,14 @@ export function CallScreen({
             >
               {onOpenPerson == null && person.name}
               {onOpenPerson != null && (
-                <Text accessibilityRole="button" onPress={onOpenPerson}>
+                <Text
+                  accessibilityRole="button"
+                  style={[
+                    looks.nameToPress,
+                    hasBigVideo && looks.ringOnPicture,
+                  ]}
+                  onPress={onOpenPerson}
+                >
                   {person.name}
                 </Text>
               )}
@@ -477,7 +485,7 @@ function MakeSmallButton({
     <Pressable
       accessibilityLabel={label}
       accessibilityRole="button"
-      style={looks.makeSmall}
+      style={[looks.makeSmall, { outlineColor: ink }]}
       onPress={onPress}
     >
       <Icon color={ink} height={26} name="chevron-down" width={26} />
@@ -557,6 +565,13 @@ function describeLooks(design: Design) {
       fontSize: 20,
       letterSpacing: -0.3,
       lineHeight: 26,
+    },
+    nameToPress: {
+      paddingHorizontal: 10,
+      ...drawInsideRing(design.radiusMedium, 2),
+    },
+    ringOnPicture: {
+      outlineColor: design.destructiveForeground,
     },
     onPicture: {
       color: design.destructiveForeground,

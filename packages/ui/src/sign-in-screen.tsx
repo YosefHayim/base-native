@@ -11,6 +11,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { hasEmailShape } from './email-address'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { ScreenButton } from './screen-button'
 import { ScreenField } from './screen-field'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
@@ -312,6 +313,7 @@ function describeLooks(design: Design) {
       height: 50,
       alignItems: 'center',
       justifyContent: 'center',
+      ...drawInsideRing(design.radiusLarge),
     },
     link: {
       // The line that stays free for a problem already parts it from the field.

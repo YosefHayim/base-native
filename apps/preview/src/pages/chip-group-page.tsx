@@ -1,5 +1,6 @@
 import copy from '@/copy/chip-group.json'
 import { ComponentPage } from '@/docs/component-page'
+import { chipGroupPlayground } from '@/docs/playgrounds/chip-group'
 import { ChipGroupPreview } from '@/pages/chip-group-preview'
 import { ChipGroupShowcase } from '@/pages/chip-group-showcase'
 
@@ -7,6 +8,7 @@ export function ChipGroupPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={chipGroupPlayground}
       previewPath="/preview/chip-group"
       reference={{
         apiRows: copy.api,

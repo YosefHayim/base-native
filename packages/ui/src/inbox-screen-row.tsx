@@ -18,6 +18,7 @@ import { Icon } from './icon'
 import { type InboxConversation, isUnread } from './inbox-conversations'
 import { type InboxAction, InboxSwipe } from './inbox-screen-swipe'
 import type { InboxWords } from './inbox-screen-words'
+import { drawInsideRing } from './inside-ring'
 import { Text } from './text'
 
 // Every letter of a search reaches only the marked texts, not whole rows.
@@ -397,6 +398,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       gap: GAP_AFTER_FACE,
       paddingHorizontal: INBOX_SIDE_GAP,
+      ...drawInsideRing(design.radiusPanel),
     },
     pressed: {
       backgroundColor: design.accent,
@@ -470,7 +472,7 @@ function describeLooks(design: Design) {
       fontWeight: '600',
     },
     messageFailed: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontWeight: '600',
     },
     count: {

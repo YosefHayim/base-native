@@ -263,11 +263,11 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1.5,
-      borderColor: design.input,
+      borderColor: design.emptyControl,
       borderRadius: MARK_SIDE / 2,
     },
     chosenMark: {
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
       backgroundColor: design.primary,
     },
     chips: {
@@ -289,7 +289,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
     chosenChip: {
-      borderColor: design.primary,
+      borderColor: design.chosenControl,
       backgroundColor: design.primary,
     },
     chipSign: {

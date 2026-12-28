@@ -126,6 +126,8 @@ function describeLooks(design: Design) {
       minHeight: 44,
       justifyContent: 'center',
       paddingHorizontal: 10,
+      // The usual ring is as dark as the line.
+      outlineColor: design.background,
     },
     label: {
       color: design.background,

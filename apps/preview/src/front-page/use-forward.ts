@@ -1,5 +1,7 @@
+import { useRouter } from 'expo-router'
 import {
   type RefObject,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -7,9 +9,12 @@ import {
 } from 'react'
 
 import { createPartCarrier, type PartCarrier } from './carry-part'
+import { followLeaving } from './follow-leaving'
+import { loadedRowParts } from './loaded-row-parts'
 import { followQuestion } from './question-in-front'
 import type { RowMotion } from './row-motion'
 import type { RowSide } from './row-part'
+import type { RowPartName } from './row-part-loaders'
 import { type ChosenPart, writeSlotId } from './row-slot'
 import { shownParts } from './shown-parts'
 
@@ -19,11 +24,14 @@ export type RowMotions = Record<RowSide, RefObject<RowMotion | null>>
 export function useForward(motions: RowMotions) {
   const [chosen, setChosen] = useState<ChosenPart | null>(null)
   const [isOpen, setIsOpen] = useState(false)
+  const [awaited, setAwaited] = useState<ChosenPart | null>(null)
+  const router = useRouter()
   const middleRef = useRef<HTMLDivElement>(null)
   const wayBackRef = useRef<HTMLDivElement>(null)
   const partCarrierRef = useRef<PartCarrier | null>(null)
   const forwardSlotRef = useRef<HTMLElement | null>(null)
   const wasOpenedWithKeyRef = useRef(false)
+  const awaitedPartRef = useRef<ChosenPart | null>(null)
 
   // The stage is only there once the page is open in a browser.
   function preparePartCarrier() {
@@ -61,7 +69,50 @@ export function useForward(motions: RowMotions) {
     })
   }
 
-  function open(nextChosen: ChosenPart) {
+  // A part is a script of its own. Pressed before the script is there, the part
+  // comes forward as soon as it can be used.
+  async function open(nextChosen: ChosenPart) {
+    const part = shownParts[nextChosen.side][nextChosen.partIndex]
+
+    if (part == null) {
+      return
+    }
+
+    awaitedPartRef.current = nextChosen
+
+    if (loadedRowParts.find(part.name) != null) {
+      setAwaited(null)
+      bringForward(nextChosen)
+
+      return
+    }
+
+    setAwaited(nextChosen)
+
+    const isLoaded = await loadPart(part.name)
+
+    // Somebody pressed another part in the meantime, or left.
+    if (awaitedPartRef.current != nextChosen) {
+      return
+    }
+
+    setAwaited(null)
+
+    if (isLoaded) {
+      bringForward(nextChosen)
+
+      return
+    }
+
+    router.push(part.href)
+  }
+
+  const stopWaiting = useCallback(function stopWaiting() {
+    awaitedPartRef.current = null
+    setAwaited(null)
+  }, [])
+
+  function bringForward(nextChosen: ChosenPart) {
     const slot = document.getElementById(writeSlotId(nextChosen))
 
     if (slot == null || slot == forwardSlotRef.current) {
@@ -95,6 +146,8 @@ export function useForward(motions: RowMotions) {
   }
 
   function close() {
+    stopWaiting()
+
     if (chosen == null) {
       return
     }
@@ -121,6 +174,24 @@ export function useForward(motions: RowMotions) {
 
     open(nextChosen)
   }
+
+  // In the middle, only the cross and Escape take a press back.
+  useEffect(
+    function noticeLeaving() {
+      if (awaited == null || isOpen) {
+        return
+      }
+
+      const slot = document.getElementById(writeSlotId(awaited))
+
+      if (slot == null) {
+        return
+      }
+
+      return followLeaving(slot, stopWaiting)
+    },
+    [awaited, isOpen, stopWaiting],
+  )
 
   useEffect(
     function followWindowSize() {
@@ -149,6 +220,7 @@ export function useForward(motions: RowMotions) {
   // React only finds the parts in their own places.
   useLayoutEffect(function returnPartsWhenThePageGoes() {
     return function returnParts() {
+      awaitedPartRef.current = null
       partCarrierRef.current?.putAllBackAtOnce()
       partCarrierRef.current = null
     }
@@ -175,5 +247,20 @@ export function useForward(motions: RowMotions) {
     [chosen, isOpen, motions],
   )
 
-  return { chosen, isOpen, open, close, step, middleRef, wayBackRef }
+  return { chosen, isOpen, awaited, open, close, step, middleRef, wayBackRef }
+}
+
+// A part that was lost before is asked for again.
+async function loadPart(name: RowPartName) {
+  loadedRowParts.forgetLost()
+
+  try {
+    await loadedRowParts.load(name)
+
+    return true
+  } catch (error) {
+    console.error({ error })
+
+    return false
+  }
 }

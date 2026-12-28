@@ -1,5 +1,3 @@
-import 'react-native-gesture-handler'
-
 import { Stack } from 'expo-router'
 import { Platform, StyleSheet } from 'react-native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'

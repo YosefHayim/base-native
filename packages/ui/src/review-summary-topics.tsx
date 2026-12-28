@@ -82,7 +82,7 @@ function describeLooks(design: Design) {
       gap: 5,
       paddingHorizontal: 12,
       borderWidth: 1,
-      borderColor: design.input,
+      borderColor: design.border,
       borderRadius: design.radiusMedium,
       borderCurve: 'continuous',
     },

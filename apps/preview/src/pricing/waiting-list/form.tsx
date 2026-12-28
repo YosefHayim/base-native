@@ -192,7 +192,7 @@ const looks = StyleSheet.create({
     lineHeight: 20,
   },
   problem: {
-    color: design.destructive,
+    color: design.destructiveInk,
   },
   answerTitle: {
     flexDirection: 'row',

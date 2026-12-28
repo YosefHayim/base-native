@@ -30,6 +30,7 @@ import {
   removeFilter,
   removeOptionalFilters,
 } from './filter-bar-rules'
+import { drawInsideRing } from './inside-ring'
 import { CloseMark, PlusMark } from './marks'
 import { Text } from './text'
 import { useRowHeight } from './use-row-height'
@@ -545,6 +546,7 @@ function describeLooks(design: Design) {
     remove: {
       alignItems: 'center',
       justifyContent: 'center',
+      ...drawInsideRing(design.radiusMedium),
     },
     pressed: {
       backgroundColor: design.secondaryPressed,

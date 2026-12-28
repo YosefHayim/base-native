@@ -3,6 +3,7 @@ import { PrivacyChoicesScreen } from 'touchmade/privacy-choices-screen'
 import copy from '@/copy/privacy-choices-screen.json'
 import en from '@/en.json'
 
+import { accountKitParts } from '@/walks/account-kit-parts'
 import { exampleApp, listAnswers } from '../example-app'
 import { createPlayground } from '../playground-section/playground'
 import { examplePurposes } from '../privacy-choices-example'
@@ -15,6 +16,7 @@ const opensScreen = {
 export const privacyChoicesScreenPlayground = createPlayground({
   control: PrivacyChoicesScreen,
   apiRows: copy.api,
+  otherKitParts: accountKitParts,
   importsByPath: {
     'touchmade/privacy-choices-screen': { PrivacyChoicesScreen },
   },

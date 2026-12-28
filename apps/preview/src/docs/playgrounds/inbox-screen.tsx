@@ -3,6 +3,7 @@ import { InboxScreen } from 'touchmade/inbox-screen'
 import copy from '@/copy/inbox-screen.json'
 import en from '@/en.json'
 
+import { messagesKitParts } from '@/walks/messages-kit-parts'
 import { exampleApp, listAnswers } from '../example-app'
 import { giveFace } from '../example-people'
 import { createPlayground } from '../playground-section/playground'
@@ -15,6 +16,7 @@ const opensScreen = {
 export const inboxScreenPlayground = createPlayground({
   control: InboxScreen,
   apiRows: copy.api,
+  otherKitParts: messagesKitParts,
   importsByPath: { 'touchmade/inbox-screen': { InboxScreen } },
   isScreen: true,
   start: (

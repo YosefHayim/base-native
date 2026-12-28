@@ -10,6 +10,7 @@ import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { HighlightText } from './highlight-text'
 import { Icon, type IconName } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { Spinner } from './spinner'
 import { Text } from './text'
 
@@ -138,7 +139,7 @@ function describeLooks(design: Design) {
       gap: 12,
       paddingHorizontal: 14,
       paddingVertical: 9,
-      outlineOffset: -3,
+      ...drawInsideRing(design.radiusMedium, 3),
     },
     ruled: {
       borderTopWidth: 1,

@@ -8,6 +8,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { drawInsideRing } from './inside-ring'
 import { Text } from './text'
 
 type ScreenButtonVariant = 'main' | 'outline' | 'quiet' | 'danger'
@@ -22,7 +23,7 @@ interface ScreenButtonProps {
   onPress?: (() => void) | undefined
 }
 
-const waitingColors = {
+const inks = {
   main: 'primaryForeground',
   outline: 'foreground',
   quiet: 'foreground',
@@ -59,6 +60,7 @@ export function ScreenButton({
     return [
       looks.plate,
       plateLooks[variant],
+      { outlineColor: design[inks[variant]] },
       pressed && looks.pressed,
       disabled && looks.closed,
     ]
@@ -81,7 +83,7 @@ export function ScreenButton({
 
       {isWaiting && (
         <View style={looks.waiting}>
-          <ActivityIndicator color={design[waitingColors[variant]]} />
+          <ActivityIndicator color={design[inks[variant]]} />
         </View>
       )}
     </Pressable>
@@ -100,6 +102,7 @@ function describeLooks(design: Design) {
       borderColor: design.transparent,
       borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
+      ...drawInsideRing(design.radiusLarge),
     },
     mainPlate: {
       backgroundColor: design.primary,

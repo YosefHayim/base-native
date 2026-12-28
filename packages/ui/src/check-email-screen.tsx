@@ -314,7 +314,7 @@ function describeLooks(design: Design) {
       textAlign: 'center',
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
   })
 

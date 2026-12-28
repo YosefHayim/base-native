@@ -1,7 +1,8 @@
 import { CallScreen } from 'touchmade/call-screen'
-
+import { InboxScreen } from 'touchmade/inbox-screen'
 import copy from '@/copy/call-screen.json'
 import en from '@/en.json'
+import { messagesKitParts } from '@/walks/messages-kit-parts'
 
 import { exampleApp } from '../example-app'
 import { giveFace } from '../example-people'
@@ -17,6 +18,7 @@ const loudness = { type: 'number', least: 0, most: 1, step: 0.05 } as const
 export const callScreenPlayground = createPlayground({
   control: CallScreen,
   apiRows: copy.api,
+  otherKitParts: [...messagesKitParts, InboxScreen],
   importsByPath: { 'touchmade/call-screen': { CallScreen } },
   isScreen: true,
   start: (

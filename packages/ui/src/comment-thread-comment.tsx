@@ -269,7 +269,12 @@ function Failure({ words }: FailureProps) {
 
   return (
     <View style={looks.failure}>
-      <Icon color={design.destructive} height={14} name="warning" width={14} />
+      <Icon
+        color={design.destructiveInk}
+        height={14}
+        name="warning"
+        width={14}
+      />
       <Text style={looks.failureWords}>{words}</Text>
     </View>
   )

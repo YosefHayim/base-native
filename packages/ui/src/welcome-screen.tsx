@@ -16,6 +16,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { drawInsideRing } from './inside-ring'
 import { canUseNativeDriver } from './native-driver'
 import { ScreenButton } from './screen-button'
 import type { ScreenInsets } from './screen-frame'
@@ -457,6 +458,7 @@ function describeLooks(design: Design) {
       gap: 28,
       paddingTop: 12,
       paddingBottom: 28,
+      ...drawInsideRing(design.radiusExtraLarge, 2),
     },
     picture: {
       flex: 1,

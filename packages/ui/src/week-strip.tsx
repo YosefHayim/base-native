@@ -26,6 +26,7 @@ import {
   useVibration,
 } from './design-provider'
 import { useDirection } from './direction'
+import { drawInsideRing } from './inside-ring'
 import type { SharedWords } from './language'
 import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
@@ -834,16 +835,19 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusExtraLarge,
       borderWidth: 1.5,
       borderColor: design.transparent,
+      ...drawInsideRing(design.radiusExtraLarge),
     },
     today: {
-      borderColor: design.input,
+      borderColor: design.border,
     },
     inkedDay: {
       borderColor: design.transparent,
+      outlineColor: design.primaryForeground,
     },
     chosenDay: {
       borderColor: design.primary,
       backgroundColor: design.primary,
+      outlineColor: design.primaryForeground,
     },
     pillTrack: {
       position: 'absolute',

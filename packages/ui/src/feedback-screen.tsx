@@ -265,7 +265,7 @@ function writeCount(lettersLeft: number) {
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 15,
       lineHeight: 21,
     },

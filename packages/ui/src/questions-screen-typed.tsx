@@ -126,6 +126,7 @@ export function NumberAnswer({
         ref={ref}
         returnKeyType="done"
         selectTextOnFocus
+        focusedLook={looks.focusedNumber}
         style={looks.numberTyped}
         value={typed}
         onChangeText={function typeNumber(nextTyped) {
@@ -193,7 +194,10 @@ function describeLooks(design: Design) {
       outlineStyle: 'solid',
       outlineWidth: 0,
     },
+    // One line under large words: it gets thicker, also when it is red.
     focusedTyped: {
+      paddingBottom: 9,
+      borderBottomWidth: 2.5,
       borderColor: design.foreground,
     },
     wrongTyped: {
@@ -205,7 +209,12 @@ function describeLooks(design: Design) {
       gap: 8,
       paddingVertical: 12,
     },
+    focusedNumber: {
+      borderColor: design.foreground,
+    },
     numberTyped: {
+      borderBottomWidth: 2.5,
+      borderColor: design.transparent,
       flex: 1,
       minWidth: 0,
       color: design.foreground,

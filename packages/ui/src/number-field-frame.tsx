@@ -9,7 +9,7 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
@@ -208,16 +208,8 @@ function describeLooks(design: Design) {
       backgroundColor: design.background,
     },
     frameFocused: {
-      borderColor: design.ring,
-      boxShadow: [
-        {
-          offsetX: 0,
-          offsetY: 0,
-          blurRadius: 0,
-          spreadDistance: design.focusRingWidth,
-          color: design.focusRing,
-        },
-      ],
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     frameInvalid: {
       borderColor: design.destructive,
@@ -228,7 +220,7 @@ function describeLooks(design: Design) {
       fontSize: design.labelSize,
     },
     error: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     disabled: {
       opacity: design.disabledOpacity,

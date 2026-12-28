@@ -14,7 +14,7 @@ export function writeTrackLines(trackWidth: number) {
     '  const looks = StyleSheet.create({',
     '    track: {',
     "      overflow: 'hidden',",
-    '      backgroundColor: design.switchTrack,',
+    '      backgroundColor: design.emptyControl,',
     '    },',
   ]
 }

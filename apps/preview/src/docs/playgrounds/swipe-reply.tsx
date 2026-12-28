@@ -1,4 +1,5 @@
 import { Bubble, BubbleContent } from 'touchmade/bubble'
+import { ChatInput } from 'touchmade/chat-input'
 import { SwipeReply } from 'touchmade/swipe-reply'
 
 import copy from '@/copy/swipe-reply.json'
@@ -10,6 +11,7 @@ const messageWidth = { width: 300 }
 export const swipeReplyPlayground = createPlayground({
   control: SwipeReply,
   apiRows: copy.api,
+  otherKitParts: [ChatInput],
   importsByPath: {
     'touchmade/bubble': { Bubble, BubbleContent },
     'touchmade/swipe-reply': { SwipeReply },

@@ -3,6 +3,7 @@ import { NotificationsScreen } from 'touchmade/notifications-screen'
 import copy from '@/copy/notifications-screen.json'
 import en from '@/en.json'
 
+import { settingsKitParts } from '@/walks/settings-kit-parts'
 import { exampleApp, listAnswers } from '../example-app'
 import {
   exampleKinds,
@@ -19,6 +20,7 @@ const opensScreen = {
 export const notificationsScreenPlayground = createPlayground({
   control: NotificationsScreen,
   apiRows: copy.api,
+  otherKitParts: settingsKitParts,
   importsByPath: { 'touchmade/notifications-screen': { NotificationsScreen } },
   isScreen: true,
   start: (

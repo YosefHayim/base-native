@@ -235,7 +235,7 @@ function describeNoteLooks(design: Design) {
       borderWidth: 1,
       borderBottomWidth: 0,
       borderStyle: 'dashed',
-      borderColor: design.input,
+      borderColor: design.border,
       borderTopStartRadius: design.radiusMedium / 2,
       borderTopEndRadius: design.radiusMedium / 2,
     },

@@ -14,6 +14,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { followPageMoves } from './feature-tour-page'
+import { drawInsideRing } from './inside-ring'
 import type { SharedWords } from './language'
 import { type PeekSource, SourcePeekCard } from './source-peek-card'
 import {
@@ -337,9 +338,11 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       borderRadius: CHIP_HEIGHT / 2,
       backgroundColor: design.secondary,
+      ...drawInsideRing(CHIP_HEIGHT / 2, 2),
     },
     litChip: {
       backgroundColor: design.primary,
+      outlineColor: design.primaryForeground,
     },
     number: {
       color: design.secondaryForeground,

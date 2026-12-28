@@ -243,7 +243,7 @@ function describeLooks(design: Design) {
       gap: design.actionGap,
     },
     labelError: {
-      color: design.destructive,
+      color: design.destructiveInk,
       flexShrink: 1,
       fontSize: design.labelSize,
     },
@@ -252,7 +252,7 @@ function describeLooks(design: Design) {
       fontSize: design.labelSize,
     },
     message: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: design.labelSize,
     },
   })

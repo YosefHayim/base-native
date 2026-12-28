@@ -95,7 +95,7 @@ const looks = StyleSheet.create({
     textAlign: 'center',
   },
   error: {
-    color: design.destructive,
+    color: design.destructiveInk,
     fontSize: 13,
     textAlign: 'center',
   },

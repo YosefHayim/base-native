@@ -1,4 +1,5 @@
 import { CardDescription, CardHeader, CardTitle } from 'touchmade/card'
+import { QrCode } from 'touchmade/qr-code'
 import { TiltCard, TiltLayer } from 'touchmade/tilt-card'
 
 import copy from '@/copy/tilt-card.json'
@@ -11,6 +12,7 @@ const roomAtEdge = { padding: 28 }
 export const tiltCardPlayground = createPlayground({
   control: TiltCard,
   apiRows: copy.api,
+  otherKitParts: [QrCode],
   importsByPath: {
     'touchmade/card': { CardDescription, CardHeader, CardTitle },
     'touchmade/tilt-card': { TiltCard, TiltLayer },

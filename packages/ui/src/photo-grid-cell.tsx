@@ -17,6 +17,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { canUseNativeDriver } from './native-driver'
 import type { PhotoGridPhoto } from './photo-grid-layout'
 import { useReducedMotion } from './use-reduced-motion'
@@ -164,7 +165,11 @@ export function PhotoCell<Photo extends PhotoGridPhoto>({
       onLongPress={longPress}
       onPress={press}
       ref={cellRef}
-      style={[looks.cell, { start: left, top, width: side, height: side }]}
+      style={[
+        looks.cell,
+        isChosen && looks.chosenCell,
+        { start: left, top, width: side, height: side },
+      ]}
       tabIndex={pickTabIndex()}
     >
       <Animated.View
@@ -223,8 +228,18 @@ function describeLooks(design: Design) {
       backgroundColor: design.secondary,
       cursor: 'pointer',
       userSelect: 'none',
+      outlineColor: design.viewerInk,
+      ...drawInsideRing(design.radiusMedium),
+      // A thin line is lost on a photo.
+      outlineWidth: 2,
+    },
+    // A chosen photo is smaller, so its ring lies on the plate around it.
+    chosenCell: {
+      outlineColor: design.focusRing,
     },
     photo: {
+      // Under the ring of the part, which would be hidden otherwise.
+      zIndex: -1,
       flex: 1,
       overflow: 'hidden',
       pointerEvents: 'none',

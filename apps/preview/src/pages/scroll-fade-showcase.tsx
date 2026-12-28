@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
+import { drawInsideRing } from 'touchmade/inside-ring'
 import { ScrollFade } from 'touchmade/scroll-fade'
 import { Text } from 'touchmade/text'
 
@@ -120,6 +121,7 @@ const looks = StyleSheet.create({
   kind: {
     minHeight: 44,
     justifyContent: 'center',
+    ...drawInsideRing(22, 2),
   },
   pill: {
     height: 34,

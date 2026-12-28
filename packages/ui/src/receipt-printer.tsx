@@ -598,7 +598,7 @@ function describeLooks(design: Design) {
       width: 6,
       height: 6,
       borderRadius: 3,
-      backgroundColor: design.input,
+      backgroundColor: design.border,
     },
     lightOn: {
       backgroundColor: design.primary,

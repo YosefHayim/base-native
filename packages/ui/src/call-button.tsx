@@ -83,6 +83,7 @@ export function CallButton({
       plateLooks[variant],
       isOnPicture && variant == 'quiet' && looks.quietOnPicture,
       isOnPicture && variant == 'on' && looks.onOnPicture,
+      isOnPicture && looks.ringOnPicture,
       pressed && looks.pressed,
       disabled && looks.closed,
     ]
@@ -149,6 +150,9 @@ function describeLooks(design: Design) {
       width: LARGE_PLATE_SIDE,
       height: LARGE_PLATE_SIDE,
       borderRadius: LARGE_PLATE_SIDE / 2,
+    },
+    ringOnPicture: {
+      outlineColor: design.destructiveForeground,
     },
     quiet: {
       backgroundColor: design.secondary,

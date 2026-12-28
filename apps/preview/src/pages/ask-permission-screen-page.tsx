@@ -1,6 +1,7 @@
 import copy from '@/copy/ask-permission-screen.json'
 import { AccountPhone } from '@/docs/account-phone'
 import { ComponentPage } from '@/docs/component-page'
+import { askPermissionScreenPlayground } from '@/docs/playgrounds/ask-permission-screen'
 import { describeWords } from '@/docs/screen-words'
 
 import { AskPermissionScreenPreview } from './ask-permission-screen-preview'
@@ -9,6 +10,7 @@ export function AskPermissionScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={askPermissionScreenPlayground}
       previewPath="/preview/ask-permission-screen"
       reference={{
         apiRows: [

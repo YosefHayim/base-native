@@ -1,5 +1,6 @@
 import copy from '@/copy/pie-chart.json'
 import { ComponentPage } from '@/docs/component-page'
+import { pieChartPlayground } from '@/docs/playgrounds/pie-chart'
 import { PieChartPreview } from '@/pages/pie-chart-preview'
 import { PieChartShowcase } from '@/pages/pie-chart-showcase'
 
@@ -7,6 +8,7 @@ export function PieChartPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={pieChartPlayground}
       previewPath="/preview/pie-chart"
       reference={{
         apiRows: copy.api,

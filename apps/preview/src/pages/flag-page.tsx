@@ -1,5 +1,6 @@
 import copy from '@/copy/flag.json'
 import { ComponentPage } from '@/docs/component-page'
+import { flagPlayground } from '@/docs/playgrounds/flag'
 import { FlagPreview } from '@/pages/flag-preview'
 import { FlagShowcase } from '@/pages/flag-showcase'
 
@@ -7,6 +8,7 @@ export function FlagPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={flagPlayground}
       previewPath="/preview/flag"
       reference={{
         apiRows: copy.api,

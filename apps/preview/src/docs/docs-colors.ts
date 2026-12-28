@@ -193,12 +193,6 @@ export function createDocsStyleSheet(): string {
   return [
     `[data-theme-scope=light],:root{${lightVariables}}`,
     `[data-theme-scope=dark],:root[data-theme=dark]{${darkVariables}}`,
-    ':focus-visible{outline:2px solid var(--docs-accent)}',
-    // :where lets a tile in a clipped frame draw its ring on the inside.
-    ':where(:focus-visible){outline-offset:2px}',
-    // Zero wide, not only hidden: a wide one flashes up when the cursor leaves
-    // while less motion shortens every transition to 1 ms.
-    'input:focus-visible,textarea:focus-visible{outline:0 none}',
     // An answer takes the keyboard to be read aloud. Nobody can press it.
     '[role=status]:focus-visible{outline:none}',
     'body{-webkit-font-smoothing:antialiased}',

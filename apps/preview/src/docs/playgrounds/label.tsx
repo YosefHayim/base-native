@@ -1,4 +1,5 @@
 import { View } from 'react-native'
+import { Checkbox } from 'touchmade/checkbox'
 import { Label } from 'touchmade/label'
 import { Textarea } from 'touchmade/textarea'
 
@@ -11,6 +12,7 @@ const labelledField = { width: 300, gap: 8, maxWidth: '100%' } as const
 export const labelPlayground = createPlayground({
   control: Label,
   apiRows: copy.api,
+  otherKitParts: [Checkbox],
   importsByPath: {
     'touchmade/label': { Label },
     'touchmade/textarea': { Textarea },

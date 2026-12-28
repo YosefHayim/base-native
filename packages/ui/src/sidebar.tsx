@@ -20,7 +20,7 @@ import {
   View,
   type ViewStyle,
 } from 'react-native'
-import type { Design } from './design'
+import { type Design, drawFocusRing } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import type { SharedWords } from './language'
@@ -675,6 +675,7 @@ export function SidebarInput({ style, ...writing }: SidebarInputProps) {
 
   return (
     <TextInput
+      focusedLook={looks.inputFocused}
       placeholderTextColor={design.mutedForeground}
       style={[looks.input, style]}
       {...writing}
@@ -1078,6 +1079,10 @@ function describeLooks(design: Design) {
       flex: 1,
       flexDirection: 'column',
       backgroundColor: design.background,
+    },
+    inputFocused: {
+      borderColor: design.focusRing,
+      boxShadow: drawFocusRing(design),
     },
     input: {
       height: design.controlHeightSmall,

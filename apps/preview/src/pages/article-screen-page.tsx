@@ -3,6 +3,7 @@ import { Image, StyleSheet } from 'react-native'
 
 import copy from '@/copy/article-screen.json'
 import { ComponentPage } from '@/docs/component-page'
+import { articleScreenPlayground } from '@/docs/playgrounds/article-screen'
 import { ScreenPhone } from '@/docs/screen-phone'
 import { describeWords } from '@/docs/screen-words'
 
@@ -12,6 +13,7 @@ export function ArticleScreenPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={articleScreenPlayground}
       previewPath="/preview/article-screen"
       reference={{
         apiRows: [...copy.api, ...describeWords('ArticleWords', copy.words)],

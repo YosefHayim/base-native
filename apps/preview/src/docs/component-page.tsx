@@ -7,9 +7,6 @@ import en from '../en.json'
 import { type Answers, ComponentAnswers } from './answers/component-answers'
 import { ApiList } from './api-list'
 import type { ApiRow } from './api-parts'
-import { catalogueEntries, pickLiveEntries } from './catalogue'
-import { cataloguePlaygrounds } from './catalogue-playgrounds'
-import { catalogueSamples } from './catalogue-samples'
 import { CodeText } from './code-box'
 import { CopyCodeButton } from './copy-code-button'
 import { useIsInDevice } from './device-page'
@@ -51,10 +48,12 @@ interface ComponentPageProps {
   title: string
   description: string
   previewPath: string
+  // None for a component without settings.
+  playground: Playground | null
   reference: ComponentReference
   // Only for a component that has something real to say.
   answers?: Answers
-  showcase?: ReactNode
+  showcase: ReactNode
   children: ReactNode
 }
 
@@ -76,26 +75,23 @@ const sectionsWithoutAnswers = sectionsWithAnswers.filter(
 )
 
 export function ComponentPage(props: ComponentPageProps) {
-  const { title, reference, answers, showcase, children } = props
+  const { title, playground, reference, answers, showcase, children } = props
   const pathname = usePathname()
   const isInDevice = useIsInDevice()
   const isInPreviewRoom = useIsInPreviewRoom()
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
-  const entry = findEntry(pathname)
-  const playground = entry && cataloguePlaygrounds[entry.href]
-  const linkedChoices = useLinkedChoices(playground ?? null)
-  const shownPiece = showcase ?? <GallerySample />
+  const linkedChoices = useLinkedChoices(playground)
   const sourceFileName = reference.installCommand.split(' ').at(-1)
 
   if (isInPreviewRoom) {
     const name = props.previewPath.replace('/preview/', '')
 
-    return <RoomPiece name={name}>{shownPiece}</RoomPiece>
+    return <RoomPiece name={name}>{showcase}</RoomPiece>
   }
 
   if (isInDevice) {
-    return <DevicePiece playground={playground ?? null} showcase={shownPiece} />
+    return <DevicePiece playground={playground} showcase={showcase} />
   }
 
   let pageSections = sectionsWithoutAnswers
@@ -130,8 +126,8 @@ export function ComponentPage(props: ComponentPageProps) {
         isSettingsOpen={isSettingsOpen}
         linkedChoices={linkedChoices}
         path={pathname}
-        playground={playground ?? null}
-        showcase={shownPiece}
+        playground={playground}
+        showcase={showcase}
         title={title}
         onSettingsToggle={toggleSettings}
       />
@@ -194,13 +190,7 @@ export function ComponentPage(props: ComponentPageProps) {
   )
 }
 
-function findEntry(pathname: string) {
-  return pickLiveEntries(catalogueEntries).find(function hasPath(entry) {
-    return entry.href == pathname
-  })
-}
-
-function listTriableNames(playground: Playground | null | undefined) {
+function listTriableNames(playground: Playground | null) {
   if (playground == null) {
     return []
   }
@@ -208,22 +198,6 @@ function listTriableNames(playground: Playground | null | undefined) {
   return listPanelSettings(playground).map(function readName(setting) {
     return setting.name
   })
-}
-
-function GallerySample() {
-  const shownEntry = findEntry(usePathname())
-
-  if (shownEntry == null) {
-    return null
-  }
-
-  const Sample = catalogueSamples[shownEntry.href]
-
-  return (
-    <View style={looks.gallerySample}>
-      <Sample />
-    </View>
-  )
 }
 
 interface PageSectionBlockProps {
@@ -306,6 +280,8 @@ const looks = StyleSheet.create({
   },
   usagePlace: {
     maxHeight: 420,
+    // What stands outside of it is cut off, so the ring of the keys stays inside.
+    outlineOffset: -4,
   },
   usageCode: {
     paddingVertical: 18,
@@ -316,20 +292,6 @@ const looks = StyleSheet.create({
     position: 'absolute',
     top: 12,
     end: 14,
-  },
-  gallerySample: {
-    width: '100%',
-    maxWidth: 320,
-    minHeight: 200,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-    borderWidth: 1,
-    borderColor: docsColors.hairline,
-    borderRadius: 24,
-    borderCurve: 'continuous',
-    backgroundColor: design.background,
-    boxShadow: docsColors.sheetShadow,
   },
 })
 

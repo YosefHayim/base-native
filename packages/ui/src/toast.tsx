@@ -1109,7 +1109,7 @@ export function ToastClose({ label, style }: ToastCloseProps) {
       accessibilityLabel={words.close}
       accessibilityRole="button"
       hitSlop={(TOUCH_SIDE - design.controlHeightSmall) / 2}
-      style={[looks.closeButton, style]}
+      style={[looks.closeButton, { outlineColor: crossColor }, style]}
       onPress={dismiss}
     >
       <CloseMark color={crossColor} />
@@ -1120,9 +1120,15 @@ export function ToastClose({ label, style }: ToastCloseProps) {
 export function ToastAction({ children, onPress, style }: ToastActionProps) {
   const looks = useLooks(describeLooks)
   const design = useDesign()
+  const { variant } = useToastPart()
 
   function pickActionLook({ pressed }: PressableStateCallbackType) {
-    return [looks.action, pressed && looks.actionPressed, style]
+    return [
+      looks.action,
+      variant == 'destructive' && looks.actionOnRed,
+      pressed && looks.actionPressed,
+      style,
+    ]
   }
 
   return (
@@ -1274,7 +1280,7 @@ function describeLooks(design: Design) {
       color: design.primaryInk,
     },
     errorTitle: {
-      color: design.destructive,
+      color: design.destructiveInk,
     },
     wordsOnRed: {
       color: design.destructiveForeground,
@@ -1325,6 +1331,9 @@ function describeLooks(design: Design) {
       borderColor: design.border,
       borderRadius: design.radiusMedium,
       backgroundColor: design.card,
+    },
+    actionOnRed: {
+      outlineColor: design.destructiveForeground,
     },
     actionPressed: {
       backgroundColor: design.secondary,
@@ -1504,7 +1513,7 @@ function pickToastIcon(variant: ToastVariant, design: Design): ReactNode {
       return <WarningMark color={design.foreground} />
 
     case 'error':
-      return <WarningMark color={design.destructive} />
+      return <WarningMark color={design.destructiveInk} />
 
     case 'destructive':
       return <WarningMark color={design.destructiveForeground} />

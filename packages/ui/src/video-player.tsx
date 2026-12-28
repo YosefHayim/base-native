@@ -680,6 +680,9 @@ function describeLooks(design: Design) {
       left: 0,
       alignItems: 'center',
       justifyContent: 'center',
+      // What stands outside of it is cut off, so the ring of the keys stays inside.
+      outlineOffset: -4,
+      outlineColor: design.viewerInk,
     },
     loading: {
       position: 'absolute',
@@ -691,6 +694,8 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
     },
     posterImage: {
+      // Under the ring of the part, which would be hidden otherwise.
+      zIndex: -1,
       position: 'absolute',
       top: 0,
       right: 0,
@@ -698,6 +703,7 @@ function describeLooks(design: Design) {
       left: 0,
     },
     veil: {
+      zIndex: -1,
       position: 'absolute',
       top: 0,
       right: 0,
@@ -745,6 +751,7 @@ function describeLooks(design: Design) {
       backgroundColor: design.scrim,
     },
     barButton: {
+      outlineColor: design.viewerInk,
       width: design.controlHeightSmall,
       height: design.controlHeightSmall,
       alignItems: 'center',
@@ -752,6 +759,7 @@ function describeLooks(design: Design) {
     },
     // The hit area is as tall as the buttons, so the thin line is easy to press.
     trackHit: {
+      outlineColor: design.viewerInk,
       flex: 1,
       height: design.controlHeightSmall,
       justifyContent: 'center',

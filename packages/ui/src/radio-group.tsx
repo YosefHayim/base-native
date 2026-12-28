@@ -229,7 +229,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: circleBorderWidth,
-      borderColor: design.switchTrack,
+      borderColor: design.emptyControl,
       borderRadius: circleRadius,
       backgroundColor: design.transparent,
     },
@@ -240,10 +240,10 @@ function describeLooks(design: Design) {
     // Android draws a square when the color comes later than the round corners.
     shownDot: {
       borderRadius: selectedDotRadius,
-      backgroundColor: design.primary,
+      backgroundColor: design.chosenControl,
     },
     travellingDot: {
-      backgroundColor: design.primary,
+      backgroundColor: design.chosenControl,
     },
     blocked: {
       opacity: design.disabledOpacity,

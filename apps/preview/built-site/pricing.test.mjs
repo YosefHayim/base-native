@@ -58,6 +58,14 @@ async function openPricing(viewport) {
   return page
 }
 
+// A phone changes from its picture to the live screen. Its place stays, and the
+// row never stands still for a usual press.
+async function pressTheFirstPhone(page) {
+  await page
+    .locator('.pricing-place', { hasText: 'Book your visit in a minute' })
+    .click({ force: true })
+}
+
 function readFocusedId(page) {
   return async function readId() {
     return page.evaluate(function readFocused() {
@@ -120,12 +128,14 @@ function describePricing() {
     async function readScripts(path) {
       await page.goto(`${site.address}${path}`)
 
-      const scripts = await page.locator('script[src]').all()
-      const addresses = await Promise.all(
-        scripts.map(function readAddress(script) {
-          return script.getAttribute('src')
-        }),
-      )
+      // At once: the scripts that come after the page leave no element behind.
+      const addresses = await page.evaluate(function listAddresses() {
+        return [...document.querySelectorAll('script[src]')].map(
+          function readAddress(script) {
+            return script.getAttribute('src')
+          },
+        )
+      })
       const ownAddresses = addresses.filter(function isOwn(address) {
         return address.startsWith('/_expo/')
       })
@@ -216,7 +226,7 @@ function describePricing() {
       }
     }
 
-    await page.getByText('Book your visit in a minute').click({ force: true })
+    await pressTheFirstPhone(page)
     await walkTo('Choose a service')
     await openPhone.getByRole('button', { name: 'Color and cut' }).click()
     await walkTo('Confirm and pay')
@@ -377,7 +387,8 @@ function describePricing() {
       return before.x != after.x
     }
 
-    expect(await moves()).toBe(true)
+    // On a slow computer the page takes a moment to wake up.
+    await expect.poll(moves).toBe(true)
 
     await page.getByRole('button', { name: 'Stop the row' }).tap()
     await expect.poll(moves).toBe(false)
@@ -410,7 +421,7 @@ function describePricing() {
   test('Continue inside a phone takes the keyboard to the next phone', async function keepsFocus() {
     const page = await openPricing(laptop)
 
-    await page.getByText('Book your visit in a minute').click({ force: true })
+    await pressTheFirstPhone(page)
     await page
       .locator('.pricing-place[data-open=true]')
       .getByRole('button', { name: 'Book a visit' })

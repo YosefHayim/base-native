@@ -455,7 +455,7 @@ function describeLooks(design: Design) {
       gap: design.captionGap,
     },
     frameFocused: {
-      borderColor: design.ring,
+      borderColor: design.focusRing,
     },
     disabled: {
       opacity: design.disabledOpacity,

@@ -174,7 +174,12 @@ function OneIncomingCall({
       behavior="padding"
       // The keyboard covers the home line, so its room isn't kept twice.
       keyboardVerticalOffset={-insets.bottom}
-      style={[looks.screen, { paddingTop: insets.top }, style]}
+      style={[
+        looks.screen,
+        hasPicture && looks.darkRoom,
+        { paddingTop: insets.top },
+        style,
+      ]}
     >
       {hasPicture && (
         <View style={looks.picture}>
@@ -457,6 +462,7 @@ const FACE_SIDE = 128
 const HEIGHT_WITH_FACE = 290
 const HEIGHT_WITH_NAME = 111
 const WIDEST_CONTENT = 440
+const DARK_ROOM = '#111113'
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
@@ -465,6 +471,10 @@ function describeLooks(design: Design) {
       minHeight: 0,
       overflow: 'hidden',
       backgroundColor: design.background,
+    },
+    // The words and the rings are light before the picture is there too.
+    darkRoom: {
+      backgroundColor: DARK_ROOM,
     },
     picture: {
       ...StyleSheet.absoluteFill,
@@ -530,7 +540,7 @@ function describeLooks(design: Design) {
       paddingHorizontal: 24,
     },
     problem: {
-      color: design.destructive,
+      color: design.destructiveInk,
       fontSize: 15,
       lineHeight: 21,
       textAlign: 'center',

@@ -163,7 +163,7 @@ const looks = StyleSheet.create({
     lineHeight: 56,
   },
   refused: {
-    color: design.destructive,
+    color: design.destructiveInk,
   },
   receipt: {
     alignItems: 'center',

@@ -1,5 +1,6 @@
 import { Card, CardDescription, CardTitle } from 'touchmade/card'
 import { GlowBorder } from 'touchmade/glow-border'
+import { InputGroup, InputGroupInput } from 'touchmade/input-group'
 
 import copy from '@/copy/glow-border.json'
 
@@ -8,6 +9,7 @@ import { createPlayground } from '../playground-section/playground'
 export const glowBorderPlayground = createPlayground({
   control: GlowBorder,
   apiRows: copy.api,
+  otherKitParts: [InputGroup, InputGroupInput],
   importsByPath: {
     'touchmade/card': { Card, CardDescription, CardTitle },
     'touchmade/glow-border': { GlowBorder },

@@ -18,6 +18,7 @@ import {
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { drawInsideRing } from './inside-ring'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion, useTimeScale } from './use-reduced-motion'
 import { neverScrolls, scrollsUpAndDown } from './web-touches'
@@ -324,10 +325,10 @@ function describeLooks(design: Design) {
     // The mark of the keyboard stays inside the row.
     handleGrip: {
       borderRadius: design.radiusExtraLarge,
-      outlineOffset: -5,
       cursor: 'pointer',
       ...neverScrolls,
       userSelect: 'none',
+      ...drawInsideRing(design.radiusExtraLarge, 5),
     },
     gap: {
       position: 'absolute',

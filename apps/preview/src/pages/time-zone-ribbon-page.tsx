@@ -1,5 +1,6 @@
 import copy from '@/copy/time-zone-ribbon.json'
 import { ComponentPage } from '@/docs/component-page'
+import { timeZoneRibbonPlayground } from '@/docs/playgrounds/time-zone-ribbon'
 import { TimeZoneRibbonPreview } from '@/pages/time-zone-ribbon-preview'
 import { TimeZoneRibbonShowcase } from '@/pages/time-zone-ribbon-showcase'
 
@@ -7,6 +8,7 @@ export function TimeZoneRibbonPage() {
   return (
     <ComponentPage
       description={copy.description}
+      playground={timeZoneRibbonPlayground}
       previewPath="/preview/time-zone-ribbon"
       reference={{
         apiRows: copy.api,

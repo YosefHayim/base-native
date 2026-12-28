@@ -1,5 +1,6 @@
 import { Image } from 'react-native'
 import { ImageComparison } from 'touchmade/image-comparison'
+import { Tabs, TabsList, TabsTrigger } from 'touchmade/tabs'
 
 import copy from '@/copy/image-comparison.json'
 
@@ -14,6 +15,7 @@ const photoSize = { width: '100%', aspectRatio: 1.6 } as const
 export const imageComparisonPlayground = createPlayground({
   control: ImageComparison,
   apiRows: copy.api,
+  otherKitParts: [Tabs, TabsList, TabsTrigger],
   importsByPath: {
     'touchmade/image-comparison': { ImageComparison },
     'react-native': { Image },
