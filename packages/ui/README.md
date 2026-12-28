@@ -92,6 +92,16 @@ And 40 [moving illustrations](https://touchmade.dev/components/illustrations) fo
 
 </details>
 
+## Use it with an AI agent
+
+```bash
+npx skills add YosefHayim/touchmade
+```
+
+Run this in your app. It teaches Claude Code, Cursor, Codex and other agents to find the right control, add it and build a screen from it. Then say what you need, such as "Build a screen where a customer books a haircut". The agent uses the skill by itself.
+
+What it learns is in [skills/touchmade](https://github.com/YosefHayim/touchmade/tree/main/skills/touchmade).
+
 ## Good to know
 
 - Works in apps made with Expo 58 or Expo 59 (React 19.3 and React Native 0.88 or 0.89). About four in five of the controls draw with [react-native-svg](https://github.com/software-mansion/react-native-svg), so your app needs it for those: `npx expo install react-native-svg`.
