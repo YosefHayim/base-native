@@ -1,3 +1,5 @@
+import { measureQuestionRoom } from './question-in-front'
+
 interface Rooms {
   // In the middle of the window, where a part works.
   middle: HTMLElement
@@ -41,7 +43,7 @@ function readZoom(element: HTMLElement): number {
 }
 
 // How large a part can be in the middle of this window.
-function pickForwardZoom(carrier: HTMLElement): number {
+function pickForwardZoom(carrier: HTMLElement, questionRoom: number): number {
   const rowZoom = readZoom(carrier)
   const width = carrier.offsetWidth / rowZoom
   const height = carrier.offsetHeight / rowZoom
@@ -56,7 +58,7 @@ function pickForwardZoom(carrier: HTMLElement): number {
   return Math.min(
     LARGEST_ZOOM,
     (window.innerWidth - roomBeside) / width,
-    (window.innerHeight - roomAboveAndBelow) / height,
+    (window.innerHeight - questionRoom - roomAboveAndBelow) / height,
   )
 }
 
@@ -101,6 +103,15 @@ export function createPartCarrier({ middle, wayBack }: Rooms): PartCarrier {
     )
   }
 
+  function fillWindow(carrier: HTMLElement) {
+    const questionRoom = measureQuestionRoom()
+    const zoom = pickForwardZoom(carrier, questionRoom)
+    const stage = middle.parentElement
+
+    stage?.style.setProperty('--question-room', `${questionRoom}px`)
+    carrier.style.setProperty('--zoom', String(zoom))
+  }
+
   function standInRow(slot: HTMLElement, carrier: HTMLElement) {
     stopMoving(carrier)
 
@@ -129,10 +140,8 @@ export function createPartCarrier({ middle, wayBack }: Rooms): PartCarrier {
         standInRow(slot, carrier)
       }
 
-      const zoom = pickForwardZoom(carrier)
-
       partsAway.set(slot, carrier)
-      carrier.style.setProperty('--zoom', String(zoom))
+      fillWindow(carrier)
       carrier.inert = false
       middle.append(carrier)
 
@@ -146,9 +155,7 @@ export function createPartCarrier({ middle, wayBack }: Rooms): PartCarrier {
       const carrier = partsAway.get(slot)
 
       if (carrier != null) {
-        const zoom = pickForwardZoom(carrier)
-
-        carrier.style.setProperty('--zoom', String(zoom))
+        fillWindow(carrier)
       }
     },
 

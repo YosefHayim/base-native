@@ -157,9 +157,11 @@ const looks = StyleSheet.create({
     width: 150,
     transform: [{ scale: 2 }],
   },
+  // Not in the middle: while the page still arrives, each new face would push
+  // the others aside.
   people: {
     flexDirection: 'row',
-    justifyContent: 'center',
+    paddingHorizontal: 16,
   },
   person: {
     width: 78,

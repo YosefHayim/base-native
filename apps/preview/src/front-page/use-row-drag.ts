@@ -8,6 +8,12 @@ import {
 import { happenedInside } from './happened-inside'
 import type { RowMotion } from './row-motion'
 
+interface Press {
+  slot: Element
+  x: number
+  y: number
+}
+
 interface RowDrag {
   startX: number
   lastX: number
@@ -36,7 +42,7 @@ function findSlot(target: EventTarget): Element | null {
 export function useRowDrag(motion: RefObject<RowMotion | null>) {
   const dragRef = useRef<RowDrag | null>(null)
   const hasJustDragged = useRef(false)
-  const pressedSlotRef = useRef<Element | null>(null)
+  const pressRef = useRef<Press | null>(null)
 
   function handlePointerDown(event: PointerEvent<HTMLElement>) {
     if (happenedInside(event) == false) {
@@ -44,7 +50,13 @@ export function useRowDrag(motion: RefObject<RowMotion | null>) {
     }
 
     hasJustDragged.current = false
-    pressedSlotRef.current = findSlot(event.target)
+    pressRef.current = null
+
+    const slot = findSlot(event.target)
+
+    if (slot != null) {
+      pressRef.current = { slot, x: event.clientX, y: event.clientY }
+    }
 
     if (event.button != 0) {
       return
@@ -119,8 +131,8 @@ export function useRowDrag(motion: RefObject<RowMotion | null>) {
     motion.current?.release('dragged')
   }
 
-  // The row may roll on during a press, so the part under the finger at its start
-  // counts. A press at the end of a drag opens nothing.
+  // The row may roll on under a still finger, so the part at the start of the
+  // press counts. Whoever slides away to another part, or drags, opens nothing.
   function findPressedSlot(event: MouseEvent<HTMLElement>): Element | null {
     if (happenedInside(event) == false) {
       return null
@@ -131,11 +143,23 @@ export function useRowDrag(motion: RefObject<RowMotion | null>) {
       return findSlot(event.target)
     }
 
-    if (hasJustDragged.current) {
+    const press = pressRef.current
+
+    if (press == null || hasJustDragged.current) {
       return null
     }
 
-    return pressedSlotRef.current
+    const isStillOnPart = findSlot(event.target) == press.slot
+    const distance = Math.hypot(
+      event.clientX - press.x,
+      event.clientY - press.y,
+    )
+
+    if (isStillOnPart || distance < PRESS_WOBBLE) {
+      return press.slot
+    }
+
+    return null
   }
 
   return {
