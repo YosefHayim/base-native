@@ -7,11 +7,12 @@ import { ComponentList } from './component-list'
 import { useIsInDevice } from './device-page'
 import { docsColors } from './docs-colors'
 import { DocsFooter } from './docs-footer'
-import { componentLinks } from './docs-groups'
-import { DocsPageBody } from './docs-page-body'
+import { componentLinks, docsGroups } from './docs-groups'
 import { DocsTopBar, topBarHeight } from './docs-top-bar'
 import { NewsBar } from './news/news-bar'
 import { PageArrivalContext, usePageArrival } from './page-arrival'
+import { PagePreparationContext, usePreparePage } from './page-preparation'
+import { PageTurnLayer, usePageTurn } from './page-turn/use-page-turn'
 import { PageWait } from './page-wait'
 import { SCROLLER_ID } from './section-glide'
 import { WindowBox } from './window-box'
@@ -36,10 +37,26 @@ export function DocsShell({ children }: DocsShellProps) {
   return <WebsiteFrame>{children}</WebsiteFrame>
 }
 
+const docsLinks = docsGroups.flatMap(function readLinks(group) {
+  return group.links
+})
+
 function WebsiteFrame({ children }: DocsShellProps) {
   const pathname = usePathname()
-  const { isPageLoading, reportArrival } = usePageArrival()
+  const { isPageLoading, isPageLost, reportNews, tryAgain } = usePageArrival()
+  const preparePage = usePreparePage()
   const [menuOpenedOn, setMenuOpenedOn] = useState<string | null>(null)
+
+  const openedLink = docsLinks.find(function leadsHere(link) {
+    return link.href == pathname
+  })
+
+  usePageTurn({
+    isPageLoading,
+    isPageLost,
+    pathname,
+    title: openedLink?.label,
+  })
 
   const isMenuOpen = menuOpenedOn == pathname
   const isFrontPage = pathname == '/'
@@ -58,64 +75,70 @@ function WebsiteFrame({ children }: DocsShellProps) {
   }
 
   return (
-    <PageArrivalContext value={reportArrival}>
-      <NewsBar />
+    <PageArrivalContext value={reportNews}>
+      <PagePreparationContext value={preparePage}>
+        <NewsBar />
 
-      <View style={looks.shell}>
-        <DocsTopBar
-          isFloating={isFrontPage}
-          isMenuOpen={isMenuOpen}
-          onMenuToggle={handleMenuToggle}
-        />
+        <View style={looks.shell}>
+          <DocsTopBar
+            isFloating={isFrontPage}
+            isMenuOpen={isMenuOpen}
+            onMenuToggle={handleMenuToggle}
+          />
 
-        <View style={looks.belowTopBar}>
-          {isFrontPage && (
-            <ScrollView id="front-page" role="main" style={looks.frontPage}>
-              {children}
-              <DocsFooter isBesideList={false} />
-            </ScrollView>
-          )}
+          <View style={looks.belowTopBar}>
+            {isFrontPage && (
+              <ScrollView id="front-page" role="main" style={looks.frontPage}>
+                {children}
+                <DocsFooter isBesideList={false} />
+              </ScrollView>
+            )}
 
-          {isFrontPage == false && (
-            <ScrollView
-              key={pathname}
-              contentContainerStyle={looks.pageColumn}
-              id={SCROLLER_ID}
-              keyboardShouldPersistTaps="handled"
-              role="main"
-              style={looks.page}
+            {isFrontPage == false && (
+              <ScrollView
+                key={pathname}
+                contentContainerStyle={looks.pageColumn}
+                id={SCROLLER_ID}
+                keyboardShouldPersistTaps="handled"
+                role="main"
+                style={looks.page}
+              >
+                {isComponentPage && (
+                  <View style={looks.pageBody}>{children}</View>
+                )}
+
+                {isComponentPage == false && (
+                  <WindowBox
+                    id="docs-page"
+                    style={looks.pagePadding}
+                    windowLooks={pagePaddingLooks}
+                  >
+                    <View style={looks.pageBody}>{children}</View>
+                  </WindowBox>
+                )}
+
+                {isPageLoading == false && <DocsFooter isBesideList={true} />}
+              </ScrollView>
+            )}
+
+            <PageTurnLayer pathname={pathname} />
+
+            <View
+              style={[looks.overPage, isFrontPage && looks.belowFloatingBar]}
             >
-              {isComponentPage && (
-                <DocsPageBody isPageLoading={isPageLoading}>
-                  {children}
-                </DocsPageBody>
-              )}
+              <ComponentList isDrawer={isFrontPage} isDrawerOpen={isMenuOpen} />
+            </View>
 
-              {isComponentPage == false && (
-                <WindowBox
-                  id="docs-page"
-                  style={looks.pagePadding}
-                  windowLooks={pagePaddingLooks}
-                >
-                  <DocsPageBody isPageLoading={isPageLoading}>
-                    {children}
-                  </DocsPageBody>
-                </WindowBox>
-              )}
-
-              {isPageLoading == false && <DocsFooter isBesideList={true} />}
-            </ScrollView>
-          )}
-
-          <View style={[looks.overPage, isFrontPage && looks.belowFloatingBar]}>
-            <ComponentList isDrawer={isFrontPage} isDrawerOpen={isMenuOpen} />
-          </View>
-
-          <View style={looks.wait}>
-            <PageWait isPageLoading={isPageLoading} />
+            <View style={looks.overPage}>
+              <PageWait
+                isPageLoading={isPageLoading}
+                isPageLost={isPageLost}
+                onTryAgain={tryAgain}
+              />
+            </View>
           </View>
         </View>
-      </View>
+      </PagePreparationContext>
     </PageArrivalContext>
   )
 }
@@ -136,6 +159,10 @@ const looks = StyleSheet.create({
   pageColumn: {
     width: '100%',
     flexGrow: 1,
+  },
+  pageBody: {
+    width: '100%',
+    alignItems: 'center',
   },
   pagePadding: {
     width: '100%',
@@ -158,14 +185,6 @@ const looks = StyleSheet.create({
   },
   belowFloatingBar: {
     top: topBarHeight,
-  },
-  wait: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    start: 0,
-    end: 0,
-    pointerEvents: 'none',
   },
 })
 

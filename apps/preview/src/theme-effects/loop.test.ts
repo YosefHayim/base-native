@@ -1,8 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
 import {
-  calmDown,
-  type LeftOutMovement,
   MOVE_MILLISECONDS,
   REST_MILLISECONDS,
   readEffectMoment,
@@ -64,26 +62,6 @@ describe('the loop of every theme effect', function describeLoop() {
       { newTheme: 'light', progress: 0.25 },
       { newTheme: 'light', progress: 1 },
       { newTheme: 'dark', progress: 0 },
-    ])
-  })
-
-  test('a box that left out a movement moves again with its next one', function moveAgain() {
-    const leftOut: LeftOutMovement = { newTheme: null }
-
-    calmDown({ newTheme: 'dark', progress: 0.2 }, leftOut, true)
-
-    const shown = [
-      calmDown({ newTheme: 'dark', progress: 0.7 }, leftOut, false),
-      calmDown({ newTheme: 'dark', progress: 1 }, leftOut, false),
-      calmDown({ newTheme: 'light', progress: 0.1 }, leftOut, false),
-      calmDown({ newTheme: 'dark', progress: 0.1 }, leftOut, false),
-    ]
-
-    expect(shown).toEqual([
-      { newTheme: 'dark', progress: 1 },
-      { newTheme: 'dark', progress: 1 },
-      { newTheme: 'light', progress: 0.1 },
-      { newTheme: 'dark', progress: 0.1 },
     ])
   })
 

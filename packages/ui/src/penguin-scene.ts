@@ -19,14 +19,13 @@ import {
   type PenguinPose,
 } from './penguin-figure'
 import { makePlayable } from './playable-scene'
-import { drawRoundButton } from './scene-button'
+import { changeSign, drawRoundButton } from './scene-button'
 import {
   clamp,
   mix,
   mixPoints,
   readShare,
   readTrack,
-  settle,
   shake,
   smoothen,
   type Track,
@@ -272,23 +271,21 @@ function drawPulling(moment: PlacedSceneMoment): ScenePicture {
     calming: 11,
     swingsPerSecond: 3.4,
   })
-  const face = {
+  const sign = changeSign({ seconds, changesAt: 0.06, isGettingDark: true })
+  const promisedTurn = -16 * promise.calm * (1 - sign.turned)
+
+  const drawnButton = drawRoundButton({
     place: button,
     isMirrored,
+    turned: sign.turned,
+    rotation: sign.rotation + promisedTurn,
     wide: 1 + 0.12 * landed,
     high: 1 - 0.12 * landed,
-    rotation: -16 * promise.calm,
-  }
-  const moon = settle({
-    secondsSince: seconds - 0.92,
-    calming: 9,
-    swingsPerSecond: 2.2,
   })
-  const newButton = drawRoundButton({ ...face, turned: 1, signScale: moon })
   const onNewPage: SceneArt = {
     place: 'on-new-page',
     theme: 'dark',
-    shapes: [...penguin, ...newButton],
+    shapes: [...penguin, ...drawnButton],
   }
 
   const table = trembleOnTable(seconds, moment)
@@ -303,7 +300,6 @@ function drawPulling(moment: PlacedSceneMoment): ScenePicture {
     pieces = [table, { page: 'old', cut: cutAlongHem(hem, moment) }]
   }
 
-  const oldButton = drawRoundButton({ ...face, turned: 0 })
   const folds = drawFolds(hem, readShare(seconds, 0.5, 0.56))
   const pinch = drawPinch(seconds, hands, height)
 
@@ -313,7 +309,7 @@ function drawPulling(moment: PlacedSceneMoment): ScenePicture {
       {
         place: 'on-old-page',
         theme: 'light',
-        shapes: [...pinch, ...folds, ...penguin, ...oldButton],
+        shapes: [...pinch, ...folds, ...penguin, ...drawnButton],
       },
       onNewPage,
     ],
@@ -422,13 +418,15 @@ function drawThrowing(moment: PlacedSceneMoment): ScenePicture {
     calming: 11,
     swingsPerSecond: 3.4,
   })
+  const sign = changeSign({ seconds, changesAt: 0.06, isGettingDark: false })
+
   const oldButton = drawRoundButton({
     place: button,
     isMirrored,
-    turned: 1,
+    turned: sign.turned,
     wide: 1 + 0.12 * landed,
     high: 1 - 0.12 * landed,
-    rotation: -16 * promise.calm,
+    rotation: sign.rotation - 16 * promise.calm * sign.turned,
   })
   const onOldPage: SceneArt = {
     place: 'on-old-page',
@@ -445,16 +443,11 @@ function drawThrowing(moment: PlacedSceneMoment): ScenePicture {
     calming: 10,
     swingsPerSecond: 3.2,
   })
-  const sun = settle({
-    secondsSince: seconds - 1.6,
-    calming: 9,
-    swingsPerSecond: 2.2,
-  })
   const newButton = drawRoundButton({
     place: button,
     isMirrored,
-    turned: 0,
-    signScale: sun,
+    turned: sign.turned,
+    rotation: sign.rotation,
     wide: 1 - 0.14 * popped,
     high: 1 - 0.14 * popped,
   })

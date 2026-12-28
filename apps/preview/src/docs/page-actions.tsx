@@ -7,6 +7,7 @@ import { QrCode } from 'touchmade/qr-code'
 
 import en from '../en.json'
 import { AssistantList } from './assistants/assistant-list'
+import { writeClipboardSample } from './copy-code-button'
 import { docsColors } from './docs-colors'
 import { siteUrl } from './docs-urls'
 import { HoverLink } from './hover-link'
@@ -24,50 +25,75 @@ const phoneCodeLooks: WindowLook[] = [
   { below: narrowestWindowWithRow, look: { display: 'none' } },
 ]
 
-interface PageActionsProps {
+const actionsLooks: WindowLook[] = [
+  { below: narrowestWindowWithRow, look: { minWidth: 0, width: '100%' } },
+]
+
+interface PageProps {
   // Without the address of the site, such as "/components/button".
   path: string
 }
 
-// Both only make sense beside a phone, so the app on a phone shows none.
-export function PageActions({ path }: PageActionsProps) {
+interface PageActionsProps extends PageProps {
+  // A link to this page as it stands there now.
+  readSharedLink: () => string
+}
+
+// They only make sense beside a phone, so the app on a phone shows none.
+export function PageActions({ path, readSharedLink }: PageActionsProps) {
   if (Platform.OS != 'web') {
     return null
   }
 
   return (
-    <View style={looks.actions}>
+    <WindowBox
+      id="page-actions"
+      style={looks.actions}
+      windowLooks={actionsLooks}
+    >
       <WindowBox id="stage-phone-code" windowLooks={phoneCodeLooks}>
         <PhoneCode path={path} />
       </WindowBox>
+      <CopyLink readSharedLink={readSharedLink} />
       <CopyPage path={path} />
-    </View>
+    </WindowBox>
   )
 }
 
-function PhoneCode({ path }: PageActionsProps) {
+function CopyLink({
+  readSharedLink,
+}: Pick<PageActionsProps, 'readSharedLink'>) {
+  const [copyState, setCopyState] = useCopyState()
+
+  async function copyLink() {
+    const isCopied = await writeClipboardSample(readSharedLink())
+
+    if (isCopied) {
+      setCopyState('copied')
+
+      return
+    }
+
+    setCopyState('failed')
+  }
+
   return (
-    <Popover entrance="none">
-      <PopoverTrigger label={en.openOnPhone} style={looks.button}>
-        <PhoneSign />
-        <Text style={looks.buttonLabel}>{en.openOnPhone}</Text>
-      </PopoverTrigger>
-      <PopoverContent align="end" style={looks.code}>
-        <QrCode entrance="none" size="xl" text={`${siteUrl}${path}`} />
-        <Text style={looks.codeTitle}>{en.openOnPhone}</Text>
-        <Text style={looks.codeLine}>{en.openOnPhoneLine}</Text>
-      </PopoverContent>
-    </Popover>
+    <Pressable
+      role="button"
+      style={[looks.button, looks.linkButton]}
+      onPress={copyLink}
+    >
+      <Icon height={16} name={pickCopyIcon(copyState, 'link')} width={16} />
+      <Text aria-live="polite" style={looks.buttonLabel}>
+        {linkLabels[copyState]}
+      </Text>
+    </Pressable>
   )
 }
 
-// The page as Markdown, for people and for agents.
-function CopyPage({ path }: PageActionsProps) {
+// What a copy button says goes away by itself.
+function useCopyState() {
   const [copyState, setCopyState] = useState<CopyState>('idle')
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-
-  const textUrl = `${siteUrl}${path}.md`
-  const question = en.assistantQuestion.replace('{address}', textUrl)
 
   useEffect(
     function forgetMessage() {
@@ -85,6 +111,35 @@ function CopyPage({ path }: PageActionsProps) {
     },
     [copyState],
   )
+
+  return [copyState, setCopyState] as const
+}
+
+function PhoneCode({ path }: PageProps) {
+  return (
+    <Popover entrance="none">
+      <PopoverTrigger
+        label={en.openOnPhone}
+        style={[looks.button, looks.signButton]}
+      >
+        <PhoneSign />
+      </PopoverTrigger>
+      <PopoverContent align="end" style={looks.code}>
+        <QrCode entrance="none" size="xl" text={`${siteUrl}${path}`} />
+        <Text style={looks.codeTitle}>{en.openOnPhone}</Text>
+        <Text style={looks.codeLine}>{en.openOnPhoneLine}</Text>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+// The page as Markdown, for people and for agents.
+function CopyPage({ path }: PageProps) {
+  const [copyState, setCopyState] = useCopyState()
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  const textUrl = `${siteUrl}${path}.md`
+  const question = en.assistantQuestion.replace('{address}', textUrl)
 
   async function copyPage() {
     setIsMenuOpen(false)
@@ -104,9 +159,9 @@ function CopyPage({ path }: PageActionsProps) {
   return (
     <View style={looks.split}>
       <Pressable role="button" style={looks.splitMain} onPress={copyPage}>
-        <Icon height={16} name={pickCopyIcon(copyState)} width={16} />
+        <Icon height={16} name={pickCopyIcon(copyState, 'copy')} width={16} />
         <Text aria-live="polite" style={looks.buttonLabel}>
-          {pickCopyLabel(copyState)}
+          {pageLabels[copyState]}
         </Text>
       </Pressable>
 
@@ -146,23 +201,22 @@ async function loadPageText() {
   return response.text()
 }
 
-function pickCopyLabel(copyState: CopyState) {
-  switch (copyState) {
-    case 'idle':
-      return en.copyPage
-
-    case 'copied':
-      return en.copyPageDone
-
-    case 'failed':
-      return en.copyFailed
-  }
+const linkLabels = {
+  idle: en.copyLink,
+  copied: en.copyLinkDone,
+  failed: en.copyFailed,
 }
 
-function pickCopyIcon(copyState: CopyState): IconName {
+const pageLabels = {
+  idle: en.copyPage,
+  copied: en.copyPageDone,
+  failed: en.copyFailed,
+}
+
+function pickCopyIcon(copyState: CopyState, idleIcon: IconName): IconName {
   switch (copyState) {
     case 'idle':
-      return 'copy'
+      return idleIcon
 
     case 'copied':
       return 'check'
@@ -218,9 +272,20 @@ function ChoiceWords({ icon, name, line, children }: ChoiceWordsProps) {
 }
 
 const looks = StyleSheet.create({
+  // As wide as its longest messages need, so a message moves nothing.
   actions: {
     flexDirection: 'row',
     gap: 8,
+    minWidth: 334,
+  },
+  linkButton: {
+    flexGrow: 1,
+    justifyContent: 'center',
+  },
+  signButton: {
+    width: 40,
+    justifyContent: 'center',
+    paddingHorizontal: 0,
   },
   button: {
     height: 40,
