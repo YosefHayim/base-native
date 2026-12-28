@@ -69,7 +69,8 @@ export function CameraShutter({
     onRecordingChange(true)
   })
 
-  const mayBecomeHold = isPressed && canHoldToFilm && recording == false
+  const canStartFilming = canHoldToFilm && recording == false
+  const mayBecomeHold = isPressed && canStartFilming && disabled == false
 
   useEffect(
     function filmAfterHolding() {

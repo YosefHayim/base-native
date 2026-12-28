@@ -1323,7 +1323,7 @@
     },
     "npx touchmade add sortable-grid": {
       "files": 78,
-      "kilobytes": 348,
+      "kilobytes": 349,
       "needsSvg": true
     },
     "npx touchmade add source-peek": {
@@ -1438,7 +1438,7 @@
     },
     "npx touchmade add tear-ticket": {
       "files": 26,
-      "kilobytes": 131,
+      "kilobytes": 132,
       "needsSvg": true
     },
     "npx touchmade add text-editors": {

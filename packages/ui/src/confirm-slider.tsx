@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   Animated,
   Easing,
@@ -125,12 +125,19 @@ export function ConfirmSlider({
   const press = useRef({ pageX: 0, pageY: 0, hasMoved: false, answers: false })
   const dragStart = useRef({ pageX: 0, progress: 0 })
   const hasFingerPressed = useRef(false)
-  const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const [heldLabel, setHeldLabel] = useState<string | null>(null)
 
   const isConfirmed = confirmed ?? storedConfirmed
   const isAtEnd = busy || isConfirmed
   const isLocked = disabled || isAtEnd
   const isSlide = gesture == 'slide'
+
+  // A hold belongs to the words it began with, so a new price ends it.
+  const isHolding = isLocked == false && heldLabel == label
+
+  if (heldLabel != null && isHolding == false) {
+    setHeldLabel(null)
+  }
 
   const question = usePressQuestion({
     label,
@@ -165,20 +172,36 @@ export function ConfirmSlider({
 
   useEffect(
     function followState() {
-      if (isLocked) {
-        clearTimeout(holdTimer.current)
+      if (isHolding) {
+        return
       }
 
       movePlateToRest({ progress, isAtEnd, timeScale })
     },
-    [isLocked, isAtEnd, progress, timeScale],
+    [isHolding, isAtEnd, progress, timeScale],
   )
 
-  useEffect(function stopHoldWhenGone() {
-    return function stopHold() {
-      clearTimeout(holdTimer.current)
-    }
-  }, [])
+  // The app may have changed what happens while the button was held.
+  const confirmHold = useEffectEvent(function confirmHold() {
+    confirm()
+  })
+
+  // The clock decides, not the movement: where movement is off, one tap would
+  // be enough.
+  useEffect(
+    function confirmAfterHolding() {
+      if (isHolding == false) {
+        return
+      }
+
+      const holdTimer = setTimeout(confirmHold, HOLD_MILLISECONDS)
+
+      return function stopHold() {
+        clearTimeout(holdTimer)
+      }
+    },
+    [isHolding],
+  )
 
   function pickLabel() {
     if (busy) {
@@ -197,7 +220,7 @@ export function ConfirmSlider({
   }
 
   function letGo() {
-    clearTimeout(holdTimer.current)
+    setHeldLabel(null)
     movePlateToRest({ progress, isAtEnd, timeScale })
   }
 
@@ -227,11 +250,7 @@ export function ConfirmSlider({
     })
 
     filling.start()
-
-    // The clock decides, not the movement: where movement is off, one tap would
-    // be enough.
-    clearTimeout(holdTimer.current)
-    holdTimer.current = setTimeout(confirm, HOLD_MILLISECONDS)
+    setHeldLabel(label)
   }
 
   function startPress(event: GestureResponderEvent) {

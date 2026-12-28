@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { Button, StyleSheet, Text, View } from 'react-native'
 import { expect, fireEvent, waitFor } from 'storybook/test'
 import { TearTicket } from 'touchmade/tear-ticket'
 
@@ -183,6 +183,44 @@ async function askOnceForOneHold({ canvas, userEvent }: PlayStep) {
   await expect(canvas.getByText('Asked at the door: 2')).toBeVisible()
 }
 
+function LockedTicket() {
+  const [isLocked, setIsLocked] = useState(false)
+
+  function lock() {
+    setIsLocked(true)
+  }
+
+  return (
+    <View style={looks.door}>
+      <TearTicket
+        disabled={isLocked}
+        stampLabel="Used"
+        stub={<Text>Row 4</Text>}
+        tearLabel="Tear off row 4"
+      >
+        <Text>Harbour concert</Text>
+      </TearTicket>
+      <Button onPress={lock} title="Lock the ticket" />
+    </View>
+  )
+}
+
+function showLockedTicket() {
+  return <LockedTicket />
+}
+
+async function lockDuringTheHold({ canvas, userEvent }: PlayStep) {
+  const stub = canvas.getByRole('button', { name: 'Tear off row 4' })
+
+  await userEvent.pointer({ target: stub, keys: '[MouseLeft>]' })
+  await waitMilliseconds(500)
+  canvas.getByRole('button', { name: 'Lock the ticket' }).click()
+  await waitMilliseconds(1200)
+  await expect(canvas.queryByText('Used')).toBeNull()
+  await userEvent.pointer({ target: stub, keys: '[/MouseLeft]' })
+  await expect(stub).toBeInTheDocument()
+}
+
 const looks = StyleSheet.create({
   door: { width: 360, gap: 16, padding: 24 },
 })
@@ -198,6 +236,11 @@ export const TornByHand: Story = { render: showExamples, play: tearByHand }
 export const TornByHolding: Story = {
   render: showExamples,
   play: tearByHolding,
+}
+
+export const LockedDuringTheHold: Story = {
+  render: showLockedTicket,
+  play: lockDuringTheHold,
 }
 
 export const OneTryForOneHold: Story = {
