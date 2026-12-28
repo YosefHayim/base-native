@@ -93,11 +93,15 @@ const editorViews: readonly { name: EditorView; title: string }[] = [
   { name: 'code', title: copy.codeTab },
 ]
 
-function listCodeNotes({ font, language, vibration }: DesignSettings) {
+function listCodeNotes({ font, people, language, vibration }: DesignSettings) {
   const notes: string[] = []
 
   if (font != 'phone') {
     notes.push(copy.fontLine)
+  }
+
+  if (people != 'soft') {
+    notes.push(copy.peopleLine.replaceAll('{look}', people))
   }
 
   if (language != 'english') {

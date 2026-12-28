@@ -56,7 +56,7 @@ export const MOON_HOME = 1.3
 export const SUN_ON_HEAD = 1.14
 export const SUN_HOME = 1.86
 
-const PUSH_STARTS = 0.31
+export const PUSH_STARTS = 0.31
 const PUSHED_ASIDE = 20
 const FALLS_ASIDE = 46
 

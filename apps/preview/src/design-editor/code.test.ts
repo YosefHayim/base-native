@@ -1,6 +1,8 @@
 import { createDesign } from 'touchmade/design'
 import { entrancePresets } from 'touchmade/entrance'
 import { createLanguage } from 'touchmade/language'
+import { cutPeople } from 'touchmade/people-cut'
+import { inkPeople } from 'touchmade/people-ink'
 import { describe, expect, test } from 'vitest'
 
 import { writeDesignCode } from './code'
@@ -14,6 +16,7 @@ import {
   densityChoices,
   fontChoices,
   numbersChoices,
+  peopleChoices,
   shadowsChoices,
   speedChoices,
 } from './settings'
@@ -49,6 +52,7 @@ const fullSettings: DesignSettings = {
   colorMode: 'dark',
   font: 'Courier New',
   shadows: 'deep',
+  people: 'cut',
   entrance: 'slide-start',
   numbers: 'roll',
   selection: 'classic',
@@ -65,6 +69,9 @@ function listMovingSettings(): DesignSettings[] {
     }),
     ...shadowsChoices.map(function changeShadows(shadows) {
       return { shadows }
+    }),
+    ...peopleChoices.map(function changePeople(people) {
+      return { people }
     }),
     ...entrancePresets.map(function changeEntrance(entrance) {
       return { entrance }
@@ -91,9 +98,14 @@ function runDesignCode(code: string) {
   }
 
   const [designCall] = afterStart.split('\n\n')
-  const runCall = new Function('createDesign', `return ${designCall}`)
+  const runCall = new Function(
+    'createDesign',
+    'cutPeople',
+    'inkPeople',
+    `return ${designCall}`,
+  )
 
-  return runCall(createDesign)
+  return runCall(createDesign, cutPeople, inkPeople)
 }
 
 function buildsTheDesignOnScreen() {
@@ -133,6 +145,13 @@ function connectsTheVibration() {
   expect(code).toContain('<DesignProvider vibrate={vibrate}>')
 }
 
+function importsTheChosenPeople() {
+  const inkCode = writeDesignCode({ ...defaultSettings, people: 'ink' })
+
+  expect(inkCode).toContain("import { inkPeople } from 'touchmade/people-ink'")
+  expect(inkCode).toContain('createDesign({\n  people: inkPeople,\n})')
+}
+
 function setsTheChosenMode() {
   const darkCode = writeDesignCode({ ...defaultSettings, colorMode: 'dark' })
 
@@ -157,6 +176,7 @@ describe('code of the design', function describeDesignCode() {
   test('builds exactly the chosen language', buildsTheChosenLanguage)
   test('a language read from the right turns the app around', turnsTheAppAround)
   test('connects the vibration of the phone', connectsTheVibration)
+  test('imports the look chosen for people', importsTheChosenPeople)
   test('sets light or dark when one is chosen', setsTheChosenMode)
   test('leaves out what is already the default', leavesOutTheDefaults)
 })

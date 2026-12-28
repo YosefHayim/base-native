@@ -1,247 +1,97 @@
-import type { ReactElement } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
-import { Avatar, AvatarFallback } from 'touchmade/avatar'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from 'touchmade/breadcrumb'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { Breadcrumb } from 'touchmade/breadcrumb'
 import { design } from 'touchmade/design'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from 'touchmade/dropdown-menu'
+import { Slider } from 'touchmade/slider'
+
 import copy from '@/copy/breadcrumb.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-interface AccountChoice {
-  id: string
-  initials: string
-  name: string
-}
+const folderTrail = [copy.homeFolder, ...copy.folders]
 
-const northwindAccount: AccountChoice = {
-  id: 'northwind',
-  initials: copy.northwindInitials,
-  name: copy.northwind,
-}
-
-const harborAccount: AccountChoice = {
-  id: 'harbor',
-  initials: copy.harborInitials,
-  name: copy.harbor,
-}
-
-const accountChoices: readonly AccountChoice[] = [
-  northwindAccount,
-  harborAccount,
+const invoiceTrail = [
+  { id: 'invoices', label: copy.invoices },
+  { id: 'invoice', label: copy.invoice },
 ]
 
-function PathSteps() {
-  return (
-    <BreadcrumbList>
-      <BreadcrumbItem>
-        <BreadcrumbLink>{copy.home}</BreadcrumbLink>
-      </BreadcrumbItem>
-
-      <BreadcrumbSeparator />
-
-      <BreadcrumbItem>
-        <BreadcrumbLink>{copy.components}</BreadcrumbLink>
-      </BreadcrumbItem>
-
-      <BreadcrumbSeparator />
-
-      <BreadcrumbItem>
-        <BreadcrumbPage>{copy.current}</BreadcrumbPage>
-      </BreadcrumbItem>
-    </BreadcrumbList>
-  )
-}
-
-interface PathTrailProps {
-  look: 'text' | 'line' | 'button'
-}
-
-function PathTrail({ look }: PathTrailProps) {
-  return (
-    <Breadcrumb entrance="none" variant={look}>
-      <PathSteps />
-    </Breadcrumb>
-  )
-}
-
-interface AccountMenuChoiceProps {
-  account: AccountChoice
-}
-
-function AccountMenuChoice({ account }: AccountMenuChoiceProps) {
-  return (
-    <DropdownMenuItem>
-      <View
-        accessibilityElementsHidden={true}
-        accessible={false}
-        importantForAccessibility="no-hide-descendants"
-      >
-        <Avatar entrance="none" size="sm">
-          <AvatarFallback>{account.initials}</AvatarFallback>
-        </Avatar>
-      </View>
-
-      {account.name}
-    </DropdownMenuItem>
-  )
-}
-
-function showAccountChoice(account: AccountChoice) {
-  return <AccountMenuChoice key={account.id} account={account} />
-}
-
-interface AccountTrailProps {
-  divider: 'chevron' | 'slash'
-}
-
-function AccountTrail({ divider }: AccountTrailProps) {
-  const choices = accountChoices.map(showAccountChoice)
-
-  return (
-    <Breadcrumb divider={divider} entrance="none">
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink>{copy.home}</BreadcrumbLink>
-        </BreadcrumbItem>
-
-        <BreadcrumbSeparator />
-
-        <BreadcrumbItem>
-          <BreadcrumbLink>{copy.components}</BreadcrumbLink>
-        </BreadcrumbItem>
-
-        <BreadcrumbSeparator />
-
-        <BreadcrumbItem>
-          <DropdownMenu entrance="none">
-            <DropdownMenuTrigger style={looks.accountTrigger}>
-              <View
-                accessibilityElementsHidden={true}
-                accessible={false}
-                importantForAccessibility="no-hide-descendants"
-              >
-                <Avatar entrance="none" size="sm">
-                  <AvatarFallback>{northwindAccount.initials}</AvatarFallback>
-                </Avatar>
-              </View>
-
-              <Text style={looks.accountName}>{northwindAccount.name}</Text>
-            </DropdownMenuTrigger>
-
-            <DropdownMenuContent>{choices}</DropdownMenuContent>
-          </DropdownMenu>
-        </BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
-  )
-}
-
-interface PathPreview {
-  api: string
-  id: string
-  kind: 'path'
-  look: 'text' | 'line' | 'button'
-  name: string
-}
-
-interface AccountPreview {
-  api: string
-  divider: 'chevron' | 'slash'
-  id: string
-  kind: 'account'
-  name: string
-}
-
-type PreviewSample = PathPreview | AccountPreview
-
-const BREADCRUMB_CASES: readonly PreviewSample[] = [
-  {
-    api: copy.plainApi,
-    id: 'plain',
-    kind: 'path',
-    look: 'text',
-    name: copy.plainName,
-  },
-  {
-    api: copy.lineApi,
-    id: 'line',
-    kind: 'path',
-    look: 'line',
-    name: copy.lineName,
-  },
-  {
-    api: copy.buttonApi,
-    id: 'button',
-    kind: 'path',
-    look: 'button',
-    name: copy.buttonName,
-  },
-  {
-    api: copy.chevronApi,
-    divider: 'chevron',
-    id: 'chevron',
-    kind: 'account',
-    name: copy.chevronName,
-  },
-  {
-    api: copy.slashApi,
-    divider: 'slash',
-    id: 'slash',
-    kind: 'account',
-    name: copy.slashName,
-  },
+const contractTrail = [
+  { id: 'customers', label: copy.customers },
+  { id: 'customer', label: copy.customer },
+  { id: 'contract', label: copy.contract },
 ]
-
-function showTrail(sample: PreviewSample): ReactElement {
-  switch (sample.kind) {
-    case 'path':
-      return <PathTrail look={sample.look} />
-
-    case 'account':
-      return <AccountTrail divider={sample.divider} />
-  }
-}
-
-function showPreviewSample(sample: PreviewSample): ReactElement {
-  const trail = showTrail(sample)
-
-  return (
-    <SampleCase api={sample.api} key={sample.id} name={sample.name} span="full">
-      {trail}
-    </SampleCase>
-  )
-}
 
 export function BreadcrumbPreview() {
   return (
     <SampleBoard>
+      <SampleGroup note={copy.roomNote} title={copy.roomTitle}>
+        <SampleCase line={copy.slideLine} name={copy.slideName} span="full">
+          <TrailWithLessRoom />
+        </SampleCase>
+      </SampleGroup>
+
       <SampleGroup note={copy.trailsNote} title={copy.trailsTitle}>
-        {BREADCRUMB_CASES.map(showPreviewSample)}
+        <SampleCase line={copy.twoLine} name={copy.twoName} span="half">
+          <View style={looks.narrow}>
+            <Breadcrumb crumbs={invoiceTrail} entrance="none" />
+          </View>
+        </SampleCase>
+
+        <SampleCase line={copy.longLine} name={copy.longName} span="half">
+          <View style={looks.narrow}>
+            <Breadcrumb crumbs={contractTrail} entrance="none" />
+          </View>
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
 
+const LEAST_WIDTH = 160
+const MOST_WIDTH = 440
+const FIRST_WIDTH = 260
+
+function TrailWithLessRoom() {
+  const [roomWidth, setRoomWidth] = useState(FIRST_WIDTH)
+
+  function changeRoom([nextWidth = FIRST_WIDTH]: readonly number[]) {
+    setRoomWidth(nextWidth)
+  }
+
+  return (
+    <View style={looks.demo}>
+      <View style={[looks.room, { width: roomWidth }]}>
+        <Breadcrumb crumbs={folderTrail} entrance="none" />
+      </View>
+
+      <Slider
+        entrance="none"
+        label={copy.slideLabel}
+        max={MOST_WIDTH}
+        min={LEAST_WIDTH}
+        onValueChange={changeRoom}
+        value={[roomWidth]}
+      />
+    </View>
+  )
+}
+
 const looks = StyleSheet.create({
-  accountTrigger: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: design.actionGap,
+  demo: {
+    width: '100%',
+    maxWidth: MOST_WIDTH,
+    gap: 20,
   },
-  accountName: {
-    color: design.foreground,
-    fontSize: design.labelSize,
+  room: {
+    maxWidth: '100%',
+    alignSelf: 'center',
+    paddingHorizontal: 8,
+    borderWidth: 1,
+    borderColor: design.border,
+    borderRadius: design.radiusLarge,
+    borderCurve: 'continuous',
+  },
+  narrow: {
+    width: '100%',
+    maxWidth: 300,
   },
 })

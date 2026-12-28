@@ -1,22 +1,22 @@
 {
   "title": "Rating",
-  "description": "Stars to read or to give, with halves, and a wreath badge.",
+  "description": "Stars to read or to give, with halves, and a badge whose wreath lights up as far as the rating goes.",
   "empty": "Empty",
   "partial": "Partial",
   "full": "Full",
-  "badgeTitle": "Best Design Tool",
-  "badgeSubtitle": "2,000+ reviews",
-  "light": "Light",
+  "badgeTitle": "Hillside Running Shop",
+  "badgeSubtitle": "1,940 customers",
+  "light": "On the opposite color",
   "starsTitle": "Stars",
   "starsNote": "value can be empty, partial, or full.",
   "emptyApi": "value={0}",
   "partialApi": "value={3.5}",
   "fullApi": "value={5}",
   "badgesTitle": "Badge",
-  "badgesNote": "variant is dark or light. Light sits on a dark plate.",
-  "darkName": "Dark",
-  "darkApi": "value={5}",
-  "lightApi": "variant=\"light\"",
+  "badgesNote": "The wreath is the rating: two leaves on each side for every star, and the last one is lit in part.",
+  "darkName": "Usual",
+  "darkApi": "value={4.8}",
+  "lightApi": "value={3.4} variant=\"light\"",
   "showcaseTitle": "Ridgeline trail shoe",
   "showcaseReviews": "reviews",
   "showcaseQuestion": "How did yours fit?",
@@ -32,7 +32,7 @@
   "disabledApi": "disabled",
   "installCommand": "npx touchmade add rating-stars\nnpx touchmade add rating-badge",
   "manualImport": "import { RatingBadge } from 'touchmade/rating-badge'\nimport { RatingStars } from 'touchmade/rating-stars'",
-  "codeSample": "import { useState } from 'react'\nimport { RatingBadge } from 'touchmade/rating-badge'\nimport { RatingStars } from 'touchmade/rating-stars'\n\nexport function RatingSample() {\n  const [rating, setRating] = useState(0)\n\n  return (\n    <>\n      <RatingStars value={4.5} />\n      <RatingStars\n        label=\"How did yours fit?\"\n        onValueChange={setRating}\n        step={0.5}\n        value={rating}\n      />\n      <RatingBadge title=\"Best Design Tool\" description=\"2,000+ reviews\" value={5} />\n    </>\n  )\n}",
+  "codeSample": "import { useState } from 'react'\nimport { RatingBadge } from 'touchmade/rating-badge'\nimport { RatingStars } from 'touchmade/rating-stars'\n\nexport function RatingSample() {\n  const [rating, setRating] = useState(0)\n\n  return (\n    <>\n      <RatingStars value={4.5} />\n      <RatingStars\n        label=\"How did yours fit?\"\n        onValueChange={setRating}\n        step={0.5}\n        value={rating}\n      />\n      <RatingBadge\n        title=\"Hillside Running Shop\"\n        description=\"1,940 customers\"\n        value={4.8}\n      />\n    </>\n  )\n}",
   "api": [
     {
       "name": "RatingStars value",
@@ -92,27 +92,32 @@
     {
       "name": "RatingBadge title",
       "kind": "string",
-      "notes": "Bold line under the stars. Required."
+      "notes": "What was rated, under the number. Required."
     },
     {
       "name": "RatingBadge description",
       "kind": "string",
-      "notes": "Second line under the title. Required."
+      "notes": "A quiet line under the title, such as how many people rated it. Required."
     },
     {
       "name": "RatingBadge value",
       "kind": "number",
-      "notes": "Score from 0 to 5; part stars show. Required."
+      "notes": "Score from 0 to 5. It is the number in the middle, and it lights the leaves. Required."
     },
     {
       "name": "RatingBadge size",
       "kind": "sm | md | lg | xl",
-      "notes": "Default md."
+      "notes": "Default md. Changes the number and the wreath."
     },
     {
       "name": "RatingBadge variant",
       "kind": "dark | light",
-      "notes": "Default dark."
+      "notes": "Default dark. Light is for a background in the color of the text."
+    },
+    {
+      "name": "RatingBadge describeValue",
+      "kind": "(rating: string) => string",
+      "notes": "The number in words, read aloud. Default 4.8 of 5."
     },
     {
       "name": "RatingBadge style",

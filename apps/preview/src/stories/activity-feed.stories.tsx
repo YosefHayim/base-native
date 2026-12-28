@@ -1,133 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { StyleSheet } from 'react-native'
-import { expect } from 'storybook/test'
-import {
-  ActivityFeed,
-  ActivityFeedItem,
-  type ActivityFeedLayout,
-} from 'touchmade/activity-feed'
-import { design } from 'touchmade/design'
+import { expect, waitFor } from 'storybook/test'
+import { ActivityFeed } from 'touchmade/activity-feed'
+import { DirectionProvider } from 'touchmade/direction'
 
 import copy from '@/copy/activity-feed.json'
-
-interface ActivitySample {
-  personName: string
-  action: string
-  timeLabel: string
-  message: string
-  fileName: string | null
-  fileKind: string
-  isUnread: boolean
-}
-
-const activitySamples: readonly ActivitySample[] = [
-  {
-    personName: copy.firstPersonName,
-    action: copy.firstAction,
-    timeLabel: copy.firstTimeLabel,
-    message: copy.firstMessage,
-    fileName: copy.firstFileName,
-    fileKind: 'pdf',
-    isUnread: true,
-  },
-  {
-    personName: copy.secondPersonName,
-    action: copy.secondAction,
-    timeLabel: copy.secondTimeLabel,
-    message: copy.secondMessage,
-    fileName: null,
-    fileKind: 'document',
-    isUnread: false,
-  },
-  {
-    personName: copy.thirdPersonName,
-    action: copy.thirdAction,
-    timeLabel: copy.thirdTimeLabel,
-    message: copy.thirdMessage,
-    fileName: null,
-    fileKind: 'document',
-    isUnread: false,
-  },
-]
-
-function readShownMessage(
-  showsMessages: boolean,
-  message: string,
-): string | null {
-  const isMessageHidden = showsMessages == false
-
-  if (isMessageHidden) {
-    return null
-  }
-
-  return message
-}
-
-interface ActivitySampleViewProps {
-  sample: ActivitySample
-  showsMessages: boolean
-}
-
-function ActivitySampleView({
-  sample,
-  showsMessages,
-}: ActivitySampleViewProps) {
-  const message = readShownMessage(showsMessages, sample.message)
-
-  return (
-    <ActivityFeedItem
-      action={sample.action}
-      fileKind={sample.fileKind}
-      fileName={sample.fileName}
-      unread={sample.isUnread}
-      message={message}
-      personName={sample.personName}
-      timeLabel={sample.timeLabel}
-      unreadLabel={copy.unreadLabel}
-    />
-  )
-}
-
-interface ActivityFeedStoryProps {
-  layout: ActivityFeedLayout
-  showsMessages: boolean
-}
-
-function ActivityFeedStory({ layout, showsMessages }: ActivityFeedStoryProps) {
-  function showActivitySample(sample: ActivitySample) {
-    return (
-      <ActivitySampleView
-        key={sample.personName}
-        sample={sample}
-        showsMessages={showsMessages}
-      />
-    )
-  }
-
-  const activities = activitySamples.map(showActivitySample)
-
-  return (
-    <ActivityFeed layout={layout} style={looks.feed}>
-      {activities}
-    </ActivityFeed>
-  )
-}
-
-const looks = StyleSheet.create({
-  feed: {
-    width: '100%',
-    maxWidth: design.dialogMaxWidth,
-  },
-})
+import { ActivityFeedPreview } from '@/pages/activity-feed-preview'
+import { ActivityFeedShowcase } from '@/pages/activity-feed-showcase'
 
 const meta = {
   title: 'Activity feed',
-  component: ActivityFeedStory,
-  args: {
-    layout: 'divided',
-    showsMessages: false,
-  },
-} satisfies Meta<typeof ActivityFeedStory>
+  component: ActivityFeedShowcase,
+} satisfies Meta<typeof ActivityFeedShowcase>
 
 export default meta
 
@@ -135,54 +18,93 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-async function markTheFirstActivityRead({ canvas, userEvent }: PlayStep) {
-  const unreadDot = canvas.getByLabelText(copy.unreadLabel)
+const EARLIEST_CHANGE = 'measured the walls'
 
-  await expect(unreadDot).toBeVisible()
+async function readTheHistory({ canvas, userEvent }: PlayStep) {
+  const history = canvas.getByRole('button', { name: '3 earlier 2 new' })
 
-  const firstActivity = canvas.getByRole('button', {
-    name: copy.firstPersonName,
+  await expect(canvas.queryByText(EARLIEST_CHANGE, PART_OF_LINE)).toBeNull()
+
+  history.focus()
+  await userEvent.keyboard('{Enter}')
+
+  await waitFor(async function seesTheHistory() {
+    const line = canvas.getByText(EARLIEST_CHANGE, PART_OF_LINE)
+
+    await expect(line).toBeVisible()
+    await expect(history).toHaveAccessibleName('Show less')
   })
 
-  await userEvent.click(firstActivity)
+  await userEvent.keyboard('{Enter}')
 
-  const clearedDot = canvas.queryByLabelText(copy.unreadLabel)
-
-  await expect(clearedDot).toBeNull()
+  await waitFor(async function seesNothingNew() {
+    await expect(history).toHaveAccessibleName('3 earlier')
+    await expect(canvas.queryByText(EARLIEST_CHANGE, PART_OF_LINE)).toBeNull()
+  })
 }
 
-export const Divided: Story = {}
+async function addAChange({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(
+    canvas.getByRole('button', { name: copy.showcaseChoose }),
+  )
 
-export const Connected: Story = {
-  args: {
-    layout: 'connected',
-  },
-  play: markTheFirstActivityRead,
+  await canvas.findByRole('button', { name: '4 earlier 2 new' })
+  await expect(
+    canvas.getByText(copy.chosen.action, PART_OF_LINE),
+  ).toBeInTheDocument()
 }
 
-export const Spaced: Story = {
-  args: {
-    layout: 'spaced',
-  },
+async function goToTheTiles({ canvas, userEvent }: PlayStep) {
+  const [, tilesThatGoSomewhere] = canvas.getAllByRole('button', {
+    name: NAMES_THE_TILES,
+  })
+
+  if (tilesThatGoSomewhere == null) {
+    throw new Error('Both examples show the kitchen tiles')
+  }
+
+  await userEvent.click(tilesThatGoSomewhere)
+  await canvas.findByText('This is where Kitchen tiles opens')
 }
 
-export const MessagesDivided: Story = {
-  args: {
-    layout: 'divided',
-    showsMessages: true,
-  },
+function NAMES_THE_TILES(name: string) {
+  return name.startsWith('Kitchen tiles')
 }
 
-export const MessagesConnected: Story = {
-  args: {
-    layout: 'connected',
-    showsMessages: true,
-  },
+async function openTheFile({ canvas, userEvent }: PlayStep) {
+  const file = canvas.getByRole('button', { name: copy.quoteOpen })
+
+  await userEvent.click(file)
+  await canvas.findByText(copy.quoteAnswer)
+
+  // The file opens, and the history of its entry stays closed.
+  await expect(
+    canvas.queryByText('asked for tiles from last year', PART_OF_LINE),
+  ).toBeNull()
 }
 
-export const MessagesSpaced: Story = {
-  args: {
-    layout: 'spaced',
-    showsMessages: true,
-  },
+function RightToLeftFeed() {
+  return (
+    <DirectionProvider direction="rtl">
+      <ActivityFeed defaultOpenItemIds={['paint']} items={copy.items} />
+    </DirectionProvider>
+  )
 }
+
+const PART_OF_LINE = { exact: false }
+
+export const ReadTheHistory: Story = { play: readTheHistory }
+
+export const SomebodyChangesIt: Story = { play: addAChange }
+
+export const GoToTheThing: Story = {
+  render: ActivityFeedPreview,
+  play: goToTheTiles,
+}
+
+export const FileInTheNewsOpens: Story = {
+  render: ActivityFeedPreview,
+  play: openTheFile,
+}
+
+export const RightToLeft: Story = { render: RightToLeftFeed }

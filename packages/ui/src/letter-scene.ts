@@ -134,8 +134,8 @@ function drawFoldingUp(
   const sunShown =
     (1 - smoothen(readShare(seconds, 0.6, 0.8))) *
     (1 - 0.12 * moment.promise.calm)
-  const slotOpening = smoothen(readShare(seconds, 0.7, 0.95))
-  const slotClosing = readShare(seconds, POSTED_AT + 0.04, POSTED_AT + 0.2)
+  const slotOpening = smoothen(readShare(seconds, 0.6, 0.8))
+  const slotClosing = readShare(seconds, POSTED_AT + 0.02, POSTED_AT + 0.16)
 
   const face: ButtonFace = {
     squeezed: shake({
@@ -150,9 +150,9 @@ function drawFoldingUp(
     darkShare: readTimeAtButton(foldsOfPage, seconds, moment, view),
   }
 
-  if (seconds > POSTED_AT + 0.14) {
+  if (seconds > POSTED_AT + 0.04) {
     const moon = settle({
-      secondsSince: seconds - POSTED_AT - 0.14,
+      secondsSince: seconds - POSTED_AT - 0.04,
       calming: 9,
       swingsPerSecond: 1.7,
     })
@@ -210,9 +210,9 @@ function drawOpening(seconds: number, moment: PlacedSceneMoment): ScenePicture {
     darkShare: 1 - readTimeAtButton(foldsOfPage, seconds, moment, view),
   }
 
-  if (seconds > 0.5) {
+  if (seconds > 0.3) {
     const sun = settle({
-      secondsSince: seconds - 0.6,
+      secondsSince: seconds - 0.3,
       calming: 8,
       swingsPerSecond: 1.7,
     })

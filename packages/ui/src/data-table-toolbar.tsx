@@ -29,7 +29,7 @@ import {
 import { sayFilter } from './data-table-words'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
-import { FilterBar } from './filter-bar'
+import { FilterClause } from './filter-bar'
 import { Icon, type IconName } from './icon'
 import { SearchBar } from './search-bar'
 import { Text } from './text'
@@ -377,7 +377,7 @@ function FilterChip({ filter }: FilterChipProps) {
   const { link, picked } = sayFilter(filter, table.labels, writeValue)
 
   return (
-    <FilterBar.Clause
+    <FilterClause
       fieldLabel={heading}
       onRemove={removeChip}
       operatorLabel={link}

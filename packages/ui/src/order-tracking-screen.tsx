@@ -33,6 +33,7 @@ import {
   readRoadShare,
   type TrackingStop,
 } from './order-tracking-stops'
+import type { DrawnPerson } from './people-description'
 import { ScreenButton } from './screen-button'
 import { ScreenFrame, type ScreenInsets } from './screen-frame'
 import { Skeleton } from './skeleton'
@@ -66,6 +67,8 @@ export interface OrderCourier {
   name: string
   line?: string
   picture?: ReactNode
+  // How their drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
 }
 
 export interface TrackedThing {
@@ -431,11 +434,13 @@ interface CourierProps {
 
 function Courier({ courier, words, onCall, onMessage }: CourierProps) {
   const looks = useLooks(describeLooks)
-  const { name, line, picture } = courier
+  const { name, line, picture, person } = courier
 
   return (
     <View style={looks.courier}>
-      {picture ?? <Avatar entrance="none" name={name} size="lg" />}
+      {picture ?? (
+        <Avatar entrance="none" name={name} person={person} size="lg" />
+      )}
 
       <View style={looks.courierWords}>
         <Text style={looks.nowTitle}>{name}</Text>

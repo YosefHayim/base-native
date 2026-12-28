@@ -5,11 +5,12 @@ import { Toggle } from 'touchmade/toggle'
 import { TypingDots } from 'touchmade/typing-dots'
 
 import copy from '@/copy/typing-dots.json'
+import { giveFace } from '@/docs/example-people'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const NOA = { name: 'Noa' }
-const DAAN = { name: 'Daan' }
-const MILA = { name: 'Mila' }
+const NOA = giveFace({ name: 'Noa' })
+const DAAN = giveFace({ name: 'Daan' })
+const MILA = giveFace({ name: 'Mila' })
 const ONE_WRITER = [NOA]
 const TWO_WRITERS = [NOA, DAAN]
 const THREE_WRITERS = [NOA, DAAN, MILA]

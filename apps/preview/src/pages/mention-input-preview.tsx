@@ -4,7 +4,10 @@ import { design } from 'touchmade/design'
 import { MentionInput, MentionText } from 'touchmade/mention-input'
 
 import copy from '@/copy/mention-input.json'
+import { giveFace } from '@/docs/example-people'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+
+const colleagues = copy.people.map(giveFace)
 
 export function MentionInputPreview() {
   return (
@@ -15,7 +18,7 @@ export function MentionInputPreview() {
             defaultValue={copy.filled}
             label={copy.fieldLabel}
             onSend={ignoreMessage}
-            people={copy.people}
+            people={colleagues}
           />
         </SampleCase>
 
@@ -32,7 +35,7 @@ export function MentionInputPreview() {
         <SampleCase api={copy.formApi} name={copy.formName} span="half">
           <MentionInput
             label={copy.fieldLabel}
-            people={copy.people}
+            people={colleagues}
             placeholder={copy.placeholder}
             side="bottom"
           />
@@ -44,7 +47,7 @@ export function MentionInputPreview() {
             disabled
             label={copy.fieldLabel}
             onSend={ignoreMessage}
-            people={copy.people}
+            people={colleagues}
           />
         </SampleCase>
       </SampleGroup>

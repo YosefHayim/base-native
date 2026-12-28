@@ -1,495 +1,434 @@
-import type { ReactNode } from 'react'
 import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from 'react'
+import {
+  Animated,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
   type StyleProp,
   StyleSheet,
-  type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
-import { Avatar, AvatarFallback, AvatarImage } from './avatar'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from './breadcrumb'
+import { Breadcrumb } from './breadcrumb'
+import type { Crumb } from './breadcrumb-earlier'
 import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { canUseNativeDriver } from './native-driver'
+import {
+  type HeaderPlaces,
+  type PageHeaderAction,
+  PageHeaderBar,
+} from './page-header-bar'
 import { Text } from './text'
+import { useReducedMotion } from './use-reduced-motion'
 
-export type PageHeaderLayout =
-  | 'simple'
-  | 'avatar'
-  | 'banner'
-  | 'bannerAvatar'
-  | 'bannerCentered'
-  | 'bannerAvatarCentered'
-
-interface PageHeaderCrumb {
-  id: string
-  label: string
-}
-
-interface PageHeaderPicture {
-  fallbackLetters: string
-  imageAddress: string
-  imageLabel: string
+export interface PageHeaderScroll {
+  scrolledDown: Animated.Value
+  onScroll: (event: NativeSyntheticEvent<NativeScrollEvent>) => void
 }
 
 interface PageHeaderProps {
-  crumbs: readonly PageHeaderCrumb[]
-  layout: PageHeaderLayout
-  picture: PageHeaderPicture | null
-  primaryLabel: string
-  secondaryLabel: string
-  style?: StyleProp<ViewStyle>
-  description: string
   title: string
-  entrance?: EntrancePreset
+  description?: string
+  // A photo, a map or a drawing that fills the place it gets.
+  picture?: ReactNode
+  // From the first page to this one, so the last is where people are.
+  crumbs?: readonly Crumb[]
+  onCrumbPress?: (id: string) => void
+  primaryLabel?: string
   onPrimaryPress?: () => void
+  secondaryLabel?: string
   onSecondaryPress?: () => void
-}
-
-interface PageHeaderButton {
-  id: string
-  label: string
-  onPress: () => void
-  variant: 'primary' | 'secondary'
+  // The page. With it the header holds the scrolling and folds into a bar.
+  children?: ReactNode
+  // For a page that scrolls by itself, such as a FlatList.
+  scroll?: PageHeaderScroll
+  topInset?: number
+  style?: StyleProp<ViewStyle>
+  entrance?: EntrancePreset
 }
 
 function ignorePress() {}
 
-interface PageHeaderCopy {
-  isCentered: boolean
-  supporting: string
-  title: string
+const noCrumbs: readonly Crumb[] = []
+
+// The header draws its top. Your own list says where it stands: first.
+const drawnTop = createContext<ReactNode>(null)
+
+export function PageHeaderTop() {
+  return useContext(drawnTop)
 }
 
-interface PageHeaderParts {
-  buttons: readonly PageHeaderButton[]
-  isCentered: boolean
-  picture: ReactNode
-  supporting: string
-  title: string
-}
+export function usePageHeaderScroll(): PageHeaderScroll {
+  const [scrolledDown] = useState(function createScrolledDown() {
+    return new Animated.Value(0)
+  })
 
-function showLeadingCrumb(crumb: PageHeaderCrumb) {
-  return (
-    <BreadcrumbItem key={crumb.id}>
-      <BreadcrumbLink>{crumb.label}</BreadcrumbLink>
-      <BreadcrumbSeparator />
-    </BreadcrumbItem>
-  )
-}
-
-function showCurrentCrumb(crumb: PageHeaderCrumb | null) {
-  const isCurrentMissing = crumb == null
-
-  if (isCurrentMissing) {
-    return null
+  function onScroll({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) {
+    scrolledDown.setValue(nativeEvent.contentOffset.y)
   }
 
-  return (
-    <BreadcrumbItem>
-      <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
-    </BreadcrumbItem>
-  )
+  return { scrolledDown, onScroll }
 }
 
-function showCrumbs(
-  crumbs: readonly PageHeaderCrumb[],
-  isCentered: boolean,
-  looks: Looks,
-) {
-  const leadingCrumbs = listLeadingCrumbs(crumbs)
-  const currentCrumb = readCurrentCrumb(crumbs)
-  const listLook = pickCrumbListLook(isCentered, looks)
+export function PageHeader({
+  title,
+  description,
+  picture,
+  crumbs = noCrumbs,
+  onCrumbPress = ignorePress,
+  primaryLabel,
+  onPrimaryPress = ignorePress,
+  secondaryLabel,
+  onSecondaryPress = ignorePress,
+  children,
+  scroll,
+  topInset = 0,
+  style,
+  entrance,
+}: PageHeaderProps) {
+  const looks = useLooks(describeLooks)
+  const isMotionReduced = useReducedMotion()
+  const ownScroll = usePageHeaderScroll()
+  const { scrolledDown } = scroll ?? ownScroll
+  const [frameWidth, setFrameWidth] = useState(0)
+  const [places, setPlaces] = useState<HeaderPlaces | null>(null)
 
-  return (
-    <Breadcrumb>
-      <BreadcrumbList style={listLook}>
-        {leadingCrumbs.map(showLeadingCrumb)}
-        {showCurrentCrumb(currentCrumb)}
-      </BreadcrumbList>
-    </Breadcrumb>
-  )
-}
+  const hasTrail = crumbs.length > 1
+  const primaryAction = pickAction(primaryLabel, onPrimaryPress)
+  const secondaryAction = pickAction(secondaryLabel, onSecondaryPress)
 
-function showBanner(showsBanner: boolean, looks: Looks) {
-  if (showsBanner) {
-    return <View style={looks.banner} />
+  const topWords = {
+    title,
+    description,
+    primaryAction,
+    secondaryAction,
   }
 
-  return null
-}
-
-function showAvatar(picture: PageHeaderPicture | null, showsAvatar: boolean) {
-  const isPictureMissing = picture == null
-
-  if (isPictureMissing) {
-    return null
+  if (children == null) {
+    return (
+      <Entrance preset={entrance} style={[looks.still, style]}>
+        {hasTrail && (
+          <Breadcrumb
+            crumbs={crumbs}
+            entrance="none"
+            onCrumbPress={onCrumbPress}
+            style={looks.trail}
+          />
+        )}
+        <HeaderTop
+          {...topWords}
+          paddingTop={pickStillPadding(hasTrail)}
+          picture={picture}
+        />
+      </Entrance>
+    )
   }
 
-  const isAvatarHidden = showsAvatar == false
+  const barHeight = BAR_HEIGHT + topInset
+  const isPictureTravelling =
+    isMotionReduced == false && places?.picture != null && frameWidth > 0
+  let paddingTop = topInset + PAGE_PADDING
 
-  if (isAvatarHidden) {
-    return null
+  if (hasTrail) {
+    paddingTop = barHeight + BAR_GAP
   }
 
-  return (
-    <Avatar size="lg">
-      <AvatarImage alt={picture.imageLabel} src={picture.imageAddress} />
-      <AvatarFallback>{picture.fallbackLetters}</AvatarFallback>
-    </Avatar>
-  )
-}
-
-function showHeaderButton(button: PageHeaderButton) {
-  return (
-    <Button
-      key={button.id}
-      label={button.label}
-      onPress={button.onPress}
-      variant={button.variant}
+  const top = (
+    <HeaderTop
+      {...topWords}
+      isPictureGone={isPictureTravelling}
+      onMeasure={setPlaces}
+      paddingTop={paddingTop}
+      picture={picture}
     />
   )
-}
 
-function showCopy(copyBlock: PageHeaderCopy, looks: Looks) {
-  const titleLook = pickLineLook(looks.title, copyBlock.isCentered, looks)
-  const supportingLook = pickLineLook(
-    looks.supporting,
-    copyBlock.isCentered,
-    looks,
-  )
-  const blockLook = pickTitleBlockLook(copyBlock.isCentered, looks)
+  function rememberWidth(event: LayoutChangeEvent) {
+    setFrameWidth(event.nativeEvent.layout.width)
+  }
 
-  return (
-    <View style={blockLook}>
-      <Text accessibilityRole="header" style={titleLook}>
-        {copyBlock.title}
-      </Text>
+  function showPage() {
+    if (scroll != null) {
+      return (
+        <drawnTop.Provider value={top}>
+          <View style={looks.page}>{children}</View>
+        </drawnTop.Provider>
+      )
+    }
 
-      <Text style={supportingLook}>{copyBlock.supporting}</Text>
-    </View>
-  )
-}
+    const followScroll = Animated.event(
+      [{ nativeEvent: { contentOffset: { y: scrolledDown } } }],
+      { useNativeDriver: canUseNativeDriver() },
+    )
 
-function showActions(buttons: readonly PageHeaderButton[], looks: Looks) {
-  return <View style={looks.actions}>{buttons.map(showHeaderButton)}</View>
-}
-
-function showBesideOrCentered(parts: PageHeaderParts, looks: Looks) {
-  const shownCopy = showCopy(
-    {
-      isCentered: parts.isCentered,
-      supporting: parts.supporting,
-      title: parts.title,
-    },
-    looks,
-  )
-
-  const shownActions = showActions(parts.buttons, looks)
-
-  const isCentered = parts.isCentered
-
-  if (isCentered) {
     return (
-      <View style={looks.centeredColumn}>
-        {parts.picture}
-
-        {shownCopy}
-
-        {shownActions}
-      </View>
+      <Animated.ScrollView
+        onScroll={followScroll}
+        scrollEventThrottle={16}
+        style={looks.page}
+      >
+        {top}
+        {children}
+      </Animated.ScrollView>
     )
   }
 
   return (
-    <View style={looks.beside}>
-      <View style={looks.identity}>
-        {parts.picture}
+    <Entrance preset={entrance} style={[looks.frame, style]}>
+      <View onLayout={rememberWidth} style={looks.page}>
+        {showPage()}
 
-        {shownCopy}
-      </View>
-
-      {shownActions}
-    </View>
-  )
-}
-
-export function PageHeader({
-  crumbs,
-  layout,
-  picture,
-  primaryLabel,
-  secondaryLabel,
-  style,
-  description,
-  title,
-  entrance,
-  onPrimaryPress = ignorePress,
-  onSecondaryPress = ignorePress,
-}: PageHeaderProps) {
-  const looks = useLooks(describeLooks)
-  const showsBanner = layoutShowsBanner(layout)
-  const showsAvatar = layoutShowsAvatar(layout)
-  const isCentered = layoutIsCentered(layout)
-
-  const shownBanner = showBanner(showsBanner, looks)
-  const shownAvatar = showAvatar(picture, showsAvatar)
-  const shownCrumbs = showCrumbs(crumbs, isCentered, looks)
-
-  const headerButtons: readonly PageHeaderButton[] = [
-    {
-      id: 'secondary',
-      label: secondaryLabel,
-      onPress: onSecondaryPress,
-      variant: 'secondary',
-    },
-    {
-      id: 'primary',
-      label: primaryLabel,
-      onPress: onPrimaryPress,
-      variant: 'primary',
-    },
-  ]
-
-  const shownHeader = showBesideOrCentered(
-    {
-      buttons: headerButtons,
-      isCentered,
-      picture: shownAvatar,
-      supporting: description,
-      title,
-    },
-    looks,
-  )
-
-  return (
-    <Entrance preset={entrance} style={looks.header}>
-      <View style={style}>
-        {shownBanner}
-
-        <View style={looks.panel}>
-          {shownCrumbs}
-
-          {shownHeader}
-        </View>
+        <PageHeaderBar
+          crumbs={crumbs}
+          frameWidth={frameWidth}
+          height={barHeight}
+          onCrumbPress={onCrumbPress}
+          picture={picture}
+          places={places}
+          primaryAction={primaryAction}
+          scrolledDown={scrolledDown}
+          title={title}
+          topInset={topInset}
+        />
       </View>
     </Entrance>
   )
 }
 
-const bannerBandHeight = 160
-const headerBorderWidth = 1
-const headerFill = 1
-// With less room than this, the buttons wrap below instead of squeezing text.
-const identityComfortWidth = 280
+function pickAction(
+  label: string | undefined,
+  onPress: () => void,
+): PageHeaderAction | null {
+  if (label == null) {
+    return null
+  }
+
+  return { label, onPress }
+}
+
+function pickStillPadding(hasTrail: boolean): number {
+  if (hasTrail) {
+    return BAR_GAP
+  }
+
+  return PAGE_PADDING
+}
+
+interface HeaderTopProps {
+  title: string
+  description: string | undefined
+  picture: ReactNode
+  primaryAction: PageHeaderAction | null
+  secondaryAction: PageHeaderAction | null
+  paddingTop: number
+  // The picture on its way to the bar is drawn over the page, not in it.
+  isPictureGone?: boolean
+  onMeasure?: (places: HeaderPlaces) => void
+}
+
+interface MeasuredBox {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+// A phone shows the picture above the words. With more room they stand side by
+// side, and nobody has to choose a layout for that.
+function HeaderTop({
+  title,
+  description,
+  picture,
+  primaryAction,
+  secondaryAction,
+  paddingTop,
+  isPictureGone = false,
+  onMeasure,
+}: HeaderTopProps) {
+  const looks = useLooks(describeLooks)
+  const [pictureBox, setPictureBox] = useState<MeasuredBox | null>(null)
+  const [wordsBox, setWordsBox] = useState<MeasuredBox | null>(null)
+  const [titleBox, setTitleBox] = useState<MeasuredBox | null>(null)
+  const hasPicture = picture != null
+  const hasActions = primaryAction != null || secondaryAction != null
+
+  useEffect(
+    function tellPlaces() {
+      if (onMeasure == null || wordsBox == null || titleBox == null) {
+        return
+      }
+
+      const measuredPlaces: HeaderPlaces = {
+        picture: null,
+        titleEnd: wordsBox.y + titleBox.y + titleBox.height,
+        actionsEnd: wordsBox.y + wordsBox.height,
+      }
+
+      if (hasPicture) {
+        measuredPlaces.picture = pictureBox
+      }
+
+      onMeasure(measuredPlaces)
+    },
+    [hasPicture, onMeasure, pictureBox, titleBox, wordsBox],
+  )
+
+  function rememberPicture(event: LayoutChangeEvent) {
+    setPictureBox(event.nativeEvent.layout)
+  }
+
+  function rememberWords(event: LayoutChangeEvent) {
+    setWordsBox(event.nativeEvent.layout)
+  }
+
+  function rememberTitle(event: LayoutChangeEvent) {
+    setTitleBox(event.nativeEvent.layout)
+  }
+
+  return (
+    <View style={[looks.top, { paddingTop }]}>
+      {hasPicture && (
+        <View onLayout={rememberPicture} style={looks.picturePlace}>
+          {isPictureGone == false && (
+            <View style={looks.picture}>{picture}</View>
+          )}
+        </View>
+      )}
+
+      <View onLayout={rememberWords} style={looks.words}>
+        <Text
+          accessibilityRole="header"
+          onLayout={rememberTitle}
+          style={looks.title}
+        >
+          {title}
+        </Text>
+
+        {description != null && (
+          <Text style={looks.description}>{description}</Text>
+        )}
+
+        {hasActions && (
+          <View style={looks.actions}>
+            {primaryAction != null && (
+              <Button
+                entrance="none"
+                label={primaryAction.label}
+                onPress={primaryAction.onPress}
+                size="lg"
+                style={looks.mainAction}
+              />
+            )}
+            {secondaryAction != null && (
+              <Button
+                entrance="none"
+                label={secondaryAction.label}
+                onPress={secondaryAction.onPress}
+                size="lg"
+                variant="secondary"
+              />
+            )}
+          </View>
+        )}
+      </View>
+    </View>
+  )
+}
+
+const BAR_HEIGHT = 52
+const BAR_GAP = 8
+const PAGE_PADDING = 20
+const PICTURE_SHAPE = 16 / 10
+// With less room than both together, the words go under the picture.
+const LEAST_PICTURE_WIDTH = 240
+const LEAST_WORDS_WIDTH = 280
+// Beside the picture, the words take nearly all the room that is left.
+const WORDS_GROW = 6
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    header: {
+    still: {
       alignSelf: 'stretch',
-      width: '100%',
-      borderBottomWidth: headerBorderWidth,
-      borderBottomColor: design.border,
       backgroundColor: design.background,
     },
-    banner: {
-      height: bannerBandHeight,
-      width: '100%',
+    trail: {
+      marginTop: BAR_GAP,
+      marginHorizontal: PAGE_PADDING,
+    },
+    // Fills its place, and still listens to a height in your own style.
+    frame: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: 'auto',
+      overflow: 'hidden',
+      backgroundColor: design.background,
+    },
+    page: {
+      flex: 1,
+    },
+    top: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      columnGap: 28,
+      rowGap: 20,
+      paddingHorizontal: PAGE_PADDING,
+      paddingBottom: 24,
+    },
+    picturePlace: {
+      flexGrow: 1,
+      flexShrink: 1,
+      flexBasis: LEAST_PICTURE_WIDTH,
+      aspectRatio: PICTURE_SHAPE,
+    },
+    picture: {
+      flex: 1,
+      overflow: 'hidden',
+      borderRadius: design.radiusExtraLarge,
+      borderCurve: 'continuous',
       backgroundColor: design.secondary,
     },
-    panel: {
-      gap: design.dialogGap,
-      padding: design.dialogPadding,
-    },
-    crumbListCentered: {
-      justifyContent: 'center',
-    },
-    beside: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: design.dialogGap,
-      width: '100%',
-    },
-    identity: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      flexGrow: headerFill,
-      flexShrink: headerFill,
-      flexBasis: identityComfortWidth,
-      gap: design.dialogGap,
-    },
-    titleBlock: {
-      flexGrow: headerFill,
-      flexShrink: headerFill,
-      gap: design.captionGap,
-    },
-    titleBlockCentered: {
-      alignSelf: 'stretch',
-      gap: design.captionGap,
-    },
-    centeredColumn: {
-      alignItems: 'center',
-      gap: design.dialogGap,
-      width: '100%',
-    },
-    // On a phone a row wraps only when a second child may shrink as well.
-    actions: {
-      flexShrink: headerFill,
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      alignItems: 'center',
-      gap: design.actionGap,
+    words: {
+      flexGrow: WORDS_GROW,
+      flexShrink: 1,
+      flexBasis: LEAST_WORDS_WIDTH,
+      minWidth: 0,
     },
     title: {
       color: design.foreground,
       fontSize: design.pageTitleSize,
-      fontWeight: '600',
+      fontWeight: '700',
+      letterSpacing: -0.7,
+      lineHeight: design.pageTitleSize * 1.15,
     },
-    centeredLine: {
-      textAlign: 'center',
-    },
-    supporting: {
+    description: {
+      marginTop: 6,
       color: design.mutedForeground,
-      fontSize: design.labelSize,
+      fontSize: design.bodySize,
+      lineHeight: design.bodySize * 1.45,
+    },
+    actions: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: design.actionGap,
+      marginTop: 18,
+    },
+    mainAction: {
+      flexGrow: 1,
+      maxWidth: 320,
     },
   })
 
   return looks
-}
-
-type Looks = ReturnType<typeof describeLooks>
-
-function layoutShowsBanner(layout: PageHeaderLayout): boolean {
-  switch (layout) {
-    case 'banner':
-      return true
-
-    case 'bannerAvatar':
-      return true
-
-    case 'bannerCentered':
-      return true
-
-    case 'bannerAvatarCentered':
-      return true
-
-    case 'simple':
-      return false
-
-    case 'avatar':
-      return false
-  }
-}
-
-function layoutShowsAvatar(layout: PageHeaderLayout): boolean {
-  switch (layout) {
-    case 'avatar':
-      return true
-
-    case 'bannerAvatar':
-      return true
-
-    case 'bannerAvatarCentered':
-      return true
-
-    case 'simple':
-      return false
-
-    case 'banner':
-      return false
-
-    case 'bannerCentered':
-      return false
-  }
-}
-
-function layoutIsCentered(layout: PageHeaderLayout): boolean {
-  switch (layout) {
-    case 'bannerCentered':
-      return true
-
-    case 'bannerAvatarCentered':
-      return true
-
-    case 'simple':
-      return false
-
-    case 'avatar':
-      return false
-
-    case 'banner':
-      return false
-
-    case 'bannerAvatar':
-      return false
-  }
-}
-
-function listLeadingCrumbs(
-  crumbs: readonly PageHeaderCrumb[],
-): readonly PageHeaderCrumb[] {
-  const lastIndex = crumbs.length - 1
-
-  const hasNoLeadingCrumb = lastIndex <= 0
-
-  if (hasNoLeadingCrumb) {
-    return []
-  }
-
-  return crumbs.slice(0, lastIndex)
-}
-
-function readCurrentCrumb(
-  crumbs: readonly PageHeaderCrumb[],
-): PageHeaderCrumb | null {
-  const lastIndex = crumbs.length - 1
-  const currentCrumb = crumbs[lastIndex]
-
-  const isCurrentMissing = currentCrumb == null
-
-  if (isCurrentMissing) {
-    return null
-  }
-
-  return currentCrumb
-}
-
-function pickCrumbListLook(isCentered: boolean, looks: Looks) {
-  if (isCentered) {
-    return looks.crumbListCentered
-  }
-
-  return null
-}
-
-function pickLineLook(
-  lineLook: StyleProp<TextStyle>,
-  isCentered: boolean,
-  looks: Looks,
-) {
-  if (isCentered) {
-    return [lineLook, looks.centeredLine]
-  }
-
-  return lineLook
-}
-
-function pickTitleBlockLook(isCentered: boolean, looks: Looks) {
-  if (isCentered) {
-    return looks.titleBlockCentered
-  }
-
-  return looks.titleBlock
 }
 
 prepareLooks(describeLooks)

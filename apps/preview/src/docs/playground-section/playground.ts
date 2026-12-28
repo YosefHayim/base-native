@@ -139,7 +139,7 @@ export function listImportedNames(playground: Playground) {
     for (const [name, part] of Object.entries(parts)) {
       importedNames.set(part, { name, tag: name, importedAs: name, path })
 
-      // FilterBar.Root is called Root in the docs table.
+      // Card.Title would be called Title in the docs table.
       if (isGroupOfParts(part)) {
         for (const [innerName, innerPart] of Object.entries(part)) {
           const tag = `${name}.${innerName}`

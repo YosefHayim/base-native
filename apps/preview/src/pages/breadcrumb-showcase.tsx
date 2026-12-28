@@ -1,120 +1,118 @@
-import { Fragment, useState } from 'react'
+import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from 'touchmade/breadcrumb'
+import { Breadcrumb } from 'touchmade/breadcrumb'
+import { CrossFade } from 'touchmade/cross-fade'
 import { design } from 'touchmade/design'
+import { Icon } from 'touchmade/icon'
 
 import copy from '@/copy/breadcrumb.json'
 import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
-interface FolderRowProps {
-  name: string
-  hasLineAbove: boolean
-  onOpen: (name: string) => void
-}
+const wholeWay = [copy.homeFolder, ...copy.folders]
 
 export function BreadcrumbShowcase() {
-  const [depth, setDepth] = useState(3)
-  const trail = copy.showcaseTrail.slice(0, depth)
-  const earlierSteps = trail.slice(0, -1)
-  const currentStep = trail[trail.length - 1]
+  const [depth, setDepth] = useState(wholeWay.length)
+  const openFolders = wholeWay.slice(0, depth)
+  const folder = openFolders.at(-1) ?? copy.homeFolder
 
-  function showEarlierStep(step: { name: string }, position: number) {
-    function goToStep() {
-      setDepth(position + 1)
-    }
+  function goBackTo(folderId: string) {
+    const position = wholeWay.findIndex(function isFolder({ id }) {
+      return id == folderId
+    })
 
-    return (
-      <Fragment key={step.name}>
-        <BreadcrumbItem>
-          <BreadcrumbLink onPress={goToStep}>{step.name}</BreadcrumbLink>
-        </BreadcrumbItem>
-
-        <BreadcrumbSeparator />
-      </Fragment>
-    )
+    setDepth(position + 1)
   }
 
   function openNextFolder() {
     setDepth(depth + 1)
   }
 
-  function showRow(rowName: string, position: number) {
-    const nextStep = copy.showcaseTrail[depth]
-    const hasLineAbove = position > 0
-
-    if (nextStep != null && nextStep.name == rowName) {
-      return (
-        <FolderRow
-          hasLineAbove={hasLineAbove}
-          key={rowName}
-          name={rowName}
-          onOpen={openNextFolder}
-        />
-      )
-    }
-
-    return (
-      <Text key={rowName} style={[looks.file, hasLineAbove && looks.lineAbove]}>
-        {rowName}
-      </Text>
-    )
-  }
-
   return (
     <ShowcaseSheet>
-      <Breadcrumb entrance="none">
-        <BreadcrumbList>
-          {earlierSteps.map(showEarlierStep)}
+      <View style={looks.files}>
+        <Breadcrumb
+          crumbs={openFolders}
+          entrance="none"
+          onCrumbPress={goBackTo}
+        />
 
-          <BreadcrumbItem>
-            <BreadcrumbPage>{currentStep?.name}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+        <CrossFade name={folder.id}>
+          {folder.rows.map(function showRow(row) {
+            return (
+              <FileRow
+                detail={row.detail}
+                isFolder={row.id == wholeWay[depth]?.id}
+                key={row.id}
+                label={row.label}
+                onOpen={openNextFolder}
+              />
+            )
+          })}
+        </CrossFade>
 
-      <View style={looks.rows}>{currentStep?.rows.map(showRow)}</View>
+        <Text style={looks.hint}>{copy.showcaseHint}</Text>
+      </View>
     </ShowcaseSheet>
   )
 }
 
-function FolderRow({ name, hasLineAbove, onOpen }: FolderRowProps) {
-  function handlePress() {
-    onOpen(name)
+interface FileRowProps {
+  label: string
+  detail: string
+  isFolder: boolean
+  onOpen: () => void
+}
+
+function FileRow({ label, detail, isFolder, onOpen }: FileRowProps) {
+  if (isFolder) {
+    return (
+      <Pressable accessibilityRole="button" onPress={onOpen} style={looks.row}>
+        <Icon color={design.foreground} height={18} name="folder" width={18} />
+        <Text style={[looks.name, looks.folderName]}>{label}</Text>
+        <Text style={looks.detail}>{detail}</Text>
+      </Pressable>
+    )
   }
 
   return (
-    <Pressable accessibilityRole="button" onPress={handlePress}>
-      <Text style={[looks.folder, hasLineAbove && looks.lineAbove]}>
-        {name}/
+    <View style={looks.row}>
+      <Icon color={design.mutedForeground} height={18} name="file" width={18} />
+      <Text numberOfLines={1} style={looks.name}>
+        {label}
       </Text>
-    </Pressable>
+      <Text style={looks.detail}>{detail}</Text>
+    </View>
   )
 }
 
 const looks = StyleSheet.create({
-  rows: {
-    minHeight: 132,
+  files: {
+    gap: 6,
   },
-  folder: {
-    color: design.foreground,
-    fontSize: 15,
-    fontWeight: '600',
-    paddingVertical: 12,
-  },
-  file: {
-    color: design.mutedForeground,
-    fontSize: 15,
-    paddingVertical: 12,
-  },
-  lineAbove: {
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    height: 48,
     borderTopWidth: 1,
     borderTopColor: design.border,
+  },
+  name: {
+    flex: 1,
+    color: design.foreground,
+    fontSize: 15,
+  },
+  folderName: {
+    fontWeight: '600',
+  },
+  detail: {
+    color: design.mutedForeground,
+    fontSize: 13,
+    fontVariant: ['tabular-nums'],
+  },
+  hint: {
+    marginTop: 8,
+    color: design.mutedForeground,
+    fontSize: 13,
   },
 })

@@ -18,7 +18,6 @@ const READS_EVERY_FILE_WITHIN = 30_000
 // from. They are no words of a control.
 const FILES_WITH_NAMES = [
   'avatar-animals-parts.ts',
-  'avatar-characters-parts.ts',
   'avatar-forms-choices.ts',
   'avatar-signals.tsx',
   'avatar-worlds-scene.ts',

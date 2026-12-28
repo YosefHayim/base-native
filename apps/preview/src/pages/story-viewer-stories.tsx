@@ -1,4 +1,5 @@
 import copy from '@/copy/story-viewer.json'
+import { facesByName } from '@/docs/example-people'
 
 import {
   DippedScene,
@@ -16,6 +17,7 @@ export const studioStories = [
   {
     id: 'ines',
     name: ines.name,
+    person: facesByName[ines.name],
     note: ines.note,
     slides: [
       { id: 'wheel', content: <WheelScene />, ...ines.wheel },
