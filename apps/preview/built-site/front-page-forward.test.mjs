@@ -93,6 +93,31 @@ async function readRowPlace(page) {
   })
 }
 
+// A row rolls to its rest frame by frame, so a slow computer needs longer.
+async function waitForRestingRow(page) {
+  const row = page.locator('[data-room=night] [data-track]')
+
+  await row.evaluate(async function restForTenFrames(track) {
+    let framesAtRest = 0
+    let lastPlace = track.style.transform
+
+    while (framesAtRest < 10) {
+      await new Promise(function afterThisFrame(finish) {
+        requestAnimationFrame(finish)
+      })
+
+      framesAtRest += 1
+
+      if (track.style.transform != lastPlace) {
+        framesAtRest = 0
+        lastPlace = track.style.transform
+      }
+    }
+  })
+
+  return readRowPlace(page)
+}
+
 async function readSlider(slider) {
   return Number(await slider.getAttribute('aria-valuenow'))
 }
@@ -146,7 +171,7 @@ describe('a part in the middle of the front page', function describeForwardPart(
 
     await slider.focus()
 
-    const rowPlace = await readRowPlace(page)
+    const rowPlace = await waitForRestingRow(page)
     const valueBefore = await readSlider(slider)
 
     for (let press = 0; press < 8; press += 1) {
@@ -174,7 +199,7 @@ describe('a part in the middle of the front page', function describeForwardPart(
 
     const { x, y, width, height } = await slider.boundingBox()
     const middle = { x: x + width / 2, y: y + height / 2 }
-    const rowPlace = await readRowPlace(page)
+    const rowPlace = await waitForRestingRow(page)
     const valueBefore = await readSlider(slider)
 
     await page.mouse.move(middle.x, middle.y)
@@ -277,7 +302,7 @@ describe('a part in the middle of the front page', function describeForwardPart(
     await page.mouse.up()
     await page.mouse.move(middle.x, middle.y, { steps: 8 })
 
-    const rowPlace = await readRowPlace(page)
+    const rowPlace = await waitForRestingRow(page)
 
     await page.mouse.move(middle.x + 300, middle.y, { steps: 10 })
 
