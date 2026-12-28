@@ -1,0 +1,152 @@
+import { expect, test } from 'vitest'
+import { placeKid } from './kid-stance'
+import { ninjaScene } from './ninja-scene'
+import {
+  growClouds,
+  NIGHT_SECONDS,
+  placeRunningNinja,
+  SMOKE_SPREADS,
+} from './ninja-to-dark'
+import {
+  DAY_SECONDS,
+  findHeldPlace,
+  placeCaughtNinja,
+  pullNightTogether,
+} from './ninja-to-light'
+import { reachWithArms } from './skeleton-kid'
+import { type PlacedSceneMoment, RESTING_PROMISE } from './theme-scene'
+
+const SCREENS = [
+  { width: 320, height: 568, button: { x: 284, y: 36 } },
+  { width: 390, height: 844, button: { x: 354, y: 700 } },
+  { width: 1440, height: 900, button: { x: 1404, y: 36 } },
+]
+const PICTURES_PER_SECOND = 60
+
+function listMoments(length: number): number[] {
+  return [...Array(Math.floor(length * PICTURES_PER_SECOND)).keys()].map(
+    function toSeconds(picture) {
+      return picture / PICTURES_PER_SECOND
+    },
+  )
+}
+
+function describeMoment(
+  screen: (typeof SCREENS)[number],
+  isGettingDark: boolean,
+  time: number,
+): PlacedSceneMoment {
+  return {
+    ...screen,
+    isGettingDark,
+    isMirrored: false,
+    promise: RESTING_PROMISE,
+    action: { kind: 'pressed', time },
+  }
+}
+
+test('he runs with his feet on the nearer edge of the screen', function runsOnEdge() {
+  for (const screen of SCREENS) {
+    const isOnUpperEdge = screen.button.y < screen.height / 2
+
+    for (const seconds of [0.3, 0.45, 0.6, 0.75, 0.9]) {
+      const ninja = placeRunningNinja(seconds, screen)
+
+      if (ninja == null) {
+        throw new Error('He should be running now')
+      }
+
+      const { leftFoot, rightFoot } = ninja.stance
+      const lowestFoot = Math.max(leftFoot.y, rightFoot.y) * ninja.scale
+      let foot = ninja.pelvis.y + lowestFoot
+      let edge = screen.height
+
+      if (isOnUpperEdge) {
+        foot = ninja.pelvis.y - lowestFoot
+        edge = 0
+      }
+
+      expect(ninja.rolled).toBe(180 * Number(isOnUpperEdge))
+      expect(Math.abs(foot - edge)).toBeLessThan(2 * ninja.scale)
+    }
+  }
+})
+
+test('the page only changes after he is gone', function changesUnseen() {
+  for (const screen of SCREENS) {
+    for (const seconds of listMoments(NIGHT_SECONDS)) {
+      if (placeRunningNinja(seconds, screen) != null) {
+        const moment = describeMoment(screen, true, seconds / NIGHT_SECONDS)
+
+        expect(ninjaScene.draw(moment).pieces).toEqual([{ page: 'old' }])
+      }
+    }
+  }
+})
+
+test('the smoke only grows, and reaches every corner', function growsSmoke() {
+  for (const screen of SCREENS) {
+    let radiusBefore = 0
+
+    for (const seconds of listMoments(SMOKE_SPREADS.end)) {
+      const [firstCloud] = growClouds(seconds, screen)
+      const radius = firstCloud?.radius ?? 0
+
+      expect(radius).toBeGreaterThanOrEqual(radiusBefore)
+      radiusBefore = radius
+    }
+
+    const lastClouds = growClouds(SMOKE_SPREADS.end, screen)
+
+    for (const x of [0, screen.width]) {
+      for (const y of [0, screen.height]) {
+        const isCovered = lastClouds.some(function coversCorner(cloud) {
+          return Math.hypot(cloud.x - x, cloud.y - y) < cloud.radius
+        })
+
+        expect(isCovered).toBe(true)
+      }
+    }
+  }
+})
+
+test('the whole night ends up in his hands', function gathersNight() {
+  for (const screen of SCREENS) {
+    const held = findHeldPlace(screen)
+    const ninja = placeCaughtNinja(1.2, screen)
+
+    for (const point of pullNightTogether(1.2, screen)) {
+      expect(Math.hypot(point.x - held.x, point.y - held.y)).toBeLessThan(0.01)
+    }
+
+    if (ninja == null) {
+      throw new Error('He should hold the night now')
+    }
+
+    const { left, right } = reachWithArms(placeKid(ninja.stance, ninja))
+    const reach = 13 * ninja.scale
+
+    for (const { end } of [left, right]) {
+      expect(Math.hypot(end.x - held.x, end.y - held.y)).toBeLessThan(reach)
+    }
+  }
+})
+
+test('the button always shows the sun, the moon or two eyes', function isNeverEmpty() {
+  for (const screen of SCREENS) {
+    for (const [isGettingDark, length] of [
+      [true, NIGHT_SECONDS],
+      [false, DAY_SECONDS],
+    ] as const) {
+      for (const seconds of listMoments(length)) {
+        const moment = describeMoment(screen, isGettingDark, seconds / length)
+        const [hoodArt] = ninjaScene.draw(moment).art.slice(-1)
+        const hood = hoodArt?.shapes ?? []
+        const coversSign = (hood[0]?.clip?.height ?? 0) > 0
+
+        // The sign is always drawn. The hood above it brings its own eyes.
+        expect(coversSign == false || hood.length > 4).toBe(true)
+      }
+    }
+  }
+})

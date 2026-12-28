@@ -3,9 +3,11 @@ import { ballScene } from './ball-scene'
 import { catScene } from './cat-scene'
 import { clapScene } from './clap-scene'
 import { letterScene } from './letter-scene'
+import { ninjaScene } from './ninja-scene'
 import { octopusScene } from './octopus-scene'
 import { penguinScene } from './penguin-scene'
 import type { PlayableScene } from './playable-scene'
+import { samuraiScene } from './samurai-scene'
 import { screwScene } from './screw-scene'
 import { signScene } from './sign-scene'
 import { skaterScene } from './skater-scene'
@@ -17,6 +19,8 @@ import { zipScene } from './zip-scene'
 // so the others are never copied into it.
 export const THEME_SCENES: readonly PlayableScene[] = [
   skeletonScene,
+  samuraiScene,
+  ninjaScene,
   screwScene,
   swallowScene,
   airCushionScene,
