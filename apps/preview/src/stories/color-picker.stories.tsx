@@ -1,164 +1,34 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
 import { expect } from 'storybook/test'
-import {
-  ColorPicker,
-  ColorPickerAlphaSlider,
-  ColorPickerHueSlider,
-  ColorPickerReadout,
-  ColorPickerSwatches,
-  type ColorSwatch,
-} from 'touchmade/color-picker'
 
 import copy from '@/copy/color-picker.json'
-import { ColorPickerPreview } from '@/pages/color-picker-preview'
+import { ColorPickerShowcase } from '@/pages/color-picker-showcase'
+import {
+  CalendarColor,
+  LampColor,
+  MarkerColor,
+} from '@/pages/color-picker-uses'
 
-type SwatchFlow = 'grid' | 'strip'
-
-type SwatchSize = 'sm' | 'md'
-
-interface SwatchStory {
-  caption: string | null
-  flow: SwatchFlow
-  size: SwatchSize
-  swatches: readonly ColorSwatch[]
+function showAccent() {
+  return <ColorPickerShowcase />
 }
 
-function readFirstSwatch(swatches: readonly ColorSwatch[]): ColorSwatch {
-  const firstSwatch = swatches[0]
-
-  const isMissing = firstSwatch == null
-
-  if (isMissing) {
-    throw new Error('color list is empty')
-  }
-
-  return firstSwatch
+function showCalendar() {
+  return <CalendarColor />
 }
 
-function isPlaySwatch(swatch: ColorSwatch) {
-  return swatch.name == copy.playSwatchName
+function showMarker() {
+  return <MarkerColor />
 }
 
-function readPlaySwatch(swatches: readonly ColorSwatch[]): ColorSwatch {
-  const playSwatch = swatches.find(isPlaySwatch)
-
-  const isMissing = playSwatch == null
-
-  if (isMissing) {
-    throw new Error('play swatch missing')
-  }
-
-  return playSwatch
-}
-
-function showSwatchPicker(story: SwatchStory) {
-  const firstSwatch = readFirstSwatch(story.swatches)
-
-  return (
-    <ColorPicker defaultValue={firstSwatch.name} swatches={story.swatches}>
-      <ColorPickerSwatches
-        caption={story.caption}
-        layout={story.flow}
-        size={story.size}
-      />
-      <ColorPickerReadout label={copy.colorLabel} />
-    </ColorPicker>
-  )
-}
-
-function showSwatches() {
-  return showSwatchPicker({
-    caption: null,
-    flow: 'grid',
-    size: 'md',
-    swatches: copy.swatchGrid,
-  })
-}
-
-function showSavedSmall() {
-  return showSwatchPicker({
-    caption: copy.savedLabel,
-    flow: 'strip',
-    size: 'sm',
-    swatches: copy.savedSwatches,
-  })
-}
-
-function showSavedMedium() {
-  return showSwatchPicker({
-    caption: copy.savedLabel,
-    flow: 'strip',
-    size: 'md',
-    swatches: copy.savedSwatches,
-  })
-}
-
-function showBrand() {
-  return showSwatchPicker({
-    caption: null,
-    flow: 'strip',
-    size: 'md',
-    swatches: copy.brandSwatches,
-  })
-}
-
-function showGray() {
-  return showSwatchPicker({
-    caption: null,
-    flow: 'strip',
-    size: 'md',
-    swatches: copy.graySwatches,
-  })
-}
-
-function showPalette() {
-  return showSwatchPicker({
-    caption: null,
-    flow: 'grid',
-    size: 'md',
-    swatches: copy.paletteSwatches,
-  })
-}
-
-function showMinimal() {
-  return (
-    <ColorPicker
-      defaultValue={copy.fieldSwatch.name}
-      swatches={[copy.fieldSwatch]}
-    >
-      <ColorPickerHueSlider label={copy.hueLabel} />
-      <ColorPickerAlphaSlider label={copy.alphaLabel} />
-      <ColorPickerReadout label={copy.colorLabel} />
-    </ColorPicker>
-  )
-}
-
-function showHue() {
-  return (
-    <ColorPicker
-      defaultValue={copy.fieldSwatch.name}
-      swatches={[copy.fieldSwatch]}
-    >
-      <ColorPickerHueSlider label={copy.hueLabel} />
-    </ColorPicker>
-  )
-}
-
-function showAlpha() {
-  return (
-    <ColorPicker
-      defaultValue={copy.fieldSwatch.name}
-      swatches={[copy.fieldSwatch]}
-    >
-      <ColorPickerAlphaSlider label={copy.alphaLabel} />
-    </ColorPicker>
-  )
+function showLamp() {
+  return <LampColor />
 }
 
 const meta = {
   title: 'Color picker',
-  component: ColorPickerPreview,
-} satisfies Meta<typeof ColorPickerPreview>
+  component: LampColor,
+} satisfies Meta<typeof LampColor>
 
 export default meta
 
@@ -166,53 +36,78 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-async function pressTheYellowSwatch({ canvas, userEvent }: PlayStep) {
-  const firstSwatch = readFirstSwatch(copy.swatchGrid)
-  const playSwatch = readPlaySwatch(copy.swatchGrid)
-  const swatchButton = canvas.getByRole('button', { name: playSwatch.name })
+async function chooseAnotherCalendarColor({ canvas, userEvent }: PlayStep) {
+  const pine = canvas.getByRole('button', { name: 'Pine' })
+  const plum = canvas.getByRole('button', { name: 'Plum' })
 
-  await expect(canvas.getByText(firstSwatch.hex)).toBeVisible()
+  await expect(plum).toHaveAttribute('aria-selected', 'true')
 
-  await userEvent.click(swatchButton)
+  await userEvent.click(pine)
 
-  await expect(canvas.getByText(playSwatch.hex)).toBeVisible()
+  await expect(pine).toHaveAttribute('aria-selected', 'true')
+  await expect(plum).toHaveAttribute('aria-selected', 'false')
 }
 
-export const Solid: Story = {}
+// The slider draws its thumb anew once it knows how long its track is.
+async function waitForFirstLayout() {
+  function waitForFrame(finish: (time: number) => void) {
+    requestAnimationFrame(finish)
+  }
 
-export const Swatches: Story = {
-  render: showSwatches,
-  play: pressTheYellowSwatch,
+  await new Promise(waitForFrame)
+  await new Promise(waitForFrame)
 }
 
-export const SavedSmall: Story = {
-  render: showSavedSmall,
+async function makeTheMarkerStronger({ canvas, userEvent }: PlayStep) {
+  await waitForFirstLayout()
+
+  const strength = canvas.getByRole('slider', {
+    name: copy.markerStrengthLabel,
+  })
+
+  await expect(strength).toHaveAttribute('aria-valuenow', '60')
+
+  strength.focus()
+  await userEvent.keyboard('{End}')
+
+  await expect(strength).toHaveAttribute('aria-valuenow', '100')
 }
 
-export const SavedMedium: Story = {
-  render: showSavedMedium,
+async function readTheColorOfTheLamp({ canvas, userEvent }: PlayStep) {
+  await waitForFirstLayout()
+  await expect(canvas.getByText(copy.lampSwatch.hex)).toBeVisible()
+
+  await userEvent.click(canvas.getByRole('button', { name: copy.rgbFormat }))
+  await expect(canvas.getByText('rgb(255, 179, 71)')).toBeVisible()
+
+  canvas.getByRole('slider', { name: copy.lampHueLabel }).focus()
+  await userEvent.keyboard('{Home}')
+
+  await expect(canvas.getByText('rgb(255, 71, 71)')).toBeVisible()
 }
 
-export const Brand: Story = {
-  render: showBrand,
+async function readThePressedSwatch({ canvas, userEvent }: PlayStep) {
+  await expect(canvas.getByText('#1F6F5C')).toBeVisible()
+  await userEvent.click(canvas.getByRole('button', { name: 'Harbour' }))
+  await expect(canvas.getByText('#24527A')).toBeVisible()
 }
 
-export const Gray: Story = {
-  render: showGray,
+export const PressedSwatchIsWritten: Story = {
+  render: showAccent,
+  play: readThePressedSwatch,
 }
 
-export const Minimal: Story = {
-  render: showMinimal,
+export const CalendarOfAChoir: Story = {
+  render: showCalendar,
+  play: chooseAnotherCalendarColor,
 }
 
-export const Hue: Story = {
-  render: showHue,
+export const TextMarker: Story = {
+  render: showMarker,
+  play: makeTheMarkerStronger,
 }
 
-export const Alpha: Story = {
-  render: showAlpha,
-}
-
-export const Palette: Story = {
-  render: showPalette,
+export const LampInTheHall: Story = {
+  render: showLamp,
+  play: readTheColorOfTheLamp,
 }

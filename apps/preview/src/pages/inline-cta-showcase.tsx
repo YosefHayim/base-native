@@ -1,62 +1,55 @@
-import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
-import { Button } from 'touchmade/button'
+import { StyleSheet, Text, View } from 'react-native'
+import { design } from 'touchmade/design'
 import { InlineCta } from 'touchmade/inline-cta'
 
 import copy from '@/copy/inline-cta.json'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
 
 export function InlineCtaShowcase() {
-  const [attempt, setAttempt] = useState(0)
-  const [isSubscribed, setIsSubscribed] = useState(false)
-
-  function rememberSubscription() {
-    setIsSubscribed(true)
-  }
-
-  function startOver() {
-    setAttempt(attempt + 1)
-    setIsSubscribed(false)
-  }
-
   return (
-    <View style={looks.column}>
+    <ShowcaseSheet>
+      <View style={looks.words}>
+        <Text style={looks.evening}>{copy.showcaseEvening}</Text>
+        <Text style={looks.place}>{copy.showcasePlace}</Text>
+      </View>
+
       <InlineCta
-        confirmation={copy.showcaseConfirmation}
+        actionLabel={copy.remindAction}
+        description={copy.remindDescription}
+        doneLabel={copy.remindDone}
         entrance="none"
-        fieldLabel={copy.showcaseField}
-        key={attempt}
-        layout="email"
-        onSubmit={rememberSubscription}
-        placeholder={copy.showcasePlaceholder}
-        submitLabel={copy.showcaseSubmit}
-        description={copy.showcaseSupporting}
-        title={copy.showcaseTitle}
+        icon="bell"
+        onUndo={forgetReminder}
+        title={copy.remindTitle}
       />
 
-      <View style={looks.undoSlot}>
-        {isSubscribed && (
-          <Button
-            label={copy.showcaseAgain}
-            onPress={startOver}
-            size="sm"
-            variant="ghost"
-          />
-        )}
-      </View>
-    </View>
+      <Text style={looks.line}>{copy.showcaseLine}</Text>
+    </ShowcaseSheet>
   )
 }
 
+// The prompt keeps the answer itself here. An app removes its reminder.
+function forgetReminder() {}
+
 const looks = StyleSheet.create({
-  column: {
-    width: '100%',
-    maxWidth: 460,
-    alignItems: 'center',
+  words: {
+    gap: 4,
   },
-  // Out of flow below the box, so the box alone sits in the middle.
-  undoSlot: {
-    position: 'absolute',
-    top: '100%',
-    paddingTop: 4,
+  evening: {
+    color: design.foreground,
+    fontSize: 20,
+    fontWeight: '600',
+    letterSpacing: -0.3,
+    lineHeight: 26,
+  },
+  place: {
+    color: design.mutedForeground,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  line: {
+    color: design.foreground,
+    fontSize: 15,
+    lineHeight: 23,
   },
 })

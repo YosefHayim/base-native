@@ -1,374 +1,284 @@
-import { createContext, type ReactNode, useContext } from 'react'
+import { useState } from 'react'
 import {
+  type LayoutChangeEvent,
   Pressable,
-  type PressableStateCallbackType,
   type StyleProp,
   StyleSheet,
-  type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
+import {
+  type Crumb,
+  EARLIER_PAGES_WIDTH,
+  EarlierPages,
+} from './breadcrumb-earlier'
+import { countFoldedCrumbs, guessFoldedCrumbs } from './breadcrumb-fold'
+import { englishBreadcrumbWords } from './breadcrumb-words'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
-import { ChevronRightMark, EllipsisMark } from './marks'
+import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { Text } from './text'
+import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
 
-// The app's list of words knows the words of the controls it uses, and no others.
-declare module './language' {
-  interface WordsOfControls {
-    breadcrumb: BreadcrumbWords
-  }
-}
-
-interface BreadcrumbWords {
-  breadcrumb: string
-  more: string
-}
-
-const englishWords = {
-  // Only heard, with a screen reader.
-  breadcrumb: 'breadcrumb',
-  more: 'More',
-}
-
-type BreadcrumbDivider = 'chevron' | 'slash'
-type BreadcrumbVariant = 'text' | 'line' | 'button'
-
-interface BreadcrumbShare {
-  divider: BreadcrumbDivider
-  look: BreadcrumbVariant
-}
-
 interface BreadcrumbProps {
-  children: ReactNode
+  // From the first page to this one, so the last is where people are.
+  crumbs: readonly Crumb[]
+  onCrumbPress?: (id: string) => void
   style?: StyleProp<ViewStyle>
-  divider?: BreadcrumbDivider
-  variant?: BreadcrumbVariant
   entrance?: EntrancePreset
 }
 
-interface BreadcrumbListProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface BreadcrumbItemProps {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface BreadcrumbLinkLabelProps {
-  children: ReactNode
-}
-
-interface BreadcrumbLinkProps {
-  children: ReactNode
-  onPress?: () => void
-  style?: StyleProp<ViewStyle>
-}
-
-interface BreadcrumbPageProps {
-  children: ReactNode
-  style?: StyleProp<TextStyle>
-}
-
-interface MutedMarkProps {
-  mark: ReactNode
-}
-
-interface DividerMarkProps {
-  divider: BreadcrumbDivider
-}
-
-interface BreadcrumbSeparatorProps {
-  children?: ReactNode
-  style?: StyleProp<ViewStyle>
-}
-
-interface BreadcrumbEllipsisProps {
-  style?: StyleProp<ViewStyle>
-}
+function ignorePress() {}
 
 export function Breadcrumb({
-  children,
+  crumbs,
+  onCrumbPress = ignorePress,
   style,
-  divider = 'chevron',
-  variant = 'text',
   entrance,
 }: BreadcrumbProps) {
   const looks = useLooks(describeLooks)
-  const share: BreadcrumbShare = { divider, look: variant }
-  const trailLook = pickTrailLook(variant, style, looks)
-  const words = useWords('breadcrumb', englishWords)
+  const words = useWords('breadcrumb', englishBreadcrumbWords)
+  const [roomWidth, setRoomWidth] = useState(0)
+  const [widths, setWidths] = useState<Readonly<Record<string, number>>>({})
+  const foldedCount = countFolded()
+  const shownCrumbs = crumbs.slice(foldedCount)
 
-  const isTrailLookMissing = trailLook == null
+  function countFolded() {
+    const crumbWidths: number[] = []
 
-  if (isTrailLookMissing) {
-    return (
-      <Entrance preset={entrance}>
-        <sharedBreadcrumb.Provider value={share}>
-          <View accessibilityLabel={words.breadcrumb}>{children}</View>
-        </sharedBreadcrumb.Provider>
-      </Entrance>
-    )
+    for (const [position, crumb] of crumbs.entries()) {
+      const width = widths[writeCrumbKey(crumb, position)]
+
+      if (width == null || roomWidth == 0) {
+        return guessFoldedCrumbs(crumbs.length)
+      }
+
+      crumbWidths.push(width)
+    }
+
+    return countFoldedCrumbs({
+      crumbWidths,
+      roomWidth,
+      foldButtonWidth: EARLIER_PAGES_WIDTH,
+    })
+  }
+
+  function rememberRoom(event: LayoutChangeEvent) {
+    setRoomWidth(event.nativeEvent.layout.width)
+  }
+
+  function rememberWidth(crumbKey: string, width: number) {
+    setWidths(function addWidth(knownWidths) {
+      return { ...knownWidths, [crumbKey]: Math.ceil(width) }
+    })
   }
 
   return (
-    <Entrance preset={entrance}>
-      <sharedBreadcrumb.Provider value={share}>
-        <View accessibilityLabel={words.breadcrumb} style={trailLook}>
-          {children}
-        </View>
-      </sharedBreadcrumb.Provider>
+    <Entrance preset={entrance} style={[looks.trail, style]}>
+      <View
+        accessibilityLabel={words.breadcrumb}
+        aria-label={words.breadcrumb}
+        onLayout={rememberRoom}
+        role="navigation"
+        style={looks.line}
+      >
+        <EarlierPages
+          crumbs={crumbs}
+          foldedCount={foldedCount}
+          onCrumbPress={onCrumbPress}
+        />
+
+        {shownCrumbs.map(function showCrumb(crumb, position) {
+          return (
+            <CrumbOnLine
+              crumb={crumb}
+              hasArrow={position > 0}
+              isAtEdge={position == 0 && foldedCount == 0}
+              isThisPage={position == shownCrumbs.length - 1}
+              key={crumb.id}
+              onPress={onCrumbPress}
+            />
+          )
+        })}
+      </View>
+
+      <View
+        accessibilityElementsHidden
+        aria-hidden
+        importantForAccessibility="no-hide-descendants"
+        pointerEvents="none"
+        style={looks.ruler}
+      >
+        {crumbs.map(function measureCrumb(crumb, position) {
+          const crumbKey = writeCrumbKey(crumb, position)
+
+          return (
+            <View
+              key={crumbKey}
+              onLayout={function rememberCrumb(event: LayoutChangeEvent) {
+                rememberWidth(crumbKey, event.nativeEvent.layout.width)
+              }}
+              style={looks.crumb}
+            >
+              {position > 0 && <NextMark />}
+              <CrumbWords
+                isThisPage={position == crumbs.length - 1}
+                label={crumb.label}
+              />
+            </View>
+          )
+        })}
+      </View>
     </Entrance>
   )
 }
 
-export function BreadcrumbList({ children, style }: BreadcrumbListProps) {
-  const looks = useLooks(describeLooks)
-
-  return <View style={[looks.list, style]}>{children}</View>
+// Another name, and the last place with its heavier letters, change the width.
+function writeCrumbKey(crumb: Crumb, position: number): string {
+  return `${position} ${crumb.id} ${crumb.label}`
 }
 
-export function BreadcrumbItem({ children, style }: BreadcrumbItemProps) {
-  const looks = useLooks(describeLooks)
-  const share = useContext(sharedBreadcrumb)
-  const crumbLook = pickCrumbLook(share.look, style, looks)
-
-  return <View style={crumbLook}>{children}</View>
+interface CrumbOnLineProps {
+  crumb: Crumb
+  hasArrow: boolean
+  // Its first letter then stands exactly where the page's words start.
+  isAtEdge: boolean
+  isThisPage: boolean
+  onPress: (id: string) => void
 }
 
-function BreadcrumbLinkLabel({ children }: BreadcrumbLinkLabelProps) {
-  const looks = useLooks(describeLooks)
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
-    return <Text style={looks.mutedLabel}>{children}</Text>
-  }
-
-  return children
-}
-
-export function BreadcrumbLink({
-  children,
+function CrumbOnLine({
+  crumb,
+  hasArrow,
+  isAtEdge,
+  isThisPage,
   onPress,
-  style,
-}: BreadcrumbLinkProps) {
+}: CrumbOnLineProps) {
   const looks = useLooks(describeLooks)
 
-  function handleLinkPress() {
-    const isMissingPress = onPress == null
-
-    if (isMissingPress) {
-      return
-    }
-
-    onPress()
+  function goToPage() {
+    onPress(crumb.id)
   }
 
-  function pickLinkLook({ pressed }: PressableStateCallbackType) {
-    if (pressed) {
-      return [looks.link, looks.linkPressed, style]
-    }
-
-    return [looks.link, style]
+  if (isThisPage) {
+    return (
+      <View
+        aria-current="page"
+        style={[looks.crumb, looks.thisCrumb, isAtEdge && looks.atEdge]}
+      >
+        {hasArrow && <NextMark />}
+        <CrumbWords isThisPage label={crumb.label} />
+      </View>
+    )
   }
 
   return (
-    <Pressable
-      accessibilityRole="link"
-      onPress={handleLinkPress}
-      style={pickLinkLook}
-    >
-      <BreadcrumbLinkLabel>{children}</BreadcrumbLinkLabel>
-    </Pressable>
+    <View style={[looks.crumb, isAtEdge && looks.atEdge]}>
+      {hasArrow && <NextMark />}
+      <Pressable accessibilityRole="link" onPress={goToPage}>
+        {function showWords({ pressed }) {
+          return (
+            <CrumbWords
+              isPressed={pressed}
+              isThisPage={false}
+              label={crumb.label}
+            />
+          )
+        }}
+      </Pressable>
+    </View>
   )
 }
 
-export function BreadcrumbPage({ children, style }: BreadcrumbPageProps) {
+interface CrumbWordsProps {
+  label: string
+  isThisPage: boolean
+  isPressed?: boolean
+}
+
+function CrumbWords({ label, isThisPage, isPressed = false }: CrumbWordsProps) {
   const looks = useLooks(describeLooks)
 
   return (
     <Text
-      accessibilityRole="link"
-      accessibilityState={{ disabled: true }}
-      style={[looks.pageLabel, style]}
+      numberOfLines={1}
+      style={[
+        looks.words,
+        isThisPage && looks.wordsHere,
+        isPressed && looks.wordsPressed,
+      ]}
     >
-      {children}
+      {label}
     </Text>
   )
 }
 
-function MutedMark({ mark }: MutedMarkProps) {
-  const looks = useLooks(describeLooks)
-
-  return (
-    <Text accessible={false} style={looks.mutedLabel}>
-      {mark}
-    </Text>
-  )
-}
-
-function pickSeparatorChildren(
-  children: ReactNode,
-  divider: BreadcrumbDivider,
-): ReactNode {
-  const isChildrenMissing = children == null
-
-  if (isChildrenMissing) {
-    return <DividerMark divider={divider} />
-  }
-
-  const isStringChild = typeof children == 'string'
-
-  if (isStringChild) {
-    return <MutedMark mark={children} />
-  }
-
-  return children
-}
-
-export function BreadcrumbSeparator({
-  children,
-  style,
-}: BreadcrumbSeparatorProps) {
-  const looks = useLooks(describeLooks)
-  const share = useContext(sharedBreadcrumb)
-  const separatorChildren = pickSeparatorChildren(children, share.divider)
-
-  return (
-    <View
-      accessibilityRole="none"
-      accessible={false}
-      style={[looks.markRow, style]}
-    >
-      {separatorChildren}
-    </View>
-  )
-}
-
-export function BreadcrumbEllipsis({ style }: BreadcrumbEllipsisProps) {
-  const looks = useLooks(describeLooks)
+function NextMark() {
   const design = useDesign()
-  const words = useWords('breadcrumb', englishWords)
+  const isRightToLeft = useRightToLeft()
 
-  return (
-    <View
-      accessibilityLabel={words.more}
-      accessible={true}
-      style={[looks.markRow, style]}
-    >
-      <EllipsisMark color={design.mutedForeground} />
-    </View>
-  )
+  if (isRightToLeft) {
+    return <ChevronLeftMark color={design.mutedForeground} size={14} />
+  }
+
+  return <ChevronRightMark color={design.mutedForeground} size={14} />
 }
 
-const trailRuleWidth = 1
+const LINE_HEIGHT = 44
 
 function describeLooks(design: Design) {
   const looks = StyleSheet.create({
-    list: {
+    trail: {
+      alignSelf: 'stretch',
+      minWidth: 0,
+    },
+    line: {
       flexDirection: 'row',
-      flexWrap: 'wrap',
       alignItems: 'center',
-      gap: design.captionGap,
+      minHeight: LINE_HEIGHT,
     },
     crumb: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: design.captionGap,
+      flexShrink: 0,
     },
-    plate: {
-      paddingHorizontal: design.actionGap,
-      paddingVertical: design.captionGap,
-      borderRadius: design.radiusMedium,
-      backgroundColor: design.secondary,
+    // A name longer than the whole line ends in dots.
+    thisCrumb: {
+      flexShrink: 1,
     },
-    line: {
-      alignSelf: 'stretch',
-      paddingVertical: design.actionGap,
-      borderTopWidth: trailRuleWidth,
-      borderBottomWidth: trailRuleWidth,
-      borderColor: design.border,
+    atEdge: {
+      marginStart: -design.captionGap,
     },
-    link: {
+    // Out of sight, it tells how wide every page would like to be.
+    ruler: {
+      position: 'absolute',
+      start: 0,
+      top: 0,
+      height: 0,
+      width: '100%',
       flexDirection: 'row',
-      alignItems: 'center',
+      overflow: 'hidden',
+      opacity: 0,
     },
-    linkPressed: {
-      opacity: 0.6,
-    },
-    markRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-    },
-    mutedLabel: {
+    words: {
+      flexShrink: 1,
+      paddingHorizontal: design.captionGap,
       color: design.mutedForeground,
       fontSize: design.labelSize,
+      lineHeight: LINE_HEIGHT,
     },
-    pageLabel: {
+    wordsHere: {
       color: design.foreground,
-      fontSize: design.labelSize,
-      fontWeight: '500',
+      fontWeight: '600',
+    },
+    wordsPressed: {
+      color: design.foreground,
     },
   })
 
   return looks
 }
-
-type Looks = ReturnType<typeof describeLooks>
-
-function pickTrailLook(
-  look: BreadcrumbVariant,
-  style: StyleProp<ViewStyle> | undefined,
-  looks: Looks,
-): StyleProp<ViewStyle> | null {
-  const isLine = look == 'line'
-
-  if (isLine) {
-    return [looks.line, style]
-  }
-
-  const isStyleMissing = style == null
-
-  if (isStyleMissing) {
-    return null
-  }
-
-  return style
-}
-
-function pickCrumbLook(
-  look: BreadcrumbVariant,
-  style: StyleProp<ViewStyle> | undefined,
-  looks: Looks,
-): StyleProp<ViewStyle> {
-  const isButton = look == 'button'
-
-  if (isButton) {
-    return [looks.crumb, looks.plate, style]
-  }
-
-  return [looks.crumb, style]
-}
-
-function DividerMark({ divider }: DividerMarkProps) {
-  const design = useDesign()
-  const isChevron = divider == 'chevron'
-
-  if (isChevron) {
-    return <ChevronRightMark color={design.mutedForeground} />
-  }
-
-  return <MutedMark mark="/" />
-}
-
-// Set once on the trail so each separator and crumb can read them.
-const sharedBreadcrumb = createContext<BreadcrumbShare>({
-  divider: 'chevron',
-  look: 'text',
-})
 
 prepareLooks(describeLooks)

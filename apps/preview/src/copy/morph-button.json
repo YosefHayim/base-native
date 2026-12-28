@@ -1,0 +1,168 @@
+{
+  "title": "Morph button",
+  "description": "The button itself becomes its menu, a small form or a question, and goes back into its shape. Its words stay in sight and turn into the title.",
+  "sampleLabel": "Morph button",
+  "showcase": {
+    "title": "Packing for Lisbon",
+    "line": "May 14 to 19, 2027",
+    "list": "Packing list",
+    "options": "List options",
+    "sort": "Sort by name",
+    "packAll": "Mark all as packed",
+    "unpackAll": "Mark none as packed",
+    "add": "Add a thing",
+    "addField": "What to pack",
+    "addPlaceholder": "Rain jacket",
+    "addConfirm": "Add",
+    "clear": "Empty the list",
+    "clearLine": "All {count} things leave the list. You can't bring them back.",
+    "clearConfirm": "Empty",
+    "empty": "Nothing to pack",
+    "again": "Start over",
+    "packed": "packed",
+    "things": [
+      { "id": "passport", "name": "Passport", "isPacked": true },
+      { "id": "charger", "name": "Phone charger", "isPacked": true },
+      { "id": "shoes", "name": "Walking shoes", "isPacked": false },
+      { "id": "glasses", "name": "Reading glasses", "isPacked": false }
+    ]
+  },
+  "exampleTitle": "What it becomes",
+  "exampleNote": "Press a button. Press beside it, or Escape, and it goes back.",
+  "menuName": "A menu",
+  "menuApi": "items",
+  "formName": "A small form",
+  "formApi": "children, confirmLabel",
+  "questionName": "A question",
+  "questionApi": "variant=\"destructive\"",
+  "iconName": "From an icon",
+  "iconApi": "layout=\"icon\"",
+  "newLabel": "New",
+  "note": "Note",
+  "photo": "Photo",
+  "recording": "Recording",
+  "folder": "Folder",
+  "rename": "Rename album",
+  "renameField": "Name",
+  "renameValue": "Harbor walks",
+  "renamePlaceholder": "Name of the album",
+  "save": "Save",
+  "delete": "Delete album",
+  "deleteLine": "The 48 photos stay in your library.",
+  "deleteConfirm": "Delete",
+  "moreLabel": "More",
+  "share": "Share",
+  "copyLink": "Copy link",
+  "pinToTop": "Pin to top",
+  "remove": "Remove",
+  "installCommand": "npx touchmade add morph-button",
+  "manualImport": "import { MorphButton } from 'touchmade/morph-button'",
+  "codeSample": "import { useState } from 'react'\nimport { MorphButton } from 'touchmade/morph-button'\nimport { TextField } from 'touchmade/text-field'\n\nexport function AlbumButtons() {\n  const [name, setName] = useState('Harbor walks')\n\n  function saveName() {\n    // Send the new name to your server.\n  }\n\n  function deleteAlbum() {\n    // Take the album away.\n  }\n\n  return (\n    <>\n      <MorphButton\n        label=\"New\"\n        icon=\"plus\"\n        items={[\n          { id: 'note', label: 'Note', icon: 'file-text' },\n          { id: 'photo', label: 'Photo', icon: 'camera' },\n        ]}\n      />\n\n      <MorphButton\n        label=\"Rename album\"\n        variant=\"secondary\"\n        confirmLabel=\"Save\"\n        onConfirm={saveName}\n      >\n        <TextField\n          label=\"Name\"\n          placeholder=\"Name of the album\"\n          value={name}\n          onChangeText={setName}\n        />\n      </MorphButton>\n\n      <MorphButton\n        label=\"Delete album\"\n        description=\"The 48 photos stay in your library.\"\n        variant=\"destructive\"\n        confirmLabel=\"Delete\"\n        onConfirm={deleteAlbum}\n      />\n    </>\n  )\n}",
+  "api": [
+    {
+      "name": "label",
+      "kind": "string",
+      "notes": "The words on the button. A form or a question keeps them as its title. Required."
+    },
+    {
+      "name": "icon",
+      "kind": "IconName",
+      "notes": "Before the words, or alone with layout 'icon'."
+    },
+    {
+      "name": "items",
+      "kind": "MorphButtonItem[]",
+      "notes": "Makes it a menu. Each item has id, label, and optionally icon, variant 'destructive', disabled and onPress."
+    },
+    {
+      "name": "title",
+      "kind": "string",
+      "notes": "Another title than the words of the button. A menu shows a title only with this."
+    },
+    {
+      "name": "description",
+      "kind": "string",
+      "notes": "A line under the title, such as what a question is about."
+    },
+    {
+      "name": "children",
+      "kind": "ReactNode",
+      "notes": "What the open button shows, such as one or two fields."
+    },
+    {
+      "name": "confirmLabel",
+      "kind": "string",
+      "notes": "Shows Cancel and this button at the end. Not shown on a menu."
+    },
+    {
+      "name": "confirmDisabled",
+      "kind": "boolean",
+      "notes": "Keeps the last button from being pressed. Default false."
+    },
+    {
+      "name": "onConfirm",
+      "kind": "() => void",
+      "notes": "The person pressed the last button. It closes then. To keep it open, hold open in your app."
+    },
+    {
+      "name": "cancelLabel",
+      "kind": "string",
+      "notes": "The words of the button that only closes. Default 'Cancel'."
+    },
+    {
+      "name": "open",
+      "kind": "boolean",
+      "notes": "Whether it is open, held by your app."
+    },
+    {
+      "name": "defaultOpen",
+      "kind": "boolean",
+      "notes": "Open at first when the button holds this itself. Default false."
+    },
+    {
+      "name": "onOpenChange",
+      "kind": "(isOpen: boolean) => void",
+      "notes": "It opens or closes, also by a press beside it, Escape or the back button."
+    },
+    {
+      "name": "align",
+      "kind": "'start' | 'center' | 'end'",
+      "notes": "The side of the button that stays where it is while it grows. Default 'start'."
+    },
+    {
+      "name": "panelWidth",
+      "kind": "number",
+      "notes": "How wide it is when it's open, never wider than the window. Default 220 for a menu and 300 for the rest."
+    },
+    {
+      "name": "layout",
+      "kind": "'label' | 'icon'",
+      "notes": "Icon shows only the icon. The label is then said. Default 'label'."
+    },
+    {
+      "name": "variant",
+      "kind": "'primary' | 'secondary' | 'outline' | 'destructive'",
+      "notes": "The color of the button. Destructive also makes the last button red. Default 'primary'."
+    },
+    {
+      "name": "size",
+      "kind": "'sm' | 'md' | 'lg'",
+      "notes": "How high the button is. Default 'md'."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Dims the button and keeps it closed. Default false."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Without it, the entrance of your design."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a margin."
+    }
+  ]
+}

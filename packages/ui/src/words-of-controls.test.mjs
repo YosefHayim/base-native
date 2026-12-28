@@ -25,6 +25,7 @@ const FILES_WITH_NAMES = [
   'chart-swatch.tsx',
   'emoji-picker-data.ts',
   'icon-shapes.ts',
+  'language-picker-names.ts',
   'markdown-code.ts',
   'one-line-hand.ts',
   'phone-field-countries.ts',

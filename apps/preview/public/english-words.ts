@@ -28,6 +28,17 @@ export const language = createLanguage({
       tryAgain: 'Try again',
       undo: 'Undo',
     },
+    activityFeed: {
+      earlier(count: number) {
+        return `${count} earlier`
+      },
+      newChanges(count: number) {
+        return `${count} new`
+      },
+      showLess: 'Show less',
+      // Only heard, with a screen reader.
+      unread: 'New',
+    },
     addressSearch: {
       address: 'Address',
       startTyping: 'Start typing your street',
@@ -138,8 +149,14 @@ export const language = createLanguage({
     },
     breadcrumb: {
       // Only heard, with a screen reader.
-      breadcrumb: 'breadcrumb',
-      more: 'More',
+      breadcrumb: 'The way to this page',
+      earlierPages(count: number) {
+        if (count == 1) {
+          return '1 earlier page'
+        }
+
+        return `${count} earlier pages`
+      },
     },
     breathPacer: {
       in: 'In',
@@ -247,6 +264,15 @@ export const language = createLanguage({
       joinedDays(dayCount: number) {
         return `1 candle = ${dayCount} days`
       },
+    },
+    cardHeader: {
+      // Only heard, with a screen reader.
+      stateAt(state: string, step: number, stepCount: number) {
+        return `${state}, step ${step} of ${stepCount}`
+      },
+      moreActions: 'More actions',
+      // On the screen, when the app couldn't change the state.
+      notChanged: 'Not changed, please try again',
     },
     cardWallet: {
       putBack: 'Put back',
@@ -372,6 +398,18 @@ export const language = createLanguage({
       failed: "That didn't work. Check your connection and try again.",
       // Only heard, with a screen reader.
       orderLoading: 'Your order is loading',
+    },
+    chipGroup: {
+      more(count) {
+        return `${count} more`
+      },
+      fewer: 'Show fewer',
+      chosenCount(count, limit) {
+        return `${count} of ${limit}`
+      },
+      limitReached(limit) {
+        return `${limit} at most`
+      },
     },
     codeScanner: {
       searching: 'Point the camera at a code',
@@ -915,10 +953,70 @@ export const language = createLanguage({
         return `Remove ${fileName}`
       },
     },
+    filterBar: {
+      addFilter: 'Add a filter',
+      remove: 'Remove',
+      clear: 'Clear',
+      // Between the last two choices, such as "Travel or Food".
+      or(earlier: string, last: string) {
+        return `${earlier} or ${last}`
+      },
+    },
+    flashcards: {
+      showAnswer: 'Show answer',
+      // The two answers of a person who learns: not yet, and yes.
+      again: 'Again',
+      knewIt: 'Knew it',
+      known(known: number, total: number) {
+        return `${known} of ${total} known`
+      },
+      missed(times: number) {
+        if (times == 1) {
+          return 'Missed once'
+        }
+
+        return `Missed ${times} times`
+      },
+      finished(total: number) {
+        if (total == 1) {
+          return 'You know this card'
+        }
+
+        return `You know all ${total} cards`
+      },
+      knownAtOnce(count: number) {
+        return `${count} at the first try`
+      },
+      practiceHard(count: number) {
+        if (count == 1) {
+          return 'Practice it again'
+        }
+
+        return `Practice ${count} again`
+      },
+      startOver: 'Start over',
+      // Only heard, with a screen reader.
+      deck: 'Flashcards',
+      showQuestion: 'Show the question',
+    },
     flipCard: {
       // Only heard, with a screen reader.
       showBack: 'Show the back',
       showFront: 'Show the front',
+    },
+    floatingBubble: {
+      // Only heard, with a screen reader.
+      otherSide: 'Move to the other side',
+      higher: 'Move up',
+      lower: 'Move down',
+      removeBubble: 'Remove',
+    },
+    floatingToolbar: {
+      // Only heard, with a screen reader.
+      tools: 'Tools',
+      showTools: 'Show tools',
+      moreTools: 'More tools',
+      fewerTools: 'Fewer tools',
     },
     floorPlan: {
       busy: 'Busy',
@@ -958,6 +1056,18 @@ export const language = createLanguage({
       ofStepBefore: 'of the step before',
       leftBeforeThis: 'left before this',
       biggestDrop: 'Biggest drop',
+    },
+    gradientPicker: {
+      canAdd: 'Press the thread to add',
+      canRemove: 'Pull a bead off to remove',
+      letGo: 'Let go to remove it',
+      twoStay: 'Two beads have to stay',
+      // Only heard, with a screen reader.
+      add: 'Add a bead',
+      bead: 'Bead {number}',
+      remove: 'Remove',
+      turn: 'Turn the gradient',
+      round: 'Round, from the middle',
     },
     groupedBars: {
       empty: 'Nothing to show yet',
@@ -1102,6 +1212,21 @@ export const language = createLanguage({
       moveUp: 'Move up',
       moveDown: 'Move down',
     },
+    imagePicker: {
+      choose: 'Choose a photo',
+      light: 'Light',
+      contrast: 'Contrast',
+      color: 'Color',
+      warmth: 'Warmth',
+      pickTool: 'Pick what to change',
+      pickBand: 'Press what looks right',
+      fineTune: 'Slide on the photo to tune',
+      original: 'The photo as it was',
+      failed: "This photo didn't load",
+      // Only heard, with a screen reader.
+      chooseAnother: 'Choose another photo',
+      showOriginal: 'Show the photo as it was',
+    },
     inboxScreen: {
       title: 'Messages',
       compose: 'New message',
@@ -1194,6 +1319,48 @@ export const language = createLanguage({
     indexBar: {
       // Only heard, with a screen reader.
       letters: 'Letters',
+    },
+    inlineCta: {
+      failed: "That didn't work",
+      notNow: 'Not now',
+    },
+    intervalTimer: {
+      prepare: 'Get ready',
+      work: 'Work',
+      rest: 'Rest',
+      round(round: number, rounds: number) {
+        return `Round ${round} of ${rounds}`
+      },
+      rounds(rounds: number) {
+        if (rounds == 1) {
+          return '1 round'
+        }
+
+        return `${rounds} rounds`
+      },
+      // Before the name of the step that follows.
+      next: 'Next',
+      // In the place of the next step, while there is none.
+      lastOne: 'Last one',
+      paused: 'Paused',
+      timeLeft(time: string) {
+        return `${time} left`
+      },
+      startOver: 'Start over',
+      // Only heard, with a screen reader.
+      timer: 'Interval timer',
+      start: 'Start',
+      pause: 'Pause',
+      goOn: 'Continue',
+      skipForward: 'Skip to the next step',
+      skipBack: 'Back to the start of this step',
+      seconds(seconds: number) {
+        if (seconds == 1) {
+          return '1 second'
+        }
+
+        return `${seconds} seconds`
+      },
     },
     inviteScreen: {
       title: 'Invite your friends',
@@ -1302,6 +1469,17 @@ export const language = createLanguage({
       previousField: 'Previous field',
       nextField: 'Next field',
     },
+    languagePicker: {
+      title: 'Choose your language',
+      phoneLanguage: 'Language of this phone',
+      allLanguages: 'All languages',
+      searchLanguages: 'Search languages',
+      nothingFound: 'No language found for “{typed}”',
+      // Only for a language that comes without its own word for it.
+      goOn: 'Continue',
+      leftToRight: 'Written from left to right',
+      rightToLeft: 'Written from right to left',
+    },
     leaderboard: {
       you: 'You',
       // Only heard, with a screen reader.
@@ -1361,10 +1539,54 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       loadingMore: 'Loading more',
     },
+    liveChart: {
+      live: 'Live',
+      paused: 'Paused',
+      connectionLost: 'Connection lost',
+      noData: 'No data',
+      now: 'now',
+      // Only heard, with a screen reader.
+      pause: 'Pause',
+      // Only heard, with a screen reader.
+      goOn: 'Continue',
+      empty: 'Waiting for the first value',
+      timeAgo(seconds: number) {
+        if (seconds < 60) {
+          return `${seconds} s ago`
+        }
+
+        const minutes = Math.floor(seconds / 60)
+        const restSeconds = seconds % 60
+
+        if (restSeconds == 0) {
+          return `${minutes} min ago`
+        }
+
+        return `${minutes} min ${restSeconds} s ago`
+      },
+      newValues(count: number) {
+        return `${count} new`
+      },
+    },
     livePill: {
       // Only heard, with a screen reader.
       details: 'Details',
       progress: 'Progress',
+    },
+    locationPicker: {
+      confirm: 'Use this place',
+      noAddress: 'No address here',
+      addressFailed: 'The address did not load',
+      // Such as when the phone may not tell where it is.
+      myPlaceFailed: 'Your place could not be found',
+      // Only heard, with a screen reader.
+      map: 'Map, move it with the arrow keys',
+      myPlace: 'Go to my place',
+      findingAddress: 'Finding the address',
+      moveNorth: 'Move north',
+      moveSouth: 'Move south',
+      moveEast: 'Move east',
+      moveWest: 'Move west',
     },
     lyrics: {
       backToSong: 'Back to the song',
@@ -1453,6 +1675,41 @@ export const language = createLanguage({
       pause: 'Pause',
       next: 'Next',
     },
+    modelSelector: {
+      thinking: 'Thinking',
+      quick: 'Quick',
+      balanced: 'Balanced',
+      deep: 'Deep',
+      deepest: 'Deepest',
+      answersAtOnce: '{model} always answers at once.',
+      // About the chosen model, before the reason that the app gives.
+      notAvailable: "{model} isn't available",
+      takeInstead: 'Use {model}',
+      // Only heard, with a screen reader.
+      model: 'Model',
+      chosenModel: 'Model: {model}',
+      speed: 'speed {score} of 4',
+      cost: 'cost {score} of 4',
+    },
+    monthPicker: {
+      chooseMonth: 'Choose a month',
+      chooseMonths: 'Choose the months',
+      chooseYear: 'Choose a year',
+      chooseLastMonth: 'Choose the last month',
+      monthCount(count: number) {
+        if (count == 1) {
+          return '1 month'
+        }
+
+        return `${count} months`
+      },
+      // Only heard, with a screen reader.
+      backToMonths: 'Back to the months',
+      previousYear: 'Previous year',
+      nextYear: 'Next year',
+      previousYears: 'Previous 12 years',
+      nextYears: 'Next 12 years',
+    },
     moodSlider: {
       awful: 'Awful',
       bad: 'Bad',
@@ -1497,6 +1754,39 @@ export const language = createLanguage({
       countNotifications(count: number) {
         return `${count} notifications`
       },
+    },
+    notificationsScreen: {
+      title: 'Notifications',
+      markAllRead: 'Mark all read',
+      markedRead: 'Marked as read',
+      markedAllRead: '{count} marked as read',
+      removed: 'Removed',
+      all: 'All',
+      unread: 'Unread',
+      waiting: 'Waiting for you',
+      allAnswered: 'You answered everyone',
+      yesterday: 'Yesterday',
+      markRead: 'Read',
+      markUnread: 'Unread',
+      remove: 'Remove',
+      offline: "You're offline. New ones come when you're back.",
+      offlineWaiting: "You're offline. You can answer when you're back.",
+      emptyTitle: 'Nothing yet',
+      emptyLine: 'When something happens, you find it here.',
+      allReadTitle: 'You have read everything',
+      allReadLine: 'What comes next stands here first.',
+      nothingHereTitle: 'Nothing about “{kind}”',
+      nothingHereLine: 'Something else may be waiting for you.',
+      showAll: 'Show all',
+      failedTitle: "Your notifications didn't load",
+      failedLine: 'Check your connection and try again.',
+      failed: "That didn't work. Check your connection and try again.",
+      answerFailed: "Your answer didn't go through. Try again.",
+      // Only heard, with a screen reader.
+      settings: 'Notification settings',
+      filters: 'What to show',
+      more: 'More for: {title}',
+      loadingNotifications: 'Loading your notifications',
     },
     numberField: {
       lowest: function writeLowest(amount: string) {
@@ -1669,6 +1959,11 @@ export const language = createLanguage({
       opensPhoto: 'Opens the photo',
       putsPhotoBack: 'Puts the photo back',
     },
+    picture: {
+      broken: "This image didn't load",
+      // Only heard, with a screen reader.
+      tryAgainNamed: 'Try again: {label}',
+    },
     pillPack: {
       taken: 'taken',
       putBack: 'Put back',
@@ -1741,6 +2036,33 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       price: 'Price',
     },
+    privacyChoicesScreen: {
+      title: 'Your privacy',
+      line: 'You decide what we may keep. Nothing is on until you say so.',
+      chosenOn: 'You chose this on {date}. A change counts from now on.',
+      sharedWithNobody: 'Only we see it',
+      sharedWith: 'Also goes to {companies}',
+      alwaysOn: 'Always on',
+      details: 'What exactly',
+      keeps: 'What we keep',
+      keptFor: 'For how long',
+      goesTo: 'Who else gets it',
+      staysHere: 'Nobody',
+      onlyNecessary: 'Only necessary',
+      acceptAll: 'Accept all',
+      saveChoice: 'Save my choice',
+      saved: 'Your choice is saved',
+      changeLater: 'Change it here whenever you like',
+      policy: 'Read the privacy policy',
+      nothingToChoose: 'We keep only what the app needs to work.',
+      goOn: 'Continue',
+      offline: "You're offline. You can save once you're back.",
+      failedTitle: "Your choices didn't load",
+      failedLine: 'Until they do, only what is necessary is on.',
+      failed: "That didn't save. Check your connection and try again.",
+      // Only heard, with a screen reader.
+      loadingChoices: 'Loading your choices',
+    },
     problemScreen: {
       goBack: 'Go back',
       report: 'Tell us what happened',
@@ -1788,6 +2110,26 @@ export const language = createLanguage({
       brokenFailed: 'Still not working',
       // Only heard, with a screen reader.
       copyReference: 'Copy the reference',
+    },
+    productOptions: {
+      sizeHelp: 'Size help',
+      // The lowest price, until everything is chosen.
+      from: 'From {price}',
+      notChosen: '{option} not chosen yet',
+      inStock: 'In stock',
+      fewLeft: 'Only {count} left',
+      // Such as "Moss, 43 is sold out".
+      soldOut: '{choice} is sold out',
+      notMade: "{choice} isn't made",
+      takeInstead: 'Take {choice}',
+      tellMe: "Tell me when it's back",
+      willTell: "We'll tell you when it's back",
+      // Under the name of a value in a card.
+      soldOutValue: 'Sold out like this',
+      notMadeValue: "Isn't made like this",
+      // Only heard, with a screen reader.
+      valueSoldOut: '{value}, sold out',
+      valueNotMade: "{value}, isn't made like this",
     },
     profileScreen: {
       edit: 'Edit',
@@ -1862,6 +2204,12 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       betweenStations: 'Between stations',
     },
+    ratingBadge: {
+      // Only heard, with a screen reader.
+      ratingOfFive(rating: string) {
+        return `${rating} of 5`
+      },
+    },
     ratingStars: {
       // Only heard, with a screen reader.
       rating: 'Rating',
@@ -1927,6 +2275,46 @@ export const language = createLanguage({
       goodAnswer: 'Good answer',
       badAnswer: 'Bad answer',
     },
+    reviewSummary: {
+      // {count} is the number as the reader's country writes it.
+      reviews(count: number) {
+        if (count == 1) {
+          return '{count} review'
+        }
+
+        return '{count} reviews'
+      },
+      mentions: 'What people mention',
+      mentionsNote: 'The line shows how many of them are happy.',
+      // After the number of reviews: "41 reviews with 2 stars".
+      withStars(stars: number) {
+        if (stars == 1) {
+          return 'with 1 star'
+        }
+
+        return `with ${stars} stars`
+      },
+      withTopic: 'about {topic}',
+      happyShare: '{percent} of them happy',
+      showAll: 'Show all',
+      helpfulGood: 'Most helpful praise',
+      helpfulCritical: 'Most helpful criticism',
+      foundHelpful(count: string) {
+        return `${count} found this helpful`
+      },
+      noReviews: 'No reviews yet',
+      noReviewsNote: 'The first one appears here.',
+      // Only heard, with a screen reader.
+      averageStars: '{average} out of 5 stars',
+      starsRow(stars: number, reviews: string) {
+        if (stars == 1) {
+          return `1 star, ${reviews}`
+        }
+
+        return `${stars} stars, ${reviews}`
+      },
+      topicSpoken: '{topic}, {reviews}, {percent} of them happy',
+    },
     runSplits: {
       unit: 'km',
       whole: 'Whole run',
@@ -1969,6 +2357,10 @@ export const language = createLanguage({
         return `ending in ${lastDigits}`
       },
     },
+    scatterChart: {
+      trend: 'Trend',
+      empty: 'No points yet',
+    },
     scratchCard: {
       scratchHere: 'Scratch here',
       reveal: 'Reveal',
@@ -1987,6 +2379,15 @@ export const language = createLanguage({
       apple: 'Continue with Apple',
       google: 'Continue with Google',
       passkey: 'Use a passkey',
+    },
+    scrollProgress: {
+      sections: 'Sections',
+      wayBack: 'Back to where you were',
+      // Only heard, with a screen reader.
+      progress: 'Reading progress',
+      percentRead: '{percent}% read',
+      sectionNow: 'Section {number} of {count}',
+      toTheTop: 'Back to the top',
     },
     searchBar: {
       // Only heard, with a screen reader.
@@ -2052,6 +2453,31 @@ export const language = createLanguage({
       seatName(seat: string) {
         return `seat ${seat}`
       },
+    },
+    sectionFooter: {
+      changes(count: number) {
+        if (count == 1) {
+          return '1 change'
+        }
+
+        return `${count} changes`
+      },
+      save: 'Save',
+      saved: 'Saved',
+      notSaved: 'Not saved, please try again',
+      // Only heard, with a screen reader.
+      undoAll: 'Undo all changes',
+      undoChange(label: string) {
+        return `Undo ${label}`
+      },
+    },
+    sectionHeader: {
+      // In place of the count, while somebody searches.
+      found(found: number, total: number) {
+        return `${found} of ${total}`
+      },
+      // Only heard, with a screen reader.
+      closeSearch: 'Close search',
     },
     sectionList: {
       // Only heard, with a screen reader.
@@ -2154,6 +2580,50 @@ export const language = createLanguage({
       // Only heard, with a screen reader.
       cardsToSort: 'Cards to sort',
     },
+    sortableGrid: {
+      cover: 'Cover',
+      add: 'Add',
+      countOfMost: function writeCount(count: number, most: number) {
+        return `${count} of ${most}`
+      },
+      // Only heard, with a screen reader.
+      moveEarlier: 'Move earlier',
+      moveLater: 'Move later',
+      makeCover: 'Make it the cover',
+      remove: function writeRemove(label: string) {
+        return `Remove ${label}`
+      },
+      removed: function writeRemoved(label: string) {
+        return `${label} removed`
+      },
+      keyboardHint:
+        'Space picks it up, the arrows move it, Space puts it down, Escape brings it back',
+      removeHint: 'Delete removes it',
+      touchHint: 'Hold and drag, or use the actions to move it',
+      describeMove: function describeMove({
+        step,
+        label,
+        position,
+        count,
+      }) {
+        switch (step) {
+          case 'resting':
+            return `${label}, ${position} of ${count}`
+
+          case 'lifted':
+            return `Picked up ${label}, ${position} of ${count}`
+
+          case 'moved':
+            return `Moved to ${position} of ${count}`
+
+          case 'placed':
+            return `Put down ${label}, ${position} of ${count}`
+
+          case 'returned':
+            return `${label} is back at ${position} of ${count}`
+        }
+      },
+    },
     sourcePeek: {
       open: 'Open',
       // Only heard, with a screen reader.
@@ -2166,6 +2636,29 @@ export const language = createLanguage({
     splitButton: {
       // Only heard, with a screen reader.
       moreOptions: 'More options',
+    },
+    splitView: {
+      nothingChosen: 'Choose something from the list',
+      // Only heard, with a screen reader.
+      backTo: 'Back to {list}',
+      divider: 'Width of the list',
+      narrower: 'Narrower list',
+      wider: 'Wider list',
+    },
+    stackedMeter: {
+      free(amount) {
+        return `${amount} free`
+      },
+      over(amount) {
+        return `${amount} too much`
+      },
+      usedOf(used, total) {
+        return `${used} of ${total}`
+      },
+      freeWithout(amount) {
+        return `${amount} free without it`
+      },
+      freeLabel: 'Free',
     },
     stepper: {
       // Only heard, with a screen reader.
@@ -2324,6 +2817,26 @@ export const language = createLanguage({
         return `Set to ${time}, the closest one you can choose.`
       },
     },
+    timeSlots: {
+      morning: 'Morning',
+      afternoon: 'Afternoon',
+      evening: 'Evening',
+      left: '{count} left',
+      fullDay: 'Every time on this day is taken',
+      noTimes: 'No times on this day',
+      nextFree: 'Next free on {day}',
+      earlierFree: 'Still free on {day}',
+      nothingFree: 'Nothing else is free at the moment.',
+      timesIn: 'Times in {place}',
+      failed: "The times didn't load.",
+      // Only heard, with a screen reader.
+      previousDays: 'Earlier days',
+      nextDays: 'Later days',
+      days: 'Days',
+      freeIn: '{day}, free: {parts}',
+      nothingFreeThen: '{day}, nothing free',
+      taken: '{time}, taken',
+    },
     timeZoneRibbon: {
       everyoneAtWork: 'Everyone is at work',
       dayBefore: 'Day before',
@@ -2332,6 +2845,70 @@ export const language = createLanguage({
       afternoon: 'PM',
       // Only heard, with a screen reader.
       time: 'Time',
+    },
+    treemap: {
+      tooSmall: 'Too small for a name',
+      empty: 'Nothing to show yet',
+      // Only heard, with a screen reader.
+      partsInside(count: number) {
+        return `${count} parts inside`
+      },
+    },
+    twoFactorScreen: {
+      title: 'Add a second step',
+      line: 'Then a stolen password is not enough to get into {account}.',
+      passkey: 'Passkey',
+      passkeyLine: 'Your face, your finger or your screen lock. The safest one.',
+      app: 'Authenticator app',
+      appLine: 'A new code every 30 seconds, even without a connection.',
+      text: 'Text message',
+      textLine: 'Easy, but a phone number can be taken over.',
+      offline: "You're offline. Setting this up needs a connection.",
+      addTitle: 'Add us to your app',
+      addLine: 'Where is your authenticator app?',
+      thisPhone: 'On this phone',
+      otherDevice: 'On another device',
+      openApp: 'Open my authenticator app',
+      scan: 'Scan this with the app over there.',
+      keyHere: 'Or copy this key and paste it into the app',
+      keyThere: "Can't scan it? Type this key instead",
+      added: "I've added it",
+      phoneTitle: 'Where should the code go?',
+      phoneLine: 'We use the number only for this.',
+      phone: 'Phone number',
+      phoneIncomplete: "The number isn't complete yet",
+      sendCode: 'Send me a code',
+      appCodeTitle: 'Type the code from your app',
+      appCodeLine: 'It changes every 30 seconds. Take the one you see now.',
+      textCodeTitle: 'Type the code',
+      textCodeLine: 'We sent it to {phone}',
+      code: 'Code',
+      check: 'Turn it on',
+      codeIncomplete: "The code isn't complete yet",
+      clock:
+        'Is the clock of your phone right? Set it to automatic, because the codes follow it.',
+      sendAgain: 'Send a new code',
+      sendAgainIn: 'New code in {time}',
+      sentAgain: 'A new code is on its way',
+      otherPhone: 'Use another number',
+      recoveryTitle: 'Keep these codes',
+      recoveryLine:
+        "If you ever lose your phone, each one lets you in once. We can't show them again.",
+      copyCodes: 'Copy all',
+      saveCodes: 'Save as a file',
+      goOn: 'Continue',
+      notKept: "You haven't copied or saved them yet.",
+      wroteDown: 'I wrote them down',
+      doneTitle: 'Your second step is on',
+      passkeyDone: 'On a new device we ask for your passkey.',
+      appDone: 'On a new device we ask for a code from your app.',
+      textDone: 'On a new device we send a code to {phone}.',
+      failed: "That didn't go through. Check your connection and try again.",
+      // Only heard, with a screen reader.
+      place: 'Where your app is',
+      qrCode: 'QR code with your key',
+      loadingKey: 'Making your key',
+      recoveryCodes: 'Recovery codes',
     },
     typingDots: {
       oneIsWriting(name: string) {
@@ -2404,6 +2981,19 @@ export const language = createLanguage({
       unmute: 'Unmute',
       seek: 'Seek',
       volume: 'Volume',
+    },
+    videoTrimmer: {
+      start: 'Start',
+      end: 'End',
+      length: '{seconds} s',
+      atLeast: 'at least {seconds} s',
+      atMost: 'at most {seconds} s',
+      fine: 'small steps',
+      // Only heard, with a screen reader.
+      playhead: 'Playhead',
+      frameEarlier: 'One frame earlier',
+      frameLater: 'One frame later',
+      chooseHandle: 'Which end to move',
     },
     voiceDrawing: {
       tapToTalk: 'Tap to talk',

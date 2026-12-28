@@ -1,114 +1,153 @@
 {
   "title": "Activity feed",
-  "showcaseTitle": "Maya and Tom’s wedding",
-  "showcaseFlorist": "Inès Moreau",
-  "showcaseFloristAction": "sent a quote",
-  "showcaseFloristTime": "09:12",
-  "showcaseFloristFile": "flowers-quote-1840-eur.pdf",
-  "showcaseCouple": "Maya Levin",
-  "showcaseCoupleAction": "added a note",
-  "showcaseCoupleTime": "10:40",
-  "showcaseCoupleNote": "White ranunculus for the tables, please.",
-  "showcaseYou": "Tom Adler",
-  "showcaseYouAction": "approved the quote",
-  "showcaseYouTime": "11:05",
-  "showcaseApprove": "Approve quote",
-  "showcaseUndo": "Undo approval",
-  "description": "A list of what people changed. Each row has a name, an action, a time, and an unread dot. A note and a file name are optional.",
-  "unreadLabel": "Unread",
-  "firstPersonName": "Maya Chen",
-  "firstAction": "added the brief",
-  "firstTimeLabel": "2 minutes ago",
-  "firstFileName": "Brief.pdf",
-  "firstMessage": "The brief is ready for a first read.",
-  "secondPersonName": "Jonah Adeyemi",
-  "secondAction": "left a note",
-  "secondTimeLabel": "1 hour ago",
-  "secondMessage": "The opening is clear. I would shorten the second paragraph.",
-  "thirdPersonName": "Priya Shah",
-  "thirdAction": "sent the brief to review",
-  "thirdTimeLabel": "Yesterday",
-  "thirdMessage": "Review stays open until Friday.",
-  "connectedTitle": "Connected",
-  "connectedNote": "Rows share a line between avatars. The first row starts unread.",
-  "connectedName": "Connected",
-  "connectedApi": "layout=\"connected\"",
+  "description": "What changed, one entry for each thing. The people who changed it lie on a pile. Press it, and everybody steps beside what they did.",
+  "showcaseTitle": "Flat on Cedar Street",
+  "showcaseChoose": "Take the warmer white",
+  "showcaseTakeBack": "Take it back",
+  "chosen": {
+    "id": "paint-5",
+    "personName": "You",
+    "action": "chose Linen 06",
+    "timeLabel": "17:52",
+    "unread": false
+  },
+  "items": [
+    {
+      "id": "paint",
+      "title": "Living room paint",
+      "changes": [
+        {
+          "id": "paint-4",
+          "personName": "Noa",
+          "action": "asked for a warmer white",
+          "timeLabel": "17:40",
+          "note": "Linen 04 looks grey in the evening.",
+          "unread": true
+        },
+        {
+          "id": "paint-3",
+          "personName": "Karim",
+          "action": "put 12 litres aside",
+          "timeLabel": "14:05",
+          "unread": true
+        },
+        {
+          "id": "paint-2",
+          "personName": "Elif",
+          "action": "painted a sample beside the window",
+          "timeLabel": "11:20"
+        },
+        {
+          "id": "paint-1",
+          "personName": "Karim",
+          "action": "measured the walls",
+          "timeLabel": "09:10"
+        }
+      ]
+    },
+    {
+      "id": "tiles",
+      "title": "Kitchen tiles",
+      "changes": [
+        {
+          "id": "tiles-2",
+          "personName": "Karim",
+          "action": "brought 84 tiles upstairs",
+          "timeLabel": "Tuesday"
+        },
+        {
+          "id": "tiles-1",
+          "personName": "Ben",
+          "action": "paid the shop",
+          "timeLabel": "Monday"
+        }
+      ]
+    },
+    {
+      "id": "lock",
+      "title": "Front door lock",
+      "changes": [
+        {
+          "id": "lock-1",
+          "personName": "Ben",
+          "action": "had two more keys made",
+          "timeLabel": "Sunday"
+        }
+      ]
+    }
+  ],
+  "casesTitle": "Two ways to press",
+  "casesNote": "The small line opens the history. The entry itself does the same, or goes to the thing.",
+  "openName": "Opens in place",
+  "openApi": "defaultOpenItemIds={['paint']}",
+  "goName": "Goes to the thing",
+  "goApi": "onItemPress={openItem}",
+  "goHint": "Press an entry to go to its page",
+  "goAnswer": "This is where {title} opens",
+  "contentTitle": "Something of its own",
+  "contentNote": "Below its words an entry can show anything, such as a file, a photo or a button.",
+  "fileName": "Carries a file",
+  "fileApi": "content: <Attachment>…</Attachment>",
+  "fileItem": {
+    "id": "bathroom",
+    "title": "Bathroom quote",
+    "changes": [
+      {
+        "id": "bathroom-2",
+        "personName": "Karim",
+        "action": "sent a lower price",
+        "timeLabel": "16:15",
+        "unread": true
+      },
+      {
+        "id": "bathroom-1",
+        "personName": "Ben",
+        "action": "asked for tiles from last year",
+        "timeLabel": "Monday"
+      }
+    ]
+  },
+  "quoteFile": "Bathroom-quote.pdf",
+  "quoteSize": "3 pages, 240 KB",
+  "quoteOpen": "Open Bathroom-quote.pdf",
+  "quoteHint": "Press the file to open it",
+  "quoteAnswer": "This is where Bathroom-quote.pdf opens",
   "installCommand": "npx touchmade add activity-feed",
-  "manualImport": "import { ActivityFeed } from 'touchmade/activity-feed'",
-  "codeSample": "import { ActivityFeed, ActivityFeedItem } from 'touchmade/activity-feed'\n\nexport function ActivityFeedSample() {\n  return (\n    <ActivityFeed layout=\"divided\">\n      <ActivityFeedItem\n        action=\"added a note\"\n        personName=\"Maya Levin\"\n        timeLabel=\"10:40\"\n        unreadLabel=\"Unread\"\n      />\n    </ActivityFeed>\n  )\n}",
+  "manualImport": "import { ActivityFeed, type ActivityItem } from 'touchmade/activity-feed'",
+  "codeSample": "import { ActivityFeed, type ActivityItem } from 'touchmade/activity-feed'\n\nconst items: ActivityItem[] = [\n  {\n    id: 'tiles',\n    title: 'Kitchen tiles',\n    changes: [\n      {\n        id: 'tiles-2',\n        personName: 'Karim Haddad',\n        action: 'brought 84 tiles upstairs',\n        timeLabel: '14:05',\n        unread: true,\n      },\n      {\n        id: 'tiles-1',\n        personName: 'Ben Okafor',\n        action: 'paid the shop',\n        timeLabel: 'Monday',\n      },\n    ],\n  },\n]\n\ninterface FlatActivityProps {\n  openItem: (itemId: string) => void\n  markAsRead: (itemId: string) => void\n}\n\nexport function FlatActivity({ openItem, markAsRead }: FlatActivityProps) {\n  return (\n    <ActivityFeed\n      items={items}\n      onItemPress={openItem}\n      onItemOpen={markAsRead}\n    />\n  )\n}",
   "api": [
     {
-      "name": "ActivityFeedItem personName",
-      "kind": "string",
-      "notes": "Name shown in the row; its first letter fills the avatar. Required."
+      "name": "items",
+      "kind": "readonly ActivityItem[]",
+      "notes": "One entry for each thing: id, title and changes, the newest first. A change has id, personName, action and timeLabel, and if you like photo, person (how the drawn face looks, as in Avatar), note and unread. An item can also have content, any view below its words, such as an Attachment with a file. Required."
     },
     {
-      "name": "ActivityFeedItem person",
-      "kind": "Partial<DrawnPerson>",
-      "notes": "Draws their face, as in Avatar, in place of the first letter."
+      "name": "onItemPress",
+      "kind": "(itemId: string) => void",
+      "notes": "Goes to the thing. Without it a press on the entry opens its history."
     },
     {
-      "name": "ActivityFeedItem action",
-      "kind": "string",
-      "notes": "Words after the name saying what the person did. Required."
+      "name": "onItemOpen",
+      "kind": "(itemId: string) => void",
+      "notes": "Called when a history opens. The place to keep its changes as read."
     },
     {
-      "name": "ActivityFeedItem timeLabel",
-      "kind": "string",
-      "notes": "Words saying when it happened. Required."
+      "name": "defaultOpenItemIds",
+      "kind": "readonly string[]",
+      "notes": "Entries that are open at the start. Default none."
     },
     {
-      "name": "ActivityFeedItem unreadLabel",
-      "kind": "string",
-      "notes": "Words a screen reader says for the unread dot. Required."
+      "name": "words",
+      "kind": "Partial<ActivityFeedWords>",
+      "notes": "Other words for 3 earlier, 2 new, Show less, and New, which only a screen reader says."
     },
     {
-      "name": "ActivityFeedItem message",
-      "kind": "string | null",
-      "notes": "Empty when left out."
-    },
-    {
-      "name": "ActivityFeedItem fileName",
-      "kind": "string | null",
-      "notes": "Empty when left out."
-    },
-    {
-      "name": "ActivityFeedItem fileKind",
-      "kind": "string",
-      "notes": "Default document."
-    },
-    {
-      "name": "ActivityFeedItem unread",
-      "kind": "boolean",
-      "notes": "Default false."
-    },
-    {
-      "name": "ActivityFeedItem showConnector",
-      "kind": "boolean",
-      "notes": "Default false."
-    },
-    {
-      "name": "ActivityFeedItem style",
+      "name": "style",
       "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the row."
+      "notes": "Extra layout on the outside of the feed."
     },
     {
-      "name": "ActivityFeed children",
-      "kind": "ReactNode",
-      "notes": "What the control draws."
-    },
-    {
-      "name": "ActivityFeed layout",
-      "kind": "divided | connected | spaced",
-      "notes": "Divider lines, a line joining avatars, or spaced rows. Required."
-    },
-    {
-      "name": "ActivityFeed style",
-      "kind": "StyleProp<ViewStyle>",
-      "notes": "Extra layout on the root."
-    },
-    {
-      "name": "ActivityFeed entrance",
+      "name": "entrance",
       "kind": "EntrancePreset",
       "notes": "Default: the design, or else rise. Plays when it mounts."
     }

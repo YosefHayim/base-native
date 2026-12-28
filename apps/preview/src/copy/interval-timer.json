@@ -1,0 +1,117 @@
+{
+  "title": "Interval timer",
+  "description": "Rounds of work and rest you can read from across the room. The disc is solid while you work and empty while you rest.",
+  "sampleWork": "Work",
+  "showcaseTitle": "Hill sprints",
+  "showcaseLine": "8 rounds, 40 seconds each",
+  "previewTitle": "Work, rest and your own steps",
+  "previewNote": "Work empties the ring and rest fills it again, so a full ring means go.",
+  "restName": "Rest",
+  "restApi": "rest",
+  "stepsName": "One step for each exercise",
+  "stepsApi": "steps",
+  "exercises": {
+    "squats": "Goblet squats",
+    "rows": "Bent-over rows",
+    "swings": "Kettlebell swings"
+  },
+  "smallName": "Small",
+  "smallApi": "size=\"sm\"",
+  "endName": "The end",
+  "endApi": "onFinish",
+  "installCommand": "npx touchmade add interval-timer",
+  "manualImport": "import { IntervalTimer } from 'touchmade/interval-timer'",
+  "codeSample": "import * as Notifications from 'expo-notifications'\nimport {\n  type IntervalRun,\n  IntervalTimer,\n  listIntervalStarts,\n  planRounds,\n} from 'touchmade/interval-timer'\n\nconst steps = planRounds({ prepare: 10, work: 40, rest: 20, rounds: 8 })\n\n// The phone tells each change by itself, also while it is locked.\nasync function planNotifications(run: IntervalRun) {\n  await Notifications.cancelAllScheduledNotificationsAsync()\n\n  for (const { step, at } of listIntervalStarts(steps, run)) {\n    await Notifications.scheduleNotificationAsync({\n      content: { title: step?.kind ?? 'Done', sound: true },\n      trigger: {\n        type: Notifications.SchedulableTriggerInputTypes.DATE,\n        date: at,\n      },\n    })\n  }\n}\n\nexport function Workout() {\n  return <IntervalTimer steps={steps} onValueChange={planNotifications} />\n}",
+  "api": [
+    {
+      "name": "work",
+      "kind": "number",
+      "notes": "Seconds of work in each round. Default 40."
+    },
+    {
+      "name": "rest",
+      "kind": "number",
+      "notes": "Seconds of rest between two rounds. Default 20, and 0 leaves it out."
+    },
+    {
+      "name": "prepare",
+      "kind": "number",
+      "notes": "Seconds before the first round. Default 10, and 0 leaves it out."
+    },
+    {
+      "name": "rounds",
+      "kind": "number",
+      "notes": "How many rounds. Default 8."
+    },
+    {
+      "name": "steps",
+      "kind": "IntervalStep[]",
+      "notes": "Your own list in place of the four numbers, each with a kind, seconds and if wanted a name."
+    },
+    {
+      "name": "value",
+      "kind": "IntervalRun",
+      "notes": "Seconds passed and the time of the last start, when your app holds them. Saved, the timer is right even after the app was closed."
+    },
+    {
+      "name": "defaultValue",
+      "kind": "IntervalRun",
+      "notes": "Where it begins. Default at the start, not running."
+    },
+    {
+      "name": "onValueChange",
+      "kind": "(run: IntervalRun) => void",
+      "notes": "Runs when it starts, stops or skips, not every second."
+    },
+    {
+      "name": "onStepChange",
+      "kind": "(step: IntervalStep, index: number) => void",
+      "notes": "Runs when another step begins."
+    },
+    {
+      "name": "onCountdown",
+      "kind": "(secondsLeft: number) => void",
+      "notes": "Runs at 3, 2 and 1 before the end of a step, for a beep."
+    },
+    {
+      "name": "onFinish",
+      "kind": "() => void",
+      "notes": "Runs after the last step."
+    },
+    {
+      "name": "clock",
+      "kind": "() => number",
+      "notes": "The time now, in milliseconds. Default the clock of the phone."
+    },
+    {
+      "name": "size",
+      "kind": "sm | md | lg",
+      "notes": "How large the disc is. Default md. It never gets wider than its place."
+    },
+    {
+      "name": "labels",
+      "kind": "Partial<IntervalTimerWords>",
+      "notes": "Other words for the steps, the rounds and the buttons."
+    },
+    {
+      "name": "numberEffect",
+      "kind": "none | roll | slide | flip | fade | bounce | count",
+      "notes": "How the seconds move when they change. Default: the design, or else none."
+    },
+    {
+      "name": "disabled",
+      "kind": "boolean",
+      "notes": "Stops every button. Off by default."
+    },
+    {
+      "name": "style",
+      "kind": "StyleProp<ViewStyle>",
+      "notes": "Extra layout on the outside, such as a width."
+    },
+    {
+      "name": "entrance",
+      "kind": "EntrancePreset",
+      "notes": "How it appears. Default: the design, or else rise."
+    }
+  ]
+}
