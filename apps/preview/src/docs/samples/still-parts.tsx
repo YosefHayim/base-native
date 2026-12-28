@@ -102,7 +102,7 @@ const looks = StyleSheet.create({
   },
   list: {
     padding: design.captionGap,
-    borderRadius: design.radiusMedium,
+    borderRadius: design.radiusPanel,
     borderWidth,
     borderColor: design.border,
     backgroundColor: design.background,
