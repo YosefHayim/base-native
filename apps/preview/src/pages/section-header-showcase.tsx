@@ -1,92 +1,152 @@
 import { useState } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import {
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native'
 import { design } from 'touchmade/design'
 import { SectionHeader } from 'touchmade/section-header'
+import { Text } from 'touchmade/text'
 
 import copy from '@/copy/section-header.json'
-import { docsColors } from '@/docs/docs-colors'
+import { ShowcaseSheet } from '@/docs/showcase-sheet'
+
+type Bread = (typeof copy.breads)[number]
 
 export function SectionHeaderShowcase() {
-  const [shiftCount, setShiftCount] = useState(2)
-  const shownShifts = copy.showcaseShifts.slice(0, shiftCount)
+  const [breads, setBreads] = useState(copy.breads)
+  const [searchText, setSearchText] = useState('')
+  const [isFolded, setIsFolded] = useState(false)
+  const foundBreads = findBreads(breads, searchText)
 
-  function addShift() {
-    const nextCount = Math.min(shiftCount + 1, copy.showcaseShifts.length)
-
-    setShiftCount(nextCount)
+  function foldWhileScrolling(event: NativeSyntheticEvent<NativeScrollEvent>) {
+    setIsFolded(event.nativeEvent.contentOffset.y > foldsAfter)
   }
 
-  function removeShift() {
-    const nextCount = Math.max(shiftCount - 1, 0)
+  function addBread() {
+    const isAdded = breads.includes(copy.newBread)
 
-    setShiftCount(nextCount)
+    if (isAdded) {
+      setBreads(copy.breads)
+      return
+    }
+
+    setBreads([copy.newBread, ...breads])
   }
 
   return (
-    <View style={looks.panel}>
-      <SectionHeader
-        actions={[
-          {
-            id: 'remove',
-            label: copy.showcaseRemove,
-            onPress: removeShift,
-            variant: 'outline',
-          },
-          {
-            id: 'add',
-            label: copy.showcaseAdd,
-            onPress: addShift,
-            variant: 'primary',
-          },
-        ]}
-        entrance="none"
-        layout="buttons"
-        requiredMark={null}
-        search={null}
-        description={copy.showcaseSupporting}
-        tabs={null}
-        title={copy.showcaseTitle}
-      />
+    <ShowcaseSheet>
+      <ScrollView
+        onScroll={foldWhileScrolling}
+        scrollEventThrottle={16}
+        showsVerticalScrollIndicator={false}
+        stickyHeaderIndices={[0]}
+        style={looks.screen}
+      >
+        <SectionHeader
+          action={{ label: copy.add, icon: 'plus', onPress: addBread }}
+          count={breads.length}
+          description={copy.sectionNote}
+          entrance="none"
+          folded={isFolded}
+          foundCount={foundBreads.length}
+          onSearchTextChange={setSearchText}
+          searchHint={copy.searchHint}
+          searchText={searchText}
+          style={looks.header}
+          title={copy.sectionTitle}
+        />
 
-      {shownShifts.map(showShift)}
+        <View style={looks.list}>
+          {foundBreads.map(function toRow(bread) {
+            return <BreadRow bread={bread} key={bread.name} />
+          })}
+
+          {foundBreads.length == 0 && (
+            <Text style={looks.empty}>{copy.nothingFound}</Text>
+          )}
+        </View>
+      </ScrollView>
+    </ShowcaseSheet>
+  )
+}
+
+export function BreadRow({ bread }: { bread: Bread }) {
+  return (
+    <View style={looks.row}>
+      <View style={looks.words}>
+        <Text numberOfLines={1} style={looks.name}>
+          {bread.name}
+        </Text>
+        <Text style={looks.left}>{bread.left}</Text>
+      </View>
+
+      <Text style={looks.price}>{bread.price}</Text>
     </View>
   )
 }
 
-function showShift(shift: { time: string; person: string }) {
-  return (
-    <View key={shift.time} style={looks.shift}>
-      <Text style={looks.time}>{shift.time}</Text>
-      <Text style={looks.person}>{shift.person}</Text>
-    </View>
-  )
+export function findBreads(breads: readonly Bread[], searchText: string) {
+  const wantedWords = searchText.trim().toLowerCase()
+
+  return breads.filter(function matchesSearch(bread) {
+    return bread.name.toLowerCase().includes(wantedWords)
+  })
 }
+
+const foldsAfter = 8
 
 const looks = StyleSheet.create({
-  panel: {
-    width: '100%',
-    gap: 16,
-    padding: 24,
-    borderWidth: 1,
-    borderColor: docsColors.hairline,
-    borderRadius: 24,
-    borderCurve: 'continuous',
-    backgroundColor: design.background,
-    boxShadow: docsColors.sheetShadow,
+  screen: {
+    height: 384,
+    marginHorizontal: -16,
+    marginVertical: -8,
   },
-  shift: {
+  header: {
+    paddingHorizontal: 16,
+  },
+  list: {
+    // The list keeps its height while a search makes it shorter.
+    minHeight: 324,
+    paddingHorizontal: 16,
+    paddingTop: 4,
+  },
+  row: {
+    minHeight: 60,
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: 16,
+    alignItems: 'center',
+    gap: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: design.border,
   },
-  time: {
+  words: {
+    flex: 1,
+    minWidth: 0,
+    gap: 1,
+  },
+  name: {
+    color: design.foreground,
+    fontSize: 15,
+    fontWeight: '500',
+    lineHeight: 21,
+  },
+  left: {
+    color: design.mutedForeground,
+    fontSize: 13,
+    fontVariant: ['tabular-nums'],
+    lineHeight: 18,
+  },
+  price: {
+    color: design.foreground,
+    fontSize: 15,
+    fontVariant: ['tabular-nums'],
+  },
+  empty: {
+    paddingTop: 48,
     color: design.mutedForeground,
     fontSize: 14,
-  },
-  person: {
-    flexShrink: 1,
-    color: design.foreground,
-    fontSize: 14,
-    fontWeight: '500',
+    textAlign: 'center',
   },
 })

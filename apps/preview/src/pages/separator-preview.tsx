@@ -1,179 +1,83 @@
-import type { ReactElement } from 'react'
+import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { Button } from 'touchmade/button'
 import { design } from 'touchmade/design'
-import {
-  ContentDivider,
-  Separator,
-  type SeparatorOrientation,
-} from 'touchmade/separator'
+import { JumpSeparator, Separator } from 'touchmade/separator'
+
 import copy from '@/copy/separator.json'
-import {
-  SampleBoard,
-  SampleCase,
-  SampleGroup,
-  type SampleSpan,
-} from '@/docs/sample-case'
+import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const HORIZONTAL_RULE = 'horizontal' as const
-const VERTICAL_RULE = 'vertical' as const
-const SINGLE_LINE = 'singleLine' as const
-const FILLED_BAND = 'backgroundFill' as const
-const HALF_SPAN: SampleSpan = 'half'
-const FULL_WIDTH = '100%'
-const NO_ENTRANCE = 'none' as const
-
-type ShownDividerKind = typeof SINGLE_LINE | typeof FILLED_BAND
-
-interface RuleCase {
-  api: string
-  label: string
-  name: string
-  orientation: SeparatorOrientation
-  span: SampleSpan
-}
-
-interface DividerCase {
-  api: string
-  kind: ShownDividerKind
-  name: string
-}
-
-interface RuleSampleProps {
-  label: string
-  orientation: SeparatorOrientation
-}
-
-const RULE_CASES: readonly RuleCase[] = [
-  {
-    api: copy.horizontalApi,
-    label: copy.horizontal,
-    name: copy.horizontal,
-    orientation: HORIZONTAL_RULE,
-    span: HALF_SPAN,
-  },
-  {
-    api: copy.verticalApi,
-    label: copy.vertical,
-    name: copy.vertical,
-    orientation: VERTICAL_RULE,
-    span: 'third',
-  },
-]
-
-const DIVIDER_CASES: readonly DividerCase[] = [
-  {
-    api: copy.singleLineApi,
-    kind: SINGLE_LINE,
-    name: copy.singleLineCaption,
-  },
-  {
-    api: copy.filledApi,
-    kind: FILLED_BAND,
-    name: copy.filledBandCaption,
-  },
-]
-
-function RuleSample({ label, orientation }: RuleSampleProps) {
-  const isVertical = orientation == VERTICAL_RULE
-
-  if (isVertical) {
-    return (
-      <View style={looks.hairline}>
-        <Text style={looks.label}>{label}</Text>
-        <Separator entrance={NO_ENTRANCE} orientation={orientation} />
-      </View>
-    )
-  }
-
-  return (
-    <View style={looks.hairline}>
-      <Text style={looks.label}>{label}</Text>
-      <View style={looks.line}>
-        <Separator entrance={NO_ENTRANCE} orientation={orientation} />
-      </View>
-    </View>
-  )
-}
-
-function showDividerChild(kind: ShownDividerKind): ReactElement {
-  const isSingleLine = kind == SINGLE_LINE
-
-  if (isSingleLine) {
-    return (
-      <Button entrance={NO_ENTRANCE} label={copy.insert} variant="outline" />
-    )
-  }
-
-  return <Text style={looks.bandLabel}>{copy.pinnedLabel}</Text>
-}
-
-function showRuleCase(ruleCase: RuleCase) {
-  return (
-    <SampleCase
-      key={ruleCase.orientation}
-      api={ruleCase.api}
-      name={ruleCase.name}
-      span={ruleCase.span}
-    >
-      <RuleSample label={ruleCase.label} orientation={ruleCase.orientation} />
-    </SampleCase>
-  )
-}
-
-function showDividerCase(dividerCase: DividerCase) {
-  const dividerChild = showDividerChild(dividerCase.kind)
-
-  return (
-    <SampleCase
-      key={dividerCase.kind}
-      api={dividerCase.api}
-      name={dividerCase.name}
-      span={HALF_SPAN}
-    >
-      <View style={looks.band}>
-        <ContentDivider variant={dividerCase.kind}>
-          {dividerChild}
-        </ContentDivider>
-      </View>
-    </SampleCase>
-  )
-}
+import { MonthList } from './separator-months'
 
 export function SeparatorPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.rulesNote} title={copy.rulesTitle}>
-        {RULE_CASES.map(showRuleCase)}
+      <SampleGroup note={copy.jumpNote} title={copy.jumpTitle}>
+        <SampleCase api={copy.stickyApi} name={copy.stickyName} span="half">
+          <View style={looks.list}>
+            <MonthList />
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.plainApi} name={copy.plainName} span="half">
+          <MenuPart />
+        </SampleCase>
       </SampleGroup>
 
-      <SampleGroup note={copy.dividersNote} title={copy.dividersTitle}>
-        {DIVIDER_CASES.map(showDividerCase)}
+      <SampleGroup note={copy.linesNote} title={copy.linesTitle}>
+        <SampleCase api={copy.horizontalApi} name={copy.horizontal} span="half">
+          <View style={looks.above}>
+            <Text style={looks.words}>{copy.aboveLine}</Text>
+            <Separator entrance="none" />
+            <Text style={looks.words}>{copy.belowLine}</Text>
+          </View>
+        </SampleCase>
+
+        <SampleCase api={copy.verticalApi} name={copy.vertical} span="half">
+          <View style={looks.beside}>
+            <Text style={looks.words}>{copy.leftWords}</Text>
+            <Separator entrance="none" orientation="vertical" />
+            <Text style={looks.words}>{copy.rightWords}</Text>
+          </View>
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
 
+function MenuPart() {
+  const [part, setPart] = useState(copy.lettersValue)
+
+  return (
+    <JumpSeparator
+      onValueChange={setPart}
+      places={copy.menuParts}
+      value={part}
+    />
+  )
+}
+
 const looks = StyleSheet.create({
-  hairline: {
-    width: FULL_WIDTH,
+  list: {
+    width: '100%',
+    height: 260,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: design.border,
+    borderRadius: 14,
+    borderCurve: 'continuous',
+  },
+  above: {
+    width: '100%',
+    maxWidth: 260,
+    gap: 14,
+  },
+  beside: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: design.actionGap,
+    gap: 16,
   },
-  line: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  label: {
+  words: {
     color: design.foreground,
-    fontSize: design.labelSize,
-  },
-  band: {
-    width: FULL_WIDTH,
-  },
-  bandLabel: {
-    color: design.secondaryForeground,
-    fontSize: design.labelSize,
+    fontSize: 15,
   },
 })

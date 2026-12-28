@@ -1,16 +1,18 @@
 import { StyleSheet, View } from 'react-native'
 
 import { AnimalDrawing } from './avatar-animals'
-import { CharacterDrawing } from './avatar-characters'
 import { pickAvatarColors } from './avatar-drawing-colors'
 import { FormsDrawing } from './avatar-forms'
 import { SignalDrawing } from './avatar-signals'
 import { WorldDrawing } from './avatar-worlds'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import type { DrawnPerson } from './people-description'
+import type { PeopleLook } from './people-look'
+import { PersonDrawing } from './person-drawing'
 
 export const avatarDrawings = [
-  'characters',
+  'people',
   'animals',
   'forms',
   'worlds',
@@ -23,6 +25,10 @@ interface AvatarDrawingProps {
   personName: string
   family: AvatarDrawingFamily
   blinks: boolean
+  // How wide it is on the screen, in points.
+  size: number
+  person?: Partial<DrawnPerson> | undefined
+  people?: PeopleLook | undefined
 }
 
 // Only decoration. Whoever shows it says the person's name.
@@ -30,8 +36,24 @@ export function AvatarDrawing({
   personName,
   family,
   blinks,
+  size,
+  person,
+  people,
 }: AvatarDrawingProps) {
   const looks = useLooks(describeLooks)
+
+  // People bring their own light, and a veil would take it away.
+  if (family == 'people') {
+    return (
+      <PersonDrawing
+        blinks={blinks}
+        name={personName}
+        people={people}
+        person={person}
+        size={size}
+      />
+    )
+  }
 
   return (
     <View aria-hidden pointerEvents="none" style={looks.whole}>
@@ -42,19 +64,16 @@ export function AvatarDrawing({
   )
 }
 
-function FamilyDrawing({ personName, family, blinks }: AvatarDrawingProps) {
+interface FamilyDrawingProps {
+  personName: string
+  family: Exclude<AvatarDrawingFamily, 'people'>
+  blinks: boolean
+}
+
+function FamilyDrawing({ personName, family, blinks }: FamilyDrawingProps) {
   const colors = pickAvatarColors(personName)
 
   switch (family) {
-    case 'characters':
-      return (
-        <CharacterDrawing
-          blinks={blinks}
-          colors={colors}
-          personName={personName}
-        />
-      )
-
     case 'animals':
       return (
         <AnimalDrawing

@@ -6,6 +6,7 @@ import type {
 } from 'touchmade/search-screen'
 
 import copy from '@/copy/search-screen.json'
+import { facesByName } from '@/docs/example-people'
 
 import { ClassDay, PotteryPicture } from './search-screen-pictures'
 
@@ -140,7 +141,13 @@ function showPerson(person: (typeof copy.people)[number]): SearchResult {
     id: person.id,
     title: person.title,
     line: person.line,
-    picture: <ScreenPicture name={person.title} side={PICTURE_SIDE} />,
+    picture: (
+      <ScreenPicture
+        name={person.title}
+        person={facesByName[person.title]}
+        side={PICTURE_SIDE}
+      />
+    ),
   }
 }
 

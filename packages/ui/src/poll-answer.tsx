@@ -14,7 +14,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { MovingNumber } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
-import type { PollCount, PollOption } from './poll-rules'
+import type { PollCount, PollOption, PollVoter } from './poll-rules'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 
@@ -184,7 +184,15 @@ function AnswerWords({
   const looks = useLooks(describeLooks)
   const shown = useMovingAmount(Number(resultsShown), FILL_MILLISECONDS)
   const voters = option.voters ?? []
-  const shownVoters = voters.slice(0, MOST_FACES)
+  const shownVoters = voters
+    .slice(0, MOST_FACES)
+    .map(function readVoter(voter): PollVoter {
+      if (typeof voter == 'string') {
+        return { name: voter }
+      }
+
+      return voter
+    })
 
   const arrival = shown.interpolate({
     inputRange: [0, 1],
@@ -221,10 +229,15 @@ function AnswerWords({
       >
         {shownVoters.length > 0 && (
           <View style={looks.faces}>
-            {shownVoters.map(function drawFace(voter) {
+            {shownVoters.map(function drawFace({ name, person }) {
               return (
-                <View key={voter} style={looks.face}>
-                  <Avatar entrance="none" name={voter} size="sm" />
+                <View key={name} style={looks.face}>
+                  <Avatar
+                    entrance="none"
+                    name={name}
+                    person={person}
+                    size="sm"
+                  />
                 </View>
               )
             })}

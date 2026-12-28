@@ -2,17 +2,10 @@ import { SectionHeader } from 'touchmade/section-header'
 
 import copy from '@/copy/section-header.json'
 
-import { createPlayground } from '../playground-section/playground'
-
-const layouts = [
-  'buttons',
-  'search',
-  'buttonGroup',
-  'buttonsTabs',
-  'searchTabs',
-  'buttonGroupTabs',
-  'label',
-]
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
 
 export const sectionHeaderPlayground = createPlayground({
   control: SectionHeader,
@@ -20,22 +13,23 @@ export const sectionHeaderPlayground = createPlayground({
   importsByPath: { 'touchmade/section-header': { SectionHeader } },
   start: (
     <SectionHeader
-      actions={[
-        { id: 'export', label: copy.secondary, variant: 'secondary' },
-        { id: 'invite', label: copy.primary, variant: 'primary' },
-      ]}
-      description={copy.supporting}
-      layout="buttons"
-      requiredMark={copy.requiredMark}
-      search={{ label: copy.searchLabel, placeholder: copy.searchPlaceholder }}
-      tabs={[
-        { id: 'everyone', label: copy.tabEveryone },
-        { id: 'cooks', label: copy.tabCooks },
-      ]}
+      action={{ label: copy.add, icon: 'plus' }}
+      count={8}
+      description={copy.sectionNote}
+      foundCount={3}
+      onSearchOpenChange={changesSetting('searchOpen')}
+      onSearchTextChange={changesSetting('searchText')}
+      searchHint={copy.searchHint}
+      searchOpen={false}
+      searchText=""
       title={copy.sectionTitle}
     />
   ),
-  kinds: { layout: { type: 'choice', choices: layouts } },
-  dataTypes: { actions: 'SectionHeaderAction[]' },
+  leavesOut: ['defaultSearchOpen'],
+  kinds: {
+    count: { type: 'number', least: 0, most: 200, step: 1 },
+    foundCount: { type: 'number', least: 0, most: 200, step: 1 },
+  },
+  dataTypes: { action: 'SectionHeaderAction' },
   isWide: true,
 })

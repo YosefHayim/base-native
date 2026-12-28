@@ -3,6 +3,7 @@ import { InviteScreen } from 'touchmade/invite-screen'
 
 import copy from '@/copy/invite-screen.json'
 import { exampleApp } from '@/docs/example-app'
+import { noa } from '@/docs/example-people'
 import type { ScreenStep } from '@/docs/played-screen'
 import { ScreenState, ScreenStates } from '@/docs/screen-states'
 
@@ -47,7 +48,7 @@ function ExampleInvite({ friends, onShare }: ExampleInviteProps) {
       code={copy.code}
       friends={friends}
       link={copy.link}
-      person={{ name: copy.person }}
+      person={{ name: copy.person, person: noa }}
       onBack={exampleApp.opensAnotherScreen}
       onShare={onShare}
     />

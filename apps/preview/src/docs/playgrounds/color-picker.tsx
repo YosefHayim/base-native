@@ -34,14 +34,10 @@ export const colorPickerPlayground = createPlayground({
     >
       <ColorPickerField />
       <ColorPickerHueSlider label={copy.hueLabel} />
-      <ColorPickerSwatches
-        caption={copy.showcaseCaption}
-        layout="grid"
-        size="md"
-      />
+      <ColorPickerSwatches caption={copy.showcaseCaption} />
       <ColorPickerReadout label={copy.colorLabel} />
     </ColorPicker>
   ),
   leavesOut: ['defaultValue'],
-  alsoTries: ['ColorPickerSwatches layout', 'ColorPickerSwatches size'],
+  alsoTries: ['ColorPickerSwatches caption', 'ColorPickerHueSlider label'],
 })

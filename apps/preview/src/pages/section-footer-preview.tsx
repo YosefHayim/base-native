@@ -1,63 +1,87 @@
-import { Button, type ButtonVariant } from 'touchmade/button'
-import { SectionFooter } from 'touchmade/section-footer'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { Button } from 'touchmade/button'
+import {
+  SectionFooter,
+  type SectionFooterChange,
+} from 'touchmade/section-footer'
+
 import copy from '@/copy/section-footer.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { waitForServer } from '@/pages/section-footer-showcase'
 
-const ENTRANCE_NONE = 'none'
-
-interface FooterButton {
-  id: string
-  label: string
-  variant: ButtonVariant
+interface FooterExampleProps {
+  change: SectionFooterChange
+  // The first try finds no connection.
+  failsAtFirst?: boolean
 }
 
-interface FooterSample {
-  api: string
-  id: string
-  card: boolean
-  name: string
+const priceChange = {
+  id: 'price',
+  label: copy.priceLabel,
+  from: copy.priceBefore,
+  to: copy.priceAfter,
 }
 
-const actionButtons: readonly FooterButton[] = [
-  { id: 'leave', label: copy.leave, variant: 'secondary' },
-  { id: 'keep', label: copy.keep, variant: 'primary' },
-]
+const photoChange = {
+  id: 'photo',
+  label: copy.photoLabel,
+  to: copy.photoAfter,
+}
 
-const FOOTER_SAMPLES: readonly FooterSample[] = [
-  {
-    api: copy.pageApi,
-    id: 'actions',
-    card: false,
-    name: copy.actionsCaption,
-  },
-  {
-    api: copy.cardApi,
-    id: 'card',
-    card: true,
-    name: copy.cardCaption,
-  },
-]
+const hoursChange = {
+  id: 'hours',
+  label: copy.hoursLabel,
+  from: copy.hoursBefore,
+  to: copy.hoursAfter,
+}
 
-function showActionButton(button: FooterButton) {
+function FooterExample({ change, failsAtFirst = false }: FooterExampleProps) {
+  const [changes, setChanges] = useState([change])
+  const [hasFailed, setHasFailed] = useState(false)
+
+  function dropChanges() {
+    setChanges([])
+  }
+
+  function changeAgain() {
+    setHasFailed(false)
+    setChanges([change])
+  }
+
+  async function saveChanges() {
+    await waitForServer()
+
+    if (failsAtFirst && hasFailed == false) {
+      setHasFailed(true)
+      return { message: copy.failedMessage }
+    }
+
+    dropChanges()
+    return undefined
+  }
+
   return (
-    <Button
-      key={button.id}
-      entrance={ENTRANCE_NONE}
-      label={button.label}
-      variant={button.variant}
-    />
-  )
-}
+    <View style={looks.example}>
+      {changes.length == 0 && (
+        <View style={looks.again}>
+          <Button
+            entrance="fade"
+            label={copy.bringBack}
+            onPress={changeAgain}
+            size="sm"
+            variant="outline"
+          />
+        </View>
+      )}
 
-function showFooterSample(sample: FooterSample) {
-  return (
-    <SampleCase key={sample.id} api={sample.api} name={sample.name} span="full">
-      <SectionFooter.Root entrance={ENTRANCE_NONE} card={sample.card}>
-        <SectionFooter.Actions>
-          {actionButtons.map(showActionButton)}
-        </SectionFooter.Actions>
-      </SectionFooter.Root>
-    </SampleCase>
+      <SectionFooter
+        changes={changes}
+        entrance="none"
+        onSave={saveChanges}
+        onUndo={dropChanges}
+      />
+    </View>
   )
 }
 
@@ -65,8 +89,38 @@ export function SectionFooterPreview() {
   return (
     <SampleBoard>
       <SampleGroup note={copy.casesNote} title={copy.casesTitle}>
-        {FOOTER_SAMPLES.map(showFooterSample)}
+        <SampleCase api={copy.oneApi} name={copy.oneName} span="half">
+          <FooterExample change={priceChange} />
+        </SampleCase>
+
+        <SampleCase api={copy.newApi} name={copy.newName} span="half">
+          <FooterExample change={photoChange} />
+        </SampleCase>
+
+        <SampleCase
+          api={copy.failedApi}
+          line={copy.failedLine}
+          name={copy.failedName}
+          span="full"
+        >
+          <FooterExample change={hoursChange} failsAtFirst />
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
+
+const looks = StyleSheet.create({
+  example: {
+    width: '100%',
+    maxWidth: 420,
+    minHeight: 88,
+    justifyContent: 'center',
+  },
+  again: {
+    position: 'absolute',
+    start: 0,
+    end: 0,
+    alignItems: 'center',
+  },
+})

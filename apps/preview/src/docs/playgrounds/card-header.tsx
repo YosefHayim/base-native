@@ -2,13 +2,10 @@ import { CardHeader } from 'touchmade/card-header'
 
 import copy from '@/copy/card-header.json'
 
-import { createPlayground } from '../playground-section/playground'
-
-const menuActions = [
-  { id: 'share', label: copy.share },
-  { id: 'duplicate', label: copy.duplicate },
-  { id: 'archive', label: copy.archive },
-]
+import {
+  changesSetting,
+  createPlayground,
+} from '../playground-section/playground'
 
 export const cardHeaderPlayground = createPlayground({
   control: CardHeader,
@@ -16,15 +13,27 @@ export const cardHeaderPlayground = createPlayground({
   importsByPath: { 'touchmade/card-header': { CardHeader } },
   start: (
     <CardHeader
-      badgeLabel={copy.badge}
-      menuActions={menuActions}
-      overflowLabel={copy.overflow}
-      picture={null}
-      primaryLabel={copy.primary}
-      secondaryLabel={copy.secondary}
-      description={copy.supporting}
-      title={copy.cardTitle}
+      actions={[
+        { id: 'message', label: copy.message, icon: 'chat' },
+        { id: 'print', label: copy.print, icon: 'print' },
+      ]}
+      description={copy.orderNote}
+      detail={copy.orderPickup}
+      onValueChange={changesSetting('value')}
+      states={[
+        { id: 'new', label: 'New', nextLabel: 'Start baking' },
+        { id: 'baking', label: 'Baking', nextLabel: 'Mark as ready' },
+        { id: 'ready', label: 'Ready', nextLabel: 'Hand over' },
+        { id: 'collected', label: 'Collected' },
+      ]}
+      title={copy.orderTitle}
+      value="new"
     />
   ),
+  leavesOut: ['defaultValue'],
+  kinds: {
+    value: { type: 'choice', choices: ['new', 'baking', 'ready', 'collected'] },
+  },
+  dataTypes: { actions: 'CardHeaderAction[]', states: 'CardHeaderState[]' },
   isWide: true,
 })

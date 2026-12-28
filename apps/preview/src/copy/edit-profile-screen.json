@@ -80,6 +80,11 @@
       "notes": "A photo of any size, cut round at 80. Without it, the name gets its own drawing."
     },
     {
+      "name": "person",
+      "kind": "Partial<DrawnPerson>",
+      "notes": "How that drawing looks, as in Avatar."
+    },
+    {
       "name": "aboutLength",
       "kind": "number",
       "notes": "How many letters the text about the person may have. Default 160."

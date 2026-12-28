@@ -1,6 +1,7 @@
 import type { ThreadComment } from 'touchmade/comment-thread'
 
 import copy from '@/copy/comment-thread.json'
+import { giveFace } from '@/docs/example-people'
 
 interface WrittenComment {
   id: string
@@ -32,15 +33,21 @@ export function readComments(
   })
 }
 
+const tomas = giveFace(copy.people.tomas)
+const ines = giveFace(copy.people.ines)
+
+// The one who writes the comments in every example.
+export const writer = giveFace(copy.people.noa)
+
 function findPerson(personId: string) {
   switch (personId) {
     case 'noa':
-      return copy.people.noa
+      return writer
 
     case 'tomas':
-      return copy.people.tomas
+      return tomas
 
     default:
-      return copy.people.ines
+      return ines
   }
 }

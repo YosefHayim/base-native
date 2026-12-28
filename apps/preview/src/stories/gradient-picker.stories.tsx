@@ -1,17 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
+import { StyleSheet, View } from 'react-native'
 import { expect } from 'storybook/test'
-import { GradientPicker } from 'touchmade/gradient-picker'
+import { type Gradient, GradientPicker } from 'touchmade/gradient-picker'
 
 import copy from '@/copy/gradient-picker.json'
+import { GradientPickerShowcase } from '@/pages/gradient-picker-showcase'
 
 const meta = {
   title: 'Gradient picker',
-  component: GradientPicker,
-  args: {
-    copy,
-    defaultKind: 'linear',
-  },
-} satisfies Meta<typeof GradientPicker>
+  component: GradientPickerShowcase,
+} satisfies Meta<typeof GradientPickerShowcase>
 
 export default meta
 
@@ -19,36 +17,80 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-async function addThenRemoveAStop({ canvas, userEvent }: PlayStep) {
-  const addStop = canvas.getByRole('button', { name: copy.addStop })
+const water: Gradient = { shape: 'straight', ...copy.water }
 
-  await userEvent.click(addStop)
-
-  const addedCount = canvas.getByLabelText(copy.stopCountLabel)
-
-  await expect(addedCount).toHaveTextContent('3')
-
-  const removeStop = canvas.getByRole('button', { name: copy.removeStop })
-
-  await userEvent.click(removeStop)
-
-  const removedCount = canvas.getByLabelText(copy.stopCountLabel)
-
-  await expect(removedCount).toHaveTextContent('2')
-
-  await userEvent.click(removeStop)
-
-  const keptCount = canvas.getByLabelText(copy.stopCountLabel)
-
-  await expect(keptCount).toHaveTextContent('2')
+function showWater() {
+  return (
+    <View style={looks.picker}>
+      <GradientPicker
+        colors={copy.colors}
+        defaultValue={water}
+        entrance="none"
+      />
+    </View>
+  )
 }
 
-export const Linear: Story = {
-  play: addThenRemoveAStop,
+async function waitForFirstLayout() {
+  function waitForFrame(finish: (time: number) => void) {
+    requestAnimationFrame(finish)
+  }
+
+  await new Promise(waitForFrame)
+  await new Promise(waitForFrame)
 }
 
-export const Radial: Story = {
-  args: {
-    defaultKind: 'radial',
+async function pullABeadOff({ canvas, userEvent }: PlayStep) {
+  await waitForFirstLayout()
+
+  const bead = canvas.getByRole('slider', { name: 'Bead 2' })
+  const start = { clientX: 150, clientY: 80, pageX: 150, pageY: 80 }
+  const farAway = { ...start, clientX: 210, pageX: 210, clientY: 0, pageY: 0 }
+
+  await userEvent.pointer([
+    { keys: '[MouseLeft>]', target: bead, coords: start },
+    { target: bead, coords: farAway },
+  ])
+  await expect(canvas.getByText('Let go to remove it')).toBeVisible()
+  await expect(canvas.getAllByRole('slider')).toHaveLength(3)
+
+  await userEvent.pointer([
+    { keys: '[/MouseLeft]', target: bead, coords: farAway },
+  ])
+  await expect(canvas.getAllByRole('slider')).toHaveLength(2)
+  await expect(canvas.getByText('Press the thread to add')).toBeVisible()
+}
+
+async function addAndPaintWithTheKeyboard({ canvas, userEvent }: PlayStep) {
+  canvas.getByRole('button', { name: 'Add a bead' }).focus()
+  await userEvent.keyboard('{Enter}')
+
+  const bead = canvas.getByRole('slider', { name: 'Bead 3' })
+  const sand = canvas.getByRole('radio', { name: 'Sand' })
+
+  await expect(sand).not.toBeChecked()
+  await userEvent.click(sand)
+  await expect(sand).toBeChecked()
+
+  bead.focus()
+  await userEvent.keyboard('{Home}{ArrowRight}')
+  await expect(bead).toHaveAttribute('aria-valuenow', '1')
+
+  await userEvent.keyboard('{Delete}')
+  await expect(bead).not.toBeInTheDocument()
+}
+
+export const CoverOfAPlaylist: Story = {
+  play: pullABeadOff,
+}
+
+export const TwoBeads: Story = {
+  render: showWater,
+  play: addAndPaintWithTheKeyboard,
+}
+
+const looks = StyleSheet.create({
+  picker: {
+    width: 320,
   },
-}
+})
