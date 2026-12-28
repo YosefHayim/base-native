@@ -14,6 +14,7 @@ const SCREENS = [
   { width: 390, height: 844, button: { x: 350, y: 60 } },
   { width: 390, height: 844, button: { x: 200, y: 700 } },
   { width: 1440, height: 900, button: { x: 1390, y: 40 } },
+  { width: 1512, height: 793, button: { x: 1090, y: 360 } },
 ]
 
 const STORIES = SCREENS.flatMap(function playBothWays(screen) {
@@ -90,6 +91,48 @@ function measureWayToRim(point: Point, { lapel }: ClothHalf): number {
   return shortestWay
 }
 
+// How many of the points spread over the page lie under cloth that is folded over.
+function measureLining(halves: readonly ClothHalf[], story: Story): number {
+  const steps = [...Array(40).keys()]
+
+  const pagePoints = steps.flatMap(function listColumn(column) {
+    return steps.map(function placePoint(row): Point {
+      return {
+        x: (story.width * (column + 0.5)) / steps.length,
+        y: (story.height * (row + 0.5)) / steps.length,
+      }
+    })
+  })
+
+  const coveredPoints = pagePoints.filter(function isCovered(point) {
+    return halves.some(function covers({ lapel }) {
+      return isInside(point, lapel)
+    })
+  })
+
+  return coveredPoints.length
+}
+
+// Inside, all sides of the shape are seen turning the same way.
+function isInside(point: Point, corners: readonly Point[]): boolean {
+  let previous = corners.at(-1)
+  let hasLeftTurn = false
+  let hasRightTurn = false
+
+  for (const corner of corners) {
+    const start = previous ?? corner
+    const turn =
+      (corner.x - start.x) * (point.y - start.y) -
+      (corner.y - start.y) * (point.x - start.x)
+
+    hasLeftTurn ||= turn < 0
+    hasRightTurn ||= turn > 0
+    previous = corner
+  }
+
+  return hasLeftTurn != hasRightTurn
+}
+
 describe.each(STORIES)('a jacket in %o', function describePress(story) {
   const openMoments = listOpenMoments(story)
 
@@ -160,6 +203,10 @@ describe.each(STORIES)('a jacket in %o', function describePress(story) {
         expect(zip.opened).toBeLessThan(3)
       }
     }
+  })
+
+  test('comes in from outside the page, never all at once', function comesInFromOutside() {
+    expect(measureLining(showCloth(story, 0).halves, story)).toBe(0)
   })
 
   test('moves the slider without a jump', function slidesSmoothly() {
