@@ -58,6 +58,23 @@ function readComponent() {
     stepNote: readAll('#installation [data-testid="install-note"]').join(''),
     stepCodes,
     sample: readAll('#usage [data-testid="code"]').join(''),
+    answers: [...document.querySelectorAll('[data-testid="answer"]')].map(
+      function readAnswer(answer) {
+        const words = answer.querySelector('[data-testid="answer-words"]')
+
+        return {
+          title: answer.querySelector('[data-testid="answer-title"]')
+            .textContent,
+          pieces: [...words.children].map(function readPiece(piece) {
+            return {
+              words: piece.textContent,
+              address: piece.getAttribute('href') ?? '',
+            }
+          }),
+          code: answer.querySelector('[data-testid="code"]')?.textContent ?? '',
+        }
+      },
+    ),
     settings: [...settings].map(function readSetting(element) {
       if (element.dataset.testid == 'part') {
         return { partName: element.textContent }
@@ -128,6 +145,34 @@ function writeInstallStep(component) {
   ]
 }
 
+function writeAnswerPiece({ words, address }) {
+  if (address == '') {
+    return words
+  }
+
+  const fullAddress = new URL(address, siteUrl)
+
+  return `[${words}](${fullAddress})`
+}
+
+function writeAnswer({ title, pieces, code }) {
+  const paragraphs = [`### ${title}`, pieces.map(writeAnswerPiece).join('')]
+
+  if (code != '') {
+    paragraphs.push(writeCode(code, 'tsx'))
+  }
+
+  return paragraphs.join('\n\n')
+}
+
+function writeAnswers({ answers }) {
+  if (answers.length == 0) {
+    return []
+  }
+
+  return [`## ${en.sectionAnswers}`, ...answers.map(writeAnswer)]
+}
+
 function writeComponentText(component, fileName) {
   const settings = component.settings.map(writeSetting).join('\n')
 
@@ -142,6 +187,7 @@ function writeComponentText(component, fileName) {
     ...writeInstallStep(component),
     `## ${en.referenceCode}`,
     writeCode(component.sample, 'tsx'),
+    ...writeAnswers(component),
     `## ${en.referenceApi}`,
     settings.trim(),
   ]

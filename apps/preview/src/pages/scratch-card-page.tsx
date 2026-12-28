@@ -6,6 +6,7 @@ import { ScratchCardShowcase } from '@/pages/scratch-card-showcase'
 export function ScratchCardPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       previewPath="/preview/scratch-card"
       reference={{

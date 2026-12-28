@@ -6,6 +6,7 @@ import { TapeMeasureShowcase } from '@/pages/tape-measure-showcase'
 export function TapeMeasurePage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       previewPath="/preview/tape-measure"
       reference={{

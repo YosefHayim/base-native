@@ -6,6 +6,7 @@ import { NumberTickerShowcase } from '@/pages/number-ticker-showcase'
 export function NumberTickerPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       previewPath="/preview/number-ticker"
       reference={{

@@ -6,6 +6,7 @@ import { ConfirmSliderShowcase } from '@/pages/confirm-slider-showcase'
 export function ConfirmSliderPage() {
   return (
     <ComponentPage
+      answers={copy.answers}
       description={copy.description}
       previewPath="/preview/confirm-slider"
       reference={{
