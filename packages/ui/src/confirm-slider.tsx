@@ -122,7 +122,7 @@ export function ConfirmSlider({
 
   const [storedConfirmed, setStoredConfirmed] = useState(false)
   const [plateWidth, setPlateWidth] = useState(0)
-  const pressStart = useRef({ pageX: 0, pageY: 0 })
+  const press = useRef({ pageX: 0, pageY: 0, hasMoved: false, answers: false })
   const dragStart = useRef({ pageX: 0, progress: 0 })
   const hasFingerPressed = useRef(false)
   const holdTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -206,6 +206,8 @@ export function ConfirmSlider({
       return
     }
 
+    // One question takes one answer, also when the app refuses it.
+    question.takeBack()
     vibrate('success')
     setStoredConfirmed(true)
     letGo()
@@ -232,22 +234,28 @@ export function ConfirmSlider({
     holdTimer.current = setTimeout(confirm, HOLD_MILLISECONDS)
   }
 
-  function rememberPress(event: GestureResponderEvent) {
+  function startPress(event: GestureResponderEvent) {
     const { pageX, pageY } = event.nativeEvent
+    const answers = question.canBeAnswered()
 
-    pressStart.current = { pageX, pageY }
+    press.current = { pageX, pageY, hasMoved: false, answers }
   }
 
-  function isPress(event: GestureResponderEvent) {
+  // Once it has moved it is a slide, also when the finger comes back.
+  function watchPress(event: GestureResponderEvent) {
     const { pageX, pageY } = event.nativeEvent
-    const movedAcross = pageX - pressStart.current.pageX
-    const movedDown = pageY - pressStart.current.pageY
+    const movedAcross = pageX - press.current.pageX
+    const movedDown = pageY - press.current.pageY
 
-    return Math.hypot(movedAcross, movedDown) < SMALLEST_MOVE
+    if (Math.hypot(movedAcross, movedDown) >= SMALLEST_MOVE) {
+      press.current.hasMoved = true
+    }
   }
 
   function finishPress(event: GestureResponderEvent) {
-    if (isPress(event) == false) {
+    watchPress(event)
+
+    if (press.current.hasMoved) {
       return
     }
 
@@ -257,7 +265,7 @@ export function ConfirmSlider({
       return
     }
 
-    if (question.canBeAnswered()) {
+    if (press.current.answers) {
       confirm()
     }
   }
@@ -270,7 +278,7 @@ export function ConfirmSlider({
   function startSliding(event: GestureResponderEvent) {
     const { pageX } = event.nativeEvent
 
-    rememberPress(event)
+    startPress(event)
     dragStart.current = { pageX, progress: 0 }
 
     progress.stopAnimation(function rememberProgress(stoppedProgress) {
@@ -290,6 +298,7 @@ export function ConfirmSlider({
   function slide(event: GestureResponderEvent) {
     const nextProgress = readProgress(event)
 
+    watchPress(event)
     progress.setValue(nextProgress)
   }
 
@@ -322,7 +331,8 @@ export function ConfirmSlider({
   // thumb that rests on a payment must not pay it.
   const pressTouches = {
     onStartShouldSetResponder: canTakeTouch,
-    onResponderGrant: rememberPress,
+    onResponderGrant: startPress,
+    onResponderMove: watchPress,
     onResponderRelease: finishPress,
     onResponderTerminationRequest: giveTouchToScrolling,
   }
@@ -505,6 +515,7 @@ function usePressQuestion({ label, canBeAsked }: PressQuestion) {
       setAskedLabel(label)
     },
     takeBack() {
+      isDoublePressOver.current = false
       setAskedLabel(null)
     },
     canBeAnswered() {
@@ -580,7 +591,9 @@ function pickTurn(isMotionReduced: boolean) {
 }
 
 const HOLD_MILLISECONDS = 1200
-const DOUBLE_PRESS_MILLISECONDS = 400
+
+// Systems count two clicks within 500 as one double click.
+const DOUBLE_PRESS_MILLISECONDS = 600
 const QUESTION_MILLISECONDS = 5000
 
 // A finger never holds quite still while it presses.

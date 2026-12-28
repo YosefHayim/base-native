@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { expect, waitFor } from 'storybook/test'
+import { useState } from 'react'
+import { StyleSheet, Text, View } from 'react-native'
+import { expect, fireEvent, waitFor } from 'storybook/test'
+import { TearTicket } from 'touchmade/tear-ticket'
 
 import copy from '@/copy/tear-ticket.json'
 import { TearTicketPreview } from '@/pages/tear-ticket-preview'
@@ -130,6 +133,60 @@ async function followTheApp({ canvas, userEvent }: PlayStep) {
   await expect(canvas.queryByText(copy.appStamp)).toBeNull()
 }
 
+// The door refuses the ticket, so it never becomes torn.
+function RefusedTicket() {
+  const [tries, setTries] = useState(0)
+
+  function askAtTheDoor() {
+    setTries(tries + 1)
+  }
+
+  return (
+    <View style={looks.door}>
+      <TearTicket
+        stub={<Text>Row 4</Text>}
+        torn={false}
+        onTornChange={askAtTheDoor}
+      >
+        <Text>Harbour concert</Text>
+      </TearTicket>
+      <Text>{`Asked at the door: ${tries}`}</Text>
+    </View>
+  )
+}
+
+function showRefusedTicket() {
+  return <RefusedTicket />
+}
+
+async function askOnceForOneHold({ canvas, userEvent }: PlayStep) {
+  const stub = canvas.getByRole('button')
+  const box = stub.getBoundingClientRect()
+  const clientX = box.left + 4
+  const clientY = box.top + 4
+  const pulled = { buttons: 1, clientX: clientX + 300, clientY: clientY + 300 }
+
+  fireEvent.mouseDown(stub, { buttons: 1, clientX, clientY })
+  await canvas.findByText('Asked at the door: 1', {}, { timeout: 4000 })
+
+  // The finger is still down, and now it pulls as well.
+  fireEvent.mouseMove(stub, { ...pulled, clientX: clientX + 60, clientY })
+  await waitMilliseconds(100)
+  fireEvent.mouseMove(stub, { ...pulled, clientY })
+  await waitMilliseconds(100)
+  fireEvent.mouseUp(stub, pulled)
+  await waitMilliseconds(100)
+  await expect(canvas.getByText('Asked at the door: 1')).toBeVisible()
+
+  stub.focus()
+  await userEvent.keyboard('{Enter>5/}')
+  await expect(canvas.getByText('Asked at the door: 2')).toBeVisible()
+}
+
+const looks = StyleSheet.create({
+  door: { width: 360, gap: 16, padding: 24 },
+})
+
 function showExamples() {
   return <TearTicketPreview />
 }
@@ -141,6 +198,11 @@ export const TornByHand: Story = { render: showExamples, play: tearByHand }
 export const TornByHolding: Story = {
   render: showExamples,
   play: tearByHolding,
+}
+
+export const OneTryForOneHold: Story = {
+  render: showRefusedTicket,
+  play: askOnceForOneHold,
 }
 
 export const WholeWhilePulledALittle: Story = {

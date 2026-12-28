@@ -165,6 +165,28 @@ async function heldRowFallsBack({ canvas, userEvent }: PlayStep) {
   )
 }
 
+// A row that comes back to its place has been carried, so it is put down there.
+async function carryThereAndBack({ canvas, userEvent }: PlayStep) {
+  await waitForHeights()
+
+  const castle = findHandle(canvas, 'Castle')
+  const start = readSpot(castle, 0)
+  const nextPlace = readSpot(castle, 60)
+
+  await userEvent.pointer([
+    { keys: '[MouseLeft>]', target: castle, coords: start },
+    { target: castle, coords: nextPlace },
+    { target: castle, coords: start },
+    { keys: '[/MouseLeft]', target: castle, coords: start },
+  ])
+  await expect(canvas.getByText('Put down Castle, 1 of 3')).toBeInTheDocument()
+
+  await userEvent.click(findHandle(canvas, 'Beach'))
+  await expect(findHandle(canvas, 'Castle')).toHaveAccessibleName(
+    'Castle, 1 of 3',
+  )
+}
+
 async function dragWholeRow({ canvas, userEvent }: PlayStep) {
   await waitForHeights()
 
@@ -365,6 +387,11 @@ export const MoveWithTheKeys: Story = { play: moveWithTheKeys }
 export const QuickPress: Story = {
   render: showExamples,
   play: quickPressMovesNothing,
+}
+
+export const CarriedThereAndBack: Story = {
+  render: showChangingList,
+  play: carryThereAndBack,
 }
 
 export const HeldRowLetGo: Story = {

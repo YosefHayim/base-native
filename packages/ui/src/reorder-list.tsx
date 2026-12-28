@@ -96,6 +96,8 @@ interface FingerDrag {
   listTop: number
   listScroll: number
   isWithFrame: boolean
+  // Stays true when the finger comes back to where it started.
+  hasMoved: boolean
   // An earlier press picked the row up, so this one can put it down.
   wasPickedUp: boolean
 }
@@ -320,9 +322,7 @@ export function ReorderList<Item extends ReorderListItem>({
       return false
     }
 
-    const movedBy = Math.abs(drag.current.lastY - drag.current.startY)
-
-    return movedBy < SMALLEST_MOVE
+    return drag.current.hasMoved == false
   }
 
   function placeItem(id: string, toIndex: number) {
@@ -398,6 +398,7 @@ export function ReorderList<Item extends ReorderListItem>({
       listTop: readTopOnScreen(frameRef.current),
       listScroll: readScroll(),
       isWithFrame: false,
+      hasMoved: false,
       wasPickedUp: isWaitingForPlace,
     }
 
@@ -423,14 +424,18 @@ export function ReorderList<Item extends ReorderListItem>({
 
     drag.current.lastY = readFingerY(event)
 
+    const movedBy = Math.abs(drag.current.lastY - drag.current.startY)
+
+    if (movedBy >= SMALLEST_MOVE) {
+      drag.current.hasMoved = true
+    }
+
     if (isCarriedByFinger) {
       followFinger()
       return
     }
 
-    const movedBy = Math.abs(drag.current.lastY - drag.current.startY)
-
-    if (pressedId == null || movedBy < SMALLEST_MOVE) {
+    if (pressedId == null || drag.current.hasMoved == false) {
       return
     }
 
