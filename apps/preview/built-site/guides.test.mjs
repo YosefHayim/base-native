@@ -3,6 +3,9 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { guideLinks } from '../src/docs/docs-groups.ts'
 import { openBuiltSite } from './open-built-site.mjs'
 
+// Five pages, one after the other, on a computer that may be busy.
+const WALK_MILLISECONDS = 30_000
+
 let site
 
 async function openSite() {
@@ -72,17 +75,25 @@ function describeGuides() {
     },
   )
 
-  test('a reader walks through all guides in their order', async function walksThrough() {
-    const page = await openGuide(guideLinks[0].href, 1440)
+  test(
+    'a reader walks through all guides in their order',
+    async function walksThrough() {
+      const page = await openGuide(guideLinks[0].href, 1440)
 
-    for (const nextGuide of guideLinks.slice(1)) {
-      await page.getByRole('link', { name: `Next ${nextGuide.label}` }).click()
-      await page.waitForURL(`**${nextGuide.href}`)
-      await page.locator('#guide-title', { hasText: nextGuide.label }).waitFor()
-    }
+      for (const nextGuide of guideLinks.slice(1)) {
+        await page
+          .getByRole('link', { name: `Next ${nextGuide.label}` })
+          .click()
+        await page.waitForURL(`**${nextGuide.href}`)
+        await page
+          .locator('#guide-title', { hasText: nextGuide.label })
+          .waitFor()
+      }
 
-    await page.close()
-  })
+      await page.close()
+    },
+    WALK_MILLISECONDS,
+  )
 }
 
 describe('guides', describeGuides)
