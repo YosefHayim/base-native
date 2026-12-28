@@ -766,8 +766,11 @@ function describeLooks(design: Design) {
       marginTop: 36,
     },
     // The heading already divides, so the first line is cut off.
+    // It also leaves room for the ring of the keys beside the words.
     headed: {
       overflow: 'hidden',
+      marginHorizontal: -8,
+      paddingHorizontal: 8,
     },
     withoutFirstLine: {
       marginTop: -1,

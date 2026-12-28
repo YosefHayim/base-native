@@ -8,6 +8,7 @@ import { Button } from './button'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
+import { drawInsideRing } from './inside-ring'
 import type { ZoomStep } from './photo-grid-zoom'
 import { Text } from './text'
 
@@ -161,8 +162,7 @@ function describeLooks(design: Design) {
       height: '100%',
       alignItems: 'center',
       justifyContent: 'center',
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -4,
+      ...drawInsideRing(design.radiusMedium),
     },
     pressedStep: {
       backgroundColor: design.secondaryPressed,

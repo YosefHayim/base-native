@@ -17,6 +17,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import type { SharedWords } from './language'
 import { Text } from './text'
 import {
@@ -588,8 +589,7 @@ function describeLooks(design: Design) {
       alignItems: 'flex-start',
       padding: NAME_PADDING,
       borderRadius: 7,
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -4,
+      ...drawInsideRing(7),
     },
     unseen: {
       opacity: 0,

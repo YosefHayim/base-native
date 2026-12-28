@@ -12,6 +12,7 @@ import type { ChipGroupChip } from './chip-group-rules'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
@@ -261,8 +262,7 @@ function describeLooks(design: Design) {
       minHeight: TOUCH_HEIGHT,
       justifyContent: 'center',
       borderRadius: design.radiusExtraLarge,
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -2,
+      ...drawInsideRing(design.radiusExtraLarge, 2),
     },
     disabled: {
       opacity: 0.4,

@@ -16,6 +16,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import type { Direction } from './direction'
 import { FirstFrameRules } from './first-frame-rules'
+import { drawInsideRing } from './inside-ring'
 import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
 import { MovingMarker } from './moving-marker'
@@ -481,8 +482,7 @@ function describeLooks(design: Design) {
       borderColor: design.transparent,
       borderRadius: design.radiusLarge,
       borderCurve: 'continuous',
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -3,
+      ...drawInsideRing(design.radiusLarge, 3),
     },
     shownCell: {
       backgroundColor: design.secondary,

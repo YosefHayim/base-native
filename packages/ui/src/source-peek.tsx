@@ -14,6 +14,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { followPageMoves } from './feature-tour-page'
+import { drawInsideRing } from './inside-ring'
 import type { SharedWords } from './language'
 import { type PeekSource, SourcePeekCard } from './source-peek-card'
 import {
@@ -337,8 +338,7 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       borderRadius: CHIP_HEIGHT / 2,
       backgroundColor: design.secondary,
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -2,
+      ...drawInsideRing(CHIP_HEIGHT / 2, 2),
     },
     litChip: {
       backgroundColor: design.primary,

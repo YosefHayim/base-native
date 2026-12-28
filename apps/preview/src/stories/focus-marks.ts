@@ -74,6 +74,10 @@ function findRingFaults(part: HTMLElement) {
     return faults
   }
 
+  if (readRingReach(part) <= 0 && isRingCovered(part)) {
+    faults.push(`${describePart(part)} has something over its ring`)
+  }
+
   const shownShare = readShownRingShare(part)
 
   if (shownShare < 0.5) {
@@ -169,6 +173,10 @@ function findGround(part: HTMLElement) {
     const color = getComputedStyle(ground).backgroundColor
 
     if (color.startsWith('rgb(')) {
+      if (isOnPicture(part, ground)) {
+        return null
+      }
+
       return readSolidColor(color)
     }
 
@@ -180,6 +188,56 @@ function findGround(part: HTMLElement) {
   }
 
   return null
+}
+
+// Then the ring lies on the picture, and the color behind it is never seen: a
+// photo in the part, or a photo below a clear area that takes the taps.
+function isOnPicture(part: HTMLElement, ground: HTMLElement) {
+  const pictures = [...ground.querySelectorAll('img, svg, video')]
+
+  return pictures.some(function liesUnderThePart(picture) {
+    return coversPart(picture, part)
+  })
+}
+
+function coversPart(element: Element, part: HTMLElement) {
+  const box = element.getBoundingClientRect()
+  const partBox = part.getBoundingClientRect()
+
+  return (
+    box.left <= partBox.left + 1 &&
+    box.right >= partBox.right - 1 &&
+    box.top <= partBox.top + 1 &&
+    box.bottom >= partBox.bottom - 1
+  )
+}
+
+// A browser draws the ring of a part below everything in it, unless what is
+// inside is told to stay behind.
+function isRingCovered(part: HTMLElement) {
+  const pictures = [...part.querySelectorAll('img, svg, video')]
+  const plates = [...part.querySelectorAll('div')].filter(isSolid)
+  const covers = [...pictures, ...plates].filter(function covers(cover) {
+    return coversPart(cover, part)
+  })
+
+  return covers.some(function coversTheRing(cover) {
+    let layer: Element | null = cover
+
+    while (layer != null && layer != part) {
+      if (Number.parseInt(getComputedStyle(layer).zIndex, 10) < 0) {
+        return false
+      }
+
+      layer = layer.parentElement
+    }
+
+    return true
+  })
+}
+
+function isSolid(plate: HTMLElement) {
+  return getComputedStyle(plate).backgroundColor.startsWith('rgb(')
 }
 
 async function expectMarkAround(field: HTMLElement) {
@@ -222,7 +280,12 @@ function listShownParts(selectors: string[]) {
       ':disabled, input:read-only, textarea:read-only',
     )
 
-    return width > 2 && height > 2 && isBlocked == false
+    // Drawn a second time only for the eye: no key gets there.
+    const isOnlyForTheEye = part.matches('[aria-hidden=true] [tabindex="-1"]')
+
+    return (
+      width > 2 && height > 2 && isBlocked == false && isOnlyForTheEye == false
+    )
   })
 }
 

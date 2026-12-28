@@ -26,6 +26,7 @@ import { useDirection } from './direction'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon, type IconName } from './icon'
 import { useIsOnScreen } from './illustration-on-screen'
+import { drawInsideRing } from './inside-ring'
 import { useLocale } from './locale'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
@@ -430,8 +431,7 @@ function describeLooks(design: Design) {
       height: 38,
       alignItems: 'center',
       justifyContent: 'center',
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -3,
+      ...drawInsideRing(19),
     },
     pressedArrow: {
       backgroundColor: ARROW_SHADE,

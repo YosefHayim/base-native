@@ -17,6 +17,7 @@ import {
   readLetterPlace,
   readLetterStep,
 } from './index-bar-letters'
+import { drawInsideRing } from './inside-ring'
 import { Text } from './text'
 
 interface IndexBarRailProps {
@@ -223,8 +224,7 @@ function describeLooks(design: Design) {
       alignSelf: 'center',
       alignItems: 'stretch',
       justifyContent: 'center',
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -2,
+      ...drawInsideRing(design.radiusMedium, 2),
     },
     place: {
       flexGrow: 1,

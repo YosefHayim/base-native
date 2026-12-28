@@ -4,6 +4,7 @@ import Svg, { Path } from 'react-native-svg'
 import { Avatar } from './avatar'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
+import { drawInsideRing } from './inside-ring'
 import { type RankedPlayer, ROW_HEIGHT } from './leaderboard-rules'
 import { MovingNumber } from './moving-number'
 import { canUseNativeDriver } from './native-driver'
@@ -214,7 +215,7 @@ function describeLooks(design: Design) {
       paddingEnd: 14,
       borderRadius: design.radiusNotice,
       borderCurve: 'continuous',
-      outlineOffset: -4,
+      ...drawInsideRing(design.radiusNotice),
     },
     ownLine: {
       backgroundColor: design.secondary,

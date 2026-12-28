@@ -15,6 +15,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { ScreenButton } from './screen-button'
 import { ScreenRowArrow } from './screen-row'
 import { Text } from './text'
@@ -83,6 +84,7 @@ export function TaskLines({
             setIsFoldOpen(isFoldOpen == false)
           }}
         >
+          <View style={looks.foldLine} />
           <Text style={looks.foldWords}>
             {words.doneTasks(foldedTasks.length)}
           </Text>
@@ -333,8 +335,18 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: 12,
-      borderTopWidth: 1,
-      borderColor: design.border,
+      marginHorizontal: -8,
+      paddingHorizontal: 8,
+      ...drawInsideRing(design.radiusMedium, 2),
+    },
+    // Apart from the row, so the round corners of its ring don't bend it.
+    foldLine: {
+      position: 'absolute',
+      top: 0,
+      start: 8,
+      end: 8,
+      height: 1,
+      backgroundColor: design.border,
     },
     foldWords: {
       flex: 1,
@@ -367,6 +379,9 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       gap: 12,
       paddingVertical: 10,
+      marginHorizontal: -8,
+      paddingHorizontal: 8,
+      ...drawInsideRing(design.radiusMedium, 2),
     },
     pressed: {
       opacity: 0.55,

@@ -20,6 +20,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { drawInsideRing } from './inside-ring'
 import { useModalRoom } from './modal-room'
 import { Text } from './text'
 import { useWindowBackButton } from './use-back-button'
@@ -531,6 +532,7 @@ export function ActionSheetChoice({
       style={pickChoiceFace}
     >
       <Text style={labelLook}>{label}</Text>
+      <View style={looks.choiceLine} />
     </Pressable>
   )
 }
@@ -641,10 +643,16 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
       paddingHorizontal: design.buttonPaddingHorizontal,
       backgroundColor: design.background,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: design.border,
-      // The group cuts off what stands outside of a choice.
-      outlineOffset: -6,
+      ...drawInsideRing(design.radiusPanel),
+    },
+    // Apart from the choice, so the round corners of its ring don't bend it.
+    choiceLine: {
+      position: 'absolute',
+      start: 0,
+      end: 0,
+      bottom: 0,
+      height: StyleSheet.hairlineWidth,
+      backgroundColor: design.border,
     },
     pressedPlate: {
       backgroundColor: design.accent,
@@ -673,7 +681,7 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusPanel,
       backgroundColor: design.background,
       // Outside the ring would lie on the dimmed page and hardly show.
-      outlineOffset: -6,
+      ...drawInsideRing(design.radiusPanel),
     },
     cancelLabel: {
       color: design.foreground,

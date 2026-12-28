@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
+import { drawInsideRing } from './inside-ring'
 import { canUseNativeDriver } from './native-driver'
 import { Text } from './text'
 import { useReducedMotion } from './use-reduced-motion'
@@ -274,8 +275,7 @@ function describeLooks(design: Design) {
       cursor: 'pointer',
       ...neverScrolls,
       userSelect: 'none',
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -3,
+      ...drawInsideRing(design.radiusMedium),
     },
     quiet: {
       pointerEvents: 'none',

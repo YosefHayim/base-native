@@ -9,6 +9,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import {
   type PasswordRule,
   readStrength,
@@ -334,6 +335,7 @@ function describeLooks(design: Design) {
       height: 50,
       alignItems: 'center',
       justifyContent: 'center',
+      ...drawInsideRing(design.radiusLarge),
     },
     under: {
       flexDirection: 'row',

@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native'
 import { design } from 'touchmade/design'
+import { drawInsideRing } from 'touchmade/inside-ring'
 
 import en from '../en.json'
 import { docsColors } from './docs-colors'
@@ -291,8 +292,7 @@ const looks = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 22,
-    // What stands outside of it is cut off, so the ring of the keys stays inside.
-    outlineOffset: -2,
+    ...drawInsideRing(8, 2),
   },
   currentLabel: {
     color: design.foreground,

@@ -19,6 +19,7 @@ import {
 import { Entrance } from './entrance'
 import { Icon } from './icon'
 import { type InboxAction, InboxSwipe } from './inbox-screen-swipe'
+import { drawInsideRing } from './inside-ring'
 import {
   type AppNotification,
   findAnswer,
@@ -438,8 +439,7 @@ function describeLooks(design: Design) {
       paddingTop: 14,
       paddingBottom: 13,
       paddingEnd: NOTIFICATION_SIDE_GAP,
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -4,
+      ...drawInsideRing(design.radiusPanel),
     },
     pressed: {
       backgroundColor: design.accent,

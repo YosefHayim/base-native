@@ -16,6 +16,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { drawInsideRing } from './inside-ring'
 import { Text } from './text'
 import { useTimeScale } from './use-reduced-motion'
 import { useRightToLeft } from './use-right-to-left'
@@ -659,8 +660,7 @@ function describeLooks(design: Design) {
       paddingHorizontal: design.buttonPaddingSmall,
       justifyContent: 'center',
       alignItems: 'center',
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -4,
+      ...drawInsideRing(0),
     },
     defaultPlate: {
       backgroundColor: design.primary,
@@ -691,7 +691,7 @@ function describeLooks(design: Design) {
     facePress: {
       flexGrow: 1,
       borderRadius: design.radiusMedium,
-      outlineOffset: -3,
+      ...drawInsideRing(design.radiusMedium, 3),
     },
     words: {
       width: FULL_STRETCH,

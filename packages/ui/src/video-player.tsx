@@ -694,6 +694,8 @@ function describeLooks(design: Design) {
       justifyContent: 'center',
     },
     posterImage: {
+      // Under the ring of the part, which would be hidden otherwise.
+      zIndex: -1,
       position: 'absolute',
       top: 0,
       right: 0,
@@ -701,6 +703,7 @@ function describeLooks(design: Design) {
       left: 0,
     },
     veil: {
+      zIndex: -1,
       position: 'absolute',
       top: 0,
       right: 0,

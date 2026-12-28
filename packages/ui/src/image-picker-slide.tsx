@@ -7,6 +7,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native'
+import { design } from './design'
 import { useVibration } from './design-provider'
 import {
   keepAmount,
@@ -14,6 +15,7 @@ import {
   slideAmount,
   writeAmount,
 } from './image-picker-amounts'
+import { drawInsideRing } from './inside-ring'
 import { scrollsUpAndDown } from './web-touches'
 
 interface PhotoSlideAreaProps {
@@ -222,7 +224,9 @@ const looks = StyleSheet.create({
     right: 0,
     cursor: 'pointer',
     userSelect: 'none',
-    // What stands outside of it is cut off, so the ring of the keys stays inside.
-    outlineOffset: -4,
+    outlineColor: design.viewerInk,
+    ...drawInsideRing(12),
+    // A thin line is lost on a photo.
+    outlineWidth: 2,
   },
 })

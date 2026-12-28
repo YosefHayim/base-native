@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import { design } from 'touchmade/design'
+import { drawInsideRing } from 'touchmade/inside-ring'
 import { ScrollFade } from 'touchmade/scroll-fade'
 import { Text } from 'touchmade/text'
 
@@ -120,8 +121,7 @@ const looks = StyleSheet.create({
   kind: {
     minHeight: 44,
     justifyContent: 'center',
-    // What stands outside of it is cut off, so the ring of the keys stays inside.
-    outlineOffset: -2,
+    ...drawInsideRing(22, 2),
   },
   pill: {
     height: 34,

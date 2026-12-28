@@ -17,6 +17,7 @@ import { CopyButton } from './copy-button'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
+import { drawInsideRing } from './inside-ring'
 import type { SharedWords } from './language'
 import { type DrawnPerson, PersonDrawing } from './person-drawing'
 import { pickTileWidth, readInitials, TILE_WIDTH } from './share-sheet-rules'
@@ -310,11 +311,7 @@ function PanelBody({
     }
 
     function pickRowLook({ pressed }: PressableStateCallbackType) {
-      return [
-        looks.action,
-        position > 0 && looks.actionAfter,
-        pressed && looks.pressed,
-      ]
+      return [looks.action, pressed && looks.pressed]
     }
 
     return (
@@ -324,6 +321,7 @@ function PanelBody({
         onPress={handlePress}
         style={pickRowLook}
       >
+        {position > 0 && <View style={looks.actionLine} />}
         <Text numberOfLines={1} style={looks.actionLabel}>
           {action.label}
         </Text>
@@ -594,12 +592,16 @@ function describeLooks(design: Design) {
       gap: 12,
       paddingStart: 14,
       paddingEnd: 14,
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -4,
+      ...drawInsideRing(design.radiusLarge),
     },
-    actionAfter: {
-      borderTopWidth: 1,
-      borderTopColor: design.border,
+    // Apart from the row, so the round corners of its ring don't bend it.
+    actionLine: {
+      position: 'absolute',
+      top: 0,
+      start: 0,
+      end: 0,
+      height: 1,
+      backgroundColor: design.border,
     },
     pressed: {
       backgroundColor: design.secondaryPressed,

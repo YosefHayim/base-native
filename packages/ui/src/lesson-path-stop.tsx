@@ -3,6 +3,7 @@ import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { Icon, type IconName } from './icon'
+import { drawInsideRing } from './inside-ring'
 import {
   isOnStartSide,
   type LessonStep,
@@ -266,7 +267,7 @@ function describeLooks(design: Design) {
       gap: 2,
       borderRadius: design.radiusPanel,
       borderCurve: 'continuous',
-      outlineOffset: -4,
+      ...drawInsideRing(design.radiusPanel),
     },
     mirroredStop: {
       flexDirection: 'row-reverse',

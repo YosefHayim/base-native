@@ -13,6 +13,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { canOpenAddress, readSiteName } from './link-preview-address'
 import { CloseMark } from './marks'
 import { Skeleton } from './skeleton'
@@ -253,7 +254,7 @@ function describeLooks(design: Design) {
       width: '100%',
       // The card cuts off what stands outside of it, and cuts its corners.
       borderRadius: design.radiusPanel,
-      outlineOffset: -6,
+      ...drawInsideRing(design.radiusPanel),
     },
     widePicture: {
       width: '100%',

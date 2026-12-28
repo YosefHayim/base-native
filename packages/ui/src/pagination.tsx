@@ -1,6 +1,7 @@
 // Follows the open source component of Untitled UI under the MIT License.
 // Copyright (c) 2025 Untitled UI. Keep this note and the full license with it:
 // https://github.com/touchmade/touchmade/blob/main/packages/ui/licenses/untitled-ui.txt
+
 import type { ReactNode } from 'react'
 import {
   Pressable,
@@ -14,6 +15,7 @@ import {
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import { drawInsideRing } from './inside-ring'
 import { ChevronLeftMark, ChevronRightMark, EllipsisMark } from './marks'
 import { Text } from './text'
 import {
@@ -1177,8 +1179,7 @@ function describeLooks(design: Design) {
       alignItems: 'center',
       justifyContent: 'center',
       gap: design.captionGap,
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -4,
+      ...drawInsideRing(0),
     },
     joinedCellWide: {
       paddingHorizontal: design.buttonPaddingHorizontal,

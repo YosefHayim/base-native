@@ -26,6 +26,7 @@ import {
   useVibration,
 } from './design-provider'
 import { useDirection } from './direction'
+import { drawInsideRing } from './inside-ring'
 import type { SharedWords } from './language'
 import { useLocale } from './locale'
 import { ChevronLeftMark, ChevronRightMark } from './marks'
@@ -834,8 +835,7 @@ function describeLooks(design: Design) {
       borderRadius: design.radiusExtraLarge,
       borderWidth: 1.5,
       borderColor: design.transparent,
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -4,
+      ...drawInsideRing(design.radiusExtraLarge),
     },
     today: {
       borderColor: design.border,

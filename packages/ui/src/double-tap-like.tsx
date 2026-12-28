@@ -21,6 +21,7 @@ import { FlyingHeart, HEART_RED, HeartPicture } from './double-tap-like-heart'
 import { useTappedHearts } from './double-tap-like-touches'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Icon } from './icon'
+import { drawInsideRing } from './inside-ring'
 import { canUseNativeDriver } from './native-driver'
 import { useReducedMotion } from './use-reduced-motion'
 import { useWords } from './use-words'
@@ -389,8 +390,10 @@ function describeLooks(design: Design) {
     touch: {
       ...StyleSheet.absoluteFill,
       userSelect: 'none',
-      // What stands outside of it is cut off, so the ring of the keys stays inside.
-      outlineOffset: -4,
+      outlineColor: design.viewerInk,
+      ...drawInsideRing(12),
+      // A thin line is lost on a photo.
+      outlineWidth: 2,
     },
     pointer: {
       cursor: 'pointer',
