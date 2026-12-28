@@ -138,9 +138,19 @@
       "notes": "What the control draws."
     },
     {
+      "name": "ColorPicker value",
+      "kind": "ColorChannels",
+      "notes": "The chosen color. Leave out to let it manage itself."
+    },
+    {
       "name": "ColorPicker defaultValue",
       "kind": "string",
-      "notes": "Name of the swatch chosen at the start. Required."
+      "notes": "Name of the swatch chosen at the start. Without it, the first one."
+    },
+    {
+      "name": "ColorPicker onValueChange",
+      "kind": "(color: ColorChannels) => void",
+      "notes": "Runs with the new color after a press or a slide. formatColor writes it as hex, rgb or hsl."
     },
     {
       "name": "ColorPicker swatches",

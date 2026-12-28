@@ -26,7 +26,7 @@ export function DesignScreen() {
 
   return (
     <View style={looks.page}>
-      <PageTitle title={copy.title} />
+      <PageTitle title={copy.searchTitle} />
 
       <View style={looks.heading}>
         <Text aria-level={1} role="heading" style={looks.title}>

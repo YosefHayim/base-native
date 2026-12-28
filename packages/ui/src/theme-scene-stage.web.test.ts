@@ -2,6 +2,7 @@ import type { ViewInstance } from 'react-native'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 import { createDesign } from './design'
+import { pixelsScene } from './pixels-scene'
 import type { ScenePlayer, ThemeOfScene } from './theme-scene-player'
 import { createTheatre } from './theme-scene-stage.web'
 
@@ -148,6 +149,27 @@ test('leaving the page while its pictures are taken leaves nothing standing stil
   expect(await opening).toBe(false)
   expect(browser.heldPages.size).toBe(0)
   expect(app.theme).toBe('light')
+})
+
+test('a page that cannot be painted still changes its theme', async function playsWithoutPixels() {
+  const complaints = vi.spyOn(console, 'error').mockImplementation(doNothing)
+  const browser = openBrowser()
+  const { app, theatre } = openTheatre()
+
+  // This browser has no canvas at all.
+  const opening = theatre.openPages({
+    newTheme: 'dark',
+    furtherCopies: NO_COPIES,
+    isOnlyShown: false,
+    squarePainter: pixelsScene.squarePainter,
+  })
+
+  await vi.advanceTimersByTimeAsync(10)
+  await browser.takePictures()
+
+  expect(await opening).toBe(true)
+  expect(app.theme).toBe('dark')
+  complaints.mockRestore()
 })
 
 test('a rope that rolled up before the pictures were taken leaves the old theme', async function rollsUpEarly() {

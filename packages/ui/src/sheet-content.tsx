@@ -30,6 +30,7 @@ import { ToastFloor } from './toast-window'
 import { useWindowBackButton } from './use-back-button'
 import { useRightToLeft } from './use-right-to-left'
 import { useWords } from './use-words'
+import { WindowBackdrop } from './window-backdrop'
 import { WindowTop } from './window-top'
 
 type SheetSize = 'md' | 'sm'
@@ -353,8 +354,6 @@ export function SheetClose({ children, label, style }: SheetCloseProps) {
   )
 }
 
-// For a mouse and a finger. A keyboard and a screen reader have the cross and
-// Escape, and would only find an unnamed button here.
 export function SheetOverlay({ style }: SheetOverlayProps) {
   const looks = useLooks(describeLooks)
   const { changeOpen } = useSheet()
@@ -363,16 +362,7 @@ export function SheetOverlay({ style }: SheetOverlayProps) {
     changeOpen(false)
   }
 
-  return (
-    <Pressable
-      accessible={false}
-      aria-hidden
-      focusable={false}
-      style={[looks.overlay, style]}
-      tabIndex={-1}
-      onPress={closeSheet}
-    />
-  )
+  return <WindowBackdrop style={[looks.overlay, style]} onPress={closeSheet} />
 }
 
 function isAlongSide(side: SheetSide): boolean {

@@ -18,6 +18,7 @@ import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { useModalRoom } from './modal-room'
+import { nameWithChoice } from './spoken-name'
 import { readStatusBarHeight } from './status-bar-height'
 import { Text } from './text'
 import { TravellingMarkRoom, useMarkStop } from './travelling-mark'
@@ -33,6 +34,14 @@ interface HeaderNavigationProps {
   closeMenuLabel: string
   currentCaption: string
   links: readonly HeaderNavigationLink[]
+  // Name of the link the app shows now. Without it the header remembers it.
+  value?: string
+  defaultValue?: string
+  onValueChange?: (linkName: string) => void
+  // Name of the smaller link below it, for the layout "dualTier".
+  sublink?: string
+  defaultSublink?: string
+  onSublinkChange?: (sublinkName: string, linkName: string) => void
   menuLabel: string
   primaryAction: string
   productName: string
@@ -360,6 +369,12 @@ export function HeaderNavigation({
   closeMenuLabel,
   currentCaption,
   links,
+  value,
+  defaultValue,
+  onValueChange,
+  sublink,
+  defaultSublink,
+  onSublinkChange,
   menuLabel,
   primaryAction,
   productName,
@@ -374,10 +389,8 @@ export function HeaderNavigation({
   const design = useDesign()
   const firstLinkName = readFirstLinkName(links)
 
-  const [currentName, setCurrentName] = useState(firstLinkName)
-  const [pickedSublinkName, setPickedSublinkName] = useState<string | null>(
-    null,
-  )
+  const [storedName, setStoredName] = useState(defaultValue ?? firstLinkName)
+  const [storedSublink, setStoredSublink] = useState(defaultSublink)
   const [menuPlace, setMenuPlace] = useState<HeaderNavigationMenuPlace | null>(
     null,
   )
@@ -386,10 +399,11 @@ export function HeaderNavigation({
   // The width is zero until the header has been measured.
   const isNarrow = headerWidth > 0 && headerWidth < NARROW_HEADER_WIDTH
 
-  const currentLink = readCurrentLink(links, currentName)
+  const currentName = value ?? storedName
+  const sublinks = readSublinks(links, currentName)
   const shownSublinkName = readShownSublinkName(
-    currentLink.sublinks,
-    pickedSublinkName,
+    sublinks,
+    sublink ?? storedSublink,
   )
 
   function measureHeader(event: LayoutChangeEvent) {
@@ -425,12 +439,14 @@ export function HeaderNavigation({
   }
 
   function pickLink(nextName: string) {
-    setCurrentName(nextName)
+    setStoredName(nextName)
     closeMenu()
+    onValueChange?.(nextName)
   }
 
   function pickSublink(nextName: string) {
-    setPickedSublinkName(nextName)
+    setStoredSublink(nextName)
+    onSublinkChange?.(nextName, currentName)
   }
 
   function showLink(link: HeaderNavigationLink) {
@@ -494,7 +510,7 @@ export function HeaderNavigation({
             <Text style={looks.productName}>{productName}</Text>
 
             <Text
-              accessibilityLabel={currentCaption}
+              accessibilityLabel={nameWithChoice(currentCaption, currentName)}
               accessibilityLiveRegion="polite"
               style={looks.currentCaption}
             >
@@ -510,7 +526,7 @@ export function HeaderNavigation({
           key={currentName}
           onPick={pickSublink}
           shownSublinkName={shownSublinkName}
-          sublinks={currentLink.sublinks}
+          sublinks={sublinks}
           tier={layout}
         />
 
@@ -683,10 +699,11 @@ function readFirstSublinkName(sublinks: readonly string[]): string | null {
   return firstName
 }
 
-function readCurrentLink(
+// The app may show a page that isn't in the menu. Then no link is current.
+function readSublinks(
   links: readonly HeaderNavigationLink[],
   currentName: string,
-): HeaderNavigationLink {
+): readonly string[] {
   function hasCurrentName(link: HeaderNavigationLink) {
     const isCurrent = link.name == currentName
 
@@ -698,15 +715,15 @@ function readCurrentLink(
   const isMissing = currentLink == null
 
   if (isMissing) {
-    throw new Error('Header navigation lost the current link')
+    return []
   }
 
-  return currentLink
+  return currentLink.sublinks
 }
 
 function readShownSublinkName(
   sublinks: readonly string[],
-  pickedName: string | null,
+  pickedName: string | undefined,
 ): string | null {
   const isPickedMissing = pickedName == null
 

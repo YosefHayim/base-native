@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer'
 import { existsSync, readFileSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 
@@ -31,12 +32,70 @@ const WELCOME_CRAWLERS = [
   'Applebot-Extended',
 ]
 
+// A search result cuts off what is longer.
+const LONGEST_TITLE = 65
+const LONGEST_DESCRIPTION = 160
+const SHORTEST_DESCRIPTION = 60
+
+// https://developers.google.com/search/docs/crawling-indexing/googlebot
+const GOOGLE_READS_BYTES = 2_000_000
+
 let site
 let builtPages
+let searchPages
+
+// Runs in the browser, without the scripts of the page.
+function readPage() {
+  const description = document.querySelector('meta[name="description"]')
+  const mainAddress = document.querySelector('link[rel="canonical"]')
+  const mainHeadings = [...document.querySelectorAll('h1')]
+  const links = [...document.querySelectorAll('a[href^="/"]')]
+
+  return {
+    title: document.title,
+    description: description.content,
+    mainAddress: mainAddress.href,
+    mainHeadings: mainHeadings.map(function readHeading(heading) {
+      return heading.textContent
+    }),
+    linkedPaths: links.map(function readPath(link) {
+      return link.pathname
+    }),
+  }
+}
+
+async function readSearchPages() {
+  const context = await site.browser.newContext({ javaScriptEnabled: false })
+  const page = await context.newPage()
+  const readPages = []
+
+  for (const address of listSitemapAddresses()) {
+    const answer = await page.goto(address.replace(siteUrl, site.address))
+    const words = await page.evaluate(readPage)
+
+    readPages.push({
+      ...words,
+      address,
+      status: answer.status(),
+      html: await answer.text(),
+    })
+  }
+
+  await context.close()
+
+  return readPages
+}
 
 async function openSite() {
   site = await openBuiltSite()
   builtPages = await listBuiltPages()
+  searchPages = await readSearchPages()
+}
+
+function listRepeated(texts) {
+  return texts.filter(function isRepeated(text, place) {
+    return texts.indexOf(text) != place
+  })
 }
 
 async function closeSite() {
@@ -73,7 +132,7 @@ function isWindowInsideTheSite(address) {
 }
 
 function describeSearchEngines() {
-  beforeAll(openSite)
+  beforeAll(openSite, 120_000)
   afterAll(closeSite)
 
   test('the sitemap names every page of the site, and nothing else', function namesEveryPage() {
@@ -95,15 +154,77 @@ function describeSearchEngines() {
     expect(listSitemapAddresses().sort()).toEqual(expectedAddresses.sort())
   })
 
-  test('every address of the sitemap answers and may be shown in search', async function answersEveryAddress() {
-    for (const address of listSitemapAddresses()) {
-      const answer = await fetch(address.replace(siteUrl, site.address))
-      const html = await answer.text()
-
-      expect(answer.status, address).toBe(200)
-      expect(html, address).not.toContain(NOINDEX_START)
+  test('every address of the sitemap answers, may be shown in search and is the main address of its page', function answersEveryAddress() {
+    for (const page of searchPages) {
+      expect(page.status, page.address).toBe(200)
+      expect(page.html, page.address).not.toContain(NOINDEX_START)
+      expect(page.mainAddress).toBe(page.address)
     }
-  }, 60_000)
+  })
+
+  test('every page has one main heading and a title of its own that is not cut off', function namesItself() {
+    const titles = searchPages.map(function readTitle(page) {
+      return page.title
+    })
+
+    expect(listRepeated(titles)).toEqual([])
+
+    for (const page of searchPages) {
+      expect(page.mainHeadings, page.address).toHaveLength(1)
+      expect(page.title.length, page.title).toBeLessThanOrEqual(LONGEST_TITLE)
+    }
+  })
+
+  test('every page has a description of its own that is not cut off', function describesItself() {
+    const descriptions = searchPages.map(function readDescription(page) {
+      return page.description
+    })
+
+    expect(listRepeated(descriptions)).toEqual([])
+
+    for (const { address, description } of searchPages) {
+      expect(description.length, address).toBeGreaterThan(SHORTEST_DESCRIPTION)
+      expect(description.length, address).toBeLessThanOrEqual(
+        LONGEST_DESCRIPTION,
+      )
+    }
+  })
+
+  test('another page links to every page', function linksToEveryPage() {
+    for (const { address } of searchPages) {
+      const path = address.replace(siteUrl, '')
+
+      const linkingPages = searchPages.filter(function linksThere(page) {
+        return page.address != address && page.linkedPaths.includes(path)
+      })
+
+      expect(linkingPages.length, address).toBeGreaterThan(0)
+    }
+  })
+
+  test('no link of the site leads nowhere or to an old address', function linksToRealPages() {
+    const builtAddresses = builtPages.map(function readAddress(page) {
+      return page.address
+    })
+
+    for (const { address, linkedPaths } of searchPages) {
+      const lostPaths = linkedPaths.filter(function leadsNowhere(path) {
+        return (
+          OLD_ADDRESSES.includes(path) ||
+          (builtAddresses.includes(path) == false &&
+            existsSync(`${builtFolder}${path}`) == false)
+        )
+      })
+
+      expect(lostPaths, address).toEqual([])
+    }
+  })
+
+  test('Google reads every page to its end', function staysReadable() {
+    for (const { address, html } of searchPages) {
+      expect(Buffer.byteLength(html), address).toBeLessThan(GOOGLE_READS_BYTES)
+    }
+  })
 
   test('the windows inside the site stay out of search', function hidesWindows() {
     const windows = builtPages.filter(function isWindow({ address }) {

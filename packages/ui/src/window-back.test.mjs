@@ -12,7 +12,6 @@ const WINDOWS_WITHOUT_FIELDS = [
   'header-navigation.tsx',
   'hint.tsx',
   'image-viewer.tsx',
-  'native-select.tsx',
   'reaction-picker.tsx',
   'source-peek-card.tsx',
   'theme-spread-layer.tsx',

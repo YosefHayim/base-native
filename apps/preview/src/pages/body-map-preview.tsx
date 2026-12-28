@@ -2,6 +2,7 @@ import { BodyMap, type BodyMapValue } from 'touchmade/body-map'
 
 import copy from '@/copy/body-map.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
+import { LateSample } from '@/docs/samples/late-sample'
 
 const PULL_DAY: BodyMapValue = {
   'upper-back': 1,
@@ -27,51 +28,62 @@ const REPORT: BodyMapValue = {
 
 const KNEE_PAIN: BodyMapValue = { 'left-knee': 2 }
 
+// One drawing is 0.4 MB of the page, so each waits until somebody comes near.
+const SMALL_MAP_HEIGHT = 368
+
 export function BodyMapPreview() {
   return (
     <SampleBoard>
       <SampleGroup note={copy.levelsNote} title={copy.levelsTitle}>
         <SampleCase api={copy.trainedApi} name={copy.trainedName} span="half">
-          <BodyMap
-            defaultSide="back"
-            defaultValue={PULL_DAY}
-            label={copy.trainedLabel}
-            levels={1}
-            size="sm"
-          />
+          <LateSample height={SMALL_MAP_HEIGHT}>
+            <BodyMap
+              defaultSide="back"
+              defaultValue={PULL_DAY}
+              label={copy.trainedLabel}
+              levels={1}
+              size="sm"
+            />
+          </LateSample>
         </SampleCase>
 
         <SampleCase api={copy.threeApi} name={copy.threeName} span="half">
-          <BodyMap
-            defaultValue={AFTER_THE_RACE}
-            label={copy.threeLabel}
-            size="sm"
-          />
+          <LateSample height={SMALL_MAP_HEIGHT}>
+            <BodyMap
+              defaultValue={AFTER_THE_RACE}
+              label={copy.threeLabel}
+              size="sm"
+            />
+          </LateSample>
         </SampleCase>
       </SampleGroup>
 
       <SampleGroup note={copy.useNote} title={copy.useTitle}>
         <SampleCase api={copy.readApi} name={copy.readName} span="half">
-          <BodyMap
-            defaultValue={REPORT}
-            disabled
-            label={copy.readLabel}
-            size="sm"
-          />
+          <LateSample height={SMALL_MAP_HEIGHT}>
+            <BodyMap
+              defaultValue={REPORT}
+              disabled
+              label={copy.readLabel}
+              size="sm"
+            />
+          </LateSample>
         </SampleCase>
 
         <SampleCase api={copy.wordsApi} name={copy.wordsName} span="half">
-          <BodyMap
-            areaLabels={copy.wordsAreas}
-            defaultValue={KNEE_PAIN}
-            label={copy.wordsLabel}
-            leftLabel={copy.wordsLeft}
-            levelLabels={copy.wordsLevels}
-            rightLabel={copy.wordsRight}
-            showBackLabel={copy.wordsBack}
-            showFrontLabel={copy.wordsFront}
-            size="sm"
-          />
+          <LateSample height={SMALL_MAP_HEIGHT}>
+            <BodyMap
+              areaLabels={copy.wordsAreas}
+              defaultValue={KNEE_PAIN}
+              label={copy.wordsLabel}
+              leftLabel={copy.wordsLeft}
+              levelLabels={copy.wordsLevels}
+              rightLabel={copy.wordsRight}
+              showBackLabel={copy.wordsBack}
+              showFrontLabel={copy.wordsFront}
+              size="sm"
+            />
+          </LateSample>
         </SampleCase>
       </SampleGroup>
     </SampleBoard>

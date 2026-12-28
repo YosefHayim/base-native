@@ -1,3 +1,5 @@
+import { writeDuration } from './duration-text'
+
 export interface RunPoint {
   latitude: number
   longitude: number
@@ -311,14 +313,5 @@ export function readSplitUnderFinger(
 }
 
 export function formatClock(seconds: number): string {
-  const wholeSeconds = Math.round(seconds)
-  const hours = Math.floor(wholeSeconds / 3600)
-  const minutes = Math.floor((wholeSeconds % 3600) / 60)
-  const restSeconds = String(wholeSeconds % 60).padStart(2, '0')
-
-  if (hours == 0) {
-    return `${minutes}:${restSeconds}`
-  }
-
-  return `${hours}:${String(minutes).padStart(2, '0')}:${restSeconds}`
+  return writeDuration(Math.round(seconds))
 }

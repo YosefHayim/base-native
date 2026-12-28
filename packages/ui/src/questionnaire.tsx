@@ -88,8 +88,19 @@ interface QuestionnaireDescriptionProps {
   style?: StyleProp<TextStyle>
 }
 
+interface ChoicesAnswer {
+  // The picked choice, when the app keeps it.
+  value?: string | undefined
+  defaultValue?: string | undefined
+  onValueChange?: ((picked: string) => void) | undefined
+}
+
 interface QuestionnaireChoicesProps {
   children: ReactNode
+  // The picked choice, when the app keeps it.
+  value?: string
+  defaultValue?: string
+  onValueChange?: (picked: string) => void
   style?: StyleProp<ViewStyle>
 }
 
@@ -379,14 +390,19 @@ export function QuestionnaireDescription({
 
 export function QuestionnaireChoices({
   children,
+  value,
+  defaultValue,
+  onValueChange,
   style,
 }: QuestionnaireChoicesProps) {
   const looks = useLooks(describeLooks)
 
   return (
-    <View accessibilityRole="radiogroup" style={[looks.choices, style]}>
-      {children}
-    </View>
+    <ChoicesAnswerSlot.Provider value={{ value, defaultValue, onValueChange }}>
+      <View accessibilityRole="radiogroup" style={[looks.choices, style]}>
+        {children}
+      </View>
+    </ChoicesAnswerSlot.Provider>
   )
 }
 
@@ -398,8 +414,9 @@ export function QuestionnaireChoice({
   const looks = useLooks(describeLooks)
   const shared = useQuestionnaireShare()
   const stepIndex = useStepIndex()
-  const stored = shared.readAnswer(stepIndex)
-  const isChosen = stored == choice
+  const choices = useContext(ChoicesAnswerSlot)
+  const picked = shared.readAnswer(stepIndex) ?? choices.defaultValue
+  const isChosen = (choices.value ?? picked) == choice
   const fadeScale = useFadeScale()
   const [fill] = useState(function createStoredFill() {
     return createChosenFill(isChosen)
@@ -414,6 +431,7 @@ export function QuestionnaireChoice({
 
   function handleChoicePress() {
     shared.storeAnswer(stepIndex, choice)
+    choices.onValueChange?.(choice)
   }
 
   function pickPressedChoiceLook({ pressed }: PressableStateCallbackType) {
@@ -1128,5 +1146,6 @@ const STEP_SLIDE_DISTANCE = 8
 
 const QuestionnaireShareSlot = createContext<QuestionnaireShare | null>(null)
 const QuestionnaireStepSlot = createContext<number | null>(null)
+const ChoicesAnswerSlot = createContext<ChoicesAnswer>({})
 
 prepareLooks(describeLooks)

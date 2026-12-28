@@ -1,3 +1,5 @@
+import { writeDuration } from './duration-text'
+
 export interface AudioChapter {
   id: string
   title: string
@@ -179,16 +181,7 @@ export function readTimeLeft({ seconds, position, speed }: TimeLeft): number {
 }
 
 export function formatPlayTime(seconds: number): string {
-  const wholeSeconds = Math.floor(Math.max(seconds, 0))
-  const hours = Math.floor(wholeSeconds / 3600)
-  const minutes = Math.floor(wholeSeconds / 60) % 60
-  const restSeconds = String(wholeSeconds % 60).padStart(2, '0')
-
-  if (hours == 0) {
-    return `${minutes}:${restSeconds}`
-  }
-
-  return `${hours}:${String(minutes).padStart(2, '0')}:${restSeconds}`
+  return writeDuration(seconds)
 }
 
 interface ButtonRoom {

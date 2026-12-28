@@ -17,6 +17,11 @@ const buttonLabels = { light: copy.ownDark, dark: copy.ownLight }
 
 const SCENE_APIS: Record<SceneName, string> = {
   skeleton: 'spread={skeletonScene}',
+  archer: 'spread={archerScene}',
+  samurai: 'spread={samuraiScene}',
+  ninja: 'spread={ninjaScene}',
+  record: 'spread={recordScene}',
+  tablecloth: 'spread={tableclothScene}',
   screw: 'spread={screwScene}',
   swallow: 'spread={swallowScene}',
   'air-cushion': 'spread={airCushionScene}',
@@ -28,6 +33,10 @@ const SCENE_APIS: Record<SceneName, string> = {
   octopus: 'spread={octopusScene}',
   sign: 'spread={signScene}',
   letter: 'spread={letterScene}',
+  clap: 'spread={clapScene}',
+  fishing: 'spread={fishingScene}',
+  astronaut: 'spread={astronautScene}',
+  pixels: 'spread={pixelsScene}',
 }
 
 // Room for the figures that look out of the button. The button of a scene is 44

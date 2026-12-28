@@ -19,6 +19,7 @@ import { prepareLooks, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
 import { Text } from './text'
 import { useControlledOpen } from './use-controlled-open'
+import { focusWindow } from './window-focus'
 
 export type HintPressPlace = 'page' | 'control' | 'callout'
 
@@ -44,6 +45,7 @@ interface HintCalloutProps {
 
 interface HintPageCatcherProps {
   isOpen: boolean
+  message: string
   onPageTap: () => void
 }
 
@@ -168,7 +170,11 @@ export function Hint({
         {children}
       </View>
 
-      <HintPageCatcher isOpen={isOpen} onPageTap={handlePageTap} />
+      <HintPageCatcher
+        isOpen={isOpen}
+        message={message}
+        onPageTap={handlePageTap}
+      />
     </View>
   )
 }
@@ -228,7 +234,7 @@ function readInBuiltPage() {
   return false
 }
 
-function HintPageCatcher({ isOpen, onPageTap }: HintPageCatcherProps) {
+function HintPageCatcher({ isOpen, message, onPageTap }: HintPageCatcherProps) {
   const looks = useLooks(describeLooks)
   // A web page built ahead of time cannot hold a modal, so there it waits for the screen.
   const isOnScreen = useSyncExternalStore(
@@ -242,8 +248,25 @@ function HintPageCatcher({ isOpen, onPageTap }: HintPageCatcherProps) {
   }
 
   return (
-    <Modal animationType="none" onRequestClose={onPageTap} transparent visible>
-      <Pressable onPress={onPageTap} style={looks.pageCatcher} />
+    <Modal
+      accessibilityLabel={message}
+      animationType="none"
+      onRequestClose={onPageTap}
+      transparent
+      visible
+    >
+      <View ref={focusWindow} style={looks.pageCatcher} tabIndex={-1}>
+        {/* On a phone the window hides the callout from a screen reader, so its
+            words are read here and a double tap closes it. A keyboard has
+            Escape. */}
+        <Pressable
+          accessibilityLabel={message}
+          accessibilityRole="button"
+          onPress={onPageTap}
+          style={looks.pageCatcher}
+          tabIndex={-1}
+        />
+      </View>
     </Modal>
   )
 }
@@ -289,6 +312,7 @@ function describeLooks(design: Design) {
       ...StyleSheet.absoluteFill,
       backgroundColor: design.transparent,
       flex: 1,
+      outlineWidth: 0,
     },
   })
 

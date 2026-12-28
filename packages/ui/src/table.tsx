@@ -144,7 +144,9 @@ export function Table({
           onLayout={measureTable}
         >
           <TableColumns tableWidth={tableWidth}>
-            <View style={looks.column}>{children}</View>
+            <View role="table" style={looks.column}>
+              {children}
+            </View>
           </TableColumns>
         </ScrollView>
       </sharedTable.Provider>
@@ -156,10 +158,14 @@ export function TableHeader({ children, style }: TableHeaderProps) {
   const isStyleMissing = style == null
 
   if (isStyleMissing) {
-    return <View>{children}</View>
+    return <View role="rowgroup">{children}</View>
   }
 
-  return <View style={style}>{children}</View>
+  return (
+    <View role="rowgroup" style={style}>
+      {children}
+    </View>
+  )
 }
 
 export function TableBody({ children, style }: TableBodyProps) {
@@ -168,10 +174,14 @@ export function TableBody({ children, style }: TableBodyProps) {
   const isStyleMissing = style == null
 
   if (isStyleMissing) {
-    return <View>{linedChildren}</View>
+    return <View role="rowgroup">{linedChildren}</View>
   }
 
-  return <View style={style}>{linedChildren}</View>
+  return (
+    <View role="rowgroup" style={style}>
+      {linedChildren}
+    </View>
+  )
 }
 
 export function TableFooter({ children, style }: TableFooterProps) {
@@ -180,7 +190,7 @@ export function TableFooter({ children, style }: TableFooterProps) {
   const footerShare = { ...share, isFooter: true }
 
   return (
-    <View style={[looks.footer, style]}>
+    <View role="rowgroup" style={[looks.footer, style]}>
       <sharedTable.Provider value={footerShare}>
         {children}
       </sharedTable.Provider>
@@ -208,7 +218,11 @@ export function TableRow({
     looks,
   )
 
-  return <View style={[rowLooks, style]}>{placeCells(children)}</View>
+  return (
+    <View role="row" style={[rowLooks, style]}>
+      {placeCells(children)}
+    </View>
+  )
 }
 
 export function pickRowLooks(
@@ -241,6 +255,7 @@ export function TableHead({ children, style }: TableHeadProps) {
 
   return (
     <View
+      role="columnheader"
       style={[headLook, pickColumnShare(style, looks), style, columnLook]}
       onLayout={measureCell}
     >
@@ -258,6 +273,7 @@ export function TableCell({ children, style }: TableCellProps) {
 
   return (
     <View
+      role="cell"
       style={[cellLook, pickColumnShare(style, looks), style, columnLook]}
       onLayout={measureCell}
     >

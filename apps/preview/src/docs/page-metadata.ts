@@ -1,6 +1,7 @@
 import en from '../en.json'
 import type { CatalogueHref } from './catalogue'
 import { siteUrl } from './docs-urls'
+import { writeSearchDescription, writeSearchTitle } from './search-words'
 
 interface PageFacts {
   title: string
@@ -44,12 +45,12 @@ export function writePageMetadata(page: PageFacts) {
 export function writeControlMetadata(
   controlName: string,
   path: CatalogueHref,
-  description = `${controlName} for React Native. Copy it into your app and change it as you like.`,
+  description: string,
 ) {
   const pictureName = path.replace('/components/', '')
   const page = {
-    title: controlName,
-    description,
+    title: writeSearchTitle(controlName, path),
+    description: writeSearchDescription(description),
     path,
   }
 
