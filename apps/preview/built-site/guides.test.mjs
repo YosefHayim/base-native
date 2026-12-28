@@ -42,6 +42,23 @@ function describeGuides() {
     },
   )
 
+  test('search shows a title and a description of its own for each guide', async function describesEachGuide() {
+    const titles = new Set()
+    const descriptions = new Set()
+
+    for (const { href } of guideLinks) {
+      const page = await openGuide(href, 1440)
+      const description = page.locator('meta[name=description]')
+
+      titles.add(await page.title())
+      descriptions.add(await description.getAttribute('content'))
+      await page.close()
+    }
+
+    expect(titles.size).toBe(guideLinks.length)
+    expect(descriptions.size).toBe(guideLinks.length)
+  })
+
   test.each(guideLinks)(
     'every line of "On this page" leads to a part of $href',
     async function leadsToAPart({ href }) {
