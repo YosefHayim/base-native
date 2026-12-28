@@ -124,7 +124,7 @@
   },
   "waitingList": {
     "title": "The waiting list for the booking app",
-    "line": "Only if you type your address on the pricing page. Our own server keeps the list.",
+    "line": "Only if you type your address on the front page or the pricing page. Our own server keeps the list.",
     "points": [
       {
         "name": "What we keep",
@@ -148,11 +148,11 @@
       },
       {
         "name": "How long",
-        "text": "Without your confirmation 7 days. With it until you leave. Cloudflare can bring back an older state of the list for up to 30 days, and after that a deleted address is gone from there too."
+        "text": "Without your confirmation 7 days, and at most one more until the nightly clean-up. With it until you leave. Cloudflare can bring back an older state of the list for up to 30 days, and after that a deleted address is gone from there too."
       },
       {
         "name": "Leaving",
-        "text": "Press the link at the end of our emails, then the button. We delete the address at once. Or write to us."
+        "text": "Press the link at the end of any email after the first, then the button. The button in the first email opens the same page. We delete the address at once. Or write to us."
       }
     ]
   },

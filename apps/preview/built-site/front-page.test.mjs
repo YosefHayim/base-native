@@ -131,6 +131,12 @@ describe('the front page', function describeFrontPage() {
     const page = await openFrontPage(laptop)
     const booking = page.locator('#rows-booking')
     const news = page.locator('#rows-news')
+
+    // Whoever leaves an address can read first what happens with it.
+    const privacyLink = news.getByRole('link', { name: 'Privacy' })
+
+    expect(await privacyLink.getAttribute('href')).toContain('/privacy')
+
     const sentForms = []
 
     // Our own server is never asked by a test.

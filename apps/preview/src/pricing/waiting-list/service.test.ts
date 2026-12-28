@@ -110,4 +110,10 @@ describe('the waiting list of the booking app', function describeList() {
 
     expect(await waitingList.leave('a-code')).toBe('failed')
   })
+
+  it('tells somebody with half a link that the link is the problem, not the connection', async function checkBrokenLink() {
+    answerWith(400)
+
+    expect(await waitingList.leave('half-a-code')).toBe('old-link')
+  })
 })

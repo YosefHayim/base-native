@@ -16,7 +16,7 @@ export interface JoinForm {
 export type JoinAnswer =
   'check-inbox' | 'wrong-email' | 'too-many' | 'full-today' | 'failed'
 export type ConfirmAnswer = 'on-the-list' | 'old-link' | 'failed'
-export type LeaveAnswer = 'left' | 'failed'
+export type LeaveAnswer = 'left' | 'old-link' | 'failed'
 
 export const waitingList = {
   // The backend never tells whether an address was on the list already.
@@ -62,6 +62,10 @@ export const waitingList = {
 
   async leave(confirmCode: string): Promise<LeaveAnswer> {
     const status = await send('/waiting-list/leave', { confirmCode })
+
+    if (status == WRONG_FORM) {
+      return 'old-link'
+    }
 
     if (isSuccess(status)) {
       return 'left'

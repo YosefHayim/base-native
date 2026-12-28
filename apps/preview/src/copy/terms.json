@@ -1,7 +1,7 @@
 {
   "title": "Terms",
-  "searchDescription": "What you may expect from touchmade.dev: free components without an account, and Booking, our first finished app, which isn’t for sale yet.",
-  "description": "The website and the components are free, and you need no account. Our first finished app, Booking, isn’t for sale yet. When it is, you pay once and have {refundDays} days to change your mind.",
+  "searchDescription": "What you may expect from touchmade.dev: free components without an account, and Booking, our first app, which isn’t for sale yet.",
+  "description": "The website and the components are free, and you need no account. Our first app, Booking, isn’t for sale yet. When it is, you pay once and have {refundDays} days to change your mind.",
   "changed": "Last changed on 28 December 2026",
   "seller": {
     "title": "Who is behind Touchmade",
@@ -67,7 +67,7 @@
       },
       {
         "name": "The waiting list",
-        "text": "You are only on it after you open the link in our first email and press the button there. If you don’t, we delete your address after 7 days. Every later email has a link to leave."
+        "text": "You are only on it after you open the link in our first email and press the button there. If you don’t, we delete your address after 7 days, at most one more. Every later email has a link to leave."
       }
     ]
   },
