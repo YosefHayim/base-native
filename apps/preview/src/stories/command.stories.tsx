@@ -5,23 +5,17 @@ import { Command, CommandInput } from 'touchmade/command'
 
 import copy from '@/copy/command.json'
 import {
-  ActionsCommand,
-  ActionsStackedCommand,
-  CommandGroups,
-  CommandPalette,
-  EmptyCommand,
-  IntegrationsMenuCommand,
-  IntegrationsMenuStackedCommand,
-  UsersCommand,
-  UsersMenuCommand,
-  UsersMenuStackedCommand,
-  UsersStackedCommand,
+  ChangeReservation,
+  CommandPreview,
+  FindAnything,
+  SayWhatIsWrong,
 } from '@/pages/command-preview'
+import { CommandShowcase } from '@/pages/command-showcase'
 
 const meta = {
   title: 'Command',
-  component: CommandPalette,
-} satisfies Meta<typeof CommandPalette>
+  component: CommandPreview,
+} satisfies Meta<typeof CommandPreview>
 
 export default meta
 
@@ -29,98 +23,75 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-function namesCalendar(accessibleName: string) {
-  return accessibleName.includes(copy.calendar)
+function isRosa(accessibleName: string) {
+  return accessibleName.includes('Rosa Lindner')
 }
 
-function namesRename(accessibleName: string) {
-  return accessibleName.includes(copy.groupsRename)
-}
-
-async function filterThenRunCalendar({ canvas, userEvent }: PlayStep) {
-  const openPalette = canvas.getByRole('button', { name: copy.openLabel })
-
-  await userEvent.click(openPalette)
+async function findRosaByHerTable({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.findOpen }))
 
   await waitFor(async function showTheTitle() {
-    await expect(screen.getByText(copy.dialogTitle)).toBeVisible()
+    await expect(screen.getByText(copy.findTitle)).toBeVisible()
   })
 
   const field = screen.getByRole('textbox')
-  const missedWord = 'zzz'
 
-  await userEvent.type(field, missedWord)
-
-  await expect(screen.getByText(copy.emptyLabel)).toBeVisible()
+  await userEvent.type(field, 'garden')
+  await expect(screen.getByText(copy.findEmpty)).toBeVisible()
 
   await userEvent.clear(field)
+  await userEvent.type(field, 'table 4')
+  await expect(screen.queryByText('Jonas Weiss')).toBeNull()
 
-  const calendar = screen.getByRole('button', { name: namesCalendar })
+  await userEvent.click(screen.getByRole('button', { name: isRosa }))
 
-  await userEvent.click(calendar)
-
-  await expect(canvas.getByText(copy.calendar)).toBeVisible()
-}
-
-async function openGroupsAndPickRename({ canvas, userEvent }: PlayStep) {
-  const openMenu = canvas.getByRole('button', { name: copy.groupsOpenLabel })
-
-  await userEvent.click(openMenu)
-
-  await waitFor(async function showTheSecondHeading() {
-    await expect(screen.getByText(copy.groupsSecondHeading)).toBeVisible()
+  await waitFor(async function showWhereItWent() {
+    await expect(screen.queryByText(copy.findTitle)).toBeNull()
+    await expect(canvas.getByText('Rosa Lindner')).toBeVisible()
   })
-
-  const rename = screen.getByRole('button', { name: namesRename })
-
-  await userEvent.click(rename)
-
-  await expect(canvas.getByText(copy.groupsRenameChosen)).toBeVisible()
 }
 
-export const Palette: Story = {
-  play: filterThenRunCalendar,
+async function moveThenSeat({ canvas, userEvent }: PlayStep) {
+  await userEvent.click(canvas.getByRole('button', { name: copy.changeMove }))
+  await expect(canvas.getByText(copy.changeLaterTime)).toBeVisible()
+  await expect(
+    canvas.getByRole('button', { name: copy.changeMove }),
+  ).toHaveAttribute('aria-disabled', 'true')
+
+  await userEvent.click(canvas.getByRole('button', { name: copy.changeSeat }))
+  await expect(canvas.getByText(copy.changeSeated)).toBeVisible()
 }
 
-export const Groups: Story = {
-  render: CommandGroups,
-  play: openGroupsAndPickRename,
+async function findTheMusicBySayingLoud({ canvas, userEvent }: PlayStep) {
+  await expect(canvas.getByText('Turn up the heating')).toBeVisible()
+
+  const field = canvas.getByRole('textbox')
+
+  await userEvent.clear(field)
+  await userEvent.type(field, 'loud')
+  await expect(canvas.queryByText('Turn up the heating')).toBeNull()
+
+  await userEvent.click(canvas.getByText('Turn down the music'))
+  await expect(canvas.getByText('40%')).toBeVisible()
 }
 
-export const Users: Story = {
-  render: UsersCommand,
+export const FindsAGuestByTheTable: Story = {
+  render: FindAnything,
+  play: findRosaByHerTable,
 }
 
-export const UsersStacked: Story = {
-  render: UsersStackedCommand,
+export const ChangesTheReservation: Story = {
+  render: ChangeReservation,
+  play: moveThenSeat,
 }
 
-export const Actions: Story = {
-  render: ActionsCommand,
+export const UnderstandsOtherWords: Story = {
+  render: SayWhatIsWrong,
+  play: findTheMusicBySayingLoud,
 }
 
-export const ActionsStacked: Story = {
-  render: ActionsStackedCommand,
-}
-
-export const EmptyState: Story = {
-  render: EmptyCommand,
-}
-
-export const UsersMenu: Story = {
-  render: UsersMenuCommand,
-}
-
-export const UsersMenuStacked: Story = {
-  render: UsersMenuStackedCommand,
-}
-
-export const IntegrationsMenu: Story = {
-  render: IntegrationsMenuCommand,
-}
-
-export const IntegrationsMenuStacked: Story = {
-  render: IntegrationsMenuStackedCommand,
+export const ChoosesDinner: Story = {
+  render: CommandShowcase,
 }
 
 function CommandInARow() {

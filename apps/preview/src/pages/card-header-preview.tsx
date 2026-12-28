@@ -1,75 +1,71 @@
-import { StyleSheet, View } from 'react-native'
-import { CardHeader } from 'touchmade/card-header'
+import { Card } from 'touchmade/card'
+import { CardHeader, type CardHeaderAction } from 'touchmade/card-header'
+
 import copy from '@/copy/card-header.json'
 import { SampleBoard, SampleCase, SampleGroup } from '@/docs/sample-case'
 
-const menuActions = [
-  { id: 'share', label: copy.share },
-  { id: 'duplicate', label: copy.duplicate },
-  { id: 'archive', label: copy.archive },
-]
-
-const studyPicture = {
-  fallbackLetters: copy.fallbackLetters,
-  imageAddress: copy.imageAddress,
-  imageLabel: copy.imageLabel,
-}
-
-interface HeaderSample {
-  id: string
-  name: string
-  api: string
-  picture: typeof studyPicture | null
-}
-
-const HEADER_SAMPLES: readonly HeaderSample[] = [
+const ovenActions: CardHeaderAction[] = [
+  { id: 'rename', label: copy.ovenRename, icon: 'edit' },
   {
-    id: 'plain',
-    name: copy.plainName,
-    api: copy.plainApi,
-    picture: null,
-  },
-  {
-    id: 'picture',
-    name: copy.pictureName,
-    api: copy.pictureApi,
-    picture: studyPicture,
+    id: 'remove',
+    label: copy.ovenRemove,
+    icon: 'delete',
+    variant: 'destructive',
   },
 ]
-
-function showHeaderSample(sample: HeaderSample) {
-  return (
-    <SampleCase key={sample.id} api={sample.api} name={sample.name} span="half">
-      <View style={looks.fill}>
-        <CardHeader
-          badgeLabel={copy.badge}
-          entrance="none"
-          menuActions={menuActions}
-          overflowLabel={copy.overflow}
-          picture={sample.picture}
-          primaryLabel={copy.primary}
-          secondaryLabel={copy.secondary}
-          description={copy.supporting}
-          title={copy.cardTitle}
-        />
-      </View>
-    </SampleCase>
-  )
-}
 
 export function CardHeaderPreview() {
   return (
     <SampleBoard>
-      <SampleGroup note={copy.layoutsNote} title={copy.layoutsTitle}>
-        {HEADER_SAMPLES.map(showHeaderSample)}
+      <SampleGroup note={copy.stepsNote} title={copy.stepsTitle}>
+        <SampleCase api={copy.firstApi} name={copy.firstName} span="half">
+          <Card entrance="none">
+            <CardHeader
+              defaultValue="tasting"
+              description={copy.recipeNote}
+              entrance="none"
+              states={copy.recipeStates}
+              title={copy.recipeTitle}
+            />
+          </Card>
+        </SampleCase>
+
+        <SampleCase api={copy.lastApi} name={copy.lastName} span="half">
+          <Card entrance="none">
+            <CardHeader
+              defaultValue="online"
+              description={copy.recipeNote}
+              entrance="none"
+              states={copy.recipeStates}
+              title={copy.recipeTitle}
+            />
+          </Card>
+        </SampleCase>
+      </SampleGroup>
+
+      <SampleGroup note={copy.withoutNote} title={copy.withoutTitle}>
+        <SampleCase api={copy.plainApi} name={copy.plainName} span="half">
+          <Card entrance="none">
+            <CardHeader
+              actions={ovenActions}
+              description={copy.ovenNote}
+              entrance="none"
+              title={copy.ovenTitle}
+            />
+          </Card>
+        </SampleCase>
+
+        <SampleCase api={copy.detailApi} name={copy.detailName} span="half">
+          <Card entrance="none">
+            <CardHeader
+              description={copy.invoiceNote}
+              detail={copy.invoiceAmount}
+              entrance="none"
+              title={copy.invoiceTitle}
+            />
+          </Card>
+        </SampleCase>
       </SampleGroup>
     </SampleBoard>
   )
 }
-
-const looks = StyleSheet.create({
-  fill: {
-    alignSelf: 'stretch',
-    width: '100%',
-  },
-})

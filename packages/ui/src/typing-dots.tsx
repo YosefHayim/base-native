@@ -12,6 +12,7 @@ import { Avatar, AvatarGroup, AvatarImage } from './avatar'
 import type { Design } from './design'
 import { prepareLooks, useLooks } from './design-provider'
 import { canUseNativeDriver } from './native-driver'
+import type { DrawnPerson } from './people-description'
 import { Fold } from './swipe-reply-fold'
 import { Text } from './text'
 import {
@@ -27,6 +28,8 @@ export type TypingDotsLayout = 'bubble' | 'line'
 export interface TypingPerson {
   name: string
   photo?: string
+  // How their drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
 }
 
 interface TypingDotsProps {
@@ -118,6 +121,7 @@ function Writers({ people }: WritersProps) {
             entrance="pop"
             key={person.name}
             name={person.name}
+            person={person.person}
             size="sm"
           >
             {person.photo != null && <AvatarImage src={person.photo} />}

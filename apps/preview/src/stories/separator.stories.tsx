@@ -1,142 +1,50 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import { expect, waitFor } from 'storybook/test'
-import { Button } from 'touchmade/button'
+import { expect, fn, screen, waitFor } from 'storybook/test'
 import { design } from 'touchmade/design'
-import {
-  ContentDivider,
-  Separator,
-  type SeparatorOrientation,
-} from 'touchmade/separator'
+import { DirectionProvider } from 'touchmade/direction'
+import { JumpSeparator, Separator } from 'touchmade/separator'
 
 import copy from '@/copy/separator.json'
+import { SeparatorShowcase } from '@/pages/separator-showcase'
 
-interface SeparatorStoryProps {
-  label: string
-  orientation: SeparatorOrientation
-}
-
-interface InsertedNoteProps {
-  note: string | null
-}
-
-function SeparatorStory({ label, orientation }: SeparatorStoryProps) {
-  const isVertical = orientation == 'vertical'
-
-  if (isVertical) {
-    return (
-      <View style={looks.hairline}>
-        <Text style={looks.label}>{label}</Text>
-        <Separator orientation={orientation} />
-      </View>
-    )
-  }
-
+function Bill() {
   return (
-    <View style={looks.hairline}>
-      <Text style={looks.label}>{label}</Text>
-      <View style={looks.line}>
-        <Separator orientation={orientation} />
+    <View style={looks.bill}>
+      <Text style={looks.words}>{copy.aboveLine}</Text>
+      <Separator entrance="none" />
+      <View style={looks.beside}>
+        <Text style={looks.words}>{copy.leftWords}</Text>
+        <Separator entrance="none" orientation="vertical" />
+        <Text style={looks.words}>{copy.rightWords}</Text>
       </View>
     </View>
   )
 }
-
-function InsertedNote({ note }: InsertedNoteProps) {
-  const isNoteMissing = note == null
-
-  if (isNoteMissing) {
-    return null
-  }
-
-  return <Text style={looks.note}>{note}</Text>
-}
-
-function SingleLineDivider() {
-  const [insertedNote, setInsertedNote] = useState<string | null>(null)
-
-  function handleInsertPress() {
-    setInsertedNote(copy.insertedNote)
-  }
-
-  return (
-    <View style={looks.divider}>
-      <ContentDivider variant="singleLine">
-        <Button
-          label={copy.insert}
-          onPress={handleInsertPress}
-          variant="outline"
-        />
-      </ContentDivider>
-      <InsertedNote note={insertedNote} />
-    </View>
-  )
-}
-
-function DualLineDivider() {
-  return (
-    <View style={looks.divider}>
-      <ContentDivider variant="dualLine">
-        <Text style={looks.label}>{copy.earlierLabel}</Text>
-      </ContentDivider>
-    </View>
-  )
-}
-
-function BackgroundFillDivider() {
-  return (
-    <View style={looks.divider}>
-      <ContentDivider variant="backgroundFill">
-        <Text style={looks.bandLabel}>{copy.pinnedLabel}</Text>
-      </ContentDivider>
-    </View>
-  )
-}
-
-function showSingleLine() {
-  return <SingleLineDivider />
-}
-
-const storyWidth = 240
 
 const looks = StyleSheet.create({
-  hairline: {
-    width: storyWidth,
+  bill: {
+    width: 240,
+    gap: 14,
+  },
+  beside: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: design.actionGap,
+    gap: 16,
   },
-  line: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  label: {
+  words: {
     color: design.foreground,
     fontSize: design.labelSize,
   },
-  divider: {
-    width: design.dialogMaxWidth,
-    gap: design.actionGap,
-  },
-  bandLabel: {
-    color: design.secondaryForeground,
-    fontSize: design.labelSize,
-  },
-  note: {
-    color: design.mutedForeground,
-    fontSize: design.labelSize,
+  arabicLine: {
+    width: 280,
   },
 })
 
 const meta = {
   title: 'Separator',
-  component: SeparatorStory,
-  args: {
-    label: copy.horizontal,
-    orientation: 'horizontal',
-  },
-} satisfies Meta<typeof SeparatorStory>
+  component: Bill,
+} satisfies Meta<typeof Bill>
 
 export default meta
 
@@ -144,42 +52,82 @@ type Story = StoryObj<typeof meta>
 
 type PlayStep = Parameters<NonNullable<Story['play']>>[0]
 
-async function pressInsert({ canvas, userEvent }: PlayStep) {
-  const missingNote = canvas.queryByText(copy.insertedNote)
-
-  await expect(missingNote).toBeNull()
-
-  const insertButton = canvas.getByRole('button', { name: copy.insert })
-
-  await userEvent.click(insertButton)
-
-  async function showInsertedNote() {
-    const insertedNote = canvas.getByText(copy.insertedNote)
-
-    await expect(insertedNote).toBeVisible()
-  }
-
-  await waitFor(showInsertedNote)
+function isJune(name: string) {
+  return name.startsWith('June')
 }
 
-export const Horizontal: Story = {}
-
-export const Vertical: Story = {
-  args: {
-    label: copy.vertical,
-    orientation: 'vertical',
-  },
+function isMarch(name: string) {
+  return name.startsWith('March')
 }
 
-export const SingleLine: Story = {
-  render: showSingleLine,
-  play: pressInsert,
+function isMay(name: string) {
+  return name.startsWith('مايو')
 }
 
-export const DualLine: Story = {
-  render: DualLineDivider,
+async function jumpToMarch({ canvas, userEvent }: PlayStep) {
+  const juneLine = await canvas.findByRole('button', { name: isJune })
+  const listTop = juneLine.getBoundingClientRect().top
+
+  await userEvent.click(juneLine)
+
+  const june = await screen.findByRole('option', { name: isJune })
+
+  await expect(june).toHaveAttribute('aria-selected', 'true')
+
+  await userEvent.click(screen.getByRole('option', { name: isMarch }))
+
+  const marchLine = canvas.getByRole('button', { name: isMarch })
+
+  await waitFor(function marchIsAtTheTop() {
+    const { top } = marchLine.getBoundingClientRect()
+
+    expect(Math.abs(top - listTop)).toBeLessThan(2)
+  })
 }
 
-export const BackgroundFill: Story = {
-  render: BackgroundFillDivider,
+const jump = fn()
+
+function ArabicLine() {
+  return (
+    <DirectionProvider direction="rtl">
+      <JumpSeparator
+        onValueChange={jump}
+        places={[
+          { id: 'june', label: 'يونيو', detail: '312' },
+          { id: 'may', label: 'مايو', detail: '538' },
+        ]}
+        style={looks.arabicLine}
+        value="june"
+      />
+    </DirectionProvider>
+  )
+}
+
+async function readsFromTheRight({ canvas, userEvent }: PlayStep) {
+  const name = canvas.getByRole('button')
+  const detail = canvas.getByText('312')
+
+  await expect(name.getBoundingClientRect().left).toBeGreaterThan(
+    detail.getBoundingClientRect().right,
+  )
+
+  await userEvent.click(name)
+
+  await userEvent.click(await screen.findByRole('option', { name: isMay }))
+
+  await waitFor(function toldTheApp() {
+    expect(jump).toHaveBeenCalledWith('may')
+  })
+}
+
+export const PlainLines: Story = {}
+
+export const JumpToAnotherMonth: Story = {
+  render: SeparatorShowcase,
+  play: jumpToMarch,
+}
+
+export const FromRightToLeft: Story = {
+  render: ArabicLine,
+  play: readsFromTheRight,
 }

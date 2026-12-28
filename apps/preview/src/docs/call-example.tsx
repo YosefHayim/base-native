@@ -3,7 +3,7 @@ import { CallScreen, type CallStatus } from 'touchmade/call-screen'
 
 import copy from '@/copy/call-screen.json'
 
-import { NoaInHerStudio, YouAtHome } from './call-pictures-example'
+import { NoaInHerStudio, noaCalling, YouAtHome } from './call-pictures-example'
 import { exampleApp } from './example-app'
 import { InboxExample } from './inbox-example'
 import { FULL_PHONE_INSETS } from './phone-stage'
@@ -79,7 +79,7 @@ export function CallExample({ hasVideo }: CallExampleProps) {
 
   const videos = {
     yourVideo: <YouAtHome />,
-    theirVideo: isConnected && <NoaInHerStudio />,
+    theirVideo: isConnected && <NoaInHerStudio isTalking={theirLevel > 0} />,
   }
 
   function callAgain() {
@@ -96,7 +96,7 @@ export function CallExample({ hasVideo }: CallExampleProps) {
       <InboxExample insets={FULL_PHONE_INSETS} />
       <CallScreen
         insets={FULL_PHONE_INSETS}
-        person={{ name: copy.person }}
+        person={noaCalling}
         small={isSmall}
         startedAt={startedAt}
         status={status}

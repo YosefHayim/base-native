@@ -18,10 +18,14 @@ import { AvatarDrawing, type AvatarDrawingFamily } from './avatar-drawing'
 import type { Design } from './design'
 import { prepareLooks, useDesign, useLooks } from './design-provider'
 import { Entrance, type EntrancePreset } from './entrance'
+import type { DrawnPerson } from './people-description'
+import type { PeopleLook } from './people-look'
 import { type Presence, PresenceMark, usePresenceWords } from './presence-mark'
 import { Text } from './text'
 
 export type { AvatarDrawingFamily } from './avatar-drawing'
+export type { DrawnPerson } from './people-description'
+export type { PeopleLook } from './people-look'
 export type { Presence } from './presence-mark'
 
 type AvatarSize = 'md' | 'sm' | 'lg' | 'xl'
@@ -29,6 +33,10 @@ type AvatarSize = 'md' | 'sm' | 'lg' | 'xl'
 interface AvatarProps {
   name?: string
   drawing?: AvatarDrawingFamily
+  // How they look, such as the hair they chose. A name only gives a neutral face.
+  person?: Partial<DrawnPerson> | undefined
+  // Another look for drawn people than createDesign({ people }).
+  people?: PeopleLook
   blinks?: boolean
   children?: ReactNode
   style?: StyleProp<ViewStyle>
@@ -36,6 +44,8 @@ interface AvatarProps {
   presence?: Presence
   // Said after the name, in place of the English word.
   presenceLabel?: string
+  // Left out, it enters as the design says. Without that it is there in the
+  // first frame, like the name beside it.
   entrance?: EntrancePreset
 }
 
@@ -134,7 +144,9 @@ function LabeledPicture({
 
 export function Avatar({
   name,
-  drawing = 'characters',
+  drawing = 'people',
+  person,
+  people,
   blinks = true,
   children,
   style,
@@ -148,6 +160,8 @@ export function Avatar({
   const presenceWords = usePresenceWords()
   const chosenSize = pickAvatarPlate(size, looks)
   const avatarLook = joinViewLook([looks.avatar, chosenSize], style)
+
+  const chosenEntrance = entrance ?? design.motion.entrance
 
   // Nobody sees a blink on 24 pixels, so a long list saves the work.
   const isLargeEnoughToBlink = size != 'sm'
@@ -172,14 +186,20 @@ export function Avatar({
   // The drawing lies at the bottom, so a photo or letters cover it.
   return (
     <SharedAvatarSize.Provider value={size}>
-      <Entrance preset={entrance} style={[looks.avatar, chosenSize]}>
+      <Entrance
+        preset={chosenEntrance ?? 'none'}
+        style={[looks.avatar, chosenSize]}
+      >
         <View aria-label={spokenName} role={avatarRole} style={avatarLook}>
           {name != null && (
             <View style={looks.drawing}>
               <AvatarDrawing
                 blinks={blinks && isLargeEnoughToBlink}
                 family={drawing}
+                people={people}
+                person={person}
                 personName={name}
+                size={pickAvatarSize(size, design)}
               />
             </View>
           )}
@@ -357,8 +377,10 @@ function describeLooks(design: Design) {
       width: extraLargeAvatarPixels,
       height: extraLargeAvatarPixels,
     },
+    // Ends under the middle of the ring, so no color shows outside it.
     drawing: {
-      ...StyleSheet.absoluteFill,
+      position: 'absolute',
+      inset: design.switchInset / 2,
       overflow: 'hidden',
       borderRadius: avatarRadius,
     },

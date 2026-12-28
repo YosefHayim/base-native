@@ -1,3 +1,4 @@
+import type { DrawnPerson } from './people-description'
 import type { PollWords } from './poll-words'
 
 export interface PollOption {
@@ -5,8 +6,14 @@ export interface PollOption {
   label: string
   // Everybody's votes except the one of the person who holds the phone.
   votes: number
-  // Names of a few people the person knows, shown as small faces.
-  voters?: readonly string[]
+  // A few people the person knows, shown as small faces. A name is enough.
+  voters?: readonly (string | PollVoter)[]
+}
+
+export interface PollVoter {
+  name: string
+  // How their drawn face looks, as in Avatar.
+  person?: Partial<DrawnPerson> | undefined
 }
 
 export interface PollCount {

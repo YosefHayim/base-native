@@ -49,33 +49,6 @@ interface SceneRound {
 const SCENE_CHANGE_MILLISECONDS = 3200
 export const SCENE_ROUND_MILLISECONDS = SCENE_CHANGE_MILLISECONDS * 2
 
-// The theme whose movement a box left out, because the whole page was moving.
-export interface LeftOutMovement {
-  newTheme: ThemeMode | null
-}
-
-// While a scene plays on the whole page, a box shows the end of its movement.
-// Afterwards it stays there until its round has come that far, so nothing jumps.
-export function calmDown(
-  moment: EffectMoment,
-  leftOut: LeftOutMovement,
-  isPagePlaying: boolean,
-): EffectMoment {
-  if (isPagePlaying) {
-    leftOut.newTheme = moment.newTheme
-  }
-
-  if (leftOut.newTheme == moment.newTheme && moment.progress < 1) {
-    return { newTheme: moment.newTheme, progress: 1 }
-  }
-
-  if (isPagePlaying == false) {
-    leftOut.newTheme = null
-  }
-
-  return moment
-}
-
 // Every scene takes its own time, and the longer ones rest a little less. So all
 // stay in step, and the wall never falls asleep.
 export function readSceneMoment({

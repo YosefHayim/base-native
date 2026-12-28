@@ -8,6 +8,8 @@ import type { Question, QuestionAnswers } from 'touchmade/questions-screen'
 
 import copy from '@/copy/team-board.json'
 
+import { facesByName } from './example-people'
+
 type BoardWords = typeof copy.english
 type BoardUse = keyof BoardWords['uses']
 type BoardColumn = keyof BoardWords['columns']
@@ -134,7 +136,12 @@ export function TeamBoard({ answers, words = copy.english }: TeamBoardProps) {
           {shownPeople.map(function showPerson(name, place) {
             return (
               <View key={name} style={place > 0 && looks.laterPerson}>
-                <Avatar entrance="pop" name={name} size="sm" />
+                <Avatar
+                  entrance="pop"
+                  name={name}
+                  person={facesByName[name]}
+                  size="sm"
+                />
               </View>
             )
           })}
@@ -230,7 +237,15 @@ function BoardCell({ column, row, words }: BoardCellProps) {
 
   switch (column) {
     case 'owner':
-      return <Avatar blinks={false} entrance="none" name={person} size="sm" />
+      return (
+        <Avatar
+          blinks={false}
+          entrance="none"
+          name={person}
+          person={facesByName[person]}
+          size="sm"
+        />
+      )
 
     case 'status':
       return (

@@ -82,7 +82,7 @@ export function PlayerLine({
         <Text style={[looks.rank, own && looks.ownRank]}>{player.rank}</Text>
       </View>
 
-      <Avatar entrance="none" name={player.name} />
+      <Avatar entrance="none" name={player.name} person={player.person} />
 
       <View style={looks.nameLine}>
         <Text numberOfLines={nameLines} style={looks.name}>
