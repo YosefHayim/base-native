@@ -62,9 +62,15 @@ const screenSigns: Record<string, ListSign> = {
     movement: shimmer,
   },
   'two-factor-screen': {
-    still: readKitShapes('shield'),
-    moving: [dot(9.75, 11.75), dot(14.25, 11.75)],
-    movement: shimmer,
+    still: [
+      box({ x: 3, y: 3, width: 9.75, height: 18, corner: 3 }),
+      line('M7 17.25h1.75'),
+    ],
+    moving: [
+      circle(18, 7.25, 3),
+      line('M18 10.25v9.5M18 15.25h-2.5M18 19.75h-2.5'),
+    ],
+    movement: slide({ x: -2 }),
   },
   'identity-check-screen': {
     still: readKitShapes('scan').slice(0, 2),
@@ -81,15 +87,17 @@ const screenSigns: Record<string, ListSign> = {
     movement: growFrom({ x: 18.25, y: 11 }, 0.5),
   },
   'welcome-screen': {
-    moving: [
-      line('M7.5 13.5V7a1.5 1.5 0 0 1 3 0v4.5'),
-      line('M10.5 7V4.75a1.5 1.5 0 0 1 3 0v6.75'),
-      line('M13.5 6.5a1.5 1.5 0 0 1 3 0v5.75'),
+    still: [
       line(
-        'M16.5 9a1.5 1.5 0 0 1 3 0v5.5a6.5 6.5 0 0 1-6.5 6.5h-.75a6.5 6.5 0 0 1-5-2.35L3.75 14.5A1.5 1.5 0 0 1 6 12.5l1.5 1.5',
+        'M7.5 3.25h9a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1.75L12 20.75l-2.75-3.5H7.5a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4z',
       ),
     ],
-    movement: turn(16, { x: 12, y: 21 }),
+    moving: [
+      line('M8 7.25v6M8 10.25h4M12 7.25v6'),
+      line('M16 10.5v2.75'),
+      dot(16, 7.5),
+    ],
+    movement: slide({ y: -1.25 }),
   },
   'questions-screen': {
     still: [fullCircle],
@@ -283,12 +291,9 @@ const actionSigns: Record<string, ListSign> = {
     movement: arriveFrom({ x: 3, y: 3 }),
   },
   'confirm-slider': {
-    still: [
-      box({ x: 2.75, y: 6.5, width: 18.5, height: 11, corner: 5.5 }),
-      line('M14.25 9.75L16.5 12l-2.25 2.25'),
-    ],
-    moving: [circle(8.25, 12, 2.75)],
-    movement: slide({ x: 7.5 }),
+    still: [box({ x: 4, y: 8.25, width: 17.25, height: 7.5, corner: 3.75 })],
+    moving: [circle(8.5, 12, 5.75), line('M7.25 9.25L10 12l-2.75 2.75')],
+    movement: slide({ x: 6.75 }),
     isInFront: true,
   },
   toggle: {
@@ -298,13 +303,11 @@ const actionSigns: Record<string, ListSign> = {
   },
   'toggle-group': {
     still: [
-      box({ x: 2.75, y: 5.75, width: 18.5, height: 12.5, corner: 4 }),
-      dot(12.75, 12),
-      dot(17.25, 12),
+      line('M5.75 8.5h4M5.75 12h2M5.75 15.5h4'),
+      line('M15.5 8.5h4.5M16.75 12h2M15.5 15.5h4.5'),
     ],
-    moving: [box({ x: 5.5, y: 8.5, width: 4.5, height: 7, corner: 1.75 })],
-    movement: slide({ x: 5 }),
-    isInFront: true,
+    moving: [box({ x: 3, y: 4.5, width: 9.5, height: 15, corner: 3 })],
+    movement: slide({ x: 9.75 }),
   },
   'theme-toggle': {
     still: [line('M12 3.5a8.5 8.5 0 0 1 0 17z')],
@@ -322,17 +325,23 @@ const actionSigns: Record<string, ListSign> = {
     movement: arriveFrom({ x: -4, y: -4 }),
   },
   'utility-buttons': {
-    still: [circle(8, 8, 5), line('M5.75 8h4.5'), circle(16.5, 16.5, 4.5)],
-    moving: [line('M15 15l3 3M18 15l-3 3')],
-    movement: turn(90, { x: 16.5, y: 16.5 }),
+    // Copy, close, edit and more.
+    moving: [
+      line(
+        'M4.75 5.75h2.5a1.5 1.5 0 0 1 1.5 1.5v2.5a1.5 1.5 0 0 1-1.5 1.5h-2.5a1.5 1.5 0 0 1-1.5-1.5v-2.5a1.5 1.5 0 0 1 1.5-1.5zM6.25 3h3.5a1.75 1.75 0 0 1 1.75 1.75v3.5',
+      ),
+      line('M15.25 4.5l5 5M20.25 4.5l-5 5'),
+      line('M3.5 20.75l.6-2.6 4.9-4.9 2 2-4.9 4.9z'),
+      dot(14, 17.25),
+      dot(17.25, 17.25),
+      dot(20.5, 17.25),
+    ],
+    movement: shimmer,
   },
   'social-button': {
-    still: [box({ x: 2.75, y: 6, width: 18.5, height: 12, corner: 6 })],
-    moving: [
-      line('M10 10.1a2.75 2.75 0 1 0 .75 1.9H8.5'),
-      line('M14.25 12h3.25'),
-    ],
-    movement: draw,
+    // The letter people know from "Continue with Google".
+    moving: [line('M18 6a8.5 8.5 0 1 0 2.5 6h-8')],
+    movement: turn(-20),
   },
   'mobile-app-store-buttons': {
     still: [
@@ -354,15 +363,16 @@ const actionSigns: Record<string, ListSign> = {
   },
   'thumb-menu': {
     still: [
-      line('M7.75 21v-6.25a4.25 4.25 0 0 1 8.5 0V21'),
-      line('M10.5 16.25v-1.5a1.5 1.5 0 0 1 3 0v1.5z'),
+      line(
+        'M9.5 14.75v-5.5a1.75 1.75 0 0 1 3.5 0v3.9l4.4 1a2.5 2.5 0 0 1 1.9 2.9l-.7 3.7H12l-4.4-3.9a1.45 1.45 0 0 1 1.9-2.1z',
+      ),
     ],
     moving: [
-      dot(4, 12.5),
-      dot(6.75, 7),
-      dot(12, 4.5),
-      dot(17.25, 7),
-      dot(20, 12.5),
+      dot(5.25, 9.5),
+      dot(7, 5.5),
+      dot(11.25, 3.75),
+      dot(15.5, 5.5),
+      dot(17.25, 9.5),
     ],
     movement: arriveFrom({ y: 4 }),
   },
@@ -382,36 +392,40 @@ const actionSigns: Record<string, ListSign> = {
   },
   'split-button': {
     still: [
-      box({ x: 2.75, y: 6.5, width: 18.5, height: 11, corner: 3.5 }),
-      line('M13.5 6.5v11'),
-      line('M6 12h4'),
+      box({ x: 2.75, y: 7, width: 9.25, height: 10, corner: 3 }),
+      box({ x: 14, y: 7, width: 7.25, height: 10, corner: 2.5 }),
     ],
-    moving: [line('M15.75 11.25l1.75 1.75 1.75-1.75')],
+    moving: [line('M16 11.25l1.625 1.625 1.625-1.625')],
     movement: slide({ y: 1.75 }),
   },
   'morph-button': {
-    moving: [
-      line(
-        'M12 4a8 8 0 0 0 0 16h5.5a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 17.5 4z',
-      ),
-      line('M12 9v6M9 12h6'),
+    // The button turns into its menu.
+    still: [
+      box({ x: 3.5, y: 3.25, width: 17, height: 14.75, corner: 4 }),
+      line('M7.5 7.5h9M7.5 11.25h5'),
     ],
-    movement: turn(90),
+    moving: [box({ x: 6.5, y: 15, width: 11, height: 5.75, corner: 2.875 })],
+    movement: slide({ y: -5 }),
+    isInFront: true,
   },
   'floating-toolbar': {
     still: [line('M7.5 19.5h9')],
     moving: [
       box({ x: 2.75, y: 4.5, width: 18.5, height: 10, corner: 5 }),
-      dot(7.5, 9.5),
-      dot(12, 9.5),
-      dot(16.5, 9.5),
+      circle(7.25, 9.5, 1.75),
+      line('M12 7.5v4'),
+      line('M15.5 7.75L17.25 9.5l-1.75 1.75'),
     ],
     movement: slide({ y: -1.5 }),
   },
   'floating-bubble': {
-    still: [box({ x: 3.75, y: 3, width: 13, height: 18, corner: 3.5 })],
-    moving: [circle(16.75, 9.5, 3.75)],
-    movement: slide({ y: 5 }),
+    still: [box({ x: 3, y: 3, width: 12.5, height: 18, corner: 3.5 })],
+    moving: [
+      line(
+        'M15.25 6.25a5.25 5.25 0 1 0 2.5 9.85l3 .9-.9-3a5.25 5.25 0 0 0-4.6-7.75z',
+      ),
+    ],
+    movement: slide({ y: 3 }),
     isInFront: true,
   },
 }
@@ -432,12 +446,13 @@ const navigationSigns: Record<string, ListSign> = {
   },
   'app-bar': {
     still: [
-      box({ x: 3.5, y: 3.5, width: 17, height: 17, corner: 4 }),
-      line('M3.5 16h17'),
-      dot(16.5, 7.5),
+      // A bar above the page. The section footer is the same from below.
+      box({ x: 2.75, y: 3.25, width: 18.5, height: 9.5, corner: 3 }),
+      line('M6.5 8h4'),
+      line('M4.5 16.75h15M4.5 20.5h8'),
     ],
-    moving: [line('M7.25 12h7')],
-    movement: arriveFrom({ y: 3 }),
+    moving: [line('M16.25 6v4M14.25 8h4')],
+    movement: turn(90, { x: 16.25, y: 8 }),
   },
   sidebar: {
     still: [
@@ -500,13 +515,9 @@ const navigationSigns: Record<string, ListSign> = {
     movement: turn(95, { x: 12, y: 16.75 }),
   },
   stepper: {
-    still: [
-      box({ x: 2.75, y: 6.5, width: 18.5, height: 11, corner: 5.5 }),
-      line('M12 6.5v11'),
-      line('M5.75 12h3.25'),
-    ],
-    moving: [line('M16.625 10.25v3.5M14.875 12h3.5')],
-    movement: turn(90, { x: 16.625, y: 12 }),
+    still: [circle(7, 12, 4.25), line('M5.25 12h3.5'), circle(17, 12, 4.25)],
+    moving: [line('M17 10.25v3.5M15.25 12h3.5')],
+    movement: turn(90, { x: 17, y: 12 }),
   },
   'progress-steps': {
     still: [
@@ -543,9 +554,9 @@ const overlaySigns: Record<string, ListSign> = {
   },
   'action-sheet': {
     moving: [
-      box({ x: 3.5, y: 3.25, width: 17, height: 10.5, corner: 3 }),
+      box({ x: 3.5, y: 3, width: 17, height: 11, corner: 3 }),
       line('M3.5 8.5h17'),
-      box({ x: 3.5, y: 16.25, width: 17, height: 4.5, corner: 2.25 }),
+      line('M10 17l4 4M14 17l-4 4'),
     ],
     movement: arriveFrom({ y: 3 }),
   },
@@ -630,10 +641,9 @@ const layoutSigns: Record<string, ListSign> = {
   card: {
     still: [
       box({ x: 4, y: 3.5, width: 16, height: 17, corner: 3.5 }),
-      line('M4 12.5h16'),
-      line('M7 12.5l3.5-4 3.5 4'),
+      line('M4 10.5h16'),
     ],
-    moving: [line('M7.75 16.5h6.5')],
+    moving: [line('M7.75 14h8.5'), line('M7.75 17h4.5')],
     movement: draw,
   },
   'card-header': {
@@ -663,12 +673,12 @@ const layoutSigns: Record<string, ListSign> = {
     isInFront: true,
   },
   accordion: {
-    still: [line('M3.5 4h17M3.5 20h17')],
-    moving: [
-      box({ x: 3.5, y: 7.5, width: 17, height: 9, corner: 3 }),
-      line('M7.25 12h6'),
+    still: [
+      line('M3.5 5h8M15.5 6.25L18 3.75l2.5 2.5'),
+      line('M3.5 19h8M15.5 17.75L18 20.25l2.5-2.5'),
     ],
-    movement: growFrom(MIDDLE, 0.6),
+    moving: [box({ x: 3.5, y: 9, width: 17, height: 6, corner: 2 })],
+    movement: arriveFrom({ y: -3 }),
   },
   collapsible: {
     still: [line('M3.5 12h17')],
@@ -706,17 +716,20 @@ const layoutSigns: Record<string, ListSign> = {
     movement: slide({ x: 1.25 }),
   },
   'section-footer': {
-    still: [line('M3.5 4.5h10M3.5 9.5h17')],
-    moving: [box({ x: 10.5, y: 13.5, width: 10, height: 6.25, corner: 3.125 })],
-    movement: arriveFrom({ x: -3 }),
+    still: [
+      box({ x: 2.75, y: 11.25, width: 18.5, height: 9.5, corner: 3 }),
+      line('M4.5 3.5h15M4.5 7.25h8'),
+    ],
+    moving: [line('M13 16l1.75 1.75 3.25-3.5')],
+    movement: draw,
   },
   'inline-cta': {
     still: [
-      box({ x: 2.75, y: 4.5, width: 18.5, height: 15, corner: 4 }),
-      line('M7.5 8.5h9'),
+      box({ x: 2.75, y: 5, width: 18.5, height: 14, corner: 4 }),
+      line('M6.5 10h3.5M6.5 14h2'),
     ],
-    moving: [box({ x: 7.5, y: 11.75, width: 9, height: 4.5, corner: 2.25 })],
-    movement: growFrom({ x: 12, y: 14 }),
+    moving: [line('M12.75 12h5M15.25 9.25L18 12l-2.75 2.75')],
+    movement: slide({ x: 1.25 }),
   },
   separator: {
     still: [
@@ -738,10 +751,9 @@ const layoutSigns: Record<string, ListSign> = {
     still: [box({ x: 3.25, y: 4.5, width: 17.5, height: 15, corner: 3.5 })],
     moving: [
       line('M12 4.5v15'),
-      box({ x: 10.25, y: 9, width: 3.5, height: 6, corner: 1.75 }),
+      line('M8.75 9.5L6.25 12l2.5 2.5M15.25 9.5l2.5 2.5-2.5 2.5'),
     ],
-    movement: slide({ x: 3 }),
-    isInFront: true,
+    movement: slide({ x: 2 }),
   },
   'aspect-ratio': {
     still: [box({ x: 3, y: 5, width: 18, height: 14, corner: 3.5 })],
@@ -751,9 +763,9 @@ const layoutSigns: Record<string, ListSign> = {
   'background-pattern': {
     still: [box({ x: 4, y: 4, width: 16, height: 16, corner: 4 })],
     moving: [
-      line('M4 12l8-8'),
-      line('M5.25 18.75l13.5-13.5'),
-      line('M12 20l8-8'),
+      line('M4 14.5a5.5 5.5 0 0 1 5.5 5.5'),
+      line('M4 9.75A10.25 10.25 0 0 1 14.25 20'),
+      line('M5.25 5.25A15 15 0 0 1 18.75 18.75'),
     ],
     movement: draw,
   },
@@ -794,14 +806,17 @@ const layoutSigns: Record<string, ListSign> = {
     movement: slide({ x: -2.5, y: 3 }),
   },
   'scroll-fade': {
-    still: [line('M4 4.5h16M4 9.25h16')],
-    moving: [
-      line('M4 14h6.25M13.75 14H20'),
-      dot(5, 19),
-      dot(12, 19),
-      dot(19, 19),
+    // The frame gets lost where there is more to see.
+    still: [
+      line('M4 13V7.25a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4V13'),
+      line('M8 8h8M8 12.5h8'),
+      dot(4, 16.5),
+      dot(20, 16.5),
+      dot(4, 20),
+      dot(20, 20),
     ],
-    movement: shimmer,
+    moving: [line('M9 17l3 3 3-3')],
+    movement: slide({ y: -1.5 }),
   },
   'split-view': {
     still: [box({ x: 2.75, y: 4, width: 6.75, height: 16, corner: 2.5 })],

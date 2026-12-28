@@ -297,12 +297,15 @@ export const formsAndPlaySigns: Record<string, ListSign> = {
     movement: turn(15),
   },
   'week-strip': {
+    // Three days, each with its letter and its date. One is chosen.
     still: [
-      box({ x: 3.5, y: 4.5, width: 17, height: 16.5, corner: 3.5 }),
-      line('M3.5 9.5h17M8 2.75v3.5M16 2.75v3.5'),
+      line('M3.25 8.5h2M11 8.5h2M18.75 8.5h2'),
+      dot(4.25, 15),
+      dot(12, 15),
+      dot(19.75, 15),
     ],
-    moving: [box({ x: 6.5, y: 13, width: 11, height: 4.5, corner: 2.25 })],
-    movement: slide({ y: 1 }),
+    moving: [box({ x: 8.5, y: 4, width: 7, height: 16, corner: 3.5 })],
+    movement: slide({ x: 7.75 }),
   },
   'price-range': {
     still: [line('M2.75 17.5h18.5')],

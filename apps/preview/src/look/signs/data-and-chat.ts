@@ -271,11 +271,13 @@ export const dataAndChatSigns: Record<string, ListSign> = {
   },
   'event-calendar': {
     still: [
-      box({ x: 4, y: 5, width: 16, height: 15, corner: 3.5 }),
-      line('M4 9.75h16M8.5 3v4M15.5 3v4'),
+      box({ x: 3, y: 5, width: 14, height: 15.5, corner: 3.5 }),
+      line('M3 9.5h14M7 3v4M13 3v4'),
     ],
-    moving: [box({ x: 7, y: 12.75, width: 10, height: 4.25, corner: 2 })],
-    movement: growFrom({ x: 7, y: 15 }, 0.4),
+    // An event that is pulled longer than the page.
+    moving: [box({ x: 7.5, y: 12.25, width: 13.75, height: 5, corner: 2.5 })],
+    movement: slide({ x: -3 }),
+    isInFront: true,
   },
   'project-timeline': {
     still: [line('M3.5 3.5v17')],

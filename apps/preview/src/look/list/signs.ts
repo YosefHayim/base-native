@@ -94,13 +94,10 @@ export const listSigns = {
     movement: slide({ x: -5.5 }),
   },
   'day-ring': {
-    // The night inside a day, with the handle that sets it.
-    still: [
-      circle(12, 12.25, 8.5),
-      line('M11.2 9.4a3.6 3.6 0 1 0 3.9 4.7 3 3 0 0 1-3.9-4.7z'),
-    ],
-    moving: [circle(18, 6.25, 2.5)],
-    movement: turn(90, { x: 12, y: 12.25 }),
+    // A clock with two ends to drag: going to bed and waking up.
+    still: [circle(11.5, 12.5, 7.75), line('M11.5 9v3.5h2.75')],
+    moving: [circle(7.25, 6, 2.5), circle(18.5, 15.75, 2.5)],
+    movement: turn(40, { x: 11.5, y: 12.5 }),
     isInFront: true,
   },
   tabs: {
@@ -162,9 +159,9 @@ export const listSigns = {
   'scratch-card': {
     still: [
       box({ x: 3.5, y: 4.5, width: 17, height: 13, corner: 3.5 }),
-      line('M6.75 11.25L10 8l-1 5.5L14.25 8l-1 4'),
+      line('M9.5 7l1 2.75 2.75 1-2.75 1-1 2.75-1-2.75-2.75-1 2.75-1z'),
     ],
-    moving: [circle(17, 16.75, 3.5)],
+    moving: [circle(16.75, 16.5, 4)],
     movement: slide({ x: -8, y: -5 }),
     isInFront: true,
   },
@@ -229,11 +226,10 @@ export const listSigns = {
   },
   skeleton: {
     moving: [
-      circle(7, 7.75, 3.25),
-      line('M14 6.25h6.5'),
-      line('M14 9.75h3.5'),
-      line('M4 15.5h16.5'),
-      line('M4 19h10'),
+      circle(6.5, 6.5, 3.25),
+      box({ x: 12.75, y: 4.5, width: 8, height: 4, corner: 2 }),
+      box({ x: 3.25, y: 12.5, width: 17.5, height: 3.5, corner: 1.75 }),
+      box({ x: 3.25, y: 18, width: 10.5, height: 3.25, corner: 1.625 }),
     ],
     movement: shimmer,
   },
