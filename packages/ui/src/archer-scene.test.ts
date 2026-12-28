@@ -188,6 +188,32 @@ test('he is drawn alike on both pages, each time in the ink of that page', funct
   }
 })
 
+test('the new theme grows at once when the arrow hits', function growsAtOnce() {
+  for (const { screen, story, isGettingDark } of SHOTS) {
+    function readShownRadius(seconds: number) {
+      const { pieces } = drawScene(archerScene, {
+        ...screen,
+        isGettingDark,
+        promise: RESTING_PROMISE,
+        action: { kind: 'pressed', time: seconds / story.end },
+      })
+      const phoneCut = pieces.at(-1)?.cut?.phoneCut
+
+      if (phoneCut?.kind != 'oval') {
+        return 0
+      }
+
+      return phoneCut.radiusAlong
+    }
+
+    const radiusAtHit = readShownRadius(story.hitsAt)
+    const radiusSoonAfter = readShownRadius(story.hitsAt + 0.15)
+
+    expect(radiusAtHit).toBeGreaterThan(0)
+    expect(radiusSoonAfter).toBeGreaterThan(radiusAtHit * 1.2)
+  }
+})
+
 test('the new theme spreads from the button when the arrow hits it', function spreadsFromTarget() {
   for (const { screen, story, isGettingDark } of SHOTS) {
     for (const seconds of listMoments(story)) {

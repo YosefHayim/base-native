@@ -49,13 +49,15 @@ async function changeAtOnce({ canvas }: PlayStep) {
 
   canvas.getByRole('button', { name: 'Calm' }).click()
 
+  // A scene lays its drawing over the page in the moment of the press.
+  await expect(document.querySelector('#theme-scene')).toBeNull()
+
   // A movement would take 800 ms and still be on the page here.
   await expect(await canvas.findByText('dark')).toBeVisible()
   await new Promise(function waitForFirstPicture(resolve) {
     setTimeout(resolve, settingArrivesWithin)
   })
   await expect(document.querySelector('[role=dialog]')).toBeNull()
-  await expect(document.querySelector('#theme-scene')).toBeNull()
   await expect(document.getAnimations()).toEqual([])
 }
 
