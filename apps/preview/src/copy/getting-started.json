@@ -66,12 +66,6 @@
       "command": "cd src\nnpx touchmade add button"
     },
     {
-      "id": "missing-dir",
-      "message": "error TS2322: Property 'dir' does not exist on type 'IntrinsicAttributes & Omit<ViewProps, \"ref\">…'",
-      "meaning": "Only `tsc` says this, in Expo 58, for a few components like the code field. The types of React Native 0.88 don't know `dir` yet. The app builds and runs, and in Expo 59 the message is gone.",
-      "command": ""
-    },
-    {
       "id": "unknown-name",
       "message": "unknown component \"buton\"",
       "meaning": "A typo, or a name with a space. It's always small letters with dashes, like `date-picker`, and the page of each component has its command ready to copy.",

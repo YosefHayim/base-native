@@ -50,6 +50,8 @@ export function BirthdayDraft() {
           value: birthday,
           onChange: handleChange,
           style: {
+            // The draft's page is always light, also inside a dark one.
+            colorScheme: 'light',
             height: 48,
             padding: '0 12px',
             border: `1px solid ${DRAFT_FIELD_BORDER}`,
