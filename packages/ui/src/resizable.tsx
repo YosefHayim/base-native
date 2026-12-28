@@ -570,7 +570,9 @@ function describeSplitterRole(orientation: ResizableOrientation) {
 }
 
 // The line between two panels in a row stands upright.
-function readLineDirection(orientation: ResizableOrientation) {
+function readLineDirection(
+  orientation: ResizableOrientation,
+): ResizableOrientation {
   if (orientation == 'horizontal') {
     return 'vertical'
   }
