@@ -5,7 +5,7 @@ import { ComponentsScreen } from '@/pages/components-screen'
 
 export function generateMetadata() {
   return writePageMetadata({
-    title: en.componentsTitle,
+    title: writeWithComponentCount(en.componentsSearchTitle),
     description: writeWithComponentCount(en.componentsBody),
     path: '/components',
   })

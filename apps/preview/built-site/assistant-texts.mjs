@@ -26,10 +26,7 @@ function readGroups() {
       title: title.textContent,
       line: title.nextElementSibling.textContent,
       components: links.map(function readLink(link) {
-        return {
-          name: link.getAttribute('aria-label'),
-          fileName: link.getAttribute('href').split('/').at(-1),
-        }
+        return { fileName: link.getAttribute('href').split('/').at(-1) }
       }),
     }
   })
@@ -152,10 +149,10 @@ function writeComponentText(component, fileName) {
   return `${paragraphs.join('\n\n')}\n`
 }
 
-function writeComponentLine({ name, fileName, description }) {
+function writeComponentLine({ title, fileName, description }) {
   const [firstSentence] = description.split('. ')
 
-  return `- [${name}](${siteUrl}/components/${fileName}.md): ${firstSentence}`
+  return `- [${title}](${siteUrl}/components/${fileName}.md): ${firstSentence}`
 }
 
 function writeGroup(group) {
@@ -209,6 +206,7 @@ export async function saveAssistantTexts(site) {
       const component = await page.evaluate(readComponent)
       const text = writeComponentText(component, listed.fileName)
 
+      listed.title = component.title
       listed.description = component.description
       await writeFile(`${builtFolder}/components/${listed.fileName}.md`, text)
     }

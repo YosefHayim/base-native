@@ -170,6 +170,7 @@
     }
   ],
   "componentsTitle": "Components",
+  "componentsSearchTitle": "{count} components for React Native and Expo",
   "componentsBody": "{count} components in twelve groups. Each one is a file you copy into your app and change as you like.",
   "catalogueReadyLine": "Open the control",
   "buttonCatalogueLine": "6 variants",

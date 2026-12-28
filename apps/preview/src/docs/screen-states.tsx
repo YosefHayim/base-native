@@ -5,6 +5,7 @@ import en from '@/en.json'
 import { PhoneStage } from './phone-stage'
 import { PlayedScreen, type ScreenStep } from './played-screen'
 import { SampleBoard, SampleCase, SampleGroup } from './sample-case'
+import { LateSample } from './samples/late-sample'
 
 interface ScreenStatesProps {
   children: ReactNode
@@ -51,7 +52,9 @@ export function ScreenState({
         isFull={isFull}
         width={SMALL_PHONE_WIDTH}
       >
-        <PlayedScreen steps={steps}>{children}</PlayedScreen>
+        <LateSample>
+          <PlayedScreen steps={steps}>{children}</PlayedScreen>
+        </LateSample>
       </PhoneStage>
     </SampleCase>
   )
