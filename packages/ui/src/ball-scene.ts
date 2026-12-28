@@ -41,6 +41,8 @@ interface ButtonLooks {
   open: number
   // Like the page around it: 0 is full light, 1 is black.
   shade: number
+  // The page with the sign that the button shows, if it isn't its own.
+  signOfPage?: PageName
 }
 
 const SCENE_SECONDS = 1.8
@@ -154,9 +156,15 @@ function drawOldButton(
   moment: PlacedBallMoment,
   shade: number,
 ): SceneShape[] {
-  const open = readRising(moment)
+  const open = openHole(moment)
   const looks = { place: ORIGIN, signScale: 1 - open, open, shade }
-  const shapes = drawButton(moment, 'old', looks)
+  let signOfPage: PageName = 'old'
+
+  if (moment.seconds > HOLE_CLOSES_AT) {
+    signOfPage = 'new'
+  }
+
+  const shapes = drawButton(moment, 'old', { ...looks, signOfPage })
 
   return layOnPlate(shapes, { page: 'old', plate, moment })
 }
@@ -167,35 +175,54 @@ function drawNewButton(
   shade: number,
 ): SceneShape[] {
   const sinceHome = moment.seconds - BALL_HOME_SECONDS
-  const closed = smoothen(readShare(sinceHome, 0.1, 0.24))
-  const signIsBack = settle({
-    secondsSince: sinceHome - 0.2,
-    calming: 9,
-    swingsPerSecond: 1.6,
-  })
+  const open = openHole(moment)
+  let signScale = 1 - open
 
-  const shapes = drawButton(moment, 'new', {
-    place: ORIGIN,
-    signScale: signIsBack,
-    open: 1 - closed,
-    shade,
-  })
+  if (sinceHome > 0.1) {
+    signScale = settle({
+      secondsSince: sinceHome - 0.1,
+      calming: 9,
+      swingsPerSecond: 1.6,
+    })
+  }
+
+  const looks = { place: ORIGIN, signScale, open, shade }
+  const shapes = drawButton(moment, 'new', looks)
 
   return layOnPlate(shapes, { page: 'new', plate, moment })
 }
+
+// Behind the ball the hole closes over with the coming sign. It opens again
+// just before the ball is back.
+function openHole(moment: PlacedBallMoment): number {
+  const { seconds } = moment
+  const closed = readShare(seconds, HOLE_CLOSES_AT, HOLE_CLOSES_AT + 0.14)
+
+  if (closed < 1) {
+    return readRising(moment) * (1 - smoothen(closed))
+  }
+
+  const sinceHome = seconds - BALL_HOME_SECONDS
+  const openAgain = smoothen(readShare(sinceHome, -0.18, -0.06))
+  const closedAgain = smoothen(readShare(sinceHome, 0.1, 0.24))
+
+  return openAgain * (1 - closedAgain)
+}
+
+const HOLE_CLOSES_AT = 0.24
 
 const ORIGIN = { x: 0, y: 0 }
 
 function drawButton(
   moment: PlacedSceneMoment,
   page: PageName,
-  { place, signScale, open, shade }: ButtonLooks,
+  { place, signScale, open, shade, signOfPage = page }: ButtonLooks,
 ): SceneShape[] {
   const isDark = isPageDark(moment, page)
   const [face, ...sign] = drawRoundButton({
     place,
     isMirrored: moment.isMirrored,
-    turned: Number(isDark),
+    turned: Number(isPageDark(moment, signOfPage)),
     signScale,
   })
 

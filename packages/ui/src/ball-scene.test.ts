@@ -10,8 +10,9 @@ import {
   HALF_THICKNESS,
   showPlatePoint,
 } from './ball-plate'
+import { ballScene } from './ball-scene'
 import type { Point } from './spread-outlines'
-import type { PageBoard } from './theme-scene'
+import { drawScene, type PageBoard, RESTING_PROMISE } from './theme-scene'
 
 const FRAME_SECONDS = 1 / 60
 const SCENE_SECONDS = 1.8
@@ -131,6 +132,35 @@ describe.each(STORIES)('the ball in %o', function describePress(story) {
     }
 
     expect(findPlate(firstOnNewPage).upright).toBeGreaterThan(0.8)
+  })
+
+  test('leaves the coming sign in the button, and never an open hole', function closesHole() {
+    const awayMoments = moments.filter(function isAway({ seconds }) {
+      return seconds > 0.4 && seconds < BALL_HOME_SECONDS - 0.2
+    })
+
+    expect(awayMoments.length).toBeGreaterThan(20)
+
+    for (const { seconds } of awayMoments) {
+      const { art } = drawScene(ballScene, {
+        ...story,
+        promise: RESTING_PROMISE,
+        action: { kind: 'pressed', time: seconds / SCENE_SECONDS },
+      })
+
+      for (const { shapes } of art) {
+        const hasButton = shapes.some(function isFace({ fill }) {
+          return fill == 'fill'
+        })
+        const hasSign = shapes.some(function isSign({ stroke }) {
+          return stroke == 'ink'
+        })
+
+        if (hasButton) {
+          expect(hasSign, `${seconds}`).toBe(true)
+        }
+      }
+    }
   })
 
   test('starts in its hole and comes back into it', function comesHome() {

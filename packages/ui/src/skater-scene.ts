@@ -1,13 +1,6 @@
 import { makePlayable } from './playable-scene'
-import { drawRoundButton } from './scene-button'
-import {
-  drawLine,
-  readShare,
-  round,
-  shake,
-  smoothen,
-  writePoint,
-} from './scene-motion'
+import { changeSign, drawRoundButton } from './scene-button'
+import { drawLine, readShare, round, shake, writePoint } from './scene-motion'
 import { drawBear } from './skater-bear'
 import {
   BACK_IN_BUTTON,
@@ -302,14 +295,11 @@ function drawTurningButton(
     landsAt = BACK_IN_BUTTON.night - 0.02
   }
 
-  const share = smoothen(readShare(seconds, turnsAt, turnsAt + 0.2))
-  let turned = 1 - share
-  let rotation = 40 * Math.sin(share * Math.PI)
-
-  if (isGettingDark) {
-    turned = share
-    rotation = -rotation
-  }
+  const { turned, rotation } = changeSign({
+    seconds,
+    changesAt: turnsAt,
+    isGettingDark,
+  })
 
   const jumpedOff = shake({
     secondsSince: seconds - 0.04,
