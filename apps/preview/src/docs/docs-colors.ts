@@ -201,6 +201,8 @@ export function createDocsStyleSheet(): string {
     '#theme-effects-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(33% - 11px,min(150px,50% - 8px)),1fr))}',
     'a{transition:color .2s,background-color .2s,border-color .2s,opacity .2s}',
     ...pageTurnRules,
+    // A new page would come in with the old colors of its links, still fading.
+    'html:active-view-transition a{transition:none}',
     '@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;transition-duration:1ms!important}}',
   ].join('')
 }

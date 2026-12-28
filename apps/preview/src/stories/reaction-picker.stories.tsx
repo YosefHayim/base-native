@@ -66,10 +66,11 @@ async function reactByKeyboard({ canvas, userEvent }: PlayStep) {
   })
   await userEvent.keyboard('{Enter}')
 
-  const count = await canvas.findByRole('button', { name: '👍 5, yours' })
-
+  // Asked for again each time, because another button takes its place on landing.
   await waitFor(function countHasLanded() {
-    return expect(count).toBeEnabled()
+    return expect(
+      canvas.getByRole('button', { name: '👍 5, yours' }),
+    ).toBeEnabled()
   })
 }
 
