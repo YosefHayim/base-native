@@ -13,8 +13,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  checks:
-    name: CI checks
+  code:
+    name: Code and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          cache: true
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check
+        run: |
+          pnpm lint
+          pnpm lint:eslint
+          pnpm typecheck
+          pnpm --filter touchmade test
+          pnpm --filter preview exec vitest run --project=unit
+
+  stories:
+    name: Stories
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -36,15 +63,53 @@ jobs:
         working-directory: apps/preview
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: Check
-        run: |
-          pnpm lint
-          pnpm lint:eslint
-          pnpm typecheck
-          pnpm test
+      - name: Every component does what its stories say
+        run: pnpm --filter preview exec vitest run --project=storybook
 
-      - name: Old addresses lead on in the built site
+  built-site:
+    name: Built site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          cache: true
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        working-directory: apps/preview
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: The built site follows its rules
         run: pnpm --filter preview test:built-site
+
+  new-app:
+    name: New app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          cache: true
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Every copied control fits a new Expo 58 app
         run: |
@@ -66,6 +131,21 @@ jobs:
           npx --no-install tsc --noEmit
           # Once more as in an app with Expo Router, which has these web types.
           npx --no-install tsc --noEmit --types expo/types
+
+  # The one check that a pull request needs. A job that was skipped or stopped
+  # counts as failed.
+  checks:
+    name: CI checks
+    needs: [code, stories, built-site, new-app]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          test "$RESULTS" = "success success success success"
 
   notify:
     name: CI notify
