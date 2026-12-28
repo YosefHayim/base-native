@@ -18,16 +18,16 @@ Take the new files of all your components together. They share files such as `de
 
 ### What breaks for everybody
 
-| In 3.0.0                                    | In 4.0.0                                                                 |
-| ------------------------------------------- | ------------------------------------------------------------------------ |
-| `<Avatar drawing="characters">`             | `drawing="people"`, which is also the default                            |
-| Toast `variant="gray"`                      | `variant="quiet"`                                                        |
-| Toast `variant="brand"`                     | `variant="accent"`                                                       |
-| `design.motion.entrance` always had a value | It is `null` until your app chooses one                                  |
-| A `Design` object built by hand             | Use `createDesign`, or add `people`                                      |
-| A complete `WordsOfControls` object         | Use `createLanguage` with the words you translate, or add the new groups |
-| The translated word `breadcrumb.more`       | `breadcrumb.earlierPages(count)`, a function that returns the words      |
-| `LICENSE-libphonenumber.txt` in the package | `licenses/libphonenumber.txt`                                            |
+| In 3.0.0                                    | In 4.0.0                                                                                  |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `<Avatar drawing="characters">`             | `drawing="people"`, which is also the default                                             |
+| Toast `variant="gray"`                      | `variant="quiet"`                                                                         |
+| Toast `variant="brand"`                     | `variant="accent"`                                                                        |
+| `design.motion.entrance` always had a value | It is `null` until your app chooses one                                                   |
+| A `Design` object built by hand             | Use `createDesign`, or add `people`, `emptyControl`, `chosenControl` and `destructiveInk` |
+| A complete `WordsOfControls` object         | Use `createLanguage` with the words you translate, or add the new groups                  |
+| The translated word `breadcrumb.more`       | `breadcrumb.earlierPages(count)`, a function that returns the words                       |
+| `LICENSE-libphonenumber.txt` in the package | `licenses/libphonenumber.txt`                                                             |
 
 ### What breaks in the components with a new layout
 
@@ -82,6 +82,32 @@ Nothing here concerns you if you don't use the component, or if you keep the fil
 |                       | No list of colors                                                        | `colors` is required                                                                   |
 | Color picker          | `layout` and `size` of the swatches                                      | Remove them                                                                            |
 
+### Lines, focus and red words are easier to see
+
+The lines of fields and empty checkboxes were so pale that many people couldn't see them. These colors of the design are new or darker:
+
+| What you see                                     | Color of the design   | Light, before → now          | Dark, before → now           |
+| ------------------------------------------------ | --------------------- | ---------------------------- | ---------------------------- |
+| The line of a field                              | `input`               | `#e5e5e5` → `#87878c`        | `#3f3f46` → `#74747d`        |
+| An empty checkbox or radio, a switch that is off | `emptyControl`, new   | `#c8c8cd` → `#87878c`        | `#52525b` → `#74747d`        |
+| The ring around what you reach with the keyboard | `focusRing`           | Pale, 3 px → `#52525b`, 2 px | Pale, 3 px → `#d4d4d8`, 2 px |
+| Red words on the page                            | `destructiveInk`, new | `#dc2626` → `#c92020`        | `#dc2626` → `#f26464`        |
+
+`chosenControl` is new too. It colors a chosen radio, a switch that is on, and the edges of a checked box and of a slider's handle. It is your `primary`, and a little darker or lighter when a pale or dark `brand` couldn't be seen.
+
+Did you choose colors of your own in `createDesign`? This is what they do now:
+
+| You set       | What happens                                                                                                                              |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `input`       | It still colors the lines of fields, and now also the line of a marked row in a list. Chips, days and dividers that used it take `border` |
+| `ring`        | It also colors every focus ring. A pale one makes the rings pale, so set `focusRing` as well                                              |
+| `focusRing`   | It also colors the line of a field somebody types in. The ring is solid in the kit. A see-through color of yours stays see-through        |
+| `switchTrack` | It also colors empty checkboxes and radios, as before                                                                                     |
+| `primary`     | It stays exactly as it is on every control, also when it is pale                                                                          |
+| `destructive` | It also colors the red words, as before                                                                                                   |
+
+In a browser the kit now draws this ring around everything the keyboard reaches, also around parts of your own page. Any style of yours wins over it.
+
 ### What looks or behaves differently without a change in your code
 
 - People without a photo are drawn in a new, softer way. For another look, copy `people-cut` or `people-ink` and write `createDesign({ people: cutPeople })`
@@ -92,6 +118,9 @@ Nothing here concerns you if you don't use the component, or if you keep the fil
 - Command menu, metric and rating badge have a new look and the same names
 - Empty, offline, failed and finished screens stand in the middle, with their buttons at the bottom
 - A confirm slider also takes two presses, and it asks before the second one
+- A wrong field keeps its red line and also shows the ring while somebody types in it
+- When signing in or signing up fails, the message stands under the last field and is shorter. No button moves
+- A command menu is a little taller, because its rows have air to the edge
 
 ### New components
 
@@ -113,6 +142,12 @@ Nothing here concerns you if you don't use the component, or if you keep the fil
 - 20 more logos, among them Claude, ChatGPT, Gemini, Cursor, npm and pnpm, and a cookie icon
 - Color picker, image picker, gradient picker, filter bar, progress steps and the choices of a questionnaire tell your app what was chosen
 - The audio player has a volume, and the video player shows a video that you draw yourself
+- Conversation screen: reactions (`onReact`), more to do with a message (`listMessageTools`), your own buttons in the field (`showFieldActions`), and a place for a recorder or a search (`insteadOfField`, `insteadOfBar`)
+- Voice note: a longest time (`maxSeconds`), and it can start while it already records
+- Order tracking: rows for the receipt and for returns (`receipt`, `returns`)
+- Cart screen: it tells your app when the coupon changes (`onCouponChange`)
+- Profile screen: the photo can be a button (`onOpenPicture`)
+- A person's picture can fly from one screen to the next. Put `FlyingPictureRoom` from `flying-picture` around your screens, and give both pictures the same `flyingPictureId`
 
 ### Repaired
 
@@ -122,6 +157,8 @@ Nothing here concerns you if you don't use the component, or if you keep the fil
 - A stepper corrects a typed number only when the typing is done
 - A label names its switch and its checkbox for a screen reader
 - The first press in a chat works while the keyboard is open
+- The country list of the phone field starts in its search, the arrow keys start at the chosen country, and what the search finds shows at once
+- A welcome screen that was hidden and comes back keeps its page and its words
 - Pagination opens hidden pages one by one, and no page comes before the first
 - The flags of Sicily and Sardinia no longer stand for each other
 - A page from right to left keeps its full width in a browser
